@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "source_sha256": "96530bd57534c782b1970b08e50bb00c8ab18675000759d9ca995d66c4d9acf0",
+  "provenance": [
+    {
+      "campaign": "winograd-input-20261130-discovery",
+      "status": "complete",
+      "source_commit": "cf002bd256859ad8a3cf2ff67d2766bbf7a162d1",
+      "source_dirty": false,
+      "interpretation": "canonical",
+      "native_sha256": null,
+      "json_payload_sha256": "c173b9eb10b44887586efa88756b7543447bbffa3431513d39888165aba296f6"
+    },
+    {
+      "campaign": "winograd-input-g32-20261130-discovery",
+      "status": "complete",
+      "source_commit": "223a9aeb0bd1d9ae0a974a654caa3f98b151d1d5",
+      "source_dirty": false,
+      "interpretation": "canonical",
+      "native_sha256": null,
+      "json_payload_sha256": "f566ed92b5f0695c47424ec536a4a5114842e1b164237ee1ac7177b2d7f6aa4f"
+    }
+  ],
+  "archive_records": 2,
+  "logical_attachments": 18,
+  "decoder_container_audits": 9,
+  "per_input_audits": 9,
+  "distinct_reused_input_conditions": 1,
+  "duplicate_canonical_policy_checks": 1,
+  "operator_container_audits": 0,
+  "operator_summary": [],
+  "limitations": [
+    "Decoder cases reuse one discovery and four older holdout inputs; not independent new prompts",
+    "Pixel fidelity is not generation task quality or an energy estimate",
+    "Preliminary records are preserved and audited, but excluded from canonical interpretation",
+    "Floating group32 and proposed integer K256 numerical contracts must not be pooled",
+    "Shape ledgers describe interface capacity, not energy or mandatory SRAM transactions"
+  ]
+}
