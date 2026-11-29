@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "producer-grid-input-20261130-discovery/report.json",
+      "archive": "producer-grid-input-20261130-discovery/report.json.gz",
+      "source_sha256": "1f3f48c54ebf7dd6d64995d7d90d95fa7f70e1f41abbf1c53a16ec872aa7acba",
+      "payload_sha256": "1f3f48c54ebf7dd6d64995d7d90d95fa7f70e1f41abbf1c53a16ec872aa7acba",
+      "archive_sha256": "7938c4da81f45860157c3578adf5a5c4a177785995adb7e643a8e3855753a8f7",
+      "source_bytes": 41523,
+      "payload_bytes": 41523,
+      "archive_bytes": 5252,
+      "normalized_fields": [],
+      "model": "dc-ae-sana-decoder-input-convolution",
+      "experiments": {
+        "commit": "3af8e4c2f4d5040456e06f81cde07daca371ed66",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
