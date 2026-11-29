@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from report_winograd import audit_fields, scalar_metrics
+from report_winograd import audit_fields, scalar_metrics, transfer_rows
 
 
 def test_metrics_expose_finite_and_identical_cases_without_infinite_psnr():
@@ -23,3 +23,17 @@ def test_metrics_expose_finite_and_identical_cases_without_infinite_psnr():
         audit_fields(actual, {**actual, "rmse": actual["rmse"] + 1e-3})
     with pytest.raises(ValueError, match="identical"):
         audit_fields(exact, {**exact, "identical": False})
+
+
+def test_source_stage_and_operand_transfers_remain_separate_and_explicitly_conditional():
+    call = {"layer": "conv", "input_index": 0, "K": 256, "tile": 2,
+            "operand_bits": 8, "operand_groups": 16,
+            "source_bits": 8, "source_group": 32, "source_groups": 8}
+    rows = transfer_rows({"cases": [{"case": "source8", "calls": [call]}]}, "test")
+    assert len(rows) == 4
+    assert all(row["conditional_not_measured_traffic"] for row in rows)
+    assert {row["edge"] for row in rows} == {
+        "encoded_operands", "independently_encoded_spatial_tiles"}
+    selected = next(row for row in rows if row["edge"] == "encoded_operands"
+                    and row["packing"] == "group-aligned")
+    assert selected["transactions"] == 32

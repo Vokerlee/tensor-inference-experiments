@@ -13,6 +13,7 @@ import numpy as np
 
 from activation_pilot import ROOT, digest, write_json
 from archive_selective_reference_evidence import attachment_paths, verify_all
+from packed_transfer_ledger import encoding_edges
 
 
 PRELIMINARY = {
@@ -90,16 +91,37 @@ def decoder_rows(report, campaign, attachments):
         for row in case["per_input"]:
             inputs.append({**common, "input_index": row["index"], **row["image_vs_original"]})
         for call in case["calls"]:
+            zero_groups = call.get("zero_groups", call.get("zero_operand_groups"))
             calls.append({**common, "layer": call["layer"], "input_index": call["input_index"],
                           **{key: call.get(key) for key in (
                               "K", "N", "activation_bits", "weight_bits", "operand_format", "original_channels", "lowering", "lowered_reduction",
                               "padded_channels", "activation_groups", "zero_groups", "integer_partial_vectors", "fp8_partial_vectors", "floating_partial_vectors",
-                              "output_dequant_scalar_multiplications")},
+                              "output_dequant_scalar_multiplications", "source_bits", "operand_bits",
+                              "source_group", "source_groups", "operand_groups", "zero_source_groups",
+                              "zero_operand_groups", "maximum_abs_integer_transform",
+                              "tile_source_payload_bytes_padded", "operand_payload_bytes_padded",
+                              "source_exponent_bytes_int16", "operand_exponent_bytes_int16")},
                           "rounding": json.dumps(call.get("rounding"), sort_keys=True, separators=(",", ":")),
                           "exponent_histogram": json.dumps(call.get("exponent_histogram"), sort_keys=True),
-                          "potential_zero_input_vector_elisions": (call["zero_groups"] * math.ceil(call["output_shape"][1] / 128)
-                                                                    if call.get("K") == 256 else None)})
+                          "potential_zero_input_vector_elisions": (zero_groups * math.ceil(call["output_shape"][1] / 128)
+                              if call.get("K") == 256 and zero_groups is not None else None)})
     return records, inputs, calls
+
+
+def transfer_rows(report, campaign):
+    """Conditional encoded-edge traffic; not a summed fused-pipeline schedule."""
+    rows = []
+    for case in report["cases"]:
+        for call in case["calls"]:
+            if call.get("operand_bits", call.get("activation_bits")) not in (4, 8):
+                continue
+            for edge, policies in encoding_edges(call).items():
+                for packing, values in policies.items():
+                    rows.append({"campaign": campaign, "case": case["case"],
+                                 "input_index": call["input_index"], "layer": call["layer"],
+                                 "edge": edge, "format_header_bytes_assumed": 0,
+                                 "conditional_not_measured_traffic": True, **values})
+    return rows
 
 
 def operator_rows(report, campaign, attachments):
@@ -143,6 +165,7 @@ def generate(archives, output):
         entries.extend((archive, entry) for entry in index["files"])
     output.mkdir(parents=True, exist_ok=True)
     cases, inputs, calls, operators, mapping, retention, provenance = [], [], [], [], [], [], []
+    transfers = []
     conditions = {}
     campaigns = set()
     for archive, entry in entries:
@@ -174,6 +197,7 @@ def generate(archives, output):
             cases.extend(current[0])
             inputs.extend(current[1])
             calls.extend(current[2])
+            transfers.extend(transfer_rows(report, campaign))
         elif "operators" in report:
             operators.extend(operator_rows(report, campaign, attachments))
             for operator in report["operators"]:
@@ -222,7 +246,8 @@ def generate(archives, output):
     write_table(output / "paired-inputs.csv", paired)
     write_json(output / "input-conditions.json", list(conditions.values()))
     for name, rows in (("decoder-cases", cases), ("decoder-inputs", inputs), ("layer-calls", calls),
-                       ("operators", operators), ("mapping", mapping), ("retention", retention)):
+                       ("operators", operators), ("mapping", mapping), ("retention", retention),
+                       ("conditional-transfers", transfers)):
         write_table(output / f"{name}.csv", rows)
     operator_summary = []
     for bits, rank, tile in sorted({(row["bits"], row["rank"], row["transform_tile"])
