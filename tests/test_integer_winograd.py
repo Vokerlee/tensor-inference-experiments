@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from integer_winograd import IntegerWeights, multiply, prepare
+from integer_winograd import IntegerWeights, multiply, multiply_encoded, prepare
 from winograd_rounding import prepare as prepare_geometry
 
 
@@ -38,6 +38,32 @@ def test_each_k_block_has_its_own_postproduct_scale_and_tail_mask():
     torch.testing.assert_close(actual, expected, rtol=0, atol=0)
     assert torch.count_nonzero(weights.codes[:, 300:]) == 0
     assert stats["padded_channels"] == 512
+
+
+def test_encoded_consumer_preserves_declared_scales_instead_of_reobserving():
+    codes = torch.ones(2, 3, 256, dtype=torch.int8)
+    weights = IntegerWeights(torch.ones(2, 256, 5, dtype=torch.int8),
+                             torch.zeros(2, 2, 5, dtype=torch.int32), 256, 128)
+    exponents = torch.tensor([[[1, -2]]] * 2, dtype=torch.int32).expand(2, 3, 2)
+    actual = multiply_encoded(codes, exponents, weights)
+    torch.testing.assert_close(actual, torch.full_like(actual, 128 * (2 + 0.25)),
+                               rtol=0, atol=0)
+
+
+def test_encoded_consumer_rejects_invalid_codes_scales_and_layouts():
+    import pytest
+
+    weights = prepare(torch.ones(2, 31, 3), block=32)
+    codes = torch.ones(2, 4, 32, dtype=torch.int8)
+    exponents = torch.zeros(2, 4, 1, dtype=torch.int32)
+    invalid = codes.clone()
+    invalid[0, 0, 0] = -128
+    with pytest.raises(ValueError, match="symmetric"):
+        multiply_encoded(invalid, exponents, weights)
+    with pytest.raises(ValueError, match="finite positive"):
+        multiply_encoded(codes, torch.full_like(exponents, 200), weights)
+    with pytest.raises(ValueError, match="compatible"):
+        multiply_encoded(codes[:, :, :-1], exponents, weights)
 
 
 def test_cross_plane_rounding_uses_the_same_native_block_scale_contract():
