@@ -28,6 +28,7 @@ class Policy:
     backend: str = "torch"
     tile: int = 2
     source_bits: int | None = None
+    source_group: int | None = None
 
 
 POLICIES = {
@@ -38,6 +39,9 @@ POLICIES = {
     "int8-k256-f4-source4-a8": Policy(8, tile=4, source_bits=4),
     "int8-k256-f4-source8-a4": Policy(4, tile=4, source_bits=8),
     "int8-k256-f4-a8": Policy(8, tile=4),
+    "int8-k256-f2-source8-g32-a8": Policy(8, source_bits=8, source_group=32),
+    "int8-k256-f4-source8-g32-a8": Policy(8, tile=4, source_bits=8, source_group=32),
+    "int8-k256-f2-source4-g32-a8": Policy(8, source_bits=4, source_group=32),
     "int8-k256-a4-support-shift": Policy(4, rank=1, backend="support-shift-cuda"),
     "int8-k256-a8-support-shift": Policy(8, rank=1, backend="support-shift-cuda"),
     "int8-k256-f4-a8-support-shift": Policy(8, rank=1, backend="support-shift-cuda", tile=4),
@@ -105,8 +109,9 @@ def modified(layers: dict, case: str, records: list, tile_batch: int,
                "transformed_weight_sse": float((reconstructed[:, :coefficients.shape[1]] - coefficients).double().square().sum())}
         if policy.source_bits is not None:
             row.update({"source_bits": policy.source_bits,
+                        "source_group": policy.source_group or 256,
                         "input_transform_arithmetic": "int32 fixed shifts and additions",
-                        "source_scale_scope": "complete spatial tile and K-channel group"})
+                        "source_scale_scope": "complete spatial tile and source-channel group"})
         geometry = geometries[name]
         row["active_transform_planes"] = int(active.sum()) if active is not None else (tile + 2) ** 2
         if active is not None:
@@ -141,7 +146,8 @@ def modified(layers: dict, case: str, records: list, tile_batch: int,
             if policy.source_bits is not None:
                 result, stats = convolution_integer_input(
                     values, weights[name], layer.bias, tile=tile, source_bits=policy.source_bits,
-                    operand_bits=bits, padding=layer.padding[0], tile_batch=tile_batch)
+                    operand_bits=bits, padding=layer.padding[0], tile_batch=tile_batch,
+                    source_group=policy.source_group)
             elif backend == "fp8":
                 result, stats = convolution_fp8(values, weights[name], layer.bias, tile=tile,
                                                 padding=layer.padding[0], tile_batch=tile_batch)
