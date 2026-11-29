@@ -86,16 +86,19 @@ def round_shift(values: torch.Tensor, shift: torch.Tensor) -> torch.Tensor:
 
 
 def encode(tiles: torch.Tensor, *, tile: int = 2, source_bits: int = 8,
-           operand_bits: int = 8, block: int = 256) -> EncodedInputs:
+           operand_bits: int = 8, block: int = 256,
+           source_group: int | None = None) -> EncodedInputs:
+    source_group = block if source_group is None else source_group
     if (tile not in (2, 4) or tiles.ndim != 4 or min(tiles.shape) < 1
             or tiles.shape[-2:] != (tile + 2, tile + 2)
             or block not in (32, 128, 256) or source_bits not in (4, 8)
-            or operand_bits not in (4, 8) or not torch.isfinite(tiles).all()):
+            or operand_bits not in (4, 8) or source_group < 1 or block % source_group
+            or not torch.isfinite(tiles).all()):
         raise ValueError("finite spatial tiles, supported K and INT4/8 precisions required")
     rows, channels, extent, _ = tiles.shape
     padded_channels = ceil(channels / block) * block
     padded = functional.pad(tiles.float(), (0, 0, 0, 0, 0, padded_channels - channels))
-    grouped = padded.reshape(rows, -1, block, extent, extent)
+    grouped = padded.reshape(rows, -1, source_group, extent, extent)
     maximum = grouped.abs().amax((-3, -2, -1))
     source_exponents = scale_exponents(maximum, source_bits)
     scales = torch.ldexp(torch.ones_like(maximum), source_exponents)
@@ -106,19 +109,31 @@ def encode(tiles: torch.Tensor, *, tile: int = 2, source_bits: int = 8,
     source_codes = source_codes.to(torch.int8).reshape(rows, padded_channels, extent, extent)
     wide = integer_transform(source_codes, tile)
     planes = extent ** 2
-    wide_groups = wide.reshape(planes, rows, -1, block)
+    wide_groups = wide.reshape(planes, rows, -1, source_group)
     wide_maximum = wide_groups.abs().amax(-1)
-    shifts = scale_exponents(wide_maximum, operand_bits)
+    local_shifts = scale_exponents(wide_maximum, operand_bits)
+    needed = source_exponents[None] + local_shifts
+    # Empty subgroups must not force an exponent of zero on small nonzero data.
+    needed = torch.where(wide_maximum > 0, needed, -10000)
+    subgroups = block // source_group
+    exponents = needed.reshape(planes, rows, -1, subgroups).amax(-1)
+    nonempty = (wide_maximum > 0).reshape(planes, rows, -1, subgroups).any(-1)
+    exponents = torch.where(nonempty, exponents, 0)
+    shifts = exponents.repeat_interleave(subgroups, -1) - source_exponents[None]
+    shifts = torch.where(wide_maximum > 0, shifts, 0)
+    # |wide|<=12700 for the declared INT8 F2/F4 bases. Any right shift>=15
+    # rounds to zero; nonempty left shifts cannot exceed six bits.
+    shifts = shifts.clamp(-15, 15)
     operand_limit = (1 << (operand_bits - 1)) - 1
     codes = round_shift(wide_groups, shifts[..., None]).clamp(-operand_limit, operand_limit)
-    exponents = source_exponents[None] + shifts
     levels, frequencies = torch.unique(shifts, return_counts=True)
     statistics = {
         "source_bits": source_bits, "operand_bits": operand_bits, "K": block,
-        "source_scale_scope": "one complete spatial tile and K-channel group",
-        "source_groups": maximum.numel(), "operand_groups": wide_maximum.numel(),
+        "source_group": source_group,
+        "source_scale_scope": "one complete spatial tile and source-channel group",
+        "source_groups": maximum.numel(), "operand_groups": exponents.numel(),
         "zero_source_groups": int((maximum == 0).sum()),
-        "zero_operand_groups": int((wide_maximum == 0).sum()),
+        "zero_operand_groups": int((~nonempty).sum()),
         "maximum_abs_integer_transform": int(wide.abs().max()),
         "tile_source_payload_bytes_padded": ceil(source_codes.numel() * source_bits / 8),
         "operand_payload_bytes_padded": ceil(codes.numel() * operand_bits / 8),
@@ -132,13 +147,14 @@ def encode(tiles: torch.Tensor, *, tile: int = 2, source_bits: int = 8,
 
 def convolution(values: torch.Tensor, weights: IntegerWeights, bias=None, *, tile: int = 2,
                 source_bits: int = 8, operand_bits: int = 8, padding: int = 1,
-                tile_batch: int = 64):
+                tile_batch: int = 64, source_group: int | None = None):
     """Execute the actual encoded operands through a bounded numerical oracle."""
     scheme = transforms(tile, dtype=torch.float32, device=values.device)
     current = None
     statistics = {
         "source_bits": source_bits, "operand_bits": operand_bits, "K": weights.block,
-        "N": 128, "source_scale_scope": "one complete spatial tile and K-channel group",
+        "N": 128, "source_group": source_group or weights.block,
+        "source_scale_scope": "one complete spatial tile and source-channel group",
         "source_groups": 0, "operand_groups": 0, "zero_source_groups": 0,
         "zero_operand_groups": 0, "maximum_abs_integer_transform": 0,
         "tile_source_payload_bytes_padded": 0, "operand_payload_bytes_padded": 0,
@@ -149,7 +165,7 @@ def convolution(values: torch.Tensor, weights: IntegerWeights, bias=None, *, til
     def transform(spatial):
         nonlocal current
         current = encode(spatial, tile=tile, source_bits=source_bits,
-                         operand_bits=operand_bits, block=weights.block)
+                         operand_bits=operand_bits, block=weights.block, source_group=source_group)
         return current.reconstructed()
 
     def consume(transformed):
