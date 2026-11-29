@@ -45,3 +45,16 @@ Winograd in [Pan et al., CVPR 2025](https://arxiv.org/html/2412.19867v2), and
 integer shift/add transform engines in
 [Andri et al., MICRO 2022](https://arxiv.org/html/2209.12982v1). This implementation
 does not reproduce their learned transforms or establish a new algorithm.
+
+## Complete-decoder comparison
+
+The existing `winograd_decoder_pilot.py` accepts
+`int8-k256-f{2,4}-source8-a8`, `int8-k256-f{2,4}-source4-a8`, and
+`int8-k256-f{2,4}-source8-a4`. These hold the prepared INT8 weight contract
+constant while changing spatial-input and final operand widths. Compare against
+`int8-k256-a8` / `int8-k256-a4` and the corresponding F4 post-transform controls.
+Use explicit cases rather than treating their default case menu as a protocol.
+The runner preserves full outputs, per-layer counts, source identities and
+prepared-weight evidence. Inputs must be captured from a real pipeline using
+the existing reproduction instructions; arbitrary noise is not a generation
+quality evaluation.
