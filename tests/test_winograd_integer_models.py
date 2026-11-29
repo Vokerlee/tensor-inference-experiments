@@ -63,3 +63,23 @@ def test_fp8_policies_feed_real_model_consumers_and_restore_weights():
         assert records[0]["operand_format"] == "fp8_e4m3fn"
         assert records[0]["fp8_partial_vectors"] > 0
         assert torch.equal(model(source), original)
+
+
+@torch.inference_mode()
+def test_integer_spatial_inputs_reach_downstream_layers_and_preserve_context(tmp_path):
+    torch.manual_seed(313)
+    model = torch.nn.Sequential(torch.nn.Conv2d(32, 32, 3, padding=1),
+                                torch.nn.GELU(), torch.nn.Conv2d(32, 32, 3, padding=1)).eval()
+    source = torch.randn(1, 32, 5, 7)
+    original = model(source)
+    for case in ("int8-k256-f2-source8-a8", "int8-k256-f2-source4-a8",
+                 "int8-k256-f2-source8-a4", "int8-k256-f4-source8-a8"):
+        calls = []
+        with modified({"first": model[0], "second": model[2]}, case, calls, 3,
+                      tmp_path / f"{case}.npz") as metadata:
+            result = model(source)
+        assert not torch.equal(result, original)
+        assert [call["layer"] for call in calls] == ["first", "second"]
+        assert all(call["source_groups"] > 0 for call in calls)
+        assert metadata["weight_preparation"][0]["input_transform_arithmetic"].startswith("int32")
+        torch.testing.assert_close(model(source), original, rtol=0, atol=0)

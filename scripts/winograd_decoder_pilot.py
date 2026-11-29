@@ -164,8 +164,12 @@ def main():
             "Integer cases propose INT8 K256, not native FP8; their INT4 codes do not imply extra throughput",
             "FP8 controls decode E4M3 operands to BF16 for the oracle; they do not measure native FP8 timing or a specified accumulation graph",
             "Integer cases use one current activation scale per K256 block and prepared per-column weight scales",
+            "Source-bit cases quantize a complete spatial tile/K block before exact INT32 input transforms; overlapping windows are independently encoded",
         ],
     }
+    if any("-source" in case for case in (args.case or [])):
+        report["source_sha256"]["winograd_input_encoding.py"] = digest(
+            ROOT / "scripts/winograd_input_encoding.py")
     native = ENGINE / "build/libtensor_inference_engine_torch.so"
     if any("native" in case or "shift" in case or "axis" in case or "mixed" in case for case in (args.case or [])):
         report["native_sha256"] = digest(native)
