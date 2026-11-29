@@ -10,6 +10,7 @@ import torch
 
 from activation_pilot import digest
 from integer_winograd import convolution, prepare
+from winograd_input_encoding import convolution as convolution_integer_input
 from fp8_winograd import convolution as convolution_fp8, prepare as prepare_fp8
 from integer_winograd_one_axis import convolution as convolution_one
 from winograd_one_axis import transform_weights as transform_one
@@ -26,9 +27,17 @@ class Policy:
     streaming: bool = False
     backend: str = "torch"
     tile: int = 2
+    source_bits: int | None = None
 
 
 POLICIES = {
+    "int8-k256-f2-source8-a8": Policy(8, source_bits=8),
+    "int8-k256-f2-source4-a8": Policy(8, source_bits=4),
+    "int8-k256-f2-source8-a4": Policy(4, source_bits=8),
+    "int8-k256-f4-source8-a8": Policy(8, tile=4, source_bits=8),
+    "int8-k256-f4-source4-a8": Policy(8, tile=4, source_bits=4),
+    "int8-k256-f4-source8-a4": Policy(4, tile=4, source_bits=8),
+    "int8-k256-f4-a8": Policy(8, tile=4),
     "int8-k256-a4-support-shift": Policy(4, rank=1, backend="support-shift-cuda"),
     "int8-k256-a8-support-shift": Policy(8, rank=1, backend="support-shift-cuda"),
     "int8-k256-f4-a8-support-shift": Policy(8, rank=1, backend="support-shift-cuda", tile=4),
@@ -94,6 +103,10 @@ def modified(layers: dict, case: str, records: list, tile_batch: int,
                "weight_format": "fp8_e4m3fn" if backend == "fp8" else "int8",
                "weight_numeric_value_histogram": {str(float(code)): int(count) for code, count in zip(codes, counts)},
                "transformed_weight_sse": float((reconstructed[:, :coefficients.shape[1]] - coefficients).double().square().sum())}
+        if policy.source_bits is not None:
+            row.update({"source_bits": policy.source_bits,
+                        "input_transform_arithmetic": "int32 fixed shifts and additions",
+                        "source_scale_scope": "complete spatial tile and K-channel group"})
         geometry = geometries[name]
         row["active_transform_planes"] = int(active.sum()) if active is not None else (tile + 2) ** 2
         if active is not None:
@@ -125,7 +138,11 @@ def modified(layers: dict, case: str, records: list, tile_batch: int,
 
     def replace(name, layer):
         def forward(values):
-            if backend == "fp8":
+            if policy.source_bits is not None:
+                result, stats = convolution_integer_input(
+                    values, weights[name], layer.bias, tile=tile, source_bits=policy.source_bits,
+                    operand_bits=bits, padding=layer.padding[0], tile_batch=tile_batch)
+            elif backend == "fp8":
                 result, stats = convolution_fp8(values, weights[name], layer.bias, tile=tile,
                                                 padding=layer.padding[0], tile_batch=tile_batch)
             elif one_axis[name]:
