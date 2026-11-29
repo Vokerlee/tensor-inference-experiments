@@ -48,6 +48,50 @@ def prepare(coefficients: torch.Tensor, block: int = 256) -> IntegerWeights:
     return IntegerWeights(codes.reshape(planes, -1, outputs), exponent, channels, block)
 
 
+def multiply_encoded(codes: torch.Tensor, exponents: torch.Tensor,
+                     weights: IntegerWeights, *, partial_transform=None) -> torch.Tensor:
+    """Consume authoritative INT8 codes without observing/re-encoding their values.
+
+    Activation scales have shape [planes, rows, K groups]. The BF16 products
+    are exact-integer numerical oracles, not native integer execution timings.
+    """
+    if (codes.ndim != 3 or codes.dtype != torch.int8 or min(codes.shape) < 1
+            or weights.codes.ndim != 3 or weights.codes.dtype != torch.int8
+            or weights.block not in (32, 128, 256)
+            or codes.shape[0] != weights.codes.shape[0]
+            or codes.shape[2] != weights.codes.shape[1]
+            or codes.shape[2] % weights.block
+            or exponents.dtype != torch.int32
+            or exponents.shape != (*codes.shape[:2], codes.shape[2] // weights.block)
+            or weights.exponents.shape != (codes.shape[0], codes.shape[2] // weights.block,
+                                           weights.codes.shape[-1])
+            or codes.device != weights.codes.device or exponents.device != codes.device
+            or weights.exponents.device != codes.device):
+        raise ValueError("compatible INT8 planes, aligned K groups and INT32 exponents required")
+    if (codes == -128).any() or (weights.codes == -128).any():
+        raise ValueError("symmetric INT8 codes must lie in [-127,127]")
+    scales = torch.ldexp(torch.ones_like(exponents, dtype=torch.float32), exponents)
+    weight_scales = torch.ldexp(torch.ones_like(weights.exponents, dtype=torch.float32),
+                               weights.exponents)
+    if (not torch.isfinite(scales).all() or not torch.isfinite(weight_scales).all()
+            or (scales <= 0).any() or (weight_scales <= 0).any()):
+        raise ValueError("encoded scales outside finite positive FP32 domain")
+    accumulated = None
+    for block in range(codes.shape[2] // weights.block):
+        start, end = block * weights.block, (block + 1) * weights.block
+        lhs = codes[:, :, start:end].to(torch.bfloat16)
+        rhs = weights.codes[:, start:end].to(torch.bfloat16)
+        # Every intermediate absolute sum is <=127**2*256<2**24.
+        partial = product(lhs, rhs)
+        partial = partial * scales[:, :, block, None] * weight_scales[:, block, None, :]
+        if partial_transform is not None:
+            partial = partial_transform(partial)
+        accumulated = partial if accumulated is None else accumulated + partial
+    if not torch.isfinite(accumulated).all():
+        raise ValueError("nonfinite dequantized partial accumulation")
+    return accumulated
+
+
 def multiply(source: torch.Tensor, weights: IntegerWeights, *, bits: int = 8,
              geometry=None, partial_transform=None) -> tuple[torch.Tensor, dict]:
     if (source.ndim != 3 or source.shape[0] != weights.codes.shape[0]
@@ -79,22 +123,8 @@ def multiply(source: torch.Tensor, weights: IntegerWeights, *, bits: int = 8,
         if not torch.isfinite(scale).all() or (scale <= 0).any():
             raise ValueError("activation scale outside finite FP32 domain")
         codes = (grouped / scale[..., None]).round().clamp(-limit, limit).to(torch.int8)
-    weight_scales = torch.ldexp(torch.ones_like(weights.exponents, dtype=torch.float32), weights.exponents)
-    accumulated = None
-    for block in range(channels // weights.block):
-        start = block * weights.block
-        lhs = codes[:, :, block].to(torch.bfloat16)
-        rhs = weights.codes[:, start:start + weights.block].to(torch.bfloat16)
-        # Each int8*int8 K<=256 partial has absolute sum <=127**2*256<2**24.
-        # BF16 represents each integer operand exactly; FP32 accumulation is exact
-        # for these integer partials. This is a numerical oracle, not INT8 timing.
-        partial = product(lhs, rhs)
-        partial = partial * scale[:, :, block, None] * weight_scales[:, block, None, :]
-        if partial_transform is not None:
-            partial = partial_transform(partial)
-        accumulated = partial if accumulated is None else accumulated + partial
-    if not torch.isfinite(accumulated).all():
-        raise ValueError("nonfinite dequantized partial accumulation")
+    accumulated = multiply_encoded(codes.reshape(planes, rows, channels), exponent, weights,
+                                   partial_transform=partial_transform)
     levels, counts = torch.unique(exponent, return_counts=True)
     return accumulated, {
         "activation_bits": bits, "weight_bits": 8, "K": weights.block,
