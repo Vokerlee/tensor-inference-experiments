@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "winograd-input-20261130-discovery/report.json",
+      "archive": "winograd-input-20261130-discovery/report.json.gz",
+      "source_sha256": "c173b9eb10b44887586efa88756b7543447bbffa3431513d39888165aba296f6",
+      "payload_sha256": "c173b9eb10b44887586efa88756b7543447bbffa3431513d39888165aba296f6",
+      "archive_sha256": "3016152182059f0a52d4e367f892c4dc79c4278793437847741a8540e607e8b5",
+      "source_bytes": 842392,
+      "payload_bytes": 842392,
+      "archive_bytes": 125478,
+      "normalized_fields": [],
+      "model": "dc-ae-sana-decoder",
+      "experiments": {
+        "commit": "cf002bd256859ad8a3cf2ff67d2766bbf7a162d1",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "winograd-input-g32-20261130-discovery/report.json",
+      "archive": "winograd-input-g32-20261130-discovery/report.json.gz",
+      "source_sha256": "f566ed92b5f0695c47424ec536a4a5114842e1b164237ee1ac7177b2d7f6aa4f",
+      "payload_sha256": "f566ed92b5f0695c47424ec536a4a5114842e1b164237ee1ac7177b2d7f6aa4f",
+      "archive_sha256": "364b128cb5de066a5ac1fa3df7f1dd7c1965d5e798f61b7d55b50c63c0b8c7a9",
+      "source_bytes": 655833,
+      "payload_bytes": 655833,
+      "archive_bytes": 96346,
+      "normalized_fields": [],
+      "model": "dc-ae-sana-decoder",
+      "experiments": {
+        "commit": "223a9aeb0bd1d9ae0a974a654caa3f98b151d1d5",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

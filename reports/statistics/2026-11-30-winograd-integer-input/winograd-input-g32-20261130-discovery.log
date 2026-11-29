@@ -1,0 +1,8 @@
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Fetching 14 files: 100%|██████████| 14/14 [00:00<00:00, 3493.59it/s]
+original {'rmse': 0.0, 'mean_error': 0.0, 'maximum_absolute_error': 0.0, 'relative_mse': 0.0, 'psnr_unit_range': None, 'identical': True}
+int8-k256-f2-source8-g32-a8: decoded 1/1
+int8-k256-f2-source8-g32-a8 {'rmse': 0.0034883541504355537, 'mean_error': -5.485365788141886e-05, 'maximum_absolute_error': 0.08984375, 'relative_mse': 6.913146412857146e-05, 'psnr_unit_range': 49.1475886068295, 'identical': False}
+int8-k256-f4-source8-g32-a8: decoded 1/1
+int8-k256-f4-source8-g32-a8 {'rmse': 0.007990813593881664, 'mean_error': 0.0008024964481592178, 'maximum_absolute_error': 0.33203125, 'relative_mse': 0.0003627576794443581, 'psnr_unit_range': 41.948180004846876, 'identical': False}
+int8-k256-f2-source4-g32-a8: decoded 1/1
+int8-k256-f2-source4-g32-a8 {'rmse': 0.021126682535559303, 'mean_error': -0.0009096848467985789, 'maximum_absolute_error': 0.6171875, 'relative_mse': 0.0025356962492211034, 'psnr_unit_range': 33.50337387306976, 'identical': False}
