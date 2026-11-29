@@ -54,3 +54,23 @@ mixed controls improve all four follow-up pixel-MSE comparisons and issue17.66%
 fewer input vectors than their uniform eight-bit F2 controls. This is not a
 hardware-energy or population-level generation-quality result. All full output
 arrays, coefficient/format metadata and unfavorable cases are archived.
+
+
+## Decode-path profile,2026-11-30
+
+Checkpoint: `Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers` at `aa76e7f4f4928f378716b6716a2130fba3caf5b1`.
+Meta input: `[1, 32, 32, 32]`; output: `[1, 3, 1024, 1024]`.
+The complete executed decode path contains4,184,305,827,840 dense matrix/convolution
+MACs and70 convolution events. Spatial3x3 shape
+candidates account for87.8550%; full3x3x3
+candidates account for0.0000%.
+
+These percentages are decoder-only mathematical work, not whole-generator
+energy or speed. Independent Torch dispatch FLOPs agree with the inventory.
+No weights or activation values were executed. Repeated causal chunks remain
+separate; shape candidacy alone does not prove transform legality/efficiency
+across cache boundaries or acceptable quantization error.
+
+[Complete immutable profile](../../reports/statistics/2026-11-30-decoder-geometry/sana-decoder-meta-20261130-clean.json.gz),
+[archive and hashes](../../reports/statistics/2026-11-30-decoder-geometry/README.md),
+[reproduction](../../docs/generative-decoder-profiles.md).

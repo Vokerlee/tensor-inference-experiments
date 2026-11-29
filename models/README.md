@@ -11,6 +11,9 @@ estimates. An architecture name alone does not define a reproducible run.
 | ConvNeXt-V2 Tiny | 224×224 image, batch1 | [Card](convnextv2-tiny/README.md) |
 | SANA-Sprint0.6B | 1024×1024 image, batch1;32×32 latent;300 text tokens | [Card](sana-sprint-06b/README.md) |
 | DC-AE SANA decoder | 32×32×32 latent to1024×1024 RGB; decoder only | [Card](dc-ae-sana-decoder/README.md) |
+| SDXL decoder |1024×1024 RGB; decoder only, shape profile | [Card](sdxl-decoder/README.md) |
+| LTX-Video0.9.7 decoder |17 frames at256×256; shape profile | [Card](ltx-video-097-decoder/README.md) |
+| Wan2.2 TI2V decoder |9 frames at256×256; chunked shape profile | [Card](wan22-ti2v-decoder/README.md) |
 | ResNet18 | retained historical profile | [Card](resnet18/README.md) |
 | ResNet50 | retained historical profile | [Card](resnet50/README.md) |
 | ConvNeXt Tiny | retained historical profile | [Card](convnext-tiny/README.md) |
