@@ -4,10 +4,13 @@
 Winograd input transform. It is a separate numerical baseline from the older
 FP32-transform-then-quantize path in `integer_winograd.py`.
 
-One power-of-two scale is shared across all spatial positions and one K-channel
-group of a tile. This permits exact integer additions without per-pixel scale
-alignment. The current coarse groups are K32, K128 or K256 numerical contracts;
-smaller groups do not imply free inner-group scaling in a larger physical array.
+By default one power-of-two scale is shared across all spatial positions and
+one K-channel group of a tile. This permits exact integer additions without
+per-pixel scale alignment. An optional `source_group` divides K into smaller
+groups. Their widened transformed coefficients are aligned by integer shifts
+to a single final exponent per physical K group before the matrix product.
+This does not assume multiple free scales within one K256 product. Smaller
+source groups increase source statistics, metadata and alignment work.
 
 The F(2,3) and F(4,3) transforms use explicit INT32 additions, subtractions and
 fixed shifts, independently checked against INT64 matrix multiplication.
@@ -58,3 +61,10 @@ The runner preserves full outputs, per-layer counts, source identities and
 prepared-weight evidence. Inputs must be captured from a real pipeline using
 the existing reproduction instructions; arbitrary noise is not a generation
 quality evaluation.
+
+The additional `int8-k256-f{2,4}-source8-g32-a8` controls use source groups32
+and a final operand scale perK256. A constructed cancellation test shows why
+the distinction matters: a large spatially constant channel can set a coarse
+source scale yet cancel in some Winograd planes. Small channels lost before
+that cancellation cannot be recovered by a later per-plane quantizer. This
+example is not evidence of its frequency or end-to-end benefit on real models.

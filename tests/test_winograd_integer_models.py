@@ -73,7 +73,8 @@ def test_integer_spatial_inputs_reach_downstream_layers_and_preserve_context(tmp
     source = torch.randn(1, 32, 5, 7)
     original = model(source)
     for case in ("int8-k256-f2-source8-a8", "int8-k256-f2-source4-a8",
-                 "int8-k256-f2-source8-a4", "int8-k256-f4-source8-a8"):
+                 "int8-k256-f2-source8-a4", "int8-k256-f4-source8-a8",
+                 "int8-k256-f2-source8-g32-a8"):
         calls = []
         with modified({"first": model[0], "second": model[2]}, case, calls, 3,
                       tmp_path / f"{case}.npz") as metadata:
@@ -81,5 +82,6 @@ def test_integer_spatial_inputs_reach_downstream_layers_and_preserve_context(tmp
         assert not torch.equal(result, original)
         assert [call["layer"] for call in calls] == ["first", "second"]
         assert all(call["source_groups"] > 0 for call in calls)
+        assert all(call["source_group"] == (32 if "g32" in case else 256) for call in calls)
         assert metadata["weight_preparation"][0]["input_transform_arithmetic"].startswith("int32")
         torch.testing.assert_close(model(source), original, rtol=0, atol=0)

@@ -90,6 +90,33 @@ def test_zero_group_and_nonfinite_rejection():
         encode(torch.full((2, 3, 4, 4), float("nan")))
 
 
+def test_subgroup_alignment_preserves_small_coefficients_after_large_channel_cancellation():
+    source = torch.zeros(1, 64, 4, 4)
+    source[:, :32] = 4096
+    source[:, 32:, 0, 0] = 1
+    coarse = encode(source, block=128)
+    fine = encode(source, block=128, source_group=32)
+    exact = transform_inputs(source.double(), transforms())
+    # The large constant channels cancel in plane0. Fine source scales retain
+    # small channels there without requiring multiple scales in the K128 MAC.
+    assert torch.count_nonzero(coarse.codes[0, :, 32:64]) == 0
+    torch.testing.assert_close(fine.reconstructed()[0, :, 32:64].double(),
+                               exact[0, :, 32:64], rtol=0, atol=0)
+    assert fine.exponents.shape == (16, 1, 1)
+    assert fine.source_exponents.shape == (1, 4)
+
+
+def test_alignment_handles_empty_padding_and_extreme_subgroup_scale_differences():
+    source = torch.zeros(1, 37, 6, 6)
+    source[:, :32, 0, 0] = 2.0 ** 30
+    source[:, 32:, 0, 0] = 2.0 ** -30
+    encoded = encode(source, tile=4, block=128, source_group=32)
+    assert torch.isfinite(encoded.reconstructed()).all()
+    assert torch.count_nonzero(encoded.codes[..., 37:]) == 0
+    with pytest.raises(ValueError):
+        encode(source, tile=4, block=128, source_group=33)
+
+
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA required")
 def test_integer_transform_and_requantization_match_cpu_on_cuda():
     source = torch.randn(2, 37, 6, 6, generator=torch.Generator().manual_seed(311))
