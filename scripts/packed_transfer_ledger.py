@@ -1,0 +1,100 @@
+"""Explicit packed-payload versus fixed-transaction accounting.
+
+This is a conditional interface ledger, not measured SRAM/NoC traffic or energy.
+Stream packing assumes sufficient staging and legal cross-group concatenation.
+"""
+
+from dataclasses import dataclass
+
+
+def _ceil_div(numerator: int, denominator: int) -> int:
+    return (numerator + denominator - 1) // denominator
+
+
+@dataclass(frozen=True)
+class Packet:
+    elements: int
+    bits: int
+    scale_bytes: int = 0
+    header_bytes: int = 0
+
+    def __post_init__(self):
+        if (self.elements < 1 or self.bits not in (4, 8, 16, 32)
+                or min(self.scale_bytes, self.header_bytes) < 0):
+            raise ValueError("positive element count, declared width and nonnegative metadata required")
+
+    @property
+    def payload(self):
+        return _ceil_div(self.elements * self.bits, 8)
+
+    @property
+    def total(self):
+        return self.payload + self.scale_bytes + self.header_bytes
+
+
+def repeated(packet: Packet, count: int, *, transaction_bytes: int = 256,
+             packing: str = "group-aligned") -> dict:
+    if count < 0 or transaction_bytes < 1 or packing not in ("group-aligned", "stream"):
+        raise ValueError("nonnegative count, positive transaction and explicit packing required")
+    useful = count * packet.payload
+    metadata = count * (packet.scale_bytes + packet.header_bytes)
+    transactions = (count * _ceil_div(packet.total, transaction_bytes) if packing == "group-aligned"
+                    else _ceil_div(count * packet.total, transaction_bytes))
+    transferred = transactions * transaction_bytes
+    return {
+        "elements_per_packet": packet.elements, "bits": packet.bits, "packets": count,
+        "payload_bytes": useful, "metadata_bytes": metadata,
+        "encoded_bytes": useful + metadata, "packing": packing,
+        "transaction_bytes": transaction_bytes, "transactions": transactions,
+        "transferred_bytes": transferred,
+        "padding_bytes": transferred - useful - metadata,
+    }
+
+
+def planes_retention(*, planes: int, rows: int, channels: int, outputs: int,
+                     block: int = 256, bits: int = 8, exponent_bytes: int = 2,
+                     resident_weight_planes: int = 1, rhs_buffers: int = 2) -> dict:
+    """Capacity ledger for an encoded activation cache shared across N windows."""
+    if (min(planes, rows, channels, outputs, block, resident_weight_planes, rhs_buffers) < 1
+            or resident_weight_planes > planes or bits not in (4, 8)
+            or exponent_bytes < 0):
+        raise ValueError("positive geometry, legal planes/width and nonnegative scales required")
+    groups = _ceil_div(channels, block)
+    source_payload = _ceil_div(planes * rows * groups * block * bits, 8)
+    source_scales = planes * rows * groups * exponent_bytes
+    # Weight INT8 and one prepared exponent per column/K block are explicit.
+    rhs = resident_weight_planes * rhs_buffers * (block * 128 + 128 * exponent_bytes)
+    return {
+        "K": block, "N": 128, "encoded_activation_bytes": source_payload,
+        "activation_exponent_bytes": source_scales, "resident_weight_bytes": rhs,
+        "shared_arguments_bytes": source_payload + source_scales + rhs,
+        "shared_arguments_fit_2mib": source_payload + source_scales + rhs <= 2 * (1 << 20),
+        "receiver_output_windows": _ceil_div(outputs, 128),
+        "all_result_planes_fp32_bytes_per_n_window": planes * rows * 128 * 4,
+    }
+
+
+def encoding_edges(call: dict, *, transaction_bytes: int = 256,
+                   header_bytes: int = 0) -> dict:
+    """Describe hypothetical materialized encoded edges from recorded counts.
+
+    No source-stage edge is assigned to a post-transform-only encoder. A source
+    tile packet is not a unique input-pixel packet: overlapping windows repeat.
+    """
+    block = call["K"]
+    bits = call.get("operand_bits", call.get("activation_bits"))
+    groups = call.get("operand_groups", call.get("activation_groups"))
+    if bits not in (4, 8) or groups is None or block < 1:
+        raise ValueError("integer encoding record with authoritative group count required")
+    packets = {"encoded_operands": (Packet(block, bits, 2, header_bytes), groups)}
+    if "source_bits" in call:
+        extent = call["tile"] + 2
+        source_group = call.get("source_group", block)
+        packets["independently_encoded_spatial_tiles"] = (
+            Packet(source_group * extent ** 2, call["source_bits"], 2, header_bytes),
+            call["source_groups"])
+    return {
+        name: {packing: repeated(packet, count, transaction_bytes=transaction_bytes, packing=packing)
+               for packing in ("group-aligned", "stream")}
+        for name, (packet, count) in packets.items()
+    }
