@@ -36,3 +36,11 @@ ties, extreme scale spreads, exact headroom and empty padding. INT64 overflow
 checks and FP64 diagnostics are oracle instrumentation, not proposed datapath
 operations. A single-scale wider dot product is retained; no correction GEMM
 or hidden independently scaled subproduct is added.
+
+`producer_grid_convolution.convolution` executes these operands with the
+existing prepared integer weights and FP32 inverse transform. Its floating
+control uses the identical producer-grid source, isolating alignment/transform
+effects from initial source quantization. Source storage/observer counters are
+recorded once per convolution, while alignment counters include repeated
+windows. The generic Torch tile iterator still extracts unused floating
+windows; this oracle overhead must not be attributed to a target pipeline.
