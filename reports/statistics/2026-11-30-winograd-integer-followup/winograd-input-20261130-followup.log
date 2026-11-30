@@ -1,0 +1,15 @@
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Fetching 14 files: 100%|██████████| 14/14 [00:00<00:00, 3586.85it/s]
+original {'rmse': 0.0, 'mean_error': 0.0, 'maximum_absolute_error': 0.0, 'relative_mse': 0.0, 'psnr_unit_range': None, 'identical': True}
+int8-k256-a8: decoded 1/4
+int8-k256-a8: decoded 2/4
+int8-k256-a8: decoded 3/4
+int8-k256-a8: decoded 4/4
+int8-k256-a8 {'rmse': 0.009869700119043229, 'mean_error': -0.00016038352623581886, 'maximum_absolute_error': 0.3515625, 'relative_mse': 0.0003592267383958648, 'psnr_unit_range': 40.11392085465851, 'identical': False}
+int8-k256-f2-source8-a8: decoded 1/4
+int8-k256-f2-source8-a8: decoded 2/4
+int8-k256-f2-source8-a8: decoded 3/4
+int8-k256-f2-source8-a8: decoded 4/4
+int8-k256-f2-source8-a8 {'rmse': 0.011614523458715182, 'mean_error': -0.00013688020408153534, 'maximum_absolute_error': 0.61328125, 'relative_mse': 0.0004974661465564504, 'psnr_unit_range': 38.69997209006197, 'identical': False}
+int8-k256-f2-source8-g32-a8: decoded 1/4
+int8-k256-f2-source8-g32-a8: decoded 2/4
+int8-k256-f2-source8-g32-a8: decoded 3/4

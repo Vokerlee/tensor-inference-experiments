@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "campaign": "winograd-input-20261130-followup",
+      "recorded_status": "running",
+      "source": {
+        "commit": "3afe1190176433860f58c7e5202f66e3022657ef",
+        "dirty": false
+      },
+      "payload_sha256": "f4a9ec6108ca3400cd019097c0607a66b2bf54e710507e6a42b984fb6d3d8f4b",
+      "available_completed_cases": [
+        "original",
+        "int8-k256-a8",
+        "int8-k256-f2-source8-a8"
+      ]
+    },
+    {
+      "campaign": "winograd-input-g32-20261130-followup-resumed",
+      "recorded_status": "complete",
+      "source": {
+        "commit": "a1764e22a95c0674ffe48dc0de5084947bad6a71",
+        "dirty": false
+      },
+      "payload_sha256": "650b012e23a73d1cf9a8252a9d4faa79ffd7609cbc312a9061941ed7f5b91e64",
+      "available_completed_cases": [
+        "original",
+        "int8-k256-f2-source8-g32-a8",
+        "int8-k256-f2-source4-g32-a8"
+      ]
+    }
+  ],
+  "audited_containers": 6,
+  "per_input_audits": 24,
+  "layer_calls": 384,
+  "shared_reference_identical": true,
+  "limitations": [
+    "Incomplete campaigns retain their original status",
+    "Only cases with preserved complete arrays are included",
+    "Repeated captures are not independent new inputs",
+    "Pixel fidelity and conditional transfers are not task quality or energy"
+  ]
+}
