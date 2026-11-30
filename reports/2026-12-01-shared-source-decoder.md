@@ -7,7 +7,8 @@ upsampling block receive the changed input? Earlier convolution-local trials
 left the shortcut input unchanged, so they could not establish this property.
 This experiment replaces each selected block input once, before its internal
 readers split. Five nearest2/3x3 SANA DC-AE upsampling blocks are selected by
-operator properties, including the final output block. Other decoder operators
+operator properties, including the last upsampling block before the remaining
+residual blocks and RGB output convolution. Other decoder operators
 and native convolution weights/arithmetic remain unchanged.
 
 Four previously captured SANA Sprint inputs are reused. These are not a new

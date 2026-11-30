@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "decoder-inputs-holdout-20261123/inputs.json",
+      "archive": "decoder-inputs-holdout-20261123/inputs.json",
+      "bytes": 3576,
+      "kind": "supplement",
+      "sha256": "d7799886d2f25a2c21c912eca55ab7b03a49f97597337bb36f8f5bea3aac5648"
+    },
+    {
+      "source": "decoder-inputs-holdout-20261123/inputs.npz",
+      "archive": "decoder-inputs-holdout-20261123/inputs.npz",
+      "bytes": 34206728,
+      "kind": "supplement",
+      "sha256": "f6c6997829c3afb520c1ee9d7bd9e3e08039208bf5da16c24574e38364bf11a2"
+    },
+    {
+      "source": "shared-source-adaptive-20261201/original/input-0000/arrays.npz",
+      "archive": "shared-source-adaptive-20261201/original/input-0000/arrays.npz",
+      "bytes": 7729680,
+      "kind": "referenced-array",
+      "sha256": "ddbda4585e28ea47960b263af2c44db5e0d5ff3907829e41a24bb2b5323a3dce"
+    },
+    {
+      "source": "shared-source-adaptive-20261201/original/input-0001/arrays.npz",
+      "archive": "shared-source-adaptive-20261201/original/input-0001/arrays.npz",
+      "bytes": 7935066,
+      "kind": "referenced-array",
+      "sha256": "79e0c7ef70c795bbad5cca5fc46c2bfc18b35eb79a6110bfcb754306167acd10"
+    },
+    {
+      "source": "shared-source-adaptive-20261201/original/input-0002/arrays.npz",
+      "archive": "shared-source-adaptive-20261201/original/input-0002/arrays.npz",
+      "bytes": 9064160,
+      "kind": "referenced-array",
+      "sha256": "0d257a5a9ba176477c5bf609f438e604cf78be85818cd45222bac5d8b2626285"
+    },
+    {
+      "source": "shared-source-adaptive-20261201/original/input-0003/arrays.npz",
+      "archive": "shared-source-adaptive-20261201/original/input-0003/arrays.npz",
+      "bytes": 9235773,
+      "kind": "referenced-array",
+      "sha256": "7937e3011c2321b06de4079d6d7f95452c52387e3edc132bdd957fe49ea09f8e"
+    },
+    {
+      "source": "shared-source-adaptive-20261201/shared-source-auto-p3/input-0000/arrays.npz",
+      "archive": "shared-source-adaptive-20261201/shared-source-auto-p3/input-0000/arrays.npz",
+      "bytes": 7730947,
+      "kind": "referenced-array",
+      "sha256": "0bc406c60655a1545288e3ce8d30c25071ef6ecb7aa949e2d5c899d2933a8559"
+    },
+    {
+      "source": "shared-source-adaptive-20261201/shared-source-auto-p3/input-0001/arrays.npz",
+      "archive": "shared-source-adaptive-20261201/shared-source-auto-p3/input-0001/arrays.npz",
+      "bytes": 7939981,
+      "kind": "referenced-array",
+      "sha256": "87a89f173970334b9533bfc99ffcd5708a10bab34fc8016ddcd41ccb9ce45ed2"
+    },
+    {
+      "source": "shared-source-adaptive-20261201/shared-source-auto-p3/input-0002/arrays.npz",
+      "archive": "shared-source-adaptive-20261201/shared-source-auto-p3/input-0002/arrays.npz",
+      "bytes": 9065042,
+      "kind": "referenced-array",
+      "sha256": "a2e5267c1485bbbdd7c387c3f20d1c26285434f98b915352041784e7e3a132a8"
+    },
+    {
+      "source": "shared-source-adaptive-20261201/shared-source-auto-p3/input-0003/arrays.npz",
+      "archive": "shared-source-adaptive-20261201/shared-source-auto-p3/input-0003/arrays.npz",
+      "bytes": 9238329,
+      "kind": "referenced-array",
+      "sha256": "c7bc4ceaa9b6edd4b9f390cdd6e8b449c575730baa691aa3a7d5f113668355d0"
+    },
+    {
+      "source": "shared-source-adaptive-20261201/shared-source-auto-p4/input-0000/arrays.npz",
+      "archive": "shared-source-adaptive-20261201/shared-source-auto-p4/input-0000/arrays.npz",
+      "bytes": 7731814,
+      "kind": "referenced-array",
+      "sha256": "6a471b08f68a916bccb35890a3015332bd00099de8fedba8964d5f9500704bcc"
+    },
+    {
+      "source": "shared-source-adaptive-20261201/shared-source-auto-p4/input-0001/arrays.npz",
+      "archive": "shared-source-adaptive-20261201/shared-source-auto-p4/input-0001/arrays.npz",
+      "bytes": 7936358,
+      "kind": "referenced-array",
+      "sha256": "bafe0c728fb1ddbd233414b0a2de3b845e92c378eb73b7742ab00bbc3f880139"
+    },
+    {
+      "source": "shared-source-adaptive-20261201/shared-source-auto-p4/input-0002/arrays.npz",
+      "archive": "shared-source-adaptive-20261201/shared-source-auto-p4/input-0002/arrays.npz",
+      "bytes": 9066251,
+      "kind": "referenced-array",
+      "sha256": "cbd58526166b71bbddf8047aa529241870ed783735c992bed57041472ecd7ed8"
+    },
+    {
+      "source": "shared-source-adaptive-20261201/shared-source-auto-p4/input-0003/arrays.npz",
+      "archive": "shared-source-adaptive-20261201/shared-source-auto-p4/input-0003/arrays.npz",
+      "bytes": 9236778,
+      "kind": "referenced-array",
+      "sha256": "3831499267277e39001bd0a13d7041ef1b1cc62c1fb636f637fff71e29052cc8"
+    },
+    {
+      "source": "shared-source-adaptive-20261201/shared-source-auto-p5/input-0000/arrays.npz",
+      "archive": "shared-source-adaptive-20261201/shared-source-auto-p5/input-0000/arrays.npz",
+      "bytes": 7729495,
+      "kind": "referenced-array",
+      "sha256": "dc39db26f9d954fdbd578294048b459dc389c51d81710f4551dfdaf2d86113e6"
+    },
+    {
+      "source": "shared-source-adaptive-20261201/shared-source-auto-p5/input-0001/arrays.npz",
+      "archive": "shared-source-adaptive-20261201/shared-source-auto-p5/input-0001/arrays.npz",
+      "bytes": 7938459,
+      "kind": "referenced-array",
+      "sha256": "efb6f5c07cbf6e0fd366ac33cd39a7d694a1ff5c3c956b8b070335a8f78fcac5"
+    },
+    {
+      "source": "shared-source-adaptive-20261201/shared-source-auto-p5/input-0002/arrays.npz",
+      "archive": "shared-source-adaptive-20261201/shared-source-auto-p5/input-0002/arrays.npz",
+      "bytes": 9065287,
+      "kind": "referenced-array",
+      "sha256": "15ebbe65d4663b2c8c186d9b29454a9f7fbf08736ab8ec84b451d184955e2543"
+    },
+    {
+      "source": "shared-source-adaptive-20261201/shared-source-auto-p5/input-0003/arrays.npz",
+      "archive": "shared-source-adaptive-20261201/shared-source-auto-p5/input-0003/arrays.npz",
+      "bytes": 9237447,
+      "kind": "referenced-array",
+      "sha256": "2a1fe1918164419c098c663454fd788baee53b4de88f700851438a3d61813e66"
+    },
+    {
+      "source": "shared-source-adaptive-20261201.log",
+      "archive": "shared-source-adaptive-20261201.log",
+      "bytes": 1502,
+      "kind": "supplement",
+      "sha256": "71f09f270d9eb51ab50ffbc92d8cefb69448a5aa47a0859ad2d7f52238e279e0"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}

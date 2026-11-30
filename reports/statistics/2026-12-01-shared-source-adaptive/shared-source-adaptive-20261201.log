@@ -1,0 +1,21 @@
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 1927.53it/s]
+original: preserved 1/4
+original: preserved 2/4
+original: preserved 3/4
+original: preserved 4/4
+original {'rmse': 0.0, 'mean_error': 0.0, 'maximum_absolute_error': 0.0, 'relative_mse': 0.0, 'psnr_unit_range': None, 'identical': True}
+shared-source-auto-p3: preserved 1/4
+shared-source-auto-p3: preserved 2/4
+shared-source-auto-p3: preserved 3/4
+shared-source-auto-p3: preserved 4/4
+shared-source-auto-p3 {'rmse': 0.007004095160125789, 'mean_error': -1.6957831879456837e-06, 'maximum_absolute_error': 0.40234375, 'relative_mse': 0.00018091093427446446, 'psnr_unit_range': 43.09295924138696, 'identical': False}
+shared-source-auto-p4: preserved 1/4
+shared-source-auto-p4: preserved 2/4
+shared-source-auto-p4: preserved 3/4
+shared-source-auto-p4: preserved 4/4
+shared-source-auto-p4 {'rmse': 0.004041447805033279, 'mean_error': -1.705608641107877e-05, 'maximum_absolute_error': 0.20703125, 'relative_mse': 6.02330270094825e-05, 'psnr_unit_range': 47.86926051413605, 'identical': False}
+shared-source-auto-p5: preserved 1/4
+shared-source-auto-p5: preserved 2/4
+shared-source-auto-p5: preserved 3/4
+shared-source-auto-p5: preserved 4/4
+shared-source-auto-p5 {'rmse': 0.0040301738764912136, 'mean_error': -2.0807919402917225e-05, 'maximum_absolute_error': 0.23046875, 'relative_mse': 5.989744643234444e-05, 'psnr_unit_range': 47.89352432793872, 'identical': False}
