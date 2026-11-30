@@ -51,6 +51,41 @@ def repeated(packet: Packet, count: int, *, transaction_bytes: int = 256,
     }
 
 
+def separate_planes(packet: Packet, count: int, *, code_batch_packets: int = 2,
+                    metadata_batch_packets: int = 128, transaction_bytes: int = 256) -> dict:
+    """Bounded code/metadata coalescing with independently flushed plane tails.
+
+    Assumes a legal layout with separate contiguous planes and a write combiner
+    for each. Does not price gathers, bank conflicts, scheduling or queue tags.
+    Capacity counters are single buffers, not a claim that double buffering or
+    independent ports are unnecessary.
+    """
+    if count < 0 or min(code_batch_packets, metadata_batch_packets, transaction_bytes) < 1:
+        raise ValueError("nonnegative count and positive flush/transaction sizes required")
+
+    def transactions(bytes_per_packet, batch):
+        full, tail = divmod(count, batch)
+        return (full * _ceil_div(batch * bytes_per_packet, transaction_bytes)
+                + _ceil_div(tail * bytes_per_packet, transaction_bytes))
+
+    metadata = packet.scale_bytes + packet.header_bytes
+    code_transactions = transactions(packet.payload, code_batch_packets)
+    metadata_transactions = transactions(metadata, metadata_batch_packets)
+    transferred = (code_transactions + metadata_transactions) * transaction_bytes
+    encoded = count * packet.total
+    return {
+        "packing": "separate-planes", "packets": count, "bits": packet.bits,
+        "elements_per_packet": packet.elements, "transaction_bytes": transaction_bytes,
+        "code_batch_packets": code_batch_packets, "metadata_batch_packets": metadata_batch_packets,
+        "payload_bytes": count * packet.payload, "metadata_bytes": count * metadata,
+        "code_transactions": code_transactions, "metadata_transactions": metadata_transactions,
+        "transactions": code_transactions + metadata_transactions,
+        "transferred_bytes": transferred, "padding_bytes": transferred - encoded,
+        "code_buffer_payload_capacity_bytes": min(count, code_batch_packets) * packet.payload,
+        "metadata_buffer_payload_capacity_bytes": min(count, metadata_batch_packets) * metadata,
+    }
+
+
 def planes_retention(*, planes: int, rows: int, channels: int, outputs: int,
                      block: int = 256, bits: int = 8, exponent_bytes: int = 2,
                      resident_weight_planes: int = 1, rhs_buffers: int = 2) -> dict:
