@@ -33,8 +33,9 @@ class EncodedInputs:
 
 def scale_exponents(maximum: torch.Tensor, bits: int) -> torch.Tensor:
     """Smallest POT scale containing the maximum, including exact boundaries."""
-    if bits not in (4, 8) or not torch.isfinite(maximum).all() or (maximum < 0).any():
-        raise ValueError("finite nonnegative maxima and INT4/8 required")
+    if (not isinstance(bits, int) or not 2 <= bits <= 8
+            or not torch.isfinite(maximum).all() or (maximum < 0).any()):
+        raise ValueError("finite nonnegative maxima and symmetric width2..8 required")
     limit = (1 << (bits - 1)) - 1
     _, exponent = torch.frexp(maximum.float())
     exponent = exponent - (bits - 1)
