@@ -13,6 +13,11 @@ into bounded integer working values before shift/add transforms. All 24 dense
 control transforms the same quantized source, retaining identical prepared
 integer weights, final operand interface and inverse transforms.
 
+The current adapter creates codes inside each convolution call. It does not
+globally replace a producer tensor shared with other graph consumers. A future
+compressed-storage schedule must account for those consumers, vector operations
+and any retained floating copy before attributing avoided writes to these counts.
+
 ## Numerical results on one reused input
 
 | Transform / spatial grid | Working format | Image PSNR versus original, dB |

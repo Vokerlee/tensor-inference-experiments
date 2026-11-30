@@ -44,3 +44,11 @@ effects from initial source quantization. Source storage/observer counters are
 recorded once per convolution, while alignment counters include repeated
 windows. The generic Torch tile iterator still extracts unused floating
 windows; this oracle overhead must not be attributed to a target pipeline.
+
+The model adapter quantizes a convolution's input inside that consumer call.
+It receives an ordinary floating tensor; it does not yet replace the producer's
+stored tensor for every reader in the network graph. Other readers keep their
+original inputs. A compressed producer-storage implementation must check those
+readers and vector operations, count any retained floating copy, and evaluate
+their changed values if they instead consume the quantized representation.
+Current source counters are representation ledgers, not avoided memory writes.
