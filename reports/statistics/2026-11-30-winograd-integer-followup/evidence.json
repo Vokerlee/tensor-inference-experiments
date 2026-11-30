@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "winograd-input-20261130-followup/int8-k256-a8/arrays.npz",
+      "archive": "winograd-input-20261130-followup/int8-k256-a8/arrays.npz",
+      "bytes": 33947824,
+      "kind": "referenced-array",
+      "sha256": "bef61a03b56049adff5239f8e766815872a595a41afa5ba41a32fd96955937f7"
+    },
+    {
+      "source": "winograd-input-20261130-followup/int8-k256-a8/prepared.npz",
+      "archive": "winograd-input-20261130-followup/int8-k256-a8/prepared.npz",
+      "bytes": 62247,
+      "kind": "referenced-array",
+      "sha256": "14ca199f368b2c98c5abfdd4d231964a7165dc0434c0fad03f0abe71f116d2dd"
+    },
+    {
+      "source": "winograd-input-20261130-followup/int8-k256-f2-source8-a8/arrays.npz",
+      "archive": "winograd-input-20261130-followup/int8-k256-f2-source8-a8/arrays.npz",
+      "bytes": 33945763,
+      "kind": "referenced-array",
+      "sha256": "1a71d312053f7d1532922e6bfe558228381c7a5a1cafad569efce8201600da83"
+    },
+    {
+      "source": "winograd-input-20261130-followup/int8-k256-f2-source8-a8/prepared.npz",
+      "archive": "winograd-input-20261130-followup/int8-k256-a8/prepared.npz",
+      "bytes": 62247,
+      "kind": "referenced-array",
+      "sha256": "14ca199f368b2c98c5abfdd4d231964a7165dc0434c0fad03f0abe71f116d2dd"
+    },
+    {
+      "source": "winograd-input-20261130-followup/original/arrays.npz",
+      "archive": "winograd-input-20261130-followup/original/arrays.npz",
+      "bytes": 33964172,
+      "kind": "referenced-array",
+      "sha256": "bbced909d0743f1436d6acc2492892549210b3db6e95842a962be90396f2227e"
+    },
+    {
+      "source": "winograd-input-20261130-followup.log",
+      "archive": "winograd-input-20261130-followup.log",
+      "bytes": 1107,
+      "kind": "supplement",
+      "sha256": "a5b4513ca4150505a45f49a71f24a86c55fdc8b50e8178be9d7e8cd7cebf8c76"
+    },
+    {
+      "source": "winograd-input-g32-20261130-followup-resumed/int8-k256-f2-source4-g32-a8/arrays.npz",
+      "archive": "winograd-input-g32-20261130-followup-resumed/int8-k256-f2-source4-g32-a8/arrays.npz",
+      "bytes": 34509947,
+      "kind": "referenced-array",
+      "sha256": "50d6a09cce7100b854d87d98ed902ef7c8dcd833a373a9817a8c14b79262f1e9"
+    },
+    {
+      "source": "winograd-input-g32-20261130-followup-resumed/int8-k256-f2-source4-g32-a8/prepared.npz",
+      "archive": "winograd-input-20261130-followup/int8-k256-a8/prepared.npz",
+      "bytes": 62247,
+      "kind": "referenced-array",
+      "sha256": "14ca199f368b2c98c5abfdd4d231964a7165dc0434c0fad03f0abe71f116d2dd"
+    },
+    {
+      "source": "winograd-input-g32-20261130-followup-resumed/int8-k256-f2-source8-g32-a8/arrays.npz",
+      "archive": "winograd-input-g32-20261130-followup-resumed/int8-k256-f2-source8-g32-a8/arrays.npz",
+      "bytes": 33947198,
+      "kind": "referenced-array",
+      "sha256": "967286deb8bbd19f3dcee3175b0f13042f5f3e037f44d95960d9b6250cdeb17b"
+    },
+    {
+      "source": "winograd-input-g32-20261130-followup-resumed/int8-k256-f2-source8-g32-a8/prepared.npz",
+      "archive": "winograd-input-20261130-followup/int8-k256-a8/prepared.npz",
+      "bytes": 62247,
+      "kind": "referenced-array",
+      "sha256": "14ca199f368b2c98c5abfdd4d231964a7165dc0434c0fad03f0abe71f116d2dd"
+    },
+    {
+      "source": "winograd-input-g32-20261130-followup-resumed/original/arrays.npz",
+      "archive": "winograd-input-20261130-followup/original/arrays.npz",
+      "bytes": 33964172,
+      "kind": "referenced-array",
+      "sha256": "bbced909d0743f1436d6acc2492892549210b3db6e95842a962be90396f2227e"
+    },
+    {
+      "source": "winograd-input-g32-20261130-followup-resumed.log",
+      "archive": "winograd-input-g32-20261130-followup-resumed.log",
+      "bytes": 1066,
+      "kind": "supplement",
+      "sha256": "70bdcbc1b8fa1414065b7623b49bc1ca12313e1df9ad1b7decaf84e285e5bf03"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
