@@ -47,11 +47,21 @@ def audit_call(call, bits):
     padded = batch * padded_channels * height * width
     groups = padded // 32
     expected = {
-        "source_bits": bits, "source_group": 32, "source_values": values,
+        "source_group": 32, "source_values": values,
         "padded_values": padded, "observer_groups": groups,
-        "logical_packed_code_bytes": (padded * bits + 7) // 8,
         "scale_bytes_assuming_int16": 2 * groups, "bf16_source_bytes": 2 * values,
     }
+    if bits == "auto":
+        low, high = call["int4_groups"], call["int8_groups"]
+        if (type(low) is not int or type(high) is not int or min(low, high) < 0 or low + high != groups
+                or call["policy"] != "source-l1-4-or-8" or not 1 <= call["threshold_shift"] <= 8):
+            raise ValueError("invalid mixed source groups or gate")
+        expected.update(logical_packed_code_bytes=16 * low + 32 * high,
+                        mode_bitmap_bytes=(groups + 7) // 8, int4_groups=low, int8_groups=high,
+                        candidate_int4_values=padded, conditional_int8_reencode_values=32 * high,
+                        reference_computes_both_candidates_values=2 * padded)
+    else:
+        expected.update(source_bits=bits, logical_packed_code_bytes=(padded * bits + 7) // 8)
     for key, value in expected.items():
         if call[key] != value:
             raise ValueError(f"incorrect source ledger field: {key}")
@@ -96,8 +106,8 @@ def audit_report(report, attachments, capture):
             if bits is not None or case["calls"] or not np.array_equal(outputs["raw"], capture):
                 raise ValueError("native reference differs from captured decoder output")
             reference = outputs
-        elif bits not in (4, 8):
-            raise ValueError("fixed INT4/INT8 case required")
+        elif bits not in (4, 8, "auto"):
+            raise ValueError("fixed INT4/INT8 or explicit auto case required")
         if reference is None:
             raise ValueError("native reference missing")
         image_metrics = None
@@ -113,19 +123,24 @@ def audit_report(report, attachments, capture):
         required = {(index, layer) for index in range(count) for layer in report["blocks"]}
         seen = set()
         totals = {key: 0 for key in ("logical_packed_code_bytes", "scale_bytes_assuming_int16",
-                                     "bf16_source_bytes", "observer_groups", "source_values")}
+                                     "bf16_source_bytes", "observer_groups", "source_values",
+                                     "mode_bitmap_bytes", "int4_groups", "int8_groups",
+                                     "candidate_int4_values", "conditional_int8_reencode_values")}
         for call in case["calls"]:
             identity = (call["input_index"], call["layer"])
             if identity not in required or identity in seen:
                 raise ValueError("missing, duplicate or unexpected shared-reader call")
             seen.add(identity)
             fields = audit_call(call, bits)
+            if bits == "auto" and call["threshold_shift"] != case["threshold_shift"]:
+                raise ValueError("per-call gate differs from case policy")
             for key in totals:
-                totals[key] += fields[key]
+                totals[key] += fields.get(key, 0)
             calls.append({"case": case["case"], **call})
         if bits is not None and seen != required:
             raise ValueError("not every selected block was quantized for every input")
-        total_bytes = totals["logical_packed_code_bytes"] + totals["scale_bytes_assuming_int16"]
+        total_bytes = sum(totals[key] for key in (
+            "logical_packed_code_bytes", "scale_bytes_assuming_int16", "mode_bitmap_bytes"))
         baseline = totals["bf16_source_bytes"]
         case_rows.append({"case": case["case"], "inputs": count, "block_calls": len(seen),
                           **image_metrics, **totals, "logical_total_bytes": total_bytes,
@@ -143,11 +158,12 @@ def main():
     if len(index["files"]) != 1:
         raise ValueError("one decoder report required")
     report = json.loads(gzip.decompress((args.archive / index["files"][0]["archive"]).read_bytes()))
-    if set(report["source_sha256"]) != set(SOURCES):
+    expected_sources = (*SOURCES, "adaptive_source_quantization.py") if report["schema"] == 2 else SOURCES
+    if set(report["source_sha256"]) != set(expected_sources):
         raise ValueError("incomplete declared source fingerprint")
     repo = Path(__file__).resolve().parents[1]
     commit = report["experiments"]["commit"]
-    for name in SOURCES:
+    for name in expected_sources:
         data = subprocess.check_output(["git", "show", f"{commit}:scripts/{name}"], cwd=repo)
         if hashlib.sha256(data).hexdigest() != report["source_sha256"][name]:
             raise ValueError(f"source hash differs from recorded commit: {name}")
@@ -164,7 +180,7 @@ def main():
     write_table(args.output / "inputs.csv", inputs)
     (args.output / "calls.json").write_text(json.dumps(calls, indent=2) + "\n")
     summary = {
-        "source_commit": commit, "declared_source_files_verified": len(SOURCES),
+        "source_commit": commit, "declared_source_files_verified": len(expected_sources),
         "cases": len(cases), "per_input_containers": len(inputs) // 2, "block_calls": len(calls),
         "limitations": ["Source error and zero counts are recorded diagnostics; source operands were not archived",
                         "Byte counts describe a hypothetical packed representation, not measured physical traffic",
