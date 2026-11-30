@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "producer-grid-shifted-input-20261130/report.json",
+      "archive": "producer-grid-shifted-input-20261130/report.json.gz",
+      "source_sha256": "12a6101f16ba567f4023d13c766e6debc789b8ad97da57ddaa9332458bf01f5f",
+      "payload_sha256": "12a6101f16ba567f4023d13c766e6debc789b8ad97da57ddaa9332458bf01f5f",
+      "archive_sha256": "41ff98770fa2c5a618971bd1b7312b32eef60aab46a64dc04444d73e4e376694",
+      "source_bytes": 42223,
+      "payload_bytes": 42223,
+      "archive_bytes": 5469,
+      "normalized_fields": [],
+      "model": "dc-ae-sana-decoder-input-convolution",
+      "experiments": {
+        "commit": "aa22dc8eacc7688ac2777f0db477ac04bdf264fc",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
