@@ -1,0 +1,7 @@
+campaign,control,working_bits,array,rmse,mean_error,maximum_absolute_error,relative_mse,psnr_unit_range,identical
+producer-grid-decoder-f2-s2-w16-20261130,producer-grid-decoder-f2-s2-float-20261130,16,raw,0.00048628497158108373,-3.8569608780865866e-07,0.01953125,6.369553926629846e-07,66.2621830380117,False
+producer-grid-decoder-f2-s2-w16-20261130,producer-grid-decoder-f2-s2-float-20261130,16,images,0.00029617384252596544,-1.5149513880411783e-07,0.009765625,4.971397901666587e-07,70.56906600260729,False
+producer-grid-decoder-f4-s4-w16-20261130,producer-grid-decoder-f4-s4-float-20261130,16,raw,0.0113364174645082,-2.3332060663960874e-05,0.54296875,0.00034662802583117257,38.910483390719996,False
+producer-grid-decoder-f4-s4-w16-20261130,producer-grid-decoder-f4-s4-float-20261130,16,images,0.0057474651519401265,-1.1356547474861145e-05,0.271484375,0.00018631413836025604,44.81047306534414,False
+producer-grid-decoder-f4-s4-w24-20261130,producer-grid-decoder-f4-s4-float-20261130,24,raw,0.0,0.0,0.0,0.0,,True
+producer-grid-decoder-f4-s4-w24-20261130,producer-grid-decoder-f4-s4-float-20261130,24,images,0.0,0.0,0.0,0.0,,True
