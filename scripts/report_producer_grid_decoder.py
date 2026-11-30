@@ -63,6 +63,7 @@ def generate(archive: Path, output: Path, source_commit: str) -> dict:
         calls.extend({"campaign": campaign, **call} for case in report["cases"] for call in case["calls"])
         settings = report["settings"]
         key = tuple(settings[name] for name in ("tile", "source_bits", "source_group", "spatial", "operand_bits"))
+        key = (*key, settings.get("origin", 0))
         record = next(case for case in report["cases"] if case["case"] == "producer-grid")
         if settings["floating_control"]:
             if key in controls:

@@ -30,6 +30,7 @@ def main() -> None:
     parser.add_argument("--count", type=int, default=1)
     parser.add_argument("--outputs", type=int, default=128)
     parser.add_argument("--tile-batch", type=int, default=16)
+    parser.add_argument("--origin", type=int, default=0)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if not 1 <= args.outputs <= 1024 or min(args.count, args.tile_batch) < 1:
@@ -93,7 +94,7 @@ def main() -> None:
         result, stats = post_transform(values, prepared, bias, tile=tile, tile_batch=args.tile_batch)
         record(f"f{tile}-post-int8", result, stats)
         for spatial in (2, 4, 8):
-            options = {"tile": tile, "source_group": 32, "spatial": spatial,
+            options = {"tile": tile, "source_group": 32, "spatial": spatial, "origin": args.origin,
                        "tile_batch": args.tile_batch}
             control, stats = convolution(values, prepared, bias, floating_control=True, **options)
             record(f"f{tile}-grid{spatial}-float", control, stats)
