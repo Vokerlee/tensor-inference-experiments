@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Evaluate one shared quantized source for each SANA upsampling block.
+
+Convolution and shortcut consume the same reconstructed values. Existing
+native convolution arithmetic is unchanged; packed storage remains a ledger.
+"""
+
+import argparse
+from contextlib import nullcontext
+import json
+import os
+from pathlib import Path
+
+from huggingface_hub import snapshot_download
+import numpy as np
+import torch
+
+from activation_pilot import ENGINE, ROOT, digest, revision, write_json
+from modern_models import SANA
+from sana_decoder_feedback import image_values, metrics, save_outputs
+from sana_resize_pilot import upsampling_blocks
+from shared_source_quantization import changed_inputs
+
+
+@torch.inference_mode()
+def main():
+    from diffusers import AutoencoderDC
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inputs", type=Path, required=True)
+    parser.add_argument("--count", type=int, default=4)
+    parser.add_argument("--bits", type=int, choices=(4, 8), action="append")
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    if args.count < 1:
+        parser.error("positive input count required")
+    torch.set_num_threads(8)
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction = False
+    arrays_path = args.inputs / "inputs.npz"
+    manifest = json.loads((args.inputs / "inputs.json").read_text())
+    if manifest["status"] != "complete" or digest(arrays_path) != manifest["arrays_sha256"]:
+        raise ValueError("complete unchanged captured inputs required")
+    with np.load(arrays_path, allow_pickle=False) as arrays:
+        inputs = arrays["inputs"][:args.count].copy()
+        expected = arrays["raw"][:args.count].copy()
+    if len(inputs) != args.count:
+        raise ValueError("requested more inputs than captured")
+    directory = Path(snapshot_download(SANA[0], revision=SANA[1], allow_patterns=["vae/*"]))
+    model = AutoencoderDC.from_pretrained(directory, subfolder="vae", torch_dtype=torch.bfloat16)
+    model.eval().requires_grad_(False).to("cuda")
+    blocks = upsampling_blocks(model.decoder)
+    if not blocks:
+        raise ValueError("no supported nearest2 blocks selected")
+    args.output.mkdir(parents=True, exist_ok=False)
+    report = {
+        "schema": 1, "kind": "shared-block-source", "status": "running",
+        "model": "dc-ae-sana-decoder", "experiments": revision(ROOT), "engine": revision(ENGINE),
+        "torch": torch.__version__, "gpu": torch.cuda.get_device_name(),
+        "checkpoint": {"repository": SANA[0], "revision": SANA[1],
+                       "files_sha256": {str(path.relative_to(directory)): digest(path)
+                                        for path in sorted((directory / "vae").glob("*")) if path.is_file()}},
+        "inputs": manifest, "input_sha256": digest(arrays_path), "count": args.count,
+        "source_sha256": {name: digest(ROOT / "scripts" / name) for name in (
+            "sana_shared_source_pilot.py", "shared_source_quantization.py", "winograd_input_encoding.py",
+            "sana_resize_pilot.py", "sana_decoder_feedback.py", "activation_pilot.py", "modern_models.py")},
+        "blocks": list(blocks), "cases": [],
+        "limitations": [
+            "Reuses captured latents; pixel fidelity is not generation task quality",
+            "Only selected upsampling block inputs change; other decoder inputs remain native",
+            "All internal readers share reconstructed inputs; outside-block readers are not rewritten",
+            "Native convolution weights/arithmetic remain unchanged; no array precision speedup measured",
+            "Packed source bytes and INT16 scale metadata are hypothetical representations",
+            "Observer retention, tags, bank scheduling and any alternate copy require separate accounting",
+            "Source error sums are evaluation diagnostics, not deployed controller costs",
+            "Per-input evidence is saved immediately; interrupted series must retain incomplete status",
+        ],
+    }
+    path = args.output / "report.json"
+    write_json(path, report)
+    requested = list(dict.fromkeys(args.bits or (8, 4)))
+    for bits in (None, *requested):
+        label = "original" if bits is None else f"shared-source-a{bits}"
+        record = {"case": label, "bits": bits, "status": "running", "calls": [], "per_input": []}
+        report["cases"].append(record)
+        outputs = []
+        context = nullcontext() if bits is None else changed_inputs(blocks, record["calls"], bits=bits)
+        with context:
+            for index, values in enumerate(inputs):
+                before = len(record["calls"])
+                raw = model.decode(torch.from_numpy(values[None]).to("cuda", torch.bfloat16),
+                                   return_dict=False)[0].float().cpu().numpy()
+                if not np.isfinite(raw).all():
+                    raise ValueError("nonfinite decoder output")
+                reference = expected[index:index + 1]
+                if bits is None and not np.array_equal(raw, reference):
+                    raise ValueError("unchanged decoder differs from captured reference")
+                for call in record["calls"][before:]:
+                    call["input_index"] = index
+                row = {"index": index, "raw_vs_original": metrics(raw, reference),
+                       "image_vs_original": metrics(image_values(raw), image_values(reference)),
+                       **save_outputs(args.output / label / f"input-{index:04d}", raw)}
+                record["per_input"].append(row)
+                outputs.append(raw)
+                write_json(path, report)
+                os.sync()
+                print(f"{label}: preserved {index + 1}/{len(inputs)}", flush=True)
+        joined = np.concatenate(outputs)
+        record.update(status="complete", raw_vs_original=metrics(joined, expected),
+                      image_vs_original=metrics(image_values(joined), image_values(expected)))
+        write_json(path, report)
+        os.sync()
+        print(label, record["image_vs_original"], flush=True)
+    report["status"] = "complete"
+    write_json(path, report)
+    os.sync()
+
+
+if __name__ == "__main__":
+    main()
