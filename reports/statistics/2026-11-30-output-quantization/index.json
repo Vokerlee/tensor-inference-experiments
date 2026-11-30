@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "output-quantization-probe-20261130/report.json",
+      "archive": "output-quantization-probe-20261130/report.json.gz",
+      "source_sha256": "941043d4bde239c0d6f98d29f2c33d0ca520fa9bb963007ed5eb5c8f156b6ae9",
+      "payload_sha256": "941043d4bde239c0d6f98d29f2c33d0ca520fa9bb963007ed5eb5c8f156b6ae9",
+      "archive_sha256": "e787e6ea9245e6c8bc38d134777274613d5ae4abb9c835a0a8407f6fc02b962f",
+      "source_bytes": 40634884,
+      "payload_bytes": 40634884,
+      "archive_bytes": 1848340,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "e0dd059428753d1404f2cb9f1df463beb9ab7702",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
