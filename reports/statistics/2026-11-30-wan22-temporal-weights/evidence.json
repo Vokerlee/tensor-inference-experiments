@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan22-temporal-weight-guard-20261130.log",
+      "archive": "wan22-temporal-weight-guard-20261130.log",
+      "bytes": 1515,
+      "kind": "supplement",
+      "sha256": "327221ca6965578a4882160cb00aa9c0e7f2cf0cf11bd707e5ab37b71a34d8d5"
+    }
+  ],
+  "content_deduplicated": false,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}

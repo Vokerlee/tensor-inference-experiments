@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan22-temporal-weight-guard-20261130.json",
+      "archive": "wan22-temporal-weight-guard-20261130.json.gz",
+      "source_sha256": "7639e493b7922d4883bdba92103bbf2d24e5b86fbb88d528122bc4f08bb3bedf",
+      "payload_sha256": "7639e493b7922d4883bdba92103bbf2d24e5b86fbb88d528122bc4f08bb3bedf",
+      "archive_sha256": "f3fc82a980e5ff3416bc58e0c7823f85f097cd1c8dc5c4dcfb5e7e4a2d71e4d2",
+      "source_bytes": 99794,
+      "payload_bytes": 99794,
+      "archive_bytes": 2600,
+      "normalized_fields": [],
+      "model": "wan22-ti2v",
+      "experiments": {
+        "commit": "251859da62b6aaae7b58ceb205452bbdf0d06ea8",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
