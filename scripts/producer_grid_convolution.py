@@ -14,7 +14,8 @@ from winograd_streaming import map_tiles
 def convolution(values: torch.Tensor, weights: IntegerWeights, bias=None, *,
                 tile: int = 2, source_bits: int = 8, source_group: int = 32,
                 spatial: int = 4, working_bits: int = 16, operand_bits: int = 8,
-                padding: int = 1, tile_batch: int = 64, floating_control: bool = False):
+                padding: int = 1, tile_batch: int = 64, floating_control: bool = False,
+                origin: int = 0):
     """Quantize the source once and propagate actual modified convolution outputs.
 
     The floating control transforms the SAME encoded source in FP32. Both
@@ -25,7 +26,7 @@ def convolution(values: torch.Tensor, weights: IntegerWeights, bias=None, *,
     if (values.shape[1] != weights.channels or weights.block % source_group
             or weights.codes.shape[0] != (tile + 2) ** 2):
         raise ValueError("source channels, grid groups and transform planes must match weights")
-    grid = quantize(values, group=source_group, spatial=spatial, bits=source_bits)
+    grid = quantize(values, group=source_group, spatial=spatial, bits=source_bits, origin=origin)
     scheme = transforms(tile, dtype=torch.float32, device=values.device)
     statistics = {**grid.statistics(), "source_codec": "producer-grid",
                   "floating_transform_control": floating_control,

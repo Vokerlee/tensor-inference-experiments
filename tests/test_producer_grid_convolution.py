@@ -46,3 +46,17 @@ def test_source_is_encoded_once_independent_of_window_batching():
     for key in ("source_observer_groups", "source_unique_payload_bytes", "source_windows",
                 "integer_partial_vectors", "source_values_changed_by_alignment"):
         assert one_stats[key] == many_stats[key]
+
+
+def test_shifted_grid_changes_quantization_but_preserves_matched_transform_contract():
+    generator = torch.Generator().manual_seed(757)
+    values = torch.randn(1, 32, 7, 9, generator=generator)
+    weight = torch.randn(5, 32, 3, 3, generator=generator)
+    prepared = prepare(transform_weights(weight, transforms(dtype=torch.float32)), 128)
+    shifted, stats = convolution(values, prepared, spatial=2, origin=-1, working_bits=24)
+    control, _ = convolution(values, prepared, spatial=2, origin=-1, floating_control=True)
+    regular, _ = convolution(values, prepared, spatial=2, origin=0, working_bits=24)
+    torch.testing.assert_close(shifted, control, rtol=0, atol=0)
+    assert not torch.equal(shifted, regular)
+    assert stats["source_grid_origin"] == -1
+    assert stats["source_observer_groups"] == 4 * 5

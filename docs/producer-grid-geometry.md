@@ -10,8 +10,10 @@ Aligning the spatial cell origin with the convolution padding can reduce
 window/cell intersections. It also creates boundary cells and increases stored
 metadata. Neither fewer intersections nor more metadata equals a count of
 physical SRAM transactions: caches, banking, packing and schedules are absent.
-Numerical quantizers must separately implement shifted cells and propagate
-their changed values through the model. This ledger changes no tensors.
+The numerical quantizer separately supports shifted cells through `origin`.
+`probe_producer_grid.py` and `producer_grid_decoder.py` accept `--origin -1`;
+matched controls must use the same origin. Shifting changes source values,
+allocated padding and metadata. This geometry ledger itself changes no tensors.
 
 The ledger also contrasts two **assumed** producer schedules. A raster producer
 can retain a complete grid-height stripe of BF16 source data until its maxima
