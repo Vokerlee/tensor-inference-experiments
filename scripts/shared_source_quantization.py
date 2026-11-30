@@ -50,7 +50,7 @@ def quantize_source(source: torch.Tensor, *, bits: int = 8, group: int = 32):
 
 
 @contextmanager
-def changed_inputs(blocks: dict, records: list, *, bits: int = 8):
+def changed_inputs(blocks: dict, records: list, *, bits: int = 8, quantizer=None):
     """Restore only our hooks, including after an exception in any reader."""
     handles = []
 
@@ -58,7 +58,8 @@ def changed_inputs(blocks: dict, records: list, *, bits: int = 8):
         def hook(module, inputs):
             if len(inputs) != 1 or not isinstance(inputs[0], torch.Tensor):
                 raise ValueError("one positional Tensor block input required")
-            result, stats = quantize_source(inputs[0], bits=bits)
+            result, stats = (quantize_source(inputs[0], bits=bits) if quantizer is None
+                             else quantizer(inputs[0]))
             records.append({"layer": name, **stats})
             return (result,)
         return hook
