@@ -1,0 +1,4 @@
+case,inputs,block_calls,rmse,mean_error,maximum_absolute_error,relative_mse,psnr_unit_range,identical,logical_packed_code_bytes,scale_bytes_assuming_int16,bf16_source_bytes,observer_groups,source_values,logical_total_bytes,logical_fraction_of_bf16
+original,4,0,0.0,0.0,0.0,0.0,,True,0,0,0,0,0,0,
+shared-source-a8,4,20,0.0040301738764912136,-2.0807919402917225e-05,0.23046875,5.989744643234444e-05,47.89352432793872,False,457179136,28573696,914358272,14286848,457179136,485752832,0.53125
+shared-source-a4,4,20,0.04185248928035245,-0.0002539721317589283,1.0,0.006459565826124371,27.56557412327327,False,228589568,28573696,914358272,14286848,457179136,257163264,0.28125

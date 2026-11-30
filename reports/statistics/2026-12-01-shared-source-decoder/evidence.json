@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "decoder-inputs-holdout-20261123/inputs.json",
+      "archive": "decoder-inputs-holdout-20261123/inputs.json",
+      "bytes": 3576,
+      "kind": "supplement",
+      "sha256": "d7799886d2f25a2c21c912eca55ab7b03a49f97597337bb36f8f5bea3aac5648"
+    },
+    {
+      "source": "decoder-inputs-holdout-20261123/inputs.npz",
+      "archive": "decoder-inputs-holdout-20261123/inputs.npz",
+      "bytes": 34206728,
+      "kind": "supplement",
+      "sha256": "f6c6997829c3afb520c1ee9d7bd9e3e08039208bf5da16c24574e38364bf11a2"
+    },
+    {
+      "source": "shared-source-decoder-20261201/original/input-0000/arrays.npz",
+      "archive": "shared-source-decoder-20261201/original/input-0000/arrays.npz",
+      "bytes": 7729680,
+      "kind": "referenced-array",
+      "sha256": "ddbda4585e28ea47960b263af2c44db5e0d5ff3907829e41a24bb2b5323a3dce"
+    },
+    {
+      "source": "shared-source-decoder-20261201/original/input-0001/arrays.npz",
+      "archive": "shared-source-decoder-20261201/original/input-0001/arrays.npz",
+      "bytes": 7935066,
+      "kind": "referenced-array",
+      "sha256": "79e0c7ef70c795bbad5cca5fc46c2bfc18b35eb79a6110bfcb754306167acd10"
+    },
+    {
+      "source": "shared-source-decoder-20261201/original/input-0002/arrays.npz",
+      "archive": "shared-source-decoder-20261201/original/input-0002/arrays.npz",
+      "bytes": 9064160,
+      "kind": "referenced-array",
+      "sha256": "0d257a5a9ba176477c5bf609f438e604cf78be85818cd45222bac5d8b2626285"
+    },
+    {
+      "source": "shared-source-decoder-20261201/original/input-0003/arrays.npz",
+      "archive": "shared-source-decoder-20261201/original/input-0003/arrays.npz",
+      "bytes": 9235773,
+      "kind": "referenced-array",
+      "sha256": "7937e3011c2321b06de4079d6d7f95452c52387e3edc132bdd957fe49ea09f8e"
+    },
+    {
+      "source": "shared-source-decoder-20261201/shared-source-a4/input-0000/arrays.npz",
+      "archive": "shared-source-decoder-20261201/shared-source-a4/input-0000/arrays.npz",
+      "bytes": 7790193,
+      "kind": "referenced-array",
+      "sha256": "df5874975bbce4abfbdfeaae7af3a7fc7c25072774637315e763fbccaf323f9b"
+    },
+    {
+      "source": "shared-source-decoder-20261201/shared-source-a4/input-0001/arrays.npz",
+      "archive": "shared-source-decoder-20261201/shared-source-a4/input-0001/arrays.npz",
+      "bytes": 8184987,
+      "kind": "referenced-array",
+      "sha256": "753e58499805a9de8330ab0968e565f524c1f529e1e650aa2115266433870859"
+    },
+    {
+      "source": "shared-source-decoder-20261201/shared-source-a4/input-0002/arrays.npz",
+      "archive": "shared-source-decoder-20261201/shared-source-a4/input-0002/arrays.npz",
+      "bytes": 9125670,
+      "kind": "referenced-array",
+      "sha256": "33c636a9b24197ea896997d72a1a126778eedd45f4ba8cf1e5f9e13b7b07f65f"
+    },
+    {
+      "source": "shared-source-decoder-20261201/shared-source-a4/input-0003/arrays.npz",
+      "archive": "shared-source-decoder-20261201/shared-source-a4/input-0003/arrays.npz",
+      "bytes": 9275574,
+      "kind": "referenced-array",
+      "sha256": "4fa76b6a8dafbc40539878ada91243b76209094a70ef8d7ea3b252ca4d4db4d9"
+    },
+    {
+      "source": "shared-source-decoder-20261201/shared-source-a8/input-0000/arrays.npz",
+      "archive": "shared-source-decoder-20261201/shared-source-a8/input-0000/arrays.npz",
+      "bytes": 7729495,
+      "kind": "referenced-array",
+      "sha256": "dc39db26f9d954fdbd578294048b459dc389c51d81710f4551dfdaf2d86113e6"
+    },
+    {
+      "source": "shared-source-decoder-20261201/shared-source-a8/input-0001/arrays.npz",
+      "archive": "shared-source-decoder-20261201/shared-source-a8/input-0001/arrays.npz",
+      "bytes": 7938459,
+      "kind": "referenced-array",
+      "sha256": "efb6f5c07cbf6e0fd366ac33cd39a7d694a1ff5c3c956b8b070335a8f78fcac5"
+    },
+    {
+      "source": "shared-source-decoder-20261201/shared-source-a8/input-0002/arrays.npz",
+      "archive": "shared-source-decoder-20261201/shared-source-a8/input-0002/arrays.npz",
+      "bytes": 9065287,
+      "kind": "referenced-array",
+      "sha256": "15ebbe65d4663b2c8c186d9b29454a9f7fbf08736ab8ec84b451d184955e2543"
+    },
+    {
+      "source": "shared-source-decoder-20261201/shared-source-a8/input-0003/arrays.npz",
+      "archive": "shared-source-decoder-20261201/shared-source-a8/input-0003/arrays.npz",
+      "bytes": 9237447,
+      "kind": "referenced-array",
+      "sha256": "2a1fe1918164419c098c663454fd788baee53b4de88f700851438a3d61813e66"
+    },
+    {
+      "source": "shared-source-decoder-20261201.log",
+      "archive": "shared-source-decoder-20261201.log",
+      "bytes": 1068,
+      "kind": "supplement",
+      "sha256": "4fd41016e5b0778ebd0a74abc1e156d680e0b543b2944be405a4185b0ca0aabf"
+    }
+  ],
+  "content_deduplicated": false,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
