@@ -33,13 +33,15 @@ class ProducerGrid:
     group: int
     spatial: int
     bits: int
+    origin: int = 0  # first spatial cell begins here in original coordinates
 
     def reconstructed(self) -> torch.Tensor:
         scales = self.exponents.repeat_interleave(self.group, 1)
         scales = scales.repeat_interleave(self.spatial, 2).repeat_interleave(self.spatial, 3)
         values = torch.ldexp(self.codes.float(), scales)
         _, channels, height, width = self.shape
-        return values[:, :channels, :height, :width]
+        first = -self.origin
+        return values[:, :channels, first:first + height, first:first + width]
 
     def statistics(self) -> dict:
         batch, channels, height, width = self.shape
@@ -47,6 +49,7 @@ class ProducerGrid:
         return {
             "source_bits": self.bits, "source_group": self.group,
             "source_spatial_grid": self.spatial,
+            "source_grid_origin": self.origin,
             "source_scale_scope": "nonoverlapping producer spatial/channel cells",
             "source_original_values": original,
             "source_allocated_values": self.codes.numel(),
@@ -77,7 +80,8 @@ class ProducerGrid:
         x = (indices % columns * tile - padding)[:, None] + offset
         valid = (y[:, :, None] >= 0) & (y[:, :, None] < height)
         valid = valid & (x[:, None, :] >= 0) & (x[:, None, :] < width)
-        y, x = y.clamp(0, height - 1), x.clamp(0, width - 1)
+        y = y.clamp(0, height - 1) - self.origin
+        x = x.clamp(0, width - 1) - self.origin
         channels = torch.arange(self.codes.shape[1], device=device)
         codes = self.codes[images[:, None, None, None], channels[None, :, None, None],
                            y[:, None, :, None], x[:, None, None, :]]
@@ -90,17 +94,21 @@ class ProducerGrid:
 
 
 def quantize(values: torch.Tensor, *, group: int = 32, spatial: int = 4,
-             bits: int = 8) -> ProducerGrid:
+             bits: int = 8, origin: int = 0) -> ProducerGrid:
     """POT max scaling on disjoint cells, before any convolution-window reuse."""
     if (values.ndim != 4 or min(values.shape) < 1 or not values.is_floating_point()
             or group not in (32, 128, 256) or spatial not in (2, 4, 8)
-            or bits not in (4, 8) or not torch.isfinite(values).all()):
+            or bits not in (4, 8) or not isinstance(origin, int)
+            or not -spatial < origin <= 0 or not torch.isfinite(values).all()):
         raise ValueError("finite NCHW tensor and supported source grid/precision required")
     batch, channels, height, width = values.shape
-    padded = functional.pad(values.float(), (0, (-width) % spatial, 0, (-height) % spatial,
+    leading = -origin
+    grid_height = ceil((height + leading) / spatial)
+    grid_width = ceil((width + leading) / spatial)
+    padded = functional.pad(values.float(), (leading, (-(width + leading)) % spatial,
+                                            leading, (-(height + leading)) % spatial,
                                             0, (-channels) % group))
-    grouped = padded.reshape(batch, -1, group, ceil(height / spatial), spatial,
-                             ceil(width / spatial), spatial)
+    grouped = padded.reshape(batch, -1, group, grid_height, spatial, grid_width, spatial)
     maximum = grouped.abs().amax((2, 4, 6))
     exponents = scale_exponents(maximum, bits)
     scales = torch.ldexp(torch.ones_like(maximum), exponents)
@@ -109,4 +117,4 @@ def quantize(values: torch.Tensor, *, group: int = 32, spatial: int = 4,
     limit = (1 << (bits - 1)) - 1
     codes = (grouped / scales[:, :, None, :, None, :, None]).round().clamp(-limit, limit)
     return ProducerGrid(codes.reshape(padded.shape).to(torch.int8), exponents,
-                        tuple(values.shape), group, spatial, bits)
+                        tuple(values.shape), group, spatial, bits, origin)
