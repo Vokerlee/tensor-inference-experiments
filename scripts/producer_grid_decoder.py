@@ -26,6 +26,7 @@ def main() -> None:
     parser.add_argument("--count", type=int, default=1)
     parser.add_argument("--tile", type=int, choices=(2, 4), default=2)
     parser.add_argument("--spatial", type=int, choices=(2, 4, 8), default=4)
+    parser.add_argument("--origin", type=int, default=0)
     parser.add_argument("--source-bits", type=int, choices=(4, 8), default=8)
     parser.add_argument("--source-group", type=int, choices=(32, 128, 256), default=32)
     parser.add_argument("--working-bits", type=int, choices=(16, 24), default=16)

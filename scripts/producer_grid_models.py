@@ -19,6 +19,7 @@ class Configuration:
     working_bits: int = 16
     operand_bits: int = 8
     floating_control: bool = False
+    origin: int = 0
 
 
 @contextmanager
