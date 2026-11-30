@@ -60,3 +60,37 @@ def test_zero_padding_does_not_copy_clamped_boundary_values():
         grid.windows(0, 2)
     with pytest.raises(ValueError):
         quantize(torch.full((1, 1, 1, 1), float("inf")))
+
+
+@pytest.mark.parametrize("spatial,origin", [(2, -1), (4, -1), (4, -3), (8, -7)])
+def test_shifted_cells_match_independent_original_coordinate_quantization(spatial, origin):
+    values = torch.randn(1, 37, 5, 7, generator=torch.Generator().manual_seed(751))
+    grid = quantize(values, spatial=spatial, origin=origin)
+    expected = torch.empty_like(values)
+    for c in range(0, 37, 32):
+        for y in range(origin, 5, spatial):
+            for x in range(origin, 7, spatial):
+                region = (slice(None), slice(c, c + 32),
+                          slice(max(0, y), min(5, y + spatial)),
+                          slice(max(0, x), min(7, x + spatial)))
+                cell = values[region].double()
+                scale = 2.**torch.ceil(torch.log2(cell.abs().max() / 127)).item()
+                expected[region] = (cell / scale).round() * scale
+    torch.testing.assert_close(grid.reconstructed(), expected, rtol=0, atol=0)
+    for tile in (2, 4):
+        windows, _ = input_tiles(expected, tile)
+        actual = grid.windows(0, len(windows), tile=tile).reconstructed()
+        torch.testing.assert_close(actual[:, :37], windows, rtol=0, atol=0)
+        assert torch.count_nonzero(actual[:, 37:]) == 0
+    assert grid.statistics()["source_grid_origin"] == origin
+
+
+def test_shifted_cell_geometry_matches_stored_metadata():
+    from producer_grid_geometry import geometry
+
+    grid = quantize(torch.ones(1, 32, 32, 32), spatial=2, origin=-1)
+    ledger = geometry(32, 32, 32, origin=-1)
+    assert grid.exponents.numel() == ledger["stored_scale_records"]
+    assert grid.codes.numel() == ledger["padded_cell_values"]
+    with pytest.raises(ValueError):
+        quantize(torch.ones(1, 32, 2, 2), spatial=2, origin=-2)
