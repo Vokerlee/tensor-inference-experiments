@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "producer-grid-decoder-f2-s2-float-20261130/original/arrays.npz",
+      "archive": "producer-grid-decoder-f2-s2-float-20261130/original/arrays.npz",
+      "bytes": 8112725,
+      "kind": "referenced-array",
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa"
+    },
+    {
+      "source": "producer-grid-decoder-f2-s2-float-20261130/producer-grid/arrays.npz",
+      "archive": "producer-grid-decoder-f2-s2-float-20261130/producer-grid/arrays.npz",
+      "bytes": 8089359,
+      "kind": "referenced-array",
+      "sha256": "31fa835229d8b9fd8fd51756114311b57b16eada215dd6424cac103313c22d54"
+    },
+    {
+      "source": "producer-grid-decoder-f2-s2-float-20261130.log",
+      "archive": "producer-grid-decoder-f2-s2-float-20261130.log",
+      "bytes": 550,
+      "kind": "supplement",
+      "sha256": "951d5e5c4d73092bde81bea2395601fb42970d99b660af7923f7925dfc0d6683"
+    },
+    {
+      "source": "producer-grid-decoder-f2-s2-w16-20261130/original/arrays.npz",
+      "archive": "producer-grid-decoder-f2-s2-float-20261130/original/arrays.npz",
+      "bytes": 8112725,
+      "kind": "referenced-array",
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa"
+    },
+    {
+      "source": "producer-grid-decoder-f2-s2-w16-20261130/producer-grid/arrays.npz",
+      "archive": "producer-grid-decoder-f2-s2-w16-20261130/producer-grid/arrays.npz",
+      "bytes": 8089373,
+      "kind": "referenced-array",
+      "sha256": "5a24fd14af88e6d805fc9b7007164ac06cb4ce85aaa6587f7641104cf839abe9"
+    },
+    {
+      "source": "producer-grid-decoder-f2-s2-w16-20261130.log",
+      "archive": "producer-grid-decoder-f2-s2-w16-20261130.log",
+      "bytes": 552,
+      "kind": "supplement",
+      "sha256": "de2e04734c842672b6620b59e8b6c88d0c8cc9b1b6af278e25d12ac472a17187"
+    },
+    {
+      "source": "producer-grid-decoder-f4-s4-float-20261130/original/arrays.npz",
+      "archive": "producer-grid-decoder-f2-s2-float-20261130/original/arrays.npz",
+      "bytes": 8112725,
+      "kind": "referenced-array",
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa"
+    },
+    {
+      "source": "producer-grid-decoder-f4-s4-float-20261130/producer-grid/arrays.npz",
+      "archive": "producer-grid-decoder-f4-s4-float-20261130/producer-grid/arrays.npz",
+      "bytes": 8126983,
+      "kind": "referenced-array",
+      "sha256": "eacf09cd3c9a7ad126156961b442700c517131de59c1ceb973ec94af07da14f0"
+    },
+    {
+      "source": "producer-grid-decoder-f4-s4-float-20261130.log",
+      "archive": "producer-grid-decoder-f4-s4-float-20261130.log",
+      "bytes": 547,
+      "kind": "supplement",
+      "sha256": "01bd4cd0137dc858c4dbc416da6dd9933eb07707675bb577d4b5c881c6979a4a"
+    },
+    {
+      "source": "producer-grid-decoder-f4-s4-w16-20261130/original/arrays.npz",
+      "archive": "producer-grid-decoder-f2-s2-float-20261130/original/arrays.npz",
+      "bytes": 8112725,
+      "kind": "referenced-array",
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa"
+    },
+    {
+      "source": "producer-grid-decoder-f4-s4-w16-20261130/producer-grid/arrays.npz",
+      "archive": "producer-grid-decoder-f4-s4-w16-20261130/producer-grid/arrays.npz",
+      "bytes": 8126623,
+      "kind": "referenced-array",
+      "sha256": "b24e455f6b59b57cd7dc41990c14f7b2c33815f9551c28919ad8f5aa066129bb"
+    },
+    {
+      "source": "producer-grid-decoder-f4-s4-w16-20261130.log",
+      "archive": "producer-grid-decoder-f4-s4-w16-20261130.log",
+      "bytes": 546,
+      "kind": "supplement",
+      "sha256": "8c9547a798cc20f53fe2d9bca381ba978ce3016e04a48a7c329010df46aee370"
+    },
+    {
+      "source": "producer-grid-decoder-f4-s4-w24-20261130/original/arrays.npz",
+      "archive": "producer-grid-decoder-f2-s2-float-20261130/original/arrays.npz",
+      "bytes": 8112725,
+      "kind": "referenced-array",
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa"
+    },
+    {
+      "source": "producer-grid-decoder-f4-s4-w24-20261130/producer-grid/arrays.npz",
+      "archive": "producer-grid-decoder-f4-s4-float-20261130/producer-grid/arrays.npz",
+      "bytes": 8126983,
+      "kind": "referenced-array",
+      "sha256": "eacf09cd3c9a7ad126156961b442700c517131de59c1ceb973ec94af07da14f0"
+    },
+    {
+      "source": "producer-grid-decoder-f4-s4-w24-20261130.log",
+      "archive": "producer-grid-decoder-f4-s4-w24-20261130.log",
+      "bytes": 547,
+      "kind": "supplement",
+      "sha256": "129b2f9539d48bc927630017235f5c7a496eab17672d8f34cdf5c9dc781695f6"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}

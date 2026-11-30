@@ -1,0 +1,5 @@
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 2269.03it/s]
+original: decoded 1/1
+original {'rmse': 0.0, 'mean_error': 0.0, 'maximum_absolute_error': 0.0, 'relative_mse': 0.0, 'psnr_unit_range': None, 'identical': True}
+producer-grid: decoded 1/1
+producer-grid {'rmse': 0.008067661151033327, 'mean_error': 0.0009350242714087168, 'maximum_absolute_error': 0.40625, 'relative_mse': 0.00036976850199922466, 'psnr_unit_range': 41.865047016639124, 'identical': False}

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "containers_audited": 10,
+  "per_input_audits": 10,
+  "same_source_contrasts": 6,
+  "provenance": [
+    {
+      "campaign": "producer-grid-decoder-f2-s2-float-20261130",
+      "reference_commit": "a1764e22a95c0674ffe48dc0de5084947bad6a71",
+      "verified_declared_files": 13,
+      "recorded_revision": {
+        "commit": "e0dd059428753d1404f2cb9f1df463beb9ab7702",
+        "dirty": true
+      },
+      "scope": "declared source hashes; not a claim that the entire worktree was clean"
+    },
+    {
+      "campaign": "producer-grid-decoder-f2-s2-w16-20261130",
+      "reference_commit": "a1764e22a95c0674ffe48dc0de5084947bad6a71",
+      "verified_declared_files": 13,
+      "recorded_revision": {
+        "commit": "71fdd019a4dccc83f731a2c6a441a43c06e21725",
+        "dirty": false
+      },
+      "scope": "declared source hashes; not a claim that the entire worktree was clean"
+    },
+    {
+      "campaign": "producer-grid-decoder-f4-s4-float-20261130",
+      "reference_commit": "a1764e22a95c0674ffe48dc0de5084947bad6a71",
+      "verified_declared_files": 13,
+      "recorded_revision": {
+        "commit": "b25c7f66e32a4b4a1d63d778c67741353f006bad",
+        "dirty": true
+      },
+      "scope": "declared source hashes; not a claim that the entire worktree was clean"
+    },
+    {
+      "campaign": "producer-grid-decoder-f4-s4-w16-20261130",
+      "reference_commit": "a1764e22a95c0674ffe48dc0de5084947bad6a71",
+      "verified_declared_files": 13,
+      "recorded_revision": {
+        "commit": "30f528131d13224bdba694663bffb3f5c9badb49",
+        "dirty": true
+      },
+      "scope": "declared source hashes; not a claim that the entire worktree was clean"
+    },
+    {
+      "campaign": "producer-grid-decoder-f4-s4-w24-20261130",
+      "reference_commit": "a1764e22a95c0674ffe48dc0de5084947bad6a71",
+      "verified_declared_files": 13,
+      "recorded_revision": {
+        "commit": "7676cc85fb03ff045e1677131c5602788252862d",
+        "dirty": false
+      },
+      "scope": "declared source hashes; not a claim that the entire worktree was clean"
+    }
+  ],
+  "limitations": [
+    "Global dirty flags are retained; only declared numerical hashes are snapshot-verified",
+    "Unhashed transitive dependencies are not certified by this source-hash check",
+    "Transfer rows are alternative materializations; do not sum as a fused pipeline",
+    "Observer retention, bank scheduling and task-quality acceptance remain unmeasured"
+  ]
+}
