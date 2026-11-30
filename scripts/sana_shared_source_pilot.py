@@ -7,6 +7,7 @@ native convolution arithmetic is unchanged; packed storage remains a ledger.
 
 import argparse
 from contextlib import nullcontext
+from functools import partial
 import json
 import os
 from pathlib import Path
@@ -16,6 +17,7 @@ import numpy as np
 import torch
 
 from activation_pilot import ENGINE, ROOT, digest, revision, write_json
+from adaptive_source_quantization import quantize_source as adaptive_source
 from modern_models import SANA
 from sana_decoder_feedback import image_values, metrics, save_outputs
 from sana_resize_pilot import upsampling_blocks
@@ -30,10 +32,14 @@ def main():
     parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--count", type=int, default=4)
     parser.add_argument("--bits", type=int, choices=(4, 8), action="append")
+    parser.add_argument("--threshold-shift", type=int, choices=range(1, 9), action="append")
+    parser.add_argument("--skip-fixed", action="store_true", help="run adaptive policies and original only")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.count < 1:
         parser.error("positive input count required")
+    if args.skip_fixed and (not args.threshold_shift or args.bits):
+        parser.error("--skip-fixed needs adaptive shifts and excludes --bits")
     torch.set_num_threads(8)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
@@ -55,7 +61,7 @@ def main():
         raise ValueError("no supported nearest2 blocks selected")
     args.output.mkdir(parents=True, exist_ok=False)
     report = {
-        "schema": 1, "kind": "shared-block-source", "status": "running",
+        "schema": 2, "kind": "shared-block-source", "status": "running",
         "model": "dc-ae-sana-decoder", "experiments": revision(ROOT), "engine": revision(ENGINE),
         "torch": torch.__version__, "gpu": torch.cuda.get_device_name(),
         "checkpoint": {"repository": SANA[0], "revision": SANA[1],
@@ -64,7 +70,8 @@ def main():
         "inputs": manifest, "input_sha256": digest(arrays_path), "count": args.count,
         "source_sha256": {name: digest(ROOT / "scripts" / name) for name in (
             "sana_shared_source_pilot.py", "shared_source_quantization.py", "winograd_input_encoding.py",
-            "sana_resize_pilot.py", "sana_decoder_feedback.py", "activation_pilot.py", "modern_models.py")},
+            "sana_resize_pilot.py", "sana_decoder_feedback.py", "activation_pilot.py", "modern_models.py",
+            "adaptive_source_quantization.py")},
         "blocks": list(blocks), "cases": [],
         "limitations": [
             "Reuses captured latents; pixel fidelity is not generation task quality",
@@ -80,12 +87,19 @@ def main():
     path = args.output / "report.json"
     write_json(path, report)
     requested = list(dict.fromkeys(args.bits or (8, 4)))
-    for bits in (None, *requested):
-        label = "original" if bits is None else f"shared-source-a{bits}"
-        record = {"case": label, "bits": bits, "status": "running", "calls": [], "per_input": []}
+    policies = [("original", None, None)]
+    if not args.skip_fixed:
+        policies.extend((f"shared-source-a{bits}", bits, None) for bits in requested)
+    policies.extend((f"shared-source-auto-p{shift}", "auto", shift)
+                    for shift in dict.fromkeys(args.threshold_shift or ()))
+    for label, bits, shift in policies:
+        record = {"case": label, "bits": bits, "threshold_shift": shift,
+                  "status": "running", "calls": [], "per_input": []}
         report["cases"].append(record)
         outputs = []
-        context = nullcontext() if bits is None else changed_inputs(blocks, record["calls"], bits=bits)
+        quantizer = partial(adaptive_source, threshold_shift=shift) if bits == "auto" else None
+        context = (nullcontext() if bits is None else changed_inputs(
+            blocks, record["calls"], bits=bits, quantizer=quantizer))
         with context:
             for index, values in enumerate(inputs):
                 before = len(record["calls"])

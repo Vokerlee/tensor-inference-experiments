@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from report_shared_source import audit_call, audit_report, image_conversion
 from report_winograd import scalar_metrics
 from shared_source_quantization import quantize_source
+from adaptive_source_quantization import quantize_source as adaptive
 
 
 def test_numpy_image_conversion_matches_bf16_rounding_boundaries():
@@ -29,6 +30,16 @@ def test_storage_audit_includes_channel_tails_and_scale_bytes():
     assert ledger["scale_bytes_assuming_int16"] == 24
     with pytest.raises(ValueError, match="ledger"):
         audit_call({**stats, "logical_packed_code_bytes": 111}, 4)
+
+
+def test_mixed_storage_audit_charges_mode_bitmap_and_reencode_work():
+    _, stats = adaptive(torch.arange(37).reshape(1, 37, 1, 1).float())
+    ledger = audit_call(stats, "auto")
+    assert ledger["mode_bitmap_bytes"] == 1
+    with pytest.raises(ValueError, match="mode_bitmap"):
+        audit_call({**stats, "mode_bitmap_bytes": 0}, "auto")
+    with pytest.raises(ValueError, match="mixed source"):
+        audit_call({**stats, "int4_groups": 0, "int8_groups": 0}, "auto")
 
 
 def test_full_report_rejects_missing_reader_and_changed_metric(tmp_path):
