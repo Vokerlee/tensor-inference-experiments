@@ -37,15 +37,21 @@ def direct_one(codes, exponents, weights):
     return result, issued
 
 
-def evaluate(codes, exponents, weights, *, force_direct=False):
+def evaluate(codes, exponents, weights, *, force_direct=False, fast_allowed=None):
     anchor, transformed, eligible, direct_work, fast_work = aligned_source(codes, exponents, weights.block)
     if codes.shape[-1] != weights.codes.shape[1] or weights.codes.shape[-1] > 128:
         raise ValueError("matching physical temporal K/N window required")
+    if fast_allowed is not None and (fast_allowed.shape != eligible.shape
+                                     or fast_allowed.dtype != torch.bool
+                                     or fast_allowed.device != codes.device):
+        raise ValueError("matching boolean row/K fast-path permission required")
     result = None
     stats = {"issued_partial_vectors": 0, "fast_rows_per_group": [], "direct_rows_per_group": []}
     for group in range(codes.shape[-1] // weights.block):
         first, last = group * weights.block, (group + 1) * weights.block
         selected = eligible[:, group] & weights.eligible[group] & (fast_work[:, group] < direct_work[:, group])
+        if fast_allowed is not None:
+            selected &= fast_allowed[:, group]
         if force_direct:
             selected = torch.zeros_like(selected)
         fast, direct = selected.nonzero().flatten(), (~selected).nonzero().flatten()
