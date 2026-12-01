@@ -22,7 +22,7 @@ def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aw
             singleton_bits, headroom_policy, common_scale_spread=None,
             common_scale_boundary="containing", source_codec="bf16", source_header_format="bf16",
             source_placement="window", producer_pixel_batch=4096, share_source_ranges=False,
-            producer_maximum_group=32):
+            producer_maximum_group=32, header_source_spread=None):
     original = {name: layer.forward for name, layer in layers.items()}
 
     def replacement(name, layer):
@@ -37,7 +37,8 @@ def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aw
                                         source_header_format=source_header_format,
                                         source_placement=source_placement, producer_pixel_batch=producer_pixel_batch,
                                         share_source_ranges=share_source_ranges,
-                                        producer_maximum_group=producer_maximum_group)
+                                        producer_maximum_group=producer_maximum_group,
+                                        header_source_spread=header_source_spread)
             record["calls"].append({"layer": name, "input_shape": list(values.shape),
                                     "cache_shape": list(cache_x.shape) if cache_x is not None else None,
                                     "output_shape": list(output.shape), **stats})
@@ -81,6 +82,8 @@ def main():
                         help="recode stored INT8 sources using header-certified shared headroom")
     parser.add_argument("--common-scale-boundary", choices=("containing", "nearest"), default="containing",
                         help="nearest resolves the outer half-step to the legal INT7 endpoint")
+    parser.add_argument("--header-source-spread", type=int, choices=(0, 1, 2),
+                        help="choose a certified shared source grid directly from producer range headers")
     parser.add_argument("--source-codec", choices=("bf16", "cells8", "continuation9"), default="bf16",
                         help="continuation9 regenerates raw-RNE candidates from packed source cells")
     parser.add_argument("--source-header-format", choices=("bf16", "class12"),
@@ -109,7 +112,13 @@ def main():
         parser.error("packed source headers require --source-codec cells8 or continuation9")
     if args.common_scale_spread is None and args.common_scale_boundary != "containing":
         parser.error("a common-scale boundary requires --common-scale-spread")
-    if args.common_scale_spread is not None:
+    if args.header_source_spread is not None:
+        if (args.source_placement != "producer" or args.bits or args.singleton_bits is not None
+                or args.headroom_minimum is not None or args.common_scale_spread is not None
+                or args.headroom_policy != "dynamic"):
+            parser.error("header-source selection requires producer mode without other precision overrides")
+        args.bits, args.zero_aware = [8], True
+    elif args.common_scale_spread is not None:
         if args.bits or args.singleton_bits is not None or args.headroom_minimum is not None or args.headroom_policy != "dynamic":
             parser.error("common-scale control uses an INT8 baseline without other precision overrides")
         args.bits, args.zero_aware = [8], True
@@ -142,7 +151,8 @@ def main():
               and layer.stride == layer.dilation == (1, 1, 1) and layer.groups == 1}
     args.output.mkdir(parents=True, exist_ok=False)
     report = {
-        "schema": 1, "kind": ("wan-header-common-scale-decoder" if args.common_scale_spread is not None
+        "schema": 1, "kind": ("wan-producer-header-selected-decoder" if args.header_source_spread is not None
+                                else "wan-header-common-scale-decoder" if args.common_scale_spread is not None
                                 else "wan-runtime-headroom-decoder" if args.headroom_minimum is not None
                                 else "wan-causal-mixed-precision-decoder" if args.singleton_bits is not None
                                 else "wan-temporal-integer-decoder"), "status": "running",
@@ -157,6 +167,7 @@ def main():
                      "singleton_bits": args.singleton_bits,
                      "common_scale_spread": args.common_scale_spread,
                      "common_scale_boundary": args.common_scale_boundary,
+                     "header_source_spread": args.header_source_spread,
                      "source_codec": args.source_codec,
                      "source_header_format": args.source_header_format,
                      "source_placement": args.source_placement, "k_order": args.k_order,
@@ -170,6 +181,7 @@ def main():
             "winograd_input_encoding.py", "winograd_streaming.py", "activation_pilot.py",
             "sana_decoder_feedback.py", "zero_aware_temporal.py", "headroom_temporal.py",
             "common_scale_source.py", "producer_grid_winograd.py", "continuation_codec.py",
+            "header_temporal_source.py",
             "range_class_headers.py", "continuation_grid.py", "temporal_source_encoding.py")},
         "cases": [], "limitations": [
             "All selected decoder 3x3x3 convolutions change, including singleton native chunks",
@@ -200,7 +212,8 @@ def main():
     for bits in dict.fromkeys(args.bits or [6, 7, 8]):
         prefix = "auto" if args.headroom_policy == "dynamic" else "weights"
         boundary = "-nearest" if args.common_scale_boundary == "nearest" else ""
-        label = (f"common{args.common_scale_spread}{boundary}-w{args.weight_bits}" if args.common_scale_spread is not None
+        label = (f"header{args.header_source_spread}-w{args.weight_bits}" if args.header_source_spread is not None
+                 else f"common{args.common_scale_spread}{boundary}-w{args.weight_bits}" if args.common_scale_spread is not None
                  else f"{prefix}{args.headroom_minimum}-w{args.weight_bits}" if args.headroom_minimum is not None
                  else f"a{bits}-single{args.singleton_bits}-w{args.weight_bits}" if args.singleton_bits is not None
                  else f"a{bits}-w{args.weight_bits}")
@@ -215,7 +228,8 @@ def main():
                      source_header_format=args.source_header_format,
                      source_placement=args.source_placement, producer_pixel_batch=args.producer_pixel_batch,
                      share_source_ranges=args.share_source_ranges,
-                     producer_maximum_group=args.producer_maximum_group):
+                     producer_maximum_group=args.producer_maximum_group,
+                     header_source_spread=args.header_source_spread):
             raw = model.decode(latent, return_dict=False)[0].float().cpu().numpy()
         arrays_path = args.output / f"{case['case']}.npz"
         np.savez_compressed(arrays_path, raw=raw, images=images(raw))
