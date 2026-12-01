@@ -58,7 +58,8 @@ def single(codes, exponents, weights):
 
 def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int = 7,
                 tile_batch: int = 256, force_direct: bool = False, zero_aware: bool = False,
-                adaptive_minimum_bits: int | None = None, singleton_bits: int | None = None):
+                adaptive_minimum_bits: int | None = None, singleton_bits: int | None = None,
+                headroom_policy: str = "dynamic"):
     if (source.ndim != 5 or source.shape[1] != weights.channels or min(source.shape[2:]) < 3
             or bits not in (6, 7, 8) or tile_batch < 1 or not torch.isfinite(source).all()):
         raise ValueError("finite causally padded source and supported source format required")
@@ -105,9 +106,11 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                 column = index * 128
                 if paired:
                     if adaptive_minimum_bits is not None:
-                        result, current = evaluate_headroom(candidates, window, force_direct=force_direct)
+                        result, current = evaluate_headroom(candidates, window, force_direct=force_direct,
+                                                            policy=headroom_policy)
                         for label, count in current["selected_precision_row_k_groups"].items():
-                            stats["selected_precision_row_k_n_groups"][label] += count
+                            counts = stats["selected_precision_row_k_n_groups"]
+                            counts[label] = counts.get(label, 0) + count
                     else:
                         evaluator = evaluate_zero_aware if zero_aware else evaluate
                         result, current = evaluator(codes, exponents, window, force_direct=force_direct)

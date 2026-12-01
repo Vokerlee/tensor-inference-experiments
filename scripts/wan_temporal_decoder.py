@@ -19,7 +19,7 @@ from temporal_convolution import convolution, prepare
 
 @contextmanager
 def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aware, minimum_bits,
-            singleton_bits):
+            singleton_bits, headroom_policy):
     original = {name: layer.forward for name, layer in layers.items()}
 
     def replacement(name, layer):
@@ -27,7 +27,8 @@ def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aw
             source = padded_source(values, cache_x, layer._padding)
             output, stats = convolution(source, prepared[name], layer.bias, bits=bits,
                                         tile_batch=tile_batch, force_direct=force_direct, zero_aware=zero_aware,
-                                        adaptive_minimum_bits=minimum_bits, singleton_bits=singleton_bits)
+                                        adaptive_minimum_bits=minimum_bits, singleton_bits=singleton_bits,
+                                        headroom_policy=headroom_policy)
             record["calls"].append({"layer": name, "input_shape": list(values.shape),
                                     "cache_shape": list(cache_x.shape) if cache_x is not None else None,
                                     "output_shape": list(output.shape), **stats})
@@ -65,6 +66,8 @@ def main():
                         help="retain INT8 direct fallback; lower precision only for cheaper legal transforms")
     parser.add_argument("--singleton-bits", type=int, choices=(6, 7, 8),
                         help="shape-only control: separate precision for unpaired native outputs")
+    parser.add_argument("--headroom-policy", choices=("dynamic", "weights-only"), default="dynamic",
+                        help="weights-only is a prepared-static precision comparator")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.tile_batch < 1:
@@ -73,6 +76,8 @@ def main():
         if args.bits or args.singleton_bits is not None:
             parser.error("headroom selection uses an INT8 baseline, without fixed precision overrides")
         args.bits, args.zero_aware = [8], True
+    elif args.headroom_policy != "dynamic":
+        parser.error("a prepared-weights comparator requires --headroom-minimum")
     capture_path = args.capture / "report.json"
     capture = json.loads(capture_path.read_text())
     if capture["status"] != "complete" or digest(args.capture / "baseline.npz") != capture["baseline"]["sha256"]:
@@ -106,6 +111,7 @@ def main():
                      "tile_batch": args.tile_batch, "force_direct": args.force_direct,
                      "zero_aware": args.zero_aware,
                      "headroom_minimum": args.headroom_minimum,
+                     "headroom_policy": args.headroom_policy,
                      "singleton_bits": args.singleton_bits,
                      "K": 256, "N": 128}, "eligible_layers": list(layers),
         "source_sha256": {name: digest(ROOT / "scripts" / name) for name in (
@@ -135,7 +141,8 @@ def main():
     write_json(path, report)
     prepared = {name: prepare(layer.weight, bits=args.weight_bits) for name, layer in layers.items()}
     for bits in dict.fromkeys(args.bits or [6, 7, 8]):
-        label = (f"auto{args.headroom_minimum}-w{args.weight_bits}" if args.headroom_minimum is not None
+        prefix = "auto" if args.headroom_policy == "dynamic" else "weights"
+        label = (f"{prefix}{args.headroom_minimum}-w{args.weight_bits}" if args.headroom_minimum is not None
                  else f"a{bits}-single{args.singleton_bits}-w{args.weight_bits}" if args.singleton_bits is not None
                  else f"a{bits}-w{args.weight_bits}")
         case = {"case": label, "status": "running", "calls": []}
@@ -143,7 +150,8 @@ def main():
         write_json(path, report)
         with changed(layers, prepared, case, bits=bits, tile_batch=args.tile_batch,
                      force_direct=args.force_direct, zero_aware=args.zero_aware,
-                     minimum_bits=args.headroom_minimum, singleton_bits=args.singleton_bits):
+                     minimum_bits=args.headroom_minimum, singleton_bits=args.singleton_bits,
+                     headroom_policy=args.headroom_policy):
             raw = model.decode(latent, return_dict=False)[0].float().cpu().numpy()
         arrays_path = args.output / f"{case['case']}.npz"
         np.savez_compressed(arrays_path, raw=raw, images=images(raw))
