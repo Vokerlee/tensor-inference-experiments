@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-long-vtest-capture-20261201/report.json",
+      "archive": "wan-long-vtest-capture-20261201/report.json.gz",
+      "source_sha256": "498f3f91a8ed352fa56f994134fda7e813d78a28e0db8908f77070f1eac2d417",
+      "payload_sha256": "498f3f91a8ed352fa56f994134fda7e813d78a28e0db8908f77070f1eac2d417",
+      "archive_sha256": "7e03c00a89d68c620ea367f5f1cf8f1c0b7993a740d2afcb3d6bffe6a2f1509a",
+      "source_bytes": 1216851,
+      "payload_bytes": 1216851,
+      "archive_bytes": 46000,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a6b33080f6104606d61e3e714fcf65e616a993a6",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "713b050ce0ba3be4d7711ac47ce491c71fe380c2",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
