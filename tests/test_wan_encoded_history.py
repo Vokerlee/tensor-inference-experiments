@@ -1,6 +1,7 @@
 """Native residual arithmetic and chunk cache indices survive encoded history."""
 
 from pathlib import Path
+import os
 import sys
 
 import pytest
@@ -15,7 +16,7 @@ from wan_temporal_decoder import changed
 from winograd_streaming import use_product_backend
 
 
-LIBRARY = Path(__file__).resolve().parents[1] / 'deps/tensor-inference-engine/build-recode/libtensor_inference_engine_torch.so'
+LIBRARY = Path(os.environ.get('TIE_GATHER_LIBRARY', str(Path(__file__).resolve().parents[1] / 'deps/tensor-inference-engine/build-recode/libtensor_inference_engine_torch.so')))
 
 
 class OneBlock(torch.nn.Module):
@@ -74,8 +75,9 @@ def test_complete_native_residual_outputs_and_feature_indices_match_raw_history(
 
 
 @pytest.mark.skipif(not torch.cuda.is_available() or not LIBRARY.exists(), reason='native source-gather library and CUDA required')
+@pytest.mark.parametrize('packed_receiver', [False, True])
 @torch.inference_mode()
-def test_packed_residual_cache_changes_future_outputs_and_records_actual_state():
+def test_packed_residual_cache_changes_future_outputs_and_records_actual_state(packed_receiver):
     from packed_causal_frame import PackedFrame
     torch.manual_seed(88736)
     model = OneBlock().eval().requires_grad_(False).to('cuda', torch.bfloat16)
@@ -90,12 +92,12 @@ def test_packed_residual_cache_changes_future_outputs_and_records_actual_state()
         for bits in (8, 4):
             record = {'calls': []}
             with changed_residuals(model, prepared, {name: 1 for name in layers}, record,
-                                   convolution_options=options, retained_bits=bits) as states:
+                                   convolution_options=options, retained_bits=bits, packed_receiver=packed_receiver and bits != 8) as states:
                 output = [model(chunk) for chunk in chunks]
                 if bits == 4:
                     assert all(isinstance(frame, PackedFrame) for state in states.values() for frame in state.history.frames)
                     assert all(row['encoded_cache_source9_fallback_frames_retained'] == 0 for row in record['calls'])
-                    assert record['calls'][2]['encoded_history_carrier_temporary_bytes'] > 0
+                    assert (record['calls'][2]['encoded_history_carrier_temporary_bytes'] == 0) == packed_receiver
             assert model._feat_map == [None, None]
             results.append(output)
     assert torch.equal(results[0][0], results[1][0])
