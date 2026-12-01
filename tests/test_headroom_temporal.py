@@ -59,3 +59,22 @@ def test_prepared_weight_control_can_lower_precision_even_when_current_source_re
     _, stats = evaluate(candidates, weights, policy="weights-only")
     assert stats["selected_precision_row_k_groups"]["7-static"] == 2
     assert stats["fast_rows_per_group"] == [0]
+
+
+def test_precision_selection_can_add_a_dependency_within_the_supplied_tile():
+    # First direct output uses a,b,c. The precision selector also reads d;
+    # changing d can therefore change that first approximate output.
+    source = torch.ones(4, 1, 256)
+    source[:, :, 1] = 17 / 64
+    modified = source.clone()
+    modified[3] = 1024
+    weights = prepare(torch.ones(3, 256, 1, dtype=torch.int8), torch.zeros(1, 1, dtype=torch.int32))
+    a = {bits: encode_source(source, bits) for bits in (8, 7)}
+    b = {bits: encode_source(modified, bits) for bits in (8, 7)}
+    first, _ = evaluate(a, weights)
+    second, _ = evaluate(b, weights)
+    assert first[0, 0, 0] + 3 / 64 == second[0, 0, 0]
+    # On a fixed INT8 grid, the original direct dependency is unchanged.
+    fixed_a, _ = evaluate({8: a[8]}, weights, force_direct=True)
+    fixed_b, _ = evaluate({8: b[8]}, weights, force_direct=True)
+    assert fixed_a[0, 0, 0] == fixed_b[0, 0, 0]
