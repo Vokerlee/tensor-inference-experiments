@@ -98,3 +98,24 @@ def test_meta_empty_sources_and_current_stream_graph_replay():
     indices[0, 0] = 0
     graph.replay()
     assert actual[2].item() == 0
+
+
+@pytest.mark.parametrize('packed', [False, True])
+@pytest.mark.parametrize('sign', [-1, 1])
+def test_inconsistent_range_metadata_cannot_emit_a_code_outside_target_precision(packed, sign):
+    # Header says maximum1, but code127 on its source8 grid represents nearly2.
+    # The header is syntactically valid; the resulting INT6 code32 is not.
+    headers = encode_headers(torch.ones(1, dtype=torch.bfloat16)).packed.cuda()
+    codes = torch.full((32,), sign * 127, dtype=torch.int8, device='cuda')
+    indices = torch.tensor([[0, -1, -1, -1]], device='cuda')
+    if packed:
+        arguments = (codes.view(torch.uint8), headers, indices, 8, 32, 128, 6)
+        operation = torch.ops.tensor_inference_engine.dyadic_integer_gather
+    else:
+        arguments = (codes, torch.zeros(4, dtype=torch.uint8, device='cuda'), headers, indices, 32, 128, 6)
+        operation = torch.ops.tensor_inference_engine.dyadic_source_gather
+    actual = operation(*arguments, False)
+    assert actual[2].item() == 32
+    assert not actual[0].any()
+    with pytest.raises(RuntimeError, match='invalid source index, range header or code'):
+        operation(*arguments)
