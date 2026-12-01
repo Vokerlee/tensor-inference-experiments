@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "campaign": "wan-bear-cache-residual-moments-20261201",
+  "layer_audits": [
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "variants": 5,
+      "uniform_baselines": 0,
+      "source_cells": 576,
+      "source_values": 73728,
+      "output_scalars_per_variant": 4096
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "variants": 5,
+      "uniform_baselines": 0,
+      "source_cells": 1152,
+      "source_values": 147456,
+      "output_scalars_per_variant": 8192
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "variants": 5,
+      "uniform_baselines": 0,
+      "source_cells": 288,
+      "source_values": 36864,
+      "output_scalars_per_variant": 4096
+    }
+  ],
+  "checked_moment_cases": 15,
+  "checked_uniform_cases": 0,
+  "uniform_comparisons": [],
+  "archive_provenance": [
+    {
+      "archive": "wan-bear-cache-residual-moments-evidence-20261201",
+      "index_sha256": "d7459b5944f1b3c095e81da639194b3cabcf95d494c23660f638f1d2ba5697f6"
+    },
+    {
+      "archive": "2026-12-01-wan-temporal-controls",
+      "index_sha256": "146ecadacce496817295f6bd64b4c16c19ec966a0fcc568aa50a220ea34ddb0b"
+    }
+  ],
+  "limitations": [
+    "Independent NumPy original-value rounding, W7 physical grouping, moment codes and local output errors",
+    "Prepared principal spaces checked through Gram spectra, orthogonality and invariant subspaces, independent of eigenvector signs",
+    "Only18 native layers have paired sample arrays; this is not all28 persistent-cache layers",
+    "Rates include proposed source bits, moments and class12 headers, not coefficient bandwidth or native format padding",
+    "Offline FP64 local error excludes final A8 receiving rounding and nonlinear full-network suffixes",
+    "No native moment payload, target timing, energy, task-quality or novelty claim"
+  ]
+}
