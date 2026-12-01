@@ -101,3 +101,37 @@ def test_wide_weight_columns_need_fallback_and_w8_is_not_covered():
     weight.fill_(64)
     with pytest.raises(ValueError, match='W7'):
         prepare_weights(weight, torch.zeros(1, 1, dtype=torch.int32))
+
+
+def test_fp32_bounds_admit_wider_aligned_originals_without_rounding_changes():
+    from affine_temporal import affine_weight_oracle, exact_fp32_mask, prepare_weights
+    source = torch.full((4, 7, 256), 120, dtype=torch.int8)
+    exponents = torch.tensor([0, 1, 0, 1], dtype=torch.int32)[:, None, None].expand(4, 7, 1)
+    assert not plan(source, exponents, mode='all-planes').eligible.any()
+    current = plan(source, exponents, mode='all-planes', require_original_int8=False)
+    generator = torch.Generator().manual_seed(17069)
+    weight = torch.randint(-7, 8, (3, 256, 13), generator=generator, dtype=torch.int8)
+    prepared = prepare_weights(weight, torch.zeros(1, 13, dtype=torch.int32))
+    assert exact_fp32_mask(current, prepared).all()
+    actual, core, _, _ = affine_weight_oracle(current, prepared)
+    aligned = source.long() << exponents
+    expected = torch.stack([sum(aligned[index+tap] @ weight[tap].long() for tap in range(3))
+                            for index in range(2)], dim=1)
+    assert torch.equal(actual, expected)
+    left = current.transformed[:, :, 0].float()
+    offsets = current.offsets[:, :, 0].float()
+    first = offsets[..., None] * prepared.sums[:, 0, None].float()
+    second = (left.sum(-1)+256*offsets)[..., None] * prepared.offsets[:, 0, None].float()
+    p0, p1, p2, p3 = ((core.float()+first)+second).unbind(0)
+    floating = torch.stack((2*p0+p1+p2, p1-p2-2*p3), dim=1)*.5
+    assert torch.equal(floating, expected.float())
+    huge_exponents = torch.full((4, 7, 1), 20, dtype=torch.int32)
+    huge_exponents[0] = 0
+    huge = plan(torch.zeros_like(source), huge_exponents, mode='all-planes', require_original_int8=False)
+    assert exact_fp32_mask(huge, prepared).all()  # inactive planes do not enlarge the anchor
+    source = source.clone()
+    source[0] = 0
+    source[0, :, 0] = 1
+    huge = plan(source, huge_exponents, mode='all-planes', require_original_int8=False)
+    assert huge.eligible.all()  # each transform plane is constant or has range1
+    assert not exact_fp32_mask(huge, prepared).any()
