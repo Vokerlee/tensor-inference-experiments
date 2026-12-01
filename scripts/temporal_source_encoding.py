@@ -11,7 +11,8 @@ from temporal_source_screen import encode_source, encode_source_candidates
 
 class SourceReader:
     def __init__(self, source, *, block=256, order="channel-major", codec="bf16",
-                 header_format="bf16", placement="window", pixel_batch=4096, share_ranges=False):
+                 header_format="bf16", placement="window", pixel_batch=4096, share_ranges=False,
+                 producer_maximum_group=32):
         if codec not in ("bf16", "cells8", "continuation9") or (codec != "bf16" and source.dtype != torch.bfloat16):
             raise ValueError("encoded source cells require original BF16 operands")
         if header_format not in ("bf16", "class12") or (codec == "bf16" and header_format != "bf16"):
@@ -25,7 +26,8 @@ class SourceReader:
         self.block, self.order, self.codec = block, order, codec
         self.header_format, self.placement = header_format, placement
         self.share_ranges = share_ranges
-        self.grid = (encode_producer(source, pixel_batch=pixel_batch, with_continuation=codec == "continuation9")
+        self.grid = (encode_producer(source, pixel_batch=pixel_batch, with_continuation=codec == "continuation9",
+                                     maximum_group=producer_maximum_group)
                      if placement == "producer" else None)
         self.source = source if self.grid is None else None
         self.statistics = {"activation_groups_observed": 0, "source_values_max_observed": 0,
