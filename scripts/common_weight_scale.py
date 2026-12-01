@@ -75,6 +75,11 @@ def validate_scales(weights, scale):
 
 
 def evaluate(codes, exponents, weights, scale, evaluator, *, prepared_source=None, **arguments):
+    if scale is None:
+        options = dict(arguments)
+        if prepared_source is not None:
+            options['prepared_source'] = prepared_source
+        return evaluator(codes, exponents, weights, **options)
     validate_scales(weights, scale)
     result, statistics = None, {'post_scale_scalar_multiplications': 0}
     for group in range(scale.shape[0]):
