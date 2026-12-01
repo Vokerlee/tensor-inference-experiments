@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-temporal-structural-support-20261201/installed_autoencoder_kl_wan.py",
+      "archive": "wan-temporal-structural-support-20261201/installed_autoencoder_kl_wan.py",
+      "bytes": 52618,
+      "sha256": "2b4ab9e71a221ecc538d196b8dd3bf312972cc2affee5cc3ae1c09b24ffec571",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-temporal-structural-support-20261201/model-config.json",
+      "archive": "wan-temporal-structural-support-20261201/model-config.json",
+      "bytes": 1701,
+      "sha256": "d996c340fe9a7df5d7371f76a7d8d6956f6c98256080074d8434fa5eeac11360",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-temporal-structural-support-20261201.log",
+      "archive": "wan-temporal-structural-support-20261201.log",
+      "bytes": 281,
+      "sha256": "30f9910f6755c8e5bfb5f7a0b1b72b147fdd06f1ea405af0c02c2f8a74026b11",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}

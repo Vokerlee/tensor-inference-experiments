@@ -1,0 +1,11 @@
+# Structural temporal support of the pinned Wan2.2 decoder
+
+For the archived residual Wan2.2 configuration, the native decoder's possible temporal support reaches39 consecutive latent frames (maximum lag38). One interior latent frame64 can affect output frames253 through406 inclusive:154 output frames. The first latent frame has a different cold-start phase, reaching0 through150. These are structural dependency bounds, not pretrained nonzero Jacobians or amplification estimates.
+
+The analysis propagates dependency sets through the actual sequence of causal convolutions, residual branches, frame-local operations and temporal upsampling phases. A positive linearized one-channel surrogate executes the installed decoder's real cache/upsampling control flow on CPU in FP64. Impulses0,1,64 exactly match the symbolic513-output-frame analysis. Channel normalization, SiLU and spatial attention are replaced only in this structural surrogate; it is not the trained network or a quality experiment. Original code inspection confirms that spatial attention and normalization are frame-local.
+
+Only the pinned implementation hash2b4ab9e71a221ecc538d196b8dd3bf312972cc2affee5cc3ae1c09b24ffec571 and declared residual configuration are accepted. Installed source, configuration, source hashes, complete dependency sets and logs are preserved. Fresh archive restoration verifies configuration/source hashes, reconstructs all sets and repeats the three native-control-flow impulses.
+
+A161-frame numerical sequence only extends a little beyond this native structural horizon. A temporal error curve alone cannot establish unbounded accumulation or stable long-run behavior: changing image content is a confounder. An adaptive decision that couples extra positions, or an EMA/history-based controller, requires its own extended dependency graph. Neither a finite support bound nor this surrogate establishes task quality or target energy.
+
+Reproduce scripts/probe_wan_temporal_support.py --native-surrogate using the matching native capture and source snapshot/wan-temporal-support-2026-12-01 (767861b7). The checkpoint configuration and installed source define the scope. No model weight download or evaluation is required for this structural replay.
