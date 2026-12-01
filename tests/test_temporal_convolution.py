@@ -81,12 +81,14 @@ def test_prepared_weights_control_matches_shape_only_when_all_weight_groups_are_
     torch.testing.assert_close(actual, expected, rtol=0, atol=0)
 
 
-def test_common_scale_reuses_source_headers_across_n_and_keeps_native_tail():
+@pytest.mark.parametrize("boundary", ["containing", "nearest"])
+def test_common_scale_reuses_source_headers_across_n_and_keeps_native_tail(boundary):
     generator = torch.Generator().manual_seed(1571)
     source = torch.randn(1, 7, 5, 2, 3, generator=generator)
     padded = padded_source(source, None, (1, 1, 1, 1, 2, 0))
     weights = prepare(torch.ones(129, 7, 3, 3, 3), bits=7)
-    arguments = dict(bits=8, tile_batch=4, zero_aware=True, common_scale_spread=2)
+    arguments = dict(bits=8, tile_batch=4, zero_aware=True, common_scale_spread=2,
+                     common_scale_boundary=boundary)
     actual, stats = convolution(padded, weights, **arguments)
     direct, _ = convolution(padded, weights, **arguments, force_direct=True)
     torch.testing.assert_close(actual, direct, rtol=0, atol=0)

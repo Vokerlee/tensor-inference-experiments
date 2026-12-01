@@ -19,7 +19,8 @@ from temporal_convolution import convolution, prepare
 
 @contextmanager
 def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aware, minimum_bits,
-            singleton_bits, headroom_policy, common_scale_spread=None):
+            singleton_bits, headroom_policy, common_scale_spread=None,
+            common_scale_boundary="containing"):
     original = {name: layer.forward for name, layer in layers.items()}
 
     def replacement(name, layer):
@@ -29,7 +30,8 @@ def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aw
                                         tile_batch=tile_batch, force_direct=force_direct, zero_aware=zero_aware,
                                         adaptive_minimum_bits=minimum_bits, singleton_bits=singleton_bits,
                                         headroom_policy=headroom_policy,
-                                        common_scale_spread=common_scale_spread)
+                                        common_scale_spread=common_scale_spread,
+                                        common_scale_boundary=common_scale_boundary)
             record["calls"].append({"layer": name, "input_shape": list(values.shape),
                                     "cache_shape": list(cache_x.shape) if cache_x is not None else None,
                                     "output_shape": list(output.shape), **stats})
@@ -71,10 +73,14 @@ def main():
                         help="weights-only is a prepared-static precision comparator")
     parser.add_argument("--common-scale-spread", type=int, choices=(0, 1, 2),
                         help="recode stored INT8 sources using header-certified shared headroom")
+    parser.add_argument("--common-scale-boundary", choices=("containing", "nearest"), default="containing",
+                        help="nearest resolves the outer half-step to the legal INT7 endpoint")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.tile_batch < 1:
         parser.error("positive tile batch required")
+    if args.common_scale_spread is None and args.common_scale_boundary != "containing":
+        parser.error("a common-scale boundary requires --common-scale-spread")
     if args.common_scale_spread is not None:
         if args.bits or args.singleton_bits is not None or args.headroom_minimum is not None or args.headroom_policy != "dynamic":
             parser.error("common-scale control uses an INT8 baseline without other precision overrides")
@@ -122,6 +128,7 @@ def main():
                      "headroom_policy": args.headroom_policy,
                      "singleton_bits": args.singleton_bits,
                      "common_scale_spread": args.common_scale_spread,
+                     "common_scale_boundary": args.common_scale_boundary,
                      "K": 256, "N": 128}, "eligible_layers": list(layers),
         "source_sha256": {name: digest(ROOT / "scripts" / name) for name in (
             "wan_temporal_decoder.py", "temporal_convolution.py", "causal_video_samples.py",
@@ -154,7 +161,8 @@ def main():
     prepared = {name: prepare(layer.weight, bits=args.weight_bits) for name, layer in layers.items()}
     for bits in dict.fromkeys(args.bits or [6, 7, 8]):
         prefix = "auto" if args.headroom_policy == "dynamic" else "weights"
-        label = (f"common{args.common_scale_spread}-w{args.weight_bits}" if args.common_scale_spread is not None
+        boundary = "-nearest" if args.common_scale_boundary == "nearest" else ""
+        label = (f"common{args.common_scale_spread}{boundary}-w{args.weight_bits}" if args.common_scale_spread is not None
                  else f"{prefix}{args.headroom_minimum}-w{args.weight_bits}" if args.headroom_minimum is not None
                  else f"a{bits}-single{args.singleton_bits}-w{args.weight_bits}" if args.singleton_bits is not None
                  else f"a{bits}-w{args.weight_bits}")
@@ -164,7 +172,8 @@ def main():
         with changed(layers, prepared, case, bits=bits, tile_batch=args.tile_batch,
                      force_direct=args.force_direct, zero_aware=args.zero_aware,
                      minimum_bits=args.headroom_minimum, singleton_bits=args.singleton_bits,
-                     headroom_policy=args.headroom_policy, common_scale_spread=args.common_scale_spread):
+                     headroom_policy=args.headroom_policy, common_scale_spread=args.common_scale_spread,
+                     common_scale_boundary=args.common_scale_boundary):
             raw = model.decode(latent, return_dict=False)[0].float().cpu().numpy()
         arrays_path = args.output / f"{case['case']}.npz"
         np.savez_compressed(arrays_path, raw=raw, images=images(raw))
