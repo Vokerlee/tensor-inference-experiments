@@ -107,3 +107,5 @@ required before ranking. No task-quality or hardware-energy win is claimed.
 [Explicit native-GEMM replay](../../reports/statistics/2026-12-01-sana-own-engine-complete) preserves six complete original/five/hybrid arrays and all changed-call counters against the matched Torch control. Backend equality does not improve the earlier unfavorable comparison with the two-dimensional F2 baseline.
 
 [Exact factor-normalization pilot](../../reports/statistics/2026-12-01-sana-exact-factor) preserves every complete matched A8 output but reduces fixed-five issues by only 0.1844% on the first input. This weak result is retained; controller and weight-storage overhead can exceed the marginal benefit.
+
+[Prepared-weight scale control linear63](../../reports/statistics/2026-12-01-sana-common-weight-linear63) preserves matched A8 direct outputs and gives 48.5074 dB / 98,705,642 vectors on the same first native1024 input. Known scale-format controls improve some tradeoffs but do not beat the existing two-dimensional F2 baseline in these two measured metrics.
