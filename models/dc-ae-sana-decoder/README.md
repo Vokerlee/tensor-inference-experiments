@@ -74,3 +74,16 @@ across cache boundaries or acceptable quantization error.
 [Complete immutable profile](../../reports/statistics/2026-11-30-decoder-geometry/sana-decoder-meta-20261130-clean.json.gz),
 [archive and hashes](../../reports/statistics/2026-11-30-decoder-geometry/README.md),
 [reproduction](../../docs/generative-decoder-profiles.md).
+
+## Matched INT8 scale controls,2026-12-01
+
+[Four-input full-decoder controls](../../reports/2026-12-01-winograd-scale-formats.md)
+keep K256/N128 INT8 products while changing scale representation. F2 linear
+and three-fraction-bit dyadic scales give45.8708 and45.6522dB image PSNR;
+F4 strict POT/dyadic/linear scales give32.7001/35.0977/35.6295dB. Finer
+scales improve F4 but do not recover F2 quality in these conditions.
+Source-storage quantization is disabled, transforms remain FP32, and all
+inputs are reused development captures. Logical metadata and product counts
+are explicit conditional formats, not measured physical traffic or energy.
+[Preserved statistics](../../reports/statistics/2026-12-01-winograd-scale-formats)
+retain complete outputs and the interrupted F4 process separately.

@@ -21,3 +21,27 @@ across cache boundaries or acceptable quantization error.
 [Complete immutable profile](../../reports/statistics/2026-11-30-decoder-geometry/wan22-decoder-meta-20261130-clean.json.gz),
 [archive and hashes](../../reports/statistics/2026-11-30-decoder-geometry/README.md),
 [reproduction](../../docs/generative-decoder-profiles.md).
+
+## Real encoded-video integer controls,2026-12-01
+
+[Complete measured controls](../../reports/2026-12-01-wan-temporal-controls.md)
+use nine resized256x256 RGB frames from a real short clip, its encoded
+posterior mode, and actual pretrained weights. Native instrumentation is
+bit-identical to the unmodified decode. All100 decoder Conv3d call shapes/MACs
+match the archived complete-path meta profile; that earlier profile also
+includes other operations. Within-call temporal pairs cover70.9983% of its
+full matrix/convolution MAC denominator, not an energy share.
+
+| Current source / prepared weights | Image PSNR vs native, dB | Fewer partial vectors vs matched zero-aware direct |
+|---|---:|---:|
+| INT6 / INT7 | 38.9229 | 15.8300% |
+| INT7 / INT7 | 44.3883 | 10.9706% |
+| INT8 / INT7 | 47.9898 | 0.2337% |
+
+Guarded/forced-direct full raw and image arrays are byte-identical at each
+source precision. Narrower source formats trade fidelity for representable
+transforms. Conditional work excludes no transform/queue/weight cost by
+assertion: those costs remain unpriced, so the percentages are not energy
+or speedups. One clip is a feasibility witness, not a population/task-quality
+evaluation. [Preserved inputs, outputs, masks and hashes](../../reports/statistics/2026-12-01-wan-temporal-controls)
+include all nine complete video cases and unfavorable outcomes.
