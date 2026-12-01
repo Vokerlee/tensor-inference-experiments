@@ -1,0 +1,3772 @@
+{
+  "schema": 1,
+  "campaign": "wan-bear-cache-residual-moments-all-paired-20261201",
+  "layer_audits": [
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 576,
+      "source_values": 73728,
+      "output_scalars_per_variant": 4096
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 1152,
+      "source_values": 147456,
+      "output_scalars_per_variant": 8192
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 288,
+      "source_values": 36864,
+      "output_scalars_per_variant": 4096
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 288,
+      "source_values": 36864,
+      "output_scalars_per_variant": 4096
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 288,
+      "source_values": 36864,
+      "output_scalars_per_variant": 4096
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 288,
+      "source_values": 36864,
+      "output_scalars_per_variant": 4096
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 288,
+      "source_values": 36864,
+      "output_scalars_per_variant": 4096
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 576,
+      "source_values": 73728,
+      "output_scalars_per_variant": 8192
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 576,
+      "source_values": 73728,
+      "output_scalars_per_variant": 8192
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 576,
+      "source_values": 73728,
+      "output_scalars_per_variant": 8192
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 576,
+      "source_values": 73728,
+      "output_scalars_per_variant": 8192
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 576,
+      "source_values": 73728,
+      "output_scalars_per_variant": 8192
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 1152,
+      "source_values": 147456,
+      "output_scalars_per_variant": 16384
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 1152,
+      "source_values": 147456,
+      "output_scalars_per_variant": 16384
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 1152,
+      "source_values": 147456,
+      "output_scalars_per_variant": 16384
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 1152,
+      "source_values": 147456,
+      "output_scalars_per_variant": 16384
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 1152,
+      "source_values": 147456,
+      "output_scalars_per_variant": 16384
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 1152,
+      "source_values": 147456,
+      "output_scalars_per_variant": 16384
+    }
+  ],
+  "checked_moment_cases": 90,
+  "checked_uniform_cases": 72,
+  "uniform_comparisons": [
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "ones",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9888279114094155,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "ones",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.9984412011401194,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "ones",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 3.9605522452157764,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "ones",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.162408769630233,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 1.002859939175314,
+      "moment_dominates": false,
+      "uniform_dominates": true
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.0268002129553744,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.016754723353703,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.391762498426175,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "principal1",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9901418100965189,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "principal1",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.001096616951237,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "principal1",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 3.96581480337696,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "principal1",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.1838844656718,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "principal2",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.969423341992892,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "principal2",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.9592241740265837,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "principal2",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 3.882831127027966,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "principal2",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 15.845240757593139,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "principal4",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9554735169928831,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "principal4",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.9310312956631717,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "principal4",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 3.8269578956125985,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "basis": "principal4",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 15.617230634382121,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "ones",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9885051446521502,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "ones",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.2481534077681293,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "ones",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.238398628470041,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "ones",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 18.222738040741817,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9958802930502468,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.264926679099773,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.270020941236309,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 18.35869625805327,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "principal1",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9842332983393334,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "principal1",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.238437964305262,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "principal1",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.220082297339919,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "principal1",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 18.14398808508411,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "principal2",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9732112364276676,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "principal2",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.213370531746717,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "principal2",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.172823168399567,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "principal2",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.94080032428009,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "principal4",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9467135586983508,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "principal4",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.1531069662939872,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "principal4",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.0592094744768135,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "basis": "principal4",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.452325132662093,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "ones",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9955478849355036,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "ones",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 3.196839040465747,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "ones",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 5.973546807459264,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "ones",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 23.934960585049264,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9480544529874533,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 3.0443312005971834,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 5.688573836212441,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 22.793123573563925,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "principal1",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9107252427841348,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "principal1",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.924462052830924,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "principal1",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 5.464588844823047,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "principal1",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 21.89565476427071,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "principal2",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.7862962982199291,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "principal2",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.524903866061665,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "principal2",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.717982743997279,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "principal2",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 18.904134287105027,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "principal4",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.7640780890951402,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "principal4",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.453558188556701,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "principal4",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.584667697887324,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "basis": "principal4",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 18.36996414047601,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "ones",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9972298924359534,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "ones",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.073649620575301,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "ones",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.2838230007174465,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "ones",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 18.013840402541405,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9856011104143843,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.0494686171680767,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.233868978809176,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.803779487800078,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "principal1",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9950422753737889,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "principal1",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.069100668196988,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "principal1",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.274425604631805,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "principal1",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.97432355199509,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "principal2",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.985118912598392,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "principal2",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.048465930299423,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "principal2",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.231797590746392,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "principal2",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.795069124657516,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "principal4",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9650406794467582,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "principal4",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.0067150553281516,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "principal4",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.1455470705392266,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "basis": "principal4",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.432378344625793,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "ones",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 1.019734761434594,
+      "moment_dominates": false,
+      "uniform_dominates": true
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "ones",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 3.8396768545250373,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "ones",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 5.688126694619685,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "ones",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 30.98287336888982,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.845664322113877,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 3.1842375558034046,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.717153898466895,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 25.694044760994302,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "principal1",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.5202129634524922,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "principal1",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.9587933556195931,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "principal1",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 2.9017714764753846,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "principal1",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 15.805769285366534,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "principal2",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.493777481739619,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "principal2",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.859254033131125,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "principal2",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 2.7543131619185854,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "principal2",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 15.002572990279669,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "principal4",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.4730671197071497,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "principal4",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.781271894292361,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "principal4",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 2.6387898242945966,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "basis": "principal4",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 14.373324534168255,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "ones",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9981853947467015,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "ones",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.309242257828239,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "ones",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.677668176132274,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "ones",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 18.334724997150776,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9910325219533869,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.292694514086323,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.644148585874493,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 18.203340630784343,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "principal1",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9845295626944701,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "principal1",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.2776503064665183,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "principal1",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.613674602047232,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "principal1",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 18.08389391246187,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "principal2",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9872749689581403,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "principal2",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.2840016397883027,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "principal2",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.6265400472618285,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "principal2",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 18.13432168781779,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "principal4",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9469564037561693,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "principal4",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.1907270486858947,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "principal4",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.43760032690013,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "basis": "principal4",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.393748033716772,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "ones",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9742766261566208,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "ones",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.4118338612331334,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "ones",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 3.0405897800788373,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "ones",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 19.934861013183365,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.8144089633551884,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.0160794808968943,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 2.541663737280616,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.663778085718473,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "principal1",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.6572781356586033,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "principal1",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.6271001697774148,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "principal1",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 2.051278998488,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "principal1",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 13.448694066537312,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "principal2",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.6404867736212434,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "principal2",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.5855329449762945,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "principal2",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 1.998875356202331,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "principal2",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 13.105122785599077,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "principal4",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.6287377621875228,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "principal4",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.5564481215790151,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "principal4",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 1.9622082299136443,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "basis": "principal4",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 12.864724007997825,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "ones",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9980261804207163,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "ones",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.223487685082275,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "ones",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.272961892040878,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "ones",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.54124767491899,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9855043246167267,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.1955904287569847,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.219350660474263,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.321164296029252,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "principal1",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9704645996643749,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "principal1",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.1620836492008797,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "principal1",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.154959392139915,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "principal1",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.056827001550015,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "principal2",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9619431416000741,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "principal2",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.1430988195074034,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "principal2",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.11847551397348,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "principal2",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.907054370941946,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "principal4",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9393927218070981,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "principal4",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.092859074612153,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "principal4",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.021927861902578,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "basis": "principal4",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.510709559030058,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "ones",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9855821456161112,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "ones",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.6909622531264068,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "ones",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 3.942172829892183,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "ones",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.37135306549779,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9979806279730271,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.7122343162972475,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 3.9917647999747756,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.577302344352194,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "principal1",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.982614260182025,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "principal1",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.685870255201154,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "principal1",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 3.9303017571738623,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "principal1",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.322053978135568,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "principal2",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9480343003993069,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "principal2",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.6265414544844443,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "principal2",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 3.7919873827500252,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "principal2",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 15.747651597662559,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "principal4",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9286346532084799,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "principal4",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.5932575001539289,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "principal4",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 3.714391859733154,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "basis": "principal4",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 15.425407049179405,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "ones",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9914853835366901,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "ones",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.3154667557424014,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "ones",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.49470569044197,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "ones",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 19.05730419838841,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9906220271920312,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.313450515314039,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.490791832769782,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 19.040709657747698,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "principal1",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9858841490687122,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "principal1",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.3023859051145705,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "principal1",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.469313585974513,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "principal1",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 18.949643076081202,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "principal2",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9637013594935125,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "principal2",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.2505812969338757,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "principal2",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.368752234098732,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "principal2",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 18.52326849111711,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "principal4",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9313033557526599,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "principal4",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.17492057428482,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "principal4",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.221882200318166,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "basis": "principal4",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.90054764927516,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "ones",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9881215640376687,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "ones",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.0212874522128605,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "ones",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.0703824127120996,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "ones",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.673719736357466,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9924442633057272,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.030129904506395,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.088188965788678,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.746661648287457,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "principal1",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9863508930846295,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "principal1",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.01766539283309,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "principal1",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.063088464104704,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "principal1",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.643841154317776,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "principal2",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9511607009600771,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "principal2",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.9456808350913606,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "principal2",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 3.9181290336694037,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "principal2",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.050036280193005,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "principal4",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9144614378487272,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "principal4",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.8706093431493003,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "principal4",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 3.766953266876566,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "basis": "principal4",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 15.430767103282133,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "ones",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9907321569563309,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "ones",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.348791728369696,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "ones",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.190896564626903,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "ones",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 18.198011590793694,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9930556681723571,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.354300224169149,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.200725250518185,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 18.240690415482785,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "principal1",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9888705120609813,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "principal1",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.3443782084282496,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "principal1",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.1830216196766505,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "principal1",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 18.16381644012089,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "principal2",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9679021830472639,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "principal2",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.2946672573913345,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "principal2",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.094323481221629,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "principal2",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.778665022805964,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "principal4",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9442301831893863,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "principal4",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.2385465419489643,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "principal4",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 3.994188543452974,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "basis": "principal4",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.343851915382107,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "ones",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.8830608688944853,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "ones",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.2624922295844836,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "ones",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 3.2880063618582502,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "ones",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.216330801417346,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9059219487583672,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.2951762004235423,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 3.373127760256864,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.636146520365966,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "principal1",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.841342024258542,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "principal1",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.2028477373015694,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "principal1",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 3.1326695879118693,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "principal1",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 15.450215339731965,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "principal2",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.684570047933724,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "principal2",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 0.9787143747005652,
+      "moment_dominates": true,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "principal2",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 2.548941700430667,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "principal2",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 12.571290094569747,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "principal4",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.6487823879737507,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "principal4",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 0.9275495635239115,
+      "moment_dominates": true,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "principal4",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 2.415689217199557,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "basis": "principal4",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 11.914093571700258,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "ones",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9944908433495757,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "ones",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.4466590270831614,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "ones",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 5.075756662368168,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "ones",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 21.061470508907885,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9458971435418666,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.3271081884917715,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.827740506968135,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 20.032346126051166,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "principal1",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.8880852873022956,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "principal1",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.1848787241514342,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "principal1",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.532676036104299,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "principal1",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 18.80799829681033,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "principal2",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.8632384396903209,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "principal2",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.1237501934958445,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "principal2",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.405860839012538,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "principal2",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 18.281788174597082,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "principal4",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.8127058306720396,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "principal4",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.9994292257931963,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "principal4",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.147948733932223,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "basis": "principal4",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.211601292843564,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "ones",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9537960323619005,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "ones",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.1151910762665125,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "ones",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 2.2829526617146025,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "ones",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 15.45863929897189,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9262250215350643,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.054048070753942,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 2.216960237320238,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 15.011782427042283,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "principal1",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9007591222317652,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "principal1",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.9975734775203633,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "principal1",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 2.1560064897423032,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "principal1",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 14.599044128290092,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "principal2",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.8722716324221671,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "principal2",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.9343980372941327,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "principal2",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 2.087820432682136,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "principal2",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 14.137333432755744,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "principal4",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.8560714581258353,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "principal4",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.898471630659049,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "principal4",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 2.0490446045436332,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "basis": "principal4",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 13.874769275923054,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "ones",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9960508075390329,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "ones",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.0764781205310214,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "ones",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.249887050849074,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "ones",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.450722834482256,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.992309213033296,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.0686779771364714,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.233922650319399,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.385170426729125,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "principal1",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9895337446864976,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "principal1",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.062891927616977,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "principal1",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.2220804562286744,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "principal1",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.33654446459018,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "principal2",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.980585756596424,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "principal2",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.044237958009024,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "principal2",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.183901742424795,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "principal2",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.17977649763082,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "principal4",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9642451405271153,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "principal4",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.010172495196187,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "principal4",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.114180627688256,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "basis": "principal4",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.893490336511455,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "ones",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 1.027563008108492,
+      "moment_dominates": false,
+      "uniform_dominates": true
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "ones",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.300224838398382,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "ones",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 3.429678528283841,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "ones",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 18.09960157294866,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9227514311930411,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.0656015689052394,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 3.079850817451593,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "weight-sign",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.253439568835496,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "principal1",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.8415475700594706,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "principal1",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.8838247465796436,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "principal1",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 2.8088181540082,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "principal1",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 14.823106322986012,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "principal2",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.7011140930091132,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "principal2",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.5694609854235246,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "principal2",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 2.3400958692517215,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "principal2",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 12.349496469324436,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "principal4",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.6887821331431132,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "principal4",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.541855592697174,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "principal4",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 2.298935709115232,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "basis": "principal4",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 12.13228004714215,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "ones",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.989473937119418,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "ones",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.017407702764206,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "ones",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.130254264859685,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "ones",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 17.010574038688347,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9879042623080293,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.0142073415050206,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.123702140704647,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "weight-sign",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.983588922058065,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "principal1",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9869244315483394,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "principal1",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 2.012209594977448,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "principal1",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.119612138914572,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "principal1",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.15625,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.966744129024292,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "principal2",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9787368873177279,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "principal2",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.9955162651403382,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "principal2",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.085435756689025,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "principal2",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.21875,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.82598769057245,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "principal4",
+      "uniform_bits": 4,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 4.09375,
+      "output_error_l2_ratio": 0.9649495471202911,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "principal4",
+      "uniform_bits": 5,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 5.09375,
+      "output_error_l2_ratio": 1.9674056850922024,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "principal4",
+      "uniform_bits": 6,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 6.09375,
+      "output_error_l2_ratio": 4.027884750527797,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "basis": "principal4",
+      "uniform_bits": 8,
+      "proposed_bits_per_value": 4.34375,
+      "uniform_bits_per_value": 8.09375,
+      "output_error_l2_ratio": 16.588962173854085,
+      "moment_dominates": false,
+      "uniform_dominates": false
+    }
+  ],
+  "archive_provenance": [
+    {
+      "archive": "wan-bear-cache-residual-moments-all-paired-evidence-20261201",
+      "index_sha256": "c85cf5b30cc38585ba88b59c44a38e2456038133be1b8148facf44f142f774ae"
+    },
+    {
+      "archive": "2026-12-01-wan-temporal-controls",
+      "index_sha256": "146ecadacce496817295f6bd64b4c16c19ec966a0fcc568aa50a220ea34ddb0b"
+    }
+  ],
+  "limitations": [
+    "Independent NumPy original-value rounding, W7 physical grouping, moment codes and local output errors",
+    "Prepared principal spaces checked through Gram spectra, orthogonality and invariant subspaces, independent of eigenvector signs",
+    "Only18 native layers have paired sample arrays; this is not all28 persistent-cache layers",
+    "Rates include proposed source bits, moments and class12 headers, not coefficient bandwidth or native format padding",
+    "Offline FP64 local error excludes final A8 receiving rounding and nonlinear full-network suffixes",
+    "No native moment payload, target timing, energy, task-quality or novelty claim"
+  ]
+}
