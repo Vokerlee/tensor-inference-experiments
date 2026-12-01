@@ -114,3 +114,14 @@ def test_packed_continuation_cells_preserve_dynamic_outputs_and_precision_decisi
         assert old[key] == current[key]
     assert current["source_payload_bytes"] / current["source_bf16_bytes_equivalent"] == .59375
     assert current["receiver_groups_from_headers"] == old["activation_groups_observed"]
+
+
+def test_plain_source_cells_use_smaller_payload_when_continuation_is_unnecessary():
+    source = torch.ones(1, 7, 3, 2, 3, dtype=torch.bfloat16)
+    padded = padded_source(source, None, (1, 1, 1, 1, 2, 0))
+    weights = prepare(torch.ones(7, 7, 3, 3, 3))
+    arguments = dict(bits=8, zero_aware=True, adaptive_minimum_bits=7)
+    actual, stats = convolution(padded, weights, **arguments, source_codec="cells8")
+    expected, _ = convolution(padded, weights, **arguments)
+    torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+    assert stats["source_payload_bytes"] / stats["source_bf16_bytes_equivalent"] == .53125
