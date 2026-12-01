@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independently audit complete header-selected and five-product video paths."""
+"""Independently audit complete header, five-product and hybrid video paths."""
 
 import argparse
 import hashlib
@@ -52,9 +52,12 @@ def generate(archive, reference_archives, capture_archive, output):
         settings = report["settings"]
         header = settings.get("header_source_spread") is not None
         five = settings.get("temporal_algorithm") == "two-tap"
-        if (header == five or (header and settings.get("source_codec") not in ("cells8", "continuation9"))
-                or (five and (settings.get("source_codec", "bf16") != "bf16" or settings["weight_bits"] != 7))):
-            raise ValueError("one supported header-source or raw-source W7 five-product policy required")
+        hybrid = settings.get("temporal_algorithm") == "hybrid"
+        if (sum((header, five, hybrid)) != 1
+                or (header and settings.get("source_codec") not in ("cells8", "continuation9"))
+                or ((five or hybrid) and (settings.get("source_codec", "bf16") != "bf16" or settings["weight_bits"] != 7))
+                or (hybrid and settings.get("headroom_minimum") not in (6, 7, 8))):
+            raise ValueError("one supported header-source or raw-source W7 five/hybrid policy required")
         for case in report["cases"]:
             if five and case["case"] != "a8-w7":
                 raise ValueError("five-product identity audit requires fixed A8/W7")
@@ -65,14 +68,14 @@ def generate(archive, reference_archives, capture_archive, output):
             arrays[key] = case_arrays(case, attachments, native)
             ledger = audit_case(report, case, capture)
             rows.append({"campaign": campaign, "case": case["case"], "source_commit": commit,
-                         "algorithm": "header-source" if header else "two-tap",
+                         "algorithm": "header-source" if header else settings["temporal_algorithm"],
                          "source_codec": settings.get("source_codec", "bf16"),
                          "force_direct": settings["force_direct"], "k_order": settings.get("k_order", "channel-major"),
                          "header_spread": settings.get("header_source_spread"),
                          "psnr_vs_native": case["image_vs_original"]["psnr_unit_range"],
                          "integer_partial_vectors": sum(row["integer_partial_vectors"] for row in case["calls"]),
                          "direct_reuse_partial_vectors": (sum(row["direct_reuse_partial_vectors"] for row in case["calls"])
-                                                           if five else None),
+                                                           if five or hybrid else None),
                          "source_values_max_observed": sum(row["source_values_max_observed"] for row in ledger),
                          "source_payload_bytes": sum(row.get("source_payload_bytes", 0) for row in ledger)})
             ledgers.extend({"campaign": campaign, "case": case["case"], "call_index": index, **row}
@@ -92,8 +95,10 @@ def generate(archive, reference_archives, capture_archive, output):
         elif (not settings["force_direct"] and settings.get("source_codec") == "continuation9"
               and settings.get("header_source_spread") is not None):
             raise ValueError("continuation header policy requires a complete selected-direct comparator")
-        if settings.get("temporal_algorithm") != "two-tap":
+        algorithm = settings.get("temporal_algorithm")
+        if algorithm not in ("two-tap", "hybrid"):
             continue
+        minimum = settings.get("headroom_minimum")
         baseline = []
         for name, _, reference in reports:
             config = reference.get("settings", {})
@@ -101,20 +106,30 @@ def generate(archive, reference_archives, capture_archive, output):
                     or config.get("temporal_algorithm", "full-f2") != "full-f2"
                     or config.get("k_order", "channel-major") != settings["k_order"]
                     or config.get("source_codec", "bf16") != "bf16" or config.get("weight_bits") != 7
-                    or not config.get("zero_aware", False) or config.get("headroom_minimum") is not None
+                    or not config.get("zero_aware", False)
+                    or config.get("headroom_policy", "dynamic") != "dynamic"
+                    or config.get("singleton_bits") is not None
+                    or config.get("headroom_minimum") != (minimum if algorithm == "hybrid" and minimum != 8 else None)
                     or config.get("common_scale_spread") is not None or config.get("header_source_spread") is not None):
                 continue
             for control in reference.get("cases", []):
-                if control["case"] == "a8-w7":
+                label = f"auto{minimum}-w7" if algorithm == "hybrid" and minimum != 8 else "a8-w7"
+                if control["case"] == label:
                     baseline.append((not config["force_direct"], name, reference, control))
         if not baseline:
-            raise ValueError("five-product policy requires a matched original raw-source A8/W7 reference")
+            raise ValueError("five/hybrid policy requires a matched original raw-source precision reference")
         _, other_name, reference, control = sorted(baseline, key=lambda row: row[:2])[0]
         validate_reference(reference, capture, capture_entry)
         verify_source(reference, root)
         audit_case(reference, control, capture)
         contrasts.extend(exact_contrast(arrays[key], case_arrays(control, attachments, native), campaign=campaign,
-                                        reference=other_name, case=case["case"], purpose="original-A8"))
+                                        reference=other_name, case=case["case"],
+                                        purpose="original-selected-precision" if algorithm == "hybrid" else "original-A8"))
+        if algorithm == "hybrid" and minimum != 8:
+            for actual, expected in zip(case["calls"], control["calls"]):
+                if (actual["selected_precision_row_k_n_groups"] != expected["selected_precision_row_k_n_groups"]
+                        or actual["integer_partial_vectors"] > expected["integer_partial_vectors"]):
+                    raise ValueError("hybrid changed precision choices or increased original matrix work")
     output.mkdir(parents=True, exist_ok=False)
     write_table(output / "cases.csv", rows)
     write_table(output / "contrasts.csv", contrasts)
