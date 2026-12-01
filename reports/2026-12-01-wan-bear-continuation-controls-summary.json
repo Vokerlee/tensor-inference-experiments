@@ -1,0 +1,26 @@
+{
+  "campaigns": 3,
+  "cases": 3,
+  "array_contrasts": 6,
+  "archive_provenance": [
+    {
+      "archive": "2026-12-01-wan-temporal-controls",
+      "index_sha256": "146ecadacce496817295f6bd64b4c16c19ec966a0fcc568aa50a220ea34ddb0b"
+    },
+    {
+      "archive": "2026-12-01-wan-headroom-controls",
+      "index_sha256": "83962b29415e922780366300eb23ccf0f6aca89e155bfc3647b355952a5f855b"
+    },
+    {
+      "archive": "2026-12-01-wan-bear-continuation-controls",
+      "index_sha256": "4063f0bd2c232de505d265c13898b4b95626efabf7ecf72fa8d58d7aa4403d4d"
+    }
+  ],
+  "limitations": [
+    "Recalculates preserved outputs and geometry ledgers; not every intermediate activation or individual controller mask is archived",
+    "Equal per-call aggregate precision/path counters are distinct from an independently checked complete decision trace",
+    "Legacy observer-value counts are derived from recorded group counts and their declared width",
+    "Producer payload is per supplied padded native-call source; window payload is a sum of lowered batches",
+    "Neither byte volume nor observer visits establishes cache traffic, buffer liveness, target cycles or energy"
+  ]
+}
