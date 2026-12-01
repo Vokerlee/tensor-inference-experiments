@@ -20,7 +20,7 @@ from temporal_convolution import convolution, prepare
 @contextmanager
 def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aware, minimum_bits,
             singleton_bits, headroom_policy, common_scale_spread=None,
-            common_scale_boundary="containing"):
+            common_scale_boundary="containing", source_codec="bf16"):
     original = {name: layer.forward for name, layer in layers.items()}
 
     def replacement(name, layer):
@@ -31,7 +31,7 @@ def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aw
                                         adaptive_minimum_bits=minimum_bits, singleton_bits=singleton_bits,
                                         headroom_policy=headroom_policy,
                                         common_scale_spread=common_scale_spread,
-                                        common_scale_boundary=common_scale_boundary)
+                                        common_scale_boundary=common_scale_boundary, source_codec=source_codec)
             record["calls"].append({"layer": name, "input_shape": list(values.shape),
                                     "cache_shape": list(cache_x.shape) if cache_x is not None else None,
                                     "output_shape": list(output.shape), **stats})
@@ -75,6 +75,8 @@ def main():
                         help="recode stored INT8 sources using header-certified shared headroom")
     parser.add_argument("--common-scale-boundary", choices=("containing", "nearest"), default="containing",
                         help="nearest resolves the outer half-step to the legal INT7 endpoint")
+    parser.add_argument("--source-codec", choices=("bf16", "continuation9"), default="bf16",
+                        help="continuation9 regenerates raw-RNE candidates from packed source cells")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.tile_batch < 1:
@@ -129,13 +131,14 @@ def main():
                      "singleton_bits": args.singleton_bits,
                      "common_scale_spread": args.common_scale_spread,
                      "common_scale_boundary": args.common_scale_boundary,
+                     "source_codec": args.source_codec,
                      "K": 256, "N": 128}, "eligible_layers": list(layers),
         "source_sha256": {name: digest(ROOT / "scripts" / name) for name in (
             "wan_temporal_decoder.py", "temporal_convolution.py", "causal_video_samples.py",
             "temporal_source_screen.py", "exact_temporal_winograd.py", "probe_temporal_weight_guard.py",
             "winograd_input_encoding.py", "winograd_streaming.py", "activation_pilot.py",
             "sana_decoder_feedback.py", "zero_aware_temporal.py", "headroom_temporal.py",
-            "common_scale_source.py", "producer_grid_winograd.py")},
+            "common_scale_source.py", "producer_grid_winograd.py", "continuation_codec.py")},
         "cases": [], "limitations": [
             "All selected decoder 3x3x3 convolutions change, including singleton native chunks",
             "Per-frame spatial-window/K scaling is not a globally encoded shared producer format",
@@ -149,6 +152,8 @@ def main():
             "Reference may encode several candidates; candidate encoding/guard work must be charged separately",
             "Common-scale mode rounds stored INT8 codes, with a conservative header certificate; it is not raw-source INT7 quantization",
             "Common-scale reference recomputes magnitude headers and recodes all pairs before N reuse; oracle assertions remain instrumented",
+            "Continuation cells are encoded after spatial lowering here; payload savings do not demonstrate persistent producer-cache compression",
+            "Continuation payload includes packed side bits and BF16 max headers; raw values remain alive for other consumers in this reference",
         ],
     }
     path = args.output / "report.json"
@@ -173,7 +178,7 @@ def main():
                      force_direct=args.force_direct, zero_aware=args.zero_aware,
                      minimum_bits=args.headroom_minimum, singleton_bits=args.singleton_bits,
                      headroom_policy=args.headroom_policy, common_scale_spread=args.common_scale_spread,
-                     common_scale_boundary=args.common_scale_boundary):
+                     common_scale_boundary=args.common_scale_boundary, source_codec=args.source_codec):
             raw = model.decode(latent, return_dict=False)[0].float().cpu().numpy()
         arrays_path = args.output / f"{case['case']}.npz"
         np.savez_compressed(arrays_path, raw=raw, images=images(raw))

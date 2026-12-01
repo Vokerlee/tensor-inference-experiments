@@ -99,3 +99,18 @@ def test_common_scale_reuses_source_headers_across_n_and_keeps_native_tail(bound
     assert sum(stats["selected_precision_row_k_n_groups"].values()) == 3 * 6 * 2
     tail, _ = convolution(padded[:, :, -3:], weights, bits=8, zero_aware=True)
     torch.testing.assert_close(actual[:, :, -1:], tail, rtol=0, atol=0)
+
+
+def test_packed_continuation_cells_preserve_dynamic_outputs_and_precision_decisions():
+    generator = torch.Generator().manual_seed(1613)
+    source = torch.randn(1, 33, 5, 2, 3, generator=generator).bfloat16()
+    padded = padded_source(source, None, (1, 1, 1, 1, 2, 0))
+    weights = prepare(torch.randn(7, 33, 3, 3, 3, generator=generator), bits=7)
+    arguments = dict(bits=8, tile_batch=4, zero_aware=True, adaptive_minimum_bits=6)
+    original, old = convolution(padded, weights, **arguments)
+    encoded, current = convolution(padded, weights, **arguments, source_codec="continuation9")
+    torch.testing.assert_close(encoded, original, rtol=0, atol=0)
+    for key in ("selected_precision_row_k_n_groups", "integer_partial_vectors", "fast_rows_k_n_groups"):
+        assert old[key] == current[key]
+    assert current["source_payload_bytes"] / current["source_bf16_bytes_equivalent"] == .59375
+    assert current["receiver_groups_from_headers"] == old["activation_groups_observed"]
