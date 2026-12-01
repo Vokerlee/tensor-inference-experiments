@@ -1,0 +1,504 @@
+{
+  "cases": [
+    {
+      "campaign": "wan-heldout-vtest-capture-20261201",
+      "case": "native",
+      "metrics": {
+        "vs_input": {
+          "rmse": 0.029921241205060116,
+          "mean_error": 0.00041414865481308107,
+          "maximum_absolute_error": 0.8274662990196079,
+          "relative_mse": 0.0031673494600267353,
+          "psnr_unit_range": 30.480407897082106,
+          "identical": false
+        },
+        "vs_native": {
+          "rmse": 0.0,
+          "mean_error": 0.0,
+          "maximum_absolute_error": 0.0,
+          "relative_mse": 0.0,
+          "psnr_unit_range": null,
+          "identical": true
+        },
+        "temporal_delta_vs_native": {
+          "rmse": 0.0,
+          "mean_error": 0.0,
+          "maximum_absolute_error": 0.0,
+          "relative_mse": 0.0,
+          "psnr_unit_range": null,
+          "identical": true
+        }
+      }
+    },
+    {
+      "campaign": "wan-heldout-vtest-uniform-20261201",
+      "case": "a6-w7",
+      "metrics": {
+        "vs_input": {
+          "rmse": 0.03295738224155149,
+          "mean_error": 0.00016445817511066135,
+          "maximum_absolute_error": 0.8313725490196079,
+          "relative_mse": 0.0038427505225862722,
+          "psnr_unit_range": 29.640945820079907,
+          "identical": false
+        },
+        "vs_native": {
+          "rmse": 0.015280729414566511,
+          "mean_error": -0.0002496904797024197,
+          "maximum_absolute_error": 0.564453125,
+          "relative_mse": 0.0008252141490105831,
+          "psnr_unit_range": 36.31711829065097,
+          "identical": false
+        },
+        "temporal_delta_vs_native": {
+          "rmse": 0.011404500080922822,
+          "mean_error": 7.47715433438619e-05,
+          "maximum_absolute_error": 0.576171875,
+          "relative_mse": 0.046802489695004265,
+          "psnr_unit_range": 38.85847494751891,
+          "identical": false
+        }
+      }
+    },
+    {
+      "campaign": "wan-heldout-vtest-uniform-20261201",
+      "case": "a7-w7",
+      "metrics": {
+        "vs_input": {
+          "rmse": 0.031125043435370186,
+          "mean_error": 0.0007205375009632321,
+          "maximum_absolute_error": 0.8313725490196079,
+          "relative_mse": 0.0034273361730097884,
+          "psnr_unit_range": 30.137800676652866,
+          "identical": false
+        },
+        "vs_native": {
+          "rmse": 0.008549114112222105,
+          "mean_error": 0.000306388846150151,
+          "maximum_absolute_error": 0.20703125,
+          "relative_mse": 0.00025829780930202746,
+          "psnr_unit_range": 41.36157771972114,
+          "identical": false
+        },
+        "temporal_delta_vs_native": {
+          "rmse": 0.006548656290133442,
+          "mean_error": 6.13840917746226e-05,
+          "maximum_absolute_error": 0.22265625,
+          "relative_mse": 0.01543195132338987,
+          "psnr_unit_range": 43.676956063207896,
+          "identical": false
+        }
+      }
+    },
+    {
+      "campaign": "wan-heldout-vtest-uniform-20261201",
+      "case": "a8-w7",
+      "metrics": {
+        "vs_input": {
+          "rmse": 0.030226857786687263,
+          "mean_error": 0.0005939151596659411,
+          "maximum_absolute_error": 0.8313725490196079,
+          "relative_mse": 0.003232382730048818,
+          "psnr_unit_range": 30.392139945514558,
+          "identical": false
+        },
+        "vs_native": {
+          "rmse": 0.005575124914553744,
+          "mean_error": 0.00017976650485286005,
+          "maximum_absolute_error": 0.1640625,
+          "relative_mse": 0.00010984687334617597,
+          "psnr_unit_range": 45.074907950013454,
+          "identical": false
+        },
+        "temporal_delta_vs_native": {
+          "rmse": 0.004526775517267009,
+          "mean_error": 7.72873560587565e-06,
+          "maximum_absolute_error": 0.171875,
+          "relative_mse": 0.007373851170606877,
+          "psnr_unit_range": 46.88422083255788,
+          "identical": false
+        }
+      }
+    },
+    {
+      "campaign": "wan-heldout-vtest-headroom6-auto-20261201",
+      "case": "auto6-w7",
+      "metrics": {
+        "vs_input": {
+          "rmse": 0.030582404888344215,
+          "mean_error": 0.0006602275345579993,
+          "maximum_absolute_error": 0.8313725490196079,
+          "relative_mse": 0.003308872552450726,
+          "psnr_unit_range": 30.2905673250591,
+          "identical": false
+        },
+        "vs_native": {
+          "rmse": 0.006805096479052787,
+          "mean_error": 0.00024607887974491824,
+          "maximum_absolute_error": 0.212890625,
+          "relative_mse": 0.00016366170389760874,
+          "psnr_unit_range": 43.34331426439817,
+          "identical": false
+        },
+        "temporal_delta_vs_native": {
+          "rmse": 0.005874647412965508,
+          "mean_error": 1.2914339701334635e-05,
+          "maximum_absolute_error": 0.228515625,
+          "relative_mse": 0.012418812301687673,
+          "psnr_unit_range": 44.620363878821834,
+          "identical": false
+        }
+      }
+    },
+    {
+      "campaign": "wan-heldout-vtest-headroom7-auto-20261201",
+      "case": "auto7-w7",
+      "metrics": {
+        "vs_input": {
+          "rmse": 0.030455980224162387,
+          "mean_error": 0.0007062379051657286,
+          "maximum_absolute_error": 0.8313725490196079,
+          "relative_mse": 0.0032815719886501045,
+          "psnr_unit_range": 30.3265483638396,
+          "identical": false
+        },
+        "vs_native": {
+          "rmse": 0.006051447914896357,
+          "mean_error": 0.00029208925035264756,
+          "maximum_absolute_error": 0.162109375,
+          "relative_mse": 0.0001294187181843558,
+          "psnr_unit_range": 44.362814007064735,
+          "identical": false
+        },
+        "temporal_delta_vs_native": {
+          "rmse": 0.005048804552480072,
+          "mean_error": 2.2097180287043255e-05,
+          "maximum_absolute_error": 0.169921875,
+          "relative_mse": 0.009172623517148861,
+          "psnr_unit_range": 45.93622882464183,
+          "identical": false
+        }
+      }
+    },
+    {
+      "campaign": "wan-heldout-vtest-shape-20261201",
+      "case": "a7-single8-w7",
+      "metrics": {
+        "vs_input": {
+          "rmse": 0.030708137261254247,
+          "mean_error": 0.0007117667878635052,
+          "maximum_absolute_error": 0.8313725490196079,
+          "relative_mse": 0.0033361357849486543,
+          "psnr_unit_range": 30.254930536455504,
+          "identical": false
+        },
+        "vs_native": {
+          "rmse": 0.006929184359029818,
+          "mean_error": 0.00029761813305042407,
+          "maximum_absolute_error": 0.166015625,
+          "relative_mse": 0.00016968471665620172,
+          "psnr_unit_range": 43.186357672035236,
+          "identical": false
+        },
+        "temporal_delta_vs_native": {
+          "rmse": 0.005760372866414057,
+          "mean_error": 3.034248948097229e-05,
+          "maximum_absolute_error": 0.166015625,
+          "relative_mse": 0.011940366109716582,
+          "psnr_unit_range": 44.79098807950435,
+          "identical": false
+        }
+      }
+    },
+    {
+      "campaign": "wan-heldout-vtest-shape-20261201",
+      "case": "a6-single8-w7",
+      "metrics": {
+        "vs_input": {
+          "rmse": 0.03141268839026315,
+          "mean_error": 0.0003171741053429566,
+          "maximum_absolute_error": 0.8196537990196079,
+          "relative_mse": 0.0034909769772551325,
+          "psnr_unit_range": 30.057897876236368,
+          "identical": false
+        },
+        "vs_native": {
+          "rmse": 0.010224442772957087,
+          "mean_error": -9.697454947012443e-05,
+          "maximum_absolute_error": 0.26953125,
+          "relative_mse": 0.0003694518042093943,
+          "psnr_unit_range": 39.80720703017621,
+          "identical": false
+        },
+        "temporal_delta_vs_native": {
+          "rmse": 0.008908515267039107,
+          "mean_error": -3.4456451733907066e-05,
+          "maximum_absolute_error": 0.30078125,
+          "relative_mse": 0.028557955221492584,
+          "psnr_unit_range": 41.00389342782053,
+          "identical": false
+        }
+      }
+    },
+    {
+      "campaign": "wan-heldout-vtest-weights6-20261201",
+      "case": "weights6-w7",
+      "metrics": {
+        "vs_input": {
+          "rmse": 0.030824191747666835,
+          "mean_error": 0.00034514413679866775,
+          "maximum_absolute_error": 0.8313725490196079,
+          "relative_mse": 0.003361399781874279,
+          "psnr_unit_range": 30.22216604752724,
+          "identical": false
+        },
+        "vs_native": {
+          "rmse": 0.008255236263274696,
+          "mean_error": -6.900451801441334e-05,
+          "maximum_absolute_error": 0.16796875,
+          "relative_mse": 0.00024084493040243116,
+          "psnr_unit_range": 41.66540985597492,
+          "identical": false
+        },
+        "temporal_delta_vs_native": {
+          "rmse": 0.007564305974849485,
+          "mean_error": -3.3789624770482383e-05,
+          "maximum_absolute_error": 0.181640625,
+          "relative_mse": 0.020589918444356283,
+          "psnr_unit_range": 42.42461824672201,
+          "identical": false
+        }
+      }
+    },
+    {
+      "campaign": "wan-heldout-vtest-weights7-20261201",
+      "case": "weights7-w7",
+      "metrics": {
+        "vs_input": {
+          "rmse": 0.03053223075083525,
+          "mean_error": 0.000705875862138204,
+          "maximum_absolute_error": 0.8313725490196079,
+          "relative_mse": 0.003298024246750755,
+          "psnr_unit_range": 30.304829280953737,
+          "identical": false
+        },
+        "vs_native": {
+          "rmse": 0.006343347290560048,
+          "mean_error": 0.000291727207325123,
+          "maximum_absolute_error": 0.1484375,
+          "relative_mse": 0.0001422051985577796,
+          "psnr_unit_range": 43.953630217124065,
+          "identical": false
+        },
+        "temporal_delta_vs_native": {
+          "rmse": 0.00535433608778757,
+          "mean_error": 2.0567327737808228e-05,
+          "maximum_absolute_error": 0.162109375,
+          "relative_mse": 0.01031638893997066,
+          "psnr_unit_range": 45.425887438885546,
+          "identical": false
+        }
+      }
+    },
+    {
+      "campaign": "wan-vtest-common0-auto-20261201",
+      "case": "common0-w7",
+      "metrics": {
+        "vs_input": {
+          "rmse": 0.03040652305095129,
+          "mean_error": 0.0006301183586286826,
+          "maximum_absolute_error": 0.8313725490196079,
+          "relative_mse": 0.003270922815872683,
+          "psnr_unit_range": 30.340664761284994,
+          "identical": false
+        },
+        "vs_native": {
+          "rmse": 0.006070737064649626,
+          "mean_error": 0.0002159697038156015,
+          "maximum_absolute_error": 0.142578125,
+          "relative_mse": 0.0001302450842722417,
+          "psnr_unit_range": 44.33517153705479,
+          "identical": false
+        },
+        "temporal_delta_vs_native": {
+          "rmse": 0.005200941846733153,
+          "mean_error": 1.1134892702102661e-05,
+          "maximum_absolute_error": 0.150390625,
+          "relative_mse": 0.009733755805469563,
+          "psnr_unit_range": 45.67836004345776,
+          "identical": false
+        }
+      }
+    },
+    {
+      "campaign": "wan-vtest-common1-auto-20261201",
+      "case": "common1-w7",
+      "metrics": {
+        "vs_input": {
+          "rmse": 0.030610137164623706,
+          "mean_error": 0.0005713261030857861,
+          "maximum_absolute_error": 0.8313725490196079,
+          "relative_mse": 0.0033148762773709166,
+          "psnr_unit_range": 30.282694486324644,
+          "identical": false
+        },
+        "vs_native": {
+          "rmse": 0.006749497539510041,
+          "mean_error": 0.00015717744827270508,
+          "maximum_absolute_error": 0.181640625,
+          "relative_mse": 0.00016099833381339086,
+          "psnr_unit_range": 43.414571132832556,
+          "identical": false
+        },
+        "temporal_delta_vs_native": {
+          "rmse": 0.005828537649267576,
+          "mean_error": 1.5559295813242595e-06,
+          "maximum_absolute_error": 0.181640625,
+          "relative_mse": 0.012224628311823596,
+          "psnr_unit_range": 44.68880787743579,
+          "identical": false
+        }
+      }
+    },
+    {
+      "campaign": "wan-vtest-common2-auto-20261201",
+      "case": "common2-w7",
+      "metrics": {
+        "vs_input": {
+          "rmse": 0.03063319501389198,
+          "mean_error": 0.0005641304979137349,
+          "maximum_absolute_error": 0.8313725490196079,
+          "relative_mse": 0.0033198721847732746,
+          "psnr_unit_range": 30.27615408637009,
+          "identical": false
+        },
+        "vs_native": {
+          "rmse": 0.006968890491938673,
+          "mean_error": 0.00014998184310065376,
+          "maximum_absolute_error": 0.158203125,
+          "relative_mse": 0.00017163496866133253,
+          "psnr_unit_range": 43.13672719724853,
+          "identical": false
+        },
+        "temporal_delta_vs_native": {
+          "rmse": 0.006028448454835244,
+          "mean_error": -3.1342109044392905e-06,
+          "maximum_absolute_error": 0.169921875,
+          "relative_mse": 0.013077585102630965,
+          "psnr_unit_range": 44.39588896186603,
+          "identical": false
+        }
+      }
+    },
+    {
+      "campaign": "wan-vtest-nearest0-auto-20261201",
+      "case": "common0-nearest-w7",
+      "metrics": {
+        "vs_input": {
+          "rmse": 0.030431567785120794,
+          "mean_error": 0.0006363017886292703,
+          "maximum_absolute_error": 0.8313725490196079,
+          "relative_mse": 0.003276313312462494,
+          "psnr_unit_range": 30.333513458332853,
+          "identical": false
+        },
+        "vs_native": {
+          "rmse": 0.006057188683611392,
+          "mean_error": 0.00022215313381618925,
+          "maximum_absolute_error": 0.150390625,
+          "relative_mse": 0.00012966438346932006,
+          "psnr_unit_range": 44.35457795392583,
+          "identical": false
+        },
+        "temporal_delta_vs_native": {
+          "rmse": 0.005182120099169982,
+          "mean_error": 9.513149658838907e-06,
+          "maximum_absolute_error": 0.158203125,
+          "relative_mse": 0.00966343208475501,
+          "psnr_unit_range": 45.70985052325091,
+          "identical": false
+        }
+      }
+    },
+    {
+      "campaign": "wan-vtest-nearest1-auto-20261201",
+      "case": "common1-nearest-w7",
+      "metrics": {
+        "vs_input": {
+          "rmse": 0.030590301555605503,
+          "mean_error": 0.0005759145569437732,
+          "maximum_absolute_error": 0.8313725490196079,
+          "relative_mse": 0.0033105815376687628,
+          "psnr_unit_range": 30.2883248354029,
+          "identical": false
+        },
+        "vs_native": {
+          "rmse": 0.006739354003421802,
+          "mean_error": 0.00016176590213069208,
+          "maximum_absolute_error": 0.158203125,
+          "relative_mse": 0.00016051478218701617,
+          "psnr_unit_range": 43.42763460993133,
+          "identical": false
+        },
+        "temporal_delta_vs_native": {
+          "rmse": 0.005810928065087267,
+          "mean_error": 6.258487701416016e-07,
+          "maximum_absolute_error": 0.1640625,
+          "relative_mse": 0.012150872100930948,
+          "psnr_unit_range": 44.71509001533063,
+          "identical": false
+        }
+      }
+    },
+    {
+      "campaign": "wan-vtest-nearest2-auto-20261201",
+      "case": "common2-nearest-w7",
+      "metrics": {
+        "vs_input": {
+          "rmse": 0.030650112301902396,
+          "mean_error": 0.0005609979426938727,
+          "maximum_absolute_error": 0.8313725490196079,
+          "relative_mse": 0.003323540019098247,
+          "psnr_unit_range": 30.271358597784296,
+          "identical": false
+        },
+        "vs_native": {
+          "rmse": 0.006950502797357818,
+          "mean_error": 0.00014684928788079156,
+          "maximum_absolute_error": 0.17578125,
+          "relative_mse": 0.00017073043219062401,
+          "psnr_unit_range": 43.15967555073097,
+          "identical": false
+        },
+        "temporal_delta_vs_native": {
+          "rmse": 0.005999538772461263,
+          "mean_error": -2.370526393254598e-06,
+          "maximum_absolute_error": 0.1875,
+          "relative_mse": 0.012952457613614014,
+          "psnr_unit_range": 44.437642713241644,
+          "identical": false
+        }
+      }
+    }
+  ],
+  "archive_provenance": [
+    {
+      "archive": "2026-12-01-wan-heldout-baselines",
+      "index_sha256": "d394278f13c13c9471384df9d74d981f7232b97c9b252b8df46a92a27ef9a19f"
+    },
+    {
+      "archive": "2026-12-01-wan-heldout-policies",
+      "index_sha256": "027cbd005a2a15ba58e99d6ecc1b4cf668c08572d5dc8764680cf4b76f7d9f54"
+    },
+    {
+      "archive": "2026-12-01-wan-vtest-common-scales",
+      "index_sha256": "34d84e0394b57bf5c36731a6696c744b45c37d77a4623b44a6215e6d8d73c9a5"
+    }
+  ],
+  "limitations": [
+    "Original uint8 RGB is divided by255 in FP64; decoder output follows recorded BF16 denormalization",
+    "Temporal first-difference error is a numerical diagnostic, not a perceptual flicker score",
+    "Reconstruction PSNR is distinct from generation FID/CLIP, semantic utility or device energy",
+    "This rechecks array fidelity, not every source-policy decision or the prior hardware work audit"
+  ]
+}
