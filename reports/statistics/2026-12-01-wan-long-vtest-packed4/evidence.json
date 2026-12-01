@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-long-vtest-two-tap-packed4-20261201/a8-w7.npz",
+      "archive": "wan-long-vtest-two-tap-packed4-20261201/a8-w7.npz",
+      "bytes": 23182925,
+      "sha256": "d59d8f6b50d78cae20d354ac3032e4a098e115a4f5cd938c677480f0044414ef",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-long-vtest-two-tap-packed4-20261201.log",
+      "archive": "wan-long-vtest-two-tap-packed4-20261201.log",
+      "bytes": 1328,
+      "sha256": "99da34f24feb999562175056dd1cd21d8d5f82529144da16a950dcf74c44415f",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
