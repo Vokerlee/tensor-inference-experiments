@@ -89,3 +89,7 @@ No device energy or current FP8-mode speedup follows from proposed INT8 work.
 [Complete native receiving, bear](../../reports/statistics/2026-12-01-wan-bear-native-receiver) additionally validates the indexed integer receiver in fixed-five/min7 execution: full outputs and arithmetic/source counters match the earlier Torch receiver, with explicit cumulative temporary index capacity. This establishes backend semantics, not hardware scheduling or energy.
 
 [Complete native receiving, vtest](../../reports/statistics/2026-12-01-wan-vtest-native-receiver) additionally validates the indexed integer receiver in fixed-five/min7 execution: full outputs and arithmetic/source counters match the earlier Torch receiver, with explicit cumulative temporary index capacity. This establishes backend semantics, not hardware scheduling or energy.
+
+## Native temporal dependency horizon,2026-12-01
+
+[Version-pinned structural analysis](../../reports/statistics/2026-12-01-wan-temporal-structural-support) reaches39 latent frames (lag38); an interior latent frame can affect154 output frames. Dependency propagation agrees with three impulses executed through the installed decoder's actual cached control flow in a reduced positive linear surrogate. This describes possible temporal reach, not pretrained error amplification. A161-frame clip barely extends beyond startup influence, and stateful precision controllers require a separate extended graph.
