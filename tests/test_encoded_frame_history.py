@@ -77,13 +77,13 @@ def test_segmented_history_matches_raw_late_candidates_and_complete_convolution_
 
 
 @pytest.mark.skipif(not torch.cuda.is_available() or not LIBRARY.exists(), reason='native source-gather library and CUDA required')
-@pytest.mark.parametrize('bits', [4, 6])
+@pytest.mark.parametrize('bits', [4, 6, 8])
 @pytest.mark.parametrize('packed_receiver', [False, True])
 def test_packed_history_candidates_match_independently_rounded_cache(bits, packed_receiver):
     from continuation_codec import encode as encode_cells, quantize
     from packed_causal_frame import PackedFrame
     torch.manual_seed(27781)
-    cache, history, raw_history = EncodedFrameCache(4, retained_bits=bits, packed_receiver=packed_receiver), None, None
+    cache, history, raw_history = EncodedFrameCache(4, retained_bits=bits, packed_receiver=packed_receiver, plain_int8=bits == 8), None, None
     positions = torch.arange(20, device='cuda', dtype=torch.int64)
     with use_source_encoder_backend('engine', LIBRARY), use_source_receiver_backend('engine', LIBRARY):
         for count in (1, 1, 4, 1):
