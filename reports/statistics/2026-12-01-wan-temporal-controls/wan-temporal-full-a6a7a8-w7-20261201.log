@@ -1,0 +1,31 @@
+The config attributes {'clip_output': False} were passed to AutoencoderKLWan, but are not expected and will be ignored. Please verify your config.json configuration file.
+a6-w7 10 convolutions
+a6-w7 20 convolutions
+a6-w7 30 convolutions
+a6-w7 40 convolutions
+a6-w7 50 convolutions
+a6-w7 60 convolutions
+a6-w7 70 convolutions
+a6-w7 80 convolutions
+a6-w7 90 convolutions
+a6-w7 {'rmse': 0.01132019738889177, 'mean_error': 0.0010397323855647334, 'maximum_absolute_error': 0.18359375, 'relative_mse': 0.0003342109986586537, 'psnr_unit_range': 38.922920006843476, 'identical': False}
+a7-w7 10 convolutions
+a7-w7 20 convolutions
+a7-w7 30 convolutions
+a7-w7 40 convolutions
+a7-w7 50 convolutions
+a7-w7 60 convolutions
+a7-w7 70 convolutions
+a7-w7 80 convolutions
+a7-w7 90 convolutions
+a7-w7 {'rmse': 0.006033730334732763, 'mean_error': 0.0002351348046903257, 'maximum_absolute_error': 0.08203125, 'relative_mse': 9.494771806685809e-05, 'psnr_unit_range': 44.38828207266234, 'identical': False}
+a8-w7 10 convolutions
+a8-w7 20 convolutions
+a8-w7 30 convolutions
+a8-w7 40 convolutions
+a8-w7 50 convolutions
+a8-w7 60 convolutions
+a8-w7 70 convolutions
+a8-w7 80 convolutions
+a8-w7 90 convolutions
+a8-w7 {'rmse': 0.00398573484378577, 'mean_error': -3.3268222102412472e-06, 'maximum_absolute_error': 0.0625, 'relative_mse': 4.143139396589482e-05, 'psnr_unit_range': 47.989831933639095, 'identical': False}
