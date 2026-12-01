@@ -70,9 +70,13 @@ class FrameSource(ProducerCells):
         for bits in tuple(dict.fromkeys(widths)):
             codes, exponents = [], []
             for source, indices in sources:
-                current, scale, _ = torch.ops.tensor_inference_engine.dyadic_source_gather(
-                    source.codes.flatten(), source.continuation.flatten(), source.headers,
-                    indices, self.group, block, bits)
+                if isinstance(source, PackedFrame):
+                    current, scale, _ = torch.ops.tensor_inference_engine.dyadic_integer_gather(
+                        source.codes, source.headers, indices, source.bits, self.group, block, bits)
+                else:
+                    current, scale, _ = torch.ops.tensor_inference_engine.dyadic_source_gather(
+                        source.codes.flatten(), source.continuation.flatten(), source.headers,
+                        indices, self.group, block, bits)
                 codes.append(current)
                 exponents.append(scale)
             candidates[bits] = torch.stack(codes), torch.stack(exponents)
@@ -80,13 +84,16 @@ class FrameSource(ProducerCells):
 
 
 class EncodedFrameCache:
-    def __init__(self, maximum_frames, *, maximum_group=128, pixel_batch=4096, retained_bits=8):
+    def __init__(self, maximum_frames, *, maximum_group=128, pixel_batch=4096, retained_bits=8, packed_receiver=False):
         if not isinstance(maximum_frames, int) or isinstance(maximum_frames, bool) or maximum_frames < 1:
             raise ValueError('positive maximum current-frame count required')
         if maximum_group not in (16, 32, 64, 128):
             raise ValueError('source groups must respect the128-channel producer transaction')
         if not isinstance(retained_bits, int) or isinstance(retained_bits, bool) or retained_bits not in range(2, 9):
             raise ValueError('retained cache width2..8 required')
+        if not isinstance(packed_receiver, bool) or (packed_receiver and retained_bits == 8):
+            raise ValueError('packed receiving requires lossy integer cache width2..7')
+        self.packed_receiver = packed_receiver
         self.retained_bits = retained_bits
         self.maximum_frames, self.maximum_group, self.pixel_batch = maximum_frames, maximum_group, pixel_batch
         self.history = self.pending = None
@@ -135,7 +142,8 @@ class EncodedFrameCache:
         self.view_epoch += 1
         # Approximate packed history owns no INT8 parent. Native carriers are
         # temporary source views, released after this convolution is consumed.
-        expanded = tuple(frame.native_carrier() if isinstance(frame, PackedFrame) else frame for frame in old)
+        expanded = old if self.packed_receiver else tuple(
+            frame.native_carrier() if isinstance(frame, PackedFrame) else frame for frame in old)
         frame_sources = (None,) * (2 - len(old)) + expanded + current
         values, size = source.numel(), sum(payload(frame) for frame in current)
         ledger = {'producer_source_values': values, 'producer_observed_cells': values // group,
@@ -151,7 +159,8 @@ class EncodedFrameCache:
         if self.retained_bits != 8:
             ledger.update(encoded_cache_requested_bits=self.retained_bits,
                           encoded_history_packed_frames=sum(isinstance(frame, PackedFrame) for frame in old),
-                          encoded_history_carrier_temporary_bytes=sum(frame.native_carrier_bytes for frame in old if isinstance(frame, PackedFrame)),
+                          encoded_history_receiver='packed-native' if self.packed_receiver else 'expanded-source9',
+                          encoded_history_carrier_temporary_bytes=0 if self.packed_receiver else sum(frame.native_carrier_bytes for frame in old if isinstance(frame, PackedFrame)),
                           encoded_history_carrier_scope='temporary expanded codes and continuation; packed headers shared')
         anchor = current[0]
         return FrameSource(anchor.codes, anchor.continuation, anchor.headers,
