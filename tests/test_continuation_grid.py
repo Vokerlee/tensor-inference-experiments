@@ -1,0 +1,66 @@
+"""Producer cells preserve raw quantization through overlapping im2col windows."""
+
+from pathlib import Path
+import sys
+
+import pytest
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from continuation_codec import quantize
+from continuation_grid import encode
+from temporal_source_screen import encode_source
+
+
+def raw_windows(source, positions, first, frames):
+    _, _, _, height, width = source.shape
+    result = []
+    for time in range(first, first + frames):
+        rows = []
+        for position in positions.tolist():
+            image, spatial = divmod(position, (height - 2) * (width - 2))
+            top, left = divmod(spatial, width - 2)
+            rows.append(source[image, :, time, top:top + 3, left:left + 3].permute(1, 2, 0).reshape(-1))
+        result.append(torch.stack(rows))
+    return torch.stack(result)
+
+
+@pytest.mark.parametrize("channels", [48, 96])
+@pytest.mark.parametrize("first", [0, 2])
+def test_whole_pixel_cells_match_late_rounding_on_multiple_images_and_overlapping_windows(channels, first):
+    generator = torch.Generator().manual_seed(1621)
+    source = torch.randn(2, channels, 6, 5, 6, generator=generator).bfloat16()
+    source[1, -1, 5, -1, -1] = 10000
+    grid = encode(source, pixel_batch=14)
+    positions = torch.tensor([0, 7, 12, 23], dtype=torch.int64)
+    cells = grid.windows(positions, first_frame=first, frames=4)
+    values = raw_windows(source, positions, first, 4)
+    for bits in (6, 7, 8):
+        actual = quantize(cells, bits)
+        expected = encode_source(values, bits)
+        for a, b in zip(actual, expected):
+            torch.testing.assert_close(a, b, rtol=0, atol=0)
+    stats = grid.statistics()
+    assert stats["producer_observed_cells"] == source.numel() // grid.group
+    expected_ratio = .609375 if channels == 48 else .5859375
+    assert stats["producer_payload_bytes"] / stats["producer_bf16_bytes_equivalent"] == expected_ratio
+    # A second reader reuses the already encoded source; observer counts do
+    # not increase with spatial/temporal overlap or receiver bitwidth.
+    grid.windows(positions.flip(0), first_frame=first, frames=4)
+    assert grid.statistics() == stats
+
+
+def test_native_three_frame_tail_and_plain_cell_control():
+    source = torch.ones(1, 48, 3, 3, 3, dtype=torch.bfloat16)
+    position = torch.zeros(1, dtype=torch.int64)
+    grid = encode(source, pixel_batch=4, with_continuation=False)
+    cells = grid.windows(position, first_frame=0, frames=3)
+    assert cells.continuation is None
+    actual, exponent = quantize(cells, 8)
+    values = raw_windows(source, position, 0, 3)
+    values = torch.cat((values, torch.zeros_like(values[:1])))
+    expected, expected_exponent = encode_source(values, 8)
+    torch.testing.assert_close(actual, expected[:3], rtol=0, atol=0)
+    torch.testing.assert_close(exponent, expected_exponent[:3], rtol=0, atol=0)
+    with pytest.raises(ValueError, match="spatial positions"):
+        grid.windows(torch.ones(1, dtype=torch.int64), first_frame=0, frames=3)
