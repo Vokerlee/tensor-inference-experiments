@@ -1,0 +1,13 @@
+# Complete encoded causal history: vtest
+
+Two complete Wan2.2 replays retain independently owned encoded frames in28 residual-convolution cache slots: fixed-five A8/W7 and adaptive-min7 hybrid. Current frames are encoded once before window reuse; only the last two independent payload allocations persist. Native indexed gathering reads frame-specific bases and implicit padding, without copying a source atlas. The same native library executes all changed matrix products. Other original graph operations and unmodified caches retain their original formats/backends.
+
+All complete raw/images arrays are byte-identical to matched source128 raw-history controls. Independent audits validate native geometry and reference source ledgers,168 new encoded call ledgers across both cases, every arithmetic/precision/receiving counter, source/checkpoint/library fingerprints and full output metrics. Representation fields may change; unmodified calls remain identical.
+
+Unique current-source representation totals569,188,494 bytes for500,719,296 observed values per case, versus979,264,530 bytes/861,473,472 values in the older supplied-padded-call source. This includes avoiding history re-encoding and implicit padding: known optimization principles that require strong fused baselines. These are representation/observer counts, not physical traffic.
+
+The28 residual caches retain120,385,536 bytes including continuation/range headers, compared with211,812,352 bytes for two BF16 frames of the same geometries. This particular state is43.164% smaller but exceeds64MiB before other live data. The largest observed encoded-plus-unmodified-raw cache boundary is142,454,784 bytes; it excludes current temporaries, weights, workspaces, outputs and unseen peaks. Per-layer whole-chunk rings would be larger still. A finite-memory schedule remains necessary.
+
+The optimized cache objects retain no BF16 history. BF16 producer outputs still exist temporarily; no fused-write or energy result is claimed. Native cache clearing and encoded context release are distinct lifecycle events and are recorded. History payload bytes read describes an addressed extent, not repeated window SRAM reads.
+
+Reproduce the full replay with scripts/wan_temporal_decoder.py --source-history encoded-frames and each report's pinned settings. Reproduce the independent comparison with scripts/report_encoded_history.py, this archive, the matching native-receiver-g128 archive and native capture archive. Explicit campaign/control pairs and state ledgers are in audit/summary.json. Real-clip pixel fidelity is not a generative-task benchmark or established novelty.

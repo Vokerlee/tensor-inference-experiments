@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-vtest-encoded-frame-history-hybrid-20261201/auto7-w7.npz",
+      "archive": "wan-vtest-encoded-frame-history-hybrid-20261201/auto7-w7.npz",
+      "bytes": 4893164,
+      "sha256": "86a798cc3b06120d1b295c971095301da6ff2a4d6f195347c64ccd9891219cad",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-encoded-frame-history-hybrid-20261201.log",
+      "archive": "wan-vtest-encoded-frame-history-hybrid-20261201.log",
+      "bytes": 459,
+      "sha256": "9189e48ee70d6579503ad506d91a9659dfeb60c720a94e16625aa3ca24e1d03d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-encoded-frame-history-two-tap-20261201/a8-w7.npz",
+      "archive": "wan-vtest-encoded-frame-history-two-tap-20261201/a8-w7.npz",
+      "bytes": 4890236,
+      "sha256": "b801e6f290404d4d188cff75d2ac268f1639818ecf90dfd144e13a59686d8e35",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-encoded-frame-history-two-tap-20261201.log",
+      "archive": "wan-vtest-encoded-frame-history-two-tap-20261201.log",
+      "bytes": 446,
+      "sha256": "d59a9d53b4841465c5ac52ec12fd424806c06cc54cbd6e47e51ced6f3b760ff2",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
