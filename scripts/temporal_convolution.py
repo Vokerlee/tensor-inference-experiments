@@ -1,0 +1,103 @@
+"""Bounded temporal-only INT convolution with exact guarded F(2,3) lowering.
+
+Flatten spatial taps within each temporal frame; quantize each current
+frame/row/K group once for a two-output tile. Odd native tails use direct
+products only. No future native chunk is read or synthesized.
+"""
+
+from dataclasses import dataclass
+
+import torch
+
+from causal_video_samples import spatial_rows
+from exact_temporal_winograd import TemporalWeights, evaluate, prepare as prepare_temporal
+from probe_temporal_weight_guard import quantized_weights
+from temporal_source_screen import encode_source
+from winograd_streaming import product
+
+
+@dataclass(frozen=True)
+class Prepared:
+    windows: tuple[TemporalWeights, ...]
+    channels: int
+    outputs: int
+
+
+def prepare(weight: torch.Tensor, *, bits: int = 7, block: int = 256):
+    if weight.ndim != 5 or weight.shape[-3:] != (3, 3, 3):
+        raise ValueError("dense temporal 3x3x3 weights required")
+    temporal = weight.float().permute(2, 1, 3, 4, 0).reshape(3, -1, weight.shape[0])
+    codes, exponents = quantized_weights(temporal, bits, block)
+    windows = []
+    for first in range(0, weight.shape[0], 128):
+        window = prepare_temporal(codes[:, :, first:first + 128],
+                                  exponents[:, first:first + 128], block)
+        # Eligibility was checked on wide integers. Ineligible K/N groups
+        # never consume the transformed copy; keep only its byte container.
+        windows.append(TemporalWeights(window.codes, window.exponents,
+                                       window.transformed.to(torch.int8), window.eligible, block))
+    return Prepared(tuple(windows), weight.shape[1], weight.shape[0])
+
+
+def single(codes, exponents, weights):
+    result = None
+    for group in range(codes.shape[-1] // weights.block):
+        start, end = group * weights.block, (group + 1) * weights.block
+        partial = None
+        for tap in range(3):
+            value = product(codes[tap, :, start:end][None].to(torch.bfloat16),
+                            weights.codes[tap, start:end][None].to(torch.bfloat16))[0]
+            value = torch.ldexp(value, exponents[tap, :, group, None]
+                                + weights.exponents[group, None])
+            partial = value if partial is None else partial + value
+        result = partial if result is None else result + partial
+    return result
+
+
+def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int = 7,
+                tile_batch: int = 256, force_direct: bool = False):
+    if (source.ndim != 5 or source.shape[1] != weights.channels or min(source.shape[2:]) < 3
+            or bits not in (6, 7, 8) or tile_batch < 1 or not torch.isfinite(source).all()):
+        raise ValueError("finite causally padded source and supported source format required")
+    batch = source.shape[0]
+    time, height, width = (size - 2 for size in source.shape[2:])
+    output = torch.empty(time, batch * height * width, weights.outputs,
+                         dtype=torch.float32, device=source.device)
+    stats = {"K": weights.windows[0].block, "N": 128, "activation_bits": bits,
+             "force_direct": force_direct, "native_output_frames": time,
+             "paired_output_frames": time - time % 2, "unpaired_output_frames": time % 2,
+             "integer_partial_vectors": 0, "fast_rows_k_n_groups": 0,
+             "direct_rows_k_n_groups": 0, "activation_groups_observed": 0,
+             "reference_zero_products_not_elided": True}
+    for first in range(0, time, 2):
+        paired = first + 1 < time
+        frames = 4 if paired else 3
+        for start in range(0, batch * height * width, tile_batch):
+            end = min(start + tile_batch, batch * height * width)
+            positions = torch.arange(start, end, device=source.device)
+            values = spatial_rows(source, positions, height, width, first, frames)
+            # The encoder's fourth frame is all zero only for an unpaired
+            # direct tail; it is not consumed by a product or treated as data.
+            encoded_values = values if paired else torch.cat((values, torch.zeros_like(values[:1])))
+            codes, exponents = encode_source(encoded_values, bits, weights.windows[0].block)
+            stats["activation_groups_observed"] += frames * codes.shape[1] * exponents.shape[-1]
+            for index, window in enumerate(weights.windows):
+                column = index * 128
+                if paired:
+                    result, current = evaluate(codes, exponents, window, force_direct=force_direct)
+                    output[first:first + 2, start:end, column:column + result.shape[-1]] = result.transpose(0, 1)
+                    stats["integer_partial_vectors"] += current["issued_partial_vectors"]
+                    stats["fast_rows_k_n_groups"] += sum(current["fast_rows_per_group"])
+                    stats["direct_rows_k_n_groups"] += sum(current["direct_rows_per_group"])
+                else:
+                    result = single(codes[:3], exponents[:3], window)
+                    output[first, start:end, column:column + result.shape[-1]] = result
+                    groups = codes.shape[1] * exponents.shape[-1]
+                    stats["integer_partial_vectors"] += 3 * groups
+                    stats["direct_rows_k_n_groups"] += groups
+    if bias is not None:
+        output += bias.float()
+    if not torch.isfinite(output).all():
+        raise ValueError("nonfinite temporal convolution output")
+    result = output.reshape(time, batch, height, width, weights.outputs).permute(1, 4, 0, 2, 3)
+    return result.to(source.dtype).contiguous(), stats

@@ -43,3 +43,25 @@ def temporal_pairs(source: torch.Tensor, output_shape, count: int):
     result = (torch.stack(pairs) if pairs else
               source.new_empty((0, 4, rows, source.shape[1] * 9)))
     return result, positions
+
+
+def spatial_rows(source: torch.Tensor, positions: torch.Tensor, height: int, width: int,
+                 first_frame: int, frames: int):
+    """Gather a bounded spatial row batch from already padded source frames."""
+    if (source.ndim != 5 or positions.ndim != 1 or positions.dtype != torch.int64
+            or min(height, width, frames) < 1 or first_frame < 0
+            or first_frame + frames > source.shape[2]
+            or source.shape[-2:] != (height + 2, width + 2)
+            or (positions < 0).any() or (positions >= source.shape[0] * height * width).any()):
+        raise ValueError("valid padded frames and output spatial positions required")
+    example = positions // (height * width)
+    top, left = positions // width % height, positions % width
+    channels = torch.arange(source.shape[1], device=source.device)
+    offset = torch.arange(3, device=source.device)
+    time = torch.arange(first_frame, first_frame + frames, device=source.device)
+    values = source[example[None, :, None, None, None],
+                    channels[None, None, :, None, None],
+                    time[:, None, None, None, None],
+                    top[None, :, None, None, None] + offset[None, None, None, :, None],
+                    left[None, :, None, None, None] + offset[None, None, None, None, :]]
+    return values.reshape(frames, len(positions), -1)
