@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-vtest-native-receiver-g128-hybrid-20261201/report.json",
+      "archive": "wan-vtest-native-receiver-g128-hybrid-20261201/report.json.gz",
+      "source_sha256": "61af4698cebcfca21ee3ae0d128d28f63b04437cab53e6eb91f5fe8764f1a20f",
+      "payload_sha256": "61af4698cebcfca21ee3ae0d128d28f63b04437cab53e6eb91f5fe8764f1a20f",
+      "archive_sha256": "c0e3819777aaf5ecb12ead1049877d238a6229d7dfbf0be8733e541a8d967287",
+      "source_bytes": 245992,
+      "payload_bytes": 245992,
+      "archive_bytes": 10441,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a71faab7c3b9e0202bdc657ab4c5df7c6178a86c",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "ff898801e795249f90e781e5078ed0169584c66f",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-vtest-native-receiver-g128-two-tap-20261201/report.json",
+      "archive": "wan-vtest-native-receiver-g128-two-tap-20261201/report.json.gz",
+      "source_sha256": "a49bb45bcf10974cbc185bf837dcd0ff70858d83d3e711ac64265d4cd8bfcbf0",
+      "payload_sha256": "a49bb45bcf10974cbc185bf837dcd0ff70858d83d3e711ac64265d4cd8bfcbf0",
+      "archive_sha256": "7bb31f6ab046ce191bab65ad3b57ae0308eb2dab5a4eff342e57745fe6fb65d8",
+      "source_bytes": 232149,
+      "payload_bytes": 232149,
+      "archive_bytes": 9132,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a71faab7c3b9e0202bdc657ab4c5df7c6178a86c",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "ff898801e795249f90e781e5078ed0169584c66f",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
