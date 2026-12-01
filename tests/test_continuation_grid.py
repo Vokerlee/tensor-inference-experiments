@@ -8,8 +8,19 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from continuation_codec import quantize
+from continuation_codec import encode as encode_cells
 from continuation_grid import encode
 from temporal_source_screen import encode_source
+
+
+def test_unpadded_single_frame_encoding_keeps_the_same_whole_cell_contract():
+    source = torch.arange(96, dtype=torch.float32).reshape(1, 48, 1, 1, 2).bfloat16()
+    grid = encode(source, maximum_group=128, pixel_batch=2)
+    expected = encode_cells(source.permute(0, 2, 3, 4, 1).reshape(2, 48), group=16)
+    assert torch.equal(grid.codes, expected.codes)
+    assert torch.equal(grid.continuation, expected.continuation)
+    with pytest.raises(ValueError, match='spatial positions'):
+        grid.windows(torch.zeros(1, dtype=torch.int64), first_frame=0, frames=1)
 
 
 def raw_windows(source, positions, first, frames):
