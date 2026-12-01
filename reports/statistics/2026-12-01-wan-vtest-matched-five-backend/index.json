@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-vtest-torch-shared-observer-five-20261201/report.json",
+      "archive": "wan-vtest-torch-shared-observer-five-20261201/report.json.gz",
+      "source_sha256": "fb1f16fc9a0ce47d1971d5239590dd400b0af1b6d93443165f114c1b0f22d4fb",
+      "payload_sha256": "fb1f16fc9a0ce47d1971d5239590dd400b0af1b6d93443165f114c1b0f22d4fb",
+      "archive_sha256": "89189e054766c0faf785f454676ed2fd70e9d1947aa29a2b964ac87ced7f2119",
+      "source_bytes": 132095,
+      "payload_bytes": 132095,
+      "archive_bytes": 6495,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "b17d17be28742d7fdf8eea9e32211aa4a2537a58",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "be1cae86a78fb6d729a648f05e02e41d7d34641a",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
