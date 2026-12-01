@@ -28,7 +28,7 @@ POLICIES = {
 
 
 @contextmanager
-def modified(layers, policy, record, *, weight_bits, tile_batch):
+def modified(layers, policy, record, *, weight_bits, tile_batch, five_setup_budget_vectors=0):
     algorithm, minimum, direct = POLICIES[policy]
     originals = {name: layer.forward for name, layer in layers.items()}
     prepared = {name: prepare(layer.weight, bits=weight_bits, algorithm=algorithm)
@@ -53,7 +53,8 @@ def modified(layers, policy, record, *, weight_bits, tile_batch):
     def replacement(name, layer):
         def forward(values):
             output, stats = convolution(values, prepared[name], layer.bias, padding=layer.padding[0],
-                                        tile_batch=tile_batch, minimum_bits=minimum, force_direct=direct)
+                                        tile_batch=tile_batch, minimum_bits=minimum, force_direct=direct,
+                                        five_setup_budget_vectors=five_setup_budget_vectors)
             record['calls'].append({'layer': name, 'input_shape': list(values.shape),
                                     'output_shape': list(output.shape), **stats})
             if len(record['calls']) % 5 == 0:
@@ -79,6 +80,8 @@ def main():
     parser.add_argument('--count', type=int, default=1)
     parser.add_argument('--tile-batch', type=int, default=1024)
     parser.add_argument('--weight-bits', type=int, choices=(6, 7, 8), default=7)
+    parser.add_argument('--five-setup-budget-vectors', type=int, default=0,
+                        help='nonnegative saved-vector setup hint for fixed-precision five-product cases')
     parser.add_argument('--minimum-channels', type=int, default=0,
                         help='explicit shape-only inclusion control; all eligible layers by default')
     parser.add_argument('--case', action='append', choices=tuple(POLICIES), required=True)
@@ -86,6 +89,9 @@ def main():
     args = parser.parse_args()
     if args.count < 1 or args.tile_batch < 1 or args.minimum_channels < 0 or len(set(args.case)) != len(args.case):
         parser.error('positive count/tile size, nonnegative inclusion bound and unique cases required')
+    if args.five_setup_budget_vectors < 0 or (args.five_setup_budget_vectors
+            and any(POLICIES[case][0] != 'two-tap' for case in args.case)):
+        parser.error('setup budgets require only five-auto/five-direct cases')
     torch.set_num_threads(8)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
@@ -131,6 +137,7 @@ def main():
             'CUDA oracle runtime and memory allocation are not target-chip cycles or energy',
         ],
     }
+    report['settings']['five_setup_budget_vectors'] = args.five_setup_budget_vectors
 
     def decode(values):
         tensor = torch.from_numpy(values).to('cuda', torch.bfloat16)
@@ -139,7 +146,8 @@ def main():
     contexts = {'original': lambda record: nullcontext()}
     for policy in args.case:
         contexts[policy] = lambda record, policy=policy: modified(
-            layers, policy, record, weight_bits=args.weight_bits, tile_batch=args.tile_batch)
+            layers, policy, record, weight_bits=args.weight_bits, tile_batch=args.tile_batch,
+            five_setup_budget_vectors=args.five_setup_budget_vectors)
     run(args.output, report, inputs, reference, decode, contexts)
 
 
