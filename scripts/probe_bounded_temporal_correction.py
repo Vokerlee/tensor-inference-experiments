@@ -35,7 +35,8 @@ def arrays_witness(codes, exponents, weights, row, group, cap):
     control, _ = direct(source, scale, current, force_direct=True)
     if actual.numpy().tobytes() != control.numpy().tobytes():
         raise ValueError('real correction witness changed complete encoded output bytes')
-    anchor = scale[:, 0, 0].min()
+    active = source.ne(0).any(-1)[:, 0]
+    anchor = torch.where(active, scale[:, 0, 0], 1000).min()
     aligned = source.long() << (scale - anchor)
     integer = torch.stack([sum(aligned[o + tap] @ current.codes[tap].long() for tap in range(3))
                            for o in range(2)], dim=1)
@@ -142,13 +143,13 @@ def main():
                                 np.savez_compressed(witness_path, **payload)
                                 report['witnesses'].append({'layer': layer, 'order': order, 'call': call_index, 'pair': pair,
                                                             'row': row, 'group': group, 'column': column, 'cap': cap,
-                                                            'arrays': str(witness_path.relative_to(ROOT)), 'sha256': digest(witness_path),
+                                                            'arrays': str(witness_path.resolve().relative_to(ROOT)), 'sha256': digest(witness_path),
                                                             'direct_bit_identical': True, 'integer_bit_identical': True,
                                                             'statistics': statistics})
                                 witnessed += 1
                 mask_path = args.output / f'masks-{layer_index:03d}-{order}.npz'
                 np.savez_compressed(mask_path, **saved)
-                report['masks'].append({'layer': layer, 'order': order, 'arrays': str(mask_path.relative_to(ROOT)),
+                report['masks'].append({'layer': layer, 'order': order, 'arrays': str(mask_path.resolve().relative_to(ROOT)),
                                         'sha256': digest(mask_path)})
                 write_json(target, report)
                 print(layer, order, 'preserved', flush=True)
