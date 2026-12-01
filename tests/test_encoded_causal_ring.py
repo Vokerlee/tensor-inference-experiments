@@ -47,6 +47,21 @@ def test_aborted_views_cannot_be_reactivated_by_a_later_chunk():
 
 
 @pytest.mark.skipif(not torch.cuda.is_available() or not LIBRARY.exists(), reason='native source-gather library and CUDA required')
+def test_plain_preencoded_grid_does_not_need_tensor_device_attributes():
+    raw = torch.ones(1, 48, 3, 5, 6, device='cuda', dtype=torch.bfloat16)
+    kernel = torch.ones(7, 48, 3, 3, 3, device='cuda', dtype=torch.bfloat16) * .001
+    weights = prepare(kernel, bits=7, order='tap-major', algorithm='two-tap')
+    options = dict(bits=8, zero_aware=True, source_codec='continuation9', source_header_format='class12',
+                   source_placement='producer', producer_maximum_group=128)
+    with (use_source_encoder_backend('engine', LIBRARY), use_source_receiver_backend('engine', LIBRARY),
+          use_product_backend('engine', LIBRARY)):
+        grid = encode(raw, maximum_group=128)
+        actual, _ = convolution(grid, weights, **options)
+        expected, _ = convolution(raw, weights, **options)
+    assert torch.equal(actual, expected)
+
+
+@pytest.mark.skipif(not torch.cuda.is_available() or not LIBRARY.exists(), reason='native source-gather library and CUDA required')
 @pytest.mark.parametrize('channels', [48, 128, 256])
 @pytest.mark.parametrize('encoder', ['torch', 'engine'])
 def test_full_candidate_bytes_match_raw_late_source_across_cache_wraps(channels, encoder):

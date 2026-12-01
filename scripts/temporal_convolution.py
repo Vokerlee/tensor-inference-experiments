@@ -176,7 +176,7 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
         frames = 4 if paired else 3
         for start in range(0, batch * height * width, tile_batch):
             end = min(start + tile_batch, batch * height * width)
-            positions = torch.arange(start, end, device=source.device)
+            positions = torch.arange(start, end, device=source_device)
             current_bits = singleton_bits if not paired and singleton_bits is not None else bits
             widths = [current_bits]
             if paired and adaptive_minimum_bits is not None:
