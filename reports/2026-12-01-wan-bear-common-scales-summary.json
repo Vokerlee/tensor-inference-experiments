@@ -1,0 +1,44 @@
+{
+  "campaigns": 8,
+  "cases": 8,
+  "exact_array_contrasts": 4,
+  "provenance": [
+    {
+      "campaign": "wan-bear-common0-auto-20261201",
+      "source_commit": "b4bebd50c4d763d23eded87d804d54332c6063b9"
+    },
+    {
+      "campaign": "wan-bear-common1-auto-20261201",
+      "source_commit": "b4bebd50c4d763d23eded87d804d54332c6063b9"
+    },
+    {
+      "campaign": "wan-bear-common1-direct-20261201",
+      "source_commit": "b4bebd50c4d763d23eded87d804d54332c6063b9"
+    },
+    {
+      "campaign": "wan-bear-common2-auto-20261201",
+      "source_commit": "b4bebd50c4d763d23eded87d804d54332c6063b9"
+    },
+    {
+      "campaign": "wan-bear-nearest0-auto-20261201",
+      "source_commit": "1939d3dc46529602e3d3ade4fffd6b88d9fa3178"
+    },
+    {
+      "campaign": "wan-bear-nearest1-auto-20261201",
+      "source_commit": "1939d3dc46529602e3d3ade4fffd6b88d9fa3178"
+    },
+    {
+      "campaign": "wan-bear-nearest1-direct-20261201",
+      "source_commit": "1939d3dc46529602e3d3ade4fffd6b88d9fa3178"
+    },
+    {
+      "campaign": "wan-bear-nearest2-auto-20261201",
+      "source_commit": "1939d3dc46529602e3d3ade4fffd6b88d9fa3178"
+    }
+  ],
+  "limitations": [
+    "Audits preserved full outputs and counters; not every intermediate header/decision is regenerated",
+    "Reference reduces magnitude headers and recodes all paired values once before N reuse",
+    "Source-envelope bounds do not certify task quality or target-chip energy"
+  ]
+}
