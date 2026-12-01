@@ -18,11 +18,12 @@ from temporal_source_encoding import SourceReader
 from header_temporal_source import plan as plan_headers, evaluate as evaluate_headers
 from two_tap_temporal import (Weights as TwoTapWeights, prepare as prepare_two_tap,
                               source_plan as plan_two_tap, evaluate as evaluate_two_tap)
+from hybrid_temporal import Weights as HybridWeights, prepare as prepare_hybrid, evaluate as evaluate_hybrid
 
 
 @dataclass(frozen=True)
 class Prepared:
-    windows: tuple[TemporalWeights | TwoTapWeights, ...]
+    windows: tuple[TemporalWeights | TwoTapWeights | HybridWeights, ...]
     channels: int
     outputs: int
     order: str = "channel-major"
@@ -31,7 +32,7 @@ class Prepared:
 
 def prepare(weight: torch.Tensor, *, bits: int = 7, block: int = 256, order="channel-major", algorithm="full-f2"):
     if (weight.ndim != 5 or weight.shape[-3:] != (3, 3, 3)
-            or order not in ("channel-major", "tap-major") or algorithm not in ("full-f2", "two-tap")):
+            or order not in ("channel-major", "tap-major") or algorithm not in ("full-f2", "two-tap", "hybrid")):
         raise ValueError("dense temporal 3x3x3 weights required")
     axes = (2, 1, 3, 4, 0) if order == "channel-major" else (2, 3, 4, 1, 0)
     temporal = weight.float().permute(axes).reshape(3, -1, weight.shape[0])
@@ -46,8 +47,9 @@ def prepare(weight: torch.Tensor, *, bits: int = 7, block: int = 256, order="cha
                                   exponents[:, first:first + 128], block)
         # Eligibility was checked on wide integers. Ineligible K/N groups
         # never consume the transformed copy; keep only its byte container.
-        windows.append(TemporalWeights(window.codes, window.exponents,
-                                       window.transformed.to(torch.int8), window.eligible, block))
+        window = TemporalWeights(window.codes, window.exponents,
+                                 window.transformed.to(torch.int8), window.eligible, block)
+        windows.append(prepare_hybrid(window) if algorithm == "hybrid" else window)
     return Prepared(tuple(windows), weight.shape[1], weight.shape[0], order, algorithm)
 
 
@@ -97,6 +99,10 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
     if weights.algorithm == "two-tap" and (not zero_aware or adaptive_minimum_bits is not None
             or common_scale_spread is not None or header_source_spread is not None):
         raise ValueError("two-tap mode requires fixed source precision and zero-aware products")
+    if weights.algorithm == "hybrid" and (not zero_aware or adaptive_minimum_bits is None
+            or common_scale_spread is not None or header_source_spread is not None
+            or headroom_policy != "dynamic"):
+        raise ValueError("hybrid mode requires the existing dynamic headroom precision selector")
     reader = SourceReader(source, block=weights.windows[0].block, order=weights.order,
                           codec=source_codec, header_format=source_header_format,
                           placement=source_placement, pixel_batch=producer_pixel_batch,
@@ -116,6 +122,10 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
     if weights.algorithm == "two-tap":
         stats.update(direct_equal_code_reuse=True, source_plan_row_k_groups=0,
                      direct_reuse_partial_vectors=0)
+    if weights.algorithm == "hybrid":
+        stats.update(direct_equal_code_reuse=True, source_plan_row_k_groups=0,
+                     direct_reuse_partial_vectors=0,
+                     algorithm_row_k_n_groups={"four": 0, "five": 0, "direct": 0})
     if singleton_bits is not None:
         stats["singleton_bits"] = singleton_bits
     if adaptive_minimum_bits is not None:
@@ -154,7 +164,7 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                 codes, exponents = candidates[current_bits]
             common = None
             two_tap = None
-            if paired and weights.algorithm == "two-tap":
+            if paired and weights.algorithm in ("two-tap", "hybrid"):
                 two_tap = plan_two_tap(codes, exponents, weights.windows[0].block)
                 stats["source_plan_row_k_groups"] += two_tap[4].numel()
             if paired and common_scale_spread is not None:
@@ -166,7 +176,15 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
             for index, window in enumerate(weights.windows):
                 column = index * 128
                 if paired:
-                    if two_tap is not None:
+                    if weights.algorithm == "hybrid":
+                        result, current = evaluate_hybrid(candidates, window, force_direct=force_direct,
+                                                          prepared_source=two_tap)
+                        stats["direct_reuse_partial_vectors"] += current["direct_reuse_partial_vectors"]
+                        for label, count in current["selected_precision_row_k_groups"].items():
+                            stats["selected_precision_row_k_n_groups"][label] += count
+                        for label, count in current["algorithm_row_k_groups"].items():
+                            stats["algorithm_row_k_n_groups"][label] += count
+                    elif two_tap is not None:
                         result, current = evaluate_two_tap(codes, exponents, window, force_direct=force_direct,
                                                            prepared_source=two_tap)
                         stats["direct_reuse_partial_vectors"] += current["direct_reuse_partial_vectors"]
@@ -201,8 +219,10 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                     output[first, start:end, column:column + result.shape[-1]] = result
                     groups = codes.shape[1] * exponents.shape[-1]
                     stats["integer_partial_vectors"] += issued
-                    if weights.algorithm == "two-tap":
+                    if weights.algorithm in ("two-tap", "hybrid"):
                         stats["direct_reuse_partial_vectors"] += issued
+                    if weights.algorithm == "hybrid":
+                        stats["algorithm_row_k_n_groups"]["direct"] += groups
                     stats["direct_rows_k_n_groups"] += groups
                     if (adaptive_minimum_bits is not None or common_scale_spread is not None
                             or header_source_spread is not None):

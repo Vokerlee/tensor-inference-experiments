@@ -58,6 +58,22 @@ def test_adaptive_precision_preserves_selected_direct_result_and_keeps_native_si
     torch.testing.assert_close(actual[:, :, -1:], native_tail, rtol=0, atol=0)
 
 
+@pytest.mark.parametrize("minimum", [8, 7, 6])
+def test_hybrid_preserves_existing_precision_and_full_convolution_with_multiple_n_and_tail(minimum):
+    generator = torch.Generator().manual_seed(49729)
+    source = torch.randn(1, 7, 5, 2, 3, generator=generator).bfloat16()
+    weight = torch.randn(129, 7, 3, 3, 3, generator=generator)
+    padded = padded_source(source, None, (1, 1, 1, 1, 2, 0))
+    arguments = dict(bits=8, tile_batch=4, zero_aware=True, adaptive_minimum_bits=minimum)
+    old, old_stats = convolution(padded, prepare(weight, order="tap-major"), **arguments)
+    actual, stats = convolution(padded, prepare(weight, order="tap-major", algorithm="hybrid"), **arguments)
+    assert torch.equal(actual.view(torch.int16), old.view(torch.int16))
+    assert stats["selected_precision_row_k_n_groups"] == old_stats["selected_precision_row_k_n_groups"]
+    assert stats["integer_partial_vectors"] <= old_stats["integer_partial_vectors"]
+    assert stats["source_plan_row_k_groups"] == 2 * 6
+    assert sum(stats["algorithm_row_k_n_groups"].values()) == 3 * 6 * 2
+
+
 def test_shape_only_control_keeps_paired_precision_and_overrides_only_odd_tail():
     generator = torch.Generator().manual_seed(1559)
     source = torch.randn(1, 7, 3, 2, 3, generator=generator)
