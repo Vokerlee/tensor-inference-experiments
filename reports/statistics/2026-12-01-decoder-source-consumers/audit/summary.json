@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "source_traces": 8,
+  "models": [
+    "ltx-video-097",
+    "sana-sprint",
+    "sdxl",
+    "wan22-ti2v"
+  ],
+  "archive_provenance": [
+    {
+      "archive": "decoder-source-consumers-evidence-20261201",
+      "index_sha256": "55e0089e92b98e4bc29ff2b946b1eb24ec308aafa6de3d48546cb589546d90e2"
+    }
+  ],
+  "limitations": [
+    "Logical source-storage sums are not peak resident memory or physical traffic",
+    "A copy-only path is only a candidate: whole-cell layout and encoded execution still require validation",
+    "Unobserved copy leaves may be hidden persistent state; they are not silently assumed dead",
+    "Copy metadata absent in older traces limits their classification; preserve those traces as recorded",
+    "Known fused layout, causal assembly and cache refresh must be strong comparison baselines",
+    "MAC shares are decoder-only geometry, not complete-pipeline energy or target-chip cycles"
+  ]
+}
