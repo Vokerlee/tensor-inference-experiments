@@ -111,3 +111,5 @@ required before ranking. No task-quality or hardware-energy win is claimed.
 [Prepared-weight scale control linear63](../../reports/statistics/2026-12-01-sana-common-weight-linear63) preserves matched A8 direct outputs and gives 48.5074 dB / 98,705,642 vectors on the same first native1024 input. Known scale-format controls improve some tradeoffs but do not beat the existing two-dimensional F2 baseline in these two measured metrics.
 
 [Prepared-weight scale control linear42](../../reports/statistics/2026-12-01-sana-common-weight-linear42) preserves matched A8 direct outputs and gives 46.4057 dB / 95,383,999 vectors on the same first native1024 input. Known scale-format controls improve some tradeoffs but do not beat the existing two-dimensional F2 baseline in these two measured metrics.
+
+[Prepared-weight scale control dyadic363](../../reports/statistics/2026-12-01-sana-common-weight-dyadic363) preserves matched A8 direct outputs and gives 48.3680 dB / 98,818,832 vectors on the same first native1024 input. Known scale-format controls improve some tradeoffs but do not beat the existing two-dimensional F2 baseline in these two measured metrics.

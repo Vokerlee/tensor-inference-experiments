@@ -1,0 +1,14 @@
+original: preserved 1/1
+original {'rmse': 0.0, 'mean_error': 0.0, 'maximum_absolute_error': 0.0, 'relative_mse': 0.0, 'psnr_unit_range': None, 'identical': True}
+factored-auto 5 convolutions
+factored-auto 10 convolutions
+factored-auto 15 convolutions
+factored-auto 20 convolutions
+factored-auto: preserved 1/1
+factored-auto {'rmse': 0.003815917773499975, 'mean_error': -0.0002906893690427144, 'maximum_absolute_error': 0.13671875, 'relative_mse': 8.272421052925263e-05, 'psnr_unit_range': 48.36801984340484, 'identical': False}
+five-direct 5 convolutions
+five-direct 10 convolutions
+five-direct 15 convolutions
+five-direct 20 convolutions
+five-direct: preserved 1/1
+five-direct {'rmse': 0.003815917773499975, 'mean_error': -0.0002906893690427144, 'maximum_absolute_error': 0.13671875, 'relative_mse': 8.272421052925263e-05, 'psnr_unit_range': 48.36801984340484, 'identical': False}
