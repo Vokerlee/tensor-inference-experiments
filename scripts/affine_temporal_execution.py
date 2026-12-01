@@ -67,16 +67,7 @@ def prepare_source(codes, exponents, block=256):
     )
 
 
-def evaluate(
-    codes,
-    exponents,
-    weights,
-    *,
-    force_direct=False,
-    prepared_source=None,
-    setup_budget_vectors=0,
-    vector_update_cost=0.0
-):
+def validate_costs(setup_budget_vectors, vector_update_cost):
     if (
         not isinstance(setup_budget_vectors, int)
         or isinstance(setup_budget_vectors, bool)
@@ -88,6 +79,19 @@ def evaluate(
         raise ValueError(
             "nonnegative setup budget and finite vector-equivalent update cost required"
         )
+
+
+def evaluate(
+    codes,
+    exponents,
+    weights,
+    *,
+    force_direct=False,
+    prepared_source=None,
+    setup_budget_vectors=0,
+    vector_update_cost=0.0
+):
+    validate_costs(setup_budget_vectors, vector_update_cost)
     source = (
         prepare_source(codes, exponents, weights.block)
         if prepared_source is None
