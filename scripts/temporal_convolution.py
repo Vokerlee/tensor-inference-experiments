@@ -26,12 +26,15 @@ class Prepared:
     windows: tuple[TemporalWeights, ...]
     channels: int
     outputs: int
+    order: str = "channel-major"
 
 
-def prepare(weight: torch.Tensor, *, bits: int = 7, block: int = 256):
-    if weight.ndim != 5 or weight.shape[-3:] != (3, 3, 3):
+def prepare(weight: torch.Tensor, *, bits: int = 7, block: int = 256, order="channel-major"):
+    if (weight.ndim != 5 or weight.shape[-3:] != (3, 3, 3)
+            or order not in ("channel-major", "tap-major")):
         raise ValueError("dense temporal 3x3x3 weights required")
-    temporal = weight.float().permute(2, 1, 3, 4, 0).reshape(3, -1, weight.shape[0])
+    axes = (2, 1, 3, 4, 0) if order == "channel-major" else (2, 3, 4, 1, 0)
+    temporal = weight.float().permute(axes).reshape(3, -1, weight.shape[0])
     codes, exponents = quantized_weights(temporal, bits, block)
     windows = []
     for first in range(0, weight.shape[0], 128):
@@ -41,7 +44,7 @@ def prepare(weight: torch.Tensor, *, bits: int = 7, block: int = 256):
         # never consume the transformed copy; keep only its byte container.
         windows.append(TemporalWeights(window.codes, window.exponents,
                                        window.transformed.to(torch.int8), window.eligible, block))
-    return Prepared(tuple(windows), weight.shape[1], weight.shape[0])
+    return Prepared(tuple(windows), weight.shape[1], weight.shape[0], order)
 
 
 def single(codes, exponents, weights):
@@ -91,6 +94,7 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
     output = torch.empty(time, batch * height * width, weights.outputs,
                          dtype=torch.float32, device=source.device)
     stats = {"K": weights.windows[0].block, "N": 128, "activation_bits": bits,
+             "k_order": weights.order,
              "force_direct": force_direct, "native_output_frames": time,
              "paired_output_frames": time - time % 2, "unpaired_output_frames": time % 2,
              "integer_partial_vectors": 0, "fast_rows_k_n_groups": 0,
@@ -118,7 +122,7 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
         for start in range(0, batch * height * width, tile_batch):
             end = min(start + tile_batch, batch * height * width)
             positions = torch.arange(start, end, device=source.device)
-            values = spatial_rows(source, positions, height, width, first, frames)
+            values = spatial_rows(source, positions, height, width, first, frames, order=weights.order)
             # The encoder's fourth frame is all zero only for an unpaired
             # direct tail; it is not consumed by a product or treated as data.
             encoded_values = values if paired else torch.cat((values, torch.zeros_like(values[:1])))

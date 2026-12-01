@@ -12,15 +12,17 @@ from temporal_convolution import convolution, prepare
 
 
 @pytest.mark.parametrize("time", [1, 2, 5])
-def test_integer_grid_matches_independent_native_convolution_with_tails(time):
+@pytest.mark.parametrize("order", ["channel-major", "tap-major"])
+def test_integer_grid_matches_independent_native_convolution_with_tails(time, order):
     generator = torch.Generator().manual_seed(1531)
     source = torch.randint(-3, 4, (1, 3, time, 3, 5), generator=generator).float()
     weight = torch.randint(-2, 3, (5, 3, 3, 3, 3), generator=generator).float()
     padded = padded_source(source, None, (1, 1, 1, 1, 2, 0))
     expected = torch.nn.functional.conv3d(padded, weight)
-    actual, stats = convolution(padded, prepare(weight), bits=7, tile_batch=4)
+    actual, stats = convolution(padded, prepare(weight, order=order), bits=7, tile_batch=4)
     torch.testing.assert_close(actual, expected, rtol=0, atol=0)
     assert stats["unpaired_output_frames"] == time % 2
+    assert stats["k_order"] == order
 
 
 def test_guarded_full_convolution_matches_direct_for_mixed_scales_and_multiple_k_groups():
