@@ -39,3 +39,18 @@ def test_stronger_raw_range_baseline_keeps_candidate_work_but_shares_observation
     assert repeated["receiver_raw_groups_quantized"] == shared["receiver_raw_groups_quantized"] == 330
     assert shared["activation_groups_observed"] == 210
     assert repeated["activation_groups_observed"] == 330
+
+
+def test_header_recode_counts_n_windows_but_source_plan_is_shared():
+    native = {"input_shape": [1, 48, 3, 3, 5], "output_shape": [1, 129, 3, 3, 5]}
+    settings = {"source_codec": "continuation9", "source_header_format": "class12",
+                "source_placement": "producer", "k_order": "tap-major", "header_source_spread": 1,
+                "producer_maximum_group": 256}
+    counts = expected_counts(native, settings)
+    # Thirty row/K groups: four paired frames for each of two N windows,
+    # plus three singleton frames encoded once and reused across N.
+    assert counts["receiver_groups_from_headers"] == 30 * (4 * 2 + 3)
+    assert counts["source_header_plan_groups"] == 30
+    assert counts["receiver_raw_groups_quantized"] == 0
+    with pytest.raises(ValueError, match="channel group"):
+        expected_counts(native, {**settings, "producer_maximum_group": 192})
