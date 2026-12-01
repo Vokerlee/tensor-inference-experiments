@@ -15,6 +15,7 @@ import torch
 from activation_pilot import ENGINE, ROOT, digest, revision, write_json
 from causal_video_samples import padded_source, temporal_pairs
 from profile_generative_decoders import MODELS
+from video_input import load as load_video_input
 
 
 @torch.inference_mode()
@@ -33,10 +34,8 @@ def main():
             or args.frames % 4 != 1 or args.height % 16 or args.width % 16):
         parser.error("4n+1 frames, spatial multiples of16 and positive sample rows required")
     frame_path = args.input / "frames.rgb"
-    pixels = np.fromfile(frame_path, dtype=np.uint8)
-    if pixels.size != args.frames * args.height * args.width * 3:
-        raise ValueError("raw RGB input size differs from declared frame geometry")
-    pixels = pixels.reshape(args.frames, args.height, args.width, 3)
+    pixels, input_manifest, media_file = load_video_input(
+        args.input, frames=args.frames, height=args.height, width=args.width)
     torch.set_num_threads(8)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
@@ -59,15 +58,15 @@ def main():
                      "sample_rows": args.sample_rows, "latent": "encoded posterior mode",
                      "input_conversion": "RGB uint8 -> FP32 /127.5 -1 -> BF16 NCTHW",
                      "tf32": False, "bf16_reduced_precision_reduction": False},
-        "input": {"source": json.loads((args.input / "source.json").read_text()),
+        "input": {"source": input_manifest,
                   "frames_sha256": digest(frame_path)},
         "source_sha256": {name: digest(ROOT / "scripts" / name) for name in (
             "wan_decoder_capture.py", "causal_video_samples.py", "profile_generative_decoders.py",
-            "activation_pilot.py")},
+            "activation_pilot.py", "video_input.py")},
         "installed_vae_source_sha256": digest(source_code), "calls": [],
         "limitations": [
             "One short media-test clip is a feasibility witness, not a representative video dataset",
-            "Spatial resize may distort aspect ratio; source and exact decoded RGB bytes are retained",
+            "Source/preprocessing metadata and exact RGB bytes are retained; geometry alone does not establish representativeness",
             "Only pairs within each native call are captured; cross-call lookahead is not assumed",
             "Deterministic spatial samples do not establish full-network eligibility or task quality",
             "Unmodified full-network output is retained; no optimization is applied in this capture",
@@ -75,7 +74,7 @@ def main():
         ],
     }
     path = args.output / "report.json"
-    for name in ("bear.mp4", "source.json", "frames.rgb"):
+    for name in (media_file, "source.json", "frames.rgb"):
         shutil.copyfile(args.input / name, args.output / name)
     shutil.copyfile(source_code, args.output / "installed_autoencoder_kl_wan.py")
     write_json(path, report)

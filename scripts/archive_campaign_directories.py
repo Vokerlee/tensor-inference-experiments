@@ -15,7 +15,7 @@ from archive_selective_reference_evidence import digest, verify_all
 from archive_statistics import archive
 
 
-SUFFIXES = {".npz", ".rgb", ".mp4", ".json", ".py", ".log"}
+SUFFIXES = {".npz", ".rgb", ".mp4", ".avi", ".webm", ".json", ".py", ".log"}
 
 
 def create(root: Path, campaigns: list[Path], destination: Path, supplements=()):
