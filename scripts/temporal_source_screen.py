@@ -7,19 +7,29 @@ from winograd_input_encoding import scale_exponents
 
 
 def encode_source(values: torch.Tensor, bits: int, block: int = 256):
+    return encode_source_candidates(values, (bits,), block)[bits]
+
+
+def encode_source_candidates(values: torch.Tensor, widths, block: int = 256):
+    """Share one raw maximum across requested source-precision candidates."""
+    widths = tuple(dict.fromkeys(widths))
     if (values.ndim != 3 or values.shape[0] != 4 or min(values.shape) < 1
-            or bits not in (6, 7, 8) or block not in (128, 256)
+            or not widths or any(bits not in (6, 7, 8) for bits in widths) or block not in (128, 256)
             or not torch.isfinite(values).all()):
         raise ValueError("four finite [frame,row,C] sources and INT6/7/8 K128/256 required")
     padded = functional.pad(values.float(), (0, (-values.shape[-1]) % block))
     grouped = padded.reshape(*padded.shape[:2], -1, block)
-    exponents = scale_exponents(grouped.abs().amax(-1), bits)
-    scale = torch.ldexp(torch.ones_like(exponents, dtype=torch.float32), exponents)
-    if not torch.isfinite(scale).all() or (scale <= 0).any():
-        raise ValueError("source scale outside finite positive FP32 range")
-    limit = (1 << (bits - 1)) - 1
-    codes = (grouped / scale[..., None]).round().clamp(-limit, limit).to(torch.int8)
-    return codes.reshape(padded.shape), exponents
+    maximum = grouped.abs().amax(-1)
+    candidates = {}
+    for bits in widths:
+        exponents = scale_exponents(maximum, bits)
+        scale = torch.ldexp(torch.ones_like(exponents, dtype=torch.float32), exponents)
+        if not torch.isfinite(scale).all() or (scale <= 0).any():
+            raise ValueError("source scale outside finite positive FP32 range")
+        limit = (1 << (bits - 1)) - 1
+        codes = (grouped / scale[..., None]).round().clamp(-limit, limit).to(torch.int8)
+        candidates[bits] = (codes.reshape(padded.shape), exponents)
+    return candidates
 
 
 def aligned_source(codes: torch.Tensor, exponents: torch.Tensor, block: int = 256):

@@ -21,7 +21,7 @@ from temporal_convolution import convolution, prepare
 def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aware, minimum_bits,
             singleton_bits, headroom_policy, common_scale_spread=None,
             common_scale_boundary="containing", source_codec="bf16", source_header_format="bf16",
-            source_placement="window", producer_pixel_batch=4096):
+            source_placement="window", producer_pixel_batch=4096, share_source_ranges=False):
     original = {name: layer.forward for name, layer in layers.items()}
 
     def replacement(name, layer):
@@ -34,7 +34,8 @@ def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aw
                                         common_scale_spread=common_scale_spread,
                                         common_scale_boundary=common_scale_boundary, source_codec=source_codec,
                                         source_header_format=source_header_format,
-                                        source_placement=source_placement, producer_pixel_batch=producer_pixel_batch)
+                                        source_placement=source_placement, producer_pixel_batch=producer_pixel_batch,
+                                        share_source_ranges=share_source_ranges)
             record["calls"].append({"layer": name, "input_shape": list(values.shape),
                                     "cache_shape": list(cache_x.shape) if cache_x is not None else None,
                                     "output_shape": list(output.shape), **stats})
@@ -86,6 +87,8 @@ def main():
     parser.add_argument("--k-order", choices=("channel-major", "tap-major"),
                         help="producer mode defaults to complete tap-major channel cells")
     parser.add_argument("--producer-pixel-batch", type=int, default=4096)
+    parser.add_argument("--share-source-ranges", action="store_true",
+                        help="strong BF16 baseline: observe each source K maximum once for all candidate widths")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     args.k_order = args.k_order or ("tap-major" if args.source_placement == "producer" else "channel-major")
@@ -94,6 +97,8 @@ def main():
         parser.error("positive tile batch required")
     if args.producer_pixel_batch < 2 or args.producer_pixel_batch % 2:
         parser.error("positive even producer pixel batch required")
+    if args.share_source_ranges and args.source_codec != "bf16":
+        parser.error("--share-source-ranges is a BF16 baseline control")
     if args.source_placement == "producer" and (args.source_codec == "bf16" or args.k_order != "tap-major"
                                                 or args.source_header_format != "class12"):
         parser.error("producer mode requires encoded source, tap-major order and class12 headers")
@@ -153,6 +158,7 @@ def main():
                      "source_header_format": args.source_header_format,
                      "source_placement": args.source_placement, "k_order": args.k_order,
                      "producer_pixel_batch": args.producer_pixel_batch,
+                     "share_source_ranges": args.share_source_ranges,
                      "K": 256, "N": 128}, "eligible_layers": list(layers),
         "source_sha256": {name: digest(ROOT / "scripts" / name) for name in (
             "wan_temporal_decoder.py", "temporal_convolution.py", "causal_video_samples.py",
@@ -203,7 +209,8 @@ def main():
                      headroom_policy=args.headroom_policy, common_scale_spread=args.common_scale_spread,
                      common_scale_boundary=args.common_scale_boundary, source_codec=args.source_codec,
                      source_header_format=args.source_header_format,
-                     source_placement=args.source_placement, producer_pixel_batch=args.producer_pixel_batch):
+                     source_placement=args.source_placement, producer_pixel_batch=args.producer_pixel_batch,
+                     share_source_ranges=args.share_source_ranges):
             raw = model.decode(latent, return_dict=False)[0].float().cpu().numpy()
         arrays_path = args.output / f"{case['case']}.npz"
         np.savez_compressed(arrays_path, raw=raw, images=images(raw))
