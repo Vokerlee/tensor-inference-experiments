@@ -64,7 +64,8 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                 headroom_policy: str = "dynamic", common_scale_spread: int | None = None,
                 common_scale_boundary: str = "containing", source_codec: str = "bf16",
                 source_header_format: str = "bf16", source_placement: str = "window",
-                producer_pixel_batch: int = 4096, share_source_ranges: bool = False):
+                producer_pixel_batch: int = 4096, share_source_ranges: bool = False,
+                producer_maximum_group: int = 32):
     if (source.ndim != 5 or source.shape[1] != weights.channels or min(source.shape[2:]) < 3
             or bits not in (6, 7, 8) or tile_batch < 1 or not torch.isfinite(source).all()):
         raise ValueError("finite causally padded source and supported source format required")
@@ -83,7 +84,7 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
     reader = SourceReader(source, block=weights.windows[0].block, order=weights.order,
                           codec=source_codec, header_format=source_header_format,
                           placement=source_placement, pixel_batch=producer_pixel_batch,
-                          share_ranges=share_source_ranges)
+                          share_ranges=share_source_ranges, producer_maximum_group=producer_maximum_group)
     batch = source.shape[0]
     time, height, width = (size - 2 for size in source.shape[2:])
     output = torch.empty(time, batch * height * width, weights.outputs,
