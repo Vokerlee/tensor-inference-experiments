@@ -59,3 +59,15 @@ def test_integer_partials_match_explicit_int64_products_with_tails(activation_fo
 def test_observer_rejects_unsupported_domain(value):
     with pytest.raises(ValueError):
         scales(torch.tensor([value]), "linear")
+
+
+@pytest.mark.parametrize("limit", [42, 63, 127])
+@pytest.mark.parametrize("format", ["pot", "dyadic3", "linear"])
+def test_explicit_code_bound_contains_nextafter_maximum(limit, format):
+    maximum = torch.tensor([0.0, 0.125, 1.0, 32.0, 2032.0], dtype=torch.float32)
+    maximum[1:] = torch.nextafter(maximum[1:], torch.full_like(maximum[1:], float("inf")))
+    scale = scales(maximum, format, limit=limit)
+    assert (scale.double() * limit >= maximum.double()).all()
+    assert scale[0] == 1
+    if limit == 127:
+        assert torch.equal(scale, scales(maximum, format))
