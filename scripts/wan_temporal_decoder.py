@@ -19,7 +19,7 @@ from temporal_convolution import convolution, prepare
 
 @contextmanager
 def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aware, minimum_bits,
-            singleton_bits, headroom_policy):
+            singleton_bits, headroom_policy, common_scale_spread=None):
     original = {name: layer.forward for name, layer in layers.items()}
 
     def replacement(name, layer):
@@ -28,7 +28,8 @@ def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aw
             output, stats = convolution(source, prepared[name], layer.bias, bits=bits,
                                         tile_batch=tile_batch, force_direct=force_direct, zero_aware=zero_aware,
                                         adaptive_minimum_bits=minimum_bits, singleton_bits=singleton_bits,
-                                        headroom_policy=headroom_policy)
+                                        headroom_policy=headroom_policy,
+                                        common_scale_spread=common_scale_spread)
             record["calls"].append({"layer": name, "input_shape": list(values.shape),
                                     "cache_shape": list(cache_x.shape) if cache_x is not None else None,
                                     "output_shape": list(output.shape), **stats})
@@ -68,11 +69,17 @@ def main():
                         help="shape-only control: separate precision for unpaired native outputs")
     parser.add_argument("--headroom-policy", choices=("dynamic", "weights-only"), default="dynamic",
                         help="weights-only is a prepared-static precision comparator")
+    parser.add_argument("--common-scale-spread", type=int, choices=(0, 1, 2),
+                        help="recode stored INT8 sources using header-certified shared headroom")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.tile_batch < 1:
         parser.error("positive tile batch required")
-    if args.headroom_minimum is not None:
+    if args.common_scale_spread is not None:
+        if args.bits or args.singleton_bits is not None or args.headroom_minimum is not None or args.headroom_policy != "dynamic":
+            parser.error("common-scale control uses an INT8 baseline without other precision overrides")
+        args.bits, args.zero_aware = [8], True
+    elif args.headroom_minimum is not None:
         if args.bits or args.singleton_bits is not None:
             parser.error("headroom selection uses an INT8 baseline, without fixed precision overrides")
         args.bits, args.zero_aware = [8], True
@@ -101,7 +108,8 @@ def main():
               and layer.stride == layer.dilation == (1, 1, 1) and layer.groups == 1}
     args.output.mkdir(parents=True, exist_ok=False)
     report = {
-        "schema": 1, "kind": ("wan-runtime-headroom-decoder" if args.headroom_minimum is not None
+        "schema": 1, "kind": ("wan-header-common-scale-decoder" if args.common_scale_spread is not None
+                                else "wan-runtime-headroom-decoder" if args.headroom_minimum is not None
                                 else "wan-causal-mixed-precision-decoder" if args.singleton_bits is not None
                                 else "wan-temporal-integer-decoder"), "status": "running",
         "experiments": revision(ROOT), "engine": revision(ENGINE), "torch": torch.__version__,
@@ -113,12 +121,14 @@ def main():
                      "headroom_minimum": args.headroom_minimum,
                      "headroom_policy": args.headroom_policy,
                      "singleton_bits": args.singleton_bits,
+                     "common_scale_spread": args.common_scale_spread,
                      "K": 256, "N": 128}, "eligible_layers": list(layers),
         "source_sha256": {name: digest(ROOT / "scripts" / name) for name in (
             "wan_temporal_decoder.py", "temporal_convolution.py", "causal_video_samples.py",
             "temporal_source_screen.py", "exact_temporal_winograd.py", "probe_temporal_weight_guard.py",
             "winograd_input_encoding.py", "winograd_streaming.py", "activation_pilot.py",
-            "sana_decoder_feedback.py", "zero_aware_temporal.py", "headroom_temporal.py")},
+            "sana_decoder_feedback.py", "zero_aware_temporal.py", "headroom_temporal.py",
+            "common_scale_source.py", "producer_grid_winograd.py")},
         "cases": [], "limitations": [
             "All selected decoder 3x3x3 convolutions change, including singleton native chunks",
             "Per-frame spatial-window/K scaling is not a globally encoded shared producer format",
@@ -130,6 +140,8 @@ def main():
             "Integer input transforms and FP32 inverse/dequantization are numerical references, not a measured hardware pipeline",
             "Adaptive source precision is lossy; exact lowering only preserves the selected encoded direct result",
             "Reference may encode several candidates; candidate encoding/guard work must be charged separately",
+            "Common-scale mode rounds stored INT8 codes, with a conservative header certificate; it is not raw-source INT7 quantization",
+            "Common-scale reference recomputes magnitude headers and recodes all pairs before N reuse; oracle assertions remain instrumented",
         ],
     }
     path = args.output / "report.json"
@@ -142,7 +154,8 @@ def main():
     prepared = {name: prepare(layer.weight, bits=args.weight_bits) for name, layer in layers.items()}
     for bits in dict.fromkeys(args.bits or [6, 7, 8]):
         prefix = "auto" if args.headroom_policy == "dynamic" else "weights"
-        label = (f"{prefix}{args.headroom_minimum}-w{args.weight_bits}" if args.headroom_minimum is not None
+        label = (f"common{args.common_scale_spread}-w{args.weight_bits}" if args.common_scale_spread is not None
+                 else f"{prefix}{args.headroom_minimum}-w{args.weight_bits}" if args.headroom_minimum is not None
                  else f"a{bits}-single{args.singleton_bits}-w{args.weight_bits}" if args.singleton_bits is not None
                  else f"a{bits}-w{args.weight_bits}")
         case = {"case": label, "status": "running", "calls": []}
@@ -151,7 +164,7 @@ def main():
         with changed(layers, prepared, case, bits=bits, tile_batch=args.tile_batch,
                      force_direct=args.force_direct, zero_aware=args.zero_aware,
                      minimum_bits=args.headroom_minimum, singleton_bits=args.singleton_bits,
-                     headroom_policy=args.headroom_policy):
+                     headroom_policy=args.headroom_policy, common_scale_spread=args.common_scale_spread):
             raw = model.decode(latent, return_dict=False)[0].float().cpu().numpy()
         arrays_path = args.output / f"{case['case']}.npz"
         np.savez_compressed(arrays_path, raw=raw, images=images(raw))

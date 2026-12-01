@@ -16,6 +16,7 @@ from temporal_source_screen import encode_source
 from winograd_streaming import product
 from zero_aware_temporal import direct_one, evaluate as evaluate_zero_aware
 from headroom_temporal import evaluate as evaluate_headroom
+from common_scale_source import prepare as prepare_common, evaluate as evaluate_common
 
 
 @dataclass(frozen=True)
@@ -59,7 +60,7 @@ def single(codes, exponents, weights):
 def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int = 7,
                 tile_batch: int = 256, force_direct: bool = False, zero_aware: bool = False,
                 adaptive_minimum_bits: int | None = None, singleton_bits: int | None = None,
-                headroom_policy: str = "dynamic"):
+                headroom_policy: str = "dynamic", common_scale_spread: int | None = None):
     if (source.ndim != 5 or source.shape[1] != weights.channels or min(source.shape[2:]) < 3
             or bits not in (6, 7, 8) or tile_batch < 1 or not torch.isfinite(source).all()):
         raise ValueError("finite causally padded source and supported source format required")
@@ -68,6 +69,10 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
         raise ValueError("adaptive selection requires zero-aware INT8 baseline and minimum width6..8")
     if singleton_bits is not None and (singleton_bits not in (6, 7, 8) or adaptive_minimum_bits is not None):
         raise ValueError("singleton override requires fixed paired precision and width6..8")
+    if common_scale_spread is not None and (common_scale_spread not in (0, 1, 2)
+            or bits != 8 or not zero_aware or adaptive_minimum_bits is not None
+            or singleton_bits is not None or headroom_policy != "dynamic"):
+        raise ValueError("common-scale control requires a zero-aware INT8 baseline and spread0..2")
     batch = source.shape[0]
     time, height, width = (size - 2 for size in source.shape[2:])
     output = torch.empty(time, batch * height * width, weights.outputs,
@@ -84,6 +89,10 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
         stats.update(adaptive_minimum_bits=adaptive_minimum_bits,
                      selected_precision_row_k_n_groups={key: 0 for key in (
                          "8-direct", "8-fast", "7-fast", "6-fast")})
+    if common_scale_spread is not None:
+        stats.update(common_scale_spread=common_scale_spread,
+                     source_header_groups_reduced=0, source_values_recoded=0,
+                     selected_precision_row_k_n_groups={"8-direct": 0, "common7-fast": 0})
     for first in range(0, time, 2):
         paired = first + 1 < time
         frames = 4 if paired else 3
@@ -102,10 +111,20 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                 for width_bits in range(7, adaptive_minimum_bits - 1, -1):
                     candidates[width_bits] = encode_source(encoded_values, width_bits, weights.windows[0].block)
                     stats["activation_groups_observed"] += frames * codes.shape[1] * exponents.shape[-1]
+            common = None
+            if paired and common_scale_spread is not None:
+                common = prepare_common(codes, exponents, block=weights.windows[0].block,
+                                        maximum_spread=common_scale_spread)
+                stats["source_header_groups_reduced"] += exponents.numel()
+                stats["source_values_recoded"] += codes.numel()
             for index, window in enumerate(weights.windows):
                 column = index * 128
                 if paired:
-                    if adaptive_minimum_bits is not None:
+                    if common is not None:
+                        result, current = evaluate_common(common, window, force_direct=force_direct)
+                        for label, count in current["selected_precision_row_k_groups"].items():
+                            stats["selected_precision_row_k_n_groups"][label] += count
+                    elif adaptive_minimum_bits is not None:
                         result, current = evaluate_headroom(candidates, window, force_direct=force_direct,
                                                             policy=headroom_policy)
                         for label, count in current["selected_precision_row_k_groups"].items():
@@ -128,7 +147,7 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                     groups = codes.shape[1] * exponents.shape[-1]
                     stats["integer_partial_vectors"] += issued
                     stats["direct_rows_k_n_groups"] += groups
-                    if adaptive_minimum_bits is not None:
+                    if adaptive_minimum_bits is not None or common_scale_spread is not None:
                         stats["selected_precision_row_k_n_groups"]["8-direct"] += groups
     if bias is not None:
         output += bias.float()
