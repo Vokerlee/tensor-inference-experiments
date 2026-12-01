@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "decoder-inputs-20261123/inputs.json",
+      "archive": "decoder-inputs-20261123/inputs.json",
+      "bytes": 3531,
+      "sha256": "4c80f84b4725f0c557268a284375c666ca4c4c3ea2ad3e100c4e0cebeb896447",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "decoder-inputs-20261123/inputs.npz",
+      "archive": "decoder-inputs-20261123/inputs.npz",
+      "bytes": 34515096,
+      "sha256": "08bf4173d73d505aa99524912a80b819006b73efdd514f186295beee6802e1aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f2-20261201/f2-a-dyadic3-w-dyadic3/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/f2-a-dyadic3-w-dyadic3/arrays.npz",
+      "bytes": 34250204,
+      "sha256": "0913d89064f58fd4c0d5604620d78a0138fc700aec9026044b97130f9fa8bb4f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f2-20261201/f2-a-dyadic3-w-dyadic3/input-0000/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/f2-a-dyadic3-w-dyadic3/input-0000/arrays.npz",
+      "bytes": 8098929,
+      "sha256": "e4fc766e369a60795b7733a0fc371f9ca4febc55ea44f6f0cae16ff11a8797fe",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f2-20261201/f2-a-dyadic3-w-dyadic3/input-0001/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/f2-a-dyadic3-w-dyadic3/input-0001/arrays.npz",
+      "bytes": 9418704,
+      "sha256": "8341a0761e71d290f1ea757b89362d68d5ccee0aa6de5758189d0a412b319fec",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f2-20261201/f2-a-dyadic3-w-dyadic3/input-0002/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/f2-a-dyadic3-w-dyadic3/input-0002/arrays.npz",
+      "bytes": 7340496,
+      "sha256": "6bbc5298ef8807bcf457713d6ae1ce0340b1324e41189a3f4b2ae09f7e76157c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f2-20261201/f2-a-dyadic3-w-dyadic3/input-0003/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/f2-a-dyadic3-w-dyadic3/input-0003/arrays.npz",
+      "bytes": 9392934,
+      "sha256": "4d58c7b7c47a78641a66801de07953a8b61bfacedca50e5a4e011dc370421131",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f2-20261201/f2-a-linear-w-linear/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/f2-a-linear-w-linear/arrays.npz",
+      "bytes": 34303001,
+      "sha256": "33ddf91d8502a222bc0d80d8e323c8390b8ca0340fe3127169e26b476c014662",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f2-20261201/f2-a-linear-w-linear/input-0000/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/f2-a-linear-w-linear/input-0000/arrays.npz",
+      "bytes": 8118211,
+      "sha256": "515ace197ded8edb30fac6f75b8f3233c4d3eabec1af721a245a6dce534558d7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f2-20261201/f2-a-linear-w-linear/input-0001/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/f2-a-linear-w-linear/input-0001/arrays.npz",
+      "bytes": 9426037,
+      "sha256": "6a915e17f8b54e8b7bdf213bfd03a355ed749367b94a780dc981ab96f24fb94b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f2-20261201/f2-a-linear-w-linear/input-0002/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/f2-a-linear-w-linear/input-0002/arrays.npz",
+      "bytes": 7356885,
+      "sha256": "5fd12135c818c2cb11431bef80d8c19145d58f3aad4cfd5e79269266f191c830",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f2-20261201/f2-a-linear-w-linear/input-0003/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/f2-a-linear-w-linear/input-0003/arrays.npz",
+      "bytes": 9403162,
+      "sha256": "8d25b0daa42509f9d375ba438541459586a85722b6d71e9138f18a2854e0fff3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f2-20261201/original/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/original/arrays.npz",
+      "bytes": 34272130,
+      "sha256": "6127bebe0633cbfc09f43b02887fa1970fde02e877a70c3e3ecaae30c925b152",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f2-20261201/original/input-0000/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/original/input-0000/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f2-20261201/original/input-0001/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/original/input-0001/arrays.npz",
+      "bytes": 9414802,
+      "sha256": "9c683e0fc688e7fec94450f9e3ebd67f793c7371227ba362d2927ed097bac3e4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f2-20261201/original/input-0002/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/original/input-0002/arrays.npz",
+      "bytes": 7346342,
+      "sha256": "4efcd5d3a3994259331d2beaa9bcf4466de4fdbf16ce7f1041533dd71d47dd99",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f2-20261201/original/input-0003/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/original/input-0003/arrays.npz",
+      "bytes": 9399847,
+      "sha256": "f16bf561460ee30536551236e41ed224e2218ce16b26392d84237d9f6ee0c40e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f2-20261201.log",
+      "archive": "winograd-scale-f2-20261201.log",
+      "bytes": 981,
+      "sha256": "eca940735c1f63b307389fe7130912cb105692a050ba541fcbb0a10a8f1fce44",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-20261201/f4-a-dyadic3-w-dyadic3/arrays.npz",
+      "archive": "winograd-scale-f4-20261201/f4-a-dyadic3-w-dyadic3/arrays.npz",
+      "bytes": 34297967,
+      "sha256": "ec8bc517c5e061d277e1792ac7acd42530491e31ef649b51d0d794b91ac599e3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-20261201/f4-a-dyadic3-w-dyadic3/input-0000/arrays.npz",
+      "archive": "winograd-scale-f4-20261201/f4-a-dyadic3-w-dyadic3/input-0000/arrays.npz",
+      "bytes": 8107157,
+      "sha256": "53690f19606367bc5aef8db930ef36450aa9ffabf55a8a265c1fafc86e6cf940",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-20261201/f4-a-dyadic3-w-dyadic3/input-0001/arrays.npz",
+      "archive": "winograd-scale-f4-20261201/f4-a-dyadic3-w-dyadic3/input-0001/arrays.npz",
+      "bytes": 9434139,
+      "sha256": "ae8af7847606601a00f4cd1eac71825b7ac65ede3d67f2cd8f34d90174e896b7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-20261201/f4-a-dyadic3-w-dyadic3/input-0002/arrays.npz",
+      "archive": "winograd-scale-f4-20261201/f4-a-dyadic3-w-dyadic3/input-0002/arrays.npz",
+      "bytes": 7355200,
+      "sha256": "de307e38c0ecbc1d286d6c16acd9c94b2ff6aca9fc489ea4a558e2714b37ee70",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-20261201/f4-a-dyadic3-w-dyadic3/input-0003/arrays.npz",
+      "archive": "winograd-scale-f4-20261201/f4-a-dyadic3-w-dyadic3/input-0003/arrays.npz",
+      "bytes": 9403115,
+      "sha256": "5f04083aff0271b7200d3f85240da9ed475a258016cac1a024469b27407d64c4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-20261201/f4-a-linear-w-linear/input-0000/arrays.npz",
+      "archive": "winograd-scale-f4-20261201/f4-a-linear-w-linear/input-0000/arrays.npz",
+      "bytes": 8125963,
+      "sha256": "e70f1385ea1764f3a3df5e887f1c29b26e6971fe9ec82dd3475b1f145e4c71fc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-20261201/f4-a-linear-w-linear/input-0001/arrays.npz",
+      "archive": "winograd-scale-f4-20261201/f4-a-linear-w-linear/input-0001/arrays.npz",
+      "bytes": 9434297,
+      "sha256": "ec0a28b2d7bf13da6249996236eab24ecbeb16c40b3bcaaa183161b7d13f4e52",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-20261201/f4-a-pot-w-pot/arrays.npz",
+      "archive": "winograd-scale-f4-20261201/f4-a-pot-w-pot/arrays.npz",
+      "bytes": 34375481,
+      "sha256": "bb066995d9e5472f9784a592134ee490cd9039c13d1104c62278138b35011ae2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-20261201/f4-a-pot-w-pot/input-0000/arrays.npz",
+      "archive": "winograd-scale-f4-20261201/f4-a-pot-w-pot/input-0000/arrays.npz",
+      "bytes": 8122449,
+      "sha256": "400d35c1767d1c2cee38fbb77fe929b5aadce5ecc9a249606b3de2fe5a8cc03f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-20261201/f4-a-pot-w-pot/input-0001/arrays.npz",
+      "archive": "winograd-scale-f4-20261201/f4-a-pot-w-pot/input-0001/arrays.npz",
+      "bytes": 9443573,
+      "sha256": "84fc7ffa5f9f00c264977bf04a7e3003e6b5197126804cd3ca6a1abf35dde44d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-20261201/f4-a-pot-w-pot/input-0002/arrays.npz",
+      "archive": "winograd-scale-f4-20261201/f4-a-pot-w-pot/input-0002/arrays.npz",
+      "bytes": 7396063,
+      "sha256": "8edbcd616ed4b0db3ef0348ff0b489d4db6663383ba673943761e0ceadaf66e9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-20261201/f4-a-pot-w-pot/input-0003/arrays.npz",
+      "archive": "winograd-scale-f4-20261201/f4-a-pot-w-pot/input-0003/arrays.npz",
+      "bytes": 9415189,
+      "sha256": "13734c06423a7c9be8de19fb88ba8feddf9184148c29e265cf6deb4180004a98",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-20261201/original/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/original/arrays.npz",
+      "bytes": 34272130,
+      "sha256": "6127bebe0633cbfc09f43b02887fa1970fde02e877a70c3e3ecaae30c925b152",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-20261201/original/input-0000/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/original/input-0000/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-20261201/original/input-0001/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/original/input-0001/arrays.npz",
+      "bytes": 9414802,
+      "sha256": "9c683e0fc688e7fec94450f9e3ebd67f793c7371227ba362d2927ed097bac3e4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-20261201/original/input-0002/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/original/input-0002/arrays.npz",
+      "bytes": 7346342,
+      "sha256": "4efcd5d3a3994259331d2beaa9bcf4466de4fdbf16ce7f1041533dd71d47dd99",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-20261201/original/input-0003/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/original/input-0003/arrays.npz",
+      "bytes": 9399847,
+      "sha256": "f16bf561460ee30536551236e41ed224e2218ce16b26392d84237d9f6ee0c40e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-20261201.log",
+      "archive": "winograd-scale-f4-20261201.log",
+      "bytes": 1022,
+      "sha256": "59f3ae915724fbe1d832e2f786b58cf2101f92052dc18d2e460a8939925869ab",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-linear-20261201/f4-a-linear-w-linear/arrays.npz",
+      "archive": "winograd-scale-f4-linear-20261201/f4-a-linear-w-linear/arrays.npz",
+      "bytes": 34343394,
+      "sha256": "e617f143b6637fb6e13301b095711868eed1554f5c7f03234547321c7806cae8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-linear-20261201/f4-a-linear-w-linear/input-0000/arrays.npz",
+      "archive": "winograd-scale-f4-20261201/f4-a-linear-w-linear/input-0000/arrays.npz",
+      "bytes": 8125963,
+      "sha256": "e70f1385ea1764f3a3df5e887f1c29b26e6971fe9ec82dd3475b1f145e4c71fc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-linear-20261201/f4-a-linear-w-linear/input-0001/arrays.npz",
+      "archive": "winograd-scale-f4-20261201/f4-a-linear-w-linear/input-0001/arrays.npz",
+      "bytes": 9434297,
+      "sha256": "ec0a28b2d7bf13da6249996236eab24ecbeb16c40b3bcaaa183161b7d13f4e52",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-linear-20261201/f4-a-linear-w-linear/input-0002/arrays.npz",
+      "archive": "winograd-scale-f4-linear-20261201/f4-a-linear-w-linear/input-0002/arrays.npz",
+      "bytes": 7369401,
+      "sha256": "f3a7b16a1ebeecc7cdc56318818e8e789df50dc26541cb6b9f41bcebca2177f6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-linear-20261201/f4-a-linear-w-linear/input-0003/arrays.npz",
+      "archive": "winograd-scale-f4-linear-20261201/f4-a-linear-w-linear/input-0003/arrays.npz",
+      "bytes": 9414404,
+      "sha256": "1a0411672d88c6339957af2c60ab960245deeca88b30c9de5801f1be2a168705",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-linear-20261201/original/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/original/arrays.npz",
+      "bytes": 34272130,
+      "sha256": "6127bebe0633cbfc09f43b02887fa1970fde02e877a70c3e3ecaae30c925b152",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-linear-20261201/original/input-0000/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/original/input-0000/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-linear-20261201/original/input-0001/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/original/input-0001/arrays.npz",
+      "bytes": 9414802,
+      "sha256": "9c683e0fc688e7fec94450f9e3ebd67f793c7371227ba362d2927ed097bac3e4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-linear-20261201/original/input-0002/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/original/input-0002/arrays.npz",
+      "bytes": 7346342,
+      "sha256": "4efcd5d3a3994259331d2beaa9bcf4466de4fdbf16ce7f1041533dd71d47dd99",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-linear-20261201/original/input-0003/arrays.npz",
+      "archive": "winograd-scale-f2-20261201/original/input-0003/arrays.npz",
+      "bytes": 9399847,
+      "sha256": "f16bf561460ee30536551236e41ed224e2218ce16b26392d84237d9f6ee0c40e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "winograd-scale-f4-linear-20261201.log",
+      "archive": "winograd-scale-f4-linear-20261201.log",
+      "bytes": 603,
+      "sha256": "2493733c26ff453425ac5a102353db67fbad50a2bfe237fd252ca385ade34215",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
