@@ -1,0 +1,5 @@
+campaign,case,source_commit,algorithm,source_codec,product_backend,source_encoder_backend,force_direct,k_order,header_spread,psnr_vs_native,integer_partial_vectors,direct_reuse_partial_vectors,source_values_max_observed,source_payload_bytes
+wan-vtest-native-source-hybrid-20261201,auto7-w7,103f8c1b4c1b6c6cd87412b6ccc7df11464aec0a,hybrid,continuation9,engine,engine,False,tap-major,,44.18923734590468,107424224,125496432,861473472,974217654
+wan-vtest-native-source-two-tap-20261201,a8-w7,103f8c1b4c1b6c6cd87412b6ccc7df11464aec0a,two-tap,continuation9,engine,engine,False,tap-major,,45.21407709118001,117130924,125496432,861473472,974217654
+wan-vtest-own-engine-hybrid-20261201,auto7-w7,688893ca209b4cd7d884d75766cddfef93374451,hybrid,bf16,engine,torch,False,tap-major,,44.18923734590468,107424224,125496432,9084469248,0
+wan-vtest-own-engine-two-tap-20261201,a8-w7,688893ca209b4cd7d884d75766cddfef93374451,two-tap,bf16,engine,torch,False,tap-major,,45.21407709118001,117130924,125496432,9084469248,0
