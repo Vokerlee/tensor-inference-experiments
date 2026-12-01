@@ -79,3 +79,21 @@ def test_prepared_weights_control_matches_shape_only_when_all_weight_groups_are_
                              adaptive_minimum_bits=7, headroom_policy="weights-only")
     expected, _ = convolution(padded, weights, bits=7, zero_aware=True, singleton_bits=8)
     torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+
+
+def test_common_scale_reuses_source_headers_across_n_and_keeps_native_tail():
+    generator = torch.Generator().manual_seed(1571)
+    source = torch.randn(1, 7, 5, 2, 3, generator=generator)
+    padded = padded_source(source, None, (1, 1, 1, 1, 2, 0))
+    weights = prepare(torch.ones(129, 7, 3, 3, 3), bits=7)
+    arguments = dict(bits=8, tile_batch=4, zero_aware=True, common_scale_spread=2)
+    actual, stats = convolution(padded, weights, **arguments)
+    direct, _ = convolution(padded, weights, **arguments, force_direct=True)
+    torch.testing.assert_close(actual, direct, rtol=0, atol=0)
+    assert stats["source_header_groups_reduced"] == 4 * 2 * 6
+    assert stats["source_values_recoded"] == 4 * 2 * 6 * 256
+    assert stats["activation_groups_observed"] == (4 * 2 + 3) * 6
+    assert stats["fast_rows_k_n_groups"] > 0
+    assert sum(stats["selected_precision_row_k_n_groups"].values()) == 3 * 6 * 2
+    tail, _ = convolution(padded[:, :, -3:], weights, bits=8, zero_aware=True)
+    torch.testing.assert_close(actual[:, :, -1:], tail, rtol=0, atol=0)
