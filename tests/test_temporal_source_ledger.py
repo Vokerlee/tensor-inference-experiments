@@ -92,3 +92,15 @@ def test_five_setup_budget_requires_actual_saving_above_each_selected_plane_cost
     row["selected_shared_weight_planes"] = 2
     with pytest.raises(ValueError, match="setup saving"):
         audit_case({"settings": settings}, {"case": "a8-w7", "calls": [row]}, {"calls": [original]})
+
+
+def test_native_receiver_index_capacity_is_padded_once_and_shared_across_candidates_and_n():
+    original = {"input_shape": [1, 48, 3, 3, 5], "output_shape": [1, 256, 3, 3, 5]}
+    settings = {"source_codec": "continuation9", "source_header_format": "class12", "source_placement": "producer",
+                "k_order": "tap-major", "headroom_minimum": 7, "producer_maximum_group": 256,
+                "source_receiver_backend": "engine"}
+    # Seven requested source frames, fifteen output positions, K padded from432
+    # to512, and16 values per cell. The index map is shared by A8/A7 and N windows.
+    assert expected_counts(original, settings)["receiver_cell_index_bytes_materialized"] == 7 * 15 * 32 * 8
+    with pytest.raises(ValueError, match="native receiving"):
+        expected_counts(original, {**settings, "source_codec": "bf16"})

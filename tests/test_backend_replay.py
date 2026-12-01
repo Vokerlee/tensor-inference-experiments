@@ -45,3 +45,16 @@ def test_backend_witness_rejects_confounds_even_when_metrics_could_agree(corrupt
         changed['a8']['raw'][0, 0] = -0.0
     with pytest.raises(ValueError):
         compare(actual, reference, changed, arrays)
+
+
+def test_native_receiver_reports_its_additional_index_capacity_without_ignoring_arithmetic_changes():
+    actual, reference, arrays = witness()
+    actual['settings']['source_receiver_backend'] = 'engine'
+    row = actual['cases'][0]['calls'][0]
+    row.update(producer_receiver_backend='engine', receiver_cell_index_bytes_materialized=128)
+    result = compare(actual, reference, arrays, arrays)
+    assert result[0]['implementation_capacity_bytes']['receiver_cell_index_bytes_materialized'] == {
+        'reference': 0, 'current': 128}
+    row['integer_partial_vectors'] = 20
+    with pytest.raises(ValueError, match='arithmetic'):
+        compare(actual, reference, arrays, arrays)

@@ -11,8 +11,8 @@ import re
 import numpy as np
 
 
-BACKENDS = ('product_backend', 'source_encoder_backend')
-DEFAULTS = {'product_backend': 'torch', 'source_encoder_backend': 'torch', 'five_setup_budget_vectors': 0}
+BACKENDS = ('product_backend', 'source_encoder_backend', 'source_receiver_backend')
+DEFAULTS = {'product_backend': 'torch', 'source_encoder_backend': 'torch', 'source_receiver_backend': 'torch', 'five_setup_budget_vectors': 0}
 IDENTITY = ('kind', 'model', 'torch', 'gpu', 'checkpoint', 'input_sha256', 'capture_sha256',
             'baseline_sha256', 'eligible_layers')
 
@@ -55,14 +55,27 @@ def compare(current, reference, current_arrays, reference_arrays):
             raise ValueError('prepared weight representation changed')
         if len(case['calls']) != len(control['calls']):
             raise ValueError('backend call coverage changed')
+        implementation = {}
         for left, right in zip(case['calls'], control['calls']):
-            # This field declares the selected encoder, not arithmetic work.
-            if {k: v for k, v in left.items() if k != 'producer_encoder_backend'} != {
-                    k: v for k, v in right.items() if k != 'producer_encoder_backend'}:
+            declarations = {'producer_encoder_backend': 'source_encoder_backend',
+                            'producer_receiver_backend': 'source_receiver_backend'}
+            ignored = set(declarations)
+            if 'source_receiver_backend' in changed:
+                field = 'receiver_cell_index_bytes_materialized'
+                ignored.add(field)
+                capacity = implementation.setdefault(field, {'reference': 0, 'current': 0})
+                for variant, call in (('current', left), ('reference', right)):
+                    value = call.get(field, 0)
+                    if not isinstance(value, int) or value < 0:
+                        raise ValueError('invalid implementation capacity counter')
+                    capacity[variant] += value
+            if {k: v for k, v in left.items() if k not in ignored} != {
+                    k: v for k, v in right.items() if k not in ignored}:
                 raise ValueError('backend arithmetic, precision or source counters changed')
             for call, configuration in ((left, actual), (right, expected)):
-                if 'producer_encoder_backend' in call and call['producer_encoder_backend'] != configuration['source_encoder_backend']:
-                    raise ValueError('producer encoder declaration disagrees with settings')
+                if any(field in call and call[field] != configuration[setting]
+                       for field, setting in declarations.items()):
+                    raise ValueError('producer backend declaration disagrees with settings')
         for key in ('raw', 'images'):
             first, second = current_arrays[name][key], reference_arrays[name][key]
             if (first.dtype != second.dtype or first.shape != second.shape
@@ -71,7 +84,7 @@ def compare(current, reference, current_arrays, reference_arrays):
             rows.append({'case': name, 'array': key, 'shape': list(first.shape),
                          'dtype': str(first.dtype), 'sha256': hashlib.sha256(first.tobytes()).hexdigest(),
                          'call_ledgers': len(case['calls']), 'bit_identical': True,
-                         'changed_backends': changed})
+                         'changed_backends': changed, 'implementation_capacity_bytes': implementation})
     if not seen:
         raise ValueError('nonempty backend comparison required')
     return rows

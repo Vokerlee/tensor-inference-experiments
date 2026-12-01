@@ -16,7 +16,7 @@ from causal_video_samples import padded_source
 from sana_decoder_feedback import metrics
 from temporal_convolution import convolution, prepare
 from winograd_streaming import use_product_backend
-from continuation_grid import use_source_encoder_backend
+from continuation_grid import use_source_encoder_backend, use_source_receiver_backend
 
 
 @contextmanager
@@ -76,6 +76,7 @@ def main():
     parser.add_argument("--product-library", "--engine-library", type=Path,
                         help="explicit own-engine Torch C++ adapter when selecting the engine backend")
     parser.add_argument("--source-encoder-backend", choices=("torch", "engine"), default="torch")
+    parser.add_argument("--source-receiver-backend", choices=("torch", "engine"), default="torch")
     parser.add_argument("--temporal-algorithm", choices=("full-f2", "two-tap", "hybrid"), default="full-f2",
                         help="two-tap preserves fixed precision; hybrid improves only the headroom selector's fallback")
     parser.add_argument("--tile-batch", type=int, default=2048)
@@ -108,10 +109,12 @@ def main():
                         help="strong BF16 baseline: observe each source K maximum once for all candidate widths")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    if args.product_library is not None and args.product_backend != "engine" and args.source_encoder_backend != "engine":
-        parser.error("--engine-library requires an engine product or source-encoder backend")
-    if args.source_encoder_backend == "engine" and (args.source_codec != "continuation9" or args.source_placement != "producer"):
-        parser.error("native source encoding requires producer placement and continuation9")
+    if args.product_library is not None and "engine" not in (args.product_backend, args.source_encoder_backend, args.source_receiver_backend):
+        parser.error("--engine-library requires a native product, source encoder or receiver")
+    if "engine" in (args.source_encoder_backend, args.source_receiver_backend) and (args.source_codec != "continuation9" or args.source_placement != "producer"):
+        parser.error("native source encoding/receiving requires producer placement and continuation9")
+    if args.source_receiver_backend == "engine" and args.header_source_spread is not None:
+        parser.error("header-selected mixed receiving grids require the Torch receiver")
     args.k_order = args.k_order or ("tap-major" if args.source_placement == "producer" else "channel-major")
     args.source_header_format = args.source_header_format or ("class12" if args.source_placement == "producer" else "bf16")
     if args.tile_batch < 1:
@@ -192,6 +195,7 @@ def main():
                      "temporal_algorithm": args.temporal_algorithm,
                      "product_backend": args.product_backend,
                      "source_encoder_backend": args.source_encoder_backend,
+                     "source_receiver_backend": args.source_receiver_backend,
                      "five_setup_budget_vectors": args.five_setup_budget_vectors,
                      "tile_batch": args.tile_batch, "force_direct": args.force_direct,
                      "zero_aware": args.zero_aware,
@@ -237,7 +241,7 @@ def main():
             "Changing K order also changes prepared weight quantizer groups; compare matched late and producer controls at the same order",
         ],
     }
-    if args.product_backend == "engine" or args.source_encoder_backend == "engine":
+    if "engine" in (args.product_backend, args.source_encoder_backend, args.source_receiver_backend):
         library = args.product_library or ENGINE / "build/libtensor_inference_engine_torch.so"
         report["product_library_sha256"] = digest(library)
     path = args.output / "report.json"
@@ -260,17 +264,24 @@ def main():
         case = {"case": label, "status": "running", "calls": []}
         report["cases"].append(case)
         write_json(path, report)
-        with use_source_encoder_backend(args.source_encoder_backend, args.product_library), use_product_backend(args.product_backend, args.product_library), changed(layers, prepared, case, bits=bits, tile_batch=args.tile_batch,
-                     force_direct=args.force_direct, zero_aware=args.zero_aware,
-                     minimum_bits=args.headroom_minimum, singleton_bits=args.singleton_bits,
-                     headroom_policy=args.headroom_policy, common_scale_spread=args.common_scale_spread,
-                     five_setup_budget_vectors=args.five_setup_budget_vectors,
-                     common_scale_boundary=args.common_scale_boundary, source_codec=args.source_codec,
-                     source_header_format=args.source_header_format,
-                     source_placement=args.source_placement, producer_pixel_batch=args.producer_pixel_batch,
-                     share_source_ranges=args.share_source_ranges,
-                     producer_maximum_group=args.producer_maximum_group,
-                     header_source_spread=args.header_source_spread):
+        with (
+            use_source_encoder_backend(args.source_encoder_backend, args.product_library),
+            use_source_receiver_backend(args.source_receiver_backend, args.product_library),
+            use_product_backend(args.product_backend, args.product_library),
+            changed(
+                layers, prepared, case, bits=bits, tile_batch=args.tile_batch,
+                force_direct=args.force_direct, zero_aware=args.zero_aware,
+                minimum_bits=args.headroom_minimum, singleton_bits=args.singleton_bits,
+                headroom_policy=args.headroom_policy, common_scale_spread=args.common_scale_spread,
+                five_setup_budget_vectors=args.five_setup_budget_vectors,
+                common_scale_boundary=args.common_scale_boundary, source_codec=args.source_codec,
+                source_header_format=args.source_header_format,
+                source_placement=args.source_placement, producer_pixel_batch=args.producer_pixel_batch,
+                share_source_ranges=args.share_source_ranges,
+                producer_maximum_group=args.producer_maximum_group,
+                header_source_spread=args.header_source_spread,
+            ),
+        ):
             raw = model.decode(latent, return_dict=False)[0].float().cpu().numpy()
         arrays_path = args.output / f"{case['case']}.npz"
         np.savez_compressed(arrays_path, raw=raw, images=images(raw))
