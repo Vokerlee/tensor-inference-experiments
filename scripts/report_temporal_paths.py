@@ -55,9 +55,12 @@ def generate(archive, reference_archives, capture_archive, output):
         hybrid = settings.get("temporal_algorithm") == "hybrid"
         if (sum((header, five, hybrid)) != 1
                 or (header and settings.get("source_codec") not in ("cells8", "continuation9"))
-                or ((five or hybrid) and (settings.get("source_codec", "bf16") != "bf16" or settings["weight_bits"] != 7))
+                or ((five or hybrid) and (settings.get("source_codec", "bf16") not in ("bf16", "continuation9") or settings["weight_bits"] != 7))
                 or (hybrid and settings.get("headroom_minimum") not in (6, 7, 8))):
-            raise ValueError("one supported header-source or raw-source W7 five/hybrid policy required")
+            raise ValueError("one supported header-source or raw/continuation W7 five/hybrid policy required")
+        if ((five or hybrid) and settings.get("source_codec") == "continuation9"
+                and (settings.get("source_placement") != "producer" or settings.get("source_header_format") != "class12")):
+            raise ValueError("exact continuation comparison requires packed producer placement")
         for case in report["cases"]:
             if five and case["case"] != "a8-w7":
                 raise ValueError("five-product identity audit requires fixed A8/W7")
@@ -70,6 +73,8 @@ def generate(archive, reference_archives, capture_archive, output):
             rows.append({"campaign": campaign, "case": case["case"], "source_commit": commit,
                          "algorithm": "header-source" if header else settings["temporal_algorithm"],
                          "source_codec": settings.get("source_codec", "bf16"),
+                         "product_backend": settings.get("product_backend", "torch"),
+                         "source_encoder_backend": settings.get("source_encoder_backend", "torch"),
                          "force_direct": settings["force_direct"], "k_order": settings.get("k_order", "channel-major"),
                          "header_spread": settings.get("header_source_spread"),
                          "psnr_vs_native": case["image_vs_original"]["psnr_unit_range"],
@@ -139,7 +144,8 @@ def generate(archive, reference_archives, capture_archive, output):
                "archive_provenance": provenance, "limitations": [
                    "Independent output/geometry/source audit, not a replay of every intermediate activation or individual controller mask",
                    "Header selection may change precision; only the selected arithmetic path is required to match its direct comparator",
-                   "Five-product comparisons preserve complete matched A8/W7 results, not native BF16 inference",
+                   "Five/continuation comparisons preserve complete matched raw-source A8/W7 results, not native BF16 inference",
+                   "Producer codec plus numerical backend changes are a joint replay, not an isolated backend timing comparison",
                    "Array transactions and representation counts do not measure setup, bank conflicts, cycles or energy",
                ]}
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
