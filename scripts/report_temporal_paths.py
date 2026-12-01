@@ -75,6 +75,7 @@ def generate(archive, reference_archives, capture_archive, output):
                          "source_codec": settings.get("source_codec", "bf16"),
                          "product_backend": settings.get("product_backend", "torch"),
                          "source_encoder_backend": settings.get("source_encoder_backend", "torch"),
+                         "source_receiver_backend": settings.get("source_receiver_backend", "torch"),
                          "force_direct": settings["force_direct"], "k_order": settings.get("k_order", "channel-major"),
                          "header_spread": settings.get("header_source_spread"),
                          "psnr_vs_native": case["image_vs_original"]["psnr_unit_range"],
