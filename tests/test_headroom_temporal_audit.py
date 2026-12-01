@@ -6,7 +6,19 @@ import sys
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from report_headroom_temporal import audit_calls
+from report_headroom_temporal import audit_calls, validate_reference
+
+
+@pytest.mark.parametrize("field", ["capture_sha256", "checkpoint", "baseline_sha256", "native_matches_capture"])
+def test_uniform_control_must_match_the_actual_native_capture(field):
+    capture = {"checkpoint": {"revision": "pinned"}, "baseline": {"sha256": "arrays"}}
+    entry = {"source_sha256": "report"}
+    report = {"checkpoint": capture["checkpoint"], "baseline_sha256": "arrays",
+              "capture_sha256": "report", "native_matches_capture": True}
+    validate_reference(report, capture, entry)
+    report[field] = None
+    with pytest.raises(ValueError, match="native video reference"):
+        validate_reference(report, capture, entry)
 
 
 def test_candidate_encoder_count_and_singleton_precision_are_enforced():
