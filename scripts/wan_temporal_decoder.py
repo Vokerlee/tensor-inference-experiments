@@ -16,6 +16,7 @@ from causal_video_samples import padded_source
 from sana_decoder_feedback import metrics
 from temporal_convolution import convolution, prepare
 from winograd_streaming import use_product_backend
+from continuation_grid import use_source_encoder_backend
 
 
 @contextmanager
@@ -72,8 +73,9 @@ def main():
     parser.add_argument("--bits", type=int, action="append", choices=(6, 7, 8))
     parser.add_argument("--weight-bits", type=int, choices=(6, 7, 8), default=7)
     parser.add_argument("--product-backend", choices=("torch", "engine"), default="torch")
-    parser.add_argument("--product-library", type=Path,
+    parser.add_argument("--product-library", "--engine-library", type=Path,
                         help="explicit own-engine Torch C++ adapter when selecting the engine backend")
+    parser.add_argument("--source-encoder-backend", choices=("torch", "engine"), default="torch")
     parser.add_argument("--temporal-algorithm", choices=("full-f2", "two-tap", "hybrid"), default="full-f2",
                         help="two-tap preserves fixed precision; hybrid improves only the headroom selector's fallback")
     parser.add_argument("--tile-batch", type=int, default=2048)
@@ -106,8 +108,10 @@ def main():
                         help="strong BF16 baseline: observe each source K maximum once for all candidate widths")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    if args.product_library is not None and args.product_backend != "engine":
-        parser.error("--product-library requires --product-backend engine")
+    if args.product_library is not None and args.product_backend != "engine" and args.source_encoder_backend != "engine":
+        parser.error("--engine-library requires an engine product or source-encoder backend")
+    if args.source_encoder_backend == "engine" and (args.source_codec != "continuation9" or args.source_placement != "producer"):
+        parser.error("native source encoding requires producer placement and continuation9")
     args.k_order = args.k_order or ("tap-major" if args.source_placement == "producer" else "channel-major")
     args.source_header_format = args.source_header_format or ("class12" if args.source_placement == "producer" else "bf16")
     if args.tile_batch < 1:
@@ -187,6 +191,7 @@ def main():
         "settings": {"activation_bits": args.bits or [6, 7, 8], "weight_bits": args.weight_bits,
                      "temporal_algorithm": args.temporal_algorithm,
                      "product_backend": args.product_backend,
+                     "source_encoder_backend": args.source_encoder_backend,
                      "five_setup_budget_vectors": args.five_setup_budget_vectors,
                      "tile_batch": args.tile_batch, "force_direct": args.force_direct,
                      "zero_aware": args.zero_aware,
@@ -232,7 +237,7 @@ def main():
             "Changing K order also changes prepared weight quantizer groups; compare matched late and producer controls at the same order",
         ],
     }
-    if args.product_backend == "engine":
+    if args.product_backend == "engine" or args.source_encoder_backend == "engine":
         library = args.product_library or ENGINE / "build/libtensor_inference_engine_torch.so"
         report["product_library_sha256"] = digest(library)
     path = args.output / "report.json"
@@ -255,7 +260,7 @@ def main():
         case = {"case": label, "status": "running", "calls": []}
         report["cases"].append(case)
         write_json(path, report)
-        with use_product_backend(args.product_backend, args.product_library), changed(layers, prepared, case, bits=bits, tile_batch=args.tile_batch,
+        with use_source_encoder_backend(args.source_encoder_backend, args.product_library), use_product_backend(args.product_backend, args.product_library), changed(layers, prepared, case, bits=bits, tile_batch=args.tile_batch,
                      force_direct=args.force_direct, zero_aware=args.zero_aware,
                      minimum_bits=args.headroom_minimum, singleton_bits=args.singleton_bits,
                      headroom_policy=args.headroom_policy, common_scale_spread=args.common_scale_spread,
