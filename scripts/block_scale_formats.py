@@ -16,16 +16,17 @@ from winograd_streaming import product
 FORMATS = {"pot": 16, "dyadic3": 19, "linear": 32}
 
 
-def scales(maximum: torch.Tensor, format: str) -> torch.Tensor:
+def scales(maximum: torch.Tensor, format: str, *, limit: int = 127) -> torch.Tensor:
     """Return FP32 positive scales containing a finite FP32 group's maximum.
 
     dyadic3 has normalized mantissas 1+j/8, j=0..7, and an INT16 exponent.
     Zero groups use scale one. Subnormal scales are outside this prototype.
     """
-    if (format not in FORMATS or maximum.dtype != torch.float32
+    if (not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 127
+            or format not in FORMATS or maximum.dtype != torch.float32
             or not torch.isfinite(maximum).all() or (maximum < 0).any()):
         raise ValueError("finite nonnegative FP32 maxima and a known scale format required")
-    ideal = torch.where(maximum > 0, maximum.double() / 127, 1)
+    ideal = torch.where(maximum > 0, maximum.double() / limit, 1)
     fraction, exponent = torch.frexp(ideal)
     if format == "pot":
         result = torch.ldexp(torch.ones_like(ideal), exponent - (fraction == 0.5).int())
@@ -40,7 +41,7 @@ def scales(maximum: torch.Tensor, format: str) -> torch.Tensor:
         result = torch.where(result.double() < ideal,
                              torch.nextafter(result, torch.full_like(result, float("inf"))), result)
     if (not torch.isfinite(result).all() or (result < torch.finfo(torch.float32).tiny).any()
-            or (result.double() * 127 < maximum.double()).any()):
+            or (result.double() * limit < maximum.double()).any()):
         raise ValueError("scale outside finite normal FP32 containment domain")
     return result
 
