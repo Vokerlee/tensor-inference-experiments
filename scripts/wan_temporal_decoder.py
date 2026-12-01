@@ -22,7 +22,7 @@ def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aw
             singleton_bits, headroom_policy, common_scale_spread=None,
             common_scale_boundary="containing", source_codec="bf16", source_header_format="bf16",
             source_placement="window", producer_pixel_batch=4096, share_source_ranges=False,
-            producer_maximum_group=32, header_source_spread=None):
+            producer_maximum_group=32, header_source_spread=None, five_setup_budget_vectors=0):
     original = {name: layer.forward for name, layer in layers.items()}
 
     def replacement(name, layer):
@@ -38,7 +38,8 @@ def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aw
                                         source_placement=source_placement, producer_pixel_batch=producer_pixel_batch,
                                         share_source_ranges=share_source_ranges,
                                         producer_maximum_group=producer_maximum_group,
-                                        header_source_spread=header_source_spread)
+                                        header_source_spread=header_source_spread,
+                                        five_setup_budget_vectors=five_setup_budget_vectors)
             record["calls"].append({"layer": name, "input_shape": list(values.shape),
                                     "cache_shape": list(cache_x.shape) if cache_x is not None else None,
                                     "output_shape": list(output.shape), **stats})
@@ -73,6 +74,8 @@ def main():
                         help="two-tap preserves fixed precision; hybrid improves only the headroom selector's fallback")
     parser.add_argument("--tile-batch", type=int, default=2048)
     parser.add_argument("--force-direct", action="store_true")
+    parser.add_argument("--five-setup-budget-vectors", type=int, default=0,
+                        help="require aggregate saved vectors above this ISA cost hint before loading an extra sum plane")
     parser.add_argument("--zero-aware", action="store_true")
     parser.add_argument("--headroom-minimum", type=int, choices=(6, 7, 8),
                         help="retain INT8 direct fallback; lower precision only for cheaper legal transforms")
@@ -103,6 +106,8 @@ def main():
     args.source_header_format = args.source_header_format or ("class12" if args.source_placement == "producer" else "bf16")
     if args.tile_batch < 1:
         parser.error("positive tile batch required")
+    if args.five_setup_budget_vectors < 0 or (args.five_setup_budget_vectors and args.temporal_algorithm != "two-tap"):
+        parser.error("a nonnegative setup budget is supported only with --temporal-algorithm two-tap")
     if args.producer_pixel_batch < 2 or args.producer_pixel_batch % 2:
         parser.error("positive even producer pixel batch required")
     if args.share_source_ranges and args.source_codec != "bf16":
@@ -175,6 +180,7 @@ def main():
         "capture_sha256": digest(capture_path), "baseline_sha256": capture["baseline"]["sha256"],
         "settings": {"activation_bits": args.bits or [6, 7, 8], "weight_bits": args.weight_bits,
                      "temporal_algorithm": args.temporal_algorithm,
+                     "five_setup_budget_vectors": args.five_setup_budget_vectors,
                      "tile_batch": args.tile_batch, "force_direct": args.force_direct,
                      "zero_aware": args.zero_aware,
                      "headroom_minimum": args.headroom_minimum,
@@ -242,6 +248,7 @@ def main():
                      force_direct=args.force_direct, zero_aware=args.zero_aware,
                      minimum_bits=args.headroom_minimum, singleton_bits=args.singleton_bits,
                      headroom_policy=args.headroom_policy, common_scale_spread=args.common_scale_spread,
+                     five_setup_budget_vectors=args.five_setup_budget_vectors,
                      common_scale_boundary=args.common_scale_boundary, source_codec=args.source_codec,
                      source_header_format=args.source_header_format,
                      source_placement=args.source_placement, producer_pixel_batch=args.producer_pixel_batch,
