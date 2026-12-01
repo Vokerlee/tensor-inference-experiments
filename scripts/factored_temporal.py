@@ -8,23 +8,11 @@ INT8, so the declared inverse order stays within exact FP32 integer bounds.
 Control scans, shifts, queues and extra prepared weights are not free.
 """
 
-from dataclasses import dataclass
-
 import torch
 
-from exact_temporal_winograd import TemporalWeights
+from hybrid_temporal import Weights
 from two_tap_temporal import Weights as FiveWeights, evaluate as evaluate_five, source_plan
 from zero_aware_temporal import plane_products
-
-
-@dataclass(frozen=True)
-class Weights:
-    full: TemporalWeights
-    five: FiveWeights
-
-    @property
-    def block(self):
-        return self.full.block
 
 
 def prepare(full, five):
