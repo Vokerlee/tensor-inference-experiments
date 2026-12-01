@@ -13,6 +13,7 @@ import numpy as np
 
 from archive_selective_reference_evidence import attachment_paths, verify_all
 from report_winograd import audit_fields, scalar_metrics, write_table
+from replicated_winograd_models import NUMERICAL_SOURCES
 
 
 SOURCES = (
@@ -70,6 +71,25 @@ def audit_call(call, bits):
     if not call["error_statistics_are_evaluation_only"]:
         raise ValueError("diagnostic error statistics cannot be labelled hardware costs")
     return expected
+
+
+def audit_convolution(call, mode):
+    batch, channels, height, width = call["input_shape"]
+    outputs = call["output_shape"][1]
+    rows = batch * math.ceil(height / 2) * math.ceil(width / 2)
+    dense = 16 * rows * math.ceil(channels / 256) * math.ceil(outputs / 128)
+    if (call["K"] != 256 or call["N"] != 128 or call["mode"] != mode
+            or call["output_shape"] != [batch, outputs, height, width]
+            or call["dense_partial_vectors"] != dense
+            or call["integer_partial_vectors"] + call["elided_partial_vectors"] != dense
+            or call["full_f2_input_transform_planes"] != 16):
+        raise ValueError("inconsistent physical F2 convolution ledger")
+    issued = call["integer_partial_vectors"]
+    if (not 9 * dense <= 16 * issued <= 16 * dense
+            or (mode == "off" and issued != dense)
+            or (mode == "on" and 16 * issued != 9 * dense)):
+        raise ValueError("incorrect elided F2 partial-vector count")
+    return issued, dense
 
 
 def audit_report(report, attachments, capture):
@@ -139,11 +159,27 @@ def audit_report(report, attachments, capture):
             calls.append({"case": case["case"], **call})
         if bits is not None and seen != required:
             raise ValueError("not every selected block was quantized for every input")
+        convolution_calls = case.get("convolution_calls", [])
+        f2_mode = case.get("f2_mode")
+        actual_vectors = dense_vectors = 0
+        seen_convolutions = set()
+        for call in convolution_calls:
+            identity = (call["input_index"], call["layer"])
+            if identity not in required or identity in seen_convolutions:
+                raise ValueError("duplicate or unexpected convolution call")
+            seen_convolutions.add(identity)
+            issued, dense = audit_convolution(call, f2_mode)
+            actual_vectors += issued
+            dense_vectors += dense
+        if (f2_mode is not None and seen_convolutions != required) or (f2_mode is None and convolution_calls):
+            raise ValueError("incomplete or unexpected convolution coverage")
         total_bytes = sum(totals[key] for key in (
             "logical_packed_code_bytes", "scale_bytes_assuming_int16", "mode_bitmap_bytes"))
         baseline = totals["bf16_source_bytes"]
         case_rows.append({"case": case["case"], "inputs": count, "block_calls": len(seen),
                           **image_metrics, **totals, "logical_total_bytes": total_bytes,
+                          "f2_mode": f2_mode, "integer_partial_vectors": actual_vectors,
+                          "dense_partial_vectors": dense_vectors,
                           "logical_fraction_of_bf16": total_bytes / baseline if baseline else None})
     return case_rows, input_rows, calls
 
@@ -158,7 +194,9 @@ def main():
     if len(index["files"]) != 1:
         raise ValueError("one decoder report required")
     report = json.loads(gzip.decompress((args.archive / index["files"][0]["archive"]).read_bytes()))
-    expected_sources = (*SOURCES, "adaptive_source_quantization.py") if report["schema"] == 2 else SOURCES
+    expected_sources = (*SOURCES, "adaptive_source_quantization.py") if report["schema"] >= 2 else SOURCES
+    if report["schema"] == 3:
+        expected_sources = (*expected_sources, *NUMERICAL_SOURCES)
     if set(report["source_sha256"]) != set(expected_sources):
         raise ValueError("incomplete declared source fingerprint")
     repo = Path(__file__).resolve().parents[1]
