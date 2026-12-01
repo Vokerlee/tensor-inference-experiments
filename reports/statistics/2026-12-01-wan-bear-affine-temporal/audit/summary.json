@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "campaigns": [
+    {
+      "campaign": "wan-bear-affine-temporal-20261201",
+      "checked_calls": 38,
+      "checked_policy_records": 488,
+      "bit_exact_rewritten_rows": 7002
+    },
+    {
+      "campaign": "wan-bear-affine-temporal-bounded-20261201",
+      "checked_calls": 38,
+      "checked_policy_records": 976,
+      "bit_exact_rewritten_rows": 22566
+    },
+    {
+      "campaign": "wan-bear-affine-temporal-joint-20261201",
+      "checked_calls": 38,
+      "checked_policy_records": 976,
+      "bit_exact_rewritten_rows": 18377
+    }
+  ],
+  "policies": [
+    {
+      "campaign": "wan-bear-affine-temporal-20261201",
+      "mode": "sum-only",
+      "weight_mode": "original-weights",
+      "records": 244,
+      "strong_union_vectors": 220455,
+      "affine_union_vectors": 217102,
+      "saved_vectors": 3353,
+      "correction_vector_updates": 3350,
+      "weight_correction_vector_updates": 0,
+      "incremental_saved_over_source_affine": 0,
+      "incremental_saved_over_strict_joint": 0,
+      "additional_vector_saving_fraction": 0.015209453176385203,
+      "vector_correction_updates_per_saved_array_vector": 0.999105278854757
+    },
+    {
+      "campaign": "wan-bear-affine-temporal-20261201",
+      "mode": "all-planes",
+      "weight_mode": "original-weights",
+      "records": 244,
+      "strong_union_vectors": 220455,
+      "affine_union_vectors": 216745,
+      "saved_vectors": 3710,
+      "correction_vector_updates": 3912,
+      "weight_correction_vector_updates": 0,
+      "incremental_saved_over_source_affine": 0,
+      "incremental_saved_over_strict_joint": 0,
+      "additional_vector_saving_fraction": 0.016828831280760247,
+      "vector_correction_updates_per_saved_array_vector": 1.0544474393530998
+    },
+    {
+      "campaign": "wan-bear-affine-temporal-bounded-20261201",
+      "mode": "sum-only",
+      "weight_mode": "original-weights",
+      "records": 244,
+      "strong_union_vectors": 220455,
+      "affine_union_vectors": 216616,
+      "saved_vectors": 3839,
+      "correction_vector_updates": 3797,
+      "weight_correction_vector_updates": 0,
+      "incremental_saved_over_source_affine": 486,
+      "incremental_saved_over_strict_joint": 486,
+      "additional_vector_saving_fraction": 0.01741398471343358,
+      "vector_correction_updates_per_saved_array_vector": 0.9890596509507684
+    },
+    {
+      "campaign": "wan-bear-affine-temporal-bounded-20261201",
+      "mode": "sum-only",
+      "weight_mode": "affine-weights",
+      "records": 244,
+      "strong_union_vectors": 220455,
+      "affine_union_vectors": 214318,
+      "saved_vectors": 6137,
+      "correction_vector_updates": 5771,
+      "weight_correction_vector_updates": 2303,
+      "incremental_saved_over_source_affine": 2784,
+      "incremental_saved_over_strict_joint": 686,
+      "additional_vector_saving_fraction": 0.027837880746637636,
+      "vector_correction_updates_per_saved_array_vector": 1.315626527619358
+    },
+    {
+      "campaign": "wan-bear-affine-temporal-bounded-20261201",
+      "mode": "all-planes",
+      "weight_mode": "original-weights",
+      "records": 244,
+      "strong_union_vectors": 220455,
+      "affine_union_vectors": 215302,
+      "saved_vectors": 5153,
+      "correction_vector_updates": 6121,
+      "weight_correction_vector_updates": 0,
+      "incremental_saved_over_source_affine": 1443,
+      "incremental_saved_over_strict_joint": 1443,
+      "additional_vector_saving_fraction": 0.023374384795082897,
+      "vector_correction_updates_per_saved_array_vector": 1.187851736852319
+    },
+    {
+      "campaign": "wan-bear-affine-temporal-bounded-20261201",
+      "mode": "all-planes",
+      "weight_mode": "affine-weights",
+      "records": 244,
+      "strong_union_vectors": 220455,
+      "affine_union_vectors": 211949,
+      "saved_vectors": 8506,
+      "correction_vector_updates": 9938,
+      "weight_correction_vector_updates": 3063,
+      "incremental_saved_over_source_affine": 4796,
+      "incremental_saved_over_strict_joint": 2478,
+      "additional_vector_saving_fraction": 0.0385838379714681,
+      "vector_correction_updates_per_saved_array_vector": 1.5284505055255113
+    },
+    {
+      "campaign": "wan-bear-affine-temporal-joint-20261201",
+      "mode": "sum-only",
+      "weight_mode": "original-weights",
+      "records": 244,
+      "strong_union_vectors": 220455,
+      "affine_union_vectors": 217102,
+      "saved_vectors": 3353,
+      "correction_vector_updates": 3350,
+      "weight_correction_vector_updates": 0,
+      "incremental_saved_over_source_affine": 0,
+      "incremental_saved_over_strict_joint": 0,
+      "additional_vector_saving_fraction": 0.015209453176385203,
+      "vector_correction_updates_per_saved_array_vector": 0.999105278854757
+    },
+    {
+      "campaign": "wan-bear-affine-temporal-joint-20261201",
+      "mode": "sum-only",
+      "weight_mode": "affine-weights",
+      "records": 244,
+      "strong_union_vectors": 220455,
+      "affine_union_vectors": 215004,
+      "saved_vectors": 5451,
+      "correction_vector_updates": 5140,
+      "weight_correction_vector_updates": 2111,
+      "incremental_saved_over_source_affine": 2098,
+      "incremental_saved_over_strict_joint": 0,
+      "additional_vector_saving_fraction": 0.024726134585289515,
+      "vector_correction_updates_per_saved_array_vector": 1.3302146395156853
+    },
+    {
+      "campaign": "wan-bear-affine-temporal-joint-20261201",
+      "mode": "all-planes",
+      "weight_mode": "original-weights",
+      "records": 244,
+      "strong_union_vectors": 220455,
+      "affine_union_vectors": 216745,
+      "saved_vectors": 3710,
+      "correction_vector_updates": 3912,
+      "weight_correction_vector_updates": 0,
+      "incremental_saved_over_source_affine": 0,
+      "incremental_saved_over_strict_joint": 0,
+      "additional_vector_saving_fraction": 0.016828831280760247,
+      "vector_correction_updates_per_saved_array_vector": 1.0544474393530998
+    },
+    {
+      "campaign": "wan-bear-affine-temporal-joint-20261201",
+      "mode": "all-planes",
+      "weight_mode": "affine-weights",
+      "records": 244,
+      "strong_union_vectors": 220455,
+      "affine_union_vectors": 214427,
+      "saved_vectors": 6028,
+      "correction_vector_updates": 6057,
+      "weight_correction_vector_updates": 2298,
+      "incremental_saved_over_source_affine": 2318,
+      "incremental_saved_over_strict_joint": 0,
+      "additional_vector_saving_fraction": 0.027343448776394275,
+      "vector_correction_updates_per_saved_array_vector": 1.3860318513603185
+    }
+  ],
+  "archive_provenance": [
+    {
+      "archive": "wan-bear-affine-temporal-evidence-20261201",
+      "index_sha256": "41096f1100dc7520e6a3a413a16e428c05dd90036be374610a77afc6c5ff4751"
+    },
+    {
+      "archive": "2026-12-01-wan-temporal-controls",
+      "index_sha256": "146ecadacce496817295f6bd64b4c16c19ec966a0fcc568aa50a220ea34ddb0b"
+    }
+  ],
+  "limitations": [
+    "Independent NumPy original-value rounding and physical K/N preparation reconstruct all policy masks/counts",
+    "Every selected row is also executed with actual FP32 core/scalar-vector/inverse operations and compared byte for byte with the direct per-K FP32 computation",
+    "Rows from different policies/campaigns can overlap; checked rows are arithmetic cases, not independent samples",
+    "Native INT8/BF16-to-FP32 engine and complete changed-network replay remain separate verification",
+    "Sampled vector savings are additional to the direct/four/five union, not energy or target speed",
+    "Prepared coefficients, reductions, compaction, mode setup and output updates require hardware accounting",
+    "Affine Winograd hardware correction is existing prior art; this screen establishes no novelty"
+  ]
+}

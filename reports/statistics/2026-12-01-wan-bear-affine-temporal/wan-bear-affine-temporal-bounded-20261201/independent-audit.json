@@ -1,0 +1,197 @@
+{
+  "status": "complete",
+  "calls": [
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 1551
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 218
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 126
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 267
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 295
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 0
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 1715
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 887
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 536
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 1351
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 525
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 2102
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "policies": 16,
+      "bit_exact_rewritten_rows": 524
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "policies": 16,
+      "bit_exact_rewritten_rows": 492
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "policies": 16,
+      "bit_exact_rewritten_rows": 206
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "policies": 16,
+      "bit_exact_rewritten_rows": 428
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "policies": 16,
+      "bit_exact_rewritten_rows": 250
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "policies": 16,
+      "bit_exact_rewritten_rows": 428
+    },
+    {
+      "layer": "conv_out",
+      "policies": 8,
+      "bit_exact_rewritten_rows": 234
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 1640
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 309
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 64
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 86
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 218
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 0
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 1076
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 618
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 517
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 1187
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 478
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "policies": 32,
+      "bit_exact_rewritten_rows": 1698
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "policies": 16,
+      "bit_exact_rewritten_rows": 554
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "policies": 16,
+      "bit_exact_rewritten_rows": 411
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "policies": 16,
+      "bit_exact_rewritten_rows": 208
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "policies": 16,
+      "bit_exact_rewritten_rows": 532
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "policies": 16,
+      "bit_exact_rewritten_rows": 163
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "policies": 16,
+      "bit_exact_rewritten_rows": 394
+    },
+    {
+      "layer": "conv_out",
+      "policies": 8,
+      "bit_exact_rewritten_rows": 278
+    }
+  ],
+  "checked_rows": 22566,
+  "policies": 976
+}
