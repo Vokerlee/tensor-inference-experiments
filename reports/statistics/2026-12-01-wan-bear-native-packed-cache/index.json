@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-bear-native-packed-cache4-two-tap-20261201/report.json",
+      "archive": "wan-bear-native-packed-cache4-two-tap-20261201/report.json.gz",
+      "source_sha256": "b3446fdbdc2175871f9c0ab54ede06cd145e9e23fa3a44354d5f6e839588d4c9",
+      "payload_sha256": "b3446fdbdc2175871f9c0ab54ede06cd145e9e23fa3a44354d5f6e839588d4c9",
+      "archive_sha256": "ae884f22a1903d25b3a29b801892ab3f8839b155df0d78e90ddc2fb99bee5c4a",
+      "source_bytes": 307928,
+      "payload_bytes": 307928,
+      "archive_bytes": 11225,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "534afc07101f50e25bea2cad8449b49ff1b37ade",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "713b050ce0ba3be4d7711ac47ce491c71fe380c2",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-bear-native-packed-cache6-two-tap-20261201/report.json",
+      "archive": "wan-bear-native-packed-cache6-two-tap-20261201/report.json.gz",
+      "source_sha256": "8a279687f2713d082143656cf04fd023363533c20d9441704680d68540288c8d",
+      "payload_sha256": "8a279687f2713d082143656cf04fd023363533c20d9441704680d68540288c8d",
+      "archive_sha256": "6ad5e66dd4227c5c346933a90cb4261d688bb9c9d24fdbfc80859a5bfeec0d22",
+      "source_bytes": 307928,
+      "payload_bytes": 307928,
+      "archive_bytes": 11162,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "534afc07101f50e25bea2cad8449b49ff1b37ade",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "713b050ce0ba3be4d7711ac47ce491c71fe380c2",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

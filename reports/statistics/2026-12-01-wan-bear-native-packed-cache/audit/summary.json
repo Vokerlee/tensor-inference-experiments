@@ -1,0 +1,1632 @@
+{
+  "schema": 1,
+  "receiver_only": true,
+  "comparisons": [
+    {
+      "campaign": "wan-bear-native-packed-cache6-two-tap-20261201",
+      "reference": "wan-bear-packed-cache6-two-tap-20261201",
+      "cases": [
+        {
+          "case": "a8-w7",
+          "arrays": [
+            {
+              "array": "raw",
+              "shape": [
+                1,
+                3,
+                9,
+                256,
+                256
+              ],
+              "bit_identical": true
+            },
+            {
+              "array": "images",
+              "shape": [
+                1,
+                9,
+                256,
+                256,
+                3
+              ],
+              "bit_identical": true
+            }
+          ],
+          "owned_state": [
+            {
+              "call": 1,
+              "layer": "mid_block.resnets.0.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 199680,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 2,
+              "layer": "mid_block.resnets.0.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 399360,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 3,
+              "layer": "mid_block.resnets.1.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 599040,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 4,
+              "layer": "mid_block.resnets.1.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 798720,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 5,
+              "layer": "up_blocks.0.resnets.0.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 998400,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 6,
+              "layer": "up_blocks.0.resnets.0.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 1198080,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 7,
+              "layer": "up_blocks.0.resnets.1.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 1397760,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 8,
+              "layer": "up_blocks.0.resnets.1.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 1597440,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 9,
+              "layer": "up_blocks.0.resnets.2.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 1797120,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 10,
+              "layer": "up_blocks.0.resnets.2.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 1996800,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 11,
+              "layer": "up_blocks.1.resnets.0.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 2795520,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 12,
+              "layer": "up_blocks.1.resnets.0.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 3594240,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 13,
+              "layer": "up_blocks.1.resnets.1.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 4392960,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 14,
+              "layer": "up_blocks.1.resnets.1.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 5191680,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 15,
+              "layer": "up_blocks.1.resnets.2.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 5990400,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 16,
+              "layer": "up_blocks.1.resnets.2.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 6789120,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 17,
+              "layer": "up_blocks.2.resnets.0.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 9984000,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 18,
+              "layer": "up_blocks.2.resnets.0.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 11581440,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 19,
+              "layer": "up_blocks.2.resnets.1.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 13178880,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 20,
+              "layer": "up_blocks.2.resnets.1.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 14776320,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 21,
+              "layer": "up_blocks.2.resnets.2.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 16373760,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 22,
+              "layer": "up_blocks.2.resnets.2.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 17971200,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 23,
+              "layer": "up_blocks.3.resnets.0.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 24360960,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 24,
+              "layer": "up_blocks.3.resnets.0.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 27555840,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 25,
+              "layer": "up_blocks.3.resnets.1.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 30750720,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 26,
+              "layer": "up_blocks.3.resnets.1.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 33945600,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 27,
+              "layer": "up_blocks.3.resnets.2.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 37140480,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 28,
+              "layer": "up_blocks.3.resnets.2.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 40335360,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 31,
+              "layer": "mid_block.resnets.0.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 40535040,
+              "history_payload_extent_bytes": 199680,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 32,
+              "layer": "mid_block.resnets.0.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 40734720,
+              "history_payload_extent_bytes": 199680,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 33,
+              "layer": "mid_block.resnets.1.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 40934400,
+              "history_payload_extent_bytes": 199680,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 34,
+              "layer": "mid_block.resnets.1.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 41134080,
+              "history_payload_extent_bytes": 199680,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 35,
+              "layer": "up_blocks.0.resnets.0.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 41333760,
+              "history_payload_extent_bytes": 199680,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 36,
+              "layer": "up_blocks.0.resnets.0.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 41533440,
+              "history_payload_extent_bytes": 199680,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 37,
+              "layer": "up_blocks.0.resnets.1.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 41733120,
+              "history_payload_extent_bytes": 199680,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 38,
+              "layer": "up_blocks.0.resnets.1.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 41932800,
+              "history_payload_extent_bytes": 199680,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 39,
+              "layer": "up_blocks.0.resnets.2.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 42132480,
+              "history_payload_extent_bytes": 199680,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 40,
+              "layer": "up_blocks.0.resnets.2.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 42332160,
+              "history_payload_extent_bytes": 199680,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 41,
+              "layer": "up_blocks.1.resnets.0.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 43130880,
+              "history_payload_extent_bytes": 798720,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 9486336
+            },
+            {
+              "call": 42,
+              "layer": "up_blocks.1.resnets.0.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 43929600,
+              "history_payload_extent_bytes": 798720,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 9486336
+            },
+            {
+              "call": 43,
+              "layer": "up_blocks.1.resnets.1.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 44728320,
+              "history_payload_extent_bytes": 798720,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 9486336
+            },
+            {
+              "call": 44,
+              "layer": "up_blocks.1.resnets.1.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 45527040,
+              "history_payload_extent_bytes": 798720,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 9486336
+            },
+            {
+              "call": 45,
+              "layer": "up_blocks.1.resnets.2.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 46325760,
+              "history_payload_extent_bytes": 798720,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 9486336
+            },
+            {
+              "call": 46,
+              "layer": "up_blocks.1.resnets.2.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 47124480,
+              "history_payload_extent_bytes": 798720,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 9486336
+            },
+            {
+              "call": 47,
+              "layer": "up_blocks.2.resnets.0.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 50319360,
+              "history_payload_extent_bytes": 3194880,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 48,
+              "layer": "up_blocks.2.resnets.0.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 51916800,
+              "history_payload_extent_bytes": 1597440,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 49,
+              "layer": "up_blocks.2.resnets.1.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 53514240,
+              "history_payload_extent_bytes": 1597440,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 50,
+              "layer": "up_blocks.2.resnets.1.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 55111680,
+              "history_payload_extent_bytes": 1597440,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 51,
+              "layer": "up_blocks.2.resnets.2.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 56709120,
+              "history_payload_extent_bytes": 1597440,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 52,
+              "layer": "up_blocks.2.resnets.2.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 58306560,
+              "history_payload_extent_bytes": 1597440,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 53,
+              "layer": "up_blocks.3.resnets.0.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 64696320,
+              "history_payload_extent_bytes": 6389760,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 54,
+              "layer": "up_blocks.3.resnets.0.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 67891200,
+              "history_payload_extent_bytes": 3194880,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 55,
+              "layer": "up_blocks.3.resnets.1.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 71086080,
+              "history_payload_extent_bytes": 3194880,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 56,
+              "layer": "up_blocks.3.resnets.1.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 74280960,
+              "history_payload_extent_bytes": 3194880,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 57,
+              "layer": "up_blocks.3.resnets.2.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 77475840,
+              "history_payload_extent_bytes": 3194880,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 58,
+              "layer": "up_blocks.3.resnets.2.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 3194880,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 61,
+              "layer": "mid_block.resnets.0.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 399360,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 62,
+              "layer": "mid_block.resnets.0.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 399360,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 63,
+              "layer": "mid_block.resnets.1.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 399360,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 64,
+              "layer": "mid_block.resnets.1.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 399360,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 65,
+              "layer": "up_blocks.0.resnets.0.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 399360,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 66,
+              "layer": "up_blocks.0.resnets.0.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 399360,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 67,
+              "layer": "up_blocks.0.resnets.1.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 399360,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 68,
+              "layer": "up_blocks.0.resnets.1.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 399360,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 69,
+              "layer": "up_blocks.0.resnets.2.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 399360,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 70,
+              "layer": "up_blocks.0.resnets.2.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 399360,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 71,
+              "layer": "up_blocks.1.resnets.0.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 1597440,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 72,
+              "layer": "up_blocks.1.resnets.0.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 1597440,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 73,
+              "layer": "up_blocks.1.resnets.1.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 1597440,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 74,
+              "layer": "up_blocks.1.resnets.1.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 1597440,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 75,
+              "layer": "up_blocks.1.resnets.2.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 1597440,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 76,
+              "layer": "up_blocks.1.resnets.2.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 1597440,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 77,
+              "layer": "up_blocks.2.resnets.0.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 6389760,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 78,
+              "layer": "up_blocks.2.resnets.0.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 3194880,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 79,
+              "layer": "up_blocks.2.resnets.1.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 3194880,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 80,
+              "layer": "up_blocks.2.resnets.1.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 3194880,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 81,
+              "layer": "up_blocks.2.resnets.2.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 3194880,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 82,
+              "layer": "up_blocks.2.resnets.2.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 3194880,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 83,
+              "layer": "up_blocks.3.resnets.0.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 12779520,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 84,
+              "layer": "up_blocks.3.resnets.0.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 6389760,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 85,
+              "layer": "up_blocks.3.resnets.1.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 6389760,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 86,
+              "layer": "up_blocks.3.resnets.1.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 6389760,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 87,
+              "layer": "up_blocks.3.resnets.2.conv1",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 6389760,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 88,
+              "layer": "up_blocks.3.resnets.2.conv2",
+              "cache_bits": 6,
+              "owned_history_bytes_after_call": 80670720,
+              "history_payload_extent_bytes": 6389760,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            }
+          ],
+          "reference_engine": {
+            "commit": "ff898801e795249f90e781e5078ed0169584c66f",
+            "dirty": false
+          },
+          "current_engine": {
+            "commit": "713b050ce0ba3be4d7711ac47ce491c71fe380c2",
+            "dirty": false
+          },
+          "reference_library_sha256": "251215f15699c5cac392ec2be66d834035fa4dcdc0c836476128e5d3e0cc1f7f",
+          "current_library_sha256": "1021830b49f7b8ab87aa42568dfd954af02db8a9eb4eb4c2f1e0b9e9e8a7e23d"
+        }
+      ]
+    },
+    {
+      "campaign": "wan-bear-native-packed-cache4-two-tap-20261201",
+      "reference": "wan-bear-packed-cache4-two-tap-20261201",
+      "cases": [
+        {
+          "case": "a8-w7",
+          "arrays": [
+            {
+              "array": "raw",
+              "shape": [
+                1,
+                3,
+                9,
+                256,
+                256
+              ],
+              "bit_identical": true
+            },
+            {
+              "array": "images",
+              "shape": [
+                1,
+                9,
+                256,
+                256,
+                3
+              ],
+              "bit_identical": true
+            }
+          ],
+          "owned_state": [
+            {
+              "call": 1,
+              "layer": "mid_block.resnets.0.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 134144,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 2,
+              "layer": "mid_block.resnets.0.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 268288,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 3,
+              "layer": "mid_block.resnets.1.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 402432,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 4,
+              "layer": "mid_block.resnets.1.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 536576,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 5,
+              "layer": "up_blocks.0.resnets.0.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 670720,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 6,
+              "layer": "up_blocks.0.resnets.0.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 804864,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 7,
+              "layer": "up_blocks.0.resnets.1.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 939008,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 8,
+              "layer": "up_blocks.0.resnets.1.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 1073152,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 9,
+              "layer": "up_blocks.0.resnets.2.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 1207296,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 10,
+              "layer": "up_blocks.0.resnets.2.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 1341440,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 11,
+              "layer": "up_blocks.1.resnets.0.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 1878016,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 12,
+              "layer": "up_blocks.1.resnets.0.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 2414592,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 13,
+              "layer": "up_blocks.1.resnets.1.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 2951168,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 14,
+              "layer": "up_blocks.1.resnets.1.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 3487744,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 15,
+              "layer": "up_blocks.1.resnets.2.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 4024320,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 16,
+              "layer": "up_blocks.1.resnets.2.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 4560896,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 17,
+              "layer": "up_blocks.2.resnets.0.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 6707200,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 18,
+              "layer": "up_blocks.2.resnets.0.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 7780352,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 19,
+              "layer": "up_blocks.2.resnets.1.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 8853504,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 20,
+              "layer": "up_blocks.2.resnets.1.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 9926656,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 21,
+              "layer": "up_blocks.2.resnets.2.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 10999808,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 22,
+              "layer": "up_blocks.2.resnets.2.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 12072960,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 23,
+              "layer": "up_blocks.3.resnets.0.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 16365568,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 24,
+              "layer": "up_blocks.3.resnets.0.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 18511872,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 25,
+              "layer": "up_blocks.3.resnets.1.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 20658176,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 26,
+              "layer": "up_blocks.3.resnets.1.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 22804480,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 27,
+              "layer": "up_blocks.3.resnets.2.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 24950784,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 28,
+              "layer": "up_blocks.3.resnets.2.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 27097088,
+              "history_payload_extent_bytes": 0,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 24576
+            },
+            {
+              "call": 31,
+              "layer": "mid_block.resnets.0.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 27231232,
+              "history_payload_extent_bytes": 134144,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 32,
+              "layer": "mid_block.resnets.0.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 27365376,
+              "history_payload_extent_bytes": 134144,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 33,
+              "layer": "mid_block.resnets.1.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 27499520,
+              "history_payload_extent_bytes": 134144,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 34,
+              "layer": "mid_block.resnets.1.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 27633664,
+              "history_payload_extent_bytes": 134144,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 35,
+              "layer": "up_blocks.0.resnets.0.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 27767808,
+              "history_payload_extent_bytes": 134144,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 36,
+              "layer": "up_blocks.0.resnets.0.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 27901952,
+              "history_payload_extent_bytes": 134144,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 37,
+              "layer": "up_blocks.0.resnets.1.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 28036096,
+              "history_payload_extent_bytes": 134144,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 38,
+              "layer": "up_blocks.0.resnets.1.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 28170240,
+              "history_payload_extent_bytes": 134144,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 39,
+              "layer": "up_blocks.0.resnets.2.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 28304384,
+              "history_payload_extent_bytes": 134144,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 40,
+              "layer": "up_blocks.0.resnets.2.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 28438528,
+              "history_payload_extent_bytes": 134144,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 8437760
+            },
+            {
+              "call": 41,
+              "layer": "up_blocks.1.resnets.0.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 28975104,
+              "history_payload_extent_bytes": 536576,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 9486336
+            },
+            {
+              "call": 42,
+              "layer": "up_blocks.1.resnets.0.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 29511680,
+              "history_payload_extent_bytes": 536576,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 9486336
+            },
+            {
+              "call": 43,
+              "layer": "up_blocks.1.resnets.1.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 30048256,
+              "history_payload_extent_bytes": 536576,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 9486336
+            },
+            {
+              "call": 44,
+              "layer": "up_blocks.1.resnets.1.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 30584832,
+              "history_payload_extent_bytes": 536576,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 9486336
+            },
+            {
+              "call": 45,
+              "layer": "up_blocks.1.resnets.2.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 31121408,
+              "history_payload_extent_bytes": 536576,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 9486336
+            },
+            {
+              "call": 46,
+              "layer": "up_blocks.1.resnets.2.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 31657984,
+              "history_payload_extent_bytes": 536576,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 9486336
+            },
+            {
+              "call": 47,
+              "layer": "up_blocks.2.resnets.0.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 33804288,
+              "history_payload_extent_bytes": 2146304,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 48,
+              "layer": "up_blocks.2.resnets.0.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 34877440,
+              "history_payload_extent_bytes": 1073152,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 49,
+              "layer": "up_blocks.2.resnets.1.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 35950592,
+              "history_payload_extent_bytes": 1073152,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 50,
+              "layer": "up_blocks.2.resnets.1.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 37023744,
+              "history_payload_extent_bytes": 1073152,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 51,
+              "layer": "up_blocks.2.resnets.2.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 38096896,
+              "history_payload_extent_bytes": 1073152,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 52,
+              "layer": "up_blocks.2.resnets.2.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 39170048,
+              "history_payload_extent_bytes": 1073152,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 53,
+              "layer": "up_blocks.3.resnets.0.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 43462656,
+              "history_payload_extent_bytes": 4292608,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 54,
+              "layer": "up_blocks.3.resnets.0.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 45608960,
+              "history_payload_extent_bytes": 2146304,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 55,
+              "layer": "up_blocks.3.resnets.1.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 47755264,
+              "history_payload_extent_bytes": 2146304,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 56,
+              "layer": "up_blocks.3.resnets.1.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 49901568,
+              "history_payload_extent_bytes": 2146304,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 57,
+              "layer": "up_blocks.3.resnets.2.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 52047872,
+              "history_payload_extent_bytes": 2146304,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 58,
+              "layer": "up_blocks.3.resnets.2.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 2146304,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 13680640
+            },
+            {
+              "call": 61,
+              "layer": "mid_block.resnets.0.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 268288,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 62,
+              "layer": "mid_block.resnets.0.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 268288,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 63,
+              "layer": "mid_block.resnets.1.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 268288,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 64,
+              "layer": "mid_block.resnets.1.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 268288,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 65,
+              "layer": "up_blocks.0.resnets.0.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 268288,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 66,
+              "layer": "up_blocks.0.resnets.0.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 268288,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 67,
+              "layer": "up_blocks.0.resnets.1.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 268288,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 68,
+              "layer": "up_blocks.0.resnets.1.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 268288,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 69,
+              "layer": "up_blocks.0.resnets.2.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 268288,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 70,
+              "layer": "up_blocks.0.resnets.2.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 268288,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 71,
+              "layer": "up_blocks.1.resnets.0.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 1073152,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 72,
+              "layer": "up_blocks.1.resnets.0.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 1073152,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 73,
+              "layer": "up_blocks.1.resnets.1.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 1073152,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 74,
+              "layer": "up_blocks.1.resnets.1.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 1073152,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 75,
+              "layer": "up_blocks.1.resnets.2.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 1073152,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 76,
+              "layer": "up_blocks.1.resnets.2.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 1073152,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 77,
+              "layer": "up_blocks.2.resnets.0.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 4292608,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 78,
+              "layer": "up_blocks.2.resnets.0.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 2146304,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 79,
+              "layer": "up_blocks.2.resnets.1.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 2146304,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 80,
+              "layer": "up_blocks.2.resnets.1.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 2146304,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 81,
+              "layer": "up_blocks.2.resnets.2.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 2146304,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 82,
+              "layer": "up_blocks.2.resnets.2.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 2146304,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 83,
+              "layer": "up_blocks.3.resnets.0.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 8585216,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 84,
+              "layer": "up_blocks.3.resnets.0.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 4292608,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 85,
+              "layer": "up_blocks.3.resnets.1.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 4292608,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 86,
+              "layer": "up_blocks.3.resnets.1.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 4292608,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 87,
+              "layer": "up_blocks.3.resnets.2.conv1",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 4292608,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            },
+            {
+              "call": 88,
+              "layer": "up_blocks.3.resnets.2.conv2",
+              "cache_bits": 4,
+              "owned_history_bytes_after_call": 54194176,
+              "history_payload_extent_bytes": 4292608,
+              "carrier_temporary_bytes": 0,
+              "unmodified_raw_cache_bytes_observed": 22069248
+            }
+          ],
+          "reference_engine": {
+            "commit": "ff898801e795249f90e781e5078ed0169584c66f",
+            "dirty": false
+          },
+          "current_engine": {
+            "commit": "713b050ce0ba3be4d7711ac47ce491c71fe380c2",
+            "dirty": false
+          },
+          "reference_library_sha256": "251215f15699c5cac392ec2be66d834035fa4dcdc0c836476128e5d3e0cc1f7f",
+          "current_library_sha256": "1021830b49f7b8ab87aa42568dfd954af02db8a9eb4eb4c2f1e0b9e9e8a7e23d"
+        }
+      ]
+    }
+  ],
+  "archive_provenance": [
+    {
+      "archive": "wan-bear-native-packed-cache-evidence-20261201",
+      "index_sha256": "8da37417238f7944005f99b0f02e09b397410eb979e64606a1475b0340cc409a"
+    },
+    {
+      "archive": "2026-12-01-wan-bear-packed-cache",
+      "index_sha256": "2c920b297c4b4f5d3f76a77a7879cb98a0af934c1f983aa3f805855728b9603c"
+    },
+    {
+      "archive": "2026-12-01-wan-temporal-controls",
+      "index_sha256": "146ecadacce496817295f6bd64b4c16c19ec966a0fcc568aa50a220ea34ddb0b"
+    }
+  ],
+  "limitations": [
+    "Actual packed code/header capacities and unchanged current source9 observations are independently geometry-derived",
+    "Native graph geometry and receiving/matrix work consistency are audited; lossy state may change selected paths",
+    "Complete raw/images bytes and all arithmetic/precision/receiving counters must match the expanded control",
+    "This audit requires all retained frames to use the requested width; endpoint source9 fallback is rejected",
+    "Temporary INT8/continuation carriers are reported separately; direct packed native receiving requires none",
+    "Observed cache boundary sums exclude current frames, all workspaces, weights, outputs and unseen peaks",
+    "History payload extent is not repeated SRAM traffic; CUDA execution is not chip latency or energy",
+    "Two resized clips establish numerical feasibility, not generative task quality or research novelty"
+  ]
+}
