@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sana-sprint-1024-denoiser-decoder-scope-20261201/report.json",
+      "archive": "sana-sprint-1024-denoiser-decoder-scope-20261201/report.json.gz",
+      "source_sha256": "ecc7178412cdea2e2432eecdfd4ec31b093fe81b81287961e4c86374e456bf88",
+      "payload_sha256": "ecc7178412cdea2e2432eecdfd4ec31b093fe81b81287961e4c86374e456bf88",
+      "archive_sha256": "38ccb0214177b8c3a3a020f48e800e1946e210b2f39cce7e4cc09b7ad18964b6",
+      "source_bytes": 144550,
+      "payload_bytes": 144550,
+      "archive_bytes": 5398,
+      "normalized_fields": [],
+      "model": "sana-sprint",
+      "experiments": {
+        "commit": "5ec58414ae7552bed796490e154566b96e01bfb5",
+        "dirty": false
+      }
+    },
+    {
+      "source": "sana-sprint-256-denoiser-decoder-scope-20261201/report.json",
+      "archive": "sana-sprint-256-denoiser-decoder-scope-20261201/report.json.gz",
+      "source_sha256": "90197a68fa8a360a99d9ae8a823bea243b9c5f6c3e38037d02724b6e2931377c",
+      "payload_sha256": "90197a68fa8a360a99d9ae8a823bea243b9c5f6c3e38037d02724b6e2931377c",
+      "archive_sha256": "eda449d0c805160d42e52058ea4bb3bfac7e2542d19c5645e3f6ada0047b485f",
+      "source_bytes": 142777,
+      "payload_bytes": 142777,
+      "archive_bytes": 5363,
+      "normalized_fields": [],
+      "model": "sana-sprint",
+      "experiments": {
+        "commit": "5ec58414ae7552bed796490e154566b96e01bfb5",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-denoiser-decoder-scope-20261201/report.json",
+      "archive": "wan-denoiser-decoder-scope-20261201/report.json.gz",
+      "source_sha256": "c430513251d72bae60ab15fea80d79d23c307128e2386ae92d947e24764476e8",
+      "payload_sha256": "c430513251d72bae60ab15fea80d79d23c307128e2386ae92d947e24764476e8",
+      "archive_sha256": "0c8ed14fa5987abf45e25d745b15399e28fa330b36da6b035633485b66b2f490",
+      "source_bytes": 178261,
+      "payload_bytes": 178261,
+      "archive_bytes": 5675,
+      "normalized_fields": [],
+      "model": "wan22-ti2v",
+      "experiments": {
+        "commit": "5ec58414ae7552bed796490e154566b96e01bfb5",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

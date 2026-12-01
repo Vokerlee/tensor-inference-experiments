@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "sana-sprint-1024-denoiser-decoder-scope-20261201/scenarios.csv",
+      "archive": "sana-sprint-1024-denoiser-decoder-scope-20261201/scenarios.csv",
+      "bytes": 1655,
+      "sha256": "1a59adc43959758254064c0c00d862aba18731140c2c4f947c334407c4303e22",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-sprint-1024-denoiser-decoder-scope-20261201.log",
+      "archive": "sana-sprint-1024-denoiser-decoder-scope-20261201.log",
+      "bytes": 257,
+      "sha256": "912fc695c9e856fa639fd674bd8b8c4b61b4b6a07cd439d04ddd50bf75d28bf7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-sprint-256-denoiser-decoder-scope-20261201/scenarios.csv",
+      "archive": "sana-sprint-256-denoiser-decoder-scope-20261201/scenarios.csv",
+      "bytes": 1617,
+      "sha256": "65a8a05608f38b616a7557666fab5abd7f1ba0f4bf0d7016e0bc055410e6f194",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-sprint-256-denoiser-decoder-scope-20261201.log",
+      "archive": "sana-sprint-256-denoiser-decoder-scope-20261201.log",
+      "bytes": 255,
+      "sha256": "389cbc3a62951fde21c0d5ce49e235c86edc833db09625901544ab9d124e4f11",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-denoiser-decoder-scope-20261201/scenarios.csv",
+      "archive": "wan-denoiser-decoder-scope-20261201/scenarios.csv",
+      "bytes": 1673,
+      "sha256": "8bdddb7e2be15bc59eb0379c31f27dc58d25e6c8efa2316648968cd3d31ae3bf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-denoiser-decoder-scope-20261201.log",
+      "archive": "wan-denoiser-decoder-scope-20261201.log",
+      "bytes": 261,
+      "sha256": "b4b0967cfb29cf77b962dec052ab19fb3674d9eb001d5fa23a3e2387fcbb727b",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
