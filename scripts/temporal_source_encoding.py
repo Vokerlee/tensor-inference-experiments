@@ -5,7 +5,7 @@ import torch.nn.functional as functional
 
 from causal_video_samples import spatial_rows
 from continuation_codec import encode as encode_cells, quantize as quantize_cells
-from continuation_grid import encode as encode_producer
+from continuation_grid import encode as encode_producer, source_receiver_backend
 from temporal_source_screen import encode_source, encode_source_candidates
 
 
@@ -23,6 +23,8 @@ class SourceReader:
             raise ValueError("producer encoding requires tap-major encoded cells and class12 headers")
         if share_ranges and codec != "bf16":
             raise ValueError("raw source-range sharing is a BF16 baseline control")
+        if source_receiver_backend() == "engine" and (placement != "producer" or codec != "continuation9"):
+            raise ValueError("native receiver requires producer continuation9 placement")
         self.block, self.order, self.codec = block, order, codec
         self.header_format, self.placement = header_format, placement
         self.share_ranges = share_ranges
@@ -49,6 +51,17 @@ class SourceReader:
                                    source_byte_scope="one supplied padded native-call source",
                                    receiver_source_cells_requested=0)
 
+    def native_read(self, positions, *, first_frame, frames, widths):
+        candidates, index_bytes = self.grid.native_candidates(positions, first_frame=first_frame,
+                                                             frames=frames, widths=widths, block=self.block)
+        self.statistics["producer_receiver_backend"] = "engine"
+        self.statistics["receiver_cell_index_bytes_materialized"] = (
+            self.statistics.get("receiver_cell_index_bytes_materialized", 0) + index_bytes)
+        self.statistics["receiver_source_cells_requested"] += frames * positions.numel() * 9 * self.grid.shape[1] // self.grid.group
+        for _, exponents in candidates.values():
+            self.record_recoding(exponents.numel())
+        return candidates
+
     def encoded_window(self, positions, *, first_frame, frames):
         if self.grid is None:
             raise ValueError("a producer-encoded source is required")
@@ -64,6 +77,8 @@ class SourceReader:
         widths = tuple(dict.fromkeys(widths))
         if not widths or any(bits not in (6, 7, 8) for bits in widths) or frames not in (3, 4):
             raise ValueError("nonempty supported precision candidates and three/four source frames required")
+        if self.grid is not None and source_receiver_backend() == "engine":
+            return self.native_read(positions, first_frame=first_frame, frames=frames, widths=widths)
         cells = None
         if self.grid is not None:
             cells = self.encoded_window(positions, first_frame=first_frame, frames=frames)

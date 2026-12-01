@@ -122,3 +122,27 @@ def test_current_stream_and_graph_replay_reset_deferred_errors():
     assert result[2].item() == 0
     wanted = direct(torch.ones(3, 32, dtype=torch.bfloat16), indices.cpu(), 32, 128, 8)
     assert torch.equal(result[0].cpu(), wanted[0]) and torch.equal(result[1].cpu(), wanted[1])
+
+
+@pytest.mark.parametrize('channels,maximum_group', [(48, 16), (256, 256), (256, 32)])
+def test_producer_reader_native_receiving_preserves_every_candidate_and_charges_indices(channels, maximum_group):
+    from continuation_grid import use_source_receiver_backend
+    from temporal_source_encoding import SourceReader
+    generator = torch.Generator(device='cuda').manual_seed(49919)
+    source = torch.randn(1, channels, 6, 5, 7, generator=generator, device='cuda').bfloat16()
+    options = dict(codec='continuation9', header_format='class12', placement='producer', order='tap-major',
+                   producer_maximum_group=maximum_group, pixel_batch=14)
+    positions = torch.tensor([0, 3, 14], device='cuda')
+    reference = SourceReader(source, **options)
+    wanted = reference.read(positions, height=3, width=5, first_frame=1, frames=4, widths=[8, 7, 6])
+    with use_source_receiver_backend('engine', LIBRARY):
+        reader = SourceReader(source, **options)
+        actual = reader.read(positions, height=3, width=5, first_frame=1, frames=4, widths=[8, 7, 6])
+    for bits in wanted:
+        for first, second in zip(actual[bits], wanted[bits]):
+            assert torch.equal(first, second)
+    for key in reference.statistics:
+        assert reference.statistics[key] == reader.statistics[key], key
+    codes = actual[8][0]
+    assert reader.statistics['receiver_cell_index_bytes_materialized'] == codes.numel() // reader.grid.group * 8
+    assert reader.statistics['producer_receiver_backend'] == 'engine'

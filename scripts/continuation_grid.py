@@ -20,6 +20,7 @@ from range_class_headers import RangeHeaders, classes, gather12, pack12
 
 
 _ENCODER_BACKEND = ContextVar("producer_source_encoder", default="torch")
+_RECEIVER_BACKEND = ContextVar("producer_source_receiver", default="torch")
 
 
 @contextmanager
@@ -37,6 +38,27 @@ def use_source_encoder_backend(backend="torch", library=None):
         yield
     finally:
         _ENCODER_BACKEND.reset(token)
+
+
+@contextmanager
+def use_source_receiver_backend(backend="torch", library=None):
+    if backend not in ("torch", "engine"):
+        raise ValueError("source receiver backend must be torch or engine")
+    if backend == "engine":
+        path = Path(library) if library is not None else (
+            Path(__file__).resolve().parents[1] / "deps/tensor-inference-engine/build/libtensor_inference_engine_torch.so")
+        torch.ops.load_library(str(path.resolve()))
+        if not hasattr(torch.ops.tensor_inference_engine, "dyadic_source_gather"):
+            raise RuntimeError("rebuild the pinned engine to provide dyadic_source_gather")
+    token = _RECEIVER_BACKEND.set(backend)
+    try:
+        yield
+    finally:
+        _RECEIVER_BACKEND.reset(token)
+
+
+def source_receiver_backend():
+    return _RECEIVER_BACKEND.get()
 
 
 @dataclass(frozen=True)
@@ -59,7 +81,7 @@ class ProducerCells:
                 "producer_bf16_bytes_equivalent": values * 2,
                 "producer_scope": "one supplied padded native-call source, before window reuse"}
 
-    def windows(self, positions, *, first_frame, frames, block=256):
+    def pixel_indices(self, positions, *, first_frame, frames, block=256):
         batch, channels, time, height, width = self.shape
         out_height, out_width = height - 2, width - 2
         if (positions.dtype != torch.int64 or positions.ndim != 1 or positions.numel() < 1
@@ -75,6 +97,31 @@ class ProducerCells:
         pixel = ((example[None, :, None, None] * time + temporal[:, None, None, None]) * height
                  + top[None, :, None, None] + offsets[None, None, :, None]) * width
         pixel = pixel + left[None, :, None, None] + offsets[None, None, None, :]
+        return pixel
+
+    def receiver_indices(self, positions, *, first_frame, frames, block=256):
+        pixel = self.pixel_indices(positions, first_frame=first_frame, frames=frames, block=block)
+        cells_per_pixel = self.shape[1] // self.group
+        offsets = torch.arange(cells_per_pixel, device=positions.device)
+        cells = (pixel[..., None] * cells_per_pixel + offsets).reshape(frames, positions.numel(), -1)
+        return functional.pad(cells, (0, (-cells.shape[-1]) % (block // self.group)), value=-1)
+
+    def native_candidates(self, positions, *, first_frame, frames, widths, block=256):
+        if self.codes.device.type != "cuda" or self.continuation is None:
+            raise ValueError("native receiving requires CUDA continuation source cells")
+        indices = self.receiver_indices(positions, first_frame=first_frame, frames=frames, block=block)
+        rows = indices.reshape(frames * positions.numel(), -1)
+        candidates = {}
+        for bits in widths:
+            codes, exponents, _ = torch.ops.tensor_inference_engine.dyadic_source_gather(
+                self.codes.flatten(), self.continuation.flatten(), self.headers, rows, self.group, block, bits)
+            candidates[bits] = (codes.reshape(frames, positions.numel(), -1),
+                                exponents.reshape(frames, positions.numel(), -1))
+        return candidates, indices.numel() * indices.element_size()
+
+    def windows(self, positions, *, first_frame, frames, block=256):
+        pixel = self.pixel_indices(positions, first_frame=first_frame, frames=frames, block=block)
+        channels = self.shape[1]
         codes = self.codes[pixel].reshape(frames, positions.numel(), 9 * channels)
         padding = (-codes.shape[-1]) % block
         codes = functional.pad(codes, (0, padding))
