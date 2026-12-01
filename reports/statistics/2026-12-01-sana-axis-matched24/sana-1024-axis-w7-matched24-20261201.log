@@ -1,0 +1,26 @@
+original: preserved 1/1
+original {'rmse': 0.0, 'mean_error': 0.0, 'maximum_absolute_error': 0.0, 'relative_mse': 0.0, 'psnr_unit_range': None, 'identical': True}
+five-auto 5 convolutions
+five-auto 10 convolutions
+five-auto 15 convolutions
+five-auto 20 convolutions
+five-auto: preserved 1/1
+five-auto {'rmse': 0.004754123636384725, 'mean_error': -0.0007810375342766444, 'maximum_absolute_error': 0.162109375, 'relative_mse': 0.0001284031148878753, 'psnr_unit_range': 46.45859056279435, 'identical': False}
+five-direct 5 convolutions
+five-direct 10 convolutions
+five-direct 15 convolutions
+five-direct 20 convolutions
+five-direct: preserved 1/1
+five-direct {'rmse': 0.004754123636384725, 'mean_error': -0.0007810375342766444, 'maximum_absolute_error': 0.162109375, 'relative_mse': 0.0001284031148878753, 'psnr_unit_range': 46.45859056279435, 'identical': False}
+hybrid-auto7 5 convolutions
+hybrid-auto7 10 convolutions
+hybrid-auto7 15 convolutions
+hybrid-auto7 20 convolutions
+hybrid-auto7: preserved 1/1
+hybrid-auto7 {'rmse': 0.004818116429991373, 'mean_error': -0.0007216396431128184, 'maximum_absolute_error': 0.15625, 'relative_mse': 0.00013188311507419546, 'psnr_unit_range': 46.34245418931962, 'identical': False}
+four-auto7 5 convolutions
+four-auto7 10 convolutions
+four-auto7 15 convolutions
+four-auto7 20 convolutions
+four-auto7: preserved 1/1
+four-auto7 {'rmse': 0.004818116429991373, 'mean_error': -0.0007216396431128184, 'maximum_absolute_error': 0.15625, 'relative_mse': 0.00013188311507419546, 'psnr_unit_range': 46.34245418931962, 'identical': False}

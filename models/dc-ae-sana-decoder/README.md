@@ -98,3 +98,8 @@ execution preserves matched direct full outputs byte for byte while issuing
 further and lower pixel fidelity. The old two-dimensional F2 studies have a
 24-layer scope and remain strong baselines; matched-scope controls are
 required before ranking. No task-quality or hardware-energy win is claimed.
+
+
+## Matched 24-layer axis control, 2026-12-01
+
+[Complete retained evidence](../../reports/statistics/2026-12-01-sana-axis-matched24) confirms exact selected/direct outputs but an unfavorable comparison with the existing two-dimensional F2 linear-scale control on the same first native 1024 input: 46.46 versus 52.69 dB and 98.80 versus 62.42 million vectors. This weak result is retained; scale formats and source groups are confounded, and no energy or task-quality advantage follows.
