@@ -172,3 +172,21 @@ def test_header_only_source_controller_preserves_selected_direct_with_cache_and_
     assert stats["source_header_plan_groups"] == 12
     assert stats["receiver_groups_from_headers"] == 4 * 6 * 2 * 2 + 3 * 6 * 2
     assert stats["selected_precision_row_k_n_groups"]["header7-fast"] == stats["fast_rows_k_n_groups"]
+
+
+def test_five_product_convolution_matches_original_a8_with_cache_and_n_tail():
+    generator = torch.Generator().manual_seed(20261204)
+    source = torch.randn(1, 48, 3, 2, 3, generator=generator).bfloat16()
+    cache = torch.randn(1, 48, 2, 2, 3, generator=generator).bfloat16()
+    padded = padded_source(source, cache, (1, 1, 1, 1, 2, 0))
+    raw_weights = torch.randn(129, 48, 3, 3, 3, generator=generator)
+    ordinary = prepare(raw_weights, bits=7, order="tap-major")
+    alternative = prepare(raw_weights, bits=7, order="tap-major", algorithm="two-tap")
+    options = dict(bits=8, tile_batch=4, zero_aware=True)
+    expected, _ = convolution(padded, ordinary, force_direct=True, **options)
+    actual, stats = convolution(padded, alternative, **options)
+    direct, control = convolution(padded, alternative, force_direct=True, **options)
+    assert actual.float().numpy().tobytes() == expected.float().numpy().tobytes() == direct.float().numpy().tobytes()
+    assert stats["source_plan_row_k_groups"] == 12
+    assert stats["integer_partial_vectors"] <= control["integer_partial_vectors"]
+    assert control["integer_partial_vectors"] == stats["direct_reuse_partial_vectors"]

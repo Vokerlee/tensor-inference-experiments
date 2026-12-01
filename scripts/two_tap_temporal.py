@@ -59,7 +59,7 @@ def source_plan(codes, exponents, block=256):
     direct = pair_cost(a, b) + pair_cost(b, c) + pair_cost(c, d)
     fast = (difference0.ne(0).any(-1).int() + difference1.ne(0).any(-1).int()
             + active[1].int() + pair_cost(c, d))
-    return difference0, difference1, eab, ecb, eligible & (fast < direct), direct, fast
+    return difference0.to(torch.int8), difference1.to(torch.int8), eab, ecb, eligible & (fast < direct), direct, fast
 
 
 def paired_product(first, second, weights):
@@ -87,13 +87,17 @@ def direct_group(codes, exponents, weights, weight_exponents):
     return ((first + middle) + tail).transpose(0, 1), count0 + count1 + count2
 
 
-def evaluate(codes, exponents, weights, *, force_direct=False):
-    difference0, difference1, eab, ecb, allowed, direct, fast = source_plan(codes, exponents, weights.block)
+def evaluate(codes, exponents, weights, *, force_direct=False, prepared_source=None):
+    # A caller may reuse this plan across N windows of the SAME unchanged
+    # code/exponent tensors. Only prepared weight eligibility varies with N.
+    prepared_source = source_plan(codes, exponents, weights.block) if prepared_source is None else prepared_source
+    difference0, difference1, eab, ecb, allowed, direct, fast = prepared_source
     if (codes.shape[-1] != weights.codes.shape[1] or weights.codes.device != codes.device
             or weights.eligible.shape != allowed.shape[-1:]):
         raise ValueError("matching encoded source and prepared K/N weights required")
     result = None
-    stats = {"issued_partial_vectors": 0, "fast_rows_per_group": [], "direct_rows_per_group": []}
+    stats = {"issued_partial_vectors": 0, "direct_reuse_partial_vectors": int(direct.sum()),
+             "fast_rows_per_group": [], "direct_rows_per_group": []}
     for group in range(codes.shape[-1] // weights.block):
         first, last = group * weights.block, (group + 1) * weights.block
         selected = allowed[:, group] & weights.eligible[group]
