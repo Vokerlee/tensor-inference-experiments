@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "campaign": "wan-long-vtest-two-tap-source9-20261201",
+      "case": "a8-w7",
+      "source9_control": "wan-long-vtest-two-tap-source9-20261201",
+      "frames": 161,
+      "native_convolution_calls": 1230,
+      "owned_state_ledgers": 1148,
+      "pixel_psnr_vs_native": 41.62596683784224,
+      "pixel_psnr_vs_source9": null,
+      "persistent_payload_bytes": 30096384,
+      "observed_cache_boundary_bytes": 35613696
+    },
+    {
+      "campaign": "wan-long-vtest-two-tap-plain8-20261201",
+      "case": "a8-w7",
+      "source9_control": "wan-long-vtest-two-tap-source9-20261201",
+      "frames": 161,
+      "native_convolution_calls": 1230,
+      "owned_state_ledgers": 1148,
+      "pixel_psnr_vs_native": 41.65738815223189,
+      "pixel_psnr_vs_source9": 47.6112256358309,
+      "persistent_payload_bytes": 26786816,
+      "observed_cache_boundary_bytes": 32304128
+    },
+    {
+      "campaign": "wan-long-vtest-two-tap-packed6-20261201",
+      "case": "a8-w7",
+      "source9_control": "wan-long-vtest-two-tap-source9-20261201",
+      "frames": 161,
+      "native_convolution_calls": 1230,
+      "owned_state_ledgers": 1148,
+      "pixel_psnr_vs_native": 40.91520668612609,
+      "pixel_psnr_vs_source9": 44.251238121321364,
+      "persistent_payload_bytes": 20167680,
+      "observed_cache_boundary_bytes": 25684992
+    },
+    {
+      "campaign": "wan-long-vtest-two-tap-packed4-20261201",
+      "case": "a8-w7",
+      "source9_control": "wan-long-vtest-two-tap-source9-20261201",
+      "frames": 161,
+      "native_convolution_calls": 1230,
+      "owned_state_ledgers": 1148,
+      "pixel_psnr_vs_native": 35.27057353639306,
+      "pixel_psnr_vs_source9": 35.91639137771955,
+      "persistent_payload_bytes": 13548544,
+      "observed_cache_boundary_bytes": 19065856
+    }
+  ],
+  "archive_provenance": [
+    {
+      "archive": "2026-12-01-wan-long-vtest-source9",
+      "index_sha256": "36fe767c82b2153f49b660e92de422f836e72a0fc3dbb967cdd4dc433aa8297b"
+    },
+    {
+      "archive": "2026-12-01-wan-long-vtest-plain8",
+      "index_sha256": "e1462fef2a45c19deefa4399c7c9d8ddb72b70ef5e466ebf2fe402e50d91cfc2"
+    },
+    {
+      "archive": "2026-12-01-wan-long-vtest-packed6",
+      "index_sha256": "5bb78def679fd0c39a1c35c45096ca0741acbd0d48e7d2fefed0285128df2b1c"
+    },
+    {
+      "archive": "2026-12-01-wan-long-vtest-packed4",
+      "index_sha256": "a8a014741f7d795667894604018e140f5598730ff79cf0072f4cb2616e9bbd63"
+    },
+    {
+      "archive": "2026-12-01-wan-long-vtest-native",
+      "index_sha256": "bc0421de5f73d9c651f5d1d85a885127adfbedf932a90da75dc4aad3d416e358"
+    }
+  ],
+  "limitations": [
+    "Per-frame differences are numeric diagnostics, not generative task or perceptual quality",
+    "Native-reference error and additional cache error use separate denominators",
+    "Time/content changes confound early/late errors; no cumulative-drift conclusion follows from a curve",
+    "Native structural reach and any extra stateful controller must be analyzed separately",
+    "Source9 state/work is audited geometrically; no long raw-history byte-identity control is claimed",
+    "Capacity boundaries exclude current frames, weights, workspaces, outputs and unseen peaks",
+    "No CUDA duration is interpreted as hardware timing or energy"
+  ]
+}
