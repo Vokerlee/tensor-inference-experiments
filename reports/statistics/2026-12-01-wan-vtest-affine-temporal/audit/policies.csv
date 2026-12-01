@@ -1,0 +1,11 @@
+campaign,mode,weight_mode,records,strong_union_vectors,affine_union_vectors,saved_vectors,correction_vector_updates,weight_correction_vector_updates,incremental_saved_over_source_affine,incremental_saved_over_strict_joint,additional_vector_saving_fraction,vector_correction_updates_per_saved_array_vector
+wan-vtest-affine-temporal-20261201,sum-only,original-weights,244,223167,220248,2919,2900,0,0,0,0.01307989084407641,0.9934909215484755
+wan-vtest-affine-temporal-20261201,all-planes,original-weights,244,223167,219809,3358,3509,0,0,0,0.015047027562318802,1.0449672424061942
+wan-vtest-affine-temporal-bounded-20261201,sum-only,original-weights,244,223167,219598,3569,3426,0,650,650,0.01599250785286355,0.9599327542729056
+wan-vtest-affine-temporal-bounded-20261201,sum-only,affine-weights,244,223167,217507,5660,5142,2074,2741,891,0.02536217272266957,1.2749116607773852
+wan-vtest-affine-temporal-bounded-20261201,all-planes,original-weights,244,223167,217534,5633,6758,0,2275,2275,0.025241187093073797,1.1997159595242322
+wan-vtest-affine-temporal-bounded-20261201,all-planes,affine-weights,244,223167,214098,9069,10745,3000,5711,3594,0.04063772869644706,1.5156026022714744
+wan-vtest-affine-temporal-joint-20261201,sum-only,original-weights,244,223167,220248,2919,2900,0,0,0,0.01307989084407641,0.9934909215484755
+wan-vtest-affine-temporal-joint-20261201,sum-only,affine-weights,244,223167,218398,4769,4428,1860,1850,0,0.02136964694600904,1.3185154120360663
+wan-vtest-affine-temporal-joint-20261201,all-planes,original-weights,244,223167,219809,3358,3509,0,0,0,0.015047027562318802,1.0449672424061942
+wan-vtest-affine-temporal-joint-20261201,all-planes,affine-weights,244,223167,217692,5475,5389,2054,2117,0,0.024533197112476306,1.3594520547945206
