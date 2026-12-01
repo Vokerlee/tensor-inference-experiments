@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-bear-cache-error-proxy-clean-20261201/report.json",
+      "archive": "wan-bear-cache-error-proxy-clean-20261201/report.json.gz",
+      "source_sha256": "d42c36b261b98393b1995d7be97d72c4a2608ec16ef674a63974e7141ede2e43",
+      "payload_sha256": "d42c36b261b98393b1995d7be97d72c4a2608ec16ef674a63974e7141ede2e43",
+      "archive_sha256": "d6027296ac99229508677190739f324bd08f634b72eb35f5cb4f6d81853d0ced",
+      "source_bytes": 433094,
+      "payload_bytes": 433094,
+      "archive_bytes": 27370,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "1b756b4018d1a4c3760cb0f3ec4654779216eaaa",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

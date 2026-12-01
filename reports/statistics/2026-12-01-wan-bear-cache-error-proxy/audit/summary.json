@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "campaign": "wan-bear-cache-error-proxy-clean-20261201",
+  "call_audits": [
+    {
+      "call": 44,
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "policies": 13,
+      "source_cells": 496,
+      "output_scalars_per_policy": 16384
+    },
+    {
+      "call": 45,
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "policies": 13,
+      "source_cells": 496,
+      "output_scalars_per_policy": 16384
+    },
+    {
+      "call": 46,
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "policies": 13,
+      "source_cells": 496,
+      "output_scalars_per_policy": 16384
+    },
+    {
+      "call": 47,
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "policies": 13,
+      "source_cells": 496,
+      "output_scalars_per_policy": 16384
+    },
+    {
+      "call": 48,
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "policies": 13,
+      "source_cells": 496,
+      "output_scalars_per_policy": 16384
+    },
+    {
+      "call": 49,
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "policies": 13,
+      "source_cells": 496,
+      "output_scalars_per_policy": 16384
+    },
+    {
+      "call": 52,
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "policies": 13,
+      "source_cells": 496,
+      "output_scalars_per_policy": 8192
+    },
+    {
+      "call": 53,
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "policies": 13,
+      "source_cells": 248,
+      "output_scalars_per_policy": 8192
+    },
+    {
+      "call": 54,
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "policies": 13,
+      "source_cells": 248,
+      "output_scalars_per_policy": 8192
+    },
+    {
+      "call": 55,
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "policies": 13,
+      "source_cells": 248,
+      "output_scalars_per_policy": 8192
+    },
+    {
+      "call": 56,
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "policies": 13,
+      "source_cells": 248,
+      "output_scalars_per_policy": 8192
+    },
+    {
+      "call": 57,
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "policies": 13,
+      "source_cells": 248,
+      "output_scalars_per_policy": 8192
+    },
+    {
+      "call": 59,
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "policies": 13,
+      "source_cells": 248,
+      "output_scalars_per_policy": 4096
+    },
+    {
+      "call": 60,
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "policies": 13,
+      "source_cells": 124,
+      "output_scalars_per_policy": 4096
+    },
+    {
+      "call": 61,
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "policies": 13,
+      "source_cells": 124,
+      "output_scalars_per_policy": 4096
+    },
+    {
+      "call": 62,
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "policies": 13,
+      "source_cells": 124,
+      "output_scalars_per_policy": 4096
+    },
+    {
+      "call": 63,
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "policies": 13,
+      "source_cells": 124,
+      "output_scalars_per_policy": 4096
+    },
+    {
+      "call": 64,
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "policies": 13,
+      "source_cells": 124,
+      "output_scalars_per_policy": 4096
+    },
+    {
+      "call": 78,
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "policies": 13,
+      "source_cells": 992,
+      "output_scalars_per_policy": 16384
+    },
+    {
+      "call": 79,
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "policies": 13,
+      "source_cells": 992,
+      "output_scalars_per_policy": 16384
+    },
+    {
+      "call": 80,
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "policies": 13,
+      "source_cells": 992,
+      "output_scalars_per_policy": 16384
+    },
+    {
+      "call": 81,
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "policies": 13,
+      "source_cells": 992,
+      "output_scalars_per_policy": 16384
+    },
+    {
+      "call": 82,
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "policies": 13,
+      "source_cells": 992,
+      "output_scalars_per_policy": 16384
+    },
+    {
+      "call": 83,
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "policies": 13,
+      "source_cells": 992,
+      "output_scalars_per_policy": 16384
+    },
+    {
+      "call": 86,
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "policies": 13,
+      "source_cells": 992,
+      "output_scalars_per_policy": 8192
+    },
+    {
+      "call": 87,
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "policies": 13,
+      "source_cells": 496,
+      "output_scalars_per_policy": 8192
+    },
+    {
+      "call": 88,
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "policies": 13,
+      "source_cells": 496,
+      "output_scalars_per_policy": 8192
+    },
+    {
+      "call": 89,
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "policies": 13,
+      "source_cells": 496,
+      "output_scalars_per_policy": 8192
+    },
+    {
+      "call": 90,
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "policies": 13,
+      "source_cells": 496,
+      "output_scalars_per_policy": 8192
+    },
+    {
+      "call": 91,
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "policies": 13,
+      "source_cells": 496,
+      "output_scalars_per_policy": 8192
+    },
+    {
+      "call": 93,
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "policies": 13,
+      "source_cells": 496,
+      "output_scalars_per_policy": 4096
+    },
+    {
+      "call": 94,
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "policies": 13,
+      "source_cells": 248,
+      "output_scalars_per_policy": 4096
+    },
+    {
+      "call": 95,
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "policies": 13,
+      "source_cells": 248,
+      "output_scalars_per_policy": 4096
+    },
+    {
+      "call": 96,
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "policies": 13,
+      "source_cells": 248,
+      "output_scalars_per_policy": 4096
+    },
+    {
+      "call": 97,
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "policies": 13,
+      "source_cells": 248,
+      "output_scalars_per_policy": 4096
+    },
+    {
+      "call": 98,
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "policies": 13,
+      "source_cells": 248,
+      "output_scalars_per_policy": 4096
+    }
+  ],
+  "policy_summary": [
+    {
+      "policy": "uniform3",
+      "tolerance": null,
+      "calls": 36,
+      "effective_bits_with_estimated_descriptors": 3.09375,
+      "median_local_relative_l2": 0.12286303306134501,
+      "p90_local_relative_l2": 0.16922444302235679,
+      "maximum_local_relative_l2": 0.2696206211544318,
+      "calls_dominating_uniform6": 0,
+      "calls_dominated_by_uniform6": 0
+    },
+    {
+      "policy": "uniform4",
+      "tolerance": null,
+      "calls": 36,
+      "effective_bits_with_estimated_descriptors": 4.09375,
+      "median_local_relative_l2": 0.04816682307209098,
+      "p90_local_relative_l2": 0.07515065459412801,
+      "maximum_local_relative_l2": 0.11142277583035656,
+      "calls_dominating_uniform6": 0,
+      "calls_dominated_by_uniform6": 0
+    },
+    {
+      "policy": "uniform6",
+      "tolerance": null,
+      "calls": 36,
+      "effective_bits_with_estimated_descriptors": 6.09375,
+      "median_local_relative_l2": 0.011852157573199597,
+      "p90_local_relative_l2": 0.016467114288539034,
+      "maximum_local_relative_l2": 0.02033606272657213,
+      "calls_dominating_uniform6": 0,
+      "calls_dominated_by_uniform6": 0
+    },
+    {
+      "policy": "uniform8",
+      "tolerance": null,
+      "calls": 36,
+      "effective_bits_with_estimated_descriptors": 8.09375,
+      "median_local_relative_l2": 0.002699591611966001,
+      "p90_local_relative_l2": 0.0038854874190601546,
+      "maximum_local_relative_l2": 0.004465296598854022,
+      "calls_dominating_uniform6": 0,
+      "calls_dominated_by_uniform6": 0
+    },
+    {
+      "policy": "uniform9",
+      "tolerance": null,
+      "calls": 36,
+      "effective_bits_with_estimated_descriptors": 9.09375,
+      "median_local_relative_l2": 0.0,
+      "p90_local_relative_l2": 0.0,
+      "maximum_local_relative_l2": 0.0,
+      "calls_dominating_uniform6": 0,
+      "calls_dominated_by_uniform6": 0
+    },
+    {
+      "policy": "l2",
+      "tolerance": 0.02,
+      "calls": 36,
+      "effective_bits_with_estimated_descriptors": 9.296154420549582,
+      "median_local_relative_l2": 0.0007749800885340729,
+      "p90_local_relative_l2": 0.0018827844903154026,
+      "maximum_local_relative_l2": 0.002338564558028965,
+      "calls_dominating_uniform6": 0,
+      "calls_dominated_by_uniform6": 0
+    },
+    {
+      "policy": "l2",
+      "tolerance": 0.05,
+      "calls": 36,
+      "effective_bits_with_estimated_descriptors": 8.581279868578255,
+      "median_local_relative_l2": 0.0025796367640575513,
+      "p90_local_relative_l2": 0.004118667735218958,
+      "maximum_local_relative_l2": 0.00499909833329453,
+      "calls_dominating_uniform6": 0,
+      "calls_dominated_by_uniform6": 0
+    },
+    {
+      "policy": "l2",
+      "tolerance": 0.1,
+      "calls": 36,
+      "effective_bits_with_estimated_descriptors": 7.426142473118279,
+      "median_local_relative_l2": 0.006171028699789041,
+      "p90_local_relative_l2": 0.010574990997208995,
+      "maximum_local_relative_l2": 0.012550198865676212,
+      "calls_dominating_uniform6": 0,
+      "calls_dominated_by_uniform6": 0
+    },
+    {
+      "policy": "l2",
+      "tolerance": 0.2,
+      "calls": 36,
+      "effective_bits_with_estimated_descriptors": 6.100574970131421,
+      "median_local_relative_l2": 0.017217266810750614,
+      "p90_local_relative_l2": 0.029166850807966854,
+      "maximum_local_relative_l2": 0.031802592933581134,
+      "calls_dominating_uniform6": 0,
+      "calls_dominated_by_uniform6": 13
+    },
+    {
+      "policy": "linf",
+      "tolerance": 0.02,
+      "calls": 36,
+      "effective_bits_with_estimated_descriptors": 8.657325268817205,
+      "median_local_relative_l2": 0.002699591611966001,
+      "p90_local_relative_l2": 0.0038854874190601546,
+      "maximum_local_relative_l2": 0.004465296598854022,
+      "calls_dominating_uniform6": 0,
+      "calls_dominated_by_uniform6": 0
+    },
+    {
+      "policy": "linf",
+      "tolerance": 0.05,
+      "calls": 36,
+      "effective_bits_with_estimated_descriptors": 6.657325268817204,
+      "median_local_relative_l2": 0.011852157573199597,
+      "p90_local_relative_l2": 0.016467114288539034,
+      "maximum_local_relative_l2": 0.02033606272657213,
+      "calls_dominating_uniform6": 0,
+      "calls_dominated_by_uniform6": 36
+    },
+    {
+      "policy": "linf",
+      "tolerance": 0.1,
+      "calls": 36,
+      "effective_bits_with_estimated_descriptors": 5.916226105137396,
+      "median_local_relative_l2": 0.026010539845435453,
+      "p90_local_relative_l2": 0.035646595279775026,
+      "maximum_local_relative_l2": 0.04478458068988413,
+      "calls_dominating_uniform6": 0,
+      "calls_dominated_by_uniform6": 2
+    },
+    {
+      "policy": "linf",
+      "tolerance": 0.2,
+      "calls": 36,
+      "effective_bits_with_estimated_descriptors": 4.44651284348865,
+      "median_local_relative_l2": 0.0569872631909589,
+      "p90_local_relative_l2": 0.0850858890950614,
+      "maximum_local_relative_l2": 0.09709040934691598,
+      "calls_dominating_uniform6": 0,
+      "calls_dominated_by_uniform6": 0
+    }
+  ],
+  "independent_policy_decisions": 468,
+  "archive_provenance": [
+    {
+      "archive": "wan-bear-cache-error-proxy-evidence-20261201",
+      "index_sha256": "d4bf85a99c89f0e877427990c24bf3690d0699276dead87ebf530f2f097f3e3c"
+    },
+    {
+      "archive": "2026-12-01-wan-temporal-controls",
+      "index_sha256": "146ecadacce496817295f6bd64b4c16c19ec966a0fcc568aa50a220ea34ddb0b"
+    }
+  ],
+  "limitations": [
+    "Independent NumPy rounding from original BF16 values does not use the continuation codec",
+    "Every selected width, stored bound, local FP64 output-error array and rate estimate is reconstructed",
+    "Effective rates include hypothetical9-byte cell descriptors and an8-byte terminal offset; mixed physical storage is not implemented",
+    "Per-call local error distributions are not complete-network quality or global error norms across layers",
+    "The deployment uniform baseline needs no adaptive selector; worker candidate-work fields describe reference/proposed candidate analysis, not measured uniform overhead",
+    "No extra oracle GEMM belongs in the deployed controller; no chip latency, energy or novelty claim"
+  ]
+}
