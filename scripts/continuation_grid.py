@@ -67,14 +67,14 @@ class ProducerCells:
         return EncodedCells(codes, side, RangeHeaders(pack12(headers), headers.shape[-1]), self.group)
 
 
-def encode(source, *, pixel_batch=4096, with_continuation=True):
+def encode(source, *, pixel_batch=4096, with_continuation=True, maximum_group=32):
     if (source.dtype != torch.bfloat16 or source.ndim != 5 or min(source.shape) < 1
             or min(source.shape[2:]) < 3 or source.shape[1] % 16
             or not isinstance(pixel_batch, int) or pixel_batch < 2 or pixel_batch % 2
-            or not torch.isfinite(source).all()):
+            or maximum_group not in (16, 32, 64, 128, 256) or not torch.isfinite(source).all()):
         raise ValueError("finite padded NCTHW BF16, C divisible16 and positive even pixel batch required")
     batch, channels, time, height, width = source.shape
-    group = gcd(32, channels)
+    group = gcd(maximum_group, channels)
     count = batch * time * height * width
     codes = torch.empty(count, channels, device=source.device, dtype=torch.int8)
     side = (torch.empty(count, channels // 8, device=source.device, dtype=torch.uint8)
