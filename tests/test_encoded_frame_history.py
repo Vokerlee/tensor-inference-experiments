@@ -1,6 +1,7 @@
 """Persistent frame ownership must not retain an entire producer chunk."""
 
 from pathlib import Path
+import os
 import sys
 
 import pytest
@@ -14,7 +15,7 @@ from temporal_convolution import convolution, prepare
 from winograd_streaming import use_product_backend
 
 
-LIBRARY = Path(__file__).resolve().parents[1] / 'deps/tensor-inference-engine/build-recode/libtensor_inference_engine_torch.so'
+LIBRARY = Path(os.environ.get('TIE_GATHER_LIBRARY', str(Path(__file__).resolve().parents[1] / 'deps/tensor-inference-engine/build-recode/libtensor_inference_engine_torch.so')))
 
 
 def test_retained_frames_own_separate_integer_storage_without_hidden_chunk_views():
@@ -77,11 +78,12 @@ def test_segmented_history_matches_raw_late_candidates_and_complete_convolution_
 
 @pytest.mark.skipif(not torch.cuda.is_available() or not LIBRARY.exists(), reason='native source-gather library and CUDA required')
 @pytest.mark.parametrize('bits', [4, 6])
-def test_packed_history_candidates_match_independently_rounded_cache(bits):
+@pytest.mark.parametrize('packed_receiver', [False, True])
+def test_packed_history_candidates_match_independently_rounded_cache(bits, packed_receiver):
     from continuation_codec import encode as encode_cells, quantize
     from packed_causal_frame import PackedFrame
     torch.manual_seed(27781)
-    cache, history, raw_history = EncodedFrameCache(4, retained_bits=bits), None, None
+    cache, history, raw_history = EncodedFrameCache(4, retained_bits=bits, packed_receiver=packed_receiver), None, None
     positions = torch.arange(20, device='cuda', dtype=torch.int64)
     with use_source_encoder_backend('engine', LIBRARY), use_source_receiver_backend('engine', LIBRARY):
         for count in (1, 1, 4, 1):
@@ -94,6 +96,9 @@ def test_packed_history_candidates_match_independently_rounded_cache(bits):
             b, _ = control.native_candidates(positions, first_frame=0, frames=min(count + 2, 4), widths=(6, 7, 8))
             for width in (6, 7, 8):
                 assert all(torch.equal(x, y) for x, y in zip(a[width], b[width]))
+            if packed_receiver:
+                assert view.statistics()['encoded_history_carrier_temporary_bytes'] == 0
+                assert all(isinstance(frame, PackedFrame) for frame in view.frame_sources if frame is not None and not any(frame is pending for pending in cache.pending))
             history = cache.commit()
             assert all(isinstance(frame, PackedFrame) for frame in history.frames)
             assert cache.retained_bytes() == len(history.frames) * (48 * 4 * 5 * bits // 8 + 4 * 5 * 3 * 3 // 2)
