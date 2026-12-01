@@ -15,7 +15,7 @@ from safetensors import safe_open
 import torch
 
 from activation_pilot import ROOT, digest, revision, write_json
-from affine_temporal import plan
+from affine_temporal import plan, prepare_weights
 from exact_temporal_winograd import prepare as prepare_four
 from probe_temporal_weight_guard import quantized_weights
 from report_winograd import write_table
@@ -39,7 +39,7 @@ def main():
     if digest(weight_path)!=checkpoint['files_sha256']['vae/diffusion_pytorch_model.safetensors']:
         raise ValueError('pinned receiving weights differ')
     args.output.mkdir(parents=True,exist_ok=False)
-    report={'schema':1,'kind':'affine-temporal-representability-screen','status':'running',
+    report={'schema':2,'kind':'affine-temporal-representability-screen','status':'running',
             'experiments':revision(ROOT),'torch':torch.__version__,'device':'cpu',
             'capture_sha256':digest(capture_path),'checkpoint':checkpoint,
             'source_sha256':{name:digest(ROOT/'scripts'/name) for name in (
@@ -54,7 +54,9 @@ def main():
                 'Extra transformed-weight loading, output traffic, compaction, banking and setup remain unpriced',
                 'Current-scale alignment must preserve source INT8 values; no rounding or clipping is introduced',
                 'Only paired native samples are screened; no changed full-network trajectory or hardware energy result',
-                'Input reductions inspect the current bounded K group; no receiving GEMM chooses a mode']}
+                'Input reductions inspect the current bounded K group and can be shared across N windows; per-window work fields are reference counts, not measured repeated hardware passes',
+                'Affine weight recoding uses prepared per-column offsets plus dynamic transformed-input sums; all correction vectors remain priced',
+                'No receiving GEMM chooses a mode']}
     target=args.output/'report.json'
     calls=[(index,call) for index,call in enumerate(capture['calls']) if 'arrays' in call]
     with safe_open(weight_path,framework='pt',device='cpu') as archive:
@@ -70,7 +72,8 @@ def main():
                 for first in range(0,weight.shape[0],128):
                     four=prepare_four(q[:,:,first:first+128],e[:,first:first+128])
                     five=prepare_five(q[:,:,first:first+128],e[:,first:first+128])
-                    windows.append((four.eligible,five.eligible))
+                    affine = prepare_weights(q[:,:,first:first+128], e[:,first:first+128])
+                    windows.append((four.eligible, five.eligible, affine))
                 prepared[name]=windows
             source_path=args.capture/call['arrays']
             if digest(source_path)!=call['arrays_sha256']: raise ValueError('source sample changed')
@@ -89,7 +92,7 @@ def main():
                 saved[f'pair{pair}-codes']=q.numpy()
                 saved[f'pair{pair}-exponents']=e.numpy()
                 saved[f'pair{pair}-direct-vectors']=direct.numpy()
-                for window,(four_weights,five_weights) in enumerate(prepared[name]):
+                for window,(four_weights,five_weights,affine_weights) in enumerate(prepared[name]):
                     four_allowed=ordinary & four_weights[None]
                     five_allowed=five[4] & five_weights[None]
                     ordinary_work=torch.where(four_allowed,ordinary_core,direct)
@@ -97,25 +100,48 @@ def main():
                     baseline=torch.minimum(direct,torch.minimum(ordinary_work,five_work))
                     prefix=f'pair{pair}-window{window}'
                     saved[prefix+'-union-vectors']=baseline.numpy()
+                    saved[prefix+'-weight-offsets'] = affine_weights.offsets.numpy()
+                    saved[prefix+'-weight-sums'] = affine_weights.sums.numpy()
+                    saved[prefix+'-weight-eligible'] = affine_weights.eligible.numpy()
+                    saved[prefix+'-weight-ordinary-eligible'] = four_weights.numpy()
                     for mode,current in plans.items():
-                        selected=current.eligible & four_weights[None] & (current.core_vectors<baseline)
-                        work=torch.where(selected,current.core_vectors,baseline)
-                        corrections=torch.where(selected,current.correction_vectors,0)
-                        row={'call':index,'pair':pair,'layer':name,'window':window,'mode':mode,
-                             'row_k_groups':selected.numel(),'additional_affine_rows':int(selected.sum()),
-                             'direct_reuse_vectors':int(direct.sum()),'ordinary_four_vectors':int(ordinary_work.sum()),
-                             'five_vectors':int(five_work.sum()),'strong_union_vectors':int(baseline.sum()),
-                             'affine_union_vectors':int(work.sum()),'saved_vectors':int((baseline-work).sum()),
-                             'correction_vector_updates':int(corrections.sum()),
-                             'correction_scalar_multiplies':int(corrections.sum())*min(128,call['output_shape'][1]-window*128),
-                             'prepared_weight_sum_capacity_bytes':4*len(four_weights)*min(128,call['output_shape'][1]-window*128)*4,
-                             'source_minmax_values_examined':4*current.transformed.numel()//4,
-                             'extra_candidate_gemms':0}
-                        report['rows'].append(row)
-                        saved[prefix+'-'+mode+'-selected']=selected.numpy()
-                        saved[prefix+'-'+mode+'-offsets']=current.offsets.numpy()
-                        saved[prefix+'-'+mode+'-core-vectors']=current.core_vectors.numpy()
-                        saved[prefix+'-'+mode+'-correction-vectors']=current.correction_vectors.numpy()
+                        source_selected = current.eligible & four_weights[None] & (current.core_vectors < baseline)
+                        source_work = torch.where(source_selected, current.core_vectors, baseline)
+                        for weight_mode in ('original-weights', 'affine-weights'):
+                            shifted = weight_mode == 'affine-weights'
+                            allowed_weights = affine_weights.eligible if shifted else four_weights
+                            selected = current.eligible & allowed_weights[None] & (current.core_vectors < baseline)
+                            work = torch.where(selected,current.core_vectors,baseline)
+                            corrections = torch.where(selected,current.correction_vectors,0)
+                            weight_corrections = torch.zeros_like(corrections)
+                            if shifted:
+                                original_sum = (current.transformed + current.offsets[..., None]).sum(-1)
+                                needed = original_sum.ne(0) & affine_weights.offsets.ne(0).any(-1)[:,None]
+                                weight_corrections = torch.where(selected, needed.sum(0), 0)
+                            outputs = min(128,call['output_shape'][1]-window*128)
+                            row={'call':index,'pair':pair,'layer':name,'window':window,'mode':mode,
+                                 'weight_mode':weight_mode,'row_k_groups':selected.numel(),
+                                 'additional_affine_rows':int(selected.sum()),
+                                 'direct_reuse_vectors':int(direct.sum()),'ordinary_four_vectors':int(ordinary_work.sum()),
+                                 'five_vectors':int(five_work.sum()),'strong_union_vectors':int(baseline.sum()),
+                                 'source_affine_vectors':int(source_work.sum()),
+                                 'affine_union_vectors':int(work.sum()),'saved_vectors':int((baseline-work).sum()),
+                                 'incremental_saved_over_source_affine':int((source_work-work).sum()),
+                                 'correction_vector_updates':int(corrections.sum()),
+                                 'weight_correction_vector_updates':int(weight_corrections.sum()),
+                                 'correction_scalar_multiplies':int((corrections+weight_corrections).sum())*outputs,
+                                 'prepared_weight_sum_capacity_bytes':4*len(four_weights)*outputs*4,
+                                 'prepared_weight_offset_capacity_bytes':4*len(four_weights)*outputs*2 if shifted else 0,
+                                 'source_sum_reduction_values_per_window':current.transformed.numel() if shifted else 0,
+                                 'reference_source_minmax_values_per_window':current.transformed.numel(),
+                                 'extra_candidate_gemms':0}
+                            report['rows'].append(row)
+                            tag=prefix+'-'+mode+'-'+weight_mode
+                            saved[tag+'-selected']=selected.numpy()
+                            saved[tag+'-offsets']=current.offsets.numpy()
+                            saved[tag+'-core-vectors']=current.core_vectors.numpy()
+                            saved[tag+'-correction-vectors']=current.correction_vectors.numpy()
+                            saved[tag+'-weight-correction-vectors']=weight_corrections.numpy()
             path=args.output/f'call-{index:04d}.npz'
             np.savez_compressed(path,**saved)
             report['evidence'].append({'call':index,'layer':name,'arrays':str(path.resolve().relative_to(ROOT)),'arrays_sha256':digest(path)})
