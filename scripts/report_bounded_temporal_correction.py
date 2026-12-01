@@ -96,12 +96,12 @@ def audit(report, capture, source_arrays, mask_arrays, witness_arrays, load_weig
 def generate(archive, capture_archive, output):
     current, _, _ = load_archives([archive])
     all_reports, attachments, provenance = load_archives([archive, capture_archive])
-    captures = [(entry, report) for _, entry, report in all_reports
+    captures = [(name, entry, report) for name, entry, report in all_reports
                 if report['kind'] == 'wan-real-video-causal-capture']
     if len(current) != 1 or len(captures) != 1:
         raise ValueError('one correction report and one native capture required')
     _, _, report = current[0]
-    capture_entry, capture = captures[0]
+    capture_name, capture_entry, capture = captures[0]
     root = Path(__file__).resolve().parents[1]
     verify_source(report, root)
     verify_source(capture, root)
@@ -119,10 +119,11 @@ def generate(archive, capture_archive, output):
                                revision=checkpoint['revision'], local_files_only=True))
     if hashlib.sha256(path.read_bytes()).hexdigest() != checkpoint['files_sha256'][filename]:
         raise ValueError('checkpoint fingerprint changed')
-    def attachment(item, sha):
-        return checked_arrays(attachments[item['arrays'].removeprefix('results/')], item[sha])
+    def attachment(item, sha, *, capture_relative=False):
+        logical = f"{capture_name}/{item['arrays']}" if capture_relative else item['arrays'].removeprefix('results/')
+        return checked_arrays(attachments[logical], item[sha])
     with safe_open(path, framework='pt', device='cpu') as weights:
-        rows, witnesses = audit(report, capture, lambda item: attachment(item, 'arrays_sha256'),
+        rows, witnesses = audit(report, capture, lambda item: attachment(item, 'arrays_sha256', capture_relative=True),
                                 lambda item: attachment(item, 'sha256'), lambda item: attachment(item, 'sha256'),
                                 lambda layer: weights.get_tensor(f'decoder.{layer}.weight').float().numpy())
     output.mkdir(parents=True, exist_ok=False)
