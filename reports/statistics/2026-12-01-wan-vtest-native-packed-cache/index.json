@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-vtest-native-packed-cache4-two-tap-20261201/report.json",
+      "archive": "wan-vtest-native-packed-cache4-two-tap-20261201/report.json.gz",
+      "source_sha256": "8a6b02ac5bd600bce37486a5f54207c8846b91c99c7f939ffdbfcac9f59155d0",
+      "payload_sha256": "8a6b02ac5bd600bce37486a5f54207c8846b91c99c7f939ffdbfcac9f59155d0",
+      "archive_sha256": "bc0717ec45286c813042d410f1e1c7ae44fbf25ad28a86f5df373fcc037d2d86",
+      "source_bytes": 307923,
+      "payload_bytes": 307923,
+      "archive_bytes": 11230,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "534afc07101f50e25bea2cad8449b49ff1b37ade",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "713b050ce0ba3be4d7711ac47ce491c71fe380c2",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-vtest-native-packed-cache6-two-tap-20261201/report.json",
+      "archive": "wan-vtest-native-packed-cache6-two-tap-20261201/report.json.gz",
+      "source_sha256": "5e816b8973148e19db732c93adda01a414ebe334ff8d27a1e173da4ad89f6a05",
+      "payload_sha256": "5e816b8973148e19db732c93adda01a414ebe334ff8d27a1e173da4ad89f6a05",
+      "archive_sha256": "1e14f82fb120ae17fd4b05a00a63bbff8037b85d482a1ed91c7d4fe6aabcfd8a",
+      "source_bytes": 307930,
+      "payload_bytes": 307930,
+      "archive_bytes": 11168,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "534afc07101f50e25bea2cad8449b49ff1b37ade",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "713b050ce0ba3be4d7711ac47ce491c71fe380c2",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
