@@ -34,6 +34,7 @@ def receiving_weights(weight):
     temporal = weight.float().permute(2, 3, 4, 1, 0).reshape(3, 9 * channels, outputs)
     codes, exponents = quantized_weights(temporal, 7)
     actual = torch.ldexp(codes.float().reshape(3, -1, 256, outputs), exponents[None, :, None])
+    actual = actual.reshape(3, -1, outputs)[:, :9*channels]
     kernel = actual.reshape(3, 3, 3, channels, outputs).permute(4, 3, 0, 1, 2)
     pixel_weights = kernel[:, :, :2].permute(1, 2, 3, 4, 0).flatten(1)
     return kernel, pixel_weights
@@ -101,7 +102,7 @@ def main():
             baseline = output_change(source, restore_history(base.reshape_as(cells), source.shape[1], weight.shape[1]), kernel)
             base_energy = baseline.square().sum()
             ones = torch.ones(basis.shape[0], group, 1, dtype=torch.float64) / group**.5
-            sign = torch.where(basis[:, :, :1] >= 0, 1., -1.) / group**.5
+            sign = torch.where(basis[:, :, :1] >= 0, torch.ones_like(basis[:, :, :1]), -torch.ones_like(basis[:, :, :1])) / group**.5
             variants = [('ones', ones), ('weight-sign', sign), ('principal1', basis[:, :, :1]),
                         ('principal2', basis[:, :, :2]), ('principal4', basis)]
             preserved = {'weight_eigenvalues': eigenvalues.numpy(), 'principal_basis': basis.numpy(),
