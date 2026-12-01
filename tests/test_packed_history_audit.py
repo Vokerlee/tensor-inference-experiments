@@ -46,3 +46,13 @@ def test_false_lifetime_and_missing_encoded_layer_are_rejected():
         audit_state(case, ['block.conv1'], 4)
     with pytest.raises(ValueError):
         audit_state(packed_witness(), ['block.conv1', 'missing.conv2'], 4)
+
+
+def test_native_receiver_requires_zero_carrier_capacity_and_an_explicit_mode():
+    case = packed_witness()
+    with pytest.raises(ValueError):
+        audit_state(case, ['block.conv1'], 4, packed_receiver=True)
+    case['calls'][0]['encoded_history_receiver'] = 'packed-native'
+    assert audit_state(case, ['block.conv1'], 4, packed_receiver=True)[0]['carrier_temporary_bytes'] == 0
+    with pytest.raises(ValueError):
+        audit_state(case, ['block.conv1'], 4)
