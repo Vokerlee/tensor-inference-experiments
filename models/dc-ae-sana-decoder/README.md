@@ -105,3 +105,5 @@ required before ranking. No task-quality or hardware-energy win is claimed.
 [Complete retained evidence](../../reports/statistics/2026-12-01-sana-axis-matched24) confirms exact selected/direct outputs but an unfavorable comparison with the existing two-dimensional F2 linear-scale control on the same first native 1024 input: 46.46 versus 52.69 dB and 98.80 versus 62.42 million vectors. This weak result is retained; scale formats and source groups are confounded, and no energy or task-quality advantage follows.
 
 [Explicit native-GEMM replay](../../reports/statistics/2026-12-01-sana-own-engine-complete) preserves six complete original/five/hybrid arrays and all changed-call counters against the matched Torch control. Backend equality does not improve the earlier unfavorable comparison with the two-dimensional F2 baseline.
+
+[Exact factor-normalization pilot](../../reports/statistics/2026-12-01-sana-exact-factor) preserves every complete matched A8 output but reduces fixed-five issues by only 0.1844% on the first input. This weak result is retained; controller and weight-storage overhead can exceed the marginal benefit.
