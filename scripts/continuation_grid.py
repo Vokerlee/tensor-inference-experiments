@@ -7,13 +7,36 @@ vector consumers, persistent cross-call cache state or physical SRAM timing.
 """
 
 from dataclasses import dataclass
+from contextlib import contextmanager
+from contextvars import ContextVar
 from math import gcd, prod
+from pathlib import Path
 
 import torch
 import torch.nn.functional as functional
 
 from continuation_codec import EncodedCells, encode as encode_cells
 from range_class_headers import RangeHeaders, classes, gather12, pack12
+
+
+_ENCODER_BACKEND = ContextVar("producer_source_encoder", default="torch")
+
+
+@contextmanager
+def use_source_encoder_backend(backend="torch", library=None):
+    if backend not in ("torch", "engine"):
+        raise ValueError("source encoder backend must be torch or engine")
+    if backend == "engine":
+        path = Path(library) if library is not None else (
+            Path(__file__).resolve().parents[1] / "deps/tensor-inference-engine/build/libtensor_inference_engine_torch.so")
+        torch.ops.load_library(str(path.resolve()))
+        if not hasattr(torch.ops.tensor_inference_engine, "dyadic_source_encode"):
+            raise RuntimeError("rebuild the pinned engine to provide dyadic_source_encode")
+    token = _ENCODER_BACKEND.set(backend)
+    try:
+        yield
+    finally:
+        _ENCODER_BACKEND.reset(token)
 
 
 @dataclass(frozen=True)
@@ -23,6 +46,7 @@ class ProducerCells:
     headers: torch.Tensor
     shape: tuple[int, ...]
     group: int
+    encoder_backend: str = "torch"
 
     def statistics(self):
         side = 0 if self.continuation is None else self.continuation.numel()
@@ -31,6 +55,7 @@ class ProducerCells:
                 "producer_cell_channels": self.group, "producer_code_bytes": self.codes.numel(),
                 "producer_continuation_bytes": side, "producer_header_bytes": self.headers.numel(),
                 "producer_payload_bytes": self.codes.numel() + side + self.headers.numel(),
+                "producer_encoder_backend": self.encoder_backend,
                 "producer_bf16_bytes_equivalent": values * 2,
                 "producer_scope": "one supplied padded native-call source, before window reuse"}
 
@@ -73,6 +98,9 @@ def encode(source, *, pixel_batch=4096, with_continuation=True, maximum_group=32
             or not isinstance(pixel_batch, int) or pixel_batch < 2 or pixel_batch % 2
             or maximum_group not in (16, 32, 64, 128, 256) or not torch.isfinite(source).all()):
         raise ValueError("finite padded NCTHW BF16, C divisible16 and positive even pixel batch required")
+    backend = _ENCODER_BACKEND.get()
+    if backend == "engine" and (source.device.type != "cuda" or not with_continuation):
+        raise ValueError("native producer encoder requires CUDA and continuation9 representation")
     batch, channels, time, height, width = source.shape
     group = gcd(maximum_group, channels)
     count = batch * time * height * width
@@ -87,11 +115,16 @@ def encode(source, *, pixel_batch=4096, with_continuation=True, maximum_group=32
         x, y = index % width, index // width % height
         frame, example = index // (width * height) % time, index // (width * height * time)
         values = source[example, :, frame, y, x]
-        encoded = encode_cells(values, group=group, with_continuation=with_continuation)
-        codes[first:last] = encoded.codes
-        if side is not None:
-            side[first:last] = encoded.continuation
-        packed = pack12(classes(encoded.headers.maximum).reshape(-1))
+        if backend == "engine":
+            current, bits, packed, _ = torch.ops.tensor_inference_engine.dyadic_source_encode(values.contiguous(), group)
+            codes[first:last] = current
+            side[first:last] = bits.reshape(last - first, channels // 8)
+        else:
+            encoded = encode_cells(values, group=group, with_continuation=with_continuation)
+            codes[first:last] = encoded.codes
+            if side is not None:
+                side[first:last] = encoded.continuation
+            packed = pack12(classes(encoded.headers.maximum).reshape(-1))
         offset = 3 * ((first * channels // group) // 2)
         headers[offset:offset + packed.numel()] = packed
-    return ProducerCells(codes, side, headers, tuple(source.shape), group)
+    return ProducerCells(codes, side, headers, tuple(source.shape), group, backend)
