@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sana-1024-common-weight-linear63-20261201/report.json",
+      "archive": "sana-1024-common-weight-linear63-20261201/report.json.gz",
+      "source_sha256": "81f047bb93ad4fc54624980ed470006fac05bb8a28d6fa9548a56c1d43c422ef",
+      "payload_sha256": "81f047bb93ad4fc54624980ed470006fac05bb8a28d6fa9548a56c1d43c422ef",
+      "archive_sha256": "caebc2ec1db8c65bf67a0f5e294ea5a503ec9481d7e714bee2f1d6ed4b409bb3",
+      "source_bytes": 108671,
+      "payload_bytes": 108671,
+      "archive_bytes": 8652,
+      "normalized_fields": [],
+      "model": "dc-ae-sana-decoder",
+      "experiments": {
+        "commit": "e11085ff109e4022f3ff4f2cade8fbb8accb40fd",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "be1cae86a78fb6d729a648f05e02e41d7d34641a",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
