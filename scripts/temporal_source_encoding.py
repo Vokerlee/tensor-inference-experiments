@@ -1,0 +1,86 @@
+"""Source representations and explicit observer ledgers for temporal replay."""
+
+import torch
+import torch.nn.functional as functional
+
+from causal_video_samples import spatial_rows
+from continuation_codec import encode as encode_cells, quantize as quantize_cells
+from continuation_grid import encode as encode_producer
+from temporal_source_screen import encode_source
+
+
+class SourceReader:
+    def __init__(self, source, *, block=256, order="channel-major", codec="bf16",
+                 header_format="bf16", placement="window", pixel_batch=4096):
+        if codec not in ("bf16", "cells8", "continuation9") or (codec != "bf16" and source.dtype != torch.bfloat16):
+            raise ValueError("encoded source cells require original BF16 operands")
+        if header_format not in ("bf16", "class12") or (codec == "bf16" and header_format != "bf16"):
+            raise ValueError("packed range headers require an encoded source representation")
+        if placement not in ("window", "producer"):
+            raise ValueError("window or producer source placement required")
+        if placement == "producer" and (codec == "bf16" or order != "tap-major" or header_format != "class12"):
+            raise ValueError("producer encoding requires tap-major encoded cells and class12 headers")
+        self.block, self.order, self.codec = block, order, codec
+        self.header_format, self.placement = header_format, placement
+        self.grid = (encode_producer(source, pixel_batch=pixel_batch, with_continuation=codec == "continuation9")
+                     if placement == "producer" else None)
+        self.source = source if self.grid is None else None
+        self.statistics = {"activation_groups_observed": 0, "source_values_max_observed": 0}
+        if codec != "bf16":
+            self.statistics.update(source_codec=codec, source_header_format=header_format,
+                                   source_encoding_placement=placement, source_cell_groups_observed=0,
+                                   receiver_groups_from_headers=0, receiver_values_recoded=0,
+                                   source_payload_bytes=0, source_bf16_bytes_equivalent=0,
+                                   source_byte_scope="sum of lowered source batches before N reuse")
+        if self.grid is not None:
+            ledger = self.grid.statistics()
+            observed = ledger["producer_observed_cells"]
+            self.statistics.update(ledger)
+            self.statistics.update(activation_groups_observed=observed, source_cell_groups_observed=observed,
+                                   source_values_max_observed=ledger["producer_source_values"],
+                                   source_payload_bytes=ledger["producer_payload_bytes"],
+                                   source_bf16_bytes_equivalent=ledger["producer_bf16_bytes_equivalent"],
+                                   source_byte_scope="one supplied padded native-call source",
+                                   receiver_source_cells_requested=0)
+
+    def read(self, positions, *, height, width, first_frame, frames, widths):
+        widths = tuple(dict.fromkeys(widths))
+        if not widths or any(bits not in (6, 7, 8) for bits in widths) or frames not in (3, 4):
+            raise ValueError("nonempty supported precision candidates and three/four source frames required")
+        cells = None
+        if self.grid is not None:
+            cells = self.grid.windows(positions, first_frame=first_frame, frames=frames, block=self.block)
+            self.statistics["receiver_source_cells_requested"] += frames * positions.numel() * 9 * self.grid.shape[1] // self.grid.group
+        else:
+            values = spatial_rows(self.source, positions, height, width, first_frame, frames, order=self.order)
+            # A constant fourth zero is an encoder-interface placeholder for
+            # native singletons, never consumed or charged as source data.
+            encoded_values = values if frames == 4 else torch.cat((values, torch.zeros_like(values[:1])))
+            if self.codec != "bf16":
+                padded = functional.pad(encoded_values, (0, (-encoded_values.shape[-1]) % self.block))
+                cells = encode_cells(padded, with_continuation=self.codec == "continuation9",
+                                     header_format=self.header_format)
+                groups = frames * positions.numel() * (padded.shape[-1] // self.block)
+                observed = groups * (self.block // cells.group)
+                self.statistics["source_cell_groups_observed"] += observed
+                self.statistics["activation_groups_observed"] += observed
+                self.statistics["source_values_max_observed"] += groups * self.block
+                side = self.block // 8 if self.codec == "continuation9" else 0
+                header = (3 * ((self.block // cells.group + 1) // 2) if self.header_format == "class12"
+                          else 2 * self.block // cells.group)
+                self.statistics["source_payload_bytes"] += groups * (self.block + side + header)
+                self.statistics["source_bf16_bytes_equivalent"] += groups * self.block * 2
+        candidates = {}
+        for bits in widths:
+            if cells is None:
+                codes, exponent = encode_source(encoded_values, bits, self.block)
+                groups = frames * positions.numel() * exponent.shape[-1]
+                self.statistics["activation_groups_observed"] += groups
+                self.statistics["source_values_max_observed"] += groups * self.block
+            else:
+                codes, exponent = quantize_cells(cells, bits, block=self.block)
+                groups = frames * positions.numel() * exponent.shape[-1]
+                self.statistics["receiver_groups_from_headers"] += groups
+                self.statistics["receiver_values_recoded"] += groups * self.block
+            candidates[bits] = (codes, exponent)
+        return candidates
