@@ -28,6 +28,7 @@ class Prepared:
     outputs: int
     order: str = "channel-major"
     algorithm: str = "full-f2"
+    post_scales: tuple[torch.Tensor, ...] | None = None
 
 
 def prepare(weight: torch.Tensor, *, bits: int = 7, block: int = 256, order="channel-major", algorithm="full-f2"):
@@ -47,8 +48,15 @@ def prepare_planes(temporal, *, channels, bits=7, block=256, order="tap-major", 
             or algorithm not in ("full-f2", "two-tap", "hybrid")):
         raise ValueError("three nonempty tap/K/output planes with a supported layout required")
     codes, exponents = quantized_weights(temporal, bits, block)
+    return prepare_encoded_planes(codes, exponents, channels=channels, block=block, order=order, algorithm=algorithm)
+
+
+def prepare_encoded_planes(codes, exponents, *, channels, block=256, order="tap-major", algorithm="full-f2"):
+    """Separate prepared code layout from the selected weight quantizer."""
+    if channels < 1 or algorithm not in ("full-f2", "two-tap", "hybrid") or order not in ("channel-major", "tap-major"):
+        raise ValueError("supported encoded three-tap layout required")
     windows = []
-    for first in range(0, temporal.shape[-1], 128):
+    for first in range(0, codes.shape[-1], 128):
         if algorithm == "two-tap":
             windows.append(prepare_two_tap(codes[:, :, first:first + 128],
                                           exponents[:, first:first + 128], block))
@@ -60,7 +68,7 @@ def prepare_planes(temporal, *, channels, bits=7, block=256, order="tap-major", 
         window = TemporalWeights(window.codes, window.exponents,
                                  window.transformed.to(torch.int8), window.eligible, block)
         windows.append(prepare_hybrid(window) if algorithm == "hybrid" else window)
-    return Prepared(tuple(windows), channels, temporal.shape[-1], order, algorithm)
+    return Prepared(tuple(windows), channels, codes.shape[-1], order, algorithm)
 
 
 def single(codes, exponents, weights):
@@ -87,7 +95,7 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                 producer_pixel_batch: int = 4096, share_source_ranges: bool = False,
                 producer_maximum_group: int = 32, header_source_spread: int | None = None,
                 five_setup_budget_vectors: int = 0):
-    if (source.ndim != 5 or source.shape[1] != weights.channels or min(source.shape[2:]) < 3
+    if (weights.post_scales is not None or source.ndim != 5 or source.shape[1] != weights.channels or min(source.shape[2:]) < 3
             or bits not in (6, 7, 8) or tile_batch < 1 or not torch.isfinite(source).all()):
         raise ValueError("finite causally padded source and supported source format required")
     if adaptive_minimum_bits is not None and (adaptive_minimum_bits not in (6, 7, 8)

@@ -14,26 +14,37 @@ from math import ceil
 import torch
 import torch.nn.functional as functional
 
+from common_weight_scale import encode as encode_weights, evaluate as evaluate_scaled, single as single_scaled
 from factored_temporal import evaluate as evaluate_factored, plan as factored_plan, prepare as prepare_factored
 from headroom_temporal import evaluate as evaluate_headroom
 from hybrid_temporal import evaluate as evaluate_hybrid
-from temporal_convolution import prepare_planes
+from temporal_convolution import prepare_encoded_planes, prepare_planes
 from temporal_source_screen import encode_source_candidates
 from two_tap_temporal import evaluate as evaluate_five, source_plan
 from zero_aware_temporal import direct_one, evaluate as evaluate_four
 
 
-def prepare(weight, *, bits=7, block=256, algorithm="two-tap"):
+def prepare(weight, *, bits=7, block=256, algorithm="two-tap", weight_format="pot", weight_limit=None):
     if weight.ndim != 4 or weight.shape[-2:] != (3, 3):
         raise ValueError("dense [output,channel,3,3] weights required")
     planes = weight.float().permute(2, 3, 1, 0).reshape(3, -1, weight.shape[0])
-    if algorithm == "factored":
+    base_algorithm = "hybrid" if algorithm == "factored" else algorithm
+    if weight_format == "pot" and weight_limit is None:
         prepared = prepare_planes(planes, channels=weight.shape[1], bits=bits, block=block,
-                                  order="tap-major", algorithm="hybrid")
+                                  order="tap-major", algorithm=base_algorithm)
+    else:
+        if algorithm not in ("two-tap", "factored") or bits not in (6, 7, 8):
+            raise ValueError("common post-block scales require fixed-precision five/factored paths")
+        limit = (1 << (bits - 1)) - 1 if weight_limit is None else weight_limit
+        codes, exponents, scale = encode_weights(planes, limit=limit, format=weight_format, block=block)
+        prepared = prepare_encoded_planes(codes, exponents, channels=weight.shape[1], block=block,
+                                          order="tap-major", algorithm=base_algorithm)
+        prepared = replace(prepared, post_scales=tuple(scale[:, first:first + 128]
+                                                      for first in range(0, weight.shape[0], 128)))
+    if algorithm == "factored":
         windows = tuple(prepare_factored(window.full, window.five) for window in prepared.windows)
-        return replace(prepared, windows=windows, algorithm=algorithm)
-    return prepare_planes(planes, channels=weight.shape[1], bits=bits, block=block,
-                          order="tap-major", algorithm=algorithm)
+        prepared = replace(prepared, windows=windows, algorithm=algorithm)
+    return prepared
 
 
 def gather(padded, positions, *, height_pairs, width, planes, singleton=False):
@@ -79,6 +90,8 @@ def convolution(values, weights, bias=None, *, padding=1, tile_batch=1024,
              "source_nhwc_copy_bytes": padded.numel() * padded.element_size()}
     if weights.algorithm == "factored":
         stats["factored_four_rows_k_n_groups"] = 0
+    if weights.post_scales is not None:
+        stats["post_scale_scalar_multiplications"] = 0
     for paired, rows in ((True, batch * (height // 2) * width), (False, batch * (height % 2) * width)):
         for first in range(0, rows, tile_batch):
             positions = torch.arange(first, min(first + tile_batch, rows), device=values.device)
@@ -101,8 +114,13 @@ def convolution(values, weights, bias=None, *, padding=1, tile_batch=1024,
                 row = torch.full_like(positions, height - 1)
             column = positions % width
             for index, window in enumerate(weights.windows):
+                scale = weights.post_scales[index] if weights.post_scales is not None else None
                 if not paired:
-                    partial, issued = direct_one(codes, exponents, window)
+                    if scale is None:
+                        partial, issued = direct_one(codes, exponents, window)
+                    else:
+                        partial, issued, multiplications = single_scaled(codes, exponents, window, scale)
+                        stats["post_scale_scalar_multiplications"] += multiplications
                     count = positions.numel() * groups
                     stats["direct_rows_k_n_groups"] += count
                     stats["algorithm_row_k_n_groups"]["direct"] += count
@@ -111,19 +129,21 @@ def convolution(values, weights, bias=None, *, padding=1, tile_batch=1024,
                     result[batch_index, row, column, index * 128:index * 128 + partial.shape[-1]] = partial
                 else:
                     if weights.algorithm == "factored":
-                        partial, current = evaluate_factored(codes, exponents, window, force_direct=force_direct,
+                        partial, current = evaluate_scaled(codes, exponents, window, scale, evaluate_factored, force_direct=force_direct,
                                                              prepared_source=plan)
                         stats["factored_four_rows_k_n_groups"] += current["factored_four_rows"]
                     elif weights.algorithm == "hybrid":
                         partial, current = evaluate_hybrid(candidates, window, force_direct=force_direct, prepared_source=plan)
                     elif weights.algorithm == "two-tap":
-                        partial, current = evaluate_five(codes, exponents, window, force_direct=force_direct,
+                        partial, current = evaluate_scaled(codes, exponents, window, scale, evaluate_five, force_direct=force_direct,
                                                          prepared_source=plan, setup_budget_vectors=five_setup_budget_vectors)
                         stats["setup_rejected_k_n_groups"] += current["setup_rejected_k_groups"]
                         for label in ("selected_shared_weight_planes", "candidate_saved_vectors_before_setup"):
                             stats[label] += current[label]
                     else:
                         partial, current = evaluate_headroom(candidates, window, force_direct=force_direct)
+                    if scale is not None:
+                        stats["post_scale_scalar_multiplications"] += current["post_scale_scalar_multiplications"]
                     issued = current["issued_partial_vectors"]
                     fast, direct = sum(current["fast_rows_per_group"]), sum(current["direct_rows_per_group"])
                     stats["fast_rows_k_n_groups"] += fast
