@@ -58,13 +58,15 @@ def single(codes, exponents, weights):
 
 def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int = 7,
                 tile_batch: int = 256, force_direct: bool = False, zero_aware: bool = False,
-                adaptive_minimum_bits: int | None = None):
+                adaptive_minimum_bits: int | None = None, singleton_bits: int | None = None):
     if (source.ndim != 5 or source.shape[1] != weights.channels or min(source.shape[2:]) < 3
             or bits not in (6, 7, 8) or tile_batch < 1 or not torch.isfinite(source).all()):
         raise ValueError("finite causally padded source and supported source format required")
     if adaptive_minimum_bits is not None and (adaptive_minimum_bits not in (6, 7, 8)
                                                or not zero_aware or bits != 8):
         raise ValueError("adaptive selection requires zero-aware INT8 baseline and minimum width6..8")
+    if singleton_bits is not None and (singleton_bits not in (6, 7, 8) or adaptive_minimum_bits is not None):
+        raise ValueError("singleton override requires fixed paired precision and width6..8")
     batch = source.shape[0]
     time, height, width = (size - 2 for size in source.shape[2:])
     output = torch.empty(time, batch * height * width, weights.outputs,
@@ -75,6 +77,8 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
              "integer_partial_vectors": 0, "fast_rows_k_n_groups": 0,
              "direct_rows_k_n_groups": 0, "activation_groups_observed": 0,
              "reference_zero_products_not_elided": not zero_aware}
+    if singleton_bits is not None:
+        stats["singleton_bits"] = singleton_bits
     if adaptive_minimum_bits is not None:
         stats.update(adaptive_minimum_bits=adaptive_minimum_bits,
                      selected_precision_row_k_n_groups={key: 0 for key in (
@@ -89,7 +93,8 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
             # The encoder's fourth frame is all zero only for an unpaired
             # direct tail; it is not consumed by a product or treated as data.
             encoded_values = values if paired else torch.cat((values, torch.zeros_like(values[:1])))
-            codes, exponents = encode_source(encoded_values, bits, weights.windows[0].block)
+            current_bits = singleton_bits if not paired and singleton_bits is not None else bits
+            codes, exponents = encode_source(encoded_values, current_bits, weights.windows[0].block)
             stats["activation_groups_observed"] += frames * codes.shape[1] * exponents.shape[-1]
             candidates = {8: (codes, exponents)}
             if paired and adaptive_minimum_bits is not None:
