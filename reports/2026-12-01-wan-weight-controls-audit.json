@@ -1,0 +1,41 @@
+{
+  "campaigns": 7,
+  "comparison_cases": 12,
+  "exact_array_contrasts": 6,
+  "provenance": [
+    {
+      "campaign": "wan-causal-shape-control-20261201",
+      "source_commit": "cabad7acc7ec6e8a799d0ce0baa66fd758b3e1d7"
+    },
+    {
+      "campaign": "wan-headroom6-auto-20261201",
+      "source_commit": "633d1af450f3c8e4b0112c0eecefaac205777cba"
+    },
+    {
+      "campaign": "wan-headroom6-direct-20261201",
+      "source_commit": "633d1af450f3c8e4b0112c0eecefaac205777cba"
+    },
+    {
+      "campaign": "wan-headroom7-auto-20261201",
+      "source_commit": "633d1af450f3c8e4b0112c0eecefaac205777cba"
+    },
+    {
+      "campaign": "wan-headroom7-direct-20261201",
+      "source_commit": "633d1af450f3c8e4b0112c0eecefaac205777cba"
+    },
+    {
+      "campaign": "wan-weights6-control-20261201",
+      "source_commit": "aea4f151b9ac3206e7d60b604d31db8254c7270b"
+    },
+    {
+      "campaign": "wan-weights7-control-20261201",
+      "source_commit": "aea4f151b9ac3206e7d60b604d31db8254c7270b"
+    }
+  ],
+  "limitations": [
+    "Current and uniform output metrics, sources and geometry are independently recalculated",
+    "Selected-direct controls force products after the same lossy precision decisions",
+    "Counts do not regenerate each live guard, price memory/queues, or prove task quality",
+    "Reference may repeat maxima and source guards; candidate counters are not an optimized hardware schedule"
+  ]
+}
