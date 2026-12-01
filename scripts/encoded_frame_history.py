@@ -13,9 +13,12 @@ import torch
 import torch.nn.functional as functional
 
 from continuation_grid import ProducerCells, encode
+from packed_causal_frame import PackedFrame, compress
 
 
 def payload(frame):
+    if isinstance(frame, PackedFrame):
+        return frame.payload_bytes
     return frame.codes.numel() + frame.continuation.numel() + frame.headers.numel()
 
 
@@ -77,11 +80,14 @@ class FrameSource(ProducerCells):
 
 
 class EncodedFrameCache:
-    def __init__(self, maximum_frames, *, maximum_group=128, pixel_batch=4096):
+    def __init__(self, maximum_frames, *, maximum_group=128, pixel_batch=4096, retained_bits=8):
         if not isinstance(maximum_frames, int) or isinstance(maximum_frames, bool) or maximum_frames < 1:
             raise ValueError('positive maximum current-frame count required')
         if maximum_group not in (16, 32, 64, 128):
             raise ValueError('source groups must respect the128-channel producer transaction')
+        if not isinstance(retained_bits, int) or isinstance(retained_bits, bool) or retained_bits not in range(2, 9):
+            raise ValueError('retained cache width2..8 required')
+        self.retained_bits = retained_bits
         self.maximum_frames, self.maximum_group, self.pixel_batch = maximum_frames, maximum_group, pixel_batch
         self.history = self.pending = None
         self.signature = None
@@ -127,7 +133,10 @@ class EncodedFrameCache:
         old = () if history is None else history.frames
         self.pending = current
         self.view_epoch += 1
-        frame_sources = (None,) * (2 - len(old)) + old + current
+        # Approximate packed history owns no INT8 parent. Native carriers are
+        # temporary source views, released after this convolution is consumed.
+        expanded = tuple(frame.native_carrier() if isinstance(frame, PackedFrame) else frame for frame in old)
+        frame_sources = (None,) * (2 - len(old)) + expanded + current
         values, size = source.numel(), sum(payload(frame) for frame in current)
         ledger = {'producer_source_values': values, 'producer_observed_cells': values // group,
                   'producer_cell_channels': group, 'producer_code_bytes': sum(frame.codes.numel() for frame in current),
@@ -139,6 +148,11 @@ class EncodedFrameCache:
                   'encoded_history_frames_read': len(old), 'encoded_history_payload_bytes_read': sum(payload(frame) for frame in old),
                   'encoded_current_payload_bytes': size, 'encoded_cache_copy_write_bytes': 0,
                   'raw_bf16_history_retained_values': 0}
+        if self.retained_bits != 8:
+            ledger.update(encoded_cache_requested_bits=self.retained_bits,
+                          encoded_history_packed_frames=sum(isinstance(frame, PackedFrame) for frame in old),
+                          encoded_history_carrier_temporary_bytes=sum(frame.native_carrier_bytes for frame in old if isinstance(frame, PackedFrame)),
+                          encoded_history_carrier_scope='temporary expanded codes and continuation; packed headers shared')
         anchor = current[0]
         return FrameSource(anchor.codes, anchor.continuation, anchor.headers,
                            (1, channels, time + 2, height + 2, width + 2), group, anchor.encoder_backend,
@@ -149,7 +163,11 @@ class EncodedFrameCache:
             raise ValueError('no pending encoded source frames')
         old = () if self.history is None else self.history.frames
         self.generation += 1
-        self.history = FrameHistory((old + self.pending)[-2:], self.generation)
+        needed = max(0, 2 - len(self.pending))
+        kept = old[-needed:] if needed else ()
+        fresh = tuple(compress(frame, self.retained_bits) for frame in self.pending[-2:])
+        retained = kept + fresh
+        self.history = FrameHistory(retained, self.generation)
         self.pending = None
         self.view_epoch += 1
         return self.history

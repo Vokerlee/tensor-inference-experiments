@@ -73,3 +73,32 @@ def test_segmented_history_matches_raw_late_candidates_and_complete_convolution_
             assert stats['source_values_max_observed'] == current.numel()
             raw_history = (current if raw_history is None else torch.cat((raw_history, current), dim=2))[:, :, -2:].clone()
             history = cache.commit()
+
+
+@pytest.mark.skipif(not torch.cuda.is_available() or not LIBRARY.exists(), reason='native source-gather library and CUDA required')
+@pytest.mark.parametrize('bits', [4, 6])
+def test_packed_history_candidates_match_independently_rounded_cache(bits):
+    from continuation_codec import encode as encode_cells, quantize
+    from packed_causal_frame import PackedFrame
+    torch.manual_seed(27781)
+    cache, history, raw_history = EncodedFrameCache(4, retained_bits=bits), None, None
+    positions = torch.arange(20, device='cuda', dtype=torch.int64)
+    with use_source_encoder_backend('engine', LIBRARY), use_source_receiver_backend('engine', LIBRARY):
+        for count in (1, 1, 4, 1):
+            current = torch.randn(1, 48, count, 4, 5, device='cuda').bfloat16()
+            view = cache.begin(current, history)
+            raw = current if raw_history is None else torch.cat((raw_history, current), dim=2)
+            raw = functional.pad(raw, (1, 1, 1, 1, 2 if raw_history is None else 2 - raw_history.shape[2], 0))
+            control = encode(raw, maximum_group=128)
+            a, _ = view.native_candidates(positions, first_frame=0, frames=min(count + 2, 4), widths=(6, 7, 8))
+            b, _ = control.native_candidates(positions, first_frame=0, frames=min(count + 2, 4), widths=(6, 7, 8))
+            for width in (6, 7, 8):
+                assert all(torch.equal(x, y) for x, y in zip(a[width], b[width]))
+            history = cache.commit()
+            assert all(isinstance(frame, PackedFrame) for frame in history.frames)
+            assert cache.retained_bytes() == len(history.frames) * (48 * 4 * 5 * bits // 8 + 4 * 5 * 3 * 3 // 2)
+            pixels = current.permute(0, 2, 3, 4, 1).reshape(-1, 48)
+            q, scale = quantize(encode_cells(pixels, group=16), bits, block=16)
+            rounded = torch.ldexp(q.float(), scale.repeat_interleave(16, -1)).bfloat16()
+            rounded = rounded.reshape(1, count, 4, 5, 48).permute(0, 4, 1, 2, 3)
+            raw_history = (rounded if raw_history is None else torch.cat((raw_history, rounded), dim=2))[:, :, -2:].clone()
