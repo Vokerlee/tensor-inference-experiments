@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "receiver_only": false,
+  "engine_only": true,
+  "comparisons": [
+    {
+      "campaign": "wan-vtest-source9-new-engine-hybrid-control-20261201",
+      "reference": "wan-vtest-encoded-frame-history-hybrid-20261201",
+      "cases": [
+        {
+          "case": "auto7-w7",
+          "arrays": [
+            {
+              "array": "raw",
+              "shape": [
+                1,
+                3,
+                9,
+                256,
+                256
+              ],
+              "bit_identical": true
+            },
+            {
+              "array": "images",
+              "shape": [
+                1,
+                9,
+                256,
+                256,
+                3
+              ],
+              "bit_identical": true
+            }
+          ],
+          "owned_state": [],
+          "strict_call_ledgers": 90,
+          "reference_engine": {
+            "commit": "ff898801e795249f90e781e5078ed0169584c66f",
+            "dirty": false
+          },
+          "current_engine": {
+            "commit": "713b050ce0ba3be4d7711ac47ce491c71fe380c2",
+            "dirty": false
+          },
+          "reference_library_sha256": "251215f15699c5cac392ec2be66d834035fa4dcdc0c836476128e5d3e0cc1f7f",
+          "current_library_sha256": "1021830b49f7b8ab87aa42568dfd954af02db8a9eb4eb4c2f1e0b9e9e8a7e23d"
+        }
+      ]
+    }
+  ],
+  "archive_provenance": [
+    {
+      "archive": "source9-control",
+      "index_sha256": "f5c3c5c9f8eb587e028a9577efa5ccecea13263d7702549860db54dd968286e9"
+    },
+    {
+      "archive": "2026-12-01-wan-vtest-encoded-frame-history",
+      "index_sha256": "0daa301bf44be6a32b2af1169c520f51b3ee2e364c75d9e4b6c792b3ff3af1c7"
+    },
+    {
+      "archive": "2026-12-01-wan-heldout-baselines",
+      "index_sha256": "d394278f13c13c9471384df9d74d981f7232b97c9b252b8df46a92a27ef9a19f"
+    }
+  ],
+  "limitations": [
+    "Actual packed code/header capacities and unchanged current source9 observations are independently geometry-derived",
+    "Native graph geometry and receiving/matrix work consistency are audited; lossy state may change selected paths",
+    "Complete raw/images bytes and all arithmetic/precision/receiving counters must match the expanded control",
+    "This audit requires all retained frames to use the requested width; endpoint source9 fallback is rejected",
+    "Temporary INT8/continuation carriers are reported separately; direct packed native receiving requires none",
+    "Observed cache boundary sums exclude current frames, all workspaces, weights, outputs and unseen peaks",
+    "History payload extent is not repeated SRAM traffic; CUDA execution is not chip latency or energy",
+    "Two resized clips establish numerical feasibility, not generative task quality or research novelty"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-vtest-source9-new-engine-hybrid-control-20261201/report.json",
+      "archive": "wan-vtest-source9-new-engine-hybrid-control-20261201/report.json.gz",
+      "source_sha256": "8f3c9d2ea1018f0dca77602cf14d9d8f8a03e911fc612c621291b78e0bebcc64",
+      "payload_sha256": "8f3c9d2ea1018f0dca77602cf14d9d8f8a03e911fc612c621291b78e0bebcc64",
+      "archive_sha256": "bd41fb573d73b06118024b99d0671e6421232e90a6281acb936e4a220bd34ea9",
+      "source_bytes": 285811,
+      "payload_bytes": 285811,
+      "archive_bytes": 12256,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a6b33080f6104606d61e3e714fcf65e616a993a6",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "713b050ce0ba3be4d7711ac47ce491c71fe380c2",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
