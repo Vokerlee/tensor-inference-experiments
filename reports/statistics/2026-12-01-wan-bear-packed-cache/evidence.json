@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-bear-packed-cache4-two-tap-20261201/a8-w7.npz",
+      "archive": "wan-bear-packed-cache4-two-tap-20261201/a8-w7.npz",
+      "bytes": 5135491,
+      "sha256": "2e6f3cc9839aac5a2b6cac0c9073017ae40fb48963c2e2117325e4b1ce31a332",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-packed-cache4-two-tap-20261201.log",
+      "archive": "wan-bear-packed-cache4-two-tap-20261201.log",
+      "bytes": 445,
+      "sha256": "63897a87aee83414558654fb76384ca6f17563d85b6bac3ed78b95eef67e55d6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-packed-cache6-two-tap-20261201/a8-w7.npz",
+      "archive": "wan-bear-packed-cache6-two-tap-20261201/a8-w7.npz",
+      "bytes": 5108881,
+      "sha256": "65f3887a98741200be84024ca12d901ceb1febc693bdd2022e5f3b7a0673e41f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-packed-cache6-two-tap-20261201.log",
+      "archive": "wan-bear-packed-cache6-two-tap-20261201.log",
+      "bytes": 448,
+      "sha256": "b18573913cc4a0559bf4eda48efd6afeed2cd05609c3d34fd7f195c84dd21070",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
