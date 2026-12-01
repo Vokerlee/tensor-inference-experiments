@@ -7,8 +7,8 @@ import pytest
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from integer_winograd import convolution as integer_convolution
-from winograd_factor_ablation import convolution, prepare
+from integer_winograd import convolution as integer_convolution, prepare as prepare_integer
+from winograd_factor_ablation import Prepared, convolution, multiply, prepare
 
 
 @pytest.mark.parametrize("tile", [2, 4])
@@ -38,3 +38,19 @@ def test_no_quantization_matches_direct_convolution_and_controls_change_outputs(
     torch.testing.assert_close(controls[False, False], expected, rtol=1e-5, atol=1e-5)
     assert not torch.equal(controls[False, False], controls[True, False])
     assert not torch.equal(controls[False, False], controls[False, True])
+
+
+def test_observer_boundary_can_change_an_unrelated_receiving_coordinate():
+    coefficients = torch.zeros(1, 256, 1)
+    coefficients[0, 1, 0] = 1
+    integer = prepare_integer(coefficients)
+    weights = Prepared(coefficients, integer, integer.reconstructed(), 2)
+    source = torch.zeros(1, 1, 256)
+    source[0, 0, 0] = torch.nextafter(torch.tensor(2032.), torch.tensor(float("inf")))
+    source[0, 0, 1] = 17
+    direct, _ = multiply(source, weights, quantize_activation=True,
+                         quantize_weight=False, observer="direct")
+    legacy, _ = multiply(source, weights, quantize_activation=True,
+                         quantize_weight=False, observer="legacy-log")
+    assert float(direct) == 32
+    assert float(legacy) == 16
