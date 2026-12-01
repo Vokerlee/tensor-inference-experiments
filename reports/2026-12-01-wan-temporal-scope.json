@@ -1,0 +1,14 @@
+{
+  "native_capture_report_sha256": "ef0e9bde0c2b4262ca6a26f4e46b41de288e6fe866758a5edf3d709fd6fe9ef1",
+  "independent_full_profile": "reports/statistics/2026-11-30-decoder-geometry/wan22-decoder-meta-20261130-clean.json.gz",
+  "profile_gzip_sha256": "0da02bd79227a6983e401902f22e4f3432b0e7be05b397859560325c71f34dfb",
+  "matching_native_conv3d_calls": 100,
+  "native_decoder_conv3d_macs": 4820928823296,
+  "paired_candidate_macs": 3953651613696,
+  "full_decoder_matrix_and_convolution_macs": 5568657555456,
+  "paired_share_of_full_decoder_matrix_and_convolution_macs": 0.7099828952172383,
+  "limitations": [
+    "Both denominators concern mathematical work, not measured energy",
+    "Complete generator denoising/text components are outside this decoder scope"
+  ]
+}
