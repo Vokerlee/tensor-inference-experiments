@@ -1,0 +1,26 @@
+{
+  "campaigns": 2,
+  "cases": 2,
+  "exact_array_contrasts": 4,
+  "archive_provenance": [
+    {
+      "archive": "2026-12-01-wan-temporal-controls",
+      "index_sha256": "146ecadacce496817295f6bd64b4c16c19ec966a0fcc568aa50a220ea34ddb0b"
+    },
+    {
+      "archive": "2026-12-01-wan-bear-producer-source-tap-raw",
+      "index_sha256": "3c1c9599ddcae42842b93401d7ca2034af1110b35a0c9a47a9c2777d51ac3791"
+    },
+    {
+      "archive": "wan-bear-native-receiver-g128-evidence-20261201",
+      "index_sha256": "682c1e10a2f70be0ca4861882fd52924509cc2249fa2f20d9a89ca185cf5dc56"
+    }
+  ],
+  "limitations": [
+    "Independent output/geometry/source audit, not a replay of every intermediate activation or individual controller mask",
+    "Header selection may change precision; only the selected arithmetic path is required to match its direct comparator",
+    "Five/continuation comparisons preserve complete matched raw-source A8/W7 results, not native BF16 inference",
+    "Producer codec plus numerical backend changes are a joint replay, not an isolated backend timing comparison",
+    "Array transactions and representation counts do not measure setup, bank conflicts, cycles or energy"
+  ]
+}

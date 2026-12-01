@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-bear-native-receiver-g128-hybrid-20261201/report.json",
+      "archive": "wan-bear-native-receiver-g128-hybrid-20261201/report.json.gz",
+      "source_sha256": "b9186b05499cdc503064aa0b002331f9c972d87e0407e3098b70261e91cfce69",
+      "payload_sha256": "b9186b05499cdc503064aa0b002331f9c972d87e0407e3098b70261e91cfce69",
+      "archive_sha256": "c757ccbcbf58653b44dd1e7aa59e3eaa46b08ac86e90a6f363e8ca4a6e557fd2",
+      "source_bytes": 245993,
+      "payload_bytes": 245993,
+      "archive_bytes": 10427,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a71faab7c3b9e0202bdc657ab4c5df7c6178a86c",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "ff898801e795249f90e781e5078ed0169584c66f",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-bear-native-receiver-g128-two-tap-20261201/report.json",
+      "archive": "wan-bear-native-receiver-g128-two-tap-20261201/report.json.gz",
+      "source_sha256": "c7431e6232b1cdbfb8c8f020a26efc4a50ba09a1fd14f8ed8b7480a935582d44",
+      "payload_sha256": "c7431e6232b1cdbfb8c8f020a26efc4a50ba09a1fd14f8ed8b7480a935582d44",
+      "archive_sha256": "40d47cc99b733f4e1535770af7bb78c93536109f3b99a366ae1437b8a0d7f430",
+      "source_bytes": 232155,
+      "payload_bytes": 232155,
+      "archive_bytes": 9100,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a71faab7c3b9e0202bdc657ab4c5df7c6178a86c",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "ff898801e795249f90e781e5078ed0169584c66f",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
