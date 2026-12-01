@@ -11,11 +11,18 @@ def expected_counts(original, settings):
     minimum = settings.get("headroom_minimum")
     candidates = 9 - minimum if minimum is not None else 1
     requested = groups * (4 * (time // 2) * candidates + 3 * (time % 2))
+    header_source = settings.get("header_source_spread")
+    if header_source is not None:
+        if header_source not in (0, 1, 2):
+            raise ValueError("supported header-source spread required")
+        requested = groups * (4 * (time // 2) * ceil(outputs / 128) + 3 * (time % 2))
     codec = settings.get("source_codec", "bf16")
     placement = settings.get("source_placement", "window")
     header = settings.get("source_header_format", "bf16")
     shared = settings.get("share_source_ranges", False)
     expected = {"receiver_raw_groups_quantized": requested if codec == "bf16" else 0}
+    if header_source is not None or settings.get("temporal_algorithm") == "two-tap":
+        expected["source_header_plan_groups" if header_source is not None else "source_plan_row_k_groups"] = groups * (time // 2)
     if codec == "bf16":
         observed = frames * groups if shared else requested
         expected.update(activation_groups_observed=observed, source_values_max_observed=observed * 256)
@@ -32,7 +39,10 @@ def expected_counts(original, settings):
         if header != "class12" or settings.get("k_order") != "tap-major" or channels % 16:
             raise ValueError("producer ledger requires complete tap-major class12 cells")
         source_values = batch * channels * (time + 2) * (height + 2) * (width + 2)
-        cell_width = gcd(settings.get("producer_maximum_group", 32), channels)
+        maximum_group = settings.get("producer_maximum_group", 32)
+        if maximum_group not in (16, 32, 64, 128, 256):
+            raise ValueError("supported producer channel group required")
+        cell_width = gcd(maximum_group, channels)
         cells = source_values // cell_width
         side = source_values // 8 if codec == "continuation9" else 0
         header_bytes = 3 * ceil(cells / 2)
@@ -53,7 +63,12 @@ def expected_counts(original, settings):
 
 def audit_case(report, case, capture):
     settings = report["settings"]
-    paired_bits = 8 if settings.get("headroom_minimum") is not None else int(case["case"].split("-")[0][1:])
+    header_source = settings.get("header_source_spread")
+    paired_bits = (8 if settings.get("headroom_minimum") is not None or header_source is not None
+                   else int(case["case"].split("-")[0][1:]))
+    if header_source is not None and (settings.get("source_placement") != "producer"
+            or settings.get("source_codec") not in ("cells8", "continuation9")):
+        raise ValueError("header-only plans require an encoded producer source")
     if (settings.get("source_codec", "bf16") not in ("bf16", "cells8", "continuation9")
             or settings.get("source_header_format", "bf16") not in ("bf16", "class12")
             or not settings["zero_aware"]):
@@ -70,6 +85,7 @@ def audit_case(report, case, capture):
                 or row["force_direct"] != settings["force_direct"]
                 or row.get("k_order", "channel-major") != settings.get("k_order", "channel-major")
                 or row.get("source_codec", "bf16") != settings.get("source_codec", "bf16")
+                or row.get("temporal_algorithm", "full-f2") != settings.get("temporal_algorithm", "full-f2")
                 or row.get("source_header_format", "bf16") != settings.get("source_header_format", "bf16")
                 or row.get("source_encoding_placement", "window") != settings.get("source_placement", "window")):
             raise ValueError("source interface or placement differs from policy")
@@ -93,6 +109,19 @@ def audit_case(report, case, capture):
                     or (time == 1 and counts["8-direct"] != all_groups)
                     or (not settings["force_direct"] and fast != all_groups - counts["8-direct"])):
                 raise ValueError("dynamic precision/path coverage changed")
+        if header_source is not None:
+            counts = row["selected_precision_row_k_n_groups"]
+            if (row["header_source_spread"] != header_source
+                    or set(counts) != {"8-direct", "header7-fast"}
+                    or sum(counts.values()) != all_groups or min(counts.values()) < 0
+                    or (time == 1 and counts["8-direct"] != all_groups)
+                    or (not settings["force_direct"] and fast != counts["header7-fast"])):
+                raise ValueError("header source precision/path coverage changed")
+        if settings.get("temporal_algorithm") == "two-tap":
+            if (row["temporal_algorithm"] != "two-tap" or not row["direct_equal_code_reuse"]
+                    or not row["integer_partial_vectors"] <= row["direct_reuse_partial_vectors"] <= 3 * time * groups
+                    or (settings["force_direct"] and row["integer_partial_vectors"] != row["direct_reuse_partial_vectors"])):
+                raise ValueError("five-product direct reuse contract changed")
         ledgers.append({"layer": row["layer"], "output_frames": time,
                         "input_channels": channels, "output_height": height, "output_width": width,
                         "raw_padded_source_bytes": 2 * batch * channels * (time + 2) * (height + 2) * (width + 2),
