@@ -19,6 +19,7 @@ def test_producer_payload_counts_global_odd_header_pairs_and_no_per_n_reobservat
     expected = expected_counts(original, settings)
     assert expected["producer_header_bytes"] == 789  #525 twelve-bit cells, odd final pair
     row = {**original, **expected, "K": 256, "N": 128, "force_direct": False,
+           "activation_bits": 8,
            "reference_zero_products_not_elided": False, "source_codec": "continuation9",
            "source_header_format": "class12", "source_encoding_placement": "producer", "k_order": "tap-major",
            "fast_rows_k_n_groups": 30, "direct_rows_k_n_groups": 90, "integer_partial_vectors": 400,
