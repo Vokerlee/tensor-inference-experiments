@@ -1,0 +1,26 @@
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 1658.81it/s]
+original: preserved 1/4
+original: preserved 2/4
+original: preserved 3/4
+original: preserved 4/4
+original {'rmse': 0.0, 'mean_error': 0.0, 'maximum_absolute_error': 0.0, 'relative_mse': 0.0, 'psnr_unit_range': None, 'identical': True}
+f4-float: preserved 1/4
+f4-float: preserved 2/4
+f4-float: preserved 3/4
+f4-float: preserved 4/4
+f4-float {'rmse': 0.002775076244328159, 'mean_error': 4.10592183470726e-05, 'maximum_absolute_error': 0.10546875, 'relative_mse': 2.839949255118861e-05, 'psnr_unit_range': 51.13450160552077, 'identical': False}
+f4-activation8: preserved 1/4
+f4-activation8: preserved 2/4
+f4-activation8: preserved 3/4
+f4-activation8: preserved 4/4
+f4-activation8 {'rmse': 0.024809483418019685, 'mean_error': 7.065323491891225e-05, 'maximum_absolute_error': 1.0, 'relative_mse': 0.002269844905359003, 'psnr_unit_range': 32.10764556988768, 'identical': False}
+f4-weight8: preserved 1/4
+f4-weight8: preserved 2/4
+f4-weight8: preserved 3/4
+f4-weight8: preserved 4/4
+f4-weight8 {'rmse': 0.02203984111583895, 'mean_error': 0.00040023696298400563, 'maximum_absolute_error': 0.794921875, 'relative_mse': 0.0017913384973826376, 'psnr_unit_range': 33.13583081234255, 'identical': False}
+f4-both8: preserved 1/4
+f4-both8: preserved 2/4
+f4-both8: preserved 3/4
+f4-both8: preserved 4/4
+f4-both8 {'rmse': 0.031120606658458127, 'mean_error': 0.00047427571068207425, 'maximum_absolute_error': 0.888671875, 'relative_mse': 0.0035715509462419135, 'psnr_unit_range': 30.1390389111195, 'identical': False}

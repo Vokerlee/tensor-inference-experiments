@@ -1,0 +1,7 @@
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Fetching 14 files: 100%|██████████| 14/14 [00:00<00:00, 3645.41it/s]
+original {'rmse': 0.0, 'mean_error': 0.0, 'maximum_absolute_error': 0.0, 'relative_mse': 0.0, 'psnr_unit_range': None, 'identical': True}
+int8-k256-f4-a8: decoded 1/4
+int8-k256-f4-a8: decoded 2/4
+int8-k256-f4-a8: decoded 3/4
+int8-k256-f4-a8: decoded 4/4
+int8-k256-f4-a8 {'rmse': 0.031118156809431623, 'mean_error': 0.00047451195617516834, 'maximum_absolute_error': 0.888671875, 'relative_mse': 0.003570988655390112, 'psnr_unit_range': 30.139722700998973, 'identical': False}
