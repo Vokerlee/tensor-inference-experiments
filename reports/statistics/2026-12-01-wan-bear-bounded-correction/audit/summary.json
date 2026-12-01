@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "source_commit": "2e000ccf0e31c963099bc67c9162ebece0a6d4da",
+  "reconstructed_rows": 512,
+  "exact_integer_witnesses": 36,
+  "archive_provenance": [
+    {
+      "archive": "wan-bear-bounded-correction-evidence-20261201",
+      "index_sha256": "5d1304ce5dce5aae8a2c36ebe641cbee45c36fb52fdc4abc588e0de02235cc44"
+    },
+    {
+      "archive": "2026-12-01-wan-temporal-controls",
+      "index_sha256": "146ecadacce496817295f6bd64b4c16c19ec966a0fcc568aa50a220ea34ddb0b"
+    }
+  ],
+  "limitations": [
+    "Native activation samples, not changed full-model trajectories or population estimates",
+    "NumPy reconstructs quantization, complete masks, counters and INT64 proof outputs independently",
+    "Capacity guard excludes extra cold-weight planes, controller and physical SRAM costs",
+    "Scalar-vector corrections are not extra deployment GEMMs; proof GEMMs are offline checks",
+    "No target-chip energy, latency or established novelty follows from this audit"
+  ]
+}
