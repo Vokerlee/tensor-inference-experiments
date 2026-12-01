@@ -126,3 +126,25 @@ def test_meta_and_empty_shapes_and_invalid_static_contracts():
         with pytest.raises(RuntimeError, match='aligned to group'):
             torch.ops.tensor_inference_engine.dyadic_source_encode(
                 torch.empty(2, 256, device='meta', dtype=torch.bfloat16), group)
+
+
+@torch.inference_mode()
+@pytest.mark.parametrize('channels,maximum_group', [(48, 256), (256, 256), (256, 32)])
+def test_native_producer_grid_preserves_global_bytes_and_all_receiving_widths(channels, maximum_group):
+    from continuation_grid import encode as encode_grid, use_source_encoder_backend
+    from continuation_codec import quantize
+
+    generator = torch.Generator(device='cuda').manual_seed(49773)
+    values = torch.randn(1, channels, 5, 5, 7, generator=generator, device='cuda').bfloat16()
+    arguments = dict(pixel_batch=14, maximum_group=maximum_group)
+    original = encode_grid(values, **arguments)
+    with use_source_encoder_backend('engine', LIBRARY):
+        actual = encode_grid(values, **arguments)
+    for key in ('codes', 'continuation', 'headers'):
+        assert torch.equal(getattr(actual, key), getattr(original, key))
+    positions = torch.tensor([0, 4, 8], device='cuda')
+    first = original.windows(positions, first_frame=1, frames=4)
+    second = actual.windows(positions, first_frame=1, frames=4)
+    for bits in (8, 7, 6):
+        a, b = quantize(first, bits), quantize(second, bits)
+        assert torch.equal(a[0], b[0]) and torch.equal(a[1], b[1])
