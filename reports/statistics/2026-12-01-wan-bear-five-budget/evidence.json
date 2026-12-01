@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-bear-five-budget128-m1024-20261201/a8-w7.npz",
+      "archive": "wan-bear-five-budget128-m1024-20261201/a8-w7.npz",
+      "bytes": 5114907,
+      "sha256": "a17ef6fa334e9a35d951d3e4e99ac0441ca677697f95c2ae233f836edb5cbb5f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-five-budget128-m1024-20261201.log",
+      "archive": "wan-bear-five-budget128-m1024-20261201.log",
+      "bytes": 580,
+      "sha256": "85681f11da279a3e29fd5e10585daf8f2731e9bcf84cd34b1a99707e0067af8d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-five-budget128-m256-20261201/a8-w7.npz",
+      "archive": "wan-bear-five-budget128-m1024-20261201/a8-w7.npz",
+      "bytes": 5114907,
+      "sha256": "a17ef6fa334e9a35d951d3e4e99ac0441ca677697f95c2ae233f836edb5cbb5f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-five-budget128-m256-20261201.log",
+      "archive": "wan-bear-five-budget128-m1024-20261201.log",
+      "bytes": 580,
+      "sha256": "85681f11da279a3e29fd5e10585daf8f2731e9bcf84cd34b1a99707e0067af8d",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
