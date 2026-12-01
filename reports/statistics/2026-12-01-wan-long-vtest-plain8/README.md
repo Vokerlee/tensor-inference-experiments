@@ -1,0 +1,13 @@
+# Long causal-cache comparison: plain8
+
+Complete161-frame,128x128 native Wan2.2 decoding changes1230 actual3x3x3 convolution calls. Current producer frames retain source9, and28 persistent residual-convolution cache slots use the declared history representation. Matrix products, integer producer encoding and encoded receiving explicitly use the own native engine. Other graph operations retain their original implementations.
+
+This mode has pixel PSNR 41.65738815dB against the unchanged native decoder and persistent encoded history 26,786,816bytes. Its maximum observed encoded-plus-other-raw-cache boundary is 32,304,128bytes. These capacities exclude current frames, all workspaces, weights, output storage and unseen peaks. They establish neither full on-chip fit nor physical traffic. Source9 is the exact future scalar-rounding contract; ordinaryINT8 and packedINT6/4 are explicitly lossy retained history. INT4 cache does not imply an INT4 compute array.
+
+The audit recomputes full raw/image metrics, all1230 native work records and1148 geometry-derived encoded-state ledgers per mode. It checks full native call coverage, current source capacities, history lifetimes, empty first-frame history, prepared identities and the declared numerical configuration. Source9 state is audited geometrically, without claiming a long raw-history byte-identity control. The first output frame must match source9 exactly for lossy histories. audit/frames.csv separates per-frame native-reference error from additional cache error; audit/cases.csv retains aggregate values. Reference rows from previously published modes remain explicit in each audit.
+
+Every source/output NPZ and log is preserved. Fresh archive restoration and re-audit pass. The native media reference is2026-12-01-wan-long-vtest-native; source9 controls are2026-12-01-wan-long-vtest-source9. All four fixed-cache formats are compared without policy retuning. Sourcea6b33080, engine713b050 and the exact native library hash are pinned. The new strict receiver implementation does not retroactively label this older binary.
+
+These are resized frames193–353 from the same existing video, not a new independent dataset. Content and resolution differ from the earlier short256x256 campaign, so their PSNR difference cannot be attributed to temporal drift. Per-frame curves are numerical diagnostics, not generative/perceptual task quality, hardware timing, energy or novelty evidence. Stateful controllers and native structural temporal reach require separate analysis.
+
+Verify scripts/report_causal_sequence.py with this archive, all preceding mode archives and the native reference. Complete immutable numerical source closure is recorded in each campaign report.
