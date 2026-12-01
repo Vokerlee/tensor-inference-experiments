@@ -1,0 +1,149 @@
+{
+  "status": "complete",
+  "layers": [
+    {
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 576,
+      "source_values": 73728,
+      "output_scalars_per_variant": 4096
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 1152,
+      "source_values": 147456,
+      "output_scalars_per_variant": 8192
+    },
+    {
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 288,
+      "source_values": 36864,
+      "output_scalars_per_variant": 4096
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 288,
+      "source_values": 36864,
+      "output_scalars_per_variant": 4096
+    },
+    {
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 288,
+      "source_values": 36864,
+      "output_scalars_per_variant": 4096
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 288,
+      "source_values": 36864,
+      "output_scalars_per_variant": 4096
+    },
+    {
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 288,
+      "source_values": 36864,
+      "output_scalars_per_variant": 4096
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 576,
+      "source_values": 73728,
+      "output_scalars_per_variant": 8192
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 576,
+      "source_values": 73728,
+      "output_scalars_per_variant": 8192
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 576,
+      "source_values": 73728,
+      "output_scalars_per_variant": 8192
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 576,
+      "source_values": 73728,
+      "output_scalars_per_variant": 8192
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 576,
+      "source_values": 73728,
+      "output_scalars_per_variant": 8192
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 1152,
+      "source_values": 147456,
+      "output_scalars_per_variant": 16384
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 1152,
+      "source_values": 147456,
+      "output_scalars_per_variant": 16384
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 1152,
+      "source_values": 147456,
+      "output_scalars_per_variant": 16384
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 1152,
+      "source_values": 147456,
+      "output_scalars_per_variant": 16384
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 1152,
+      "source_values": 147456,
+      "output_scalars_per_variant": 16384
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "variants": 5,
+      "uniform_baselines": 4,
+      "source_cells": 1152,
+      "source_values": 147456,
+      "output_scalars_per_variant": 16384
+    }
+  ]
+}
