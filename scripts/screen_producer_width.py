@@ -31,12 +31,14 @@ def required_widths(codes):
     return widths
 
 
-def sampled_pixels(row, data):
+def sampled_pixels(row, data, *, maximum_frame=None):
     """Deduplicate complete producer pixels within one native call.
 
     Captured windows have channel-major order. Geometric spatial and causal
     padding are separated before aggregation; neither is data sparsity.
     """
+    if maximum_frame is not None and (not isinstance(maximum_frame, int) or isinstance(maximum_frame, bool) or maximum_frame < 1):
+        raise ValueError("positive optional temporal source prefix required")
     batch, channels, _, height, width = row["padded_shape"]
     values, positions = data["source"], data["positions"]
     if (values.ndim != 4 or values.shape[1] != 4 or values.shape[2] != len(positions)
@@ -61,6 +63,8 @@ def sampled_pixels(row, data):
     groups = {name: [] for name in ("interior", "temporal_padding", "spatial_padding")}
     front = max(0, 2 - (row["cache_shape"][2] if row.get("cache_shape") else 0))
     for (_, frame, y, x), vector in pixels.items():
+        if maximum_frame is not None and frame >= maximum_frame:
+            continue
         scope = ("spatial_padding" if y in (0, height - 1) or x in (0, width - 1)
                  else "temporal_padding" if frame < front else "interior")
         if scope != "interior" and np.any(vector != 0):

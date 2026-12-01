@@ -40,3 +40,18 @@ def test_global_header_pairing_and_explicit_descriptor_costs():
     assert counts["variable_code_side_descriptor_offset_header_bytes"] == 24 + 6
     assert counts["variable_per_block_32B_aligned_plus_header_bytes"] == 96 + 6
     assert counts["all_zero_children"] == 24
+
+
+def test_temporal_prefix_counts_only_real_past_pixels_not_current_chunk_values():
+    source = torch.ones(1, 128, 6, 5, 6, dtype=torch.bfloat16)
+    source[:, :, :, 0] = source[:, :, :, -1] = 0
+    source[:, :, :, :, 0] = source[:, :, :, :, -1] = 0
+    values, positions = temporal_pairs(source, (1, 128, 4, 3, 4), 12)
+    row = {'padded_shape': list(source.shape), 'cache_shape': [1, 128, 2, 3, 4]}
+    data = {'source': values.float().numpy(), 'positions': positions.numpy()}
+    history = sampled_pixels(row, data, maximum_frame=2)
+    assert len(history['interior']) == 2 * 3 * 4
+    assert len(history['spatial_padding']) == 2 * (5 * 6 - 3 * 4)
+    assert 'temporal_padding' not in history
+    with pytest.raises(ValueError):
+        sampled_pixels(row, data, maximum_frame=0)
