@@ -4,6 +4,9 @@ Keep INT8 source codes for direct fallback. Prefer the highest precision
 whose exact temporal transform is representable and uses fewer nonzero
 products than that INT8 direct comparator. No candidate product is computed
 to make the choice. This rule does not guarantee unchanged network quality.
+The precision decision uses all four supplied source frames. Exact lowering
+does not imply per-output-frame causality of that decision; the caller must
+provide a valid decision scope, such as an already available native chunk.
 """
 
 import torch
