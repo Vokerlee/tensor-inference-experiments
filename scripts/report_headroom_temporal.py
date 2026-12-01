@@ -19,6 +19,7 @@ from report_winograd import audit_fields, scalar_metrics, write_table
 def audit_calls(report, case, capture):
     settings = report["settings"]
     minimum = settings.get("headroom_minimum")
+    policy = settings.get("headroom_policy", "dynamic")
     paired_bits = 8 if minimum is not None else int(case["case"].split("-")[0][1:])
     expected = [row for row in capture["calls"] if row["temporal_candidate"]]
     if len(case["calls"]) != len(expected):
@@ -49,7 +50,11 @@ def audit_calls(report, case, capture):
                     or (minimum == 7 and counts["6-fast"])
                     or (time == 1 and counts["8-direct"] != all_groups)
                     or (settings["force_direct"] and fast)
-                    or (not settings["force_direct"] and fast != all_groups - counts["8-direct"])):
+                    or (policy == "dynamic" and not settings["force_direct"]
+                        and fast != all_groups - counts["8-direct"])
+                    or (policy == "weights-only"
+                        and (counts.get(f"{minimum}-static", 0) + counts["8-direct"] != all_groups
+                             or fast > counts.get(f"{minimum}-static", 0)))):
                 raise ValueError("selected source precision coverage mismatch")
         elif row["singleton_bits"] != settings["singleton_bits"]:
             raise ValueError("shape-only singleton precision mismatch")
@@ -63,14 +68,16 @@ def documents(archive):
             for entry in index["files"]]
 
 
-def generate(archive: Path, baseline_archive: Path, output: Path):
+def generate(archive, baseline_archive: Path, output: Path):
+    archives = [archive] if isinstance(archive, Path) else archive
     base = documents(baseline_archive)
-    current = documents(archive)
+    current = [document for path in archives for document in documents(path)]
     attachments = attachment_paths(baseline_archive)
-    additional = attachment_paths(archive)
-    if attachments.keys() & additional.keys():
-        raise ValueError("overlapping logical campaign attachments")
-    attachments.update(additional)
+    for path in archives:
+        additional = attachment_paths(path)
+        if attachments.keys() & additional.keys():
+            raise ValueError("overlapping logical campaign attachments")
+        attachments.update(additional)
     capture_name, capture_entry, capture = next(row for row in base if row[2]["kind"] == "wan-real-video-causal-capture")
     baseline_path = attachments[f"{capture_name}/baseline.npz"]
     if hashlib.sha256(baseline_path.read_bytes()).hexdigest() != capture["baseline"]["sha256"]:
@@ -149,7 +156,7 @@ def generate(archive: Path, baseline_archive: Path, output: Path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, required=True)
+    parser.add_argument("--archive", type=Path, action="append", required=True)
     parser.add_argument("--baseline-archive", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
