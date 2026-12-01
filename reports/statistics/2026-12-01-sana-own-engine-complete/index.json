@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sana-1024-axis-own-engine-matched24-20261201/report.json",
+      "archive": "sana-1024-axis-own-engine-matched24-20261201/report.json.gz",
+      "source_sha256": "247690ce0d60c61355d1e517c620290131a5a7b5fd9bf55159771b7cc28627b3",
+      "payload_sha256": "247690ce0d60c61355d1e517c620290131a5a7b5fd9bf55159771b7cc28627b3",
+      "archive_sha256": "5ef0ce2075ce80ad98aa3379f46020da992a5927d759fc39248838d3a316a731",
+      "source_bytes": 98714,
+      "payload_bytes": 98714,
+      "archive_bytes": 8887,
+      "normalized_fields": [],
+      "model": "dc-ae-sana-decoder",
+      "experiments": {
+        "commit": "688893ca209b4cd7d884d75766cddfef93374451",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "be1cae86a78fb6d729a648f05e02e41d7d34641a",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
