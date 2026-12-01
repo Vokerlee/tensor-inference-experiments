@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-vtest-five-channel-major-auto-20261201/a8-w7.npz",
+      "archive": "wan-vtest-five-channel-major-auto-20261201/a8-w7.npz",
+      "bytes": 4905284,
+      "sha256": "6dd80ead56d3582ed389ff7e116aeafee9853dd92168cb4fab8c9b1cd3d8dd6b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-five-channel-major-auto-20261201.log",
+      "archive": "wan-vtest-five-channel-major-auto-20261201.log",
+      "bytes": 580,
+      "sha256": "38ba8f3841a94ab81c5ab627478cf7bd2654382939188ed49b2b7a002f698076",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-five-tap-major-auto-20261201/a8-w7.npz",
+      "archive": "wan-vtest-five-tap-major-auto-20261201/a8-w7.npz",
+      "bytes": 4890236,
+      "sha256": "b801e6f290404d4d188cff75d2ac268f1639818ecf90dfd144e13a59686d8e35",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-five-tap-major-auto-20261201.log",
+      "archive": "wan-vtest-five-tap-major-auto-20261201.log",
+      "bytes": 578,
+      "sha256": "d3c130e13db0277c38f45154c47dc18e85602ba3ebfeb4f91990ab19975ce1a7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-five-tap-major-direct-20261201/a8-w7.npz",
+      "archive": "wan-vtest-five-tap-major-auto-20261201/a8-w7.npz",
+      "bytes": 4890236,
+      "sha256": "b801e6f290404d4d188cff75d2ac268f1639818ecf90dfd144e13a59686d8e35",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-five-tap-major-direct-20261201.log",
+      "archive": "wan-vtest-five-tap-major-auto-20261201.log",
+      "bytes": 578,
+      "sha256": "d3c130e13db0277c38f45154c47dc18e85602ba3ebfeb4f91990ab19975ce1a7",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
