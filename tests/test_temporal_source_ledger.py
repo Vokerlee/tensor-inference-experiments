@@ -73,3 +73,22 @@ def test_hybrid_algorithm_counts_do_not_confuse_original_precision_fallback_with
     row["algorithm_row_k_n_groups"]["four"] = 4
     with pytest.raises(ValueError, match="hybrid precision/algorithm"):
         audit_case({"settings": settings}, {"calls": [row]}, {"calls": [original]})
+
+
+def test_five_setup_budget_requires_actual_saving_above_each_selected_plane_cost():
+    original = {"layer": "conv", "temporal_candidate": True, "input_shape": [1, 16, 3, 2, 3],
+                "cache_shape": None, "output_shape": [1, 128, 3, 2, 3]}
+    settings = {"temporal_algorithm": "two-tap", "source_codec": "bf16", "source_header_format": "bf16",
+                "source_placement": "window", "k_order": "tap-major", "zero_aware": True,
+                "force_direct": False, "five_setup_budget_vectors": 1, "tile_batch": 4}
+    row = {**original, **expected_counts(original, settings), "K": 256, "N": 128,
+           "temporal_algorithm": "two-tap", "activation_bits": 8, "force_direct": False,
+           "reference_zero_products_not_elided": False, "k_order": "tap-major",
+           "fast_rows_k_n_groups": 3, "direct_rows_k_n_groups": 9, "integer_partial_vectors": 47,
+           "direct_equal_code_reuse": True, "direct_reuse_partial_vectors": 50,
+           "five_setup_budget_vectors": 1, "selected_shared_weight_planes": 1,
+           "setup_rejected_k_n_groups": 1, "candidate_saved_vectors_before_setup": 4}
+    audit_case({"settings": settings}, {"case": "a8-w7", "calls": [row]}, {"calls": [original]})
+    row["selected_shared_weight_planes"] = 2
+    with pytest.raises(ValueError, match="setup saving"):
+        audit_case({"settings": settings}, {"case": "a8-w7", "calls": [row]}, {"calls": [original]})
