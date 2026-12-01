@@ -83,3 +83,5 @@ No device energy or current FP8-mode speedup follows from proposed INT8 work.
 ## Native producer-codec and product validation, 2026-12-01
 
 [Complete development-clip evidence](../../reports/statistics/2026-12-01-wan-bear-native-complete) preserves explicit native GEMM and integer CUDA source encoding with unchanged full A8/min7 outputs. Packed continuation payload is 974,217,654 bytes versus 1,722,946,944 raw BF16 bytes for supplied padded call sources. This is a representation count, not measured physical traffic, graph-cache retention or energy. Strict hybrid backend comparisons also preserve all arithmetic/source counters.
+
+[Second-clip native evidence](../../reports/statistics/2026-12-01-wan-vtest-native-complete) independently repeats all four complete modes, 360 changed calls and exact original-precision output comparisons. Pixel PSNR remains a reconstruction diagnostic, not population video quality.
