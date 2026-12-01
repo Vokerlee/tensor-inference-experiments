@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-vtest-five-budget128-m1024-20261201/report.json",
+      "archive": "wan-vtest-five-budget128-m1024-20261201/report.json.gz",
+      "source_sha256": "64bc991304ee7ebccd33861a7458a6819073d3124239dfe1e4c1c8c951404439",
+      "payload_sha256": "64bc991304ee7ebccd33861a7458a6819073d3124239dfe1e4c1c8c951404439",
+      "archive_sha256": "3b315993d0c42dfae54e4efc4d3fa571eb4233fb54080d395c83cf9bc54711cd",
+      "source_bytes": 132090,
+      "payload_bytes": 132090,
+      "archive_bytes": 6493,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "23dd8f1158f285135628fd30a8ddd531ee9912ba",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-vtest-five-budget128-m256-20261201/report.json",
+      "archive": "wan-vtest-five-budget128-m256-20261201/report.json.gz",
+      "source_sha256": "5ef7bdfebfe8372a534d1f3750c8b7dd65c2507eb97a29441ca5ef41cffac7a0",
+      "payload_sha256": "5ef7bdfebfe8372a534d1f3750c8b7dd65c2507eb97a29441ca5ef41cffac7a0",
+      "archive_sha256": "01269c168e97b0ef115f9c95029bb8e4e570e74c949851f144e4818a7402cc70",
+      "source_bytes": 132112,
+      "payload_bytes": 132112,
+      "archive_bytes": 6519,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "23dd8f1158f285135628fd30a8ddd531ee9912ba",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
