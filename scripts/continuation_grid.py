@@ -85,6 +85,7 @@ class ProducerCells:
         batch, channels, time, height, width = self.shape
         out_height, out_width = height - 2, width - 2
         if (positions.dtype != torch.int64 or positions.ndim != 1 or positions.numel() < 1
+                or height < 3 or width < 3
                 or positions.device != self.codes.device or (positions < 0).any()
                 or (positions >= batch * out_height * out_width).any()
                 or frames < 1 or first_frame < 0 or first_frame + frames > time
@@ -141,10 +142,10 @@ class ProducerCells:
 
 def encode(source, *, pixel_batch=4096, with_continuation=True, maximum_group=32):
     if (source.dtype != torch.bfloat16 or source.ndim != 5 or min(source.shape) < 1
-            or min(source.shape[2:]) < 3 or source.shape[1] % 16
+            or source.shape[1] % 16
             or not isinstance(pixel_batch, int) or pixel_batch < 2 or pixel_batch % 2
             or maximum_group not in (16, 32, 64, 128, 256) or not torch.isfinite(source).all()):
-        raise ValueError("finite padded NCTHW BF16, C divisible16 and positive even pixel batch required")
+        raise ValueError("finite positive NCTHW BF16, C divisible16 and positive even pixel batch required")
     backend = _ENCODER_BACKEND.get()
     if backend == "engine" and (source.device.type != "cuda" or not with_continuation):
         raise ValueError("native producer encoder requires CUDA and continuation9 representation")
