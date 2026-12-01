@@ -87,3 +87,14 @@ inputs are reused development captures. Logical metadata and product counts
 are explicit conditional formats, not measured physical traffic or energy.
 [Preserved statistics](../../reports/statistics/2026-12-01-winograd-scale-formats)
 retain complete outputs and the interrupted F4 process separately.
+
+
+## Guarded spatial-axis pilot,2026-12-01
+
+[Complete one-input1024 replay](../../reports/2026-12-01-sana-axis-pilot.md)
+changes25 dense3x3 layers, including final RGB. Fixed A8/W7 five-product
+execution preserves matched direct full outputs byte for byte while issuing
+104,036,780 versus122,925,042 vectors. Hybrid source minima7/6 reduce work
+further and lower pixel fidelity. The old two-dimensional F2 studies have a
+24-layer scope and remain strong baselines; matched-scope controls are
+required before ranking. No task-quality or hardware-energy win is claimed.

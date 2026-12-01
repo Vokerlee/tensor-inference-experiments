@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "sana-1024-axis-w7-pilot-20261201/five-auto/arrays.npz",
+      "archive": "sana-1024-axis-w7-pilot-20261201/five-auto/arrays.npz",
+      "bytes": 8144675,
+      "sha256": "c6f6e69c6bd96ea959a6a8f44bd896cafdfaebdc7cf20c73a7c7ba4676d2893c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-axis-w7-pilot-20261201/five-auto/input-0000/arrays.npz",
+      "archive": "sana-1024-axis-w7-pilot-20261201/five-auto/arrays.npz",
+      "bytes": 8144675,
+      "sha256": "c6f6e69c6bd96ea959a6a8f44bd896cafdfaebdc7cf20c73a7c7ba4676d2893c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-axis-w7-pilot-20261201/five-direct/arrays.npz",
+      "archive": "sana-1024-axis-w7-pilot-20261201/five-auto/arrays.npz",
+      "bytes": 8144675,
+      "sha256": "c6f6e69c6bd96ea959a6a8f44bd896cafdfaebdc7cf20c73a7c7ba4676d2893c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-axis-w7-pilot-20261201/five-direct/input-0000/arrays.npz",
+      "archive": "sana-1024-axis-w7-pilot-20261201/five-auto/arrays.npz",
+      "bytes": 8144675,
+      "sha256": "c6f6e69c6bd96ea959a6a8f44bd896cafdfaebdc7cf20c73a7c7ba4676d2893c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-axis-w7-pilot-20261201/hybrid-auto6/arrays.npz",
+      "archive": "sana-1024-axis-w7-pilot-20261201/hybrid-auto6/arrays.npz",
+      "bytes": 8177387,
+      "sha256": "f622b728faf0eeedede846c7a393ffb8341fd211e24886b2fc3f5553fe9faf3c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-axis-w7-pilot-20261201/hybrid-auto6/input-0000/arrays.npz",
+      "archive": "sana-1024-axis-w7-pilot-20261201/hybrid-auto6/arrays.npz",
+      "bytes": 8177387,
+      "sha256": "f622b728faf0eeedede846c7a393ffb8341fd211e24886b2fc3f5553fe9faf3c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-axis-w7-pilot-20261201/hybrid-auto7/arrays.npz",
+      "archive": "sana-1024-axis-w7-pilot-20261201/hybrid-auto7/arrays.npz",
+      "bytes": 8171931,
+      "sha256": "f9fa696ae218d828525b9be6f2259c44bccf3e1480e38a8acb40d38e201fc43d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-axis-w7-pilot-20261201/hybrid-auto7/input-0000/arrays.npz",
+      "archive": "sana-1024-axis-w7-pilot-20261201/hybrid-auto7/arrays.npz",
+      "bytes": 8171931,
+      "sha256": "f9fa696ae218d828525b9be6f2259c44bccf3e1480e38a8acb40d38e201fc43d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-axis-w7-pilot-20261201/original/arrays.npz",
+      "archive": "sana-1024-axis-w7-pilot-20261201/original/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-axis-w7-pilot-20261201/original/input-0000/arrays.npz",
+      "archive": "sana-1024-axis-w7-pilot-20261201/original/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-axis-w7-pilot-20261201.log",
+      "archive": "sana-1024-axis-w7-pilot-20261201.log",
+      "bytes": 1689,
+      "sha256": "e703b66f4ac9aec5386159ca9530edbf95990e5e8efb3b41820155f98ef5fbcd",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
