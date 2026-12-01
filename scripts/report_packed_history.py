@@ -8,13 +8,13 @@ from pathlib import Path
 
 import numpy as np
 
-from packed_history_audit import compare
+from packed_history_audit import compare, compare_receivers
 from report_headroom_temporal import validate_reference, verify_source
 from report_source_codec import case_arrays, load_archives
 from report_winograd import write_table
 
 
-def generate(archive, reference_archives, capture_archive, pairs, output):
+def generate(archive, reference_archives, capture_archive, pairs, output, *, receiver_only=False):
     current, _, _ = load_archives([archive])
     documents, attachments, provenance = load_archives([archive, *reference_archives, capture_archive])
     lookup = {name: report for name, _, report in documents}
@@ -45,11 +45,13 @@ def generate(archive, reference_archives, capture_archive, pairs, output):
             validate_reference(document, capture, capture_entry)
         current_arrays = {case['case']: case_arrays(case, attachments, native) for case in report['cases']}
         reference_arrays = {case['case']: case_arrays(case, attachments, native) for case in reference['cases']}
-        contrasts = compare(report, reference, current_arrays, reference_arrays, layers, capture)
+        comparator = compare_receivers if receiver_only else compare
+        contrasts = comparator(report, reference, current_arrays, reference_arrays, layers, capture)
         results.append({'campaign': name, 'reference': control, 'cases': contrasts})
         for case in report['cases']:
             rows.append({'campaign': name, 'case': case['case'], 'encoded_layers': len(layers),
                          'cache_bits': report['settings']['cache_bits'],
+                         'packed_cache_receiver': report['settings'].get('packed_cache_receiver', False),
                          'integer_partial_vectors': sum(row['integer_partial_vectors'] for row in case['calls']),
                          'source_values_max_observed': sum(row['source_values_max_observed'] for row in case['calls']),
                          'source_payload_bytes': sum(row['source_payload_bytes'] for row in case['calls']),
@@ -60,7 +62,7 @@ def generate(archive, reference_archives, capture_archive, pairs, output):
     output.mkdir(parents=True, exist_ok=False)
     write_table(output / 'cases.csv', rows)
     write_table(output / 'owned-state.csv', calls)
-    summary = {'schema': 1, 'comparisons': results, 'archive_provenance': provenance, 'limitations': [
+    summary = {'schema': 1, 'receiver_only': receiver_only, 'comparisons': results, 'archive_provenance': provenance, 'limitations': [
         'Actual packed code/header capacities and unchanged current source9 observations are independently geometry-derived',
         'Native graph geometry and receiving/matrix work consistency are audited; lossy state may change selected paths',
         'Raw/images metrics are recomputed from full arrays; uncached first-frame bytes must match the source9 control',
@@ -81,12 +83,13 @@ def main():
     parser.add_argument('--reference-archive', type=Path, action='append', required=True)
     parser.add_argument('--capture-archive', type=Path, required=True)
     parser.add_argument('--pair', action='append', required=True, metavar='CURRENT=REFERENCE')
+    parser.add_argument('--receiver-only', action='store_true', help='require byte-identical packed-vs-expanded receiving')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     pairs = [value.split('=') for value in args.pair]
     if any(len(pair) != 2 or not all(pair) for pair in pairs):
         parser.error('each pair must specify CURRENT=REFERENCE')
-    generate(args.archive, args.reference_archive, args.capture_archive, pairs, args.output)
+    generate(args.archive, args.reference_archive, args.capture_archive, pairs, args.output, receiver_only=args.receiver_only)
 
 
 if __name__ == '__main__':
