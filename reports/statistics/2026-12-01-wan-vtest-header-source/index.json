@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-vtest-header0-cells8-auto-20261201/report.json",
+      "archive": "wan-vtest-header0-cells8-auto-20261201/report.json.gz",
+      "source_sha256": "641b46c3c77a378f715d522232ff58e0d1d7d1b7065cb48f1c398f2ef4d65a86",
+      "payload_sha256": "641b46c3c77a378f715d522232ff58e0d1d7d1b7065cb48f1c398f2ef4d65a86",
+      "archive_sha256": "13e4d8ac27b12172a83b1d2f147eb381bb46f84211b9c86292f4c3c820d93ea7",
+      "source_bytes": 201957,
+      "payload_bytes": 201957,
+      "archive_bytes": 8441,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "5a4a26a8e223f37c1a2ccad8fed71276e3c81d80",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-vtest-header0-continuation9-auto-20261201/report.json",
+      "archive": "wan-vtest-header0-continuation9-auto-20261201/report.json.gz",
+      "source_sha256": "a03eafe7a2f2b6bbfb139c1408465598c6561c564eb759736d33c1be7da2372f",
+      "payload_sha256": "a03eafe7a2f2b6bbfb139c1408465598c6561c564eb759736d33c1be7da2372f",
+      "archive_sha256": "19b6cbc9e46aca7f13ad6853beb98c6e97bfda96fddcc87c2349937db06247a7",
+      "source_bytes": 203074,
+      "payload_bytes": 203074,
+      "archive_bytes": 8549,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "5a4a26a8e223f37c1a2ccad8fed71276e3c81d80",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-vtest-header0-continuation9-direct-20261201/report.json",
+      "archive": "wan-vtest-header0-continuation9-direct-20261201/report.json.gz",
+      "source_sha256": "4366e97a1c91da3a54bcdba9c3faf7aa444a0d258596084fa6a5154fe4e94d1c",
+      "payload_sha256": "4366e97a1c91da3a54bcdba9c3faf7aa444a0d258596084fa6a5154fe4e94d1c",
+      "archive_sha256": "13207ecac78f7d5a9959ab092a14abf0aa4f19c0c31a632d1c555e74f0cf6bd1",
+      "source_bytes": 202830,
+      "payload_bytes": 202830,
+      "archive_bytes": 8124,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "5a4a26a8e223f37c1a2ccad8fed71276e3c81d80",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-vtest-header1-cells8-auto-20261201/report.json",
+      "archive": "wan-vtest-header1-cells8-auto-20261201/report.json.gz",
+      "source_sha256": "9d07e14c57e074549013a3a88f471f8ff5a847d41192439d69cc705a70901469",
+      "payload_sha256": "9d07e14c57e074549013a3a88f471f8ff5a847d41192439d69cc705a70901469",
+      "archive_sha256": "7cb7e2b89bb6ceccec56453bbc6c3ae920da84cb129d45a5a5206c67c6f8d067",
+      "source_bytes": 201988,
+      "payload_bytes": 201988,
+      "archive_bytes": 8444,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "5a4a26a8e223f37c1a2ccad8fed71276e3c81d80",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-vtest-header1-continuation9-auto-20261201/report.json",
+      "archive": "wan-vtest-header1-continuation9-auto-20261201/report.json.gz",
+      "source_sha256": "96bd86350c5cc924ab415ffc76c45e58dcd070dbf9c6fe2057fe1b51f7d64a25",
+      "payload_sha256": "96bd86350c5cc924ab415ffc76c45e58dcd070dbf9c6fe2057fe1b51f7d64a25",
+      "archive_sha256": "53d41cfcd17a47ceb5dda31c9d70a29fedd1deb1963c7c49a6cf7d703fe13e4a",
+      "source_bytes": 203112,
+      "payload_bytes": 203112,
+      "archive_bytes": 8584,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "5a4a26a8e223f37c1a2ccad8fed71276e3c81d80",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-vtest-header1-continuation9-direct-20261201/report.json",
+      "archive": "wan-vtest-header1-continuation9-direct-20261201/report.json.gz",
+      "source_sha256": "f1c1810eb5c15cbebc7727e59086235ea6cf9bbf671daa37e5ffac6bc51e2ce7",
+      "payload_sha256": "f1c1810eb5c15cbebc7727e59086235ea6cf9bbf671daa37e5ffac6bc51e2ce7",
+      "archive_sha256": "8909c30f8b8685874ef6d8921f0575d3779bc0f6c934f7e40e860f03b8a1ac5a",
+      "source_bytes": 202850,
+      "payload_bytes": 202850,
+      "archive_bytes": 8153,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "5a4a26a8e223f37c1a2ccad8fed71276e3c81d80",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-vtest-header2-cells8-auto-20261201/report.json",
+      "archive": "wan-vtest-header2-cells8-auto-20261201/report.json.gz",
+      "source_sha256": "6b704d5571bda1249c62a0870fd19bc43bd047d1ea1c2202267cd6fb57978bd6",
+      "payload_sha256": "6b704d5571bda1249c62a0870fd19bc43bd047d1ea1c2202267cd6fb57978bd6",
+      "archive_sha256": "6947a34fa6e806eab545b5733619d26a4b23520dc5e26544c6d2cf7f27c7fa81",
+      "source_bytes": 201997,
+      "payload_bytes": 201997,
+      "archive_bytes": 8469,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "5a4a26a8e223f37c1a2ccad8fed71276e3c81d80",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-vtest-header2-continuation9-auto-20261201/report.json",
+      "archive": "wan-vtest-header2-continuation9-auto-20261201/report.json.gz",
+      "source_sha256": "bd985cfe090650652fea8c906f05c99123ee137a1f7492f63532fa1495fc2775",
+      "payload_sha256": "bd985cfe090650652fea8c906f05c99123ee137a1f7492f63532fa1495fc2775",
+      "archive_sha256": "cbcb88fbb791a71f0b0148994c7949666883fa0522978ee132753383bbe9e65c",
+      "source_bytes": 203116,
+      "payload_bytes": 203116,
+      "archive_bytes": 8592,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "5a4a26a8e223f37c1a2ccad8fed71276e3c81d80",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-vtest-header2-continuation9-direct-20261201/report.json",
+      "archive": "wan-vtest-header2-continuation9-direct-20261201/report.json.gz",
+      "source_sha256": "4d1eb1e1c2e7689be7ea5120f57d21261c3471c8bf17392f92a823ca3666265d",
+      "payload_sha256": "4d1eb1e1c2e7689be7ea5120f57d21261c3471c8bf17392f92a823ca3666265d",
+      "archive_sha256": "5cde8ab95e717bc257c0e6415b93ce410a8400801dcccfb3c489fded720248bd",
+      "source_bytes": 202851,
+      "payload_bytes": 202851,
+      "archive_bytes": 8137,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "5a4a26a8e223f37c1a2ccad8fed71276e3c81d80",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

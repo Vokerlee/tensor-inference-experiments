@@ -1,0 +1,21 @@
+{
+  "campaigns": 9,
+  "cases": 9,
+  "exact_array_contrasts": 6,
+  "archive_provenance": [
+    {
+      "archive": "2026-12-01-wan-heldout-baselines",
+      "index_sha256": "d394278f13c13c9471384df9d74d981f7232b97c9b252b8df46a92a27ef9a19f"
+    },
+    {
+      "archive": "2026-12-01-wan-vtest-header-source",
+      "index_sha256": "98b90e93dbb57bc16141e175572cf780000e1101798ffc57b498d66132768c3a"
+    }
+  ],
+  "limitations": [
+    "Independent output/geometry/source audit, not a replay of every intermediate activation or individual controller mask",
+    "Header selection may change precision; only the selected arithmetic path is required to match its direct comparator",
+    "Five-product comparisons preserve complete matched A8/W7 results, not native BF16 inference",
+    "Array transactions and representation counts do not measure setup, bank conflicts, cycles or energy"
+  ]
+}
