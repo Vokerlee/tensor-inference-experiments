@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-bear-tap-late-a8-20261201/report.json",
+      "archive": "wan-bear-tap-late-a8-20261201/report.json.gz",
+      "source_sha256": "c0bfee2d385409260060b3a8b505e9520f9c16d13830a00f4df1ef3c21606a2a",
+      "payload_sha256": "c0bfee2d385409260060b3a8b505e9520f9c16d13830a00f4df1ef3c21606a2a",
+      "archive_sha256": "496f2edc271b7f651df65073211dec9e4eebc7af53489d68053b539185dc2874",
+      "source_bytes": 98619,
+      "payload_bytes": 98619,
+      "archive_bytes": 5292,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "6891794d9229fa7e363b8e6d11752d55a1402a36",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-bear-tap-late-auto6-20261201/report.json",
+      "archive": "wan-bear-tap-late-auto6-20261201/report.json.gz",
+      "source_sha256": "d127da5c52d1e07bf8809fe42374f4e4df35ce2dce410dc52743ed058ec50b11",
+      "payload_sha256": "d127da5c52d1e07bf8809fe42374f4e4df35ce2dce410dc52743ed058ec50b11",
+      "archive_sha256": "2780b1192620eb9ad48c6f407eb044e7c419382135c1dbdfacd5db58eded0dab",
+      "source_bytes": 117652,
+      "payload_bytes": 117652,
+      "archive_bytes": 6555,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "6891794d9229fa7e363b8e6d11752d55a1402a36",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-bear-tap-late-auto7-20261201/report.json",
+      "archive": "wan-bear-tap-late-auto7-20261201/report.json.gz",
+      "source_sha256": "1ff37687220cb986b2209e2cf7618cae1d0f35da89e96313367a3d30ceb73468",
+      "payload_sha256": "1ff37687220cb986b2209e2cf7618cae1d0f35da89e96313367a3d30ceb73468",
+      "archive_sha256": "181b88d771c7dc5921938076af1ecc49bc536d58757e14dc4bdb0dba8cdb2656",
+      "source_bytes": 117484,
+      "payload_bytes": 117484,
+      "archive_bytes": 6324,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "6891794d9229fa7e363b8e6d11752d55a1402a36",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
