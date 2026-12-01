@@ -53,6 +53,7 @@ def expected_counts(original, settings):
 
 def audit_case(report, case, capture):
     settings = report["settings"]
+    paired_bits = 8 if settings.get("headroom_minimum") is not None else int(case["case"].split("-")[0][1:])
     if (settings.get("source_codec", "bf16") not in ("bf16", "cells8", "continuation9")
             or settings.get("source_header_format", "bf16") not in ("bf16", "class12")
             or not settings["zero_aware"]):
@@ -65,6 +66,7 @@ def audit_case(report, case, capture):
         if any(row[key] != original[key] for key in ("layer", "input_shape", "cache_shape", "output_shape")):
             raise ValueError("native graph geometry changed")
         if (row["K"] != 256 or row["N"] != 128 or row["reference_zero_products_not_elided"]
+                or row["activation_bits"] != paired_bits
                 or row["force_direct"] != settings["force_direct"]
                 or row.get("k_order", "channel-major") != settings.get("k_order", "channel-major")
                 or row.get("source_codec", "bf16") != settings.get("source_codec", "bf16")
