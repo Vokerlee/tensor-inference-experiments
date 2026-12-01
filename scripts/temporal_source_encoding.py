@@ -2,10 +2,11 @@
 
 import torch
 import torch.nn.functional as functional
+from math import gcd
 
 from causal_video_samples import spatial_rows
 from continuation_codec import encode as encode_cells, quantize as quantize_cells
-from continuation_grid import encode as encode_producer, source_receiver_backend
+from continuation_grid import ProducerCells, encode as encode_producer, source_receiver_backend
 from temporal_source_screen import encode_source, encode_source_candidates
 
 
@@ -13,7 +14,8 @@ class SourceReader:
     def __init__(self, source, *, block=256, order="channel-major", codec="bf16",
                  header_format="bf16", placement="window", pixel_batch=4096, share_ranges=False,
                  producer_maximum_group=32):
-        if codec not in ("bf16", "cells8", "continuation9") or (codec != "bf16" and source.dtype != torch.bfloat16):
+        supplied = isinstance(source, ProducerCells)
+        if codec not in ("bf16", "cells8", "continuation9") or (codec != "bf16" and not supplied and source.dtype != torch.bfloat16):
             raise ValueError("encoded source cells require original BF16 operands")
         if header_format not in ("bf16", "class12") or (codec == "bf16" and header_format != "bf16"):
             raise ValueError("packed range headers require an encoded source representation")
@@ -25,10 +27,14 @@ class SourceReader:
             raise ValueError("raw source-range sharing is a BF16 baseline control")
         if source_receiver_backend() == "engine" and (placement != "producer" or codec != "continuation9"):
             raise ValueError("native receiver requires producer continuation9 placement")
+        if supplied and (placement != 'producer' or codec != 'continuation9'
+                         or source_receiver_backend() != 'engine' or source.continuation is None
+                         or source.group != gcd(producer_maximum_group, source.shape[1])):
+            raise ValueError('preencoded source requires matching producer grouping and native continuation receiving')
         self.block, self.order, self.codec = block, order, codec
         self.header_format, self.placement = header_format, placement
         self.share_ranges = share_ranges
-        self.grid = (encode_producer(source, pixel_batch=pixel_batch, with_continuation=codec == "continuation9",
+        self.grid = source if supplied else (encode_producer(source, pixel_batch=pixel_batch, with_continuation=codec == "continuation9",
                                      maximum_group=producer_maximum_group)
                      if placement == "producer" else None)
         self.source = source if self.grid is None else None
@@ -48,7 +54,7 @@ class SourceReader:
                                    source_values_max_observed=ledger["producer_source_values"],
                                    source_payload_bytes=ledger["producer_payload_bytes"],
                                    source_bf16_bytes_equivalent=ledger["producer_bf16_bytes_equivalent"],
-                                   source_byte_scope="one supplied padded native-call source",
+                                   source_byte_scope=(ledger["producer_scope"] if supplied else "one supplied padded native-call source"),
                                    receiver_source_cells_requested=0)
 
     def native_read(self, positions, *, first_frame, frames, widths):

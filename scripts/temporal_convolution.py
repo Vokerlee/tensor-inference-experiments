@@ -15,6 +15,7 @@ from zero_aware_temporal import direct_one, evaluate as evaluate_zero_aware
 from headroom_temporal import evaluate as evaluate_headroom
 from common_scale_source import prepare as prepare_common, evaluate as evaluate_common
 from temporal_source_encoding import SourceReader
+from continuation_grid import ProducerCells
 from header_temporal_source import plan as plan_headers, evaluate as evaluate_headers
 from two_tap_temporal import (Weights as TwoTapWeights, prepare as prepare_two_tap,
                               source_plan as plan_two_tap, evaluate as evaluate_two_tap)
@@ -95,9 +96,15 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                 producer_pixel_batch: int = 4096, share_source_ranges: bool = False,
                 producer_maximum_group: int = 32, header_source_spread: int | None = None,
                 five_setup_budget_vectors: int = 0):
-    if (weights.post_scales is not None or source.ndim != 5 or source.shape[1] != weights.channels or min(source.shape[2:]) < 3
-            or bits not in (6, 7, 8) or tile_batch < 1 or not torch.isfinite(source).all()):
+    supplied = isinstance(source, ProducerCells)
+    if not supplied and not isinstance(source, torch.Tensor):
+        raise ValueError('a raw tensor or explicit preencoded producer source is required')
+    dimensions = len(source.shape)
+    if (weights.post_scales is not None or dimensions != 5 or source.shape[1] != weights.channels or min(source.shape[2:]) < 3
+            or bits not in (6, 7, 8) or tile_batch < 1 or (not supplied and not torch.isfinite(source).all())):
         raise ValueError("finite causally padded source and supported source format required")
+    source_device = source.codes.device if supplied else source.device
+    source_dtype = torch.bfloat16 if supplied else source.dtype
     if adaptive_minimum_bits is not None and (adaptive_minimum_bits not in (6, 7, 8)
                                                or not zero_aware or bits != 8):
         raise ValueError("adaptive selection requires zero-aware INT8 baseline and minimum width6..8")
@@ -131,7 +138,7 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
     batch = source.shape[0]
     time, height, width = (size - 2 for size in source.shape[2:])
     output = torch.empty(time, batch * height * width, weights.outputs,
-                         dtype=torch.float32, device=source.device)
+                         dtype=torch.float32, device=source_device)
     stats = {"K": weights.windows[0].block, "N": 128, "activation_bits": bits,
              "k_order": weights.order,
              "temporal_algorithm": weights.algorithm,
@@ -260,4 +267,4 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
     if not torch.isfinite(output).all():
         raise ValueError("nonfinite temporal convolution output")
     result = output.reshape(time, batch, height, width, weights.outputs).permute(1, 4, 0, 2, 3)
-    return result.to(source.dtype).contiguous(), stats
+    return result.to(source_dtype).contiguous(), stats
