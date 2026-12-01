@@ -4,11 +4,12 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import numpy as np
 
-from backend_replay import IDENTITY, settings
+from backend_replay import BACKENDS, IDENTITY, settings
 from encoded_history_replay import audit_calls as source9_geometry
 from packed_history_audit import audit_state, audit_work
 from report_headroom_temporal import validate_reference, verify_source
@@ -96,8 +97,16 @@ def generate(archives, capture_archive, output):
     for name, report in actual:
         verify_source(report, root)
         validate_reference(report, capture, capture_entry)
-        if report["engine"]["dirty"]:
-            raise ValueError("clean native engine identity required")
+        if (
+            report["engine"]["dirty"]
+            or any(settings(report)[key] != "engine" for key in BACKENDS)
+            or not re.fullmatch(
+                "[0-9a-f]{64}", report.get("product_library_sha256", "")
+            )
+        ):
+            raise ValueError(
+                "clean explicit native products/encoder/receiver and library fingerprint required"
+            )
         loaded[name] = {
             case["case"]: case_arrays(case, attachments, native)
             for case in report["cases"]
@@ -123,7 +132,7 @@ def generate(archives, capture_archive, output):
         source9 = name == control_name
         for case in report["cases"]:
             control = control_cases[case["case"]]
-            if case["weight_preparation"] != control["weight_preparation"]:
+            if case.get("weight_preparation") != control.get("weight_preparation"):
                 raise ValueError("matched prepared weights required")
             # With a self-reference this checks only independent source9 state
             # formulas. Arithmetic work is checked separately against the native
