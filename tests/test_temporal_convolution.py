@@ -133,3 +133,22 @@ def test_plain_source_cells_use_smaller_payload_when_continuation_is_unnecessary
     torch.testing.assert_close(actual, expected, rtol=0, atol=0)
     expected_ratio = .53125 if header_format == "bf16" else .5234375
     assert stats["source_payload_bytes"] / stats["source_bf16_bytes_equivalent"] == expected_ratio
+
+
+def test_early_source_encoding_preserves_matched_tap_major_dynamic_convolution():
+    generator = torch.Generator().manual_seed(1627)
+    source = torch.randn(1, 48, 5, 3, 4, generator=generator).bfloat16()
+    padded = padded_source(source, None, (1, 1, 1, 1, 2, 0))
+    weights = prepare(torch.randn(7, 48, 3, 3, 3, generator=generator), order="tap-major")
+    args = dict(bits=8, tile_batch=5, zero_aware=True, adaptive_minimum_bits=6)
+    late, original = convolution(padded, weights, **args)
+    early, current = convolution(padded, weights, **args, source_codec="continuation9",
+                                  source_header_format="class12", source_placement="producer",
+                                  producer_pixel_batch=14)
+    torch.testing.assert_close(early, late, rtol=0, atol=0)
+    for field in ("selected_precision_row_k_n_groups", "integer_partial_vectors", "fast_rows_k_n_groups"):
+        assert current[field] == original[field]
+    assert current["source_values_max_observed"] == padded.numel()
+    assert current["source_values_max_observed"] < 11 * 12 * 2 * 256  # even one shared late max pass
+    assert current["source_payload_bytes"] / current["source_bf16_bytes_equivalent"] == .609375
+    assert current["source_encoding_placement"] == "producer"

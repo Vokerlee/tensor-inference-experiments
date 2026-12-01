@@ -8,17 +8,13 @@ products only. No future native chunk is read or synthesized.
 from dataclasses import dataclass
 
 import torch
-import torch.nn.functional as functional
-
-from causal_video_samples import spatial_rows
 from exact_temporal_winograd import TemporalWeights, evaluate, prepare as prepare_temporal
 from probe_temporal_weight_guard import quantized_weights
-from temporal_source_screen import encode_source
 from winograd_streaming import product
 from zero_aware_temporal import direct_one, evaluate as evaluate_zero_aware
 from headroom_temporal import evaluate as evaluate_headroom
 from common_scale_source import prepare as prepare_common, evaluate as evaluate_common
-from continuation_codec import encode as encode_cells, quantize as quantize_cells
+from temporal_source_encoding import SourceReader
 
 
 @dataclass(frozen=True)
@@ -67,7 +63,8 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                 adaptive_minimum_bits: int | None = None, singleton_bits: int | None = None,
                 headroom_policy: str = "dynamic", common_scale_spread: int | None = None,
                 common_scale_boundary: str = "containing", source_codec: str = "bf16",
-                source_header_format: str = "bf16"):
+                source_header_format: str = "bf16", source_placement: str = "window",
+                producer_pixel_batch: int = 4096):
     if (source.ndim != 5 or source.shape[1] != weights.channels or min(source.shape[2:]) < 3
             or bits not in (6, 7, 8) or tile_batch < 1 or not torch.isfinite(source).all()):
         raise ValueError("finite causally padded source and supported source format required")
@@ -83,12 +80,9 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
     if common_scale_boundary not in ("containing", "nearest") or (common_scale_spread is None
                                                                  and common_scale_boundary != "containing"):
         raise ValueError("boundary policy requires common-scale source control")
-    if source_codec not in ("bf16", "cells8", "continuation9") or (source_codec != "bf16"
-                                                                 and source.dtype != torch.bfloat16):
-        raise ValueError("encoded source cells require original BF16 operands")
-    if source_header_format not in ("bf16", "class12") or (source_codec == "bf16"
-                                                           and source_header_format != "bf16"):
-        raise ValueError("packed range headers require an encoded source representation")
+    reader = SourceReader(source, block=weights.windows[0].block, order=weights.order,
+                          codec=source_codec, header_format=source_header_format,
+                          placement=source_placement, pixel_batch=producer_pixel_batch)
     batch = source.shape[0]
     time, height, width = (size - 2 for size in source.shape[2:])
     output = torch.empty(time, batch * height * width, weights.outputs,
@@ -100,11 +94,6 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
              "integer_partial_vectors": 0, "fast_rows_k_n_groups": 0,
              "direct_rows_k_n_groups": 0, "activation_groups_observed": 0,
              "reference_zero_products_not_elided": not zero_aware}
-    if source_codec != "bf16":
-        stats.update(source_codec=source_codec, source_cell_groups_observed=0,
-                     source_header_format=source_header_format,
-                     receiver_groups_from_headers=0, receiver_values_recoded=0,
-                     source_payload_bytes=0, source_bf16_bytes_equivalent=0)
     if singleton_bits is not None:
         stats["singleton_bits"] = singleton_bits
     if adaptive_minimum_bits is not None:
@@ -122,42 +111,13 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
         for start in range(0, batch * height * width, tile_batch):
             end = min(start + tile_batch, batch * height * width)
             positions = torch.arange(start, end, device=source.device)
-            values = spatial_rows(source, positions, height, width, first, frames, order=weights.order)
-            # The encoder's fourth frame is all zero only for an unpaired
-            # direct tail; it is not consumed by a product or treated as data.
-            encoded_values = values if paired else torch.cat((values, torch.zeros_like(values[:1])))
             current_bits = singleton_bits if not paired and singleton_bits is not None else bits
-            block = weights.windows[0].block
-            cells = None
-            if source_codec != "bf16":
-                padded = functional.pad(encoded_values, (0, (-encoded_values.shape[-1]) % block))
-                cells = encode_cells(padded, with_continuation=source_codec == "continuation9",
-                                     header_format=source_header_format)
-                codes, exponents = quantize_cells(cells, current_bits, block=block)
-                groups = frames * codes.shape[1] * exponents.shape[-1]
-                stats["source_cell_groups_observed"] += groups * (block // cells.group)
-                stats["activation_groups_observed"] += groups * (block // cells.group)
-                stats["receiver_groups_from_headers"] += groups
-                stats["receiver_values_recoded"] += groups * block
-                side_bytes = block // 8 if source_codec == "continuation9" else 0
-                header_bytes = (3 * ((block // cells.group + 1) // 2) if source_header_format == "class12"
-                                else 2 * block // cells.group)
-                stats["source_payload_bytes"] += groups * (block + side_bytes + header_bytes)
-                stats["source_bf16_bytes_equivalent"] += groups * block * 2
-            else:
-                codes, exponents = encode_source(encoded_values, current_bits, block)
-                stats["activation_groups_observed"] += frames * codes.shape[1] * exponents.shape[-1]
-            candidates = {8: (codes, exponents)}
+            widths = [current_bits]
             if paired and adaptive_minimum_bits is not None:
-                for width_bits in range(7, adaptive_minimum_bits - 1, -1):
-                    if cells is not None:
-                        candidates[width_bits] = quantize_cells(cells, width_bits, block=block)
-                        groups = frames * codes.shape[1] * exponents.shape[-1]
-                        stats["receiver_groups_from_headers"] += groups
-                        stats["receiver_values_recoded"] += groups * block
-                    else:
-                        candidates[width_bits] = encode_source(encoded_values, width_bits, block)
-                        stats["activation_groups_observed"] += frames * codes.shape[1] * exponents.shape[-1]
+                widths.extend(range(7, adaptive_minimum_bits - 1, -1))
+            candidates = reader.read(positions, height=height, width=width, first_frame=first,
+                                     frames=frames, widths=widths)
+            codes, exponents = candidates[current_bits]
             common = None
             if paired and common_scale_spread is not None:
                 common = prepare_common(codes, exponents, block=weights.windows[0].block,
@@ -199,6 +159,7 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                         stats["selected_precision_row_k_n_groups"]["8-direct"] += groups
     if bias is not None:
         output += bias.float()
+    stats.update(reader.statistics)
     if not torch.isfinite(output).all():
         raise ValueError("nonfinite temporal convolution output")
     result = output.reshape(time, batch, height, width, weights.outputs).permute(1, 4, 0, 2, 3)
