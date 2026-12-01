@@ -71,3 +71,32 @@ def test_complete_native_residual_outputs_and_feature_indices_match_raw_history(
                     'selected_precision_row_k_n_groups', 'algorithm_row_k_n_groups'):
             assert first.get(key) == second.get(key)
         assert first['unmodified_raw_cache_bytes_observed'] == 0
+
+
+@pytest.mark.skipif(not torch.cuda.is_available() or not LIBRARY.exists(), reason='native source-gather library and CUDA required')
+@torch.inference_mode()
+def test_packed_residual_cache_changes_future_outputs_and_records_actual_state():
+    from packed_causal_frame import PackedFrame
+    torch.manual_seed(88736)
+    model = OneBlock().eval().requires_grad_(False).to('cuda', torch.bfloat16)
+    chunks = [torch.randn(1, 32, 1, 4, 5, device='cuda', dtype=torch.bfloat16) for _ in range(3)]
+    layers = {name: layer for name, layer in model.decoder.named_modules() if name.endswith(('.conv1', '.conv2'))}
+    prepared = {name: prepare(layer.weight, bits=7, order='tap-major', algorithm='two-tap') for name, layer in layers.items()}
+    options = dict(bits=8, tile_batch=7, zero_aware=True, source_codec='continuation9',
+                   source_header_format='class12', source_placement='producer', producer_maximum_group=128)
+    results = []
+    with (use_source_encoder_backend('engine', LIBRARY), use_source_receiver_backend('engine', LIBRARY),
+          use_product_backend('engine', LIBRARY)):
+        for bits in (8, 4):
+            record = {'calls': []}
+            with changed_residuals(model, prepared, {name: 1 for name in layers}, record,
+                                   convolution_options=options, retained_bits=bits) as states:
+                output = [model(chunk) for chunk in chunks]
+                if bits == 4:
+                    assert all(isinstance(frame, PackedFrame) for state in states.values() for frame in state.history.frames)
+                    assert all(row['encoded_cache_source9_fallback_frames_retained'] == 0 for row in record['calls'])
+                    assert record['calls'][2]['encoded_history_carrier_temporary_bytes'] > 0
+            assert model._feat_map == [None, None]
+            results.append(output)
+    assert torch.equal(results[0][0], results[1][0])
+    assert not torch.equal(results[0][1], results[1][1])
