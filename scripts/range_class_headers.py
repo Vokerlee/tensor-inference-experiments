@@ -58,6 +58,22 @@ def unpack12(packed, count):
     return result
 
 
+def gather12(packed, indices, count):
+    """Read selected global cells without expanding every packed header."""
+    if (packed.dtype != torch.uint8 or packed.ndim != 1 or indices.dtype != torch.int64
+            or indices.device != packed.device or count < 1
+            or (count + 1) // 2 * 3 != packed.numel()
+            or (indices < -1).any() or (indices >= count).any()):
+        raise ValueError("flat packed headers and valid cell indices or zero sentinel-1 required")
+    safe = indices.clamp_min(0)
+    offset = 3 * (safe // 2)
+    word = packed[offset].int() | (packed[offset + 1].int() << 8) | (packed[offset + 2].int() << 16)
+    selected = (word >> ((safe & 1) * 12).to(torch.int32)) & 4095
+    result = torch.where(indices >= 0, selected, 0)
+    exponents(result, 8)
+    return result
+
+
 @dataclass(frozen=True)
 class RangeHeaders:
     packed: torch.Tensor
