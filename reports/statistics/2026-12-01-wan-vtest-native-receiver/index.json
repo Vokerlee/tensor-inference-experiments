@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-vtest-native-receiver-hybrid-20261201/report.json",
+      "archive": "wan-vtest-native-receiver-hybrid-20261201/report.json.gz",
+      "source_sha256": "275c99bcb37a76032bed14f6b78b134cc87e3d50017bf16653d6b400373f24f8",
+      "payload_sha256": "275c99bcb37a76032bed14f6b78b134cc87e3d50017bf16653d6b400373f24f8",
+      "archive_sha256": "86280731916d73d7a081b83320c093c0472ac6fcbff0a2e3d09577f59386ad94",
+      "source_bytes": 245857,
+      "payload_bytes": 245857,
+      "archive_bytes": 10383,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a71faab7c3b9e0202bdc657ab4c5df7c6178a86c",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "ff898801e795249f90e781e5078ed0169584c66f",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-vtest-native-receiver-two-tap-20261201/report.json",
+      "archive": "wan-vtest-native-receiver-two-tap-20261201/report.json.gz",
+      "source_sha256": "aea965180e39cc3945b1c8a4600f97c735e7a8b6a7a09a589629e32df3058248",
+      "payload_sha256": "aea965180e39cc3945b1c8a4600f97c735e7a8b6a7a09a589629e32df3058248",
+      "archive_sha256": "e40b3d00333341e58e54ed4a7a37ace5a290ad6a50af22cf8d896844902bee52",
+      "source_bytes": 232014,
+      "payload_bytes": 232014,
+      "archive_bytes": 9084,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a71faab7c3b9e0202bdc657ab4c5df7c6178a86c",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "ff898801e795249f90e781e5078ed0169584c66f",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

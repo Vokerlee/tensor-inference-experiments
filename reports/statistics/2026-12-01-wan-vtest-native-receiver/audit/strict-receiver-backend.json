@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "comparisons": [
+    {
+      "campaign": "wan-vtest-native-receiver-two-tap-20261201",
+      "reference": "wan-vtest-native-source-two-tap-20261201",
+      "arrays": [
+        {
+          "case": "a8-w7",
+          "array": "raw",
+          "shape": [
+            1,
+            3,
+            9,
+            256,
+            256
+          ],
+          "dtype": "float32",
+          "sha256": "8dc7cd50adde1a03e49a11bdd63ba1760fd697cb8f324b653fe02ed4750d0227",
+          "call_ledgers": 90,
+          "bit_identical": true,
+          "changed_backends": {
+            "source_receiver_backend": [
+              "torch",
+              "engine"
+            ]
+          },
+          "implementation_capacity_bytes": {
+            "receiver_cell_index_bytes_materialized": {
+              "reference": 0,
+              "current": 284442624
+            }
+          }
+        },
+        {
+          "case": "a8-w7",
+          "array": "images",
+          "shape": [
+            1,
+            9,
+            256,
+            256,
+            3
+          ],
+          "dtype": "float32",
+          "sha256": "18b4aaad2e19f409d0c4a4620f59300d9ade3f380fbeef308d8ebd4b32e2fd6d",
+          "call_ledgers": 90,
+          "bit_identical": true,
+          "changed_backends": {
+            "source_receiver_backend": [
+              "torch",
+              "engine"
+            ]
+          },
+          "implementation_capacity_bytes": {
+            "receiver_cell_index_bytes_materialized": {
+              "reference": 0,
+              "current": 284442624
+            }
+          }
+        }
+      ]
+    },
+    {
+      "campaign": "wan-vtest-native-receiver-hybrid-20261201",
+      "reference": "wan-vtest-native-source-hybrid-20261201",
+      "arrays": [
+        {
+          "case": "auto7-w7",
+          "array": "raw",
+          "shape": [
+            1,
+            3,
+            9,
+            256,
+            256
+          ],
+          "dtype": "float32",
+          "sha256": "d74774064d1aa279f4bcc9a5e4c97e738059b1b47ba5c7f562791b730d367204",
+          "call_ledgers": 90,
+          "bit_identical": true,
+          "changed_backends": {
+            "source_receiver_backend": [
+              "torch",
+              "engine"
+            ]
+          },
+          "implementation_capacity_bytes": {
+            "receiver_cell_index_bytes_materialized": {
+              "reference": 0,
+              "current": 284442624
+            }
+          }
+        },
+        {
+          "case": "auto7-w7",
+          "array": "images",
+          "shape": [
+            1,
+            9,
+            256,
+            256,
+            3
+          ],
+          "dtype": "float32",
+          "sha256": "f3d86c0a8751d87a675ceabd1c9a590217cff574e45b49b4b759c94ec16e8da4",
+          "call_ledgers": 90,
+          "bit_identical": true,
+          "changed_backends": {
+            "source_receiver_backend": [
+              "torch",
+              "engine"
+            ]
+          },
+          "implementation_capacity_bytes": {
+            "receiver_cell_index_bytes_materialized": {
+              "reference": 0,
+              "current": 284442624
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "archive_provenance": [
+    {
+      "archive": "wan-vtest-native-receiver-evidence-20261201",
+      "index_sha256": "413c26fa5d8d5c0650ca64daabe73c35a27ddf10903978ef48f66797d5b10a87"
+    },
+    {
+      "archive": "2026-12-01-wan-vtest-native-complete",
+      "index_sha256": "7c081f67aac7194480898eddc4cf135a22e7afa05a3009365f341afe052618be"
+    }
+  ],
+  "limitations": [
+    "Run workload-specific native-capture, geometry and source-encoding audits separately",
+    "Exact complete outputs and aggregate counters do not certify every intermediate activation",
+    "Equivalent numerical backends do not imply target-chip timing or energy"
+  ]
+}
