@@ -15,7 +15,7 @@ from safetensors import safe_open
 import torch
 
 from activation_pilot import ROOT, digest, revision, write_json
-from affine_temporal import plan, prepare_weights
+from affine_temporal import exact_fp32_mask, plan, prepare_weights
 from exact_temporal_winograd import prepare as prepare_four
 from probe_temporal_weight_guard import quantized_weights
 from report_winograd import write_table
@@ -28,6 +28,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--capture',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--wider-aligned-source', action='store_true',
+                        help='admit wider originals only with exact FP32 intermediate bounds')
     args=parser.parse_args()
     torch.set_num_threads(4)
     capture_path=args.capture/'report.json'
@@ -39,14 +41,14 @@ def main():
     if digest(weight_path)!=checkpoint['files_sha256']['vae/diffusion_pytorch_model.safetensors']:
         raise ValueError('pinned receiving weights differ')
     args.output.mkdir(parents=True,exist_ok=False)
-    report={'schema':2,'kind':'affine-temporal-representability-screen','status':'running',
+    report={'schema':3,'kind':'affine-temporal-representability-screen','status':'running',
             'experiments':revision(ROOT),'torch':torch.__version__,'device':'cpu',
             'capture_sha256':digest(capture_path),'checkpoint':checkpoint,
             'source_sha256':{name:digest(ROOT/'scripts'/name) for name in (
                 'probe_affine_temporal.py','affine_temporal.py','temporal_source_screen.py',
                 'exact_temporal_winograd.py','two_tap_temporal.py','probe_temporal_weight_guard.py',
                 'winograd_input_encoding.py','activation_pilot.py')},
-            'settings':{'source_bits':8,'weight_bits':7,'K':256,'N':128,'k_order':'tap-major',
+            'settings':{'source_bits':8,'weight_bits':7,'K':256,'N':128,'k_order':'tap-major','wider_aligned_source':args.wider_aligned_source,
                         'comparison':'minimum issued vectors over identical-code-reusing direct, ordinary four and five'},
             'rows':[],'evidence':[],'limitations':[
                 'Affine correction and its Winograd hardware application are existing technical prior art',
@@ -56,6 +58,7 @@ def main():
                 'Only paired native samples are screened; no changed full-network trajectory or hardware energy result',
                 'Input reductions inspect the current bounded K group and can be shared across N windows; per-window work fields are reference counts, not measured repeated hardware passes',
                 'Affine weight recoding uses prepared per-column offsets plus dynamic transformed-input sums; all correction vectors remain priced',
+                'Wider alignment uses sufficient input/weight bounds for exact FP32 intermediate integers, with no product oracle in the guard',
                 'No receiving GEMM chooses a mode']}
     target=args.output/'report.json'
     calls=[(index,call) for index,call in enumerate(capture['calls']) if 'arrays' in call]
@@ -84,7 +87,9 @@ def main():
             saved={}
             for pair,values in enumerate(source):
                 q,e=encode_source(values,8)
-                plans={mode:plan(q,e,mode=mode) for mode in ('sum-only','all-planes')}
+                strict_plans={mode:plan(q,e,mode=mode) for mode in ('sum-only','all-planes')}
+                plans=({mode:plan(q,e,mode=mode,require_original_int8=False) for mode in strict_plans}
+                       if args.wider_aligned_source else strict_plans)
                 five=source_plan(q,e)
                 direct=five[5]
                 ordinary=plans['sum-only'].ordinary_eligible
@@ -105,12 +110,19 @@ def main():
                     saved[prefix+'-weight-eligible'] = affine_weights.eligible.numpy()
                     saved[prefix+'-weight-ordinary-eligible'] = four_weights.numpy()
                     for mode,current in plans.items():
-                        source_selected = current.eligible & four_weights[None] & (current.core_vectors < baseline)
-                        source_work = torch.where(source_selected, current.core_vectors, baseline)
+                        previous = strict_plans[mode]
+                        source_selected = previous.eligible & four_weights[None] & (previous.core_vectors < baseline)
+                        source_work = torch.where(source_selected, previous.core_vectors, baseline)
                         for weight_mode in ('original-weights', 'affine-weights'):
                             shifted = weight_mode == 'affine-weights'
                             allowed_weights = affine_weights.eligible if shifted else four_weights
-                            selected = current.eligible & allowed_weights[None] & (current.core_vectors < baseline)
+                            admissible = current.eligible
+                            if args.wider_aligned_source:
+                                admissible = admissible & ((current.aligned_maxima.amax(0) <= 127)
+                                                           | exact_fp32_mask(current, affine_weights))
+                            selected = admissible & allowed_weights[None] & (current.core_vectors < baseline)
+                            strict_selected = previous.eligible & allowed_weights[None] & (previous.core_vectors < baseline)
+                            strict_work = torch.where(strict_selected, previous.core_vectors, baseline)
                             work = torch.where(selected,current.core_vectors,baseline)
                             corrections = torch.where(selected,current.correction_vectors,0)
                             weight_corrections = torch.zeros_like(corrections)
@@ -127,6 +139,8 @@ def main():
                                  'source_affine_vectors':int(source_work.sum()),
                                  'affine_union_vectors':int(work.sum()),'saved_vectors':int((baseline-work).sum()),
                                  'incremental_saved_over_source_affine':int((source_work-work).sum()),
+                                 'strict_joint_affine_vectors':int(strict_work.sum()),
+                                 'incremental_saved_over_strict_joint':int((strict_work-work).sum()),
                                  'correction_vector_updates':int(corrections.sum()),
                                  'weight_correction_vector_updates':int(weight_corrections.sum()),
                                  'correction_scalar_multiplies':int((corrections+weight_corrections).sum())*outputs,
@@ -138,6 +152,8 @@ def main():
                             report['rows'].append(row)
                             tag=prefix+'-'+mode+'-'+weight_mode
                             saved[tag+'-selected']=selected.numpy()
+                            saved[tag+'-numerically-admissible']=admissible.numpy()
+                            saved[tag+'-aligned-maxima']=current.aligned_maxima.numpy()
                             saved[tag+'-offsets']=current.offsets.numpy()
                             saved[tag+'-core-vectors']=current.core_vectors.numpy()
                             saved[tag+'-correction-vectors']=current.correction_vectors.numpy()
