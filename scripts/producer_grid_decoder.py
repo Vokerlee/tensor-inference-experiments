@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import os
 from dataclasses import asdict
 from pathlib import Path
 
@@ -93,7 +94,9 @@ def main() -> None:
     write_json(path, report)
     original = None
     for case in ("original", "producer-grid"):
-        record = {"case": case, "calls": []}
+        record = {"case": case, "status": "running", "calls": [], "per_input": []}
+        report["cases"].append(record)
+        write_json(path, report)
         outputs = []
 
         def decode_all():
@@ -106,6 +109,14 @@ def main() -> None:
                 outputs.append(result)
                 for call in record["calls"][before:]:
                     call["input_index"] = index
+                reference = expected[index:index + 1]
+                record["per_input"].append({
+                    "index": index, "raw_vs_original": metrics(result, reference),
+                    "image_vs_original": metrics(image_values(result), image_values(reference)),
+                    **save_outputs(args.output / case / f"input-{index:04d}", result),
+                })
+                write_json(path, report)
+                os.sync()
                 print(f"{case}: decoded {index + 1}/{len(inputs)}", flush=True)
 
         if case == "original":
@@ -121,16 +132,14 @@ def main() -> None:
             original = raw
         record["raw_vs_original"] = metrics(raw, original)
         record["image_vs_original"] = metrics(image_values(raw), image_values(original))
-        record["per_input"] = [{"index": i, "raw_vs_original": metrics(value, original[i]),
-                                "image_vs_original": metrics(image_values(value[None]),
-                                                             image_values(original[i:i + 1]))}
-                               for i, value in enumerate(raw)]
         record.update(save_outputs(args.output / case, raw))
-        report["cases"].append(record)
+        record["status"] = "complete"
         write_json(path, report)
+        os.sync()
         print(case, record["image_vs_original"], flush=True)
     report["status"] = "complete"
     write_json(path, report)
+    os.sync()
 
 
 if __name__ == "__main__":
