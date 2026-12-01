@@ -73,7 +73,7 @@ def main():
                            'layer_limit': args.layers, 'selection': 'largest C*H*W per persistent frame; alphabetical tie break',
                            'layers': selected, 'moment_basis_preparation': 'weights only, summed over two future temporal taps and all spatial positions/outputs'},
               'source_sha256': {name: digest(ROOT/'scripts'/name) for name in SOURCES},
-              'rows': [], 'evidence': [], 'limitations': [
+              'rows': [], 'uniform_baselines': [], 'evidence': [], 'limitations': [
                   'Low-rank residual correction, mean correction and receiving geometry are existing principles',
                   'Only selected native samples are evaluated; no changed full-network trajectory or task result',
                   'Weights match direct tap-major W7 preparation, but local FP64 errors exclude final A8 receiving rounding and nonlinear suffixes',
@@ -96,7 +96,8 @@ def main():
             basis, eigenvalues = principal_basis(pixel_weights, group=group, rank=4)
             cells = history_cells(source, group)
             original = cells.reshape(-1, basis.shape[0], group)
-            codes, exponents = quantize(source_encode(cells, group=group), 4, block=group)
+            encoded_source = source_encode(cells, group=group)
+            codes, exponents = quantize(encoded_source, 4, block=group)
             exponents = exponents.reshape(original.shape[:2])
             base = torch.ldexp(codes.double().reshape_as(original), exponents[..., None])
             baseline = output_change(source, restore_history(base.reshape_as(cells), source.shape[1], weight.shape[1]), kernel)
@@ -109,6 +110,14 @@ def main():
                          'source4_codes': codes.numpy(), 'source4_exponents': exponents.numpy(),
                          'baseline_output_error': baseline.numpy()}
             trace = eigenvalues.sum(-1)
+            for uniform_bits in (4, 5, 6, 8):
+                uniform_codes, uniform_exponents = quantize(encoded_source, uniform_bits, block=group)
+                uniform_values = torch.ldexp(uniform_codes.double(), uniform_exponents)
+                uniform_change = output_change(source, restore_history(uniform_values, source.shape[1], weight.shape[1]), kernel)
+                report['uniform_baselines'].append({'layer': name, 'call': index, 'bits': uniform_bits, 'group': group,
+                    'code_header_bits_per_value': uniform_bits + 12/group,
+                    'output_error_l2': float(uniform_change.square().sum().sqrt())})
+                preserved[f'uniform{uniform_bits}-output-error'] = uniform_change.numpy()
             for label, directions in variants:
                 moments = encode(original, base, exponents, directions, bits=8)
                 approximate = restore_history(moments.reconstructed.reshape_as(cells), source.shape[1], weight.shape[1])
