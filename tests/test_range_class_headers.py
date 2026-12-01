@@ -7,7 +7,7 @@ import pytest
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from range_class_headers import encode, unpack12
+from range_class_headers import encode, unpack12, gather12
 from winograd_input_encoding import scale_exponents
 
 
@@ -36,3 +36,15 @@ def test_odd_header_count_and_corrupt_packing_are_not_silently_accepted():
         headers.exponents(9)
     with pytest.raises(ValueError, match="complete source"):
         headers.exponents(8, grouping=2)
+
+
+def test_indexed_header_reads_cross_pairs_and_preserve_explicit_zero_padding():
+    maxima = torch.tensor([1, 0, 7, 127, 1e-5], dtype=torch.bfloat16)
+    headers = encode(maxima)
+    indices = torch.tensor([[4, 3, 0], [1, -1, 2]], dtype=torch.int64)
+    selected = gather12(headers.packed, indices, 5)
+    expected = unpack12(headers.packed, 5)[indices.clamp_min(0)]
+    expected[indices < 0] = 0
+    torch.testing.assert_close(selected, expected, rtol=0, atol=0)
+    with pytest.raises(ValueError, match="cell indices"):
+        gather12(headers.packed, torch.tensor([5]), 5)
