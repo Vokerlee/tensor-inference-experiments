@@ -1,5 +1,8 @@
 # Complete-decoder INT8 scale-format controls
 
+
+K256/N128 INT8 here is a proposed numerical/ISA mode, distinct from the
+existing FP8 interface; no INT8 chip implementation is established by this replay.
 Four previously used captured SANA inputs; 24 eligible dense 3x3 decoder
 convolutions. All changed products use INT8 codes, K256/N128 and the same
 per-K accumulation/inverse convention. Source-storage quantization is disabled.
