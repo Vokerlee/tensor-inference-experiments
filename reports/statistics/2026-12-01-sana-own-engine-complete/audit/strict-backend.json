@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "comparisons": [
+    {
+      "campaign": "sana-1024-axis-own-engine-matched24-20261201",
+      "reference": "sana-1024-axis-w7-matched24-20261201",
+      "arrays": [
+        {
+          "case": "original",
+          "array": "raw",
+          "shape": [
+            1,
+            3,
+            1024,
+            1024
+          ],
+          "dtype": "float32",
+          "sha256": "88f7bc339cbc5e6f9115f7303d55390849d7ec943a8bc55c9a1c99a8d8460ba4",
+          "call_ledgers": 0,
+          "bit_identical": true,
+          "changed_backends": {
+            "product_backend": [
+              "torch",
+              "engine"
+            ]
+          }
+        },
+        {
+          "case": "original",
+          "array": "images",
+          "shape": [
+            1,
+            1024,
+            1024,
+            3
+          ],
+          "dtype": "float32",
+          "sha256": "e3f3632d84aaa50df760d86cf4e19595a18e296727bb79578da34b6c7a9e910d",
+          "call_ledgers": 0,
+          "bit_identical": true,
+          "changed_backends": {
+            "product_backend": [
+              "torch",
+              "engine"
+            ]
+          }
+        },
+        {
+          "case": "five-auto",
+          "array": "raw",
+          "shape": [
+            1,
+            3,
+            1024,
+            1024
+          ],
+          "dtype": "float32",
+          "sha256": "28c87ecb7e80baafca33746f96af5687ca8e38deb64a9be15376d64c4f64f4ea",
+          "call_ledgers": 24,
+          "bit_identical": true,
+          "changed_backends": {
+            "product_backend": [
+              "torch",
+              "engine"
+            ]
+          }
+        },
+        {
+          "case": "five-auto",
+          "array": "images",
+          "shape": [
+            1,
+            1024,
+            1024,
+            3
+          ],
+          "dtype": "float32",
+          "sha256": "f20221f9ea7de2b7c26214e3026c5cc7448442994d4bf5700c6eae7bc89670f4",
+          "call_ledgers": 24,
+          "bit_identical": true,
+          "changed_backends": {
+            "product_backend": [
+              "torch",
+              "engine"
+            ]
+          }
+        },
+        {
+          "case": "hybrid-auto7",
+          "array": "raw",
+          "shape": [
+            1,
+            3,
+            1024,
+            1024
+          ],
+          "dtype": "float32",
+          "sha256": "15f2808b3582ed57fbdd8cc1cf6d07678308ec3454516336c9420c8d184f1e62",
+          "call_ledgers": 24,
+          "bit_identical": true,
+          "changed_backends": {
+            "product_backend": [
+              "torch",
+              "engine"
+            ]
+          }
+        },
+        {
+          "case": "hybrid-auto7",
+          "array": "images",
+          "shape": [
+            1,
+            1024,
+            1024,
+            3
+          ],
+          "dtype": "float32",
+          "sha256": "e65d70081c9635a60464d8cf4985c141d4f85162735532d0459243dd307102ac",
+          "call_ledgers": 24,
+          "bit_identical": true,
+          "changed_backends": {
+            "product_backend": [
+              "torch",
+              "engine"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "archive_provenance": [
+    {
+      "archive": "sana-own-engine-complete-evidence-20261201",
+      "index_sha256": "d897c82270609fe4aa3d8dd3bddb3c6313c63b8d74b37fa1f8fefd8d028c6e29"
+    },
+    {
+      "archive": "2026-12-01-sana-axis-matched24",
+      "index_sha256": "2d74435400ab8b69104b63a39ac2bc51afba4c896b007f23e4d2145c2ea7b6f0"
+    }
+  ],
+  "limitations": [
+    "Run workload-specific native-capture, geometry and source-encoding audits separately",
+    "Exact complete outputs and aggregate counters do not certify every intermediate activation",
+    "Equivalent numerical backends do not imply target-chip timing or energy"
+  ]
+}
