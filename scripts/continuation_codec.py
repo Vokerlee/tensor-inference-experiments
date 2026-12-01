@@ -17,13 +17,14 @@ from winograd_input_encoding import scale_exponents
 @dataclass(frozen=True)
 class EncodedCells:
     codes: torch.Tensor
-    continuation: torch.Tensor
+    continuation: torch.Tensor | None
     maximum: torch.Tensor
     group: int
 
     @property
     def payload_bytes(self):
-        return self.codes.numel() + self.continuation.numel() + 2 * self.maximum.numel()
+        side_bytes = 0 if self.continuation is None else self.continuation.numel()
+        return self.codes.numel() + side_bytes + 2 * self.maximum.numel()
 
 
 def pack(bits):
@@ -38,7 +39,7 @@ def unpack(packed, width):
     return bits.flatten(-2)[..., :width].bool()
 
 
-def encode(values, *, group=32):
+def encode(values, *, group=32, with_continuation=True):
     if (values.dtype != torch.bfloat16 or values.ndim < 1 or min(values.shape) < 1
             or not isinstance(group, int) or group < 1 or values.shape[-1] % group
             or not torch.isfinite(values).all()):
@@ -51,6 +52,8 @@ def encode(values, *, group=32):
     q = normalized.round().to(torch.int32)
     if (q.abs() > 127).any():
         raise ValueError("containing source scale failed")
+    if not with_continuation:
+        return EncodedCells(q.to(torch.int8), None, maximum, group)
     lowbit = q & (-q)
     # q is halfway for only d=v2(abs(q))+1. At that unique coarse grid,
     # floor(q/2**d) is odd exactly when the next higher bit is set.
@@ -77,7 +80,7 @@ def recode(cells, exponents, *, block=256):
     base = q >> shift
     remainder = q - (base << shift)
     half = torch.ones_like(shift) << (shift.clamp_min(1) - 1)
-    side = unpack(cells.continuation, codes.shape[-1])
+    side = (base & 1) != 0 if cells.continuation is None else unpack(cells.continuation, codes.shape[-1])
     increment = (shift > 0) & ((remainder > half) | ((remainder == half) & side))
     return (base + increment).to(torch.int8)
 

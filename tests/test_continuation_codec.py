@@ -65,3 +65,21 @@ def test_finer_receiver_grid_and_fragmented_source_cells_are_rejected():
         recode(cells, torch.full((1, 1), -20, dtype=torch.int32))
     with pytest.raises(ValueError, match="complete source"):
         quantize(cells, 7, block=16)
+
+
+def test_plain_eight_bit_control_drops_side_payload_and_exposes_double_rounding():
+    values = torch.zeros(1, 256, dtype=torch.bfloat16)
+    values[0, 0], values[0, 31] = 1.25, 127
+    cells = encode(values, with_continuation=False)
+    correct = encode(values)
+    exponent = torch.ones(1, 1, dtype=torch.int32)
+    assert cells.continuation is None
+    assert cells.payload_bytes == 272
+    assert correct.payload_bytes == 304
+    plain = recode(cells, exponent)
+    restored = recode(correct, exponent)
+    assert plain[0, 0] == 0 and restored[0, 0] == 1
+    expected = (cells.codes.float() / 2).round().to(torch.int8)
+    # Other zero source cells have a different fine exponent; their output
+    # is still zero, so this independently fixes the entire expected vector.
+    torch.testing.assert_close(plain, expected, rtol=0, atol=0)
