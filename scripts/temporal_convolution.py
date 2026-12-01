@@ -36,9 +36,19 @@ def prepare(weight: torch.Tensor, *, bits: int = 7, block: int = 256, order="cha
         raise ValueError("dense temporal 3x3x3 weights required")
     axes = (2, 1, 3, 4, 0) if order == "channel-major" else (2, 3, 4, 1, 0)
     temporal = weight.float().permute(axes).reshape(3, -1, weight.shape[0])
+    return prepare_planes(temporal, channels=weight.shape[1], bits=bits, block=block,
+                          order=order, algorithm=algorithm)
+
+
+def prepare_planes(temporal, *, channels, bits=7, block=256, order="tap-major", algorithm="full-f2"):
+    """Prepare three tap planes independently of their spatial interpretation."""
+    if (temporal.ndim != 3 or temporal.shape[0] != 3 or min(temporal.shape) < 1
+            or channels < 1 or order not in ("channel-major", "tap-major")
+            or algorithm not in ("full-f2", "two-tap", "hybrid")):
+        raise ValueError("three nonempty tap/K/output planes with a supported layout required")
     codes, exponents = quantized_weights(temporal, bits, block)
     windows = []
-    for first in range(0, weight.shape[0], 128):
+    for first in range(0, temporal.shape[-1], 128):
         if algorithm == "two-tap":
             windows.append(prepare_two_tap(codes[:, :, first:first + 128],
                                           exponents[:, first:first + 128], block))
@@ -50,7 +60,7 @@ def prepare(weight: torch.Tensor, *, bits: int = 7, block: int = 256, order="cha
         window = TemporalWeights(window.codes, window.exponents,
                                  window.transformed.to(torch.int8), window.eligible, block)
         windows.append(prepare_hybrid(window) if algorithm == "hybrid" else window)
-    return Prepared(tuple(windows), weight.shape[1], weight.shape[0], order, algorithm)
+    return Prepared(tuple(windows), channels, temporal.shape[-1], order, algorithm)
 
 
 def single(codes, exponents, weights):
