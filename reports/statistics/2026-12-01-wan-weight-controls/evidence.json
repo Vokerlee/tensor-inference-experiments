@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-weights6-control-20261201/weights6-w7.npz",
+      "archive": "wan-weights6-control-20261201/weights6-w7.npz",
+      "bytes": 5148952,
+      "sha256": "6c7ed5755b73feda25f307c1f1d5dfe5391c1be8e794f6faf974052daee3efde",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-weights6-control-20261201.log",
+      "archive": "wan-weights6-control-20261201.log",
+      "bytes": 634,
+      "sha256": "08b4fc63d99704f5666d9326c623d0d8a94cd242e94272c21057153b1b39642b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-weights7-control-20261201/weights7-w7.npz",
+      "archive": "wan-weights7-control-20261201/weights7-w7.npz",
+      "bytes": 5128406,
+      "sha256": "68030b74479cc311894d7c89ded5528601eb1f2030314f35178c25445ac51377",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-weights7-control-20261201.log",
+      "archive": "wan-weights7-control-20261201.log",
+      "bytes": 640,
+      "sha256": "13752342d722dedbf66f63db9d1c7146d9f56269338ddfb1560f796ba4fdc264",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}

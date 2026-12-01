@@ -40,8 +40,9 @@ control at similar conditional work, rather than attributing the entire
 3.12dB gain over uniform A7 to runtime eligibility. The six-bit-floor rule
 improves3.76dB over its shape-only control. These are whole-decoder
 counterfactual observations; they do not prove additive local error causes,
-population/task quality, or energy savings. A stronger prepared-weight-only
-precision comparator and independent clips remain outstanding.
+population/task quality, or energy savings. The [prepared-weight-only comparator](2026-12-01-wan-weight-controls.md)
+and [an independent clip](2026-12-01-wan-heldout-controls.md) provide stronger
+controls; broad task quality and hardware costs remain unverified.
 
 Both dynamic complete raw/image outputs match their selected-direct controls
 byte for byte. The number of partial vectors is10.98%/15.84% below all-INT8
