@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-bear-native-source-hybrid-20261201/report.json",
+      "archive": "wan-bear-native-source-hybrid-20261201/report.json.gz",
+      "source_sha256": "1fc8e22658c8e216c72d08aa2a6e72fcf4bb445e6b145af151b0aaa90f1bfb08",
+      "payload_sha256": "1fc8e22658c8e216c72d08aa2a6e72fcf4bb445e6b145af151b0aaa90f1bfb08",
+      "archive_sha256": "2ba96a485502e6dea2ec586781875875c8aa44a7c9750912fe19f294dd6b420e",
+      "source_bytes": 235952,
+      "payload_bytes": 235952,
+      "archive_bytes": 10168,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "103f8c1b4c1b6c6cd87412b6ccc7df11464aec0a",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "be1cae86a78fb6d729a648f05e02e41d7d34641a",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-bear-native-source-two-tap-20261201/report.json",
+      "archive": "wan-bear-native-source-two-tap-20261201/report.json.gz",
+      "source_sha256": "79c23ff562b5bc875522debb26fd33108a4c3aecf48ac8761c1029e3882596aa",
+      "payload_sha256": "79c23ff562b5bc875522debb26fd33108a4c3aecf48ac8761c1029e3882596aa",
+      "archive_sha256": "724a1e616532eb93bd2422c91b9b773706edbf86baf87cf5e2322729680405f0",
+      "source_bytes": 222114,
+      "payload_bytes": 222114,
+      "archive_bytes": 8826,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "103f8c1b4c1b6c6cd87412b6ccc7df11464aec0a",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "be1cae86a78fb6d729a648f05e02e41d7d34641a",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-bear-own-engine-hybrid-20261201/report.json",
+      "archive": "wan-bear-own-engine-hybrid-20261201/report.json.gz",
+      "source_sha256": "77ed7f388df58fd9fec0ece889dcfa89ae9198848ef0d6c2c811b87f5cec5c1b",
+      "payload_sha256": "77ed7f388df58fd9fec0ece889dcfa89ae9198848ef0d6c2c811b87f5cec5c1b",
+      "archive_sha256": "cac79b9222aee18b1242d0a33f876a19b7681cb77d6d70836b89035f557d22cb",
+      "source_bytes": 145987,
+      "payload_bytes": 145987,
+      "archive_bytes": 7884,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "688893ca209b4cd7d884d75766cddfef93374451",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "be1cae86a78fb6d729a648f05e02e41d7d34641a",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-bear-own-engine-two-tap-20261201/report.json",
+      "archive": "wan-bear-own-engine-two-tap-20261201/report.json.gz",
+      "source_sha256": "e2dc7907d33b14a364e66101ac9c5a803bf0537793979ca476c0f4c75c7c505c",
+      "payload_sha256": "e2dc7907d33b14a364e66101ac9c5a803bf0537793979ca476c0f4c75c7c505c",
+      "archive_sha256": "fd08a8b7c4b132b12b18253f8100389dabc04b84f506d36d4c50082c48fc139e",
+      "source_bytes": 132151,
+      "payload_bytes": 132151,
+      "archive_bytes": 6509,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "688893ca209b4cd7d884d75766cddfef93374451",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "be1cae86a78fb6d729a648f05e02e41d7d34641a",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
