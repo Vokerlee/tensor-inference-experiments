@@ -69,8 +69,8 @@ def main():
     parser.add_argument("--capture", type=Path, required=True)
     parser.add_argument("--bits", type=int, action="append", choices=(6, 7, 8))
     parser.add_argument("--weight-bits", type=int, choices=(6, 7, 8), default=7)
-    parser.add_argument("--temporal-algorithm", choices=("full-f2", "two-tap"), default="full-f2",
-                        help="two-tap keeps fixed encoded precision and uses a guarded five-product identity")
+    parser.add_argument("--temporal-algorithm", choices=("full-f2", "two-tap", "hybrid"), default="full-f2",
+                        help="two-tap preserves fixed precision; hybrid improves only the headroom selector's fallback")
     parser.add_argument("--tile-batch", type=int, default=2048)
     parser.add_argument("--force-direct", action="store_true")
     parser.add_argument("--zero-aware", action="store_true")
@@ -114,6 +114,10 @@ def main():
         parser.error("packed source headers require --source-codec cells8 or continuation9")
     if args.common_scale_spread is None and args.common_scale_boundary != "containing":
         parser.error("a common-scale boundary requires --common-scale-spread")
+    if args.temporal_algorithm == "hybrid" and (args.headroom_minimum is None
+            or args.headroom_policy != "dynamic" or args.header_source_spread is not None
+            or args.common_scale_spread is not None):
+        parser.error("hybrid mode requires --headroom-minimum and the unchanged dynamic selector")
     if args.temporal_algorithm == "two-tap":
         if (args.header_source_spread is not None or args.common_scale_spread is not None
                 or args.headroom_minimum is not None or args.singleton_bits is not None
@@ -159,7 +163,8 @@ def main():
               and layer.stride == layer.dilation == (1, 1, 1) and layer.groups == 1}
     args.output.mkdir(parents=True, exist_ok=False)
     report = {
-        "schema": 1, "kind": ("wan-five-product-decoder" if args.temporal_algorithm == "two-tap"
+        "schema": 1, "kind": ("wan-hybrid-product-decoder" if args.temporal_algorithm == "hybrid"
+                                else "wan-five-product-decoder" if args.temporal_algorithm == "two-tap"
                                 else "wan-producer-header-selected-decoder" if args.header_source_spread is not None
                                 else "wan-header-common-scale-decoder" if args.common_scale_spread is not None
                                 else "wan-runtime-headroom-decoder" if args.headroom_minimum is not None
@@ -193,6 +198,7 @@ def main():
             "common_scale_source.py", "producer_grid_winograd.py", "continuation_codec.py",
             "header_temporal_source.py",
             "two_tap_temporal.py",
+            "hybrid_temporal.py",
             "range_class_headers.py", "continuation_grid.py", "temporal_source_encoding.py")},
         "cases": [], "limitations": [
             "All selected decoder 3x3x3 convolutions change, including singleton native chunks",
