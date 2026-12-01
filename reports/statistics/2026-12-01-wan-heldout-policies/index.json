@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-heldout-vtest-headroom6-auto-20261201/report.json",
+      "archive": "wan-heldout-vtest-headroom6-auto-20261201/report.json.gz",
+      "source_sha256": "a2bb63dbf76a527b446147dbce1068cb0021ed87b99ec48c8ff343534f38dc2c",
+      "payload_sha256": "a2bb63dbf76a527b446147dbce1068cb0021ed87b99ec48c8ff343534f38dc2c",
+      "archive_sha256": "3be38631675f0575a059a83b96eda140e680d1ad75b9853cfbc0fbc09e47b10b",
+      "source_bytes": 100368,
+      "payload_bytes": 100368,
+      "archive_bytes": 5413,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "6c425e9c84bf4b43c0773195cbd125df78c0be6a",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-heldout-vtest-headroom6-direct-20261201/report.json",
+      "archive": "wan-heldout-vtest-headroom6-direct-20261201/report.json.gz",
+      "source_sha256": "5788759bdee0e64761a7ea458aef203a35025ec4d8698c4c9f43bb8f79e481a3",
+      "payload_sha256": "5788759bdee0e64761a7ea458aef203a35025ec4d8698c4c9f43bb8f79e481a3",
+      "archive_sha256": "5a5ea7fcdf016a3cd68537dd3028b3979d23f3a1117f533a6b7807d09e52de0d",
+      "source_bytes": 100109,
+      "payload_bytes": 100109,
+      "archive_bytes": 4842,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "6c425e9c84bf4b43c0773195cbd125df78c0be6a",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-heldout-vtest-headroom7-auto-20261201/report.json",
+      "archive": "wan-heldout-vtest-headroom7-auto-20261201/report.json.gz",
+      "source_sha256": "4ca0b50fbbf617559b6861a737b67d2fa4c93532f510f996e5986e3ae8b72a6e",
+      "payload_sha256": "4ca0b50fbbf617559b6861a737b67d2fa4c93532f510f996e5986e3ae8b72a6e",
+      "archive_sha256": "7dfcdcf6d9563d0bf23eaf32df9344fbfda6c7baa038faecab47bfa8cec9f849",
+      "source_bytes": 100222,
+      "payload_bytes": 100222,
+      "archive_bytes": 5181,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "6c425e9c84bf4b43c0773195cbd125df78c0be6a",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-heldout-vtest-headroom7-direct-20261201/report.json",
+      "archive": "wan-heldout-vtest-headroom7-direct-20261201/report.json.gz",
+      "source_sha256": "947d47205a0939a8fc3f62bc0394b86a785835b193a584c4574e375fa75c1b34",
+      "payload_sha256": "947d47205a0939a8fc3f62bc0394b86a785835b193a584c4574e375fa75c1b34",
+      "archive_sha256": "9600e913d76bab0fe755ab6cfb2eecf331fec4b67d489fe33f69fae3ed53110e",
+      "source_bytes": 99961,
+      "payload_bytes": 99961,
+      "archive_bytes": 4516,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "6c425e9c84bf4b43c0773195cbd125df78c0be6a",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-heldout-vtest-shape-20261201/report.json",
+      "archive": "wan-heldout-vtest-shape-20261201/report.json.gz",
+      "source_sha256": "5d9c451ea81f04a410feb3cc74726e2396edf83a8d4007b7b9f65b4d1e015616",
+      "payload_sha256": "5d9c451ea81f04a410feb3cc74726e2396edf83a8d4007b7b9f65b4d1e015616",
+      "archive_sha256": "8f216666d283aaf73a408d8539f0a446c68d12d5525ebba66c555cc759138071",
+      "source_bytes": 163965,
+      "payload_bytes": 163965,
+      "archive_bytes": 6293,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "6c425e9c84bf4b43c0773195cbd125df78c0be6a",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-heldout-vtest-weights6-20261201/report.json",
+      "archive": "wan-heldout-vtest-weights6-20261201/report.json.gz",
+      "source_sha256": "0b7f10105fe2d25b180ff429830d221265a25ffbd8882ee960df995900182a4c",
+      "payload_sha256": "0b7f10105fe2d25b180ff429830d221265a25ffbd8882ee960df995900182a4c",
+      "archive_sha256": "248f75a94854a5157dd6d2df4fc396fec4a68b03e754acf174f7633edbe55a96",
+      "source_bytes": 103178,
+      "payload_bytes": 103178,
+      "archive_bytes": 5073,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "6c425e9c84bf4b43c0773195cbd125df78c0be6a",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-heldout-vtest-weights7-20261201/report.json",
+      "archive": "wan-heldout-vtest-weights7-20261201/report.json.gz",
+      "source_sha256": "8926bdc0bbf07d6f43a9c6e62117c267ecc8d136cbba60340a8b3156f825ded3",
+      "payload_sha256": "8926bdc0bbf07d6f43a9c6e62117c267ecc8d136cbba60340a8b3156f825ded3",
+      "archive_sha256": "1b183dea3a40c99748e8391a96ac5deab1be5dbd38ab359eaf1d54e535187f3f",
+      "source_bytes": 103174,
+      "payload_bytes": 103174,
+      "archive_bytes": 5071,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "6c425e9c84bf4b43c0773195cbd125df78c0be6a",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
