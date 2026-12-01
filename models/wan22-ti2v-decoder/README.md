@@ -54,7 +54,27 @@ temporal transform. Seven-bit-floor co-selection gives47.5100dB/114,222,573
 partial vectors; the simple A7-paired/A8-singleton control gives46.3988dB/
 114,229,954. Six-bit-floor co-selection gives46.3786dB, versus42.6205dB for
 that causal shape-only control at similar conditional work. Full selected-
-direct raw/images match byte for byte. Prepared-weight-only controls and
-independent video conditions remain outstanding; one reused clip does not
-establish generality or target energy savings. Extra candidate encoding,
-range checks and memory/queue costs remain separate.
+direct raw/images match byte for byte. Extra candidate encoding, range checks
+and memory/queue costs remain separate.
+
+## Stronger controls and another input,2026-12-01
+
+[Prepared-weight-only controls](../../reports/2026-12-01-wan-weight-controls.md)
+reduce the apparent incremental benefit: dynamic7/6 gains0.4453/1.5597dB
+over weight-only precision at nearly matched vector work on the development
+clip. Singleton INT8 alone explains part of the earlier uniform comparison.
+
+[Independent OpenCV video](../../reports/2026-12-01-wan-heldout-controls.md),
+frames120–128 resized/cropped256-square, repeats unchanged policies and all90
+selected convolutions. Dynamic7/6 gives44.3628/43.3433dB vs native, adding
+0.4092/1.6779dB over prepared-weight-only7/6. Conditional partial vectors
+fall11.0758%/15.7423% relative to A8 direct; use exact report/CSV values.
+This remains a two-clip numerical witness, without population task quality.
+
+The original-RGB reconstruction is a separate denominator. Native/A8/dynamic7
+PSNR is36.3278/36.1456/36.0923dB on the development clip and
+30.4804/30.3921/30.3265dB on the other clip. Stored per-frame results and
+temporal first-difference diagnostics do not substitute for perceptual video
+quality, generation FID or semantic scores. All media/RGB/latent/output
+arrays, source snapshots and complete counters are preserved in linked reports.
+No device energy or current FP8-mode speedup follows from proposed INT8 work.
