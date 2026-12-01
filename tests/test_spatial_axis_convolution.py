@@ -45,3 +45,7 @@ def test_five_path_retains_fixed_a8_axis_result():
     direct, _ = convolution(source, prepare(weight), tile_batch=4, force_direct=True)
     assert actual.numpy().tobytes() == direct.numpy().tobytes()
     assert stats["integer_partial_vectors"] <= stats["direct_reuse_partial_vectors"]
+    rejected, limited = convolution(source, prepare(weight), tile_batch=4, five_setup_budget_vectors=10000)
+    assert rejected.numpy().tobytes() == direct.numpy().tobytes()
+    assert limited["selected_shared_weight_planes"] == 0
+    assert limited["integer_partial_vectors"] == limited["direct_reuse_partial_vectors"]

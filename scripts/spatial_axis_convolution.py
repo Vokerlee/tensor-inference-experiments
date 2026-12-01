@@ -42,11 +42,12 @@ def gather(padded, positions, *, height_pairs, width, planes, singleton=False):
 
 
 def convolution(values, weights, bias=None, *, padding=1, tile_batch=1024,
-                minimum_bits=8, force_direct=False):
+                minimum_bits=8, force_direct=False, five_setup_budget_vectors=0):
     if (values.ndim != 4 or values.shape[1] != weights.channels or padding not in (0, 1)
             or min(values.shape) < 1 or minimum_bits not in (6, 7, 8) or tile_batch < 1
             or not torch.isfinite(values).all() or weights.order != "tap-major"
-            or (weights.algorithm == "two-tap" and minimum_bits != 8)):
+            or (weights.algorithm == "two-tap" and minimum_bits != 8)
+            or five_setup_budget_vectors < 0 or (five_setup_budget_vectors and weights.algorithm != "two-tap")):
         raise ValueError("finite NCHW input, tap-major weights and supported precision policy required")
     batch, _, input_height, input_width = values.shape
     height, width = input_height + 2 * padding - 2, input_width + 2 * padding - 2
@@ -58,6 +59,9 @@ def convolution(values, weights, bias=None, *, padding=1, tile_batch=1024,
     groups, windows = weights.windows[0].codes.shape[1] // block, len(weights.windows)
     stats = {"K": block, "N": 128, "axis": "vertical", "k_order": "horizontal-tap-channel",
              "algorithm": weights.algorithm, "minimum_bits": minimum_bits, "force_direct": force_direct,
+             "five_setup_budget_vectors": five_setup_budget_vectors,
+             "setup_rejected_k_n_groups": 0, "selected_shared_weight_planes": 0,
+             "candidate_saved_vectors_before_setup": 0,
              "integer_partial_vectors": 0, "direct_reuse_partial_vectors": 0,
              "fast_rows_k_n_groups": 0, "direct_rows_k_n_groups": 0,
              "source_plan_row_k_groups": 0, "source_values_max_observed": 0,
@@ -98,7 +102,11 @@ def convolution(values, weights, bias=None, *, padding=1, tile_batch=1024,
                     if weights.algorithm == "hybrid":
                         partial, current = evaluate_hybrid(candidates, window, force_direct=force_direct, prepared_source=plan)
                     elif weights.algorithm == "two-tap":
-                        partial, current = evaluate_five(codes, exponents, window, force_direct=force_direct, prepared_source=plan)
+                        partial, current = evaluate_five(codes, exponents, window, force_direct=force_direct,
+                                                         prepared_source=plan, setup_budget_vectors=five_setup_budget_vectors)
+                        stats["setup_rejected_k_n_groups"] += current["setup_rejected_k_groups"]
+                        for label in ("selected_shared_weight_planes", "candidate_saved_vectors_before_setup"):
+                            stats[label] += current[label]
                     else:
                         partial, current = evaluate_headroom(candidates, window, force_direct=force_direct)
                     issued = current["issued_partial_vectors"]
