@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sana-both-axis-weights-20261201/report.json",
+      "archive": "sana-both-axis-weights-20261201/report.json.gz",
+      "source_sha256": "a84bcc1ac1736d442c6dba592081ddef6daafad5d252c00c7cd1ec4814dd7bfd",
+      "payload_sha256": "a84bcc1ac1736d442c6dba592081ddef6daafad5d252c00c7cd1ec4814dd7bfd",
+      "archive_sha256": "dabbe5f6cccc130c9caeb81080d1374606dac5292b5253036a1fbcfd70ad3829",
+      "source_bytes": 132923,
+      "payload_bytes": 132923,
+      "archive_bytes": 4883,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "5dd43235f5d7f98d61c007ce445681634bae95e6",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
