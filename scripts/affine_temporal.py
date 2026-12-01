@@ -81,3 +81,52 @@ def integer_oracle(source, weights, affine):
     if (numerator % 2).any():
         raise ValueError('integer F2 numerator must be even')
     return numerator//2, core, correction
+
+
+@dataclass(frozen=True)
+class AffineWeights:
+    centered: torch.Tensor
+    offsets: torch.Tensor
+    sums: torch.Tensor
+    eligible: torch.Tensor
+    ordinary_eligible: torch.Tensor
+    block: int
+
+
+def prepare_weights(codes, exponents, block=256):
+    """Prepare per-column/K offsets of immutable W7 transformed weights."""
+    from exact_temporal_winograd import prepare
+    validated = prepare(codes, exponents, block)
+    if codes.int().abs().max() > 63:
+        raise ValueError('W7 original weights required by the exact FP32 bound')
+    transformed = validated.transformed.reshape(4, -1, block, codes.shape[-1]).long()
+    low, high = transformed.amin(2), transformed.amax(2)
+    offset = torch.div(low + high, 2, rounding_mode='floor')
+    offset = torch.where((low >= -127) & (high <= 127), 0, offset)
+    centered = transformed - offset[:, :, None]
+    allowed = centered.abs().amax((0, 2, 3)) <= 127
+    return AffineWeights(centered, offset, centered.sum(2), allowed, validated.eligible, block)
+
+
+def affine_weight_oracle(source_plan, prepared):
+    """Offline exact product oracle, including both scalar/vector corrections.
+
+    One K group only. Runtime input sums are vector reductions, not a GEMM.
+    Returning core and corrections exposes the actual FP32 arithmetic check.
+    """
+    if (source_plan.anchor.shape[-1] != 1 or len(prepared.eligible) != 1
+            or not source_plan.eligible.all() or not prepared.eligible.all()):
+        raise ValueError('one legal affine source/weight K group required')
+    left = source_plan.transformed[:, :, 0]
+    right = prepared.centered[:, 0]
+    source_offset = source_plan.offsets[:, :, 0]
+    original_sum = left.sum(-1) + prepared.block * source_offset
+    core = left @ right
+    source_correction = source_offset[..., None] * prepared.sums[:, 0, None]
+    weight_correction = original_sum[..., None] * prepared.offsets[:, 0, None]
+    products = (core + source_correction) + weight_correction
+    p0, p1, p2, p3 = products.unbind(0)
+    numerator = torch.stack((2*p0+p1+p2, p1-p2-2*p3), dim=1)
+    if (numerator % 2).any():
+        raise ValueError('integer F2 numerator must be even')
+    return numerator // 2, core, source_correction, weight_correction
