@@ -31,16 +31,20 @@ POLICIES = {
 
 
 @contextmanager
-def modified(layers, policy, record, *, weight_bits, tile_batch, five_setup_budget_vectors=0):
+def modified(layers, policy, record, *, weight_bits, tile_batch, five_setup_budget_vectors=0,
+             weight_format="pot", weight_limit=None):
     algorithm, minimum, direct = POLICIES[policy]
     originals = {name: layer.forward for name, layer in layers.items()}
-    prepared = {name: prepare(layer.weight, bits=weight_bits, algorithm=algorithm)
+    prepared = {name: prepare(layer.weight, bits=weight_bits, algorithm=algorithm,
+                              weight_format=weight_format, weight_limit=weight_limit)
                 for name, layer in layers.items()}
     record['weight_preparation'] = []
     for name, weights in prepared.items():
         item = {'layer': name, 'algorithm': algorithm, 'weight_bits': weight_bits,
                 'windows': len(weights.windows), 'padded_K': weights.windows[0].codes.shape[1],
-                'stored_weight_bytes': 0, 'full_eligible_k_n_groups': 0, 'five_eligible_k_n_groups': 0}
+                'stored_weight_bytes': 0, 'full_eligible_k_n_groups': 0, 'five_eligible_k_n_groups': 0,
+                'weight_scale_format': weight_format, 'weight_code_limit': weight_limit,
+                'post_block_weight_scale_bytes': 0}
         for window in weights.windows:
             item['stored_weight_bytes'] += window.codes.numel() + window.exponents.numel() * 4
             if algorithm in ('full-f2', 'hybrid', 'factored'):
@@ -51,6 +55,9 @@ def modified(layers, policy, record, *, weight_bits, tile_batch, five_setup_budg
                 five = window if algorithm == 'two-tap' else window.five
                 item['stored_weight_bytes'] += five.shared.numel()
                 item['five_eligible_k_n_groups'] += int(five.eligible.sum())
+        if weights.post_scales is not None:
+            item['post_block_weight_scale_bytes'] = sum(scale.numel() * scale.element_size() for scale in weights.post_scales)
+            item['stored_weight_bytes'] += item['post_block_weight_scale_bytes']
         record['weight_preparation'].append(item)
 
     def replacement(name, layer):
@@ -83,6 +90,8 @@ def main():
     parser.add_argument('--count', type=int, default=1)
     parser.add_argument('--tile-batch', type=int, default=1024)
     parser.add_argument('--weight-bits', type=int, choices=(6, 7, 8), default=7)
+    parser.add_argument('--weight-scale-format', choices=('pot', 'dyadic3', 'linear'), default='pot')
+    parser.add_argument('--weight-code-limit', type=int, choices=(42, 63, 127))
     parser.add_argument('--product-backend', choices=('torch', 'engine'), default='torch')
     parser.add_argument('--product-library', type=Path)
     parser.add_argument('--five-setup-budget-vectors', type=int, default=0,
@@ -102,6 +111,9 @@ def main():
     if args.five_setup_budget_vectors < 0 or (args.five_setup_budget_vectors
             and any(POLICIES[case][0] != 'two-tap' for case in args.case)):
         parser.error('setup budgets require only five-auto/five-direct cases')
+    if ((args.weight_scale_format != 'pot' or args.weight_code_limit is not None)
+            and any(POLICIES[case][0] not in ('two-tap', 'factored') for case in args.case)):
+        parser.error('common weight-scale controls require fixed five/factored cases')
     torch.set_num_threads(8)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
@@ -127,14 +139,16 @@ def main():
         'gpu': torch.cuda.get_device_name(), 'checkpoint': provenance(*SANA, directory),
         'inputs': manifest, 'input_sha256': digest(source),
         'settings': {'count': args.count, 'tile_batch': args.tile_batch, 'weight_bits': args.weight_bits,
-                     'minimum_channels': args.minimum_channels, 'cases': args.case, 'K': 256, 'N': 128},
+                     'minimum_channels': args.minimum_channels, 'cases': args.case, 'K': 256, 'N': 128,
+                     'weight_scale_format': args.weight_scale_format, 'weight_code_limit': args.weight_code_limit},
         'eligible_layers': list(layers), 'native_sha256': digest(native),
         'source_sha256': {name: digest(ROOT / 'scripts' / name) for name in (
             'sana_axis_decoder.py', 'spatial_axis_convolution.py', 'decoder_trial.py',
             'temporal_convolution.py', 'hybrid_temporal.py', 'headroom_temporal.py', 'two_tap_temporal.py',
             'zero_aware_temporal.py', 'exact_temporal_winograd.py', 'factored_temporal.py', 'temporal_source_screen.py',
             'probe_temporal_weight_guard.py', 'winograd_input_encoding.py', 'winograd_streaming.py',
-            'sana_decoder_feedback.py', 'modern_models.py', 'activation_pilot.py', 'winograd_decoder_pilot.py')},
+            'sana_decoder_feedback.py', 'modern_models.py', 'activation_pilot.py', 'winograd_decoder_pilot.py',
+            'common_weight_scale.py', 'block_scale_formats.py')},
         'limitations': [
             'Known one-axis filtering algebra; no novelty claim for Winograd or five-product identity alone',
             'Historical/default products use torch.bmm; own-engine GEMM requires explicit product-backend selection',
@@ -162,7 +176,8 @@ def main():
     for policy in args.case:
         contexts[policy] = lambda record, policy=policy: modified(
             layers, policy, record, weight_bits=args.weight_bits, tile_batch=args.tile_batch,
-            five_setup_budget_vectors=args.five_setup_budget_vectors)
+            five_setup_budget_vectors=args.five_setup_budget_vectors,
+            weight_format=args.weight_scale_format, weight_limit=args.weight_code_limit)
     with use_product_backend(args.product_backend, args.product_library):
         run(args.output, report, inputs, reference, decode, contexts)
 
