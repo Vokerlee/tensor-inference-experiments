@@ -61,3 +61,37 @@ def test_permission_mask_and_prepared_eligibility_keep_int8_fallback():
     torch.testing.assert_close(actual, direct, rtol=0, atol=0)
     assert 0 < stats["selected_precision_row_k_groups"]["common7-fast"] < 26
     assert stats["issued_partial_vectors"] < control["issued_partial_vectors"]
+
+
+def test_nearest_boundary_avoids_a_whole_extra_bit_for_one_extreme_code():
+    codes = torch.arange(-127, 128, dtype=torch.int8)
+    codes = torch.cat((codes, torch.zeros(1, dtype=torch.int8)))[None, None].expand(4, 1, -1)
+    exponents = torch.zeros(4, 1, 1, dtype=torch.int32)
+    containing = prepare(codes, exponents)
+    nearest = prepare(codes, exponents, boundary_policy="nearest")
+    assert (containing.common_exponents == 2).all()
+    assert (nearest.common_exponents == 1).all()
+    assert nearest.recoded.abs().max() == 63
+    restored = torch.ldexp(nearest.recoded.float(), nearest.common_exponents[..., 0, None])
+    assert (restored - codes.float()).abs().max() <= 1
+    assert aligned_source(nearest.recoded, nearest.common_exponents)[2].all()
+    weights = prepare_weights(torch.ones(3, 256, 7, dtype=torch.int8),
+                              torch.zeros(1, 7, dtype=torch.int32))
+    actual, _ = evaluate(nearest, weights)
+    direct, _ = evaluate(nearest, weights, force_direct=True)
+    torch.testing.assert_close(actual, direct, rtol=0, atol=0)
+
+
+@pytest.mark.parametrize("spread", [0, 1, 2])
+def test_nearest_header_source_envelope_bound_including_halfway_endpoint(spread):
+    generator = torch.Generator().manual_seed(1583)
+    codes = torch.randint(-127, 128, (4, 19, 512), generator=generator, dtype=torch.int8)
+    exponent = torch.randint(-spread, 1, (4, 19, 2), generator=generator, dtype=torch.int32)
+    source = prepare(codes, exponent, maximum_spread=spread, boundary_policy="nearest")
+    assert source.eligible.all()
+    original = torch.ldexp(codes.double().reshape(4, 19, 2, 256), exponent[..., None])
+    recoded = torch.ldexp(source.recoded.double().reshape(4, 19, 2, 256),
+                         source.common_exponents[..., None])
+    error = (original - recoded).abs().amax(-1)
+    envelope = torch.ldexp(source.magnitude.double(), exponent)
+    assert (error < (2 ** spread) * envelope / 63.5).all()
