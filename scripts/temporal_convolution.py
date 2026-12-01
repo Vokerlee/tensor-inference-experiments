@@ -85,7 +85,8 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                 common_scale_boundary: str = "containing", source_codec: str = "bf16",
                 source_header_format: str = "bf16", source_placement: str = "window",
                 producer_pixel_batch: int = 4096, share_source_ranges: bool = False,
-                producer_maximum_group: int = 32, header_source_spread: int | None = None):
+                producer_maximum_group: int = 32, header_source_spread: int | None = None,
+                five_setup_budget_vectors: int = 0):
     if (source.ndim != 5 or source.shape[1] != weights.channels or min(source.shape[2:]) < 3
             or bits not in (6, 7, 8) or tile_batch < 1 or not torch.isfinite(source).all()):
         raise ValueError("finite causally padded source and supported source format required")
@@ -113,6 +114,8 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
             or common_scale_spread is not None or header_source_spread is not None
             or headroom_policy != "dynamic"):
         raise ValueError("hybrid mode requires the existing dynamic headroom precision selector")
+    if (five_setup_budget_vectors < 0 or (five_setup_budget_vectors and weights.algorithm != "two-tap")):
+        raise ValueError("setup budget is supported only for fixed-precision two-tap execution")
     reader = SourceReader(source, block=weights.windows[0].block, order=weights.order,
                           codec=source_codec, header_format=source_header_format,
                           placement=source_placement, pixel_batch=producer_pixel_batch,
@@ -131,7 +134,9 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
              "reference_zero_products_not_elided": not zero_aware}
     if weights.algorithm == "two-tap":
         stats.update(direct_equal_code_reuse=True, source_plan_row_k_groups=0,
-                     direct_reuse_partial_vectors=0)
+                     direct_reuse_partial_vectors=0, five_setup_budget_vectors=five_setup_budget_vectors,
+                     setup_rejected_k_n_groups=0, selected_shared_weight_planes=0,
+                     candidate_saved_vectors_before_setup=0)
     if weights.algorithm == "hybrid":
         stats.update(direct_equal_code_reuse=True, source_plan_row_k_groups=0,
                      direct_reuse_partial_vectors=0,
@@ -196,8 +201,12 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                             stats["algorithm_row_k_n_groups"][label] += count
                     elif two_tap is not None:
                         result, current = evaluate_two_tap(codes, exponents, window, force_direct=force_direct,
-                                                           prepared_source=two_tap)
+                                                           prepared_source=two_tap,
+                                                           setup_budget_vectors=five_setup_budget_vectors)
                         stats["direct_reuse_partial_vectors"] += current["direct_reuse_partial_vectors"]
+                        stats["setup_rejected_k_n_groups"] += current["setup_rejected_k_groups"]
+                        for label in ("selected_shared_weight_planes", "candidate_saved_vectors_before_setup"):
+                            stats[label] += current[label]
                     elif header_plan is not None:
                         result, current = evaluate_headers(cells, header_plan, window, force_direct=force_direct)
                         reader.record_recoding(header_plan.original_exponents.numel())
