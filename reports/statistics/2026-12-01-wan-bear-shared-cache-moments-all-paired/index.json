@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-bear-cache-residual-moments-all-paired-20261201/report.json",
+      "archive": "wan-bear-cache-residual-moments-all-paired-20261201/report.json.gz",
+      "source_sha256": "3a19deb973b30a368320b7b353ec90fd20357ebfcb066d0eef73274fa4f38e74",
+      "payload_sha256": "3a19deb973b30a368320b7b353ec90fd20357ebfcb066d0eef73274fa4f38e74",
+      "archive_sha256": "aee5574851f16ccd8b55731258835f4845fa16c4917661712fefa4c36774b8f5",
+      "source_bytes": 89499,
+      "payload_bytes": 89499,
+      "archive_bytes": 9123,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "e471a8391084ff269c6d6a06d739685d6d26582f",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
