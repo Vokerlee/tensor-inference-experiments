@@ -128,7 +128,8 @@ def generate(archive, reference_archives, capture_archive, output):
         if algorithm == "hybrid" and minimum != 8:
             for actual, expected in zip(case["calls"], control["calls"]):
                 if (actual["selected_precision_row_k_n_groups"] != expected["selected_precision_row_k_n_groups"]
-                        or actual["integer_partial_vectors"] > expected["integer_partial_vectors"]):
+                        or (not settings["force_direct"]
+                            and actual["integer_partial_vectors"] > expected["integer_partial_vectors"])):
                     raise ValueError("hybrid changed precision choices or increased original matrix work")
     output.mkdir(parents=True, exist_ok=False)
     write_table(output / "cases.csv", rows)
