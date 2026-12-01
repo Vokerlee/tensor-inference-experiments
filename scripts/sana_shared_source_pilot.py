@@ -22,6 +22,7 @@ from modern_models import SANA
 from sana_decoder_feedback import image_values, metrics, save_outputs
 from sana_resize_pilot import upsampling_blocks
 from shared_source_quantization import changed_inputs
+from replicated_winograd_models import NUMERICAL_SOURCES, changed_convolutions, prepare_blocks
 
 
 @torch.inference_mode()
@@ -34,6 +35,8 @@ def main():
     parser.add_argument("--bits", type=int, choices=(4, 8), action="append")
     parser.add_argument("--threshold-shift", type=int, choices=range(1, 9), action="append")
     parser.add_argument("--skip-fixed", action="store_true", help="run adaptive policies and original only")
+    parser.add_argument("--f2-mode", choices=("on", "off", "auto"), action="append",
+                        help="also replay the selected source policies with integer F2 convolution")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.count < 1:
@@ -61,7 +64,7 @@ def main():
         raise ValueError("no supported nearest2 blocks selected")
     args.output.mkdir(parents=True, exist_ok=False)
     report = {
-        "schema": 2, "kind": "shared-block-source", "status": "running",
+        "schema": 3, "kind": "shared-block-source", "status": "running",
         "model": "dc-ae-sana-decoder", "experiments": revision(ROOT), "engine": revision(ENGINE),
         "torch": torch.__version__, "gpu": torch.cuda.get_device_name(),
         "checkpoint": {"repository": SANA[0], "revision": SANA[1],
@@ -71,13 +74,15 @@ def main():
         "source_sha256": {name: digest(ROOT / "scripts" / name) for name in (
             "sana_shared_source_pilot.py", "shared_source_quantization.py", "winograd_input_encoding.py",
             "sana_resize_pilot.py", "sana_decoder_feedback.py", "activation_pilot.py", "modern_models.py",
-            "adaptive_source_quantization.py")},
+            "adaptive_source_quantization.py", *NUMERICAL_SOURCES)},
         "blocks": list(blocks), "cases": [],
         "limitations": [
             "Reuses captured latents; pixel fidelity is not generation task quality",
             "Only selected upsampling block inputs change; other decoder inputs remain native",
             "All internal readers share reconstructed inputs; outside-block readers are not rewritten",
-            "Native convolution weights/arithmetic remain unchanged; no array precision speedup measured",
+            "Native cases retain convolution arithmetic; F2 cases use prepared INT8 weights/operands",
+            "F2 elision still computes full floating input transforms; reduced source feeder not implemented",
+            "Array issue counts are not target-chip cycles or energy; no INT4 throughput mode inferred",
             "Packed source bytes and INT16 scale metadata are hypothetical representations",
             "Observer retention, tags, bank scheduling and any alternate copy require separate accounting",
             "Source error sums are evaluation diagnostics, not deployed controller costs",
@@ -87,22 +92,31 @@ def main():
     path = args.output / "report.json"
     write_json(path, report)
     requested = list(dict.fromkeys(args.bits or (8, 4)))
-    policies = [("original", None, None)]
+    policies = [("original", None, None, None)]
     if not args.skip_fixed:
-        policies.extend((f"shared-source-a{bits}", bits, None) for bits in requested)
-    policies.extend((f"shared-source-auto-p{shift}", "auto", shift)
+        policies.extend((f"shared-source-a{bits}", bits, None, None) for bits in requested)
+    policies.extend((f"shared-source-auto-p{shift}", "auto", shift, None)
                     for shift in dict.fromkeys(args.threshold_shift or ()))
-    for label, bits, shift in policies:
+    base_policies = policies[1:]
+    for mode in dict.fromkeys(args.f2_mode or ()):
+        policies.extend((f"{label}-f2-{mode}", bits, shift, mode)
+                        for label, bits, shift, _ in base_policies)
+    prepared = prepare_blocks(blocks) if args.f2_mode else None
+    for label, bits, shift, f2_mode in policies:
         record = {"case": label, "bits": bits, "threshold_shift": shift,
+                  "f2_mode": f2_mode, "convolution_calls": [],
                   "status": "running", "calls": [], "per_input": []}
         report["cases"].append(record)
         outputs = []
         quantizer = partial(adaptive_source, threshold_shift=shift) if bits == "auto" else None
         context = (nullcontext() if bits is None else changed_inputs(
             blocks, record["calls"], bits=bits, quantizer=quantizer))
-        with context:
+        arithmetic = (nullcontext() if f2_mode is None else changed_convolutions(
+            blocks, prepared, record["convolution_calls"], mode=f2_mode))
+        with arithmetic, context:
             for index, values in enumerate(inputs):
                 before = len(record["calls"])
+                before_convolution = len(record["convolution_calls"])
                 raw = model.decode(torch.from_numpy(values[None]).to("cuda", torch.bfloat16),
                                    return_dict=False)[0].float().cpu().numpy()
                 if not np.isfinite(raw).all():
@@ -111,6 +125,8 @@ def main():
                 if bits is None and not np.array_equal(raw, reference):
                     raise ValueError("unchanged decoder differs from captured reference")
                 for call in record["calls"][before:]:
+                    call["input_index"] = index
+                for call in record["convolution_calls"][before_convolution:]:
                     call["input_index"] = index
                 row = {"index": index, "raw_vs_original": metrics(raw, reference),
                        "image_vs_original": metrics(image_values(raw), image_values(reference)),

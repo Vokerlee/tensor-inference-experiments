@@ -10,7 +10,7 @@ import pytest
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from report_shared_source import audit_call, audit_report, image_conversion
+from report_shared_source import audit_call, audit_convolution, audit_report, image_conversion
 from report_winograd import scalar_metrics
 from shared_source_quantization import quantize_source
 from adaptive_source_quantization import quantize_source as adaptive
@@ -40,6 +40,16 @@ def test_mixed_storage_audit_charges_mode_bitmap_and_reencode_work():
         audit_call({**stats, "mode_bitmap_bytes": 0}, "auto")
     with pytest.raises(ValueError, match="mixed source"):
         audit_call({**stats, "int4_groups": 0, "int8_groups": 0}, "auto")
+
+
+def test_f2_ledger_charges_physical_k_and_n_tails():
+    row = {"input_shape": [1, 37, 6, 10], "output_shape": [1, 129, 6, 10],
+           "K": 256, "N": 128, "mode": "on", "full_f2_input_transform_planes": 16,
+           "dense_partial_vectors": 480, "integer_partial_vectors": 270,
+           "elided_partial_vectors": 210}
+    assert audit_convolution(row, "on") == (270, 480)
+    with pytest.raises(ValueError, match="physical F2"):
+        audit_convolution({**row, "dense_partial_vectors": 240}, "on")
 
 
 def test_full_report_rejects_missing_reader_and_changed_metric(tmp_path):
