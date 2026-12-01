@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Independently audit complete header-selected and five-product video paths."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+
+from report_headroom_temporal import validate_reference, verify_source
+from report_source_codec import case_arrays, load_archives
+from report_winograd import scalar_metrics, write_table
+from temporal_source_ledger import audit_case
+
+
+def policy_key(report, case):
+    settings = {key: value for key, value in report["settings"].items() if key != "force_direct"}
+    return case["case"], json.dumps(settings, sort_keys=True)
+
+
+def exact_contrast(first, second, *, campaign, reference, case, purpose):
+    result = []
+    for key in ("raw", "images"):
+        equal = first[key].dtype == second[key].dtype and first[key].tobytes() == second[key].tobytes()
+        if not equal:
+            raise ValueError(f"complete {purpose} output changed: {campaign}, {key}")
+        result.append({"campaign": campaign, "reference": reference, "case": case,
+                       "purpose": purpose, "array": key, "bit_identical": True,
+                       **scalar_metrics(first[key], second[key])})
+    return result
+
+
+def generate(archive, reference_archives, capture_archive, output):
+    current, _, _ = load_archives([archive])
+    reports, attachments, provenance = load_archives([capture_archive, *reference_archives, archive])
+    captures = [row for row in reports if row[2]["kind"] == "wan-real-video-causal-capture"]
+    if len(captures) != 1:
+        raise ValueError("exactly one native capture required")
+    capture_name, capture_entry, capture = captures[0]
+    root = Path(__file__).resolve().parents[1]
+    verify_source(capture, root)
+    native_path = attachments[f"{capture_name}/baseline.npz"]
+    if hashlib.sha256(native_path.read_bytes()).hexdigest() != capture["baseline"]["sha256"]:
+        raise ValueError("native reference changed")
+    with np.load(native_path, allow_pickle=False) as data:
+        native = data["raw"].copy()
+    rows, ledgers, arrays, entries = [], [], {}, {}
+    for campaign, _, report in current:
+        validate_reference(report, capture, capture_entry)
+        commit = verify_source(report, root)
+        settings = report["settings"]
+        header = settings.get("header_source_spread") is not None
+        five = settings.get("temporal_algorithm") == "two-tap"
+        if (header == five or (header and settings.get("source_codec") not in ("cells8", "continuation9"))
+                or (five and (settings.get("source_codec", "bf16") != "bf16" or settings["weight_bits"] != 7))):
+            raise ValueError("one supported header-source or raw-source W7 five-product policy required")
+        for case in report["cases"]:
+            if five and case["case"] != "a8-w7":
+                raise ValueError("five-product identity audit requires fixed A8/W7")
+            key = (*policy_key(report, case), settings["force_direct"])
+            if key in entries:
+                raise ValueError("duplicate policy/force-direct case")
+            entries[key] = (campaign, report, case)
+            arrays[key] = case_arrays(case, attachments, native)
+            ledger = audit_case(report, case, capture)
+            rows.append({"campaign": campaign, "case": case["case"], "source_commit": commit,
+                         "algorithm": "header-source" if header else "two-tap",
+                         "source_codec": settings.get("source_codec", "bf16"),
+                         "force_direct": settings["force_direct"], "k_order": settings.get("k_order", "channel-major"),
+                         "header_spread": settings.get("header_source_spread"),
+                         "psnr_vs_native": case["image_vs_original"]["psnr_unit_range"],
+                         "integer_partial_vectors": sum(row["integer_partial_vectors"] for row in case["calls"]),
+                         "direct_reuse_partial_vectors": (sum(row["direct_reuse_partial_vectors"] for row in case["calls"])
+                                                           if five else None),
+                         "source_values_max_observed": sum(row["source_values_max_observed"] for row in ledger),
+                         "source_payload_bytes": sum(row.get("source_payload_bytes", 0) for row in ledger)})
+            ledgers.extend({"campaign": campaign, "case": case["case"], "call_index": index, **row}
+                           for index, row in enumerate(ledger))
+    contrasts = []
+    for key, (campaign, report, case) in entries.items():
+        settings = report["settings"]
+        direct_key = (*key[:2], True)
+        if not settings["force_direct"] and direct_key in entries:
+            other_name, _, other = entries[direct_key]
+            contrasts.extend(exact_contrast(arrays[key], arrays[direct_key], campaign=campaign,
+                                            reference=other_name, case=case["case"], purpose="selected-direct"))
+            if settings.get("header_source_spread") is not None:
+                if any(a["selected_precision_row_k_n_groups"] != b["selected_precision_row_k_n_groups"]
+                       for a, b in zip(case["calls"], other["calls"])):
+                    raise ValueError("header source precision selection changed between exact paths")
+        elif (not settings["force_direct"] and settings.get("source_codec") == "continuation9"
+              and settings.get("header_source_spread") is not None):
+            raise ValueError("continuation header policy requires a complete selected-direct comparator")
+        if settings.get("temporal_algorithm") != "two-tap":
+            continue
+        baseline = []
+        for name, _, reference in reports:
+            config = reference.get("settings", {})
+            if (reference.get("capture_sha256") != report["capture_sha256"]
+                    or config.get("temporal_algorithm", "full-f2") != "full-f2"
+                    or config.get("k_order", "channel-major") != settings["k_order"]
+                    or config.get("source_codec", "bf16") != "bf16" or config.get("weight_bits") != 7
+                    or not config.get("zero_aware", False) or config.get("headroom_minimum") is not None
+                    or config.get("common_scale_spread") is not None or config.get("header_source_spread") is not None):
+                continue
+            for control in reference.get("cases", []):
+                if control["case"] == "a8-w7":
+                    baseline.append((not config["force_direct"], name, reference, control))
+        if not baseline:
+            raise ValueError("five-product policy requires a matched original raw-source A8/W7 reference")
+        _, other_name, reference, control = sorted(baseline, key=lambda row: row[:2])[0]
+        validate_reference(reference, capture, capture_entry)
+        verify_source(reference, root)
+        audit_case(reference, control, capture)
+        contrasts.extend(exact_contrast(arrays[key], case_arrays(control, attachments, native), campaign=campaign,
+                                        reference=other_name, case=case["case"], purpose="original-A8"))
+    output.mkdir(parents=True, exist_ok=False)
+    write_table(output / "cases.csv", rows)
+    write_table(output / "contrasts.csv", contrasts)
+    write_table(output / "layers.csv", ledgers)
+    summary = {"campaigns": len(current), "cases": len(rows), "exact_array_contrasts": len(contrasts),
+               "archive_provenance": provenance, "limitations": [
+                   "Independent output/geometry/source audit, not a replay of every intermediate activation or individual controller mask",
+                   "Header selection may change precision; only the selected arithmetic path is required to match its direct comparator",
+                   "Five-product comparisons preserve complete matched A8/W7 results, not native BF16 inference",
+                   "Array transactions and representation counts do not measure setup, bank conflicts, cycles or energy",
+               ]}
+    (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    print(json.dumps(summary))
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive", type=Path, required=True)
+    parser.add_argument("--reference-archive", type=Path, action="append", default=[])
+    parser.add_argument("--capture-archive", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    generate(args.archive, args.reference_archive, args.capture_archive, args.output)
+
+
+if __name__ == "__main__":
+    main()
