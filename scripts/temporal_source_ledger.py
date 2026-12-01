@@ -85,6 +85,8 @@ def audit_case(report, case, capture):
                 or row["force_direct"] != settings["force_direct"]
                 or row.get("k_order", "channel-major") != settings.get("k_order", "channel-major")
                 or row.get("source_codec", "bf16") != settings.get("source_codec", "bf16")
+                or (settings.get("source_placement") == "producer"
+                    and row.get("producer_encoder_backend", "torch") != settings.get("source_encoder_backend", "torch"))
                 or row.get("temporal_algorithm", "full-f2") != settings.get("temporal_algorithm", "full-f2")
                 or row.get("source_header_format", "bf16") != settings.get("source_header_format", "bf16")
                 or row.get("source_encoding_placement", "window") != settings.get("source_placement", "window")):
