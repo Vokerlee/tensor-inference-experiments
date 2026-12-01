@@ -18,6 +18,8 @@ from temporal_convolution import convolution, prepare
 from winograd_streaming import use_product_backend
 from continuation_grid import use_source_encoder_backend, use_source_receiver_backend
 from wan_encoded_history import changed_residuals
+from affine_temporal_execution import validate_costs as validate_affine_costs
+from prepared_tensor_state import describe as prepared_tensor_state
 
 
 def encoded_history_context(model, prepared, record, capture, args, bits):
@@ -34,7 +36,9 @@ def encoded_history_context(model, prepared, record, capture, args, bits):
                    source_codec=args.source_codec, source_header_format=args.source_header_format,
                    source_placement=args.source_placement, producer_pixel_batch=args.producer_pixel_batch,
                    producer_maximum_group=args.producer_maximum_group,
-                   five_setup_budget_vectors=args.five_setup_budget_vectors)
+                   five_setup_budget_vectors=args.five_setup_budget_vectors,
+                   affine_setup_budget_vectors=args.affine_setup_budget_vectors,
+                   affine_vector_update_cost=args.affine_vector_update_cost)
     return changed_residuals(model, prepared, maximum, record, convolution_options=options, retained_bits=args.cache_bits, packed_receiver=args.packed_cache_receiver, plain_int8=args.cache_plain_int8)
 
 
@@ -43,7 +47,8 @@ def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aw
             singleton_bits, headroom_policy, common_scale_spread=None,
             common_scale_boundary="containing", source_codec="bf16", source_header_format="bf16",
             source_placement="window", producer_pixel_batch=4096, share_source_ranges=False,
-            producer_maximum_group=32, header_source_spread=None, five_setup_budget_vectors=0):
+            producer_maximum_group=32, header_source_spread=None, five_setup_budget_vectors=0,
+            affine_setup_budget_vectors=0, affine_vector_update_cost=0.):
     original = {name: layer.forward for name, layer in layers.items()}
 
     def replacement(name, layer):
@@ -60,7 +65,9 @@ def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aw
                                         share_source_ranges=share_source_ranges,
                                         producer_maximum_group=producer_maximum_group,
                                         header_source_spread=header_source_spread,
-                                        five_setup_budget_vectors=five_setup_budget_vectors)
+                                        five_setup_budget_vectors=five_setup_budget_vectors,
+                                        affine_setup_budget_vectors=affine_setup_budget_vectors,
+                                        affine_vector_update_cost=affine_vector_update_cost)
             record["calls"].append({"layer": name, "input_shape": list(values.shape),
                                     "cache_shape": list(cache_x.shape) if cache_x is not None else None,
                                     "output_shape": list(output.shape), **stats})
@@ -96,12 +103,16 @@ def main():
                         help="explicit own-engine Torch C++ adapter when selecting the engine backend")
     parser.add_argument("--source-encoder-backend", choices=("torch", "engine"), default="torch")
     parser.add_argument("--source-receiver-backend", choices=("torch", "engine"), default="torch")
-    parser.add_argument("--temporal-algorithm", choices=("full-f2", "two-tap", "hybrid"), default="full-f2",
+    parser.add_argument("--temporal-algorithm", choices=("full-f2", "two-tap", "hybrid", "affine"), default="full-f2",
                         help="two-tap preserves fixed precision; hybrid improves only the headroom selector's fallback")
     parser.add_argument("--tile-batch", type=int, default=2048)
     parser.add_argument("--force-direct", action="store_true")
     parser.add_argument("--five-setup-budget-vectors", type=int, default=0,
                         help="require aggregate saved vectors above this ISA cost hint before loading an extra sum plane")
+    parser.add_argument("--affine-setup-budget-vectors", type=int, default=0,
+                        help="affine admission cost hint in abstract saved-vector equivalents")
+    parser.add_argument("--affine-vector-update-cost", type=float, default=0.,
+                        help="abstract vector-equivalent correction cost; not measured chip energy")
     parser.add_argument("--zero-aware", action="store_true")
     parser.add_argument("--headroom-minimum", type=int, choices=(6, 7, 8),
                         help="retain INT8 direct fallback; lower precision only for cheaper legal transforms")
@@ -155,8 +166,14 @@ def main():
             or args.source_codec != 'continuation9' or args.source_placement != 'producer'
             or args.k_order != 'tap-major' or args.source_header_format != 'class12'
             or args.producer_maximum_group != 128 or args.weight_bits != 7
-            or args.temporal_algorithm not in ('two-tap', 'hybrid') or set(args.bits or [8]) != {8}):
-        parser.error('encoded history requires native products/encoder/receiver, producer9/class12/G128, tap-major A8/W7 and five/hybrid')
+            or args.temporal_algorithm not in ('two-tap', 'hybrid', 'affine') or set(args.bits or [8]) != {8}):
+        parser.error('encoded history requires native products/encoder/receiver, producer9/class12/G128, tap-major A8/W7 and five/hybrid/affine')
+    try:
+        validate_affine_costs(args.affine_setup_budget_vectors, args.affine_vector_update_cost)
+    except ValueError as error:
+        parser.error(str(error))
+    if args.temporal_algorithm != "affine" and (args.affine_setup_budget_vectors or args.affine_vector_update_cost):
+        parser.error("affine cost hints require --temporal-algorithm affine")
     if args.tile_batch < 1:
         parser.error("positive tile batch required")
     if args.five_setup_budget_vectors < 0 or (args.five_setup_budget_vectors and args.temporal_algorithm != "two-tap"):
@@ -176,7 +193,14 @@ def main():
             or args.headroom_policy != "dynamic" or args.header_source_spread is not None
             or args.common_scale_spread is not None):
         parser.error("hybrid mode requires --headroom-minimum and the unchanged dynamic selector")
-    if args.temporal_algorithm == "two-tap":
+    if args.temporal_algorithm == "affine":
+        if (args.header_source_spread is not None or args.common_scale_spread is not None
+                or args.headroom_minimum is not None or args.singleton_bits is not None
+                or args.headroom_policy != "dynamic" or args.weight_bits != 7
+                or set(args.bits or [8]) != {8}):
+            parser.error("affine mode preserves fixed A8/W7 without other precision overrides")
+        args.bits, args.zero_aware = [8], True
+    elif args.temporal_algorithm == "two-tap":
         if (args.header_source_spread is not None or args.common_scale_spread is not None
                 or args.headroom_minimum is not None or args.singleton_bits is not None
                 or args.headroom_policy != "dynamic"):
@@ -221,7 +245,9 @@ def main():
               and layer.stride == layer.dilation == (1, 1, 1) and layer.groups == 1}
     args.output.mkdir(parents=True, exist_ok=False)
     report = {
-        "schema": 1, "kind": ("wan-encoded-history-decoder" if args.source_history == 'encoded-frames'
+        "schema": 1, "kind": ("wan-affine-encoded-history-decoder" if args.temporal_algorithm == "affine" and args.source_history == "encoded-frames"
+                                else "wan-affine-product-decoder" if args.temporal_algorithm == "affine"
+                                else "wan-encoded-history-decoder" if args.source_history == 'encoded-frames'
                                 else "wan-hybrid-product-decoder" if args.temporal_algorithm == "hybrid"
                                 else "wan-five-product-decoder" if args.temporal_algorithm == "two-tap"
                                 else "wan-producer-header-selected-decoder" if args.header_source_spread is not None
@@ -238,6 +264,8 @@ def main():
                      "source_encoder_backend": args.source_encoder_backend,
                      "source_receiver_backend": args.source_receiver_backend,
                      "five_setup_budget_vectors": args.five_setup_budget_vectors,
+                     "affine_setup_budget_vectors": args.affine_setup_budget_vectors,
+                     "affine_vector_update_cost": args.affine_vector_update_cost,
                      "tile_batch": args.tile_batch, "force_direct": args.force_direct,
                      "zero_aware": args.zero_aware,
                      "headroom_minimum": args.headroom_minimum,
@@ -262,7 +290,8 @@ def main():
             "common_scale_source.py", "producer_grid_winograd.py", "continuation_codec.py",
             "header_temporal_source.py",
             "two_tap_temporal.py",
-            "hybrid_temporal.py",
+            "hybrid_temporal.py", "affine_temporal.py", "affine_temporal_execution.py",
+            "prepared_tensor_state.py",
             "range_class_headers.py", "continuation_grid.py", "temporal_source_encoding.py",
             "encoded_frame_history.py", "wan_encoded_history.py", "packed_causal_frame.py")},
         "cases": [], "limitations": [
@@ -299,6 +328,8 @@ def main():
     write_json(path, report)
     prepared = {name: prepare(layer.weight, bits=args.weight_bits, order=args.k_order,
                               algorithm=args.temporal_algorithm) for name, layer in layers.items()}
+    report["prepared_weight_reference_state"] = prepared_tensor_state(prepared)
+    write_json(path, report)
     for bits in dict.fromkeys(args.bits or [6, 7, 8]):
         prefix = "auto" if args.headroom_policy == "dynamic" else "weights"
         boundary = "-nearest" if args.common_scale_boundary == "nearest" else ""
@@ -320,6 +351,8 @@ def main():
                 minimum_bits=args.headroom_minimum, singleton_bits=args.singleton_bits,
                 headroom_policy=args.headroom_policy, common_scale_spread=args.common_scale_spread,
                 five_setup_budget_vectors=args.five_setup_budget_vectors,
+                affine_setup_budget_vectors=args.affine_setup_budget_vectors,
+                affine_vector_update_cost=args.affine_vector_update_cost,
                 common_scale_boundary=args.common_scale_boundary, source_codec=args.source_codec,
                 source_header_format=args.source_header_format,
                 source_placement=args.source_placement, producer_pixel_batch=args.producer_pixel_batch,
