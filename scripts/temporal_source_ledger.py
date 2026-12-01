@@ -20,6 +20,10 @@ def expected_counts(original, settings):
     placement = settings.get("source_placement", "window")
     header = settings.get("source_header_format", "bf16")
     shared = settings.get("share_source_ranges", False)
+    receiver = settings.get("source_receiver_backend", "torch")
+    if receiver not in ("torch", "engine") or (receiver == "engine" and (
+            codec != "continuation9" or placement != "producer" or header_source is not None)):
+        raise ValueError("native receiving requires ordinary producer continuation grids")
     expected = {"receiver_raw_groups_quantized": requested if codec == "bf16" else 0}
     if header_source is not None or settings.get("temporal_algorithm") in ("two-tap", "hybrid"):
         expected["source_header_plan_groups" if header_source is not None else "source_plan_row_k_groups"] = groups * (time // 2)
@@ -56,6 +60,8 @@ def expected_counts(original, settings):
                         source_payload_bytes=payload, source_bf16_bytes_equivalent=2 * source_values,
                         receiver_groups_from_headers=requested, receiver_values_recoded=requested * 256,
                         receiver_source_cells_requested=frames * batch * height * width * 9 * channels // cell_width)
+        if receiver == "engine":
+            expected["receiver_cell_index_bytes_materialized"] = frames * groups * (256 // cell_width) * 8
     else:
         raise ValueError("unsupported source placement")
     return expected
@@ -86,7 +92,8 @@ def audit_case(report, case, capture):
                 or row.get("k_order", "channel-major") != settings.get("k_order", "channel-major")
                 or row.get("source_codec", "bf16") != settings.get("source_codec", "bf16")
                 or (settings.get("source_placement") == "producer"
-                    and row.get("producer_encoder_backend", "torch") != settings.get("source_encoder_backend", "torch"))
+                    and (row.get("producer_encoder_backend", "torch") != settings.get("source_encoder_backend", "torch")
+                         or row.get("producer_receiver_backend", "torch") != settings.get("source_receiver_backend", "torch")))
                 or row.get("temporal_algorithm", "full-f2") != settings.get("temporal_algorithm", "full-f2")
                 or row.get("source_header_format", "bf16") != settings.get("source_header_format", "bf16")
                 or row.get("source_encoding_placement", "window") != settings.get("source_placement", "window")):

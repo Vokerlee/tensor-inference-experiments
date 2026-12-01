@@ -63,8 +63,8 @@ class SourceReader:
         return candidates
 
     def encoded_window(self, positions, *, first_frame, frames):
-        if self.grid is None:
-            raise ValueError("a producer-encoded source is required")
+        if self.grid is None or source_receiver_backend() == "engine":
+            raise ValueError("explicit encoded windows require the Torch producer receiver")
         cells = self.grid.windows(positions, first_frame=first_frame, frames=frames, block=self.block)
         self.statistics["receiver_source_cells_requested"] += frames * positions.numel() * 9 * self.grid.shape[1] // self.grid.group
         return cells
