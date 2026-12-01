@@ -23,9 +23,10 @@ class AffinePlan:
     direct_vectors: torch.Tensor
     core_vectors: torch.Tensor
     correction_vectors: torch.Tensor
+    aligned_maxima: torch.Tensor
 
 
-def plan(codes, exponents, block=256, *, mode='sum-only'):
+def plan(codes, exponents, block=256, *, mode='sum-only', require_original_int8=True):
     """Shift each selected transform plane by one integer per row/K group.
 
     ``sum-only`` changes only b+c, needing at most one vector correction.
@@ -39,7 +40,10 @@ def plan(codes, exponents, block=256, *, mode='sum-only'):
     active = grouped.ne(0).any(-1)
     shifts = torch.where(active, exponents-anchor[None], 0)
     aligned = grouped.long() << shifts.clamp(0, 31)[..., None]
-    bounded = (shifts <= 31).all(0) & (aligned.abs().amax((0, 3)) <= 127)
+    bounded = (shifts <= 31).all(0)
+    aligned_maxima = aligned.abs().amax(-1)
+    if require_original_int8:
+        bounded &= aligned_maxima.amax(0) <= 127
     low, high = transformed.amin(-1), transformed.amax(-1)
     offset = torch.div(low+high, 2, rounding_mode='floor')
     offset = torch.where((low >= -127) & (high <= 127), 0, offset)
@@ -52,7 +56,7 @@ def plan(codes, exponents, block=256, *, mode='sum-only'):
     direct = pair_cost(a,b)+pair_cost(b,c)+pair_cost(c,d)
     core = centered.ne(0).any(-1).sum(0)
     correction = offset.ne(0).sum(0)
-    return AffinePlan(anchor, centered, offset, legal, ordinary, direct, core, correction)
+    return AffinePlan(anchor, centered, offset, legal, ordinary, direct, core, correction, aligned_maxima)
 
 
 def integer_oracle(source, weights, affine):
@@ -91,6 +95,9 @@ class AffineWeights:
     eligible: torch.Tensor
     ordinary_eligible: torch.Tensor
     block: int
+    original_l1_max: torch.Tensor
+    transformed_l1_max: torch.Tensor
+    centered_l1_max: torch.Tensor
 
 
 def prepare_weights(codes, exponents, block=256):
@@ -105,7 +112,10 @@ def prepare_weights(codes, exponents, block=256):
     offset = torch.where((low >= -127) & (high <= 127), 0, offset)
     centered = transformed - offset[:, :, None]
     allowed = centered.abs().amax((0, 2, 3)) <= 127
-    return AffineWeights(centered, offset, centered.sum(2), allowed, validated.eligible, block)
+    original = codes.reshape(3, -1, block, codes.shape[-1]).long()
+    return AffineWeights(centered, offset, centered.sum(2), allowed, validated.eligible, block,
+                         original.abs().sum(2).amax(-1), transformed.abs().sum(2).amax(-1),
+                         centered.abs().sum(2).amax(-1))
 
 
 def affine_weight_oracle(source_plan, prepared):
@@ -130,3 +140,34 @@ def affine_weight_oracle(source_plan, prepared):
     if (numerator % 2).any():
         raise ValueError('integer F2 numerator must be even')
     return numerator // 2, core, source_correction, weight_correction
+
+
+def exact_fp32_mask(source_plan, prepared):
+    """Sufficient scalar bounds for all integer products/additions in FP32.
+
+    This permits wider scale-aligned originals while every *issued* operand
+    remains INT8. It also checks the direct path, so equality is to its FP32
+    per-K result, not only to an exact mathematical convolution. Source and
+    weight exponents are already restricted to[-50,50] by their validators.
+    No output product is computed to make this decision.
+    """
+    centered = source_plan.transformed
+    offsets = source_plan.offsets
+    original = centered + offsets[..., None]
+    core_bound = centered.abs().amax(-1) * prepared.centered_l1_max[:, None]
+    source_correction = offsets.abs() * prepared.sums.abs().amax(-1)[:, None]
+    input_sums = original.sum(-1)
+    weight_correction = input_sums.abs() * prepared.offsets.abs().amax(-1)[:, None]
+    product_bound = original.abs().amax(-1) * prepared.transformed_l1_max[:, None]
+    direct_bound = torch.stack([
+        (source_plan.aligned_maxima[index:index+3] * prepared.original_l1_max[:, None]).sum(0)
+        for index in range(2)])
+    first_numerator = 2*product_bound[0] + product_bound[1] + product_bound[2]
+    second_numerator = product_bound[1] + product_bound[2] + 2*product_bound[3]
+    limit = 1 << 24
+    return (source_plan.eligible & prepared.eligible[None]
+            & ((core_bound+source_correction) <= limit).all(0)
+            & (weight_correction <= limit).all(0)
+            & (product_bound <= limit).all(0)
+            & (direct_bound <= limit).all(0)
+            & (first_numerator <= limit) & (second_numerator <= limit))
