@@ -49,14 +49,24 @@ class SourceReader:
                                    source_byte_scope="one supplied padded native-call source",
                                    receiver_source_cells_requested=0)
 
+    def encoded_window(self, positions, *, first_frame, frames):
+        if self.grid is None:
+            raise ValueError("a producer-encoded source is required")
+        cells = self.grid.windows(positions, first_frame=first_frame, frames=frames, block=self.block)
+        self.statistics["receiver_source_cells_requested"] += frames * positions.numel() * 9 * self.grid.shape[1] // self.grid.group
+        return cells
+
+    def record_recoding(self, groups):
+        self.statistics["receiver_groups_from_headers"] += groups
+        self.statistics["receiver_values_recoded"] += groups * self.block
+
     def read(self, positions, *, height, width, first_frame, frames, widths):
         widths = tuple(dict.fromkeys(widths))
         if not widths or any(bits not in (6, 7, 8) for bits in widths) or frames not in (3, 4):
             raise ValueError("nonempty supported precision candidates and three/four source frames required")
         cells = None
         if self.grid is not None:
-            cells = self.grid.windows(positions, first_frame=first_frame, frames=frames, block=self.block)
-            self.statistics["receiver_source_cells_requested"] += frames * positions.numel() * 9 * self.grid.shape[1] // self.grid.group
+            cells = self.encoded_window(positions, first_frame=first_frame, frames=frames)
         else:
             values = spatial_rows(self.source, positions, height, width, first_frame, frames, order=self.order)
             # A constant fourth zero is an encoder-interface placeholder for
@@ -94,7 +104,6 @@ class SourceReader:
             else:
                 codes, exponent = quantize_cells(cells, bits, block=self.block)
                 groups = frames * positions.numel() * exponent.shape[-1]
-                self.statistics["receiver_groups_from_headers"] += groups
-                self.statistics["receiver_values_recoded"] += groups * self.block
+                self.record_recoding(groups)
             candidates[bits] = (codes, exponent)
         return candidates
