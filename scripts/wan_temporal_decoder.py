@@ -20,7 +20,8 @@ from temporal_convolution import convolution, prepare
 @contextmanager
 def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aware, minimum_bits,
             singleton_bits, headroom_policy, common_scale_spread=None,
-            common_scale_boundary="containing", source_codec="bf16", source_header_format="bf16"):
+            common_scale_boundary="containing", source_codec="bf16", source_header_format="bf16",
+            source_placement="window", producer_pixel_batch=4096):
     original = {name: layer.forward for name, layer in layers.items()}
 
     def replacement(name, layer):
@@ -32,7 +33,8 @@ def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aw
                                         headroom_policy=headroom_policy,
                                         common_scale_spread=common_scale_spread,
                                         common_scale_boundary=common_scale_boundary, source_codec=source_codec,
-                                        source_header_format=source_header_format)
+                                        source_header_format=source_header_format,
+                                        source_placement=source_placement, producer_pixel_batch=producer_pixel_batch)
             record["calls"].append({"layer": name, "input_shape": list(values.shape),
                                     "cache_shape": list(cache_x.shape) if cache_x is not None else None,
                                     "output_shape": list(output.shape), **stats})
@@ -78,12 +80,23 @@ def main():
                         help="nearest resolves the outer half-step to the legal INT7 endpoint")
     parser.add_argument("--source-codec", choices=("bf16", "cells8", "continuation9"), default="bf16",
                         help="continuation9 regenerates raw-RNE candidates from packed source cells")
-    parser.add_argument("--source-header-format", choices=("bf16", "class12"), default="bf16",
+    parser.add_argument("--source-header-format", choices=("bf16", "class12"),
                         help="class12 preserves containing POT scales with integer-only receiver headers")
+    parser.add_argument("--source-placement", choices=("window", "producer"), default="window")
+    parser.add_argument("--k-order", choices=("channel-major", "tap-major"),
+                        help="producer mode defaults to complete tap-major channel cells")
+    parser.add_argument("--producer-pixel-batch", type=int, default=4096)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    args.k_order = args.k_order or ("tap-major" if args.source_placement == "producer" else "channel-major")
+    args.source_header_format = args.source_header_format or ("class12" if args.source_placement == "producer" else "bf16")
     if args.tile_batch < 1:
         parser.error("positive tile batch required")
+    if args.producer_pixel_batch < 2 or args.producer_pixel_batch % 2:
+        parser.error("positive even producer pixel batch required")
+    if args.source_placement == "producer" and (args.source_codec == "bf16" or args.k_order != "tap-major"
+                                                or args.source_header_format != "class12"):
+        parser.error("producer mode requires encoded source, tap-major order and class12 headers")
     if args.source_header_format == "class12" and args.source_codec == "bf16":
         parser.error("packed source headers require --source-codec cells8 or continuation9")
     if args.common_scale_spread is None and args.common_scale_boundary != "containing":
@@ -138,6 +151,8 @@ def main():
                      "common_scale_boundary": args.common_scale_boundary,
                      "source_codec": args.source_codec,
                      "source_header_format": args.source_header_format,
+                     "source_placement": args.source_placement, "k_order": args.k_order,
+                     "producer_pixel_batch": args.producer_pixel_batch,
                      "K": 256, "N": 128}, "eligible_layers": list(layers),
         "source_sha256": {name: digest(ROOT / "scripts" / name) for name in (
             "wan_temporal_decoder.py", "temporal_convolution.py", "causal_video_samples.py",
@@ -145,7 +160,7 @@ def main():
             "winograd_input_encoding.py", "winograd_streaming.py", "activation_pilot.py",
             "sana_decoder_feedback.py", "zero_aware_temporal.py", "headroom_temporal.py",
             "common_scale_source.py", "producer_grid_winograd.py", "continuation_codec.py",
-            "range_class_headers.py")},
+            "range_class_headers.py", "continuation_grid.py", "temporal_source_encoding.py")},
         "cases": [], "limitations": [
             "All selected decoder 3x3x3 convolutions change, including singleton native chunks",
             "Per-frame spatial-window/K scaling is not a globally encoded shared producer format",
@@ -159,8 +174,9 @@ def main():
             "Reference may encode several candidates; candidate encoding/guard work must be charged separately",
             "Common-scale mode rounds stored INT8 codes, with a conservative header certificate; it is not raw-source INT7 quantization",
             "Common-scale reference recomputes magnitude headers and recodes all pairs before N reuse; oracle assertions remain instrumented",
-            "Continuation cells are encoded after spatial lowering here; payload savings do not demonstrate persistent producer-cache compression",
+            "Window-mode cells are encoded after lowering; producer mode encodes one supplied padded native-call source, not persistent graph cache state",
             "Encoded payload includes optional packed side bits and selected BF16/range-class headers; raw values remain alive for other consumers here",
+            "Changing K order also changes prepared weight quantizer groups; compare matched late and producer controls at the same order",
         ],
     }
     path = args.output / "report.json"
@@ -170,7 +186,7 @@ def main():
         raise ValueError("native full-video decoder no longer matches captured reference")
     report["native_matches_capture"] = True
     write_json(path, report)
-    prepared = {name: prepare(layer.weight, bits=args.weight_bits) for name, layer in layers.items()}
+    prepared = {name: prepare(layer.weight, bits=args.weight_bits, order=args.k_order) for name, layer in layers.items()}
     for bits in dict.fromkeys(args.bits or [6, 7, 8]):
         prefix = "auto" if args.headroom_policy == "dynamic" else "weights"
         boundary = "-nearest" if args.common_scale_boundary == "nearest" else ""
@@ -186,7 +202,8 @@ def main():
                      minimum_bits=args.headroom_minimum, singleton_bits=args.singleton_bits,
                      headroom_policy=args.headroom_policy, common_scale_spread=args.common_scale_spread,
                      common_scale_boundary=args.common_scale_boundary, source_codec=args.source_codec,
-                     source_header_format=args.source_header_format):
+                     source_header_format=args.source_header_format,
+                     source_placement=args.source_placement, producer_pixel_batch=args.producer_pixel_batch):
             raw = model.decode(latent, return_dict=False)[0].float().cpu().numpy()
         arrays_path = args.output / f"{case['case']}.npz"
         np.savez_compressed(arrays_path, raw=raw, images=images(raw))
