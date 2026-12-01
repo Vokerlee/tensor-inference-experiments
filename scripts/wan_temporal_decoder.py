@@ -18,14 +18,14 @@ from temporal_convolution import convolution, prepare
 
 
 @contextmanager
-def changed(layers, prepared, record, *, bits, tile_batch, force_direct):
+def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aware):
     original = {name: layer.forward for name, layer in layers.items()}
 
     def replacement(name, layer):
         def forward(values, cache_x=None):
             source = padded_source(values, cache_x, layer._padding)
             output, stats = convolution(source, prepared[name], layer.bias, bits=bits,
-                                        tile_batch=tile_batch, force_direct=force_direct)
+                                        tile_batch=tile_batch, force_direct=force_direct, zero_aware=zero_aware)
             record["calls"].append({"layer": name, "input_shape": list(values.shape),
                                     "cache_shape": list(cache_x.shape) if cache_x is not None else None,
                                     "output_shape": list(output.shape), **stats})
@@ -58,6 +58,7 @@ def main():
     parser.add_argument("--weight-bits", type=int, choices=(6, 7, 8), default=7)
     parser.add_argument("--tile-batch", type=int, default=2048)
     parser.add_argument("--force-direct", action="store_true")
+    parser.add_argument("--zero-aware", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.tile_batch < 1:
@@ -91,21 +92,22 @@ def main():
         "capture_sha256": digest(capture_path), "baseline_sha256": capture["baseline"]["sha256"],
         "settings": {"activation_bits": args.bits or [6, 7, 8], "weight_bits": args.weight_bits,
                      "tile_batch": args.tile_batch, "force_direct": args.force_direct,
+                     "zero_aware": args.zero_aware,
                      "K": 256, "N": 128}, "eligible_layers": list(layers),
         "source_sha256": {name: digest(ROOT / "scripts" / name) for name in (
             "wan_temporal_decoder.py", "temporal_convolution.py", "causal_video_samples.py",
             "temporal_source_screen.py", "exact_temporal_winograd.py", "probe_temporal_weight_guard.py",
             "winograd_input_encoding.py", "winograd_streaming.py", "activation_pilot.py",
-            "sana_decoder_feedback.py")},
+            "sana_decoder_feedback.py", "zero_aware_temporal.py")},
         "cases": [], "limitations": [
             "All selected decoder 3x3x3 convolutions change, including singleton native chunks",
             "Per-frame spatial-window/K scaling is not a globally encoded shared producer format",
             "Guarded lowering is exact relative to its matched encoded direct products, not native BF16",
-            "Reference direct fallback still issues zero-source products; zero-aware scheduling is separate",
+            "Zero-aware reference compacts active rows only when explicitly selected; hardware queue costs remain separate",
             "INT6/7 codes occupy INT8 containers; K512 is not assumed",
             "Prepared direct and transformed weight copies increase payload and residency needs",
             "Full video fidelity on one resized clip is not generative task quality or energy",
-            "FP32 temporal transforms/epilogues are numerical references, not a measured hardware pipeline",
+            "Integer input transforms and FP32 inverse/dequantization are numerical references, not a measured hardware pipeline",
         ],
     }
     path = args.output / "report.json"
@@ -121,7 +123,7 @@ def main():
         report["cases"].append(case)
         write_json(path, report)
         with changed(layers, prepared, case, bits=bits, tile_batch=args.tile_batch,
-                     force_direct=args.force_direct):
+                     force_direct=args.force_direct, zero_aware=args.zero_aware):
             raw = model.decode(latent, return_dict=False)[0].float().cpu().numpy()
         arrays_path = args.output / f"{case['case']}.npz"
         np.savez_compressed(arrays_path, raw=raw, images=images(raw))
