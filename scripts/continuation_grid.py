@@ -1,0 +1,97 @@
+"""Encode each supplied NCTHW source pixel once before spatial-window reuse.
+
+Codes and continuation bits are channel-contiguous; range headers are packed
+globally across pixels. Windows use tap-major K order and complete channel
+cells. This oracle preserves matched late RNE candidates, not arbitrary BF16
+vector consumers, persistent cross-call cache state or physical SRAM timing.
+"""
+
+from dataclasses import dataclass
+from math import gcd, prod
+
+import torch
+import torch.nn.functional as functional
+
+from continuation_codec import EncodedCells, encode as encode_cells
+from range_class_headers import RangeHeaders, classes, gather12, pack12
+
+
+@dataclass(frozen=True)
+class ProducerCells:
+    codes: torch.Tensor
+    continuation: torch.Tensor | None
+    headers: torch.Tensor
+    shape: tuple[int, ...]
+    group: int
+
+    def statistics(self):
+        side = 0 if self.continuation is None else self.continuation.numel()
+        values = prod(self.shape)
+        return {"producer_source_values": values, "producer_observed_cells": values // self.group,
+                "producer_cell_channels": self.group, "producer_code_bytes": self.codes.numel(),
+                "producer_continuation_bytes": side, "producer_header_bytes": self.headers.numel(),
+                "producer_payload_bytes": self.codes.numel() + side + self.headers.numel(),
+                "producer_bf16_bytes_equivalent": values * 2,
+                "producer_scope": "one supplied padded native-call source, before window reuse"}
+
+    def windows(self, positions, *, first_frame, frames, block=256):
+        batch, channels, time, height, width = self.shape
+        out_height, out_width = height - 2, width - 2
+        if (positions.dtype != torch.int64 or positions.ndim != 1 or positions.numel() < 1
+                or positions.device != self.codes.device or (positions < 0).any()
+                or (positions >= batch * out_height * out_width).any()
+                or frames < 1 or first_frame < 0 or first_frame + frames > time
+                or block not in (128, 256) or block % self.group):
+            raise ValueError("valid native spatial positions, frames and aligned physical K required")
+        example = positions // (out_height * out_width)
+        top, left = positions // out_width % out_height, positions % out_width
+        offsets = torch.arange(3, device=positions.device)
+        temporal = torch.arange(first_frame, first_frame + frames, device=positions.device)
+        pixel = ((example[None, :, None, None] * time + temporal[:, None, None, None]) * height
+                 + top[None, :, None, None] + offsets[None, None, :, None]) * width
+        pixel = pixel + left[None, :, None, None] + offsets[None, None, None, :]
+        codes = self.codes[pixel].reshape(frames, positions.numel(), 9 * channels)
+        padding = (-codes.shape[-1]) % block
+        codes = functional.pad(codes, (0, padding))
+        side = None
+        if self.continuation is not None:
+            side = self.continuation[pixel].reshape(frames, positions.numel(), 9 * channels // 8)
+            side = functional.pad(side, (0, padding // 8))
+        channel_cells = channels // self.group
+        cell = pixel[..., None] * channel_cells + torch.arange(channel_cells, device=pixel.device)
+        headers = gather12(self.headers, cell, prod(self.shape) // self.group)
+        headers = headers.reshape(frames, positions.numel(), 9 * channel_cells)
+        headers = functional.pad(headers, (0, padding // self.group))
+        # Repacking gathered headers is oracle materialization. A deployed
+        # reader can combine the selected integer headers directly.
+        return EncodedCells(codes, side, RangeHeaders(pack12(headers), headers.shape[-1]), self.group)
+
+
+def encode(source, *, pixel_batch=4096, with_continuation=True):
+    if (source.dtype != torch.bfloat16 or source.ndim != 5 or min(source.shape) < 1
+            or min(source.shape[2:]) < 3 or source.shape[1] % 16
+            or not isinstance(pixel_batch, int) or pixel_batch < 2 or pixel_batch % 2
+            or not torch.isfinite(source).all()):
+        raise ValueError("finite padded NCTHW BF16, C divisible16 and positive even pixel batch required")
+    batch, channels, time, height, width = source.shape
+    group = gcd(32, channels)
+    count = batch * time * height * width
+    codes = torch.empty(count, channels, device=source.device, dtype=torch.int8)
+    side = (torch.empty(count, channels // 8, device=source.device, dtype=torch.uint8)
+            if with_continuation else None)
+    cell_count = count * channels // group
+    headers = torch.empty(3 * ((cell_count + 1) // 2), device=source.device, dtype=torch.uint8)
+    for first in range(0, count, pixel_batch):
+        last = min(first + pixel_batch, count)
+        index = torch.arange(first, last, device=source.device)
+        x, y = index % width, index // width % height
+        frame, example = index // (width * height) % time, index // (width * height * time)
+        values = source[example, :, frame, y, x]
+        encoded = encode_cells(values, group=group, with_continuation=with_continuation)
+        codes[first:last] = encoded.codes
+        if side is not None:
+            side[first:last] = encoded.continuation
+        packed = pack12(classes(encoded.headers.maximum).reshape(-1))
+        offset = 3 * ((first * channels // group) // 2)
+        headers[offset:offset + packed.numel()] = packed
+    return ProducerCells(codes, side, headers, tuple(source.shape), group)
