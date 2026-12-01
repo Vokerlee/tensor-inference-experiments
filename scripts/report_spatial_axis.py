@@ -54,6 +54,9 @@ def audit_calls(report, case):
                 or call['minimum_bits'] != minimum or call['force_direct'] != forced
                 or any(call.get(name) != value for name, value in geometry.items())):
             raise ValueError('spatial interface, source or geometry count changed')
+        if ('post_scale_scalar_multiplications' in call
+                and call['post_scale_scalar_multiplications'] != batch * height * width * outputs * groups):
+            raise ValueError('post-block weight-scale operation count changed')
         counts = call['algorithm_row_k_n_groups']
         if (set(counts) != {'four', 'five', 'direct'} or min(counts.values()) < 0
                 or sum(counts.values()) != all_groups
