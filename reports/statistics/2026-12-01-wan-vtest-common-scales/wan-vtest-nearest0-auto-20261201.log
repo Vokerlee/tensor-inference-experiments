@@ -1,0 +1,11 @@
+The config attributes {'clip_output': False} were passed to AutoencoderKLWan, but are not expected and will be ignored. Please verify your config.json configuration file.
+common0-nearest-w7 10 convolutions
+common0-nearest-w7 20 convolutions
+common0-nearest-w7 30 convolutions
+common0-nearest-w7 40 convolutions
+common0-nearest-w7 50 convolutions
+common0-nearest-w7 60 convolutions
+common0-nearest-w7 70 convolutions
+common0-nearest-w7 80 convolutions
+common0-nearest-w7 90 convolutions
+common0-nearest-w7 {'rmse': 0.006057188683611392, 'mean_error': 0.00022215313381618925, 'maximum_absolute_error': 0.150390625, 'relative_mse': 0.00012966438346932006, 'psnr_unit_range': 44.35457795392583, 'identical': False}
