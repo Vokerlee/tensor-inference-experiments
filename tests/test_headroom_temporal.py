@@ -45,3 +45,17 @@ def test_mixed_candidates_preserve_matched_selected_direct_output_across_k_group
     actual, _ = evaluate(candidates, weights)
     direct, _ = evaluate(candidates, weights, force_direct=True)
     torch.testing.assert_close(actual, direct, rtol=0, atol=0)
+
+
+def test_prepared_weight_control_can_lower_precision_even_when_current_source_rejects_fast_path():
+    source = torch.ones(4, 2, 256)
+    source[3] = 1024
+    candidates = {bits: encode_source(source, bits) for bits in (8, 7)}
+    weights = prepare(torch.ones(3, 256, 7, dtype=torch.int8), torch.zeros(1, 7, dtype=torch.int32))
+    _, _, dynamic = select(candidates, weights)
+    _, _, prepared_only = select(candidates, weights, policy="weights-only")
+    assert not dynamic.any()
+    assert torch.equal(prepared_only, torch.full_like(prepared_only, 7))
+    _, stats = evaluate(candidates, weights, policy="weights-only")
+    assert stats["selected_precision_row_k_groups"]["7-static"] == 2
+    assert stats["fast_rows_per_group"] == [0]
