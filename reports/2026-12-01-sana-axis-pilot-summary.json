@@ -1,0 +1,23 @@
+{
+  "campaigns": 1,
+  "complete_cases": 5,
+  "per_input_metrics": 5,
+  "call_ledgers": 100,
+  "exact_array_contrasts": 2,
+  "archive_provenance": [
+    {
+      "archive": "2026-12-01-winograd-scale-formats",
+      "index_sha256": "e297af9919da4200a894e02711e251f49e87fddd980cfb320eb97242359408b1"
+    },
+    {
+      "archive": "2026-12-01-sana-axis-pilot",
+      "index_sha256": "8114283984644d954a37e249e51aa5315ec869feda21d195e2796e8a074b64f2"
+    }
+  ],
+  "limitations": [
+    "Complete arrays and geometry/source checks do not certify every intermediate activation",
+    "Missing matched four-product cases are not silently treated as full hybrid identity witnesses",
+    "Pixel fidelity is not task/perceptual population quality",
+    "Interface capacities and work counts are not target timing, traffic or energy"
+  ]
+}
