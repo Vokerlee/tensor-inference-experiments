@@ -84,10 +84,13 @@ def main():
                         help='nonnegative saved-vector setup hint for fixed-precision five-product cases')
     parser.add_argument('--minimum-channels', type=int, default=0,
                         help='explicit shape-only inclusion control; all eligible layers by default')
+    parser.add_argument('--minimum-outputs', type=int, default=0,
+                        help='match prior decoder studies by retaining narrow output layers in native arithmetic')
     parser.add_argument('--case', action='append', choices=tuple(POLICIES), required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    if args.count < 1 or args.tile_batch < 1 or args.minimum_channels < 0 or len(set(args.case)) != len(args.case):
+    if (args.count < 1 or args.tile_batch < 1 or min(args.minimum_channels, args.minimum_outputs) < 0
+            or len(set(args.case)) != len(args.case)):
         parser.error('positive count/tile size, nonnegative inclusion bound and unique cases required')
     if args.five_setup_budget_vectors < 0 or (args.five_setup_budget_vectors
             and any(POLICIES[case][0] != 'two-tap' for case in args.case)):
@@ -109,7 +112,7 @@ def main():
     model = AutoencoderDC.from_pretrained(directory, subfolder='vae', torch_dtype=torch.bfloat16)
     model.eval().requires_grad_(False).to('cuda')
     layers = {name: layer for name, layer in eligible(model.decoder).items()
-              if layer.in_channels >= args.minimum_channels}
+              if layer.in_channels >= args.minimum_channels and layer.out_channels >= args.minimum_outputs}
     native = ENGINE / 'build/libtensor_inference_engine_torch.so'
     report = {
         'schema': 1, 'kind': 'sana-guarded-spatial-axis-decoder', 'model': 'dc-ae-sana-decoder',
@@ -138,6 +141,7 @@ def main():
         ],
     }
     report['settings']['five_setup_budget_vectors'] = args.five_setup_budget_vectors
+    report['settings']['minimum_outputs'] = args.minimum_outputs
 
     def decode(values):
         tensor = torch.from_numpy(values).to('cuda', torch.bfloat16)
