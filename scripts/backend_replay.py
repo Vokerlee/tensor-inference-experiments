@@ -13,7 +13,7 @@ import numpy as np
 
 BACKENDS = ('product_backend', 'source_encoder_backend', 'source_receiver_backend')
 DEFAULTS = {'product_backend': 'torch', 'source_encoder_backend': 'torch', 'source_receiver_backend': 'torch',
-            'five_setup_budget_vectors': 0, 'source_history': 'raw'}
+            'five_setup_budget_vectors': 0, 'source_history': 'raw', 'cache_bits': 8}
 IDENTITY = ('kind', 'model', 'torch', 'gpu', 'checkpoint', 'input_sha256', 'capture_sha256',
             'baseline_sha256', 'eligible_layers')
 
