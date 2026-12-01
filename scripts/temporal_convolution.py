@@ -15,6 +15,7 @@ from zero_aware_temporal import direct_one, evaluate as evaluate_zero_aware
 from headroom_temporal import evaluate as evaluate_headroom
 from common_scale_source import prepare as prepare_common, evaluate as evaluate_common
 from temporal_source_encoding import SourceReader
+from header_temporal_source import plan as plan_headers, evaluate as evaluate_headers
 
 
 @dataclass(frozen=True)
@@ -65,7 +66,7 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                 common_scale_boundary: str = "containing", source_codec: str = "bf16",
                 source_header_format: str = "bf16", source_placement: str = "window",
                 producer_pixel_batch: int = 4096, share_source_ranges: bool = False,
-                producer_maximum_group: int = 32):
+                producer_maximum_group: int = 32, header_source_spread: int | None = None):
     if (source.ndim != 5 or source.shape[1] != weights.channels or min(source.shape[2:]) < 3
             or bits not in (6, 7, 8) or tile_batch < 1 or not torch.isfinite(source).all()):
         raise ValueError("finite causally padded source and supported source format required")
@@ -81,6 +82,11 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
     if common_scale_boundary not in ("containing", "nearest") or (common_scale_spread is None
                                                                  and common_scale_boundary != "containing"):
         raise ValueError("boundary policy requires common-scale source control")
+    if header_source_spread is not None and (header_source_spread not in (0, 1, 2)
+            or bits != 8 or not zero_aware or source_placement != "producer"
+            or adaptive_minimum_bits is not None or singleton_bits is not None
+            or common_scale_spread is not None or headroom_policy != "dynamic"):
+        raise ValueError("header-only selection requires an encoded producer, zero-aware A8 and spread0..2")
     reader = SourceReader(source, block=weights.windows[0].block, order=weights.order,
                           codec=source_codec, header_format=source_header_format,
                           placement=source_placement, pixel_batch=producer_pixel_batch,
@@ -107,6 +113,10 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                      common_scale_boundary=common_scale_boundary,
                      source_header_groups_reduced=0, source_values_recoded=0,
                      selected_precision_row_k_n_groups={"8-direct": 0, "common7-fast": 0})
+    if header_source_spread is not None:
+        stats.update(header_source_spread=header_source_spread,
+                     source_header_plan_groups=0,
+                     selected_precision_row_k_n_groups={"8-direct": 0, "header7-fast": 0})
     for first in range(0, time, 2):
         paired = first + 1 < time
         frames = 4 if paired else 3
@@ -117,9 +127,17 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
             widths = [current_bits]
             if paired and adaptive_minimum_bits is not None:
                 widths.extend(range(7, adaptive_minimum_bits - 1, -1))
-            candidates = reader.read(positions, height=height, width=width, first_frame=first,
-                                     frames=frames, widths=widths)
-            codes, exponents = candidates[current_bits]
+            header_plan = None
+            if paired and header_source_spread is not None:
+                cells = reader.encoded_window(positions, first_frame=first, frames=frames)
+                header_plan = plan_headers(cells.headers, group=cells.group,
+                                           block=weights.windows[0].block,
+                                           maximum_spread=header_source_spread)
+                stats["source_header_plan_groups"] += header_plan.eligible.numel()
+            else:
+                candidates = reader.read(positions, height=height, width=width, first_frame=first,
+                                         frames=frames, widths=widths)
+                codes, exponents = candidates[current_bits]
             common = None
             if paired and common_scale_spread is not None:
                 common = prepare_common(codes, exponents, block=weights.windows[0].block,
@@ -130,7 +148,12 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
             for index, window in enumerate(weights.windows):
                 column = index * 128
                 if paired:
-                    if common is not None:
+                    if header_plan is not None:
+                        result, current = evaluate_headers(cells, header_plan, window, force_direct=force_direct)
+                        reader.record_recoding(header_plan.original_exponents.numel())
+                        for label, count in current["selected_precision_row_k_groups"].items():
+                            stats["selected_precision_row_k_n_groups"][label] += count
+                    elif common is not None:
                         result, current = evaluate_common(common, window, force_direct=force_direct)
                         for label, count in current["selected_precision_row_k_groups"].items():
                             stats["selected_precision_row_k_n_groups"][label] += count
@@ -157,7 +180,8 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                     groups = codes.shape[1] * exponents.shape[-1]
                     stats["integer_partial_vectors"] += issued
                     stats["direct_rows_k_n_groups"] += groups
-                    if adaptive_minimum_bits is not None or common_scale_spread is not None:
+                    if (adaptive_minimum_bits is not None or common_scale_spread is not None
+                            or header_source_spread is not None):
                         stats["selected_precision_row_k_n_groups"]["8-direct"] += groups
     if bias is not None:
         output += bias.float()
