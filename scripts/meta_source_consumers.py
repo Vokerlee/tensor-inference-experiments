@@ -52,8 +52,16 @@ class SourceConsumers(TorchDispatchMode):
         input_ids = {row['storage'] for row in inputs}
         mutable = func._schema.is_mutable
         alias_only = bool(outputs) and not mutable and all(row['storage'] in input_ids for row in outputs)
+        options = {}
+        arguments = {item.name: value for item, value in zip(func._schema.arguments, args)}
+        arguments.update(kwargs)
+        for name, value in arguments.items():
+            leaves = tree_flatten(value)[0]
+            if not any(isinstance(item, torch.Tensor) for item in leaves):
+                options[name] = value if all(isinstance(item, (str, int, float, bool, type(None))) for item in leaves) else str(value)
         self.events.append({'id': index, 'operation': str(func), 'inputs': inputs, 'outputs': outputs,
                             'mutable': mutable, 'alias_only': alias_only,
+                            'operator_options': options,
                             'convolution_call': self._stack[-1] if self._stack else None})
         return result
 
