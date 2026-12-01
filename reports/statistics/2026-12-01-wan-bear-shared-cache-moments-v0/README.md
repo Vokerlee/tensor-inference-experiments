@@ -1,0 +1,13 @@
+# Shared cache residual moments: bear, v0
+
+This initial three-layer screen has no matched uniform5/6 controls. It is retained for complete experiment history; use the all-paired reports for stronger comparisons. Source snapshot51fe6569 and engineca44233 are advertised under snapshot/shared-cache-moments-v0-2026-12-01 and snapshot/strict-receiver-validation-2026-12-01. The engine source tree is identical to reviewed8fbecbe.
+
+Preserves native BF16 source samples by reference to the matching capture archive, immutable checkpoint identity, source hashes, every code/scale/basis/eigenvalue/moment/output-error NPZ, logs and all five tested bases: constant, weight-sign and principal rank1/2/4. The basis uses receiving W7 weights only, shared over both future temporal taps and every spatial position/output column. This reuses established low-rank and mean residual-correction principles; it is not a novelty claim.
+
+An independent NumPy audit directly rounds the original BF16 values, rebuilds physically padded K256 W7 weights, checks principal invariant subspaces and spectra without requiring identical eigenvector signs, reconstructs all moment codes/scales, and recomputes local output-error arrays and recorded costs. The archive is restored into a fresh directory and re-audited before publication. audit/summary.json lists complete checks and, when available, audit/uniform-comparisons.csv provides matched rate/error comparisons.
+
+At G128 the proposed code/moment/header rates are4.15625,4.21875 and4.34375 bits/value for ranks1,2,4. Uniform4/5/6/8 rates are4.09375/5.09375/6.09375/8.09375. Moment formats, coefficient movement, physical padding and vector throughput are unimplemented and not included in these payload rates. Basis and output-coefficient capacity and vector-operation counts remain explicit fields, not free hardware work. INT8 moment containers are actual oracle tensors; no packed native moment cache or output epilogue is claimed.
+
+Every extra matrix multiplication belongs to offline weight preparation or error evaluation. Runtime moment generation is a bounded scalar/vector projection; its cost must still fit the producer cadence. This local FP64 screen excludes final A8 receiving rounding and nonlinear full-network trajectories. It establishes no full-model quality, target timing, energy, bank-feasibility or calibration-free global error guarantee.
+
+Reproduce scripts/probe_cache_residual_moments.py with the matching native capture. Verify scripts/report_cache_residual_moments.py using this archive and the matching capture archive. Capture archive: 2026-12-01-wan-temporal-controls.
