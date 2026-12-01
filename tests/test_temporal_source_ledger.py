@@ -1,0 +1,40 @@
+"""Producer headers, odd packing and N-independent observations are audited."""
+
+from pathlib import Path
+import sys
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from temporal_source_ledger import audit_case, expected_counts
+
+
+@pytest.mark.parametrize("corrupt", ["producer_header_bytes", "source_cell_groups_observed", "source_values_max_observed"])
+def test_producer_payload_counts_global_odd_header_pairs_and_no_per_n_reobservation(corrupt):
+    original = {"layer": "conv", "temporal_candidate": True, "input_shape": [1, 48, 3, 3, 5],
+                "cache_shape": None, "output_shape": [1, 256, 3, 3, 5]}
+    settings = {"source_codec": "continuation9", "source_header_format": "class12", "source_placement": "producer",
+                "k_order": "tap-major", "headroom_minimum": 7, "zero_aware": True, "force_direct": False,
+                "producer_maximum_group": 256}
+    expected = expected_counts(original, settings)
+    assert expected["producer_header_bytes"] == 789  #525 twelve-bit cells, odd final pair
+    row = {**original, **expected, "K": 256, "N": 128, "force_direct": False,
+           "reference_zero_products_not_elided": False, "source_codec": "continuation9",
+           "source_header_format": "class12", "source_encoding_placement": "producer", "k_order": "tap-major",
+           "fast_rows_k_n_groups": 30, "direct_rows_k_n_groups": 90, "integer_partial_vectors": 400,
+           "selected_precision_row_k_n_groups": {"8-direct": 90, "8-fast": 0, "7-fast": 30, "6-fast": 0}}
+    report, case, capture = {"settings": settings}, {"calls": [row]}, {"calls": [original]}
+    audit_case(report, case, capture)
+    row[corrupt] *= 2
+    with pytest.raises(ValueError, match="source ledger mismatch"):
+        audit_case(report, case, capture)
+
+
+def test_stronger_raw_range_baseline_keeps_candidate_work_but_shares_observation():
+    original = {"input_shape": [1, 48, 3, 3, 5], "output_shape": [1, 256, 3, 3, 5]}
+    settings = {"headroom_minimum": 7}
+    repeated = expected_counts(original, settings)
+    shared = expected_counts(original, {**settings, "share_source_ranges": True})
+    assert repeated["receiver_raw_groups_quantized"] == shared["receiver_raw_groups_quantized"] == 330
+    assert shared["activation_groups_observed"] == 210
+    assert repeated["activation_groups_observed"] == 330
