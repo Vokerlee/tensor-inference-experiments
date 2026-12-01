@@ -70,16 +70,18 @@ class PackedFrame:
                              self.shape, self.group, self.encoder_backend)
 
 
-def compress(frame, bits):
+def compress(frame, bits, *, preserve_original_rounding=True):
     """Quantize once at cache birth; retain the exact source on exponent overflow.
 
     The range header describes the approximate cached tensor, not the original
     values. The continuation sidecar is unnecessary for an exact integer/POT
-    tensor. Width8 preserves the existing source9 contract unchanged instead.
+    tensor. Width8 preserves the existing source9 contract by default; an
+    explicit false preserve_original_rounding provides the ordinary INT8-cache
+    control, with no future rounding information about the original source.
     """
     if bits not in range(2, 9) or not isinstance(frame, ProducerCells) or frame.continuation is None:
         raise ValueError('continuation source frame and cache width2..8 required')
-    if bits == 8:
+    if bits == 8 and preserve_original_rounding:
         return frame
     count = prod(frame.shape)
     cells = EncodedCells(frame.codes.reshape(1, count), frame.continuation.reshape(1, count // 8),
