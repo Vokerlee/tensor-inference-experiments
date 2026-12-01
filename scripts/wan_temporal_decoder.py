@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Change actual Wan decoder convolutions and preserve complete video outputs."""
+
+import argparse
+from contextlib import contextmanager
+import json
+import os
+from pathlib import Path
+
+from huggingface_hub import snapshot_download
+import numpy as np
+import torch
+
+from activation_pilot import ENGINE, ROOT, digest, revision, write_json
+from causal_video_samples import padded_source
+from sana_decoder_feedback import metrics
+from temporal_convolution import convolution, prepare
+
+
+@contextmanager
+def changed(layers, prepared, record, *, bits, tile_batch, force_direct):
+    original = {name: layer.forward for name, layer in layers.items()}
+
+    def replacement(name, layer):
+        def forward(values, cache_x=None):
+            source = padded_source(values, cache_x, layer._padding)
+            output, stats = convolution(source, prepared[name], layer.bias, bits=bits,
+                                        tile_batch=tile_batch, force_direct=force_direct)
+            record["calls"].append({"layer": name, "input_shape": list(values.shape),
+                                    "cache_shape": list(cache_x.shape) if cache_x is not None else None,
+                                    "output_shape": list(output.shape), **stats})
+            if len(record["calls"]) % 10 == 0:
+                print(record["case"], len(record["calls"]), "convolutions", flush=True)
+            return output
+        return forward
+
+    try:
+        for name, layer in layers.items():
+            layer.forward = replacement(name, layer)
+        yield
+    finally:
+        for name, layer in layers.items():
+            layer.forward = original[name]
+
+
+def images(raw):
+    values = torch.from_numpy(raw).bfloat16()
+    return (values * .5 + .5).clamp(0, 1).float().numpy().transpose(0, 2, 3, 4, 1)
+
+
+@torch.inference_mode()
+def main():
+    from diffusers import AutoencoderKLWan
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--capture", type=Path, required=True)
+    parser.add_argument("--bits", type=int, action="append", choices=(6, 7, 8))
+    parser.add_argument("--weight-bits", type=int, choices=(6, 7, 8), default=7)
+    parser.add_argument("--tile-batch", type=int, default=2048)
+    parser.add_argument("--force-direct", action="store_true")
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    if args.tile_batch < 1:
+        parser.error("positive tile batch required")
+    capture_path = args.capture / "report.json"
+    capture = json.loads(capture_path.read_text())
+    if capture["status"] != "complete" or digest(args.capture / "baseline.npz") != capture["baseline"]["sha256"]:
+        raise ValueError("complete unchanged native capture required")
+    with np.load(args.capture / "baseline.npz", allow_pickle=False) as data:
+        latent = torch.from_numpy(data["latent"].copy()).to("cuda", torch.bfloat16)
+        reference = data["raw"].copy()
+    torch.set_num_threads(8)
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction = False
+    checkpoint = capture["checkpoint"]
+    directory = Path(snapshot_download(checkpoint["repository"], revision=checkpoint["revision"],
+                                       allow_patterns=["vae/*"], local_files_only=True))
+    model = AutoencoderKLWan.from_pretrained(directory, subfolder="vae", torch_dtype=torch.bfloat16)
+    model.eval().requires_grad_(False).to("cuda")
+    if any(digest(directory / name) != expected for name, expected in checkpoint["files_sha256"].items()):
+        raise ValueError("checkpoint files differ from native capture")
+    layers = {name: layer for name, layer in model.decoder.named_modules()
+              if isinstance(layer, torch.nn.Conv3d) and layer.kernel_size == (3, 3, 3)
+              and layer.stride == layer.dilation == (1, 1, 1) and layer.groups == 1}
+    args.output.mkdir(parents=True, exist_ok=False)
+    report = {
+        "schema": 1, "kind": "wan-temporal-integer-decoder", "status": "running",
+        "experiments": revision(ROOT), "engine": revision(ENGINE), "torch": torch.__version__,
+        "gpu": torch.cuda.get_device_name(), "checkpoint": checkpoint,
+        "capture_sha256": digest(capture_path), "baseline_sha256": capture["baseline"]["sha256"],
+        "settings": {"activation_bits": args.bits or [6, 7, 8], "weight_bits": args.weight_bits,
+                     "tile_batch": args.tile_batch, "force_direct": args.force_direct,
+                     "K": 256, "N": 128}, "eligible_layers": list(layers),
+        "source_sha256": {name: digest(ROOT / "scripts" / name) for name in (
+            "wan_temporal_decoder.py", "temporal_convolution.py", "causal_video_samples.py",
+            "temporal_source_screen.py", "exact_temporal_winograd.py", "probe_temporal_weight_guard.py",
+            "winograd_input_encoding.py", "winograd_streaming.py", "activation_pilot.py",
+            "sana_decoder_feedback.py")},
+        "cases": [], "limitations": [
+            "All selected decoder 3x3x3 convolutions change, including singleton native chunks",
+            "Per-frame spatial-window/K scaling is not a globally encoded shared producer format",
+            "Guarded lowering is exact relative to its matched encoded direct products, not native BF16",
+            "Reference direct fallback still issues zero-source products; zero-aware scheduling is separate",
+            "INT6/7 codes occupy INT8 containers; K512 is not assumed",
+            "Prepared direct and transformed weight copies increase payload and residency needs",
+            "Full video fidelity on one resized clip is not generative task quality or energy",
+            "FP32 temporal transforms/epilogues are numerical references, not a measured hardware pipeline",
+        ],
+    }
+    path = args.output / "report.json"
+    write_json(path, report)
+    native = model.decode(latent, return_dict=False)[0].float().cpu().numpy()
+    if not np.array_equal(native, reference):
+        raise ValueError("native full-video decoder no longer matches captured reference")
+    report["native_matches_capture"] = True
+    write_json(path, report)
+    prepared = {name: prepare(layer.weight, bits=args.weight_bits) for name, layer in layers.items()}
+    for bits in dict.fromkeys(args.bits or [6, 7, 8]):
+        case = {"case": f"a{bits}-w{args.weight_bits}", "status": "running", "calls": []}
+        report["cases"].append(case)
+        write_json(path, report)
+        with changed(layers, prepared, case, bits=bits, tile_batch=args.tile_batch,
+                     force_direct=args.force_direct):
+            raw = model.decode(latent, return_dict=False)[0].float().cpu().numpy()
+        arrays_path = args.output / f"{case['case']}.npz"
+        np.savez_compressed(arrays_path, raw=raw, images=images(raw))
+        case.update(status="complete", arrays=str(arrays_path.resolve().relative_to(ROOT)),
+                    arrays_sha256=digest(arrays_path), raw_vs_original=metrics(raw, reference),
+                    image_vs_original=metrics(images(raw), images(reference)))
+        write_json(path, report)
+        os.sync()
+        print(case["case"], case["image_vs_original"], flush=True)
+    report["status"] = "complete"
+    write_json(path, report)
+
+
+if __name__ == "__main__":
+    main()
