@@ -21,7 +21,7 @@ def test_halfway_neighborhoods_recover_direct_rounding_at_every_coarser_grid():
     source = torch.zeros(values.numel(), 32, dtype=torch.bfloat16)
     source[:, 0], source[:, -1] = values.bfloat16(), 127
     cells = encode(source)
-    assert (cells.maximum == 127).all()
+    assert (cells.headers.maximum == 127).all()
     for shift in range(10):
         exponents = torch.full((source.shape[0], 1), shift, dtype=torch.int32)
         actual = recode(cells, exponents, block=32)
@@ -35,12 +35,12 @@ def test_halfway_neighborhoods_recover_direct_rounding_at_every_coarser_grid():
     assert (cells.codes.float() / 2).round()[0, 0] == 0
 
 
-def test_all_finite_bf16_patterns_continue_correctly_across_all_coarser_shifts():
+@pytest.mark.parametrize("header_format", ["bf16", "class12"])
+def test_all_finite_bf16_patterns_continue_correctly_across_all_coarser_shifts(header_format):
     values = torch.arange(65536, dtype=torch.int32).to(torch.uint16).view(torch.bfloat16)
     values = values[torch.isfinite(values)][:, None]
-    cells = encode(values, group=1)
-    from winograd_input_encoding import scale_exponents
-    fine = scale_exponents(cells.maximum, 8)
+    cells = encode(values, group=1, header_format=header_format)
+    fine = cells.headers.exponents(8)
     for shift in range(1, 10):
         target = fine + shift
         actual = recode(cells, target, block=1)
@@ -48,15 +48,16 @@ def test_all_finite_bf16_patterns_continue_correctly_across_all_coarser_shifts()
 
 
 @pytest.mark.parametrize("bits", list(range(2, 9)))
-def test_complete_cell_regrouping_preserves_direct_receiver_quantization(bits):
+@pytest.mark.parametrize("header_format", ["bf16", "class12"])
+def test_complete_cell_regrouping_preserves_direct_receiver_quantization(bits, header_format):
     generator = torch.Generator().manual_seed(1601)
     values = torch.randn(4, 7, 512, generator=generator).bfloat16()
     values[0] = 0
-    cells = encode(values)
+    cells = encode(values, header_format=header_format)
     codes, exponents = quantize(cells, bits, block=256)
     torch.testing.assert_close(codes, reference(values, exponents, 256), rtol=0, atol=0)
-    assert cells.payload_bytes == values.numel() * 19 // 16
-    assert cells.payload_bytes / (2 * values.numel()) == .59375
+    expected = .59375 if header_format == "bf16" else .5859375
+    assert cells.payload_bytes / (2 * values.numel()) == expected
 
 
 def test_finer_receiver_grid_and_fragmented_source_cells_are_rejected():
