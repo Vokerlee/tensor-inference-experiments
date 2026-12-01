@@ -101,27 +101,33 @@ def test_common_scale_reuses_source_headers_across_n_and_keeps_native_tail(bound
     torch.testing.assert_close(actual[:, :, -1:], tail, rtol=0, atol=0)
 
 
-def test_packed_continuation_cells_preserve_dynamic_outputs_and_precision_decisions():
+@pytest.mark.parametrize("header_format", ["bf16", "class12"])
+def test_packed_continuation_cells_preserve_dynamic_outputs_and_precision_decisions(header_format):
     generator = torch.Generator().manual_seed(1613)
     source = torch.randn(1, 33, 5, 2, 3, generator=generator).bfloat16()
     padded = padded_source(source, None, (1, 1, 1, 1, 2, 0))
     weights = prepare(torch.randn(7, 33, 3, 3, 3, generator=generator), bits=7)
     arguments = dict(bits=8, tile_batch=4, zero_aware=True, adaptive_minimum_bits=6)
     original, old = convolution(padded, weights, **arguments)
-    encoded, current = convolution(padded, weights, **arguments, source_codec="continuation9")
+    encoded, current = convolution(padded, weights, **arguments, source_codec="continuation9",
+                                   source_header_format=header_format)
     torch.testing.assert_close(encoded, original, rtol=0, atol=0)
     for key in ("selected_precision_row_k_n_groups", "integer_partial_vectors", "fast_rows_k_n_groups"):
         assert old[key] == current[key]
-    assert current["source_payload_bytes"] / current["source_bf16_bytes_equivalent"] == .59375
+    expected_ratio = .59375 if header_format == "bf16" else .5859375
+    assert current["source_payload_bytes"] / current["source_bf16_bytes_equivalent"] == expected_ratio
     assert current["receiver_groups_from_headers"] == old["activation_groups_observed"]
 
 
-def test_plain_source_cells_use_smaller_payload_when_continuation_is_unnecessary():
+@pytest.mark.parametrize("header_format", ["bf16", "class12"])
+def test_plain_source_cells_use_smaller_payload_when_continuation_is_unnecessary(header_format):
     source = torch.ones(1, 7, 3, 2, 3, dtype=torch.bfloat16)
     padded = padded_source(source, None, (1, 1, 1, 1, 2, 0))
     weights = prepare(torch.ones(7, 7, 3, 3, 3))
     arguments = dict(bits=8, zero_aware=True, adaptive_minimum_bits=7)
-    actual, stats = convolution(padded, weights, **arguments, source_codec="cells8")
+    actual, stats = convolution(padded, weights, **arguments, source_codec="cells8",
+                                source_header_format=header_format)
     expected, _ = convolution(padded, weights, **arguments)
     torch.testing.assert_close(actual, expected, rtol=0, atol=0)
-    assert stats["source_payload_bytes"] / stats["source_bf16_bytes_equivalent"] == .53125
+    expected_ratio = .53125 if header_format == "bf16" else .5234375
+    assert stats["source_payload_bytes"] / stats["source_bf16_bytes_equivalent"] == expected_ratio
