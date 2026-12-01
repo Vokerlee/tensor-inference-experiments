@@ -136,6 +136,21 @@ def audit_case(report, case, capture):
                     or not row["integer_partial_vectors"] <= row["direct_reuse_partial_vectors"] <= 3 * time * groups
                     or (settings["force_direct"] and row["integer_partial_vectors"] != row["direct_reuse_partial_vectors"])):
                 raise ValueError("five-product direct reuse contract changed")
+            if "five_setup_budget_vectors" in settings:
+                budget = settings["five_setup_budget_vectors"]
+                planes = row["selected_shared_weight_planes"]
+                rejected = row["setup_rejected_k_n_groups"]
+                potential = row["candidate_saved_vectors_before_setup"]
+                saved = row["direct_reuse_partial_vectors"] - row["integer_partial_vectors"]
+                tiles = (time // 2 * ceil(batch * height * width / settings["tile_batch"])
+                         * ceil(9 * channels / 256) * ceil(outputs / 128))
+                if (row["five_setup_budget_vectors"] != budget or min(budget, planes, rejected, potential) < 0
+                        or planes + rejected > tiles or fast > planes * settings["tile_batch"]
+                        or (settings["force_direct"] and (planes or rejected or saved))
+                        or (not settings["force_direct"] and (
+                            saved > potential or potential - saved > budget * rejected
+                            or (planes and saved <= budget * planes) or (not planes and saved)))):
+                    raise ValueError("five-product setup saving/selection contract changed")
         ledgers.append({"layer": row["layer"], "output_frames": time,
                         "input_channels": channels, "output_height": height, "output_width": width,
                         "raw_padded_source_bytes": 2 * batch * channels * (time + 2) * (height + 2) * (width + 2),
