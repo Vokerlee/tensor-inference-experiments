@@ -22,7 +22,7 @@ def encode_source(values: torch.Tensor, bits: int, block: int = 256):
     return codes.reshape(padded.shape), exponents
 
 
-def inspect_source(codes: torch.Tensor, exponents: torch.Tensor, block: int = 256):
+def aligned_source(codes: torch.Tensor, exponents: torch.Tensor, block: int = 256):
     if (codes.dtype != torch.int8 or codes.ndim != 3 or codes.shape[0] != 4
             or min(codes.shape) < 1 or block not in (128, 256) or codes.shape[-1] % block
             or (codes == -128).any() or exponents.dtype != torch.int32
@@ -42,6 +42,11 @@ def inspect_source(codes: torch.Tensor, exponents: torch.Tensor, block: int = 25
     active = active.int()
     direct = active[0] + 2 * active[1] + 2 * active[2] + active[3]
     fast = transformed.ne(0).any(-1).sum(0)
+    return anchor, transformed, eligible, direct, fast
+
+
+def inspect_source(codes: torch.Tensor, exponents: torch.Tensor, block: int = 256):
+    _, _, eligible, direct, fast = aligned_source(codes, exponents, block)
     return eligible, direct, fast
 
 
