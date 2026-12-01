@@ -1,0 +1,4 @@
+campaign,case,source_commit,algorithm,source_codec,force_direct,k_order,header_spread,psnr_vs_native,integer_partial_vectors,direct_reuse_partial_vectors,source_values_max_observed,source_payload_bytes
+wan-vtest-hybrid-auto6-20261201,auto6-w7,2e04febe8dea4da32a1ad63db3b228939cd152e1,hybrid,bf16,False,tap-major,,42.810054523151734,102064174,125496432,9084469248,0
+wan-vtest-hybrid-auto7-20261201,auto7-w7,2e04febe8dea4da32a1ad63db3b228939cd152e1,hybrid,bf16,False,tap-major,,44.18923734590468,107424224,125496432,9084469248,0
+wan-vtest-hybrid-auto8-20261201,auto8-w7,2e04febe8dea4da32a1ad63db3b228939cd152e1,hybrid,bf16,False,tap-major,,45.21407709118001,116912479,125496432,9084469248,0
