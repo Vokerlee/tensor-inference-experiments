@@ -63,3 +63,18 @@ def test_exact_factor_paths_keep_a8_outputs_with_borders_k_n_and_tails(height):
     assert torch.equal(actual.view(torch.int16), five.view(torch.int16))
     assert stats["integer_partial_vectors"] <= previous["integer_partial_vectors"] <= control["integer_partial_vectors"]
     assert sum(stats["algorithm_row_k_n_groups"].values()) == 3 * ((height + 1) // 2) * 2 * 2
+
+
+@pytest.mark.parametrize("format,limit", [("linear", 63), ("linear", 42), ("dyadic3", 63)])
+def test_common_weight_scales_keep_matched_direct_outputs_across_k_n_and_odd_tail(format, limit):
+    generator = torch.Generator().manual_seed(49881)
+    source = torch.randn(1, 87, 5, 3, generator=generator).bfloat16()
+    weight = torch.randn(129, 87, 3, 3, generator=generator)
+    prepared = prepare(weight, algorithm="factored", weight_format=format, weight_limit=limit)
+    actual, stats = convolution(source, prepared, tile_batch=4)
+    direct, _ = convolution(source, prepared, tile_batch=4, force_direct=True)
+    assert torch.equal(actual.view(torch.int16), direct.view(torch.int16))
+    assert stats["post_scale_scalar_multiplications"] == 5 * 3 * 129 * 2
+    assert stats["integer_partial_vectors"] <= stats["direct_reuse_partial_vectors"]
+    if limit == 42:
+        assert all(window.full.eligible.all() for window in prepared.windows)
