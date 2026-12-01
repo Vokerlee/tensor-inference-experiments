@@ -1,0 +1,10 @@
+campaign,case,source_commit,algorithm,source_codec,force_direct,k_order,header_spread,psnr_vs_native,integer_partial_vectors,direct_reuse_partial_vectors,source_values_max_observed,source_payload_bytes
+wan-bear-header0-cells8-auto-20261201,header0-w7,5a4a26a8e223f37c1a2ccad8fed71276e3c81d80,header-source,cells8,False,tap-major,0,47.04000925648755,117428117,,861473472,866533470
+wan-bear-header0-continuation9-auto-20261201,header0-w7,5a4a26a8e223f37c1a2ccad8fed71276e3c81d80,header-source,continuation9,False,tap-major,0,47.5877584662556,117432702,,861473472,974217654
+wan-bear-header0-continuation9-direct-20261201,header0-w7,5a4a26a8e223f37c1a2ccad8fed71276e3c81d80,header-source,continuation9,True,tap-major,0,47.5877584662556,125496432,,861473472,974217654
+wan-bear-header1-cells8-auto-20261201,header1-w7,5a4a26a8e223f37c1a2ccad8fed71276e3c81d80,header-source,cells8,False,tap-major,1,44.991056952601795,106805446,,861473472,866533470
+wan-bear-header1-continuation9-auto-20261201,header1-w7,5a4a26a8e223f37c1a2ccad8fed71276e3c81d80,header-source,continuation9,False,tap-major,1,45.51767462360546,106806845,,861473472,974217654
+wan-bear-header1-continuation9-direct-20261201,header1-w7,5a4a26a8e223f37c1a2ccad8fed71276e3c81d80,header-source,continuation9,True,tap-major,1,45.51767462360546,125496432,,861473472,974217654
+wan-bear-header2-cells8-auto-20261201,header2-w7,5a4a26a8e223f37c1a2ccad8fed71276e3c81d80,header-source,cells8,False,tap-major,2,44.57968141363103,104200480,,861473472,866533470
+wan-bear-header2-continuation9-auto-20261201,header2-w7,5a4a26a8e223f37c1a2ccad8fed71276e3c81d80,header-source,continuation9,False,tap-major,2,45.062834466761366,104198629,,861473472,974217654
+wan-bear-header2-continuation9-direct-20261201,header2-w7,5a4a26a8e223f37c1a2ccad8fed71276e3c81d80,header-source,continuation9,True,tap-major,2,45.062834466761366,125496432,,861473472,974217654

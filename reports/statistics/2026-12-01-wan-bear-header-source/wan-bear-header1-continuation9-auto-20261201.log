@@ -1,0 +1,11 @@
+The config attributes {'clip_output': False} were passed to AutoencoderKLWan, but are not expected and will be ignored. Please verify your config.json configuration file.
+header1-w7 10 convolutions
+header1-w7 20 convolutions
+header1-w7 30 convolutions
+header1-w7 40 convolutions
+header1-w7 50 convolutions
+header1-w7 60 convolutions
+header1-w7 70 convolutions
+header1-w7 80 convolutions
+header1-w7 90 convolutions
+header1-w7 {'rmse': 0.00529805263763397, 'mean_error': 1.5132957034640842e-06, 'maximum_absolute_error': 0.0546875, 'relative_mse': 7.320576383463488e-05, 'psnr_unit_range': 45.51767462360546, 'identical': False}
