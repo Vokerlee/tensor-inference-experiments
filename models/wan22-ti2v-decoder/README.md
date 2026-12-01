@@ -45,3 +45,16 @@ assertion: those costs remain unpriced, so the percentages are not energy
 or speedups. One clip is a feasibility witness, not a population/task-quality
 evaluation. [Preserved inputs, outputs, masks and hashes](../../reports/statistics/2026-12-01-wan-temporal-controls)
 include all nine complete video cases and unfavorable outcomes.
+
+## Dynamic precision/path controls,2026-12-01
+
+[Actual full-video co-selection and causal controls](../../reports/2026-12-01-wan-headroom-controls.md)
+retain INT8 direct input unless a lower precision permits a cheaper exact
+temporal transform. Seven-bit-floor co-selection gives47.5100dB/114,222,573
+partial vectors; the simple A7-paired/A8-singleton control gives46.3988dB/
+114,229,954. Six-bit-floor co-selection gives46.3786dB, versus42.6205dB for
+that causal shape-only control at similar conditional work. Full selected-
+direct raw/images match byte for byte. Prepared-weight-only controls and
+independent video conditions remain outstanding; one reused clip does not
+establish generality or target energy savings. Extra candidate encoding,
+range checks and memory/queue costs remain separate.
