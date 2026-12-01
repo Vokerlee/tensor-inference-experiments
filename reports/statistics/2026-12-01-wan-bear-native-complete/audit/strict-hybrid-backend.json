@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "comparisons": [
+    {
+      "campaign": "wan-bear-own-engine-hybrid-20261201",
+      "reference": "wan-bear-hybrid-auto7-20261201",
+      "arrays": [
+        {
+          "case": "auto7-w7",
+          "array": "raw",
+          "shape": [
+            1,
+            3,
+            9,
+            256,
+            256
+          ],
+          "dtype": "float32",
+          "sha256": "0f34647eed7f1c5b522c7e2e469a0d459fa80eb5ed7c9f26e379acf6d07d0d41",
+          "call_ledgers": 90,
+          "bit_identical": true,
+          "changed_backends": {
+            "product_backend": [
+              "torch",
+              "engine"
+            ]
+          }
+        },
+        {
+          "case": "auto7-w7",
+          "array": "images",
+          "shape": [
+            1,
+            9,
+            256,
+            256,
+            3
+          ],
+          "dtype": "float32",
+          "sha256": "64d7ccbd8eedafd4050027bcbf8620dea49d1bbf1fd8edec1c6d9acf6084f516",
+          "call_ledgers": 90,
+          "bit_identical": true,
+          "changed_backends": {
+            "product_backend": [
+              "torch",
+              "engine"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "archive_provenance": [
+    {
+      "archive": "wan-bear-native-complete-evidence-20261201",
+      "index_sha256": "5a6821d420a38e6a5c98835bd650e6c2bdf2245953fe7c71195841097abbc1df"
+    },
+    {
+      "archive": "2026-12-01-wan-bear-hybrid",
+      "index_sha256": "178f3c07cc6803f37bbcafcdaf624b5066dc1270a2b1d46d2df03c2462c71dc4"
+    }
+  ],
+  "limitations": [
+    "Run workload-specific native-capture, geometry and source-encoding audits separately",
+    "Exact complete outputs and aggregate counters do not certify every intermediate activation",
+    "Equivalent numerical backends do not imply target-chip timing or energy"
+  ]
+}
