@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-causal-shape-control-20261201/a6-single8-w7.npz",
+      "archive": "wan-causal-shape-control-20261201/a6-single8-w7.npz",
+      "bytes": 5143543,
+      "sha256": "9b9e7e8fb4090a7cc81f8236e691340de82837859ef1b30261eee887eef39a60",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-causal-shape-control-20261201/a7-single8-w7.npz",
+      "archive": "wan-causal-shape-control-20261201/a7-single8-w7.npz",
+      "bytes": 5126779,
+      "sha256": "e625bc44b70f78e40ae49db177870f22430aa693844ab405a59cd1a4df155865",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-causal-shape-control-20261201.log",
+      "archive": "wan-causal-shape-control-20261201.log",
+      "bytes": 1148,
+      "sha256": "d4ab658ca8ea142f40aa9f9942e08300d2c958e8302fe153e93f9342321b89d2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-headroom6-auto-20261201/auto6-w7.npz",
+      "archive": "wan-headroom6-auto-20261201/auto6-w7.npz",
+      "bytes": 5134738,
+      "sha256": "3c10c2bee8e15d7b50d122a7ae7a9eeea4aab693b48e03e3abd4fc0f290dda8d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-headroom6-auto-20261201.log",
+      "archive": "wan-headroom6-auto-20261201.log",
+      "bytes": 606,
+      "sha256": "e4970ad9718267abfd30c26018b77e9e9a2feb8b7bc8641b1b99b332a61cf8c0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-headroom6-direct-20261201/auto6-w7.npz",
+      "archive": "wan-headroom6-auto-20261201/auto6-w7.npz",
+      "bytes": 5134738,
+      "sha256": "3c10c2bee8e15d7b50d122a7ae7a9eeea4aab693b48e03e3abd4fc0f290dda8d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-headroom6-direct-20261201.log",
+      "archive": "wan-headroom6-auto-20261201.log",
+      "bytes": 606,
+      "sha256": "e4970ad9718267abfd30c26018b77e9e9a2feb8b7bc8641b1b99b332a61cf8c0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-headroom7-auto-20261201/auto7-w7.npz",
+      "archive": "wan-headroom7-auto-20261201/auto7-w7.npz",
+      "bytes": 5131750,
+      "sha256": "53b27f0d8c101a82a90bde26739e12f3425a29039f55fa650f85fac5a97af290",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-headroom7-auto-20261201.log",
+      "archive": "wan-headroom7-auto-20261201.log",
+      "bytes": 609,
+      "sha256": "c54076cadbfb4e022d2555b7a4aeef89b34ae34d764cf49c825173736fb4f9ce",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-headroom7-direct-20261201/auto7-w7.npz",
+      "archive": "wan-headroom7-auto-20261201/auto7-w7.npz",
+      "bytes": 5131750,
+      "sha256": "53b27f0d8c101a82a90bde26739e12f3425a29039f55fa650f85fac5a97af290",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-headroom7-direct-20261201.log",
+      "archive": "wan-headroom7-auto-20261201.log",
+      "bytes": 609,
+      "sha256": "c54076cadbfb4e022d2555b7a4aeef89b34ae34d764cf49c825173736fb4f9ce",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
