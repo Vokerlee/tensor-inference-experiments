@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-heldout-vtest-headroom6-auto-20261201/auto6-w7.npz",
+      "archive": "wan-heldout-vtest-headroom6-auto-20261201/auto6-w7.npz",
+      "bytes": 4911271,
+      "sha256": "435f7cf55a9aa39a304d9f5f2b3287835e46b2289480f4f13850fe6b569d5b87",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-headroom6-direct-20261201/auto6-w7.npz",
+      "archive": "wan-heldout-vtest-headroom6-auto-20261201/auto6-w7.npz",
+      "bytes": 4911271,
+      "sha256": "435f7cf55a9aa39a304d9f5f2b3287835e46b2289480f4f13850fe6b569d5b87",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-headroom7-auto-20261201/auto7-w7.npz",
+      "archive": "wan-heldout-vtest-headroom7-auto-20261201/auto7-w7.npz",
+      "bytes": 4908463,
+      "sha256": "9728b4dd3b99d21faaa3a5b6bd90a50be708a37bef4b9904219c9dcb51b725b6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-headroom7-direct-20261201/auto7-w7.npz",
+      "archive": "wan-heldout-vtest-headroom7-auto-20261201/auto7-w7.npz",
+      "bytes": 4908463,
+      "sha256": "9728b4dd3b99d21faaa3a5b6bd90a50be708a37bef4b9904219c9dcb51b725b6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-shape-20261201/a6-single8-w7.npz",
+      "archive": "wan-heldout-vtest-shape-20261201/a6-single8-w7.npz",
+      "bytes": 4926811,
+      "sha256": "a928197fcbbdeb49affe4f63510bb1ccd560b83984040f8d684063340485280c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-shape-20261201/a7-single8-w7.npz",
+      "archive": "wan-heldout-vtest-shape-20261201/a7-single8-w7.npz",
+      "bytes": 4910741,
+      "sha256": "ab3d8e7f06d2c92d4fa007854adb823f33e3be8dd16c6a0da52d5405eadabb66",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-weights6-20261201/weights6-w7.npz",
+      "archive": "wan-heldout-vtest-weights6-20261201/weights6-w7.npz",
+      "bytes": 4922021,
+      "sha256": "faf6252979cddac8e76a18285035ad3dda7e2abf203667338c6bfbd70a71bd3d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-weights7-20261201/weights7-w7.npz",
+      "archive": "wan-heldout-vtest-weights7-20261201/weights7-w7.npz",
+      "bytes": 4909252,
+      "sha256": "cf820d08eaef7468e214856768102fcd3014213fa5d7ae06dea74d7fb5bb9d1a",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
