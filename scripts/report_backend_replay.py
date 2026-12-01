@@ -10,7 +10,7 @@ from report_headroom_temporal import verify_source
 from report_source_codec import load_archives
 
 
-def generate(archives, pairs, output):
+def generate(archives, pairs, output, *, comparator=compare, comparison_kind='backend'):
     reports, attachments, provenance = load_archives(archives)
     lookup = {name: report for name, _, report in reports}
     if len(lookup) != len(reports):
@@ -21,9 +21,9 @@ def generate(archives, pairs, output):
         first, second = lookup[current], lookup[reference]
         verify_source(first, root)
         verify_source(second, root)
-        rows = compare(first, second, load_arrays(first, attachments), load_arrays(second, attachments))
+        rows = comparator(first, second, load_arrays(first, attachments), load_arrays(second, attachments))
         results.append({'campaign': current, 'reference': reference, 'arrays': rows})
-    document = {'schema': 1, 'comparisons': results, 'archive_provenance': provenance,
+    document = {'schema': 1, 'comparison_kind': comparison_kind, 'comparisons': results, 'archive_provenance': provenance,
                 'limitations': ['Run workload-specific native-capture, geometry and source-encoding audits separately',
                                 'Exact complete outputs and aggregate counters do not certify every intermediate activation',
                                 'Equivalent numerical backends do not imply target-chip timing or energy']}
