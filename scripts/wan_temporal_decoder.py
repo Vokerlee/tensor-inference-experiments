@@ -75,7 +75,7 @@ def main():
                         help="recode stored INT8 sources using header-certified shared headroom")
     parser.add_argument("--common-scale-boundary", choices=("containing", "nearest"), default="containing",
                         help="nearest resolves the outer half-step to the legal INT7 endpoint")
-    parser.add_argument("--source-codec", choices=("bf16", "continuation9"), default="bf16",
+    parser.add_argument("--source-codec", choices=("bf16", "cells8", "continuation9"), default="bf16",
                         help="continuation9 regenerates raw-RNE candidates from packed source cells")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
