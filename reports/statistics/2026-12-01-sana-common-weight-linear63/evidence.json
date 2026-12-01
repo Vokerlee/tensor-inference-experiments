@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "sana-1024-common-weight-linear63-20261201/factored-auto/arrays.npz",
+      "archive": "sana-1024-common-weight-linear63-20261201/factored-auto/arrays.npz",
+      "bytes": 8132886,
+      "sha256": "73b2cb8a5efce908fd8c79469846dfcf943b81cd5abdc69392da696da61d0a17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-common-weight-linear63-20261201/factored-auto/input-0000/arrays.npz",
+      "archive": "sana-1024-common-weight-linear63-20261201/factored-auto/arrays.npz",
+      "bytes": 8132886,
+      "sha256": "73b2cb8a5efce908fd8c79469846dfcf943b81cd5abdc69392da696da61d0a17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-common-weight-linear63-20261201/five-direct/arrays.npz",
+      "archive": "sana-1024-common-weight-linear63-20261201/factored-auto/arrays.npz",
+      "bytes": 8132886,
+      "sha256": "73b2cb8a5efce908fd8c79469846dfcf943b81cd5abdc69392da696da61d0a17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-common-weight-linear63-20261201/five-direct/input-0000/arrays.npz",
+      "archive": "sana-1024-common-weight-linear63-20261201/factored-auto/arrays.npz",
+      "bytes": 8132886,
+      "sha256": "73b2cb8a5efce908fd8c79469846dfcf943b81cd5abdc69392da696da61d0a17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-common-weight-linear63-20261201/original/arrays.npz",
+      "archive": "sana-1024-common-weight-linear63-20261201/original/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-common-weight-linear63-20261201/original/input-0000/arrays.npz",
+      "archive": "sana-1024-common-weight-linear63-20261201/original/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-common-weight-linear63-20261201.log",
+      "archive": "sana-1024-common-weight-linear63-20261201.log",
+      "bytes": 876,
+      "sha256": "e49bdf852be125770128a8d8157758b5c74e23753e0846d013f84e91ae27abf9",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
