@@ -1,0 +1,41 @@
+{
+  "campaigns": 7,
+  "comparison_cases": 12,
+  "exact_array_contrasts": 6,
+  "provenance": [
+    {
+      "campaign": "wan-heldout-vtest-headroom6-auto-20261201",
+      "source_commit": "6c425e9c84bf4b43c0773195cbd125df78c0be6a"
+    },
+    {
+      "campaign": "wan-heldout-vtest-headroom6-direct-20261201",
+      "source_commit": "6c425e9c84bf4b43c0773195cbd125df78c0be6a"
+    },
+    {
+      "campaign": "wan-heldout-vtest-headroom7-auto-20261201",
+      "source_commit": "6c425e9c84bf4b43c0773195cbd125df78c0be6a"
+    },
+    {
+      "campaign": "wan-heldout-vtest-headroom7-direct-20261201",
+      "source_commit": "6c425e9c84bf4b43c0773195cbd125df78c0be6a"
+    },
+    {
+      "campaign": "wan-heldout-vtest-shape-20261201",
+      "source_commit": "6c425e9c84bf4b43c0773195cbd125df78c0be6a"
+    },
+    {
+      "campaign": "wan-heldout-vtest-weights6-20261201",
+      "source_commit": "6c425e9c84bf4b43c0773195cbd125df78c0be6a"
+    },
+    {
+      "campaign": "wan-heldout-vtest-weights7-20261201",
+      "source_commit": "6c425e9c84bf4b43c0773195cbd125df78c0be6a"
+    }
+  ],
+  "limitations": [
+    "Current and uniform output metrics, sources and geometry are independently recalculated",
+    "Selected-direct controls force products after the same lossy precision decisions",
+    "Counts do not regenerate each live guard, price memory/queues, or prove task quality",
+    "Reference may repeat maxima and source guards; candidate counters are not an optimized hardware schedule"
+  ]
+}

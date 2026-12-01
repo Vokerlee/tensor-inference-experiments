@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-heldout-vtest-capture-20261201/baseline.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/baseline.npz",
+      "bytes": 4214485,
+      "sha256": "67cf90be9b96bfed040e6844d524459aecbe37a38412aebe76fe1489b5b444fe",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/frames.rgb",
+      "archive": "wan-heldout-vtest-capture-20261201/frames.rgb",
+      "bytes": 1769472,
+      "sha256": "3a342b92103d4bd1758c93b3af01ede7734e4e251c316576206e95766cebfce1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/installed_autoencoder_kl_wan.py",
+      "archive": "wan-heldout-vtest-capture-20261201/installed_autoencoder_kl_wan.py",
+      "bytes": 52618,
+      "sha256": "2b4ab9e71a221ecc538d196b8dd3bf312972cc2affee5cc3ae1c09b24ffec571",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0044.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0044.npz",
+      "bytes": 353080,
+      "sha256": "8f36491e4c3b438f0496a71edd59116893837e7349eaa1e9e9e9a875d81777ef",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0045.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0045.npz",
+      "bytes": 377515,
+      "sha256": "584277723df0aa1fa3324d957452a12639ee8d3759bace4d99ea88b4e6812b8a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0046.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0046.npz",
+      "bytes": 366788,
+      "sha256": "8c45bfd0867b47be9ef8ae5ba2edad803581b1a3074ad72c0bf0fe49166f5d8d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0047.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0047.npz",
+      "bytes": 376030,
+      "sha256": "26bb7e0c70abc7f878d0057dcfb199eee4d2cb9fd8aa2cfe3c1ad1766bc8a0ac",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0048.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0048.npz",
+      "bytes": 354371,
+      "sha256": "141db7fe69f30334af74247ecb2dffdfa1824d9e1265f680b9f236c5e0932b44",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0049.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0049.npz",
+      "bytes": 360038,
+      "sha256": "e9f5a35757f5928c66da6c32a1fe2aae48e1e110e1c7b27a27702ea757b05e85",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0052.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0052.npz",
+      "bytes": 793709,
+      "sha256": "864b1fb48b7a997ea106ec7ca9c918a76e561172b4ffdad7d93298a179b8382b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0053.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0053.npz",
+      "bytes": 404617,
+      "sha256": "fb076452613eb12defd367ce9669288e6e4c2ee39a0a70edbea769be270afde1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0054.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0054.npz",
+      "bytes": 402629,
+      "sha256": "4d09443d310bf743b177260afc0812dfd250574a7dbd52a856a6e6dc1371142b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0055.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0055.npz",
+      "bytes": 401533,
+      "sha256": "c797b071635d15fe914889da0d9ac732150e0f707039d53948c82e9370c6d510",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0056.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0056.npz",
+      "bytes": 406860,
+      "sha256": "8a8d1fca9cdf0c9146b68a745932af2be922924489b13e8cdbea03647d110e4f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0057.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0057.npz",
+      "bytes": 399672,
+      "sha256": "cc9a3c9a088ff599801566d63627f764b1156e3c7f97de13d56d5943012c6854",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0059.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0059.npz",
+      "bytes": 407724,
+      "sha256": "171dafcd39659059e44cc5a1d5a295a02703ae85f144b26e896b83738875d330",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0060.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0060.npz",
+      "bytes": 201760,
+      "sha256": "3da6897bb56b22474df7a9355fb1b42522194bbbf680d6f9b934f4ecc2ff6e10",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0061.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0061.npz",
+      "bytes": 212736,
+      "sha256": "f8669d3c78732ddf76b19d2ac5e130d15de9d3b5007b784ff2529011a34f94c8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0062.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0062.npz",
+      "bytes": 204527,
+      "sha256": "2b013f4c875434880f707fdf741b118448b504ca20700d3199bb554a161040f5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0063.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0063.npz",
+      "bytes": 214380,
+      "sha256": "f0eba8cd8470f289441024988ca1535d698833e3d609de01bebf0d0cfd2361e8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0064.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0064.npz",
+      "bytes": 201692,
+      "sha256": "05e1ae8d33d7de37edbef9982069eaa0ceb012c9a6fdbf1e88a167d127eb237b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0065.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0065.npz",
+      "bytes": 217265,
+      "sha256": "4303ce9d5ec9b9ab183d693479779d4116f1d4e3bd341909cfe7656c9da7c230",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0078.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0078.npz",
+      "bytes": 465790,
+      "sha256": "c101e988ee3e296e22fe09fbfbcdd7f941b02685da4afff70f3c6c0ed8be45a8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0079.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0079.npz",
+      "bytes": 500922,
+      "sha256": "57e554cd3c4af8f82740d32044fa8398cec338066e1dd6119be1a30f511fe675",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0080.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0080.npz",
+      "bytes": 484887,
+      "sha256": "f34867d7d29973950d002a698cd25125c911d345416290914c4d11e2b68b1faa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0081.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0081.npz",
+      "bytes": 499046,
+      "sha256": "d8e415026405cd9b0eb244fbffa78b890a4a6ea13ff16b55f3354d332ec4b1bc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0082.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0082.npz",
+      "bytes": 468626,
+      "sha256": "4c8289d4601c76aefbef96fbf8e3418c436475de0b98f95deb4a2518a561e22c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0083.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0083.npz",
+      "bytes": 465034,
+      "sha256": "3312d0a7386dfb6724dfe6b52deb988be35f40bb29cfc5b5399134e2bbaf1883",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0086.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0086.npz",
+      "bytes": 902539,
+      "sha256": "27642604f7fc536c3364194198bc7a97983eafbb36f9d1ac48fee23bf3a1d4d3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0087.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0087.npz",
+      "bytes": 460263,
+      "sha256": "3e4cc2b76092a0eaa957c289a9a22e742d6361235ffdae7197e79545d1713eec",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0088.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0088.npz",
+      "bytes": 461006,
+      "sha256": "419412cfdc0204660a5acce88521558b765d73669dca53c1a947c9c650bcd53c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0089.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0089.npz",
+      "bytes": 457152,
+      "sha256": "f82e651827abe84ea9376a8d12e6de1bb592fc4b77af681de562913768e28922",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0090.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0090.npz",
+      "bytes": 465527,
+      "sha256": "e2d9d54ba68eaa3ad3a5223ae8881d8bd3d715b7b868f00cf72cc6d9d9486d5b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0091.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0091.npz",
+      "bytes": 455746,
+      "sha256": "9945c13199cd263b33db02ae7b075ba3a4785dba2757d4ab7b2016e2ba061f7d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0093.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0093.npz",
+      "bytes": 464003,
+      "sha256": "560af04b11a11dfd93856408d66342e796faa421acf84ecb4d17da3d1c5955ae",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0094.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0094.npz",
+      "bytes": 228918,
+      "sha256": "df3d7e183352488252fd8bacd76d66b13937d0aea33395746f58e66442f925a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0095.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0095.npz",
+      "bytes": 241782,
+      "sha256": "a341f0b620c72ff050991d350f40db07ac139655dd4e3f234d3187a8fd037296",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0096.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0096.npz",
+      "bytes": 233835,
+      "sha256": "c70abc8b860076a85ec2b9612e64d7c9715084383690827a5576dae52036d0b7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0097.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0097.npz",
+      "bytes": 243509,
+      "sha256": "7c3cd271d2cbe0235ae978b1333326487168948d5baa7f97ff5313c4dfc645c3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0098.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0098.npz",
+      "bytes": 229261,
+      "sha256": "fc3cd231cf73bdb84778bf370baa8ec7de8a33d55239baf2a77c9b3e15264c65",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0099.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0099.npz",
+      "bytes": 247313,
+      "sha256": "7112b14afadade01fecacff8acc0939e9411f63408802111f949e1e91d041a31",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/source.json",
+      "archive": "wan-heldout-vtest-capture-20261201/source.json",
+      "bytes": 1054,
+      "sha256": "a4288a6247d5c392310c79d21439f6b7d7390bc75ec8d97b845359f7a7b15ead",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/vtest.avi",
+      "archive": "wan-heldout-vtest-capture-20261201/vtest.avi",
+      "bytes": 8131690,
+      "sha256": "45cddc9490be69345cbdab64ca583be65987e864ca408038e648db99e10516cf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-direct8-20261201/a8-w7.npz",
+      "archive": "wan-heldout-vtest-direct8-20261201/a8-w7.npz",
+      "bytes": 4905284,
+      "sha256": "6dd80ead56d3582ed389ff7e116aeafee9853dd92168cb4fab8c9b1cd3d8dd6b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-input-20261201/frames.rgb",
+      "archive": "wan-heldout-vtest-capture-20261201/frames.rgb",
+      "bytes": 1769472,
+      "sha256": "3a342b92103d4bd1758c93b3af01ede7734e4e251c316576206e95766cebfce1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-input-20261201/source.json",
+      "archive": "wan-heldout-vtest-capture-20261201/source.json",
+      "bytes": 1054,
+      "sha256": "a4288a6247d5c392310c79d21439f6b7d7390bc75ec8d97b845359f7a7b15ead",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-input-20261201/vtest.avi",
+      "archive": "wan-heldout-vtest-capture-20261201/vtest.avi",
+      "bytes": 8131690,
+      "sha256": "45cddc9490be69345cbdab64ca583be65987e864ca408038e648db99e10516cf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-uniform-20261201/a6-w7.npz",
+      "archive": "wan-heldout-vtest-uniform-20261201/a6-w7.npz",
+      "bytes": 4941510,
+      "sha256": "2963cd97b1f25075649e2042ec9c7e6db969ad63cff0afb110a3dbcb9023fd59",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-uniform-20261201/a7-w7.npz",
+      "archive": "wan-heldout-vtest-uniform-20261201/a7-w7.npz",
+      "bytes": 4911969,
+      "sha256": "cc346755000c174114a56e2bb1c7192555c1580b532031fa5a40c7060aac0d87",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-uniform-20261201/a8-w7.npz",
+      "archive": "wan-heldout-vtest-direct8-20261201/a8-w7.npz",
+      "bytes": 4905284,
+      "sha256": "6dd80ead56d3582ed389ff7e116aeafee9853dd92168cb4fab8c9b1cd3d8dd6b",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
