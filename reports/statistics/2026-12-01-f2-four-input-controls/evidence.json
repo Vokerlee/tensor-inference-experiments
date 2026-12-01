@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "producer-grid-followup-f2-s2-float-resumed-20261201/original/arrays.npz",
+      "archive": "producer-grid-followup-f2-s2-float-resumed-20261201/original/arrays.npz",
+      "bytes": 33964172,
+      "kind": "referenced-array",
+      "sha256": "bbced909d0743f1436d6acc2492892549210b3db6e95842a962be90396f2227e"
+    },
+    {
+      "source": "producer-grid-followup-f2-s2-float-resumed-20261201/producer-grid/arrays.npz",
+      "archive": "producer-grid-followup-f2-s2-float-resumed-20261201/producer-grid/arrays.npz",
+      "bytes": 33945134,
+      "kind": "referenced-array",
+      "sha256": "0d3c863678cbc15fdd9214908fb7114db36957745343fe0feaa72b6a37a58605"
+    },
+    {
+      "source": "producer-grid-followup-f2-s2-float-resumed-20261201.log",
+      "archive": "producer-grid-followup-f2-s2-float-resumed-20261201.log",
+      "bytes": 694,
+      "kind": "supplement",
+      "sha256": "7b2f94c0dc4ed34dca9be1136e19dc7213b3ef8f2c4412216b3085f06e24692d"
+    },
+    {
+      "source": "producer-grid-followup-f2-s2-w24-20261130/original/arrays.npz",
+      "archive": "producer-grid-followup-f2-s2-float-resumed-20261201/original/arrays.npz",
+      "bytes": 33964172,
+      "kind": "referenced-array",
+      "sha256": "bbced909d0743f1436d6acc2492892549210b3db6e95842a962be90396f2227e"
+    },
+    {
+      "source": "producer-grid-followup-f2-s2-w24-20261130/producer-grid/arrays.npz",
+      "archive": "producer-grid-followup-f2-s2-w24-20261130/producer-grid/arrays.npz",
+      "bytes": 33945256,
+      "kind": "referenced-array",
+      "sha256": "ca9c38bfc6c5e62f1ff17379b01a54e37b0ff2907ba8339d6518a13c583f701c"
+    },
+    {
+      "source": "producer-grid-followup-f2-s2-w24-20261130.log",
+      "archive": "producer-grid-followup-f2-s2-w24-20261130.log",
+      "bytes": 696,
+      "kind": "supplement",
+      "sha256": "15c26d38b6ccd4ae31686106b4077b732fa4460d903c40df2f3568039758bbec"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
