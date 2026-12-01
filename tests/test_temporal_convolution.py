@@ -54,3 +54,16 @@ def test_adaptive_precision_preserves_selected_direct_result_and_keeps_native_si
     assert stats["selected_precision_row_k_n_groups"]["8-direct"] >= 6
     native_tail, _ = convolution(padded[:, :, -3:], weights, bits=8, zero_aware=True)
     torch.testing.assert_close(actual[:, :, -1:], native_tail, rtol=0, atol=0)
+
+
+def test_shape_only_control_keeps_paired_precision_and_overrides_only_odd_tail():
+    generator = torch.Generator().manual_seed(1559)
+    source = torch.randn(1, 7, 3, 2, 3, generator=generator)
+    weight = torch.randn(5, 7, 3, 3, 3, generator=generator)
+    padded = padded_source(source, None, (1, 1, 1, 1, 2, 0))
+    weights = prepare(weight, bits=7)
+    mixed, _ = convolution(padded, weights, bits=7, singleton_bits=8, zero_aware=True)
+    paired, _ = convolution(padded, weights, bits=7, zero_aware=True)
+    tail, _ = convolution(padded[:, :, -3:], weights, bits=8, zero_aware=True)
+    torch.testing.assert_close(mixed[:, :, :2], paired[:, :, :2], rtol=0, atol=0)
+    torch.testing.assert_close(mixed[:, :, -1:], tail, rtol=0, atol=0)
