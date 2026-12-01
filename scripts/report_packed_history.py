@@ -65,9 +65,10 @@ def generate(archive, reference_archives, capture_archive, pairs, output, *, rec
     summary = {'schema': 1, 'receiver_only': receiver_only, 'comparisons': results, 'archive_provenance': provenance, 'limitations': [
         'Actual packed code/header capacities and unchanged current source9 observations are independently geometry-derived',
         'Native graph geometry and receiving/matrix work consistency are audited; lossy state may change selected paths',
-        'Raw/images metrics are recomputed from full arrays; uncached first-frame bytes must match the source9 control',
+        ('Complete raw/images bytes and all arithmetic/precision/receiving counters must match the expanded control' if receiver_only else
+         'Raw/images metrics are recomputed from full arrays; uncached first-frame bytes must match the source9 control'),
         'This audit requires all retained frames to use the requested width; endpoint source9 fallback is rejected',
-        'Temporary INT8/continuation carriers are reported separately and are required by the current native reader',
+        'Temporary INT8/continuation carriers are reported separately; direct packed native receiving requires none',
         'Observed cache boundary sums exclude current frames, all workspaces, weights, outputs and unseen peaks',
         'History payload extent is not repeated SRAM traffic; CUDA execution is not chip latency or energy',
         'Two resized clips establish numerical feasibility, not generative task quality or research novelty']}
