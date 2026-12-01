@@ -56,3 +56,12 @@ def test_native_receiver_requires_zero_carrier_capacity_and_an_explicit_mode():
     assert audit_state(case, ['block.conv1'], 4, packed_receiver=True)[0]['carrier_temporary_bytes'] == 0
     with pytest.raises(ValueError):
         audit_state(case, ['block.conv1'], 4)
+
+
+def test_ordinary_int8_state_has_no_continuation_byte_cost():
+    case = packed_witness()
+    size = 512 + 24
+    case['calls'][0].update(encoded_cache_requested_bits=8, encoded_history_bytes_retained=size)
+    case['encoded_history_state'].update(retained_payload_bytes_before_context_release=size,
+                                       max_observed_cache_bytes_after_encoded_call=size)
+    assert audit_state(case, ['block.conv1'], 8)[0]['owned_history_bytes_after_call'] == size
