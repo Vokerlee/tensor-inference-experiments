@@ -49,3 +49,17 @@ def test_five_path_retains_fixed_a8_axis_result():
     assert rejected.numpy().tobytes() == direct.numpy().tobytes()
     assert limited["selected_shared_weight_planes"] == 0
     assert limited["integer_partial_vectors"] == limited["direct_reuse_partial_vectors"]
+
+
+@pytest.mark.parametrize("height", [1, 4, 5])
+def test_exact_factor_paths_keep_a8_outputs_with_borders_k_n_and_tails(height):
+    generator = torch.Generator().manual_seed(49831)
+    source = torch.randn(1, 87, height, 3, generator=generator).bfloat16()
+    weight = torch.randn(129, 87, 3, 3, generator=generator)
+    actual, stats = convolution(source, prepare(weight, algorithm="factored"), tile_batch=4)
+    direct, control = convolution(source, prepare(weight), tile_batch=4, force_direct=True)
+    five, previous = convolution(source, prepare(weight), tile_batch=4)
+    assert torch.equal(actual.view(torch.int16), direct.view(torch.int16))
+    assert torch.equal(actual.view(torch.int16), five.view(torch.int16))
+    assert stats["integer_partial_vectors"] <= previous["integer_partial_vectors"] <= control["integer_partial_vectors"]
+    assert sum(stats["algorithm_row_k_n_groups"].values()) == 3 * ((height + 1) // 2) * 2 * 2

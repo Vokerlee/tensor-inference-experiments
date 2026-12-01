@@ -8,11 +8,13 @@ persistent encoded line buffer. Layout conversion and row compaction cost
 must be included in any later hardware model.
 """
 
+from dataclasses import replace
 from math import ceil
 
 import torch
 import torch.nn.functional as functional
 
+from factored_temporal import evaluate as evaluate_factored, plan as factored_plan, prepare as prepare_factored
 from headroom_temporal import evaluate as evaluate_headroom
 from hybrid_temporal import evaluate as evaluate_hybrid
 from temporal_convolution import prepare_planes
@@ -25,6 +27,11 @@ def prepare(weight, *, bits=7, block=256, algorithm="two-tap"):
     if weight.ndim != 4 or weight.shape[-2:] != (3, 3):
         raise ValueError("dense [output,channel,3,3] weights required")
     planes = weight.float().permute(2, 3, 1, 0).reshape(3, -1, weight.shape[0])
+    if algorithm == "factored":
+        prepared = prepare_planes(planes, channels=weight.shape[1], bits=bits, block=block,
+                                  order="tap-major", algorithm="hybrid")
+        windows = tuple(prepare_factored(window.full, window.five) for window in prepared.windows)
+        return replace(prepared, windows=windows, algorithm=algorithm)
     return prepare_planes(planes, channels=weight.shape[1], bits=bits, block=block,
                           order="tap-major", algorithm=algorithm)
 
@@ -46,7 +53,7 @@ def convolution(values, weights, bias=None, *, padding=1, tile_batch=1024,
     if (values.ndim != 4 or values.shape[1] != weights.channels or padding not in (0, 1)
             or min(values.shape) < 1 or minimum_bits not in (6, 7, 8) or tile_batch < 1
             or not torch.isfinite(values).all() or weights.order != "tap-major"
-            or (weights.algorithm == "two-tap" and minimum_bits != 8)
+            or (weights.algorithm in ("two-tap", "factored") and minimum_bits != 8)
             or five_setup_budget_vectors < 0 or (five_setup_budget_vectors and weights.algorithm != "two-tap")):
         raise ValueError("finite NCHW input, tap-major weights and supported precision policy required")
     batch, _, input_height, input_width = values.shape
@@ -59,6 +66,7 @@ def convolution(values, weights, bias=None, *, padding=1, tile_batch=1024,
     groups, windows = weights.windows[0].codes.shape[1] // block, len(weights.windows)
     stats = {"K": block, "N": 128, "axis": "vertical", "k_order": "horizontal-tap-channel",
              "algorithm": weights.algorithm, "minimum_bits": minimum_bits, "force_direct": force_direct,
+             "factored_four_rows_k_n_groups": 0,
              "five_setup_budget_vectors": five_setup_budget_vectors,
              "setup_rejected_k_n_groups": 0, "selected_shared_weight_planes": 0,
              "candidate_saved_vectors_before_setup": 0,
@@ -80,8 +88,10 @@ def convolution(values, weights, bias=None, *, padding=1, tile_batch=1024,
             codes, exponents = candidates[8]
             stats["source_values_max_observed"] += raw.numel()
             plan = source_plan(codes, exponents, block) if paired and weights.algorithm in ("two-tap", "hybrid") else None
+            if paired and weights.algorithm == "factored":
+                plan = factored_plan(codes, exponents, block)
             if plan is not None:
-                stats["source_plan_row_k_groups"] += plan[4].numel()
+                stats["source_plan_row_k_groups"] += plan[3 if weights.algorithm == "factored" else 4].numel()
             if paired:
                 batch_index = positions // ((height // 2) * width)
                 row = ((positions // width) % (height // 2)) * 2
@@ -99,7 +109,11 @@ def convolution(values, weights, bias=None, *, padding=1, tile_batch=1024,
                     stats["direct_reuse_partial_vectors"] += issued
                     result[batch_index, row, column, index * 128:index * 128 + partial.shape[-1]] = partial
                 else:
-                    if weights.algorithm == "hybrid":
+                    if weights.algorithm == "factored":
+                        partial, current = evaluate_factored(codes, exponents, window, force_direct=force_direct,
+                                                             prepared_source=plan)
+                        stats["factored_four_rows_k_n_groups"] += current["factored_four_rows"]
+                    elif weights.algorithm == "hybrid":
                         partial, current = evaluate_hybrid(candidates, window, force_direct=force_direct, prepared_source=plan)
                     elif weights.algorithm == "two-tap":
                         partial, current = evaluate_five(codes, exponents, window, force_direct=force_direct,
