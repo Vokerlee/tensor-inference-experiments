@@ -1,0 +1,11 @@
+campaign,mode,weight_mode,records,strong_union_vectors,affine_union_vectors,saved_vectors,correction_vector_updates,weight_correction_vector_updates,incremental_saved_over_source_affine,incremental_saved_over_strict_joint,additional_vector_saving_fraction,vector_correction_updates_per_saved_array_vector
+wan-bear-affine-temporal-20261201,sum-only,original-weights,244,220455,217102,3353,3350,0,0,0,0.015209453176385203,0.999105278854757
+wan-bear-affine-temporal-20261201,all-planes,original-weights,244,220455,216745,3710,3912,0,0,0,0.016828831280760247,1.0544474393530998
+wan-bear-affine-temporal-bounded-20261201,sum-only,original-weights,244,220455,216616,3839,3797,0,486,486,0.01741398471343358,0.9890596509507684
+wan-bear-affine-temporal-bounded-20261201,sum-only,affine-weights,244,220455,214318,6137,5771,2303,2784,686,0.027837880746637636,1.315626527619358
+wan-bear-affine-temporal-bounded-20261201,all-planes,original-weights,244,220455,215302,5153,6121,0,1443,1443,0.023374384795082897,1.187851736852319
+wan-bear-affine-temporal-bounded-20261201,all-planes,affine-weights,244,220455,211949,8506,9938,3063,4796,2478,0.0385838379714681,1.5284505055255113
+wan-bear-affine-temporal-joint-20261201,sum-only,original-weights,244,220455,217102,3353,3350,0,0,0,0.015209453176385203,0.999105278854757
+wan-bear-affine-temporal-joint-20261201,sum-only,affine-weights,244,220455,215004,5451,5140,2111,2098,0,0.024726134585289515,1.3302146395156853
+wan-bear-affine-temporal-joint-20261201,all-planes,original-weights,244,220455,216745,3710,3912,0,0,0,0.016828831280760247,1.0544474393530998
+wan-bear-affine-temporal-joint-20261201,all-planes,affine-weights,244,220455,214427,6028,6057,2298,2318,0,0.027343448776394275,1.3860318513603185
