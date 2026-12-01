@@ -152,3 +152,23 @@ def test_early_source_encoding_preserves_matched_tap_major_dynamic_convolution()
     assert current["source_values_max_observed"] < 11 * 12 * 2 * 256  # even one shared late max pass
     assert current["source_payload_bytes"] / current["source_bf16_bytes_equivalent"] == .609375
     assert current["source_encoding_placement"] == "producer"
+
+
+@pytest.mark.parametrize("codec", ["continuation9", "cells8"])
+def test_header_only_source_controller_preserves_selected_direct_with_cache_and_n_tail(codec):
+    generator = torch.Generator().manual_seed(20261202)
+    source = torch.randn(1, 48, 3, 2, 3, generator=generator).bfloat16()
+    cache = torch.randn(1, 48, 2, 2, 3, generator=generator).bfloat16()
+    padded = padded_source(source, cache, (1, 1, 1, 1, 2, 0))
+    weights = prepare(torch.randn(129, 48, 3, 3, 3, generator=generator), bits=6, order="tap-major")
+    arguments = dict(bits=8, tile_batch=4, zero_aware=True, header_source_spread=2,
+                     source_codec=codec, source_header_format="class12", source_placement="producer",
+                     producer_maximum_group=256)
+    actual, stats = convolution(padded, weights, **arguments)
+    direct, control = convolution(padded, weights, force_direct=True, **arguments)
+    torch.testing.assert_close(actual, direct, rtol=0, atol=0)
+    assert stats["fast_rows_k_n_groups"] > 0
+    assert stats["integer_partial_vectors"] < control["integer_partial_vectors"]
+    assert stats["source_header_plan_groups"] == 12
+    assert stats["receiver_groups_from_headers"] == 4 * 6 * 2 * 2 + 3 * 6 * 2
+    assert stats["selected_precision_row_k_n_groups"]["header7-fast"] == stats["fast_rows_k_n_groups"]
