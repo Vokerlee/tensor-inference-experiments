@@ -13,10 +13,10 @@ def encode_source(values: torch.Tensor, bits: int, block: int = 256):
 def encode_source_candidates(values: torch.Tensor, widths, block: int = 256):
     """Share one raw maximum across requested source-precision candidates."""
     widths = tuple(dict.fromkeys(widths))
-    if (values.ndim != 3 or values.shape[0] != 4 or min(values.shape) < 1
+    if (values.ndim != 3 or values.shape[0] not in (3, 4) or min(values.shape) < 1
             or not widths or any(bits not in (6, 7, 8) for bits in widths) or block not in (128, 256)
             or not torch.isfinite(values).all()):
-        raise ValueError("four finite [frame,row,C] sources and INT6/7/8 K128/256 required")
+        raise ValueError("three/four finite [tap-plane,row,C] sources and INT6/7/8 K128/256 required")
     padded = functional.pad(values.float(), (0, (-values.shape[-1]) % block))
     grouped = padded.reshape(*padded.shape[:2], -1, block)
     maximum = grouped.abs().amax(-1)
