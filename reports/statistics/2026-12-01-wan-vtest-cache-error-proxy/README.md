@@ -1,0 +1,13 @@
+# Local cache-precision proxy screen: vtest
+
+Preserves36 native residual-convolution sample calls and13 policies per call: uniform3/4/6/8/source9 and two code-derived relative input-error bounds at four declared tolerances. Only the two old source frames of each first output pair are changed. Geometric padding is excluded from deduplicated rate estimates. No activations, labels or calibration samples train a selector; immutable weights are used by offline error-evaluation oracles.
+
+Every selected unique-cell width, input bound, local FP64 output-error array and reference output is retained. Independent NumPy code rounds the original BF16 samples directly, reconstructs all468 policy cases and their estimated capacities, and recomputes receiving outputs from the pinned BF16 weights. Both archive integrity and numerical verification pass after fresh restoration. Full source and decision attachments, logs and all unfavorable settings are preserved.
+
+The evaluated selectors show no matched-call rate/error domination over uniform6 on this small grid. The maximum-norm rule at tolerance0.05 produces exactly uniform6 errors for all36 calls but pays additional descriptors. The conservative L2 rule at0.2 is dominated by uniform6 in13 of36 calls on bear and21 of36 on vtest. Other settings trade rate for local error; this does not exclude other thresholds, receiving-aware selectors or useful full-model combinations.
+
+Rates include code bits, globally paired class12 headers and a conservative9-byte offset/tag per cell plus terminal offset for adaptive formats. Such mixed physical storage is not implemented. Uniform baselines need no adaptive selector: candidate-work fields in the worker describe its reference/proposed candidate analysis and must not be interpreted as measured uniform hardware overhead. Spatial/window rereads are not general-memory traffic.
+
+Local output errors use offline FP64 GEMMs with native BF16 weights; these GEMMs are never part of a proposed runtime decision. Source9 fallback uses original BF16 values solely as this isolated error oracle, not as a claim that source9 reconstructs arbitrary BF16. These samples come from unchanged native inference, with no changed complete-network trajectory, A8/W7 receiving simulation, generative-task score, chip timing or energy result.
+
+Reproduce scripts/probe_cache_precision_proxy.py with the matching native capture and source snapshot1b756b40 (snapshot/cache-error-proxy-2026-12-01). Verify this archive with scripts/report_cache_precision_proxy.py and the matching native capture archive. audit/policies.csv reports per-call error distributions and estimated rates; audit/summary.json lists all independent checks and scopes.

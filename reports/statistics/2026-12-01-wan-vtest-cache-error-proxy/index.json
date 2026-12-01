@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-vtest-cache-error-proxy-clean-20261201/report.json",
+      "archive": "wan-vtest-cache-error-proxy-clean-20261201/report.json.gz",
+      "source_sha256": "27c6e6029b2784cb8ce4590ee78d49fcfb033d1bbc7a7364ba27982b20b8c01b",
+      "payload_sha256": "27c6e6029b2784cb8ce4590ee78d49fcfb033d1bbc7a7364ba27982b20b8c01b",
+      "archive_sha256": "a859db724638ed31a9ae806389f65f3a5b0de447620c4a605a54f4d9a5bb473c",
+      "source_bytes": 433142,
+      "payload_bytes": 433142,
+      "archive_bytes": 27313,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "1b756b4018d1a4c3760cb0f3ec4654779216eaaa",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
