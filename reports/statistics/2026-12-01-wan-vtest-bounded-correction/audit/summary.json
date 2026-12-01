@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "source_commit": "2e000ccf0e31c963099bc67c9162ebece0a6d4da",
+  "reconstructed_rows": 512,
+  "exact_integer_witnesses": 36,
+  "archive_provenance": [
+    {
+      "archive": "wan-vtest-bounded-correction-evidence-20261201",
+      "index_sha256": "413816abb3033e051e5ba25ce504cc3c98e94f337f4c09102e2fdb718921cf37"
+    },
+    {
+      "archive": "2026-12-01-wan-heldout-baselines",
+      "index_sha256": "d394278f13c13c9471384df9d74d981f7232b97c9b252b8df46a92a27ef9a19f"
+    }
+  ],
+  "limitations": [
+    "Native activation samples, not changed full-model trajectories or population estimates",
+    "NumPy reconstructs quantization, complete masks, counters and INT64 proof outputs independently",
+    "Capacity guard excludes extra cold-weight planes, controller and physical SRAM costs",
+    "Scalar-vector corrections are not extra deployment GEMMs; proof GEMMs are offline checks",
+    "No target-chip energy, latency or established novelty follows from this audit"
+  ]
+}
