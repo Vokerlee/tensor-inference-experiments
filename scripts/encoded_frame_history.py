@@ -84,15 +84,18 @@ class FrameSource(ProducerCells):
 
 
 class EncodedFrameCache:
-    def __init__(self, maximum_frames, *, maximum_group=128, pixel_batch=4096, retained_bits=8, packed_receiver=False):
+    def __init__(self, maximum_frames, *, maximum_group=128, pixel_batch=4096, retained_bits=8, packed_receiver=False, plain_int8=False):
         if not isinstance(maximum_frames, int) or isinstance(maximum_frames, bool) or maximum_frames < 1:
             raise ValueError('positive maximum current-frame count required')
         if maximum_group not in (16, 32, 64, 128):
             raise ValueError('source groups must respect the128-channel producer transaction')
         if not isinstance(retained_bits, int) or isinstance(retained_bits, bool) or retained_bits not in range(2, 9):
             raise ValueError('retained cache width2..8 required')
-        if not isinstance(packed_receiver, bool) or (packed_receiver and retained_bits == 8):
-            raise ValueError('packed receiving requires lossy integer cache width2..7')
+        if not isinstance(plain_int8, bool) or (plain_int8 and retained_bits != 8):
+            raise ValueError('ordinary INT8 cache requires retained width8')
+        self.plain_int8 = plain_int8
+        if not isinstance(packed_receiver, bool) or (packed_receiver and retained_bits == 8 and not plain_int8):
+            raise ValueError('packed receiving requires a lossy integer cache format')
         self.packed_receiver = packed_receiver
         self.retained_bits = retained_bits
         self.maximum_frames, self.maximum_group, self.pixel_batch = maximum_frames, maximum_group, pixel_batch
@@ -156,7 +159,7 @@ class EncodedFrameCache:
                   'encoded_history_frames_read': len(old), 'encoded_history_payload_bytes_read': sum(payload(frame) for frame in old),
                   'encoded_current_payload_bytes': size, 'encoded_cache_copy_write_bytes': 0,
                   'raw_bf16_history_retained_values': 0}
-        if self.retained_bits != 8:
+        if self.retained_bits != 8 or self.plain_int8:
             ledger.update(encoded_cache_requested_bits=self.retained_bits,
                           encoded_history_packed_frames=sum(isinstance(frame, PackedFrame) for frame in old),
                           encoded_history_receiver='packed-native' if self.packed_receiver else 'expanded-source9',
@@ -174,7 +177,7 @@ class EncodedFrameCache:
         self.generation += 1
         needed = max(0, 2 - len(self.pending))
         kept = old[-needed:] if needed else ()
-        fresh = tuple(compress(frame, self.retained_bits) for frame in self.pending[-2:])
+        fresh = tuple(compress(frame, self.retained_bits, preserve_original_rounding=not self.plain_int8) for frame in self.pending[-2:])
         retained = kept + fresh
         self.history = FrameHistory(retained, self.generation)
         self.pending = None
