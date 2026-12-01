@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "shared-source-f2-elision-20261201/report.json",
+      "archive": "shared-source-f2-elision-20261201/report.json.gz",
+      "source_sha256": "55732feeb383b86deb88083e8dcc74def96053490c37bf994bd33fbde0a8f207",
+      "payload_sha256": "55732feeb383b86deb88083e8dcc74def96053490c37bf994bd33fbde0a8f207",
+      "archive_sha256": "8a8ce23b72e42d5ac3080989365ac7423aa1a512305da7b84c666c56c0a4f942",
+      "source_bytes": 108039,
+      "payload_bytes": 108039,
+      "archive_bytes": 9784,
+      "normalized_fields": [],
+      "model": "dc-ae-sana-decoder",
+      "experiments": {
+        "commit": "cbf19f8f48bafe2da30a6f1c20fdcb0e3f3c2f67",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
