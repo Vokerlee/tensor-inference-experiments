@@ -24,15 +24,18 @@ class CommonSource:
     eligible: torch.Tensor
     spread: torch.Tensor
     magnitude: torch.Tensor
+    boundary_policy: str
 
 
-def prepare(codes, exponents, *, block=256, maximum_spread=1, magnitude=None):
+def prepare(codes, exponents, *, block=256, maximum_spread=1, magnitude=None,
+            boundary_policy="containing"):
     if (codes.dtype != torch.int8 or codes.ndim != 3 or codes.shape[0] != 4
             or min(codes.shape) < 1 or block not in (128, 256) or codes.shape[-1] % block
             or (codes == -128).any() or exponents.dtype != torch.int32
             or exponents.shape != (*codes.shape[:2], codes.shape[-1] // block)
             or exponents.device != codes.device or (exponents.abs() > 50).any()
-            or maximum_spread not in (0, 1, 2)):
+            or maximum_spread not in (0, 1, 2)
+            or boundary_policy not in ("containing", "nearest")):
         raise ValueError("four symmetric INT8 sources, bounded exponents and spread0..2 required")
     grouped = codes.reshape(*codes.shape[:2], -1, block).to(torch.int32)
     actual = grouped.abs().amax(-1)
@@ -44,13 +47,14 @@ def prepare(codes, exponents, *, block=256, maximum_spread=1, magnitude=None):
     # A128-entry integer LUT in hardware; no floating-point logarithm.
     magnitudes = torch.arange(128, device=codes.device, dtype=torch.int32)
     offset = torch.zeros_like(magnitudes, dtype=torch.int32)
+    threshold = 126 if boundary_policy == "containing" else 127
     for candidate in range(-5, 3):
-        # Compare integers for m <=63*2**candidate. Negative candidates
-        # use m*2**(-candidate) <=63, preserving exact boundaries.
-        fits = (magnitudes * (1 << max(-candidate, 0))) <= (63 << max(candidate, 0))
+        # Containment requires m<=63*2**candidate. Nearest permits the
+        # endpoint63.5 and resolves its tie to the largest legal code63.
+        fits = (2 * magnitudes * (1 << max(-candidate, 0))) <= (threshold << max(candidate, 0))
         offset = torch.where(fits, torch.minimum(offset, torch.full_like(offset, candidate)), offset)
     offset = torch.where(magnitudes > 63,
-                         torch.where(magnitudes <= 126, torch.ones_like(offset),
+                         torch.where(magnitudes <= threshold, torch.ones_like(offset),
                                      torch.full_like(offset, 2)), offset)
     needed = exponents + offset[magnitude.long()]
     active = magnitude > 0
@@ -63,15 +67,19 @@ def prepare(codes, exponents, *, block=256, maximum_spread=1, magnitude=None):
     spread = torch.where(any_active, maximum - minimum, 0)
     shifts = torch.where(active, common[None] - exponents, 0)
     recoded = shift_round(grouped, shifts[..., None].clamp(-30, 30))
+    if boundary_policy == "nearest":
+        recoded = recoded.clamp(-63, 63)
     # Oracle assertions, not a deployed per-element range selector.
     if (recoded.abs() > 63).any():
         raise ValueError("header certificate failed")
     recoded_magnitude = shift_round(magnitude, shifts.clamp(-30, 30))
+    if boundary_policy == "nearest":
+        recoded_magnitude = recoded_magnitude.clamp_max(63)
     coarse_active = (recoded_magnitude > 0).int()
     direct = coarse_active[0] + 2 * coarse_active[1] + 2 * coarse_active[2] + coarse_active[3]
     eligible = (spread <= maximum_spread) & (direct > 4)
     return CommonSource(codes, exponents, recoded.reshape(codes.shape).to(torch.int8),
-                        common[None].expand_as(exponents), eligible, spread, magnitude)
+                        common[None].expand_as(exponents), eligible, spread, magnitude, boundary_policy)
 
 
 def evaluate(source, weights, *, force_direct=False):
