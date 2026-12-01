@@ -79,9 +79,9 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
     if common_scale_boundary not in ("containing", "nearest") or (common_scale_spread is None
                                                                  and common_scale_boundary != "containing"):
         raise ValueError("boundary policy requires common-scale source control")
-    if source_codec not in ("bf16", "continuation9") or (source_codec == "continuation9"
-                                                       and source.dtype != torch.bfloat16):
-        raise ValueError("continuation source cells require original BF16 operands")
+    if source_codec not in ("bf16", "cells8", "continuation9") or (source_codec != "bf16"
+                                                                 and source.dtype != torch.bfloat16):
+        raise ValueError("encoded source cells require original BF16 operands")
     batch = source.shape[0]
     time, height, width = (size - 2 for size in source.shape[2:])
     output = torch.empty(time, batch * height * width, weights.outputs,
@@ -92,7 +92,7 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
              "integer_partial_vectors": 0, "fast_rows_k_n_groups": 0,
              "direct_rows_k_n_groups": 0, "activation_groups_observed": 0,
              "reference_zero_products_not_elided": not zero_aware}
-    if source_codec == "continuation9":
+    if source_codec != "bf16":
         stats.update(source_codec=source_codec, source_cell_groups_observed=0,
                      receiver_groups_from_headers=0, receiver_values_recoded=0,
                      source_payload_bytes=0, source_bf16_bytes_equivalent=0)
@@ -120,16 +120,17 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
             current_bits = singleton_bits if not paired and singleton_bits is not None else bits
             block = weights.windows[0].block
             cells = None
-            if source_codec == "continuation9":
+            if source_codec != "bf16":
                 padded = functional.pad(encoded_values, (0, (-encoded_values.shape[-1]) % block))
-                cells = encode_cells(padded)
+                cells = encode_cells(padded, with_continuation=source_codec == "continuation9")
                 codes, exponents = quantize_cells(cells, current_bits, block=block)
                 groups = frames * codes.shape[1] * exponents.shape[-1]
                 stats["source_cell_groups_observed"] += groups * (block // cells.group)
                 stats["activation_groups_observed"] += groups * (block // cells.group)
                 stats["receiver_groups_from_headers"] += groups
                 stats["receiver_values_recoded"] += groups * block
-                stats["source_payload_bytes"] += groups * (block + block // 8 + 2 * block // cells.group)
+                side_bytes = block // 8 if source_codec == "continuation9" else 0
+                stats["source_payload_bytes"] += groups * (block + side_bytes + 2 * block // cells.group)
                 stats["source_bf16_bytes_equivalent"] += groups * block * 2
             else:
                 codes, exponents = encode_source(encoded_values, current_bits, block)
