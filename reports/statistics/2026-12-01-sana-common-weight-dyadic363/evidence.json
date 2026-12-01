@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "sana-1024-common-weight-dyadic363-20261201/factored-auto/arrays.npz",
+      "archive": "sana-1024-common-weight-dyadic363-20261201/factored-auto/arrays.npz",
+      "bytes": 8115981,
+      "sha256": "9817cb1b316913c8f2e3becb7efee3c7a3dbd4fc26a907871f92c7248c99dfe0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-common-weight-dyadic363-20261201/factored-auto/input-0000/arrays.npz",
+      "archive": "sana-1024-common-weight-dyadic363-20261201/factored-auto/arrays.npz",
+      "bytes": 8115981,
+      "sha256": "9817cb1b316913c8f2e3becb7efee3c7a3dbd4fc26a907871f92c7248c99dfe0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-common-weight-dyadic363-20261201/five-direct/arrays.npz",
+      "archive": "sana-1024-common-weight-dyadic363-20261201/factored-auto/arrays.npz",
+      "bytes": 8115981,
+      "sha256": "9817cb1b316913c8f2e3becb7efee3c7a3dbd4fc26a907871f92c7248c99dfe0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-common-weight-dyadic363-20261201/five-direct/input-0000/arrays.npz",
+      "archive": "sana-1024-common-weight-dyadic363-20261201/factored-auto/arrays.npz",
+      "bytes": 8115981,
+      "sha256": "9817cb1b316913c8f2e3becb7efee3c7a3dbd4fc26a907871f92c7248c99dfe0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-common-weight-dyadic363-20261201/original/arrays.npz",
+      "archive": "sana-1024-common-weight-dyadic363-20261201/original/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-common-weight-dyadic363-20261201/original/input-0000/arrays.npz",
+      "archive": "sana-1024-common-weight-dyadic363-20261201/original/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-common-weight-dyadic363-20261201.log",
+      "archive": "sana-1024-common-weight-dyadic363-20261201.log",
+      "bytes": 882,
+      "sha256": "c857c4925ac0f1cfb61dcc4cbec243d30e4dd7b376371daff060fc8db98d1675",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
