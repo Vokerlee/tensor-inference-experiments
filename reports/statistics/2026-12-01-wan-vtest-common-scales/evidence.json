@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-vtest-common0-auto-20261201/common0-w7.npz",
+      "archive": "wan-vtest-common0-auto-20261201/common0-w7.npz",
+      "bytes": 4909633,
+      "sha256": "804a324bc58c150c697eba9201f15f2809c121e91f4ba86bc3645929feb511f9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-common0-auto-20261201.log",
+      "archive": "wan-vtest-common0-auto-20261201.log",
+      "bytes": 629,
+      "sha256": "5b9c17c753897def5daab2280a1a62b04052cc4a91be56a7fe0494ecff784d3b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-common1-auto-20261201/common1-w7.npz",
+      "archive": "wan-vtest-common1-auto-20261201/common1-w7.npz",
+      "bytes": 4910569,
+      "sha256": "19fea85fa43fdc10a82edf659086247a4de5c7cadb8fbaa54f7859a1f2c6e671",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-common1-auto-20261201.log",
+      "archive": "wan-vtest-common1-auto-20261201.log",
+      "bytes": 632,
+      "sha256": "bdb95dbdf17d11215fa492503c29c6951414b03b904f222877e3e7ca42ce3f9d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-common1-direct-20261201/common1-w7.npz",
+      "archive": "wan-vtest-common1-auto-20261201/common1-w7.npz",
+      "bytes": 4910569,
+      "sha256": "19fea85fa43fdc10a82edf659086247a4de5c7cadb8fbaa54f7859a1f2c6e671",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-common1-direct-20261201.log",
+      "archive": "wan-vtest-common1-auto-20261201.log",
+      "bytes": 632,
+      "sha256": "bdb95dbdf17d11215fa492503c29c6951414b03b904f222877e3e7ca42ce3f9d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-common2-auto-20261201/common2-w7.npz",
+      "archive": "wan-vtest-common2-auto-20261201/common2-w7.npz",
+      "bytes": 4911578,
+      "sha256": "9e416f7fcc3132a869d35d571f2784a6c0ce7da071bc1519c4d344bec9a8a6e9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-common2-auto-20261201.log",
+      "archive": "wan-vtest-common2-auto-20261201.log",
+      "bytes": 631,
+      "sha256": "4d4adf7efe61c9dc1b12834fdaa1aa22e5a9c137d51de5784b6dd12c10c884a7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-nearest0-auto-20261201/common0-nearest-w7.npz",
+      "archive": "wan-vtest-nearest0-auto-20261201/common0-nearest-w7.npz",
+      "bytes": 4909554,
+      "sha256": "49c7fbc74a1e7cb5b26685ee57751217b72613e0370e7f6635ac4cc24e283857",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-nearest0-auto-20261201.log",
+      "archive": "wan-vtest-nearest0-auto-20261201.log",
+      "bytes": 711,
+      "sha256": "9cf49b42ef6e9d8dc9cfb1db71f9bafc2050bf326bc284d66a89834615da0804",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-nearest1-auto-20261201/common1-nearest-w7.npz",
+      "archive": "wan-vtest-nearest1-auto-20261201/common1-nearest-w7.npz",
+      "bytes": 4910502,
+      "sha256": "66d14a51721ff5feecc543f63988208588d99c5ce5da8d8f3621b9da229e3869",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-nearest1-auto-20261201.log",
+      "archive": "wan-vtest-nearest1-auto-20261201.log",
+      "bytes": 711,
+      "sha256": "231c11ed857d9373573272531dc56afd76fac2120165ad61d2df962465337df6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-nearest1-direct-20261201/common1-nearest-w7.npz",
+      "archive": "wan-vtest-nearest1-auto-20261201/common1-nearest-w7.npz",
+      "bytes": 4910502,
+      "sha256": "66d14a51721ff5feecc543f63988208588d99c5ce5da8d8f3621b9da229e3869",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-nearest1-direct-20261201.log",
+      "archive": "wan-vtest-nearest1-auto-20261201.log",
+      "bytes": 711,
+      "sha256": "231c11ed857d9373573272531dc56afd76fac2120165ad61d2df962465337df6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-nearest2-auto-20261201/common2-nearest-w7.npz",
+      "archive": "wan-vtest-nearest2-auto-20261201/common2-nearest-w7.npz",
+      "bytes": 4912511,
+      "sha256": "dad77effbed584226ce498064af48da47b25665c70d7f2e2d1a4a434e7d55448",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-nearest2-auto-20261201.log",
+      "archive": "wan-vtest-nearest2-auto-20261201.log",
+      "bytes": 710,
+      "sha256": "3e5fb4fd0f56ab9d99756006d0faf6197415f904dedfa772818c11a6706cddd8",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
