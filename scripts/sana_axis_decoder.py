@@ -14,6 +14,7 @@ from decoder_trial import run
 from modern_models import SANA, provenance, snapshot
 from spatial_axis_convolution import convolution, prepare
 from winograd_decoder_pilot import eligible
+from winograd_streaming import use_product_backend
 
 
 POLICIES = {
@@ -80,6 +81,8 @@ def main():
     parser.add_argument('--count', type=int, default=1)
     parser.add_argument('--tile-batch', type=int, default=1024)
     parser.add_argument('--weight-bits', type=int, choices=(6, 7, 8), default=7)
+    parser.add_argument('--product-backend', choices=('torch', 'engine'), default='torch')
+    parser.add_argument('--product-library', type=Path)
     parser.add_argument('--five-setup-budget-vectors', type=int, default=0,
                         help='nonnegative saved-vector setup hint for fixed-precision five-product cases')
     parser.add_argument('--minimum-channels', type=int, default=0,
@@ -89,6 +92,8 @@ def main():
     parser.add_argument('--case', action='append', choices=tuple(POLICIES), required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
+    if args.product_library is not None and args.product_backend != 'engine':
+        parser.error('--product-library requires --product-backend engine')
     if (args.count < 1 or args.tile_batch < 1 or min(args.minimum_channels, args.minimum_outputs) < 0
             or len(set(args.case)) != len(args.case)):
         parser.error('positive count/tile size, nonnegative inclusion bound and unique cases required')
@@ -130,6 +135,7 @@ def main():
             'sana_decoder_feedback.py', 'modern_models.py', 'activation_pilot.py', 'winograd_decoder_pilot.py')},
         'limitations': [
             'Known one-axis filtering algebra; no novelty claim for Winograd or five-product identity alone',
+            'Historical/default products use torch.bmm; own-engine GEMM requires explicit product-backend selection',
             'Current overlapping source windows are independently quantized; there is no encoded producer cache',
             'Source layout conversion, transforms, guard scans, compaction, extra weights and output routing have costs',
             'Proposed INT8 K256/N128 differs from native FP8; narrow codes still occupy INT8 containers',
@@ -142,6 +148,9 @@ def main():
     }
     report['settings']['five_setup_budget_vectors'] = args.five_setup_budget_vectors
     report['settings']['minimum_outputs'] = args.minimum_outputs
+    report['settings']['product_backend'] = args.product_backend
+    if args.product_backend == 'engine':
+        report['product_library_sha256'] = digest(args.product_library or native)
 
     def decode(values):
         tensor = torch.from_numpy(values).to('cuda', torch.bfloat16)
@@ -152,7 +161,8 @@ def main():
         contexts[policy] = lambda record, policy=policy: modified(
             layers, policy, record, weight_bits=args.weight_bits, tile_batch=args.tile_batch,
             five_setup_budget_vectors=args.five_setup_budget_vectors)
-    run(args.output, report, inputs, reference, decode, contexts)
+    with use_product_backend(args.product_backend, args.product_library):
+        run(args.output, report, inputs, reference, decode, contexts)
 
 
 if __name__ == '__main__':
