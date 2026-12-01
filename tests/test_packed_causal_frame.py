@@ -66,7 +66,7 @@ def test_subnormal_classes_remain_exact_and_finite():
 
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason='bounded exhaustive BF16 sweep uses CUDA')
-@pytest.mark.parametrize('bits', range(2, 8))
+@pytest.mark.parametrize('bits', range(2, 9))
 def test_all_bf16_magnitudes_below_upper_endpoint_match_approximate_range_headers(bits):
     # Every positive normal/subnormal BF16 encoding below2^126, both signs.
     # Upper endpoint fallback is checked separately. Two signs in each cell
@@ -78,7 +78,7 @@ def test_all_bf16_magnitudes_below_upper_endpoint_match_approximate_range_header
     pixels[:, 2::4] *= .5
     source = pixels.T.reshape(1, 16, 1, 1, -1)
     original = encode(source, maximum_group=16)
-    packed = compress(original, bits)
+    packed = compress(original, bits, preserve_original_rounding=False)
     assert isinstance(packed, PackedFrame)
     direct, exponents = quantize(encode_cells(pixels, group=16), bits, block=16)
     values = torch.ldexp(direct.float(), exponents.repeat_interleave(16, -1)).bfloat16()
