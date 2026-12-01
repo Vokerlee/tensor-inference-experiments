@@ -1,0 +1,13 @@
+campaign,case,array,bit_identical,aggregate_path_precision_counts_match,rmse,mean_error,maximum_absolute_error,relative_mse,psnr_unit_range,identical
+wan-bear-producer-g256-cells8-a8-20261201,a8-w7,raw,False,False,0.005777482234514313,5.6135360392983315e-06,0.111328125,0.00011338874450534693,44.76522762563743,False
+wan-bear-producer-g256-cells8-a8-20261201,a8-w7,images,False,False,0.003168225437656273,1.3642840915256077e-06,0.0546875,2.623048541498331e-05,49.983678468123436,False
+wan-bear-producer-g256-cells8-auto6-20261201,auto6-w7,raw,False,False,0.009177861354428933,0.00010364415949745173,0.178955078125,0.00028094390252761327,40.74517014542526,False
+wan-bear-producer-g256-cells8-auto6-20261201,auto6-w7,images,False,False,0.004792258780992273,5.038689683984827e-05,0.08984375,5.972676467154744e-05,46.38919476344974,False
+wan-bear-producer-g256-cells8-auto7-20261201,auto7-w7,raw,False,False,0.007054376002705496,7.874983863008243e-05,0.111328125,0.00016689128695757257,43.030827917617216,False
+wan-bear-producer-g256-cells8-auto7-20261201,auto7-w7,images,False,False,0.003779181275017639,3.875184942174841e-05,0.0546875,3.719677053878088e-05,48.45204551782957,False
+wan-bear-producer-g256-continuation9-a8-20261201,a8-w7,raw,True,True,0.0,0.0,0.0,0.0,,True
+wan-bear-producer-g256-continuation9-a8-20261201,a8-w7,images,True,True,0.0,0.0,0.0,0.0,,True
+wan-bear-producer-g256-continuation9-auto6-20261201,auto6-w7,raw,True,True,0.0,0.0,0.0,0.0,,True
+wan-bear-producer-g256-continuation9-auto6-20261201,auto6-w7,images,True,True,0.0,0.0,0.0,0.0,,True
+wan-bear-producer-g256-continuation9-auto7-20261201,auto7-w7,raw,True,True,0.0,0.0,0.0,0.0,,True
+wan-bear-producer-g256-continuation9-auto7-20261201,auto7-w7,images,True,True,0.0,0.0,0.0,0.0,,True

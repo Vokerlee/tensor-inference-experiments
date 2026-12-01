@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-bear-producer-g256-cells8-a8-20261201/a8-w7.npz",
+      "archive": "wan-bear-producer-g256-cells8-a8-20261201/a8-w7.npz",
+      "bytes": 5115297,
+      "sha256": "946d0d7497882f55e9c429d541876d979129523dbdd8b0046875511ea5db2275",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-producer-g256-cells8-a8-20261201.log",
+      "archive": "wan-bear-producer-g256-cells8-a8-20261201.log",
+      "bytes": 580,
+      "sha256": "806edf4f3df286c6e4b9a8ecbe9b8b06d8879c6ef1b92c802786039cff695550",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-producer-g256-cells8-auto6-20261201/auto6-w7.npz",
+      "archive": "wan-bear-producer-g256-cells8-auto6-20261201/auto6-w7.npz",
+      "bytes": 5106177,
+      "sha256": "dd305f10d8cc236fed41feedc9255bd30948dab047ea8b6a262cfedcd29439b7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-producer-g256-cells8-auto6-20261201.log",
+      "archive": "wan-bear-producer-g256-cells8-auto6-20261201.log",
+      "bytes": 610,
+      "sha256": "776937cab646f1e4e818e862b543e5376ef73862a0e950d03ea593135f6857ab",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-producer-g256-cells8-auto7-20261201/auto7-w7.npz",
+      "archive": "wan-bear-producer-g256-cells8-auto7-20261201/auto7-w7.npz",
+      "bytes": 5101151,
+      "sha256": "5d35e23c72ac27de26d2b74aa8c3b941aa1c33da4a0f2f7d14434ae6927ef2d7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-producer-g256-cells8-auto7-20261201.log",
+      "archive": "wan-bear-producer-g256-cells8-auto7-20261201.log",
+      "bytes": 606,
+      "sha256": "923bf81f5b87d6f15feaa2db4543ec01ee56879001be878755d04a5c5326b002",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-producer-g256-continuation9-a8-20261201/a8-w7.npz",
+      "archive": "wan-bear-producer-g256-continuation9-a8-20261201/a8-w7.npz",
+      "bytes": 5114907,
+      "sha256": "a17ef6fa334e9a35d951d3e4e99ac0441ca677697f95c2ae233f836edb5cbb5f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-producer-g256-continuation9-a8-20261201.log",
+      "archive": "wan-bear-producer-g256-continuation9-a8-20261201.log",
+      "bytes": 580,
+      "sha256": "85681f11da279a3e29fd5e10585daf8f2731e9bcf84cd34b1a99707e0067af8d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-producer-g256-continuation9-auto6-20261201/auto6-w7.npz",
+      "archive": "wan-bear-producer-g256-continuation9-auto6-20261201/auto6-w7.npz",
+      "bytes": 5101526,
+      "sha256": "c70c709a7a82a57bd766c96675af34208f5be24f44d2740174b3ec323fdb183a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-producer-g256-continuation9-auto6-20261201.log",
+      "archive": "wan-bear-producer-g256-continuation9-auto6-20261201.log",
+      "bytes": 608,
+      "sha256": "5335940a01767f934c7a6681e1dcf6a3303f4d4d189820e8104e736293106975",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-producer-g256-continuation9-auto7-20261201/auto7-w7.npz",
+      "archive": "wan-bear-producer-g256-continuation9-auto7-20261201/auto7-w7.npz",
+      "bytes": 5096126,
+      "sha256": "bac218c206a8dfab0b9dd29cba55d81d91377d472c4af22ea4b49de869e21812",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-producer-g256-continuation9-auto7-20261201.log",
+      "archive": "wan-bear-producer-g256-continuation9-auto7-20261201.log",
+      "bytes": 609,
+      "sha256": "30a8ae8efe7f6a48f26cd22a5ae34548886fd60182b338cfe3c242b8fe9ca2fe",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
