@@ -33,3 +33,9 @@ def test_guarded_full_convolution_matches_direct_for_mixed_scales_and_multiple_k
     direct, _ = convolution(padded, weights, bits=6, tile_batch=4, force_direct=True)
     torch.testing.assert_close(actual, direct, rtol=0, atol=0)
     assert stats["fast_rows_k_n_groups"] > 0
+    zero_aware, zero_stats = convolution(padded, weights, bits=6, tile_batch=4, zero_aware=True)
+    torch.testing.assert_close(zero_aware, direct, rtol=0, atol=0)
+    assert zero_stats["integer_partial_vectors"] <= stats["integer_partial_vectors"]
+    zero_direct, _ = convolution(padded, weights, bits=6, tile_batch=4,
+                                 zero_aware=True, force_direct=True)
+    torch.testing.assert_close(zero_direct, direct, rtol=0, atol=0)
