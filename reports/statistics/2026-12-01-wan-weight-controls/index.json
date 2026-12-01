@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-weights6-control-20261201/report.json",
+      "archive": "wan-weights6-control-20261201/report.json.gz",
+      "source_sha256": "4340c13343b6c06f914539f29192105a4983eabdfcabdc787c15f5da8801e806",
+      "payload_sha256": "4340c13343b6c06f914539f29192105a4983eabdfcabdc787c15f5da8801e806",
+      "archive_sha256": "8258edf60db6499d00e1a4586eedcaef65825a33d09f262f2d3930aa62b66e11",
+      "source_bytes": 103167,
+      "payload_bytes": 103167,
+      "archive_bytes": 5020,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "aea4f151b9ac3206e7d60b604d31db8254c7270b",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-weights7-control-20261201/report.json",
+      "archive": "wan-weights7-control-20261201/report.json.gz",
+      "source_sha256": "a0625d867b4d4a82ce50719cea34e642dc1e4c3c79b60b9161aba4de726efc8b",
+      "payload_sha256": "a0625d867b4d4a82ce50719cea34e642dc1e4c3c79b60b9161aba4de726efc8b",
+      "archive_sha256": "87486d8e0a1a46259fddc6e7c841933ebd62f95774545fa6bef27e86c59d868c",
+      "source_bytes": 103174,
+      "payload_bytes": 103174,
+      "archive_bytes": 5046,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "aea4f151b9ac3206e7d60b604d31db8254c7270b",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
