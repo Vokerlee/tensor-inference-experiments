@@ -1,0 +1,13 @@
+campaign,case,array,bit_identical,aggregate_path_precision_counts_match,rmse,mean_error,maximum_absolute_error,relative_mse,psnr_unit_range,identical
+wan-vtest-tap-producer8-a8-20261201,a8-w7,raw,False,False,0.008837557797653528,-5.816890485153568e-05,0.294921875,0.0003283382230903455,41.073354657971805,False
+wan-vtest-tap-producer8-a8-20261201,a8-w7,images,False,False,0.004580745818557434,-2.8309998688874423e-05,0.146484375,7.42685440611142e-05,46.78127612326706,False
+wan-vtest-tap-producer8-auto6-20261201,auto6-w7,raw,False,False,0.012539965424763443,-6.950888308454994e-05,0.28955078125,0.0006469551915891226,38.034073218838344,False
+wan-vtest-tap-producer8-auto6-20261201,auto6-w7,images,False,False,0.006391768170143134,-3.408171512462475e-05,0.14453125,0.0001439800350392329,43.88757970596338,False
+wan-vtest-tap-producer8-auto7-20261201,auto7-w7,raw,False,False,0.010120277073318088,-5.719054671418336e-06,0.255859375,0.0004231959715808591,39.89615194406294,False
+wan-vtest-tap-producer8-auto7-20261201,auto7-w7,images,False,False,0.005209221946225333,-4.8986187687626595e-06,0.126953125,9.57067998852887e-05,45.66454276892142,False
+wan-vtest-tap-producer9-a8-20261201,a8-w7,raw,True,True,0.0,0.0,0.0,0.0,,True
+wan-vtest-tap-producer9-a8-20261201,a8-w7,images,True,True,0.0,0.0,0.0,0.0,,True
+wan-vtest-tap-producer9-auto6-20261201,auto6-w7,raw,True,True,0.0,0.0,0.0,0.0,,True
+wan-vtest-tap-producer9-auto6-20261201,auto6-w7,images,True,True,0.0,0.0,0.0,0.0,,True
+wan-vtest-tap-producer9-auto7-20261201,auto7-w7,raw,True,True,0.0,0.0,0.0,0.0,,True
+wan-vtest-tap-producer9-auto7-20261201,auto7-w7,images,True,True,0.0,0.0,0.0,0.0,,True
