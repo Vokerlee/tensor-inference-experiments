@@ -60,7 +60,8 @@ def single(codes, exponents, weights):
 def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int = 7,
                 tile_batch: int = 256, force_direct: bool = False, zero_aware: bool = False,
                 adaptive_minimum_bits: int | None = None, singleton_bits: int | None = None,
-                headroom_policy: str = "dynamic", common_scale_spread: int | None = None):
+                headroom_policy: str = "dynamic", common_scale_spread: int | None = None,
+                common_scale_boundary: str = "containing"):
     if (source.ndim != 5 or source.shape[1] != weights.channels or min(source.shape[2:]) < 3
             or bits not in (6, 7, 8) or tile_batch < 1 or not torch.isfinite(source).all()):
         raise ValueError("finite causally padded source and supported source format required")
@@ -73,6 +74,9 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
             or bits != 8 or not zero_aware or adaptive_minimum_bits is not None
             or singleton_bits is not None or headroom_policy != "dynamic"):
         raise ValueError("common-scale control requires a zero-aware INT8 baseline and spread0..2")
+    if common_scale_boundary not in ("containing", "nearest") or (common_scale_spread is None
+                                                                 and common_scale_boundary != "containing"):
+        raise ValueError("boundary policy requires common-scale source control")
     batch = source.shape[0]
     time, height, width = (size - 2 for size in source.shape[2:])
     output = torch.empty(time, batch * height * width, weights.outputs,
@@ -91,6 +95,7 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                          "8-direct", "8-fast", "7-fast", "6-fast")})
     if common_scale_spread is not None:
         stats.update(common_scale_spread=common_scale_spread,
+                     common_scale_boundary=common_scale_boundary,
                      source_header_groups_reduced=0, source_values_recoded=0,
                      selected_precision_row_k_n_groups={"8-direct": 0, "common7-fast": 0})
     for first in range(0, time, 2):
@@ -114,7 +119,8 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
             common = None
             if paired and common_scale_spread is not None:
                 common = prepare_common(codes, exponents, block=weights.windows[0].block,
-                                        maximum_spread=common_scale_spread)
+                                        maximum_spread=common_scale_spread,
+                                        boundary_policy=common_scale_boundary)
                 stats["source_header_groups_reduced"] += exponents.numel()
                 stats["source_values_recoded"] += codes.numel()
             for index, window in enumerate(weights.windows):
