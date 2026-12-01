@@ -1,0 +1,129 @@
+"""Apply guarded three-tap paths along the vertical axis of a 2D convolution.
+
+Existing one-axis Winograd is the algorithmic baseline. Horizontal taps and
+channels form K=3C; vertical output pairs supply the same four source planes
+as the temporal reference. No extra output is computed for an odd-height
+tail. This oracle independently quantizes overlapping windows, not a
+persistent encoded line buffer. Layout conversion and row compaction cost
+must be included in any later hardware model.
+"""
+
+from math import ceil
+
+import torch
+import torch.nn.functional as functional
+
+from headroom_temporal import evaluate as evaluate_headroom
+from hybrid_temporal import evaluate as evaluate_hybrid
+from temporal_convolution import prepare_planes
+from temporal_source_screen import encode_source_candidates
+from two_tap_temporal import evaluate as evaluate_five, source_plan
+from zero_aware_temporal import direct_one, evaluate as evaluate_four
+
+
+def prepare(weight, *, bits=7, block=256, algorithm="two-tap"):
+    if weight.ndim != 4 or weight.shape[-2:] != (3, 3):
+        raise ValueError("dense [output,channel,3,3] weights required")
+    planes = weight.float().permute(2, 3, 1, 0).reshape(3, -1, weight.shape[0])
+    return prepare_planes(planes, channels=weight.shape[1], bits=bits, block=block,
+                          order="tap-major", algorithm=algorithm)
+
+
+def gather(padded, positions, *, height_pairs, width, planes, singleton=False):
+    batch = positions // (height_pairs * width)
+    row = ((positions // width) % height_pairs) * 2
+    column = positions % width
+    if singleton:
+        row = torch.full_like(row, padded.shape[1] - 3)
+    return torch.stack([
+        torch.stack([padded[batch, row + vertical, column + horizontal]
+                     for horizontal in range(3)], dim=1).flatten(1)
+        for vertical in range(planes)])
+
+
+def convolution(values, weights, bias=None, *, padding=1, tile_batch=1024,
+                minimum_bits=8, force_direct=False):
+    if (values.ndim != 4 or values.shape[1] != weights.channels or padding not in (0, 1)
+            or min(values.shape) < 1 or minimum_bits not in (6, 7, 8) or tile_batch < 1
+            or not torch.isfinite(values).all() or weights.order != "tap-major"
+            or (weights.algorithm == "two-tap" and minimum_bits != 8)):
+        raise ValueError("finite NCHW input, tap-major weights and supported precision policy required")
+    batch, _, input_height, input_width = values.shape
+    height, width = input_height + 2 * padding - 2, input_width + 2 * padding - 2
+    if min(height, width) < 1:
+        raise ValueError("empty convolution output")
+    padded = functional.pad(values, (padding,) * 4).permute(0, 2, 3, 1).contiguous()
+    result = torch.empty(batch, height, width, weights.outputs, device=values.device, dtype=torch.float32)
+    block = weights.windows[0].block
+    groups, windows = weights.windows[0].codes.shape[1] // block, len(weights.windows)
+    stats = {"K": block, "N": 128, "axis": "vertical", "k_order": "horizontal-tap-channel",
+             "algorithm": weights.algorithm, "minimum_bits": minimum_bits, "force_direct": force_direct,
+             "integer_partial_vectors": 0, "direct_reuse_partial_vectors": 0,
+             "fast_rows_k_n_groups": 0, "direct_rows_k_n_groups": 0,
+             "source_plan_row_k_groups": 0, "source_values_max_observed": 0,
+             "selected_precision_row_k_n_groups": {label: 0 for label in ("8-direct", "8-fast", "7-fast", "6-fast")},
+             "algorithm_row_k_n_groups": {"four": 0, "five": 0, "direct": 0},
+             "unsplit_im2col_geometric_partial_vectors": batch * height * width * ceil(9 * weights.channels / block) * windows,
+             "axis_direct_geometric_partial_vectors": batch * width * (height // 2 * 6 + height % 2 * 3) * groups * windows,
+             "source_nhwc_copy_bytes": padded.numel() * padded.element_size()}
+    for paired, rows in ((True, batch * (height // 2) * width), (False, batch * (height % 2) * width)):
+        for first in range(0, rows, tile_batch):
+            positions = torch.arange(first, min(first + tile_batch, rows), device=values.device)
+            raw = gather(padded, positions, height_pairs=height // 2 if paired else 1,
+                         width=width, planes=4 if paired else 3, singleton=not paired)
+            widths = range(8, minimum_bits - 1, -1) if paired else (8,)
+            candidates = encode_source_candidates(raw, widths, block)
+            codes, exponents = candidates[8]
+            stats["source_values_max_observed"] += raw.numel()
+            plan = source_plan(codes, exponents, block) if paired and weights.algorithm in ("two-tap", "hybrid") else None
+            if plan is not None:
+                stats["source_plan_row_k_groups"] += plan[4].numel()
+            if paired:
+                batch_index = positions // ((height // 2) * width)
+                row = ((positions // width) % (height // 2)) * 2
+            else:
+                batch_index = positions // width
+                row = torch.full_like(positions, height - 1)
+            column = positions % width
+            for index, window in enumerate(weights.windows):
+                if not paired:
+                    partial, issued = direct_one(codes, exponents, window)
+                    count = positions.numel() * groups
+                    stats["direct_rows_k_n_groups"] += count
+                    stats["algorithm_row_k_n_groups"]["direct"] += count
+                    stats["selected_precision_row_k_n_groups"]["8-direct"] += count
+                    stats["direct_reuse_partial_vectors"] += issued
+                    result[batch_index, row, column, index * 128:index * 128 + partial.shape[-1]] = partial
+                else:
+                    if weights.algorithm == "hybrid":
+                        partial, current = evaluate_hybrid(candidates, window, force_direct=force_direct, prepared_source=plan)
+                    elif weights.algorithm == "two-tap":
+                        partial, current = evaluate_five(codes, exponents, window, force_direct=force_direct, prepared_source=plan)
+                    else:
+                        partial, current = evaluate_headroom(candidates, window, force_direct=force_direct)
+                    issued = current["issued_partial_vectors"]
+                    fast, direct = sum(current["fast_rows_per_group"]), sum(current["direct_rows_per_group"])
+                    stats["fast_rows_k_n_groups"] += fast
+                    stats["direct_rows_k_n_groups"] += direct
+                    if "selected_precision_row_k_groups" in current:
+                        for label, count in current["selected_precision_row_k_groups"].items():
+                            stats["selected_precision_row_k_n_groups"][label] += count
+                    if "algorithm_row_k_groups" in current:
+                        for label, count in current["algorithm_row_k_groups"].items():
+                            stats["algorithm_row_k_n_groups"][label] += count
+                    else:
+                        label = "five" if weights.algorithm == "two-tap" else "four"
+                        stats["algorithm_row_k_n_groups"][label] += fast
+                        stats["algorithm_row_k_n_groups"]["direct"] += direct
+                    stats["direct_reuse_partial_vectors"] += current.get("direct_reuse_partial_vectors", 0)
+                    for offset in range(2):
+                        result[batch_index, row + offset, column, index * 128:index * 128 + partial.shape[-1]] = partial[:, offset]
+                stats["integer_partial_vectors"] += issued
+    if weights.algorithm == "full-f2":
+        # This comparator does not count pairwise-code reuse for paired rows.
+        stats.pop("direct_reuse_partial_vectors")
+    if bias is not None:
+        result += bias.float()
+    if not torch.isfinite(result).all():
+        raise ValueError("nonfinite guarded spatial convolution")
+    return result.permute(0, 3, 1, 2).to(values.dtype).contiguous(), stats
