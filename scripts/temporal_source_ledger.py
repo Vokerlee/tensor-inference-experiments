@@ -21,7 +21,7 @@ def expected_counts(original, settings):
     header = settings.get("source_header_format", "bf16")
     shared = settings.get("share_source_ranges", False)
     expected = {"receiver_raw_groups_quantized": requested if codec == "bf16" else 0}
-    if header_source is not None or settings.get("temporal_algorithm") == "two-tap":
+    if header_source is not None or settings.get("temporal_algorithm") in ("two-tap", "hybrid"):
         expected["source_header_plan_groups" if header_source is not None else "source_plan_row_k_groups"] = groups * (time // 2)
     if codec == "bf16":
         observed = frames * groups if shared else requested
@@ -107,8 +107,20 @@ def audit_case(report, case, capture):
             counts = row["selected_precision_row_k_n_groups"]
             if (sum(counts.values()) != all_groups or min(counts.values()) < 0
                     or (time == 1 and counts["8-direct"] != all_groups)
-                    or (not settings["force_direct"] and fast != all_groups - counts["8-direct"])):
+                    or (settings.get("temporal_algorithm") != "hybrid" and not settings["force_direct"]
+                        and fast != all_groups - counts["8-direct"])):
                 raise ValueError("dynamic precision/path coverage changed")
+            if settings.get("temporal_algorithm") == "hybrid":
+                algorithms = row["algorithm_row_k_n_groups"]
+                if (set(algorithms) != {"four", "five", "direct"} or min(algorithms.values()) < 0
+                        or sum(algorithms.values()) != all_groups
+                        or fast != algorithms["four"] + algorithms["five"]
+                        or direct != algorithms["direct"]
+                        or (not settings["force_direct"] and algorithms["four"] != all_groups - counts["8-direct"])
+                        or (settings["force_direct"] and algorithms["direct"] != all_groups)
+                        or not row["direct_equal_code_reuse"]
+                        or not 0 <= row["direct_reuse_partial_vectors"] <= 3 * time * groups):
+                    raise ValueError("hybrid precision/algorithm coverage changed")
         if header_source is not None:
             counts = row["selected_precision_row_k_n_groups"]
             if (row["header_source_spread"] != header_source

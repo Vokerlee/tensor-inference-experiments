@@ -54,3 +54,22 @@ def test_header_recode_counts_n_windows_but_source_plan_is_shared():
     assert counts["receiver_raw_groups_quantized"] == 0
     with pytest.raises(ValueError, match="channel group"):
         expected_counts(native, {**settings, "producer_maximum_group": 192})
+
+
+def test_hybrid_algorithm_counts_do_not_confuse_original_precision_fallback_with_direct_execution():
+    original = {"layer": "conv", "temporal_candidate": True, "input_shape": [1, 16, 3, 2, 3],
+                "cache_shape": None, "output_shape": [1, 128, 3, 2, 3]}
+    settings = {"temporal_algorithm": "hybrid", "source_codec": "bf16", "source_header_format": "bf16",
+                "source_placement": "window", "k_order": "tap-major", "headroom_minimum": 7,
+                "zero_aware": True, "force_direct": False, "share_source_ranges": True}
+    row = {**original, **expected_counts(original, settings), "K": 256, "N": 128,
+           "temporal_algorithm": "hybrid", "activation_bits": 8, "force_direct": False,
+           "reference_zero_products_not_elided": False, "k_order": "tap-major",
+           "fast_rows_k_n_groups": 5, "direct_rows_k_n_groups": 7, "integer_partial_vectors": 45,
+           "selected_precision_row_k_n_groups": {"8-direct": 9, "8-fast": 0, "7-fast": 3, "6-fast": 0},
+           "algorithm_row_k_n_groups": {"four": 3, "five": 2, "direct": 7},
+           "direct_equal_code_reuse": True, "direct_reuse_partial_vectors": 50}
+    audit_case({"settings": settings}, {"calls": [row]}, {"calls": [original]})
+    row["algorithm_row_k_n_groups"]["four"] = 4
+    with pytest.raises(ValueError, match="hybrid precision/algorithm"):
+        audit_case({"settings": settings}, {"calls": [row]}, {"calls": [original]})
