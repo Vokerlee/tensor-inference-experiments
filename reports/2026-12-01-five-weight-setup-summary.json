@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "source_archives": [
+    "reports/statistics/2026-12-01-wan-bear-five",
+    "reports/statistics/2026-12-01-wan-vtest-five"
+  ],
+  "scenarios": 14,
+  "assumptions": [
+    "INT8 K256/N128 shared-weight capacity32768B, LHS vector capacity256B",
+    "One full extra plane loaded for every paired M tile/K/N, including unselected tiles",
+    "No extra shared plane for native single-output tails",
+    "Per-row code selection is invariant to M batching; weight-load schedule changes with M",
+    "Bytes are interface capacity, not a reconstruction of actual bank/DRAM transfers",
+    "Break-even ratio compares only RHS versus saved LHS energy per byte",
+    "Transforms, compaction, setup latency, raw-source scans, vector operations and overlap are unpriced",
+    "Optional FP32 partial-output capacity assumes every issued vector emits128 scalars",
+    "No chip cycles, energy, photonic conversion costs or CUDA timing inferred"
+  ]
+}
