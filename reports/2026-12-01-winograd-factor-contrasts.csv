@@ -1,0 +1,11 @@
+contrast,left,right,array,rmse,mean_error,maximum_absolute_error,relative_mse,psnr_unit_range,identical
+legacy_product_match,post-transform-f4-four-input-control-20261201/int8-k256-f4-a8,winograd-factor-f4-legacy-observer-20261201/f4-both8,raw,0.0,0.0,0.0,0.0,,True
+legacy_product_match,post-transform-f4-four-input-control-20261201/int8-k256-f4-a8,winograd-factor-f4-legacy-observer-20261201/f4-both8,images,0.0,0.0,0.0,0.0,,True
+observer_only,winograd-factor-f4-20261201/f4-both8,winograd-factor-f4-legacy-observer-20261201/f4-both8,raw,0.0036169346987548474,-1.7485702604365846e-07,0.58984375,3.3073016692320005e-05,48.83318664105978,False
+observer_only,winograd-factor-f4-20261201/f4-both8,winograd-factor-f4-legacy-observer-20261201/f4-both8,images,0.0018135178057062276,-2.3624549309412637e-07,0.296875,1.2075855874290717e-05,54.829563520369604,False
+f4-activation8_vs_float,winograd-factor-f4-20261201/f4-activation8,winograd-factor-f4-20261201/f4-float,raw,0.04980206027546714,5.84567133046221e-05,2.42578125,0.00633118591369644,26.05505380835649,False
+f4-activation8_vs_float,winograd-factor-f4-20261201/f4-activation8,winograd-factor-f4-20261201/f4-float,images,0.02478444853061618,2.959401657183965e-05,1.0,0.0022669312142600327,32.11641479946938,False
+f4-weight8_vs_float,winograd-factor-f4-20261201/f4-weight8,winograd-factor-f4-20261201/f4-float,raw,0.04427885214714157,0.000715562874271806,1.650390625,0.00500475884210422,27.076072919653043,False
+f4-weight8_vs_float,winograd-factor-f4-20261201/f4-weight8,winograd-factor-f4-20261201/f4-float,images,0.022051084233939533,0.000359177744636933,0.794921875,0.0017944845308610327,33.13140103526932,False
+f4-both8_vs_float,winograd-factor-f4-20261201/f4-both8,winograd-factor-f4-20261201/f4-float,raw,0.06260003239731572,0.0008673470899035843,2.30859375,0.010003214083239715,24.068508840592745,False
+f4-both8_vs_float,winograd-factor-f4-20261201/f4-both8,winograd-factor-f4-20261201/f4-float,images,0.031126776267557475,0.00043321649233500165,0.904296875,0.003575593265134444,30.137317118446347,False
