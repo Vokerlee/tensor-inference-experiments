@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-bear-plain-int8-hybrid-cache-20261201/auto7-w7.npz",
+      "archive": "wan-bear-plain-int8-hybrid-cache-20261201/auto7-w7.npz",
+      "bytes": 5097195,
+      "sha256": "e12e96f080035d2229938e05e5e460d4c82277c946fc142eb007300cd0d3dc7f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-plain-int8-hybrid-cache-20261201.log",
+      "archive": "wan-bear-plain-int8-hybrid-cache-20261201.log",
+      "bytes": 459,
+      "sha256": "a145c3ef16e9dd084fdab301a1a31ddcf404ae227db5657472e376fcbe00dc35",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
