@@ -87,3 +87,5 @@ No device energy or current FP8-mode speedup follows from proposed INT8 work.
 [Second-clip native evidence](../../reports/statistics/2026-12-01-wan-vtest-native-complete) independently repeats all four complete modes, 360 changed calls and exact original-precision output comparisons. Pixel PSNR remains a reconstruction diagnostic, not population video quality.
 
 [Complete native receiving, bear](../../reports/statistics/2026-12-01-wan-bear-native-receiver) additionally validates the indexed integer receiver in fixed-five/min7 execution: full outputs and arithmetic/source counters match the earlier Torch receiver, with explicit cumulative temporary index capacity. This establishes backend semantics, not hardware scheduling or energy.
+
+[Complete native receiving, vtest](../../reports/statistics/2026-12-01-wan-vtest-native-receiver) additionally validates the indexed integer receiver in fixed-five/min7 execution: full outputs and arithmetic/source counters match the earlier Torch receiver, with explicit cumulative temporary index capacity. This establishes backend semantics, not hardware scheduling or energy.
