@@ -46,3 +46,16 @@ def test_real_tensors_are_rejected_before_holding_their_storage():
     with pytest.raises(ValueError, match='meta tensors'):
         recorder.tensor(torch.ones(1))
     assert not recorder.storages
+
+
+def test_copy_geometry_and_padding_literals_are_retained_without_tensor_values():
+    recorder = SourceConsumers()
+    with torch.device('meta'), recorder:
+        value = torch.empty(1, 8, 2, 4, 4)
+        value = torch.nn.functional.pad(value, (1, 1, 1, 1, 0, 0), value=0)
+        torch.cat((value, value), dim=2)
+    pad = next(event for event in recorder.events if event['operation'] in ('aten.pad.default', 'aten.constant_pad_nd.default'))
+    concat = next(event for event in recorder.events if event['operation'] == 'aten.cat.default')
+    assert pad['operator_options']['pad'] == [1, 1, 1, 1, 0, 0]
+    assert pad['operator_options'].get('mode', 'constant') == 'constant' and pad['operator_options']['value'] == 0
+    assert concat['operator_options'] == {'dim': 2}
