@@ -1,0 +1,23 @@
+{
+  "campaigns": 1,
+  "complete_cases": 3,
+  "per_input_metrics": 3,
+  "call_ledgers": 48,
+  "exact_array_contrasts": 2,
+  "archive_provenance": [
+    {
+      "archive": "2026-12-01-winograd-scale-formats",
+      "index_sha256": "e297af9919da4200a894e02711e251f49e87fddd980cfb320eb97242359408b1"
+    },
+    {
+      "archive": "sana-common-weight-linear42-evidence-20261201",
+      "index_sha256": "6736742a329cb641461b2cee3fdfb00efa2d7f6df4e72457defc0a2a745ad718"
+    }
+  ],
+  "limitations": [
+    "Complete arrays and geometry/source checks do not certify every intermediate activation",
+    "Missing matched four-product cases are not silently treated as full hybrid identity witnesses",
+    "Pixel fidelity is not task/perceptual population quality",
+    "Interface capacities and work counts are not target timing, traffic or energy"
+  ]
+}
