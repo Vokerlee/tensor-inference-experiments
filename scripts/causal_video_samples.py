@@ -46,13 +46,14 @@ def temporal_pairs(source: torch.Tensor, output_shape, count: int):
 
 
 def spatial_rows(source: torch.Tensor, positions: torch.Tensor, height: int, width: int,
-                 first_frame: int, frames: int):
+                 first_frame: int, frames: int, *, order="channel-major"):
     """Gather a bounded spatial row batch from already padded source frames."""
     if (source.ndim != 5 or positions.ndim != 1 or positions.dtype != torch.int64
             or min(height, width, frames) < 1 or first_frame < 0
             or first_frame + frames > source.shape[2]
             or source.shape[-2:] != (height + 2, width + 2)
-            or (positions < 0).any() or (positions >= source.shape[0] * height * width).any()):
+            or (positions < 0).any() or (positions >= source.shape[0] * height * width).any()
+            or order not in ("channel-major", "tap-major")):
         raise ValueError("valid padded frames and output spatial positions required")
     example = positions // (height * width)
     top, left = positions // width % height, positions % width
@@ -64,4 +65,6 @@ def spatial_rows(source: torch.Tensor, positions: torch.Tensor, height: int, wid
                     time[:, None, None, None, None],
                     top[None, :, None, None, None] + offset[None, None, None, :, None],
                     left[None, :, None, None, None] + offset[None, None, None, None, :]]
+    if order == "tap-major":
+        values = values.permute(0, 1, 3, 4, 2)
     return values.reshape(frames, len(positions), -1)
