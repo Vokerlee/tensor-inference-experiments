@@ -6,11 +6,37 @@ tradeoff without assuming that its extra transforms or changed rounding are free
 """
 
 from dataclasses import dataclass
+from contextlib import contextmanager
+from contextvars import ContextVar
+from pathlib import Path
 
 import torch
 import torch.nn.functional as functional
 
 from winograd_reference import inverse_outputs, transform_inputs, transform_weights, transforms
+
+
+_PRODUCT_BACKEND = ContextVar("tensor_product_backend", default="torch")
+
+
+@contextmanager
+def use_product_backend(backend="torch", library=None):
+    """Explicit oracle backend; the historical default remains Torch bmm.
+
+    Engine execution uses the generic C++/CUDA GEMM with FP32 output for
+    each plane. It does not claim packed integer execution or device timing.
+    """
+    if backend not in ("torch", "engine"):
+        raise ValueError("product backend must be torch or engine")
+    if backend == "engine":
+        path = Path(library) if library is not None else (
+            Path(__file__).resolve().parents[1] / "deps/tensor-inference-engine/build/libtensor_inference_engine_torch.so")
+        torch.ops.load_library(str(path.resolve()))
+    token = _PRODUCT_BACKEND.set(backend)
+    try:
+        yield
+    finally:
+        _PRODUCT_BACKEND.reset(token)
 
 
 @dataclass(frozen=True)
@@ -43,6 +69,15 @@ def encode(values: torch.Tensor, bits: int | None, group: int = 32):
 
 
 def product(lhs: torch.Tensor, rhs: torch.Tensor) -> torch.Tensor:
+    if _PRODUCT_BACKEND.get() == "engine":
+        if (lhs.ndim != 3 or rhs.ndim != 3 or lhs.shape[0] != rhs.shape[0]
+                or lhs.shape[-1] != rhs.shape[-2] or lhs.device != rhs.device
+                or lhs.device.type != "cuda" or lhs.dtype != torch.bfloat16 or rhs.dtype != torch.bfloat16):
+            raise ValueError("engine products require matching CUDA BF16 [planes,M,K] and [planes,K,N]")
+        if not lhs.shape[0]:
+            return torch.empty(0, lhs.shape[1], rhs.shape[2], device=lhs.device, dtype=torch.float32)
+        return torch.stack([torch.ops.tensor_inference_engine.gemm(a.contiguous(), b.contiguous(), True)
+                            for a, b in zip(lhs, rhs)])
     if lhs.dtype == torch.bfloat16 and lhs.device.type == "cuda":
         return torch.bmm(lhs, rhs, out_dtype=torch.float32)
     return torch.bmm(lhs.float(), rhs.float())
