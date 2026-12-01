@@ -1,0 +1,26 @@
+{
+  "campaigns": 3,
+  "cases": 3,
+  "array_contrasts": 6,
+  "archive_provenance": [
+    {
+      "archive": "2026-12-01-wan-heldout-baselines",
+      "index_sha256": "d394278f13c13c9471384df9d74d981f7232b97c9b252b8df46a92a27ef9a19f"
+    },
+    {
+      "archive": "2026-12-01-wan-heldout-policies",
+      "index_sha256": "027cbd005a2a15ba58e99d6ecc1b4cf668c08572d5dc8764680cf4b76f7d9f54"
+    },
+    {
+      "archive": "2026-12-01-wan-vtest-continuation-controls",
+      "index_sha256": "1506ea0d16298ba28147f30de0f09dcaaed934843c20d13a5261434eaaa90cf5"
+    }
+  ],
+  "limitations": [
+    "Recalculates preserved outputs and geometry ledgers; not every intermediate activation or individual controller mask is archived",
+    "Equal per-call aggregate precision/path counters are distinct from an independently checked complete decision trace",
+    "Legacy observer-value counts are derived from recorded group counts and their declared width",
+    "Producer payload is per supplied padded native-call source; window payload is a sum of lowered batches",
+    "Neither byte volume nor observer visits establishes cache traffic, buffer liveness, target cycles or energy"
+  ]
+}

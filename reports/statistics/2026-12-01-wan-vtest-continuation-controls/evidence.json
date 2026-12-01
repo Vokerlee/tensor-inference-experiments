@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-vtest-continuation-a8-20261201/a8-w7.npz",
+      "archive": "wan-vtest-continuation-a8-20261201/a8-w7.npz",
+      "bytes": 4905284,
+      "sha256": "6dd80ead56d3582ed389ff7e116aeafee9853dd92168cb4fab8c9b1cd3d8dd6b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-continuation-a8-20261201.log",
+      "archive": "wan-vtest-continuation-a8-20261201.log",
+      "bytes": 580,
+      "sha256": "38ba8f3841a94ab81c5ab627478cf7bd2654382939188ed49b2b7a002f698076",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-continuation-auto6-20261201/auto6-w7.npz",
+      "archive": "wan-vtest-continuation-auto6-20261201/auto6-w7.npz",
+      "bytes": 4911271,
+      "sha256": "435f7cf55a9aa39a304d9f5f2b3287835e46b2289480f4f13850fe6b569d5b87",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-continuation-auto6-20261201.log",
+      "archive": "wan-vtest-continuation-auto6-20261201.log",
+      "bytes": 611,
+      "sha256": "6e3fb530f55f9156361c519b0c5d8d9b5cef7b19cdf1aa873c03eb0b83419356",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-continuation-auto7-20261201/auto7-w7.npz",
+      "archive": "wan-vtest-continuation-auto7-20261201/auto7-w7.npz",
+      "bytes": 4908463,
+      "sha256": "9728b4dd3b99d21faaa3a5b6bd90a50be708a37bef4b9904219c9dcb51b725b6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-continuation-auto7-20261201.log",
+      "archive": "wan-vtest-continuation-auto7-20261201.log",
+      "bytes": 611,
+      "sha256": "1cd9b400fa61b5a7a8213af51e6ee065d48e56e2479eb65e2f7aa8d44c3f716b",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
