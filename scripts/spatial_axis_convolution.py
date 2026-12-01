@@ -66,7 +66,6 @@ def convolution(values, weights, bias=None, *, padding=1, tile_batch=1024,
     groups, windows = weights.windows[0].codes.shape[1] // block, len(weights.windows)
     stats = {"K": block, "N": 128, "axis": "vertical", "k_order": "horizontal-tap-channel",
              "algorithm": weights.algorithm, "minimum_bits": minimum_bits, "force_direct": force_direct,
-             "factored_four_rows_k_n_groups": 0,
              "five_setup_budget_vectors": five_setup_budget_vectors,
              "setup_rejected_k_n_groups": 0, "selected_shared_weight_planes": 0,
              "candidate_saved_vectors_before_setup": 0,
@@ -78,6 +77,8 @@ def convolution(values, weights, bias=None, *, padding=1, tile_batch=1024,
              "unsplit_im2col_geometric_partial_vectors": batch * height * width * ceil(9 * weights.channels / block) * windows,
              "axis_direct_geometric_partial_vectors": batch * width * (height // 2 * 6 + height % 2 * 3) * groups * windows,
              "source_nhwc_copy_bytes": padded.numel() * padded.element_size()}
+    if weights.algorithm == "factored":
+        stats["factored_four_rows_k_n_groups"] = 0
     for paired, rows in ((True, batch * (height // 2) * width), (False, batch * (height % 2) * width)):
         for first in range(0, rows, tile_batch):
             positions = torch.arange(first, min(first + tile_batch, rows), device=values.device)
