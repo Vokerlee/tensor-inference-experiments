@@ -17,8 +17,8 @@ from temporal_source_ledger import audit_case, expected_counts
 
 
 def audit_state(case, encoded_layers, bits, *, packed_receiver=False):
-    if bits not in range(2, 8):
-        raise ValueError('uniform packed cache width2..7 required')
+    if bits not in range(2, 9):
+        raise ValueError('uniform packed cache width2..8 required')
     retained, lengths, rows = {}, {}, []
     for index, call in enumerate(case['calls']):
         layer = call['layer']
@@ -109,10 +109,13 @@ def compare(current, reference, current_arrays, reference_arrays, encoded_layers
     if any(current.get(key) != reference.get(key) for key in identity):
         raise ValueError('packed history workload or engine differs')
     actual, expected = settings(current), settings(reference)
-    if (actual['cache_bits'] not in range(2, 8) or expected['cache_bits'] != 8
+    allowed = {'cache_bits', 'cache_plain_int8', 'packed_cache_receiver'}
+    if (actual['cache_bits'] not in range(2, 9) or expected['cache_bits'] != 8
+            or expected['cache_plain_int8'] is not False
+            or actual['cache_plain_int8'] != (actual['cache_bits'] == 8)
             or any(actual[key] != 'engine' for key in BACKENDS)
             or actual['source_history'] != 'encoded-frames'
-            or {k: v for k, v in actual.items() if k != 'cache_bits'} != {k: v for k, v in expected.items() if k != 'cache_bits'}):
+            or {k: v for k, v in actual.items() if k not in allowed} != {k: v for k, v in expected.items() if k not in allowed}):
         raise ValueError('only retained cache precision may change')
     controls = {case['case']: case for case in reference['cases']}
     if len(controls) != len(reference['cases']):
@@ -126,7 +129,7 @@ def compare(current, reference, current_arrays, reference_arrays, encoded_layers
         control = controls[name]
         if control.get('status') != 'complete' or case.get('weight_preparation') != control.get('weight_preparation'):
             raise ValueError('complete matched prepared weights required')
-        rows = audit_state(case, encoded_layers, actual['cache_bits'])
+        rows = audit_state(case, encoded_layers, actual['cache_bits'], packed_receiver=actual['packed_cache_receiver'])
         audit_work(current, case, capture, encoded_layers)
         if len(case['calls']) != len(control['calls']):
             raise ValueError('cache call coverage differs')
