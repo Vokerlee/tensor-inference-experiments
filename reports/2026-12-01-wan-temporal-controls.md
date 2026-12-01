@@ -1,5 +1,8 @@
 # Actual causal-video temporal integer controls
 
+
+K256/N128 INT8 here is a proposed numerical/ISA mode, distinct from the
+existing FP8 interface; no INT8 chip implementation is established by this replay.
 Cached Wan2.2 TI2V5B VAE, pinned revision
 `b8fff7315c768468a5333511427288870b2e9635`. A real Chromium media-test clip
 is resized to256x256; nine RGB frames are encoded to the posterior mode
