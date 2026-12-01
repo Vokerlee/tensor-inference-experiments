@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-vtest-packed-cache4-two-tap-20261201/report.json",
+      "archive": "wan-vtest-packed-cache4-two-tap-20261201/report.json.gz",
+      "source_sha256": "d6c0b37af406ca9af3295897700357da58d530fa96aff777ebb32933c3925c14",
+      "payload_sha256": "d6c0b37af406ca9af3295897700357da58d530fa96aff777ebb32933c3925c14",
+      "archive_sha256": "53384db46ae525b82912f8c711f55c832ca80745b1fcb605305e22ab40c14edc",
+      "source_bytes": 303557,
+      "payload_bytes": 303557,
+      "archive_bytes": 11209,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "d0ab13b93156eec7b0f18569df76777378db7b53",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "ff898801e795249f90e781e5078ed0169584c66f",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-vtest-packed-cache6-two-tap-20261201/report.json",
+      "archive": "wan-vtest-packed-cache6-two-tap-20261201/report.json.gz",
+      "source_sha256": "ff4f5936a9e277a256b69a41b7c077cf8312da363585893e75cff29c86f8439d",
+      "payload_sha256": "ff4f5936a9e277a256b69a41b7c077cf8312da363585893e75cff29c86f8439d",
+      "archive_sha256": "45f5e42afdd7f72933db9279227161a79edf8f5ccd701486b6e7185032740394",
+      "source_bytes": 303564,
+      "payload_bytes": 303564,
+      "archive_bytes": 11145,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "d0ab13b93156eec7b0f18569df76777378db7b53",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "ff898801e795249f90e781e5078ed0169584c66f",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
