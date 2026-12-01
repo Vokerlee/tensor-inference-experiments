@@ -6,12 +6,12 @@ import torch.nn.functional as functional
 from causal_video_samples import spatial_rows
 from continuation_codec import encode as encode_cells, quantize as quantize_cells
 from continuation_grid import encode as encode_producer
-from temporal_source_screen import encode_source
+from temporal_source_screen import encode_source, encode_source_candidates
 
 
 class SourceReader:
     def __init__(self, source, *, block=256, order="channel-major", codec="bf16",
-                 header_format="bf16", placement="window", pixel_batch=4096):
+                 header_format="bf16", placement="window", pixel_batch=4096, share_ranges=False):
         if codec not in ("bf16", "cells8", "continuation9") or (codec != "bf16" and source.dtype != torch.bfloat16):
             raise ValueError("encoded source cells require original BF16 operands")
         if header_format not in ("bf16", "class12") or (codec == "bf16" and header_format != "bf16"):
@@ -20,12 +20,16 @@ class SourceReader:
             raise ValueError("window or producer source placement required")
         if placement == "producer" and (codec == "bf16" or order != "tap-major" or header_format != "class12"):
             raise ValueError("producer encoding requires tap-major encoded cells and class12 headers")
+        if share_ranges and codec != "bf16":
+            raise ValueError("raw source-range sharing is a BF16 baseline control")
         self.block, self.order, self.codec = block, order, codec
         self.header_format, self.placement = header_format, placement
+        self.share_ranges = share_ranges
         self.grid = (encode_producer(source, pixel_batch=pixel_batch, with_continuation=codec == "continuation9")
                      if placement == "producer" else None)
         self.source = source if self.grid is None else None
-        self.statistics = {"activation_groups_observed": 0, "source_values_max_observed": 0}
+        self.statistics = {"activation_groups_observed": 0, "source_values_max_observed": 0,
+                           "receiver_raw_groups_quantized": 0, "shared_source_ranges": share_ranges}
         if codec != "bf16":
             self.statistics.update(source_codec=codec, source_header_format=header_format,
                                    source_encoding_placement=placement, source_cell_groups_observed=0,
@@ -70,6 +74,13 @@ class SourceReader:
                           else 2 * self.block // cells.group)
                 self.statistics["source_payload_bytes"] += groups * (self.block + side + header)
                 self.statistics["source_bf16_bytes_equivalent"] += groups * self.block * 2
+        if cells is None and self.share_ranges:
+            candidates = encode_source_candidates(encoded_values, widths, self.block)
+            groups = frames * positions.numel() * candidates[widths[0]][1].shape[-1]
+            self.statistics["activation_groups_observed"] += groups
+            self.statistics["source_values_max_observed"] += groups * self.block
+            self.statistics["receiver_raw_groups_quantized"] += groups * len(widths)
+            return candidates
         candidates = {}
         for bits in widths:
             if cells is None:
@@ -77,6 +88,7 @@ class SourceReader:
                 groups = frames * positions.numel() * exponent.shape[-1]
                 self.statistics["activation_groups_observed"] += groups
                 self.statistics["source_values_max_observed"] += groups * self.block
+                self.statistics["receiver_raw_groups_quantized"] += groups
             else:
                 codes, exponent = quantize_cells(cells, bits, block=self.block)
                 groups = frames * positions.numel() * exponent.shape[-1]
