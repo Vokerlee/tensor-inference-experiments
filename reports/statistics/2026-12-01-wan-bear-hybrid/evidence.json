@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-bear-hybrid-auto6-20261201/auto6-w7.npz",
+      "archive": "wan-bear-hybrid-auto6-20261201/auto6-w7.npz",
+      "bytes": 5101526,
+      "sha256": "c70c709a7a82a57bd766c96675af34208f5be24f44d2740174b3ec323fdb183a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-hybrid-auto6-20261201.log",
+      "archive": "wan-bear-hybrid-auto6-20261201.log",
+      "bytes": 608,
+      "sha256": "5335940a01767f934c7a6681e1dcf6a3303f4d4d189820e8104e736293106975",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-hybrid-auto7-20261201/auto7-w7.npz",
+      "archive": "wan-bear-hybrid-auto7-20261201/auto7-w7.npz",
+      "bytes": 5096126,
+      "sha256": "bac218c206a8dfab0b9dd29cba55d81d91377d472c4af22ea4b49de869e21812",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-hybrid-auto7-20261201.log",
+      "archive": "wan-bear-hybrid-auto7-20261201.log",
+      "bytes": 609,
+      "sha256": "30a8ae8efe7f6a48f26cd22a5ae34548886fd60182b338cfe3c242b8fe9ca2fe",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-hybrid-auto8-20261201/auto8-w7.npz",
+      "archive": "wan-bear-hybrid-auto8-20261201/auto8-w7.npz",
+      "bytes": 5114907,
+      "sha256": "a17ef6fa334e9a35d951d3e4e99ac0441ca677697f95c2ae233f836edb5cbb5f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-hybrid-auto8-20261201.log",
+      "archive": "wan-bear-hybrid-auto8-20261201.log",
+      "bytes": 610,
+      "sha256": "e461f24b4bc4fe8edee8c6d51261c23d369e1f9a7b887f004481ed8492b0d254",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
