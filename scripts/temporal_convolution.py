@@ -14,6 +14,7 @@ from exact_temporal_winograd import TemporalWeights, evaluate, prepare as prepar
 from probe_temporal_weight_guard import quantized_weights
 from temporal_source_screen import encode_source
 from winograd_streaming import product
+from zero_aware_temporal import direct_one, evaluate as evaluate_zero_aware
 
 
 @dataclass(frozen=True)
@@ -55,7 +56,7 @@ def single(codes, exponents, weights):
 
 
 def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int = 7,
-                tile_batch: int = 256, force_direct: bool = False):
+                tile_batch: int = 256, force_direct: bool = False, zero_aware: bool = False):
     if (source.ndim != 5 or source.shape[1] != weights.channels or min(source.shape[2:]) < 3
             or bits not in (6, 7, 8) or tile_batch < 1 or not torch.isfinite(source).all()):
         raise ValueError("finite causally padded source and supported source format required")
@@ -68,7 +69,7 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
              "paired_output_frames": time - time % 2, "unpaired_output_frames": time % 2,
              "integer_partial_vectors": 0, "fast_rows_k_n_groups": 0,
              "direct_rows_k_n_groups": 0, "activation_groups_observed": 0,
-             "reference_zero_products_not_elided": True}
+             "reference_zero_products_not_elided": not zero_aware}
     for first in range(0, time, 2):
         paired = first + 1 < time
         frames = 4 if paired else 3
@@ -84,16 +85,21 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
             for index, window in enumerate(weights.windows):
                 column = index * 128
                 if paired:
-                    result, current = evaluate(codes, exponents, window, force_direct=force_direct)
+                    evaluator = evaluate_zero_aware if zero_aware else evaluate
+                    result, current = evaluator(codes, exponents, window, force_direct=force_direct)
                     output[first:first + 2, start:end, column:column + result.shape[-1]] = result.transpose(0, 1)
                     stats["integer_partial_vectors"] += current["issued_partial_vectors"]
                     stats["fast_rows_k_n_groups"] += sum(current["fast_rows_per_group"])
                     stats["direct_rows_k_n_groups"] += sum(current["direct_rows_per_group"])
                 else:
-                    result = single(codes[:3], exponents[:3], window)
+                    if zero_aware:
+                        result, issued = direct_one(codes[:3], exponents[:3], window)
+                    else:
+                        result = single(codes[:3], exponents[:3], window)
+                        issued = 3 * codes.shape[1] * exponents.shape[-1]
                     output[first, start:end, column:column + result.shape[-1]] = result
                     groups = codes.shape[1] * exponents.shape[-1]
-                    stats["integer_partial_vectors"] += 3 * groups
+                    stats["integer_partial_vectors"] += issued
                     stats["direct_rows_k_n_groups"] += groups
     if bias is not None:
         output += bias.float()
