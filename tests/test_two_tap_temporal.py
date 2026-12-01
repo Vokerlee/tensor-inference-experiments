@@ -59,3 +59,21 @@ def test_nonrepresentable_prepared_shared_weight_keeps_original_direct():
     direct, _ = old_evaluate(codes, exponent, old_weights(weights, scale), force_direct=True)
     assert torch.equal(actual, direct)
     assert stats["fast_rows_per_group"] == [0]
+
+
+def test_group_setup_budget_rejects_small_saving_before_any_fast_product():
+    codes = torch.ones(4, 5, 256, dtype=torch.int8)
+    exponents = torch.zeros(4, 5, 1, dtype=torch.int32)
+    weights = prepare(torch.ones(3, 256, 7, dtype=torch.int8), torch.zeros(1, 7, dtype=torch.int32))
+    accepted, cheap = evaluate(codes, exponents, weights, setup_budget_vectors=4)
+    rejected, costly = evaluate(codes, exponents, weights, setup_budget_vectors=5)
+    direct, baseline = evaluate(codes, exponents, weights, force_direct=True)
+    assert torch.equal(accepted, rejected) and torch.equal(rejected, direct)
+    assert cheap["issued_partial_vectors"] == 10
+    assert costly["issued_partial_vectors"] == baseline["issued_partial_vectors"] == 15
+    assert costly["setup_rejected_k_groups"] == 1
+    assert costly["selected_shared_weight_planes"] == 0
+    assert cheap["selected_shared_weight_planes"] == 1
+    assert cheap["candidate_saved_vectors_before_setup"] == costly["candidate_saved_vectors_before_setup"] == 5
+    with pytest.raises(ValueError, match="setup budget"):
+        evaluate(codes, exponents, weights, setup_budget_vectors=-1)

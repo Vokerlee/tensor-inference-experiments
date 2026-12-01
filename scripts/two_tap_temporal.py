@@ -87,25 +87,35 @@ def direct_group(codes, exponents, weights, weight_exponents):
     return ((first + middle) + tail).transpose(0, 1), count0 + count1 + count2
 
 
-def evaluate(codes, exponents, weights, *, force_direct=False, prepared_source=None):
+def evaluate(codes, exponents, weights, *, force_direct=False, prepared_source=None, setup_budget_vectors=0):
     # A caller may reuse this plan across N windows of the SAME unchanged
     # code/exponent tensors. Only prepared weight eligibility varies with N.
     prepared_source = source_plan(codes, exponents, weights.block) if prepared_source is None else prepared_source
     difference0, difference1, eab, ecb, allowed, direct, fast = prepared_source
+    if not isinstance(setup_budget_vectors, int) or setup_budget_vectors < 0:
+        raise ValueError("nonnegative integer setup budget in saved-vector units required")
     if (codes.shape[-1] != weights.codes.shape[1] or weights.codes.device != codes.device
             or weights.eligible.shape != allowed.shape[-1:]):
         raise ValueError("matching encoded source and prepared K/N weights required")
     result = None
     stats = {"issued_partial_vectors": 0, "direct_reuse_partial_vectors": int(direct.sum()),
-             "fast_rows_per_group": [], "direct_rows_per_group": []}
+             "fast_rows_per_group": [], "direct_rows_per_group": [],
+             "setup_rejected_k_groups": 0, "selected_shared_weight_planes": 0,
+             "candidate_saved_vectors_before_setup": 0}
     for group in range(codes.shape[-1] // weights.block):
         first, last = group * weights.block, (group + 1) * weights.block
         selected = allowed[:, group] & weights.eligible[group]
+        saving = int(torch.where(selected, direct[:, group] - fast[:, group], 0).sum())
+        stats["candidate_saved_vectors_before_setup"] += saving
+        if not force_direct and 0 < saving <= setup_budget_vectors:
+            stats["setup_rejected_k_groups"] += 1
+            selected = torch.zeros_like(selected)
         if force_direct:
             selected = torch.zeros_like(selected)
         fast_rows, direct_rows = selected.nonzero().flatten(), (~selected).nonzero().flatten()
         partial = torch.empty(codes.shape[1], 2, weights.codes.shape[-1], device=codes.device, dtype=torch.float32)
         if fast_rows.numel():
+            stats["selected_shared_weight_planes"] += 1
             left = torch.stack((difference0[fast_rows, group].to(torch.int8),
                                 difference1[fast_rows, group].to(torch.int8), codes[1, fast_rows, first:last]))
             right = torch.stack((weights.codes[0, first:last], weights.codes[1, first:last], weights.shared[first:last]))
