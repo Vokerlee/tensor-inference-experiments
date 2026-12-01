@@ -2,7 +2,7 @@
 """Change actual Wan decoder convolutions and preserve complete video outputs."""
 
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 import json
 import os
 from pathlib import Path
@@ -17,6 +17,25 @@ from sana_decoder_feedback import metrics
 from temporal_convolution import convolution, prepare
 from winograd_streaming import use_product_backend
 from continuation_grid import use_source_encoder_backend, use_source_receiver_backend
+from wan_encoded_history import changed_residuals
+
+
+def encoded_history_context(model, prepared, record, capture, args, bits):
+    if args.source_history == 'raw':
+        return nullcontext()
+    maximum = {}
+    for call in capture['calls']:
+        if call['temporal_candidate']:
+            name = call['layer']
+            maximum[name] = max(maximum.get(name, 0), call['input_shape'][2])
+    options = dict(bits=bits, tile_batch=args.tile_batch, force_direct=args.force_direct,
+                   zero_aware=args.zero_aware, adaptive_minimum_bits=args.headroom_minimum,
+                   singleton_bits=args.singleton_bits, headroom_policy=args.headroom_policy,
+                   source_codec=args.source_codec, source_header_format=args.source_header_format,
+                   source_placement=args.source_placement, producer_pixel_batch=args.producer_pixel_batch,
+                   producer_maximum_group=args.producer_maximum_group,
+                   five_setup_budget_vectors=args.five_setup_budget_vectors)
+    return changed_residuals(model, prepared, maximum, record, convolution_options=options)
 
 
 @contextmanager
@@ -101,6 +120,8 @@ def main():
     parser.add_argument("--source-header-format", choices=("bf16", "class12"),
                         help="class12 preserves containing POT scales with integer-only receiver headers")
     parser.add_argument("--source-placement", choices=("window", "producer"), default="window")
+    parser.add_argument('--source-history', choices=('raw', 'encoded-frames'), default='raw',
+                        help='retain independently owned encoded residual-block history instead of BF16 cache slots')
     parser.add_argument("--k-order", choices=("channel-major", "tap-major"),
                         help="producer mode defaults to complete tap-major channel cells")
     parser.add_argument("--producer-pixel-batch", type=int, default=4096)
@@ -117,6 +138,13 @@ def main():
         parser.error("header-selected mixed receiving grids require the Torch receiver")
     args.k_order = args.k_order or ("tap-major" if args.source_placement == "producer" else "channel-major")
     args.source_header_format = args.source_header_format or ("class12" if args.source_placement == "producer" else "bf16")
+    if args.source_history == 'encoded-frames' and (
+            (args.product_backend, args.source_encoder_backend, args.source_receiver_backend) != ('engine',) * 3
+            or args.source_codec != 'continuation9' or args.source_placement != 'producer'
+            or args.k_order != 'tap-major' or args.source_header_format != 'class12'
+            or args.producer_maximum_group != 128 or args.weight_bits != 7
+            or args.temporal_algorithm not in ('two-tap', 'hybrid') or set(args.bits or [8]) != {8}):
+        parser.error('encoded history requires native products/encoder/receiver, producer9/class12/G128, tap-major A8/W7 and five/hybrid')
     if args.tile_batch < 1:
         parser.error("positive tile batch required")
     if args.five_setup_budget_vectors < 0 or (args.five_setup_budget_vectors and args.temporal_algorithm != "two-tap"):
@@ -181,7 +209,8 @@ def main():
               and layer.stride == layer.dilation == (1, 1, 1) and layer.groups == 1}
     args.output.mkdir(parents=True, exist_ok=False)
     report = {
-        "schema": 1, "kind": ("wan-hybrid-product-decoder" if args.temporal_algorithm == "hybrid"
+        "schema": 1, "kind": ("wan-encoded-history-decoder" if args.source_history == 'encoded-frames'
+                                else "wan-hybrid-product-decoder" if args.temporal_algorithm == "hybrid"
                                 else "wan-five-product-decoder" if args.temporal_algorithm == "two-tap"
                                 else "wan-producer-header-selected-decoder" if args.header_source_spread is not None
                                 else "wan-header-common-scale-decoder" if args.common_scale_spread is not None
@@ -207,7 +236,7 @@ def main():
                      "header_source_spread": args.header_source_spread,
                      "source_codec": args.source_codec,
                      "source_header_format": args.source_header_format,
-                     "source_placement": args.source_placement, "k_order": args.k_order,
+                     "source_placement": args.source_placement, "source_history": args.source_history, "k_order": args.k_order,
                      "producer_pixel_batch": args.producer_pixel_batch,
                      "producer_maximum_group": args.producer_maximum_group,
                      "share_source_ranges": args.share_source_ranges,
@@ -221,7 +250,8 @@ def main():
             "header_temporal_source.py",
             "two_tap_temporal.py",
             "hybrid_temporal.py",
-            "range_class_headers.py", "continuation_grid.py", "temporal_source_encoding.py")},
+            "range_class_headers.py", "continuation_grid.py", "temporal_source_encoding.py",
+            "encoded_frame_history.py", "wan_encoded_history.py")},
         "cases": [], "limitations": [
             "Historical/default products use torch.bmm; own-engine GEMM is enabled only by explicit product-backend selection",
             "All selected decoder 3x3x3 convolutions change, including singleton native chunks",
@@ -236,7 +266,9 @@ def main():
             "Reference may encode several candidates; candidate encoding/guard work must be charged separately",
             "Common-scale mode rounds stored INT8 codes, with a conservative header certificate; it is not raw-source INT7 quantization",
             "Common-scale reference recomputes magnitude headers and recodes all pairs before N reuse; oracle assertions remain instrumented",
-            "Window-mode cells are encoded after lowering; producer mode encodes one supplied padded native-call source, not persistent graph cache state",
+            ("Encoded-history mode replaces residual-block cache slots only; current BF16 producer temporaries and unmodified caches remain"
+             if args.source_history == 'encoded-frames' else
+             "Window-mode cells are encoded after lowering; producer mode encodes one supplied padded native-call source, not persistent graph cache state"),
             "Encoded payload includes optional packed side bits and selected BF16/range-class headers; raw values remain alive for other consumers here",
             "Changing K order also changes prepared weight quantizer groups; compare matched late and producer controls at the same order",
         ],
@@ -281,8 +313,19 @@ def main():
                 producer_maximum_group=args.producer_maximum_group,
                 header_source_spread=args.header_source_spread,
             ),
+            encoded_history_context(model, prepared, case, capture, args, bits) as history_states,
         ):
             raw = model.decode(latent, return_dict=False)[0].float().cpu().numpy()
+            if history_states is not None:
+                observed = [row for row in case['calls'] if 'encoded_history_bytes_retained' in row]
+                case['encoded_history_state'] = {
+                    'layers': sorted(history_states),
+                    'retained_payload_bytes_before_context_release': sum(state.retained_bytes() for state in history_states.values()),
+                    'native_feature_cache_cleared_after_decode': all(value is None for value in model._feat_map),
+                    'max_observed_cache_bytes_after_encoded_call': max(
+                        row['encoded_history_bytes_retained'] + row['unmodified_raw_cache_bytes_observed'] for row in observed),
+                    'scope': 'owned encoded history and observed native raw cache boundaries; excludes current/workspace/weights/output and unseen peaks',
+                }
         arrays_path = args.output / f"{case['case']}.npz"
         np.savez_compressed(arrays_path, raw=raw, images=images(raw))
         case.update(status="complete", arrays=str(arrays_path.resolve().relative_to(ROOT)),
