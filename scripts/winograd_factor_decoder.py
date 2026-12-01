@@ -27,14 +27,14 @@ POLICIES = {
 
 
 @contextmanager
-def changed(layers, prepared, record, *, activation, weight, tile_batch):
+def changed(layers, prepared, record, *, activation, weight, tile_batch, observer):
     original = {name: layer.forward for name, layer in layers.items()}
 
     def replacement(name, layer):
         def forward(values):
             output, stats = convolution(values, prepared[name], layer.bias,
                                         quantize_activation=activation, quantize_weight=weight,
-                                        tile_batch=tile_batch, padding=layer.padding[0])
+                                        tile_batch=tile_batch, padding=layer.padding[0], observer=observer)
             record["calls"].append({"layer": name, "input_shape": list(values.shape),
                                     "output_shape": list(output.shape), **stats})
             return output
@@ -59,6 +59,7 @@ def main():
     parser.add_argument("--case", action="append", choices=POLICIES)
     parser.add_argument("--tile-batch", type=int, default=64)
     parser.add_argument("--minimum-outputs", type=int, default=128)
+    parser.add_argument("--observer", choices=("direct", "legacy-log"), default="direct")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if min(args.count, args.tile_batch, args.minimum_outputs) < 1:
@@ -98,6 +99,7 @@ def main():
                                         for p in sorted((directory / "vae").glob("*")) if p.is_file()}},
         "inputs": manifest, "input_sha256": digest(path),
         "settings": {"count": args.count, "tile_batch": args.tile_batch, "tile": 4,
+                     "observer": args.observer,
                      "minimum_outputs": args.minimum_outputs, "numerical_reduction_block": 256},
         "source_sha256": {name: digest(ROOT / "scripts" / name) for name in sources},
         "eligible_layers": list(layers),
@@ -115,7 +117,7 @@ def main():
     for label in dict.fromkeys(args.case or POLICIES):
         activation, weight = POLICIES[label]
         contexts[label] = partial(changed, layers, prepared, activation=activation,
-                                  weight=weight, tile_batch=args.tile_batch)
+                                  weight=weight, tile_batch=args.tile_batch, observer=args.observer)
 
     def decode(values):
         return model.decode(torch.from_numpy(values).to("cuda", torch.bfloat16),
