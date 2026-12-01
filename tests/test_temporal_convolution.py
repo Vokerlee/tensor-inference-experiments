@@ -1,0 +1,35 @@
+"""Whole causal convolution covers singleton and odd tails without lookahead."""
+
+from pathlib import Path
+import sys
+
+import pytest
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from causal_video_samples import padded_source
+from temporal_convolution import convolution, prepare
+
+
+@pytest.mark.parametrize("time", [1, 2, 5])
+def test_integer_grid_matches_independent_native_convolution_with_tails(time):
+    generator = torch.Generator().manual_seed(1531)
+    source = torch.randint(-3, 4, (1, 3, time, 3, 5), generator=generator).float()
+    weight = torch.randint(-2, 3, (5, 3, 3, 3, 3), generator=generator).float()
+    padded = padded_source(source, None, (1, 1, 1, 1, 2, 0))
+    expected = torch.nn.functional.conv3d(padded, weight)
+    actual, stats = convolution(padded, prepare(weight), bits=7, tile_batch=4)
+    torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+    assert stats["unpaired_output_frames"] == time % 2
+
+
+def test_guarded_full_convolution_matches_direct_for_mixed_scales_and_multiple_k_groups():
+    generator = torch.Generator().manual_seed(1537)
+    source = torch.randn(1, 33, 4, 2, 3, generator=generator)
+    weight = torch.randn(7, 33, 3, 3, 3, generator=generator)
+    padded = padded_source(source, None, (1, 1, 1, 1, 2, 0))
+    weights = prepare(weight, bits=6)
+    actual, stats = convolution(padded, weights, bits=6, tile_batch=4)
+    direct, _ = convolution(padded, weights, bits=6, tile_batch=4, force_direct=True)
+    torch.testing.assert_close(actual, direct, rtol=0, atol=0)
+    assert stats["fast_rows_k_n_groups"] > 0
