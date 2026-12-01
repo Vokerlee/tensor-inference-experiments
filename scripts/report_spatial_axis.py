@@ -18,6 +18,7 @@ from report_winograd import decoder_rows, write_table
 
 
 POLICIES = {
+    'factored-auto': ('factored', 8, False), 'factored-direct': ('factored', 8, True),
     'five-auto': ('two-tap', 8, False), 'five-direct': ('two-tap', 8, True),
     'hybrid-auto8': ('hybrid', 8, False), 'hybrid-auto7': ('hybrid', 7, False),
     'hybrid-auto6': ('hybrid', 6, False), 'four-auto7': ('full-f2', 7, False),
@@ -46,7 +47,7 @@ def audit_calls(report, case):
         geometry = {'axis_direct_geometric_partial_vectors': (6 * pairs + 3 * tails) * groups * windows,
                     'unsplit_im2col_geometric_partial_vectors': batch * height * width * ceil(9 * channels / 256) * windows,
                     'source_values_max_observed': (4 * pairs + 3 * tails) * 3 * channels,
-                    'source_plan_row_k_groups': pairs * groups if algorithm in ('two-tap', 'hybrid') else 0}
+                    'source_plan_row_k_groups': pairs * groups if algorithm in ('two-tap', 'hybrid', 'factored') else 0}
         if (batch != out_batch or input_height - height not in (0, 2) or input_width - width != input_height - height
                 or call['K'] != 256 or call['N'] != 128 or call['axis'] != 'vertical'
                 or call['k_order'] != 'horizontal-tap-channel' or call['algorithm'] != algorithm
@@ -67,7 +68,9 @@ def audit_calls(report, case):
             if (sum(precision.values()) != all_groups or min(precision.values()) < 0
                     or (not forced and counts['four'] != all_groups - precision['8-direct'])):
                 raise ValueError('spatial precision selection coverage changed')
-        if algorithm == 'two-tap':
+        if algorithm == 'factored' and not 0 <= call['factored_four_rows_k_n_groups'] <= counts['four']:
+            raise ValueError('factored transform row coverage changed')
+        if algorithm in ('two-tap', 'factored'):
             if not call['integer_partial_vectors'] <= call['direct_reuse_partial_vectors'] <= geometry['axis_direct_geometric_partial_vectors']:
                 raise ValueError('spatial direct-reuse work changed')
             if forced and call['integer_partial_vectors'] != call['direct_reuse_partial_vectors']:
@@ -121,7 +124,7 @@ def generate(archive, reference_archives, output):
             arrays[case['case']] = data
         if 'original' not in arrays:
             raise ValueError('native reference required')
-        for first, second in [('five-auto', 'five-direct'), ('hybrid-auto7', 'four-auto7'), ('hybrid-auto6', 'four-auto6')]:
+        for first, second in [('factored-auto', 'factored-direct'), ('factored-auto', 'five-direct'), ('five-auto', 'five-direct'), ('hybrid-auto7', 'four-auto7'), ('hybrid-auto6', 'four-auto6')]:
             if first not in arrays or second not in arrays:
                 continue
             contrasts.extend(exact_contrast(arrays[first], arrays[second], campaign=campaign,

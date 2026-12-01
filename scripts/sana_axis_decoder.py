@@ -18,6 +18,8 @@ from winograd_streaming import use_product_backend
 
 
 POLICIES = {
+    'factored-auto': ('factored', 8, False),
+    'factored-direct': ('factored', 8, True),
     'five-auto': ('two-tap', 8, False),
     'five-direct': ('two-tap', 8, True),
     'hybrid-auto8': ('hybrid', 8, False),
@@ -41,12 +43,12 @@ def modified(layers, policy, record, *, weight_bits, tile_batch, five_setup_budg
                 'stored_weight_bytes': 0, 'full_eligible_k_n_groups': 0, 'five_eligible_k_n_groups': 0}
         for window in weights.windows:
             item['stored_weight_bytes'] += window.codes.numel() + window.exponents.numel() * 4
-            if algorithm in ('full-f2', 'hybrid'):
-                full = window.full if algorithm == 'hybrid' else window
+            if algorithm in ('full-f2', 'hybrid', 'factored'):
+                full = window if algorithm == 'full-f2' else window.full
                 item['stored_weight_bytes'] += full.transformed.numel()
                 item['full_eligible_k_n_groups'] += int(full.eligible.sum())
-            if algorithm in ('two-tap', 'hybrid'):
-                five = window.five if algorithm == 'hybrid' else window
+            if algorithm in ('two-tap', 'hybrid', 'factored'):
+                five = window if algorithm == 'two-tap' else window.five
                 item['stored_weight_bytes'] += five.shared.numel()
                 item['five_eligible_k_n_groups'] += int(five.eligible.sum())
         record['weight_preparation'].append(item)
@@ -130,7 +132,7 @@ def main():
         'source_sha256': {name: digest(ROOT / 'scripts' / name) for name in (
             'sana_axis_decoder.py', 'spatial_axis_convolution.py', 'decoder_trial.py',
             'temporal_convolution.py', 'hybrid_temporal.py', 'headroom_temporal.py', 'two_tap_temporal.py',
-            'zero_aware_temporal.py', 'exact_temporal_winograd.py', 'temporal_source_screen.py',
+            'zero_aware_temporal.py', 'exact_temporal_winograd.py', 'factored_temporal.py', 'temporal_source_screen.py',
             'probe_temporal_weight_guard.py', 'winograd_input_encoding.py', 'winograd_streaming.py',
             'sana_decoder_feedback.py', 'modern_models.py', 'activation_pilot.py', 'winograd_decoder_pilot.py')},
         'limitations': [
