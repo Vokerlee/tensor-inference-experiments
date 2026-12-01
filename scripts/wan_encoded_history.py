@@ -26,7 +26,7 @@ def cache_state(feature_cache, states):
 
 
 @contextmanager
-def changed_residuals(model, prepared, maximum_frames, record, *, convolution_options, retained_bits=8):
+def changed_residuals(model, prepared, maximum_frames, record, *, convolution_options, retained_bits=8, packed_receiver=False):
     blocks = {name: block for name, block in model.decoder.named_modules()
               if type(block).__name__ == 'WanResidualBlock'
               and all(f'{name}.conv{index}' in prepared for index in (1, 2))}
@@ -37,7 +37,7 @@ def changed_residuals(model, prepared, maximum_frames, record, *, convolution_op
     states = {name: EncodedFrameCache(maximum_frames[name],
                                      maximum_group=convolution_options['producer_maximum_group'],
                                      pixel_batch=convolution_options.get('producer_pixel_batch', 4096),
-                                     retained_bits=retained_bits) for name in names}
+                                     retained_bits=retained_bits, packed_receiver=packed_receiver) for name in names}
 
     def apply(name, layer, values, feature_cache, feature_index):
         index = feature_index[0] if feature_cache is not None else None

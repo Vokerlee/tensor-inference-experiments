@@ -35,7 +35,7 @@ def encoded_history_context(model, prepared, record, capture, args, bits):
                    source_placement=args.source_placement, producer_pixel_batch=args.producer_pixel_batch,
                    producer_maximum_group=args.producer_maximum_group,
                    five_setup_budget_vectors=args.five_setup_budget_vectors)
-    return changed_residuals(model, prepared, maximum, record, convolution_options=options, retained_bits=args.cache_bits)
+    return changed_residuals(model, prepared, maximum, record, convolution_options=options, retained_bits=args.cache_bits, packed_receiver=args.packed_cache_receiver)
 
 
 @contextmanager
@@ -124,6 +124,8 @@ def main():
                         help='retain independently owned encoded residual-block history instead of BF16 cache slots')
     parser.add_argument('--cache-bits', type=int, choices=range(2, 9), default=8,
                         help='retained history only:2..7 packed lossy codes;8 preserves the source9 baseline')
+    parser.add_argument('--packed-cache-receiver', action='store_true',
+                        help='read packed history natively without temporary source9 expansion')
     parser.add_argument("--k-order", choices=("channel-major", "tap-major"),
                         help="producer mode defaults to complete tap-major channel cells")
     parser.add_argument("--producer-pixel-batch", type=int, default=4096)
@@ -140,6 +142,8 @@ def main():
         parser.error("header-selected mixed receiving grids require the Torch receiver")
     args.k_order = args.k_order or ("tap-major" if args.source_placement == "producer" else "channel-major")
     args.source_header_format = args.source_header_format or ("class12" if args.source_placement == "producer" else "bf16")
+    if args.packed_cache_receiver and (args.source_history != 'encoded-frames' or args.cache_bits == 8):
+        parser.error('native packed cache receiving requires encoded history with2..7 retained bits')
     if args.cache_bits != 8 and args.source_history != 'encoded-frames':
         parser.error('packed cache precision requires --source-history encoded-frames')
     if args.source_history == 'encoded-frames' and (
@@ -241,7 +245,7 @@ def main():
                      "source_codec": args.source_codec,
                      "source_header_format": args.source_header_format,
                      "source_placement": args.source_placement, "source_history": args.source_history,
-                     "cache_bits": args.cache_bits, "k_order": args.k_order,
+                     "cache_bits": args.cache_bits, "packed_cache_receiver": args.packed_cache_receiver, "k_order": args.k_order,
                      "producer_pixel_batch": args.producer_pixel_batch,
                      "producer_maximum_group": args.producer_maximum_group,
                      "share_source_ranges": args.share_source_ranges,
@@ -274,7 +278,7 @@ def main():
             ("Encoded-history mode replaces residual-block cache slots only; current BF16 producer temporaries and unmodified caches remain"
              if args.source_history == 'encoded-frames' else
              "Window-mode cells are encoded after lowering; producer mode encodes one supplied padded native-call source, not persistent graph cache state"),
-            "Packed cache mode quantizes retained frames at birth; receiving still uses INT8 and a temporary expanded native carrier",
+            "Packed cache mode quantizes retained frames at birth; receiving still uses INT8; source expansion is avoided only with packed-cache-receiver",
             "Encoded payload includes optional packed side bits and selected BF16/range-class headers; raw values remain alive for other consumers here",
             "Changing K order also changes prepared weight quantizer groups; compare matched late and producer controls at the same order",
         ],
