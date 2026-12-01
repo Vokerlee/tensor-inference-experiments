@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-bear-producer-width-verified-20261201/calls.csv",
+      "archive": "wan-bear-producer-width-verified-20261201/calls.csv",
+      "bytes": 10805,
+      "sha256": "6ceeb183fab55192a4f71264a8ea2a58f1c3cfade3e0006d34b84cdd63a7db06",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-producer-width-verified-20261201.log",
+      "archive": "wan-bear-producer-width-verified-20261201.log",
+      "bytes": 1094,
+      "sha256": "3e01293d426b9390f8d6a8a4a7c31b7441e61acae3d059cc6578931529614300",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-producer-width-verified-20261201/calls.csv",
+      "archive": "wan-vtest-producer-width-verified-20261201/calls.csv",
+      "bytes": 10810,
+      "sha256": "f7a6f6d53ad33adb55df03050f4af759c6d906b217eeaa0a89ccef4b56572f10",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-producer-width-verified-20261201.log",
+      "archive": "wan-vtest-producer-width-verified-20261201.log",
+      "bytes": 1095,
+      "sha256": "ac172cd23c8dea0f62ced626f4c446ffffa3b2faf1dac9fa18ceb9ea1b78d7cf",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
