@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-bear-cache-residual-moments-20261201/layer-0052.npz",
+      "archive": "wan-bear-cache-residual-moments-20261201/layer-0052.npz",
+      "bytes": 421074,
+      "sha256": "b016e67b851992eb698d2ff759aff490ce1b57f660a4c044b7fd524cbfe4b6af",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-cache-residual-moments-20261201/layer-0059.npz",
+      "archive": "wan-bear-cache-residual-moments-20261201/layer-0059.npz",
+      "bytes": 213396,
+      "sha256": "9e219d982d198cd8975c562b1a4ef96fa5ce205daf5ca7027f2e94811858560d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-cache-residual-moments-20261201/layer-0060.npz",
+      "archive": "wan-bear-cache-residual-moments-20261201/layer-0060.npz",
+      "bytes": 196007,
+      "sha256": "ec5772215a83ad9e8fcc213bdd89a2fb42267b1c70980af7536ebfef9b1d39eb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-cache-residual-moments-20261201/numpy-audit.json",
+      "archive": "wan-bear-cache-residual-moments-20261201/numpy-audit.json",
+      "bytes": 671,
+      "sha256": "c8c5387aa7973e06b7e8f320752f76c24fd9bc113f99d5dde5e8b7b66f8ed6b4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-cache-residual-moments-20261201.log",
+      "archive": "wan-bear-cache-residual-moments-20261201.log",
+      "bytes": 447,
+      "sha256": "35ebd8bff7aa13166d4d2318309e76493785e056c0149ea32934954cf9dbb31a",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
