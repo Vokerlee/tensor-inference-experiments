@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-temporal-structural-support-20261201/report.json",
+      "archive": "wan-temporal-structural-support-20261201/report.json.gz",
+      "source_sha256": "32cadbf73c374ec181434033ebd0f037bd09a451638507582fc619ed0b355b3e",
+      "payload_sha256": "32cadbf73c374ec181434033ebd0f037bd09a451638507582fc619ed0b355b3e",
+      "archive_sha256": "9e9fdfe4b81dbd9464e18921ba73d26e5a29f39dafa18f51b09bba99f2f0b745",
+      "source_bytes": 331491,
+      "payload_bytes": 331491,
+      "archive_bytes": 7235,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "767861b7a33c164c9a9e4ad30f9cbd09816cc8df",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
