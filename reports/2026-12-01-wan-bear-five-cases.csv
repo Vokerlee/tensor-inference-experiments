@@ -1,0 +1,4 @@
+campaign,case,source_commit,algorithm,source_codec,force_direct,k_order,header_spread,psnr_vs_native,integer_partial_vectors,direct_reuse_partial_vectors,source_values_max_observed,source_payload_bytes
+wan-bear-five-channel-major-auto-20261201,a8-w7,36c9450552d4de9f77c47392f6fa7be51f1eff6a,two-tap,bf16,False,channel-major,,47.989831933639095,118136000,128311296,9084469248,0
+wan-bear-five-tap-major-auto-20261201,a8-w7,36c9450552d4de9f77c47392f6fa7be51f1eff6a,two-tap,bf16,False,tap-major,,48.35008926026616,115573807,125496432,9084469248,0
+wan-bear-five-tap-major-direct-20261201,a8-w7,36c9450552d4de9f77c47392f6fa7be51f1eff6a,two-tap,bf16,True,tap-major,,48.35008926026616,125496432,125496432,9084469248,0
