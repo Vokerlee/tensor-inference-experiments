@@ -15,6 +15,7 @@ from probe_temporal_weight_guard import quantized_weights
 from temporal_source_screen import encode_source
 from winograd_streaming import product
 from zero_aware_temporal import direct_one, evaluate as evaluate_zero_aware
+from headroom_temporal import evaluate as evaluate_headroom
 
 
 @dataclass(frozen=True)
@@ -56,10 +57,14 @@ def single(codes, exponents, weights):
 
 
 def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int = 7,
-                tile_batch: int = 256, force_direct: bool = False, zero_aware: bool = False):
+                tile_batch: int = 256, force_direct: bool = False, zero_aware: bool = False,
+                adaptive_minimum_bits: int | None = None):
     if (source.ndim != 5 or source.shape[1] != weights.channels or min(source.shape[2:]) < 3
             or bits not in (6, 7, 8) or tile_batch < 1 or not torch.isfinite(source).all()):
         raise ValueError("finite causally padded source and supported source format required")
+    if adaptive_minimum_bits is not None and (adaptive_minimum_bits not in (6, 7, 8)
+                                               or not zero_aware or bits != 8):
+        raise ValueError("adaptive selection requires zero-aware INT8 baseline and minimum width6..8")
     batch = source.shape[0]
     time, height, width = (size - 2 for size in source.shape[2:])
     output = torch.empty(time, batch * height * width, weights.outputs,
@@ -70,6 +75,10 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
              "integer_partial_vectors": 0, "fast_rows_k_n_groups": 0,
              "direct_rows_k_n_groups": 0, "activation_groups_observed": 0,
              "reference_zero_products_not_elided": not zero_aware}
+    if adaptive_minimum_bits is not None:
+        stats.update(adaptive_minimum_bits=adaptive_minimum_bits,
+                     selected_precision_row_k_n_groups={key: 0 for key in (
+                         "8-direct", "8-fast", "7-fast", "6-fast")})
     for first in range(0, time, 2):
         paired = first + 1 < time
         frames = 4 if paired else 3
@@ -82,11 +91,21 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
             encoded_values = values if paired else torch.cat((values, torch.zeros_like(values[:1])))
             codes, exponents = encode_source(encoded_values, bits, weights.windows[0].block)
             stats["activation_groups_observed"] += frames * codes.shape[1] * exponents.shape[-1]
+            candidates = {8: (codes, exponents)}
+            if paired and adaptive_minimum_bits is not None:
+                for width_bits in range(7, adaptive_minimum_bits - 1, -1):
+                    candidates[width_bits] = encode_source(encoded_values, width_bits, weights.windows[0].block)
+                    stats["activation_groups_observed"] += frames * codes.shape[1] * exponents.shape[-1]
             for index, window in enumerate(weights.windows):
                 column = index * 128
                 if paired:
-                    evaluator = evaluate_zero_aware if zero_aware else evaluate
-                    result, current = evaluator(codes, exponents, window, force_direct=force_direct)
+                    if adaptive_minimum_bits is not None:
+                        result, current = evaluate_headroom(candidates, window, force_direct=force_direct)
+                        for label, count in current["selected_precision_row_k_groups"].items():
+                            stats["selected_precision_row_k_n_groups"][label] += count
+                    else:
+                        evaluator = evaluate_zero_aware if zero_aware else evaluate
+                        result, current = evaluator(codes, exponents, window, force_direct=force_direct)
                     output[first:first + 2, start:end, column:column + result.shape[-1]] = result.transpose(0, 1)
                     stats["integer_partial_vectors"] += current["issued_partial_vectors"]
                     stats["fast_rows_k_n_groups"] += sum(current["fast_rows_per_group"])
@@ -101,6 +120,8 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                     groups = codes.shape[1] * exponents.shape[-1]
                     stats["integer_partial_vectors"] += issued
                     stats["direct_rows_k_n_groups"] += groups
+                    if adaptive_minimum_bits is not None:
+                        stats["selected_precision_row_k_n_groups"]["8-direct"] += groups
     if bias is not None:
         output += bias.float()
     if not torch.isfinite(output).all():
