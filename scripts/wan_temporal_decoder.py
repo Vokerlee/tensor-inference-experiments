@@ -69,6 +69,8 @@ def main():
     parser.add_argument("--capture", type=Path, required=True)
     parser.add_argument("--bits", type=int, action="append", choices=(6, 7, 8))
     parser.add_argument("--weight-bits", type=int, choices=(6, 7, 8), default=7)
+    parser.add_argument("--temporal-algorithm", choices=("full-f2", "two-tap"), default="full-f2",
+                        help="two-tap keeps fixed encoded precision and uses a guarded five-product identity")
     parser.add_argument("--tile-batch", type=int, default=2048)
     parser.add_argument("--force-direct", action="store_true")
     parser.add_argument("--zero-aware", action="store_true")
@@ -112,7 +114,13 @@ def main():
         parser.error("packed source headers require --source-codec cells8 or continuation9")
     if args.common_scale_spread is None and args.common_scale_boundary != "containing":
         parser.error("a common-scale boundary requires --common-scale-spread")
-    if args.header_source_spread is not None:
+    if args.temporal_algorithm == "two-tap":
+        if (args.header_source_spread is not None or args.common_scale_spread is not None
+                or args.headroom_minimum is not None or args.singleton_bits is not None
+                or args.headroom_policy != "dynamic"):
+            parser.error("two-tap mode uses fixed source precision without other selection policies")
+        args.bits, args.zero_aware = args.bits or [8], True
+    elif args.header_source_spread is not None:
         if (args.source_placement != "producer" or args.bits or args.singleton_bits is not None
                 or args.headroom_minimum is not None or args.common_scale_spread is not None
                 or args.headroom_policy != "dynamic"):
@@ -151,7 +159,8 @@ def main():
               and layer.stride == layer.dilation == (1, 1, 1) and layer.groups == 1}
     args.output.mkdir(parents=True, exist_ok=False)
     report = {
-        "schema": 1, "kind": ("wan-producer-header-selected-decoder" if args.header_source_spread is not None
+        "schema": 1, "kind": ("wan-five-product-decoder" if args.temporal_algorithm == "two-tap"
+                                else "wan-producer-header-selected-decoder" if args.header_source_spread is not None
                                 else "wan-header-common-scale-decoder" if args.common_scale_spread is not None
                                 else "wan-runtime-headroom-decoder" if args.headroom_minimum is not None
                                 else "wan-causal-mixed-precision-decoder" if args.singleton_bits is not None
@@ -160,6 +169,7 @@ def main():
         "gpu": torch.cuda.get_device_name(), "checkpoint": checkpoint,
         "capture_sha256": digest(capture_path), "baseline_sha256": capture["baseline"]["sha256"],
         "settings": {"activation_bits": args.bits or [6, 7, 8], "weight_bits": args.weight_bits,
+                     "temporal_algorithm": args.temporal_algorithm,
                      "tile_batch": args.tile_batch, "force_direct": args.force_direct,
                      "zero_aware": args.zero_aware,
                      "headroom_minimum": args.headroom_minimum,
@@ -182,6 +192,7 @@ def main():
             "sana_decoder_feedback.py", "zero_aware_temporal.py", "headroom_temporal.py",
             "common_scale_source.py", "producer_grid_winograd.py", "continuation_codec.py",
             "header_temporal_source.py",
+            "two_tap_temporal.py",
             "range_class_headers.py", "continuation_grid.py", "temporal_source_encoding.py")},
         "cases": [], "limitations": [
             "All selected decoder 3x3x3 convolutions change, including singleton native chunks",
@@ -208,7 +219,8 @@ def main():
         raise ValueError("native full-video decoder no longer matches captured reference")
     report["native_matches_capture"] = True
     write_json(path, report)
-    prepared = {name: prepare(layer.weight, bits=args.weight_bits, order=args.k_order) for name, layer in layers.items()}
+    prepared = {name: prepare(layer.weight, bits=args.weight_bits, order=args.k_order,
+                              algorithm=args.temporal_algorithm) for name, layer in layers.items()}
     for bits in dict.fromkeys(args.bits or [6, 7, 8]):
         prefix = "auto" if args.headroom_policy == "dynamic" else "weights"
         boundary = "-nearest" if args.common_scale_boundary == "nearest" else ""
