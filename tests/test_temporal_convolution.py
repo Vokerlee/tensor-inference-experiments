@@ -39,3 +39,18 @@ def test_guarded_full_convolution_matches_direct_for_mixed_scales_and_multiple_k
     zero_direct, _ = convolution(padded, weights, bits=6, tile_batch=4,
                                  zero_aware=True, force_direct=True)
     torch.testing.assert_close(zero_direct, direct, rtol=0, atol=0)
+
+
+def test_adaptive_precision_preserves_selected_direct_result_and_keeps_native_singletons_int8():
+    generator = torch.Generator().manual_seed(1553)
+    source = torch.randn(1, 7, 5, 2, 3, generator=generator)
+    weight = torch.randn(5, 7, 3, 3, 3, generator=generator)
+    padded = padded_source(source, None, (1, 1, 1, 1, 2, 0))
+    weights = prepare(weight, bits=6)
+    arguments = dict(bits=8, tile_batch=4, zero_aware=True, adaptive_minimum_bits=6)
+    actual, stats = convolution(padded, weights, **arguments)
+    direct, _ = convolution(padded, weights, **arguments, force_direct=True)
+    torch.testing.assert_close(actual, direct, rtol=0, atol=0)
+    assert stats["selected_precision_row_k_n_groups"]["8-direct"] >= 6
+    native_tail, _ = convolution(padded[:, :, -3:], weights, bits=8, zero_aware=True)
+    torch.testing.assert_close(actual[:, :, -1:], native_tail, rtol=0, atol=0)
