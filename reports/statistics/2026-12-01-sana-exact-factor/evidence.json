@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "sana-1024-exact-factor-matched24-20261201/factored-auto/arrays.npz",
+      "archive": "sana-1024-exact-factor-matched24-20261201/factored-auto/arrays.npz",
+      "bytes": 8108867,
+      "sha256": "c69b3474a71c6cbf3f1375e7593733a0c82df0d3dc634b02da47df020d4f5f71",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-exact-factor-matched24-20261201/factored-auto/input-0000/arrays.npz",
+      "archive": "sana-1024-exact-factor-matched24-20261201/factored-auto/arrays.npz",
+      "bytes": 8108867,
+      "sha256": "c69b3474a71c6cbf3f1375e7593733a0c82df0d3dc634b02da47df020d4f5f71",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-exact-factor-matched24-20261201/factored-direct/arrays.npz",
+      "archive": "sana-1024-exact-factor-matched24-20261201/factored-auto/arrays.npz",
+      "bytes": 8108867,
+      "sha256": "c69b3474a71c6cbf3f1375e7593733a0c82df0d3dc634b02da47df020d4f5f71",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-exact-factor-matched24-20261201/factored-direct/input-0000/arrays.npz",
+      "archive": "sana-1024-exact-factor-matched24-20261201/factored-auto/arrays.npz",
+      "bytes": 8108867,
+      "sha256": "c69b3474a71c6cbf3f1375e7593733a0c82df0d3dc634b02da47df020d4f5f71",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-exact-factor-matched24-20261201/five-auto/arrays.npz",
+      "archive": "sana-1024-exact-factor-matched24-20261201/factored-auto/arrays.npz",
+      "bytes": 8108867,
+      "sha256": "c69b3474a71c6cbf3f1375e7593733a0c82df0d3dc634b02da47df020d4f5f71",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-exact-factor-matched24-20261201/five-auto/input-0000/arrays.npz",
+      "archive": "sana-1024-exact-factor-matched24-20261201/factored-auto/arrays.npz",
+      "bytes": 8108867,
+      "sha256": "c69b3474a71c6cbf3f1375e7593733a0c82df0d3dc634b02da47df020d4f5f71",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-exact-factor-matched24-20261201/five-direct/arrays.npz",
+      "archive": "sana-1024-exact-factor-matched24-20261201/factored-auto/arrays.npz",
+      "bytes": 8108867,
+      "sha256": "c69b3474a71c6cbf3f1375e7593733a0c82df0d3dc634b02da47df020d4f5f71",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-exact-factor-matched24-20261201/five-direct/input-0000/arrays.npz",
+      "archive": "sana-1024-exact-factor-matched24-20261201/factored-auto/arrays.npz",
+      "bytes": 8108867,
+      "sha256": "c69b3474a71c6cbf3f1375e7593733a0c82df0d3dc634b02da47df020d4f5f71",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-exact-factor-matched24-20261201/original/arrays.npz",
+      "archive": "sana-1024-exact-factor-matched24-20261201/original/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-exact-factor-matched24-20261201/original/input-0000/arrays.npz",
+      "archive": "sana-1024-exact-factor-matched24-20261201/original/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-1024-exact-factor-matched24-20261201.log",
+      "archive": "sana-1024-exact-factor-matched24-20261201.log",
+      "bytes": 1606,
+      "sha256": "cb807c8d603788e4fcd805bf4af7de6c1d1f345a332de591f51db12d88197749",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
