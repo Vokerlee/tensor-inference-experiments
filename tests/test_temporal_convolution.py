@@ -67,3 +67,15 @@ def test_shape_only_control_keeps_paired_precision_and_overrides_only_odd_tail()
     tail, _ = convolution(padded[:, :, -3:], weights, bits=8, zero_aware=True)
     torch.testing.assert_close(mixed[:, :, :2], paired[:, :, :2], rtol=0, atol=0)
     torch.testing.assert_close(mixed[:, :, -1:], tail, rtol=0, atol=0)
+
+
+def test_prepared_weights_control_matches_shape_only_when_all_weight_groups_are_eligible():
+    generator = torch.Generator().manual_seed(1567)
+    source = torch.randn(1, 7, 3, 2, 3, generator=generator)
+    padded = padded_source(source, None, (1, 1, 1, 1, 2, 0))
+    weights = prepare(torch.ones(5, 7, 3, 3, 3), bits=7)
+    assert all(window.eligible.all() for window in weights.windows)
+    actual, _ = convolution(padded, weights, bits=8, zero_aware=True,
+                             adaptive_minimum_bits=7, headroom_policy="weights-only")
+    expected, _ = convolution(padded, weights, bits=7, zero_aware=True, singleton_bits=8)
+    torch.testing.assert_close(actual, expected, rtol=0, atol=0)
