@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "profile": "models/sana-sprint-06b/pipeline-geometry-2026-11-23.json",
+  "profile_sha256": "5558f71a3294ffd666ba6a1a80d255f3646bc31816f062e67d75bb575761025f",
+  "checkpoint": {
+    "repository": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers",
+    "revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1",
+    "weights_loaded": false,
+    "config_sha256": {
+      "model_index.json": "e3294833370d55fe1d568ab6f9b24df46c4270403d24daffd594eb01927e3fca",
+      "text_encoder/config.json": "733f241a6692770dfba10383e2c5a56a4f88b320732d9ee8fa16118737eca84d",
+      "transformer/config.json": "9a2d4ea76558c35f8749775dc3eb02820c9af682f1cfbe95c6670702735156cc",
+      "vae/config.json": "ba6f3d3e44d75d44fdd3760097c069173b5b925e6d14604d5d3582628d09cca6"
+    }
+  },
+  "settings": {
+    "image_size": 1024,
+    "text_tokens": 300,
+    "steps": 2,
+    "batch": 1
+  },
+  "blocks": [
+    {
+      "block": "up_blocks.4.0",
+      "source_shape": [
+        1,
+        1024,
+        32,
+        32
+      ],
+      "outputs": 1024,
+      "original_conv_macs": 38654705664,
+      "phase_folded_macs": 17179869184,
+      "support_f2_macs": 9663676416,
+      "bf16": {
+        "C": 1024,
+        "O": 1024,
+        "M_original": 1024,
+        "K": 128,
+        "N": 128,
+        "phase_folded_vectors": 1048576,
+        "support_f2_vectors": 589824,
+        "dense_f2_vectors": 1048576,
+        "f2_with_structural_plane_elision_vectors": 589824
+      },
+      "proposed_int8": {
+        "C": 1024,
+        "O": 1024,
+        "M_original": 1024,
+        "K": 256,
+        "N": 128,
+        "phase_folded_vectors": 524288,
+        "support_f2_vectors": 294912,
+        "dense_f2_vectors": 524288,
+        "f2_with_structural_plane_elision_vectors": 294912
+      }
+    },
+    {
+      "block": "up_blocks.3.0",
+      "source_shape": [
+        1,
+        1024,
+        64,
+        64
+      ],
+      "outputs": 512,
+      "original_conv_macs": 77309411328,
+      "phase_folded_macs": 34359738368,
+      "support_f2_macs": 19327352832,
+      "bf16": {
+        "C": 1024,
+        "O": 512,
+        "M_original": 4096,
+        "K": 128,
+        "N": 128,
+        "phase_folded_vectors": 2097152,
+        "support_f2_vectors": 1179648,
+        "dense_f2_vectors": 2097152,
+        "f2_with_structural_plane_elision_vectors": 1179648
+      },
+      "proposed_int8": {
+        "C": 1024,
+        "O": 512,
+        "M_original": 4096,
+        "K": 256,
+        "N": 128,
+        "phase_folded_vectors": 1048576,
+        "support_f2_vectors": 589824,
+        "dense_f2_vectors": 1048576,
+        "f2_with_structural_plane_elision_vectors": 589824
+      }
+    },
+    {
+      "block": "up_blocks.2.0",
+      "source_shape": [
+        1,
+        512,
+        128,
+        128
+      ],
+      "outputs": 512,
+      "original_conv_macs": 154618822656,
+      "phase_folded_macs": 68719476736,
+      "support_f2_macs": 38654705664,
+      "bf16": {
+        "C": 512,
+        "O": 512,
+        "M_original": 16384,
+        "K": 128,
+        "N": 128,
+        "phase_folded_vectors": 4194304,
+        "support_f2_vectors": 2359296,
+        "dense_f2_vectors": 4194304,
+        "f2_with_structural_plane_elision_vectors": 2359296
+      },
+      "proposed_int8": {
+        "C": 512,
+        "O": 512,
+        "M_original": 16384,
+        "K": 256,
+        "N": 128,
+        "phase_folded_vectors": 2097152,
+        "support_f2_vectors": 1179648,
+        "dense_f2_vectors": 2097152,
+        "f2_with_structural_plane_elision_vectors": 1179648
+      }
+    },
+    {
+      "block": "up_blocks.1.0",
+      "source_shape": [
+        1,
+        512,
+        256,
+        256
+      ],
+      "outputs": 256,
+      "original_conv_macs": 309237645312,
+      "phase_folded_macs": 137438953472,
+      "support_f2_macs": 77309411328,
+      "bf16": {
+        "C": 512,
+        "O": 256,
+        "M_original": 65536,
+        "K": 128,
+        "N": 128,
+        "phase_folded_vectors": 8388608,
+        "support_f2_vectors": 4718592,
+        "dense_f2_vectors": 8388608,
+        "f2_with_structural_plane_elision_vectors": 4718592
+      },
+      "proposed_int8": {
+        "C": 512,
+        "O": 256,
+        "M_original": 65536,
+        "K": 256,
+        "N": 128,
+        "phase_folded_vectors": 4194304,
+        "support_f2_vectors": 2359296,
+        "dense_f2_vectors": 4194304,
+        "f2_with_structural_plane_elision_vectors": 2359296
+      }
+    },
+    {
+      "block": "up_blocks.0.0",
+      "source_shape": [
+        1,
+        256,
+        512,
+        512
+      ],
+      "outputs": 128,
+      "original_conv_macs": 309237645312,
+      "phase_folded_macs": 137438953472,
+      "support_f2_macs": 77309411328,
+      "bf16": {
+        "C": 256,
+        "O": 128,
+        "M_original": 262144,
+        "K": 128,
+        "N": 128,
+        "phase_folded_vectors": 8388608,
+        "support_f2_vectors": 4718592,
+        "dense_f2_vectors": 8388608,
+        "f2_with_structural_plane_elision_vectors": 4718592
+      },
+      "proposed_int8": {
+        "C": 256,
+        "O": 128,
+        "M_original": 262144,
+        "K": 256,
+        "N": 128,
+        "phase_folded_vectors": 4194304,
+        "support_f2_vectors": 2359296,
+        "dense_f2_vectors": 4194304,
+        "f2_with_structural_plane_elision_vectors": 2359296
+      }
+    }
+  ],
+  "complete_request_matrix_macs": 5922664650240,
+  "decoder_matrix_macs": 4184305827840,
+  "selected_original_macs": 889058230272,
+  "selected_fraction_of_request_macs": 0.15011118859075928,
+  "selected_fraction_of_decoder_macs": 0.2124744860561363,
+  "increment_beyond_phase_folding_fraction_of_original_request_macs": 0.029188286670425417,
+  "limitations": [
+    "MAC counts are not energy or latency; vector/non-matrix operations are outside the MAC denominator",
+    "Folding and plane-elision are established algebra; different quantized weight representations need matched quality tests",
+    "Shape issue counts omit transforms, retention, banks and weight programming; separate phase inputs cannot pack N for free"
+  ]
+}

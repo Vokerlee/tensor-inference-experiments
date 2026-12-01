@@ -1,0 +1,21 @@
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 2312.19it/s]
+original: preserved 1/4
+original: preserved 2/4
+original: preserved 3/4
+original: preserved 4/4
+original {'rmse': 0.0, 'mean_error': 0.0, 'maximum_absolute_error': 0.0, 'relative_mse': 0.0, 'psnr_unit_range': None, 'identical': True}
+shared-source-a8: preserved 1/4
+shared-source-a8: preserved 2/4
+shared-source-a8: preserved 3/4
+shared-source-a8: preserved 4/4
+shared-source-a8 {'rmse': 0.0040301738764912136, 'mean_error': -2.0807919402917225e-05, 'maximum_absolute_error': 0.23046875, 'relative_mse': 5.989744643234444e-05, 'psnr_unit_range': 47.89352432793872, 'identical': False}
+shared-source-a8-f2-off: preserved 1/4
+shared-source-a8-f2-off: preserved 2/4
+shared-source-a8-f2-off: preserved 3/4
+shared-source-a8-f2-off: preserved 4/4
+shared-source-a8-f2-off {'rmse': 0.007568424286903662, 'mean_error': -0.00013105648880203566, 'maximum_absolute_error': 0.494140625, 'relative_mse': 0.00021123782247752277, 'psnr_unit_range': 42.41989058631149, 'identical': False}
+shared-source-a8-f2-on: preserved 1/4
+shared-source-a8-f2-on: preserved 2/4
+shared-source-a8-f2-on: preserved 3/4
+shared-source-a8-f2-on: preserved 4/4
+shared-source-a8-f2-on {'rmse': 0.007568424286903662, 'mean_error': -0.00013105648880203566, 'maximum_absolute_error': 0.494140625, 'relative_mse': 0.00021123782247752277, 'psnr_unit_range': 42.41989058631149, 'identical': False}
