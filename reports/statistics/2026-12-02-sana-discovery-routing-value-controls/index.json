@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sana-discovery-routing-value-controls-20261202/report.json",
+      "archive": "sana-discovery-routing-value-controls-20261202/report.json.gz",
+      "source_sha256": "44f030f0a7068eca0569d2ddff392c9751e66953e48825061404500b460df422",
+      "payload_sha256": "44f030f0a7068eca0569d2ddff392c9751e66953e48825061404500b460df422",
+      "archive_sha256": "1ff2f73a602628119107eb1d165709b276cfb5303bcec28ab0d28058c740df91",
+      "source_bytes": 572404,
+      "payload_bytes": 572404,
+      "archive_bytes": 41551,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "bf8262279aed4a9420fe459106b2ba92f6bee7c8",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
