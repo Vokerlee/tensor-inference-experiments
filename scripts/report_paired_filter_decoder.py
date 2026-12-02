@@ -25,6 +25,7 @@ from paired_decoder_audit import INTEGER_FORMATS, audit_call, audit_narrow
 from paired_observer_policy_audit import match_fields
 from product_execution_audit import audit_execution, audit_layer_totals
 from shared_bank_audit import audit_bank, audit_shared_call
+from streamed_receiver_audit import audit_streamed_call, compare_policy
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -178,6 +179,13 @@ def generate(campaign, inputs, fixed_controls, output):
         cases += tuple(
             ("auto-r1-" + format + "-shared-bank", "auto", format) for format in formats
         )
+    if settings.get("stream_shared_inverse_control", False):
+        if not settings.get("shared_weight_control", False):
+            raise ValueError("streamed controls require the shared-bank control")
+        cases += tuple(
+            ("auto-r1-" + format + "-shared-bank-streamed-inverse", "auto", format)
+            for format in formats
+        )
     if [row["case"] for row in report["cases"]] != [row[0] for row in cases]:
         raise ValueError("complete unique routed cases required")
     if (
@@ -228,7 +236,7 @@ def generate(campaign, inputs, fixed_controls, output):
     ):
         raise ValueError("native decoder output differs from capture")
     case_rows, input_rows, call_rows, comparisons = [], [], [], []
-    shared_comparisons, case_arrays = [], {}
+    shared_comparisons, streamed_comparisons, case_arrays = [], [], {}
     cases_by_label = {case["case"]: case for case in report["cases"]}
     decision_count = 0
     for case, (label, mode, format) in zip(report["cases"], cases):
@@ -237,11 +245,17 @@ def generate(campaign, inputs, fixed_controls, output):
         ] != list(range(count)):
             raise ValueError("complete contiguous per-input evidence required")
         values = load_arrays(campaign, case)
-        shared = label.endswith("-shared-bank")
+        stream = label.endswith("-shared-bank-streamed-inverse")
+        shared = label.endswith("-shared-bank") or stream
+        policy_changes = []
         if shared:
-            original_label = label.removesuffix("-shared-bank")
+            original_label = (
+                label.removesuffix("-streamed-inverse")
+                if stream
+                else label.removesuffix("-shared-bank")
+            )
             baseline_values = case_arrays[original_label]
-            if any(
+            if not stream and any(
                 values[key].shape != baseline_values[key].shape
                 or values[key].dtype != baseline_values[key].dtype
                 or values[key].tobytes() != baseline_values[key].tobytes()
@@ -371,7 +385,8 @@ def generate(campaign, inputs, fixed_controls, output):
                 else:
                     arrays = decisions(campaign, label, row, number)
                     if shared:
-                        dense = audit_shared_call(
+                        checker = audit_streamed_call if stream else audit_shared_call
+                        dense = checker(
                             row,
                             arrays,
                             banks[row["layer"]],
@@ -383,7 +398,13 @@ def generate(campaign, inputs, fixed_controls, output):
                         previous_arrays = decisions(
                             campaign, original_label, previous_call, number
                         )
-                        if any(
+                        if stream:
+                            policy_changes.append(
+                                compare_policy(
+                                    previous_call, row, previous_arrays, arrays, number
+                                )
+                            )
+                        if not stream and any(
                             arrays[key].dtype != previous_arrays[key].dtype
                             or arrays[key].shape != previous_arrays[key].shape
                             or arrays[key].tobytes() != previous_arrays[key].tobytes()
@@ -394,7 +415,7 @@ def generate(campaign, inputs, fixed_controls, output):
                             )
                         ):
                             raise ValueError("shared saved live policy values differ")
-                        if (
+                        if not stream and (
                             row["product_execution"]["selected_row_n128_windows"]
                             != previous_call["product_execution"][
                                 "selected_row_n128_windows"
@@ -455,6 +476,16 @@ def generate(campaign, inputs, fixed_controls, output):
                         "maximum_fractional_residual_bytes": row.get(
                             "maximum_fractional_residual_bytes", 0
                         ),
+                        **{
+                            key: row.get("shared_receiver", {}).get(key, 0)
+                            for key in (
+                                "streamed_inverse_scalar_additions",
+                                "streamed_inverse_scalar_multiplications",
+                                "streamed_inverse_coefficient_uses",
+                                "proposed_int8_result_panel_bound_bytes",
+                                "maximum_reference_argument_temporaries_bytes",
+                            )
+                        },
                     }
                 )
             audit_layer_totals(case)
@@ -467,7 +498,7 @@ def generate(campaign, inputs, fixed_controls, output):
                 **case["image_vs_original"],
             }
         )
-        if shared:
+        if shared and not stream:
             shared_comparisons.append(
                 {
                     "case": label,
@@ -477,12 +508,48 @@ def generate(campaign, inputs, fixed_controls, output):
                     "policy_calls_byte_identical": count * len(banks),
                 }
             )
+        if stream:
+            streamed_comparisons.append(
+                {
+                    "case": label,
+                    "baseline": original_label,
+                    **{
+                        key + "_byte_identical": values[key].shape
+                        == baseline_values[key].shape
+                        and values[key].dtype == baseline_values[key].dtype
+                        and values[key].tobytes() == baseline_values[key].tobytes()
+                        for key in ("raw", "images")
+                    },
+                    "raw_vs_materialized": scalar_metrics(
+                        values["raw"], baseline_values["raw"]
+                    ),
+                    "image_vs_materialized": scalar_metrics(
+                        values["images"], baseline_values["images"]
+                    ),
+                    "policy_calls": policy_changes,
+                }
+            )
     if report.get("shared_bank_comparisons", []) != shared_comparisons:
         raise ValueError(
             "recorded shared-bank comparisons differ from independent audit"
         )
     if len(report["fixed_control_comparisons"]) != len(comparisons):
         raise ValueError("missing fixed-control comparison")
+    recorded_streams = report.get("streamed_inverse_comparisons", [])
+    if len(recorded_streams) != len(streamed_comparisons):
+        raise ValueError("missing streamed inverse comparison")
+    for recorded, expected in zip(recorded_streams, streamed_comparisons):
+        match_fields(
+            recorded,
+            {
+                key: value
+                for key, value in expected.items()
+                if key not in ("raw_vs_materialized", "image_vs_materialized")
+            },
+            "streamed byte or downstream-policy comparison differs",
+        )
+        for key in ("raw_vs_materialized", "image_vs_materialized"):
+            audit_fields(expected[key], recorded[key])
     for recorded, expected in zip(report["fixed_control_comparisons"], comparisons):
         match_fields(
             recorded,
@@ -505,6 +572,7 @@ def generate(campaign, inputs, fixed_controls, output):
         "cases": case_rows,
         "fixed_control_comparisons": comparisons,
         "shared_bank_comparisons": shared_comparisons,
+        "streamed_inverse_comparisons": streamed_comparisons,
         "shared_program_requests": [
             {
                 "case": case["case"],
@@ -523,7 +591,7 @@ def generate(campaign, inputs, fixed_controls, output):
                 },
             }
             for case in report["cases"]
-            if case["case"].endswith("-shared-bank")
+            if "shared_weight_banks" in case
         ],
         "auditor_sha256": {
             name: digest(ROOT / "scripts" / name)
@@ -536,6 +604,7 @@ def generate(campaign, inputs, fixed_controls, output):
                 "paired_observer_policy_audit.py",
                 "paired_observer_audit.py",
                 "shared_bank_audit.py",
+                "streamed_receiver_audit.py",
             )
         },
         "limitations": [
@@ -544,6 +613,7 @@ def generate(campaign, inputs, fixed_controls, output):
             "Zero-row counts have consistency checks, but operand zero legality and skipped products are not independently reconstructed",
             "Materialized tensor extents are not a target-buffer schedule, traffic, cycles or energy; reused-input pixel fidelity is not task quality",
             "Shared-bank maps/hashes, request unions and selected cost fields are independently checked; recorded zero flags are not regenerated from full operands",
+            "Stream inverse counts and explicit buffer envelopes are geometry checks; reference staging with contiguous copies is bounded, not allocator-level replay",
         ],
     }
     output.mkdir(parents=True, exist_ok=False)
