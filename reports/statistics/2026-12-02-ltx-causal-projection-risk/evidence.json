@@ -8226,6 +8226,55 @@
       "bytes": 12853,
       "sha256": "b6421411028cc545ed8079f32be4015106377ba8802c83f715bc2dbecf471ea7",
       "kind": "campaign-file"
+    },
+    {
+      "source": "checks/portable-native-prompt-report.json",
+      "archive": "checks/portable-native-prompt-report.json",
+      "bytes": 4290,
+      "sha256": "983648aa00dc70e43574f07901926779861dd01c7f6469b22a2607a062f71ad9",
+      "kind": "integration-check"
+    },
+    {
+      "source": "checks/portable-native-capture-report.json",
+      "archive": "checks/portable-native-capture-report.json",
+      "bytes": 220978,
+      "sha256": "12ee43b676a11d4c2e61948c596972293e75104712694e266ae5b4e75517e315",
+      "kind": "integration-check"
+    },
+    {
+      "source": "checks/portable-native-capture-regression.json",
+      "archive": "checks/portable-native-capture-regression.json",
+      "bytes": 58458,
+      "sha256": "09b542b4888562d63c25f44f239b490e7847ea8af0b6726e7ad556468452cf09",
+      "kind": "integration-check"
+    },
+    {
+      "source": "checks/fresh-restoration-probe-audit.json",
+      "archive": "checks/fresh-restoration-probe-audit.json",
+      "bytes": 1920,
+      "sha256": "9e08189d1c5ece13b922116aa904e9d5ca7560a02e4b7c94762678c72169cdff",
+      "kind": "integration-check"
+    },
+    {
+      "source": "checks/portable-native-equivalence-source.py",
+      "archive": "checks/portable-native-equivalence-source.py",
+      "bytes": 4903,
+      "sha256": "35c6eaf98f6b988385f0a133a697f7fb9f7e2ef93372bbdaff789cba55635f40",
+      "kind": "integration-check"
+    },
+    {
+      "source": "logs/portable-native-prompt.log",
+      "archive": "logs/portable-native-prompt.log",
+      "bytes": 683,
+      "sha256": "5855a92cbb07be23284801554a1f60dd8a5118a837b619cb937a3cb2655d382e",
+      "kind": "integration-check"
+    },
+    {
+      "source": "logs/portable-native-capture.log",
+      "archive": "logs/portable-native-capture.log",
+      "bytes": 14255,
+      "sha256": "625012571efd406c2ec8f934fb42d6c8337981d64df82d3751508ed92678a764",
+      "kind": "integration-check"
     }
   ],
   "limitations": [
