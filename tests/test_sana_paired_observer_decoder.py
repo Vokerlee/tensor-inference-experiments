@@ -94,3 +94,28 @@ def test_comparison_checks_actual_arrays_and_prefix_instead_of_trusting_psnr(tmp
     np.savez_compressed(baseline, raw=raw * 2, images=images)
     with pytest.raises(ValueError, match="container changed"):
         compare_fixed(fixed, directory, report)
+
+
+def test_frozen_reference_flag_requires_both_matched_controls(monkeypatch, capsys):
+    import sana_paired_observer_decoder as cli
+
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "sana_paired_observer_decoder.py",
+            "--inputs",
+            "unused",
+            "--engine-library",
+            "unused",
+            "--fixed-controls",
+            "unused",
+            "--output",
+            "unused",
+            "--frozen-reference-control",
+        ],
+    )
+    with pytest.raises(SystemExit) as error:
+        cli.main()
+    assert error.value.code == 2
+    assert "requires --stream-shared-inverse-control" in capsys.readouterr().err
