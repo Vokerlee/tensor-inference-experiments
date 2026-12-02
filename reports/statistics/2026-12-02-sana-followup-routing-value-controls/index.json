@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sana-followup-routing-value-controls-20261202/report.json",
+      "archive": "sana-followup-routing-value-controls-20261202/report.json.gz",
+      "source_sha256": "203218c289e88556cf50236ae8f56efa080b378d1be9a8a97b75dca5f1990d26",
+      "payload_sha256": "203218c289e88556cf50236ae8f56efa080b378d1be9a8a97b75dca5f1990d26",
+      "archive_sha256": "b9bfbb32a5653d70e3f1289909505eaeb25b97f60ea97fc07c5139c6e9b1510c",
+      "source_bytes": 574144,
+      "payload_bytes": 574144,
+      "archive_bytes": 41231,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "bf8262279aed4a9420fe459106b2ba92f6bee7c8",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

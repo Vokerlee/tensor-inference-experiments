@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "sana-followup-routing-value-controls-20261202/arrays.npz",
+      "archive": "sana-followup-routing-value-controls-20261202/arrays.npz",
+      "bytes": 1588191,
+      "sha256": "0cf315b368383adfedf487f881752c684a5fd274f1fdad56e60130a6073da2c9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-routing-value-controls-20261202.log",
+      "archive": "sana-followup-routing-value-controls-20261202.log",
+      "bytes": 1373,
+      "sha256": "e3b78952aed4331bb8a7899e7ceacdc985ce79487e42a9fb6e2d02acf9ccdd2a",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
