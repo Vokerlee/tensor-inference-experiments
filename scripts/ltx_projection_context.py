@@ -239,6 +239,10 @@ def modified(
                 ),
                 "receiving_products": sum(r["receiving_products"] for r in records),
                 "receiving_macs": sum(r["receiving_macs"] for r in records),
+                "materialized_source_gather_values": sum(
+                    r["materialized_source_gather_values"] for r in records
+                ),
+                "source_gather_policy": records[0]["source_gather_policy"],
                 "generated_rng_values": sum(r["generated_rng_values"] for r in records),
                 "useful_rng_source_values": sum(
                     r["useful_rng_source_values"] for r in records

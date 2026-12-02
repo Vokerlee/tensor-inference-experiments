@@ -204,3 +204,39 @@ def test_whole_row_bound_dispatches_the_row_observer_and_covers_each_pair_once(
     )
     assert torch.equal(records[0]["selected"], allowed.expand(4, 2))
     assert records[0]["receiving_macs"] == 4 * 257 * 129
+
+
+def test_row_source_gathers_are_shared_across_output_panels(monkeypatch):
+    source, weight, geometry = operands()
+    allowed = torch.tensor([[False], [True], [False], [True]])
+    scale, active = source_grid(source)
+    monkeypatch.setattr(
+        runtime,
+        "observe_row",
+        lambda *a: SimpleNamespace(
+            scales=scale, active=active, accept=lambda t: allowed
+        ),
+    )
+    consumed = []
+
+    def receiving(values, weight, bias):
+        consumed.append(values)
+        return functional.linear(values, weight, bias)
+
+    _, records = runtime.project(
+        source,
+        weight,
+        None,
+        geometry,
+        None,
+        source,
+        mode="adaptive-a8",
+        granularity="row-bound",
+        row_batch=4,
+        seed_for_batch=lambda row: 193,
+        linear=receiving,
+    )
+    assert len(consumed) == 4
+    assert consumed[0] is consumed[2] and consumed[1] is consumed[3]
+    assert records[0]["materialized_source_gather_values"] == source.numel()
+    assert records[0]["source_gather_policy"] == "shared-row-fanout"

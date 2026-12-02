@@ -97,6 +97,8 @@ def test_whole_row_budget_is_a_single_norm_contract_not_a_panel_predicate():
     )
     entry.update(
         selection_granularity="row-bound",
+        source_gather_policy="shared-row-fanout",
+        materialized_source_gather_values=1028,
         low_windows=2,
         useful_rng_source_values=257,
         proposed_k256_or_k128_partial_vectors=22,
