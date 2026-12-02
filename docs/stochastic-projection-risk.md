@@ -61,3 +61,42 @@ weight-format handling. If one panel needs BF16, the full-precision source may
 still need retention. Accepted panels are not automatically reduced SRAM reads,
 energy, or target cycles. Additional reference products in a diagnostic probe
 must never be included in the deployed decision.
+
+## Reproduce the SANA operand probe
+
+The model-specific capture uses the pinned local SANA-Sprint snapshot, its real
+28-block, official two-step1024 trajectory, one prompt/seed and16 sampled rows
+per invocation. Source code must be committed before producing reports. These
+commands never download weights:
+
+```sh
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/sana_projection_capture.py \
+    --output results/sana-projection-capture
+python scripts/projection_probe_data.py \
+    --capture results/sana-projection-capture \
+    --checkpoint "$TASK_SANA_CHECKPOINT" \
+    --output results/sana-projection-weights
+python scripts/probe_stochastic_projection.py \
+    --capture results/sana-projection-capture \
+    --weights results/sana-projection-weights \
+    --output results/sana-stochastic-projection-probe
+python scripts/audit_stochastic_projection.py \
+    --capture results/sana-projection-capture \
+    --weights results/sana-projection-weights \
+    --probe results/sana-stochastic-projection-probe \
+    --output results/sana-stochastic-projection-audit
+```
+
+`TASK_SANA_CHECKPOINT` is the already-cached snapshot directory. Weight restoration
+checks checkpoint/array identities and exact owned-NPZ hashes. A portable capsule
+can omit model weights and restore them from that pinned local checkpoint.
+
+The independent auditor uses NumPy/stdlib and does not import the quantizer,
+controller or Torch. It replays every saved stochastic code realization, fixed
+weight preparation, reference projection, local error, probability-bound term
+and selection mask. The source hashes and immutable Git commits are checked.
+Native network mathematics and the statistical independence of RNG streams
+remain inherited. Captured/unhooked native latent bytes are compared explicitly.
+
+Eight random realizations on a small discovery sample do not validate a rare
+failure probability. The probe does not run a quantized complete generator.
