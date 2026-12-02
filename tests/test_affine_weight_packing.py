@@ -90,3 +90,56 @@ def test_repeated_map_is_rejected():
 def test_invalid_capacity_rejected(capacity):
     with pytest.raises(ValueError):
         bank_preserving_order(np.ones((1, 1), dtype=bool), capacity)
+
+
+def test_optimal_union_retains_five_windows_lost_by_affine_first_sort():
+    from affine_weight_packing import optimal_union_order
+
+    affine = np.array([[False, False, True, False]])
+    five = np.array([[True, True, False, False]])
+    flags = Eligibility(affine, np.zeros_like(affine), five)
+    packed = optimal_union_order(flags, capacity=2)
+    assert ideal_union_cost(flags, packed).sum() == 11
+    assert np.all(packed % 2 == np.arange(2))
+
+
+def test_optimal_union_matches_exhaustive_two_bank_assignments():
+    from itertools import permutations, product
+    from affine_weight_packing import optimal_union_order
+
+    orders = list(permutations(range(2)))
+    for states in product(range(4), repeat=4):
+        states = np.array([states])
+        affine = states & 1 != 0
+        five = states & 2 != 0
+        flags = Eligibility(affine, np.zeros_like(affine), five)
+        best = 12
+        for left, right in product(orders, repeat=2):
+            candidate = np.empty((1, 2, 2), dtype=np.int64)
+            candidate[0, :, 0] = np.array(left) * 2
+            candidate[0, :, 1] = np.array(right) * 2 + 1
+            best = min(best, int(ideal_union_cost(flags, candidate).sum()))
+        actual = optimal_union_order(flags, capacity=2)
+        assert ideal_union_cost(flags, actual).sum() == best
+
+
+def test_optimal_union_preserves_partial_windows_and_matches_count_bound():
+    from affine_weight_packing import optimal_union_order
+
+    generator = np.random.default_rng(60699)
+    for columns in (1, 129, 255, 257, 513):
+        affine = generator.random((3, columns)) < 0.6
+        five = generator.random((3, columns)) < 0.7
+        flags = Eligibility(affine, np.zeros_like(affine), five)
+        order = optimal_union_order(flags)
+        width = order.shape[1] * 128
+        padded_a = np.ones((3, width), dtype=bool)
+        padded_b = np.ones_like(padded_a)
+        padded_a[:, :columns] = affine
+        padded_b[:, :columns] = five
+        a = padded_a.reshape(3, -1, 128).sum(axis=1).min(axis=1)
+        b = padded_b.reshape(3, -1, 128).sum(axis=1).min(axis=1)
+        union = (padded_a | padded_b).reshape(3, -1, 128).sum(axis=1).min(axis=1)
+        expected = 6 * order.shape[1] - 2 * a - np.minimum(b, union - a)
+        assert np.array_equal(ideal_union_cost(flags, order).sum(axis=1), expected)
+        assert np.all(order % 128 == np.arange(128))
