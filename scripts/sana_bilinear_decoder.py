@@ -20,6 +20,16 @@ from activation_pilot import ROOT, ENGINE, digest, revision, write_json
 from decoder_trial import run
 from modern_models import SANA
 from symbolic_fourier import sfc4
+from symbolic_fourier_46 import sfc4_46
+from flat_bilinear_convolution import (
+    prepare as prepare_flat,
+    convolution as convolve_flat,
+)
+from symbolic_fourier_46 import sfc4_46
+from flat_bilinear_convolution import (
+    prepare as prepare_flat,
+    convolution as convolve_flat,
+)
 from winograd_decoder_pilot import eligible, modified
 from winograd_scale_decoder import changed
 from winograd_streaming import use_product_backend
@@ -41,11 +51,29 @@ SOURCES = (
     "modern_models.py",
     "activation_pilot.py",
     "zero_product_rows.py",
+    "symbolic_fourier_46.py",
+    "bilinear_filter_forms.py",
+    "flat_bilinear_convolution.py",
 )
 
 
 @contextmanager
 def mixed(layers, record, *, method, tile_batch, zero_aware=False):
+    if method not in ("f2", "sfc4", "sfc4-46"):
+        raise ValueError("declared bilinear comparison method required")
+    options = {}
+    if method == "sfc4-46":
+        forms = sfc4_46()
+        record["flat_filter"] = forms.metadata()
+        options = {
+            "scheme_factory": lambda weight: forms,
+            "prepare_fn": prepare_flat,
+            "convolution_fn": convolve_flat,
+        }
+    elif method == "sfc4":
+        options["scheme_factory"] = lambda weight: sfc4().torch(
+            dtype=torch.float32, device=weight.device
+        )
     narrow = {
         name: layer
         for name, layer in layers.items()
@@ -66,13 +94,7 @@ def mixed(layers, record, *, method, tile_batch, zero_aware=False):
                 weight_format="linear",
                 tile=2 if method == "f2" else 4,
                 tile_batch=tile_batch,
-                scheme_factory=(
-                    None
-                    if method == "f2"
-                    else lambda weight: sfc4().torch(
-                        dtype=torch.float32, device=weight.device
-                    )
-                ),
+                **options,
             )
         )
         record["narrow_layers"] = list(narrow)
@@ -93,12 +115,15 @@ def main():
     parser.add_argument("--engine-library", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--zero-aware", action="store_true")
+    parser.add_argument("--include-hermitian46", action="store_true")
     parser.add_argument(
         "--dense-controls",
         type=Path,
         help="Frozen complete dense controls required for zero-row replay",
     )
     args = parser.parse_args()
+    methods = ("f2", "sfc4", "sfc4-46") if args.include_hermitian46 else ("f2", "sfc4")
+    labels = ["original", *["mixed-linear-" + method for method in methods]]
     if args.zero_aware and args.dense_controls is None:
         parser.error(
             "--zero-aware requires --dense-controls for output-byte validation"
@@ -138,8 +163,7 @@ def main():
             or dense_reference["settings"]["tile_batch"] != args.tile_batch
             or dense_reference["product_library_sha256"] != digest(args.engine_library)
             or dense_reference["engine"]["commit"] != revision(ENGINE)["commit"]
-            or [case["case"] for case in dense_reference["cases"]]
-            != ["original", "mixed-linear-f2", "mixed-linear-sfc4"]
+            or [case["case"] for case in dense_reference["cases"]] != labels
         ):
             raise ValueError("matching frozen dense control campaign required")
         for case in dense_reference["cases"]:
@@ -216,7 +240,9 @@ def main():
         ],
     }
     contexts = {"original": lambda row: nullcontext()}
-    for method in ("f2", "sfc4"):
+    if args.include_hermitian46:
+        report["settings"]["include_hermitian46"] = True
+    for method in methods:
         contexts["mixed-linear-" + method] = partial(
             mixed,
             layers,
