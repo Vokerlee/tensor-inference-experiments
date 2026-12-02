@@ -116,7 +116,10 @@ def evaluate(
     five_work = torch.where(five[4] & weights.five.eligible[None], five[6], direct)
     baseline = torch.minimum(direct, torch.minimum(ordinary_work, five_work))
     admissible = current.eligible & (
-        (current.aligned_maxima.amax(0) <= 127)
+        (
+            (current.aligned_maxima.amax(0) <= 127)
+            & weights.affine.original_int7_groups[None]
+        )
         | exact_fp32_mask(current, weights.affine)
     )
     source_corrections = current.offsets.ne(0).sum(0)

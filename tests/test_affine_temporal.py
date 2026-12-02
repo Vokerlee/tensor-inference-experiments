@@ -127,7 +127,7 @@ def test_static_weight_offsets_preserve_products_and_fp32_arithmetic(block):
     assert torch.equal(floating, expected.float())
 
 
-def test_wide_weight_columns_need_fallback_and_w8_is_not_covered():
+def test_wide_weight_columns_need_fallback_and_w8_requires_explicit_bounds():
     from affine_temporal import prepare_weights
 
     weight = torch.full((3, 256, 1), 63, dtype=torch.int8)
@@ -136,8 +136,9 @@ def test_wide_weight_columns_need_fallback_and_w8_is_not_covered():
         weight, torch.zeros(1, 1, dtype=torch.int32)
     ).eligible.any()
     weight.fill_(64)
-    with pytest.raises(ValueError, match="W7"):
-        prepare_weights(weight, torch.zeros(1, 1, dtype=torch.int32))
+    prepared = prepare_weights(weight, torch.zeros(1, 1, dtype=torch.int32))
+    assert prepared.eligible.all()
+    assert not prepared.original_int7_groups.any()
 
 
 def test_fp32_bounds_admit_wider_aligned_originals_without_rounding_changes():

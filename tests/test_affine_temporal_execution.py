@@ -82,3 +82,42 @@ def test_plan_borrow_and_cost_validation():
         evaluate(q, e, w, vector_update_cost=float("nan"))
     with pytest.raises(ValueError):
         evaluate(q, e, w, setup_budget_vectors=True)
+
+
+@pytest.mark.parametrize("block", [128, 256])
+@pytest.mark.parametrize("groups", [1, 3])
+def test_full_int8_weights_use_explicit_bounds_and_match_direct(block, groups):
+    generator = torch.Generator().manual_seed(60691)
+    source = torch.randint(
+        0, 128, (4, 9, block * groups), generator=generator, dtype=torch.int8
+    )
+    exponents = torch.zeros(4, 9, groups, dtype=torch.int32)
+    codes = torch.randint(
+        -7, 8, (3, block * groups, 17), generator=generator, dtype=torch.int8
+    )
+    for group in range(groups):
+        codes[0, group * block, 0] = 127
+    scales = torch.zeros(groups, 17, dtype=torch.int32)
+    weights = prepare(codes, scales, block)
+    assert not weights.affine.original_int7_groups.any()
+    output, stats = evaluate(source, exponents, weights)
+    direct, _ = evaluate(source, exponents, weights, force_direct=True)
+    assert torch.equal(output, direct)
+    assert stats["affine_selected_rows"] > 0
+
+
+def test_w8_rejects_representable_operands_with_inexact_fp32_correction():
+    source = torch.full((4, 1, 256), 127, dtype=torch.int8)
+    source[2, 0, 0] = 126
+    exponents = torch.zeros(4, 1, 1, dtype=torch.int32)
+    codes = torch.full((3, 256, 1), 127, dtype=torch.int8)
+    weights = prepare(codes, torch.zeros(1, 1, dtype=torch.int32))
+    current = prepare_source(source, exponents)
+    assert current.affine.eligible.all() and weights.affine.eligible.all()
+    assert current.affine.aligned_maxima.amax() == 127
+    assert not exact_fp32_mask(current.affine, weights.affine).any()
+    output, stats = evaluate(source, exponents, weights, prepared_source=current)
+    direct, _ = evaluate(source, exponents, weights, force_direct=True)
+    assert torch.equal(output, direct)
+    assert stats["affine_selected_rows"] == 0
+    assert output[0, 0, 0] == 3 * 256 * 127**2 - 127

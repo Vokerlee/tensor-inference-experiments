@@ -39,7 +39,9 @@ def plan(codes, exponents, block=256, *, mode="sum-only", require_original_int8=
     """
     if mode not in ("sum-only", "all-planes"):
         raise ValueError("sum-only or all-planes affine mode required")
-    anchor, transformed, ordinary, _, original_core = aligned_source(codes, exponents, block)
+    anchor, transformed, ordinary, _, original_core = aligned_source(
+        codes, exponents, block
+    )
     grouped = codes.reshape(*codes.shape[:2], -1, block)
     active = grouped.ne(0).any(-1)
     shifts = torch.where(active, exponents - anchor[None], 0)
@@ -127,15 +129,14 @@ class AffineWeights:
     original_l1_max: torch.Tensor
     transformed_l1_max: torch.Tensor
     centered_l1_max: torch.Tensor
+    original_int7_groups: torch.Tensor
 
 
 def prepare_weights(codes, exponents, block=256):
-    """Prepare per-column/K offsets of immutable W7 transformed weights."""
+    """Prepare INT8 weight offsets and identify groups covered by the W7 shortcut."""
     from exact_temporal_winograd import prepare
 
     validated = prepare(codes, exponents, block)
-    if codes.int().abs().max() > 63:
-        raise ValueError("W7 original weights required by the exact FP32 bound")
     transformed = validated.transformed.reshape(4, -1, block, codes.shape[-1]).long()
     low, high = transformed.amin(2), transformed.amax(2)
     offset = torch.div(low + high, 2, rounding_mode="floor")
@@ -153,6 +154,7 @@ def prepare_weights(codes, exponents, block=256):
         original.abs().sum(2).amax(-1),
         transformed.abs().sum(2).amax(-1),
         centered.abs().sum(2).amax(-1),
+        original.abs().amax((0, 2, 3)) <= 63,
     )
 
 
