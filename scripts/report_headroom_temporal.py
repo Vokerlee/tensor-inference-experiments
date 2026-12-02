@@ -7,11 +7,11 @@ import hashlib
 import json
 import math
 from pathlib import Path
-import subprocess
 
 import numpy as np
 
 from archive_selective_reference_evidence import attachment_paths, verify_all
+from campaign_source_audit import verify_source
 from report_wan_temporal import video_images, audit_calls as audit_uniform_calls
 from report_winograd import audit_fields, scalar_metrics, write_table
 
@@ -74,17 +74,6 @@ def validate_reference(report, capture, capture_entry):
             or report["baseline_sha256"] != capture["baseline"]["sha256"]
             or not report["native_matches_capture"]):
         raise ValueError("unmatched native video reference")
-
-
-def verify_source(report, root):
-    if report["status"] != "complete" or report["experiments"]["dirty"]:
-        raise ValueError("complete clean-source campaign required")
-    commit = report["experiments"]["commit"]
-    for name, sha in report["source_sha256"].items():
-        source = subprocess.check_output(["git", "show", f"{commit}:scripts/{name}"], cwd=root)
-        if hashlib.sha256(source).hexdigest() != sha:
-            raise ValueError("declared numerical source changed")
-    return commit
 
 
 def generate(archive, baseline_archive: Path, output: Path):
