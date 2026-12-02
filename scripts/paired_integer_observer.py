@@ -19,7 +19,13 @@ import torch.nn.functional as functional
 from paired_error_model import Geometry
 
 
-FORMATS = {"int8-r12": (8, 12), "int8-r16": (8, 16), "int12-r12": (12, 12)}
+FORMATS = {
+    "int8-r12": (8, 12),
+    "int8-r16": (8, 16),
+    "int12-r12": (12, 12),
+    "ipot8-r12": (8, 12),
+    "ipot12-r12": (12, 12),
+}
 BLOCK = 256
 
 
@@ -55,6 +61,7 @@ class IntegerGeometry:
     channels: int
     coefficient_bits: int
     component_bits: int
+    coefficient_encoding: str = "linear"
 
     @property
     def tensors(self):
@@ -71,7 +78,7 @@ class IntegerGeometry:
 
     @property
     def runtime_metadata_bytes(self):
-        """Actual containers: 12-bit coefficients occupy INT16, not packed12."""
+        """Actual containers: linear12 uses INT16; both POT formats use INT8 tags."""
         return sum(t.numel() * t.element_size() for t in self.tensors.values())
 
     def to(self, *, device):
@@ -80,6 +87,7 @@ class IntegerGeometry:
             self.channels,
             self.coefficient_bits,
             self.component_bits,
+            self.coefficient_encoding,
         )
 
 
@@ -93,17 +101,44 @@ class IntegerPrediction:
     work: dict
 
 
-def _pack(values, bits):
+def _pack(values, bits, *, power_of_two=False):
     if not torch.isfinite(values).all():
         raise ValueError("rewritten coefficients must remain finite")
-    limit = (1 << (bits - 1)) - 1
+    limit = (1 << (bits - 2)) if power_of_two else (1 << (bits - 1)) - 1
     maximum = values.abs().amax((-2, -1))
     fraction, exponent = torch.frexp(maximum / limit)
     header = torch.where(maximum > 0, exponent - (fraction == 0.5).int(), 0)
-    codes = torch.ldexp(values, -header[..., None, None]).round()
+    normalized = torch.ldexp(values, -header[..., None, None])
+    if power_of_two:
+        fraction, exponent = torch.frexp(normalized.abs())
+        # Nearest absolute-value POT; midpoint ties choose the lower power.
+        # Magnitudes <=1/2 become zero rather than rounding to a minimum1.
+        codes = torch.where(
+            normalized.abs() > 0.5,
+            normalized.sign()
+            * torch.ldexp(
+                torch.ones_like(normalized),
+                (exponent - (fraction <= 0.75).int()).clamp_min(0),
+            ),
+            0,
+        )
+    else:
+        codes = normalized.round()
     if (codes.abs() > limit).any():
         raise ValueError("coefficient quantization overflow; no clipping")
     return codes.to(torch.int8 if bits == 8 else torch.int16), header.to(torch.int16)
+
+
+def _shift_tags(codes):
+    """Preparation only: signed tag +/-k encodes +/-2**(k-1), zero is zero."""
+    _, exponent = torch.frexp(codes.double().abs())
+    return torch.where(codes != 0, codes.sign().int() * exponent, 0).to(torch.int8)
+
+
+def _shift_product(values, tags):
+    """Actual integer shift/sign/zero controls; no floating or coefficient multiply."""
+    result = values << (tags.abs() - 1).clamp_min(0)
+    return torch.where(tags != 0, torch.where(tags < 0, -result, result), 0)
 
 
 def prepare(geometry: Geometry, format="int8-r12") -> IntegerGeometry:
@@ -135,8 +170,17 @@ def prepare(geometry: Geometry, format="int8-r12") -> IntegerGeometry:
         return padded.reshape(w.shape[0], -1, BLOCK, value.shape[-1])
 
     coefficient_bits, component_bits = FORMATS[format]
-    pc, ph = _pack(groups(torch.stack((128 * d, w - d), -1)), coefficient_bits)
-    rc, rh = _pack(groups(torch.stack((128 * b, a - b, 128 * c), -1)), coefficient_bits)
+    power_of_two = format.startswith("ipot")
+    pc, ph = _pack(
+        groups(torch.stack((128 * d, w - d), -1)),
+        coefficient_bits,
+        power_of_two=power_of_two,
+    )
+    rc, rh = _pack(
+        groups(torch.stack((128 * b, a - b, 128 * c), -1)),
+        coefficient_bits,
+        power_of_two=power_of_two,
+    )
     r = rc.long()
     first_bound = 127 * r[..., 0].abs() + 64 * r[..., 1].abs()
     second_bound = ((127 * 128 + 64) * r[..., 2].abs() + 127) // 128
@@ -147,7 +191,15 @@ def prepare(geometry: Geometry, format="int8-r12") -> IntegerGeometry:
     while ((maximum + (1 << shift) - 1) // (1 << shift) > limit).any():
         shift += ((maximum + (1 << shift) - 1) // (1 << shift) > limit).long()
     return IntegerGeometry(
-        pc, rc, ph, rh, shift.to(torch.int8), channels, coefficient_bits, component_bits
+        _shift_tags(pc) if power_of_two else pc,
+        _shift_tags(rc) if power_of_two else rc,
+        ph,
+        rh,
+        shift.to(torch.int8),
+        channels,
+        coefficient_bits,
+        component_bits,
+        "signed_pot_tags" if power_of_two else "linear",
     )
 
 
@@ -168,7 +220,7 @@ def fractional_codes(normalized, codes):
 
 
 def predict(codes, scales, residual_codes, geometry, *, dtype=torch.float32):
-    """Execute five integer coefficient products and two component squares.
+    """Execute five coefficient products or shifts, and two component squares.
 
     Group postscaling and across-group state reductions use the requested
     floating dtype. INT64 tensors are the reference execution containers, even
@@ -202,9 +254,23 @@ def predict(codes, scales, residual_codes, geometry, *, dtype=torch.float32):
         )
     q, e = codes.long(), residual_codes.long()
     pc, rc = geometry.projection_codes.long(), geometry.residual_codes.long()
-    projected = (q * pc[:, None, :, :, 0] + e * pc[:, None, :, :, 1]).sum(-1)
-    first = q * rc[:, None, :, :, 0] + e * rc[:, None, :, :, 1]
-    second = ((q << 7) - e) * rc[:, None, :, :, 2]
+    if geometry.coefficient_encoding not in ("linear", "signed_pot_tags"):
+        raise ValueError("known coefficient encoding required")
+    if geometry.coefficient_encoding == "signed_pot_tags" and (
+        (pc.abs() > geometry.coefficient_bits - 1).any()
+        or (rc.abs() > geometry.coefficient_bits - 1).any()
+    ):
+        raise ValueError("shift tags exceed prepared integer coefficient bounds")
+    multiply = (
+        _shift_product
+        if geometry.coefficient_encoding == "signed_pot_tags"
+        else torch.mul
+    )
+    projected = (
+        multiply(q, pc[:, None, :, :, 0]) + multiply(e, pc[:, None, :, :, 1])
+    ).sum(-1)
+    first = multiply(q, rc[:, None, :, :, 0]) + multiply(e, rc[:, None, :, :, 1])
+    second = multiply((q << 7) - e, rc[:, None, :, :, 2])
     shift = geometry.residual_shift.long()[:, None, :, None]
     first, second = round_shift(first, shift), round_shift(second, 7 + shift)
     limit = (1 << (geometry.component_bits - 1)) - 1
@@ -234,7 +300,9 @@ def predict(codes, scales, residual_codes, geometry, *, dtype=torch.float32):
     planes, rows, groups, _ = shape
     cells, terms, group_values = codes.numel(), planes * rows, scales.numel()
     work = {
-        "integer_coefficient_multiplications": 5 * cells,
+        "integer_coefficient_multiplications": (
+            5 * cells if geometry.coefficient_encoding == "linear" else 0
+        ),
         "integer_component_squares": 2 * cells,
         "integer_additions_before_reductions": 4 * cells,
         "integer_reduction_additions": 2 * (BLOCK - 1) * group_values,
@@ -255,6 +323,12 @@ def predict(codes, scales, residual_codes, geometry, *, dtype=torch.float32):
         "prepared_basis_runtime_uses": 0,
         "scope": "Bounded INT64 reference; counts exclude validation, not hardware timing/energy",
     }
+    if geometry.coefficient_encoding == "signed_pot_tags":
+        work.update(
+            integer_coefficient_shift_selections=5 * cells,
+            integer_coefficient_sign_controls=5 * cells,
+            integer_coefficient_zero_controls=5 * cells,
+        )
     return IntegerPrediction(
         energy, projected, residual, first.to(torch.int16), second.to(torch.int16), work
     )
