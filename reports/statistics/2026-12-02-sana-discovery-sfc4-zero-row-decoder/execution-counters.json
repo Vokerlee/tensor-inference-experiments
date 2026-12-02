@@ -1,0 +1,34 @@
+{
+  "mixed-linear-f2": {
+    "product_invocations": 89348,
+    "dense_plane_rows": 122954752,
+    "selected_plane_rows": 110453760,
+    "dense_row_n128_windows": 205594624,
+    "selected_row_n128_windows": 184492032,
+    "dense_weight_planes": 1921168,
+    "selected_weight_planes": 1725840,
+    "nonfinite_rhs_planes": 0,
+    "lhs_scalar_values_inspected": 24226594816,
+    "rhs_scalar_values_inspected": 90735902720,
+    "lhs_scalar_values_gathered": 0,
+    "output_scalar_values_scattered": 3472883712,
+    "output_scalar_values_zero_initialized": 6174015488,
+    "scope": "Executed software row selection; range/finite scans, gathers and scatters are explicit, not chip energy or timing"
+  },
+  "mixed-linear-sfc4": {
+    "product_invocations": 40772,
+    "dense_plane_rows": 107410432,
+    "selected_plane_rows": 96695296,
+    "dense_row_n128_windows": 170696704,
+    "selected_row_n128_windows": 152608768,
+    "dense_weight_planes": 1678288,
+    "selected_weight_planes": 1510864,
+    "nonfinite_rhs_planes": 0,
+    "lhs_scalar_values_inspected": 20247248896,
+    "rhs_scalar_values_inspected": 72868167680,
+    "lhs_scalar_values_gathered": 0,
+    "output_scalar_values_scattered": 2411724800,
+    "output_scalar_values_zero_initialized": 4726980608,
+    "scope": "Executed software row selection; range/finite scans, gathers and scatters are explicit, not chip energy or timing"
+  }
+}
