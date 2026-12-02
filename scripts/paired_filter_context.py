@@ -117,6 +117,7 @@ def changed_wide(
     output,
     shared_weights=False,
     stream_inverse=False,
+    reference_policy=None,
 ):
     originals = {name: layer.forward for name, layer in layers.items()}
     names = ("f2", "sfc46") if mode == "auto" else (mode,)
@@ -148,6 +149,11 @@ def changed_wide(
 
     def replacement(name, layer):
         def forward(values):
+            reference_call = (
+                reference_policy.for_call(name, values.shape, len(record["calls"]))
+                if reference_policy is not None
+                else None
+            )
             result, stats, decisions = convolution(
                 values,
                 prepared[name],
@@ -158,7 +164,10 @@ def changed_wide(
                 padding=layer.padding[0],
                 shared_plan=plans.get(name),
                 stream_plan=streamed.get(name),
+                reference_choice=reference_call,
             )
+            if reference_call is not None:
+                stats["reference_policy"] = reference_call.finish(result.shape)
             directory = output / record["case"] / "decisions"
             directory.mkdir(parents=True, exist_ok=True)
             path = directory / f"call-{len(record['calls']):06d}.npz"
@@ -206,6 +215,7 @@ def routed(
     narrow_tile_batch=64,
     shared_weights=False,
     stream_inverse=False,
+    reference_policy=None,
 ):
     if mode not in ("auto", "f2", "sfc46") or (
         mode == "auto" and format not in ("fp32", "pot", "dyadic3", *INTEGER_FORMATS)
@@ -215,6 +225,15 @@ def routed(
         raise ValueError("shared paired weights require auto mode")
     if stream_inverse and not shared_weights:
         raise ValueError("spatial inverse requires shared paired weights")
+    if reference_policy is not None and (
+        not shared_weights
+        or mode != "auto"
+        or reference_policy.case["observer_format"] != format
+        or reference_policy.case["margin"] != margin
+    ):
+        raise ValueError(
+            "offline replay requires matching shared auto format and margin"
+        )
     narrow = {
         name: layer
         for name, layer in layers.items()
@@ -246,9 +265,12 @@ def routed(
                 output=output,
                 shared_weights=shared_weights,
                 stream_inverse=stream_inverse,
+                reference_policy=reference_policy,
             )
         )
         if zero_aware:
             record["product_execution"] = stack.enter_context(elide_zero_rows())
             stack.enter_context(record_layer_products(layers, record["calls"]))
         yield
+        if reference_policy is not None:
+            record["reference_policy"] = reference_policy.finish(record["calls"])
