@@ -11,7 +11,13 @@ import numpy as np
 from paired_observer_policy_audit import match_fields
 
 
-INTEGER_FORMATS = {"int8-r12": (1, 12), "int8-r16": (1, 16), "int12-r12": (2, 12)}
+INTEGER_FORMATS = {
+    "int8-r12": (1, 12),
+    "int8-r16": (1, 16),
+    "int12-r12": (2, 12),
+    "ipot8-r12": (1, 12),
+    "ipot12-r12": (1, 12),
+}
 
 
 def audit_call(row, decisions, *, mode, format, margin, tile_batch):
@@ -132,7 +138,9 @@ def audit_call(row, decisions, *, mode, format, margin, tile_batch):
             group_values = 110 * regions * k
             cells = group_values * 256
             observer = {
-                "integer_coefficient_multiplications": 5 * cells,
+                "integer_coefficient_multiplications": (
+                    0 if format.startswith("ipot") else 5 * cells
+                ),
                 "integer_component_squares": 2 * cells,
                 "integer_additions_before_reductions": 4 * cells,
                 "integer_reduction_additions": 2 * 255 * group_values,
@@ -154,6 +162,12 @@ def audit_call(row, decisions, *, mode, format, margin, tile_batch):
                 "spatial_weighting_multiplications": terms,
                 "common_region_additions": 108 * regions,
             }
+            if format.startswith("ipot"):
+                observer.update(
+                    integer_coefficient_shift_selections=5 * cells,
+                    integer_coefficient_sign_controls=5 * cells,
+                    integer_coefficient_zero_controls=5 * cells,
+                )
         match_fields(row["observer"], observer, "observer work differs")
     elif row["observer"]:
         raise ValueError("forced control must not run the selector")

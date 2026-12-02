@@ -13,7 +13,13 @@ from paired_filter_context import routed
 
 @pytest.mark.parametrize(
     "mode,format",
-    [("f2", None), ("sfc46", None), ("auto", "dyadic3"), ("auto", "int8-r12")],
+    [
+        ("f2", None),
+        ("sfc46", None),
+        ("auto", "dyadic3"),
+        ("auto", "int8-r12"),
+        ("auto", "ipot12-r12"),
+    ],
 )
 def test_context_retains_actual_decisions_counters_and_restores_layers(
     tmp_path, mode, format
@@ -51,6 +57,14 @@ def test_context_retains_actual_decisions_counters_and_restores_layers(
         assert call["maximum_fractional_residual_bytes"] > 0
         assert call["observer"]["integer_coefficient_multiplications"] > 0
         assert "scalar_multiplications" not in call["observer"]
+    if format is not None and format.startswith("ipot"):
+        prepared = record["routed_weight_preparation"][0]
+        assert (
+            prepared["observer_arithmetic"]["coefficient_encoding"] == "signed_pot_tags"
+        )
+        assert prepared["observer_arithmetic"]["coefficient_bits"] == 12
+        assert call["observer"]["integer_coefficient_multiplications"] == 0
+        assert call["observer"]["integer_coefficient_shift_selections"] > 0
 
 
 def test_exception_restores_replaced_forward(tmp_path):
