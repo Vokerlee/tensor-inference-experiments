@@ -60,3 +60,26 @@ chains of inherited weights are rejected. Each weight/bias is checked against
 the current module, and the parent report/attachments are hash-bound. The parent
 remains required for later numerical experiments. Configurations, activations,
 positions and native output are always retained in the new capture.
+
+## Independent capture checks
+
+`ltx_capture_data.py` loads arrays and directly owned/inherited weights with
+strict attachment hashes, bounded paths, shape/dtype checks and parent identity.
+It imports no Torch and is shared by numerical replay tools.
+
+```sh
+python scripts/audit_ltx_capture.py \
+    --capture results/ltx-native-256 \
+    --parent results/ltx-native-128 \
+    --output results/ltx-native-256-audit
+```
+
+The auditor checks committed producer sources, original media/RGB identities,
+attachment ownership, native BF16/FP16 views, sampling positions, padding,
+complete-region/tail accounting and dense convolution MACs. It reconstructs
+local convolutions in FP64 with a conservative FP32-accumulation/output-rounding
+envelope. The envelope assumes finite accumulation and at most4K+8 rounding
+steps for K scalar products; it does not certify vendor arithmetic bit for bit.
+Preprocessing and whole native encode/decode remain inherited observations.
+Only sampled regions receive this local numerical check. No task-quality or
+physical timing/energy conclusion follows from a passing audit.
