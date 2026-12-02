@@ -60,3 +60,30 @@ Pixel fidelity on a reconstructed media-test clip is a whole-decoder numerical
 check. It is not representative generative-task quality or evidence of target
 latency, physical traffic, energy or an original filtering algorithm. CUDA
 allocation and execution are distinct from target hardware behavior.
+
+## Independent evidence audit
+
+The NumPy/stdlib auditor recomputes output metrics, BF16 storage/image views,
+layer geometry, all temporal/spatial tail counts, dense integer issue counts
+and individual tensor-payload maxima. Prepared code/scale identities must match
+the separately independently replayed local encoded controls. Conditional zero
+counts are checked against the dense bound; their actual flags and complete
+network arithmetic are inherited rather than independently regenerated.
+
+```sh
+python scripts/audit_ltx_encoded_decoder.py \
+    --campaign results/ltx-encoded-full256 \
+    --capture results/native-restored/ltx-bitchecked-native256-20261202 \
+    --parent results/native-owned128 \
+    --encoded-controls results/encoded-restored/ltx-encoded-controls-compact-20261202 \
+    --encoded-audit results/encoded-restored/ltx-encoded-controls-compact-audit-20261202/report.json \
+    --output results/ltx-encoded-full256-audit
+```
+
+The audit also measures reconstruction fidelity against the resized source RGB
+frames, using FP64 uint8/255 normalization. This differs from numerical fidelity
+to the native decoder output. Both errors, their squared differences and their
+inner-product cross term are retained, including per-frame source-RGB scores.
+A smaller discrepancy from the native implementation need not improve source
+reconstruction by the same amount. Frames of one clip are not independent
+validation media; neither measurement establishes generative-model task quality.
