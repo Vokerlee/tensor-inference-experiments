@@ -1,0 +1,10 @@
+observer-count REJECTED source ledger mismatch: source_values_max_observed
+state-capacity REJECTED packed state summary or lifecycle differs
+wrong-work REJECTED physical product/path counts changed
+integer-conversion REJECTED integer epilogue conversion count differs
+source-plan REJECTED affine physical work/selection relationship changed
+engine-dirty REJECTED complete native encoded-history affine controls required
+workload-identity REJECTED affine workload identity differs
+duplicate-case REJECTED complete unique matched affine case required
+output-bytes REJECTED complete affine output bytes differ
+nine mutations rejected; valid complete control accepted
