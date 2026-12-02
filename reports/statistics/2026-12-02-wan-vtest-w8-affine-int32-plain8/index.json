@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-vtest-w8-affine-int32-plain8-20261202/report.json",
+      "archive": "wan-vtest-w8-affine-int32-plain8-20261202/report.json.gz",
+      "source_sha256": "cdce8899eb1d7eaa3b064cec65f81e968baa6b2a371f580edcf0c179e4195ac5",
+      "payload_sha256": "cdce8899eb1d7eaa3b064cec65f81e968baa6b2a371f580edcf0c179e4195ac5",
+      "archive_sha256": "011e0bbfa4302cd83a223a52827edf52410dde73cd00aff5e92d83629cbcff43",
+      "source_bytes": 350041,
+      "payload_bytes": 350041,
+      "archive_bytes": 11620,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "ec810759d37c172369112fab59ea101f5f5dc3bb",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "8fbecbeac946c262f0303931fe53df7490d1ae18",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
