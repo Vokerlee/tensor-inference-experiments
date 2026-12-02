@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "ltx-cached-native-prompt-20261202/report.json",
+      "archive": "ltx-cached-native-prompt-20261202/report.json.gz",
+      "source_sha256": "9b452ec9dc2299f1e7d34172b67007c7278a0522d346b351cd442b7036bbc417",
+      "payload_sha256": "9b452ec9dc2299f1e7d34172b67007c7278a0522d346b351cd442b7036bbc417",
+      "archive_sha256": "8fe3a0451f6a9f1268bd676289a4811118c37d63e1634055541310bc834ac03c",
+      "source_bytes": 3584,
+      "payload_bytes": 3584,
+      "archive_bytes": 1694,
+      "normalized_fields": []
+    },
+    {
+      "source": "ltx-main-projection-risk-independent-audit-20261202/report.json",
+      "archive": "ltx-main-projection-risk-independent-audit-20261202/report.json.gz",
+      "source_sha256": "e6611715ef980ad8f55f23a473de335e8f07d42423bd8434fa8de2e5322d67dd",
+      "payload_sha256": "e6611715ef980ad8f55f23a473de335e8f07d42423bd8434fa8de2e5322d67dd",
+      "archive_sha256": "7be8cbd240cc3549205cef127218ffe41db6ca6e6cb300eb43cbd3f9dd0290f3",
+      "source_bytes": 1284,
+      "payload_bytes": 1284,
+      "archive_bytes": 772,
+      "normalized_fields": []
+    },
+    {
+      "source": "ltx-main-projection-risk-probe-20261202/report.json",
+      "archive": "ltx-main-projection-risk-probe-20261202/report.json.gz",
+      "source_sha256": "3bc430ca587f6824c98e60a3350fba34ef92148b06b5d89783586179014e0741",
+      "payload_sha256": "3bc430ca587f6824c98e60a3350fba34ef92148b06b5d89783586179014e0741",
+      "archive_sha256": "13912021f8745aac0f1dd96edb23a623c6c64ac2fc1d99bc6ddade95ed7119b4",
+      "source_bytes": 570736,
+      "payload_bytes": 570736,
+      "archive_bytes": 35187,
+      "normalized_fields": []
+    },
+    {
+      "source": "ltx-native-main-projections-20261202/report.json",
+      "archive": "ltx-native-main-projections-20261202/report.json.gz",
+      "source_sha256": "990540a831e153fadf3fb0528f4cf4e78dd967d54aaa0583372b48625b22b0a6",
+      "payload_sha256": "990540a831e153fadf3fb0528f4cf4e78dd967d54aaa0583372b48625b22b0a6",
+      "archive_sha256": "c7377b78a6139cc7961c3ee828cab3facbb3a3db9a21c6b62a2e2c90b76e42ae",
+      "source_bytes": 220268,
+      "payload_bytes": 220268,
+      "archive_bytes": 23549,
+      "normalized_fields": []
+    },
+    {
+      "source": "ltx-portable-projection-audit-20261202/report.json",
+      "archive": "ltx-portable-projection-audit-20261202/report.json.gz",
+      "source_sha256": "5a1b195b81d72b9ebc23e7162f0db598092b018bc6cf4f483226276164c3a838",
+      "payload_sha256": "5a1b195b81d72b9ebc23e7162f0db598092b018bc6cf4f483226276164c3a838",
+      "archive_sha256": "88eed45ba0a19a83ed7f614af66eb354d72ec96d8edfeb23a4c59121a137c6ef",
+      "source_bytes": 1920,
+      "payload_bytes": 1920,
+      "archive_bytes": 1019,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "b650a9c0598be585b4bd4d229a00846e24b93ccc",
+        "dirty": false
+      }
+    },
+    {
+      "source": "ltx-portable-projection-probe-20261202/report.json",
+      "archive": "ltx-portable-projection-probe-20261202/report.json.gz",
+      "source_sha256": "66a00685dfdc860d86c169f5af1ad47b7a8aee69b2d939c3a165af3e31be895c",
+      "payload_sha256": "66a00685dfdc860d86c169f5af1ad47b7a8aee69b2d939c3a165af3e31be895c",
+      "archive_sha256": "a19a82f6c162b04b714b8dcd7ef4d62ce91463982ac5a177060ca283df8cd977",
+      "source_bytes": 571320,
+      "payload_bytes": 571320,
+      "archive_bytes": 35423,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "69755c173cad3bbcc84dafece768d295d0e21b76",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

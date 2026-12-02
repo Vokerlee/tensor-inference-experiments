@@ -1,0 +1,401 @@
+HASHED transformer/config.json
+HASHED transformer/diffusion_pytorch_model-00001-of-00006.safetensors
+HASHED transformer/diffusion_pytorch_model-00002-of-00006.safetensors
+HASHED transformer/diffusion_pytorch_model-00003-of-00006.safetensors
+HASHED transformer/diffusion_pytorch_model-00004-of-00006.safetensors
+HASHED transformer/diffusion_pytorch_model-00005-of-00006.safetensors
+HASHED transformer/diffusion_pytorch_model-00006-of-00006.safetensors
+HASHED transformer/diffusion_pytorch_model.safetensors.index.json
+HASHED vae/config.json
+HASHED vae/diffusion_pytorch_model.safetensors
+HASHED scheduler/scheduler_config.json
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:00<00:00, 140.26it/s]
+CAPTURE 1 0 0 self_attention_out (256, 4096)
+CAPTURE 2 0 0 ffn_last (256, 16384)
+CAPTURE 3 0 1 self_attention_out (256, 4096)
+CAPTURE 4 0 1 ffn_last (256, 16384)
+CAPTURE 5 0 2 self_attention_out (256, 4096)
+CAPTURE 6 0 2 ffn_last (256, 16384)
+CAPTURE 7 0 3 self_attention_out (256, 4096)
+CAPTURE 8 0 3 ffn_last (256, 16384)
+CAPTURE 9 0 4 self_attention_out (256, 4096)
+CAPTURE 10 0 4 ffn_last (256, 16384)
+CAPTURE 11 0 5 self_attention_out (256, 4096)
+CAPTURE 12 0 5 ffn_last (256, 16384)
+CAPTURE 13 0 6 self_attention_out (256, 4096)
+CAPTURE 14 0 6 ffn_last (256, 16384)
+CAPTURE 15 0 7 self_attention_out (256, 4096)
+CAPTURE 16 0 7 ffn_last (256, 16384)
+CAPTURE 17 0 8 self_attention_out (256, 4096)
+CAPTURE 18 0 8 ffn_last (256, 16384)
+CAPTURE 19 0 9 self_attention_out (256, 4096)
+CAPTURE 20 0 9 ffn_last (256, 16384)
+CAPTURE 21 0 10 self_attention_out (256, 4096)
+CAPTURE 22 0 10 ffn_last (256, 16384)
+CAPTURE 23 0 11 self_attention_out (256, 4096)
+CAPTURE 24 0 11 ffn_last (256, 16384)
+CAPTURE 25 0 12 self_attention_out (256, 4096)
+CAPTURE 26 0 12 ffn_last (256, 16384)
+CAPTURE 27 0 13 self_attention_out (256, 4096)
+CAPTURE 28 0 13 ffn_last (256, 16384)
+CAPTURE 29 0 14 self_attention_out (256, 4096)
+CAPTURE 30 0 14 ffn_last (256, 16384)
+CAPTURE 31 0 15 self_attention_out (256, 4096)
+CAPTURE 32 0 15 ffn_last (256, 16384)
+CAPTURE 33 0 16 self_attention_out (256, 4096)
+CAPTURE 34 0 16 ffn_last (256, 16384)
+CAPTURE 35 0 17 self_attention_out (256, 4096)
+CAPTURE 36 0 17 ffn_last (256, 16384)
+CAPTURE 37 0 18 self_attention_out (256, 4096)
+CAPTURE 38 0 18 ffn_last (256, 16384)
+CAPTURE 39 0 19 self_attention_out (256, 4096)
+CAPTURE 40 0 19 ffn_last (256, 16384)
+CAPTURE 41 0 20 self_attention_out (256, 4096)
+CAPTURE 42 0 20 ffn_last (256, 16384)
+CAPTURE 43 0 21 self_attention_out (256, 4096)
+CAPTURE 44 0 21 ffn_last (256, 16384)
+CAPTURE 45 0 22 self_attention_out (256, 4096)
+CAPTURE 46 0 22 ffn_last (256, 16384)
+CAPTURE 47 0 23 self_attention_out (256, 4096)
+CAPTURE 48 0 23 ffn_last (256, 16384)
+CAPTURE 49 0 24 self_attention_out (256, 4096)
+CAPTURE 50 0 24 ffn_last (256, 16384)
+CAPTURE 51 0 25 self_attention_out (256, 4096)
+CAPTURE 52 0 25 ffn_last (256, 16384)
+CAPTURE 53 0 26 self_attention_out (256, 4096)
+CAPTURE 54 0 26 ffn_last (256, 16384)
+CAPTURE 55 0 27 self_attention_out (256, 4096)
+CAPTURE 56 0 27 ffn_last (256, 16384)
+CAPTURE 57 0 28 self_attention_out (256, 4096)
+CAPTURE 58 0 28 ffn_last (256, 16384)
+CAPTURE 59 0 29 self_attention_out (256, 4096)
+CAPTURE 60 0 29 ffn_last (256, 16384)
+CAPTURE 61 0 30 self_attention_out (256, 4096)
+CAPTURE 62 0 30 ffn_last (256, 16384)
+CAPTURE 63 0 31 self_attention_out (256, 4096)
+CAPTURE 64 0 31 ffn_last (256, 16384)
+CAPTURE 65 0 32 self_attention_out (256, 4096)
+CAPTURE 66 0 32 ffn_last (256, 16384)
+CAPTURE 67 0 33 self_attention_out (256, 4096)
+CAPTURE 68 0 33 ffn_last (256, 16384)
+CAPTURE 69 0 34 self_attention_out (256, 4096)
+CAPTURE 70 0 34 ffn_last (256, 16384)
+CAPTURE 71 0 35 self_attention_out (256, 4096)
+CAPTURE 72 0 35 ffn_last (256, 16384)
+CAPTURE 73 0 36 self_attention_out (256, 4096)
+CAPTURE 74 0 36 ffn_last (256, 16384)
+CAPTURE 75 0 37 self_attention_out (256, 4096)
+CAPTURE 76 0 37 ffn_last (256, 16384)
+CAPTURE 77 0 38 self_attention_out (256, 4096)
+CAPTURE 78 0 38 ffn_last (256, 16384)
+CAPTURE 79 0 39 self_attention_out (256, 4096)
+CAPTURE 80 0 39 ffn_last (256, 16384)
+CAPTURE 81 0 40 self_attention_out (256, 4096)
+CAPTURE 82 0 40 ffn_last (256, 16384)
+CAPTURE 83 0 41 self_attention_out (256, 4096)
+CAPTURE 84 0 41 ffn_last (256, 16384)
+CAPTURE 85 0 42 self_attention_out (256, 4096)
+CAPTURE 86 0 42 ffn_last (256, 16384)
+CAPTURE 87 0 43 self_attention_out (256, 4096)
+CAPTURE 88 0 43 ffn_last (256, 16384)
+CAPTURE 89 0 44 self_attention_out (256, 4096)
+CAPTURE 90 0 44 ffn_last (256, 16384)
+CAPTURE 91 0 45 self_attention_out (256, 4096)
+CAPTURE 92 0 45 ffn_last (256, 16384)
+CAPTURE 93 0 46 self_attention_out (256, 4096)
+CAPTURE 94 0 46 ffn_last (256, 16384)
+CAPTURE 95 0 47 self_attention_out (256, 4096)
+CAPTURE 96 0 47 ffn_last (256, 16384)
+STEP capture 0
+STEP capture 1
+STEP capture 2
+STEP capture 3
+STEP capture 4
+STEP capture 5
+STEP capture 6
+STEP capture 7
+STEP capture 8
+STEP capture 9
+STEP capture 10
+STEP capture 11
+STEP capture 12
+STEP capture 13
+STEP capture 14
+STEP capture 15
+STEP capture 16
+STEP capture 17
+STEP capture 18
+STEP capture 19
+STEP capture 20
+STEP capture 21
+STEP capture 22
+STEP capture 23
+CAPTURE 97 24 0 self_attention_out (256, 4096)
+CAPTURE 98 24 0 ffn_last (256, 16384)
+CAPTURE 99 24 1 self_attention_out (256, 4096)
+CAPTURE 100 24 1 ffn_last (256, 16384)
+CAPTURE 101 24 2 self_attention_out (256, 4096)
+CAPTURE 102 24 2 ffn_last (256, 16384)
+CAPTURE 103 24 3 self_attention_out (256, 4096)
+CAPTURE 104 24 3 ffn_last (256, 16384)
+CAPTURE 105 24 4 self_attention_out (256, 4096)
+CAPTURE 106 24 4 ffn_last (256, 16384)
+CAPTURE 107 24 5 self_attention_out (256, 4096)
+CAPTURE 108 24 5 ffn_last (256, 16384)
+CAPTURE 109 24 6 self_attention_out (256, 4096)
+CAPTURE 110 24 6 ffn_last (256, 16384)
+CAPTURE 111 24 7 self_attention_out (256, 4096)
+CAPTURE 112 24 7 ffn_last (256, 16384)
+CAPTURE 113 24 8 self_attention_out (256, 4096)
+CAPTURE 114 24 8 ffn_last (256, 16384)
+CAPTURE 115 24 9 self_attention_out (256, 4096)
+CAPTURE 116 24 9 ffn_last (256, 16384)
+CAPTURE 117 24 10 self_attention_out (256, 4096)
+CAPTURE 118 24 10 ffn_last (256, 16384)
+CAPTURE 119 24 11 self_attention_out (256, 4096)
+CAPTURE 120 24 11 ffn_last (256, 16384)
+CAPTURE 121 24 12 self_attention_out (256, 4096)
+CAPTURE 122 24 12 ffn_last (256, 16384)
+CAPTURE 123 24 13 self_attention_out (256, 4096)
+CAPTURE 124 24 13 ffn_last (256, 16384)
+CAPTURE 125 24 14 self_attention_out (256, 4096)
+CAPTURE 126 24 14 ffn_last (256, 16384)
+CAPTURE 127 24 15 self_attention_out (256, 4096)
+CAPTURE 128 24 15 ffn_last (256, 16384)
+CAPTURE 129 24 16 self_attention_out (256, 4096)
+CAPTURE 130 24 16 ffn_last (256, 16384)
+CAPTURE 131 24 17 self_attention_out (256, 4096)
+CAPTURE 132 24 17 ffn_last (256, 16384)
+CAPTURE 133 24 18 self_attention_out (256, 4096)
+CAPTURE 134 24 18 ffn_last (256, 16384)
+CAPTURE 135 24 19 self_attention_out (256, 4096)
+CAPTURE 136 24 19 ffn_last (256, 16384)
+CAPTURE 137 24 20 self_attention_out (256, 4096)
+CAPTURE 138 24 20 ffn_last (256, 16384)
+CAPTURE 139 24 21 self_attention_out (256, 4096)
+CAPTURE 140 24 21 ffn_last (256, 16384)
+CAPTURE 141 24 22 self_attention_out (256, 4096)
+CAPTURE 142 24 22 ffn_last (256, 16384)
+CAPTURE 143 24 23 self_attention_out (256, 4096)
+CAPTURE 144 24 23 ffn_last (256, 16384)
+CAPTURE 145 24 24 self_attention_out (256, 4096)
+CAPTURE 146 24 24 ffn_last (256, 16384)
+CAPTURE 147 24 25 self_attention_out (256, 4096)
+CAPTURE 148 24 25 ffn_last (256, 16384)
+CAPTURE 149 24 26 self_attention_out (256, 4096)
+CAPTURE 150 24 26 ffn_last (256, 16384)
+CAPTURE 151 24 27 self_attention_out (256, 4096)
+CAPTURE 152 24 27 ffn_last (256, 16384)
+CAPTURE 153 24 28 self_attention_out (256, 4096)
+CAPTURE 154 24 28 ffn_last (256, 16384)
+CAPTURE 155 24 29 self_attention_out (256, 4096)
+CAPTURE 156 24 29 ffn_last (256, 16384)
+CAPTURE 157 24 30 self_attention_out (256, 4096)
+CAPTURE 158 24 30 ffn_last (256, 16384)
+CAPTURE 159 24 31 self_attention_out (256, 4096)
+CAPTURE 160 24 31 ffn_last (256, 16384)
+CAPTURE 161 24 32 self_attention_out (256, 4096)
+CAPTURE 162 24 32 ffn_last (256, 16384)
+CAPTURE 163 24 33 self_attention_out (256, 4096)
+CAPTURE 164 24 33 ffn_last (256, 16384)
+CAPTURE 165 24 34 self_attention_out (256, 4096)
+CAPTURE 166 24 34 ffn_last (256, 16384)
+CAPTURE 167 24 35 self_attention_out (256, 4096)
+CAPTURE 168 24 35 ffn_last (256, 16384)
+CAPTURE 169 24 36 self_attention_out (256, 4096)
+CAPTURE 170 24 36 ffn_last (256, 16384)
+CAPTURE 171 24 37 self_attention_out (256, 4096)
+CAPTURE 172 24 37 ffn_last (256, 16384)
+CAPTURE 173 24 38 self_attention_out (256, 4096)
+CAPTURE 174 24 38 ffn_last (256, 16384)
+CAPTURE 175 24 39 self_attention_out (256, 4096)
+CAPTURE 176 24 39 ffn_last (256, 16384)
+CAPTURE 177 24 40 self_attention_out (256, 4096)
+CAPTURE 178 24 40 ffn_last (256, 16384)
+CAPTURE 179 24 41 self_attention_out (256, 4096)
+CAPTURE 180 24 41 ffn_last (256, 16384)
+CAPTURE 181 24 42 self_attention_out (256, 4096)
+CAPTURE 182 24 42 ffn_last (256, 16384)
+CAPTURE 183 24 43 self_attention_out (256, 4096)
+CAPTURE 184 24 43 ffn_last (256, 16384)
+CAPTURE 185 24 44 self_attention_out (256, 4096)
+CAPTURE 186 24 44 ffn_last (256, 16384)
+CAPTURE 187 24 45 self_attention_out (256, 4096)
+CAPTURE 188 24 45 ffn_last (256, 16384)
+CAPTURE 189 24 46 self_attention_out (256, 4096)
+CAPTURE 190 24 46 ffn_last (256, 16384)
+CAPTURE 191 24 47 self_attention_out (256, 4096)
+CAPTURE 192 24 47 ffn_last (256, 16384)
+STEP capture 24
+STEP capture 25
+STEP capture 26
+STEP capture 27
+STEP capture 28
+STEP capture 29
+STEP capture 30
+STEP capture 31
+STEP capture 32
+STEP capture 33
+STEP capture 34
+STEP capture 35
+STEP capture 36
+STEP capture 37
+STEP capture 38
+STEP capture 39
+STEP capture 40
+STEP capture 41
+STEP capture 42
+STEP capture 43
+STEP capture 44
+STEP capture 45
+STEP capture 46
+STEP capture 47
+STEP capture 48
+CAPTURE 193 49 0 self_attention_out (256, 4096)
+CAPTURE 194 49 0 ffn_last (256, 16384)
+CAPTURE 195 49 1 self_attention_out (256, 4096)
+CAPTURE 196 49 1 ffn_last (256, 16384)
+CAPTURE 197 49 2 self_attention_out (256, 4096)
+CAPTURE 198 49 2 ffn_last (256, 16384)
+CAPTURE 199 49 3 self_attention_out (256, 4096)
+CAPTURE 200 49 3 ffn_last (256, 16384)
+CAPTURE 201 49 4 self_attention_out (256, 4096)
+CAPTURE 202 49 4 ffn_last (256, 16384)
+CAPTURE 203 49 5 self_attention_out (256, 4096)
+CAPTURE 204 49 5 ffn_last (256, 16384)
+CAPTURE 205 49 6 self_attention_out (256, 4096)
+CAPTURE 206 49 6 ffn_last (256, 16384)
+CAPTURE 207 49 7 self_attention_out (256, 4096)
+CAPTURE 208 49 7 ffn_last (256, 16384)
+CAPTURE 209 49 8 self_attention_out (256, 4096)
+CAPTURE 210 49 8 ffn_last (256, 16384)
+CAPTURE 211 49 9 self_attention_out (256, 4096)
+CAPTURE 212 49 9 ffn_last (256, 16384)
+CAPTURE 213 49 10 self_attention_out (256, 4096)
+CAPTURE 214 49 10 ffn_last (256, 16384)
+CAPTURE 215 49 11 self_attention_out (256, 4096)
+CAPTURE 216 49 11 ffn_last (256, 16384)
+CAPTURE 217 49 12 self_attention_out (256, 4096)
+CAPTURE 218 49 12 ffn_last (256, 16384)
+CAPTURE 219 49 13 self_attention_out (256, 4096)
+CAPTURE 220 49 13 ffn_last (256, 16384)
+CAPTURE 221 49 14 self_attention_out (256, 4096)
+CAPTURE 222 49 14 ffn_last (256, 16384)
+CAPTURE 223 49 15 self_attention_out (256, 4096)
+CAPTURE 224 49 15 ffn_last (256, 16384)
+CAPTURE 225 49 16 self_attention_out (256, 4096)
+CAPTURE 226 49 16 ffn_last (256, 16384)
+CAPTURE 227 49 17 self_attention_out (256, 4096)
+CAPTURE 228 49 17 ffn_last (256, 16384)
+CAPTURE 229 49 18 self_attention_out (256, 4096)
+CAPTURE 230 49 18 ffn_last (256, 16384)
+CAPTURE 231 49 19 self_attention_out (256, 4096)
+CAPTURE 232 49 19 ffn_last (256, 16384)
+CAPTURE 233 49 20 self_attention_out (256, 4096)
+CAPTURE 234 49 20 ffn_last (256, 16384)
+CAPTURE 235 49 21 self_attention_out (256, 4096)
+CAPTURE 236 49 21 ffn_last (256, 16384)
+CAPTURE 237 49 22 self_attention_out (256, 4096)
+CAPTURE 238 49 22 ffn_last (256, 16384)
+CAPTURE 239 49 23 self_attention_out (256, 4096)
+CAPTURE 240 49 23 ffn_last (256, 16384)
+CAPTURE 241 49 24 self_attention_out (256, 4096)
+CAPTURE 242 49 24 ffn_last (256, 16384)
+CAPTURE 243 49 25 self_attention_out (256, 4096)
+CAPTURE 244 49 25 ffn_last (256, 16384)
+CAPTURE 245 49 26 self_attention_out (256, 4096)
+CAPTURE 246 49 26 ffn_last (256, 16384)
+CAPTURE 247 49 27 self_attention_out (256, 4096)
+CAPTURE 248 49 27 ffn_last (256, 16384)
+CAPTURE 249 49 28 self_attention_out (256, 4096)
+CAPTURE 250 49 28 ffn_last (256, 16384)
+CAPTURE 251 49 29 self_attention_out (256, 4096)
+CAPTURE 252 49 29 ffn_last (256, 16384)
+CAPTURE 253 49 30 self_attention_out (256, 4096)
+CAPTURE 254 49 30 ffn_last (256, 16384)
+CAPTURE 255 49 31 self_attention_out (256, 4096)
+CAPTURE 256 49 31 ffn_last (256, 16384)
+CAPTURE 257 49 32 self_attention_out (256, 4096)
+CAPTURE 258 49 32 ffn_last (256, 16384)
+CAPTURE 259 49 33 self_attention_out (256, 4096)
+CAPTURE 260 49 33 ffn_last (256, 16384)
+CAPTURE 261 49 34 self_attention_out (256, 4096)
+CAPTURE 262 49 34 ffn_last (256, 16384)
+CAPTURE 263 49 35 self_attention_out (256, 4096)
+CAPTURE 264 49 35 ffn_last (256, 16384)
+CAPTURE 265 49 36 self_attention_out (256, 4096)
+CAPTURE 266 49 36 ffn_last (256, 16384)
+CAPTURE 267 49 37 self_attention_out (256, 4096)
+CAPTURE 268 49 37 ffn_last (256, 16384)
+CAPTURE 269 49 38 self_attention_out (256, 4096)
+CAPTURE 270 49 38 ffn_last (256, 16384)
+CAPTURE 271 49 39 self_attention_out (256, 4096)
+CAPTURE 272 49 39 ffn_last (256, 16384)
+CAPTURE 273 49 40 self_attention_out (256, 4096)
+CAPTURE 274 49 40 ffn_last (256, 16384)
+CAPTURE 275 49 41 self_attention_out (256, 4096)
+CAPTURE 276 49 41 ffn_last (256, 16384)
+CAPTURE 277 49 42 self_attention_out (256, 4096)
+CAPTURE 278 49 42 ffn_last (256, 16384)
+CAPTURE 279 49 43 self_attention_out (256, 4096)
+CAPTURE 280 49 43 ffn_last (256, 16384)
+CAPTURE 281 49 44 self_attention_out (256, 4096)
+CAPTURE 282 49 44 ffn_last (256, 16384)
+CAPTURE 283 49 45 self_attention_out (256, 4096)
+CAPTURE 284 49 45 ffn_last (256, 16384)
+CAPTURE 285 49 46 self_attention_out (256, 4096)
+CAPTURE 286 49 46 ffn_last (256, 16384)
+CAPTURE 287 49 47 self_attention_out (256, 4096)
+CAPTURE 288 49 47 ffn_last (256, 16384)
+STEP capture 49
+STEP repeat 0
+STEP repeat 1
+STEP repeat 2
+STEP repeat 3
+STEP repeat 4
+STEP repeat 5
+STEP repeat 6
+STEP repeat 7
+STEP repeat 8
+STEP repeat 9
+STEP repeat 10
+STEP repeat 11
+STEP repeat 12
+STEP repeat 13
+STEP repeat 14
+STEP repeat 15
+STEP repeat 16
+STEP repeat 17
+STEP repeat 18
+STEP repeat 19
+STEP repeat 20
+STEP repeat 21
+STEP repeat 22
+STEP repeat 23
+STEP repeat 24
+STEP repeat 25
+STEP repeat 26
+STEP repeat 27
+STEP repeat 28
+STEP repeat 29
+STEP repeat 30
+STEP repeat 31
+STEP repeat 32
+STEP repeat 33
+STEP repeat 34
+STEP repeat 35
+STEP repeat 36
+STEP repeat 37
+STEP repeat 38
+STEP repeat 39
+STEP repeat 40
+STEP repeat 41
+STEP repeat 42
+STEP repeat 43
+STEP repeat 44
+STEP repeat 45
+STEP repeat 46
+STEP repeat 47
+STEP repeat 48
+STEP repeat 49
+COMPLETE 288
