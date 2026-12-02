@@ -22,3 +22,41 @@ BF16, FP16 and FP32 values are stored as lossless FP32 views of those formats.
 FP64 arguments are rejected rather than silently truncated. Dense MACs describe
 executed mathematical work, not physical array requests, memory transfers,
 latency or energy. A small deterministic sample is not a task-quality dataset.
+
+## Native LTX capture
+
+`ltx_decoder_capture.py` reads an explicit local LTX-Video0.9.7-dev checkpoint,
+checks its pinned configuration/weight hashes and runs native encode/decode.
+It never downloads weights or media. Use the existing pinned dependencies in
+`requirements-modern-models.txt`; no dependency versions are duplicated here.
+The input directory follows `video_input.py`: `frames.rgb`, `source.json` and
+the original hash-verified media container.
+
+```sh
+python scripts/ltx_decoder_capture.py \
+    --checkpoint /path/to/2101082f5eb5540770a2df43747feadb6f69b889 \
+    --input results/video-rgb \
+    --frames 9 --source-height 256 --source-width 256 \
+    --height 128 --width 128 --samples 8 \
+    --output results/ltx-native-128
+```
+
+The producer requires clean committed sources, 8n+1 frames and spatial output
+sizes divisible by32. It records source/software/checkpoint identities,
+preprocessing, actual per-call geometry and sampled arrays, resized RGB,
+posterior-mode latents and complete native decoder output. Hooks observe a
+second decode, which must be byte-identical to the first. TF32 and reduced
+precision BF16 reductions are disabled; the decoder timestep is zero.
+
+The pinned decoder is noncausal; parent temporal padding remains part of its
+actual execution. This is native numerical evidence, not an optimized model or
+a complete text-to-video generation benchmark. Different resolutions of one
+clip do not provide independent media coverage. Device/software pinning and
+observed byte replay do not imply cross-device bit reproducibility.
+
+To avoid duplicating unchanged weight arrays in a follow-up capture, pass
+`--parent results/ltx-native-128`. The parent must directly own its weight arrays;
+chains of inherited weights are rejected. Each weight/bias is checked against
+the current module, and the parent report/attachments are hash-bound. The parent
+remains required for later numerical experiments. Configurations, activations,
+positions and native output are always retained in the new capture.
