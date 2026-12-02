@@ -14,6 +14,7 @@ import torch
 from layer_product_statistics import record_layer_products
 from paired_bilinear_convolution import convolution
 from paired_bilinear_runtime import prepare
+from paired_integer_observer import FORMATS as INTEGER_FORMATS, IntegerGeometry
 from winograd_decoder_pilot import modified
 from zero_product_rows import elide_zero_rows
 
@@ -40,10 +41,22 @@ def preparation_record(name, family):
     if family.geometry is not None:
         geometry = family.geometry
         row["decoded_factor_bytes"] = geometry.runtime_metadata_bytes
+        keys = (
+            geometry.tensors
+            if isinstance(geometry, IntegerGeometry)
+            else ("delta_factor", "source_factor", "residual_factor")
+        )
         row["decoded_factor_sha256"] = {
-            key: tensor_digest(getattr(geometry, key))
-            for key in ("delta_factor", "source_factor", "residual_factor")
+            key: tensor_digest(getattr(geometry, key)) for key in keys
         }
+        if isinstance(geometry, IntegerGeometry):
+            row["observer_arithmetic"] = {
+                "coefficient_bits": geometry.coefficient_bits,
+                "component_bits": geometry.component_bits,
+                "execution_container": "torch.int64",
+                "postscale_dtype": "torch.float32",
+                "fractional_bits": 7,
+            }
     return row
 
 
@@ -127,7 +140,7 @@ def routed(
     narrow_tile_batch=64,
 ):
     if mode not in ("auto", "f2", "sfc46") or (
-        mode == "auto" and format not in ("fp32", "pot", "dyadic3")
+        mode == "auto" and format not in ("fp32", "pot", "dyadic3", *INTEGER_FORMATS)
     ):
         raise ValueError("known routing mode and live-observer format required")
     narrow = {
