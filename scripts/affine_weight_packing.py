@@ -106,3 +106,52 @@ def ideal_union_cost(flags: Eligibility, permutation: np.ndarray) -> np.ndarray:
     four = window_eligibility(flags.affine | flags.ordinary_four, permutation)
     five = window_eligibility(flags.five, permutation)
     return np.where(four, 4, np.where(five, 5, 6))
+
+
+def optimal_union_order(flags: Eligibility, capacity: int = 128) -> np.ndarray:
+    """Minimize ideal static 4/5/6 work under the declared bank assignment.
+
+    For every bank let A, B and U count four-eligible, five-eligible and union
+    columns. Any a four-windows and b five-windows require a<=min A,
+    b<=min B and a+b<=min U. These are also sufficient, because each bank
+    independently assigns its columns to the two disjoint window classes.
+    Maximizing 2*a+b therefore chooses a=min A, b=min(min B,min U-a).
+
+    Reserve A-only columns before A-and-B columns to retain as many five
+    choices as possible. Within each class retain the original column order.
+    This optimum excludes current activations, correction cost and traffic.
+    """
+    four = flags.affine | flags.ordinary_four
+    seed = bank_preserving_order(four, capacity)
+    if flags.five.dtype != np.bool_ or flags.five.shape != four.shape:
+        raise ValueError("matched boolean four/five column eligibility required")
+    groups, windows, lanes = seed.shape
+    padded_width = windows * lanes
+    a_flags = np.ones((groups, padded_width), dtype=bool)
+    b_flags = np.ones_like(a_flags)
+    a_flags[:, : four.shape[1]] = four
+    b_flags[:, : four.shape[1]] = flags.five
+    a_flags = a_flags.reshape(seed.shape)
+    b_flags = b_flags.reshape(seed.shape)
+    result = np.empty_like(seed)
+    for group in range(groups):
+        a = int(a_flags[group].sum(axis=0).min())
+        b = min(
+            int(b_flags[group].sum(axis=0).min()),
+            int((a_flags[group] | b_flags[group]).sum(axis=0).min()) - a,
+        )
+        for bank in range(lanes):
+            ids = np.arange(bank, padded_width, lanes)
+            eligible_a = a_flags[group, :, bank]
+            eligible_b = b_flags[group, :, bank]
+            candidates = np.concatenate(
+                (ids[eligible_a & ~eligible_b], ids[eligible_a & eligible_b])
+            )
+            selected_a = candidates[:a]
+            used = np.isin(ids, selected_a)
+            selected_b = ids[~used & eligible_b][:b]
+            used |= np.isin(ids, selected_b)
+            result[group, :, bank] = np.concatenate(
+                (selected_a, selected_b, ids[~used])
+            )
+    return result
