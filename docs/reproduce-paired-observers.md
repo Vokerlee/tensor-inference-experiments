@@ -29,7 +29,7 @@ campaign, run from the experiments root into a new output directory:
 `--observer-formats` accepts unique entries from `fp32`, `pot`, `dyadic3`,
 `int8-r12`, `int8-r16`, `int12-r12`, `ipot8-r12` and `ipot12-r12`.
 The default remains `dyadic3 pot`.
-All cases retain the same current source quantizer, products and inverse
+The fixed and observer-format controls retain the same current source quantizer, products and inverse
 transforms. Fixed controls prepare no observer and form no fractional residual.
 Preparation uses immutable receiving weights, without activation calibration.
 The current policy has rank one and margin one; neither is an accuracy guarantee.
@@ -161,3 +161,47 @@ postscaling permits a small explicit tolerance of eight FP32 machine epsilons
 because NumPy/Torch reductions can differ. The frozen full-factor geometry is
 an input to this audit; it is not reconstructed again from checkpoint weights.
 No inference about task quality or energy follows from saved observer work.
+
+## Matched shared-code-bank controls
+
+The [discovery](../reports/statistics/2026-12-02-sana-discovery-shared-weight-bank)
+and [followup](../reports/statistics/2026-12-02-sana-followup-shared-weight-bank)
+capsules preserve complete five-path controls. Restore each capsule and its
+linked fixed/native-input dependency into fresh directories. The archived
+README supplies their exact audit paths. Producer tag
+`snapshot/shared-receiving-bank-2026-12-02` identifies 8c9ffbea; independent
+auditor tag `snapshot/shared-bank-audit-2026-12-02` identifies e9f6791f.
+
+To regenerate discovery from a clean producer checkout and the same strict
+engine library, add `--shared-weight-control`:
+
+```sh
+.venv/bin/python scripts/sana_paired_observer_decoder.py \
+    --inputs results/decoder-inputs-20261123 \
+    --fixed-controls results/sana-discovery-sfc46-zero-row-decoder-20261202 \
+    --engine-library deps/tensor-inference-engine/build-packed-checked/libtensor_inference_engine_torch.so \
+    --observer-formats ipot8-r12 --shared-weight-control \
+    --count 4 --tile-batch 64 \
+    --output results/sana-shared-bank-trial
+```
+
+Each auto path gains a matched shared-bank case. Actual INT8 code equality is
+checked once during weight preparation; mismatches stay independent. The bank
+has logical plane maps, static RHS panel flags and separate original scales.
+Only selected receiving dots are row-fused. Original epilogues, K order and
+inverse shapes remain unchanged, and the runner requires actual output/policy
+byte equality before completing this control.
+
+The NumPy complete-decoder auditor above also accepts these five-path trials.
+It checks saved physical/logical plane hashes, maps, payload extents, per-epoch
+request unions and selected copy/cost fields. Code/zero flags are recorded inputs
+to that audit, not regenerated from full operands. Cold requests are conditional
+on the epoch residency model. Actual gathers/conversions and source concatenation
+are separate costs; no finite-buffer schedule or energy saving is implied.
+
+The newer `--stream-shared-inverse-control` option requires the shared-bank
+control and producer tag `snapshot/streamed-shared-inverse-2026-12-02`. It adds
+a separate spatial-inverse case that changes FP32 summation. Its comparisons
+measure output differences and downstream policy/work changes; they do not
+require byte equality with the materialized inverse. This option is outside the
+published five-path controls above.
