@@ -105,7 +105,9 @@ def run(args):
             with safe_open(
                 checkpoint / "transformer" / mapping[key], framework="pt", device="cpu"
             ) as tensors:
-                native = tensors.get_tensor(key).float().numpy()
+                tensor = tensors.get_tensor(key)
+                assert str(tensor.dtype) == entry["dtype"]
+                native = tensor.float().numpy()
             assert list(native.shape) == entry["shape"]
             grid, exponents = fixed_weight(native.T)
             geometry = prepare_geometry(grid)
