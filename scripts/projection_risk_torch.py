@@ -49,6 +49,13 @@ class CurrentGate:
 
 
 @dataclass(frozen=True)
+class CurrentRowGate:
+    trace: torch.Tensor
+    spectral: torch.Tensor
+    log_failure: float
+
+
+@dataclass(frozen=True)
 class Observation:
     scales: torch.Tensor
     active: torch.Tensor
@@ -88,6 +95,20 @@ def current_gate(geometry, gate, *, alpha=2**-10):
         geometry.frobenius_squared * maxima,
         geometry.spectral_squared * maxima,
         math.log(len(maxima) / alpha),
+    )
+
+
+def current_row_gate(geometry, gate, *, alpha=2**-10):
+    """Collapse prepared panel upper bounds once for a whole-row contract.
+
+    For the concatenated gated receiver, traces add and the squared spectral
+    norm is at most the sum of panel squared-norm bounds. Hsu's event then
+    concerns the complete output row at alpha, without a panel union budget.
+    These are FP64 research bounds, not outward-rounded target arithmetic.
+    """
+    panels = current_gate(geometry, gate, alpha=alpha)
+    return CurrentRowGate(
+        panels.trace.sum(dim=1), panels.spectral.sum(), math.log(1 / alpha)
     )
 
 
@@ -136,6 +157,33 @@ def observe(source, residual, geometry, gate):
     if not torch.isfinite(bound).all() or not torch.isfinite(norms).all():
         raise ValueError("FP64 observation overflow")
     return Observation(scale, active, norms, bound)
+
+
+def observe_row(source, residual, geometry, gate):
+    """Observe ranges and one carried-residual norm, using O(M*K/256) work."""
+    if (
+        source.ndim != 2
+        or source.shape[1] != geometry.reduction_size
+        or residual.shape != (len(source), geometry.output_size)
+        or source.device != residual.device
+        or source.device != gate.trace.device
+        or not torch.isfinite(residual).all()
+    ):
+        raise ValueError(
+            "matching finite source/residual rows and row geometry required"
+        )
+    scale, active = source_grid(source, group=geometry.group_size)
+    proxy = scale.double().square() * 0.25 * active
+    v = proxy @ gate.trace
+    l = proxy.amax(-1) * gate.spectral
+    bound = (
+        1.0625 * (2 * v + 3 * gate.log_failure * l)
+        + 17 * geometry.reduction_size * l / 2**32
+    )
+    norms = residual.double().square().sum(dim=1)
+    if not torch.isfinite(bound).all() or not torch.isfinite(norms).all():
+        raise ValueError("FP64 whole-row observation overflow")
+    return Observation(scale, active, norms[:, None], bound[:, None])
 
 
 def encode(source, scale, *, generator=None, rounding="sr16", return_codes=False):
