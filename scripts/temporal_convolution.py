@@ -20,11 +20,14 @@ from header_temporal_source import plan as plan_headers, evaluate as evaluate_he
 from two_tap_temporal import (Weights as TwoTapWeights, prepare as prepare_two_tap,
                               source_plan as plan_two_tap, evaluate as evaluate_two_tap)
 from hybrid_temporal import Weights as HybridWeights, prepare as prepare_hybrid, evaluate as evaluate_hybrid
+from affine_temporal_execution import (Weights as AffineProductWeights, prepare as prepare_affine,
+                                       prepare_source as plan_affine, evaluate as evaluate_affine,
+                                       validate_costs as validate_affine_costs)
 
 
 @dataclass(frozen=True)
 class Prepared:
-    windows: tuple[TemporalWeights | TwoTapWeights | HybridWeights, ...]
+    windows: tuple[TemporalWeights | TwoTapWeights | HybridWeights | AffineProductWeights, ...]
     channels: int
     outputs: int
     order: str = "channel-major"
@@ -34,7 +37,7 @@ class Prepared:
 
 def prepare(weight: torch.Tensor, *, bits: int = 7, block: int = 256, order="channel-major", algorithm="full-f2"):
     if (weight.ndim != 5 or weight.shape[-3:] != (3, 3, 3)
-            or order not in ("channel-major", "tap-major") or algorithm not in ("full-f2", "two-tap", "hybrid")):
+            or order not in ("channel-major", "tap-major") or algorithm not in ("full-f2", "two-tap", "hybrid", "affine")):
         raise ValueError("dense temporal 3x3x3 weights required")
     axes = (2, 1, 3, 4, 0) if order == "channel-major" else (2, 3, 4, 1, 0)
     temporal = weight.float().permute(axes).reshape(3, -1, weight.shape[0])
@@ -46,7 +49,7 @@ def prepare_planes(temporal, *, channels, bits=7, block=256, order="tap-major", 
     """Prepare three tap planes independently of their spatial interpretation."""
     if (temporal.ndim != 3 or temporal.shape[0] != 3 or min(temporal.shape) < 1
             or channels < 1 or order not in ("channel-major", "tap-major")
-            or algorithm not in ("full-f2", "two-tap", "hybrid")):
+            or algorithm not in ("full-f2", "two-tap", "hybrid", "affine")):
         raise ValueError("three nonempty tap/K/output planes with a supported layout required")
     codes, exponents = quantized_weights(temporal, bits, block)
     return prepare_encoded_planes(codes, exponents, channels=channels, block=block, order=order, algorithm=algorithm)
@@ -54,10 +57,14 @@ def prepare_planes(temporal, *, channels, bits=7, block=256, order="tap-major", 
 
 def prepare_encoded_planes(codes, exponents, *, channels, block=256, order="tap-major", algorithm="full-f2"):
     """Separate prepared code layout from the selected weight quantizer."""
-    if channels < 1 or algorithm not in ("full-f2", "two-tap", "hybrid") or order not in ("channel-major", "tap-major"):
+    if channels < 1 or algorithm not in ("full-f2", "two-tap", "hybrid", "affine") or order not in ("channel-major", "tap-major"):
         raise ValueError("supported encoded three-tap layout required")
     windows = []
     for first in range(0, codes.shape[-1], 128):
+        if algorithm == "affine":
+            windows.append(prepare_affine(codes[:, :, first:first + 128],
+                                          exponents[:, first:first + 128], block))
+            continue
         if algorithm == "two-tap":
             windows.append(prepare_two_tap(codes[:, :, first:first + 128],
                                           exponents[:, first:first + 128], block))
@@ -95,7 +102,8 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                 source_header_format: str = "bf16", source_placement: str = "window",
                 producer_pixel_batch: int = 4096, share_source_ranges: bool = False,
                 producer_maximum_group: int = 32, header_source_spread: int | None = None,
-                five_setup_budget_vectors: int = 0):
+                five_setup_budget_vectors: int = 0, affine_setup_budget_vectors: int = 0,
+                affine_vector_update_cost: float = 0.):
     supplied = isinstance(source, ProducerCells)
     if not supplied and not isinstance(source, torch.Tensor):
         raise ValueError('a raw tensor or explicit preencoded producer source is required')
@@ -129,6 +137,14 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
             or common_scale_spread is not None or header_source_spread is not None
             or headroom_policy != "dynamic"):
         raise ValueError("hybrid mode requires the existing dynamic headroom precision selector")
+    if weights.algorithm == "affine" and (not zero_aware or adaptive_minimum_bits is not None
+            or common_scale_spread is not None or header_source_spread is not None
+            or headroom_policy != "dynamic"):
+        raise ValueError("affine mode requires fixed precision and zero-aware products")
+    validate_affine_costs(affine_setup_budget_vectors, affine_vector_update_cost)
+    if (affine_setup_budget_vectors < 0 or affine_vector_update_cost < 0
+            or ((affine_setup_budget_vectors or affine_vector_update_cost) and weights.algorithm != "affine")):
+        raise ValueError("affine cost hints require affine execution")
     if (five_setup_budget_vectors < 0 or (five_setup_budget_vectors and weights.algorithm != "two-tap")):
         raise ValueError("setup budget is supported only for fixed-precision two-tap execution")
     reader = SourceReader(source, block=weights.windows[0].block, order=weights.order,
@@ -156,6 +172,15 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
         stats.update(direct_equal_code_reuse=True, source_plan_row_k_groups=0,
                      direct_reuse_partial_vectors=0,
                      algorithm_row_k_n_groups={"four": 0, "five": 0, "direct": 0})
+    if weights.algorithm == "affine":
+        stats.update(direct_equal_code_reuse=True, source_plan_row_k_groups=0,
+                     direct_reuse_partial_vectors=0, strong_union_partial_vectors=0,
+                     affine_correction_vector_updates=0, affine_weight_correction_vector_updates=0,
+                     affine_saved_vectors_before_cost=0, affine_setup_rejected_k_groups=0,
+                     affine_selected_rows=0, ordinary_four_selected_rows=0,
+                     affine_net_saved_vector_equivalents=0.,
+                     affine_setup_budget_vectors=affine_setup_budget_vectors,
+                     affine_vector_update_cost=affine_vector_update_cost)
     if singleton_bits is not None:
         stats["singleton_bits"] = singleton_bits
     if adaptive_minimum_bits is not None:
@@ -197,6 +222,10 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
             if paired and weights.algorithm in ("two-tap", "hybrid"):
                 two_tap = plan_two_tap(codes, exponents, weights.windows[0].block)
                 stats["source_plan_row_k_groups"] += two_tap[4].numel()
+            affine_source = None
+            if paired and weights.algorithm == "affine":
+                affine_source = plan_affine(codes, exponents, weights.windows[0].block)
+                stats["source_plan_row_k_groups"] += affine_source.affine.eligible.numel()
             if paired and common_scale_spread is not None:
                 common = prepare_common(codes, exponents, block=weights.windows[0].block,
                                         maximum_spread=common_scale_spread,
@@ -206,7 +235,18 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
             for index, window in enumerate(weights.windows):
                 column = index * 128
                 if paired:
-                    if weights.algorithm == "hybrid":
+                    if affine_source is not None:
+                        result, current = evaluate_affine(codes, exponents, window, force_direct=force_direct,
+                                                          prepared_source=affine_source,
+                                                          setup_budget_vectors=affine_setup_budget_vectors,
+                                                          vector_update_cost=affine_vector_update_cost)
+                        for label in ("direct_reuse_partial_vectors", "strong_union_partial_vectors",
+                                      "affine_correction_vector_updates", "affine_weight_correction_vector_updates",
+                                      "affine_saved_vectors_before_cost", "affine_setup_rejected_k_groups",
+                                      "affine_selected_rows", "ordinary_four_selected_rows",
+                                      "affine_net_saved_vector_equivalents"):
+                            stats[label] += current[label]
+                    elif weights.algorithm == "hybrid":
                         result, current = evaluate_hybrid(candidates, window, force_direct=force_direct,
                                                           prepared_source=two_tap)
                         stats["direct_reuse_partial_vectors"] += current["direct_reuse_partial_vectors"]
@@ -253,8 +293,10 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                     output[first, start:end, column:column + result.shape[-1]] = result
                     groups = codes.shape[1] * exponents.shape[-1]
                     stats["integer_partial_vectors"] += issued
-                    if weights.algorithm in ("two-tap", "hybrid"):
+                    if weights.algorithm in ("two-tap", "hybrid", "affine"):
                         stats["direct_reuse_partial_vectors"] += issued
+                    if weights.algorithm == "affine":
+                        stats["strong_union_partial_vectors"] += issued
                     if weights.algorithm == "hybrid":
                         stats["algorithm_row_k_n_groups"]["direct"] += groups
                     stats["direct_rows_k_n_groups"] += groups
