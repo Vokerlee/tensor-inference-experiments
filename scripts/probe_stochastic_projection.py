@@ -20,6 +20,7 @@ from projection_probe_data import arrays, fixed_weight, load_capture, source_gri
 from stochastic_projection_risk import (
     accept,
     current_gate,
+    deterministic_bound,
     estimate,
     prepare_geometry,
     rounding_proxy,
@@ -81,6 +82,9 @@ def diagnostic_call(data, weight, *, generator, draws, device):
         ).cpu().numpy() * gate
         errors.append(panel_squared(difference))
     return {
+        "source_rne_error_norm_squared": np.square(nearest.cpu().numpy() - source).sum(
+            axis=1
+        ),
         "source_scales": scales,
         "source_active": active,
         "residual_panel_squared": panel_squared(data["skip_rows"].astype(np.float64)),
@@ -146,6 +150,7 @@ def main():
             "alpha_row": args.alpha_row,
             "tolerances": args.tolerances,
             "device": args.device,
+            "deterministic_baseline": True,
         },
         "limitations": [
             "Local pre-store probability model only; no complete-model task-quality claim",
@@ -210,12 +215,33 @@ def main():
                 ideal_bound_squared=bounds.ideal_squared,
                 bias_squared_upper=bounds.bias_squared_upper,
             )
+            deterministic = deterministic_bound(
+                numerical["source_rne_error_norm_squared"], gate
+            )
+            numerical["rne_deterministic_bound_squared"] = deterministic
+            deterministic_policies = []
             policies = []
             for tolerance in args.tolerances:
                 selected = accept(
                     bounds, numerical["residual_panel_squared"], tolerance
                 )
                 numerical[f"accepted_{tolerance}"] = selected
+                deterministic_selected = (
+                    deterministic <= tolerance**2 * numerical["residual_panel_squared"]
+                )
+                numerical[f"deterministic_accepted_{tolerance}"] = (
+                    deterministic_selected
+                )
+                deterministic_policies.append(
+                    {
+                        "tolerance": tolerance,
+                        "accepted_windows": int(deterministic_selected.sum()),
+                        "total_windows": deterministic_selected.size,
+                        "all_int8_rows": int(
+                            np.all(deterministic_selected, axis=1).sum()
+                        ),
+                    }
+                )
                 violations = (
                     numerical["sr16_gated_error_panel_squared"]
                     > tolerance**2 * numerical["residual_panel_squared"]
@@ -241,6 +267,7 @@ def main():
                     "k": weight.shape[0],
                     "n": weight.shape[1],
                     "policies": policies,
+                    "deterministic_policies": deterministic_policies,
                     "arrays": filename,
                     "arrays_sha256": digest(args.output / filename),
                 }
@@ -271,6 +298,30 @@ def main():
                     p["all_int8_rows"]
                     for c in report["calls"]
                     for p in c["policies"]
+                    if p["tolerance"] == tolerance
+                ),
+            }
+            for tolerance in args.tolerances
+        ]
+        report["deterministic_summary"] = [
+            {
+                "tolerance": tolerance,
+                "accepted_windows": sum(
+                    p["accepted_windows"]
+                    for c in report["calls"]
+                    for p in c["deterministic_policies"]
+                    if p["tolerance"] == tolerance
+                ),
+                "total_windows": sum(
+                    p["total_windows"]
+                    for c in report["calls"]
+                    for p in c["deterministic_policies"]
+                    if p["tolerance"] == tolerance
+                ),
+                "all_int8_rows": sum(
+                    p["all_int8_rows"]
+                    for c in report["calls"]
+                    for p in c["deterministic_policies"]
                     if p["tolerance"] == tolerance
                 ),
             }
