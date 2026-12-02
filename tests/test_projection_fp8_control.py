@@ -114,6 +114,10 @@ def test_independent_auditor_accepts_fp8_only_under_its_explicit_uniform_contrac
     settings = {"activation_format": "fp8-e4m3", "receiving_layout": "row-wide"}
     counters, _ = audit_call(entry, tensors, settings)
     assert counters["proposed_k256_or_k128_partial_vectors"] == 8
+    entry["activation_format"] = "int8"
+    with pytest.raises(ValueError, match="source format differs"):
+        audit_call(entry, tensors, settings)
+    entry["activation_format"] = "fp8-e4m3"
     entry["rounding"] = "sr16"
     with pytest.raises(ValueError, match="uniform nearest-even"):
         audit_call(entry, tensors, settings)
