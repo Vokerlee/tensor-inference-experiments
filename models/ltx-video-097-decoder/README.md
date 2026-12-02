@@ -48,3 +48,28 @@ streamable common output regions, not a physical matrix-array M limit. Complete
 paired regions account for83.5741% of convolution MACs; only up to eight regions
 per call are numerically sampled. No whole-model optimization, energy or
 representative video-generation quality is established by these native captures.
+
+## Sampled encoded convolution controls, 2026-12-02
+
+[Five fixed encoded paths](../../reports/statistics/2026-12-02-ltx-encoded-convolution-controls)
+use the same 128×128 native capture, current per-group INT8 activation scales,
+fixed prepared weights and common 2×4×4 output regions. Direct im2col, spatial
+F2/SFC46, full 3D F2 and temporal F2 × spatial SFC46 preserve actual encoded
+operands, products, inverse outputs and local errors. Both flat and temporal
+factorized hybrid inverses are evaluated. This is a sampled operation study;
+a complete modified decoder has not been evaluated by this capsule.
+
+The hybrid reduces sampled dense N128 partial vectors from 326,784 for spatial
+SFC46 to 223,744, but its local relative RMS improves in only 3 of 45 operations.
+Unweighted median local relative RMS against FP64 convolution is 0.007415 for
+spatial SFC46 and 0.009279 for the hybrid. These values do not summarize final
+video quality. Extra transformed weights, inverse work, buffer lifetimes and
+transfers must enter a hardware comparison before selecting either path.
+
+Independent NumPy replay passes 297,027,584 bounded integer-dot results,
+2,666,496 reference values and 15,998,976 inverse values. A fresh archive
+restoration passes again, using checkpoint-rehydrated native weights and
+fingerprint-checked external encoded weights. Fixed weight arrays are excluded
+from the compact archive and can be regenerated with the documented producer.
+Conditional zero-gated vector counts, array payloads and CUDA execution do not
+establish executed gating, physical traffic, target speed or energy.
