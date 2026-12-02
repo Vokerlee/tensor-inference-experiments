@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "checks/compare-ltx-request-profile-20261202.py",
+      "archive": "checks/compare-ltx-request-profile-20261202.py",
+      "bytes": 2367,
+      "sha256": "58c33dd77f542d0e21caf62aacbf47f9b5dbaa276baa2300068b056ca56ef86f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/ltx-request-regression-20261202.json",
+      "archive": "checks/ltx-request-regression-20261202.json",
+      "bytes": 1745,
+      "sha256": "d4ca18d8682974b3758d4104057cd1c21ea9834381ae1665b1f060b949bc2269",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/original-pilot-report.json",
+      "archive": "checks/original-pilot-report.json",
+      "bytes": 288734,
+      "sha256": "4d610b4ea8487035998391720db1a0703a3c18b219bca0e0aa159691e4aee626",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/original-pilot-source-closure.json",
+      "archive": "checks/original-pilot-source-closure.json",
+      "bytes": 709,
+      "sha256": "9208f73dfa001b26ce9d652d6c15db5289f946c58a8c6f39c377fbcdc79a5d54",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/profile-ltx-request-pilot-20261202.py",
+      "archive": "checks/profile-ltx-request-pilot-20261202.py",
+      "bytes": 5124,
+      "sha256": "787194664b616747a5ba8ccd0325093b8f7b22b5209dd0e9d119a698cc4f5401",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/ltx-full-request-shapes-20261202.log",
+      "archive": "logs/ltx-full-request-shapes-20261202.log",
+      "bytes": 196,
+      "sha256": "943089acf1e6aa07eabb17464fb0909c9a3e41972a6452bc761283a177c746d0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/ltx-full-request-shapes-audit-20261202.log",
+      "archive": "logs/ltx-full-request-shapes-audit-20261202.log",
+      "bytes": 106,
+      "sha256": "8249d9ac8a3cfcade9bcf3caee6409a982e582685aeb9aee38958d3aa63fca1c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-full-request-shapes-20261202/configuration/text_encoder/config.json",
+      "archive": "ltx-full-request-shapes-20261202/configuration/text_encoder/config.json",
+      "bytes": 781,
+      "sha256": "0508e45316ecdc8ec6b8adf70f6de038f7ec7c68b14ddbb823d1ee864a542c38",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-full-request-shapes-20261202/configuration/transformer/config.json",
+      "archive": "ltx-full-request-shapes-20261202/configuration/transformer/config.json",
+      "bytes": 501,
+      "sha256": "3a0ed8f28c6e30f9ed1ededc56be5f17322d11baa2b27e16bff1e2bad8a94f6e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-full-request-shapes-20261202/configuration/vae/config.json",
+      "archive": "ltx-full-request-shapes-20261202/configuration/vae/config.json",
+      "bytes": 1251,
+      "sha256": "122ae7eafa88fe5c865fe48578bfc06c9330806c2cf75dc44d75a96877c4a746",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-full-request-shapes-20261202/installed-sources/autoencoder_kl_ltx.py",
+      "archive": "ltx-full-request-shapes-20261202/installed-sources/autoencoder_kl_ltx.py",
+      "bytes": 64433,
+      "sha256": "190108cb99ae5d49ddc18447e2394215441a9db8225021cb35a12755c2f6f3a8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-full-request-shapes-20261202/installed-sources/modeling_t5.py",
+      "archive": "ltx-full-request-shapes-20261202/installed-sources/modeling_t5.py",
+      "bytes": 109941,
+      "sha256": "ee1a043f5c03c684a2bbb0213ea3b3f8be272a03ab884bdca57c31e7315e7b7e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-full-request-shapes-20261202/installed-sources/pipeline_ltx.py",
+      "archive": "ltx-full-request-shapes-20261202/installed-sources/pipeline_ltx.py",
+      "bytes": 40965,
+      "sha256": "f0b1fbdfc1ce19ba685f4aeb80f0783f2c5eef0ee365924d2533586c1a99e5af",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-full-request-shapes-20261202/installed-sources/transformer_ltx.py",
+      "archive": "ltx-full-request-shapes-20261202/installed-sources/transformer_ltx.py",
+      "bytes": 22200,
+      "sha256": "6c59fc41b246ecefd50c248889d425fa8be49778c5116406e004f79bd072ebbe",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/fresh-independent-audit.json",
+      "archive": "checks/fresh-independent-audit.json",
+      "bytes": 2641,
+      "sha256": "b6f4adadaeada206be03c81b8ffc9d21c6755bf6219dc3dd636b2183e2e9012c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/fresh-independent-audit.log",
+      "archive": "logs/fresh-independent-audit.log",
+      "bytes": 106,
+      "sha256": "8249d9ac8a3cfcade9bcf3caee6409a982e582685aeb9aee38958d3aa63fca1c",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "experiments_commit": "84b9600c52ff54d35b68a0726bfbf9ed11671fc1",
+  "sources": {
+    "profile_generative_decoders.py": "230e8543d57bf049089ab6aa7306c78525851a063caa1c600ef34d0155366a7d",
+    "convolution_geometry.py": "5196c1d30c8324a1608148a892644bff3ae05bfdc422f7b9d99f708078ee486a",
+    "modern_models.py": "96679b4c1d049e5a077b55c5dc973375aa630bae50d27f7615aacbe5a43b7d39",
+    "activation_pilot.py": "164d65b1331947bae98ab2c173d9e0458f313d0d04d71ffad629e412e8d4b38c",
+    "array_evidence_audit.py": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+  },
+  "software": {
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.4",
+    "diffusers": "0.35.2",
+    "transformers": "4.57.1"
+  }
+}

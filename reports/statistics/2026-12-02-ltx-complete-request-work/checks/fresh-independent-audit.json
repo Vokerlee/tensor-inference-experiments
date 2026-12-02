@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "kind": "ltx-complete-request-work-audit",
+  "status": "complete",
+  "experiments": {
+    "commit": "452641b709f5c310f763fa2607e4c729037ba736",
+    "dirty": false
+  },
+  "source_sha256": {
+    "audit_ltx_pipeline.py": "0f9fc337be7c702c48215eba86d2461c369386b5d98a6ec43d623515dd664058",
+    "array_evidence_audit.py": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41",
+    "campaign_source_audit.py": "663cd670e04a9abdbdc3f9b943b1a29e86afa8cc5fbd2e68e31d8d27eecb17ee"
+  },
+  "campaign_report_sha256": "faba8c2edcd3664d30f344d02f4227076198d960ec7049700abdca13240c9dfb",
+  "scopes": [
+    {
+      "frames": 9,
+      "height": 128,
+      "width": 128,
+      "guidance_batch": 1,
+      "decoder_macs": 105852960768,
+      "denoiser_macs": 573395959808,
+      "checked_step_cases": 5
+    },
+    {
+      "frames": 9,
+      "height": 128,
+      "width": 128,
+      "guidance_batch": 2,
+      "decoder_macs": 105852960768,
+      "denoiser_macs": 1146791919616,
+      "checked_step_cases": 5
+    },
+    {
+      "frames": 9,
+      "height": 256,
+      "width": 256,
+      "guidance_batch": 1,
+      "decoder_macs": 423338704896,
+      "denoiser_macs": 1666700017664,
+      "checked_step_cases": 5
+    },
+    {
+      "frames": 9,
+      "height": 256,
+      "width": 256,
+      "guidance_batch": 2,
+      "decoder_macs": 423338704896,
+      "denoiser_macs": 3333400035328,
+      "checked_step_cases": 5
+    },
+    {
+      "frames": 161,
+      "height": 512,
+      "width": 704,
+      "guidance_batch": 1,
+      "decoder_macs": 36623848046592,
+      "denoiser_macs": 105415896465408,
+      "checked_step_cases": 5
+    },
+    {
+      "frames": 161,
+      "height": 512,
+      "width": 704,
+      "guidance_batch": 2,
+      "decoder_macs": 36623848046592,
+      "denoiser_macs": 210831792930816,
+      "checked_step_cases": 5
+    }
+  ],
+  "checks": [
+    "Configuration/source bytes and installed pipeline literal defaults",
+    "Linear M/K/N MACs and hypothetical BF16/FP8 interface capacities",
+    "Convolution geometry, groups, MACs and filter candidate coverage",
+    "T5 eager and LTX self/cross attention counts from configuration dimensions",
+    "Separate dispatch FLOPs and complete cold/cached request arithmetic"
+  ],
+  "limitations": [
+    "Geometry/contracts are checked; numerical execution and third-party kernels are inherited",
+    "Model parameter inventories are not independently rebuilt by this auditor",
+    "Dense MACs do not establish energy, physical transfers, sparse mask elision or compute-bound behavior",
+    "Step scenarios do not establish a numerically valid distilled checkpoint"
+  ]
+}
