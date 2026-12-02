@@ -261,7 +261,9 @@ def modified(
                 "selection_granularity": granularity,
                 "receiving_backend": "caller-selected",
                 "receiving_layout": receiving_layout,
-                "activation_format": activation_format,
+                "activation_format": (
+                    "bf16" if mode == "panel-a16" else activation_format
+                ),
                 "low_windows": sum(r["low_windows"] for r in records),
                 "total_windows": sum(r["total_windows"] for r in records),
                 "rows_with_any_low_panel": sum(

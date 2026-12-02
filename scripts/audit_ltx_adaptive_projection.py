@@ -103,8 +103,15 @@ def audit_call(entry, tensors, settings):
         "invalid projection shape",
     )
     m, k, n = math.prod(shape[:-1]), shape[-1], output[-1]
-    activation_format = entry.get("activation_format", "int8")
-    require(activation_format in ("int8", "fp8-e4m3"), "unknown source format")
+    activation_format = entry.get(
+        "activation_format",
+        "bf16" if entry["mode"] in ("monolithic-a16", "panel-a16") else "int8",
+    )
+    require(activation_format in ("bf16", "int8", "fp8-e4m3"), "unknown source format")
+    require(
+        activation_format == settings.get("activation_format", activation_format),
+        "source format differs from the case settings",
+    )
     if activation_format == "fp8-e4m3":
         require(
             entry["mode"] == "uniform-a8"
