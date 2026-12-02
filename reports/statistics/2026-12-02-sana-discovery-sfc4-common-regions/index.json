@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sana-discovery-sfc4-common-regions-20261202/report.json",
+      "archive": "sana-discovery-sfc4-common-regions-20261202/report.json.gz",
+      "source_sha256": "e7e30eba4506377af39776b571b331acefb1575a06d371bb899fe880f5cb26a2",
+      "payload_sha256": "e7e30eba4506377af39776b571b331acefb1575a06d371bb899fe880f5cb26a2",
+      "archive_sha256": "2dbaeb6df7bb6f420ca26b433b5820599ebf4e750dcc748f2916ee85859f62ea",
+      "source_bytes": 148109,
+      "payload_bytes": 148109,
+      "archive_bytes": 11267,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "7454efc5b48abe4dbd06dcc304ec8e64b8d6c0e0",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "8fbecbeac946c262f0303931fe53df7490d1ae18",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
