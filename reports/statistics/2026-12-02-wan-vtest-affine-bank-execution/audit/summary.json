@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "checked_policy_records": 192,
+  "auditor_sha256": {
+    "report_affine_packed_samples.py": "d859d888238b5f7ea66f5452d8a9efd8ee73191c9ba53490db20f0223270886c",
+    "affine_packed_numpy_audit.py": "0e2177f1e20e45409949cf98bb01fe0edd921d115552d07c2a1a1ffca547919b",
+    "affine_temporal_numpy_audit.py": "e4933277104b662de3253aa186b746d3077f6c2ad610f24d6abf49ba71e73983",
+    "cache_moment_numpy_audit.py": "50f6eb764f5387ed7bacd12c769932365ebd75f49b9e5a06372c456524a38301"
+  },
+  "limitations": [
+    "Complete FP32 outputs, A8/W8 codes/scales, static map optimum and operation counters independently rebuilt",
+    "Isolated native samples, not a changed full-network trajectory or hardware energy result",
+    "The conditional output-bank interface is not established by numerical identity"
+  ]
+}

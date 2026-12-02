@@ -1,0 +1,41 @@
+conv_out 65 all paired outputs byte exact
+conv_out 99 all paired outputs byte exact
+up_blocks.1.resnets.0.conv1 44 all paired outputs byte exact
+up_blocks.1.resnets.0.conv1 78 all paired outputs byte exact
+up_blocks.1.resnets.0.conv2 45 all paired outputs byte exact
+up_blocks.1.resnets.0.conv2 79 all paired outputs byte exact
+up_blocks.1.resnets.1.conv1 46 all paired outputs byte exact
+up_blocks.1.resnets.1.conv1 80 all paired outputs byte exact
+up_blocks.1.resnets.1.conv2 47 all paired outputs byte exact
+up_blocks.1.resnets.1.conv2 81 all paired outputs byte exact
+up_blocks.1.resnets.2.conv1 48 all paired outputs byte exact
+up_blocks.1.resnets.2.conv1 82 all paired outputs byte exact
+up_blocks.1.resnets.2.conv2 49 all paired outputs byte exact
+up_blocks.1.resnets.2.conv2 83 all paired outputs byte exact
+up_blocks.2.resnets.0.conv1 52 all paired outputs byte exact
+up_blocks.2.resnets.0.conv1 86 all paired outputs byte exact
+up_blocks.2.resnets.0.conv2 53 all paired outputs byte exact
+up_blocks.2.resnets.0.conv2 87 all paired outputs byte exact
+up_blocks.2.resnets.1.conv1 54 all paired outputs byte exact
+up_blocks.2.resnets.1.conv1 88 all paired outputs byte exact
+up_blocks.2.resnets.1.conv2 55 all paired outputs byte exact
+up_blocks.2.resnets.1.conv2 89 all paired outputs byte exact
+up_blocks.2.resnets.2.conv1 56 all paired outputs byte exact
+up_blocks.2.resnets.2.conv1 90 all paired outputs byte exact
+up_blocks.2.resnets.2.conv2 57 all paired outputs byte exact
+up_blocks.2.resnets.2.conv2 91 all paired outputs byte exact
+up_blocks.3.resnets.0.conv1 59 all paired outputs byte exact
+up_blocks.3.resnets.0.conv1 93 all paired outputs byte exact
+up_blocks.3.resnets.0.conv2 60 all paired outputs byte exact
+up_blocks.3.resnets.0.conv2 94 all paired outputs byte exact
+up_blocks.3.resnets.1.conv1 61 all paired outputs byte exact
+up_blocks.3.resnets.1.conv1 95 all paired outputs byte exact
+up_blocks.3.resnets.1.conv2 62 all paired outputs byte exact
+up_blocks.3.resnets.1.conv2 96 all paired outputs byte exact
+up_blocks.3.resnets.2.conv1 63 all paired outputs byte exact
+up_blocks.3.resnets.2.conv1 97 all paired outputs byte exact
+up_blocks.3.resnets.2.conv2 64 all paired outputs byte exact
+up_blocks.3.resnets.2.conv2 98 all paired outputs byte exact
+canonical {'issued_partial_vectors': 231649, 'affine_correction_vector_updates': 17, 'affine_weight_correction_vector_updates': 34, 'integer_core_conversion_values': 816, 'scattered_partial_values': 0}
+affine-first {'issued_partial_vectors': 229701, 'affine_correction_vector_updates': 784, 'affine_weight_correction_vector_updates': 1241, 'integer_core_conversion_values': 322048, 'scattered_partial_values': 12245760}
+optimal-union {'issued_partial_vectors': 226837, 'affine_correction_vector_updates': 784, 'affine_weight_correction_vector_updates': 1241, 'integer_core_conversion_values': 322048, 'scattered_partial_values': 12245760}
