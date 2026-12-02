@@ -1,0 +1,13 @@
+# bear: affine-source9 complete native affine replay
+
+Preserves a complete9-frame256x256 Wan2.2 decoder replay with90 changed convolutions and84 independently checked owned-history call ledgers. Every raw output and image byte equals the matched control `wan-bear-strict-engine-source9-control-20261202`. Actual source encoding, receiving and matrix products use the explicit native engine. Other graph operations retain their original implementations.
+
+Fixed A8/W7 with FP32 affine epilogue is recorded. Source revision `5e83b624920b9e0a5d79edf802f12814deb52b81`, engine `8fbecbeac946c262f0303931fe53df7490d1ae18` and exact library fingerprint are immutable. Current runtime source statistics select affine four-product, ordinary four, five or equal-code-reusing direct paths; no extra receiving matrix multiplication chooses a mode.
+
+Issued matrix-input vectors: **108,507,655**, versus **115,381,494** for the diagnostic strong direct/ordinary-four/five union, an additional reduction of **5.957488%**. This aggregate diagnostic is a comparison, not a deployed product oracle. Source scalar/vector statistics, affine source/weight corrections, transformed coefficient loading, compaction, integer conversions and scatter are not free. Their recorded counters are in `audit/summary.json`; physical cost is unmeasured. Explicit setup/vector-update hints are abstract sensitivity parameters, not target energy coefficients.
+
+Pixel PSNR versus unchanged native decoding is 48.35008926dB. Exact equality here is to the matched quantized control, not the native BF16 network or exact real arithmetic. Two short resized clips cannot establish final generative task quality. A8/W8 is a proposed integer matrix mode, distinct from FP8 hardware dimensions.
+
+`engine_changed` is **false**. If true, this compares both arithmetic-path and engine/library changes; it is not isolated algorithm-only performance evidence. Each stored FP32 output tensor and image array was independently checked in full, source closure and geometry-derived observer/capacity ledgers were validated, and nine deliberately corrupted work/state/conversion/identity/output cases were rejected. Aggregate audits do not reconstruct every row-level decision.
+
+Restore this capsule, its named reference capsule and the original native capture, then use `scripts/report_affine_decoder.py` with explicit `--pair wan-bear-affine-source9-20261202=wan-bear-strict-engine-source9-control-20261202` (plus `--allow-engine-change` only when declared). Audit CSV/JSON preserve work and owned-state evidence. Fresh public-capsule restoration and re-audit pass. Owned-state extents exclude workspaces, weights, current outputs and unseen peaks. CUDA duration is not target-chip cycles, memory traffic or energy.
