@@ -89,9 +89,12 @@ def evaluate(
     force_direct=False,
     prepared_source=None,
     setup_budget_vectors=0,
-    vector_update_cost=0.0
+    vector_update_cost=0.0,
+    epilogue="fp32",
 ):
     validate_costs(setup_budget_vectors, vector_update_cost)
+    if epilogue not in ("fp32", "int32"):
+        raise ValueError("FP32 or INT32 affine epilogue required")
     source = (
         prepare_source(codes, exponents, weights.block)
         if prepared_source is None
@@ -115,12 +118,14 @@ def evaluate(
     ordinary_work = torch.where(ordinary_allowed, ordinary_core, direct)
     five_work = torch.where(five[4] & weights.five.eligible[None], five[6], direct)
     baseline = torch.minimum(direct, torch.minimum(ordinary_work, five_work))
+    strict = current.aligned_maxima.amax(0) <= 127
+    shortcut = (
+        strict
+        if epilogue == "int32"
+        else strict & weights.affine.original_int7_groups[None]
+    )
     admissible = current.eligible & (
-        (
-            (current.aligned_maxima.amax(0) <= 127)
-            & weights.affine.original_int7_groups[None]
-        )
-        | exact_fp32_mask(current, weights.affine)
+        shortcut | exact_fp32_mask(current, weights.affine)
     )
     source_corrections = current.offsets.ne(0).sum(0)
     weight_corrections = (
@@ -148,6 +153,9 @@ def evaluate(
         "fast_rows_per_group": [],
         "direct_rows_per_group": [],
         "affine_net_saved_vector_equivalents": 0.0,
+        "integer_epilogue_rows": 0,
+        "integer_core_conversion_values": 0,
+        "integer_output_conversion_values": 0,
     }
     result = None
     for group in range(codes.shape[-1] // weights.block):
@@ -184,31 +192,43 @@ def evaluate(
             right = weights.affine.centered[:, group]
             products, issued = plane_products(left, right)
             stats["issued_partial_vectors"] += issued
+            arithmetic_dtype = torch.int32 if epilogue == "int32" else torch.float32
+            if epilogue == "int32":
+                # Each issued INT8 core dot is an exact FP32 integer <2**24.
+                # Strict A8/W8 corrections and inverse prefixes fit INT32;
+                # wider rows were admitted only by the explicit FP32 bounds.
+                products = products.to(torch.int32)
+                stats["integer_epilogue_rows"] += fast_rows.numel()
+                stats["integer_core_conversion_values"] += products.numel()
             offsets = current.offsets[:, fast_rows, group]
             sums = current.source_sums[:, fast_rows, group]
             for plane in range(4):
                 rows = offsets[plane].ne(0).nonzero().flatten()
                 if rows.numel():
-                    products[plane, rows] += (
-                        offsets[plane, rows, None].float()
-                        * weights.affine.sums[plane, group, None].float()
-                    )
+                    products[plane, rows] += offsets[plane, rows, None].to(
+                        arithmetic_dtype
+                    ) * weights.affine.sums[plane, group, None].to(arithmetic_dtype)
                     stats["affine_correction_vector_updates"] += rows.numel()
                 if weights.affine.offsets[plane, group].ne(0).any():
                     rows = sums[plane].ne(0).nonzero().flatten()
                     if rows.numel():
-                        products[plane, rows] += (
-                            sums[plane, rows, None].float()
-                            * weights.affine.offsets[plane, group, None].float()
+                        products[plane, rows] += sums[plane, rows, None].to(
+                            arithmetic_dtype
+                        ) * weights.affine.offsets[plane, group, None].to(
+                            arithmetic_dtype
                         )
                         stats["affine_weight_correction_vector_updates"] += rows.numel()
             p0, p1, p2, p3 = products.unbind(0)
             numerator = torch.stack((2 * p0 + p1 + p2, p1 - p2 - 2 * p3), dim=1)
+            if epilogue == "int32":
+                # The exact F2 inverse numerator is even, including negatives.
+                numerator = torch.div(numerator, 2, rounding_mode="trunc").float()
+                stats["integer_output_conversion_values"] += numerator.numel()
             partial[fast_rows] = torch.ldexp(
                 numerator,
                 current.anchor[fast_rows, group, None, None]
                 + weights.exponents[group, None, None]
-                - 1,
+                - (1 if epilogue == "fp32" else 0),
             )
         if remaining.numel():
             receiving = FiveWeights(
