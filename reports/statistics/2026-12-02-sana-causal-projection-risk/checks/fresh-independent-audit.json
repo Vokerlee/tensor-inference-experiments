@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "scope": "Independent NumPy/stdlib replay of preserved stochastic projection probes.\n\nDoes not import the quantizer, policy or Torch. Native network mathematics and\nPRNG independence remain inherited; stored codes, projections and risk decisions\nare independently recomputed. No whole-network/hardware certificate is claimed.\n",
+  "experiments": {
+    "commit": "08c049c463840523fe532cbf277d168cfdfdbeec",
+    "dirty": false
+  },
+  "source_sha256": {
+    "audit_stochastic_projection.py": "75b5c8bfb3f1e1964edc53f6638f2cdd2aa2a700e6aa660777f89f45eb7a283c",
+    "array_evidence_audit.py": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41",
+    "campaign_source_audit.py": "663cd670e04a9abdbdc3f9b943b1a29e86afa8cc5fbd2e68e31d8d27eecb17ee"
+  },
+  "capture_report_sha256": "926f7d3d653d1f884025090f56ec6eb1e2b399e1c1ec400cded3f4100a3d8a58",
+  "probe_report_sha256": "e517ad757640863030e7386ee33e10cdd7f39b63d1b918692494fb64ca23582f",
+  "weights_checked": 28,
+  "calls_checked": 56,
+  "rows_checked": 896,
+  "stochastic_draws_checked": 448,
+  "realized_code_values_checked": 20643840,
+  "limitations": [
+    "Native network forward/capture alignment inherited; repeated latent bytes checked",
+    "Realized stochastic codes checked, mathematical PRNG independence inherited",
+    "FP64 replay is not a rigorous target-hardware arithmetic or final-task certificate"
+  ]
+}
