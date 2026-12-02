@@ -93,3 +93,8 @@ No device energy or current FP8-mode speedup follows from proposed INT8 work.
 ## Native temporal dependency horizon,2026-12-01
 
 [Version-pinned structural analysis](../../reports/statistics/2026-12-01-wan-temporal-structural-support) reaches39 latent frames (lag38); an interior latent frame can affect154 output frames. Dependency propagation agrees with three impulses executed through the installed decoder's actual cached control flow in a reduced positive linear surrogate. This describes possible temporal reach, not pretrained error amplification. A161-frame clip barely extends beyond startup influence, and stateful precision controllers require a separate extended graph.
+
+
+## Conditional bank-read geometry
+
+The [four-decoder bank model](../../reports/statistics/2026-12-02-decoder-banked-feeder) records all layouts/packing cases from the pinned geometry. These address-only phase counts do not measure numerical quality, traffic, latency or energy.
