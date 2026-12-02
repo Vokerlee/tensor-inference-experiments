@@ -16,6 +16,7 @@ from paired_bilinear_convolution import convolution
 from paired_bilinear_runtime import prepare
 from paired_integer_observer import FORMATS as INTEGER_FORMATS, IntegerGeometry
 from paired_shared_weights import candidates, prepare as prepare_shared
+from streamed_bilinear_receiver import prepare as prepare_spatial
 from winograd_decoder_pilot import modified
 from zero_product_rows import elide_zero_rows
 
@@ -106,7 +107,16 @@ def shared_preparation(prepared, record):
 
 @contextmanager
 def changed_wide(
-    layers, record, *, mode, format, margin, tile_batch, output, shared_weights=False
+    layers,
+    record,
+    *,
+    mode,
+    format,
+    margin,
+    tile_batch,
+    output,
+    shared_weights=False,
+    stream_inverse=False,
 ):
     originals = {name: layer.forward for name, layer in layers.items()}
     names = ("f2", "sfc46") if mode == "auto" else (mode,)
@@ -129,6 +139,11 @@ def changed_wide(
     plans = {}
     if shared_weights:
         prepared, plans = shared_preparation(prepared, record)
+    streamed = (
+        {name: prepare_spatial(prepared[name], plan) for name, plan in plans.items()}
+        if stream_inverse
+        else {}
+    )
     output = Path(output)
 
     def replacement(name, layer):
@@ -142,6 +157,7 @@ def changed_wide(
                 tile_batch=tile_batch,
                 padding=layer.padding[0],
                 shared_plan=plans.get(name),
+                stream_plan=streamed.get(name),
             )
             directory = output / record["case"] / "decisions"
             directory.mkdir(parents=True, exist_ok=True)
@@ -189,6 +205,7 @@ def routed(
     zero_aware=True,
     narrow_tile_batch=64,
     shared_weights=False,
+    stream_inverse=False,
 ):
     if mode not in ("auto", "f2", "sfc46") or (
         mode == "auto" and format not in ("fp32", "pot", "dyadic3", *INTEGER_FORMATS)
@@ -196,6 +213,8 @@ def routed(
         raise ValueError("known routing mode and live-observer format required")
     if shared_weights and mode != "auto":
         raise ValueError("shared paired weights require auto mode")
+    if stream_inverse and not shared_weights:
+        raise ValueError("spatial inverse requires shared paired weights")
     narrow = {
         name: layer
         for name, layer in layers.items()
@@ -226,6 +245,7 @@ def routed(
                 tile_batch=tile_batch,
                 output=output,
                 shared_weights=shared_weights,
+                stream_inverse=stream_inverse,
             )
         )
         if zero_aware:
