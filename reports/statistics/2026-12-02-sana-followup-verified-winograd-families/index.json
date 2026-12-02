@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sana-followup-verified-winograd-families-20261202/report.json",
+      "archive": "sana-followup-verified-winograd-families-20261202/report.json.gz",
+      "source_sha256": "d5fb3d0dd35b38fb2dd0bda0f8bff83e7ee459ab424da9a96ffe8e1eb99371eb",
+      "payload_sha256": "d5fb3d0dd35b38fb2dd0bda0f8bff83e7ee459ab424da9a96ffe8e1eb99371eb",
+      "archive_sha256": "7013271878f7656b427f17bf384b04475184cc90a45d410c8b84e77f9fc67966",
+      "source_bytes": 206254,
+      "payload_bytes": 206254,
+      "archive_bytes": 12527,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "606c9720d1fadf56ead1c30aab2172c031f79410",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "8fbecbeac946c262f0303931fe53df7490d1ae18",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
