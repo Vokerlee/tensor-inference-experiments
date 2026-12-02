@@ -54,7 +54,7 @@ def encode(groups: torch.Tensor, format: str):
     return codes, scale
 
 
-def encode_fractional(groups: torch.Tensor, format: str):
+def encode_fractional(groups: torch.Tensor, format: str, *, return_nonzero=False):
     """Return the same codes/scales plus E7 from the existing normalization.
 
     This experimental observer path reuses its one FP32 division; fractional
@@ -65,10 +65,12 @@ def encode_fractional(groups: torch.Tensor, format: str):
 
     if groups.ndim < 2 or not torch.isfinite(groups).all() or min(groups.shape) < 1:
         raise ValueError("nonempty finite groups required")
-    scale = scales(groups.float().abs().amax(-1), format)
+    maximum = groups.float().abs().amax(-1)
+    scale = scales(maximum, format)
     normalized = groups.float() / scale[..., None]
     codes = normalized.round().clamp(-127, 127).to(torch.int8)
-    return codes, scale, fractional_codes(normalized, codes)
+    result = codes, scale, fractional_codes(normalized, codes)
+    return (*result, maximum > 0) if return_nonzero else result
 
 
 @dataclass(frozen=True)
