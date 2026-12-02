@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 
 from activation_pilot import ROOT, digest, write_json
+from array_evidence_audit import scalar_metrics, audit_fields, write_table
 from archive_selective_reference_evidence import attachment_paths, verify_all
 from packed_transfer_ledger import encoding_edges
 
@@ -25,39 +26,10 @@ PRELIMINARY = {
 VECTOR_FIELDS = ("integer_partial_vectors", "fp8_partial_vectors", "floating_partial_vectors")
 
 
-def scalar_metrics(values, reference):
-    """Independent NumPy calculation; no producer metric helper is imported."""
-    error = values.astype(np.float64) - reference.astype(np.float64)
-    mse = float(np.mean(np.square(error)))
-    energy = float(np.mean(np.square(reference.astype(np.float64))))
-    return {
-        "rmse": math.sqrt(mse), "mean_error": float(error.mean()),
-        "maximum_absolute_error": float(np.abs(error).max()),
-        "relative_mse": mse / energy if energy else None,
-        "psnr_unit_range": -10 * math.log10(mse) if mse else None,
-        "identical": bool(np.array_equal(values, reference)),
-    }
 
 
-def audit_fields(actual, recorded):
-    for key, value in actual.items():
-        expected = recorded[key]
-        if value is None or isinstance(value, bool):
-            valid = value == expected
-        else:
-            valid = expected is not None and math.isclose(value, expected, rel_tol=1e-10, abs_tol=1e-12)
-        if not valid:
-            raise ValueError(f"preserved output disagrees with recorded {key}: {value} != {expected}")
 
 
-def write_table(path, rows):
-    if not rows:
-        return
-    columns = list(dict.fromkeys(key for row in rows for key in row))
-    with path.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, columns, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
 
 
 def decoder_rows(report, campaign, attachments):
