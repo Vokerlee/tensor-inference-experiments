@@ -14,6 +14,7 @@ import numpy as np
 from archive_selective_reference_evidence import attachment_paths, verify_all
 from report_winograd import audit_fields, scalar_metrics, write_table
 from replicated_winograd_models import NUMERICAL_SOURCES
+from array_evidence_audit import round_bf16, image_conversion
 
 
 SOURCES = (
@@ -22,20 +23,8 @@ SOURCES = (
 )
 
 
-def round_bf16(values):
-    """Independent finite FP32-to-BF16 nearest-even conversion, returned as FP32."""
-    values = np.asarray(values, dtype=np.float32)
-    if not np.isfinite(values).all():
-        raise ValueError("finite BF16 image conversion required")
-    words = values.view(np.uint32)
-    rounded = (words + np.uint32(0x7fff) + ((words >> 16) & 1)) & np.uint32(0xffff0000)
-    return rounded.view(np.float32)
 
 
-def image_conversion(raw):
-    """Match the two BF16 arithmetic operations before clamping and NHWC layout."""
-    scaled = round_bf16(round_bf16(raw) * np.float32(0.5))
-    return np.clip(round_bf16(scaled + np.float32(0.5)), 0, 1).transpose(0, 2, 3, 1)
 
 
 def audit_call(call, bits):
