@@ -90,6 +90,35 @@ The six inputs are complete evidence directories. Matching report hashes are
 checked before running. A different prompt, seed or geometry needs its own
 matching native reference; the wrapper does not silently compare unrelated runs.
 
+## Prepare inputs from the local checkpoint
+
+Native text encoding, native trajectory capture, numerical discovery and
+independent replay are separate commands with explicit output directories:
+
+```sh
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/capture_ltx_prompt.py \
+    --prompt "A red ceramic teapot on a wooden table, soft daylight, detailed photograph." \
+    --output results/ltx-native-prompt
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/capture_ltx_projection.py \
+    --prompt results/ltx-native-prompt \
+    --output results/ltx-native-projections
+OPENBLAS_NUM_THREADS=4 python scripts/probe_ltx_projection.py \
+    --capture results/ltx-native-projections \
+    --output results/ltx-local-probe
+OPENBLAS_NUM_THREADS=4 python scripts/audit_ltx_projection.py \
+    --capture results/ltx-native-projections \
+    --probe results/ltx-local-probe \
+    --output results/ltx-local-audit
+```
+
+All commands use the pinned existing checkpoint and accept `--checkpoint` for
+an explicit local directory. They never fetch model weights. Capture geometry,
+schedule, source-row sampling, stochastic draw count and seed have explicit CLI
+options; defaults reproduce the nine-frame256px,50-step discovery case. The
+native capture repeats the complete trajectory after removing its observation
+hooks, requiring identical bytes at every step. Modified-generator cases use
+the four completed outputs as their validated inputs.
+
 ## Source representation and receiving arithmetic controls
 
 `--selection-granularity row` allows A8 only when every N128 panel of the current
@@ -100,6 +129,31 @@ The default `panel` mode permits mixed fanouts. Their receiving-vector count and
 source representation inventory can favor different choices. Neither alone is
 an energy model. Output-panel groups also need an explicitly priced memory and
 receiving schedule before claiming a benefit.
+
+`--selection-granularity row-bound` instead constrains the complete row's
+gated contribution relative to the complete carried-residual row. This is a
+different local contract, rather than a relaxed test pretending to preserve
+every panel's previous budget. The concatenated receiving matrix has a trace
+equal to the sum of panel traces; its squared spectral norm is bounded by the
+sum of panel squared-norm bounds. The existing quadratic-tail bound therefore
+uses the row failure budget directly, without dividing it among panels. All
+earlier arithmetic, ideal-RNG and final-network limitations remain applicable.
+See [the numerical contract](stochastic-projection-risk.md) for the established
+inequality and its assumptions.
+
+Gate-weighted panel coefficients collapse once per invocation to one value per
+K group and one spectral scalar. With G K groups and P output panels, weighted
+risk products per source row decrease from G×P to G. Source-range observation
+still reads K values and the carried-residual norm still reads N values per row.
+Neither this operation count nor row acceptance establishes target throughput.
+
+For uniform modes and row-wide decisions, source row gathers are materialized
+once per bounded batch and reused across output panels. Per-panel adaptive
+decisions retain separate groups for each panel. The recorded
+`materialized_source_gather_values` counts these explicit wrapper copies;
+monolithic native calls have no such gather. It is not a physical SRAM or
+kernel-internal read counter. Source encoding, RNG, output scatter, RHS format
+handling and actual buffer residency still require separate accounting.
 
 `--receiving-backend engine-bf16linear --engine-library PATH` uses the existing
 engine BF16 GEMM, FP32 bias addition and final BF16 rounding. The alternative
