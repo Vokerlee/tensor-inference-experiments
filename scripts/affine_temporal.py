@@ -24,6 +24,10 @@ class AffinePlan:
     core_vectors: torch.Tensor
     correction_vectors: torch.Tensor
     aligned_maxima: torch.Tensor
+    source_sums: torch.Tensor
+    centered_maxima: torch.Tensor
+    transformed_maxima: torch.Tensor
+    original_core_vectors: torch.Tensor
 
 
 def plan(codes, exponents, block=256, *, mode="sum-only", require_original_int8=True):
@@ -35,7 +39,7 @@ def plan(codes, exponents, block=256, *, mode="sum-only", require_original_int8=
     """
     if mode not in ("sum-only", "all-planes"):
         raise ValueError("sum-only or all-planes affine mode required")
-    anchor, transformed, ordinary, _, _ = aligned_source(codes, exponents, block)
+    anchor, transformed, ordinary, _, original_core = aligned_source(codes, exponents, block)
     grouped = codes.reshape(*codes.shape[:2], -1, block)
     active = grouped.ne(0).any(-1)
     shifts = torch.where(active, exponents - anchor[None], 0)
@@ -72,6 +76,10 @@ def plan(codes, exponents, block=256, *, mode="sum-only", require_original_int8=
         core,
         correction,
         aligned_maxima,
+        transformed.sum(-1),
+        torch.maximum((low - offset).abs(), (high - offset).abs()),
+        torch.maximum(low.abs(), high.abs()),
+        original_core,
     )
 
 
@@ -185,14 +193,14 @@ def exact_fp32_mask(source_plan, prepared):
     weight exponents are already restricted to[-50,50] by their validators.
     No output product is computed to make this decision.
     """
-    centered = source_plan.transformed
     offsets = source_plan.offsets
-    original = centered + offsets[..., None]
-    core_bound = centered.abs().amax(-1) * prepared.centered_l1_max[:, None]
+    core_bound = source_plan.centered_maxima * prepared.centered_l1_max[:, None]
     source_correction = offsets.abs() * prepared.sums.abs().amax(-1)[:, None]
-    input_sums = original.sum(-1)
+    input_sums = source_plan.source_sums
     weight_correction = input_sums.abs() * prepared.offsets.abs().amax(-1)[:, None]
-    product_bound = original.abs().amax(-1) * prepared.transformed_l1_max[:, None]
+    product_bound = (
+        source_plan.transformed_maxima * prepared.transformed_l1_max[:, None]
+    )
     direct_bound = torch.stack(
         [
             (
