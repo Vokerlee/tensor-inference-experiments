@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "kind": "ltx-encoded-full-decoder-audit",
+  "status": "complete",
+  "experiments": {
+    "commit": "173135a10b3bacbf5b5518f8838fd85cb7321690",
+    "dirty": false
+  },
+  "source_sha256": {
+    "audit_ltx_encoded_decoder.py": "08f1c9e19aeae3533c7408073869d284f4413ba001165f76b3937040271ce99a",
+    "array_evidence_audit.py": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41",
+    "campaign_source_audit.py": "663cd670e04a9abdbdc3f9b943b1a29e86afa8cc5fbd2e68e31d8d27eecb17ee",
+    "ltx_capture_data.py": "72c6aebd34358ca88accc6eb6c2716c99692353368156aff37b8f9e27405d875"
+  },
+  "campaign_report_sha256": "0b28db1bfa896b0006048da3a76e6bb960bfec66e9a6667ab6ebc574dc9a8c50",
+  "capture_report_sha256": "cdd267f996519ce1d8de991a76ed8d755405e867e74765f0f0a1ba16176e09d6",
+  "encoded_controls_report_sha256": "a8d6dbd5e411ece77f8e846e39154aee9b39f94ef275a24b877d59e332a36153",
+  "encoded_audit_sha256": "840a6415b05f38010cb7a6276ba675e63c119d3c7740091e07517627660d97c8",
+  "cases": [
+    {
+      "case": "original",
+      "convolution_calls": 45,
+      "checked_output_values": 442368,
+      "checked_weight_identities": 0,
+      "dense_integer_partial_vectors": 0,
+      "reconstruction": {
+        "image_vs_rgb": {
+          "rmse": 0.04497515218145597,
+          "mean_error": 0.0011264824746048101,
+          "maximum_absolute_error": 0.6630208333333334,
+          "relative_mse": 0.005333288589269103,
+          "psnr_unit_range": 26.940547169340377,
+          "identical": false
+        },
+        "per_frame_image_vs_rgb": [
+          {
+            "rmse": 0.0382440308286312,
+            "mean_error": -0.000518145124896678,
+            "maximum_absolute_error": 0.25321691176470584,
+            "relative_mse": 0.003743015858636593,
+            "psnr_unit_range": 28.348726807847605,
+            "identical": false
+          },
+          {
+            "rmse": 0.03919391079103717,
+            "mean_error": -0.0010478102303797894,
+            "maximum_absolute_error": 0.31181066176470584,
+            "relative_mse": 0.0039424068624218335,
+            "psnr_unit_range": 28.13562800411537,
+            "identical": false
+          },
+          {
+            "rmse": 0.04176213656386299,
+            "mean_error": 0.002687671449449328,
+            "maximum_absolute_error": 0.3537530637254902,
+            "relative_mse": 0.004553386108021758,
+            "psnr_unit_range": 27.58434581593976,
+            "identical": false
+          },
+          {
+            "rmse": 0.04209095322710467,
+            "mean_error": 0.0033181802899229763,
+            "maximum_absolute_error": 0.4563265931372549,
+            "relative_mse": 0.004665522623253438,
+            "psnr_unit_range": 27.51622477485479,
+            "identical": false
+          },
+          {
+            "rmse": 0.04294226030085304,
+            "mean_error": 0.0017093161352319663,
+            "maximum_absolute_error": 0.48247549019607844,
+            "relative_mse": 0.004879062782953545,
+            "psnr_unit_range": 27.342301997085833,
+            "identical": false
+          },
+          {
+            "rmse": 0.042424176975824915,
+            "mean_error": 0.0012676941803078255,
+            "maximum_absolute_error": 0.557046568627451,
+            "relative_mse": 0.004791786900288488,
+            "psnr_unit_range": 27.447731483835565,
+            "identical": false
+          },
+          {
+            "rmse": 0.04662784409666436,
+            "mean_error": 0.00025629810258454076,
+            "maximum_absolute_error": 0.6355085784313725,
+            "relative_mse": 0.0058050531237096945,
+            "psnr_unit_range": 26.627093285835034,
+            "identical": false
+          },
+          {
+            "rmse": 0.05170936643835624,
+            "mean_error": 0.000999434633192674,
+            "maximum_absolute_error": 0.6629901960784313,
+            "relative_mse": 0.0071899733153230425,
+            "psnr_unit_range": 25.728615666531706,
+            "identical": false
+          },
+          {
+            "rmse": 0.05655548566021351,
+            "mean_error": 0.0014657028360304499,
+            "maximum_absolute_error": 0.6630208333333334,
+            "relative_mse": 0.008637458600220966,
+            "psnr_unit_range": 24.95050527669262,
+            "identical": false
+          }
+        ],
+        "native_reconstruction_squared_error": 894.8062039428029,
+        "implementation_difference_squared": 0.0,
+        "twice_error_inner_product": 0.0,
+        "total_reconstruction_squared_error": 894.8062039428029,
+        "rgb_normalization": "FP64 uint8/255"
+      }
+    },
+    {
+      "case": "spatial-sfc46",
+      "convolution_calls": 45,
+      "checked_output_values": 442368,
+      "checked_weight_identities": 90,
+      "dense_integer_partial_vectors": 1202624,
+      "reconstruction": {
+        "image_vs_rgb": {
+          "rmse": 0.045193597305157485,
+          "mean_error": 0.0012921789719215241,
+          "maximum_absolute_error": 0.6473958333333334,
+          "relative_mse": 0.0053852221622294775,
+          "psnr_unit_range": 26.898461769259722,
+          "identical": false
+        },
+        "per_frame_image_vs_rgb": [
+          {
+            "rmse": 0.038653417112525346,
+            "mean_error": -0.00013874169268639162,
+            "maximum_absolute_error": 0.2494332107843137,
+            "relative_mse": 0.0038235795881424923,
+            "psnr_unit_range": 28.256242134517414,
+            "identical": false
+          },
+          {
+            "rmse": 0.039407407238431884,
+            "mean_error": -0.0007574958738937867,
+            "maximum_absolute_error": 0.30009191176470584,
+            "relative_mse": 0.0039854738726835875,
+            "psnr_unit_range": 28.0884427612435,
+            "identical": false
+          },
+          {
+            "rmse": 0.04206424669693873,
+            "mean_error": 0.003032186296251086,
+            "maximum_absolute_error": 0.3492647058823529,
+            "relative_mse": 0.0046195034035276675,
+            "psnr_unit_range": 27.52173768389983,
+            "identical": false
+          },
+          {
+            "rmse": 0.04237191050059164,
+            "mean_error": 0.00337516233032825,
+            "maximum_absolute_error": 0.4328890931372549,
+            "relative_mse": 0.004728015261412427,
+            "psnr_unit_range": 27.458439074401362,
+            "identical": false
+          },
+          {
+            "rmse": 0.04323808038499277,
+            "mean_error": 0.0015162765590194013,
+            "maximum_absolute_error": 0.47856924019607844,
+            "relative_mse": 0.004946515969220656,
+            "psnr_unit_range": 27.28267190802436,
+            "identical": false
+          },
+          {
+            "rmse": 0.04266190184134001,
+            "mean_error": 0.001247349128224492,
+            "maximum_absolute_error": 0.549234068627451,
+            "relative_mse": 0.004845639139268636,
+            "psnr_unit_range": 27.399195757483902,
+            "identical": false
+          },
+          {
+            "rmse": 0.04658333751927431,
+            "mean_error": 0.00045068871741201465,
+            "maximum_absolute_error": 0.6198835784313725,
+            "relative_mse": 0.0057939764914307955,
+            "psnr_unit_range": 26.63538798271699,
+            "identical": false
+          },
+          {
+            "rmse": 0.05181331270144548,
+            "mean_error": 0.0011714933744443018,
+            "maximum_absolute_error": 0.6473651960784313,
+            "relative_mse": 0.007218908964413403,
+            "psnr_unit_range": 25.711172801250246,
+            "identical": false
+          },
+          {
+            "rmse": 0.05679916298162728,
+            "mean_error": 0.0017326919081943493,
+            "maximum_absolute_error": 0.6473958333333334,
+            "relative_mse": 0.008712050377257039,
+            "psnr_unit_range": 24.91316128406799,
+            "identical": false
+          }
+        ],
+        "native_reconstruction_squared_error": 894.8062039428029,
+        "implementation_difference_squared": 16.24593734741211,
+        "twice_error_inner_product": -7.532648632573144,
+        "total_reconstruction_squared_error": 903.5194926576421,
+        "rgb_normalization": "FP64 uint8/255"
+      }
+    }
+  ],
+  "checks": [
+    "Original native output byte identity and lossless finite BF16 storage views",
+    "BF16 image arithmetic/frame order and raw/image metrics",
+    "Source-RGB reconstruction fidelity and explicit error cross terms",
+    "Actual layer inventory, temporal/spatial tail geometry, dense issue and tensor-payload counts",
+    "Prepared encoded weight identities against the separately audited local controls"
+  ],
+  "limitations": [
+    "Whole-decoder arithmetic and actual zero flags are inherited, not independently executed",
+    "Conditional zero counts are checked only against their independently derived dense bound",
+    "Image fidelity on one native reconstruction is not representative generative-task quality",
+    "No target timing, physical transfers, energy or SRAM schedule is established"
+  ]
+}

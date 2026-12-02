@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "kind": "ltx-encoded-full-decoder-audit",
+  "status": "complete",
+  "experiments": {
+    "commit": "173135a10b3bacbf5b5518f8838fd85cb7321690",
+    "dirty": false
+  },
+  "source_sha256": {
+    "audit_ltx_encoded_decoder.py": "08f1c9e19aeae3533c7408073869d284f4413ba001165f76b3937040271ce99a",
+    "array_evidence_audit.py": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41",
+    "campaign_source_audit.py": "663cd670e04a9abdbdc3f9b943b1a29e86afa8cc5fbd2e68e31d8d27eecb17ee",
+    "ltx_capture_data.py": "72c6aebd34358ca88accc6eb6c2716c99692353368156aff37b8f9e27405d875"
+  },
+  "campaign_report_sha256": "d8348e75c03f826ae8b3dfb5f204a9750e5c9cb714091b073bc6d2b71f923fc9",
+  "capture_report_sha256": "4ddd51ae3565b6d01279dd8cd04a0bacec5a7f9bcfdb67322a9c32f2d24169b4",
+  "encoded_controls_report_sha256": "a8d6dbd5e411ece77f8e846e39154aee9b39f94ef275a24b877d59e332a36153",
+  "encoded_audit_sha256": "840a6415b05f38010cb7a6276ba675e63c119d3c7740091e07517627660d97c8",
+  "cases": [
+    {
+      "case": "original",
+      "convolution_calls": 45,
+      "checked_output_values": 1769472,
+      "checked_weight_identities": 0,
+      "dense_integer_partial_vectors": 0,
+      "reconstruction": {
+        "image_vs_rgb": {
+          "rmse": 0.027618640893298546,
+          "mean_error": -0.00033749542378305676,
+          "maximum_absolute_error": 0.4901424632352941,
+          "relative_mse": 0.0019910626702711546,
+          "psnr_unit_range": 31.17595393517933,
+          "identical": false
+        },
+        "per_frame_image_vs_rgb": [
+          {
+            "rmse": 0.02227881382265472,
+            "mean_error": 0.0003376238486346088,
+            "maximum_absolute_error": 0.217938112745098,
+            "relative_mse": 0.0012573441021877805,
+            "psnr_unit_range": 33.04215871519893,
+            "identical": false
+          },
+          {
+            "rmse": 0.023763866953881687,
+            "mean_error": -0.0014257104568232103,
+            "maximum_absolute_error": 0.26841299019607845,
+            "relative_mse": 0.0014352172344772244,
+            "psnr_unit_range": 32.48165775522595,
+            "identical": false
+          },
+          {
+            "rmse": 0.025474520796450576,
+            "mean_error": 0.0016508256298264654,
+            "maximum_absolute_error": 0.31443014705882355,
+            "relative_mse": 0.001677074172466201,
+            "psnr_unit_range": 31.87787953596136,
+            "identical": false
+          },
+          {
+            "rmse": 0.02512095317011715,
+            "mean_error": 0.0016691214508480507,
+            "maximum_absolute_error": 0.24557291666666667,
+            "relative_mse": 0.0016453379157342933,
+            "psnr_unit_range": 31.99927772173133,
+            "identical": false
+          },
+          {
+            "rmse": 0.026108892174428494,
+            "mean_error": 0.000229695887347453,
+            "maximum_absolute_error": 0.2518688725490196,
+            "relative_mse": 0.0017854925367675805,
+            "psnr_unit_range": 31.664231106428677,
+            "identical": false
+          },
+          {
+            "rmse": 0.025052145607101648,
+            "mean_error": -0.0005298384653976531,
+            "maximum_absolute_error": 0.29503676470588236,
+            "relative_mse": 0.0016544179627495904,
+            "psnr_unit_range": 32.023101455479576,
+            "identical": false
+          },
+          {
+            "rmse": 0.0269260570812424,
+            "mean_error": -0.0018986564446118912,
+            "maximum_absolute_error": 0.30275735294117645,
+            "relative_mse": 0.0019163329117924245,
+            "psnr_unit_range": 31.39654475741384,
+            "identical": false
+          },
+          {
+            "rmse": 0.03113973794406402,
+            "mean_error": -0.0017550967098061549,
+            "maximum_absolute_error": 0.3237438725490196,
+            "relative_mse": 0.002581203201118119,
+            "psnr_unit_range": 30.133700931007183,
+            "identical": false
+          },
+          {
+            "rmse": 0.0389877343268863,
+            "mean_error": -0.0013154235540651794,
+            "maximum_absolute_error": 0.4901424632352941,
+            "relative_mse": 0.004063366484389607,
+            "psnr_unit_range": 28.1814400399802,
+            "identical": false
+          }
+        ],
+        "native_reconstruction_squared_error": 1349.7343521200887,
+        "implementation_difference_squared": 0.0,
+        "twice_error_inner_product": 0.0,
+        "total_reconstruction_squared_error": 1349.7343521200887,
+        "rgb_normalization": "FP64 uint8/255"
+      }
+    },
+    {
+      "case": "spatial-sfc46",
+      "convolution_calls": 45,
+      "checked_output_values": 1769472,
+      "checked_weight_identities": 90,
+      "dense_integer_partial_vectors": 4810496,
+      "reconstruction": {
+        "image_vs_rgb": {
+          "rmse": 0.027981632727295667,
+          "mean_error": -0.00036267728241094126,
+          "maximum_absolute_error": 0.4979549632352941,
+          "relative_mse": 0.002043743682065803,
+          "psnr_unit_range": 31.0625389607387,
+          "identical": false
+        },
+        "per_frame_image_vs_rgb": [
+          {
+            "rmse": 0.02276520886171754,
+            "mean_error": 0.0004718932450986388,
+            "maximum_absolute_error": 0.210125612745098,
+            "relative_mse": 0.0013128445293577435,
+            "psnr_unit_range": 32.85456721717486,
+            "identical": false
+          },
+          {
+            "rmse": 0.024171007273965137,
+            "mean_error": -0.0013750862451939784,
+            "maximum_absolute_error": 0.2759650735294118,
+            "relative_mse": 0.0014848169427703222,
+            "psnr_unit_range": 32.334105018814526,
+            "identical": false
+          },
+          {
+            "rmse": 0.025805346162402442,
+            "mean_error": 0.001701370368595997,
+            "maximum_absolute_error": 0.31247702205882355,
+            "relative_mse": 0.0017209157240410037,
+            "psnr_unit_range": 31.765806215381545,
+            "identical": false
+          },
+          {
+            "rmse": 0.025441335959302185,
+            "mean_error": 0.0015818105803595656,
+            "maximum_absolute_error": 0.25179227941176474,
+            "relative_mse": 0.0016875735269702883,
+            "psnr_unit_range": 31.889201740567458,
+            "identical": false
+          },
+          {
+            "rmse": 0.026398960080683105,
+            "mean_error": 4.663576487635426e-07,
+            "maximum_absolute_error": 0.2596813725490196,
+            "relative_mse": 0.001825386307235841,
+            "psnr_unit_range": 31.568263614206607,
+            "identical": false
+          },
+          {
+            "rmse": 0.02539477274157172,
+            "mean_error": -0.0006404249496709275,
+            "maximum_absolute_error": 0.29113051470588236,
+            "relative_mse": 0.0016999809067765343,
+            "psnr_unit_range": 31.905113386593857,
+            "identical": false
+          },
+          {
+            "rmse": 0.02703573638402853,
+            "mean_error": -0.0018889706898358898,
+            "maximum_absolute_error": 0.29885110294117645,
+            "relative_mse": 0.0019319765041510358,
+            "psnr_unit_range": 31.361235937217664,
+            "identical": false
+          },
+          {
+            "rmse": 0.03149983528525587,
+            "mean_error": -0.0017462354859495467,
+            "maximum_absolute_error": 0.3432751225490196,
+            "relative_mse": 0.002641246008909567,
+            "psnr_unit_range": 30.033834343186715,
+            "identical": false
+          },
+          {
+            "rmse": 0.039574055855998276,
+            "mean_error": -0.0013689187227510925,
+            "maximum_absolute_error": 0.4979549632352941,
+            "relative_mse": 0.004186500264042236,
+            "psnr_unit_range": 28.051788751761293,
+            "identical": false
+          }
+        ],
+        "native_reconstruction_squared_error": 1349.7343521200887,
+        "implementation_difference_squared": 31.606246948242188,
+        "twice_error_inner_product": 4.106024887982534,
+        "total_reconstruction_squared_error": 1385.4466239563121,
+        "rgb_normalization": "FP64 uint8/255"
+      }
+    },
+    {
+      "case": "c256-hybrid",
+      "convolution_calls": 45,
+      "checked_output_values": 1769472,
+      "checked_weight_identities": 112,
+      "dense_integer_partial_vectors": 4480768,
+      "reconstruction": {
+        "image_vs_rgb": {
+          "rmse": 0.027972167048342274,
+          "mean_error": -0.0004998154283522165,
+          "maximum_absolute_error": 0.4979549632352941,
+          "relative_mse": 0.002042361193085027,
+          "psnr_unit_range": 31.065477736795106,
+          "identical": false
+        },
+        "per_frame_image_vs_rgb": [
+          {
+            "rmse": 0.022745225927933297,
+            "mean_error": 0.0002451273740506652,
+            "maximum_absolute_error": 0.217938112745098,
+            "relative_mse": 0.001310540753332313,
+            "psnr_unit_range": 32.862194899461414,
+            "identical": false
+          },
+          {
+            "rmse": 0.02418606283733028,
+            "mean_error": -0.0013938716424056893,
+            "maximum_absolute_error": 0.27231924019607845,
+            "relative_mse": 0.0014866672353497814,
+            "psnr_unit_range": 32.32869646259915,
+            "identical": false
+          },
+          {
+            "rmse": 0.025814067764633356,
+            "mean_error": 0.0016942277453304124,
+            "maximum_absolute_error": 0.31443014705882355,
+            "relative_mse": 0.0017220791789850087,
+            "psnr_unit_range": 31.762871084220517,
+            "identical": false
+          },
+          {
+            "rmse": 0.025464656685631065,
+            "mean_error": 0.0015648729271358919,
+            "maximum_absolute_error": 0.24788602941176474,
+            "relative_mse": 0.0016906687636331805,
+            "psnr_unit_range": 31.88124349208558,
+            "identical": false
+          },
+          {
+            "rmse": 0.026334150040951326,
+            "mean_error": -0.00013607794942419396,
+            "maximum_absolute_error": 0.24796262254901957,
+            "relative_mse": 0.0018164345803469597,
+            "psnr_unit_range": 31.589613886727435,
+            "identical": false
+          },
+          {
+            "rmse": 0.025464414262447898,
+            "mean_error": -0.0006637999045303435,
+            "maximum_absolute_error": 0.28331801470588236,
+            "relative_mse": 0.0017093175989997124,
+            "psnr_unit_range": 31.881326182029674,
+            "identical": false
+          },
+          {
+            "rmse": 0.027032273777791667,
+            "mean_error": -0.0020951630243288915,
+            "maximum_absolute_error": 0.300015318627451,
+            "relative_mse": 0.0019314816594457021,
+            "psnr_unit_range": 31.362348455158845,
+            "identical": false
+          },
+          {
+            "rmse": 0.03146543442462704,
+            "mean_error": -0.0019640010556364364,
+            "maximum_absolute_error": 0.3510876225490196,
+            "relative_mse": 0.00263548016788524,
+            "psnr_unit_range": 30.043325356565475,
+            "identical": false
+          },
+          {
+            "rmse": 0.03952356449547847,
+            "mean_error": -0.0017496533253613625,
+            "maximum_absolute_error": 0.4979549632352941,
+            "relative_mse": 0.0041758242167422525,
+            "psnr_unit_range": 28.062877895600785,
+            "identical": false
+          }
+        ],
+        "native_reconstruction_squared_error": 1349.7343521200887,
+        "implementation_difference_squared": 33.79853439331055,
+        "twice_error_inner_product": 0.9765530455346214,
+        "total_reconstruction_squared_error": 1384.5094395589338,
+        "rgb_normalization": "FP64 uint8/255"
+      }
+    }
+  ],
+  "checks": [
+    "Original native output byte identity and lossless finite BF16 storage views",
+    "BF16 image arithmetic/frame order and raw/image metrics",
+    "Source-RGB reconstruction fidelity and explicit error cross terms",
+    "Actual layer inventory, temporal/spatial tail geometry, dense issue and tensor-payload counts",
+    "Prepared encoded weight identities against the separately audited local controls"
+  ],
+  "limitations": [
+    "Whole-decoder arithmetic and actual zero flags are inherited, not independently executed",
+    "Conditional zero counts are checked only against their independently derived dense bound",
+    "Image fidelity on one native reconstruction is not representative generative-task quality",
+    "No target timing, physical transfers, energy or SRAM schedule is established"
+  ]
+}

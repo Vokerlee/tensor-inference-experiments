@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "logs/ltx-encoded-full128-20261202.log",
+      "archive": "logs/ltx-encoded-full128-20261202.log",
+      "bytes": 5252,
+      "sha256": "b21d5dbd53db3a794f46978d2f494f0e1e09e665ae28f11a7166225537a1fa1e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/ltx-encoded-full128-audit-20261202.log",
+      "archive": "logs/ltx-encoded-full128-audit-20261202.log",
+      "bytes": 62,
+      "sha256": "6123b9328ab0c480ba6ba9a76d5901b5298c817c6522ae60803466bf1c7ba2ca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/ltx-encoded-full256-20261202.log",
+      "archive": "logs/ltx-encoded-full256-20261202.log",
+      "bytes": 10180,
+      "sha256": "17c6ddb0beabe25b9e424c7bd90d08cbc159794452d4d6fc1ca1188c5f9401df",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/ltx-encoded-full256-audit-20261202.log",
+      "archive": "logs/ltx-encoded-full256-audit-20261202.log",
+      "bytes": 101,
+      "sha256": "2bbe6ce4354408923cef6a95e8a49d5dddef8587665c77e09d837107c68ca37c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-full128-20261202/installed_autoencoder_kl_ltx.py",
+      "archive": "ltx-encoded-full128-20261202/installed_autoencoder_kl_ltx.py",
+      "bytes": 64433,
+      "sha256": "190108cb99ae5d49ddc18447e2394215441a9db8225021cb35a12755c2f6f3a8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-full128-20261202/original.npz",
+      "archive": "ltx-encoded-full128-20261202/original.npz",
+      "bytes": 1340290,
+      "sha256": "2ebb08b64cd55ab6ebdf31bbfded4682a9fe7c4e09f99a58b4a0b2acdaf91364",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-full128-20261202/spatial-sfc46.npz",
+      "archive": "ltx-encoded-full128-20261202/spatial-sfc46.npz",
+      "bytes": 1343269,
+      "sha256": "a9942383e1c669c09c7cc9109096f854453e88aeec6962223304e4a2e74977bf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-full256-20261202/c256-hybrid.npz",
+      "archive": "ltx-encoded-full256-20261202/c256-hybrid.npz",
+      "bytes": 5125379,
+      "sha256": "1fa3b0354a33267222f3e8abc9e35a24dc623248f42234d9d3a8260e1ddb5a7e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-full256-20261202/installed_autoencoder_kl_ltx.py",
+      "archive": "ltx-encoded-full128-20261202/installed_autoencoder_kl_ltx.py",
+      "bytes": 64433,
+      "sha256": "190108cb99ae5d49ddc18447e2394215441a9db8225021cb35a12755c2f6f3a8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-full256-20261202/original.npz",
+      "archive": "ltx-encoded-full256-20261202/original.npz",
+      "bytes": 5105224,
+      "sha256": "1ca0bdeb85b4c07743ed0195ce8de83c1cb70f5eb2647437ac0f57671afa25f5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-full256-20261202/spatial-sfc46.npz",
+      "archive": "ltx-encoded-full256-20261202/spatial-sfc46.npz",
+      "bytes": 5124509,
+      "sha256": "08b54e12b2f594d8df1ab1f3971dc2c401d02d8e1ebdc5fdcb45628696a3aa7a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/fresh-128-audit.json",
+      "archive": "checks/fresh-128-audit.json",
+      "bytes": 9059,
+      "sha256": "57f788402bdf6b3f015d1cb9eeca362b7ad375b011eb27b8891f80eefd44846b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/fresh-128-audit.log",
+      "archive": "logs/fresh-128-audit.log",
+      "bytes": 62,
+      "sha256": "6123b9328ab0c480ba6ba9a76d5901b5298c817c6522ae60803466bf1c7ba2ca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/fresh-256-audit.json",
+      "archive": "checks/fresh-256-audit.json",
+      "bytes": 12744,
+      "sha256": "48e2272339dcd91b98d70d27aea3cd16e2326044f2b9d774a418a817433ec7fc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/fresh-256-audit.log",
+      "archive": "logs/fresh-256-audit.log",
+      "bytes": 101,
+      "sha256": "2bbe6ce4354408923cef6a95e8a49d5dddef8587665c77e09d837107c68ca37c",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
