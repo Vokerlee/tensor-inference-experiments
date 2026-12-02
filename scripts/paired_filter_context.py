@@ -1,0 +1,167 @@
+"""Model-layer integration for live paired-observer convolution experiments.
+
+Records actual decisions and per-call work. Narrow-channel layers retain the
+established BF16-F4 comparison path. Weight preparation is immutable per case.
+"""
+
+from contextlib import contextmanager, ExitStack
+import hashlib
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from layer_product_statistics import record_layer_products
+from paired_bilinear_convolution import convolution
+from paired_bilinear_runtime import prepare
+from winograd_decoder_pilot import modified
+from zero_product_rows import elide_zero_rows
+
+
+def tensor_digest(value):
+    raw = value.detach().contiguous().view(torch.uint8).cpu().numpy().tobytes()
+    return hashlib.sha256(raw).hexdigest()
+
+
+def preparation_record(name, family):
+    weights = family.weights
+    row = {
+        "layer": name,
+        "family": family.kind,
+        "channels": weights.channels,
+        "outputs": weights.codes.shape[-1],
+        "weight_code_bytes": weights.codes.numel(),
+        "weight_scale_bytes": weights.scales.numel() * 4,
+        "weight_codes_sha256": tensor_digest(weights.codes),
+        "weight_scales_sha256": tensor_digest(weights.scales),
+        "stored_factor_bytes": family.stored_factor_bytes,
+        "decoded_factor_bytes": 0,
+    }
+    if family.geometry is not None:
+        geometry = family.geometry
+        row["decoded_factor_bytes"] = geometry.runtime_metadata_bytes
+        row["decoded_factor_sha256"] = {
+            key: tensor_digest(getattr(geometry, key))
+            for key in ("delta_factor", "source_factor", "residual_factor")
+        }
+    return row
+
+
+@contextmanager
+def changed_wide(layers, record, *, mode, format, margin, tile_batch, output):
+    originals = {name: layer.forward for name, layer in layers.items()}
+    names = ("f2", "sfc46") if mode == "auto" else (mode,)
+    prepared = {
+        name: {
+            family: prepare(
+                layer.weight,
+                family=family,
+                observer_format=format if mode == "auto" else None,
+            )
+            for family in names
+        }
+        for name, layer in layers.items()
+    }
+    record["routed_weight_preparation"] = [
+        preparation_record(name, family)
+        for name, families in prepared.items()
+        for family in families.values()
+    ]
+    output = Path(output)
+
+    def replacement(name, layer):
+        def forward(values):
+            result, stats, decisions = convolution(
+                values,
+                prepared[name],
+                layer.bias,
+                mode=mode,
+                margin=margin,
+                tile_batch=tile_batch,
+                padding=layer.padding[0],
+            )
+            directory = output / record["case"] / "decisions"
+            directory.mkdir(parents=True, exist_ok=True)
+            path = directory / f"call-{len(record['calls']):06d}.npz"
+            if path.exists():
+                raise ValueError(
+                    "decision evidence must not overwrite an existing call"
+                )
+            np.savez_compressed(
+                path, **{key: value.numpy() for key, value in decisions.items()}
+            )
+            record["calls"].append(
+                {
+                    "layer": name,
+                    "input_shape": list(values.shape),
+                    "output_shape": list(result.shape),
+                    **stats,
+                    "decisions": str(path.relative_to(output)),
+                    "decisions_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                }
+            )
+            return result
+
+        return forward
+
+    try:
+        for name, layer in layers.items():
+            layer.forward = replacement(name, layer)
+        yield
+    finally:
+        for name, layer in layers.items():
+            layer.forward = originals[name]
+
+
+@contextmanager
+def routed(
+    layers,
+    record,
+    *,
+    mode,
+    format,
+    margin,
+    tile_batch,
+    output,
+    zero_aware=True,
+    narrow_tile_batch=64,
+):
+    if mode not in ("auto", "f2", "sfc46") or (
+        mode == "auto" and format not in ("fp32", "pot", "dyadic3")
+    ):
+        raise ValueError("known routing mode and live-observer format required")
+    narrow = {
+        name: layer
+        for name, layer in layers.items()
+        if 36 * ((layer.in_channels + 127) // 128)
+        <= 64 * ((layer.in_channels + 255) // 256)
+    }
+    wide = {name: layer for name, layer in layers.items() if name not in narrow}
+    record.update(
+        narrow_layers=list(narrow),
+        wide_layers=list(wide),
+        mode=mode,
+        observer_format=format,
+        margin=margin,
+    )
+    with ExitStack() as stack:
+        record.update(
+            stack.enter_context(
+                modified(narrow, "f4-bf16", record["calls"], narrow_tile_batch)
+            )
+        )
+        stack.enter_context(
+            changed_wide(
+                wide,
+                record,
+                mode=mode,
+                format=format,
+                margin=margin,
+                tile_batch=tile_batch,
+                output=output,
+            )
+        )
+        if zero_aware:
+            record["product_execution"] = stack.enter_context(elide_zero_rows())
+            stack.enter_context(record_layer_products(layers, record["calls"]))
+        yield
