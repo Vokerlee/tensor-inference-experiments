@@ -112,6 +112,36 @@ def test_whole_row_budget_is_a_single_norm_contract_not_a_panel_predicate():
         audit_call(entry, tensors, settings)
 
 
+def test_wide_execution_counts_gpu_calls_without_removing_physical_panels():
+    entry, tensors, settings = evidence()
+    entry.update(
+        selection_granularity="row-bound",
+        receiving_layout="row-wide",
+        source_gather_policy="shared-row-fanout",
+        materialized_source_gather_values=1028,
+        receiving_products=2,
+        low_windows=2,
+        useful_rng_source_values=257,
+        proposed_k256_or_k128_partial_vectors=22,
+        rows_with_any_low_panel=1,
+    )
+    settings.update(selection_granularity="row-bound", receiving_layout="row-wide")
+    tensors.update(
+        bound_squared=np.array([[0.1], [1.0], [1.0], [1.0]]),
+        residual_panel_squared=np.ones((4, 1)),
+        selected=np.array(
+            [[True, True], [False, False], [False, False], [False, False]]
+        ),
+    )
+    counters, _ = audit_call(entry, tensors, settings)
+    assert counters["receiving_products"] == 2
+    assert counters["total_windows"] == 8
+    assert counters["baseline_k128_partial_vectors"] == 24
+    entry["receiving_products"] = 4
+    with pytest.raises(ValueError):
+        audit_call(entry, tensors, settings)
+
+
 @pytest.mark.parametrize("corruption", ["mask", "seed", "work", "grid", "norm"])
 def test_corrupt_policy_evidence_is_rejected(corruption):
     entry, tensors, settings = evidence()

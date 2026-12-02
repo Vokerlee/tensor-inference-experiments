@@ -157,6 +157,7 @@ def modified(
     tolerance=0.05,
     row_batch=128,
     granularity="panel",
+    receiving_layout="panels",
     seed=830291,
     linear=functional.linear,
 ):
@@ -212,6 +213,7 @@ def modified(
                 tolerance=tolerance,
                 row_batch=row_batch,
                 granularity=granularity,
+                receiving_layout=receiving_layout,
                 seed_for_batch=lambda row: batch_seed(
                     seed, state.step, target.name, row
                 ),
@@ -229,6 +231,7 @@ def modified(
                 "row_batch": row_batch,
                 "selection_granularity": granularity,
                 "receiving_backend": "caller-selected",
+                "receiving_layout": receiving_layout,
                 "low_windows": sum(r["low_windows"] for r in records),
                 "total_windows": sum(r["total_windows"] for r in records),
                 "rows_with_any_low_panel": sum(
