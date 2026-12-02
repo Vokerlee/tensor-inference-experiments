@@ -1,0 +1,67 @@
+{
+  "scope": "One reused native input; offline fixed-choice conditional intervention, not an online hardware policy",
+  "unchanged_six_path_validation": {
+    "status": "pass",
+    "numerical_returncode": 0,
+    "initial_postcheck": "failed: requested estimated arrays in forced cases; preserved original state/log",
+    "old_report_sha256": "9e5740d1db79fc3719c53e384c4ed82d0959ba8c586722a27c82640c266063f4",
+    "report_sha256": "b8b0dcc419fee478c259e93caf16be6e22d2dba06ac5432b8e529da83f9e8c5e",
+    "unchanged_cases": [
+      {
+        "case": "original",
+        "raw_image_and_all_decisions_byte_identical": true,
+        "decision_containers": 0,
+        "decision_fields": 0
+      },
+      {
+        "case": "fixed-f2",
+        "raw_image_and_all_decisions_byte_identical": true,
+        "decision_containers": 17,
+        "decision_fields": 17
+      },
+      {
+        "case": "fixed-sfc46",
+        "raw_image_and_all_decisions_byte_identical": true,
+        "decision_containers": 17,
+        "decision_fields": 17
+      },
+      {
+        "case": "auto-r1-ipot8-r12",
+        "raw_image_and_all_decisions_byte_identical": true,
+        "decision_containers": 17,
+        "decision_fields": 51
+      },
+      {
+        "case": "auto-r1-ipot8-r12-shared-bank",
+        "raw_image_and_all_decisions_byte_identical": true,
+        "decision_containers": 17,
+        "decision_fields": 19755
+      },
+      {
+        "case": "auto-r1-ipot8-r12-shared-bank-streamed-inverse",
+        "raw_image_and_all_decisions_byte_identical": true,
+        "decision_containers": 17,
+        "decision_fields": 19755
+      }
+    ],
+    "reference_policy": {
+      "mode": "offline-reference",
+      "reference_case": "auto-r1-ipot8-r12-shared-bank",
+      "replayed_calls": 17,
+      "scope": "offline reference choices; current source encodings and observers remain live"
+    }
+  },
+  "raw_numerical_comparison": {
+    "materialized_vs_native_rms": 0.0040302704372833145,
+    "live_vs_native_rms": 0.004061365772901658,
+    "frozen_vs_native_rms": 0.004031241065472018,
+    "live_vs_materialized_rms": 0.003143137674148353,
+    "frozen_vs_materialized_rms": 0.003054525936342225,
+    "frozen_vs_live_rms": 0.0029483586276598697,
+    "live_added_rms_fraction_of_materialized_error": 0.7798825719166996,
+    "frozen_added_rms_fraction_of_materialized_error": 0.757896023077099,
+    "frozen_regions_different_from_own_live_rule": 61399,
+    "scope": "Conditional fixed-choice intervention only; no additive causal fractions, task quality or energy conclusion"
+  },
+  "postcheck_correction": "Initial private wrapper requested observer arrays in forced controls. Network completed normally; corrected array-only check passed without rerunning the network. Original failed check and logs retained locally."
+}
