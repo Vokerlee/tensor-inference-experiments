@@ -25,6 +25,9 @@ def controls():
         ("sfc46", None),
         ("auto", "dyadic3"),
         ("auto", "pot"),
+        ("auto", "int8-r12"),
+        ("auto", "int8-r16"),
+        ("auto", "int12-r12"),
     ]:
         names = ("f2", "sfc46") if mode == "auto" else (mode,)
         families = {
@@ -39,7 +42,16 @@ def controls():
 
 
 @pytest.mark.parametrize(
-    "mode,format", [("f2", None), ("sfc46", None), ("auto", "dyadic3"), ("auto", "pot")]
+    "mode,format",
+    [
+        ("f2", None),
+        ("sfc46", None),
+        ("auto", "dyadic3"),
+        ("auto", "pot"),
+        ("auto", "int8-r12"),
+        ("auto", "int8-r16"),
+        ("auto", "int12-r12"),
+    ],
 )
 def test_independent_geometry_observer_and_peak_ledger_matches_executor(
     controls, mode, format
@@ -83,3 +95,21 @@ def test_changed_mask_or_observer_work_is_rejected(controls):
     row["observer"]["scalar_multiplications"] = 0
     with pytest.raises(ValueError, match="observer work"):
         audit_call(row, decisions, mode="auto", format="pot", margin=1, tile_batch=3)
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        "integer_component_squares",
+        "integer_additions_before_reductions",
+        "integer_reduction_additions",
+        "source_fractional_residual_roundings",
+    ],
+)
+def test_integer_work_cannot_be_omitted_from_ledger(controls, field):
+    row, decisions = copy.deepcopy(controls[("auto", "int8-r12")])
+    row["observer"][field] = 0
+    with pytest.raises(ValueError, match="observer work"):
+        audit_call(
+            row, decisions, mode="auto", format="int8-r12", margin=1, tile_batch=3
+        )

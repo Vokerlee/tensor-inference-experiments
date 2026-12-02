@@ -21,7 +21,7 @@ from array_evidence_audit import (
     write_table,
 )
 from campaign_source_audit import verify_source
-from paired_decoder_audit import audit_call, audit_narrow
+from paired_decoder_audit import INTEGER_FORMATS, audit_call, audit_narrow
 from paired_observer_policy_audit import match_fields
 from product_execution_audit import audit_execution, audit_layer_totals
 
@@ -63,6 +63,15 @@ def audit_preparation(case, shapes, mode, format):
         channels, outputs = shapes[name][0][1], shapes[name][1][1]
         planes = 16 if family == "f2" else 46
         stored = planes * 5 * channels * (1 if format == "pot" else 2) + planes * 10
+        integer = mode == "auto" and format in INTEGER_FORMATS
+        if format == "fp32":
+            stored = planes * channels * 5 * 4
+        if integer:
+            stored = (
+                planes
+                * ceil(channels / 256)
+                * (256 * 5 * INTEGER_FORMATS[format][0] + 5)
+            )
         match_fields(
             row,
             {
@@ -72,19 +81,41 @@ def audit_preparation(case, shapes, mode, format):
                 "weight_scale_bytes": planes * ceil(channels / 256) * outputs * 4,
                 "stored_factor_bytes": stored if mode == "auto" else 0,
                 "decoded_factor_bytes": (
-                    planes * channels * 5 * 4 if mode == "auto" else 0
+                    (stored if integer else planes * channels * 5 * 4)
+                    if mode == "auto"
+                    else 0
                 ),
             },
             "prepared payload or factor extent differs",
         )
         hashes = [row["weight_codes_sha256"], row["weight_scales_sha256"]]
         if mode == "auto":
-            if set(row["decoded_factor_sha256"]) != {
-                "delta_factor",
-                "source_factor",
-                "residual_factor",
-            }:
+            keys = (
+                {
+                    "projection_codes",
+                    "residual_codes",
+                    "projection_header",
+                    "residual_header",
+                    "residual_shift",
+                }
+                if integer
+                else {"delta_factor", "source_factor", "residual_factor"}
+            )
+            if set(row["decoded_factor_sha256"]) != keys:
                 raise ValueError("complete decoded-factor hash provenance required")
+            if integer:
+                coefficient_bytes, component_bits = INTEGER_FORMATS[format]
+                match_fields(
+                    row["observer_arithmetic"],
+                    {
+                        "coefficient_bits": 8 if coefficient_bytes == 1 else 12,
+                        "component_bits": component_bits,
+                        "execution_container": "torch.int64",
+                        "postscale_dtype": "torch.float32",
+                        "fractional_bits": 7,
+                    },
+                    "integer observer arithmetic differs",
+                )
             hashes.extend(row["decoded_factor_sha256"].values())
         if any(
             not isinstance(value, str)
@@ -117,13 +148,24 @@ def generate(campaign, inputs, fixed_controls, output):
             "minimum_outputs": 128,
             "rank": 1,
             "margin": 1,
-            "formats": ["dyadic3", "pot"],
             "zero_aware": True,
             "TF32": False,
         },
         "routed execution settings differ",
     )
-    if [row["case"] for row in report["cases"]] != [row[0] for row in CASES]:
+    formats = settings["formats"]
+    if (
+        not isinstance(formats, list)
+        or not formats
+        or len(set(formats)) != len(formats)
+        or any(
+            format not in ("fp32", "pot", "dyadic3", *INTEGER_FORMATS)
+            for format in formats
+        )
+    ):
+        raise ValueError("unique known observer formats required")
+    cases = (*CASES[:3], *(("auto-r1-" + format, "auto", format) for format in formats))
+    if [row["case"] for row in report["cases"]] != [row[0] for row in cases]:
         raise ValueError("complete unique routed cases required")
     if (
         digest(inputs / "inputs.npz") != report["input_sha256"]
@@ -174,7 +216,7 @@ def generate(campaign, inputs, fixed_controls, output):
         raise ValueError("native decoder output differs from capture")
     case_rows, input_rows, call_rows, comparisons = [], [], [], []
     decision_count = 0
-    for case, (label, mode, format) in zip(report["cases"], CASES):
+    for case, (label, mode, format) in zip(report["cases"], cases):
         if case["status"] != "complete" or [
             row["index"] for row in case["per_input"]
         ] != list(range(count)):
@@ -293,11 +335,27 @@ def generate(campaign, inputs, fixed_controls, output):
                         "observer_additions": row.get("observer", {}).get(
                             "scalar_additions", 0
                         ),
+                        **{
+                            "observer_" + key: row.get("observer", {}).get(key, 0)
+                            for key in (
+                                "integer_coefficient_multiplications",
+                                "integer_component_squares",
+                                "integer_additions_before_reductions",
+                                "integer_reduction_additions",
+                                "integer_component_rounded_right_shifts",
+                                "floating_group_scale_multiplications",
+                                "floating_state_squares",
+                                "source_fractional_residual_roundings",
+                            )
+                        },
                         "maximum_fp32_source_bytes": row.get(
                             "maximum_fp32_source_bytes", 0
                         ),
                         "maximum_encoded_source_bytes": row.get(
                             "maximum_encoded_source_bytes", 0
+                        ),
+                        "maximum_fractional_residual_bytes": row.get(
+                            "maximum_fractional_residual_bytes", 0
                         ),
                     }
                 )
