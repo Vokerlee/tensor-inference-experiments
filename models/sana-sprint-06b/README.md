@@ -74,3 +74,8 @@ mixed controls improve all four follow-up pixel-MSE comparisons and issue17.66%
 fewer input vectors than their uniform eight-bit F2 controls. This is not a
 hardware-energy or population-level generation-quality result. All full output
 arrays, coefficient/format metadata and unfavorable cases are archived.
+
+
+## Conditional bank-read geometry
+
+The [four-decoder bank model](../../reports/statistics/2026-12-02-decoder-banked-feeder) records all layouts/packing cases from the pinned geometry. These address-only phase counts do not measure numerical quality, traffic, latency or energy.

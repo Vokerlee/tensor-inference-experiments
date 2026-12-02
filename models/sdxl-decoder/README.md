@@ -21,3 +21,8 @@ across cache boundaries or acceptable quantization error.
 [Complete immutable profile](../../reports/statistics/2026-11-30-decoder-geometry/sdxl-decoder-meta-20261130-clean.json.gz),
 [archive and hashes](../../reports/statistics/2026-11-30-decoder-geometry/README.md),
 [reproduction](../../docs/generative-decoder-profiles.md).
+
+
+## Conditional bank-read geometry
+
+The [four-decoder bank model](../../reports/statistics/2026-12-02-decoder-banked-feeder) records all layouts/packing cases from the pinned geometry. These address-only phase counts do not measure numerical quality, traffic, latency or energy.
