@@ -1,0 +1,72 @@
+{
+  "status": "complete",
+  "source_sha256": "1718405ad207b8b59c9328a5d631fb33c9a73c634c133b682a870685db3271e2",
+  "profile_sha256": "5558f71a3294ffd666ba6a1a80d255f3646bc31816f062e67d75bb575761025f",
+  "last_projection_calls": 56,
+  "last_projection_full_macs": 190253629440,
+  "complete_request_macs": 5922664650240,
+  "denoiser_two_call_macs": 1121491353600,
+  "last_projection_share_of_request_macs": 0.03212297853674536,
+  "last_projection_share_of_denoiser_macs": 0.16964342063742505,
+  "sampled_policies": [
+    {
+      "tolerance": 0.01,
+      "sampled_rows": 896,
+      "sampled_rows_with_any_int8_panel": 5,
+      "sampled_rows_with_all_int8_panels": 0,
+      "sampled_rows_still_requiring_bf16": 896,
+      "sampled_rows_requiring_both_representations_if_materialized": 5,
+      "selected_int8_windows": 5,
+      "total_windows": 8064,
+      "baseline_k128_n128_partial_vectors": 185472,
+      "proposed_mixed_k256_or_k128_partial_vectors": 185417,
+      "proposed_issue_vector_reduction_fraction": 0.0002965407177363266
+    },
+    {
+      "tolerance": 0.02,
+      "sampled_rows": 896,
+      "sampled_rows_with_any_int8_panel": 70,
+      "sampled_rows_with_all_int8_panels": 0,
+      "sampled_rows_still_requiring_bf16": 896,
+      "sampled_rows_requiring_both_representations_if_materialized": 70,
+      "selected_int8_windows": 212,
+      "total_windows": 8064,
+      "baseline_k128_n128_partial_vectors": 185472,
+      "proposed_mixed_k256_or_k128_partial_vectors": 183140,
+      "proposed_issue_vector_reduction_fraction": 0.012573326432022136
+    },
+    {
+      "tolerance": 0.05,
+      "sampled_rows": 896,
+      "sampled_rows_with_any_int8_panel": 498,
+      "sampled_rows_with_all_int8_panels": 145,
+      "sampled_rows_still_requiring_bf16": 751,
+      "sampled_rows_requiring_both_representations_if_materialized": 353,
+      "selected_int8_windows": 2413,
+      "total_windows": 8064,
+      "baseline_k128_n128_partial_vectors": 185472,
+      "proposed_mixed_k256_or_k128_partial_vectors": 158929,
+      "proposed_issue_vector_reduction_fraction": 0.1431105503795721
+    },
+    {
+      "tolerance": 0.1,
+      "sampled_rows": 896,
+      "sampled_rows_with_any_int8_panel": 774,
+      "sampled_rows_with_all_int8_panels": 554,
+      "sampled_rows_still_requiring_bf16": 342,
+      "sampled_rows_requiring_both_representations_if_materialized": 220,
+      "selected_int8_windows": 5899,
+      "total_windows": 8064,
+      "baseline_k128_n128_partial_vectors": 185472,
+      "proposed_mixed_k256_or_k128_partial_vectors": 120583,
+      "proposed_issue_vector_reduction_fraction": 0.3498587387853692
+    }
+  ],
+  "limits": [
+    "Partial-vector counts assume a proposed INT8K256/N128 mode and no switching/packing penalty",
+    "If partial sums stay internal, output traffic does not fall with the number of K partials",
+    "If source rows need any BF16 panels, producer-side BF16 representation may still need storage",
+    "Only16rows/call sampled; no full-row mode-run statistics or whole-model extrapolation",
+    "MAC coverage is not an energy fraction; MAC count itself is not reduced by changing operand precision"
+  ]
+}

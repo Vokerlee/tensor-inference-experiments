@@ -1,0 +1,3362 @@
+{
+  "status": "complete",
+  "scope": "One fixed weight-only Gram row-sum control for the existing risk probe.\n\nGram matrices are constructed only offline during research/weight preparation.\nThe deployed decision still uses one static scalar per weight matrix; no current\nactivation Gram or reference matrix product. This is established matrix-norm\nalgebra, not a novelty claim or strict hardware floating-point certificate.\n",
+  "weights": [
+    {
+      "block": 0,
+      "original_spectral_squared_upper": 84246.1352012957,
+      "gram_row_sum_spectral_squared_upper": 10284.604492229228,
+      "new_over_old": 0.12207805696552654
+    },
+    {
+      "block": 1,
+      "original_spectral_squared_upper": 89619.48090495804,
+      "gram_row_sum_spectral_squared_upper": 8110.496337940953,
+      "new_over_old": 0.09049925592117834
+    },
+    {
+      "block": 2,
+      "original_spectral_squared_upper": 91421.5112396109,
+      "gram_row_sum_spectral_squared_upper": 5514.0599365623575,
+      "new_over_old": 0.06031468810562867
+    },
+    {
+      "block": 3,
+      "original_spectral_squared_upper": 90928.36396172956,
+      "gram_row_sum_spectral_squared_upper": 5139.437255895,
+      "new_over_old": 0.05652182698523109
+    },
+    {
+      "block": 4,
+      "original_spectral_squared_upper": 90739.10468436687,
+      "gram_row_sum_spectral_squared_upper": 4233.146118196645,
+      "new_over_old": 0.0466518391703501
+    },
+    {
+      "block": 5,
+      "original_spectral_squared_upper": 89765.13703290229,
+      "gram_row_sum_spectral_squared_upper": 5216.675354033919,
+      "new_over_old": 0.05811471498251945
+    },
+    {
+      "block": 6,
+      "original_spectral_squared_upper": 88699.44519929963,
+      "gram_row_sum_spectral_squared_upper": 5665.4399414335085,
+      "new_over_old": 0.06387232669498413
+    },
+    {
+      "block": 7,
+      "original_spectral_squared_upper": 87623.21979635998,
+      "gram_row_sum_spectral_squared_upper": 6686.345581085891,
+      "new_over_old": 0.07630791925502439
+    },
+    {
+      "block": 8,
+      "original_spectral_squared_upper": 87295.25544085843,
+      "gram_row_sum_spectral_squared_upper": 7753.04687503607,
+      "new_over_old": 0.08881406940023989
+    },
+    {
+      "block": 9,
+      "original_spectral_squared_upper": 87368.84137836579,
+      "gram_row_sum_spectral_squared_upper": 7126.160339390903,
+      "new_over_old": 0.08156409341094316
+    },
+    {
+      "block": 10,
+      "original_spectral_squared_upper": 87817.36725731689,
+      "gram_row_sum_spectral_squared_upper": 7440.739440955634,
+      "new_over_old": 0.08472970294307788
+    },
+    {
+      "block": 11,
+      "original_spectral_squared_upper": 88949.4824918051,
+      "gram_row_sum_spectral_squared_upper": 6183.093383822703,
+      "new_over_old": 0.06951241548136439
+    },
+    {
+      "block": 12,
+      "original_spectral_squared_upper": 90710.59125662965,
+      "gram_row_sum_spectral_squared_upper": 6042.997253450911,
+      "new_over_old": 0.06661843087710283
+    },
+    {
+      "block": 13,
+      "original_spectral_squared_upper": 91906.14667667108,
+      "gram_row_sum_spectral_squared_upper": 4934.19055178667,
+      "new_over_old": 0.05368727479289626
+    },
+    {
+      "block": 14,
+      "original_spectral_squared_upper": 93065.2219941698,
+      "gram_row_sum_spectral_squared_upper": 4463.027648953622,
+      "new_over_old": 0.04795591256670741
+    },
+    {
+      "block": 15,
+      "original_spectral_squared_upper": 94816.60743135666,
+      "gram_row_sum_spectral_squared_upper": 4329.815979034073,
+      "new_over_old": 0.04566516453532344
+    },
+    {
+      "block": 16,
+      "original_spectral_squared_upper": 96665.48182118998,
+      "gram_row_sum_spectral_squared_upper": 3813.3500366475805,
+      "new_over_old": 0.039448932181411406
+    },
+    {
+      "block": 17,
+      "original_spectral_squared_upper": 99123.20618667014,
+      "gram_row_sum_spectral_squared_upper": 4156.658264194971,
+      "new_over_old": 0.041934259636104754
+    },
+    {
+      "block": 18,
+      "original_spectral_squared_upper": 100502.18122342913,
+      "gram_row_sum_spectral_squared_upper": 4820.892944366803,
+      "new_over_old": 0.04796804293878304
+    },
+    {
+      "block": 19,
+      "original_spectral_squared_upper": 102989.21021537705,
+      "gram_row_sum_spectral_squared_upper": 5802.8248291346,
+      "new_over_old": 0.05634400746446539
+    },
+    {
+      "block": 20,
+      "original_spectral_squared_upper": 106377.37488856743,
+      "gram_row_sum_spectral_squared_upper": 6324.878540072366,
+      "new_over_old": 0.059456990235920104
+    },
+    {
+      "block": 21,
+      "original_spectral_squared_upper": 110648.18311653358,
+      "gram_row_sum_spectral_squared_upper": 5613.651489292596,
+      "new_over_old": 0.050734240103882715
+    },
+    {
+      "block": 22,
+      "original_spectral_squared_upper": 114447.87568283151,
+      "gram_row_sum_spectral_squared_upper": 7933.977722205732,
+      "new_over_old": 0.06932394048267966
+    },
+    {
+      "block": 23,
+      "original_spectral_squared_upper": 122533.87214360104,
+      "gram_row_sum_spectral_squared_upper": 7945.503173873168,
+      "new_over_old": 0.06484332074776515
+    },
+    {
+      "block": 24,
+      "original_spectral_squared_upper": 128211.68354553601,
+      "gram_row_sum_spectral_squared_upper": 8148.773620649874,
+      "new_over_old": 0.0635571844570291
+    },
+    {
+      "block": 25,
+      "original_spectral_squared_upper": 138297.6883072868,
+      "gram_row_sum_spectral_squared_upper": 11928.22851568272,
+      "new_over_old": 0.08625038250226653
+    },
+    {
+      "block": 26,
+      "original_spectral_squared_upper": 163894.64259451447,
+      "gram_row_sum_spectral_squared_upper": 20976.085693436566,
+      "new_over_old": 0.12798518219617894
+    },
+    {
+      "block": 27,
+      "original_spectral_squared_upper": 144061.13233862486,
+      "gram_row_sum_spectral_squared_upper": 24048.80688483517,
+      "new_over_old": 0.16693473454246435
+    }
+  ],
+  "calls": [
+    {
+      "call": 0,
+      "block": 0,
+      "rows": 16,
+      "arrays": "call000-block00.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 8,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 2,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 1,
+      "block": 1,
+      "rows": 16,
+      "arrays": "call001-block01.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 15,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 15,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 2,
+      "block": 2,
+      "rows": 16,
+      "arrays": "call002-block02.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 10,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 16,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 6,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 12,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 3,
+      "block": 3,
+      "rows": 16,
+      "arrays": "call003-block03.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 12,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 13,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 13,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 4,
+      "block": 4,
+      "rows": 16,
+      "arrays": "call004-block04.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 10,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 13,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 4,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 13,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 5,
+      "block": 5,
+      "rows": 16,
+      "arrays": "call005-block05.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 6,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 14,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 14,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 6,
+      "block": 6,
+      "rows": 16,
+      "arrays": "call006-block06.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 2,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 12,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 11,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 7,
+      "block": 7,
+      "rows": 16,
+      "arrays": "call007-block07.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 2,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 9,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 9,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 8,
+      "block": 8,
+      "rows": 16,
+      "arrays": "call008-block08.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 8,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 5,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 9,
+      "block": 9,
+      "rows": 16,
+      "arrays": "call009-block09.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 4,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 3,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 10,
+      "block": 10,
+      "rows": 16,
+      "arrays": "call010-block10.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 6,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 6,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 11,
+      "block": 11,
+      "rows": 16,
+      "arrays": "call011-block11.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 10,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 8,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 12,
+      "block": 12,
+      "rows": 16,
+      "arrays": "call012-block12.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 9,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 3,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 13,
+      "block": 13,
+      "rows": 16,
+      "arrays": "call013-block13.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 9,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 4,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 14,
+      "block": 14,
+      "rows": 16,
+      "arrays": "call014-block14.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 13,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 12,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 15,
+      "block": 15,
+      "rows": 16,
+      "arrays": "call015-block15.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 2,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 13,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 10,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 16,
+      "block": 16,
+      "rows": 16,
+      "arrays": "call016-block16.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 11,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 10,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 17,
+      "block": 17,
+      "rows": 16,
+      "arrays": "call017-block17.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 8,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 8,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 18,
+      "block": 18,
+      "rows": 16,
+      "arrays": "call018-block18.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 7,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 7,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 19,
+      "block": 19,
+      "rows": 16,
+      "arrays": "call019-block19.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 3,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 3,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 20,
+      "block": 20,
+      "rows": 16,
+      "arrays": "call020-block20.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 4,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 4,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 21,
+      "block": 21,
+      "rows": 16,
+      "arrays": "call021-block21.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 6,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 5,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 22,
+      "block": 22,
+      "rows": 16,
+      "arrays": "call022-block22.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 2,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 1,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 23,
+      "block": 23,
+      "rows": 16,
+      "arrays": "call023-block23.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 3,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 0,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 24,
+      "block": 24,
+      "rows": 16,
+      "arrays": "call024-block24.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 0,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 25,
+      "block": 25,
+      "rows": 16,
+      "arrays": "call025-block25.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 0,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 26,
+      "block": 26,
+      "rows": 16,
+      "arrays": "call026-block26.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 0,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 27,
+      "block": 27,
+      "rows": 16,
+      "arrays": "call027-block27.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 3,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 3,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 28,
+      "block": 0,
+      "rows": 16,
+      "arrays": "call028-block00.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 13,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 12,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 29,
+      "block": 1,
+      "rows": 16,
+      "arrays": "call029-block01.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 12,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 16,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 14,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 30,
+      "block": 2,
+      "rows": 16,
+      "arrays": "call030-block02.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 6,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 16,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 5,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 16,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 31,
+      "block": 3,
+      "rows": 16,
+      "arrays": "call031-block03.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 4,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 16,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 4,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 16,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 32,
+      "block": 4,
+      "rows": 16,
+      "arrays": "call032-block04.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 2,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 12,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 2,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 11,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 33,
+      "block": 5,
+      "rows": 16,
+      "arrays": "call033-block05.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 11,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 9,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 34,
+      "block": 6,
+      "rows": 16,
+      "arrays": "call034-block06.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 8,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 4,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 35,
+      "block": 7,
+      "rows": 16,
+      "arrays": "call035-block07.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 6,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 3,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 36,
+      "block": 8,
+      "rows": 16,
+      "arrays": "call036-block08.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 4,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 1,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 37,
+      "block": 9,
+      "rows": 16,
+      "arrays": "call037-block09.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 10,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 3,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 38,
+      "block": 10,
+      "rows": 16,
+      "arrays": "call038-block10.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 6,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 1,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 39,
+      "block": 11,
+      "rows": 16,
+      "arrays": "call039-block11.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 5,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 4,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 40,
+      "block": 12,
+      "rows": 16,
+      "arrays": "call040-block12.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 6,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 6,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 41,
+      "block": 13,
+      "rows": 16,
+      "arrays": "call041-block13.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 3,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 3,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 42,
+      "block": 14,
+      "rows": 16,
+      "arrays": "call042-block14.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 2,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 10,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 2,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 43,
+      "block": 15,
+      "rows": 16,
+      "arrays": "call043-block15.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 13,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 1,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 44,
+      "block": 16,
+      "rows": 16,
+      "arrays": "call044-block16.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 9,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 5,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 45,
+      "block": 17,
+      "rows": 16,
+      "arrays": "call045-block17.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 8,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 7,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 46,
+      "block": 18,
+      "rows": 16,
+      "arrays": "call046-block18.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 10,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 4,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 47,
+      "block": 19,
+      "rows": 16,
+      "arrays": "call047-block19.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 10,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 1,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 48,
+      "block": 20,
+      "rows": 16,
+      "arrays": "call048-block20.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 8,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 0,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 49,
+      "block": 21,
+      "rows": 16,
+      "arrays": "call049-block21.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 7,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 7,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 50,
+      "block": 22,
+      "rows": 16,
+      "arrays": "call050-block22.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 3,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 3,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 51,
+      "block": 23,
+      "rows": 16,
+      "arrays": "call051-block23.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 1,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 52,
+      "block": 24,
+      "rows": 16,
+      "arrays": "call052-block24.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 1,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 53,
+      "block": 25,
+      "rows": 16,
+      "arrays": "call053-block25.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 1,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 1,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 54,
+      "block": 26,
+      "rows": 16,
+      "arrays": "call054-block26.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 0,
+          "total_rows": 16
+        }
+      ]
+    },
+    {
+      "call": 55,
+      "block": 27,
+      "rows": 16,
+      "arrays": "call055-block27.npz",
+      "policies": [
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 2,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "panel_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 16,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.01,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.02,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.05,
+          "accepted_rows": 0,
+          "total_rows": 16
+        },
+        {
+          "gate_mode": "global_gate",
+          "epsilon": 0.1,
+          "accepted_rows": 9,
+          "total_rows": 16
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "gate_mode": "panel_gate",
+      "epsilon": 0.01,
+      "accepted_rows": 0,
+      "rows": 896
+    },
+    {
+      "gate_mode": "panel_gate",
+      "epsilon": 0.02,
+      "accepted_rows": 0,
+      "rows": 896
+    },
+    {
+      "gate_mode": "panel_gate",
+      "epsilon": 0.05,
+      "accepted_rows": 83,
+      "rows": 896
+    },
+    {
+      "gate_mode": "panel_gate",
+      "epsilon": 0.1,
+      "accepted_rows": 448,
+      "rows": 896
+    },
+    {
+      "gate_mode": "global_gate",
+      "epsilon": 0.01,
+      "accepted_rows": 0,
+      "rows": 896
+    },
+    {
+      "gate_mode": "global_gate",
+      "epsilon": 0.02,
+      "accepted_rows": 0,
+      "rows": 896
+    },
+    {
+      "gate_mode": "global_gate",
+      "epsilon": 0.05,
+      "accepted_rows": 26,
+      "rows": 896
+    },
+    {
+      "gate_mode": "global_gate",
+      "epsilon": 0.1,
+      "accepted_rows": 326,
+      "rows": 896
+    }
+  ]
+}

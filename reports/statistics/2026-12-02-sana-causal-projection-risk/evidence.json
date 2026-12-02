@@ -1,0 +1,1145 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "checks/check-projection-scope-20261202.py",
+      "archive": "checks/check-projection-scope-20261202.py",
+      "bytes": 4474,
+      "sha256": "1718405ad207b8b59c9328a5d631fb33c9a73c634c133b682a870685db3271e2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/deterministic-residual-gate-control-20261202.py",
+      "archive": "checks/deterministic-residual-gate-control-20261202.py",
+      "bytes": 4479,
+      "sha256": "cdcb94f71353ea72078300566ca994145da2060e76ef0a7e3447c5a9cc89bc3c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/environment.json",
+      "archive": "checks/environment.json",
+      "bytes": 528,
+      "sha256": "586f9cbdb9d76103c8648051358cac205af6027cab4b3f5309f02f9387b89c1f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/initial-loose-global-report.json",
+      "archive": "checks/initial-loose-global-report.json",
+      "bytes": 142705,
+      "sha256": "bcd346bc698905637a4c4e876181bf9ce67df289df003a0d8fe3a4f5b33f4e63",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/original-deterministic-control-report.json",
+      "archive": "checks/original-deterministic-control-report.json",
+      "bytes": 40857,
+      "sha256": "59f0152d7af539fa8835cb5408e43a0feb912b76a09a93c4ed8a75b456b24958",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/pipeline-profile.json",
+      "archive": "checks/pipeline-profile.json",
+      "bytes": 888649,
+      "sha256": "5558f71a3294ffd666ba6a1a80d255f3646bc31816f062e67d75bb575761025f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/probe-gated-stochastic-risk-20261202.py",
+      "archive": "checks/probe-gated-stochastic-risk-20261202.py",
+      "bytes": 11907,
+      "sha256": "83ac360c26154219f73091317e673796812649cd6c950f1a8eedb409bbdd8ccb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/projection-scope-and-retention-20261202.json",
+      "archive": "checks/projection-scope-and-retention-20261202.json",
+      "bytes": 3147,
+      "sha256": "b4871409ffc58a94b93b5d0a3f85ba64e6cf75a68ff0904a1d769e51e7466a7a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/sana-capture-portable-byte-regression-20261202.json",
+      "archive": "checks/sana-capture-portable-byte-regression-20261202.json",
+      "bytes": 154,
+      "sha256": "503bb92aa88ac6e99e6d51038e598a89303f0952cf9b7f3a4093ccbd5ee92892",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/sana-projection-weight-restoration-20261202.json",
+      "archive": "checks/sana-projection-weight-restoration-20261202.json",
+      "bytes": 4152,
+      "sha256": "6cc8cea1af4365c90bf30394c8e66636f64c18ef2da09b1f32e973b8e3af762e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/strong-static-risk-control-20261202.py",
+      "archive": "checks/strong-static-risk-control-20261202.py",
+      "bytes": 6195,
+      "sha256": "298335cc923b24b1d45e493da22ec01f792a71eaa4b4ffcad2b8b73216a3ca05",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/stronger-global-report.json",
+      "archive": "checks/stronger-global-report.json",
+      "bytes": 78182,
+      "sha256": "c04bfcef32140103c84c17a33761f9c0f860e75e2499bd9ec2ba10cccb424514",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/sana-portable-projection-capture-20261202.log",
+      "archive": "logs/sana-portable-projection-capture-20261202.log",
+      "bytes": 2160,
+      "sha256": "7e6344414009ace07b69b27ed29a073676f710616ac269b82b1abddc30669940",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/sana-portable-projection-with-baseline-20261202.log",
+      "archive": "logs/sana-portable-projection-with-baseline-20261202.log",
+      "bytes": 3414,
+      "sha256": "5f468d029f56a8176e6f2a446e449c7eee404122d873aa5ef172082b10ac9664",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/sana-portable-projection-with-baseline-audit-20261202.log",
+      "archive": "logs/sana-portable-projection-with-baseline-audit-20261202.log",
+      "bytes": 1785,
+      "sha256": "2c4062c4c105496c7830497fe0f1142477ebb5cf2422c6bc6526f17072da2eb6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call000-block00.npz",
+      "archive": "sana-projection-capture-20261202/call000-block00.npz",
+      "bytes": 168530,
+      "sha256": "a6115de59acd074c740196db3a0f4155b11613f57fc3e2d735b6d27ad966dbd2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call001-block01.npz",
+      "archive": "sana-projection-capture-20261202/call001-block01.npz",
+      "bytes": 166953,
+      "sha256": "285b727ff7768f4025d8660efbc3f46c99f61a6389d27a24411730587eb02f6b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call002-block02.npz",
+      "archive": "sana-projection-capture-20261202/call002-block02.npz",
+      "bytes": 166586,
+      "sha256": "1439c87df90413d9b5512b683de12258dc7c3d5b75d994348cb0c2d341161bb8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call003-block03.npz",
+      "archive": "sana-projection-capture-20261202/call003-block03.npz",
+      "bytes": 166521,
+      "sha256": "5158a10c5579f7fdd4ca4ffbae84f283596058e472957c0ced74e200249e120b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call004-block04.npz",
+      "archive": "sana-projection-capture-20261202/call004-block04.npz",
+      "bytes": 166256,
+      "sha256": "5bcd8a23c52e4cd576a4f756a1b110510ff3c77c74ab0fe96eca38294f68d6aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call005-block05.npz",
+      "archive": "sana-projection-capture-20261202/call005-block05.npz",
+      "bytes": 166180,
+      "sha256": "1383c72116fd85c43feed9096e84be55dea13b5e8972e5e0627938b4afae4095",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call006-block06.npz",
+      "archive": "sana-projection-capture-20261202/call006-block06.npz",
+      "bytes": 166076,
+      "sha256": "de893eaab4e2e29bdd7a64db9a7ac1a0542c47354078c159c2dcf90862b7a492",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call007-block07.npz",
+      "archive": "sana-projection-capture-20261202/call007-block07.npz",
+      "bytes": 165990,
+      "sha256": "506abb1ff03da3d2c09c0c6c9773e424eaf949afb6fc353658e324c628f97d0c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call008-block08.npz",
+      "archive": "sana-projection-capture-20261202/call008-block08.npz",
+      "bytes": 166132,
+      "sha256": "087f33073a607e4676b0384443d5c34d50ed50706aa9d78de16452d229618efd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call009-block09.npz",
+      "archive": "sana-projection-capture-20261202/call009-block09.npz",
+      "bytes": 165871,
+      "sha256": "8f65483bd5d5be6f855c881b38539d631553fda3d2688d8dea1e35d9050b17e5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call010-block10.npz",
+      "archive": "sana-projection-capture-20261202/call010-block10.npz",
+      "bytes": 165915,
+      "sha256": "dad1425cfdcd0c86df984859f334d45a34b902510bf970eef4ab96bff50a6c97",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call011-block11.npz",
+      "archive": "sana-projection-capture-20261202/call011-block11.npz",
+      "bytes": 165711,
+      "sha256": "ea0e826e5fbf7504eb3582757891750fc9875264124281084cba9014ceb782d0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call012-block12.npz",
+      "archive": "sana-projection-capture-20261202/call012-block12.npz",
+      "bytes": 165854,
+      "sha256": "072b4a8b11eaca154fcc56e189b9d02f8b7fbcb9bef4fb4e5593eaee35ae2973",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call013-block13.npz",
+      "archive": "sana-projection-capture-20261202/call013-block13.npz",
+      "bytes": 165834,
+      "sha256": "f38dd94da60aaf4b1d4cb1b35fc91ca97ea4c1dbf6804e0422330b81f7f9aef6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call014-block14.npz",
+      "archive": "sana-projection-capture-20261202/call014-block14.npz",
+      "bytes": 165945,
+      "sha256": "f176ecb5f71ad7e3e89a725a0181082f2e23950c8ef77817f0f9c2ce8b60f62a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call015-block15.npz",
+      "archive": "sana-projection-capture-20261202/call015-block15.npz",
+      "bytes": 165828,
+      "sha256": "6552a4d66141623c2badb8e9b9980c19ee48e13cb6536f279347aa6e9fb1496c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call016-block16.npz",
+      "archive": "sana-projection-capture-20261202/call016-block16.npz",
+      "bytes": 165690,
+      "sha256": "19f620499cdf1765b2f073b3fab20499392d3ec8a8fcf96c86ef798cd1da946b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call017-block17.npz",
+      "archive": "sana-projection-capture-20261202/call017-block17.npz",
+      "bytes": 165862,
+      "sha256": "9804c2e7e91e235c3bb03edd8041c7ba00c42ba3beda315ddc96ef5bb5a326e0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call018-block18.npz",
+      "archive": "sana-projection-capture-20261202/call018-block18.npz",
+      "bytes": 165877,
+      "sha256": "c719a9d3f4760adf4adee4a079c7acf1c1e7de3fc39e268b73bde6d4af093909",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call019-block19.npz",
+      "archive": "sana-projection-capture-20261202/call019-block19.npz",
+      "bytes": 165990,
+      "sha256": "e1e5d8c97394157bb6651f24c50ebd19abdf8c206bc8aa523deb16996244e7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call020-block20.npz",
+      "archive": "sana-projection-capture-20261202/call020-block20.npz",
+      "bytes": 165956,
+      "sha256": "a44f36834953a7ba834824ad214d1093e4bb23956f071ad7945e5a33292c3ac5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call021-block21.npz",
+      "archive": "sana-projection-capture-20261202/call021-block21.npz",
+      "bytes": 166054,
+      "sha256": "af99dbdb090b0dc95ac0533c19c45471cff6dd8c316ba12d840a3a8c0639a8c7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call022-block22.npz",
+      "archive": "sana-projection-capture-20261202/call022-block22.npz",
+      "bytes": 166135,
+      "sha256": "95951ad6448b51198ba84c694c383565e3699e146652a61776a98c03d7756e1f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call023-block23.npz",
+      "archive": "sana-projection-capture-20261202/call023-block23.npz",
+      "bytes": 166357,
+      "sha256": "fe3a95f6c3e711106e2a0c6d3af16f2c64e44ff22bcbcd6bba021be780a63137",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call024-block24.npz",
+      "archive": "sana-projection-capture-20261202/call024-block24.npz",
+      "bytes": 166714,
+      "sha256": "2ea24e53aaded3415fdb98881c1e3f728f9bd0c8d3deb4073e9acabafccddcc9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call025-block25.npz",
+      "archive": "sana-projection-capture-20261202/call025-block25.npz",
+      "bytes": 167248,
+      "sha256": "97fd983c646166b6659c50cf0d7785a5ad9c285489571680bf9b1a064d05e4f2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call026-block26.npz",
+      "archive": "sana-projection-capture-20261202/call026-block26.npz",
+      "bytes": 167533,
+      "sha256": "30379b4017d2deb1c3273ca7d106d90abc8bcebb22145c56d3bd651cccccaea3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call027-block27.npz",
+      "archive": "sana-projection-capture-20261202/call027-block27.npz",
+      "bytes": 167082,
+      "sha256": "25d452880193f12f70db00fe17a019b80c2fae8d59b19b17af3f7ee46233a359",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call028-block00.npz",
+      "archive": "sana-projection-capture-20261202/call028-block00.npz",
+      "bytes": 168168,
+      "sha256": "646b330ebe16cbc2b070624c3b718ee596d63f12c6d893c4a5c21670167b980b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call029-block01.npz",
+      "archive": "sana-projection-capture-20261202/call029-block01.npz",
+      "bytes": 166176,
+      "sha256": "ce8ae6b682a67705f0f4fa1b0b54cde09d8e3e037f61ddf828e9b91fa69a86f8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call030-block02.npz",
+      "archive": "sana-projection-capture-20261202/call030-block02.npz",
+      "bytes": 165896,
+      "sha256": "07eca8a51876736d9256394b96d3da95ea648dcc62704a6c217d7ce31f2a10f8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call031-block03.npz",
+      "archive": "sana-projection-capture-20261202/call031-block03.npz",
+      "bytes": 165906,
+      "sha256": "f7d4e7d740d1d960048f639d111c4aea17bc9b816d3d653d81f24fb8371c84f6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call032-block04.npz",
+      "archive": "sana-projection-capture-20261202/call032-block04.npz",
+      "bytes": 165786,
+      "sha256": "611ff7f44f8daecfaf0b5182683cf9c9b9aa80356c8835e997f2c431658db4b8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call033-block05.npz",
+      "archive": "sana-projection-capture-20261202/call033-block05.npz",
+      "bytes": 165501,
+      "sha256": "63c2ab63fd7c0ba708be9aff701063e50e2941191ad431d518d04a2a58a21b8e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call034-block06.npz",
+      "archive": "sana-projection-capture-20261202/call034-block06.npz",
+      "bytes": 165672,
+      "sha256": "3785f869d6e610b1d31d8420610aa943de249d8b59eb7667238bc8cb44de39f3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call035-block07.npz",
+      "archive": "sana-projection-capture-20261202/call035-block07.npz",
+      "bytes": 165688,
+      "sha256": "119e002db0a6148f4c14352c255fcf352500cb5807a84e7687bacd8bf797faf7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call036-block08.npz",
+      "archive": "sana-projection-capture-20261202/call036-block08.npz",
+      "bytes": 165679,
+      "sha256": "4c9a4f292c2152cd7481034e66b319d182321bb5d7cfd0c0f45bc77254ce0c0b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call037-block09.npz",
+      "archive": "sana-projection-capture-20261202/call037-block09.npz",
+      "bytes": 165709,
+      "sha256": "6269b55593b8ae08558febdeadcb95135dbfc15ddc806b32010fe4569c3cf365",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call038-block10.npz",
+      "archive": "sana-projection-capture-20261202/call038-block10.npz",
+      "bytes": 165483,
+      "sha256": "fd84c7c9f19d8790426d9b81ce63b9f8efed2dd3e9b407917dba41798a370d51",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call039-block11.npz",
+      "archive": "sana-projection-capture-20261202/call039-block11.npz",
+      "bytes": 165740,
+      "sha256": "96272a6761574aff971c6ced8502ef55dc33a38437fd01878ba8582c14e00479",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call040-block12.npz",
+      "archive": "sana-projection-capture-20261202/call040-block12.npz",
+      "bytes": 165800,
+      "sha256": "eea541e20043ec5f6067143caa30e0f9b471560655ea4c5f37d78ffe9cd48496",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call041-block13.npz",
+      "archive": "sana-projection-capture-20261202/call041-block13.npz",
+      "bytes": 165533,
+      "sha256": "2e1f786f78b3bc5c8796ed44a08d8f3b7f513f893b318ea835595c6a33ab022b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call042-block14.npz",
+      "archive": "sana-projection-capture-20261202/call042-block14.npz",
+      "bytes": 165672,
+      "sha256": "61a6562842b48d08257c7ed97c6eb97463ad5291cfe24aae30ea2de4d742e963",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call043-block15.npz",
+      "archive": "sana-projection-capture-20261202/call043-block15.npz",
+      "bytes": 165708,
+      "sha256": "f7694a8f4ba6f4627e9f27cce4f2145923b53518a89daada92cbebfbcb2e2747",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call044-block16.npz",
+      "archive": "sana-projection-capture-20261202/call044-block16.npz",
+      "bytes": 165496,
+      "sha256": "321e5e396702446447acb9e3958471727e6a933acd740336e0c082859ca023ad",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call045-block17.npz",
+      "archive": "sana-projection-capture-20261202/call045-block17.npz",
+      "bytes": 165570,
+      "sha256": "71adf1eed2fe231947dff4d3bf10faf8713f265015b03c9c48cba8efdd65704e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call046-block18.npz",
+      "archive": "sana-projection-capture-20261202/call046-block18.npz",
+      "bytes": 165577,
+      "sha256": "b301aedd188dcb6acd669476791856b6e68ed9239540653dbf179956a980903e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call047-block19.npz",
+      "archive": "sana-projection-capture-20261202/call047-block19.npz",
+      "bytes": 165690,
+      "sha256": "7f5fc6c1c4a35a5075d639de8f87d7e5091441e6449a6ded52ddf2de8d2b6636",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call048-block20.npz",
+      "archive": "sana-projection-capture-20261202/call048-block20.npz",
+      "bytes": 165709,
+      "sha256": "d3247fbc7b093c4bdf2f6d8f3cb0cede6468e8014b202fc241fb0432e480ce78",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call049-block21.npz",
+      "archive": "sana-projection-capture-20261202/call049-block21.npz",
+      "bytes": 165887,
+      "sha256": "7f83e7a45d2b9f294ccf2964a1f766203674ed6e96c2f507c12566a9aa2d64d9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call050-block22.npz",
+      "archive": "sana-projection-capture-20261202/call050-block22.npz",
+      "bytes": 165840,
+      "sha256": "721945a89ec374a24e857adb7fceecae6bd5b60bfa28dbf3148ed495dea87fee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call051-block23.npz",
+      "archive": "sana-projection-capture-20261202/call051-block23.npz",
+      "bytes": 166040,
+      "sha256": "28c0826eae89dd063066b2aaf625a7ee634857112366edc731e7539f3c34406a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call052-block24.npz",
+      "archive": "sana-projection-capture-20261202/call052-block24.npz",
+      "bytes": 166180,
+      "sha256": "b362c0092e7981125287bd5415c088e5adff5f89c7406ee34e54a21405cae6ed",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call053-block25.npz",
+      "archive": "sana-projection-capture-20261202/call053-block25.npz",
+      "bytes": 166412,
+      "sha256": "e7146d2ce02c232a2382c45f6ef873d7e00f5d8863597e63bc19e420e200f8e6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call054-block26.npz",
+      "archive": "sana-projection-capture-20261202/call054-block26.npz",
+      "bytes": 166579,
+      "sha256": "df5ff3fc829e5816e03b7e7bbfa79f32e6a4be0bfb3eb79ec628c3af0a52f59d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/call055-block27.npz",
+      "archive": "sana-projection-capture-20261202/call055-block27.npz",
+      "bytes": 166741,
+      "sha256": "866e250743c4bd3d1cf8c75c96a45a5fe0b50e7083b8f356a7b85a53b8e4b6a1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/installed_sana_transformer.py",
+      "archive": "sana-projection-capture-20261202/installed_sana_transformer.py",
+      "bytes": 25256,
+      "sha256": "a6a5f3abe9e912c79ee5ab5e2cbe0f4b6a07b31f11cffc77e95712c8a58d7188",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/latent.npz",
+      "archive": "sana-projection-capture-20261202/latent.npz",
+      "bytes": 121582,
+      "sha256": "56c09c296a777dbf52a3785831b5a800760902664452652ba2626cd3a0ffb45d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-projection-capture-20261202/repeat-latent.npz",
+      "archive": "sana-projection-capture-20261202/latent.npz",
+      "bytes": 121582,
+      "sha256": "56c09c296a777dbf52a3785831b5a800760902664452652ba2626cd3a0ffb45d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call000-block00.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call000-block00.npz",
+      "bytes": 380074,
+      "sha256": "b530ea0e8869b251f80a0a6fd37aa490fddd0f232bd2abe7285ae9281b4f6941",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call001-block01.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call001-block01.npz",
+      "bytes": 378066,
+      "sha256": "08bf1d2e6817fadc8cfc7c1e89af20a82f76e5202f5f8ed7e622f19bfc2d9d67",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call002-block02.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call002-block02.npz",
+      "bytes": 382857,
+      "sha256": "c384eeef9cf9fb072f2f4d910e297e04b252fdec46787a0736aa69bfe61aaa2a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call003-block03.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call003-block03.npz",
+      "bytes": 382008,
+      "sha256": "0e0067ed54a86f6a92b407351f208618c86f8a9a5de13a9968de8a18b76b0a9b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call004-block04.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call004-block04.npz",
+      "bytes": 377008,
+      "sha256": "592dbe8cbeb7c332ff6a214d6b60cabde10ca09bee541234becd93fc60c79c7d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call005-block05.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call005-block05.npz",
+      "bytes": 379152,
+      "sha256": "6c10260a11df24480863c07a292f64f8761ea4334f4f846dcb9f987b9c03e4b6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call006-block06.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call006-block06.npz",
+      "bytes": 376212,
+      "sha256": "a573116df89d47cae8c8bbab845446899e6b542dbf7b3aff0c842c39da45253e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call007-block07.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call007-block07.npz",
+      "bytes": 377078,
+      "sha256": "5f61fecef1e5c830d3b8b6c49617b4a24a45dc74ee3cd460b36e91fbddb164ce",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call008-block08.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call008-block08.npz",
+      "bytes": 378895,
+      "sha256": "7f810ec9991eec0d2f524ae5c44a6255b3cbe60289eaa4498e5a2718c1d65f11",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call009-block09.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call009-block09.npz",
+      "bytes": 379272,
+      "sha256": "fad6c0a111210bff3407fae24c45566419fa64b439946de24f297d8f847df187",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call010-block10.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call010-block10.npz",
+      "bytes": 382050,
+      "sha256": "b6bc670ea04aca8047712d1331098152f1cdecdd4015b234b90ad536f6255051",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call011-block11.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call011-block11.npz",
+      "bytes": 384134,
+      "sha256": "77ca76ba23b4f1677ac71b8bfa77c7e3d0cef756ec8eed3fe78abdce4f9d4c9c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call012-block12.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call012-block12.npz",
+      "bytes": 386781,
+      "sha256": "309da3b66ee1c30a5e4d17f57cc3dfacf6a4bf447af16adecd5fcc7b08d19c7c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call013-block13.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call013-block13.npz",
+      "bytes": 382436,
+      "sha256": "6832fc82af6e41b9a1852811342e0f083ad4aaf98a7ca2af92f43bb713e067d5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call014-block14.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call014-block14.npz",
+      "bytes": 385950,
+      "sha256": "d4f0cf2e66f53678f59102737eaeb3cd6a088548cd623f6ba72f4ae6ef63bb85",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call015-block15.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call015-block15.npz",
+      "bytes": 387571,
+      "sha256": "a79611881a3020c0914d87e622215c82bc70530c5101eea09d5589c51f6cf863",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call016-block16.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call016-block16.npz",
+      "bytes": 385453,
+      "sha256": "466c41c2aac67b815c489aba95192d41e79cd6eeb7d31c1081af3bd02f0b37f3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call017-block17.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call017-block17.npz",
+      "bytes": 382534,
+      "sha256": "3a0e7d9b487a8d8ea39fb023855568843f4b0e77d28eb8d275dd6e51cc1dfe8c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call018-block18.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call018-block18.npz",
+      "bytes": 381593,
+      "sha256": "4521f173f3ec993a61b1d5ff7f9d1f2e9579fdd44b38833aa9a268763e53c73c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call019-block19.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call019-block19.npz",
+      "bytes": 383590,
+      "sha256": "6e230b98072094eac0f093498251ca8687e6a8b3932f1ef521e7557aa3fc7092",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call020-block20.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call020-block20.npz",
+      "bytes": 384578,
+      "sha256": "3cf7cb1d51ff190f75355e62505d8079970789ff33a442615490801373884cf5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call021-block21.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call021-block21.npz",
+      "bytes": 391496,
+      "sha256": "ad20ccccf703c1870cb6de11b7688e308fdbbe49f45e5641c4758d4d3ef1e1a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call022-block22.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call022-block22.npz",
+      "bytes": 386095,
+      "sha256": "8206f5aa660c5c693cc9b440e189157a683e7d3b37d7f857698b0fd553c4304e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call023-block23.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call023-block23.npz",
+      "bytes": 379545,
+      "sha256": "16f2991e7d8b73a5099526a987e61c4ce145b1da291b22912274c0e162595975",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call024-block24.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call024-block24.npz",
+      "bytes": 376895,
+      "sha256": "42061516706467f2b5bfabac9d0e779e5e758de7cfe54378fe2946c8cc556c32",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call025-block25.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call025-block25.npz",
+      "bytes": 367974,
+      "sha256": "95e6ba481cd2a7433befb576e9767383341ce17c319ca0caac3312b8dc36b406",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call026-block26.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call026-block26.npz",
+      "bytes": 366048,
+      "sha256": "14ee800319f941645f471e4d669a8a267b9c0b378f0bc327984657f6a09bb9b0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call027-block27.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call027-block27.npz",
+      "bytes": 362952,
+      "sha256": "180a68f52c4acb7340833cce1e294e65f46aa507f21126addcf7220b4266768a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call028-block00.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call028-block00.npz",
+      "bytes": 394417,
+      "sha256": "5af908919c20488d8db00d81418ac7a09a63d78a7604ee22bef5518c14519c63",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call029-block01.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call029-block01.npz",
+      "bytes": 398904,
+      "sha256": "3d9329f692c804c37e2aac5d1702e0a5d13c7e497e4f0bb521afc5127acef86a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call030-block02.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call030-block02.npz",
+      "bytes": 392566,
+      "sha256": "d9425d904299ff5c32d50b7bb9f6a9f438ace73d2dd086368c03b855b1b296de",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call031-block03.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call031-block03.npz",
+      "bytes": 391621,
+      "sha256": "11d40ebaf56c98c31f68ccde7ef23a613335df1684ba03eda64bc20070341e89",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call032-block04.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call032-block04.npz",
+      "bytes": 390974,
+      "sha256": "ad1338581d6b2d978ea2da6a20677f3b95c8ee3ab92439a6a90a67064ac1e0b5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call033-block05.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call033-block05.npz",
+      "bytes": 386582,
+      "sha256": "91cdd7246caae797c89b106c3be9c808eaad2fa8e1e8fb9f1c7a13d777c0eb35",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call034-block06.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call034-block06.npz",
+      "bytes": 382895,
+      "sha256": "16dd199ce8fdf642f55afe03bdcff7c2af0a728295a498bfea10dadb583d33be",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call035-block07.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call035-block07.npz",
+      "bytes": 381473,
+      "sha256": "8dc634efb1981b9af14584cc3b2ffe68582ada51f6ab3816180e1a8851c4bded",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call036-block08.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call036-block08.npz",
+      "bytes": 378574,
+      "sha256": "8e52fe46cdbd5a0a45aef8af0661aa19cb0aff8b54e97ee6c926c20c3c9fd937",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call037-block09.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call037-block09.npz",
+      "bytes": 388088,
+      "sha256": "89fc3cbf5445f17b97ce06656a24ac462db2e24d1c21122091a79ecbdd472f47",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call038-block10.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call038-block10.npz",
+      "bytes": 381926,
+      "sha256": "caee13ffcf4a6353d255eb1f5301c5d5dd9d3d83789e1764b6ac9979aa4b0e32",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call039-block11.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call039-block11.npz",
+      "bytes": 387716,
+      "sha256": "e047f9f82317f8d148c150c14b5f38c0ae6ea61fa1f8e4096038be147880e986",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call040-block12.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call040-block12.npz",
+      "bytes": 385427,
+      "sha256": "1068dc3575258d11e5d537d799a0a81917795bea3f7b6d27417812c02ef55f77",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call041-block13.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call041-block13.npz",
+      "bytes": 382687,
+      "sha256": "38417ec320cf07728b44d0070b51b00963f4d23d820101734978965a97c525d1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call042-block14.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call042-block14.npz",
+      "bytes": 383966,
+      "sha256": "4700e7ddd755f13f4ec58c1bbc64863e50d634e2606ee383523fb743f02982ba",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call043-block15.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call043-block15.npz",
+      "bytes": 385334,
+      "sha256": "a805cd2fbf460045bfabfcbdc0e3fdaf6b000f67654261e34e61a40bd23d5ae1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call044-block16.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call044-block16.npz",
+      "bytes": 387027,
+      "sha256": "77267cb6533c9496e14f0e0bb8796536e24dea63de1e1196a4791604cdbc1128",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call045-block17.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call045-block17.npz",
+      "bytes": 388414,
+      "sha256": "dffb05db78953d0d3f298df696ee84e4f5c639f219bb9d43d69cab8ce3d47d2d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call046-block18.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call046-block18.npz",
+      "bytes": 387110,
+      "sha256": "6333eea56efc5fcc0e2c497a497a69ccef2a420f17e5b2c2e86aa08b9367f2b0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call047-block19.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call047-block19.npz",
+      "bytes": 390004,
+      "sha256": "ee3959711c909ea52ca4d822cc7f9026a0ffc2d7ea116c11a6d2132eecb3c3d8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call048-block20.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call048-block20.npz",
+      "bytes": 389863,
+      "sha256": "0441de249985dbdc8c9778fccc2e4a59cb04dfb1ea57272a43a1e8eac444ec51",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call049-block21.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call049-block21.npz",
+      "bytes": 390440,
+      "sha256": "04700a4961ba3f806eb0290db6df0cc7c9e4f43365eaaf3581d39b7255ec45ca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call050-block22.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call050-block22.npz",
+      "bytes": 385086,
+      "sha256": "e576dc3abd5287a416cf2a9fa07e7c64e9e3147ff640ea3e284d891cbad6373d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call051-block23.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call051-block23.npz",
+      "bytes": 386955,
+      "sha256": "6bbe6f6d75ea4b3f3a4ab2508c806c859c61d4c3011ffe4725e475ef6d3c8d50",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call052-block24.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call052-block24.npz",
+      "bytes": 384125,
+      "sha256": "659e3ff242e3490f1a78f97d13c3c7bac14cec0a96e79b18fd32dd0165b90295",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call053-block25.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call053-block25.npz",
+      "bytes": 383996,
+      "sha256": "034b0ebc3e97ad2133e7daba99cfa9672c28ffdf85e524af5440195f82b2b14b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call054-block26.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call054-block26.npz",
+      "bytes": 379976,
+      "sha256": "57f549fd8090cf7cefc205c6f44247f1d5c383704f979638428c7b00b9a8662b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/call055-block27.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/call055-block27.npz",
+      "bytes": 363897,
+      "sha256": "bfb234a9e95056238c53c15b2a8fbc1b8ffa36d3248ccdefff1dfa8d7baf9327",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight00-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight00-metadata.npz",
+      "bytes": 1538,
+      "sha256": "82e359ef013f2629996fa4b37a87e4c4122e99834cf3bd1a871dc4f0a327e823",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight01-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight01-metadata.npz",
+      "bytes": 1557,
+      "sha256": "74337f7caa13973d4e8973e1925bdd29cfb6309fb8d8c753d88b135f15a5baa9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight02-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight02-metadata.npz",
+      "bytes": 1541,
+      "sha256": "ce51a31823cfa69fa4d9838409e029c090c8443f28103440fe4692d68e012ad5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight03-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight03-metadata.npz",
+      "bytes": 1544,
+      "sha256": "a30f42ce2ae90d06e9f01df1875ebe59fd0a0370b25576aadf71a7555287c2a0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight04-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight04-metadata.npz",
+      "bytes": 1540,
+      "sha256": "5b7bd2d8b620fdca7549e682d10d0c3fe1eb50d6bb6eb39a38470d51cf1014d4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight05-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight05-metadata.npz",
+      "bytes": 1541,
+      "sha256": "78c1e427aef7630a23d10758f8ec64e7e2a3581d5a03829ef59aab53789548b4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight06-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight06-metadata.npz",
+      "bytes": 1536,
+      "sha256": "9dd6449683e8bb8abdfa514375faa5531db303680eab937f0fa0add24da847b0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight07-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight07-metadata.npz",
+      "bytes": 1542,
+      "sha256": "a469b4241e581f111351d14f93271affa87e80f241ad2dcf924b113d666e904f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight08-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight08-metadata.npz",
+      "bytes": 1552,
+      "sha256": "5ce67e5d887af33bcb1507af6a29b5c972de84ca2c86170bb943dbc087a1fbce",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight09-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight09-metadata.npz",
+      "bytes": 1550,
+      "sha256": "e87e74f19b4eccc1034f2349fd135ca7e0303680cf1337ca52029e56cd3d9946",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight10-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight10-metadata.npz",
+      "bytes": 1563,
+      "sha256": "7e4efe034832445389e66d57dbbe7a2560bc23446c22f20709be380113a11eae",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight11-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight11-metadata.npz",
+      "bytes": 1550,
+      "sha256": "d9e64e6f5ad776c56f7e8d1d50817c3ad5fb912816178abdac105fcfbfa84c80",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight12-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight12-metadata.npz",
+      "bytes": 1553,
+      "sha256": "3e90b8dbd41992f67ec300a445ae92aec337f2acfd1b463cd8792464536f0524",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight13-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight13-metadata.npz",
+      "bytes": 1553,
+      "sha256": "a43ebd294193c5ff321855685842184c0a0badb13a62221e7ee7d553c13cd30f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight14-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight14-metadata.npz",
+      "bytes": 1561,
+      "sha256": "9b4ca32ad0920a80ca3b0945f2fdb2110474563f0dce8351b759cc23394d7495",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight15-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight15-metadata.npz",
+      "bytes": 1553,
+      "sha256": "11bbd8980f8372e4ddaf62e59db1825f7dd64165e09fec6a749de50038fb1824",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight16-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight16-metadata.npz",
+      "bytes": 1547,
+      "sha256": "b4c38d0decd3143020fc4cc9ed0040466a135e6106119c412eae76b178bca7f5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight17-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight17-metadata.npz",
+      "bytes": 1570,
+      "sha256": "e5ac55d0f5abf6088c61a51c839f00ff62ac87110c71fc6f353704d23671b640",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight18-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight18-metadata.npz",
+      "bytes": 1559,
+      "sha256": "4d6429cfb8bc3c7b59664c44f6eb25ee6692d7ee7c45ba67a72ee7821471cd7f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight19-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight19-metadata.npz",
+      "bytes": 1546,
+      "sha256": "2dce1cb32e211087114e54cb2b77da47889a6fa7d7f8d3880aded4948d68a490",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight20-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight20-metadata.npz",
+      "bytes": 1539,
+      "sha256": "dbdc93cf19697546eb25772f0af668ed28dbd995172e58d47b7c3c0fef38fa8c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight21-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight21-metadata.npz",
+      "bytes": 1549,
+      "sha256": "1b90696cd992776e2d12e06707560db040fc70aa359127e3d04a505b33417865",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight22-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight22-metadata.npz",
+      "bytes": 1531,
+      "sha256": "e0a364efb97c04f046eb43dfd0c0e518ea8bf8f01c68bd086fca4756ab509724",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight23-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight23-metadata.npz",
+      "bytes": 1507,
+      "sha256": "0529df9bcecd062c25bc0214c3ac18f7b715bbd77cf5d604a525160a7768ba1f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight24-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight24-metadata.npz",
+      "bytes": 1520,
+      "sha256": "80c33ab0a300505ebbe3f0b9373edc3628e27278db828733fe55ec75e1848007",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight25-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight25-metadata.npz",
+      "bytes": 1510,
+      "sha256": "3c5508949a589992120db97aefdb87374f7702f5f5ebaa69599d19998da4c019",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight26-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight26-metadata.npz",
+      "bytes": 1549,
+      "sha256": "09ab9ac7910059ded7e15ca6e55ab5603ec59324d5584f024d532eca0fd1aded",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-stochastic-projection-with-baseline-20261202/weight27-metadata.npz",
+      "archive": "sana-stochastic-projection-with-baseline-20261202/weight27-metadata.npz",
+      "bytes": 1565,
+      "sha256": "334bb8937ae29262a2ad993d2fe62f08be9014c95c36b4d5a06c7e69e1daa8c1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/fresh-independent-audit.json",
+      "archive": "checks/fresh-independent-audit.json",
+      "bytes": 1417,
+      "sha256": "4e56e96055348355084bc20763b8423a1877a42dc4ca216e23acad1b4ecf7d57",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/fresh-independent-audit.log",
+      "archive": "logs/fresh-independent-audit.log",
+      "bytes": 1785,
+      "sha256": "2c4062c4c105496c7830497fe0f1142477ebb5cf2422c6bc6526f17072da2eb6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/stochastic-projection-tests.log",
+      "archive": "checks/stochastic-projection-tests.log",
+      "bytes": 99,
+      "sha256": "5606112a0e009448d36801fdb1eab84babfeaa41daa938452464ee7551d75e3e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/baseline-stochastic-regression.json",
+      "archive": "checks/baseline-stochastic-regression.json",
+      "bytes": 115,
+      "sha256": "80d349d4836721b564a6e9e910f58c98248bd62186a4ebf714225b4026c40756",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
