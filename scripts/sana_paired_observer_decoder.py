@@ -15,6 +15,7 @@ from activation_pilot import ROOT, ENGINE, digest, revision, write_json
 from decoder_trial import run
 from modern_models import SANA
 from paired_filter_context import routed
+from paired_integer_observer import FORMATS as INTEGER_FORMATS
 from sana_bilinear_decoder import SOURCES as BASELINE_SOURCES
 from sana_decoder_feedback import metrics
 from winograd_decoder_pilot import eligible
@@ -33,6 +34,7 @@ SOURCES = tuple(
                 "encoded_block_products.py",
                 "paired_error_model.py",
                 "paired_error_metadata.py",
+                "paired_integer_observer.py",
                 "coefficient_codecs.py",
             )
         )
@@ -44,6 +46,19 @@ CASES = (
     ("auto-r1-dyadic3", "auto", "dyadic3"),
     ("auto-r1-pot", "auto", "pot"),
 )
+
+
+def selected_cases(formats):
+    if (
+        not formats
+        or len(set(formats)) != len(formats)
+        or any(
+            format not in ("fp32", "pot", "dyadic3", *INTEGER_FORMATS)
+            for format in formats
+        )
+    ):
+        raise ValueError("nonempty unique known observer formats required")
+    return (*CASES[:2], *(("auto-r1-" + format, "auto", format) for format in formats))
 
 
 def validate_controls(reference, report):
@@ -111,9 +126,11 @@ def main():
     parser.add_argument("--engine-library", type=Path, required=True)
     parser.add_argument("--fixed-controls", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--observer-formats", nargs="+", default=["dyadic3", "pot"])
     args = parser.parse_args()
     if min(args.count, args.tile_batch) < 1:
         parser.error("positive count and tile batch required")
+    cases = selected_cases(args.observer_formats)
     if revision(ROOT)["dirty"] or revision(ENGINE)["dirty"]:
         raise ValueError("committed clean sources required")
     torch.set_num_threads(4)
@@ -182,7 +199,7 @@ def main():
             "minimum_outputs": 128,
             "rank": 1,
             "margin": 1,
-            "formats": ["dyadic3", "pot"],
+            "formats": args.observer_formats,
             "zero_aware": True,
             "TF32": False,
         },
@@ -190,7 +207,8 @@ def main():
             "Known filters and a low-rank/block-diagonal surrogate; no strict local-error guarantee",
             "Live source encodings and both observers are charged; only selected receiving products execute",
             "Weight-only FP64 preparation and the source-scale numerical oracle are not finite hardware implementations",
-            "Compact metadata decodes to FP32 temporaries; weight/descriptor sharing is disabled",
+            "POT/dyadic metadata decodes to FP32; integer metadata executes in INT64 with FP32 group postscaling; sharing is disabled",
+            "E7 reuses quantizer normalization but its subtraction/rounding/conversion and storage remain charged",
             "Logical materialization counters do not prove2MiB buffer fit or a bank schedule",
             "CUDA execution is not target timing/energy; reused native inputs are not pristine holdout task quality",
             "Different batch shapes can change inverse-transform FP32 rounding; old fixed controls are compared explicitly",
@@ -212,7 +230,7 @@ def main():
     if not layers:
         raise ValueError("no eligible decoder convolutions")
     contexts = {"original": lambda row: nullcontext()}
-    for label, mode, format in CASES:
+    for label, mode, format in cases:
         contexts[label] = partial(
             routed,
             layers,
