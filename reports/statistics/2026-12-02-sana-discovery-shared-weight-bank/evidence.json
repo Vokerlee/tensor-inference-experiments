@@ -1,0 +1,2650 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/arrays.npz",
+      "bytes": 34288094,
+      "sha256": "697a73c42b42fcfd51f04317fce77a23a6a492db3b383d353dc26bf1e1d78974",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000001.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000001.npz",
+      "bytes": 2548,
+      "sha256": "3e57cf69f46e07a69bdb00bb46031456d6407c568642b89fe50cf239ab6504b9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000002.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000002.npz",
+      "bytes": 7914,
+      "sha256": "4bf2710991056d9878c77b778c457307999fb630c59725d48e3157cd6f7ab616",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000003.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000003.npz",
+      "bytes": 29513,
+      "sha256": "8604b06f3f4b9faaee69bd915bb88ba116d8f284d6afabc97af43e6248887665",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000004.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000004.npz",
+      "bytes": 29847,
+      "sha256": "4544310a882f435741b9850abb66c684dd3ac8fdf0fc05798c6d6fdca3f6df40",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000005.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000005.npz",
+      "bytes": 28548,
+      "sha256": "b393cf86d587a7c2a74a76f447a28605556db518379a1197060aa7d5f711f22c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000006.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000006.npz",
+      "bytes": 29952,
+      "sha256": "4eb22963c89a6f7d6827162ead31a432b0c3e908449950b7f0b1a62662e518d0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000007.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000007.npz",
+      "bytes": 29205,
+      "sha256": "842fe109286e7be2c028e00051049a84c1ff7e2aa8d4ae0660bc70e5a05eab62",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000008.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000008.npz",
+      "bytes": 29946,
+      "sha256": "18c72d8ce0302760974b811711b62d4b27d9cf52d8865962ac36304642ce2620",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000009.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000009.npz",
+      "bytes": 28741,
+      "sha256": "6b06dd8bd8eadf78f9415e53721e08cf8a7ac2a800e73d9af31a194cce18a1e0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000010.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000010.npz",
+      "bytes": 115154,
+      "sha256": "4d104e4321b264a433c2a510137a38f0856a05d8b880299692d5e74fe34b3e4d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000011.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000011.npz",
+      "bytes": 118204,
+      "sha256": "0895a9127af9f89e4d80dbf1b00570b7bdeb172170fdeff2e91e769174cf1227",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000012.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000012.npz",
+      "bytes": 114316,
+      "sha256": "183f5f51d8ff1dd640fcb118e408a7bf90be92d6ff5b1e8f71c03c8080b098f6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000013.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000013.npz",
+      "bytes": 117113,
+      "sha256": "d387182597517aa00bf7ce2a3d0f1fdae1f9ef16253a07ef0fe5b7d81bbb2bc5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000014.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000014.npz",
+      "bytes": 114195,
+      "sha256": "487956f328dc9f8d2c3d41807eb3d40767091e4d8cb65be079cbd8d879aed01f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000015.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000015.npz",
+      "bytes": 116725,
+      "sha256": "b2239bca54fb7c14a673d6f977e542aedaec6df85cc92f26a9ccf185a2a4774d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000016.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000016.npz",
+      "bytes": 116953,
+      "sha256": "cb9386e43b1d289b19628f84f3c60972f38d1f142ecf5b1b93681d40bdb380b4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000017.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000017.npz",
+      "bytes": 470379,
+      "sha256": "51ac661b34485042d01d13ee41092519f74a85d2e0795d8f00bd5bc5c7993f7f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000025.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000025.npz",
+      "bytes": 2530,
+      "sha256": "706cc281d4b325f0b014d280efb3b9a078f085fb3a2789347ddf2a4b9858f1e4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000026.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000026.npz",
+      "bytes": 8128,
+      "sha256": "22fbaecbc58a1052c278e1aaace64688d28f47930471e4d55d781f717c8acb82",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000027.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000027.npz",
+      "bytes": 30311,
+      "sha256": "631774c4d24356054cc4380608ab4f52270839a210d9237386c7bb485d0780a9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000028.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000028.npz",
+      "bytes": 30250,
+      "sha256": "679fbabd00e380869074399961410e160dc981df4e346b295206711f778dc0cd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000029.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000029.npz",
+      "bytes": 28911,
+      "sha256": "8cbd210a6c101b6e2b04bda83a22aa7e628ac1507f5cffafa1e6b9766f284739",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000030.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000030.npz",
+      "bytes": 30174,
+      "sha256": "d9da24706edf8d2e2861ecb594308c8733f57d2c09add1401ac46316c35d59e2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000031.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000031.npz",
+      "bytes": 29127,
+      "sha256": "5ab8d11624e5b2301e3c33cb3957f660507013cc8988cf2782a46530fd0cc546",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000032.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000032.npz",
+      "bytes": 30189,
+      "sha256": "4718c3a834bbbb4ba1235fd00e804c16299bd9799175aad8432da5c4f5556662",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000033.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000033.npz",
+      "bytes": 28854,
+      "sha256": "e3193b99e60012f1daa7848486f41c46a11e157422f287298b8cc3dda41b7365",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000034.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000034.npz",
+      "bytes": 117932,
+      "sha256": "4cc6984e451830190c58ff030dc40ab62c218353536291bb866867bf118297cf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000035.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000035.npz",
+      "bytes": 118793,
+      "sha256": "b08687236478a502a30e88fb9efcd5a5526da0c3baa783f434a248e40844c89a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000036.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000036.npz",
+      "bytes": 115121,
+      "sha256": "554733a8149ef3206720db402e8e541fe89c024d640cbec6e7b2e2fd3da8b623",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000037.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000037.npz",
+      "bytes": 118494,
+      "sha256": "262385473981177702e3e12cebf0bffb0431dc88d6ec95efa76bc6b9a7767548",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000038.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000038.npz",
+      "bytes": 115482,
+      "sha256": "b0ba3b733ac7ae229ab6197b01b55dccbc1432da6d91ff574e9d6c8505e882eb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000039.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000039.npz",
+      "bytes": 118462,
+      "sha256": "6b585e076217fe177e63e522c04b9bf876f05166e6376f9a60e8824594f1b425",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000040.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000040.npz",
+      "bytes": 117920,
+      "sha256": "c13c01e06c3adcb10343b9216fc501f524a79cec8903474920001fe261daae01",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000041.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000041.npz",
+      "bytes": 470491,
+      "sha256": "e6acd13ef16c8cd5b58c8ad366dbe9be24ff8604181a9d84e740323fcac67739",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000049.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000049.npz",
+      "bytes": 2528,
+      "sha256": "b4b19bb8cc6779e7d00a286da858097ffd35944777a96f8ec79407f469afcf4d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000050.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000050.npz",
+      "bytes": 7946,
+      "sha256": "503f53bb71501323b7da91ea50c3949f023c0c809d5f1879067c8b2c623f2429",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000051.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000051.npz",
+      "bytes": 29653,
+      "sha256": "18f33fe13c623376273fb76a1e718d9c08ef9af84399a9bc97ab1a9a9c3a9f00",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000052.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000052.npz",
+      "bytes": 30171,
+      "sha256": "0aa8a0416135c28fbf930a00fe5985479e799ff70ee1b10060cb78847a30d3f7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000053.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000053.npz",
+      "bytes": 28580,
+      "sha256": "121ce0784a6f0fcc8fb9d55cab36fa57a27b744ade1647b7ab24b935287d56a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000054.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000054.npz",
+      "bytes": 30212,
+      "sha256": "186a198a95ed107d070765340d3542b5a1ebc4b1d9b7e58cc865259ad90b4658",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000055.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000055.npz",
+      "bytes": 29383,
+      "sha256": "cecd0f14e662aa06d42f7fc2227d621330037fce481259a8e77596f804d32079",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000056.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000056.npz",
+      "bytes": 30195,
+      "sha256": "97f0ec74ceb6f157ff9f6dbffbe23de63dc08bf12e38cedc969f6ca026ee0dea",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000057.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000057.npz",
+      "bytes": 28792,
+      "sha256": "cea1d750a5297a53a54b8630e1c1b9de2158dde74898375902d0b9811ab1c64d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000058.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000058.npz",
+      "bytes": 115765,
+      "sha256": "03221fb971f23832110b2be302827ea8924dfbfc6c1e335a55c5b3a5c47d9cbf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000059.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000059.npz",
+      "bytes": 116420,
+      "sha256": "13a28e95fc5d22b3e9cf780ec1acee76029873e3dc55d3d83bbb3fb36634b069",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000060.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000060.npz",
+      "bytes": 114187,
+      "sha256": "f35079ca83a0d37c74a909f69c5aee90a1d537dfb3b17e161bc8dca1259381ec",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000061.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000061.npz",
+      "bytes": 116671,
+      "sha256": "663aa33c7918d3eb0f4441793c5e2b61512fb2f7d6844305a44b177932f77048",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000062.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000062.npz",
+      "bytes": 114222,
+      "sha256": "50a3c94ee2ed18e78025f4770a64ac7277bab200539a8449dd20cce850a0c487",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000063.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000063.npz",
+      "bytes": 116579,
+      "sha256": "74f9b5dc90b17d0fd7c7b1e862f975137bd3086d75477f0de833806f1aaaf2bb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000064.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000064.npz",
+      "bytes": 116416,
+      "sha256": "8a773e84a672477f4e82d626b2713f1afde0e74c3c41456712a0e3a15833dbc7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000065.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000065.npz",
+      "bytes": 470629,
+      "sha256": "4f04bc4fb8f8c8c006af2ab3426c0f014b9693405b878967e927c9160c464e79",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000073.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000073.npz",
+      "bytes": 2480,
+      "sha256": "c3d80909056dbf257978b6aa2599623255213cc0c738edd6a3325a6470adcb11",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000074.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000074.npz",
+      "bytes": 7971,
+      "sha256": "e601ae86c1d51eaa64979cf624526a64bf479d30b5801ede0a122bc0865a6778",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000075.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000075.npz",
+      "bytes": 30049,
+      "sha256": "7369e597e6335cc4343f0db45a4c4e32e1007f439cc67d812831215e113b9473",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000076.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000076.npz",
+      "bytes": 29652,
+      "sha256": "2ae9f795bd56ac66bcf89104bd49203f9b9a7829f20faf2e54447dd3655702ea",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000077.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000077.npz",
+      "bytes": 28498,
+      "sha256": "866cf8c6c913006a72325fb04bf82b668171b522ec05fa381155a3e58da6833e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000078.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000078.npz",
+      "bytes": 29578,
+      "sha256": "c33966da3a44bbd957655a0905d6af6ced24e4905ad8099df9eaa99700c9f36d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000079.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000079.npz",
+      "bytes": 28888,
+      "sha256": "37b4dce02b9d85ffadbe3cbd741c6684f72f5f0d62c935f4a753cb6541c10bd9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000080.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000080.npz",
+      "bytes": 29594,
+      "sha256": "2e148309a56ba8bbb22e9b1c80506efb418dbb040bf86db59de0c3ecbef3abe6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000081.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000081.npz",
+      "bytes": 28794,
+      "sha256": "85255d4aeda33d9b2c51647d7a0555970e3fc15277b7db5dade8f912ff95fe6c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000082.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000082.npz",
+      "bytes": 116965,
+      "sha256": "711b312cd7c9a6d243ae1a1748ebfddfb04cfd68fe89335cb864be47fcf52c00",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000083.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000083.npz",
+      "bytes": 118617,
+      "sha256": "63d122e5cd8bbf3d12e59d217631e07aec371a0f3409006ce7f64d8e3f32db49",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000084.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000084.npz",
+      "bytes": 115599,
+      "sha256": "19d9a8ee2104d05896b35d0402e3d1ab54655847558bf0136306daf84ab3f1a4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000085.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000085.npz",
+      "bytes": 117260,
+      "sha256": "99d567d900d733d09c424f28db08155c9bd1ae24bc46afe3a99b8282c062defd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000086.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000086.npz",
+      "bytes": 115984,
+      "sha256": "45404aebdb9eb850e1a947f033d29df9840dfc7f95bf098075dd8be77dd5d69e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000087.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000087.npz",
+      "bytes": 117052,
+      "sha256": "964787e23b95a2d3e54b96b2143d15f7d091bbfd4638bd427ac180867e89fd31",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000088.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000088.npz",
+      "bytes": 118120,
+      "sha256": "048a61950474daee59d103e344fa1403a4949605819e64a4d9ca2a8bb201e941",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000089.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000089.npz",
+      "bytes": 469202,
+      "sha256": "f73c7f4159d30c15d308bbdbeba7584c9f7b6c8dc6bffb411762281f4dc31db7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/input-0000/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/input-0000/arrays.npz",
+      "bytes": 8116705,
+      "sha256": "173bfd70e0c0e739fb7cddcec0e7f1db1d0735ef3044f8b9d55a89269ec50e47",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/input-0001/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/input-0001/arrays.npz",
+      "bytes": 9417339,
+      "sha256": "5e155a29e0638c6e27e807b7a87d1734e4f6050d4ac9bd283265f5577b253e88",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/input-0002/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/input-0002/arrays.npz",
+      "bytes": 7354354,
+      "sha256": "a97adc7cf483dd1ff25f1a70949b9f7725c698fc9465403fcc14ed39f93d3ead",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/input-0003/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/input-0003/arrays.npz",
+      "bytes": 9400594,
+      "sha256": "280439b1e69c665def445eb5ab9c081913758f501a3e25d3409c30c037fa2390",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/arrays.npz",
+      "bytes": 34288094,
+      "sha256": "697a73c42b42fcfd51f04317fce77a23a6a492db3b383d353dc26bf1e1d78974",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000001.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000001.npz",
+      "bytes": 9704,
+      "sha256": "88b6e94391ada79bbc8fa43273389a59faa65d50b33d84fb90e909081ba12822",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000002.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000002.npz",
+      "bytes": 36282,
+      "sha256": "9f757d711ccf327ea6c7e883b19f2fd8392475b2d3925c2bba33002b0005c0ec",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000003.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000003.npz",
+      "bytes": 142409,
+      "sha256": "73c69cc3d9c7e14aa390b7b4237a2de582892a24cb8c6e6824b88cc04f2ee807",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000004.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000004.npz",
+      "bytes": 137367,
+      "sha256": "a129d3c4cef480edd2ac02da5ba3bd8f6b19e4ed5a8795b73c92dc871c8e72a1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000005.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000005.npz",
+      "bytes": 136146,
+      "sha256": "412331cd5ff501fae795bcb04ffd6e39d45fc83e03cc2c87ca80571cb9d01d70",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000006.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000006.npz",
+      "bytes": 137472,
+      "sha256": "cf81814f6505a99c6b008432ed67e782a4fd14a50edeac84987996bb255bed99",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000007.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000007.npz",
+      "bytes": 136729,
+      "sha256": "07ae0cd4944d4024a5955755f64fd667ea3b99e1dfef6546aa7e6818ddd688a9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000008.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000008.npz",
+      "bytes": 137466,
+      "sha256": "26254f0dd5e06a9320202ea3dc847fbd425d8de3e0f94d091ba9c192da4cfdd0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000009.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000009.npz",
+      "bytes": 136337,
+      "sha256": "93c69f4bb7ad62bacb51fd2a1d87f2e757c1eaa930e1feaeba605f1f43b0662c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000010.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000010.npz",
+      "bytes": 564434,
+      "sha256": "84661befd31c266b4cb326154b94ebfd3c05abd583d6041f44b1c50d6baf2829",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000011.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000011.npz",
+      "bytes": 547260,
+      "sha256": "3435683a4073958d424f36abe9a7de375fddbc0fe20c12fe9bfde0797f363239",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000012.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000012.npz",
+      "bytes": 543525,
+      "sha256": "4c2c1df606ed19abb5c9ec742388432c192a616ee6a6e9d10f8134b9c2abae0a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000013.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000013.npz",
+      "bytes": 546169,
+      "sha256": "a988ba394229142c0a890ef7db76ca2dbdabcc5fc5048e85ecf0607c2cb729d4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000014.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000014.npz",
+      "bytes": 543260,
+      "sha256": "eeb825c998735f3eeb8438872fdef1d50eee1280b34bda2c72eebc7991e64874",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000015.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000015.npz",
+      "bytes": 545781,
+      "sha256": "2d62875d3ebf3479e8ad729af04f88b2ade5a9c60331703dcded1b2436dcb53b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000016.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000016.npz",
+      "bytes": 546036,
+      "sha256": "2f9db37ad536f76df654cdcf55f73ee461546f25030903ae027497bfdaffad51",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000017.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000017.npz",
+      "bytes": 2242923,
+      "sha256": "f14c93a52bbef0ffd84640960404eb242e83c9a9ebe0186feb4832969edc4a4a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000025.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000025.npz",
+      "bytes": 9614,
+      "sha256": "f726a56d8fbb556bdc98f8334be8941e9fe5d805be128acddeb6dcbc225e8b11",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000026.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000026.npz",
+      "bytes": 36496,
+      "sha256": "e2c292c17ab1a91d57bceaad93dce0b720bc132fdb539db00d12ccae1fbc3361",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000027.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000027.npz",
+      "bytes": 143207,
+      "sha256": "bf3f29481eaf73df497aa8773dd6fae9056aaa9cef0ce5f7debc9204f99f354c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000028.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000028.npz",
+      "bytes": 137770,
+      "sha256": "acfba49209eaa3f07ec24b4388bcf428d8f4f735e6a7b0be0d0c6a65e7e3b21d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000029.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000029.npz",
+      "bytes": 136505,
+      "sha256": "e4b86607d89c4e1f6636e972f68d684af31f87ce47d65a04a958b300ed136df4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000030.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000030.npz",
+      "bytes": 137694,
+      "sha256": "7d63f5165bffa50b7660c86c4222a1cdb16898c8625706352da6b415f3eed3b2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000031.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000031.npz",
+      "bytes": 136695,
+      "sha256": "bd91d71d87accdb46ab1b7f6b2f62ce08a512cc7e1970cf5a8d64a9f04bb1841",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000032.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000032.npz",
+      "bytes": 137709,
+      "sha256": "8d138bc2ce9299faa3420bb584bde5cd4f1821f498eb0a724a5973c503f0d15e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000033.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000033.npz",
+      "bytes": 136484,
+      "sha256": "1811422ef74f50ef7c92def946a708a92561a273b522c04d1c6f6e896c654da7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000034.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000034.npz",
+      "bytes": 566939,
+      "sha256": "1e8f54b5221a27738bd7842e349862c69b7a080d3876aa74ee48b63d51cbd79e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000035.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000035.npz",
+      "bytes": 547849,
+      "sha256": "7996eeb177a1107ce03bbb5eed901953ad2331f8e2461c621dceb40c662f9c91",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000036.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000036.npz",
+      "bytes": 544225,
+      "sha256": "defd5b55db95027cba2c6d0fb01f75f79b0f95781282f3f4827d7412d2505eb6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000037.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000037.npz",
+      "bytes": 547550,
+      "sha256": "b792927cb307614bcb5272371bf753ab5e9de2ff2a209a207188c88e906d60fc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000038.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000038.npz",
+      "bytes": 544538,
+      "sha256": "59e51a0214fef30a311ad0bf5c569b541b079bf424bbbb2c576d07677985f2df",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000039.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000039.npz",
+      "bytes": 547518,
+      "sha256": "cc3f85d4d5364e190786b11267571b4988f2c5efe9d0347880bb559cbd9f597f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000040.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000040.npz",
+      "bytes": 546976,
+      "sha256": "a452004806979b27f846acf2b081adac71ab8ab3bd50224ce695301a835cd6f2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000041.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000041.npz",
+      "bytes": 2243035,
+      "sha256": "e96f3fa92cf79dbdb455fb861228bfb226fb7b8c5442d6be210a852095f8909c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000049.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000049.npz",
+      "bytes": 9684,
+      "sha256": "fb2dfb2cecd55d767d520a1e148bb31ee1a28a0f95385201cd65e0c10904d436",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000050.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000050.npz",
+      "bytes": 36314,
+      "sha256": "a7948ff719ca39ebae7fec2dccf8c8cc60b2f5906dd9b5309fff5046ce0f4c07",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000051.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000051.npz",
+      "bytes": 142549,
+      "sha256": "08ef78e1138001e7cc5d6ef8727bc4712632dcb5ffcdd331b9bcc4ea4467798f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000052.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000052.npz",
+      "bytes": 137691,
+      "sha256": "8efe655737ca3437b49bdfc1a84d5353c0e6026fdbb17f2b9e0ebeca5f5ef1f7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000053.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000053.npz",
+      "bytes": 136196,
+      "sha256": "e07860f68c47d92f89f7d63602f3a09bb7f6f6dee0cc1e664de528627ce95ebc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000054.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000054.npz",
+      "bytes": 137732,
+      "sha256": "44dbd559708f43bbeb8f2d7d7af5818c6b6f5aed4acc2c9518684bb9897edcbe",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000055.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000055.npz",
+      "bytes": 136907,
+      "sha256": "66b47c5370a5a0efa8366627fca01fe1d8d5d6d864f6c90f50a16a4bc353daa9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000056.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000056.npz",
+      "bytes": 137715,
+      "sha256": "ea1bab0a8d42918a01c0cfbd274bb83dc9f002bac4dda291bb67f90966646572",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000057.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000057.npz",
+      "bytes": 136392,
+      "sha256": "f26206836171bae466c076395d9357d42404308fd51e9ed586fe89f4f94cdf1b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000058.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000058.npz",
+      "bytes": 565024,
+      "sha256": "252c5b5229ac065d20546cceb1c3157bf465fb8bf21ae77210d18589cd9704e8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000059.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000059.npz",
+      "bytes": 545476,
+      "sha256": "1c48ec8074cf03630bfbe26026e55e42695258c4bea07f24a0f02ecc3cf5249b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000060.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000060.npz",
+      "bytes": 543489,
+      "sha256": "67e65d716e9ea31083a5adbf35ae92bae0d6d60b526f323910b388afd865ce3e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000061.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000061.npz",
+      "bytes": 545727,
+      "sha256": "b3a600ca7846fbbe22194a34c2bb2db45f5b1de8f18f2f1a8e5a12491a79ec64",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000062.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000062.npz",
+      "bytes": 543317,
+      "sha256": "e87cf026370e948f7d11b96d7fb05c5da07631b33396bb4de5f5b99e0856cd2f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000063.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000063.npz",
+      "bytes": 545635,
+      "sha256": "058cfa20173c885943c3cf5c59296e63baddf08d0f1b5fdd449a4d0561226308",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000064.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000064.npz",
+      "bytes": 545490,
+      "sha256": "0b99e0d645a8d3e7a0a30f495db718c4835196f9b5ecf9d89b1041092191fdc3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000065.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000065.npz",
+      "bytes": 2243173,
+      "sha256": "9af14cdd69dbfc9f7a0087459e6abfdc117cc72b12bde7766ff694a7ec10a401",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000073.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000073.npz",
+      "bytes": 9540,
+      "sha256": "30145840b4b1d9a3c3b8d5759a15ad13c897274e5db99561e73c7af851f84335",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000074.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000074.npz",
+      "bytes": 36339,
+      "sha256": "f3d1a0ba685b65d5207ddd89eebda76f746e59a94859d6ce1ab865e88992efd5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000075.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000075.npz",
+      "bytes": 142945,
+      "sha256": "5ad2bc56d8f4f5214c4337e37175f3871cb88bbb9167056a2d8a0ff9b7dbf84f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000076.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000076.npz",
+      "bytes": 137172,
+      "sha256": "1b7859b1050140fdae0f5ad9b670706c825baa6e641a32287ef12ac52ca67252",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000077.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000077.npz",
+      "bytes": 136134,
+      "sha256": "5c9f610c1484ea1a81ac6b08fcf8b352d0e1e98e45c0827829673f3f66140676",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000078.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000078.npz",
+      "bytes": 137098,
+      "sha256": "575c401304075ef67fffd283d0b983a0e8fd0c454bb48b8d5f0a73a2159570d4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000079.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000079.npz",
+      "bytes": 136442,
+      "sha256": "1282dad59de657da73b0fe6248d3d9894af029eadeaadd7d177961831d261979",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000080.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000080.npz",
+      "bytes": 137114,
+      "sha256": "5c8ccae27552dc284fdac22b5b323a2a2382fa9a07e134c6deb081ca458ef2f2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000081.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000081.npz",
+      "bytes": 136430,
+      "sha256": "d279c5eb7f3ec8a55c3cb70d02ff63249e584e9a6aead04fc90b058618bc9376",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000082.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000082.npz",
+      "bytes": 566224,
+      "sha256": "4f84b48e858c85f8a5281edb81c96ee42f47d8c4fbf241e9e37020c592089f49",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000083.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000083.npz",
+      "bytes": 547673,
+      "sha256": "03a5f9599525f3dc3942011fb1159c12cfaec0fa596af24929a1bf0a2a69be19",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000084.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000084.npz",
+      "bytes": 544712,
+      "sha256": "fd11c8bfdcd98429d18232eab8941f2509b28c7aa93d3fc9b62fefa00ff580e2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000085.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000085.npz",
+      "bytes": 546316,
+      "sha256": "ea43679e5bc3c998b252f553e55fe3b8fc770150de2278f608ea9c7f1b2e28c8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000086.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000086.npz",
+      "bytes": 545040,
+      "sha256": "32a81ecc5001a16af26dba9e59136736a8e814f787d0e7d528d3a85d6bb68eee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000087.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000087.npz",
+      "bytes": 546108,
+      "sha256": "ea716ef6fdf77dbeb30f2455614a041b3b77d02d210d08c6e52b136e039a2fb1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000088.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000088.npz",
+      "bytes": 547176,
+      "sha256": "4df8d4c42626ae2e1c70b2ab79f231f54860d2166d6dc53e537db4bac754ac86",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000089.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000089.npz",
+      "bytes": 2241746,
+      "sha256": "738957890e51032c4c099c66ad5e49c28e06763bc8c6905276b82e8e6152b769",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/input-0000/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/input-0000/arrays.npz",
+      "bytes": 8116705,
+      "sha256": "173bfd70e0c0e739fb7cddcec0e7f1db1d0735ef3044f8b9d55a89269ec50e47",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/input-0001/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/input-0001/arrays.npz",
+      "bytes": 9417339,
+      "sha256": "5e155a29e0638c6e27e807b7a87d1734e4f6050d4ac9bd283265f5577b253e88",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/input-0002/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/input-0002/arrays.npz",
+      "bytes": 7354354,
+      "sha256": "a97adc7cf483dd1ff25f1a70949b9f7725c698fc9465403fcc14ed39f93d3ead",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/input-0003/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/input-0003/arrays.npz",
+      "bytes": 9400594,
+      "sha256": "280439b1e69c665def445eb5ab9c081913758f501a3e25d3409c30c037fa2390",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/arrays.npz",
+      "bytes": 34291167,
+      "sha256": "f9cfd4efc6790d859eec260c769135a235bacff125dbcf4848b04d15941048e1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000001.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "1a0d511d505cfd810bebbee35563097884e728d2ff3b906ecdd1582269e39568",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000002.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "0b02fed34ff0761ce8c824e3e85f6b1f86c157b78b76ebb33b1a05927abd4d17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000004.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000005.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000006.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000007.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000008.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000009.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000011.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000012.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000013.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000014.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000015.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000016.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000017.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "b61798529dfc2b20a61b7cb38d24b0b0b72d85cbda70b8fa93b591f6c12c37c9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000025.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "1a0d511d505cfd810bebbee35563097884e728d2ff3b906ecdd1582269e39568",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000026.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "0b02fed34ff0761ce8c824e3e85f6b1f86c157b78b76ebb33b1a05927abd4d17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000027.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000028.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000029.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000030.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000031.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000032.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000033.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000034.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000035.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000036.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000037.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000038.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000039.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000040.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000041.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "b61798529dfc2b20a61b7cb38d24b0b0b72d85cbda70b8fa93b591f6c12c37c9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000049.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "1a0d511d505cfd810bebbee35563097884e728d2ff3b906ecdd1582269e39568",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000050.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "0b02fed34ff0761ce8c824e3e85f6b1f86c157b78b76ebb33b1a05927abd4d17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000051.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000052.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000053.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000054.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000055.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000056.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000057.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000058.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000059.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000060.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000061.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000062.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000063.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000064.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000065.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "b61798529dfc2b20a61b7cb38d24b0b0b72d85cbda70b8fa93b591f6c12c37c9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000073.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "1a0d511d505cfd810bebbee35563097884e728d2ff3b906ecdd1582269e39568",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000074.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "0b02fed34ff0761ce8c824e3e85f6b1f86c157b78b76ebb33b1a05927abd4d17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000075.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000076.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000077.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000078.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000079.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000080.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000081.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000082.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000083.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000084.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000085.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000086.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000087.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000088.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000089.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "b61798529dfc2b20a61b7cb38d24b0b0b72d85cbda70b8fa93b591f6c12c37c9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/input-0000/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/input-0000/arrays.npz",
+      "bytes": 8119116,
+      "sha256": "f69208a1320e7bedf0be40a6e3a90153cd6c6c75cef29f7811cd7b8e8759c6ae",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/input-0001/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/input-0001/arrays.npz",
+      "bytes": 9418330,
+      "sha256": "4920fe7c79a0293eea531e59c11a53499a41272ed6114b93c6d8a28ce1efaabb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/input-0002/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/input-0002/arrays.npz",
+      "bytes": 7354662,
+      "sha256": "f4e925f155319780a6f779a1d5241f3270846cbdc608ff7c9f4b4a798393c818",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/input-0003/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/input-0003/arrays.npz",
+      "bytes": 9399855,
+      "sha256": "bbbf491cd43ef769fe72cb1ba88bbff01e6bc46bc6e789b450e0d96d7094a2bd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/arrays.npz",
+      "bytes": 34289527,
+      "sha256": "a0517d870ea30ac93a07d94216e27a1b96d7bbf19c0da413bd16b1b0bacba4c0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000001.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "5eef2a84e8d2abc9ae12749472697d1f25a95c66ddd2261e5bd7e53941b21be4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000002.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "59e3f1e4f63302bff386e56fa5acd2b1078c4335b3b5500e04182de7b795fd0a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000004.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000005.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000006.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000007.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000008.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000009.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000011.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000012.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000013.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000014.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000015.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000016.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000017.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "84a52f814874a73651c319647842cce71deda9840fb85ca0414263b18ccf35ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000025.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "5eef2a84e8d2abc9ae12749472697d1f25a95c66ddd2261e5bd7e53941b21be4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000026.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "59e3f1e4f63302bff386e56fa5acd2b1078c4335b3b5500e04182de7b795fd0a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000027.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000028.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000029.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000030.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000031.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000032.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000033.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000034.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000035.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000036.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000037.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000038.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000039.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000040.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000041.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "84a52f814874a73651c319647842cce71deda9840fb85ca0414263b18ccf35ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000049.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "5eef2a84e8d2abc9ae12749472697d1f25a95c66ddd2261e5bd7e53941b21be4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000050.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "59e3f1e4f63302bff386e56fa5acd2b1078c4335b3b5500e04182de7b795fd0a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000051.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000052.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000053.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000054.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000055.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000056.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000057.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000058.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000059.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000060.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000061.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000062.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000063.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000064.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000065.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "84a52f814874a73651c319647842cce71deda9840fb85ca0414263b18ccf35ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000073.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "5eef2a84e8d2abc9ae12749472697d1f25a95c66ddd2261e5bd7e53941b21be4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000074.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "59e3f1e4f63302bff386e56fa5acd2b1078c4335b3b5500e04182de7b795fd0a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000075.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000076.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000077.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000078.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000079.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000080.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000081.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000082.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000083.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000084.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000085.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000086.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000087.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000088.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000089.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "84a52f814874a73651c319647842cce71deda9840fb85ca0414263b18ccf35ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/input-0000/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/input-0000/arrays.npz",
+      "bytes": 8117977,
+      "sha256": "7c84d8f285f599036cb19a7017e044047d91828079cd9d04204ab5dd751c6208",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/input-0001/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/input-0001/arrays.npz",
+      "bytes": 9418340,
+      "sha256": "60c5cbcd1e753df644c013c410f261ad0a39ebd660967ce6ca01a074eb697b7e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/input-0002/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/input-0002/arrays.npz",
+      "bytes": 7353267,
+      "sha256": "35cc0c71d85e1e89a4004370f1675d7ad2bdf395cfb746ecfd5340f97dd220b8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/input-0003/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/input-0003/arrays.npz",
+      "bytes": 9401010,
+      "sha256": "522e3aee1e705b3c963a3c58425121696433ea9cdf7e009a2f2df636ae61b8bf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/original/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/original/arrays.npz",
+      "bytes": 34272130,
+      "sha256": "6127bebe0633cbfc09f43b02887fa1970fde02e877a70c3e3ecaae30c925b152",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/original/input-0000/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/original/input-0000/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/original/input-0001/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/original/input-0001/arrays.npz",
+      "bytes": 9414802,
+      "sha256": "9c683e0fc688e7fec94450f9e3ebd67f793c7371227ba362d2927ed097bac3e4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/original/input-0002/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/original/input-0002/arrays.npz",
+      "bytes": 7346342,
+      "sha256": "4efcd5d3a3994259331d2beaa9bcf4466de4fdbf16ce7f1041533dd71d47dd99",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/original/input-0003/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/original/input-0003/arrays.npz",
+      "bytes": 9399847,
+      "sha256": "f16bf561460ee30536551236e41ed224e2218ce16b26392d84237d9f6ee0c40e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202.log",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202.log",
+      "bytes": 1631,
+      "sha256": "dc4f982c954e2cc4cd66e2f88de1280413cd0b67d497a7cdd691e46ca2e6a219",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/input-0000/arrays.npz",
+      "bytes": 8116705,
+      "sha256": "173bfd70e0c0e739fb7cddcec0e7f1db1d0735ef3044f8b9d55a89269ec50e47",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000001.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000001.npz",
+      "bytes": 2548,
+      "sha256": "3e57cf69f46e07a69bdb00bb46031456d6407c568642b89fe50cf239ab6504b9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000002.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000002.npz",
+      "bytes": 7914,
+      "sha256": "4bf2710991056d9878c77b778c457307999fb630c59725d48e3157cd6f7ab616",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000003.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000003.npz",
+      "bytes": 29513,
+      "sha256": "8604b06f3f4b9faaee69bd915bb88ba116d8f284d6afabc97af43e6248887665",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000004.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000004.npz",
+      "bytes": 29847,
+      "sha256": "4544310a882f435741b9850abb66c684dd3ac8fdf0fc05798c6d6fdca3f6df40",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000005.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000005.npz",
+      "bytes": 28548,
+      "sha256": "b393cf86d587a7c2a74a76f447a28605556db518379a1197060aa7d5f711f22c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000006.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000006.npz",
+      "bytes": 29952,
+      "sha256": "4eb22963c89a6f7d6827162ead31a432b0c3e908449950b7f0b1a62662e518d0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000007.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000007.npz",
+      "bytes": 29205,
+      "sha256": "842fe109286e7be2c028e00051049a84c1ff7e2aa8d4ae0660bc70e5a05eab62",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000008.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000008.npz",
+      "bytes": 29946,
+      "sha256": "18c72d8ce0302760974b811711b62d4b27d9cf52d8865962ac36304642ce2620",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000009.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000009.npz",
+      "bytes": 28741,
+      "sha256": "6b06dd8bd8eadf78f9415e53721e08cf8a7ac2a800e73d9af31a194cce18a1e0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000010.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000010.npz",
+      "bytes": 115154,
+      "sha256": "4d104e4321b264a433c2a510137a38f0856a05d8b880299692d5e74fe34b3e4d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000011.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000011.npz",
+      "bytes": 118204,
+      "sha256": "0895a9127af9f89e4d80dbf1b00570b7bdeb172170fdeff2e91e769174cf1227",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000012.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000012.npz",
+      "bytes": 114316,
+      "sha256": "183f5f51d8ff1dd640fcb118e408a7bf90be92d6ff5b1e8f71c03c8080b098f6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000013.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000013.npz",
+      "bytes": 117113,
+      "sha256": "d387182597517aa00bf7ce2a3d0f1fdae1f9ef16253a07ef0fe5b7d81bbb2bc5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000014.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000014.npz",
+      "bytes": 114195,
+      "sha256": "487956f328dc9f8d2c3d41807eb3d40767091e4d8cb65be079cbd8d879aed01f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000015.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000015.npz",
+      "bytes": 116725,
+      "sha256": "b2239bca54fb7c14a673d6f977e542aedaec6df85cc92f26a9ccf185a2a4774d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000016.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000016.npz",
+      "bytes": 116953,
+      "sha256": "cb9386e43b1d289b19628f84f3c60972f38d1f142ecf5b1b93681d40bdb380b4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000017.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000017.npz",
+      "bytes": 470379,
+      "sha256": "51ac661b34485042d01d13ee41092519f74a85d2e0795d8f00bd5bc5c7993f7f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12/input-0000/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/input-0000/arrays.npz",
+      "bytes": 8116705,
+      "sha256": "173bfd70e0c0e739fb7cddcec0e7f1db1d0735ef3044f8b9d55a89269ec50e47",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/input-0000/arrays.npz",
+      "bytes": 8116705,
+      "sha256": "173bfd70e0c0e739fb7cddcec0e7f1db1d0735ef3044f8b9d55a89269ec50e47",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000001.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000001.npz",
+      "bytes": 9704,
+      "sha256": "88b6e94391ada79bbc8fa43273389a59faa65d50b33d84fb90e909081ba12822",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000002.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000002.npz",
+      "bytes": 36282,
+      "sha256": "9f757d711ccf327ea6c7e883b19f2fd8392475b2d3925c2bba33002b0005c0ec",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000003.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000003.npz",
+      "bytes": 142409,
+      "sha256": "73c69cc3d9c7e14aa390b7b4237a2de582892a24cb8c6e6824b88cc04f2ee807",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000004.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000004.npz",
+      "bytes": 137367,
+      "sha256": "a129d3c4cef480edd2ac02da5ba3bd8f6b19e4ed5a8795b73c92dc871c8e72a1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000005.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000005.npz",
+      "bytes": 136146,
+      "sha256": "412331cd5ff501fae795bcb04ffd6e39d45fc83e03cc2c87ca80571cb9d01d70",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000006.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000006.npz",
+      "bytes": 137472,
+      "sha256": "cf81814f6505a99c6b008432ed67e782a4fd14a50edeac84987996bb255bed99",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000007.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000007.npz",
+      "bytes": 136729,
+      "sha256": "07ae0cd4944d4024a5955755f64fd667ea3b99e1dfef6546aa7e6818ddd688a9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000008.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000008.npz",
+      "bytes": 137466,
+      "sha256": "26254f0dd5e06a9320202ea3dc847fbd425d8de3e0f94d091ba9c192da4cfdd0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000009.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000009.npz",
+      "bytes": 136337,
+      "sha256": "93c69f4bb7ad62bacb51fd2a1d87f2e757c1eaa930e1feaeba605f1f43b0662c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000010.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000010.npz",
+      "bytes": 564434,
+      "sha256": "84661befd31c266b4cb326154b94ebfd3c05abd583d6041f44b1c50d6baf2829",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000011.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000011.npz",
+      "bytes": 547260,
+      "sha256": "3435683a4073958d424f36abe9a7de375fddbc0fe20c12fe9bfde0797f363239",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000012.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000012.npz",
+      "bytes": 543525,
+      "sha256": "4c2c1df606ed19abb5c9ec742388432c192a616ee6a6e9d10f8134b9c2abae0a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000013.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000013.npz",
+      "bytes": 546169,
+      "sha256": "a988ba394229142c0a890ef7db76ca2dbdabcc5fc5048e85ecf0607c2cb729d4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000014.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000014.npz",
+      "bytes": 543260,
+      "sha256": "eeb825c998735f3eeb8438872fdef1d50eee1280b34bda2c72eebc7991e64874",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000015.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000015.npz",
+      "bytes": 545781,
+      "sha256": "2d62875d3ebf3479e8ad729af04f88b2ade5a9c60331703dcded1b2436dcb53b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000016.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000016.npz",
+      "bytes": 546036,
+      "sha256": "2f9db37ad536f76df654cdcf55f73ee461546f25030903ae027497bfdaffad51",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000017.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000017.npz",
+      "bytes": 2242923,
+      "sha256": "f14c93a52bbef0ffd84640960404eb242e83c9a9ebe0186feb4832969edc4a4a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/input-0000/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/auto-r1-ipot8-r12/input-0000/arrays.npz",
+      "bytes": 8116705,
+      "sha256": "173bfd70e0c0e739fb7cddcec0e7f1db1d0735ef3044f8b9d55a89269ec50e47",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/input-0000/arrays.npz",
+      "bytes": 8119116,
+      "sha256": "f69208a1320e7bedf0be40a6e3a90153cd6c6c75cef29f7811cd7b8e8759c6ae",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/decisions/call-000001.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "1a0d511d505cfd810bebbee35563097884e728d2ff3b906ecdd1582269e39568",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/decisions/call-000002.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "0b02fed34ff0761ce8c824e3e85f6b1f86c157b78b76ebb33b1a05927abd4d17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/decisions/call-000004.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/decisions/call-000005.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/decisions/call-000006.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/decisions/call-000007.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/decisions/call-000008.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/decisions/call-000009.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/decisions/call-000011.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/decisions/call-000012.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/decisions/call-000013.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/decisions/call-000014.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/decisions/call-000015.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/decisions/call-000016.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/decisions/call-000017.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "b61798529dfc2b20a61b7cb38d24b0b0b72d85cbda70b8fa93b591f6c12c37c9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-f2/input-0000/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-f2/input-0000/arrays.npz",
+      "bytes": 8119116,
+      "sha256": "f69208a1320e7bedf0be40a6e3a90153cd6c6c75cef29f7811cd7b8e8759c6ae",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/input-0000/arrays.npz",
+      "bytes": 8117977,
+      "sha256": "7c84d8f285f599036cb19a7017e044047d91828079cd9d04204ab5dd751c6208",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/decisions/call-000001.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "5eef2a84e8d2abc9ae12749472697d1f25a95c66ddd2261e5bd7e53941b21be4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/decisions/call-000002.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "59e3f1e4f63302bff386e56fa5acd2b1078c4335b3b5500e04182de7b795fd0a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/decisions/call-000004.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/decisions/call-000005.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/decisions/call-000006.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/decisions/call-000007.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/decisions/call-000008.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/decisions/call-000009.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/decisions/call-000011.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/decisions/call-000012.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/decisions/call-000013.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/decisions/call-000014.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/decisions/call-000015.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/decisions/call-000016.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/decisions/call-000017.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "84a52f814874a73651c319647842cce71deda9840fb85ca0414263b18ccf35ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/fixed-sfc46/input-0000/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/fixed-sfc46/input-0000/arrays.npz",
+      "bytes": 8117977,
+      "sha256": "7c84d8f285f599036cb19a7017e044047d91828079cd9d04204ab5dd751c6208",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/original/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/original/input-0000/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/original/input-0000/arrays.npz",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/original/input-0000/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202.log",
+      "archive": "sana-discovery-shared-bank-smoke-decoder-20261202.log",
+      "bytes": 1176,
+      "sha256": "d46ed752a722efe7828bddc3e8cef9f02a6a1dc8dc92cb98aeccf45343cb1446",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}

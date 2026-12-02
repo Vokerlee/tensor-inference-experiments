@@ -1,0 +1,20 @@
+{
+  "scope": "Additional comparison to the previous shift-observer campaign; that capsule is not required by the primary audit",
+  "controls": [
+    {
+      "case": "fixed-f2",
+      "raw_byte_identical": true,
+      "image_byte_identical": true
+    },
+    {
+      "case": "fixed-sfc46",
+      "raw_byte_identical": true,
+      "image_byte_identical": true
+    },
+    {
+      "case": "auto-r1-ipot8-r12",
+      "raw_byte_identical": true,
+      "image_byte_identical": true
+    }
+  ]
+}
