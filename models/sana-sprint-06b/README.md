@@ -79,3 +79,33 @@ arrays, coefficient/format metadata and unfavorable cases are archived.
 ## Conditional bank-read geometry
 
 The [four-decoder bank model](../../reports/statistics/2026-12-02-decoder-banked-feeder) records all layouts/packing cases from the pinned geometry. These address-only phase counts do not measure numerical quality, traffic, latency or energy.
+
+
+## Causal last-projection operands and numerical bounds
+
+The [2026-12-02 preserved probe](../../reports/statistics/2026-12-02-sana-causal-projection-risk)
+captures all28 blocks over the official two-step1024 trajectory, with16 rows per
+invocation. Hooked/unhooked native latent bytes and310 original/portable arrays
+match. Fixed W8/POT weight preparation is data-independent; the policy sees only
+current activation scales, residual gates, known carried-residual norms and fixed
+weight metadata before multiplication.
+
+Across8064 sampled N128 output panels, a local5% residual-relative budget admits
+2413 panels under a finite-RNG stochastic bound, versus90 under a deterministic
+source-error norm bound. Entire-row stochastic acceptance is145/896;751 rows
+still require BF16 for another panel. The probability contract and deterministic
+worst-case contract differ. No quantized complete-generator/task-quality result
+is provided by this operand probe; eight random realizations do not verify its
+rare-failure probability.
+
+All56 observed last-projection shapes match the complete component profile:
+190.254G MACs,16.964% of denoiser work and3.2123% of the complete cold-prompt
+request. MAC coverage is not an energy fraction. Mixed-panel acceptance does not
+automatically reduce source writes or storage; proposed INT8K256/N128 execution,
+format switches, RNG and K-sum retention require separate cost validation.
+
+The independent NumPy/stdlib audit and fresh-restoration replay check28 weights,
+448 realizations and20,643,840 source-code values. Numerical arrays, realized
+codes, source/checkpoint hashes, weaker controls and exact local weight-restoration
+instructions accompany the capsule. The carried residual and all future modified
+states must be recomputed in a later complete-model intervention.
