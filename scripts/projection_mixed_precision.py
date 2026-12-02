@@ -26,11 +26,13 @@ def project(
     rounding="sr16",
     tolerance=0.05,
     row_batch=128,
+    granularity="panel",
     seed_for_batch=None,
     linear=functional.linear
 ):
     if (
         mode not in MODES
+        or granularity not in ("panel", "row")
         or rounding not in ("rne", "sr16")
         or not isinstance(row_batch, int)
         or isinstance(row_batch, bool)
@@ -78,6 +80,10 @@ def project(
             )
             scale, active = observation.scales, observation.active
             selected = observation.accept(tolerance)
+            if granularity == "row":
+                # Keep only rows whose complete receiving fanout accepts A8.
+                # One encoding suffices; no mixed BF16/INT8 row is retained.
+                selected = selected.all(dim=1, keepdim=True).expand_as(selected)
         any_low = selected.any(dim=1)
         used_rows = int(any_low.sum().item())
         encoded = None

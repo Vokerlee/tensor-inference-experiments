@@ -79,6 +79,9 @@ def arguments():
     parser.add_argument("--weight-baseline-case", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--row-batch", type=int, default=128)
+    parser.add_argument(
+        "--selection-granularity", choices=("panel", "row"), default="panel"
+    )
     parser.add_argument("--tolerance", type=float, default=0.05)
     parser.add_argument("--activation-seed", type=int, default=830291)
     return parser.parse_args()
@@ -178,6 +181,7 @@ class Evidence:
                 },
                 "policy_scope": "all current rows of all targeted invocations",
                 "row_batch": args.row_batch,
+                "selection_granularity": args.selection_granularity,
                 "local_tolerance": args.tolerance,
                 "activation_seed": args.activation_seed,
                 "output_type": "np",
@@ -475,6 +479,7 @@ def main():
                         rounding="rne" if args.case == "w8-a8-rne" else "sr16",
                         tolerance=args.tolerance,
                         row_batch=args.row_batch,
+                        granularity=args.selection_granularity,
                         seed=args.activation_seed,
                     )
                 )

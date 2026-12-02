@@ -156,6 +156,7 @@ def modified(
     rounding="sr16",
     tolerance=0.05,
     row_batch=128,
+    granularity="panel",
     seed=830291,
     linear=functional.linear,
 ):
@@ -207,6 +208,7 @@ def modified(
                 rounding=rounding,
                 tolerance=tolerance,
                 row_batch=row_batch,
+                granularity=granularity,
                 seed_for_batch=lambda row: batch_seed(
                     seed, state.step, target.name, row
                 ),
@@ -222,6 +224,7 @@ def modified(
                 "mode": mode,
                 "rounding": rounding,
                 "row_batch": row_batch,
+                "selection_granularity": granularity,
                 "receiving_backend": "caller-selected",
                 "low_windows": sum(r["low_windows"] for r in records),
                 "total_windows": sum(r["total_windows"] for r in records),
