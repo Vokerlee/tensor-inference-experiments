@@ -9,7 +9,6 @@ import argparse
 from datetime import datetime, timezone
 from importlib.metadata import version
 import inspect
-import json
 from pathlib import Path
 import shutil
 
