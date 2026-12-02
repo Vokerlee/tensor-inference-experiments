@@ -82,7 +82,9 @@ def arguments():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--row-batch", type=int, default=128)
     parser.add_argument(
-        "--selection-granularity", choices=("panel", "row"), default="panel"
+        "--selection-granularity",
+        choices=("panel", "row", "row-bound"),
+        default="panel",
     )
     parser.add_argument("--tolerance", type=float, default=0.05)
     parser.add_argument("--activation-seed", type=int, default=830291)
