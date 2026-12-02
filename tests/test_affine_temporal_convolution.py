@@ -73,3 +73,30 @@ def test_producer_continuation_cells_keep_complete_convolution_values():
     actual, stats = convolution(source, affine, **options)
     assert torch.equal(actual, expected)
     assert stats["producer_source_values"] == 1 * 32 * 5 * 6 * 7
+
+
+def test_full_int8_weight_integer_epilogue_with_bias_padding_and_odd_tail():
+    generator = torch.Generator().manual_seed(60694)
+    source = functional.pad(
+        torch.rand(1, 32, 5, 4, 5, generator=generator).bfloat16().float(),
+        (1, 1, 1, 1, 2, 0),
+    )
+    # Positive W8 codes exceed63 while their transformed per-column spans fit
+    # INT8 after recentering, so this fixture must exercise the new epilogue.
+    weight = (1 + 0.5 * torch.rand(129, 32, 3, 3, 3, generator=generator)).bfloat16()
+    bias = torch.randn(129, generator=generator)
+    prepared = prepare(weight, bits=8, order="tap-major", algorithm="affine")
+    options = dict(bits=8, tile_batch=7, zero_aware=True)
+    expected, _ = convolution(source, prepared, bias, force_direct=True, **options)
+    actual, stats = convolution(
+        source, prepared, bias, affine_epilogue="int32", **options
+    )
+    assert torch.equal(actual, expected)
+    assert stats["affine_epilogue"] == "int32"
+    assert stats["integer_epilogue_rows"] > 0
+    assert (
+        stats["integer_core_conversion_values"]
+        == 2 * stats["integer_output_conversion_values"]
+    )
+    with pytest.raises(ValueError):
+        convolution(source, prepared, affine_epilogue="unknown", **options)

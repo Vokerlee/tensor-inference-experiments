@@ -103,7 +103,7 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                 producer_pixel_batch: int = 4096, share_source_ranges: bool = False,
                 producer_maximum_group: int = 32, header_source_spread: int | None = None,
                 five_setup_budget_vectors: int = 0, affine_setup_budget_vectors: int = 0,
-                affine_vector_update_cost: float = 0.):
+                affine_vector_update_cost: float = 0., affine_epilogue: str = "fp32"):
     supplied = isinstance(source, ProducerCells)
     if not supplied and not isinstance(source, torch.Tensor):
         raise ValueError('a raw tensor or explicit preencoded producer source is required')
@@ -142,6 +142,8 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
             or headroom_policy != "dynamic"):
         raise ValueError("affine mode requires fixed precision and zero-aware products")
     validate_affine_costs(affine_setup_budget_vectors, affine_vector_update_cost)
+    if affine_epilogue not in ("fp32", "int32") or (affine_epilogue != "fp32" and weights.algorithm != "affine"):
+        raise ValueError("INT32 epilogue requires affine execution")
     if (affine_setup_budget_vectors < 0 or affine_vector_update_cost < 0
             or ((affine_setup_budget_vectors or affine_vector_update_cost) and weights.algorithm != "affine")):
         raise ValueError("affine cost hints require affine execution")
@@ -180,7 +182,9 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                      affine_selected_rows=0, ordinary_four_selected_rows=0,
                      affine_net_saved_vector_equivalents=0.,
                      affine_setup_budget_vectors=affine_setup_budget_vectors,
-                     affine_vector_update_cost=affine_vector_update_cost)
+                     affine_vector_update_cost=affine_vector_update_cost,
+                     affine_epilogue=affine_epilogue, integer_epilogue_rows=0,
+                     integer_core_conversion_values=0, integer_output_conversion_values=0)
     if singleton_bits is not None:
         stats["singleton_bits"] = singleton_bits
     if adaptive_minimum_bits is not None:
@@ -239,12 +243,14 @@ def convolution(source: torch.Tensor, weights: Prepared, bias=None, *, bits: int
                         result, current = evaluate_affine(codes, exponents, window, force_direct=force_direct,
                                                           prepared_source=affine_source,
                                                           setup_budget_vectors=affine_setup_budget_vectors,
-                                                          vector_update_cost=affine_vector_update_cost)
+                                                          vector_update_cost=affine_vector_update_cost,
+                                                          epilogue=affine_epilogue)
                         for label in ("direct_reuse_partial_vectors", "strong_union_partial_vectors",
                                       "affine_correction_vector_updates", "affine_weight_correction_vector_updates",
                                       "affine_saved_vectors_before_cost", "affine_setup_rejected_k_groups",
                                       "affine_selected_rows", "ordinary_four_selected_rows",
-                                      "affine_net_saved_vector_equivalents"):
+                                      "affine_net_saved_vector_equivalents", "integer_epilogue_rows",
+                                      "integer_core_conversion_values", "integer_output_conversion_values"):
                             stats[label] += current[label]
                     elif weights.algorithm == "hybrid":
                         result, current = evaluate_hybrid(candidates, window, force_direct=force_direct,
