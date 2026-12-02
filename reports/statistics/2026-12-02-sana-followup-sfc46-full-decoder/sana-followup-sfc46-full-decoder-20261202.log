@@ -1,0 +1,20 @@
+original: preserved 1/4
+original: preserved 2/4
+original: preserved 3/4
+original: preserved 4/4
+original {'rmse': 0.0, 'mean_error': 0.0, 'maximum_absolute_error': 0.0, 'relative_mse': 0.0, 'psnr_unit_range': None, 'identical': True}
+mixed-linear-f2: preserved 1/4
+mixed-linear-f2: preserved 2/4
+mixed-linear-f2: preserved 3/4
+mixed-linear-f2: preserved 4/4
+mixed-linear-f2 {'rmse': 0.006895163993955826, 'mean_error': -2.6395699630180996e-05, 'maximum_absolute_error': 0.55078125, 'relative_mse': 0.0001753274596577531, 'psnr_unit_range': 43.22910800289357, 'identical': False}
+mixed-linear-sfc4: preserved 1/4
+mixed-linear-sfc4: preserved 2/4
+mixed-linear-sfc4: preserved 3/4
+mixed-linear-sfc4: preserved 4/4
+mixed-linear-sfc4 {'rmse': 0.00692370522442803, 'mean_error': -2.824484060208003e-05, 'maximum_absolute_error': 0.283203125, 'relative_mse': 0.00017678193358257912, 'psnr_unit_range': 43.19322860833458, 'identical': False}
+mixed-linear-sfc4-46: preserved 1/4
+mixed-linear-sfc4-46: preserved 2/4
+mixed-linear-sfc4-46: preserved 3/4
+mixed-linear-sfc4-46: preserved 4/4
+mixed-linear-sfc4-46 {'rmse': 0.006918842863962325, 'mean_error': -2.538350721200307e-05, 'maximum_absolute_error': 0.328125, 'relative_mse': 0.00017653372092007948, 'psnr_unit_range': 43.199330653688214, 'identical': False}

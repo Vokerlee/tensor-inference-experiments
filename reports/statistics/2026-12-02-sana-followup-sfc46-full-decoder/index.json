@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/report.json",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/report.json.gz",
+      "source_sha256": "8bb9b558081df1cc1d53735cfaa7f8d8ffb61f83204a67e82a8c51b802ce24e3",
+      "payload_sha256": "8bb9b558081df1cc1d53735cfaa7f8d8ffb61f83204a67e82a8c51b802ce24e3",
+      "archive_sha256": "1772c19e86aa193079b259a94e1d38930fc11932cb7d51116534f2cef2ef7ffe",
+      "source_bytes": 360573,
+      "payload_bytes": 360573,
+      "archive_bytes": 15654,
+      "normalized_fields": [],
+      "model": "dc-ae-sana-decoder",
+      "experiments": {
+        "commit": "8c26b2d87f30cfca8702f73f482b09680f9a282e",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "8fbecbeac946c262f0303931fe53df7490d1ae18",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
