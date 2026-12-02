@@ -19,6 +19,8 @@ from block_scale_formats import (
     prepare as prepare_weights,
 )
 from encoded_block_products import multiply
+from encoded_weight_bank import WeightView
+from shared_encoded_products import multiply as multiply_shared
 from paired_error_metadata import decode_geometry, encode_geometry
 from paired_error_model import Geometry, prepare as prepare_geometry, predict
 from paired_integer_observer import (
@@ -39,7 +41,7 @@ from winograd_reference import (
 @dataclass(frozen=True)
 class Family:
     kind: str
-    weights: Weights
+    weights: Weights | WeightView
     source_transform: object
     output_transform: object
     inverse_energy: torch.Tensor
@@ -119,7 +121,7 @@ def encode_source(patches, prepared, *, observe=True):
         patches.ndim != 4
         or patches.shape[-2:] != (6, 6)
         or patches.shape[1] != prepared.weights.channels
-        or patches.device != prepared.weights.codes.device
+        or patches.device != prepared.weights.scales.device
         or min(patches.shape) < 1
     ):
         raise ValueError("matching nonempty common6x6 patches required")
@@ -178,7 +180,7 @@ def choose(baseline, candidate, margin):
 
 
 def inverse(products, prepared, regions):
-    outputs = prepared.weights.codes.shape[-1]
+    outputs = prepared.weights.scales.shape[-1]
     if prepared.kind == "f2":
         tiles = inverse_outputs(products, prepared.output_transform)
         return (
@@ -191,9 +193,15 @@ def inverse(products, prepared, regions):
     )
 
 
-def evaluate(patches, families, *, mode="auto", margin=1):
+def evaluate(patches, families, *, mode="auto", margin=1, shared_plan=None):
     if mode not in ("auto", "f2", "sfc46"):
         raise ValueError("forced or current-input routing mode required")
+    if shared_plan is not None and (
+        mode != "auto"
+        or families["f2"].weights is not shared_plan.weights.first
+        or families["sfc46"].weights is not shared_plan.weights.second
+    ):
+        raise ValueError("auto routing with the matching shared weight views required")
     names = ("f2", "sfc46") if mode == "auto" else (mode,)
     states = {
         name: encode_source(patches, families[name], observe=mode == "auto")
@@ -222,7 +230,7 @@ def evaluate(patches, families, *, mode="auto", margin=1):
     reference = next(iter(families.values())).weights
     result = torch.empty(
         regions,
-        reference.codes.shape[-1],
+        reference.scales.shape[-1],
         4,
         4,
         dtype=torch.float32,
@@ -253,18 +261,46 @@ def evaluate(patches, families, *, mode="auto", margin=1):
         "integer_partial_vectors": 0,
         "output_dequant_scalar_multiplications": 0,
     }
-    for name in names:
+    shared_outputs, shared_trace = None, {}
+    if shared_plan is not None:
+        selected_sources = []
+        for name in names:
+            state = states[name]
+            rows = (take if name == "sfc46" else ~take).repeat(state.subtiles)
+            selected_sources.extend(
+                (state.codes[:, rows].contiguous(), state.scales[:, rows].contiguous())
+            )
+        shared_outputs, work, trace = multiply_shared(*selected_sources, shared_plan)
+        work["selected_source_materialization_bytes"] = sum(
+            value.untyped_storage().nbytes() for value in selected_sources
+        )
+        statistics["shared_receiver"] = work
+        shared_trace = {"shared_" + key: value for key, value in trace.items()}
+        statistics["materialized_selected_product_bytes"] = sum(
+            value.numel() * 4 for value in shared_outputs
+        )
+        for key in (
+            "activation_groups",
+            "activation_scale_logical_bits",
+            "integer_partial_vectors",
+            "output_dequant_scalar_multiplications",
+        ):
+            statistics[key] += work[key]
+    for index, name in enumerate(names):
         selected = take if name == "sfc46" else ~take
         count = int(selected.sum())
         if not count:
             continue
         state, prepared = states[name], families[name]
         rows = selected.repeat(state.subtiles)
-        products, work = multiply(
-            state.codes[:, rows].contiguous(),
-            state.scales[:, rows].contiguous(),
-            prepared.weights,
-        )
+        if shared_outputs is None:
+            products, work = multiply(
+                state.codes[:, rows].contiguous(),
+                state.scales[:, rows].contiguous(),
+                prepared.weights,
+            )
+        else:
+            products, work = shared_outputs[index], {}
         result[selected] = inverse(products, prepared, count)
         statistics["materialized_selected_product_bytes"] = max(
             statistics["materialized_selected_product_bytes"], products.numel() * 4
@@ -274,5 +310,6 @@ def evaluate(patches, families, *, mode="auto", margin=1):
     decisions = {
         "selected_sfc46": take,
         **{"estimated_" + key: value for key, value in estimates.items()},
+        **shared_trace,
     }
     return result, statistics, decisions
