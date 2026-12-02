@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-bear-affine-plain8-20261202/report.json",
+      "archive": "wan-bear-affine-plain8-20261202/report.json.gz",
+      "source_sha256": "f56eae7f9302a4b3827ac93bc85e645dfb7dc20941fe040e0ee1809a868e1a1b",
+      "payload_sha256": "f56eae7f9302a4b3827ac93bc85e645dfb7dc20941fe040e0ee1809a868e1a1b",
+      "archive_sha256": "f360a116e40a2ed4d6380c2c2813d5de3ac742c885efc8c03c39fd8a5e2848e5",
+      "source_bytes": 335499,
+      "payload_bytes": 335499,
+      "archive_bytes": 13180,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "5e83b624920b9e0a5d79edf802f12814deb52b81",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "8fbecbeac946c262f0303931fe53df7490d1ae18",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

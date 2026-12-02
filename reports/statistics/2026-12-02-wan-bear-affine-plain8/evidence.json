@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-bear-affine-plain8-20261202/a8-w7.npz",
+      "archive": "wan-bear-affine-plain8-20261202/a8-w7.npz",
+      "bytes": 5116117,
+      "sha256": "5ac660a351d9a49084eeb02625e6988132e206853a6aa93d7127e97d89afb73f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-affine-plain8-20261202.log",
+      "archive": "wan-bear-affine-plain8-20261202.log",
+      "bytes": 450,
+      "sha256": "28b17939be54999952dcef2c45356df1704f48e73a454054c9c813a70dedcb0e",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
