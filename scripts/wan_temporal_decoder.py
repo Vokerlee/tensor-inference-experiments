@@ -38,7 +38,8 @@ def encoded_history_context(model, prepared, record, capture, args, bits):
                    producer_maximum_group=args.producer_maximum_group,
                    five_setup_budget_vectors=args.five_setup_budget_vectors,
                    affine_setup_budget_vectors=args.affine_setup_budget_vectors,
-                   affine_vector_update_cost=args.affine_vector_update_cost)
+                   affine_vector_update_cost=args.affine_vector_update_cost,
+                affine_epilogue=args.affine_epilogue)
     return changed_residuals(model, prepared, maximum, record, convolution_options=options, retained_bits=args.cache_bits, packed_receiver=args.packed_cache_receiver, plain_int8=args.cache_plain_int8)
 
 
@@ -48,7 +49,7 @@ def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aw
             common_scale_boundary="containing", source_codec="bf16", source_header_format="bf16",
             source_placement="window", producer_pixel_batch=4096, share_source_ranges=False,
             producer_maximum_group=32, header_source_spread=None, five_setup_budget_vectors=0,
-            affine_setup_budget_vectors=0, affine_vector_update_cost=0.):
+            affine_setup_budget_vectors=0, affine_vector_update_cost=0., affine_epilogue="fp32"):
     original = {name: layer.forward for name, layer in layers.items()}
 
     def replacement(name, layer):
@@ -67,7 +68,7 @@ def changed(layers, prepared, record, *, bits, tile_batch, force_direct, zero_aw
                                         header_source_spread=header_source_spread,
                                         five_setup_budget_vectors=five_setup_budget_vectors,
                                         affine_setup_budget_vectors=affine_setup_budget_vectors,
-                                        affine_vector_update_cost=affine_vector_update_cost)
+                                        affine_vector_update_cost=affine_vector_update_cost, affine_epilogue=affine_epilogue)
             record["calls"].append({"layer": name, "input_shape": list(values.shape),
                                     "cache_shape": list(cache_x.shape) if cache_x is not None else None,
                                     "output_shape": list(output.shape), **stats})
@@ -109,6 +110,8 @@ def main():
     parser.add_argument("--force-direct", action="store_true")
     parser.add_argument("--five-setup-budget-vectors", type=int, default=0,
                         help="require aggregate saved vectors above this ISA cost hint before loading an extra sum plane")
+    parser.add_argument("--affine-epilogue", choices=("fp32", "int32"), default="fp32",
+                        help="correction and inverse arithmetic; INT32 conversion work is recorded")
     parser.add_argument("--affine-setup-budget-vectors", type=int, default=0,
                         help="affine admission cost hint in abstract saved-vector equivalents")
     parser.add_argument("--affine-vector-update-cost", type=float, default=0.,
@@ -165,14 +168,15 @@ def main():
             (args.product_backend, args.source_encoder_backend, args.source_receiver_backend) != ('engine',) * 3
             or args.source_codec != 'continuation9' or args.source_placement != 'producer'
             or args.k_order != 'tap-major' or args.source_header_format != 'class12'
-            or args.producer_maximum_group != 128 or args.weight_bits != 7
+            or args.producer_maximum_group != 128
+            or (args.weight_bits != 7 and not (args.temporal_algorithm == "affine" and args.weight_bits == 8))
             or args.temporal_algorithm not in ('two-tap', 'hybrid', 'affine') or set(args.bits or [8]) != {8}):
-        parser.error('encoded history requires native products/encoder/receiver, producer9/class12/G128, tap-major A8/W7 and five/hybrid/affine')
+        parser.error('encoded history requires native products/encoder/receiver, producer9/class12/G128, tap-major A8/W7 (or affine W8) and five/hybrid/affine')
     try:
         validate_affine_costs(args.affine_setup_budget_vectors, args.affine_vector_update_cost)
     except ValueError as error:
         parser.error(str(error))
-    if args.temporal_algorithm != "affine" and (args.affine_setup_budget_vectors or args.affine_vector_update_cost):
+    if args.temporal_algorithm != "affine" and (args.affine_setup_budget_vectors or args.affine_vector_update_cost or args.affine_epilogue != "fp32"):
         parser.error("affine cost hints require --temporal-algorithm affine")
     if args.tile_batch < 1:
         parser.error("positive tile batch required")
@@ -196,9 +200,9 @@ def main():
     if args.temporal_algorithm == "affine":
         if (args.header_source_spread is not None or args.common_scale_spread is not None
                 or args.headroom_minimum is not None or args.singleton_bits is not None
-                or args.headroom_policy != "dynamic" or args.weight_bits != 7
+                or args.headroom_policy != "dynamic" or args.weight_bits not in (7, 8)
                 or set(args.bits or [8]) != {8}):
-            parser.error("affine mode preserves fixed A8/W7 without other precision overrides")
+            parser.error("affine mode preserves fixed A8 with W7/W8 and no other precision overrides")
         args.bits, args.zero_aware = [8], True
     elif args.temporal_algorithm == "two-tap":
         if (args.header_source_spread is not None or args.common_scale_spread is not None
@@ -266,6 +270,7 @@ def main():
                      "five_setup_budget_vectors": args.five_setup_budget_vectors,
                      "affine_setup_budget_vectors": args.affine_setup_budget_vectors,
                      "affine_vector_update_cost": args.affine_vector_update_cost,
+                     "affine_epilogue": args.affine_epilogue,
                      "tile_batch": args.tile_batch, "force_direct": args.force_direct,
                      "zero_aware": args.zero_aware,
                      "headroom_minimum": args.headroom_minimum,
@@ -353,6 +358,7 @@ def main():
                 five_setup_budget_vectors=args.five_setup_budget_vectors,
                 affine_setup_budget_vectors=args.affine_setup_budget_vectors,
                 affine_vector_update_cost=args.affine_vector_update_cost,
+                affine_epilogue=args.affine_epilogue,
                 common_scale_boundary=args.common_scale_boundary, source_codec=args.source_codec,
                 source_header_format=args.source_header_format,
                 source_placement=args.source_placement, producer_pixel_batch=args.producer_pixel_batch,
