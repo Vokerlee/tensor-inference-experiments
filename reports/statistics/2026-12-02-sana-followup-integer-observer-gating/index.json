@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/report.json",
+      "archive": "sana-followup-integer-observer-gating-20261202/report.json.gz",
+      "source_sha256": "2b31e64785afa50e5de2f2f1730f010d094c5dfb91573f67f001e6fdb3caa023",
+      "payload_sha256": "2b31e64785afa50e5de2f2f1730f010d094c5dfb91573f67f001e6fdb3caa023",
+      "archive_sha256": "209c86ea3cf7c282269c873837252cf537bbc370b666ee8a32cb134f18dfc442",
+      "source_bytes": 404740,
+      "payload_bytes": 404740,
+      "archive_bytes": 16991,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "ea3c8a52affa587da06c7e2f170e476a58165db4",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

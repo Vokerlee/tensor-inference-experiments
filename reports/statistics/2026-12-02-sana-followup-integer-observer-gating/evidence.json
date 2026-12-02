@@ -1,0 +1,704 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "integer-observer-gating-cuda-tests-20261202.log",
+      "archive": "integer-observer-gating-cuda-tests-20261202.log",
+      "bytes": 98,
+      "sha256": "94297680997e04eb13360b1baf3702ba9fab9a4c97e9da9d9ae69f294038f771",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "integer-observer-gating-tests-20261202.log",
+      "archive": "integer-observer-gating-tests-20261202.log",
+      "bytes": 180,
+      "sha256": "631c38a43f7c70c672cc9f96db6956288fbc3130810299e275e187c21718fd3e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator000/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator000/f2-int8-r12.npz",
+      "bytes": 163402,
+      "sha256": "0557def4f5365f07fa50fff2fde6e5e51356d4683e5e3bc3c0885ff40292e9af",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator000/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator000/f2-ipot8-r12.npz",
+      "bytes": 158794,
+      "sha256": "6caeb04acd9b014341284274f6c3990911a1f29d4488b0bd847d812baaeb668d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator000/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator000/sfc46-int8-r12.npz",
+      "bytes": 123402,
+      "sha256": "5baa3e423298edb760e1830094c02c79d8c9e6bd471ee2ab07e985b9b970bb41",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator000/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator000/sfc46-ipot8-r12.npz",
+      "bytes": 117936,
+      "sha256": "ac2982e82636522f97c4dde44c0751cbcadd607c952eebc599b525e2e1677c43",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator001/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator001/f2-int8-r12.npz",
+      "bytes": 2349984,
+      "sha256": "b2933ce864bd469587cf4f40c7898327d5bb8c7fabb703851da7d429f446c859",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator001/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator001/f2-ipot8-r12.npz",
+      "bytes": 2349368,
+      "sha256": "77050317b9294faf841155f003117cdf1afa0b4521bf2536a43584d3eb9f9c26",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator001/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator001/sfc46-int8-r12.npz",
+      "bytes": 1750618,
+      "sha256": "99fe7d64c3820efe64d2da585f211bb45c6e1034e0dcb33fe9a0abcd05898276",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator001/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator001/sfc46-ipot8-r12.npz",
+      "bytes": 1647887,
+      "sha256": "c60d3893425122d1f3eea2fa234532063b745d10353a2c72ee98f41c4910276d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator002/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator002/f2-int8-r12.npz",
+      "bytes": 2450104,
+      "sha256": "93a8be266e0516538fc4e19397d628f2e216f51fbfd55d60b9e9cfcc0fe049b9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator002/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator002/f2-ipot8-r12.npz",
+      "bytes": 2371353,
+      "sha256": "a46d75b5683762452eae3e5e994db799d95f904c5ee0426772ad941d79a6a62c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator002/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator002/sfc46-int8-r12.npz",
+      "bytes": 1804624,
+      "sha256": "53c03d8cd04e8b840b3bad56b28129b211d7c72c17df03d13a77120f54b7e882",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator002/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator002/sfc46-ipot8-r12.npz",
+      "bytes": 1706471,
+      "sha256": "693dd2abec49f51059c6b419cf19d8dbb1283d01edaf84cb319d9670a578cec6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator003/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator003/f2-int8-r12.npz",
+      "bytes": 1251092,
+      "sha256": "5fcf0d2678fbdc770ea399469ee16d020a79cb4dc24aa19979fc1cfedfa4c1af",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator003/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator003/f2-ipot8-r12.npz",
+      "bytes": 1227604,
+      "sha256": "b3b7948f4bb7cc983140d9cfb358aeb07594b0e59164ead1f4638b5bf4273c74",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator003/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator003/sfc46-int8-r12.npz",
+      "bytes": 904373,
+      "sha256": "e93d13940b117b51f82404994f8ef86fb744aef8408fec65a9934ee66943142b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator003/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator003/sfc46-ipot8-r12.npz",
+      "bytes": 849766,
+      "sha256": "893e1e1f77aab09a5cc382e7b856c5adc0461f328c678a71b9b87b84713fa5a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator004/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator004/f2-int8-r12.npz",
+      "bytes": 2175282,
+      "sha256": "81af272b6de76cd92c25862f9e2175c3b57b62295f4053d0fb9f35ef719fd5f3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator004/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator004/f2-ipot8-r12.npz",
+      "bytes": 2166090,
+      "sha256": "d409f92be1cbfd5c15d4fa94f7197f18e2e46b1b4cdf9dc51721a3232e9e58f4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator004/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator004/sfc46-int8-r12.npz",
+      "bytes": 1634770,
+      "sha256": "2141c12db6b9367c8335972f54385509999ddaec7aa58f2adaf2261768c05076",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator004/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator004/sfc46-ipot8-r12.npz",
+      "bytes": 1587399,
+      "sha256": "d20d75364fe7d3c6628575968ab47cd95979839cc6709747d1eb6609a20432d0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator005/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator005/f2-int8-r12.npz",
+      "bytes": 1161368,
+      "sha256": "8400b4a5fc7c0bfc9db67b270e83b95cdff237581e02a82d44ee8c2584f2e513",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator005/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator005/f2-ipot8-r12.npz",
+      "bytes": 1110383,
+      "sha256": "66c604312a4267f5237a12596c02c545594bfcd758963d135b5d961f28a0fafa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator005/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator005/sfc46-int8-r12.npz",
+      "bytes": 1055264,
+      "sha256": "ee41f9772274537c26502d7ccf9c7b5c16d0a3c9d5e174fa6b8e91eafd2e794a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator005/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator005/sfc46-ipot8-r12.npz",
+      "bytes": 977253,
+      "sha256": "3074a4c5b0b2a62226ff21f666f7321424af26b90a1775607c325a26a2ed7b86",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator006/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator006/f2-int8-r12.npz",
+      "bytes": 2170173,
+      "sha256": "ded68f340bd2d55cd58c7fbec3291bbbc9cd513f0d071aed98cda1c90c7969d8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator006/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator006/f2-ipot8-r12.npz",
+      "bytes": 2175743,
+      "sha256": "f7f93faea8617f7016cb455f5834fc077577e9c0bbf585650ffae0c51a606984",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator006/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator006/sfc46-int8-r12.npz",
+      "bytes": 1637384,
+      "sha256": "e2e542f95a83ab1db54d3fe6a4a59b63cfa421d1af2b3bb4c3595c96524f561b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator006/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator006/sfc46-ipot8-r12.npz",
+      "bytes": 1589733,
+      "sha256": "44b18a0eda4481b9ab766a705b5cf8a539a45c0560ac29bde846fa3e76507da0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator007/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator007/f2-int8-r12.npz",
+      "bytes": 1256012,
+      "sha256": "0423e89211f72e7636c3c3e2a5b215cef259da6d988d987aaf1efa89e839fd44",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator007/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator007/f2-ipot8-r12.npz",
+      "bytes": 1193543,
+      "sha256": "a22531d76c9f610a17698e784bf8dacefb8d7315e304e23e2028fb990081d25a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator007/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator007/sfc46-int8-r12.npz",
+      "bytes": 1111647,
+      "sha256": "9ec488f80e37d1d406cb618e1f53a35dba15e31232559950225ea7ac2e7811db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator007/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator007/sfc46-ipot8-r12.npz",
+      "bytes": 1026866,
+      "sha256": "7080c270f31c46c847b9f22cb938dc263703744594f1e4dcedc4d4b1a8f3c34f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator008/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator008/f2-int8-r12.npz",
+      "bytes": 2163164,
+      "sha256": "ed771838ecbe7e7a44f0fd25ac8c596afa529625fb2606f892d410f34866c688",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator008/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator008/f2-ipot8-r12.npz",
+      "bytes": 2173872,
+      "sha256": "96a308e24668310ebed08afffe36e22445c3264d3f44196bb59d744701642cc2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator008/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator008/sfc46-int8-r12.npz",
+      "bytes": 1632581,
+      "sha256": "ea9d2e010cfaf3eed684eeb4b5c418881f4dee2b65918415d96fa00797f8093c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator008/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator008/sfc46-ipot8-r12.npz",
+      "bytes": 1595198,
+      "sha256": "aacb2fdbedd84f44b6371fa8a0f0522aab3dd1499de112493ba7dd62224c71a8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator009/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator009/f2-int8-r12.npz",
+      "bytes": 1423923,
+      "sha256": "a741a3e419c1f5b84bd31dcf13e0058d4c0fa174d3a97e5c3d19f60fdc23b95f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator009/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator009/f2-ipot8-r12.npz",
+      "bytes": 1362618,
+      "sha256": "0d38b59b9758f291698918a0558111ae1b4675e004732d937239abb2fd8bca23",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator009/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator009/sfc46-int8-r12.npz",
+      "bytes": 1237133,
+      "sha256": "09c56035c13064454cc877dc9184aa4eddbf7dbc1ec05fc7a8289bd25e27e35b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator009/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator009/sfc46-ipot8-r12.npz",
+      "bytes": 1152741,
+      "sha256": "290c065ff3913491633d9cdc60ec3876258443718501061be3c8a5e63a098fc2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator010/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator010/f2-int8-r12.npz",
+      "bytes": 1239907,
+      "sha256": "93b7c3c74507feaf649f4ea68de49b5420f40d1ce0db941fee23637f9bbbcc3a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator010/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator010/f2-ipot8-r12.npz",
+      "bytes": 1214096,
+      "sha256": "5f8ea30c2c5a96f2e39158741129c31b8f457a2d4bcab6380481a11fc640d179",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator010/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator010/sfc46-int8-r12.npz",
+      "bytes": 916244,
+      "sha256": "50a3189e05ef6653175d6217bbe1e14ebf75caee299cbab325a38754eebdce46",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator010/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator010/sfc46-ipot8-r12.npz",
+      "bytes": 855382,
+      "sha256": "a1e5af4e8b754662f7bf3edc045e874a7cd10cda32008a90f91782cc6cdbb5e5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator011/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator011/f2-int8-r12.npz",
+      "bytes": 1093388,
+      "sha256": "f1881fdb6cf5cc24009e7f4c4d8ab22230d799bf1217b45836f1a8f0e3a03bf3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator011/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator011/f2-ipot8-r12.npz",
+      "bytes": 1084554,
+      "sha256": "fe37c0c8fdfb0723c328545629a86bbffba64a96a204406995d0826dcf0cf505",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator011/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator011/sfc46-int8-r12.npz",
+      "bytes": 825008,
+      "sha256": "3dbe1c7e8bca264bcf05c7726d976a730ca72399fe4841be73a3d640c8693cee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator011/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator011/sfc46-ipot8-r12.npz",
+      "bytes": 796276,
+      "sha256": "ce3a3c7332c5a670393e9d3241746b3618a2f0a0572a8034fb0a727bb2ba5d13",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator012/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator012/f2-int8-r12.npz",
+      "bytes": 650087,
+      "sha256": "d1467440877b1a8c9378aa125169aca09e135c434a17420e211131e7ec8b0bea",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator012/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator012/f2-ipot8-r12.npz",
+      "bytes": 627154,
+      "sha256": "2773c94c73d0159735a85bbe9e63bdda371cc6676a13c8b0218169cc84e2d21f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator012/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator012/sfc46-int8-r12.npz",
+      "bytes": 570166,
+      "sha256": "2d309a6fa96a1c6444408515a3ffc7441dd4a34794e2bee9ba65f7bc388b50e1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator012/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator012/sfc46-ipot8-r12.npz",
+      "bytes": 535187,
+      "sha256": "03106b44472733fda5ca2fbe2cb1f29b17b5aab286b9a51e91e30a5ffe95bf78",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator013/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator013/f2-int8-r12.npz",
+      "bytes": 1093691,
+      "sha256": "2a8e886ec4d0f80939173c04fac54d7c477248e303eaf8f2243debb7e7ce9c3a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator013/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator013/f2-ipot8-r12.npz",
+      "bytes": 1078985,
+      "sha256": "211cd8f4254add76a6bccbbb480246d09ea4edfa7406bba2f4a222191ae699f4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator013/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator013/sfc46-int8-r12.npz",
+      "bytes": 824004,
+      "sha256": "c726c85904577a17fd82ef2d80ee509148483d7e78726e0756ed89ae7cb459ed",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator013/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator013/sfc46-ipot8-r12.npz",
+      "bytes": 793089,
+      "sha256": "10dbb9802d1a9d963021d7a4b75baa3f399139e0f229cbdb51645afb034d999c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator014/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator014/f2-int8-r12.npz",
+      "bytes": 702241,
+      "sha256": "eb4aeade1fb00f217cfa6a7974e09b25ff38db45239c4a671ecef1c1db8b2a8d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator014/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator014/f2-ipot8-r12.npz",
+      "bytes": 677973,
+      "sha256": "00aabf5967525b84caca2aa38c9860719512262f9b9cc746be239a26fb45ed1e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator014/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator014/sfc46-int8-r12.npz",
+      "bytes": 608343,
+      "sha256": "58e424fbf7a657475d47c38680d1653178ec391c79c3ad57bfbef165d1185016",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator014/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator014/sfc46-ipot8-r12.npz",
+      "bytes": 570412,
+      "sha256": "817fe51b49c6d97d3d9c3f1348018af80e75d3cb16899af9017dbe4df9f864c9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator015/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator015/f2-int8-r12.npz",
+      "bytes": 1091497,
+      "sha256": "53be9a8daf0ec9a0d4904c0013ae7cc0d9ead90db8888fe2111d37315f3999a4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator015/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator015/f2-ipot8-r12.npz",
+      "bytes": 1077104,
+      "sha256": "a9ed94d01007ebde01522b6df6d4e02fb051c825a541ead5f7055e0bc18d07bc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator015/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator015/sfc46-int8-r12.npz",
+      "bytes": 823235,
+      "sha256": "5b825d67bc1c59b4972f3c5fb855c2cb639e86d25a69560429cf2e774728e9de",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator015/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator015/sfc46-ipot8-r12.npz",
+      "bytes": 793361,
+      "sha256": "9c0d23a0be44628c3a6c2a017a726f25a691d0d050176c413771e48fecf28a22",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator016/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator016/f2-int8-r12.npz",
+      "bytes": 756798,
+      "sha256": "6a36c4a920332a45897ac87c9241e1fd640caa19c38a42b0edbfaeb4f4a5404c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator016/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator016/f2-ipot8-r12.npz",
+      "bytes": 720682,
+      "sha256": "79bdee9ab392368517b22f95eec01b621a3d45f2aa5541626babca9a790edf9b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator016/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator016/sfc46-int8-r12.npz",
+      "bytes": 640969,
+      "sha256": "2701b28746655622823ddc05c1b69d4499c78f672456e82c903f26a9e0d6f15c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator016/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator016/sfc46-ipot8-r12.npz",
+      "bytes": 598307,
+      "sha256": "2638ac39188141681d7f53ccda5b28e12cf5bd3b659fdd01b566a79530751a00",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator017/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator017/f2-int8-r12.npz",
+      "bytes": 620574,
+      "sha256": "be6435833aac73f70850b6d15ef438dc44fb22313e59fd0d67d9424a93494379",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator017/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator017/f2-ipot8-r12.npz",
+      "bytes": 620569,
+      "sha256": "0ebdcc3b51472394ebf42a82eb917a87cf1989c7c0bf99773397f98b827c3084",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator017/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator017/sfc46-int8-r12.npz",
+      "bytes": 460998,
+      "sha256": "2ce881d845dfe98b9b9f36d53d456bac18d1bcbc4def57ff0ff7d060d33f8be7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator017/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator017/sfc46-ipot8-r12.npz",
+      "bytes": 425427,
+      "sha256": "dc8dc89eb214088520dc32dde6d6df3e9dec4df3f3baa40a58d0d9914a2070b3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator018/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator018/f2-int8-r12.npz",
+      "bytes": 558454,
+      "sha256": "c97d4b07ec365971f8598af229435d07ec9eb40473224b5d53d8c19938dd296b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator018/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator018/f2-ipot8-r12.npz",
+      "bytes": 546887,
+      "sha256": "c52f1aec6522f7e99eaa1fb016c497c08e641d576ce25d0561f21489023f9d2a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator018/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator018/sfc46-int8-r12.npz",
+      "bytes": 421631,
+      "sha256": "df6f1a32158220872767089542f66b3a2b724ab0347e8aa7cea63b760bdcf6ef",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator018/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator018/sfc46-ipot8-r12.npz",
+      "bytes": 404011,
+      "sha256": "aa291e23a4a7c7254a8632f45f75abd49c36189d178cd854e7718dd238e0928d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator019/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator019/f2-int8-r12.npz",
+      "bytes": 308317,
+      "sha256": "6e635f95daea75e002a958de205ab6072fdf31e9d17463b934e40abb19d62e44",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator019/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator019/f2-ipot8-r12.npz",
+      "bytes": 299606,
+      "sha256": "22e7beb22cea42b74e34cf498724c040d62589de34404e15610bde5bba7b3807",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator019/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator019/sfc46-int8-r12.npz",
+      "bytes": 271423,
+      "sha256": "318df95225dc007c5fec464658dd8fe8cd617243770ded3827966369ee42a178",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator019/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator019/sfc46-ipot8-r12.npz",
+      "bytes": 255364,
+      "sha256": "314969c21b19bcc8e33fe5891177ea0881d4da9c48d12ba973a54d848dbd9f97",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator020/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator020/f2-int8-r12.npz",
+      "bytes": 558264,
+      "sha256": "b8d7de89ab71960084e761f3de81ce00fd6ae2108de6cea24c4ccb158ca40bac",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator020/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator020/f2-ipot8-r12.npz",
+      "bytes": 548794,
+      "sha256": "c9dd70dfd7b799c75cfa90c5e85d688a08b203d03911d3b162342219984aa7f1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator020/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator020/sfc46-int8-r12.npz",
+      "bytes": 420705,
+      "sha256": "fbed1da83d3b37e40ff9f7c89aedab88eab8544ef703a486f27a8074df05067a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator020/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator020/sfc46-ipot8-r12.npz",
+      "bytes": 405410,
+      "sha256": "a25fd7c7a374d44c46a5600abf2ca20f925b5f044b335b52b69817e1980771b0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator021/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator021/f2-int8-r12.npz",
+      "bytes": 321117,
+      "sha256": "13f49aa2a11c123bee7f8cc25a866587db0430c7b9c187ab323f5a66abc9cc07",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator021/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator021/f2-ipot8-r12.npz",
+      "bytes": 312893,
+      "sha256": "db52208717072edeef865dde997b1d9fef8f7b5c5f91edb857d915af4ef16ce3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator021/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator021/sfc46-int8-r12.npz",
+      "bytes": 276874,
+      "sha256": "22771acfd0cf01c9df8f0e2a72fbd134281d1defeb8b684544e45e3fe6dfa9b9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator021/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator021/sfc46-ipot8-r12.npz",
+      "bytes": 261558,
+      "sha256": "c36c5db7b425af52639e61d57c71abe2864b83a1448e6d622fbde2e5dd2d1976",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator022/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator022/f2-int8-r12.npz",
+      "bytes": 558215,
+      "sha256": "307bebbb1a6a5f15ff310f97f143cdcf8b7d412f09b5516e3b22a2e71c8ef2ae",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator022/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator022/f2-ipot8-r12.npz",
+      "bytes": 546287,
+      "sha256": "1e8401595fa9bb588025cd9a617ba3f537900b6c31ce3b4d5bf50e283bb4ce67",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator022/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator022/sfc46-int8-r12.npz",
+      "bytes": 421196,
+      "sha256": "ff4dacb32d77135768fa9a37019f6b0a1d0f21d60a34412333b14172659563ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator022/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator022/sfc46-ipot8-r12.npz",
+      "bytes": 405296,
+      "sha256": "105ea2c0d13294185879284d4c035f8883997d588bd4fabedc172d59338d4005",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator023/f2-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator023/f2-int8-r12.npz",
+      "bytes": 323403,
+      "sha256": "acba23b8ba7fd8d612155d0625f3ec855cbeb57cbb0ddec53afc82841b35b716",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator023/f2-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator023/f2-ipot8-r12.npz",
+      "bytes": 313908,
+      "sha256": "09835a9842afa124c34108f14b1a5be797fc5fc41de2626ab9ff6eb9ff8febfa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator023/sfc46-int8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator023/sfc46-int8-r12.npz",
+      "bytes": 277370,
+      "sha256": "a0e0c40225bb0583815b6e5a4fe2efa7dc80d02236411016bdbf08d295c416bd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202/operator023/sfc46-ipot8-r12.npz",
+      "archive": "sana-followup-integer-observer-gating-20261202/operator023/sfc46-ipot8-r12.npz",
+      "bytes": 262264,
+      "sha256": "610800be161d2d31e4ac8cf6a51fcafeb91dfecfbf65d4511590d29fdcb15868",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-integer-observer-gating-20261202.log",
+      "archive": "sana-followup-integer-observer-gating-20261202.log",
+      "bytes": 1286,
+      "sha256": "0282dd75bceab6912acfe2d480c89d376fb84bfb84a180151e52e601c8ba4fce",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
