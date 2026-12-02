@@ -120,3 +120,26 @@ explicit; shorter scenarios do not establish valid distilled models. Both
 independent shape-formula checks and fresh-restoration audits pass. Numerical
 quality remains covered only by the separate native and fixed-path decoder
 experiments, rather than by these meta profiles.
+
+
+## Residual-branch projection scope in the complete generator
+
+The [last-projection subset](last-projection-scope-2026-12-02.json), extracted by
+`scripts/report_ltx_projection_scope.py` from the independently audited complete
+request profile, contains48 FFN output projections and48 self-attention output
+projections per denoiser call. Their outputs feed the installed transformer's
+residual gates. Cross-attention output projections are separately listed and
+are not included in the gated subset.
+
+At50 denoising steps and guidance batch2, the gated subset covers21.974% of
+cold-request matrix/convolution MACs for9×128²,30.626% for9×256² and28.134% for
+the default161×512×704 video shape. This differs substantially from the small
+complete-request decoder fraction. These are geometric coverage figures;
+activation ranges, precision acceptance, generated-output quality and energy
+are not measured by this subset report.
+
+The FFN output weights have K16384,N4096 and self-attention output weights have
+K4096,N4096. A full N128 FFN weight panel in INT8 already occupies2MiB before
+source operands or metadata, so the shared2MiB argument memory cannot retain
+that full panel together with the source. A K-strip schedule remains necessary.
+No INT8 support, storage residency or cycle saving follows from MAC coverage.
