@@ -112,3 +112,52 @@ coefficient ports, temporary storage and mode handling remain costs; scalar
 operation counts and issued array vectors do not prove energy savings. The
 materialized batch does not establish a schedule fitting a shared 2MiB argument
 store, and CUDA elapsed time is not target accelerator latency.
+
+## Zero-group observer execution on frozen blocks
+
+`paired_integer_gating.py` compacts active K256 groups before coefficient
+products/shifts and component squares. The source quantizer can expose
+`maximum > 0` using the maximum it already computes. A false flag must have
+both source code `q` and fractional code `E` identically zero; validation rejects
+an inconsistent flag. The encoder supplies the stronger actual-source-zero
+condition. No extra receiving product is used.
+
+Group postscaling runs only for active groups. The final state is restored to
+the original layout before across-K reductions, preserving the dense arithmetic
+order. The reference reports flag bytes/inspections, selected indices,
+source/scale/descriptor gathers, zero-initialized buffers and scatters separately
+from arithmetic. Diagnostic component arrays are retained in a dense layout;
+this is an audit-oriented Torch reader, not a finite hardware storage schedule.
+E7 formation still runs for every source coordinate. Flags occupy actual boolean
+bytes in this reference; no packed one-bit storage saving is assumed.
+
+After restoring an existing
+[paired-observer capsule](../reports/statistics/2026-12-02-sana-discovery-paired-error-observer)
+into `results`, replay its native source blocks from a committed clean checkout:
+
+```sh
+.venv/bin/python scripts/probe_integer_observer_gating.py \
+    --campaign results/sana-discovery-paired-error-observer-20261202 \
+    --formats ipot8-r12 int8-r12 \
+    --output results/sana-discovery-integer-observer-gating
+
+python3 scripts/report_integer_observer_gating.py \
+    --campaign results/sana-discovery-integer-observer-gating \
+    --parent results/sana-discovery-paired-error-observer-20261202 \
+    --output results/sana-discovery-integer-gating-audit
+```
+
+The probe replays the containing encoder and requires unchanged source
+codes/scales. It compares all dense and compacted integer states and floating
+energies byte for byte, saving one copy of each equal array together with
+metadata, fractional codes, flags and both ledgers. Every parent/source/factor
+container and numerical-source revision is hashed. These are frozen local
+blocks; the complete-decoder runner above currently uses its dense observer.
+
+The independent NumPy auditor regenerates the source encoding, E7, flags,
+descriptor quantization, integer group accumulators and components. It uses
+ordinary integer coefficient products to audit shift execution. Only floating
+postscaling permits a small explicit tolerance of eight FP32 machine epsilons
+because NumPy/Torch reductions can differ. The frozen full-factor geometry is
+an input to this audit; it is not reconstructed again from checkpoint weights.
+No inference about task quality or energy follows from saved observer work.
