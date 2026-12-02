@@ -11,10 +11,13 @@ import numpy as np
 from paired_observer_policy_audit import match_fields
 
 
+INTEGER_FORMATS = {"int8-r12": (1, 12), "int8-r16": (1, 16), "int12-r12": (2, 12)}
+
+
 def audit_call(row, decisions, *, mode, format, margin, tile_batch):
     if tile_batch < 1 or not np.isfinite(margin) or margin <= 0:
         raise ValueError("positive batch size and finite margin required")
-    if mode == "auto" and format not in ("fp32", "pot", "dyadic3"):
+    if mode == "auto" and format not in ("fp32", "pot", "dyadic3", *INTEGER_FORMATS):
         raise ValueError("known observer format required")
     batch, channels, height, width = row["input_shape"]
     out_batch, outputs, oh, ow = row["output_shape"]
@@ -67,6 +70,9 @@ def audit_call(row, decisions, *, mode, format, margin, tile_batch):
     )
     if mode == "auto" and format == "fp32":
         stored = planes * 5 * channels * 4
+    integer = mode == "auto" and format in INTEGER_FORMATS
+    if integer:
+        stored = planes * k * (256 * 5 * INTEGER_FORMATS[format][0] + 5)
     maximum_batch = min(tile_batch, regions)
     peak_products = 0
     for first in range(0, regions, tile_batch):
@@ -101,8 +107,14 @@ def audit_call(row, decisions, *, mode, format, margin, tile_batch):
         "prepared_weight_code_bytes": planes * k * 256 * outputs,
         "prepared_weight_scale_bytes": planes * k * outputs * 4,
         "stored_factor_bytes": stored,
-        "decoded_factor_bytes": planes * 5 * channels * 4 if mode == "auto" else 0,
+        "decoded_factor_bytes": (
+            (stored if integer else planes * 5 * channels * 4) if mode == "auto" else 0
+        ),
     }
+    if integer or "maximum_fractional_residual_bytes" in row:
+        expected["maximum_fractional_residual_bytes"] = (
+            per_region * maximum_batch * k * 256 if integer else 0
+        )
     match_fields(row, expected, "routed work, storage or materialization differs")
     if mode == "auto":
         cells, terms = 110 * regions * channels, 110 * regions
@@ -116,6 +128,32 @@ def audit_call(row, decisions, *, mode, format, margin, tile_batch):
             "spatial_weighting_multiplications": terms,
             "common_region_additions": 108 * regions,
         }
+        if integer:
+            group_values = 110 * regions * k
+            cells = group_values * 256
+            observer = {
+                "integer_coefficient_multiplications": 5 * cells,
+                "integer_component_squares": 2 * cells,
+                "integer_additions_before_reductions": 4 * cells,
+                "integer_reduction_additions": 2 * 255 * group_values,
+                "integer_source_left_shifts": cells,
+                "integer_component_rounded_right_shifts": 2 * cells,
+                "floating_group_scale_multiplications": 3 * group_values,
+                "floating_group_power_of_two_scalings": 2 * group_values,
+                "floating_state_squares": terms,
+                "floating_reduction_and_final_additions": 2 * (k - 1) * terms + terms,
+                "source_fractional_residual_subtractions": cells,
+                "source_fractional_residual_power_of_two_scalings": cells,
+                "source_fractional_residual_roundings": cells,
+                "source_fractional_residual_conversions": cells,
+                "source_fractional_residual_extra_divisions": 0,
+                "runtime_metadata_unique_bytes": stored,
+                "runtime_metadata_logical_coefficient_uses": 5 * cells,
+                "projected_state_values": terms,
+                "prepared_basis_runtime_uses": 0,
+                "spatial_weighting_multiplications": terms,
+                "common_region_additions": 108 * regions,
+            }
         match_fields(row["observer"], observer, "observer work differs")
     elif row["observer"]:
         raise ValueError("forced control must not run the selector")

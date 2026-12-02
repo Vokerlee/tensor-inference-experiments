@@ -61,6 +61,35 @@ def test_weight_only_preparation_has_complete_independent_byte_geometry():
         audit_preparation(case, shapes, "auto", "pot")
 
 
+def test_integer_descriptor_payload_and_arithmetic_are_independently_checked():
+    case, shapes = preparation()
+    for row in case["routed_weight_preparation"]:
+        planes = 16 if row["family"] == "f2" else 46
+        row["stored_factor_bytes"] = planes * (256 * 5 + 5)
+        row["decoded_factor_bytes"] = row["stored_factor_bytes"]
+        row["decoded_factor_sha256"] = {
+            key: "2" * 64
+            for key in (
+                "projection_codes",
+                "residual_codes",
+                "projection_header",
+                "residual_header",
+                "residual_shift",
+            )
+        }
+        row["observer_arithmetic"] = {
+            "coefficient_bits": 8,
+            "component_bits": 12,
+            "execution_container": "torch.int64",
+            "postscale_dtype": "torch.float32",
+            "fractional_bits": 7,
+        }
+    audit_preparation(case, shapes, "auto", "int8-r12")
+    case["routed_weight_preparation"][0]["observer_arithmetic"]["component_bits"] = 16
+    with pytest.raises(ValueError, match="arithmetic"):
+        audit_preparation(case, shapes, "auto", "int8-r12")
+
+
 @pytest.mark.parametrize("kind", ["missing", "duplicate", "bad_hash"])
 def test_incomplete_or_unbound_preparation_is_rejected(kind):
     case, shapes = preparation()
