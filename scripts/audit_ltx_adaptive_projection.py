@@ -1,0 +1,427 @@
+#!/usr/bin/env python3
+"""Audit complete LTX precision-control evidence using NumPy and the stdlib.
+
+Recompute saved policy decisions, disjoint work, coordinate seeds, trajectory
+and decoded-frame metrics. Native network execution, observed bounds, actual
+receiving outputs and PRNG independence are inherited, not re-executed here.
+"""
+
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+import subprocess
+
+import numpy as np
+
+from array_evidence_audit import digest
+from campaign_source_audit import verify_source
+
+ROOT = Path(__file__).resolve().parents[1]
+COUNTERS = (
+    "low_windows",
+    "total_windows",
+    "receiving_products",
+    "receiving_macs",
+    "generated_rng_values",
+    "useful_rng_source_values",
+    "baseline_k128_partial_vectors",
+    "proposed_k256_or_k128_partial_vectors",
+)
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def checked_file(directory, name, sha):
+    relative = Path(name)
+    require(
+        not relative.is_absolute() and ".." not in relative.parts,
+        "unsafe evidence path",
+    )
+    path = directory / relative
+    require(digest(path) == sha, "preserved evidence file changed")
+    return path
+
+
+def arrays(directory, entry):
+    path = checked_file(directory, entry["arrays"], entry["arrays_sha256"])
+    with np.load(path, allow_pickle=False) as archive:
+        return {key: archive[key] for key in archive.files}
+
+
+def metrics(actual, reference, *, latent=False):
+    require(actual.shape == reference.shape, "paired output shape mismatch")
+    require(
+        np.isfinite(actual).all() and np.isfinite(reference).all(),
+        "nonfinite paired output",
+    )
+    delta = actual.astype(np.float64).ravel() - reference.astype(np.float64).ravel()
+    reference = np.asarray(reference)
+    mse = float(np.dot(delta, delta) / delta.size)
+    ref = reference.astype(np.float64).ravel()
+    energy = float(np.dot(ref, ref) / ref.size)
+    result = {
+        "rmse": math.sqrt(mse),
+        "mean_error": float(np.sum(delta) / delta.size),
+        "maximum_absolute_error": float(np.max(np.abs(delta))),
+        "relative_mse": mse / energy if energy else None,
+        "identical": bool(np.array_equal(actual, reference)),
+    }
+    if latent:
+        result["identical_bytes"] = (
+            actual.dtype == reference.dtype and actual.tobytes() == reference.tobytes()
+        )
+    else:
+        result["psnr_unit_range"] = -10 * math.log10(mse) if mse else None
+    return result
+
+
+def compare_fields(actual, recorded):
+    for key, value in actual.items():
+        expected = recorded[key]
+        if value is None or isinstance(value, bool):
+            valid = value == expected
+        else:
+            valid = expected is not None and math.isclose(
+                value, expected, rel_tol=1e-10, abs_tol=1e-12
+            )
+        require(valid, f"recorded metric/counter differs: {key}")
+
+
+def audit_call(entry, tensors, settings):
+    """Derive all receiving counters from shapes and preserved selection masks."""
+    shape, output = entry["input_shape"], entry["output_shape"]
+    require(
+        len(shape) >= 2 and shape[:-1] == output[:-1], "projection batch shapes differ"
+    )
+    require(
+        all(isinstance(x, int) and x > 0 for x in shape + output),
+        "invalid projection shape",
+    )
+    m, k, n = math.prod(shape[:-1]), shape[-1], output[-1]
+    panels = (n + 127) // 128
+    baseline = m * panels * ((k + 127) // 128)
+    counters = dict.fromkeys(COUNTERS, 0)
+    counters.update(
+        total_windows=m * panels,
+        receiving_macs=m * k * n,
+        baseline_k128_partial_vectors=baseline,
+    )
+    inventory = {
+        "rows": m,
+        "any_low_rows": 0,
+        "all_low_rows": 0,
+        "mixed_rows": 0,
+        "bf16_source_bytes": 2 * m * k,
+        "dual_source_code_bytes": 2 * m * k,
+    }
+    if entry["mode"] == "monolithic-a16":
+        require(
+            not tensors, "monolithic case unexpectedly preserved a selection policy"
+        )
+        counters.update(
+            receiving_products=1, proposed_k256_or_k128_partial_vectors=baseline
+        )
+    else:
+        selected = tensors["selected"]
+        require(
+            selected.dtype == np.bool_ and selected.shape == (m, panels),
+            "invalid saved mask",
+        )
+        require(
+            tensors["gate"].shape == (n,) and np.isfinite(tensors["gate"]).all(),
+            "invalid gate",
+        )
+        mode = entry["mode"]
+        require(
+            mode in ("panel-a16", "uniform-a8", "adaptive-a8"), "unknown receiving mode"
+        )
+        if mode == "panel-a16":
+            require(not selected.any(), "A16 control contains A8 windows")
+        else:
+            require(
+                tensors["scales"].shape == (m, (k + 255) // 256),
+                "source scale shape mismatch",
+            )
+            scales = tensors["scales"]
+            require(
+                np.isfinite(scales).all() and (scales > 0).all(),
+                "invalid source scales",
+            )
+            require((np.frexp(scales)[0] == 0.5).all(), "non power-of-two source grid")
+            require(
+                tensors["active"].shape == scales.shape
+                and tensors["active"].dtype == np.bool_,
+                "invalid source activity",
+            )
+            if mode == "uniform-a8":
+                require(selected.all(), "uniform A8 control contains fallback windows")
+            else:
+                bound, residual = (
+                    tensors["bound_squared"],
+                    tensors["residual_panel_squared"],
+                )
+                require(
+                    bound.shape == selected.shape and residual.shape == selected.shape,
+                    "risk array shape mismatch",
+                )
+                require(
+                    np.isfinite(bound).all()
+                    and np.isfinite(residual).all()
+                    and (bound >= 0).all()
+                    and (residual >= 0).all(),
+                    "invalid risk arrays",
+                )
+                expected = bound <= settings["local_tolerance"] ** 2 * residual
+                require(
+                    np.array_equal(selected, expected), "saved risk decision differs"
+                )
+        batch = entry["row_batch"]
+        require(isinstance(batch, int) and batch > 0, "invalid row batch")
+        seeds = tensors["batch_seeds"]
+        require(
+            seeds.dtype == np.int64 and seeds.shape == ((m + batch - 1) // batch,),
+            "invalid batch seeds",
+        )
+        any_low, all_low = selected.any(axis=1), selected.all(axis=1)
+        for index, start in enumerate(range(0, m, batch)):
+            part = selected[start : start + batch]
+            for panel in part.T:
+                counters["receiving_products"] += int(panel.any()) + int((~panel).any())
+            used = part.any(axis=1)
+            expected_seed = -1
+            if entry["rounding"] == "sr16" and used.any():
+                payload = f'{settings["activation_seed"]}:{entry["step"]}:{entry["name"]}:{start}'.encode()
+                expected_seed = int.from_bytes(
+                    hashlib.sha256(payload).digest()[:8], "little"
+                ) & ((1 << 63) - 1)
+                counters["generated_rng_values"] += len(part) * ((k + 255) // 256) * 256
+                counters["useful_rng_source_values"] += int(used.sum()) * k
+            require(
+                int(seeds[index]) == expected_seed,
+                "activation RNG coordinate seed differs",
+            )
+        low = int(selected.sum())
+        counters.update(
+            low_windows=low,
+            proposed_k256_or_k128_partial_vectors=low * ((k + 255) // 256)
+            + (m * panels - low) * ((k + 127) // 128),
+        )
+        inventory.update(
+            any_low_rows=int(any_low.sum()),
+            all_low_rows=int(all_low.sum()),
+            mixed_rows=int((any_low & ~all_low).sum()),
+            dual_source_code_bytes=(2 * int((~all_low).sum()) + int(any_low.sum())) * k,
+        )
+        compare_fields(
+            {
+                "rows_with_any_low_panel": int(any_low.sum()),
+                "rows_with_all_low_panels": int(all_low.sum()),
+            },
+            entry,
+        )
+    compare_fields(counters, entry)
+    return counters, inventory
+
+
+def complete_report(directory):
+    report = json.loads((directory / "report.json").read_text())
+    require(report["status"] == "complete", "complete evidence required")
+    return report
+
+
+def audit_case(directory, capture_directory, references):
+    report = complete_report(directory)
+    capture = complete_report(capture_directory)
+    require(
+        report["capture_report_sha256"] == digest(capture_directory / "report.json"),
+        "native capture link differs",
+    )
+    verify_source(report, ROOT)
+    require(
+        set(references) == set(report["reference_report_sha256"]),
+        "supply every paired reference",
+    )
+    for label, (path, reference) in references.items():
+        require(
+            report["reference_report_sha256"][label] == digest(path / "report.json"),
+            "paired report changed",
+        )
+        require(
+            reference["capture_report_sha256"] == report["capture_report_sha256"],
+            "paired native capture differs",
+        )
+        require(
+            reference["case"] == ("original" if label == "native" else "w8-a16"),
+            "wrong paired control",
+        )
+    require(
+        capture["native_repeat_matches_bytes"], "native repeat was not byte-checked"
+    )
+    expected_names = {
+        r["checkpoint_key"].removesuffix(".weight") for r in capture["weights"]
+    }
+    require(
+        len(expected_names) == 2 * capture["block_count"],
+        "incomplete native target inventory",
+    )
+    steps = capture["settings"]["steps"]
+    require(
+        len(report["steps"]) == steps
+        and len(report["calls"]) == steps * len(expected_names),
+        "incomplete generation",
+    )
+    totals, inventory = dict.fromkeys(COUNTERS, 0), {}
+    for step in range(steps):
+        calls = [r for r in report["calls"] if r["step"] == step]
+        require(
+            len(calls) == len(expected_names)
+            and {r["name"] for r in calls} == expected_names,
+            "target invocation inventory differs",
+        )
+        for entry in calls:
+            counters, counts = audit_call(
+                entry,
+                arrays(directory, entry) if "arrays" in entry else {},
+                report["settings"],
+            )
+            for key, value in counters.items():
+                totals[key] += value
+            for key, value in counts.items():
+                inventory[key] = inventory.get(key, 0) + value
+    compare_fields(totals, report["totals"])
+    native_matches = True
+    for index, entry in enumerate(report["steps"]):
+        native = capture["capture_steps"][index]
+        require(
+            entry["step"] == native["step"] == index
+            and entry["timestep"] == native["timestep"],
+            "trajectory schedule differs",
+        )
+        value = arrays(directory, entry)["latent"]
+        original = arrays(capture_directory, native)["latent"]
+        repeated = arrays(capture_directory, capture["repeat_steps"][index])["latent"]
+        require(
+            original.dtype == repeated.dtype
+            and original.shape == repeated.shape
+            and original.tobytes() == repeated.tobytes(),
+            "native repeated trajectory bytes differ",
+        )
+        current = metrics(value, original, latent=True)
+        compare_fields(current, entry["latent_metrics_vs_native"])
+        native_matches &= current["identical_bytes"]
+        for label, (path, reference) in references.items():
+            other = arrays(path, reference["steps"][index])["latent"]
+            compare_fields(
+                metrics(value, other, latent=True),
+                entry["latent_metrics_vs_" + label + "_case"],
+            )
+    require(
+        native_matches == report["all_native_steps_match_bytes"],
+        "native byte-match summary differs",
+    )
+    require(
+        report["case"] != "original" or native_matches,
+        "original control differs from native",
+    )
+    path = checked_file(directory, report["frames"], report["frames_sha256"])
+    with np.load(path, allow_pickle=False) as archive:
+        frames = archive["frames"]
+    require(
+        list(frames.shape) == report["frame_shape"]
+        and np.isfinite(frames).all()
+        and frames.min() >= 0
+        and frames.max() <= 1,
+        "invalid decoded frames",
+    )
+    for label, (path, reference) in references.items():
+        location = checked_file(path, reference["frames"], reference["frames_sha256"])
+        with np.load(location, allow_pickle=False) as archive:
+            compare_fields(
+                metrics(frames, archive["frames"]),
+                report["paired_pixel_fidelity"][label],
+            )
+    for entry in report["installed_sources"].values():
+        checked_file(directory, entry["file"], entry["sha256"])
+    return {
+        "case_report_sha256": digest(directory / "report.json"),
+        "calls_checked": len(report["calls"]),
+        "steps_checked": steps,
+        "totals": totals,
+        "nominal_source_inventory": inventory,
+        "paired_pixel_fidelity": report["paired_pixel_fidelity"],
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", type=Path, required=True)
+    parser.add_argument("--capture", type=Path, required=True)
+    parser.add_argument("--reference-case", type=Path)
+    parser.add_argument("--weight-baseline-case", type=Path)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    require(
+        not subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT),
+        "commit audit source before producing evidence",
+    )
+    references = {
+        label: (path, complete_report(path))
+        for label, path in [
+            ("native", args.reference_case),
+            ("weight_baseline", args.weight_baseline_case),
+        ]
+        if path is not None
+    }
+    require(not args.output.exists(), "preserve existing audit outputs")
+    result = audit_case(args.case, args.capture, references)
+    result.update(
+        status="complete",
+        scope=__doc__,
+        experiments={
+            "commit": subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+            ).strip(),
+            "dirty": False,
+        },
+        source_sha256={
+            name: digest(ROOT / "scripts" / name)
+            for name in (
+                "audit_ltx_adaptive_projection.py",
+                "array_evidence_audit.py",
+                "campaign_source_audit.py",
+            )
+        },
+        limitations=[
+            "Saved observations and native network outputs inherited, not re-executed",
+            "No source-code, receiving-GEMM or actual PRNG replay for this full-model run",
+            "Nominal code inventory excludes headers, masks, alignment, port costs and observed Torch storage",
+            "Logical K256 INT8 receiving geometry is proposed, not established by FP8 support",
+            "Pixel fidelity and vector counts do not certify task quality or energy",
+        ],
+    )
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with args.output.open("x") as stream:
+        stream.write(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    print(
+        json.dumps(
+            {
+                key: result[key]
+                for key in (
+                    "status",
+                    "calls_checked",
+                    "steps_checked",
+                    "totals",
+                    "nominal_source_inventory",
+                )
+            }
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
