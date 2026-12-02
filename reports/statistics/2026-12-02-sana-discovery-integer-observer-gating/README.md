@@ -1,0 +1,20 @@
+# SANA discovery: executed zero-group integer observation
+
+This capsule replays both filter families for 24 frozen native convolution operators, with two observer formats (ipot8-r12 and int8-r12):96 complete state containers. The source quantizer is replayed without changing its recorded codes or scales. Its existing maximum yields the actual-source-nonzero flag, and E7 comes from the same FP32 normalization. Groups flagged zero have both integer source and fractional codes equal to zero. The compacted reader gathers active groups BEFORE coefficient arithmetic and component squares, then restores the original group layout before final reductions.
+
+The table counts only the 17 wide convolution operators used by the adaptive controller; all 7 narrow-layer controls remain saved and audited too. Counts are conditional on these frozen inputs and current transform/encoder, not a population-wide sparsity property.
+
+| Observer format | Dense component squares | Gated component squares | Active groups | Skipped groups | Square reduction |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ipot8-r12 | 27,934,720 | 22,716,416 | 44,368 | 10,192 | 18.680351906% |
+| int8-r12 | 27,934,720 | 22,716,416 | 44,368 | 10,192 | 18.680351906% |
+
+The producer compares every saved integer accumulator, component and FP32 energy byte for byte with dense execution. ipot8 uses actual signed-POT integer shifts/sign/zero controls; int8-r12 retains coefficient products. Two component squares remain. The observed 18.680351906% reduction is observer component-square work, not extra receiving-array work, whole-model speed or energy. Existing receiving zero-elision is not counted a second time.
+
+Both dense and gated ledgers remain intact. Extra costs include boolean flag bytes/inspections, INT64 selected indices, source/scale/descriptor gathers, group/component zero buffers and scatters. Fractional-residual formation remains dense. Component arrays are diagnostic materializations, not a proposed finite-memory schedule. Assertions scanning skipped q/E values validate the reference contract and are excluded from expression counts. Actual hardware flag generation/packing, ports, pipeline occupancy and power remain to be established.
+
+Every source/factor hash, encoded residual, flag, integer descriptor, accumulator, first/second component and floating energy is preserved. Fresh restoration of this capsule AND the [parent source/factor capsule](../2026-12-02-sana-discovery-paired-error-observer) passes a NumPy-only reconstruction of all 96 state containers. The auditor rebuilds source quantization/E7/flags and descriptors, then uses ordinary integer products to check shift-executed states exactly. FP32 postscaling permits an explicit eight-machine-epsilon comparison; it is not cross-library floating byte identity. Parent full-factor geometry is supplied, not independently recomputed from checkpoint weights.
+
+There is no receiving GEMM, changed neural graph or task-quality evaluation in this probe. It does not establish a hardware energy saving. 126 focused CPU checks and 5 CUDA checks pass; logs are retained. The CUDA checks establish on-device dense/compacted energy identity, CPU/CUDA integer identity and correct empty-group execution for all 5 integer formats, not a timing model.
+
+Producer tag `snapshot/zero-group-observer-probe-2026-12-02` identifies ea3c8a52. Validation/auditor tag `snapshot/zero-group-observer-validation-2026-12-02` identifies 94453835. Restore both capsules using scripts/archive_selective_reference_evidence.py, then run scripts/report_integer_observer_gating.py with --campaign <new-restored>/sana-discovery-integer-observer-gating-20261202 --parent <old-restored>/sana-discovery-paired-error-observer-20261202 --output <new-audit>. Regenerate with scripts/probe_integer_observer_gating.py --campaign <old-restored>/sana-discovery-paired-error-observer-20261202 --formats ipot8-r12 int8-r12 --output <new-run>; [the guide](../../../docs/reproduce-paired-observers.md) gives complete commands and scope.
