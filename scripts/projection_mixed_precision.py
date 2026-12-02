@@ -173,7 +173,9 @@ def project(
                 "rows_with_all_low_panels": int(selected.all(dim=1).sum().item()),
                 "receiving_products": products,
                 "receiving_layout": receiving_layout,
-                "activation_format": activation_format,
+                "activation_format": (
+                    "bf16" if mode == "panel-a16" else activation_format
+                ),
                 "receiving_macs": macs,
                 "materialized_source_gather_values": gathered,
                 "source_gather_policy": "shared-row-fanout" if shared else "per-panel",
