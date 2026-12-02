@@ -85,3 +85,51 @@ def test_exception_restores_replaced_forward(tmp_path):
             raise RuntimeError("test interruption")
     assert layer.forward == forward
     assert narrow.forward == narrow_forward
+
+
+def test_shared_context_keeps_original_scale_hashes_and_epoch_evidence(
+    tmp_path, monkeypatch
+):
+    import paired_bilinear_runtime as runtime
+
+    torch.manual_seed(7409)
+    layer = torch.nn.Conv2d(256, 129, 3, padding=1).eval()
+    values = torch.randn(1, 256, 5, 7)
+    monkeypatch.setattr(
+        runtime, "choose", lambda a, b, margin: torch.arange(len(a)) % 2 == 0
+    )
+    rows = []
+    results = []
+    for shared in (False, True):
+        record = {"case": "shared" if shared else "baseline", "calls": []}
+        with torch.no_grad(), routed(
+            {"conv": layer},
+            record,
+            mode="auto",
+            format="ipot8-r12",
+            margin=1,
+            tile_batch=2,
+            output=tmp_path,
+            shared_weights=shared,
+        ):
+            results.append(layer(values))
+        rows.append(record)
+    assert torch.equal(*results)
+    for before, after in zip(*(row["routed_weight_preparation"] for row in rows)):
+        for key in (
+            "weight_codes_sha256",
+            "weight_scales_sha256",
+            "decoded_factor_sha256",
+        ):
+            assert before[key] == after[key]
+    bank = rows[1]["shared_weight_banks"][0]
+    for family, key in zip(rows[1]["routed_weight_preparation"], ("first", "second")):
+        for digest, physical in zip(
+            family["logical_weight_plane_sha256"], bank[key + "_physical_planes"]
+        ):
+            assert digest == bank["physical_weight_plane_sha256"][physical]
+    call = rows[1]["calls"][0]
+    assert call["shared_receiver"]["conditional_saved_panel_requests"] > 0
+    with np.load(tmp_path / call["decisions"], allow_pickle=False) as archive:
+        assert "shared_epoch_000000_fused_panel_requests" in archive
+        assert "shared_epoch_000001_fused_panel_requests" in archive

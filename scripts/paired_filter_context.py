@@ -15,6 +15,7 @@ from layer_product_statistics import record_layer_products
 from paired_bilinear_convolution import convolution
 from paired_bilinear_runtime import prepare
 from paired_integer_observer import FORMATS as INTEGER_FORMATS, IntegerGeometry
+from paired_shared_weights import candidates, prepare as prepare_shared
 from winograd_decoder_pilot import modified
 from zero_product_rows import elide_zero_rows
 
@@ -24,7 +25,7 @@ def tensor_digest(value):
     return hashlib.sha256(raw).hexdigest()
 
 
-def preparation_record(name, family):
+def preparation_record(name, family, *, plane_hashes=False):
     weights = family.weights
     row = {
         "layer": name,
@@ -38,6 +39,10 @@ def preparation_record(name, family):
         "stored_factor_bytes": family.stored_factor_bytes,
         "decoded_factor_bytes": 0,
     }
+    if plane_hashes:
+        row["logical_weight_plane_sha256"] = [
+            tensor_digest(plane) for plane in weights.codes
+        ]
     if family.geometry is not None:
         geometry = family.geometry
         row["decoded_factor_bytes"] = geometry.runtime_metadata_bytes
@@ -64,8 +69,45 @@ def preparation_record(name, family):
     return row
 
 
+def shared_preparation(prepared, record):
+    """Return only shared views; no old first-family code tensor is retained."""
+    views, plans = {}, {}
+    record["shared_weight_banks"] = []
+    mapping, exponents = candidates()
+    for name, families in prepared.items():
+        views[name], plans[name] = prepare_shared(families)
+        plan = plans[name]
+        weights = plan.weights
+        record["shared_weight_banks"].append(
+            {
+                "layer": name,
+                "candidate_second_planes": list(mapping),
+                "candidate_proportional_exponents": list(exponents),
+                "accepted_aliases": list(weights.accepted_aliases),
+                "first_physical_planes": list(weights.first.plane_ids),
+                "second_physical_planes": list(weights.second.plane_ids),
+                "bank_code_shape": list(weights.bank.codes.shape),
+                "bank_codes_sha256": tensor_digest(weights.bank.codes),
+                "physical_weight_plane_sha256": [
+                    tensor_digest(plane) for plane in weights.bank.codes
+                ],
+                "rhs_panel_nonzero": weights.bank.panel_nonzero.cpu().tolist(),
+                "bank_code_bytes": weights.bank.storage_bytes,
+                "independent_code_bytes": weights.independent_code_bytes,
+                "metadata_bytes_including_original_scales": weights.metadata_bytes,
+                "receiver_plan_index_bytes": plan.metadata_bytes,
+                "preparation_new_code_copy_bytes": weights.preparation_new_code_copy_bytes,
+                "preparation_peak_code_bytes": weights.preparation_peak_code_bytes,
+                "scope": "immutable code aliases; original scales and observer factors are separate; cold programming per source-row epoch",
+            }
+        )
+    return views, plans
+
+
 @contextmanager
-def changed_wide(layers, record, *, mode, format, margin, tile_batch, output):
+def changed_wide(
+    layers, record, *, mode, format, margin, tile_batch, output, shared_weights=False
+):
     originals = {name: layer.forward for name, layer in layers.items()}
     names = ("f2", "sfc46") if mode == "auto" else (mode,)
     prepared = {
@@ -80,10 +122,13 @@ def changed_wide(layers, record, *, mode, format, margin, tile_batch, output):
         for name, layer in layers.items()
     }
     record["routed_weight_preparation"] = [
-        preparation_record(name, family)
+        preparation_record(name, family, plane_hashes=shared_weights)
         for name, families in prepared.items()
         for family in families.values()
     ]
+    plans = {}
+    if shared_weights:
+        prepared, plans = shared_preparation(prepared, record)
     output = Path(output)
 
     def replacement(name, layer):
@@ -96,6 +141,7 @@ def changed_wide(layers, record, *, mode, format, margin, tile_batch, output):
                 margin=margin,
                 tile_batch=tile_batch,
                 padding=layer.padding[0],
+                shared_plan=plans.get(name),
             )
             directory = output / record["case"] / "decisions"
             directory.mkdir(parents=True, exist_ok=True)
@@ -142,11 +188,14 @@ def routed(
     output,
     zero_aware=True,
     narrow_tile_batch=64,
+    shared_weights=False,
 ):
     if mode not in ("auto", "f2", "sfc46") or (
         mode == "auto" and format not in ("fp32", "pot", "dyadic3", *INTEGER_FORMATS)
     ):
         raise ValueError("known routing mode and live-observer format required")
+    if shared_weights and mode != "auto":
+        raise ValueError("shared paired weights require auto mode")
     narrow = {
         name: layer
         for name, layer in layers.items()
@@ -176,6 +225,7 @@ def routed(
                 margin=margin,
                 tile_batch=tile_batch,
                 output=output,
+                shared_weights=shared_weights,
             )
         )
         if zero_aware:
