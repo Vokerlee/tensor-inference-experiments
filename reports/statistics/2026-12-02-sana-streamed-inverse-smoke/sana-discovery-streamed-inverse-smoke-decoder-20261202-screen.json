@@ -1,0 +1,19 @@
+{
+  "scope": "Local predeclared exploratory one-input screen; not task-quality validation or statistical preregistration",
+  "gates": {
+    "maximum_image_psnr_drop_db": 0.05,
+    "maximum_added_raw_rms_fraction_of_original_error": 0.1
+  },
+  "measured": {
+    "image_psnr_drop_db": 0.051365112240468136,
+    "added_raw_rms_fraction": 0.7798825719166996
+  },
+  "pass": false,
+  "previous_producer_controls_byte_identical": [
+    "original",
+    "fixed-f2",
+    "fixed-sfc46",
+    "auto-r1-ipot8-r12",
+    "auto-r1-ipot8-r12-shared-bank"
+  ]
+}
