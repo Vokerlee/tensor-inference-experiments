@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-vtest-affine-bank-execution-20261202/report.json",
+      "archive": "wan-vtest-affine-bank-execution-20261202/report.json.gz",
+      "source_sha256": "70e124e905e17ad4ca828205361ab3016608c8ecdd3bd2f232afbb5d1eb167c1",
+      "payload_sha256": "70e124e905e17ad4ca828205361ab3016608c8ecdd3bd2f232afbb5d1eb167c1",
+      "archive_sha256": "0d77ef18d8b0ba668c311086ca1183894de58e1016f42d1d4a70089b80eec5a5",
+      "source_bytes": 225474,
+      "payload_bytes": 225474,
+      "archive_bytes": 11842,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "782c6a933b1f6ed66875170ff49f6ac2d12113e4",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
