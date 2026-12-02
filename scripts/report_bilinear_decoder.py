@@ -66,23 +66,26 @@ def load_dense_reference(report, campaign):
     return reference
 
 
+EXECUTION_FIELDS = (
+    "product_invocations",
+    "dense_plane_rows",
+    "selected_plane_rows",
+    "dense_row_n128_windows",
+    "selected_row_n128_windows",
+    "dense_weight_planes",
+    "selected_weight_planes",
+    "nonfinite_rhs_planes",
+    "lhs_scalar_values_inspected",
+    "rhs_scalar_values_inspected",
+    "lhs_scalar_values_gathered",
+    "output_scalar_values_scattered",
+    "output_scalar_values_zero_initialized",
+)
+
+
 def audit_execution(counters, dense_vectors):
     """Sanity-check reported aggregate counters, without certifying row masks."""
-    fields = (
-        "product_invocations",
-        "dense_plane_rows",
-        "selected_plane_rows",
-        "dense_row_n128_windows",
-        "selected_row_n128_windows",
-        "dense_weight_planes",
-        "selected_weight_planes",
-        "nonfinite_rhs_planes",
-        "lhs_scalar_values_inspected",
-        "rhs_scalar_values_inspected",
-        "lhs_scalar_values_gathered",
-        "output_scalar_values_scattered",
-        "output_scalar_values_zero_initialized",
-    )
+    fields = EXECUTION_FIELDS
     if any(type(counters.get(key)) is not int or counters[key] < 0 for key in fields):
         raise ValueError("nonnegative integer execution counters required")
     if counters["dense_row_n128_windows"] != dense_vectors:
@@ -108,7 +111,15 @@ def audit_execution(counters, dense_vectors):
 
 
 def compare_dense_case(campaign, baseline, case, values):
-    if case["case"] != baseline["case"] or case["calls"] != baseline["calls"]:
+    def geometry(rows):
+        return [
+            {key: value for key, value in row.items() if key != "product_execution"}
+            for row in rows
+        ]
+
+    if case["case"] != baseline["case"] or geometry(case["calls"]) != geometry(
+        baseline["calls"]
+    ):
         raise ValueError("dense control case or complete layer ledger differs")
     expected = load_arrays(campaign, baseline)
     for key in ("raw", "images"):
@@ -290,6 +301,10 @@ def generate(campaign, inputs, output, dense_controls=None):
                         "dense_input_vectors": current,
                     }
                 )
+                if "product_execution" in row:
+                    calls[-1]["reported_selected_input_vectors"] = audit_execution(
+                        row["product_execution"], current
+                    )
         current_case = {
             "case": label,
             "dense_input_vectors": vectors,
@@ -299,6 +314,8 @@ def generate(campaign, inputs, output, dense_controls=None):
             current_case["reported_selected_input_vectors"] = audit_execution(
                 case["product_execution"], vectors
             )
+            if any("product_execution" in row for row in case["calls"]):
+                audit_layer_totals(case)
         cases.append(current_case)
     output.mkdir(parents=True, exist_ok=False)
     write_table(output / "cases.csv", cases)
@@ -337,6 +354,19 @@ def generate(campaign, inputs, output, dense_controls=None):
         json.dumps(summary, indent=2, allow_nan=False) + "\n"
     )
     return summary
+
+
+def audit_layer_totals(case):
+    if not case["calls"] or not all(
+        "product_execution" in row for row in case["calls"]
+    ):
+        raise ValueError("complete per-layer execution coverage required")
+    for key in EXECUTION_FIELDS:
+        if (
+            sum(row["product_execution"][key] for row in case["calls"])
+            != case["product_execution"][key]
+        ):
+            raise ValueError("per-layer execution counters differ from case aggregate")
 
 
 def main():

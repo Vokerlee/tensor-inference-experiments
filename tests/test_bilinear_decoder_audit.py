@@ -106,6 +106,24 @@ def execution_record():
     }
 
 
+def test_per_layer_counts_must_cover_the_complete_aggregate():
+    counts = execution_record()
+    case = {
+        "calls": [
+            {"product_execution": counts.copy()},
+            {"product_execution": counts.copy()},
+        ],
+        "product_execution": {key: 2 * value for key, value in counts.items()},
+    }
+    audit.audit_layer_totals(case)
+    case["calls"][1]["product_execution"]["selected_row_n128_windows"] -= 1
+    with pytest.raises(ValueError, match="case aggregate"):
+        audit.audit_layer_totals(case)
+    del case["calls"][1]["product_execution"]
+    with pytest.raises(ValueError, match="coverage"):
+        audit.audit_layer_totals(case)
+
+
 def test_selected_accounting_remains_distinct_from_dense_geometry():
     assert audit.audit_execution(execution_record(), 16) == 8
 
