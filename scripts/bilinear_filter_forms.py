@@ -98,3 +98,17 @@ class BilinearForms:
             for matrix in (self.source, self.kernel, self.output)
         )
         return source, kernel, output / self.denominator
+
+    def metadata(self):
+        return {
+            "exact_identity_entries": self.verify(),
+            "real_products": self.products,
+            "source_extent": self.extent,
+            "output_tile": self.tile,
+            "output_denominator": self.denominator,
+            "nonzero_coefficients": {
+                name: int(np.count_nonzero(getattr(self, name)))
+                for name in ("source", "kernel", "output")
+            },
+            "scope": "Flat coefficient counts before sharing common subexpressions; no hardware cycle or energy model",
+        }

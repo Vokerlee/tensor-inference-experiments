@@ -17,6 +17,8 @@ import torch
 from activation_pilot import ROOT, ENGINE, digest, revision, write_json
 from rational_winograd import construct, F4_FAMILIES
 from symbolic_fourier import sfc4
+from symbolic_fourier_46 import sfc4_46
+from bilinear_filter_reference import evaluate as evaluate_flat
 from report_headroom_temporal import verify_source
 from winograd_family_candidate import evaluate
 from winograd_streaming import use_product_backend
@@ -31,6 +33,9 @@ SOURCES = (
     "winograd_streaming.py",
     "activation_pilot.py",
     "symbolic_fourier.py",
+    "symbolic_fourier_46.py",
+    "bilinear_filter_forms.py",
+    "bilinear_filter_reference.py",
 )
 
 
@@ -47,7 +52,7 @@ def main():
     parser.add_argument(
         "--families",
         nargs="+",
-        choices=[*F4_FAMILIES, "sfc4"],
+        choices=[*F4_FAMILIES, "sfc4", "sfc4-46"],
         default=list(F4_FAMILIES),
         help="Predeclared controls; standard is required for byte comparison",
     )
@@ -83,16 +88,24 @@ def main():
     )
     if digest(path) != checkpoint["files_sha256"][filename]:
         raise ValueError("immutable checkpoint changed")
-    families = {
-        name: sfc4() if name == "sfc4" else construct(4, F4_FAMILIES[name])
-        for name in args.families
-    }
+    families = {}
+    for name in args.families:
+        if name == "sfc4-46":
+            families[name] = sfc4_46()
+        elif name == "sfc4":
+            families[name] = sfc4()
+        else:
+            families[name] = construct(4, F4_FAMILIES[name])
     report = {
         "schema": 1,
         "kind": (
-            "verified-bilinear-family-probe"
-            if "sfc4" in families
-            else "verified-winograd-family-probe"
+            "verified-flat-bilinear-family-probe"
+            if "sfc4-46" in families
+            else (
+                "verified-bilinear-family-probe"
+                if "sfc4" in families
+                else "verified-winograd-family-probe"
+            )
         ),
         "status": "running",
         "experiments": revision(ROOT),
@@ -156,10 +169,16 @@ def main():
                         * ((weight.shape[0] + 127) // 128)
                     )
                     for family, rational in families.items():
-                        scheme = rational.torch(dtype=torch.float32, device="cuda")
+                        flat = family == "sfc4-46"
+                        scheme = (
+                            rational
+                            if flat
+                            else rational.torch(dtype=torch.float32, device="cuda")
+                        )
                         for format in ("bf16", "pot", "linear"):
                             candidate = family + "-" + format
-                            value, work = evaluate(
+                            evaluator = evaluate_flat if flat else evaluate
+                            value, work = evaluator(
                                 patches, weight, scheme, format=format
                             )
                             if bias is not None:
