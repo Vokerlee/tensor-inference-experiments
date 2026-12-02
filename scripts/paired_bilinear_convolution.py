@@ -31,6 +31,7 @@ def convolution(
         "output_dequant_scalar_multiplications": 0,
         "maximum_fp32_source_bytes": 0,
         "maximum_encoded_source_bytes": 0,
+        "maximum_fractional_residual_bytes": 0,
         "maximum_selected_product_bytes": 0,
         "maximum_common_output_bytes": 0,
         "prepared_weight_code_bytes": sum(
@@ -65,6 +66,7 @@ def convolution(
         for name, value in (
             ("fp32_source", stats["materialized_fp32_source_bytes"]),
             ("encoded_source", stats["materialized_encoded_source_bytes"]),
+            ("fractional_residual", stats["materialized_fractional_residual_bytes"]),
             ("selected_product", stats["materialized_selected_product_bytes"]),
             ("common_output", output.numel() * 4),
         ):

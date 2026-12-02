@@ -15,11 +15,18 @@ from block_scale_formats import (
     Weights,
     dequantize_weights,
     encode,
+    encode_fractional,
     prepare as prepare_weights,
 )
 from encoded_block_products import multiply
 from paired_error_metadata import decode_geometry, encode_geometry
 from paired_error_model import Geometry, prepare as prepare_geometry, predict
+from paired_integer_observer import (
+    FORMATS as INTEGER_FORMATS,
+    IntegerGeometry,
+    prepare as prepare_integer,
+    predict as predict_integer,
+)
 from symbolic_fourier_46 import sfc4_46
 from winograd_reference import (
     inverse_outputs,
@@ -36,7 +43,7 @@ class Family:
     source_transform: object
     output_transform: object
     inverse_energy: torch.Tensor
-    geometry: Geometry | None
+    geometry: Geometry | IntegerGeometry | None
     stored_factor_bytes: int
 
 
@@ -46,6 +53,7 @@ class EncodedSource:
     codes: torch.Tensor
     scales: torch.Tensor
     subtiles: int
+    fractional_residual: torch.Tensor | None = None
 
 
 def prepare(weight, *, family, observer_format="dyadic3", rank=1):
@@ -54,7 +62,7 @@ def prepare(weight, *, family, observer_format="dyadic3", rank=1):
         or weight.shape[-2:] != (3, 3)
         or min(weight.shape) < 1
         or family not in ("f2", "sfc46")
-        or observer_format not in (None, "fp32", "pot", "dyadic3")
+        or observer_format not in (None, "fp32", "pot", "dyadic3", *INTEGER_FORMATS)
     ):
         raise ValueError("dense3x3 weights, known family and observer format required")
     if family == "f2":
@@ -79,7 +87,10 @@ def prepare(weight, *, family, observer_format="dyadic3", rank=1):
         full = prepare_geometry(
             quantized, quantized - original, rank, dtype=torch.float64
         )
-        if observer_format == "fp32":
+        if observer_format in INTEGER_FORMATS:
+            geometry = prepare_integer(full, observer_format).to(device=weight.device)
+            stored = geometry.runtime_metadata_bytes
+        elif observer_format == "fp32":
             runtime = Geometry(
                 full.delta_factor,
                 full.source_factor,
@@ -103,7 +114,7 @@ def prepare(weight, *, family, observer_format="dyadic3", rank=1):
     )
 
 
-def encode_source(patches, prepared):
+def encode_source(patches, prepared, *, observe=True):
     if (
         patches.ndim != 4
         or patches.shape[-2:] != (6, 6)
@@ -124,18 +135,30 @@ def encode_source(patches, prepared):
         ).contiguous()
         subtiles = 1
     padded = functional.pad(source, (0, (-source.shape[-1]) % 256))
-    codes, scales = encode(padded.reshape(*source.shape[:2], -1, 256), "linear")
-    return EncodedSource(source, codes, scales, subtiles)
+    groups = padded.reshape(*source.shape[:2], -1, 256)
+    if observe and isinstance(prepared.geometry, IntegerGeometry):
+        codes, scales, residual = encode_fractional(groups, "linear")
+    else:
+        codes, scales = encode(groups, "linear")
+        residual = None
+    return EncodedSource(source, codes, scales, subtiles, residual)
 
 
 def estimate(state, prepared):
     if prepared.geometry is None:
         raise ValueError("prepared observer factors required")
-    reconstructed = (state.codes.float() * state.scales[..., None]).flatten(-2)[
-        ..., : state.source.shape[-1]
-    ]
-    delta = reconstructed - state.source
-    prediction = predict(state.source, delta, prepared.geometry)
+    if isinstance(prepared.geometry, IntegerGeometry):
+        if state.fractional_residual is None:
+            raise ValueError("fractional quantizer residual required")
+        prediction = predict_integer(
+            state.codes, state.scales, state.fractional_residual, prepared.geometry
+        )
+    else:
+        reconstructed = (state.codes.float() * state.scales[..., None]).flatten(-2)[
+            ..., : state.source.shape[-1]
+        ]
+        delta = reconstructed - state.source
+        prediction = predict(state.source, delta, prepared.geometry)
     weighted = prediction.energy * prepared.inverse_energy[:, None]
     regions = state.source.shape[1] // state.subtiles
     common = weighted.sum(0).reshape(state.subtiles, regions).sum(0)
@@ -172,7 +195,10 @@ def evaluate(patches, families, *, mode="auto", margin=1):
     if mode not in ("auto", "f2", "sfc46"):
         raise ValueError("forced or current-input routing mode required")
     names = ("f2", "sfc46") if mode == "auto" else (mode,)
-    states = {name: encode_source(patches, families[name]) for name in names}
+    states = {
+        name: encode_source(patches, families[name], observe=mode == "auto")
+        for name in names
+    }
     regions = len(patches)
     estimates, observer = {}, {}
     if mode == "auto":
@@ -214,6 +240,11 @@ def evaluate(patches, families, *, mode="auto", margin=1):
         ),
         "materialized_encoded_source_bytes": sum(
             s.codes.numel() + s.scales.numel() * 4 for s in states.values()
+        ),
+        "materialized_fractional_residual_bytes": sum(
+            s.fractional_residual.numel()
+            for s in states.values()
+            if s.fractional_residual is not None
         ),
         "materialized_selected_product_bytes": 0,
         "observer": observer,
