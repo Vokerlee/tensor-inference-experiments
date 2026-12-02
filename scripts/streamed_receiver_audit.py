@@ -40,7 +40,9 @@ def compare_policy(before, after, original, current, index):
     }
 
 
-def audit_streamed_call(row, arrays, bank, *, format, margin, tile_batch):
+def audit_streamed_call(
+    row, arrays, bank, *, format, margin, tile_batch, reference_mask=None
+):
     if row.get("inverse_schedule") != "plane-spatial":
         raise ValueError("explicit streamed inverse schedule required")
     take = arrays["selected_sfc46"]
@@ -192,5 +194,11 @@ def audit_streamed_call(row, arrays, bank, *, format, margin, tile_batch):
         maximum_selected_product_bytes=peaks["old_dots"],
     )
     return audit_shared_call(
-        synthetic, arrays, bank, format=format, margin=margin, tile_batch=tile_batch
+        synthetic,
+        arrays,
+        bank,
+        format=format,
+        margin=margin,
+        tile_batch=tile_batch,
+        reference_mask=reference_mask,
     )
