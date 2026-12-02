@@ -50,6 +50,15 @@ def test_exact_metadata_identity_rejects_inverse_change():
         verify_identity(metadata)
 
 
+def test_independent_identity_check_supports_nonminimal_product_rank():
+    metadata = standard_metadata()
+    metadata["stages"]["input"]["coefficients"].append([0] * 6)
+    metadata["stages"]["weight"]["coefficients"].append([0] * 3)
+    for row in metadata["stages"]["output"]["coefficients"]:
+        row.append(0)
+    assert verify_identity(metadata) == 72
+
+
 def fixture():
     operator = {
         "layer": "fixture",
