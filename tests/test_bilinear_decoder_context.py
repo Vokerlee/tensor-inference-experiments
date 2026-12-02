@@ -14,6 +14,20 @@ from flat_bilinear_convolution import (
     convolution as convolve_flat,
 )
 from symbolic_fourier_46 import sfc4_46
+from sana_bilinear_decoder import mixed
+
+
+def test_zero_aware_mixed_context_attributes_narrow_layer_product_counts():
+    layer = torch.nn.Conv2d(32, 7, 3, padding=1).eval()
+    record = {"calls": []}
+    with mixed(
+        {"layer": layer}, record, method="sfc4-46", tile_batch=3, zero_aware=True
+    ):
+        layer(torch.ones(1, 32, 5, 7))
+    counts = record["calls"][0]["product_execution"]
+    assert counts["dense_row_n128_windows"] == 144
+    for key in counts:
+        assert counts[key] == record["product_execution"][key]
 
 
 def test_flat_context_injects_46_product_filter_and_restores_forward():
