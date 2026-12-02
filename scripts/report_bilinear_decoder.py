@@ -60,7 +60,12 @@ def load_dense_reference(report, campaign):
     settings = {
         key: value for key, value in report["settings"].items() if key != "zero_aware"
     }
-    if settings != reference["settings"]:
+    reference_settings = {
+        key: value
+        for key, value in reference["settings"].items()
+        if key != "zero_aware"
+    }
+    if settings != reference_settings:
         raise ValueError("dense control execution settings differ")
     verify_source(reference, ROOT)
     return reference

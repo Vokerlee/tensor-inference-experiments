@@ -7,9 +7,38 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import numpy as np
+import json
 
 import report_bilinear_decoder as audit
 from report_bilinear_decoder import audit_call
+
+
+def test_dense_replay_allows_an_explicit_false_zero_aware_flag(tmp_path, monkeypatch):
+    reference = {
+        "kind": "sana-bilinear-decoder-controls",
+        "status": "complete",
+        "settings": {"count": 4, "zero_aware": False},
+        "cases": [{"case": name} for name in audit.CASES],
+        "experiments": {"dirty": False},
+        "engine": {"dirty": False},
+        "input_sha256": "inputs",
+        "input_manifest_sha256": "manifest",
+        "product_backend": "engine",
+        "product_library_sha256": "library",
+        "checkpoint": {"revision": "frozen"},
+    }
+    path = tmp_path / "report.json"
+    path.write_text(json.dumps(reference))
+    actual = {
+        **reference,
+        "settings": {"count": 4, "zero_aware": True},
+        "dense_control_report_sha256": audit.digest(path),
+    }
+    monkeypatch.setattr(audit, "verify_source", lambda *args: None)
+    assert audit.load_dense_reference(actual, tmp_path) == reference
+    actual["settings"]["count"] = 3
+    with pytest.raises(ValueError, match="settings differ"):
+        audit.load_dense_reference(actual, tmp_path)
 
 
 def test_flat46_partial_count_does_not_square_a_separable_rank():
