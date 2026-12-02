@@ -116,3 +116,7 @@ full-decoder Winograd, native bounded rounding, FP8, structural support and mixe
 precision/lowering controls. Complete arrays and paired-work tables are preserved;
 [reproduction instructions](docs/reproduce-winograd.md) distinguish numerical
 oracles, actual interface geometry and unmeasured hardware energy.
+
+[Current-region observer reproduction](docs/reproduce-paired-observers.md)
+describes matched fixed-filter controls, quantizer-residual reuse, bounded
+integer observer formats and independent full-decoder evidence checks.
