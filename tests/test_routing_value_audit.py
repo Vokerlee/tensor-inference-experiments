@@ -56,3 +56,20 @@ def test_plane_aggregation_bound_accepts_fp32_and_rejects_bad_coefficients():
     audit_common_energy(plane, inverse, 3, 1, saved)
     with pytest.raises(ValueError):
         audit_common_energy(plane, inverse, 3, 1, saved + 1)
+
+
+def test_near_zero_gain_uses_sum_scale_without_hiding_a_real_change():
+    rng = np.random.default_rng(7465)
+    baseline = rng.random(64) * 1e5
+    candidate = rng.random(64) * 1e5
+    take = np.ones(64, dtype=bool)
+    offsets = np.arange(0, 65, 16)
+    summary, draws, strata = matched_choices(
+        baseline, candidate, take, offsets, trials=8, seed=1
+    )
+    saved = {**summary, "strata": strata}
+    checked = audit_statistics(baseline, candidate, take, offsets, saved, draws)
+    assert checked["gain_roundoff_allowance"] < 1e-5
+    saved["sse_advantage_over_matched_expectation"] += 1e-3
+    with pytest.raises(ValueError, match="summation allowance"):
+        audit_statistics(baseline, candidate, take, offsets, saved, draws)
