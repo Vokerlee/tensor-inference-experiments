@@ -1,0 +1,25 @@
+original: preserved 1/4
+original: preserved 2/4
+original: preserved 3/4
+original: preserved 4/4
+original {'rmse': 0.0, 'mean_error': 0.0, 'maximum_absolute_error': 0.0, 'relative_mse': 0.0, 'psnr_unit_range': None, 'identical': True}
+fixed-f2: preserved 1/4
+fixed-f2: preserved 2/4
+fixed-f2: preserved 3/4
+fixed-f2: preserved 4/4
+fixed-f2 {'rmse': 0.006895195826539005, 'mean_error': -2.6175907502571743e-05, 'maximum_absolute_error': 0.546875, 'relative_mse': 0.0001753290785137603, 'psnr_unit_range': 43.22906790324309, 'identical': False}
+fixed-sfc46: preserved 1/4
+fixed-sfc46: preserved 2/4
+fixed-sfc46: preserved 3/4
+fixed-sfc46: preserved 4/4
+fixed-sfc46 {'rmse': 0.006918842863962325, 'mean_error': -2.538350721200307e-05, 'maximum_absolute_error': 0.328125, 'relative_mse': 0.00017653372092007948, 'psnr_unit_range': 43.199330653688214, 'identical': False}
+auto-r1-dyadic3: preserved 1/4
+auto-r1-dyadic3: preserved 2/4
+auto-r1-dyadic3: preserved 3/4
+auto-r1-dyadic3: preserved 4/4
+auto-r1-dyadic3 {'rmse': 0.006812483504887307, 'mean_error': -1.3579614460468292e-05, 'maximum_absolute_error': 0.3671875, 'relative_mse': 0.00017114793679531086, 'psnr_unit_range': 43.33389072548428, 'identical': False}
+auto-r1-pot: preserved 1/4
+auto-r1-pot: preserved 2/4
+auto-r1-pot: preserved 3/4
+auto-r1-pot: preserved 4/4
+auto-r1-pot {'rmse': 0.006838207133302168, 'mean_error': -2.0555686205625534e-05, 'maximum_absolute_error': 0.30078125, 'relative_mse': 0.00017244287067183395, 'psnr_unit_range': 43.30115496611544, 'identical': False}
