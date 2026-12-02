@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "campaign_report_sha256": "3aa04f8cc35398e6c4e758453790d0f0454921b731b8ed58ba1223b11524092a",
+  "source_commit": "463c60e6b84d8e33f82ed2dc54bc383df11c5888",
+  "operator_input_containers_checked": 48,
+  "observer_records_checked": 576,
+  "region_estimates_checked": 9216,
+  "policies_checked": 60,
+  "flat_identity_entries_checked": 5184,
+  "auditor_sha256": {
+    "report_paired_error_observer.py": "3addac8baffa4bc1f97dcb878873ed425b3ac857f8ec1438843d30c6f9b60317",
+    "paired_observer_audit.py": "c7118b34083078938076540bcab6cd0af370ea39d55c6d8e6986502c3b8b42e4",
+    "paired_observer_policy_audit.py": "a2e512b447e1df7383f3f458f3a6ed4a3556e2118b124cecbd3edbc42636aee6",
+    "campaign_source_audit.py": "663cd670e04a9abdbdc3f9b943b1a29e86afa8cc5fbd2e68e31d8d27eecb17ee",
+    "report_winograd_families.py": "f1f60e166a59f49a810dca325898c1cf8b157da38eeba42ff16df63e741b1d2e",
+    "winograd_selection_audit.py": "69e8dfdb8ce7e7a661dbafe3b2b77d70817b7ddf50752b221e9c256dd95d4778",
+    "archive_selective_reference_evidence.py": "3b6dbd7431e595629e75a99d034ff060d48737e61b0ef447cc53d44d4adde2f2",
+    "archive_statistics.py": "166cfd7ea51bdc1f1547fce0ebaab5bf9db2b8e1a9800483a11ff1721efcadc3"
+  },
+  "limitations": [
+    "FP64 receiving-weight preparation and factors are recorded inputs, not independently rebuilt from the checkpoint",
+    "Independent CPU source transforms, exact encodings/compact metadata, state arithmetic, grouping, labels, policies and counters; no native product replay",
+    "Different reduction orders use explicit gamma_n rounding allowances, not bit equality or an accuracy certificate for the surrogate",
+    "Saved region decisions are not modified full-graph execution, pristine holdout task quality, hardware timing or energy"
+  ]
+}
