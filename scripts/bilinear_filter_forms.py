@@ -106,6 +106,10 @@ class BilinearForms:
             "source_extent": self.extent,
             "output_tile": self.tile,
             "output_denominator": self.denominator,
+            "forms": {
+                name: getattr(self, name).tolist()
+                for name in ("source", "kernel", "output")
+            },
             "nonzero_coefficients": {
                 name: int(np.count_nonzero(getattr(self, name)))
                 for name in ("source", "kernel", "output")
