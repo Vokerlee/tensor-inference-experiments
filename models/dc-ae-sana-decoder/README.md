@@ -206,3 +206,21 @@ existing two-step captures are therefore a supported few-step setting, not an
 inherently under-converged conventional twenty-step run. Broader prompt/seed
 coverage and task-quality checks remain necessary; increasing the step count
 outside this distilled model's supported regime is not a substitute.
+
+## Value of choices on frozen blocks
+
+The [discovery](../../reports/statistics/2026-12-02-sana-discovery-routing-value-controls)
+and [followup](../../reports/statistics/2026-12-02-sana-followup-routing-value-controls)
+controls retain all70settings and4096conditional random draws per setting.
+At the pre-existing rank1/margin1 point, current `ipot8-r12` choices have about
+2.21%/2.54% lower pooled local SSE than the within-operator same-count random
+expectation. Every operator preserves its candidate count, matching nominal
+dense work. These frozen CPU-aggregation results do not match sparse executed
+work, include controller overhead or establish modified full-network quality or
+energy savings. True-error best assignments remain offline bounds.
+
+Freshly restored campaigns/dependencies pass independent NumPy checks of70
+policies,286720draws,1680operator-policystrata and96integeraggregations each.
+The [reproduction guide](../../docs/reproduce-routing-value.md) explains parent
+audit bindings, saved masks/estimates and conditional interpretation. These
+inputs and settings are reused, so this is not a pristine holdout comparison.
