@@ -1,0 +1,131 @@
+{
+  "status": "pass",
+  "campaign_report_sha256": "219d61d67e5766d6abb1ab2d1d5c9e88c6be7852f53b015cb7a6f2621819509f",
+  "source_commit": "8c9ffbea1aafd51b14adf6526b6a8ad4f84d515e",
+  "aggregate_containers_checked": 5,
+  "per_input_containers_checked": 20,
+  "call_records_checked": 384,
+  "decision_containers_checked": 272,
+  "original_outputs_byte_identical": true,
+  "cases": [
+    {
+      "case": "original",
+      "dense_selected_algorithm_vectors": 0,
+      "reported_issued_vectors": 0,
+      "rmse": 0.0,
+      "mean_error": 0.0,
+      "maximum_absolute_error": 0.0,
+      "relative_mse": 0.0,
+      "psnr_unit_range": null,
+      "identical": true
+    },
+    {
+      "case": "fixed-f2",
+      "dense_selected_algorithm_vectors": 205594624,
+      "reported_issued_vectors": 184492032,
+      "rmse": 0.006895195826539005,
+      "mean_error": -2.6175907502571743e-05,
+      "maximum_absolute_error": 0.546875,
+      "relative_mse": 0.0001753290785137603,
+      "psnr_unit_range": 43.22906790324309,
+      "identical": false
+    },
+    {
+      "case": "fixed-sfc46",
+      "dense_selected_algorithm_vectors": 163717120,
+      "reported_issued_vectors": 147890176,
+      "rmse": 0.006918842863962325,
+      "mean_error": -2.538350721200307e-05,
+      "maximum_absolute_error": 0.328125,
+      "relative_mse": 0.00017653372092007948,
+      "psnr_unit_range": 43.199330653688214,
+      "identical": false
+    },
+    {
+      "case": "auto-r1-ipot8-r12",
+      "dense_selected_algorithm_vectors": 187614910,
+      "reported_issued_vectors": 170502087,
+      "rmse": 0.006811087598417192,
+      "mean_error": -1.4431929836670557e-05,
+      "maximum_absolute_error": 0.27734375,
+      "relative_mse": 0.00017107780611956702,
+      "psnr_unit_range": 43.335670683102585,
+      "identical": false
+    },
+    {
+      "case": "auto-r1-ipot8-r12-shared-bank",
+      "dense_selected_algorithm_vectors": 187614910,
+      "reported_issued_vectors": 170502087,
+      "rmse": 0.006811087598417192,
+      "mean_error": -1.4431929836670557e-05,
+      "maximum_absolute_error": 0.27734375,
+      "relative_mse": 0.00017107780611956702,
+      "psnr_unit_range": 43.335670683102585,
+      "identical": false
+    }
+  ],
+  "fixed_control_comparisons": [
+    {
+      "case": "fixed-f2",
+      "raw_byte_identical": false,
+      "image_byte_identical": false,
+      "raw_vs_old_control": {
+        "rmse": 0.0020416205965893635,
+        "mean_error": 6.381342245731503e-07,
+        "maximum_absolute_error": 0.1923828125,
+        "relative_mse": 1.064935387635912e-05,
+        "psnr_unit_range": 53.80049923241544,
+        "identical": false
+      }
+    },
+    {
+      "case": "fixed-sfc46",
+      "raw_byte_identical": true,
+      "image_byte_identical": true,
+      "raw_vs_old_control": {
+        "rmse": 0.0,
+        "mean_error": 0.0,
+        "maximum_absolute_error": 0.0,
+        "relative_mse": 0.0,
+        "psnr_unit_range": null,
+        "identical": true
+      }
+    }
+  ],
+  "shared_bank_comparisons": [
+    {
+      "case": "auto-r1-ipot8-r12-shared-bank",
+      "baseline": "auto-r1-ipot8-r12",
+      "raw_byte_identical": true,
+      "image_byte_identical": true,
+      "policy_calls_byte_identical": 68
+    }
+  ],
+  "shared_program_requests": [
+    {
+      "case": "auto-r1-ipot8-r12-shared-bank",
+      "conditional_independent_panel_requests": 1761880,
+      "conditional_fused_panel_requests": 1320676,
+      "conditional_saved_panel_requests": 441204,
+      "conditional_independent_valid_code_bytes": 57733283840,
+      "conditional_fused_valid_code_bytes": 43275911168
+    }
+  ],
+  "auditor_sha256": {
+    "report_paired_filter_decoder.py": "b0cc2d7d5fcdee2c66e1f6b5391a58e8cc22b2c9c0266a2091baae6f8b99b40e",
+    "paired_decoder_audit.py": "c2298eed5815b570eb7719bcbd6bba2313900a371bfc0cf51b595e5ae88c906c",
+    "array_evidence_audit.py": "05d467296e5dc81066c48734441f1cdbfd0e66905224b3b50328b10781e2df5d",
+    "product_execution_audit.py": "7d9edf5ac9a36bd230d15873422cc46889a180ee72a00de1c05b830c912d0e4a",
+    "campaign_source_audit.py": "663cd670e04a9abdbdc3f9b943b1a29e86afa8cc5fbd2e68e31d8d27eecb17ee",
+    "paired_observer_policy_audit.py": "a2e512b447e1df7383f3f458f3a6ed4a3556e2118b124cecbd3edbc42636aee6",
+    "paired_observer_audit.py": "c7118b34083078938076540bcab6cd0af370ea39d55c6d8e6986502c3b8b42e4",
+    "shared_bank_audit.py": "603f14b10dc2b5cf756aa8818335afb33edb6d0c410ecf0a67f75b249525866e"
+  },
+  "limitations": [
+    "Independent complete-array metrics, BF16 image reconstruction, native bytes, per-input concatenation, decisions and count geometry",
+    "Full-graph observer estimates, receiving products and prepared factors are not independently replayed from live activations",
+    "Zero-row counts have consistency checks, but operand zero legality and skipped products are not independently reconstructed",
+    "Materialized tensor extents are not a target-buffer schedule, traffic, cycles or energy; reused-input pixel fidelity is not task quality",
+    "Shared-bank maps/hashes, request unions and selected cost fields are independently checked; recorded zero flags are not regenerated from full operands"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sana-followup-shared-bank-full-decoder-20261202/report.json",
+      "archive": "sana-followup-shared-bank-full-decoder-20261202/report.json.gz",
+      "source_sha256": "219d61d67e5766d6abb1ab2d1d5c9e88c6be7852f53b015cb7a6f2621819509f",
+      "payload_sha256": "219d61d67e5766d6abb1ab2d1d5c9e88c6be7852f53b015cb7a6f2621819509f",
+      "archive_sha256": "076fd5b74bae9637571aa0f00dc97b81138db1294d5f593a4e2264b0c933d453",
+      "source_bytes": 1609688,
+      "payload_bytes": 1609688,
+      "archive_bytes": 160770,
+      "normalized_fields": [],
+      "model": "dc-ae-sana-decoder",
+      "experiments": {
+        "commit": "8c9ffbea1aafd51b14adf6526b6a8ad4f84d515e",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "8fbecbeac946c262f0303931fe53df7490d1ae18",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
