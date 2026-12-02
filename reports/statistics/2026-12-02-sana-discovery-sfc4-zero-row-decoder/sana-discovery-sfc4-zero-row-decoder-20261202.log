@@ -1,0 +1,15 @@
+original: preserved 1/4
+original: preserved 2/4
+original: preserved 3/4
+original: preserved 4/4
+original {'rmse': 0.0, 'mean_error': 0.0, 'maximum_absolute_error': 0.0, 'relative_mse': 0.0, 'psnr_unit_range': None, 'identical': True}
+mixed-linear-f2: preserved 1/4
+mixed-linear-f2: preserved 2/4
+mixed-linear-f2: preserved 3/4
+mixed-linear-f2: preserved 4/4
+mixed-linear-f2 {'rmse': 0.0049312586351679, 'mean_error': -0.00017438937599460283, 'maximum_absolute_error': 0.435546875, 'relative_mse': 0.0001092357541877294, 'psnr_unit_range': 46.14084437898338, 'identical': False}
+mixed-linear-sfc4: preserved 1/4
+mixed-linear-sfc4: preserved 2/4
+mixed-linear-sfc4: preserved 3/4
+mixed-linear-sfc4: preserved 4/4
+mixed-linear-sfc4 {'rmse': 0.005041492304016953, 'mean_error': -0.00014995612824956575, 'maximum_absolute_error': 0.458984375, 'relative_mse': 0.00011417406572744856, 'psnr_unit_range': 45.94881782874714, 'identical': False}

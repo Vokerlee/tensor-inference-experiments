@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "campaign_report_sha256": "7136d5bd8b332ee2153a1f2e009a424488a74ba50e0d8346cd98c0d6ad8f952d",
+  "source_commit": "bca9a7de6887efe6e56054d0e5255c6dcc66f317",
+  "auditor_sha256": {
+    "report_bilinear_decoder.py": "79076e002e7cb41f44f3848d921be6b40b82bbe8f9a0cb951ed8ccfccdb59470",
+    "report_shared_source.py": "52ccf7f2af0addcb3059e7708a379afe7fe9bd7fed15a1c0736916f7063abbeb",
+    "report_winograd.py": "96530bd57534c782b1970b08e50bb00c8ab18675000759d9ca995d66c4d9acf0"
+  },
+  "original_outputs_byte_identical": true,
+  "aggregate_containers_checked": 3,
+  "per_input_containers_checked": 12,
+  "call_records_checked": 192,
+  "dense_control_outputs_independently_byte_checked": true,
+  "reported_execution_counters_sanity_checked": true,
+  "cases": [
+    {
+      "case": "original",
+      "dense_input_vectors": 0,
+      "rmse": 0.0,
+      "mean_error": 0.0,
+      "maximum_absolute_error": 0.0,
+      "relative_mse": 0.0,
+      "psnr_unit_range": null,
+      "identical": true
+    },
+    {
+      "case": "mixed-linear-f2",
+      "dense_input_vectors": 205594624,
+      "rmse": 0.0049312586351679,
+      "mean_error": -0.00017438937599460283,
+      "maximum_absolute_error": 0.435546875,
+      "relative_mse": 0.0001092357541877294,
+      "psnr_unit_range": 46.14084437898338,
+      "identical": false,
+      "reported_selected_input_vectors": 184492032
+    },
+    {
+      "case": "mixed-linear-sfc4",
+      "dense_input_vectors": 170696704,
+      "rmse": 0.005041492304016953,
+      "mean_error": -0.00014995612824956575,
+      "maximum_absolute_error": 0.458984375,
+      "relative_mse": 0.00011417406572744856,
+      "psnr_unit_range": 45.94881782874714,
+      "identical": false,
+      "reported_selected_input_vectors": 152608768
+    }
+  ],
+  "limitations": [
+    "Independent complete-array metrics, BF16 image reconstruction, native bytes, per-input concatenation and dense work geometry; no candidate product replay",
+    "Selected-row counts are reported aggregate counters with consistency checks; row masks, operand zero legality and skipped products are not independently replayed",
+    "Prepared coefficients, observer cost, SRAM transactions and scheduling need separate evidence",
+    "Pixel fidelity on reused inputs is not generative task quality, energy or chip timing"
+  ]
+}
