@@ -14,12 +14,12 @@ from pathlib import Path
 import numpy as np
 
 from archive_selective_reference_evidence import digest
-from activation_pilot import ROOT
-from report_headroom_temporal import verify_source
+from campaign_source_audit import verify_source
 from winograd_selection_audit import norm_squared, oracle_switch, same
 
 
 FORMATS = ("bf16", "pot", "linear")
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def verify_flat_identity(metadata):
@@ -279,7 +279,11 @@ def generate(campaign, source_directory, output):
         "source_probe_sha256": digest(source_path),
         "auditor_sha256": {
             name: digest(Path(__file__).with_name(name))
-            for name in (Path(__file__).name, "winograd_selection_audit.py")
+            for name in (
+                Path(__file__).name,
+                "winograd_selection_audit.py",
+                "campaign_source_audit.py",
+            )
         },
         "exact_family_identities_checked": len(report["families"]),
         "exact_identity_entries_checked": identity_entries,
