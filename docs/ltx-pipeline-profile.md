@@ -40,3 +40,19 @@ activity. Masked attention does not establish sparse-kernel work elision.
 Component MAC shares are neither energy shares nor proof that a configuration
 is compute-bound. The profile prevents applying a decoder-only improvement to
 a complete generator without first establishing the relevant scope.
+
+## Independent audit
+
+```sh
+python scripts/audit_ltx_pipeline.py \
+    --campaign results/ltx-request-shapes \
+    --output results/ltx-request-shapes-audit
+```
+
+This auditor uses only NumPy/stdlib helpers and never imports Torch or the
+producer. It recomputes linear/interface counts from M/K/N, convolution counts
+and output geometry from kernels/strides/groups/padding, T5 eager attention and
+LTX self/cross attention from model configuration, and complete request totals
+from explicit calls. It checks pipeline literal defaults from archived Python
+source without importing it. Parameter inventories and third-party numerical
+execution are inherited, rather than independently reconstructed.
