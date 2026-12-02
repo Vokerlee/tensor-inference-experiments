@@ -142,3 +142,19 @@ def sample(layer, values, output, *, samples=8, tile=(2, 4, 4), include_weights=
     if include_weights:
         arrays["weight"] = _array(layer.weight)
     return row, arrays
+
+
+def same_bits(first, second):
+    """Compare strided tensor bytes, including zero signs and NaN payloads."""
+    if (
+        not isinstance(first, torch.Tensor)
+        or not isinstance(second, torch.Tensor)
+        or first.shape != second.shape
+        or first.dtype != second.dtype
+        or first.device != second.device
+    ):
+        return False
+    return torch.equal(
+        first.detach().contiguous().reshape(-1).view(torch.uint8),
+        second.detach().contiguous().reshape(-1).view(torch.uint8),
+    )
