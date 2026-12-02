@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "campaign_report_sha256": "d5fb3d0dd35b38fb2dd0bda0f8bff83e7ee459ab424da9a96ffe8e1eb99371eb",
+  "source_probe_sha256": "43c10890cb5e0e35341c51da8e8c17245a6bd29541eb95c4a502cea746e00ee1",
+  "auditor_sha256": {
+    "report_winograd_families.py": "dee119c14060ea1ddfd1c98bc823296a50734a871498c6f978829ec5d08c30a7",
+    "winograd_selection_audit.py": "69e8dfdb8ce7e7a661dbafe3b2b77d70817b7ddf50752b221e9c256dd95d4778"
+  },
+  "exact_family_identities_checked": 3,
+  "candidate_operator_records_checked": 216,
+  "candidate_region_outputs_checked": 3456,
+  "same_sse_oracles": {
+    "standard-bf16": {
+      "regions": 384,
+      "accepted_regions": 0,
+      "baseline_vectors": 131968,
+      "selected_vectors": 131968,
+      "saved_vectors": 0,
+      "baseline_sample_sse": 926833.389718569,
+      "selected_sample_sse": 926833.389718569
+    },
+    "standard-pot": {
+      "regions": 384,
+      "accepted_regions": 0,
+      "baseline_vectors": 131968,
+      "selected_vectors": 131968,
+      "saved_vectors": 0,
+      "baseline_sample_sse": 926833.389718569,
+      "selected_sample_sse": 926833.389718569
+    },
+    "standard-linear": {
+      "regions": 384,
+      "accepted_regions": 1,
+      "baseline_vectors": 131968,
+      "selected_vectors": 131940,
+      "saved_vectors": 28,
+      "baseline_sample_sse": 926833.389718569,
+      "selected_sample_sse": 925846.0245322026
+    },
+    "nova-dyadic-bf16": {
+      "regions": 384,
+      "accepted_regions": 0,
+      "baseline_vectors": 131968,
+      "selected_vectors": 131968,
+      "saved_vectors": 0,
+      "baseline_sample_sse": 926833.389718569,
+      "selected_sample_sse": 926833.389718569
+    },
+    "nova-dyadic-pot": {
+      "regions": 384,
+      "accepted_regions": 1,
+      "baseline_vectors": 131968,
+      "selected_vectors": 131940,
+      "saved_vectors": 28,
+      "baseline_sample_sse": 926833.389718569,
+      "selected_sample_sse": 924282.6848470041
+    },
+    "nova-dyadic-linear": {
+      "regions": 384,
+      "accepted_regions": 22,
+      "baseline_vectors": 131968,
+      "selected_vectors": 130064,
+      "saved_vectors": 1904,
+      "baseline_sample_sse": 926833.389718569,
+      "selected_sample_sse": 907513.2320442313
+    },
+    "nova-rational-bf16": {
+      "regions": 384,
+      "accepted_regions": 0,
+      "baseline_vectors": 131968,
+      "selected_vectors": 131968,
+      "saved_vectors": 0,
+      "baseline_sample_sse": 926833.389718569,
+      "selected_sample_sse": 926833.389718569
+    },
+    "nova-rational-pot": {
+      "regions": 384,
+      "accepted_regions": 0,
+      "baseline_vectors": 131968,
+      "selected_vectors": 131968,
+      "saved_vectors": 0,
+      "baseline_sample_sse": 926833.389718569,
+      "selected_sample_sse": 926833.389718569
+    },
+    "nova-rational-linear": {
+      "regions": 384,
+      "accepted_regions": 1,
+      "baseline_vectors": 131968,
+      "selected_vectors": 131940,
+      "saved_vectors": 28,
+      "baseline_sample_sse": 926833.389718569,
+      "selected_sample_sse": 925848.1690487813
+    }
+  },
+  "limitations": [
+    "Independently verifies recorded rational convolution identities, output/error metrics, physical counters and standard-output byte equality; does not reexecute candidate products or rebuild quantized coefficients",
+    "Original spatial FP64 references and native graph equality come from the frozen source probe",
+    "An actual-error oracle is not a deployable controller; all decision, buffering, transform and traffic costs remain separate",
+    "Equally weighted deterministic sample regions; no final-network, generative task or energy result"
+  ]
+}
