@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "campaign": "wan-long-vtest-hybrid-source9-20261201",
+      "case": "auto7-w7",
+      "source9_control": "wan-long-vtest-hybrid-source9-20261201",
+      "frames": 161,
+      "native_convolution_calls": 1230,
+      "owned_state_ledgers": 1148,
+      "pixel_psnr_vs_native": 40.94243565229833,
+      "pixel_psnr_vs_source9": null,
+      "persistent_payload_bytes": 30096384,
+      "observed_cache_boundary_bytes": 35613696
+    }
+  ],
+  "archive_provenance": [
+    {
+      "archive": "2026-12-02-wan-long-vtest-hybrid-source9",
+      "index_sha256": "5e69929851236757be6a6c3d691d107da56bedde6a46e0be0cb150fffcacbacb"
+    },
+    {
+      "archive": "2026-12-01-wan-long-vtest-native",
+      "index_sha256": "bc0421de5f73d9c651f5d1d85a885127adfbedf932a90da75dc4aad3d416e358"
+    }
+  ],
+  "limitations": [
+    "Per-frame differences are numeric diagnostics, not generative task or perceptual quality",
+    "Native-reference error and additional cache error use separate denominators",
+    "Time/content changes confound early/late errors; no cumulative-drift conclusion follows from a curve",
+    "Native structural reach and any extra stateful controller must be analyzed separately",
+    "Source9 state/work is audited geometrically; no long raw-history byte-identity control is claimed",
+    "Capacity boundaries exclude current frames, weights, workspaces, outputs and unseen peaks",
+    "No CUDA duration is interpreted as hardware timing or energy"
+  ]
+}
