@@ -1,0 +1,96 @@
+{
+  "status": "complete",
+  "scope": "Prepare real native LTX positive/negative prompt tensors from local weights.\n\nUses the installed pipeline's own text-encoding method. CPU offload is a research\nexecution aid, not target-chip performance. No network download or model change.\n",
+  "started_utc": "2026-12-02T22:07:38.137416+00:00",
+  "script_sha256": "04029289d71b09c0789550d97ce8ae8b2250f298f430a5588f1a12cfe1f1ac8f",
+  "experiments": {
+    "commit": "b650a9c0598be585b4bd4d229a00846e24b93ccc",
+    "dirty": false
+  },
+  "source_sha256": {
+    "capture_ltx_prompt.py": "04029289d71b09c0789550d97ce8ae8b2250f298f430a5588f1a12cfe1f1ac8f",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "array_evidence_audit.py": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41",
+    "convolution_regions.py": "d58b7cb049fb629b8846a808ce92805639dd6bbfde71f405a45e7db9e2750f49",
+    "ltx_decoder_capture.py": "199faefd1bd005746cead61411c2d0e164b38e1a8bb5bd9bce47196ce01c94e6",
+    "video_input.py": "fc8a33529f138a4bd5e671aa5b7ec798fbfdfdd887d131922a288712b54cd25a"
+  },
+  "repository": "Lightricks/LTX-Video-0.9.7-dev",
+  "revision": "2101082f5eb5540770a2df43747feadb6f69b889",
+  "settings": {
+    "positive_prompt": "A red ceramic teapot on a wooden table, soft daylight, detailed photograph.",
+    "negative_prompt": "",
+    "max_sequence_length": 128,
+    "dtype": "torch.bfloat16"
+  },
+  "software": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.1",
+    "diffusers": "0.35.2",
+    "accelerate": "1.11.0",
+    "safetensors": "0.8.0"
+  },
+  "checkpoint_files_sha256": {
+    "text_encoder/config.json": "0508e45316ecdc8ec6b8adf70f6de038f7ec7c68b14ddbb823d1ee864a542c38",
+    "text_encoder/model-00001-of-00004.safetensors": "7a68b2c8c080696a10109612a649bc69330991ecfea65930ccfdfbdb011f2686",
+    "text_encoder/model-00002-of-00004.safetensors": "b8ed6556d7507e38af5b428c605fb2a6f2bdb7e80bd481308b865f7a40c551ca",
+    "text_encoder/model-00003-of-00004.safetensors": "c831635f83041f83faf0024b39c6ecb21b45d70dd38a63ea5bac6c7c6e5e558c",
+    "text_encoder/model-00004-of-00004.safetensors": "02a5f2d69205be92ad48fe5d712d38c2ff55627969116aeffc58bd75a28da468",
+    "text_encoder/model.safetensors.index.json": "a545bb25dc0f423d84be7b577311bba8bb7c6931f1eefcea65fc8b0a61a60a76",
+    "tokenizer/added_tokens.json": "ea5a91a3234f66ea642c8e672d67f0f493759a9bee6910ae304ea9b9492118b5",
+    "tokenizer/special_tokens_map.json": "7a1985a994c41886db38c719d2a3d2f40606663cc19d7c5d6a85d349320e06d2",
+    "tokenizer/spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+    "tokenizer/tokenizer_config.json": "1b34a8ab54163b0702e2de51171caaf55c20d30168fb960c791175f397c2dd43",
+    "scheduler/scheduler_config.json": "626a82c6f13a2f3eb53e0b8aaf6a572397d97c24150c3f58edd051ca27220bc6"
+  },
+  "installed_pipeline_sha256": "f0b1fbdfc1ce19ba685f4aeb80f0783f2c5eef0ee365924d2533586c1a99e5af",
+  "installed_text_encoder_sha256": "ee1a043f5c03c684a2bbb0213ea3b3f8be272a03ab884bdca57c31e7315e7b7e",
+  "native_repeat_matches_bytes": true,
+  "arrays": "prompt.npz",
+  "arrays_sha256": "db1a7465bd304f03d3ed820297d9825220448bf3227cb5547c75557f8fc69a75",
+  "array_identities": {
+    "prompt_embeds": {
+      "dtype": "<f4",
+      "shape": [
+        1,
+        128,
+        4096
+      ],
+      "sha256": "2fc14caf996cca313c00c9d6aeb256a709d089423147777d773c3b6968d7e274"
+    },
+    "negative_prompt_embeds": {
+      "dtype": "<f4",
+      "shape": [
+        1,
+        128,
+        4096
+      ],
+      "sha256": "bfe774085dec082e719f67a7f092c7b07db35ac013f02e8ae570d7c6997860c9"
+    },
+    "prompt_attention_mask": {
+      "dtype": "|b1",
+      "shape": [
+        1,
+        128
+      ],
+      "sha256": "c1951c929d081bf7f1559c6b4f701a478ddd8bfd485cc5e0732a22f5d47e2468"
+    },
+    "negative_prompt_attention_mask": {
+      "dtype": "|b1",
+      "shape": [
+        1,
+        128
+      ],
+      "sha256": "ed4fc1d85afa5175e4973c9780b78fa000f070c00230ec18d6190133cb915db5"
+    },
+    "token_ids": {
+      "dtype": "<i8",
+      "shape": [
+        2,
+        128
+      ],
+      "sha256": "d4033d64e4b026a11e0aa8c2734426eb4138729355a248fddfe389b5501c624f"
+    }
+  },
+  "completed_utc": "2026-12-02T22:08:10.086999+00:00"
+}
