@@ -196,6 +196,22 @@ def audit_call(entry, tensors, settings):
                     np.array_equal(selected, expected), "saved risk decision differs"
                 )
         batch = entry["row_batch"]
+        layout = entry.get("receiving_layout", "panels")
+        require(
+            layout in ("panels", "row-wide")
+            and layout == settings.get("receiving_layout", "panels"),
+            "receiving execution layout differs",
+        )
+        if layout == "row-wide":
+            require(
+                mode != "adaptive-a8"
+                or entry.get("selection_granularity", "panel") in ("row", "row-bound"),
+                "wide receiving layout has panel-dependent precision",
+            )
+            require(
+                (selected == selected[:, :1]).all(),
+                "wide receiving mask is not uniform across a row",
+            )
         require(isinstance(batch, int) and batch > 0, "invalid row batch")
         seeds = tensors["batch_seeds"]
         require(
@@ -205,7 +221,7 @@ def audit_call(entry, tensors, settings):
         any_low, all_low = selected.any(axis=1), selected.all(axis=1)
         for index, start in enumerate(range(0, m, batch)):
             part = selected[start : start + batch]
-            for panel in part.T:
+            for panel in part[:, :1].T if layout == "row-wide" else part.T:
                 counters["receiving_products"] += int(panel.any()) + int((~panel).any())
             used = part.any(axis=1)
             expected_seed = -1

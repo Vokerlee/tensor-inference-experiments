@@ -95,6 +95,9 @@ def arguments():
     )
     parser.add_argument("--engine-library", type=Path)
     parser.add_argument(
+        "--receiving-layout", choices=("panels", "row-wide"), default="panels"
+    )
+    parser.add_argument(
         "--vae-tiling",
         action="store_true",
         help="use identical bounded spatial/temporal VAE tiles in every paired case",
@@ -138,6 +141,14 @@ class Evidence:
                 "monolithic native/weight controls keep their native Torch arithmetic; use panel controls for explicit engines"
             )
         self.references = {}
+        if args.receiving_layout == "row-wide" and (
+            args.case in ("original", "w8-a16")
+            or args.case == "w8-adaptive"
+            and args.selection_granularity == "panel"
+        ):
+            raise ValueError(
+                "row-wide execution requires an explicit row-uniform receiving case"
+            )
         self.vae_execution = vae_settings(args.vae_tiling)
         for label, directory in [
             ("native", args.reference_case),
@@ -211,6 +222,7 @@ class Evidence:
                 "activation_seed": args.activation_seed,
                 "output_type": "np",
                 "receiving_backend": args.receiving_backend,
+                "receiving_layout": args.receiving_layout,
                 "vae_execution": self.vae_execution,
             },
             "phase": "initializing",
@@ -512,6 +524,7 @@ def main():
                         tolerance=args.tolerance,
                         row_batch=args.row_batch,
                         granularity=args.selection_granularity,
+                        receiving_layout=args.receiving_layout,
                         seed=args.activation_seed,
                         linear=evidence.backend,
                     )
