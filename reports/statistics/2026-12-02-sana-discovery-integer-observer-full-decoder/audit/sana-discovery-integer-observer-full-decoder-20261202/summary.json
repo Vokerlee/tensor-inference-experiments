@@ -1,0 +1,110 @@
+{
+  "status": "pass",
+  "campaign_report_sha256": "72c42bfa7c220595aa187fb4c31154f1feb939a82a657c01bc65b7a333b3a367",
+  "source_commit": "e3f2f3f036385806e294ac6812145e84ab9e33b7",
+  "aggregate_containers_checked": 5,
+  "per_input_containers_checked": 20,
+  "call_records_checked": 384,
+  "decision_containers_checked": 272,
+  "original_outputs_byte_identical": true,
+  "cases": [
+    {
+      "case": "original",
+      "dense_selected_algorithm_vectors": 0,
+      "reported_issued_vectors": 0,
+      "rmse": 0.0,
+      "mean_error": 0.0,
+      "maximum_absolute_error": 0.0,
+      "relative_mse": 0.0,
+      "psnr_unit_range": null,
+      "identical": true
+    },
+    {
+      "case": "fixed-f2",
+      "dense_selected_algorithm_vectors": 205594624,
+      "reported_issued_vectors": 184492032,
+      "rmse": 0.004929333038660409,
+      "mean_error": -0.0001748154560724894,
+      "maximum_absolute_error": 0.4375,
+      "relative_mse": 0.00010915046037779894,
+      "psnr_unit_range": 46.14423677560974,
+      "identical": false
+    },
+    {
+      "case": "fixed-sfc46",
+      "dense_selected_algorithm_vectors": 163717120,
+      "reported_issued_vectors": 147890176,
+      "rmse": 0.0050168709768114135,
+      "mean_error": -0.00015447878589232764,
+      "maximum_absolute_error": 0.46484375,
+      "relative_mse": 0.0001130615964496559,
+      "psnr_unit_range": 45.991341359071725,
+      "identical": false
+    },
+    {
+      "case": "auto-r1-fp32",
+      "dense_selected_algorithm_vectors": 189627076,
+      "reported_issued_vectors": 172092804,
+      "rmse": 0.004962043534340472,
+      "mean_error": -0.00014032935723662376,
+      "maximum_absolute_error": 0.3671875,
+      "relative_mse": 0.0001106038869998689,
+      "psnr_unit_range": 46.086788595549066,
+      "identical": false
+    },
+    {
+      "case": "auto-r1-int8-r12",
+      "dense_selected_algorithm_vectors": 189597790,
+      "reported_issued_vectors": 172061243,
+      "rmse": 0.004945001288515287,
+      "mean_error": -0.0001423001910249392,
+      "maximum_absolute_error": 0.265625,
+      "relative_mse": 0.00010984544879302777,
+      "psnr_unit_range": 46.11667181805998,
+      "identical": false
+    }
+  ],
+  "fixed_control_comparisons": [
+    {
+      "case": "fixed-f2",
+      "raw_byte_identical": false,
+      "image_byte_identical": false,
+      "raw_vs_old_control": {
+        "rmse": 0.0014636366990593234,
+        "mean_error": -4.904723027721047e-07,
+        "maximum_absolute_error": 0.1129150390625,
+        "relative_mse": 7.47744669963844e-06,
+        "psnr_unit_range": 56.691334191974015,
+        "identical": false
+      }
+    },
+    {
+      "case": "fixed-sfc46",
+      "raw_byte_identical": true,
+      "image_byte_identical": true,
+      "raw_vs_old_control": {
+        "rmse": 0.0,
+        "mean_error": 0.0,
+        "maximum_absolute_error": 0.0,
+        "relative_mse": 0.0,
+        "psnr_unit_range": null,
+        "identical": true
+      }
+    }
+  ],
+  "auditor_sha256": {
+    "report_paired_filter_decoder.py": "59b264f9d44f3f39e938c264c336effbc4f211ac48ed0a3a18b284bfb4ec4c0c",
+    "paired_decoder_audit.py": "c2298eed5815b570eb7719bcbd6bba2313900a371bfc0cf51b595e5ae88c906c",
+    "array_evidence_audit.py": "05d467296e5dc81066c48734441f1cdbfd0e66905224b3b50328b10781e2df5d",
+    "product_execution_audit.py": "7d9edf5ac9a36bd230d15873422cc46889a180ee72a00de1c05b830c912d0e4a",
+    "campaign_source_audit.py": "663cd670e04a9abdbdc3f9b943b1a29e86afa8cc5fbd2e68e31d8d27eecb17ee",
+    "paired_observer_policy_audit.py": "a2e512b447e1df7383f3f458f3a6ed4a3556e2118b124cecbd3edbc42636aee6",
+    "paired_observer_audit.py": "c7118b34083078938076540bcab6cd0af370ea39d55c6d8e6986502c3b8b42e4"
+  },
+  "limitations": [
+    "Independent complete-array metrics, BF16 image reconstruction, native bytes, per-input concatenation, decisions and count geometry",
+    "Full-graph observer estimates, receiving products and prepared factors are not independently replayed from live activations",
+    "Zero-row counts have consistency checks, but operand zero legality and skipped products are not independently reconstructed",
+    "Materialized tensor extents are not a target-buffer schedule, traffic, cycles or energy; reused-input pixel fidelity is not task quality"
+  ]
+}

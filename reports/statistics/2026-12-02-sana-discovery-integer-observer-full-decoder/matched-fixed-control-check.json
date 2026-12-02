@@ -1,0 +1,15 @@
+{
+  "scope": "Additional byte comparison against the previous common-region fixed paths; that capsule is not required by the primary audit",
+  "controls": [
+    {
+      "case": "fixed-f2",
+      "raw_byte_identical": true,
+      "image_byte_identical": true
+    },
+    {
+      "case": "fixed-sfc46",
+      "raw_byte_identical": true,
+      "image_byte_identical": true
+    }
+  ]
+}
