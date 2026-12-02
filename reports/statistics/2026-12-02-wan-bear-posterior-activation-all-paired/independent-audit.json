@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "result": {
+    "campaign": "wan-bear-posterior-activation-all-paired-20261202",
+    "report_sha256": "aaab7bf5907fb02f24b784a40c4479470a11502dcfc0a38cd3c479ff138b4413",
+    "policy_records": 6832,
+    "native_calls": 38,
+    "native_layers": 19,
+    "paired_operands": 64,
+    "status": "all NumPy codes, coefficients, products, bounds, masks and work counts agree"
+  },
+  "auditor_commit": "440bb93406be32c3101629bd3614ea9b2740094b",
+  "auditor_sha256": {
+    "report_activation_refinement.py": "602732fbd00741d8908c4d2d6b576d0538a4d6441e8d0ad8819ca30208915201",
+    "activation_refinement_numpy_audit.py": "ebc20b800182933bcdaa8003c2beb435607d50b51bfdfcea363f39d5d6f63861"
+  }
+}
