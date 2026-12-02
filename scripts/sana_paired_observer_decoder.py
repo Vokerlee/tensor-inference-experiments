@@ -18,7 +18,7 @@ from paired_filter_context import routed
 from paired_integer_observer import FORMATS as INTEGER_FORMATS
 from sana_bilinear_decoder import SOURCES as BASELINE_SOURCES
 from sana_decoder_feedback import metrics
-from shared_decoder_comparison import compare as compare_shared
+from shared_decoder_comparison import compare as compare_shared, measure_streamed
 from winograd_decoder_pilot import eligible
 from winograd_streaming import use_product_backend
 
@@ -41,6 +41,7 @@ SOURCES = tuple(
                 "shared_encoded_products.py",
                 "paired_shared_weights.py",
                 "shared_decoder_comparison.py",
+                "streamed_bilinear_receiver.py",
             )
         )
     )
@@ -137,13 +138,31 @@ def main():
         action="store_true",
         help="also run each auto case with verified shared RHS codes and row fusion",
     )
+    parser.add_argument(
+        "--stream-shared-inverse-control",
+        action="store_true",
+        help="also measure the changed summation graph of a one-plane/N128 inverse",
+    )
     args = parser.parse_args()
     if min(args.count, args.tile_batch) < 1:
         parser.error("positive count and tile batch required")
-    cases = [(*case, False) for case in selected_cases(args.observer_formats)]
+    if args.stream_shared_inverse_control and not args.shared_weight_control:
+        parser.error("streamed inverse control requires --shared-weight-control")
+    cases = [(*case, False, False) for case in selected_cases(args.observer_formats)]
     if args.shared_weight_control:
         cases.extend(
-            ("auto-r1-" + format + "-shared-bank", "auto", format, True)
+            ("auto-r1-" + format + "-shared-bank", "auto", format, True, False)
+            for format in args.observer_formats
+        )
+    if args.stream_shared_inverse_control:
+        cases.extend(
+            (
+                "auto-r1-" + format + "-shared-bank-streamed-inverse",
+                "auto",
+                format,
+                True,
+                True,
+            )
             for format in args.observer_formats
         )
     if revision(ROOT)["dirty"] or revision(ENGINE)["dirty"]:
@@ -217,6 +236,7 @@ def main():
             "formats": args.observer_formats,
             "zero_aware": True,
             "shared_weight_control": args.shared_weight_control,
+            "stream_shared_inverse_control": args.stream_shared_inverse_control,
             "TF32": False,
         },
         "limitations": [
@@ -226,6 +246,7 @@ def main():
             "POT/dyadic metadata decodes to FP32; integer metadata executes in INT64 with FP32 group postscaling; observer descriptors are not shared",
             "Optional shared-bank cases verify code aliases but retain original scales/factors; gather/copy counters are explicit",
             "Conditional shared RHS programming assumes cold residency per current tile batch; it is not measured chip traffic or energy",
+            "Optional spatial inverse changes FP32 summation; downstream inputs/policies can change and are measured separately",
             "E7 reuses quantizer normalization but its subtraction/rounding/conversion and storage remain charged",
             "Logical materialization counters do not prove2MiB buffer fit or a bank schedule",
             "CUDA execution is not target timing/energy; reused native inputs are not pristine holdout task quality",
@@ -248,7 +269,7 @@ def main():
     if not layers:
         raise ValueError("no eligible decoder convolutions")
     contexts = {"original": lambda row: nullcontext()}
-    for label, mode, format, shared in cases:
+    for label, mode, format, shared, stream in cases:
         contexts[label] = partial(
             routed,
             layers,
@@ -259,6 +280,7 @@ def main():
             output=args.output,
             zero_aware=True,
             shared_weights=shared,
+            stream_inverse=stream,
         )
 
     def decode(values):
@@ -281,6 +303,10 @@ def main():
         )
         if args.shared_weight_control:
             report["shared_bank_comparisons"] = compare_shared(report, args.output)
+        if args.stream_shared_inverse_control:
+            report["streamed_inverse_comparisons"] = measure_streamed(
+                report, args.output
+            )
     except Exception:
         report["status"] = "invalid"
         write_json(args.output / "report.json", report)

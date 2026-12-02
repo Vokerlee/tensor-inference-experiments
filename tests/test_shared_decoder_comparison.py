@@ -8,7 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from activation_pilot import digest
-from shared_decoder_comparison import compare
+from shared_decoder_comparison import compare, measure_streamed
 
 
 def campaign(directory):
@@ -78,3 +78,33 @@ def test_changed_evidence_is_rejected_even_with_updated_container_hash(tmp_path,
         record[key + "_sha256"] = digest(path)
     with pytest.raises(ValueError):
         compare(report, tmp_path)
+
+
+def test_streamed_comparison_measures_output_and_downstream_policy_changes(tmp_path):
+    import copy
+
+    report = campaign(tmp_path)
+    streamed = copy.deepcopy(report["cases"][-1])
+    streamed["case"] += "-streamed-inverse"
+    raw = np.full((1, 3, 2, 2), 1.01, np.float32)
+    path = tmp_path / "changed-output.npz"
+    np.savez(path, raw=raw, images=np.ones(raw.shape, np.uint8))
+    streamed["arrays"], streamed["arrays_sha256"] = str(path), digest(path)
+    decisions = tmp_path / "changed-policy.npz"
+    np.savez(
+        decisions,
+        selected_sfc46=np.array([False, False]),
+        estimated_f2=np.array([1, 2], np.float32),
+        estimated_sfc46=np.array([2, 3], np.float32),
+    )
+    row = streamed["calls"][0]
+    row["decisions"], row["decisions_sha256"] = decisions.name, digest(decisions)
+    row["product_execution"]["selected_row_n128_windows"] += 2
+    report["cases"].append(streamed)
+    result = measure_streamed(report, tmp_path)[0]
+    assert not result["raw_byte_identical"] and result["images_byte_identical"]
+    assert result["raw_vs_materialized"]["maximum_absolute_error"] > 0
+    assert result["policy_calls"][0]["changed_selection_regions"] == 1
+    assert not result["policy_calls"][0]["policy_values_byte_identical"]
+    # Existing shared storage remains a strict byte-identity control.
+    assert compare(report, tmp_path)[0]["raw_byte_identical"]
