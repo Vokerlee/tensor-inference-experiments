@@ -19,6 +19,7 @@ from affine_weight_packing import (
     bank_preserving_order,
     column_eligibility,
     ideal_union_cost,
+    optimal_union_order,
     window_eligibility,
 )
 from probe_temporal_weight_guard import quantized_weights
@@ -32,6 +33,15 @@ SOURCES = (
     "winograd_input_encoding.py",
     "activation_pilot.py",
 )
+
+
+def decoder_temporal_values(weight):
+    """Match complete BF16 decoder preparation and tap-major physical K."""
+    if weight.ndim != 5 or weight.shape[-3:] != (3, 3, 3):
+        raise ValueError("dense 3x3x3 decoder weights required")
+    return (
+        weight.bfloat16().float().permute(2, 3, 4, 1, 0).reshape(3, -1, weight.shape[0])
+    )
 
 
 @torch.inference_mode()
@@ -74,7 +84,14 @@ def main():
         "torch": torch.__version__,
         "numpy": np.__version__,
         "source_sha256": {name: digest(ROOT / "scripts" / name) for name in SOURCES},
-        "settings": {"K": args.block, "N": 128, "weight_bits": [7, 8]},
+        "settings": {
+            "K": args.block,
+            "N": 128,
+            "weight_bits": [7, 8],
+            "k_order": "tap-major",
+            "weight_source_dtype": "bfloat16",
+            "output_bank_mapping": "original_column modulo128; independent bank addresses",
+        },
         "rows": [],
         "evidence": [],
         "limitations": [
@@ -102,7 +119,7 @@ def main():
         for index, name in enumerate(names):
             weight = archive.get_tensor(name).float()
             outputs, channels = weight.shape[:2]
-            values = weight.permute(2, 1, 3, 4, 0).reshape(3, channels * 9, outputs)
+            values = decoder_temporal_values(weight)
             arrays = {}
             for bits in (7, 8):
                 codes, exponents = quantized_weights(values, bits, args.block)
@@ -120,6 +137,12 @@ def main():
                 permutation = permutation.astype(descriptor_type)
                 old_cost = ideal_union_cost(flags, original)
                 new_cost = ideal_union_cost(flags, permutation)
+                optimal = optimal_union_order(flags).astype(descriptor_type)
+                optimal_cost = ideal_union_cost(flags, optimal)
+                if optimal_cost.sum() > min(old_cost.sum(), new_cost.sum()):
+                    raise ValueError(
+                        "optimal static union layout lost to a feasible layout"
+                    )
                 report["rows"].append(
                     {
                         "layer": name,
@@ -148,6 +171,15 @@ def main():
                         "ideal_packed_union_vectors_per_paired_row": int(
                             new_cost.sum()
                         ),
+                        "optimal_union_affine_windows": int(
+                            window_eligibility(flags.affine, optimal).sum()
+                        ),
+                        "optimal_union_five_windows": int(
+                            window_eligibility(flags.five, optimal).sum()
+                        ),
+                        "ideal_optimal_union_vectors_per_paired_row": int(
+                            optimal_cost.sum()
+                        ),
                         "permutation_descriptor_bytes": permutation.nbytes,
                         "permutation_descriptor_bits": np.dtype(
                             descriptor_type
@@ -167,6 +199,8 @@ def main():
                         prefix + "permutation": permutation,
                         prefix + "original_score": old_cost,
                         prefix + "packed_score": new_cost,
+                        prefix + "optimal_union_permutation": optimal,
+                        prefix + "optimal_union_score": optimal_cost,
                     }
                 )
             evidence = args.output / f"layer{index:03d}.npz"
@@ -190,6 +224,7 @@ def main():
                     "packed_affine_windows",
                     "ideal_original_union_vectors_per_paired_row",
                     "ideal_packed_union_vectors_per_paired_row",
+                    "ideal_optimal_union_vectors_per_paired_row",
                     "permutation_descriptor_bytes",
                 )
             },
