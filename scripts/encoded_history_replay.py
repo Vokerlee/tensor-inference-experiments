@@ -23,19 +23,15 @@ STATE_FIELDS = frozenset((
 ))
 
 
-def audit_calls(case, reference, encoded_layers):
-    if len(case['calls']) != len(reference['calls']):
-        raise ValueError('encoded history call coverage changed')
+def audit_source9_state(case, encoded_layers):
+    """Check owned source9 state from geometry without comparing arithmetic."""
     retained, lengths, rows = {}, {}, []
-    for index, (actual, expected) in enumerate(zip(case['calls'], reference['calls'])):
-        layer = expected['layer']
+    for index, actual in enumerate(case['calls']):
+        layer = actual['layer']
         if layer not in encoded_layers:
-            if actual != expected:
-                raise ValueError('unmodified raw-history layer changed')
+            if 'encoded_history_frames_read' in actual:
+                raise ValueError('unexpected encoded history layer')
             continue
-        ignored = SOURCE_FIELDS | STATE_FIELDS
-        if {k: v for k, v in actual.items() if k not in ignored} != {k: v for k, v in expected.items() if k not in ignored}:
-            raise ValueError('history replacement changed arithmetic, precision or receiving work')
         batch, channels, time, height, width = actual['input_shape']
         group = gcd(128, channels)
         cells = batch * height * width * channels // group
@@ -83,6 +79,20 @@ def audit_calls(case, reference, encoded_layers):
             or state['max_observed_cache_bytes_after_encoded_call'] != maximum):
         raise ValueError('owned-history summary or lifecycle declaration differs')
     return rows
+
+
+def audit_calls(case, reference, encoded_layers):
+    if len(case['calls']) != len(reference['calls']):
+        raise ValueError('encoded history call coverage changed')
+    for actual, expected in zip(case['calls'], reference['calls']):
+        if expected['layer'] not in encoded_layers:
+            if actual != expected:
+                raise ValueError('unmodified raw-history layer changed')
+            continue
+        ignored = SOURCE_FIELDS | STATE_FIELDS
+        if {k: v for k, v in actual.items() if k not in ignored} != {k: v for k, v in expected.items() if k not in ignored}:
+            raise ValueError('history replacement changed arithmetic, precision or receiving work')
+    return audit_source9_state(case, encoded_layers)
 
 
 def compare(current, reference, current_arrays, reference_arrays, encoded_layers):
