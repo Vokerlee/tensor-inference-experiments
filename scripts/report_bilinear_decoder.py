@@ -21,6 +21,99 @@ from report_winograd import audit_fields, scalar_metrics, write_table
 CASES = ("original", "mixed-linear-f2", "mixed-linear-sfc4")
 
 
+def load_dense_reference(report, campaign):
+    """Bind a zero-row replay to its actual complete dense control campaign."""
+    if campaign is None:
+        raise ValueError("zero-row audit requires preserved dense controls")
+    path = campaign / "report.json"
+    reference = json.loads(path.read_text())
+    if digest(path) != report.get("dense_control_report_sha256"):
+        raise ValueError("dense control report changed")
+    if (
+        reference["status"] != "complete"
+        or reference["kind"] != report["kind"]
+        or reference["settings"].get("zero_aware", False)
+        or [case["case"] for case in reference["cases"]] != list(CASES)
+        or reference["experiments"]["dirty"]
+        or reference["engine"]["dirty"]
+    ):
+        raise ValueError("complete clean dense controls required")
+    for field in (
+        "input_sha256",
+        "input_manifest_sha256",
+        "product_backend",
+        "product_library_sha256",
+        "checkpoint",
+    ):
+        if report[field] != reference[field]:
+            raise ValueError(f"dense control {field} differs")
+    if report["engine"] != reference["engine"]:
+        raise ValueError("dense control engine differs")
+    settings = {
+        key: value for key, value in report["settings"].items() if key != "zero_aware"
+    }
+    if settings != reference["settings"]:
+        raise ValueError("dense control execution settings differ")
+    verify_source(reference, ROOT)
+    return reference
+
+
+def audit_execution(counters, dense_vectors):
+    """Sanity-check reported aggregate counters, without certifying row masks."""
+    fields = (
+        "product_invocations",
+        "dense_plane_rows",
+        "selected_plane_rows",
+        "dense_row_n128_windows",
+        "selected_row_n128_windows",
+        "dense_weight_planes",
+        "selected_weight_planes",
+        "nonfinite_rhs_planes",
+        "lhs_scalar_values_inspected",
+        "rhs_scalar_values_inspected",
+        "lhs_scalar_values_gathered",
+        "output_scalar_values_scattered",
+        "output_scalar_values_zero_initialized",
+    )
+    if any(type(counters.get(key)) is not int or counters[key] < 0 for key in fields):
+        raise ValueError("nonnegative integer execution counters required")
+    if counters["dense_row_n128_windows"] != dense_vectors:
+        raise ValueError("execution counter differs from independent dense geometry")
+    for selected, dense in (
+        ("selected_plane_rows", "dense_plane_rows"),
+        ("selected_row_n128_windows", "dense_row_n128_windows"),
+        ("selected_weight_planes", "dense_weight_planes"),
+        ("nonfinite_rhs_planes", "selected_weight_planes"),
+        ("product_invocations", "dense_weight_planes"),
+        ("selected_weight_planes", "selected_plane_rows"),
+        ("dense_weight_planes", "dense_plane_rows"),
+        ("lhs_scalar_values_gathered", "lhs_scalar_values_inspected"),
+    ):
+        if counters[selected] > counters[dense]:
+            raise ValueError("inconsistent selected/scanned execution counters")
+    if (
+        counters["lhs_scalar_values_inspected"] < counters["dense_plane_rows"]
+        or counters["rhs_scalar_values_inspected"] < counters["dense_weight_planes"]
+    ):
+        raise ValueError("operand scan counters cannot cover reported geometry")
+    return counters["selected_row_n128_windows"]
+
+
+def compare_dense_case(campaign, baseline, case, values):
+    if case["case"] != baseline["case"] or case["calls"] != baseline["calls"]:
+        raise ValueError("dense control case or complete layer ledger differs")
+    expected = load_arrays(campaign, baseline)
+    for key in ("raw", "images"):
+        if (
+            values[key].shape != expected[key].shape
+            or values[key].dtype != expected[key].dtype
+            or values[key].tobytes() != expected[key].tobytes()
+        ):
+            raise ValueError(
+                "zero-row output bytes differ from preserved dense control"
+            )
+
+
 def load_arrays(campaign, record):
     relative = Path(record["arrays"]).relative_to(Path("results") / campaign.name)
     if ".." in relative.parts:
@@ -74,7 +167,7 @@ def audit_call(call, case, narrow):
     return vectors
 
 
-def generate(campaign, inputs, output):
+def generate(campaign, inputs, output, dense_controls=None):
     path = campaign / "report.json"
     report = json.loads(path.read_text())
     if (
@@ -86,6 +179,10 @@ def generate(campaign, inputs, output):
     ):
         raise ValueError("complete clean-source matched decoder controls required")
     verify_source(report, ROOT)
+    zero_aware = report["settings"].get("zero_aware", False)
+    reference = load_dense_reference(report, dense_controls) if zero_aware else None
+    if dense_controls is not None and not zero_aware:
+        raise ValueError("dense reference supplied for a non-zero-row campaign")
     if (
         digest(inputs / "inputs.npz") != report["input_sha256"]
         or digest(inputs / "inputs.json") != report["input_manifest_sha256"]
@@ -99,13 +196,17 @@ def generate(campaign, inputs, output):
         raise ValueError("original output differs from native capture")
     per_input, cases, calls = [], [], []
     expected_order = None
-    for case in report["cases"]:
+    for case_index, case in enumerate(report["cases"]):
         label = case["case"]
         if case["status"] != "complete" or [
             row["index"] for row in case["per_input"]
         ] != list(range(count)):
             raise ValueError("complete contiguous input outputs required")
         values = load_arrays(campaign, case)
+        if reference is not None:
+            compare_dense_case(
+                dense_controls, reference["cases"][case_index], case, values
+            )
         if not np.array_equal(image_conversion(values["raw"]), values["images"]):
             raise ValueError("independent BF16 image conversion differs")
         for array, metric in (
@@ -170,9 +271,16 @@ def generate(campaign, inputs, output):
                         "dense_input_vectors": current,
                     }
                 )
-        cases.append(
-            {"case": label, "dense_input_vectors": vectors, **case["image_vs_original"]}
-        )
+        current_case = {
+            "case": label,
+            "dense_input_vectors": vectors,
+            **case["image_vs_original"],
+        }
+        if zero_aware and label != "original":
+            current_case["reported_selected_input_vectors"] = audit_execution(
+                case["product_execution"], vectors
+            )
+        cases.append(current_case)
     output.mkdir(parents=True, exist_ok=False)
     write_table(output / "cases.csv", cases)
     write_table(output / "inputs.csv", per_input)
@@ -194,10 +302,13 @@ def generate(campaign, inputs, output):
         "aggregate_containers_checked": len(cases),
         "per_input_containers_checked": len(per_input),
         "call_records_checked": len(calls),
+        "dense_control_outputs_independently_byte_checked": zero_aware,
+        "reported_execution_counters_sanity_checked": zero_aware,
         "cases": cases,
         "limitations": [
             "Independent complete-array metrics, BF16 image reconstruction, native bytes, per-input concatenation and dense work geometry; no candidate product replay",
-            "Prepared coefficients, observer cost, all-zero elision, SRAM transactions and scheduling need separate evidence",
+            "Selected-row counts are reported aggregate counters with consistency checks; row masks, operand zero legality and skipped products are not independently replayed",
+            "Prepared coefficients, observer cost, SRAM transactions and scheduling need separate evidence",
             "Pixel fidelity on reused inputs is not generative task quality, energy or chip timing",
         ],
     }
@@ -212,8 +323,9 @@ def main():
     parser.add_argument("--campaign", type=Path, required=True)
     parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--dense-controls", type=Path)
     args = parser.parse_args()
-    summary = generate(args.campaign, args.inputs, args.output)
+    summary = generate(args.campaign, args.inputs, args.output, args.dense_controls)
     print(summary["status"], summary["call_records_checked"], "call records checked")
 
 
