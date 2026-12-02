@@ -195,10 +195,19 @@ def inverse(products, prepared, regions):
 
 
 def evaluate(
-    patches, families, *, mode="auto", margin=1, shared_plan=None, stream_plan=None
+    patches,
+    families,
+    *,
+    mode="auto",
+    margin=1,
+    shared_plan=None,
+    stream_plan=None,
+    reference_choice=None,
 ):
     if mode not in ("auto", "f2", "sfc46"):
         raise ValueError("forced or current-input routing mode required")
+    if reference_choice is not None and mode != "auto":
+        raise ValueError("offline reference choices require a live auto observer")
     if shared_plan is not None and (
         mode != "auto"
         or families["f2"].weights is not shared_plan.weights.first
@@ -229,7 +238,14 @@ def evaluate(
             observer["common_region_additions"] = (
                 observer.get("common_region_additions", 0) + terms - regions
             )
-        take = choose(estimates["f2"], estimates["sfc46"], margin)
+        live_take = choose(estimates["f2"], estimates["sfc46"], margin)
+        take = live_take if reference_choice is None else reference_choice(live_take)
+        if (
+            take.dtype != torch.bool
+            or take.shape != live_take.shape
+            or take.device != live_take.device
+        ):
+            raise ValueError("reference choices must match current boolean regions")
     else:
         take = torch.full(
             (regions,), mode == "sfc46", dtype=torch.bool, device=patches.device
@@ -330,5 +346,6 @@ def evaluate(
         "selected_sfc46": take,
         **{"estimated_" + key: value for key, value in estimates.items()},
         **shared_trace,
+        **({"live_selected_sfc46": live_take} if reference_choice is not None else {}),
     }
     return result, statistics, decisions
