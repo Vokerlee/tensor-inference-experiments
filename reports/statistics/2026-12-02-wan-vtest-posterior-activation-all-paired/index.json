@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-heldout-vtest-capture-20261201/report.json",
+      "archive": "wan-heldout-vtest-capture-20261201/report.json.gz",
+      "source_sha256": "2e175f959614593af6a2368fbe60584842097cacf6931380aa9ded612755db53",
+      "payload_sha256": "2e175f959614593af6a2368fbe60584842097cacf6931380aa9ded612755db53",
+      "archive_sha256": "614955dd0d3603194cd3232889b06de160e332f3cc178a8d96783f712f4db544",
+      "source_bytes": 87471,
+      "payload_bytes": 87471,
+      "archive_bytes": 5268,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "6c425e9c84bf4b43c0773195cbd125df78c0be6a",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/report.json",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/report.json.gz",
+      "source_sha256": "a55c231afc4fa3e49ea4c851fac9de5d605fcd76463160ac7d2a9bc6e30ff1cb",
+      "payload_sha256": "a55c231afc4fa3e49ea4c851fac9de5d605fcd76463160ac7d2a9bc6e30ff1cb",
+      "archive_sha256": "5a0561e4daec3af4bf59e6b9e632791c57e25c2b5473d7567fc14999a0917fb6",
+      "source_bytes": 4869959,
+      "payload_bytes": 4869959,
+      "archive_bytes": 60515,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "31a1ab9ef4e43979345ed2c004a835c435568850",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
