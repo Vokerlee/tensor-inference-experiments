@@ -1,0 +1,41 @@
+{
+  "url": "https://raw.githubusercontent.com/opencv/opencv/4.12.0/samples/data/vtest.avi",
+  "sha256": "45cddc9490be69345cbdab64ca583be65987e864ca408038e648db99e10516cf",
+  "bytes": 8131690,
+  "media_file": "vtest.avi",
+  "frames_sha256": "3a342b92103d4bd1758c93b3af01ede7734e4e251c316576206e95766cebfce1",
+  "preprocess": [
+    "ffmpeg",
+    "-v",
+    "error",
+    "-i",
+    "vtest.avi",
+    "-vf",
+    "select=between(n\\,120\\,128),scale=256:256:force_original_aspect_ratio=increase:flags=bicubic,crop=256:256",
+    "-frames:v",
+    "9",
+    "-fps_mode",
+    "passthrough",
+    "-pix_fmt",
+    "rgb24",
+    "-f",
+    "rawvideo",
+    "frames.rgb"
+  ],
+  "ffmpeg_version": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "frame_indices": [
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128
+  ],
+  "frames": 9,
+  "height": 256,
+  "width": 256,
+  "scope": "Held-out real clip for the current untrained policies; aspect-preserving resize and center crop, unlike the first development clip"
+}
