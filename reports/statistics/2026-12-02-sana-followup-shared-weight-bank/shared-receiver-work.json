@@ -1,0 +1,33 @@
+{
+  "scope": "Whole four-input shared-auto case; maxima are reference materializations, not chip buffers",
+  "independent_weight_code_bytes": 245825536,
+  "bank_code_bytes": 182386688,
+  "code_bytes_saved": 63438848,
+  "work": {
+    "activation_groups": 57164500,
+    "activation_scale_logical_bits": 1829264000,
+    "integer_partial_vectors": 130918078,
+    "output_dequant_scalar_multiplications": 33515027968,
+    "receiving_product_calls": 31455,
+    "source_code_plane_gather_values": 5991322624,
+    "source_code_concatenation_values": 9742639104,
+    "rhs_code_plane_gather_values": 51379306496,
+    "lhs_bf16_conversion_values": 14634112000,
+    "rhs_bf16_conversion_values": 51379306496,
+    "bf16_contiguous_copy_values": 0,
+    "logical_dot_scatter_values": 16757513984,
+    "maximum_raw_product_bytes": 8388608,
+    "maximum_logical_dot_buffer_bytes": 13017088,
+    "maximum_reader_temporary_bytes": 32931840,
+    "conditional_independent_panel_requests": 1761880,
+    "conditional_fused_panel_requests": 1320676,
+    "conditional_saved_panel_requests": 441204,
+    "conditional_independent_valid_code_bytes": 57733283840,
+    "conditional_fused_valid_code_bytes": 43275911168,
+    "conditional_independent_padded_code_bytes": 57733283840,
+    "conditional_fused_padded_code_bytes": 43275911168,
+    "source_code_values_scanned_for_program_flags": 14634112000,
+    "program_request_flag_bytes": 9763968,
+    "selected_source_materialization_bytes": 14862770000
+  }
+}

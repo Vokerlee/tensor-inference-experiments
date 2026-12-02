@@ -1,0 +1,25 @@
+original: preserved 1/4
+original: preserved 2/4
+original: preserved 3/4
+original: preserved 4/4
+original {'rmse': 0.0, 'mean_error': 0.0, 'maximum_absolute_error': 0.0, 'relative_mse': 0.0, 'psnr_unit_range': None, 'identical': True}
+fixed-f2: preserved 1/4
+fixed-f2: preserved 2/4
+fixed-f2: preserved 3/4
+fixed-f2: preserved 4/4
+fixed-f2 {'rmse': 0.006895195826539005, 'mean_error': -2.6175907502571743e-05, 'maximum_absolute_error': 0.546875, 'relative_mse': 0.0001753290785137603, 'psnr_unit_range': 43.22906790324309, 'identical': False}
+fixed-sfc46: preserved 1/4
+fixed-sfc46: preserved 2/4
+fixed-sfc46: preserved 3/4
+fixed-sfc46: preserved 4/4
+fixed-sfc46 {'rmse': 0.006918842863962325, 'mean_error': -2.538350721200307e-05, 'maximum_absolute_error': 0.328125, 'relative_mse': 0.00017653372092007948, 'psnr_unit_range': 43.199330653688214, 'identical': False}
+auto-r1-ipot8-r12: preserved 1/4
+auto-r1-ipot8-r12: preserved 2/4
+auto-r1-ipot8-r12: preserved 3/4
+auto-r1-ipot8-r12: preserved 4/4
+auto-r1-ipot8-r12 {'rmse': 0.006811087598417192, 'mean_error': -1.4431929836670557e-05, 'maximum_absolute_error': 0.27734375, 'relative_mse': 0.00017107780611956702, 'psnr_unit_range': 43.335670683102585, 'identical': False}
+auto-r1-ipot8-r12-shared-bank: preserved 1/4
+auto-r1-ipot8-r12-shared-bank: preserved 2/4
+auto-r1-ipot8-r12-shared-bank: preserved 3/4
+auto-r1-ipot8-r12-shared-bank: preserved 4/4
+auto-r1-ipot8-r12-shared-bank {'rmse': 0.006811087598417192, 'mean_error': -1.4431929836670557e-05, 'maximum_absolute_error': 0.27734375, 'relative_mse': 0.00017107780611956702, 'psnr_unit_range': 43.335670683102585, 'identical': False}
