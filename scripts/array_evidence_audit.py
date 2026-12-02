@@ -102,3 +102,46 @@ def verify_array_identity(values, expected):
         raise ValueError(
             "numeric array dtype, shape or value bytes differ from identity"
         )
+
+
+def reconstruction_metrics(values, reference, rgb):
+    """Image fidelity to exact uint8/255 targets and non-additive error terms.
+
+    Reference is the native reconstruction, not ground truth. RGB normalization
+    uses FP64 division; per-frame scores do not create independent input media.
+    The cross term is an identity of output differences, not a causal attribution
+    or an assumption that network perturbations propagate linearly.
+    """
+    if (
+        any(not isinstance(value, np.ndarray) for value in (values, reference, rgb))
+        or values.ndim != 4
+        or values.shape[-1] != 3
+        or min(values.shape) < 1
+        or reference.shape != values.shape
+        or rgb.shape != values.shape
+        or values.dtype != np.float32
+        or reference.dtype != np.float32
+        or rgb.dtype != np.uint8
+        or any(
+            not np.isfinite(value).all() or (value < 0).any() or (value > 1).any()
+            for value in (values, reference)
+        )
+    ):
+        raise ValueError(
+            "matching finite unit-range FP32 NHWC images and uint8 RGB required"
+        )
+    target = rgb.astype(np.float64) / 255
+    native_error = reference.astype(np.float64) - target
+    delta = values.astype(np.float64) - reference.astype(np.float64)
+    total = values.astype(np.float64) - target
+    return dict(
+        image_vs_rgb=scalar_metrics(values, target),
+        per_frame_image_vs_rgb=[
+            scalar_metrics(frame, goal) for frame, goal in zip(values, target)
+        ],
+        native_reconstruction_squared_error=float(np.square(native_error).sum()),
+        implementation_difference_squared=float(np.square(delta).sum()),
+        twice_error_inner_product=float(2 * (native_error * delta).sum()),
+        total_reconstruction_squared_error=float(np.square(total).sum()),
+        rgb_normalization="FP64 uint8/255",
+    )
