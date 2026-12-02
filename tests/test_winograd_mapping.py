@@ -50,3 +50,38 @@ def test_weight_overflow_is_a_tiling_warning_not_an_infeasibility_claim():
 def test_invalid_retention_is_rejected(tile, rows, planes):
     with pytest.raises(ValueError):
         retention(BF16, tile, rows, planes)
+
+
+def test_sfc_nonminimal_rank_includes_partial_k_n_and_expanded_weights():
+    from winograd_mapping import INT8
+
+    shape = Convolution(1, 4, 4, 257, 129)
+    sfc = work(shape, INT8, 4, rank=7)
+    f2 = work(shape, INT8, 2)
+    assert (sfc["issued_vectors"], f2["issued_vectors"]) == (196, 256)
+    assert sfc["weight_payload_bytes"] == 49 * 257 * 129
+    assert retention(INT8, 4, 32, 49, rank=7)["arguments_fit_2mib"]
+    assert not retention(INT8, 4, 40, 49, rank=7)["arguments_fit_2mib"]
+
+
+def test_extra_weight_setup_reverses_conditional_volume_at_small_m():
+    from winograd_mapping import INT8, transfer_capacity
+
+    for regions, f2_bytes, sfc_bytes in (
+        (32, 2097152, 2809856),
+        (128, 6815744, 6422528),
+    ):
+        f2 = transfer_capacity(INT8, 2, regions, tiles_per_region=4)
+        sfc = transfer_capacity(INT8, 4, regions, rank=7)
+        assert f2["output_values_per_region"] == sfc["output_values_per_region"] == 16
+        assert f2["lhs_rhs_output_capacity_sum"] == f2_bytes
+        assert sfc["lhs_rhs_output_capacity_sum"] == sfc_bytes
+        assert sfc["input_vectors"] / f2["input_vectors"] == 49 / 64
+
+
+@pytest.mark.parametrize("rank", [5, True, 6.5])
+def test_invalid_real_product_rank_is_rejected(rank):
+    from winograd_mapping import INT8, transfer_capacity
+
+    with pytest.raises(ValueError):
+        transfer_capacity(INT8, 4, 1, rank=rank)
