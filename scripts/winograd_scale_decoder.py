@@ -29,10 +29,14 @@ def changed(
     tile,
     tile_batch,
     scheme_factory=None,
+    prepare_fn=None,
+    convolution_fn=None,
 ):
+    prepare_filter = prepare if prepare_fn is None else prepare_fn
+    convolve = convolution if convolution_fn is None else convolution_fn
     original = {name: layer.forward for name, layer in layers.items()}
     prepared = {
-        name: prepare(
+        name: prepare_filter(
             layer.weight,
             format=weight_format,
             tile=tile,
@@ -53,7 +57,7 @@ def changed(
 
     def replacement(name, layer):
         def forward(values):
-            output, stats = convolution(
+            output, stats = convolve(
                 values,
                 prepared[name],
                 layer.bias,
