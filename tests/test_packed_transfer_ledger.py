@@ -28,8 +28,15 @@ def test_int4_payload_does_not_automatically_mean_four_times_fewer_transactions(
 
 
 def test_pretransform_tile_metadata_and_physical_k_operand_scales_are_separate():
-    record = {"K": 256, "tile": 2, "operand_bits": 8, "operand_groups": 16,
-              "source_bits": 8, "source_group": 32, "source_groups": 8}
+    record = {
+        "K": 256,
+        "tile": 2,
+        "operand_bits": 8,
+        "operand_groups": 16,
+        "source_bits": 8,
+        "source_group": 32,
+        "source_groups": 8,
+    }
     edges = encoding_edges(record)
     source = edges["independently_encoded_spatial_tiles"]["stream"]
     operand = edges["encoded_operands"]["stream"]
@@ -57,3 +64,31 @@ def test_transaction_counts_do_not_round_through_floating_point():
     count = (1 << 60) + 1
     actual = repeated(Packet(1, 8), count, transaction_bytes=256, packing="stream")
     assert actual["transactions"] == (1 << 52) + 1
+
+
+def test_declared_linear_scale_width_changes_stream_transactions():
+    record = {"K": 256, "activation_bits": 8, "activation_groups": 128}
+    old = encoding_edges(record)["encoded_operands"]["stream"]
+    linear = encoding_edges({**record, "activation_scale_bits_per_group": 32})[
+        "encoded_operands"
+    ]["stream"]
+    dyadic = encoding_edges({**record, "activation_scale_bits_per_group": 19})[
+        "encoded_operands"
+    ]["stream"]
+    assert old["transactions"] == 129
+    assert linear["metadata_bytes"] == 512 and linear["transactions"] == 130
+    assert dyadic["metadata_bytes"] == 384 and dyadic["scale_bits_per_group"] == 19
+    assert dyadic["scale_bytes_per_group"] == 3
+
+
+@pytest.mark.parametrize("bits", [-1, True, 19.5])
+def test_invalid_declared_scale_metadata_is_rejected(bits):
+    with pytest.raises(ValueError):
+        encoding_edges(
+            {
+                "K": 256,
+                "activation_bits": 8,
+                "activation_groups": 1,
+                "activation_scale_bits_per_group": bits,
+            }
+        )
