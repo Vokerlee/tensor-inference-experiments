@@ -126,9 +126,11 @@ def run(args):
         original_calls = {
             (c["step"], c["block"], c["operation"]): c for c in capture["calls"]
         }
-        assert len(original_calls) == len(capture["calls"]) == len(
-            capture["calls"]
-        ) and len(probe["calls"]) == len(capture["calls"])
+        expected_calls = len(capture["weights"]) * len(
+            capture["settings"]["selected_steps"]
+        )
+        assert len(original_calls) == len(capture["calls"]) == expected_calls
+        assert len(probe["calls"]) == expected_calls
         visited = set()
         for original, metadata in zip(
             capture["weights"], probe["weights"], strict=True
@@ -138,7 +140,9 @@ def run(args):
             with safe_open(
                 checkpoint / "transformer" / mapping[key], framework="pt", device="cpu"
             ) as tensors:
-                native = tensors.get_tensor(key).float().numpy()
+                tensor = tensors.get_tensor(key)
+                assert str(tensor.dtype) == original["dtype"]
+                native = tensor.float().numpy()
             assert (
                 list(native.shape) == original["shape"]
                 and array_identity(native) == metadata["native_weight_identity"]
