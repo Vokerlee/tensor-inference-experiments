@@ -1,0 +1,1015 @@
+{
+  "schema": 1,
+  "kind": "ltx-encoded-convolution-controls",
+  "status": "complete",
+  "experiments": {
+    "commit": "74b56a065c83d147ee6b12f18cc3918afeb82e10",
+    "dirty": false
+  },
+  "source_sha256": {
+    "ltx_convolution_controls.py": "ef65483c60fe2886d86cd183f19254aaa8b81809894df07fa18ab78fef25cd2d",
+    "convolution3d_runtime.py": "9f66ff2a5309e1aa5bcf78b959cd654f1065557c96e8137338e029cd5dde79ab",
+    "block_scale_formats.py": "e09926e2c2a0e092bf2fe580a889fe648b29f3692077d0204f1a77d1aeb2394e",
+    "encoded_block_products.py": "80fea7f493f5c674b68b59f851110a83d671091ccac7d9fe4593b7e0ef8677d3",
+    "winograd_streaming.py": "ba8bb5f69c06444bd5d31dfc864ce202e40c0b4ecbe3f7ab4a894b2ecc0f97d7",
+    "winograd_reference.py": "c4f0c51e5610240536c1409df6acf758d656164073c01057975761f1d1958f27",
+    "zero_product_rows.py": "caf5f897281ec9192bbb4fa4ca6ef220733824b6de6a126b495b124de4d6e4d6",
+    "symbolic_fourier.py": "1ab384dcc5aee863a975e9776aa9b4fdb3022c48f5b0662aec04753f4a8d5b46",
+    "symbolic_fourier_46.py": "890fe29cf6e9cf83eb75c5dbb3d0b32ac75522c11e65748750fcfd32e8a64ca4",
+    "tensor_filter_forms.py": "22ba4c2101aaeda8db8be3247c07282c61e9a068085cb5fb156b624045f72c0d",
+    "bilinear_filter_forms.py": "443ec9b88fa2a6df7c93eb58fa314f2ca3d657de8c33cfb42a51122f4f58bde1",
+    "rational_winograd.py": "a5a2f881310b8df9e3a12d4b86f1511472953e294f99857446ba9a6821c7ac0b",
+    "ltx_capture_data.py": "72c6aebd34358ca88accc6eb6c2716c99692353368156aff37b8f9e27405d875",
+    "array_evidence_audit.py": "64ea8bc5a81c8a692468a4d7cd9cec19228dbb3045b4fd5f988ce85739e45d79",
+    "campaign_source_audit.py": "663cd670e04a9abdbdc3f9b943b1a29e86afa8cc5fbd2e68e31d8d27eecb17ee"
+  },
+  "software": {
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.4"
+  },
+  "capture_report_sha256": "cdd267f996519ce1d8de991a76ed8d755405e867e74765f0f0a1ba16176e09d6",
+  "capture_audit_sha256": "c79ef5ecf1da232e0d86972d890c38c92e1700d342ff6d0e74355c5feca89aa1",
+  "parent_report_sha256": "2a2b4e7d283e4df5c876dd204e37e2e2397f42615e1e91a812cbe12962322160",
+  "checkpoint": {
+    "repository": "Lightricks/LTX-Video-0.9.7-dev",
+    "revision": "2101082f5eb5540770a2df43747feadb6f69b889",
+    "config_sha256": "122ae7eafa88fe5c865fe48578bfc06c9330806c2cf75dc44d75a96877c4a746",
+    "weight_sha256": "3419989c7059923ee4134b858e0511d0b294a7c88b7745169763b37ebc4db7f0"
+  },
+  "library_sha256": "8aead96d8971cf451966408a59cae6214aefac6564060fa5006d4988c1bb838a",
+  "settings": {
+    "device": "cuda",
+    "backend": "engine",
+    "schemes": [
+      "direct-im2col",
+      "spatial-f2",
+      "spatial-sfc46",
+      "full-3d-f2",
+      "temporal-f2-spatial-sfc46"
+    ],
+    "limit": 3,
+    "expected_library_sha": "8aead96d8971cf451966408a59cae6214aefac6564060fa5006d4988c1bb838a",
+    "save_operands": true,
+    "inverse_graphs": [
+      "default",
+      "temporal-factorized"
+    ],
+    "source_format": "linear",
+    "K": 256,
+    "N": 128,
+    "reference": "FP64 valid convolution on captured native operand views"
+  },
+  "operators": [
+    {
+      "operator": 0,
+      "layer": "conv_in.conv",
+      "excluded": false,
+      "channels": 128,
+      "outputs": 1024,
+      "samples": 1,
+      "native_dtype": "torch.bfloat16",
+      "native_vs_fp64": {
+        "pooled_sse": 0.004883038374240712,
+        "relative_rms": 0.0022843919781207244,
+        "maximum_region_relative_rms": 0.0022843919781207244
+      },
+      "native_arrays_sha256": "5a67892039c5e7518c629e35a9007fdf3aca137671ddfb48c853f1a050afd382",
+      "arrays": "operator000-outputs.npz",
+      "arrays_sha256": "46cb7ced2e6b68fbc964346470363ac95a6299e8633bf1d14abf1fcc51b9045d",
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_graph": "default",
+          "activation_groups": 448,
+          "activation_scale_logical_bits": 14336,
+          "integer_partial_vectors": 3584,
+          "output_dequant_scalar_multiplications": 917504,
+          "conditional_zero_gated_vectors": 3008,
+          "weight_code_bytes": 3670016,
+          "weight_scale_bytes": 57344,
+          "source_code_bytes": 114688,
+          "source_scale_bytes": 1792,
+          "logical_real_products": 1,
+          "logical_source_rows": 32,
+          "Kgroups": 14,
+          "Npanels": 8,
+          "one_n128_k256_rhs_code_bytes": 32768,
+          "all_planes_n128_k256_rhs_code_bytes": 32768,
+          "prepared_rhs_flag_bytes": 112,
+          "source_lhs_flag_bytes": 448,
+          "zero_flag_scope": "Conditional windows from encoded flags; execution follows the selected backend/outer row-elision context",
+          "scope": "Materialized encoded arrays and K256/N128 issue geometry, not physical transfers, latency or energy",
+          "pooled_sse": 0.03898685279475219,
+          "relative_rms": 0.0064548275941023895,
+          "maximum_region_relative_rms": 0.0064548275941023895,
+          "arrays": "operator000-direct-im2col-operands.npz",
+          "arrays_sha256": "70707909c80b1ef355b1751e14e9e7e0d05e4be89fa64c32dd1e0fbc394c7218",
+          "encoded_weight_identities": {
+            "weight_codes": {
+              "dtype": "|i1",
+              "shape": [
+                1,
+                3584,
+                1024
+              ],
+              "sha256": "8e14f05b68b58aac37b95ed125c6e7da13a9d4616c6e967e6759b662ed61db2b"
+            },
+            "weight_scales": {
+              "dtype": "<f4",
+              "shape": [
+                1,
+                14,
+                1024
+              ],
+              "sha256": "71978b40ab428f5d0e69135f47cca4ee4d9510425ba88fbcdbc7e167a491f2ce"
+            }
+          },
+          "contains_encoded_weights": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_graph": "default",
+          "activation_groups": 256,
+          "activation_scale_logical_bits": 8192,
+          "integer_partial_vectors": 2048,
+          "output_dequant_scalar_multiplications": 524288,
+          "conditional_zero_gated_vectors": 2048,
+          "weight_code_bytes": 8388608,
+          "weight_scale_bytes": 131072,
+          "source_code_bytes": 65536,
+          "source_scale_bytes": 1024,
+          "logical_real_products": 16,
+          "logical_source_rows": 8,
+          "Kgroups": 2,
+          "Npanels": 8,
+          "one_n128_k256_rhs_code_bytes": 32768,
+          "all_planes_n128_k256_rhs_code_bytes": 524288,
+          "prepared_rhs_flag_bytes": 256,
+          "source_lhs_flag_bytes": 256,
+          "zero_flag_scope": "Conditional windows from encoded flags; execution follows the selected backend/outer row-elision context",
+          "scope": "Materialized encoded arrays and K256/N128 issue geometry, not physical transfers, latency or energy",
+          "pooled_sse": 0.07210193680050252,
+          "relative_rms": 0.008778069665672829,
+          "maximum_region_relative_rms": 0.008778069665672829,
+          "arrays": "operator000-spatial-f2-operands.npz",
+          "arrays_sha256": "bce492f191125daa6f11ea77d7d837570ad36de0b155dd2f35b8474c288aaf5c",
+          "encoded_weight_identities": {
+            "weight_codes": {
+              "dtype": "|i1",
+              "shape": [
+                16,
+                512,
+                1024
+              ],
+              "sha256": "e36410b15567099b7d629107cc25971e063531aceefd1ffeb8ab4af163539c90"
+            },
+            "weight_scales": {
+              "dtype": "<f4",
+              "shape": [
+                16,
+                2,
+                1024
+              ],
+              "sha256": "c13e7e1086b280b75400b1b1f6c711c493f63fdc87b915dfc56037f233d508df"
+            }
+          },
+          "contains_encoded_weights": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_graph": "default",
+          "activation_groups": 184,
+          "activation_scale_logical_bits": 5888,
+          "integer_partial_vectors": 1472,
+          "output_dequant_scalar_multiplications": 376832,
+          "conditional_zero_gated_vectors": 1472,
+          "weight_code_bytes": 24117248,
+          "weight_scale_bytes": 376832,
+          "source_code_bytes": 47104,
+          "source_scale_bytes": 736,
+          "logical_real_products": 46,
+          "logical_source_rows": 2,
+          "Kgroups": 2,
+          "Npanels": 8,
+          "one_n128_k256_rhs_code_bytes": 32768,
+          "all_planes_n128_k256_rhs_code_bytes": 1507328,
+          "prepared_rhs_flag_bytes": 736,
+          "source_lhs_flag_bytes": 184,
+          "zero_flag_scope": "Conditional windows from encoded flags; execution follows the selected backend/outer row-elision context",
+          "scope": "Materialized encoded arrays and K256/N128 issue geometry, not physical transfers, latency or energy",
+          "pooled_sse": 0.09162792428240063,
+          "relative_rms": 0.009895539618693603,
+          "maximum_region_relative_rms": 0.009895539618693603,
+          "arrays": "operator000-spatial-sfc46-operands.npz",
+          "arrays_sha256": "539e3ed5fa7c5fd167a41934542e0ee8c1a1314aa9024d79254f3a116b727981",
+          "encoded_weight_identities": {
+            "weight_codes": {
+              "dtype": "|i1",
+              "shape": [
+                46,
+                512,
+                1024
+              ],
+              "sha256": "d3df79f24a1fea95b65ce3e9e85c0cd782ea263b123d318185dd51ff9fd2973b"
+            },
+            "weight_scales": {
+              "dtype": "<f4",
+              "shape": [
+                46,
+                2,
+                1024
+              ],
+              "sha256": "6f602001ba4ae49b5a39541a844490cada175c8faa2c493eb5cc12d3eca6f99c"
+            }
+          },
+          "contains_encoded_weights": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_graph": "default",
+          "activation_groups": 256,
+          "activation_scale_logical_bits": 8192,
+          "integer_partial_vectors": 2048,
+          "output_dequant_scalar_multiplications": 524288,
+          "conditional_zero_gated_vectors": 2048,
+          "weight_code_bytes": 16777216,
+          "weight_scale_bytes": 262144,
+          "source_code_bytes": 65536,
+          "source_scale_bytes": 1024,
+          "logical_real_products": 64,
+          "logical_source_rows": 4,
+          "Kgroups": 1,
+          "Npanels": 8,
+          "one_n128_k256_rhs_code_bytes": 32768,
+          "all_planes_n128_k256_rhs_code_bytes": 2097152,
+          "prepared_rhs_flag_bytes": 512,
+          "source_lhs_flag_bytes": 256,
+          "zero_flag_scope": "Conditional windows from encoded flags; execution follows the selected backend/outer row-elision context",
+          "scope": "Materialized encoded arrays and K256/N128 issue geometry, not physical transfers, latency or energy",
+          "pooled_sse": 0.09156719695976089,
+          "relative_rms": 0.009892259891291376,
+          "maximum_region_relative_rms": 0.009892259891291376,
+          "arrays": "operator000-full-3d-f2-operands.npz",
+          "arrays_sha256": "9d40752476d1ceb746b750abc3a6a57ddbad14dac4216f9a5d378c31342231ca",
+          "encoded_weight_identities": {
+            "weight_codes": {
+              "dtype": "|i1",
+              "shape": [
+                64,
+                256,
+                1024
+              ],
+              "sha256": "31ac70ea7c2e953000c3f6c762bd9cb30ea67bffdd1dbbd49fef39f0e85f4327"
+            },
+            "weight_scales": {
+              "dtype": "<f4",
+              "shape": [
+                64,
+                1,
+                1024
+              ],
+              "sha256": "8822f90d73366513d4591e2f1dcbf14a6d26bb8088340880cc8b0e6eeee7ab4f"
+            }
+          },
+          "contains_encoded_weights": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_graph": "default",
+          "activation_groups": 184,
+          "activation_scale_logical_bits": 5888,
+          "integer_partial_vectors": 1472,
+          "output_dequant_scalar_multiplications": 376832,
+          "conditional_zero_gated_vectors": 1472,
+          "weight_code_bytes": 48234496,
+          "weight_scale_bytes": 753664,
+          "source_code_bytes": 47104,
+          "source_scale_bytes": 736,
+          "logical_real_products": 184,
+          "logical_source_rows": 1,
+          "Kgroups": 1,
+          "Npanels": 8,
+          "one_n128_k256_rhs_code_bytes": 32768,
+          "all_planes_n128_k256_rhs_code_bytes": 6029312,
+          "prepared_rhs_flag_bytes": 1472,
+          "source_lhs_flag_bytes": 184,
+          "zero_flag_scope": "Conditional windows from encoded flags; execution follows the selected backend/outer row-elision context",
+          "scope": "Materialized encoded arrays and K256/N128 issue geometry, not physical transfers, latency or energy",
+          "pooled_sse": 0.11405290571214695,
+          "relative_rms": 0.011040245603359877,
+          "maximum_region_relative_rms": 0.011040245603359877,
+          "arrays": "operator000-temporal-f2-spatial-sfc46-operands.npz",
+          "arrays_sha256": "2858865b53f0da8f9ae0f11350be594e82c419749a65a116a67182645b11815c",
+          "encoded_weight_identities": {
+            "weight_codes": {
+              "dtype": "|i1",
+              "shape": [
+                184,
+                256,
+                1024
+              ],
+              "sha256": "0bdb63d49a2a12f41f9b7bea269b66bc8ef9413239a2ca7b0ea52724eb9a8f9c"
+            },
+            "weight_scales": {
+              "dtype": "<f4",
+              "shape": [
+                184,
+                1,
+                1024
+              ],
+              "sha256": "85172a8901d8151b91917893c50c6e07af5817d74d8041b0f9c17a86021848e3"
+            }
+          },
+          "contains_encoded_weights": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_graph": "temporal-factorized",
+          "activation_groups": 184,
+          "activation_scale_logical_bits": 5888,
+          "integer_partial_vectors": 1472,
+          "output_dequant_scalar_multiplications": 376832,
+          "conditional_zero_gated_vectors": 1472,
+          "weight_code_bytes": 48234496,
+          "weight_scale_bytes": 753664,
+          "source_code_bytes": 47104,
+          "source_scale_bytes": 736,
+          "logical_real_products": 184,
+          "logical_source_rows": 1,
+          "Kgroups": 1,
+          "Npanels": 8,
+          "one_n128_k256_rhs_code_bytes": 32768,
+          "all_planes_n128_k256_rhs_code_bytes": 6029312,
+          "prepared_rhs_flag_bytes": 1472,
+          "source_lhs_flag_bytes": 184,
+          "zero_flag_scope": "Conditional windows from encoded flags; execution follows the selected backend/outer row-elision context",
+          "scope": "Materialized encoded arrays and K256/N128 issue geometry, not physical transfers, latency or energy",
+          "pooled_sse": 0.1140528881225823,
+          "relative_rms": 0.01104024475203075,
+          "maximum_region_relative_rms": 0.01104024475203075,
+          "arrays": "operator000-temporal-f2-spatial-sfc46-operands.npz",
+          "arrays_sha256": "2858865b53f0da8f9ae0f11350be594e82c419749a65a116a67182645b11815c",
+          "encoded_weight_identities": {
+            "weight_codes": {
+              "dtype": "|i1",
+              "shape": [
+                184,
+                256,
+                1024
+              ],
+              "sha256": "0bdb63d49a2a12f41f9b7bea269b66bc8ef9413239a2ca7b0ea52724eb9a8f9c"
+            },
+            "weight_scales": {
+              "dtype": "<f4",
+              "shape": [
+                184,
+                1,
+                1024
+              ],
+              "sha256": "85172a8901d8151b91917893c50c6e07af5817d74d8041b0f9c17a86021848e3"
+            }
+          },
+          "contains_encoded_weights": true,
+          "receiving_reused_from": "temporal-f2-spatial-sfc46"
+        }
+      ]
+    },
+    {
+      "operator": 1,
+      "layer": "mid_block.resnets.0.conv1.conv",
+      "excluded": false,
+      "channels": 1024,
+      "outputs": 1024,
+      "samples": 1,
+      "native_dtype": "torch.bfloat16",
+      "native_vs_fp64": {
+        "pooled_sse": 2457.653904091006,
+        "relative_rms": 0.0017214778297356022,
+        "maximum_region_relative_rms": 0.0017214778297356022
+      },
+      "native_arrays_sha256": "fbb7110414af211386541c8d08e5b4d597fab8a7ec252ffefbeaa694da3fad33",
+      "arrays": "operator001-outputs.npz",
+      "arrays_sha256": "b0595590c815f7ce5bc541f5ffe5eebad2094b4a259174e1a69969f7057e2a1a",
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_graph": "default",
+          "activation_groups": 3456,
+          "activation_scale_logical_bits": 110592,
+          "integer_partial_vectors": 27648,
+          "output_dequant_scalar_multiplications": 7077888,
+          "conditional_zero_gated_vectors": 19200,
+          "weight_code_bytes": 28311552,
+          "weight_scale_bytes": 442368,
+          "source_code_bytes": 884736,
+          "source_scale_bytes": 13824,
+          "logical_real_products": 1,
+          "logical_source_rows": 32,
+          "Kgroups": 108,
+          "Npanels": 8,
+          "one_n128_k256_rhs_code_bytes": 32768,
+          "all_planes_n128_k256_rhs_code_bytes": 32768,
+          "prepared_rhs_flag_bytes": 864,
+          "source_lhs_flag_bytes": 3456,
+          "zero_flag_scope": "Conditional windows from encoded flags; execution follows the selected backend/outer row-elision context",
+          "scope": "Materialized encoded arrays and K256/N128 issue geometry, not physical transfers, latency or energy",
+          "pooled_sse": 143.51658330176423,
+          "relative_rms": 0.0004159988358696567,
+          "maximum_region_relative_rms": 0.0004159988358696567,
+          "arrays": "operator001-direct-im2col-operands.npz",
+          "arrays_sha256": "d827835062e29e982ebcb61ea66d42d54cb37668a74503e30540fb2bb67f20ad",
+          "encoded_weight_identities": {
+            "weight_codes": {
+              "dtype": "|i1",
+              "shape": [
+                1,
+                27648,
+                1024
+              ],
+              "sha256": "680e3585a8f6bf783d73aac9f3bf83589bb58dbf6c84b63d334072a6140d306c"
+            },
+            "weight_scales": {
+              "dtype": "<f4",
+              "shape": [
+                1,
+                108,
+                1024
+              ],
+              "sha256": "766e55e408591414263dc0aabe23bcec6983ab08756bef232803cccb5546b2da"
+            }
+          },
+          "contains_encoded_weights": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_graph": "default",
+          "activation_groups": 1536,
+          "activation_scale_logical_bits": 49152,
+          "integer_partial_vectors": 12288,
+          "output_dequant_scalar_multiplications": 3145728,
+          "conditional_zero_gated_vectors": 12288,
+          "weight_code_bytes": 50331648,
+          "weight_scale_bytes": 786432,
+          "source_code_bytes": 393216,
+          "source_scale_bytes": 6144,
+          "logical_real_products": 16,
+          "logical_source_rows": 8,
+          "Kgroups": 12,
+          "Npanels": 8,
+          "one_n128_k256_rhs_code_bytes": 32768,
+          "all_planes_n128_k256_rhs_code_bytes": 524288,
+          "prepared_rhs_flag_bytes": 1536,
+          "source_lhs_flag_bytes": 1536,
+          "zero_flag_scope": "Conditional windows from encoded flags; execution follows the selected backend/outer row-elision context",
+          "scope": "Materialized encoded arrays and K256/N128 issue geometry, not physical transfers, latency or energy",
+          "pooled_sse": 734.2503322385387,
+          "relative_rms": 0.0009409426362843281,
+          "maximum_region_relative_rms": 0.0009409426362843281,
+          "arrays": "operator001-spatial-f2-operands.npz",
+          "arrays_sha256": "74ef81a48ec2ba09f0a84e6dbcd8b463d26b52ee156262196301d67aeee8e5c2",
+          "encoded_weight_identities": {
+            "weight_codes": {
+              "dtype": "|i1",
+              "shape": [
+                16,
+                3072,
+                1024
+              ],
+              "sha256": "1bb98d809a25646aad40342fbe5b27af6df758bf916b735fad90aaa7197d8844"
+            },
+            "weight_scales": {
+              "dtype": "<f4",
+              "shape": [
+                16,
+                12,
+                1024
+              ],
+              "sha256": "3cc631da93d53bec2463a809959b70109e902f82bd64a0992fd76ba4e590bacf"
+            }
+          },
+          "contains_encoded_weights": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_graph": "default",
+          "activation_groups": 1104,
+          "activation_scale_logical_bits": 35328,
+          "integer_partial_vectors": 8832,
+          "output_dequant_scalar_multiplications": 2260992,
+          "conditional_zero_gated_vectors": 8832,
+          "weight_code_bytes": 144703488,
+          "weight_scale_bytes": 2260992,
+          "source_code_bytes": 282624,
+          "source_scale_bytes": 4416,
+          "logical_real_products": 46,
+          "logical_source_rows": 2,
+          "Kgroups": 12,
+          "Npanels": 8,
+          "one_n128_k256_rhs_code_bytes": 32768,
+          "all_planes_n128_k256_rhs_code_bytes": 1507328,
+          "prepared_rhs_flag_bytes": 4416,
+          "source_lhs_flag_bytes": 1104,
+          "zero_flag_scope": "Conditional windows from encoded flags; execution follows the selected backend/outer row-elision context",
+          "scope": "Materialized encoded arrays and K256/N128 issue geometry, not physical transfers, latency or energy",
+          "pooled_sse": 1043.4659190279897,
+          "relative_rms": 0.0011217090053597199,
+          "maximum_region_relative_rms": 0.0011217090053597199,
+          "arrays": "operator001-spatial-sfc46-operands.npz",
+          "arrays_sha256": "c013ca10db69fe7d9d2fc0f36db7f8d36799d5524e3a93105d1f7e0c410d5296",
+          "encoded_weight_identities": {
+            "weight_codes": {
+              "dtype": "|i1",
+              "shape": [
+                46,
+                3072,
+                1024
+              ],
+              "sha256": "f612910a377ad0a860cc27f0c7d9342889548c665679c891bfe28b5f3861d168"
+            },
+            "weight_scales": {
+              "dtype": "<f4",
+              "shape": [
+                46,
+                12,
+                1024
+              ],
+              "sha256": "25e2ed49acca71fc656373a062bbeaaa2018205f47babd1afefc9ca2ae7b5aac"
+            }
+          },
+          "contains_encoded_weights": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_graph": "default",
+          "activation_groups": 1024,
+          "activation_scale_logical_bits": 32768,
+          "integer_partial_vectors": 8192,
+          "output_dequant_scalar_multiplications": 2097152,
+          "conditional_zero_gated_vectors": 8192,
+          "weight_code_bytes": 67108864,
+          "weight_scale_bytes": 1048576,
+          "source_code_bytes": 262144,
+          "source_scale_bytes": 4096,
+          "logical_real_products": 64,
+          "logical_source_rows": 4,
+          "Kgroups": 4,
+          "Npanels": 8,
+          "one_n128_k256_rhs_code_bytes": 32768,
+          "all_planes_n128_k256_rhs_code_bytes": 2097152,
+          "prepared_rhs_flag_bytes": 2048,
+          "source_lhs_flag_bytes": 1024,
+          "zero_flag_scope": "Conditional windows from encoded flags; execution follows the selected backend/outer row-elision context",
+          "scope": "Materialized encoded arrays and K256/N128 issue geometry, not physical transfers, latency or energy",
+          "pooled_sse": 687.7804439134883,
+          "relative_rms": 0.0009106803872710904,
+          "maximum_region_relative_rms": 0.0009106803872710904,
+          "arrays": "operator001-full-3d-f2-operands.npz",
+          "arrays_sha256": "75b0df952c07c8e9ac6233967437d4a4e6c93bf3d7b5095b6c61e479e3123034",
+          "encoded_weight_identities": {
+            "weight_codes": {
+              "dtype": "|i1",
+              "shape": [
+                64,
+                1024,
+                1024
+              ],
+              "sha256": "b7d37594cd52eade90256cd8b0738813610402edc26965c93297269fcbed8905"
+            },
+            "weight_scales": {
+              "dtype": "<f4",
+              "shape": [
+                64,
+                4,
+                1024
+              ],
+              "sha256": "420535964c0b3bda22270358885891b0ccc2451a8505271ff748f0b0d9c05f37"
+            }
+          },
+          "contains_encoded_weights": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_graph": "default",
+          "activation_groups": 736,
+          "activation_scale_logical_bits": 23552,
+          "integer_partial_vectors": 5888,
+          "output_dequant_scalar_multiplications": 1507328,
+          "conditional_zero_gated_vectors": 5888,
+          "weight_code_bytes": 192937984,
+          "weight_scale_bytes": 3014656,
+          "source_code_bytes": 188416,
+          "source_scale_bytes": 2944,
+          "logical_real_products": 184,
+          "logical_source_rows": 1,
+          "Kgroups": 4,
+          "Npanels": 8,
+          "one_n128_k256_rhs_code_bytes": 32768,
+          "all_planes_n128_k256_rhs_code_bytes": 6029312,
+          "prepared_rhs_flag_bytes": 5888,
+          "source_lhs_flag_bytes": 736,
+          "zero_flag_scope": "Conditional windows from encoded flags; execution follows the selected backend/outer row-elision context",
+          "scope": "Materialized encoded arrays and K256/N128 issue geometry, not physical transfers, latency or energy",
+          "pooled_sse": 4269.914313510483,
+          "relative_rms": 0.002269084410072935,
+          "maximum_region_relative_rms": 0.002269084410072935,
+          "arrays": "operator001-temporal-f2-spatial-sfc46-operands.npz",
+          "arrays_sha256": "75745516da5ac26428075951d4ce97b0b47bd94817535314315278209163fa65",
+          "encoded_weight_identities": {
+            "weight_codes": {
+              "dtype": "|i1",
+              "shape": [
+                184,
+                1024,
+                1024
+              ],
+              "sha256": "628f99e77963626f4982582c6690b95654adac51cec759ca1310873fa70af2fb"
+            },
+            "weight_scales": {
+              "dtype": "<f4",
+              "shape": [
+                184,
+                4,
+                1024
+              ],
+              "sha256": "d612936b9376d6cc112754e934e527fe337cba9ad02519dacd25ba07659a6a92"
+            }
+          },
+          "contains_encoded_weights": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_graph": "temporal-factorized",
+          "activation_groups": 736,
+          "activation_scale_logical_bits": 23552,
+          "integer_partial_vectors": 5888,
+          "output_dequant_scalar_multiplications": 1507328,
+          "conditional_zero_gated_vectors": 5888,
+          "weight_code_bytes": 192937984,
+          "weight_scale_bytes": 3014656,
+          "source_code_bytes": 188416,
+          "source_scale_bytes": 2944,
+          "logical_real_products": 184,
+          "logical_source_rows": 1,
+          "Kgroups": 4,
+          "Npanels": 8,
+          "one_n128_k256_rhs_code_bytes": 32768,
+          "all_planes_n128_k256_rhs_code_bytes": 6029312,
+          "prepared_rhs_flag_bytes": 5888,
+          "source_lhs_flag_bytes": 736,
+          "zero_flag_scope": "Conditional windows from encoded flags; execution follows the selected backend/outer row-elision context",
+          "scope": "Materialized encoded arrays and K256/N128 issue geometry, not physical transfers, latency or energy",
+          "pooled_sse": 4269.901726124582,
+          "relative_rms": 0.002269081065525473,
+          "maximum_region_relative_rms": 0.002269081065525473,
+          "arrays": "operator001-temporal-f2-spatial-sfc46-operands.npz",
+          "arrays_sha256": "75745516da5ac26428075951d4ce97b0b47bd94817535314315278209163fa65",
+          "encoded_weight_identities": {
+            "weight_codes": {
+              "dtype": "|i1",
+              "shape": [
+                184,
+                1024,
+                1024
+              ],
+              "sha256": "628f99e77963626f4982582c6690b95654adac51cec759ca1310873fa70af2fb"
+            },
+            "weight_scales": {
+              "dtype": "<f4",
+              "shape": [
+                184,
+                4,
+                1024
+              ],
+              "sha256": "d612936b9376d6cc112754e934e527fe337cba9ad02519dacd25ba07659a6a92"
+            }
+          },
+          "contains_encoded_weights": true,
+          "receiving_reused_from": "temporal-f2-spatial-sfc46"
+        }
+      ]
+    },
+    {
+      "operator": 2,
+      "layer": "mid_block.resnets.0.conv2.conv",
+      "excluded": false,
+      "channels": 1024,
+      "outputs": 1024,
+      "samples": 1,
+      "native_dtype": "torch.bfloat16",
+      "native_vs_fp64": {
+        "pooled_sse": 0.0006629412187297101,
+        "relative_rms": 0.002272675886584637,
+        "maximum_region_relative_rms": 0.002272675886584637
+      },
+      "native_arrays_sha256": "bf5018af71c7bf537cdaa1ad0dd1c5c1daea7af3fd82f574970853bebc01be25",
+      "arrays": "operator002-outputs.npz",
+      "arrays_sha256": "ab076fb948b958593f8d3b54e57359bc46874910d1573ea53f36a1dbd77e4dec",
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_graph": "default",
+          "activation_groups": 3456,
+          "activation_scale_logical_bits": 110592,
+          "integer_partial_vectors": 27648,
+          "output_dequant_scalar_multiplications": 7077888,
+          "conditional_zero_gated_vectors": 19200,
+          "weight_code_bytes": 28311552,
+          "weight_scale_bytes": 442368,
+          "source_code_bytes": 884736,
+          "source_scale_bytes": 13824,
+          "logical_real_products": 1,
+          "logical_source_rows": 32,
+          "Kgroups": 108,
+          "Npanels": 8,
+          "one_n128_k256_rhs_code_bytes": 32768,
+          "all_planes_n128_k256_rhs_code_bytes": 32768,
+          "prepared_rhs_flag_bytes": 864,
+          "source_lhs_flag_bytes": 3456,
+          "zero_flag_scope": "Conditional windows from encoded flags; execution follows the selected backend/outer row-elision context",
+          "scope": "Materialized encoded arrays and K256/N128 issue geometry, not physical transfers, latency or energy",
+          "pooled_sse": 0.000863960027783744,
+          "relative_rms": 0.0025944590345224235,
+          "maximum_region_relative_rms": 0.0025944590345224235,
+          "arrays": "operator002-direct-im2col-operands.npz",
+          "arrays_sha256": "b7468f4f99223da5c805120baf4da1306d45e3bb5783b2dc9d63e288b668dec0",
+          "encoded_weight_identities": {
+            "weight_codes": {
+              "dtype": "|i1",
+              "shape": [
+                1,
+                27648,
+                1024
+              ],
+              "sha256": "4af500a993812e28d88324c5d665486a068c4ba1b5f3703b3a194d558bf2156d"
+            },
+            "weight_scales": {
+              "dtype": "<f4",
+              "shape": [
+                1,
+                108,
+                1024
+              ],
+              "sha256": "a5847364f2c818c0720fbb3855dba7ed05413071ea0b37b8e93588fac4d26170"
+            }
+          },
+          "contains_encoded_weights": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_graph": "default",
+          "activation_groups": 1536,
+          "activation_scale_logical_bits": 49152,
+          "integer_partial_vectors": 12288,
+          "output_dequant_scalar_multiplications": 3145728,
+          "conditional_zero_gated_vectors": 12288,
+          "weight_code_bytes": 50331648,
+          "weight_scale_bytes": 786432,
+          "source_code_bytes": 393216,
+          "source_scale_bytes": 6144,
+          "logical_real_products": 16,
+          "logical_source_rows": 8,
+          "Kgroups": 12,
+          "Npanels": 8,
+          "one_n128_k256_rhs_code_bytes": 32768,
+          "all_planes_n128_k256_rhs_code_bytes": 524288,
+          "prepared_rhs_flag_bytes": 1536,
+          "source_lhs_flag_bytes": 1536,
+          "zero_flag_scope": "Conditional windows from encoded flags; execution follows the selected backend/outer row-elision context",
+          "scope": "Materialized encoded arrays and K256/N128 issue geometry, not physical transfers, latency or energy",
+          "pooled_sse": 0.0028004030396393143,
+          "relative_rms": 0.004671004256668677,
+          "maximum_region_relative_rms": 0.004671004256668677,
+          "arrays": "operator002-spatial-f2-operands.npz",
+          "arrays_sha256": "cb73a05b0bf35b9d382e0f6c524aa495695ff0d4db9b104743678ce0882608cc",
+          "encoded_weight_identities": {
+            "weight_codes": {
+              "dtype": "|i1",
+              "shape": [
+                16,
+                3072,
+                1024
+              ],
+              "sha256": "01c361c2b74b64c840c096ac2d2606eeb76c7940d83af8d5a61cbe6d2e92e0aa"
+            },
+            "weight_scales": {
+              "dtype": "<f4",
+              "shape": [
+                16,
+                12,
+                1024
+              ],
+              "sha256": "277102f77b7ebb10b247a61645e1e2116059ea5e2292055942c303ca804e8a25"
+            }
+          },
+          "contains_encoded_weights": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_graph": "default",
+          "activation_groups": 1104,
+          "activation_scale_logical_bits": 35328,
+          "integer_partial_vectors": 8832,
+          "output_dequant_scalar_multiplications": 2260992,
+          "conditional_zero_gated_vectors": 8832,
+          "weight_code_bytes": 144703488,
+          "weight_scale_bytes": 2260992,
+          "source_code_bytes": 282624,
+          "source_scale_bytes": 4416,
+          "logical_real_products": 46,
+          "logical_source_rows": 2,
+          "Kgroups": 12,
+          "Npanels": 8,
+          "one_n128_k256_rhs_code_bytes": 32768,
+          "all_planes_n128_k256_rhs_code_bytes": 1507328,
+          "prepared_rhs_flag_bytes": 4416,
+          "source_lhs_flag_bytes": 1104,
+          "zero_flag_scope": "Conditional windows from encoded flags; execution follows the selected backend/outer row-elision context",
+          "scope": "Materialized encoded arrays and K256/N128 issue geometry, not physical transfers, latency or energy",
+          "pooled_sse": 0.003812202984727955,
+          "relative_rms": 0.005449893322705496,
+          "maximum_region_relative_rms": 0.005449893322705496,
+          "arrays": "operator002-spatial-sfc46-operands.npz",
+          "arrays_sha256": "9466afb4603b26eb1f7c95d03aa13993e91113e16de475d6f49770370af119a5",
+          "encoded_weight_identities": {
+            "weight_codes": {
+              "dtype": "|i1",
+              "shape": [
+                46,
+                3072,
+                1024
+              ],
+              "sha256": "73f9f78f56cf57519e59e4269760ca4b3b015ae9fa7ac1204b00fd319e0fcc0d"
+            },
+            "weight_scales": {
+              "dtype": "<f4",
+              "shape": [
+                46,
+                12,
+                1024
+              ],
+              "sha256": "186d77d6863b7060ec42c3f733203f027dc2a415f0ae20813f53198915674138"
+            }
+          },
+          "contains_encoded_weights": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_graph": "default",
+          "activation_groups": 1024,
+          "activation_scale_logical_bits": 32768,
+          "integer_partial_vectors": 8192,
+          "output_dequant_scalar_multiplications": 2097152,
+          "conditional_zero_gated_vectors": 8192,
+          "weight_code_bytes": 67108864,
+          "weight_scale_bytes": 1048576,
+          "source_code_bytes": 262144,
+          "source_scale_bytes": 4096,
+          "logical_real_products": 64,
+          "logical_source_rows": 4,
+          "Kgroups": 4,
+          "Npanels": 8,
+          "one_n128_k256_rhs_code_bytes": 32768,
+          "all_planes_n128_k256_rhs_code_bytes": 2097152,
+          "prepared_rhs_flag_bytes": 2048,
+          "source_lhs_flag_bytes": 1024,
+          "zero_flag_scope": "Conditional windows from encoded flags; execution follows the selected backend/outer row-elision context",
+          "scope": "Materialized encoded arrays and K256/N128 issue geometry, not physical transfers, latency or energy",
+          "pooled_sse": 0.003548916255509465,
+          "relative_rms": 0.005258330371067592,
+          "maximum_region_relative_rms": 0.005258330371067592,
+          "arrays": "operator002-full-3d-f2-operands.npz",
+          "arrays_sha256": "aa77d11a8d2dfb0e0bd0226a224e7a00f4bd6f9384d03984b953c274f2b0bb4b",
+          "encoded_weight_identities": {
+            "weight_codes": {
+              "dtype": "|i1",
+              "shape": [
+                64,
+                1024,
+                1024
+              ],
+              "sha256": "034af5c7787fad95f3d2cf8064afac4c720b1d735596b0cd7de86e484c911010"
+            },
+            "weight_scales": {
+              "dtype": "<f4",
+              "shape": [
+                64,
+                4,
+                1024
+              ],
+              "sha256": "d13067fa9b94e77787a504a6b623b9111b43983c8174b21cad674c3c2ad712b8"
+            }
+          },
+          "contains_encoded_weights": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_graph": "default",
+          "activation_groups": 736,
+          "activation_scale_logical_bits": 23552,
+          "integer_partial_vectors": 5888,
+          "output_dequant_scalar_multiplications": 1507328,
+          "conditional_zero_gated_vectors": 5888,
+          "weight_code_bytes": 192937984,
+          "weight_scale_bytes": 3014656,
+          "source_code_bytes": 188416,
+          "source_scale_bytes": 2944,
+          "logical_real_products": 184,
+          "logical_source_rows": 1,
+          "Kgroups": 4,
+          "Npanels": 8,
+          "one_n128_k256_rhs_code_bytes": 32768,
+          "all_planes_n128_k256_rhs_code_bytes": 6029312,
+          "prepared_rhs_flag_bytes": 5888,
+          "source_lhs_flag_bytes": 736,
+          "zero_flag_scope": "Conditional windows from encoded flags; execution follows the selected backend/outer row-elision context",
+          "scope": "Materialized encoded arrays and K256/N128 issue geometry, not physical transfers, latency or energy",
+          "pooled_sse": 0.002889249449563063,
+          "relative_rms": 0.004744522521199908,
+          "maximum_region_relative_rms": 0.004744522521199908,
+          "arrays": "operator002-temporal-f2-spatial-sfc46-operands.npz",
+          "arrays_sha256": "ab03dc6646b774d759631be8eeefdc6b32711dfa78a5c4738c65b29723e3f015",
+          "encoded_weight_identities": {
+            "weight_codes": {
+              "dtype": "|i1",
+              "shape": [
+                184,
+                1024,
+                1024
+              ],
+              "sha256": "f91ed4c909f311ad6c00467ed05cd74d06f8e08d684e65f5ed5c7e3824de3144"
+            },
+            "weight_scales": {
+              "dtype": "<f4",
+              "shape": [
+                184,
+                4,
+                1024
+              ],
+              "sha256": "73fd968b4c941e4840f5410be2504151d52c129e6c3293d60e50a1b225e03b5c"
+            }
+          },
+          "contains_encoded_weights": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_graph": "temporal-factorized",
+          "activation_groups": 736,
+          "activation_scale_logical_bits": 23552,
+          "integer_partial_vectors": 5888,
+          "output_dequant_scalar_multiplications": 1507328,
+          "conditional_zero_gated_vectors": 5888,
+          "weight_code_bytes": 192937984,
+          "weight_scale_bytes": 3014656,
+          "source_code_bytes": 188416,
+          "source_scale_bytes": 2944,
+          "logical_real_products": 184,
+          "logical_source_rows": 1,
+          "Kgroups": 4,
+          "Npanels": 8,
+          "one_n128_k256_rhs_code_bytes": 32768,
+          "all_planes_n128_k256_rhs_code_bytes": 6029312,
+          "prepared_rhs_flag_bytes": 5888,
+          "source_lhs_flag_bytes": 736,
+          "zero_flag_scope": "Conditional windows from encoded flags; execution follows the selected backend/outer row-elision context",
+          "scope": "Materialized encoded arrays and K256/N128 issue geometry, not physical transfers, latency or energy",
+          "pooled_sse": 0.002889253250163882,
+          "relative_rms": 0.0047445256417387475,
+          "maximum_region_relative_rms": 0.0047445256417387475,
+          "arrays": "operator002-temporal-f2-spatial-sfc46-operands.npz",
+          "arrays_sha256": "ab03dc6646b774d759631be8eeefdc6b32711dfa78a5c4738c65b29723e3f015",
+          "encoded_weight_identities": {
+            "weight_codes": {
+              "dtype": "|i1",
+              "shape": [
+                184,
+                1024,
+                1024
+              ],
+              "sha256": "f91ed4c909f311ad6c00467ed05cd74d06f8e08d684e65f5ed5c7e3824de3144"
+            },
+            "weight_scales": {
+              "dtype": "<f4",
+              "shape": [
+                184,
+                4,
+                1024
+              ],
+              "sha256": "73fd968b4c941e4840f5410be2504151d52c129e6c3293d60e50a1b225e03b5c"
+            }
+          },
+          "contains_encoded_weights": true,
+          "receiving_reused_from": "temporal-f2-spatial-sfc46"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Fixed local sampled controls, not modified full-model or generative-task evaluation.",
+    "Each method has its own valid transform/reduction grouping; this changes quantization error.",
+    "INT8 K256/N128 is a proposed mode; integer-valued BF16 engine products are numerical oracles.",
+    "Transform/quantizer calls materialize tensors; no physical SRAM schedule or free linear work is inferred.",
+    "Conditional zero windows, array payloads and prepared weights do not measure actual transfers or energy.",
+    "Compact mode omits fixed encoded weights, binding their exact regenerated values by array identity.",
+    "Independent integer-dot replay requires full operands or fingerprint-checked weight regeneration."
+  ]
+}

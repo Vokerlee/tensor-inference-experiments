@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "ltx-encoded-controls-compact-20261202/report.json",
+      "archive": "ltx-encoded-controls-compact-20261202/report.json.gz",
+      "source_sha256": "a8d6dbd5e411ece77f8e846e39154aee9b39f94ef275a24b877d59e332a36153",
+      "payload_sha256": "a8d6dbd5e411ece77f8e846e39154aee9b39f94ef275a24b877d59e332a36153",
+      "archive_sha256": "c5f7755f44daf1d246efc065710e89c3c4cec57c26f05246bcb7b7a418ee9547",
+      "source_bytes": 583178,
+      "payload_bytes": 583178,
+      "archive_bytes": 52220,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "74b56a065c83d147ee6b12f18cc3918afeb82e10",
+        "dirty": false
+      }
+    },
+    {
+      "source": "ltx-encoded-controls-compact-audit-20261202/report.json",
+      "archive": "ltx-encoded-controls-compact-audit-20261202/report.json.gz",
+      "source_sha256": "840a6415b05f38010cb7a6276ba675e63c119d3c7740091e07517627660d97c8",
+      "payload_sha256": "840a6415b05f38010cb7a6276ba675e63c119d3c7740091e07517627660d97c8",
+      "archive_sha256": "4c68b82c5d83ce7b22cf6c82e197b09bb3f15e96eb06683b48d19489c76558e0",
+      "source_bytes": 54937,
+      "payload_bytes": 54937,
+      "archive_bytes": 5147,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0264a7e4a796a9fc5020ea3d617464e7d80f25a9",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
