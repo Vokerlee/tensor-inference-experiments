@@ -108,7 +108,9 @@ def audit_preparation(case, shapes, mode, format):
                 match_fields(
                     row["observer_arithmetic"],
                     {
-                        "coefficient_bits": 8 if coefficient_bytes == 1 else 12,
+                        "coefficient_bits": (
+                            12 if format in ("int12-r12", "ipot12-r12") else 8
+                        ),
                         "component_bits": component_bits,
                         "execution_container": "torch.int64",
                         "postscale_dtype": "torch.float32",
@@ -116,6 +118,12 @@ def audit_preparation(case, shapes, mode, format):
                     },
                     "integer observer arithmetic differs",
                 )
+                if format.startswith("ipot"):
+                    match_fields(
+                        row["observer_arithmetic"],
+                        {"coefficient_encoding": "signed_pot_tags"},
+                        "integer coefficient encoding differs",
+                    )
             hashes.extend(row["decoded_factor_sha256"].values())
         if any(
             not isinstance(value, str)
@@ -339,6 +347,9 @@ def generate(campaign, inputs, fixed_controls, output):
                             "observer_" + key: row.get("observer", {}).get(key, 0)
                             for key in (
                                 "integer_coefficient_multiplications",
+                                "integer_coefficient_shift_selections",
+                                "integer_coefficient_sign_controls",
+                                "integer_coefficient_zero_controls",
                                 "integer_component_squares",
                                 "integer_additions_before_reductions",
                                 "integer_reduction_additions",

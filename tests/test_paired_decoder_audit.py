@@ -28,6 +28,8 @@ def controls():
         ("auto", "int8-r12"),
         ("auto", "int8-r16"),
         ("auto", "int12-r12"),
+        ("auto", "ipot8-r12"),
+        ("auto", "ipot12-r12"),
     ]:
         names = ("f2", "sfc46") if mode == "auto" else (mode,)
         families = {
@@ -51,6 +53,8 @@ def controls():
         ("auto", "int8-r12"),
         ("auto", "int8-r16"),
         ("auto", "int12-r12"),
+        ("auto", "ipot8-r12"),
+        ("auto", "ipot12-r12"),
     ],
 )
 def test_independent_geometry_observer_and_peak_ledger_matches_executor(

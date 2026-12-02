@@ -57,6 +57,10 @@ def preparation_record(name, family):
                 "postscale_dtype": "torch.float32",
                 "fractional_bits": 7,
             }
+            if geometry.coefficient_encoding != "linear":
+                row["observer_arithmetic"][
+                    "coefficient_encoding"
+                ] = geometry.coefficient_encoding
     return row
 
 
