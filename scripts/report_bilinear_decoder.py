@@ -16,9 +16,17 @@ from activation_pilot import ROOT, digest
 from report_headroom_temporal import verify_source
 from report_shared_source import image_conversion
 from report_winograd import audit_fields, scalar_metrics, write_table
+from report_winograd_families import verify_flat_identity
 
 
 CASES = ("original", "mixed-linear-f2", "mixed-linear-sfc4")
+
+
+def expected_cases(report):
+    include = report["settings"].get("include_hermitian46", False)
+    if type(include) is not bool:
+        raise ValueError("boolean Hermitian-control declaration required")
+    return list(CASES + (("mixed-linear-sfc4-46",) if include else ()))
 
 
 def load_dense_reference(report, campaign):
@@ -33,7 +41,7 @@ def load_dense_reference(report, campaign):
         reference["status"] != "complete"
         or reference["kind"] != report["kind"]
         or reference["settings"].get("zero_aware", False)
-        or [case["case"] for case in reference["cases"]] != list(CASES)
+        or [case["case"] for case in reference["cases"]] != expected_cases(reference)
         or reference["experiments"]["dirty"]
         or reference["engine"]["dirty"]
     ):
@@ -130,14 +138,22 @@ def audit_call(call, case, narrow):
     out_batch, outputs, height, width = call["output_shape"]
     if min(*call["input_shape"], *call["output_shape"]) < 1 or out_batch != batch:
         raise ValueError("positive matching NCHW geometry required")
-    tile, rank, block = (
-        (4, 6, 128)
-        if narrow
-        else ((2, 4, 256) if case == "mixed-linear-f2" else (4, 7, 256))
-    )
+    if narrow:
+        tile, planes, block = 4, 36, 128
+    else:
+        algorithms = {
+            "mixed-linear-f2": (2, 16, 256),
+            "mixed-linear-sfc4": (4, 49, 256),
+            "mixed-linear-sfc4-46": (4, 46, 256),
+        }
+        if case not in algorithms:
+            raise ValueError("known bilinear algorithm required")
+        tile, planes, block = algorithms[case]
+        if case == "mixed-linear-sfc4-46" and call.get("real_products") != planes:
+            raise ValueError("nonseparable real-product count changed")
     rows = batch * ceil(height / tile) * ceil(width / tile)
     groups, windows = ceil(channels / block), ceil(outputs / 128)
-    vectors = rank**2 * rows * groups * windows
+    vectors = planes * rows * groups * windows
     field = "floating_partial_vectors" if narrow else "integer_partial_vectors"
     if (
         call["K"] != block
@@ -148,10 +164,10 @@ def audit_call(call, case, narrow):
         raise ValueError("physical bilinear vector count changed")
     if not narrow:
         expected = {
-            "activation_groups": rank**2 * rows * groups,
-            "activation_scale_logical_bits": rank**2 * rows * groups * 32,
+            "activation_groups": planes * rows * groups,
+            "activation_scale_logical_bits": planes * rows * groups * 32,
             "output_dequant_scalar_multiplications": 2
-            * rank**2
+            * planes
             * rows
             * groups
             * outputs,
@@ -173,7 +189,7 @@ def generate(campaign, inputs, output, dense_controls=None):
     if (
         report["status"] != "complete"
         or report["kind"] != "sana-bilinear-decoder-controls"
-        or [case["case"] for case in report["cases"]] != list(CASES)
+        or [case["case"] for case in report["cases"]] != expected_cases(report)
         or report["experiments"]["dirty"]
         or report["engine"]["dirty"]
     ):
@@ -198,6 +214,9 @@ def generate(campaign, inputs, output, dense_controls=None):
     expected_order = None
     for case_index, case in enumerate(report["cases"]):
         label = case["case"]
+        if label == "mixed-linear-sfc4-46":
+            if verify_flat_identity(case["flat_filter"]) != 5184:
+                raise ValueError("complete flat-filter coefficient identity required")
         if case["status"] != "complete" or [
             row["index"] for row in case["per_input"]
         ] != list(range(count)):
@@ -296,6 +315,8 @@ def generate(campaign, inputs, output, dense_controls=None):
                 Path(__file__).name,
                 "report_shared_source.py",
                 "report_winograd.py",
+                "report_winograd_families.py",
+                "campaign_source_audit.py",
             )
         },
         "original_outputs_byte_identical": True,
