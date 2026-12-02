@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "kind": "ltx-encoded-convolution-controls-audit",
+  "status": "complete",
+  "experiments": {
+    "commit": "0264a7e4a796a9fc5020ea3d617464e7d80f25a9",
+    "dirty": false
+  },
+  "source_sha256": {
+    "audit_ltx_convolution_controls.py": "4dca6cc4d57538bc10cb4861ad8333ad19cf2667508cdaee2d775599e526893c",
+    "convolution3d_replay.py": "37d832feeafaae2d0dd0e89c66032e669af641d9a63a9cd850fa1133da722c0c",
+    "encoded_product_replay.py": "057a97980042edb789c8bf29de922f5286c9dda1e9d2360f445d2f2c4e3147e9",
+    "ltx_capture_data.py": "72c6aebd34358ca88accc6eb6c2716c99692353368156aff37b8f9e27405d875",
+    "array_evidence_audit.py": "64ea8bc5a81c8a692468a4d7cd9cec19228dbb3045b4fd5f988ce85739e45d79",
+    "campaign_source_audit.py": "663cd670e04a9abdbdc3f9b943b1a29e86afa8cc5fbd2e68e31d8d27eecb17ee",
+    "symbolic_fourier.py": "1ab384dcc5aee863a975e9776aa9b4fdb3022c48f5b0662aec04753f4a8d5b46",
+    "symbolic_fourier_46.py": "890fe29cf6e9cf83eb75c5dbb3d0b32ac75522c11e65748750fcfd32e8a64ca4",
+    "tensor_filter_forms.py": "22ba4c2101aaeda8db8be3247c07282c61e9a068085cb5fb156b624045f72c0d",
+    "bilinear_filter_forms.py": "443ec9b88fa2a6df7c93eb58fa314f2ca3d657de8c33cfb42a51122f4f58bde1"
+  },
+  "campaign_report_sha256": "48709acc2ce27eb4f0bbf906a2507cb785309017edab1140c81d44d9f9cb03f1",
+  "capture_report_sha256": "cdd267f996519ce1d8de991a76ed8d755405e867e74765f0f0a1ba16176e09d6",
+  "parent_report_sha256": "2a2b4e7d283e4df5c876dd204e37e2e2397f42615e1e91a812cbe12962322160",
+  "weight_arrays_external": false,
+  "checks": [
+    "INT32 dots, ordered FP32 scales/K sum and zero flags byte exact",
+    "Exact descriptor coefficients and independent output-coordinate mapping",
+    "FP64 valid convolution/reference with gamma(4K+8) FP64 envelope",
+    "FP32 inverse with gamma4096 absolute envelope, including bias",
+    "Per-region errors, aggregate metrics, encoded payload and conditional issue counts"
+  ],
+  "limitations": [
+    "Inherited quantized operands; source/weight encoders are not independently regenerated",
+    "Sampled local operators, not a modified whole model or task-quality evaluation",
+    "Inverse envelope is not bit reproduction of vendor-specific floating reductions",
+    "No target-device latency, transfers or energy are established"
+  ],
+  "operators": [
+    {
+      "operator": 0,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 1359872,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012199734992423602
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00022933139415075174
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0002825543961393067
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00026882012560929675
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0003015748922353034
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0004059706463912565
+        }
+      ]
+    },
+    {
+      "operator": 1,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012197903022787567
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00029276699946592866
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0004989741689180314
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0006149267232543675
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0005463327798063761
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0007678188200216708
+        }
+      ]
+    },
+    {
+      "operator": 2,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012196312854063533
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00024270293624426855
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00038079894988109436
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00035521629868099736
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00043205232307092493
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.000535577700191575
+        }
+      ]
+    }
+  ],
+  "integer_dot_values": 17448960,
+  "reference_values": 98304,
+  "inverse_values": 589824
+}
