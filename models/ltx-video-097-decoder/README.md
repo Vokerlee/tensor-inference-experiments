@@ -73,3 +73,27 @@ fingerprint-checked external encoded weights. Fixed weight arrays are excluded
 from the compact archive and can be regenerated with the documented producer.
 Conditional zero-gated vector counts, array payloads and CUDA execution do not
 establish executed gating, physical traffic, target speed or energy.
+
+## Complete fixed-path decoder controls, 2026-12-02
+
+[Full decoder evidence](../../reports/statistics/2026-12-02-ltx-full-encoded-decoder)
+now executes all 45 eligible Conv3d calls on both captured latents, with original
+outputs first reproduced byte for byte. Spatial SFC46 handles individual frames;
+a second 256px control selects temporal F2 × spatial SFC46 for the 11 C256
+convolutions and uses the spatial path for their odd temporal tails.
+
+At 256×256 the spatial/hybrid controls issue 4,810,496/4,480,768 dense N128
+partial vectors: a 6.8543% reduction. Native-reference pixel PSNR is
+47.480708/47.189458 dB. Source-RGB reconstruction PSNR is 31.062539/31.065478 dB,
+versus 31.175954 dB for the native decoder; the small difference between
+quantized paths is not a validated quality improvement. The 128px spatial
+control reaches 44.350389 dB native-reference fidelity and 26.898462 dB source
+reconstruction fidelity, versus 26.940547 dB native source reconstruction.
+
+Primary plus tail prepared code inventory increases by 6.2196% for the hybrid;
+this is not physical traffic or target residency. Five full outputs, 225 call
+records and 292 weight identities pass NumPy geometry/metric checks and fresh
+restoration audits. Reconstruction errors retain their cross terms with the
+native reconstruction error. These are one clip's fixed-path decoder controls,
+not a live quality controller, representative video-generation assessment or
+whole-generator energy improvement. Weight/transform/port costs remain required.
