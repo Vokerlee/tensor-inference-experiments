@@ -28,6 +28,7 @@ from diffusers import (
 from array_evidence_audit import digest, scalar_metrics
 from ltx_decoder_capture import REPOSITORY, REVISION
 from ltx_projection_context import ExecutionState, modified, prepare
+from projection_receiving_backend import BACKENDS, ReceivingBackend
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ("original", "w8-a16", "w8-panel-a16", "w8-a8-rne", "w8-a8-sr16", "w8-adaptive")
@@ -36,6 +37,7 @@ SOURCES = (
     "ltx_projection_context.py",
     "projection_mixed_precision.py",
     "projection_risk_torch.py",
+    "projection_receiving_backend.py",
     "projection_probe_data.py",
     "stochastic_projection_risk.py",
     "block_scale_formats.py",
@@ -84,6 +86,10 @@ def arguments():
     )
     parser.add_argument("--tolerance", type=float, default=0.05)
     parser.add_argument("--activation-seed", type=int, default=830291)
+    parser.add_argument(
+        "--receiving-backend", choices=BACKENDS, default="torch-bf16linear"
+    )
+    parser.add_argument("--engine-library", type=Path)
     return parser.parse_args()
 
 
@@ -115,6 +121,13 @@ class Evidence:
             raise ValueError(
                 "positive row batch, finite local tolerance and native video reference required"
             )
+        if (
+            args.case in ("original", "w8-a16")
+            and args.receiving_backend != "torch-bf16linear"
+        ):
+            raise ValueError(
+                "monolithic native/weight controls keep their native Torch arithmetic; use panel controls for explicit engines"
+            )
         self.references = {}
         for label, directory in [
             ("native", args.reference_case),
@@ -138,6 +151,7 @@ class Evidence:
                 self.references[label] = (directory, report)
         if subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT):
             raise ValueError("commit numerical experiment source before running a case")
+        self.backend = ReceivingBackend(args.receiving_backend, args.engine_library)
         args.output.mkdir(parents=True, exist_ok=False)
         self.target = args.output / "report.json"
         self.state = ExecutionState()
@@ -185,9 +199,10 @@ class Evidence:
                 "local_tolerance": args.tolerance,
                 "activation_seed": args.activation_seed,
                 "output_type": "np",
-                "receiving_backend": "torch-bf16linear",
+                "receiving_backend": args.receiving_backend,
             },
             "phase": "initializing",
+            "receiving_arithmetic": self.backend.record,
             "preparation": [],
             "calls": [],
             "steps": [],
@@ -206,7 +221,7 @@ class Evidence:
         save(self.target, self.report)
 
     def collect(self, summary, arrays):
-        summary = dict(summary, receiving_backend="torch-bf16linear")
+        summary = dict(summary, receiving_backend=self.args.receiving_backend)
         if arrays:
             filename = f'call{len(self.report["calls"]):04d}.npz'
             np.savez_compressed(self.args.output / filename, **arrays)
@@ -481,6 +496,7 @@ def main():
                         row_batch=args.row_batch,
                         granularity=args.selection_granularity,
                         seed=args.activation_seed,
+                        linear=evidence.backend,
                     )
                 )
             frames = pipe(
