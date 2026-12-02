@@ -34,6 +34,7 @@ from winograd_decoder_pilot import eligible, modified
 from winograd_scale_decoder import changed
 from winograd_streaming import use_product_backend
 from zero_product_rows import elide_zero_rows
+from layer_product_statistics import record_layer_products
 
 
 SOURCES = (
@@ -54,6 +55,8 @@ SOURCES = (
     "symbolic_fourier_46.py",
     "bilinear_filter_forms.py",
     "flat_bilinear_convolution.py",
+    "layer_product_statistics.py",
+    "layer_product_statistics.py",
 )
 
 
@@ -101,6 +104,8 @@ def mixed(layers, record, *, method, tile_batch, zero_aware=False):
         record["wide_method"] = method
         if zero_aware:
             record["product_execution"] = stack.enter_context(elide_zero_rows())
+            stack.enter_context(record_layer_products(layers, record["calls"]))
+            stack.enter_context(record_layer_products(layers, record["calls"]))
         yield
 
 
