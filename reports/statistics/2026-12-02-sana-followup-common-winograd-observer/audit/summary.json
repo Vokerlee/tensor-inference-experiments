@@ -1,0 +1,833 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "campaign_report_sha256": "43c10890cb5e0e35341c51da8e8c17245a6bd29541eb95c4a502cea746e00ee1",
+  "auditor_sha256": {
+    "report_winograd_selection.py": "42bdeb1b805b93aba4c1456cae036fe69ded4c06b62639dabcf2e1a64b69b073",
+    "winograd_selection_audit.py": "69e8dfdb8ce7e7a661dbafe3b2b77d70817b7ddf50752b221e9c256dd95d4778"
+  },
+  "source_commit": "3081900acb3363568ed9e0000c57a33793e687a2",
+  "operators_checked": 24,
+  "metric_rows_checked": 18432,
+  "candidate_region_outputs_checked": 2304,
+  "quantile_probabilities": [
+    0,
+    0.1,
+    0.5,
+    0.9,
+    1
+  ],
+  "oracle": [
+    {
+      "actual_sse_multiplier_limit": 1,
+      "regions": 384,
+      "accepted_regions": 1,
+      "baseline_vectors": 131968,
+      "selected_vectors": 131940,
+      "saved_vectors": 28,
+      "baseline_sample_sse": 926833.3897185689,
+      "selected_sample_sse": 925846.0245322026,
+      "decision_cost_included": false
+    },
+    {
+      "actual_sse_multiplier_limit": 1.25,
+      "regions": 384,
+      "accepted_regions": 2,
+      "baseline_vectors": 131968,
+      "selected_vectors": 131884,
+      "saved_vectors": 84,
+      "baseline_sample_sse": 926833.3897185689,
+      "selected_sample_sse": 927364.3919666574,
+      "decision_cost_included": false
+    },
+    {
+      "actual_sse_multiplier_limit": 2,
+      "regions": 384,
+      "accepted_regions": 11,
+      "baseline_vectors": 131968,
+      "selected_vectors": 131240,
+      "saved_vectors": 728,
+      "baseline_sample_sse": 926833.3897185689,
+      "selected_sample_sse": 961635.2922249038,
+      "decision_cost_included": false
+    },
+    {
+      "actual_sse_multiplier_limit": 4,
+      "regions": 384,
+      "accepted_regions": 72,
+      "baseline_vectors": 131968,
+      "selected_vectors": 122588,
+      "saved_vectors": 9380,
+      "baseline_sample_sse": 926833.3897185689,
+      "selected_sample_sse": 1434510.361329475,
+      "decision_cost_included": false
+    },
+    {
+      "actual_sse_multiplier_limit": 10,
+      "regions": 384,
+      "accepted_regions": 157,
+      "baseline_vectors": 131968,
+      "selected_vectors": 103128,
+      "saved_vectors": 28840,
+      "baseline_sample_sse": 926833.3897185689,
+      "selected_sample_sse": 1990527.2651160755,
+      "decision_cost_included": false
+    }
+  ],
+  "operators": [
+    {
+      "layer": "conv_in",
+      "sample_regions": 16,
+      "baseline": "f4-bf16",
+      "baseline_vectors_per_region": 288,
+      "f4_int8_vectors_per_region": 288,
+      "f4_to_baseline_sse_quantiles": [
+        21.004481254721604,
+        23.167463520305375,
+        28.3064223310532,
+        32.41308656882059,
+        34.064690687424566
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 3.4276375002181023,
+        "f4-bf16": 38.98476937124512,
+        "f2-pot": 280.690957073832,
+        "f2-linear": 121.62033950708907,
+        "f4-pot": 2624.516640095345,
+        "f4-linear": 1097.4290833330576
+      }
+    },
+    {
+      "layer": "up_blocks.4.0.conv",
+      "sample_regions": 16,
+      "baseline": "f2-linear",
+      "baseline_vectors_per_region": 2048,
+      "f4_int8_vectors_per_region": 1152,
+      "f4_to_baseline_sse_quantiles": [
+        5.406557850520233,
+        7.434813643660865,
+        17.08496487866754,
+        35.828918919992674,
+        46.999749204200825
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 1.3055478625901422,
+        "f4-bf16": 47.449005537775975,
+        "f2-pot": 437.7009765356305,
+        "f2-linear": 216.45600147665846,
+        "f4-pot": 9092.032702360415,
+        "f4-linear": 4671.482782415171
+      }
+    },
+    {
+      "layer": "up_blocks.3.0.conv",
+      "sample_regions": 16,
+      "baseline": "f2-linear",
+      "baseline_vectors_per_region": 1024,
+      "f4_int8_vectors_per_region": 576,
+      "f4_to_baseline_sse_quantiles": [
+        2.6820289432624764,
+        2.889010322570072,
+        6.43756244436563,
+        17.487605226987124,
+        29.97431585574915
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 2.2161131485796735,
+        "f4-bf16": 55.01204622190258,
+        "f2-pot": 819.6323724626088,
+        "f2-linear": 396.1400307607566,
+        "f4-pot": 6189.8780576831105,
+        "f4-linear": 3143.0533568578458
+      }
+    },
+    {
+      "layer": "up_blocks.2.0.conv",
+      "sample_regions": 16,
+      "baseline": "f2-linear",
+      "baseline_vectors_per_region": 512,
+      "f4_int8_vectors_per_region": 288,
+      "f4_to_baseline_sse_quantiles": [
+        2.935568599162891,
+        3.23045062344306,
+        4.751630882194508,
+        7.287918928075744,
+        9.212268725242694
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 15.771926881383626,
+        "f4-bf16": 411.31364946542976,
+        "f2-pot": 6454.743773007307,
+        "f2-linear": 3614.640139512061,
+        "f4-pot": 34720.28041996016,
+        "f4-linear": 16728.838846262748
+      }
+    },
+    {
+      "layer": "up_blocks.2.1.conv1",
+      "sample_regions": 16,
+      "baseline": "f2-linear",
+      "baseline_vectors_per_region": 512,
+      "f4_int8_vectors_per_region": 288,
+      "f4_to_baseline_sse_quantiles": [
+        1.8316379777159544,
+        2.3787237864737705,
+        3.569249417234446,
+        6.36566171814497,
+        10.610403293593917
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 1027.2742699397647,
+        "f4-bf16": 7833.407382458291,
+        "f2-pot": 156854.85281602808,
+        "f2-linear": 66124.0174509169,
+        "f4-pot": 535938.4485522327,
+        "f4-linear": 241633.22217321565
+      }
+    },
+    {
+      "layer": "up_blocks.2.1.conv2",
+      "sample_regions": 16,
+      "baseline": "f2-linear",
+      "baseline_vectors_per_region": 512,
+      "f4_int8_vectors_per_region": 288,
+      "f4_to_baseline_sse_quantiles": [
+        13.689197677801316,
+        20.357232279983812,
+        27.034394232368317,
+        34.76892698398672,
+        36.83160539842604
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 2846.2426767294414,
+        "f4-bf16": 55243.4745227972,
+        "f2-pot": 146086.10280078725,
+        "f2-linear": 63151.24898029503,
+        "f4-pot": 3636330.6525120847,
+        "f4-linear": 1730362.6710038173
+      }
+    },
+    {
+      "layer": "up_blocks.2.2.conv1",
+      "sample_regions": 16,
+      "baseline": "f2-linear",
+      "baseline_vectors_per_region": 512,
+      "f4_int8_vectors_per_region": 288,
+      "f4_to_baseline_sse_quantiles": [
+        2.433212757694634,
+        2.5924655980625593,
+        5.045391100978147,
+        8.777139346933993,
+        11.738849645771067
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 784.927054134178,
+        "f4-bf16": 8992.786024238016,
+        "f2-pot": 120110.64498910715,
+        "f2-linear": 51583.7865110748,
+        "f4-pot": 508401.8092878773,
+        "f4-linear": 236096.5148356816
+      }
+    },
+    {
+      "layer": "up_blocks.2.2.conv2",
+      "sample_regions": 16,
+      "baseline": "f2-linear",
+      "baseline_vectors_per_region": 512,
+      "f4_int8_vectors_per_region": 288,
+      "f4_to_baseline_sse_quantiles": [
+        15.682978023655746,
+        19.019018767916883,
+        27.856713388865145,
+        61.81176498301977,
+        76.11864597572253
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 1688.5708818223957,
+        "f4-bf16": 58239.94998962908,
+        "f2-pot": 107943.64741985674,
+        "f2-linear": 48999.24773880075,
+        "f4-pot": 3690555.0549846175,
+        "f4-linear": 1730796.0395945744
+      }
+    },
+    {
+      "layer": "up_blocks.2.3.conv1",
+      "sample_regions": 16,
+      "baseline": "f2-linear",
+      "baseline_vectors_per_region": 512,
+      "f4_int8_vectors_per_region": 288,
+      "f4_to_baseline_sse_quantiles": [
+        2.8864937848866314,
+        3.415284104201797,
+        6.361148149046395,
+        10.584423443982267,
+        12.626641225325438
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 799.5476705082547,
+        "f4-bf16": 10861.445635748627,
+        "f2-pot": 105305.96200886712,
+        "f2-linear": 46873.809336120976,
+        "f4-pot": 579638.3234070287,
+        "f4-linear": 264867.453402271
+      }
+    },
+    {
+      "layer": "up_blocks.2.3.conv2",
+      "sample_regions": 16,
+      "baseline": "f2-linear",
+      "baseline_vectors_per_region": 512,
+      "f4_int8_vectors_per_region": 288,
+      "f4_to_baseline_sse_quantiles": [
+        13.275226916075429,
+        13.969860767525958,
+        18.53213585356874,
+        27.314961191167114,
+        30.726199419952138
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 2635.8544213781506,
+        "f4-bf16": 45574.24923421176,
+        "f2-pot": 172975.78143308964,
+        "f2-linear": 77074.39432557033,
+        "f4-pot": 3202715.270162201,
+        "f4-linear": 1457849.6503225109
+      }
+    },
+    {
+      "layer": "up_blocks.1.0.conv",
+      "sample_regions": 16,
+      "baseline": "f2-linear",
+      "baseline_vectors_per_region": 256,
+      "f4_int8_vectors_per_region": 144,
+      "f4_to_baseline_sse_quantiles": [
+        3.3422125254703032,
+        4.0958323845268225,
+        7.23006179064771,
+        9.214123693615836,
+        11.489533407776175
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 41.40083802007371,
+        "f4-bf16": 668.6584827510969,
+        "f2-pot": 7213.181956397992,
+        "f2-linear": 3123.593392069105,
+        "f4-pot": 43091.318639121295,
+        "f4-linear": 22039.077523040665
+      }
+    },
+    {
+      "layer": "up_blocks.1.1.conv1",
+      "sample_regions": 16,
+      "baseline": "f2-linear",
+      "baseline_vectors_per_region": 128,
+      "f4_int8_vectors_per_region": 72,
+      "f4_to_baseline_sse_quantiles": [
+        1.2165664727917396,
+        1.904487570600549,
+        3.1140828383339043,
+        4.995684950420737,
+        5.936718237918534
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 962.0565555614319,
+        "f4-bf16": 7319.798714775955,
+        "f2-pot": 175994.15805273448,
+        "f2-linear": 74291.8134280334,
+        "f4-pot": 451926.1202609686,
+        "f4-linear": 214239.38775698846
+      }
+    },
+    {
+      "layer": "up_blocks.1.1.conv2",
+      "sample_regions": 16,
+      "baseline": "f2-linear",
+      "baseline_vectors_per_region": 128,
+      "f4_int8_vectors_per_region": 72,
+      "f4_to_baseline_sse_quantiles": [
+        8.13328467902065,
+        20.62037164909689,
+        30.643785980662123,
+        39.60183835764008,
+        70.97955731492239
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 738.3870592810247,
+        "f4-bf16": 19265.185269555514,
+        "f2-pot": 42377.716207697034,
+        "f2-linear": 19555.341495953293,
+        "f4-pot": 1227225.2454173693,
+        "f4-linear": 611035.3494850188
+      }
+    },
+    {
+      "layer": "up_blocks.1.2.conv1",
+      "sample_regions": 16,
+      "baseline": "f2-linear",
+      "baseline_vectors_per_region": 128,
+      "f4_int8_vectors_per_region": 72,
+      "f4_to_baseline_sse_quantiles": [
+        1.6170424331206399,
+        1.7356910085410604,
+        3.5785044058022395,
+        5.179379848477202,
+        6.554189397912187
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 999.2526862973662,
+        "f4-bf16": 8138.9464326647,
+        "f2-pot": 161975.01619166182,
+        "f2-linear": 69263.9289107109,
+        "f4-pot": 485708.77052590105,
+        "f4-linear": 225903.68033811724
+      }
+    },
+    {
+      "layer": "up_blocks.1.2.conv2",
+      "sample_regions": 16,
+      "baseline": "f2-linear",
+      "baseline_vectors_per_region": 128,
+      "f4_int8_vectors_per_region": 72,
+      "f4_to_baseline_sse_quantiles": [
+        13.686552035007617,
+        17.456924421740375,
+        28.40901113319551,
+        46.32070900042239,
+        83.58372051575091
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 554.995761160622,
+        "f4-bf16": 17086.439008790665,
+        "f2-pot": 36165.306626055826,
+        "f2-linear": 16577.71203341971,
+        "f4-pot": 1235616.8914890755,
+        "f4-linear": 598549.0422403397
+      }
+    },
+    {
+      "layer": "up_blocks.1.3.conv1",
+      "sample_regions": 16,
+      "baseline": "f2-linear",
+      "baseline_vectors_per_region": 128,
+      "f4_int8_vectors_per_region": 72,
+      "f4_to_baseline_sse_quantiles": [
+        1.7533026194458057,
+        2.031733186939019,
+        4.429651715709828,
+        6.759698486728453,
+        9.098029536633192
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 1060.273170655431,
+        "f4-bf16": 9220.736103503987,
+        "f2-pot": 160746.72396831226,
+        "f2-linear": 64381.580294919884,
+        "f4-pot": 546119.1066327556,
+        "f4-linear": 257630.93781039072
+      }
+    },
+    {
+      "layer": "up_blocks.1.3.conv2",
+      "sample_regions": 16,
+      "baseline": "f2-linear",
+      "baseline_vectors_per_region": 128,
+      "f4_int8_vectors_per_region": 72,
+      "f4_to_baseline_sse_quantiles": [
+        10.610497239433712,
+        19.53595730634274,
+        28.32852979342497,
+        39.7321552863023,
+        48.532815593787724
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 782.6135550478234,
+        "f4-bf16": 21702.72885363987,
+        "f2-pot": 57108.52201195822,
+        "f2-linear": 26776.694826730254,
+        "f4-pot": 1684452.5847984299,
+        "f4-linear": 794837.8770569934
+      }
+    },
+    {
+      "layer": "up_blocks.0.0.conv",
+      "sample_regions": 16,
+      "baseline": "f2-linear",
+      "baseline_vectors_per_region": 64,
+      "f4_int8_vectors_per_region": 36,
+      "f4_to_baseline_sse_quantiles": [
+        0.8679683812798203,
+        1.8469162968957753,
+        3.12296586116723,
+        5.832404852830081,
+        6.383514263844899
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 698.0742785302266,
+        "f4-bf16": 3268.3396524827917,
+        "f2-pot": 80555.3194570994,
+        "f2-linear": 41251.58757930831,
+        "f4-pot": 252855.1770461126,
+        "f4-linear": 101210.64723529796
+      }
+    },
+    {
+      "layer": "up_blocks.0.1.conv1",
+      "sample_regions": 16,
+      "baseline": "f4-bf16",
+      "baseline_vectors_per_region": 36,
+      "f4_int8_vectors_per_region": 36,
+      "f4_to_baseline_sse_quantiles": [
+        51.96025534054149,
+        62.89010149489452,
+        78.49614836861463,
+        157.04876231764968,
+        166.08341282185768
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 56254.38116972592,
+        "f4-bf16": 64835.786857174295,
+        "f2-pot": 15177596.336501928,
+        "f2-linear": 5773096.150208574,
+        "f4-pot": 15713254.964669235,
+        "f4-linear": 5962126.322244691
+      }
+    },
+    {
+      "layer": "up_blocks.0.1.conv2",
+      "sample_regions": 16,
+      "baseline": "f4-bf16",
+      "baseline_vectors_per_region": 36,
+      "f4_int8_vectors_per_region": 36,
+      "f4_to_baseline_sse_quantiles": [
+        15.708901016602807,
+        19.600704497864015,
+        26.924473100156955,
+        37.8994765628789,
+        45.240281252507806
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 1138.186096540901,
+        "f4-bf16": 26172.915430396588,
+        "f2-pot": 66767.89662015461,
+        "f2-linear": 31906.41604262974,
+        "f4-pot": 1457440.6822898444,
+        "f4-linear": 721713.2646584713
+      }
+    },
+    {
+      "layer": "up_blocks.0.2.conv1",
+      "sample_regions": 16,
+      "baseline": "f4-bf16",
+      "baseline_vectors_per_region": 36,
+      "f4_int8_vectors_per_region": 36,
+      "f4_to_baseline_sse_quantiles": [
+        64.92342891506509,
+        66.6198073531143,
+        102.99190154567951,
+        162.16196369883494,
+        217.80686623186955
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 49185.16490220697,
+        "f4-bf16": 60006.442807060565,
+        "f2-pot": 12383740.263383001,
+        "f2-linear": 5898957.368650595,
+        "f4-pot": 15069256.512852617,
+        "f4-linear": 5794230.509600546
+      }
+    },
+    {
+      "layer": "up_blocks.0.2.conv2",
+      "sample_regions": 16,
+      "baseline": "f4-bf16",
+      "baseline_vectors_per_region": 36,
+      "f4_int8_vectors_per_region": 36,
+      "f4_to_baseline_sse_quantiles": [
+        15.210558497121564,
+        16.81771649336068,
+        25.378220412751414,
+        33.72064787135976,
+        57.21457797502037
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 1400.867664280296,
+        "f4-bf16": 19583.261054595398,
+        "f2-pot": 80657.664566786,
+        "f2-linear": 39868.62509374393,
+        "f4-pot": 1038740.7190399022,
+        "f4-linear": 521891.0641616986
+      }
+    },
+    {
+      "layer": "up_blocks.0.3.conv1",
+      "sample_regions": 16,
+      "baseline": "f4-bf16",
+      "baseline_vectors_per_region": 36,
+      "f4_int8_vectors_per_region": 36,
+      "f4_to_baseline_sse_quantiles": [
+        45.26801452244096,
+        66.12738019041798,
+        130.40478299589628,
+        213.8630036467628,
+        247.7735578912255
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 45647.730473932636,
+        "f4-bf16": 67072.38569767926,
+        "f2-pot": 14249392.515118308,
+        "f2-linear": 6726283.346792934,
+        "f4-pot": 17495395.08351213,
+        "f4-linear": 7761453.821628444
+      }
+    },
+    {
+      "layer": "up_blocks.0.3.conv2",
+      "sample_regions": 16,
+      "baseline": "f4-bf16",
+      "baseline_vectors_per_region": 36,
+      "f4_int8_vectors_per_region": 36,
+      "f4_to_baseline_sse_quantiles": [
+        19.275020033149907,
+        20.08675132306597,
+        29.59465190723244,
+        44.071653700868524,
+        51.91411881412756
+      ],
+      "candidate_sample_sse": {
+        "f2-bf16": 923.1397663227202,
+        "f4-bf16": 15867.620626618464,
+        "f2-pot": 75057.28759421883,
+        "f2-linear": 39311.880149082644,
+        "f4-pot": 1058552.0625495836,
+        "f4-linear": 468454.55217594776
+      }
+    }
+  ],
+  "observer_statistics": [
+    {
+      "coefficient_dtype": "fp64",
+      "rank": 2,
+      "estimate_to_actual_sse_quantiles": [
+        0.0011233824225105333,
+        0.08623870936348142,
+        0.5961967832948116,
+        2.0799988518832624,
+        6.006957382535184
+      ],
+      "projection_discrepancy_to_error_norm_quantiles": [
+        2.83839640663492e-15,
+        2.4478452480847132e-08,
+        1.0600905724685781e-06,
+        6.120043721435683e-06,
+        1.96890361684906e-05
+      ]
+    },
+    {
+      "coefficient_dtype": "fp64",
+      "rank": 4,
+      "estimate_to_actual_sse_quantiles": [
+        0.02457422266247038,
+        0.2684859148716858,
+        0.8184638158211226,
+        1.8358052993652358,
+        5.214896919107386
+      ],
+      "projection_discrepancy_to_error_norm_quantiles": [
+        9.154993205855826e-15,
+        3.686627803512234e-08,
+        1.464111896606894e-06,
+        6.136717271857763e-06,
+        1.7892041769605394e-05
+      ]
+    },
+    {
+      "coefficient_dtype": "fp64",
+      "rank": 8,
+      "estimate_to_actual_sse_quantiles": [
+        0.07270934272952628,
+        0.4418417110386142,
+        0.9089028492223444,
+        1.6722799459872277,
+        3.601815664722933
+      ],
+      "projection_discrepancy_to_error_norm_quantiles": [
+        1.4161710728907768e-14,
+        4.106436107520897e-08,
+        1.6441268406333113e-06,
+        5.925077107624118e-06,
+        1.5194948173785035e-05
+      ]
+    },
+    {
+      "coefficient_dtype": "fp64",
+      "rank": 16,
+      "estimate_to_actual_sse_quantiles": [
+        0.14459252636264877,
+        0.5691207819868583,
+        0.9545867838110453,
+        1.4771404987667711,
+        2.905862112025945
+      ],
+      "projection_discrepancy_to_error_norm_quantiles": [
+        1.6112596827755575e-14,
+        4.465789691777917e-08,
+        1.7436045394249265e-06,
+        5.934798258686684e-06,
+        1.831130001917589e-05
+      ]
+    },
+    {
+      "coefficient_dtype": "fp32",
+      "rank": 2,
+      "estimate_to_actual_sse_quantiles": [
+        0.0011234041104476043,
+        0.08623872454423599,
+        0.5961969352952445,
+        2.079998830941303,
+        6.006956969644687
+      ],
+      "projection_discrepancy_to_error_norm_quantiles": [
+        6.4974310782852255e-09,
+        1.4787944658301127e-07,
+        1.1025443307208349e-06,
+        6.128790950643136e-06,
+        1.9728701646255214e-05
+      ]
+    },
+    {
+      "coefficient_dtype": "fp32",
+      "rank": 4,
+      "estimate_to_actual_sse_quantiles": [
+        0.024574198916709762,
+        0.26848588490983955,
+        0.8184637593893298,
+        1.835805130724728,
+        5.214896963932836
+      ],
+      "projection_discrepancy_to_error_norm_quantiles": [
+        5.340112286726581e-08,
+        2.1142382027744205e-07,
+        1.4258667254412558e-06,
+        6.162587442678657e-06,
+        1.8093299547345923e-05
+      ]
+    },
+    {
+      "coefficient_dtype": "fp32",
+      "rank": 8,
+      "estimate_to_actual_sse_quantiles": [
+        0.07270933213779261,
+        0.44184173205595484,
+        0.9089028963257504,
+        1.6722797419726838,
+        3.601816369421446
+      ],
+      "projection_discrepancy_to_error_norm_quantiles": [
+        7.485536758934779e-08,
+        2.2893644056152147e-07,
+        1.6879537900870158e-06,
+        5.9486081768062755e-06,
+        1.5297942421011763e-05
+      ]
+    },
+    {
+      "coefficient_dtype": "fp32",
+      "rank": 16,
+      "estimate_to_actual_sse_quantiles": [
+        0.14459243211297637,
+        0.569120724185942,
+        0.9545869615002102,
+        1.4771407370365965,
+        2.905862071730545
+      ],
+      "projection_discrepancy_to_error_norm_quantiles": [
+        1.1655253190185325e-07,
+        2.4782568129095817e-07,
+        1.7077854006179588e-06,
+        5.92948591636665e-06,
+        1.8362095980215696e-05
+      ]
+    },
+    {
+      "coefficient_dtype": "bf16",
+      "rank": 2,
+      "estimate_to_actual_sse_quantiles": [
+        0.0011225073454431723,
+        0.08605860147377944,
+        0.5951440051044387,
+        2.0800715707654747,
+        6.0074361050465805
+      ],
+      "projection_discrepancy_to_error_norm_quantiles": [
+        1.4944617090996315e-05,
+        0.0006507457540959717,
+        0.001733180148998985,
+        0.0038510740366131087,
+        0.017180825015224947
+      ]
+    },
+    {
+      "coefficient_dtype": "bf16",
+      "rank": 4,
+      "estimate_to_actual_sse_quantiles": [
+        0.024550163966489263,
+        0.26854673226595543,
+        0.8182370555257605,
+        1.8309862668645107,
+        5.204181783251463
+      ],
+      "projection_discrepancy_to_error_norm_quantiles": [
+        0.00031801501910755657,
+        0.00097761114767187,
+        0.0019069416868068997,
+        0.003884217021009757,
+        0.015437841512714915
+      ]
+    },
+    {
+      "coefficient_dtype": "bf16",
+      "rank": 8,
+      "estimate_to_actual_sse_quantiles": [
+        0.07268075049840955,
+        0.44264724333697836,
+        0.9062987134944289,
+        1.671930074164265,
+        3.600055038417598
+      ],
+      "projection_discrepancy_to_error_norm_quantiles": [
+        0.0005119815392303228,
+        0.0012681924228035405,
+        0.001991307173364358,
+        0.003812559645251278,
+        0.013439441555314024
+      ]
+    },
+    {
+      "coefficient_dtype": "bf16",
+      "rank": 16,
+      "estimate_to_actual_sse_quantiles": [
+        0.14517977011977629,
+        0.5692734637142998,
+        0.9547543289721152,
+        1.4761874658478957,
+        2.9055897379515527
+      ],
+      "projection_discrepancy_to_error_norm_quantiles": [
+        0.0008195673008149145,
+        0.001389785890923511,
+        0.0020066289005558798,
+        0.00372333582450172,
+        0.013426285759674661
+      ]
+    }
+  ],
+  "limitations": [
+    "Independently recomputes saved-output SSEs, projections, observation metrics and operation/storage fields; does not reexecute candidate products or rebuild prepared observer coefficients",
+    "Native-output equality is the execution report's assertion, not an independently replayed full graph here",
+    "Samples are equally weighted, deterministic regions from reused native inputs; shape-expanded estimates are deliberately omitted",
+    "Oracle sees actual errors for free; estimated policies use both F2/F4 linear observations and have no confidence guarantee",
+    "Linear-work counts omit transforms, residual formation, norm calculation, coefficient traffic, buffering and control; no hardware timing or energy result",
+    "SSE sums across layers are diagnostics, not final-network or generative-quality bounds"
+  ]
+}
