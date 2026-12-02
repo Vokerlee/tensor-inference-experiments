@@ -174,6 +174,7 @@ def audit(directory, parent, output):
         or digest(capture.directory / "installed_autoencoder_kl_ltx.py")
         != report["installed_source_sha256"]
         or not report["capture_matches_native"]
+        or not report.get("capture_matches_native_bytes", False)
     ):
         raise ValueError("native/input/installed-source identity check failed")
     stored = baseline(capture)

@@ -19,7 +19,7 @@ import torch
 import torch.nn.functional as functional
 
 from array_evidence_audit import digest
-from convolution_regions import sample
+from convolution_regions import same_bits, sample
 from video_input import load as load_video
 
 
@@ -211,6 +211,8 @@ def execute(args, report, parent, values, resized, factory):
     latent = model.encode(values).latent_dist.mode()
     temb = torch.zeros(1, device="cuda", dtype=torch.bfloat16)
     baseline = model.decode(latent, temb=temb, return_dict=False)[0]
+    if not torch.isfinite(baseline).all():
+        raise ValueError("native decoder reference contains nonfinite values")
     if tuple(baseline.shape) != (1, 3, args.frames, args.height, args.width):
         raise ValueError("native decode shape disagrees with requested clip geometry")
     np.savez_compressed(
@@ -296,13 +298,14 @@ def execute(args, report, parent, values, resized, factory):
     finally:
         for handle in handles:
             handle.remove()
-    if not torch.equal(captured, baseline):
+    if not same_bits(captured, baseline):
         raise ValueError("capture changed native full-decoder output")
     if parent is not None and len(report["calls"]) != len(parent["calls"]):
         raise ValueError("parent and current convolution inventories differ")
     report.update(
         status="complete",
         capture_matches_native=True,
+        capture_matches_native_bytes=True,
         native_dense_macs=sum(row["macs"] for row in report["calls"]),
         sampled_calls=sum(bool(row["samples"]) for row in report["calls"]),
         cuda_peak_allocated_bytes=torch.cuda.max_memory_allocated(),
