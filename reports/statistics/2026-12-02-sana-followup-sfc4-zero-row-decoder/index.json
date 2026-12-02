@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sana-followup-sfc4-full-decoder-20261202/report.json",
+      "archive": "sana-followup-sfc4-full-decoder-20261202/report.json.gz",
+      "source_sha256": "0bdac1cadd05728efdd445dae7ef0e8203b73affcdca34369cf95101a8a4a5fc",
+      "payload_sha256": "0bdac1cadd05728efdd445dae7ef0e8203b73affcdca34369cf95101a8a4a5fc",
+      "archive_sha256": "57510335e19f3eeb67a0cf344a26e39dd4493132f4bbf82724bfa0b0029ee3ce",
+      "source_bytes": 207142,
+      "payload_bytes": 207142,
+      "archive_bytes": 10632,
+      "normalized_fields": [],
+      "model": "dc-ae-sana-decoder",
+      "experiments": {
+        "commit": "ebc523c5e7fad6935027b5207c9e8c9382922173",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "8fbecbeac946c262f0303931fe53df7490d1ae18",
+        "dirty": false
+      }
+    },
+    {
+      "source": "sana-followup-sfc4-zero-row-decoder-20261202/report.json",
+      "archive": "sana-followup-sfc4-zero-row-decoder-20261202/report.json.gz",
+      "source_sha256": "39a35417a1079db9e2e4cfe773f1a91242f4a1e29929b25b426c1033b1d6380a",
+      "payload_sha256": "39a35417a1079db9e2e4cfe773f1a91242f4a1e29929b25b426c1033b1d6380a",
+      "archive_sha256": "7bcd4006064ef7027ec7aeca9d42adb16f07ed0b72094fdb40c56e39024afc65",
+      "source_bytes": 208992,
+      "payload_bytes": 208992,
+      "archive_bytes": 11406,
+      "normalized_fields": [],
+      "model": "dc-ae-sana-decoder",
+      "experiments": {
+        "commit": "bca9a7de6887efe6e56054d0e5255c6dcc66f317",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "8fbecbeac946c262f0303931fe53df7490d1ae18",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
