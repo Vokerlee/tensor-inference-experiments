@@ -8,13 +8,12 @@ Receiving kernels remain an explicit numerical backend, not a hardware timer.
 from contextlib import contextmanager
 from dataclasses import dataclass
 import hashlib
-from pathlib import Path
 
 import numpy as np
 import torch
 import torch.nn.functional as functional
 
-from array_evidence_audit import array_identity, digest
+from array_evidence_audit import array_identity
 from projection_mixed_precision import project
 from projection_probe_data import arrays, fixed_weight
 from projection_risk_torch import Geometry, current_gate
