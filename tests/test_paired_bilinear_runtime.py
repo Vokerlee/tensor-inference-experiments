@@ -48,7 +48,17 @@ def test_forced_common_region_controls_match_existing_implementations(family):
 
 
 @pytest.mark.parametrize(
-    "format", ["fp32", "pot", "dyadic3", "int8-r12", "int8-r16", "int12-r12"]
+    "format",
+    [
+        "fp32",
+        "pot",
+        "dyadic3",
+        "int8-r12",
+        "int8-r16",
+        "int12-r12",
+        "ipot8-r12",
+        "ipot12-r12",
+    ],
 )
 def test_auto_output_is_exactly_its_selected_forced_outputs(format):
     patches, weight = inputs()
