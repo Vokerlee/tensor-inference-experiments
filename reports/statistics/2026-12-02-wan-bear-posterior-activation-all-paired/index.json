@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-bear-posterior-activation-all-paired-20261202/report.json",
+      "archive": "wan-bear-posterior-activation-all-paired-20261202/report.json.gz",
+      "source_sha256": "aaab7bf5907fb02f24b784a40c4479470a11502dcfc0a38cd3c479ff138b4413",
+      "payload_sha256": "aaab7bf5907fb02f24b784a40c4479470a11502dcfc0a38cd3c479ff138b4413",
+      "archive_sha256": "5fee5b163f1ba8c85ee8398bc4b15b13c7744b8c241dcdb821b1d5474f4b3141",
+      "source_bytes": 4870619,
+      "payload_bytes": 4870619,
+      "archive_bytes": 60837,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "31a1ab9ef4e43979345ed2c004a835c435568850",
+        "dirty": false
+      }
+    },
+    {
+      "source": "wan-real-video-capture-20261201/report.json",
+      "archive": "wan-real-video-capture-20261201/report.json.gz",
+      "source_sha256": "ef0e9bde0c2b4262ca6a26f4e46b41de288e6fe866758a5edf3d709fd6fe9ef1",
+      "payload_sha256": "ef0e9bde0c2b4262ca6a26f4e46b41de288e6fe866758a5edf3d709fd6fe9ef1",
+      "archive_sha256": "96e357676452d0a1615d0ebdf18d1b7e76b1a8553e4a1b6e68e9fbe525040b01",
+      "source_bytes": 86459,
+      "payload_bytes": 86459,
+      "archive_bytes": 4892,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "6fa2f68675aac0cec9e01fecbb06635b84205387",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "9c2c28692c37680d9707e3f3c601418af67579ce",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
