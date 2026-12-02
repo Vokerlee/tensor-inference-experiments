@@ -14,13 +14,69 @@ from pathlib import Path
 import numpy as np
 
 from archive_selective_reference_evidence import digest
+from activation_pilot import ROOT
+from report_headroom_temporal import verify_source
 from winograd_selection_audit import norm_squared, oracle_switch, same
 
 
 FORMATS = ("bf16", "pot", "linear")
 
 
+def verify_flat_identity(metadata):
+    """Python integer tensor audit, independent of all candidate constructors."""
+    forms = metadata["forms"]
+    b, g, a = (forms[name] for name in ("source", "kernel", "output"))
+    planes = len(b)
+    denominator = metadata["output_denominator"]
+    if (
+        not planes
+        or metadata["real_products"] != planes
+        or metadata["source_extent"] != 6
+        or metadata["output_tile"] != 4
+        or type(denominator) is not int
+        or denominator < 1
+        or [list(map(len, matrix)) for matrix in (b, g, a)]
+        != [[36] * planes, [9] * planes, [16] * planes]
+        or any(
+            type(value) is not int
+            for matrix in (b, g, a)
+            for row in matrix
+            for value in row
+        )
+    ):
+        raise ValueError("complete integer common-output flat forms required")
+    expected_nonzero = {
+        name: sum(value != 0 for row in forms[name] for value in row)
+        for name in ("source", "kernel", "output")
+    }
+    if metadata["nonzero_coefficients"] != expected_nonzero:
+        raise ValueError("flat coefficient count differs from recorded forms")
+    for output in range(16):
+        y, x = divmod(output, 4)
+        for tap in range(9):
+            r, s = divmod(tap, 3)
+            for source in range(36):
+                value = sum(
+                    a[p][output] * g[p][tap] * b[p][source] for p in range(planes)
+                )
+                if value != denominator * int(source == (y + r) * 6 + x + s):
+                    raise ValueError(
+                        "recorded flat forms fail exact convolution identity"
+                    )
+    return 5184
+
+
+def product_planes(metadata):
+    if "forms" in metadata:
+        return len(metadata["forms"]["source"])
+    return len(metadata["stages"]["input"]["coefficients"]) ** 2
+
+
 def verify_identity(stages):
+    if "forms" in stages:
+        return verify_flat_identity(stages)
+    if "real_products" in stages:
+        raise ValueError("flat coefficient matrices are missing")
     stages = stages["stages"]
     matrices = {
         name: [
@@ -66,7 +122,7 @@ def audit_operator(arrays, source, operator, rows, number, families):
         raise ValueError("complete unique family and precision controls required")
     checked = []
     for family in families:
-        planes = len(families[family]["stages"]["input"]["coefficients"]) ** 2
+        planes = product_planes(families[family])
         for format in FORMATS:
             name = family + "-" + format
             value = arrays[name + "-output"]
@@ -87,6 +143,12 @@ def audit_operator(arrays, source, operator, rows, number, families):
                 baseline, error, np.full(count, bv), np.full(count, vectors), 1
             )
             row = unique[(family, format)]
+            if "forms" in families[family] and row.get("real_products") != planes:
+                raise ValueError("flat real-product count changed")
+            if format != "bf16" and row.get("activation_scale_logical_bits") != (
+                planes * count * ceil(channels / k) * (16 if format == "pot" else 32)
+            ):
+                raise ValueError("activation scale width changed")
             expected = {
                 "operator": number,
                 "layer": operator["layer"],
@@ -134,17 +196,26 @@ def generate(campaign, source_directory, output):
     original = json.loads(source_path.read_text())
     if (
         report["kind"]
-        not in ("verified-winograd-family-probe", "verified-bilinear-family-probe")
+        not in (
+            "verified-winograd-family-probe",
+            "verified-bilinear-family-probe",
+            "verified-flat-bilinear-family-probe",
+        )
         or report["status"] != "complete"
         or not report["standard_outputs_byte_exact"]
         or digest(source_path) != report["source_probe_sha256"]
         or original["status"] != "complete"
         or report["checkpoint"] != original["checkpoint"]
         or len(report["operators"]) != len(original["operators"])
+        or report["experiments"]["dirty"]
+        or report["engine"]["dirty"]
     ):
         raise ValueError("complete unchanged family/source campaigns required")
-    for family in report["families"].values():
-        verify_identity(family)
+    verify_source(report, ROOT)
+    verify_source(original, ROOT)
+    identity_entries = sum(
+        verify_identity(family) for family in report["families"].values()
+    )
     if len(report["rows"]) != len(report["operators"]) * len(report["families"]) * 3:
         raise ValueError("complete candidate metrics required")
     totals = {}
@@ -211,6 +282,7 @@ def generate(campaign, source_directory, output):
             for name in (Path(__file__).name, "winograd_selection_audit.py")
         },
         "exact_family_identities_checked": len(report["families"]),
+        "exact_identity_entries_checked": identity_entries,
         "candidate_operator_records_checked": len(report["rows"]),
         "candidate_region_outputs_checked": sum(
             row["sample_regions"] for row in report["rows"]
