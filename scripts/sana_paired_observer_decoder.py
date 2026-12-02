@@ -15,6 +15,7 @@ from activation_pilot import ROOT, ENGINE, digest, revision, write_json
 from decoder_trial import run
 from modern_models import SANA
 from paired_filter_context import routed
+from reference_policy import ReferencePolicy
 from paired_integer_observer import FORMATS as INTEGER_FORMATS
 from sana_bilinear_decoder import SOURCES as BASELINE_SOURCES
 from sana_decoder_feedback import metrics
@@ -42,6 +43,7 @@ SOURCES = tuple(
                 "paired_shared_weights.py",
                 "shared_decoder_comparison.py",
                 "streamed_bilinear_receiver.py",
+                "reference_policy.py",
             )
         )
     )
@@ -143,11 +145,20 @@ def main():
         action="store_true",
         help="also measure the changed summation graph of a one-plane/N128 inverse",
     )
+    parser.add_argument(
+        "--frozen-reference-control",
+        action="store_true",
+        help="offline diagnostic: keep materialized choices with live streamed computations",
+    )
     args = parser.parse_args()
     if min(args.count, args.tile_batch) < 1:
         parser.error("positive count and tile batch required")
     if args.stream_shared_inverse_control and not args.shared_weight_control:
         parser.error("streamed inverse control requires --shared-weight-control")
+    if args.frozen_reference_control and not args.stream_shared_inverse_control:
+        parser.error(
+            "frozen reference control requires --stream-shared-inverse-control"
+        )
     cases = [(*case, False, False) for case in selected_cases(args.observer_formats)]
     if args.shared_weight_control:
         cases.extend(
@@ -237,6 +248,7 @@ def main():
             "zero_aware": True,
             "shared_weight_control": args.shared_weight_control,
             "stream_shared_inverse_control": args.stream_shared_inverse_control,
+            "frozen_reference_control": args.frozen_reference_control,
             "TF32": False,
         },
         "limitations": [
@@ -247,6 +259,7 @@ def main():
             "Optional shared-bank cases verify code aliases but retain original scales/factors; gather/copy counters are explicit",
             "Conditional shared RHS programming assumes cold residency per current tile batch; it is not measured chip traffic or energy",
             "Optional spatial inverse changes FP32 summation; downstream inputs/policies can change and are measured separately",
+            "Optional frozen reference choices are an offline evaluation intervention, not an online hardware policy or calibration proposal",
             "E7 reuses quantizer normalization but its subtraction/rounding/conversion and storage remain charged",
             "Logical materialization counters do not prove2MiB buffer fit or a bank schedule",
             "CUDA execution is not target timing/energy; reused native inputs are not pristine holdout task quality",
@@ -282,6 +295,34 @@ def main():
             shared_weights=shared,
             stream_inverse=stream,
         )
+
+    if args.frozen_reference_control:
+        for format in args.observer_formats:
+            label = (
+                "auto-r1-" + format + "-shared-bank-streamed-inverse-frozen-reference"
+            )
+
+            def frozen_context(row, format=format):
+                baseline = next(
+                    case
+                    for case in report["cases"]
+                    if case["case"] == "auto-r1-" + format + "-shared-bank"
+                )
+                return routed(
+                    layers,
+                    row,
+                    mode="auto",
+                    format=format,
+                    margin=1,
+                    tile_batch=args.tile_batch,
+                    output=args.output,
+                    zero_aware=True,
+                    shared_weights=True,
+                    stream_inverse=True,
+                    reference_policy=ReferencePolicy(baseline, args.output),
+                )
+
+            contexts[label] = frozen_context
 
     def decode(values):
         return (
