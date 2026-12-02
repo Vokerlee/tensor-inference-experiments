@@ -22,7 +22,7 @@ def evaluate(patches, weight, scheme, *, format="linear"):
         raise ValueError("matching complete dense convolution patches required")
     source = transform_inputs(patches, scheme)
     coefficients = transform_weights(weight, scheme)
-    channels, outputs = weight.shape[1:2][0], weight.shape[0]
+    channels, outputs = weight.shape[1], weight.shape[0]
     if format == "bf16":
         block = 128
         padded = ceil(channels / block) * block
@@ -56,7 +56,7 @@ def evaluate(patches, weight, scheme, *, format="linear"):
     stats.update(
         K=block,
         N=128,
-        input_vectors=scheme.extent**2
+        input_vectors=scheme.rank**2
         * len(patches)
         * ceil(channels / block)
         * ceil(outputs / 128),
