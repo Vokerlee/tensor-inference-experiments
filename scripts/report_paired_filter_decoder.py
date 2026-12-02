@@ -24,6 +24,7 @@ from campaign_source_audit import verify_source
 from paired_decoder_audit import INTEGER_FORMATS, audit_call, audit_narrow
 from paired_observer_policy_audit import match_fields
 from product_execution_audit import audit_execution, audit_layer_totals
+from shared_bank_audit import audit_bank, audit_shared_call
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -173,6 +174,10 @@ def generate(campaign, inputs, fixed_controls, output):
     ):
         raise ValueError("unique known observer formats required")
     cases = (*CASES[:3], *(("auto-r1-" + format, "auto", format) for format in formats))
+    if settings.get("shared_weight_control", False):
+        cases += tuple(
+            ("auto-r1-" + format + "-shared-bank", "auto", format) for format in formats
+        )
     if [row["case"] for row in report["cases"]] != [row[0] for row in cases]:
         raise ValueError("complete unique routed cases required")
     if (
@@ -223,6 +228,8 @@ def generate(campaign, inputs, fixed_controls, output):
     ):
         raise ValueError("native decoder output differs from capture")
     case_rows, input_rows, call_rows, comparisons = [], [], [], []
+    shared_comparisons, case_arrays = [], {}
+    cases_by_label = {case["case"]: case for case in report["cases"]}
     decision_count = 0
     for case, (label, mode, format) in zip(report["cases"], cases):
         if case["status"] != "complete" or [
@@ -230,6 +237,20 @@ def generate(campaign, inputs, fixed_controls, output):
         ] != list(range(count)):
             raise ValueError("complete contiguous per-input evidence required")
         values = load_arrays(campaign, case)
+        shared = label.endswith("-shared-bank")
+        if shared:
+            original_label = label.removesuffix("-shared-bank")
+            baseline_values = case_arrays[original_label]
+            if any(
+                values[key].shape != baseline_values[key].shape
+                or values[key].dtype != baseline_values[key].dtype
+                or values[key].tobytes() != baseline_values[key].tobytes()
+                for key in ("raw", "images")
+            ):
+                raise ValueError(
+                    "shared decoder differs from independent receiver bytes"
+                )
+        case_arrays[label] = values
         converted = image_conversion(values["raw"])
         if values["images"].dtype != converted.dtype or not np.array_equal(
             values["images"], converted
@@ -305,6 +326,38 @@ def generate(campaign, inputs, fixed_controls, output):
             audit_preparation(
                 case, {name: geometry[(0, name)] for name in order}, mode, format
             )
+            banks = {}
+            if shared:
+                banks = {row["layer"]: row for row in case["shared_weight_banks"]}
+                if set(banks) != set(case["wide_layers"]) or len(banks) != len(
+                    case["shared_weight_banks"]
+                ):
+                    raise ValueError("one shared bank per wide layer required")
+                baseline_case = cases_by_label[original_label]
+                for before, after in zip(
+                    baseline_case["routed_weight_preparation"],
+                    case["routed_weight_preparation"],
+                ):
+                    for key in (
+                        "layer",
+                        "family",
+                        "weight_codes_sha256",
+                        "weight_scales_sha256",
+                        "decoded_factor_sha256",
+                    ):
+                        if before[key] != after[key]:
+                            raise ValueError(
+                                "shared preparation changed original logical coefficients or factors"
+                            )
+                for name, bank in banks.items():
+                    audit_bank(
+                        bank,
+                        [
+                            row
+                            for row in case["routed_weight_preparation"]
+                            if row["layer"] == name
+                        ],
+                    )
             if [(row["input_index"], row["layer"]) for row in case["calls"]] != [
                 (i, name) for i in range(count) for name in order
             ]:
@@ -317,14 +370,48 @@ def generate(campaign, inputs, fixed_controls, output):
                     dense = audit_narrow(row)
                 else:
                     arrays = decisions(campaign, label, row, number)
-                    dense = audit_call(
-                        row,
-                        arrays,
-                        mode=mode,
-                        format=format,
-                        margin=1,
-                        tile_batch=settings["tile_batch"],
-                    )
+                    if shared:
+                        dense = audit_shared_call(
+                            row,
+                            arrays,
+                            banks[row["layer"]],
+                            format=format,
+                            margin=1,
+                            tile_batch=settings["tile_batch"],
+                        )
+                        previous_call = baseline_case["calls"][number]
+                        previous_arrays = decisions(
+                            campaign, original_label, previous_call, number
+                        )
+                        if any(
+                            arrays[key].dtype != previous_arrays[key].dtype
+                            or arrays[key].shape != previous_arrays[key].shape
+                            or arrays[key].tobytes() != previous_arrays[key].tobytes()
+                            for key in (
+                                "selected_sfc46",
+                                "estimated_f2",
+                                "estimated_sfc46",
+                            )
+                        ):
+                            raise ValueError("shared saved live policy values differ")
+                        if (
+                            row["product_execution"]["selected_row_n128_windows"]
+                            != previous_call["product_execution"][
+                                "selected_row_n128_windows"
+                            ]
+                        ):
+                            raise ValueError(
+                                "shared receiver changed selected row windows"
+                            )
+                    else:
+                        dense = audit_call(
+                            row,
+                            arrays,
+                            mode=mode,
+                            format=format,
+                            margin=1,
+                            tile_batch=settings["tile_batch"],
+                        )
                     decision_count += 1
                 issued = audit_execution(row["product_execution"], dense)
                 total += dense
@@ -380,6 +467,20 @@ def generate(campaign, inputs, fixed_controls, output):
                 **case["image_vs_original"],
             }
         )
+        if shared:
+            shared_comparisons.append(
+                {
+                    "case": label,
+                    "baseline": original_label,
+                    "raw_byte_identical": True,
+                    "image_byte_identical": True,
+                    "policy_calls_byte_identical": count * len(banks),
+                }
+            )
+    if report.get("shared_bank_comparisons", []) != shared_comparisons:
+        raise ValueError(
+            "recorded shared-bank comparisons differ from independent audit"
+        )
     if len(report["fixed_control_comparisons"]) != len(comparisons):
         raise ValueError("missing fixed-control comparison")
     for recorded, expected in zip(report["fixed_control_comparisons"], comparisons):
@@ -403,6 +504,27 @@ def generate(campaign, inputs, fixed_controls, output):
         "original_outputs_byte_identical": True,
         "cases": case_rows,
         "fixed_control_comparisons": comparisons,
+        "shared_bank_comparisons": shared_comparisons,
+        "shared_program_requests": [
+            {
+                "case": case["case"],
+                **{
+                    key: sum(
+                        row.get("shared_receiver", {}).get(key, 0)
+                        for row in case["calls"]
+                    )
+                    for key in (
+                        "conditional_independent_panel_requests",
+                        "conditional_fused_panel_requests",
+                        "conditional_saved_panel_requests",
+                        "conditional_independent_valid_code_bytes",
+                        "conditional_fused_valid_code_bytes",
+                    )
+                },
+            }
+            for case in report["cases"]
+            if case["case"].endswith("-shared-bank")
+        ],
         "auditor_sha256": {
             name: digest(ROOT / "scripts" / name)
             for name in (
@@ -413,6 +535,7 @@ def generate(campaign, inputs, fixed_controls, output):
                 "campaign_source_audit.py",
                 "paired_observer_policy_audit.py",
                 "paired_observer_audit.py",
+                "shared_bank_audit.py",
             )
         },
         "limitations": [
@@ -420,6 +543,7 @@ def generate(campaign, inputs, fixed_controls, output):
             "Full-graph observer estimates, receiving products and prepared factors are not independently replayed from live activations",
             "Zero-row counts have consistency checks, but operand zero legality and skipped products are not independently reconstructed",
             "Materialized tensor extents are not a target-buffer schedule, traffic, cycles or energy; reused-input pixel fidelity is not task quality",
+            "Shared-bank maps/hashes, request unions and selected cost fields are independently checked; recorded zero flags are not regenerated from full operands",
         ],
     }
     output.mkdir(parents=True, exist_ok=False)
