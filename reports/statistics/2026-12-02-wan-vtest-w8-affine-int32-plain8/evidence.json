@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-vtest-w8-affine-int32-plain8-20261202/a8-w8.npz",
+      "archive": "wan-vtest-w8-affine-int32-plain8-20261202/a8-w8.npz",
+      "bytes": 4887117,
+      "sha256": "6c39803455d3e83564e97ed1e0b5ce673e555c2e6878d71ce2d462846633e0b3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-w8-affine-int32-plain8-20261202.log",
+      "archive": "wan-vtest-w8-affine-int32-plain8-20261202.log",
+      "bytes": 450,
+      "sha256": "395793219a06189362499a8770a327883caab81da19a3b46f5c6308d5bd1c30d",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
