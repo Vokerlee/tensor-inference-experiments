@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Independent complete-array and geometry audit for bilinear decoder controls.
+
+Reuses NumPy metric/BF16 conversion auditors, never candidate convolution code.
+It does not replay matrix products or infer hardware traffic from call counts.
+"""
+
+import argparse
+import json
+from math import ceil
+from pathlib import Path
+
+import numpy as np
+
+from activation_pilot import ROOT, digest
+from report_headroom_temporal import verify_source
+from report_shared_source import image_conversion
+from report_winograd import audit_fields, scalar_metrics, write_table
+
+
+CASES = ("original", "mixed-linear-f2", "mixed-linear-sfc4")
+
+
+def load_arrays(campaign, record):
+    relative = Path(record["arrays"]).relative_to(Path("results") / campaign.name)
+    if ".." in relative.parts:
+        raise ValueError("array path escapes campaign")
+    path = campaign / relative
+    if digest(path) != record["arrays_sha256"]:
+        raise ValueError("preserved output container changed")
+    with np.load(path, allow_pickle=False) as data:
+        return {key: data[key].copy() for key in ("raw", "images")}
+
+
+def audit_call(call, case, narrow):
+    batch, channels, _, _ = call["input_shape"]
+    out_batch, outputs, height, width = call["output_shape"]
+    if min(*call["input_shape"], *call["output_shape"]) < 1 or out_batch != batch:
+        raise ValueError("positive matching NCHW geometry required")
+    tile, rank, block = (
+        (4, 6, 128)
+        if narrow
+        else ((2, 4, 256) if case == "mixed-linear-f2" else (4, 7, 256))
+    )
+    rows = batch * ceil(height / tile) * ceil(width / tile)
+    groups, windows = ceil(channels / block), ceil(outputs / 128)
+    vectors = rank**2 * rows * groups * windows
+    field = "floating_partial_vectors" if narrow else "integer_partial_vectors"
+    if (
+        call["K"] != block
+        or call["N"] != 128
+        or call["tile"] != tile
+        or call[field] != vectors
+    ):
+        raise ValueError("physical bilinear vector count changed")
+    if not narrow:
+        expected = {
+            "activation_groups": rank**2 * rows * groups,
+            "activation_scale_logical_bits": rank**2 * rows * groups * 32,
+            "output_dequant_scalar_multiplications": 2
+            * rank**2
+            * rows
+            * groups
+            * outputs,
+            "activation_bits": 8,
+            "weight_bits": 8,
+            "activation_scale_bits_per_group": 32,
+            "weight_scale_bits_per_group": 32,
+        }
+        if any(call[key] != value for key, value in expected.items()):
+            raise ValueError(
+                "linear scale, partial dequantization or operand count changed"
+            )
+    return vectors
+
+
+def generate(campaign, inputs, output):
+    path = campaign / "report.json"
+    report = json.loads(path.read_text())
+    if (
+        report["status"] != "complete"
+        or report["kind"] != "sana-bilinear-decoder-controls"
+        or [case["case"] for case in report["cases"]] != list(CASES)
+        or report["experiments"]["dirty"]
+        or report["engine"]["dirty"]
+    ):
+        raise ValueError("complete clean-source matched decoder controls required")
+    verify_source(report, ROOT)
+    if (
+        digest(inputs / "inputs.npz") != report["input_sha256"]
+        or digest(inputs / "inputs.json") != report["input_manifest_sha256"]
+    ):
+        raise ValueError("frozen input/capture evidence changed")
+    count = report["settings"]["count"]
+    with np.load(inputs / "inputs.npz", allow_pickle=False) as capture:
+        native = capture["raw"][:count].copy()
+    original = load_arrays(campaign, report["cases"][0])
+    if original["raw"].tobytes() != native.tobytes():
+        raise ValueError("original output differs from native capture")
+    per_input, cases, calls = [], [], []
+    expected_order = None
+    for case in report["cases"]:
+        label = case["case"]
+        if case["status"] != "complete" or [
+            row["index"] for row in case["per_input"]
+        ] != list(range(count)):
+            raise ValueError("complete contiguous input outputs required")
+        values = load_arrays(campaign, case)
+        if not np.array_equal(image_conversion(values["raw"]), values["images"]):
+            raise ValueError("independent BF16 image conversion differs")
+        for array, metric in (
+            ("raw", "raw_vs_original"),
+            ("images", "image_vs_original"),
+        ):
+            audit_fields(scalar_metrics(values[array], original[array]), case[metric])
+        for index, row in enumerate(case["per_input"]):
+            single = load_arrays(campaign, row)
+            for array, metric in (
+                ("raw", "raw_vs_original"),
+                ("images", "image_vs_original"),
+            ):
+                if (
+                    single[array].tobytes()
+                    != values[array][index : index + 1].tobytes()
+                ):
+                    raise ValueError("per-input output differs from aggregate")
+                audit_fields(
+                    scalar_metrics(single[array], original[array][index : index + 1]),
+                    row[metric],
+                )
+            per_input.append(
+                {"case": label, "index": index, **row["image_vs_original"]}
+            )
+        vectors = 0
+        if label == "original":
+            if case["calls"]:
+                raise ValueError("native case unexpectedly reports substituted calls")
+        else:
+            narrow = set(case["narrow_layers"])
+            by_input = [
+                [row for row in case["calls"] if row["input_index"] == index]
+                for index in range(count)
+            ]
+            order = [row["layer"] for row in by_input[0]]
+            if len(case["calls"]) != count * len(order):
+                raise ValueError("call records outside the complete input scope")
+            if (
+                len(set(order)) != len(order)
+                or not order
+                or any([row["layer"] for row in rows] != order for rows in by_input)
+            ):
+                raise ValueError("complete repeatable unique layer coverage required")
+            if expected_order is not None and order != expected_order:
+                raise ValueError("modified cases have different layer scope")
+            expected_order = order
+            for row in case["calls"]:
+                is_narrow = row["layer"] in narrow
+                channels = row["input_shape"][1]
+                if is_narrow != (
+                    36 * ceil(channels / 128) <= 64 * ceil(channels / 256)
+                ):
+                    raise ValueError("strong narrow-channel control changed")
+                current = audit_call(row, label, is_narrow)
+                vectors += current
+                calls.append(
+                    {
+                        "case": label,
+                        "layer": row["layer"],
+                        "input_index": row["input_index"],
+                        "dense_input_vectors": current,
+                    }
+                )
+        cases.append(
+            {"case": label, "dense_input_vectors": vectors, **case["image_vs_original"]}
+        )
+    output.mkdir(parents=True, exist_ok=False)
+    write_table(output / "cases.csv", cases)
+    write_table(output / "inputs.csv", per_input)
+    write_table(output / "calls.csv", calls)
+    summary = {
+        "schema": 1,
+        "status": "pass",
+        "campaign_report_sha256": digest(path),
+        "source_commit": report["experiments"]["commit"],
+        "auditor_sha256": {
+            name: digest(ROOT / "scripts" / name)
+            for name in (
+                Path(__file__).name,
+                "report_shared_source.py",
+                "report_winograd.py",
+            )
+        },
+        "original_outputs_byte_identical": True,
+        "aggregate_containers_checked": len(cases),
+        "per_input_containers_checked": len(per_input),
+        "call_records_checked": len(calls),
+        "cases": cases,
+        "limitations": [
+            "Independent complete-array metrics, BF16 image reconstruction, native bytes, per-input concatenation and dense work geometry; no candidate product replay",
+            "Prepared coefficients, observer cost, all-zero elision, SRAM transactions and scheduling need separate evidence",
+            "Pixel fidelity on reused inputs is not generative task quality, energy or chip timing",
+        ],
+    }
+    (output / "summary.json").write_text(
+        json.dumps(summary, indent=2, allow_nan=False) + "\n"
+    )
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--campaign", type=Path, required=True)
+    parser.add_argument("--inputs", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    summary = generate(args.campaign, args.inputs, args.output)
+    print(summary["status"], summary["call_records_checked"], "call records checked")
+
+
+if __name__ == "__main__":
+    main()
