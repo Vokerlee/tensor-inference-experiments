@@ -41,6 +41,17 @@ def weight_record(plan):
     )
 
 
+def weight_version(weight):
+    """Storage identity plus an update counter when Torch provides one."""
+    return (
+        weight.data_ptr(),
+        tuple(weight.shape),
+        weight.dtype,
+        weight.device,
+        None if torch.is_inference(weight) else weight._version,
+    )
+
+
 @contextmanager
 def modified(
     model,
@@ -82,7 +93,7 @@ def modified(
             if name not in prepared:
                 plan = prepare(layer.weight, schemes[name])
                 prepared[name] = plan
-                versions[name] = layer.weight._version
+                versions[name] = weight_version(layer.weight)
                 plans = (
                     (plan.primary,) if plan.tail is None else (plan.primary, plan.tail)
                 )
@@ -91,7 +102,7 @@ def modified(
                 )
                 if progress is not None:
                     progress()
-            if layer.weight._version != versions[name]:
+            if weight_version(layer.weight) != versions[name]:
                 raise ValueError("convolution weights changed after preparation")
             result, stats = convolution(
                 values,
@@ -105,7 +116,7 @@ def modified(
                 dict(
                     layer=name,
                     input_shape=list(values.shape),
-                        input_dtype=str(values.dtype),
+                    input_dtype=str(values.dtype),
                     output_dtype=str(result.dtype),
                     native_dense_macs=result.numel() * layer.in_channels * 27,
                     mathematical_output_scalars=prod(result.shape),
