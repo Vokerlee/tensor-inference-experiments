@@ -21,3 +21,20 @@ values; neither is the number of weight reloads. K128 and K256 are geometry
 comparisons, not claims about supported arithmetic or free format conversion.
 Depthwise, strided and dilated calls are excluded. This is a conditional
 mapping comparison, not a newly proposed 3D convolution algorithm.
+
+## Exact multidimensional descriptors
+
+`tensor_filter_forms.py` composes established integer bilinear descriptors
+with explicit output denominators. Axis order is C-order flattening. For
+example, `tensor_product(axis_f2(), lift_spatial(sfc4_46()))` describes
+2×4×4 outputs from a4×6×6 source and3×3×3 kernel using184real product
+planes. Three F(2,3) axes use64planes for2×2×2outputs. These are tensor-product
+constructions, not new convolution identities.
+
+`verify()` checks every input/kernel/output basis coefficient in signed
+INT64 and rejects a conservative overflow bound. It does not validate
+quantization, GPU reduction order, live source availability or buffer ports.
+Changing a descriptor's denominator placement can change floating-point
+execution even when the real-valued identity is unchanged. Check numerical
+outputs separately. Existing fixed-K/N padding, transformed-weight storage
+and result-memory constraints continue to apply.
