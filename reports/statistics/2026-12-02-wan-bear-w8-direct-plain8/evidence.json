@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-bear-w8-direct-plain8-20261202/a8-w8.npz",
+      "archive": "wan-bear-w8-direct-plain8-20261202/a8-w8.npz",
+      "bytes": 5110804,
+      "sha256": "acd80be32e04684e0e143296eefc698e451c81dafb643f55bfa9a404aa2b01b1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-w8-direct-plain8-20261202.log",
+      "archive": "wan-bear-w8-direct-plain8-20261202.log",
+      "bytes": 449,
+      "sha256": "a0212f9df812cac86960b5863d3383c108d875fcc7cd933a3aa10aab5fa4b1b4",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
