@@ -1,0 +1,7490 @@
+[
+  {
+    "operator": 0,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.03795922226793304,
+    "rounding_bound_fractions": {
+      "residual": 0.05682850599021915,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 0,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.03795922226793304,
+    "rounding_bound_fractions": {
+      "residual": 0.04134228653844115,
+      "plane": 0.0,
+      "region": 0.04530024485847405
+    }
+  },
+  {
+    "operator": 0,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.03795922226793304,
+    "rounding_bound_fractions": {
+      "residual": 0.0395142695056554,
+      "plane": 0.0,
+      "region": 0.0357064281927839
+    }
+  },
+  {
+    "operator": 0,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.03795922226793304,
+    "rounding_bound_fractions": {
+      "residual": 0.04326580111251263,
+      "plane": 0.0,
+      "region": 0.05641849307885379
+    }
+  },
+  {
+    "operator": 0,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.03795922226793304,
+    "rounding_bound_fractions": {
+      "residual": 0.05206041263942565,
+      "projection0": 0.019665540239507878,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 0,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.03795922226793304,
+    "rounding_bound_fractions": {
+      "residual": 0.04147711924738904,
+      "projection0": 0.0164562528553164,
+      "plane": 0.12171853934763031,
+      "region": 0.05228839674504395
+    }
+  },
+  {
+    "operator": 0,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.03795922226793304,
+    "rounding_bound_fractions": {
+      "residual": 0.04625906879467884,
+      "projection0": 0.01516656936179004,
+      "plane": 0.12018637542741897,
+      "region": 0.032138740557851896
+    }
+  },
+  {
+    "operator": 0,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.03795922226793304,
+    "rounding_bound_fractions": {
+      "residual": 0.04308334502651857,
+      "projection0": 0.014808025439405853,
+      "plane": 0.11807396423993763,
+      "region": 0.0337698122635612
+    }
+  },
+  {
+    "operator": 0,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.03795922226793304,
+    "rounding_bound_fractions": {
+      "residual": 0.05347014886737912,
+      "projection0": 0.019665540239507878,
+      "projection1": 0.021915376078071407,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 0,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.03795922226793304,
+    "rounding_bound_fractions": {
+      "residual": 0.0366687267224513,
+      "projection0": 0.0164562528553164,
+      "projection1": 0.01692106311919608,
+      "plane": 0.09852180450968241,
+      "region": 0.04139612034970253
+    }
+  },
+  {
+    "operator": 0,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.03795922226793304,
+    "rounding_bound_fractions": {
+      "residual": 0.04140008791948412,
+      "projection0": 0.01516656936179004,
+      "projection1": 0.014831727913814454,
+      "plane": 0.10886847628635399,
+      "region": 0.018950945520895723
+    }
+  },
+  {
+    "operator": 0,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.03795922226793304,
+    "rounding_bound_fractions": {
+      "residual": 0.037879156490723466,
+      "projection0": 0.014808025439405853,
+      "projection1": 0.018787541964125673,
+      "plane": 0.1008067473830171,
+      "region": 0.04430827673805476
+    }
+  },
+  {
+    "operator": 0,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.00549711394164218,
+    "rounding_bound_fractions": {
+      "residual": 0.051138829210635735,
+      "plane": 0.0,
+      "region": 0.03913514323012069
+    }
+  },
+  {
+    "operator": 0,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.00549711394164218,
+    "rounding_bound_fractions": {
+      "residual": 0.04458137039507391,
+      "plane": 0.0,
+      "region": 0.0149005211808961
+    }
+  },
+  {
+    "operator": 0,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.00549711394164218,
+    "rounding_bound_fractions": {
+      "residual": 0.042789534370012636,
+      "plane": 0.0,
+      "region": 0.019061824854980997
+    }
+  },
+  {
+    "operator": 0,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.00549711394164218,
+    "rounding_bound_fractions": {
+      "residual": 0.03573679366896503,
+      "plane": 0.0,
+      "region": 0.024726218383130504
+    }
+  },
+  {
+    "operator": 0,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.00549711394164218,
+    "rounding_bound_fractions": {
+      "residual": 0.052049385428849564,
+      "projection0": 0.015120711188006244,
+      "plane": 0.0,
+      "region": 0.04256063959009527
+    }
+  },
+  {
+    "operator": 0,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.00549711394164218,
+    "rounding_bound_fractions": {
+      "residual": 0.04161300678781708,
+      "projection0": 0.01785692434093379,
+      "plane": 0.12139140083846058,
+      "region": 0.02241719908704437
+    }
+  },
+  {
+    "operator": 0,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.00549711394164218,
+    "rounding_bound_fractions": {
+      "residual": 0.03852422655567219,
+      "projection0": 0.015619617496220711,
+      "plane": 0.12239699501062017,
+      "region": 0.02046055512282954
+    }
+  },
+  {
+    "operator": 0,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.00549711394164218,
+    "rounding_bound_fractions": {
+      "residual": 0.03421044359193131,
+      "projection0": 0.01489456187958871,
+      "plane": 0.12055379598519401,
+      "region": 0.029664398865183187
+    }
+  },
+  {
+    "operator": 0,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.00549711394164218,
+    "rounding_bound_fractions": {
+      "residual": 0.05518701870017323,
+      "projection0": 0.015120711188006244,
+      "projection1": 0.016988200700447306,
+      "plane": 0.0,
+      "region": 0.03489704474596386
+    }
+  },
+  {
+    "operator": 0,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.00549711394164218,
+    "rounding_bound_fractions": {
+      "residual": 0.041238627146280765,
+      "projection0": 0.01785692434093379,
+      "projection1": 0.019314094574513694,
+      "plane": 0.10234062482068328,
+      "region": 0.03429038132346642
+    }
+  },
+  {
+    "operator": 0,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.00549711394164218,
+    "rounding_bound_fractions": {
+      "residual": 0.039264979494664565,
+      "projection0": 0.015619617496220711,
+      "projection1": 0.02265584660822164,
+      "plane": 0.11967659457990955,
+      "region": 0.03129020204010632
+    }
+  },
+  {
+    "operator": 0,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.00549711394164218,
+    "rounding_bound_fractions": {
+      "residual": 0.04026040862248739,
+      "projection0": 0.01489456187958871,
+      "projection1": 0.020859061297263466,
+      "plane": 0.10707133806669183,
+      "region": 0.037055944349146414
+    }
+  },
+  {
+    "operator": 1,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0017523414063801426,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 1,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0014974730851807117,
+      "plane": 0.0,
+      "region": 0.0343109516710666
+    }
+  },
+  {
+    "operator": 1,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0014055033282609677,
+      "plane": 0.0,
+      "region": 0.03571563661169096
+    }
+  },
+  {
+    "operator": 1,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0015701127416147904,
+      "plane": 0.0,
+      "region": 0.03767426255030428
+    }
+  },
+  {
+    "operator": 1,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0018148753076076185,
+      "projection0": 0.00014944617983016459,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 1,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0011816212974492543,
+      "projection0": 0.00016528198590503638,
+      "plane": 0.12354430385398868,
+      "region": 0.034041698129981215
+    }
+  },
+  {
+    "operator": 1,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.001284041501478567,
+      "projection0": 0.0001244144323854323,
+      "plane": 0.11461532844480224,
+      "region": 0.042092925376462954
+    }
+  },
+  {
+    "operator": 1,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0011527548950923375,
+      "projection0": 0.00011200938335175417,
+      "plane": 0.11989413660784538,
+      "region": 0.030062548239174095
+    }
+  },
+  {
+    "operator": 1,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0019239282669703272,
+      "projection0": 0.00014944617983016459,
+      "projection1": 0.0002079815674682397,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 1,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0011205082357908516,
+      "projection0": 0.00016528198590503638,
+      "projection1": 0.00012910924828811503,
+      "plane": 0.09518193289257909,
+      "region": 0.03154644491724367
+    }
+  },
+  {
+    "operator": 1,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.001279238527226205,
+      "projection0": 0.0001244144323854323,
+      "projection1": 0.00011477735453769193,
+      "plane": 0.09720953618303148,
+      "region": 0.029668329511452728
+    }
+  },
+  {
+    "operator": 1,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0012704807765651647,
+      "projection0": 0.00011200938335175417,
+      "projection1": 0.00012117207842312563,
+      "plane": 0.09496816588699457,
+      "region": 0.038735718582543696
+    }
+  },
+  {
+    "operator": 1,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0016256975502825398,
+      "plane": 0.0,
+      "region": 0.049774899070623865
+    }
+  },
+  {
+    "operator": 1,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0011993856501490378,
+      "plane": 0.0,
+      "region": 0.01376631720761054
+    }
+  },
+  {
+    "operator": 1,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0011932405513725448,
+      "plane": 0.0,
+      "region": 0.029601269945794144
+    }
+  },
+  {
+    "operator": 1,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0011676335508319976,
+      "plane": 0.0,
+      "region": 0.027719511608483002
+    }
+  },
+  {
+    "operator": 1,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0014889116359858155,
+      "projection0": 0.0001544825523895712,
+      "plane": 0.0,
+      "region": 0.026822092336710773
+    }
+  },
+  {
+    "operator": 1,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.001152974280867711,
+      "projection0": 0.00013504476530859584,
+      "plane": 0.11415996708923426,
+      "region": 0.022226652945262323
+    }
+  },
+  {
+    "operator": 1,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0011131148366165318,
+      "projection0": 0.00012776158019087134,
+      "plane": 0.11851444773089677,
+      "region": 0.02195112895125271
+    }
+  },
+  {
+    "operator": 1,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.001140292969365525,
+      "projection0": 0.00011398266698222654,
+      "plane": 0.1219126519681642,
+      "region": 0.017525594906819025
+    }
+  },
+  {
+    "operator": 1,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0013528721303047173,
+      "projection0": 0.0001544825523895712,
+      "projection1": 0.0001676252733744235,
+      "plane": 0.0,
+      "region": 0.03260857179668328
+    }
+  },
+  {
+    "operator": 1,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0012859584005717147,
+      "projection0": 0.00013504476530859584,
+      "projection1": 0.00011833355235997617,
+      "plane": 0.09907412571023268,
+      "region": 0.018230757954601176
+    }
+  },
+  {
+    "operator": 1,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0012785943669330255,
+      "projection0": 0.00012776158019087134,
+      "projection1": 0.0001378538252593586,
+      "plane": 0.09661685629227626,
+      "region": 0.020420671122365446
+    }
+  },
+  {
+    "operator": 1,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0011064353155577202,
+      "projection0": 0.00011398266698222654,
+      "projection1": 0.00014511497592050547,
+      "plane": 0.0972699085159535,
+      "region": 0.019345256767998698
+    }
+  },
+  {
+    "operator": 2,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0019420715976894095,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 2,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0011982726770798913,
+      "plane": 0.0,
+      "region": 0.031301920885977795
+    }
+  },
+  {
+    "operator": 2,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0011972184296410082,
+      "plane": 0.0,
+      "region": 0.04599396828532694
+    }
+  },
+  {
+    "operator": 2,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.001154042290765008,
+      "plane": 0.0,
+      "region": 0.0459192442233135
+    }
+  },
+  {
+    "operator": 2,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0018760230070345141,
+      "projection0": 0.00017174351557894767,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 2,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0011754706796298804,
+      "projection0": 0.00016464309471134956,
+      "plane": 0.1223109930753733,
+      "region": 0.02725751141237416
+    }
+  },
+  {
+    "operator": 2,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0013195931005541425,
+      "projection0": 0.00010486763283771172,
+      "plane": 0.12353278494332653,
+      "region": 0.022942679780183713
+    }
+  },
+  {
+    "operator": 2,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0013888325923496184,
+      "projection0": 0.00017447323538887307,
+      "plane": 0.11714646405108817,
+      "region": 0.030046638132965608
+    }
+  },
+  {
+    "operator": 2,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.001507027570153483,
+      "projection0": 0.00017174351557894767,
+      "projection1": 0.0001682742614470853,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 2,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.001396538920406184,
+      "projection0": 0.00016464309471134956,
+      "projection1": 0.0001430504946870981,
+      "plane": 0.09394158957157833,
+      "region": 0.0266822909448449
+    }
+  },
+  {
+    "operator": 2,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0011899355717804295,
+      "projection0": 0.00010486763283771172,
+      "projection1": 0.00011263025643717944,
+      "plane": 0.09716214052974814,
+      "region": 0.028663161720550345
+    }
+  },
+  {
+    "operator": 2,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0015180003985105538,
+      "projection0": 0.00017447323538887307,
+      "projection1": 0.0001457290974094537,
+      "plane": 0.09657772119573654,
+      "region": 0.022070314317735294
+    }
+  },
+  {
+    "operator": 2,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0015190771643952784,
+      "plane": 0.0,
+      "region": 0.030946293753489864
+    }
+  },
+  {
+    "operator": 2,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0013454702405520345,
+      "plane": 0.0,
+      "region": 0.02370896735156555
+    }
+  },
+  {
+    "operator": 2,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0012384340297287699,
+      "plane": 0.0,
+      "region": 0.01784279925559298
+    }
+  },
+  {
+    "operator": 2,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.001239463743373621,
+      "plane": 0.0,
+      "region": 0.021828824425356767
+    }
+  },
+  {
+    "operator": 2,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0016988682505116102,
+      "projection0": 0.00019095156428967528,
+      "plane": 0.0,
+      "region": 0.03682100819110465
+    }
+  },
+  {
+    "operator": 2,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0013367024364438608,
+      "projection0": 0.00015711195847302947,
+      "plane": 0.12044846301342181,
+      "region": 0.02966451867520566
+    }
+  },
+  {
+    "operator": 2,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.001117026962000603,
+      "projection0": 0.00012266836888205556,
+      "plane": 0.11372208722823252,
+      "region": 0.020337624363601613
+    }
+  },
+  {
+    "operator": 2,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.001234778892346438,
+      "projection0": 9.78351547041893e-05,
+      "plane": 0.12062076233159935,
+      "region": 0.020200161790401294
+    }
+  },
+  {
+    "operator": 2,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0016677358728041517,
+      "projection0": 0.00019095156428967528,
+      "projection1": 0.00021155066241098928,
+      "plane": 0.0,
+      "region": 0.03480450513941631
+    }
+  },
+  {
+    "operator": 2,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0012063900146928376,
+      "projection0": 0.00015711195847302947,
+      "projection1": 0.00015004107414258238,
+      "plane": 0.09480329982758005,
+      "region": 0.043973802413681984
+    }
+  },
+  {
+    "operator": 2,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0011585314514940086,
+      "projection0": 0.00012266836888205556,
+      "projection1": 0.00011538704197217134,
+      "plane": 0.09512642597430195,
+      "region": 0.02647437005217637
+    }
+  },
+  {
+    "operator": 2,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0012036057375839318,
+      "projection0": 9.78351547041893e-05,
+      "projection1": 0.00010006664926593461,
+      "plane": 0.09556993699696999,
+      "region": 0.026751279115103905
+    }
+  },
+  {
+    "operator": 3,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0037270741724111894,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 3,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0029036251245847717,
+      "plane": 0.0,
+      "region": 0.04730520015979029
+    }
+  },
+  {
+    "operator": 3,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0027143969329298102,
+      "plane": 0.0,
+      "region": 0.029354285390382717
+    }
+  },
+  {
+    "operator": 3,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.003048752588610966,
+      "plane": 0.0,
+      "region": 0.031716178080908417
+    }
+  },
+  {
+    "operator": 3,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.003351556430731153,
+      "projection0": 0.0003721325347803219,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 3,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002707192494582563,
+      "projection0": 0.0003433697077552704,
+      "plane": 0.11842952603852457,
+      "region": 0.027226861368171616
+    }
+  },
+  {
+    "operator": 3,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0022500580195230625,
+      "projection0": 0.00029065598958009117,
+      "plane": 0.12006977157920719,
+      "region": 0.04540116280252053
+    }
+  },
+  {
+    "operator": 3,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0030400670686390086,
+      "projection0": 0.00027607209359064346,
+      "plane": 0.12038986352491661,
+      "region": 0.029120831247801758
+    }
+  },
+  {
+    "operator": 3,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.003847763214101061,
+      "projection0": 0.0003721325347803219,
+      "projection1": 0.0003409412148253618,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 3,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0028786446158444914,
+      "projection0": 0.0003433697077552704,
+      "projection1": 0.0003069111921947666,
+      "plane": 0.0968565096711071,
+      "region": 0.021290414438669136
+    }
+  },
+  {
+    "operator": 3,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0022480015672705746,
+      "projection0": 0.00029065598958009117,
+      "projection1": 0.00031340505144356826,
+      "plane": 0.09767811641893068,
+      "region": 0.0333424037589922
+    }
+  },
+  {
+    "operator": 3,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002472397594591398,
+      "projection0": 0.00027607209359064346,
+      "projection1": 0.00034600469959603964,
+      "plane": 0.09785043410280829,
+      "region": 0.02418286973896819
+    }
+  },
+  {
+    "operator": 3,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002811681268596451,
+      "plane": 0.0,
+      "region": 0.06010480143672202
+    }
+  },
+  {
+    "operator": 3,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0026383088499662786,
+      "plane": 0.0,
+      "region": 0.027502111465550632
+    }
+  },
+  {
+    "operator": 3,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0025479669619929176,
+      "plane": 0.0,
+      "region": 0.027839015393176136
+    }
+  },
+  {
+    "operator": 3,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0023868820972013467,
+      "plane": 0.0,
+      "region": 0.031312972605562955
+    }
+  },
+  {
+    "operator": 3,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002829016701991497,
+      "projection0": 0.0003552829904549912,
+      "plane": 0.0,
+      "region": 0.03407243709422675
+    }
+  },
+  {
+    "operator": 3,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0025368806388537074,
+      "projection0": 0.0003426775035358547,
+      "plane": 0.11280479220291768,
+      "region": 0.016935538175254148
+    }
+  },
+  {
+    "operator": 3,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002362514010171706,
+      "projection0": 0.0003204241210582196,
+      "plane": 0.1144575012216487,
+      "region": 0.018548659704608738
+    }
+  },
+  {
+    "operator": 3,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0024471805928717527,
+      "projection0": 0.0002863508715817243,
+      "plane": 0.11834535816748681,
+      "region": 0.02761764611561202
+    }
+  },
+  {
+    "operator": 3,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002965444911898934,
+      "projection0": 0.0003552829904549912,
+      "projection1": 0.00038351243909415337,
+      "plane": 0.0,
+      "region": 0.04368747196267786
+    }
+  },
+  {
+    "operator": 3,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002596556155753279,
+      "projection0": 0.0003426775035358547,
+      "projection1": 0.00025954639011289716,
+      "plane": 0.09072361196353201,
+      "region": 0.014888273530823877
+    }
+  },
+  {
+    "operator": 3,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002495634875577872,
+      "projection0": 0.0003204241210582196,
+      "projection1": 0.00021637671205672234,
+      "plane": 0.09483215012265606,
+      "region": 0.02344438433574108
+    }
+  },
+  {
+    "operator": 3,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.00231852506470141,
+      "projection0": 0.0002863508715817243,
+      "projection1": 0.0003418814597264988,
+      "plane": 0.09680632562005485,
+      "region": 0.01704827576740215
+    }
+  },
+  {
+    "operator": 4,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.003771048614215724,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 4,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002593328981561519,
+      "plane": 0.0,
+      "region": 0.05645212335455341
+    }
+  },
+  {
+    "operator": 4,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.003052866988569523,
+      "plane": 0.0,
+      "region": 0.05946876787991546
+    }
+  },
+  {
+    "operator": 4,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0027090158947193775,
+      "plane": 0.0,
+      "region": 0.058001058294450895
+    }
+  },
+  {
+    "operator": 4,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0036099102081897276,
+      "projection0": 0.0004601597804558668,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 4,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002942048734454401,
+      "projection0": 0.0003467160654361483,
+      "plane": 0.11891476343984436,
+      "region": 0.0454414060724103
+    }
+  },
+  {
+    "operator": 4,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002740958125614078,
+      "projection0": 0.0003756346401434808,
+      "plane": 0.12161088485435123,
+      "region": 0.04733909181049557
+    }
+  },
+  {
+    "operator": 4,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0026378333463137837,
+      "projection0": 0.0003214720421815189,
+      "plane": 0.12435990829425618,
+      "region": 0.033776587173440356
+    }
+  },
+  {
+    "operator": 4,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0035594157188103257,
+      "projection0": 0.0004601597804558668,
+      "projection1": 0.00038286718504188585,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 4,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0028513112858079173,
+      "projection0": 0.0003467160654361483,
+      "projection1": 0.0003103288248943443,
+      "plane": 0.09964890027156359,
+      "region": 0.02883315042013674
+    }
+  },
+  {
+    "operator": 4,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002788371136496966,
+      "projection0": 0.0003756346401434808,
+      "projection1": 0.00028386028213696704,
+      "plane": 0.09871191174649463,
+      "region": 0.03402634601263661
+    }
+  },
+  {
+    "operator": 4,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0023108353867213865,
+      "projection0": 0.0003214720421815189,
+      "projection1": 0.00033700411532188975,
+      "plane": 0.1007276708930486,
+      "region": 0.06308743215541564
+    }
+  },
+  {
+    "operator": 4,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0032190862893975683,
+      "plane": 0.0,
+      "region": 0.044021123773336994
+    }
+  },
+  {
+    "operator": 4,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0022046436903405764,
+      "plane": 0.0,
+      "region": 0.022781808609213607
+    }
+  },
+  {
+    "operator": 4,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0024676462165199725,
+      "plane": 0.0,
+      "region": 0.02494152756478928
+    }
+  },
+  {
+    "operator": 4,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002275416817811507,
+      "plane": 0.0,
+      "region": 0.030439484146954777
+    }
+  },
+  {
+    "operator": 4,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.003394236613702601,
+      "projection0": 0.00043898969531360935,
+      "plane": 0.0,
+      "region": 0.06034569717073796
+    }
+  },
+  {
+    "operator": 4,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0026519834889825156,
+      "projection0": 0.0003074155893549573,
+      "plane": 0.1188568421067123,
+      "region": 0.02333886872270319
+    }
+  },
+  {
+    "operator": 4,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0024809262236051228,
+      "projection0": 0.00028769118420176665,
+      "plane": 0.12439705286377663,
+      "region": 0.039046673176562484
+    }
+  },
+  {
+    "operator": 4,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0024609515884694935,
+      "projection0": 0.0003764965418393516,
+      "plane": 0.12323598122144201,
+      "region": 0.033123240737866926
+    }
+  },
+  {
+    "operator": 4,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.003426698638877254,
+      "projection0": 0.00043898969531360935,
+      "projection1": 0.0004693885523830927,
+      "plane": 0.0,
+      "region": 0.05687329535702179
+    }
+  },
+  {
+    "operator": 4,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002661935692394968,
+      "projection0": 0.0003074155893549573,
+      "projection1": 0.00031293618050732435,
+      "plane": 0.09650122271325423,
+      "region": 0.026851094995481682
+    }
+  },
+  {
+    "operator": 4,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0023571070733287487,
+      "projection0": 0.00028769118420176665,
+      "projection1": 0.0002436384089432194,
+      "plane": 0.099262990525035,
+      "region": 0.02658334880361049
+    }
+  },
+  {
+    "operator": 4,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0024781447117378395,
+      "projection0": 0.0003764965418393516,
+      "projection1": 0.0003536309992890456,
+      "plane": 0.09493337493285332,
+      "region": 0.03786155475650493
+    }
+  },
+  {
+    "operator": 5,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0817843280765213,
+    "rounding_bound_fractions": {
+      "residual": 0.0036294186032601863,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 5,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0817843280765213,
+    "rounding_bound_fractions": {
+      "residual": 0.002493998094402386,
+      "plane": 0.0,
+      "region": 0.048149197121846954
+    }
+  },
+  {
+    "operator": 5,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0817843280765213,
+    "rounding_bound_fractions": {
+      "residual": 0.0025188115209848413,
+      "plane": 0.0,
+      "region": 0.04648112346306787
+    }
+  },
+  {
+    "operator": 5,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0817843280765213,
+    "rounding_bound_fractions": {
+      "residual": 0.002589315950857904,
+      "plane": 0.0,
+      "region": 0.03252083524285827
+    }
+  },
+  {
+    "operator": 5,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0817843280765213,
+    "rounding_bound_fractions": {
+      "residual": 0.003769084001202462,
+      "projection0": 0.0010133467729240484,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 5,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0817843280765213,
+    "rounding_bound_fractions": {
+      "residual": 0.0026343889673516884,
+      "projection0": 0.0005678954265224946,
+      "plane": 0.12281132990587101,
+      "region": 0.03630316158973412
+    }
+  },
+  {
+    "operator": 5,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0817843280765213,
+    "rounding_bound_fractions": {
+      "residual": 0.0025235216595545502,
+      "projection0": 0.0005722316327785416,
+      "plane": 0.12223137674233153,
+      "region": 0.044174393143077056
+    }
+  },
+  {
+    "operator": 5,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0817843280765213,
+    "rounding_bound_fractions": {
+      "residual": 0.0024425605194010676,
+      "projection0": 0.000867335545123501,
+      "plane": 0.1197069031546394,
+      "region": 0.039857154744711826
+    }
+  },
+  {
+    "operator": 5,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0817843280765213,
+    "rounding_bound_fractions": {
+      "residual": 0.0034063504806850346,
+      "projection0": 0.0010133467729240484,
+      "projection1": 0.0012132900675003964,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 5,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0817843280765213,
+    "rounding_bound_fractions": {
+      "residual": 0.0028612532410299154,
+      "projection0": 0.0005678954265224946,
+      "projection1": 0.0009938616753714144,
+      "plane": 0.09653955407204617,
+      "region": 0.04570987636462897
+    }
+  },
+  {
+    "operator": 5,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0817843280765213,
+    "rounding_bound_fractions": {
+      "residual": 0.0026495516861112477,
+      "projection0": 0.0005722316327785416,
+      "projection1": 0.0008175067278371483,
+      "plane": 0.09914801590977554,
+      "region": 0.038958380162291396
+    }
+  },
+  {
+    "operator": 5,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0817843280765213,
+    "rounding_bound_fractions": {
+      "residual": 0.0025691052597002885,
+      "projection0": 0.000867335545123501,
+      "projection1": 0.0009940555277886914,
+      "plane": 0.09678672869609763,
+      "region": 0.03541617376615075
+    }
+  },
+  {
+    "operator": 5,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.024181296756928986,
+    "rounding_bound_fractions": {
+      "residual": 0.003117626244371963,
+      "plane": 0.0,
+      "region": 0.06848954500378278
+    }
+  },
+  {
+    "operator": 5,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.024181296756928986,
+    "rounding_bound_fractions": {
+      "residual": 0.0025750661908541927,
+      "plane": 0.0,
+      "region": 0.020818822124962492
+    }
+  },
+  {
+    "operator": 5,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.024181296756928986,
+    "rounding_bound_fractions": {
+      "residual": 0.0024015489426000205,
+      "plane": 0.0,
+      "region": 0.01911198906145467
+    }
+  },
+  {
+    "operator": 5,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.024181296756928986,
+    "rounding_bound_fractions": {
+      "residual": 0.0026408507446359798,
+      "plane": 0.0,
+      "region": 0.015365628916002814
+    }
+  },
+  {
+    "operator": 5,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.024181296756928986,
+    "rounding_bound_fractions": {
+      "residual": 0.003265958769312238,
+      "projection0": 0.000625792341307992,
+      "plane": 0.0,
+      "region": 0.03437070536142394
+    }
+  },
+  {
+    "operator": 5,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.024181296756928986,
+    "rounding_bound_fractions": {
+      "residual": 0.0022886731425648416,
+      "projection0": 0.0005525972882857285,
+      "plane": 0.11722135751836327,
+      "region": 0.01929444015645654
+    }
+  },
+  {
+    "operator": 5,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.024181296756928986,
+    "rounding_bound_fractions": {
+      "residual": 0.0023919579327661023,
+      "projection0": 0.00046441928383562535,
+      "plane": 0.12247513805479487,
+      "region": 0.015070714154840719
+    }
+  },
+  {
+    "operator": 5,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.024181296756928986,
+    "rounding_bound_fractions": {
+      "residual": 0.0028058452959651395,
+      "projection0": 0.0005003400622655012,
+      "plane": 0.12283831750674457,
+      "region": 0.02152452188743787
+    }
+  },
+  {
+    "operator": 5,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.024181296756928986,
+    "rounding_bound_fractions": {
+      "residual": 0.003120982490010566,
+      "projection0": 0.000625792341307992,
+      "projection1": 0.0006917796648081304,
+      "plane": 0.0,
+      "region": 0.04644969984082903
+    }
+  },
+  {
+    "operator": 5,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.024181296756928986,
+    "rounding_bound_fractions": {
+      "residual": 0.0026200519529911196,
+      "projection0": 0.0005525972882857285,
+      "projection1": 0.0006136973935232791,
+      "plane": 0.09535878945493992,
+      "region": 0.023147467676825965
+    }
+  },
+  {
+    "operator": 5,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.024181296756928986,
+    "rounding_bound_fractions": {
+      "residual": 0.0023432958527013392,
+      "projection0": 0.00046441928383562535,
+      "projection1": 0.00060645525375941,
+      "plane": 0.09494946335904345,
+      "region": 0.022940992927850387
+    }
+  },
+  {
+    "operator": 5,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.024181296756928986,
+    "rounding_bound_fractions": {
+      "residual": 0.0025949463556169425,
+      "projection0": 0.0005003400622655012,
+      "projection1": 0.0007887343537726816,
+      "plane": 0.09805097767785044,
+      "region": 0.02970969322927194
+    }
+  },
+  {
+    "operator": 6,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.003465528311175476,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 6,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002595650804571975,
+      "plane": 0.0,
+      "region": 0.041835275501353505
+    }
+  },
+  {
+    "operator": 6,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0027927536156524364,
+      "plane": 0.0,
+      "region": 0.0361737093161064
+    }
+  },
+  {
+    "operator": 6,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0027402667837459226,
+      "plane": 0.0,
+      "region": 0.05143720031948162
+    }
+  },
+  {
+    "operator": 6,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.003783915946698774,
+      "projection0": 0.00042844453347543125,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 6,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0024334586652778227,
+      "projection0": 0.00033626607697928584,
+      "plane": 0.12255693929832287,
+      "region": 0.04726836570571279
+    }
+  },
+  {
+    "operator": 6,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0026100599902197925,
+      "projection0": 0.00033895604729031344,
+      "plane": 0.11817555623763938,
+      "region": 0.042305704182654745
+    }
+  },
+  {
+    "operator": 6,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002979395407859579,
+      "projection0": 0.0003596135506195779,
+      "plane": 0.11905861021235539,
+      "region": 0.02632778742399833
+    }
+  },
+  {
+    "operator": 6,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0027152213004300266,
+      "projection0": 0.00042844453347543125,
+      "projection1": 0.00048115081620554446,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 6,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0025969059013469086,
+      "projection0": 0.00033626607697928584,
+      "projection1": 0.0003094317689184317,
+      "plane": 0.10158869660168816,
+      "region": 0.042389191942315246
+    }
+  },
+  {
+    "operator": 6,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0028302997886449797,
+      "projection0": 0.00033895604729031344,
+      "projection1": 0.00030575149557262845,
+      "plane": 0.09882608009599714,
+      "region": 0.03724018872849739
+    }
+  },
+  {
+    "operator": 6,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0025319945615982823,
+      "projection0": 0.0003596135506195779,
+      "projection1": 0.0003229973387822281,
+      "plane": 0.0952201862487331,
+      "region": 0.038943785274951306
+    }
+  },
+  {
+    "operator": 6,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0036189512525890443,
+      "plane": 0.0,
+      "region": 0.06617685947483896
+    }
+  },
+  {
+    "operator": 6,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0026380649686972126,
+      "plane": 0.0,
+      "region": 0.02666414074924652
+    }
+  },
+  {
+    "operator": 6,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0029446517883563767,
+      "plane": 0.0,
+      "region": 0.03929467865394668
+    }
+  },
+  {
+    "operator": 6,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0024536487405431517,
+      "plane": 0.0,
+      "region": 0.03843646915284199
+    }
+  },
+  {
+    "operator": 6,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.003738109584884733,
+      "projection0": 0.0004426364401158256,
+      "plane": 0.0,
+      "region": 0.04008437062669281
+    }
+  },
+  {
+    "operator": 6,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0031121584623641295,
+      "projection0": 0.0003078129453912921,
+      "plane": 0.11942705706836483,
+      "region": 0.01944611468806907
+    }
+  },
+  {
+    "operator": 6,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002416302555709069,
+      "projection0": 0.00028751913108563087,
+      "plane": 0.12190757417046474,
+      "region": 0.03743006820747751
+    }
+  },
+  {
+    "operator": 6,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002735641382726719,
+      "projection0": 0.0002792318854263258,
+      "plane": 0.11798611122474915,
+      "region": 0.028268534821998124
+    }
+  },
+  {
+    "operator": 6,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0037494223983139704,
+      "projection0": 0.0004426364401158256,
+      "projection1": 0.0003367060243919338,
+      "plane": 0.0,
+      "region": 0.04463413174669493
+    }
+  },
+  {
+    "operator": 6,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0028372511966929014,
+      "projection0": 0.0003078129453912921,
+      "projection1": 0.0004016988078103927,
+      "plane": 0.09274280763040951,
+      "region": 0.02480110171794395
+    }
+  },
+  {
+    "operator": 6,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0023996164000964926,
+      "projection0": 0.00028751913108563087,
+      "projection1": 0.0002549488321567562,
+      "plane": 0.09303467411183135,
+      "region": 0.032720533716762146
+    }
+  },
+  {
+    "operator": 6,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0026526458770934087,
+      "projection0": 0.0002792318854263258,
+      "projection1": 0.000326766086799753,
+      "plane": 0.09326235082734813,
+      "region": 0.03534567733307481
+    }
+  },
+  {
+    "operator": 7,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.08260318266093665,
+    "rounding_bound_fractions": {
+      "residual": 0.003329568921497987,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 7,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.08260318266093665,
+    "rounding_bound_fractions": {
+      "residual": 0.0028791698034819585,
+      "plane": 0.0,
+      "region": 0.03691959303924195
+    }
+  },
+  {
+    "operator": 7,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.08260318266093665,
+    "rounding_bound_fractions": {
+      "residual": 0.0031188351943770625,
+      "plane": 0.0,
+      "region": 0.03711149226753485
+    }
+  },
+  {
+    "operator": 7,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.08260318266093665,
+    "rounding_bound_fractions": {
+      "residual": 0.002810956973391566,
+      "plane": 0.0,
+      "region": 0.045804140491095637
+    }
+  },
+  {
+    "operator": 7,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.08260318266093665,
+    "rounding_bound_fractions": {
+      "residual": 0.0036253955832115264,
+      "projection0": 0.0008222751791933979,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 7,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.08260318266093665,
+    "rounding_bound_fractions": {
+      "residual": 0.002324019414914349,
+      "projection0": 0.0005755443191457746,
+      "plane": 0.12453264809206893,
+      "region": 0.030197281394602798
+    }
+  },
+  {
+    "operator": 7,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.08260318266093665,
+    "rounding_bound_fractions": {
+      "residual": 0.0025541593303704704,
+      "projection0": 0.0005325878207316116,
+      "plane": 0.12188084627794432,
+      "region": 0.03546304006833638
+    }
+  },
+  {
+    "operator": 7,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.08260318266093665,
+    "rounding_bound_fractions": {
+      "residual": 0.0029435094627847857,
+      "projection0": 0.0004400553856985974,
+      "plane": 0.12042427192246587,
+      "region": 0.05934306476483507
+    }
+  },
+  {
+    "operator": 7,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.08260318266093665,
+    "rounding_bound_fractions": {
+      "residual": 0.002891078636244676,
+      "projection0": 0.0008222751791933979,
+      "projection1": 0.0011942519958491912,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 7,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.08260318266093665,
+    "rounding_bound_fractions": {
+      "residual": 0.002833685403671648,
+      "projection0": 0.0005755443191457746,
+      "projection1": 0.0006324359516805836,
+      "plane": 0.09690034561514405,
+      "region": 0.033729864026344376
+    }
+  },
+  {
+    "operator": 7,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.08260318266093665,
+    "rounding_bound_fractions": {
+      "residual": 0.0024269331800987975,
+      "projection0": 0.0005325878207316116,
+      "projection1": 0.0010428645858124566,
+      "plane": 0.09823893900306573,
+      "region": 0.03971075050856668
+    }
+  },
+  {
+    "operator": 7,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.08260318266093665,
+    "rounding_bound_fractions": {
+      "residual": 0.0024542815527834163,
+      "projection0": 0.0004400553856985974,
+      "projection1": 0.0007559560670493754,
+      "plane": 0.0973175806771241,
+      "region": 0.03209509468949565
+    }
+  },
+  {
+    "operator": 7,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.02816838809405012,
+    "rounding_bound_fractions": {
+      "residual": 0.003689362849792847,
+      "plane": 0.0,
+      "region": 0.04233876262750699
+    }
+  },
+  {
+    "operator": 7,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.02816838809405012,
+    "rounding_bound_fractions": {
+      "residual": 0.0028962173736323178,
+      "plane": 0.0,
+      "region": 0.028095694976748287
+    }
+  },
+  {
+    "operator": 7,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.02816838809405012,
+    "rounding_bound_fractions": {
+      "residual": 0.0029297393542373896,
+      "plane": 0.0,
+      "region": 0.013656386487491618
+    }
+  },
+  {
+    "operator": 7,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.02816838809405012,
+    "rounding_bound_fractions": {
+      "residual": 0.0027489941529851483,
+      "plane": 0.0,
+      "region": 0.022895375818244225
+    }
+  },
+  {
+    "operator": 7,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.02816838809405012,
+    "rounding_bound_fractions": {
+      "residual": 0.003009414906218389,
+      "projection0": 0.0005071760538362193,
+      "plane": 0.0,
+      "region": 0.030032929551140276
+    }
+  },
+  {
+    "operator": 7,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.02816838809405012,
+    "rounding_bound_fractions": {
+      "residual": 0.002823545244725503,
+      "projection0": 0.000499062067093486,
+      "plane": 0.12961577066708846,
+      "region": 0.028325618020595612
+    }
+  },
+  {
+    "operator": 7,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.02816838809405012,
+    "rounding_bound_fractions": {
+      "residual": 0.0024880401220423514,
+      "projection0": 0.0004385753060040892,
+      "plane": 0.12025184593482122,
+      "region": 0.013822090018491018
+    }
+  },
+  {
+    "operator": 7,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.02816838809405012,
+    "rounding_bound_fractions": {
+      "residual": 0.002347405751848905,
+      "projection0": 0.00042091854169492004,
+      "plane": 0.11772587276884412,
+      "region": 0.027781635088458007
+    }
+  },
+  {
+    "operator": 7,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.02816838809405012,
+    "rounding_bound_fractions": {
+      "residual": 0.0031682136236652397,
+      "projection0": 0.0005071760538362193,
+      "projection1": 0.0008850470187402907,
+      "plane": 0.0,
+      "region": 0.04417033506785144
+    }
+  },
+  {
+    "operator": 7,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.02816838809405012,
+    "rounding_bound_fractions": {
+      "residual": 0.002269530444153132,
+      "projection0": 0.000499062067093486,
+      "projection1": 0.0006358317254813058,
+      "plane": 0.0952218944460284,
+      "region": 0.022052056944808673
+    }
+  },
+  {
+    "operator": 7,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.02816838809405012,
+    "rounding_bound_fractions": {
+      "residual": 0.002544266886267751,
+      "projection0": 0.0004385753060040892,
+      "projection1": 0.000574310222882088,
+      "plane": 0.09867198482290859,
+      "region": 0.01977700884363538
+    }
+  },
+  {
+    "operator": 7,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.02816838809405012,
+    "rounding_bound_fractions": {
+      "residual": 0.00265467967493173,
+      "projection0": 0.00042091854169492004,
+      "projection1": 0.0009118212417410171,
+      "plane": 0.09226804568943106,
+      "region": 0.01750182995080183
+    }
+  },
+  {
+    "operator": 8,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0033275718114539068,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 8,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002640234455060569,
+      "plane": 0.0,
+      "region": 0.04912733152621955
+    }
+  },
+  {
+    "operator": 8,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002623822629847791,
+      "plane": 0.0,
+      "region": 0.03893817986305162
+    }
+  },
+  {
+    "operator": 8,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0030968953454047887,
+      "plane": 0.0,
+      "region": 0.06029033291867049
+    }
+  },
+  {
+    "operator": 8,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.003881612923745836,
+      "projection0": 0.0004055990117718004,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 8,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0026066667703052615,
+      "projection0": 0.000434821325078895,
+      "plane": 0.11808801490018359,
+      "region": 0.037521721114592864
+    }
+  },
+  {
+    "operator": 8,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0027562092032719495,
+      "projection0": 0.0003794479269759062,
+      "plane": 0.12077262105104791,
+      "region": 0.04206914433385507
+    }
+  },
+  {
+    "operator": 8,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0030889689510908702,
+      "projection0": 0.00034170274649150857,
+      "plane": 0.12369608978189953,
+      "region": 0.04054740464159194
+    }
+  },
+  {
+    "operator": 8,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.003647238045415845,
+      "projection0": 0.0004055990117718004,
+      "projection1": 0.0005016049985725555,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 8,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002976619370933525,
+      "projection0": 0.000434821325078895,
+      "projection1": 0.0002973582533162694,
+      "plane": 0.09711741131543764,
+      "region": 0.06381663079674263
+    }
+  },
+  {
+    "operator": 8,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0027214093484893365,
+      "projection0": 0.0003794479269759062,
+      "projection1": 0.00024787755837393023,
+      "plane": 0.0934596663070329,
+      "region": 0.033152341820000604
+    }
+  },
+  {
+    "operator": 8,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0026234186167240024,
+      "projection0": 0.00034170274649150857,
+      "projection1": 0.00027943834620688804,
+      "plane": 0.09786505789236696,
+      "region": 0.04006445811606882
+    }
+  },
+  {
+    "operator": 8,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0029447819252681954,
+      "plane": 0.0,
+      "region": 0.04369624477354488
+    }
+  },
+  {
+    "operator": 8,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0027172446834012234,
+      "plane": 0.0,
+      "region": 0.016387607599768886
+    }
+  },
+  {
+    "operator": 8,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0029001987802815773,
+      "plane": 0.0,
+      "region": 0.029133083192115095
+    }
+  },
+  {
+    "operator": 8,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002910956386961389,
+      "plane": 0.0,
+      "region": 0.035014897186327
+    }
+  },
+  {
+    "operator": 8,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.00314867478129254,
+      "projection0": 0.0003941646934035445,
+      "plane": 0.0,
+      "region": 0.03511130930131076
+    }
+  },
+  {
+    "operator": 8,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0024705606653405315,
+      "projection0": 0.00033603527718711353,
+      "plane": 0.11752452502157812,
+      "region": 0.024575234199646762
+    }
+  },
+  {
+    "operator": 8,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0024151246228540277,
+      "projection0": 0.000327066128692953,
+      "plane": 0.12196743167795647,
+      "region": 0.02562393559867757
+    }
+  },
+  {
+    "operator": 8,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0025257565812100255,
+      "projection0": 0.00038001855526780486,
+      "plane": 0.12097672720167309,
+      "region": 0.030865549880278266
+    }
+  },
+  {
+    "operator": 8,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.00382458424825831,
+      "projection0": 0.0003941646934035445,
+      "projection1": 0.0003725953915070857,
+      "plane": 0.0,
+      "region": 0.04128387022146347
+    }
+  },
+  {
+    "operator": 8,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0024726993910085134,
+      "projection0": 0.00033603527718711353,
+      "projection1": 0.00027935043614547004,
+      "plane": 0.09370831295150926,
+      "region": 0.02234579055291112
+    }
+  },
+  {
+    "operator": 8,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0023362647284611107,
+      "projection0": 0.000327066128692953,
+      "projection1": 0.00023996617057557446,
+      "plane": 0.09601741132695812,
+      "region": 0.029600588667065924
+    }
+  },
+  {
+    "operator": 8,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0027473272986964286,
+      "projection0": 0.00038001855526780486,
+      "projection1": 0.00023808461192779365,
+      "plane": 0.10132408570486254,
+      "region": 0.019547805500739875
+    }
+  },
+  {
+    "operator": 9,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.08268464843946284,
+    "rounding_bound_fractions": {
+      "residual": 0.003590570639085779,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 9,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.08268464843946284,
+    "rounding_bound_fractions": {
+      "residual": 0.002533465595969422,
+      "plane": 0.0,
+      "region": 0.04846075105833599
+    }
+  },
+  {
+    "operator": 9,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.08268464843946284,
+    "rounding_bound_fractions": {
+      "residual": 0.0023021912307304867,
+      "plane": 0.0,
+      "region": 0.044349253332139876
+    }
+  },
+  {
+    "operator": 9,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.08268464843946284,
+    "rounding_bound_fractions": {
+      "residual": 0.002331614957452943,
+      "plane": 0.0,
+      "region": 0.028233151179849886
+    }
+  },
+  {
+    "operator": 9,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.08268464843946284,
+    "rounding_bound_fractions": {
+      "residual": 0.003747869632899529,
+      "projection0": 0.0006624504402119945,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 9,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.08268464843946284,
+    "rounding_bound_fractions": {
+      "residual": 0.0025313703282369986,
+      "projection0": 0.0005499125305756608,
+      "plane": 0.12314946771551126,
+      "region": 0.0413951446920661
+    }
+  },
+  {
+    "operator": 9,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.08268464843946284,
+    "rounding_bound_fractions": {
+      "residual": 0.0024909795250554014,
+      "projection0": 0.0005269828377468253,
+      "plane": 0.12437994008897187,
+      "region": 0.029969562613777135
+    }
+  },
+  {
+    "operator": 9,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.08268464843946284,
+    "rounding_bound_fractions": {
+      "residual": 0.0024890991547284877,
+      "projection0": 0.000507178732014433,
+      "plane": 0.12229692157992507,
+      "region": 0.04585734847902938
+    }
+  },
+  {
+    "operator": 9,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.08268464843946284,
+    "rounding_bound_fractions": {
+      "residual": 0.003433894718966529,
+      "projection0": 0.0006624504402119945,
+      "projection1": 0.0010189817068727452,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 9,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.08268464843946284,
+    "rounding_bound_fractions": {
+      "residual": 0.0026730417798079818,
+      "projection0": 0.0005499125305756608,
+      "projection1": 0.0010383387646923212,
+      "plane": 0.0937764856196939,
+      "region": 0.02508865659025645
+    }
+  },
+  {
+    "operator": 9,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.08268464843946284,
+    "rounding_bound_fractions": {
+      "residual": 0.0025944113621170508,
+      "projection0": 0.0005269828377468253,
+      "projection1": 0.0009614641873974141,
+      "plane": 0.09934563786485337,
+      "region": 0.04610289845638
+    }
+  },
+  {
+    "operator": 9,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.08268464843946284,
+    "rounding_bound_fractions": {
+      "residual": 0.002591777267032246,
+      "projection0": 0.000507178732014433,
+      "projection1": 0.0009295405081109706,
+      "plane": 0.09738420682528484,
+      "region": 0.04363782636990758
+    }
+  },
+  {
+    "operator": 9,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.031193030547561364,
+    "rounding_bound_fractions": {
+      "residual": 0.0035054445024162197,
+      "plane": 0.0,
+      "region": 0.05702833968973773
+    }
+  },
+  {
+    "operator": 9,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.031193030547561364,
+    "rounding_bound_fractions": {
+      "residual": 0.0025423969242952386,
+      "plane": 0.0,
+      "region": 0.02329046471041061
+    }
+  },
+  {
+    "operator": 9,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.031193030547561364,
+    "rounding_bound_fractions": {
+      "residual": 0.0030398343967617766,
+      "plane": 0.0,
+      "region": 0.019164485136371468
+    }
+  },
+  {
+    "operator": 9,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.031193030547561364,
+    "rounding_bound_fractions": {
+      "residual": 0.0026592403167930516,
+      "plane": 0.0,
+      "region": 0.036574176732276115
+    }
+  },
+  {
+    "operator": 9,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.031193030547561364,
+    "rounding_bound_fractions": {
+      "residual": 0.0035572089924645538,
+      "projection0": 0.0007738057994540859,
+      "plane": 0.0,
+      "region": 0.04861611242539656
+    }
+  },
+  {
+    "operator": 9,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.031193030547561364,
+    "rounding_bound_fractions": {
+      "residual": 0.002369205269500029,
+      "projection0": 0.00050896521750465,
+      "plane": 0.11675030647296666,
+      "region": 0.02846218560047137
+    }
+  },
+  {
+    "operator": 9,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.031193030547561364,
+    "rounding_bound_fractions": {
+      "residual": 0.002533912214448734,
+      "projection0": 0.0004258218066046491,
+      "plane": 0.11983327342115564,
+      "region": 0.020511446364732525
+    }
+  },
+  {
+    "operator": 9,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.031193030547561364,
+    "rounding_bound_fractions": {
+      "residual": 0.00256790063925135,
+      "projection0": 0.0004516495149204028,
+      "plane": 0.11858630649536726,
+      "region": 0.011729395780480179
+    }
+  },
+  {
+    "operator": 9,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.031193030547561364,
+    "rounding_bound_fractions": {
+      "residual": 0.003394738382196344,
+      "projection0": 0.0007738057994540859,
+      "projection1": 0.0010845869796545192,
+      "plane": 0.0,
+      "region": 0.05407199948937997
+    }
+  },
+  {
+    "operator": 9,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.031193030547561364,
+    "rounding_bound_fractions": {
+      "residual": 0.0025157999187423964,
+      "projection0": 0.00050896521750465,
+      "projection1": 0.0005759743282357442,
+      "plane": 0.09767104072053427,
+      "region": 0.016093530426584627
+    }
+  },
+  {
+    "operator": 9,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.031193030547561364,
+    "rounding_bound_fractions": {
+      "residual": 0.0025201842854233416,
+      "projection0": 0.0004258218066046491,
+      "projection1": 0.000509428733704196,
+      "plane": 0.09061955256862683,
+      "region": 0.02501247677506523
+    }
+  },
+  {
+    "operator": 9,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.031193030547561364,
+    "rounding_bound_fractions": {
+      "residual": 0.002554245204083646,
+      "projection0": 0.0004516495149204028,
+      "projection1": 0.0007262398495527548,
+      "plane": 0.09791460793499518,
+      "region": 0.023147513722778467
+    }
+  },
+  {
+    "operator": 10,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.003239960810135558,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 10,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0025028993137263997,
+      "plane": 0.0,
+      "region": 0.030814424206371902
+    }
+  },
+  {
+    "operator": 10,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0026951861429679465,
+      "plane": 0.0,
+      "region": 0.044889657474848736
+    }
+  },
+  {
+    "operator": 10,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0025205276593991107,
+      "plane": 0.0,
+      "region": 0.03847624378017731
+    }
+  },
+  {
+    "operator": 10,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.003264867777642014,
+      "projection0": 0.0004262551839407944,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 10,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.003124259401058785,
+      "projection0": 0.00030007335988994,
+      "plane": 0.11746318517114047,
+      "region": 0.019658551938514093
+    }
+  },
+  {
+    "operator": 10,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002538164769908256,
+      "projection0": 0.00025575125056449783,
+      "plane": 0.11733691969992989,
+      "region": 0.05098908448415217
+    }
+  },
+  {
+    "operator": 10,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0027645401642155754,
+      "projection0": 0.0002906075415489969,
+      "plane": 0.1214386525331538,
+      "region": 0.03783975033828841
+    }
+  },
+  {
+    "operator": 10,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.00365632296686703,
+      "projection0": 0.0004262551839407944,
+      "projection1": 0.00040428007244648596,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 10,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0022169908560907875,
+      "projection0": 0.00030007335988994,
+      "projection1": 0.00031306250535008173,
+      "plane": 0.0993083905985711,
+      "region": 0.023313552957719953
+    }
+  },
+  {
+    "operator": 10,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0025960232819290546,
+      "projection0": 0.00025575125056449783,
+      "projection1": 0.0003183585029771125,
+      "plane": 0.09294453445186038,
+      "region": 0.04532458946279895
+    }
+  },
+  {
+    "operator": 10,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002407859520213459,
+      "projection0": 0.0002906075415489969,
+      "projection1": 0.0003053542976658408,
+      "plane": 0.0923521384445491,
+      "region": 0.03677387447425488
+    }
+  },
+  {
+    "operator": 10,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0027119111334264465,
+      "plane": 0.0,
+      "region": 0.04659753464113321
+    }
+  },
+  {
+    "operator": 10,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0024441474145194264,
+      "plane": 0.0,
+      "region": 0.015547997225186957
+    }
+  },
+  {
+    "operator": 10,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0021983595337542617,
+      "plane": 0.0,
+      "region": 0.023739510704038787
+    }
+  },
+  {
+    "operator": 10,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002224980296060259,
+      "plane": 0.0,
+      "region": 0.027673888416949247
+    }
+  },
+  {
+    "operator": 10,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.003634910940551874,
+      "projection0": 0.0003505540482384097,
+      "plane": 0.0,
+      "region": 0.04407819602123085
+    }
+  },
+  {
+    "operator": 10,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0025690627689469326,
+      "projection0": 0.0002591721608046483,
+      "plane": 0.11789495180002148,
+      "region": 0.028090972187823724
+    }
+  },
+  {
+    "operator": 10,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0021765331346217266,
+      "projection0": 0.0002695144102728364,
+      "plane": 0.11381276486118465,
+      "region": 0.03451307475556413
+    }
+  },
+  {
+    "operator": 10,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0028156033087412408,
+      "projection0": 0.00029568494012168763,
+      "plane": 0.12399083013042596,
+      "region": 0.0167270391990237
+    }
+  },
+  {
+    "operator": 10,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.003724937845831242,
+      "projection0": 0.0003505540482384097,
+      "projection1": 0.0003577306846165388,
+      "plane": 0.0,
+      "region": 0.04670068915599922
+    }
+  },
+  {
+    "operator": 10,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0025527350308229826,
+      "projection0": 0.0002591721608046483,
+      "projection1": 0.00030199913758243026,
+      "plane": 0.10016382579882348,
+      "region": 0.022006741482044546
+    }
+  },
+  {
+    "operator": 10,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002347418227096444,
+      "projection0": 0.0002695144102728364,
+      "projection1": 0.000262226157741271,
+      "plane": 0.10146571128549553,
+      "region": 0.0225449331284053
+    }
+  },
+  {
+    "operator": 10,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.002571045855843442,
+      "projection0": 0.00029568494012168763,
+      "projection1": 0.00024266272290542843,
+      "plane": 0.09282516020931253,
+      "region": 0.022123532029001525
+    }
+  },
+  {
+    "operator": 11,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.007137762811891618,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 11,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005173243733654937,
+      "plane": 0.0,
+      "region": 0.027372371266797615
+    }
+  },
+  {
+    "operator": 11,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005432884900614427,
+      "plane": 0.0,
+      "region": 0.050901442618936456
+    }
+  },
+  {
+    "operator": 11,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005018227196356109,
+      "plane": 0.0,
+      "region": 0.03766576686941704
+    }
+  },
+  {
+    "operator": 11,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.007006742991575454,
+      "projection0": 0.0011062867808660296,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 11,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0053837365311586675,
+      "projection0": 0.0010023474555731632,
+      "plane": 0.12124739265826272,
+      "region": 0.028513778004910194
+    }
+  },
+  {
+    "operator": 11,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005372627425663742,
+      "projection0": 0.0006537813075047232,
+      "plane": 0.12139518533453045,
+      "region": 0.03952065536519078
+    }
+  },
+  {
+    "operator": 11,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.00545005668631054,
+      "projection0": 0.0008586796343265061,
+      "plane": 0.1257354205551168,
+      "region": 0.03928970821809174
+    }
+  },
+  {
+    "operator": 11,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.007587891029874347,
+      "projection0": 0.0011062867808660296,
+      "projection1": 0.0010716130183187871,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 11,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005551564931982413,
+      "projection0": 0.0010023474555731632,
+      "projection1": 0.0007120543086509723,
+      "plane": 0.09473463983483356,
+      "region": 0.04686580079549489
+    }
+  },
+  {
+    "operator": 11,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005060793322855663,
+      "projection0": 0.0006537813075047232,
+      "projection1": 0.0006612859207837121,
+      "plane": 0.09536532827228386,
+      "region": 0.03275972439682816
+    }
+  },
+  {
+    "operator": 11,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005119624583452471,
+      "projection0": 0.0008586796343265061,
+      "projection1": 0.0007264921643419173,
+      "plane": 0.09294119185758595,
+      "region": 0.042183058412670685
+    }
+  },
+  {
+    "operator": 11,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0073905364835536065,
+      "plane": 0.0,
+      "region": 0.03340686685436622
+    }
+  },
+  {
+    "operator": 11,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004911765441972254,
+      "plane": 0.0,
+      "region": 0.03766111947412398
+    }
+  },
+  {
+    "operator": 11,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0046154943997106,
+      "plane": 0.0,
+      "region": 0.04919057417410481
+    }
+  },
+  {
+    "operator": 11,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005123223842963101,
+      "plane": 0.0,
+      "region": 0.041387316250893466
+    }
+  },
+  {
+    "operator": 11,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.006690044890541455,
+      "projection0": 0.0013277678571060585,
+      "plane": 0.0,
+      "region": 0.02876459741586991
+    }
+  },
+  {
+    "operator": 11,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004861696857636389,
+      "projection0": 0.0006897620537279645,
+      "plane": 0.11983961998603762,
+      "region": 0.033117128252351684
+    }
+  },
+  {
+    "operator": 11,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004861303633057469,
+      "projection0": 0.0007585460505320776,
+      "plane": 0.11695720752952198,
+      "region": 0.04590506681532819
+    }
+  },
+  {
+    "operator": 11,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0053617417101752005,
+      "projection0": 0.0005928928413413151,
+      "plane": 0.12274241716731636,
+      "region": 0.03976962978215316
+    }
+  },
+  {
+    "operator": 11,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.007528584382737832,
+      "projection0": 0.0013277678571060585,
+      "projection1": 0.0013334472847464443,
+      "plane": 0.0,
+      "region": 0.05475351654434212
+    }
+  },
+  {
+    "operator": 11,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005796268148772339,
+      "projection0": 0.0006897620537279645,
+      "projection1": 0.0008935482254328022,
+      "plane": 0.10094994915457192,
+      "region": 0.024693980170593162
+    }
+  },
+  {
+    "operator": 11,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004707003280115607,
+      "projection0": 0.0007585460505320776,
+      "projection1": 0.0007000823558325102,
+      "plane": 0.09639690377498537,
+      "region": 0.041600094651951365
+    }
+  },
+  {
+    "operator": 11,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004562419974978899,
+      "projection0": 0.0005928928413413151,
+      "projection1": 0.0008159645340592827,
+      "plane": 0.09244007217543843,
+      "region": 0.024558424365626462
+    }
+  },
+  {
+    "operator": 12,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.08138945913692062,
+    "rounding_bound_fractions": {
+      "residual": 0.00725159869288294,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 12,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.08138945913692062,
+    "rounding_bound_fractions": {
+      "residual": 0.0042380964320894495,
+      "plane": 0.0,
+      "region": 0.04827967067461993
+    }
+  },
+  {
+    "operator": 12,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.08138945913692062,
+    "rounding_bound_fractions": {
+      "residual": 0.004851078666447291,
+      "plane": 0.0,
+      "region": 0.04451094212783806
+    }
+  },
+  {
+    "operator": 12,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.08138945913692062,
+    "rounding_bound_fractions": {
+      "residual": 0.004914303365809937,
+      "plane": 0.0,
+      "region": 0.037317733400378264
+    }
+  },
+  {
+    "operator": 12,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.08138945913692062,
+    "rounding_bound_fractions": {
+      "residual": 0.0070252646241992294,
+      "projection0": 0.0017170577333017192,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 12,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.08138945913692062,
+    "rounding_bound_fractions": {
+      "residual": 0.005056347480198217,
+      "projection0": 0.0015967052942382966,
+      "plane": 0.12148039362366374,
+      "region": 0.02587649620165071
+    }
+  },
+  {
+    "operator": 12,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.08138945913692062,
+    "rounding_bound_fractions": {
+      "residual": 0.004972011773701819,
+      "projection0": 0.0011922609982352487,
+      "plane": 0.12156233845594612,
+      "region": 0.02778708712918798
+    }
+  },
+  {
+    "operator": 12,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.08138945913692062,
+    "rounding_bound_fractions": {
+      "residual": 0.006311670620403183,
+      "projection0": 0.0011704181686325796,
+      "plane": 0.11597615923795064,
+      "region": 0.052389745163083555
+    }
+  },
+  {
+    "operator": 12,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.08138945913692062,
+    "rounding_bound_fractions": {
+      "residual": 0.0075396658965165035,
+      "projection0": 0.0017170577333017192,
+      "projection1": 0.0027280286778292844,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 12,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.08138945913692062,
+    "rounding_bound_fractions": {
+      "residual": 0.005348014329709737,
+      "projection0": 0.0015967052942382966,
+      "projection1": 0.0018679005937898322,
+      "plane": 0.0985495823785015,
+      "region": 0.050516544586866836
+    }
+  },
+  {
+    "operator": 12,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.08138945913692062,
+    "rounding_bound_fractions": {
+      "residual": 0.005259591835038652,
+      "projection0": 0.0011922609982352487,
+      "projection1": 0.001950941890858323,
+      "plane": 0.09721988139787652,
+      "region": 0.0530861053258557
+    }
+  },
+  {
+    "operator": 12,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.08138945913692062,
+    "rounding_bound_fractions": {
+      "residual": 0.005179640241319416,
+      "projection0": 0.0011704181686325796,
+      "projection1": 0.003133530085425198,
+      "plane": 0.09781473298554078,
+      "region": 0.030040786257634317
+    }
+  },
+  {
+    "operator": 12,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.020839474366744184,
+    "rounding_bound_fractions": {
+      "residual": 0.0076897813155329285,
+      "plane": 0.0,
+      "region": 0.047957346682797705
+    }
+  },
+  {
+    "operator": 12,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.020839474366744184,
+    "rounding_bound_fractions": {
+      "residual": 0.0049764843381257876,
+      "plane": 0.0,
+      "region": 0.019483709448300697
+    }
+  },
+  {
+    "operator": 12,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.020839474366744184,
+    "rounding_bound_fractions": {
+      "residual": 0.006661461264169721,
+      "plane": 0.0,
+      "region": 0.02409412932468054
+    }
+  },
+  {
+    "operator": 12,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.020839474366744184,
+    "rounding_bound_fractions": {
+      "residual": 0.005697240505798985,
+      "plane": 0.0,
+      "region": 0.02222469391566388
+    }
+  },
+  {
+    "operator": 12,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.020839474366744184,
+    "rounding_bound_fractions": {
+      "residual": 0.006501188596679811,
+      "projection0": 0.0015979734816806163,
+      "plane": 0.0,
+      "region": 0.055115449645788545
+    }
+  },
+  {
+    "operator": 12,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.020839474366744184,
+    "rounding_bound_fractions": {
+      "residual": 0.005543088376933475,
+      "projection0": 0.001279153260231281,
+      "plane": 0.11999159182491893,
+      "region": 0.0325116198473261
+    }
+  },
+  {
+    "operator": 12,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.020839474366744184,
+    "rounding_bound_fractions": {
+      "residual": 0.005318685156273149,
+      "projection0": 0.0011326508296747037,
+      "plane": 0.12145472203869014,
+      "region": 0.015316516464313085
+    }
+  },
+  {
+    "operator": 12,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.020839474366744184,
+    "rounding_bound_fractions": {
+      "residual": 0.004972396730970782,
+      "projection0": 0.001084402581410622,
+      "plane": 0.12070766537875265,
+      "region": 0.024960695775215126
+    }
+  },
+  {
+    "operator": 12,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.020839474366744184,
+    "rounding_bound_fractions": {
+      "residual": 0.007726653668664022,
+      "projection0": 0.0015979734816806163,
+      "projection1": 0.001764332549240811,
+      "plane": 0.0,
+      "region": 0.07467892320743294
+    }
+  },
+  {
+    "operator": 12,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.020839474366744184,
+    "rounding_bound_fractions": {
+      "residual": 0.00706283572967663,
+      "projection0": 0.001279153260231281,
+      "projection1": 0.0014707544158997121,
+      "plane": 0.09375016663546033,
+      "region": 0.021855011921304287
+    }
+  },
+  {
+    "operator": 12,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.020839474366744184,
+    "rounding_bound_fractions": {
+      "residual": 0.005127220105876842,
+      "projection0": 0.0011326508296747037,
+      "projection1": 0.001382454135618386,
+      "plane": 0.10043387017294378,
+      "region": 0.016933148779272315
+    }
+  },
+  {
+    "operator": 12,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.020839474366744184,
+    "rounding_bound_fractions": {
+      "residual": 0.005021426913200869,
+      "projection0": 0.001084402581410622,
+      "projection1": 0.0016754557615227404,
+      "plane": 0.10251618529042544,
+      "region": 0.021734662195644114
+    }
+  },
+  {
+    "operator": 13,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.00799458340619191,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 13,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005171441782073029,
+      "plane": 0.0,
+      "region": 0.02888896377489202
+    }
+  },
+  {
+    "operator": 13,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.00506898112680675,
+      "plane": 0.0,
+      "region": 0.06412202951485374
+    }
+  },
+  {
+    "operator": 13,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004879456685955022,
+      "plane": 0.0,
+      "region": 0.029044111332711106
+    }
+  },
+  {
+    "operator": 13,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.007510454548977972,
+      "projection0": 0.0012833903047730472,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 13,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004587885373679854,
+      "projection0": 0.0009879695294505396,
+      "plane": 0.12377262881579318,
+      "region": 0.03408887237718439
+    }
+  },
+  {
+    "operator": 13,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005483124218733585,
+      "projection0": 0.0007150955106041032,
+      "plane": 0.11984529909194204,
+      "region": 0.04987623854670408
+    }
+  },
+  {
+    "operator": 13,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005347787949583163,
+      "projection0": 0.0010107957892532297,
+      "plane": 0.11906692199217225,
+      "region": 0.035108746867870105
+    }
+  },
+  {
+    "operator": 13,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.007459789110806209,
+      "projection0": 0.0012833903047730472,
+      "projection1": 0.0010159239416296934,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 13,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005211446900402679,
+      "projection0": 0.0009879695294505396,
+      "projection1": 0.0011318955463937757,
+      "plane": 0.09509052186147364,
+      "region": 0.028849158914140888
+    }
+  },
+  {
+    "operator": 13,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005177440674467928,
+      "projection0": 0.0007150955106041032,
+      "projection1": 0.000868652560262733,
+      "plane": 0.09949268049033004,
+      "region": 0.05547835342311089
+    }
+  },
+  {
+    "operator": 13,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004974530624160363,
+      "projection0": 0.0010107957892532297,
+      "projection1": 0.0007325090228881198,
+      "plane": 0.10398000982671748,
+      "region": 0.05140595374752261
+    }
+  },
+  {
+    "operator": 13,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.006338413533898122,
+      "plane": 0.0,
+      "region": 0.0296282334427894
+    }
+  },
+  {
+    "operator": 13,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005189948906584052,
+      "plane": 0.0,
+      "region": 0.04357872488651744
+    }
+  },
+  {
+    "operator": 13,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005111777177391129,
+      "plane": 0.0,
+      "region": 0.03097686676800487
+    }
+  },
+  {
+    "operator": 13,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005607619313181648,
+      "plane": 0.0,
+      "region": 0.022505763494861216
+    }
+  },
+  {
+    "operator": 13,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0073375590914949535,
+      "projection0": 0.0010401673882486791,
+      "plane": 0.0,
+      "region": 0.053540267406313825
+    }
+  },
+  {
+    "operator": 13,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005263710053709348,
+      "projection0": 0.000727587461375757,
+      "plane": 0.12095180520697883,
+      "region": 0.021133475668145198
+    }
+  },
+  {
+    "operator": 13,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005747497154715962,
+      "projection0": 0.0007973863270055435,
+      "plane": 0.12718424313322693,
+      "region": 0.04809167729923032
+    }
+  },
+  {
+    "operator": 13,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005283788059882235,
+      "projection0": 0.0006926639579004547,
+      "plane": 0.1258159083944139,
+      "region": 0.016806892344100745
+    }
+  },
+  {
+    "operator": 13,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0070064443577289,
+      "projection0": 0.0010401673882486791,
+      "projection1": 0.0012763971172599412,
+      "plane": 0.0,
+      "region": 0.05209766935599379
+    }
+  },
+  {
+    "operator": 13,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.00477007415667473,
+      "projection0": 0.000727587461375757,
+      "projection1": 0.0007206790647191757,
+      "plane": 0.0963323835834147,
+      "region": 0.023052711919692142
+    }
+  },
+  {
+    "operator": 13,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005362140630437283,
+      "projection0": 0.0007973863270055435,
+      "projection1": 0.0008091320070501632,
+      "plane": 0.09811449749510852,
+      "region": 0.038838252471370516
+    }
+  },
+  {
+    "operator": 13,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005160538757865947,
+      "projection0": 0.0006926639579004547,
+      "projection1": 0.0007009410632064114,
+      "plane": 0.09480654460801657,
+      "region": 0.026996209986894955
+    }
+  },
+  {
+    "operator": 14,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.08292604662928399,
+    "rounding_bound_fractions": {
+      "residual": 0.00660132686726148,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 14,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.08292604662928399,
+    "rounding_bound_fractions": {
+      "residual": 0.005108583332091378,
+      "plane": 0.0,
+      "region": 0.04825874214783972
+    }
+  },
+  {
+    "operator": 14,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.08292604662928399,
+    "rounding_bound_fractions": {
+      "residual": 0.005756884097763986,
+      "plane": 0.0,
+      "region": 0.032660598869727026
+    }
+  },
+  {
+    "operator": 14,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.08292604662928399,
+    "rounding_bound_fractions": {
+      "residual": 0.005631113530280938,
+      "plane": 0.0,
+      "region": 0.02796817270681564
+    }
+  },
+  {
+    "operator": 14,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.08292604662928399,
+    "rounding_bound_fractions": {
+      "residual": 0.006402008786168973,
+      "projection0": 0.0015917905960144139,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 14,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.08292604662928399,
+    "rounding_bound_fractions": {
+      "residual": 0.005681171169007637,
+      "projection0": 0.0011881639347563323,
+      "plane": 0.1215323196172468,
+      "region": 0.0363276603094477
+    }
+  },
+  {
+    "operator": 14,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.08292604662928399,
+    "rounding_bound_fractions": {
+      "residual": 0.005724402394468919,
+      "projection0": 0.001595873526919237,
+      "plane": 0.11965760803156998,
+      "region": 0.02871595986355292
+    }
+  },
+  {
+    "operator": 14,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.08292604662928399,
+    "rounding_bound_fractions": {
+      "residual": 0.0062116566733679485,
+      "projection0": 0.0010463291057644171,
+      "plane": 0.12069224410614647,
+      "region": 0.03231760813273283
+    }
+  },
+  {
+    "operator": 14,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.08292604662928399,
+    "rounding_bound_fractions": {
+      "residual": 0.007706638656980414,
+      "projection0": 0.0015917905960144139,
+      "projection1": 0.0026631608724618965,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 14,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.08292604662928399,
+    "rounding_bound_fractions": {
+      "residual": 0.00540911714926121,
+      "projection0": 0.0011881639347563323,
+      "projection1": 0.0028993379136433885,
+      "plane": 0.09664239334756065,
+      "region": 0.04165351384715781
+    }
+  },
+  {
+    "operator": 14,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.08292604662928399,
+    "rounding_bound_fractions": {
+      "residual": 0.005092597982817407,
+      "projection0": 0.001595873526919237,
+      "projection1": 0.002773282986890166,
+      "plane": 0.09593569795565199,
+      "region": 0.0332849242693401
+    }
+  },
+  {
+    "operator": 14,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.08292604662928399,
+    "rounding_bound_fractions": {
+      "residual": 0.005048571744233001,
+      "projection0": 0.0010463291057644171,
+      "projection1": 0.0023900124580142636,
+      "plane": 0.09642272413911786,
+      "region": 0.03287346477892252
+    }
+  },
+  {
+    "operator": 14,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.024158692896223317,
+    "rounding_bound_fractions": {
+      "residual": 0.007072738893421287,
+      "plane": 0.0,
+      "region": 0.03873832810618208
+    }
+  },
+  {
+    "operator": 14,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.024158692896223317,
+    "rounding_bound_fractions": {
+      "residual": 0.005184638871876488,
+      "plane": 0.0,
+      "region": 0.015596963372657847
+    }
+  },
+  {
+    "operator": 14,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.024158692896223317,
+    "rounding_bound_fractions": {
+      "residual": 0.005716875597205487,
+      "plane": 0.0,
+      "region": 0.015622515628800791
+    }
+  },
+  {
+    "operator": 14,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.024158692896223317,
+    "rounding_bound_fractions": {
+      "residual": 0.005916785055869555,
+      "plane": 0.0,
+      "region": 0.020116104182483285
+    }
+  },
+  {
+    "operator": 14,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.024158692896223317,
+    "rounding_bound_fractions": {
+      "residual": 0.006429316904369173,
+      "projection0": 0.0018375525542766251,
+      "plane": 0.0,
+      "region": 0.03994419737920907
+    }
+  },
+  {
+    "operator": 14,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.024158692896223317,
+    "rounding_bound_fractions": {
+      "residual": 0.00538333604212184,
+      "projection0": 0.0010736070200377586,
+      "plane": 0.12489364610134684,
+      "region": 0.028643190918530705
+    }
+  },
+  {
+    "operator": 14,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.024158692896223317,
+    "rounding_bound_fractions": {
+      "residual": 0.004975463343963728,
+      "projection0": 0.0011766749612087748,
+      "plane": 0.11496683145759229,
+      "region": 0.026707182862655353
+    }
+  },
+  {
+    "operator": 14,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.024158692896223317,
+    "rounding_bound_fractions": {
+      "residual": 0.005843429402592482,
+      "projection0": 0.0013967944173521457,
+      "plane": 0.11865527198293271,
+      "region": 0.02078675511397579
+    }
+  },
+  {
+    "operator": 14,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.024158692896223317,
+    "rounding_bound_fractions": {
+      "residual": 0.006999269825167564,
+      "projection0": 0.0018375525542766251,
+      "projection1": 0.001621646247411361,
+      "plane": 0.0,
+      "region": 0.03826773852531075
+    }
+  },
+  {
+    "operator": 14,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.024158692896223317,
+    "rounding_bound_fractions": {
+      "residual": 0.004593588770209533,
+      "projection0": 0.0010736070200377586,
+      "projection1": 0.002083834428084516,
+      "plane": 0.09688087932409,
+      "region": 0.024280036039725464
+    }
+  },
+  {
+    "operator": 14,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.024158692896223317,
+    "rounding_bound_fractions": {
+      "residual": 0.005267323921461186,
+      "projection0": 0.0011766749612087748,
+      "projection1": 0.001699486030988121,
+      "plane": 0.10337144485166357,
+      "region": 0.013994414462426923
+    }
+  },
+  {
+    "operator": 14,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.024158692896223317,
+    "rounding_bound_fractions": {
+      "residual": 0.005033122032749887,
+      "projection0": 0.0013967944173521457,
+      "projection1": 0.001949572114362214,
+      "plane": 0.095977468760224,
+      "region": 0.017703993559569725
+    }
+  },
+  {
+    "operator": 15,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0077629500675483,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 15,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005080366267947082,
+      "plane": 0.0,
+      "region": 0.0418936020222719
+    }
+  },
+  {
+    "operator": 15,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004832521831919938,
+      "plane": 0.0,
+      "region": 0.0403735252796476
+    }
+  },
+  {
+    "operator": 15,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005329108811375122,
+      "plane": 0.0,
+      "region": 0.030058177516094974
+    }
+  },
+  {
+    "operator": 15,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.007291244348475836,
+      "projection0": 0.0011753707341573313,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 15,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005338812789141832,
+      "projection0": 0.0010350691499640277,
+      "plane": 0.12208409392758943,
+      "region": 0.06324510903073864
+    }
+  },
+  {
+    "operator": 15,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005048758941947786,
+      "projection0": 0.000873547272030151,
+      "plane": 0.12571949186408796,
+      "region": 0.03254627463190693
+    }
+  },
+  {
+    "operator": 15,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.00522040673276366,
+      "projection0": 0.0007813083179767349,
+      "plane": 0.12105039755991828,
+      "region": 0.03926430583664775
+    }
+  },
+  {
+    "operator": 15,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.007396044273163386,
+      "projection0": 0.0011753707341573313,
+      "projection1": 0.0009724346901336132,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 15,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004885199926515862,
+      "projection0": 0.0010350691499640277,
+      "projection1": 0.0008596984393263211,
+      "plane": 0.09454485309695401,
+      "region": 0.03776736917121658
+    }
+  },
+  {
+    "operator": 15,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005528058353166366,
+      "projection0": 0.000873547272030151,
+      "projection1": 0.0007511151049788099,
+      "plane": 0.09712217693693527,
+      "region": 0.045703569439060114
+    }
+  },
+  {
+    "operator": 15,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.006314107732332408,
+      "projection0": 0.0007813083179767349,
+      "projection1": 0.0006001400698699963,
+      "plane": 0.09631022801218651,
+      "region": 0.026366647958649472
+    }
+  },
+  {
+    "operator": 15,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.007310475931772886,
+      "plane": 0.0,
+      "region": 0.04833841683279475
+    }
+  },
+  {
+    "operator": 15,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.00582022295860544,
+      "plane": 0.0,
+      "region": 0.025698016936529525
+    }
+  },
+  {
+    "operator": 15,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005154464166454121,
+      "plane": 0.0,
+      "region": 0.03039068199474776
+    }
+  },
+  {
+    "operator": 15,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005981661858851132,
+      "plane": 0.0,
+      "region": 0.029674881190312682
+    }
+  },
+  {
+    "operator": 15,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.007031625262558734,
+      "projection0": 0.0013594034802588526,
+      "plane": 0.0,
+      "region": 0.06757816965526381
+    }
+  },
+  {
+    "operator": 15,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005290320962136234,
+      "projection0": 0.0007580945166931067,
+      "plane": 0.12087538812808286,
+      "region": 0.05543174806125331
+    }
+  },
+  {
+    "operator": 15,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.00635606340252032,
+      "projection0": 0.000791114136820283,
+      "plane": 0.12500975591600924,
+      "region": 0.027939734845243397
+    }
+  },
+  {
+    "operator": 15,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005740965095852203,
+      "projection0": 0.0008303035939234009,
+      "plane": 0.12127576657249835,
+      "region": 0.02360884350172773
+    }
+  },
+  {
+    "operator": 15,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.007111364943624651,
+      "projection0": 0.0013594034802588526,
+      "projection1": 0.0009208479330517091,
+      "plane": 0.0,
+      "region": 0.03421146052190291
+    }
+  },
+  {
+    "operator": 15,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004579873840853462,
+      "projection0": 0.0007580945166931067,
+      "projection1": 0.0008673086228036105,
+      "plane": 0.09541991252507398,
+      "region": 0.024500325305271027
+    }
+  },
+  {
+    "operator": 15,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004883216849742671,
+      "projection0": 0.000791114136820283,
+      "projection1": 0.0006163478094747122,
+      "plane": 0.1002880923884304,
+      "region": 0.021744133205957188
+    }
+  },
+  {
+    "operator": 15,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004508050005515623,
+      "projection0": 0.0008303035939234009,
+      "projection1": 0.0008770312820021235,
+      "plane": 0.10024771510330009,
+      "region": 0.027901621129859736
+    }
+  },
+  {
+    "operator": 16,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.07978209599882405,
+    "rounding_bound_fractions": {
+      "residual": 0.006282736058690534,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 16,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.07978209599882405,
+    "rounding_bound_fractions": {
+      "residual": 0.005668764104261094,
+      "plane": 0.0,
+      "region": 0.039981174721371825
+    }
+  },
+  {
+    "operator": 16,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.07978209599882405,
+    "rounding_bound_fractions": {
+      "residual": 0.004891941917543053,
+      "plane": 0.0,
+      "region": 0.031974198263799346
+    }
+  },
+  {
+    "operator": 16,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.07978209599882405,
+    "rounding_bound_fractions": {
+      "residual": 0.005227070882868198,
+      "plane": 0.0,
+      "region": 0.038826285009558786
+    }
+  },
+  {
+    "operator": 16,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.07978209599882405,
+    "rounding_bound_fractions": {
+      "residual": 0.006950033517594873,
+      "projection0": 0.001738552108878277,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 16,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.07978209599882405,
+    "rounding_bound_fractions": {
+      "residual": 0.005397138801501567,
+      "projection0": 0.0013428500117686078,
+      "plane": 0.11645928237965125,
+      "region": 0.035268316352042854
+    }
+  },
+  {
+    "operator": 16,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.07978209599882405,
+    "rounding_bound_fractions": {
+      "residual": 0.004962098465878911,
+      "projection0": 0.0016090751307335826,
+      "plane": 0.1219991196160041,
+      "region": 0.04294795022254173
+    }
+  },
+  {
+    "operator": 16,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.07978209599882405,
+    "rounding_bound_fractions": {
+      "residual": 0.005348461038263641,
+      "projection0": 0.0010832684784945062,
+      "plane": 0.12079675742375225,
+      "region": 0.05266337450137152
+    }
+  },
+  {
+    "operator": 16,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.07978209599882405,
+    "rounding_bound_fractions": {
+      "residual": 0.007411874050408877,
+      "projection0": 0.001738552108878277,
+      "projection1": 0.002188879730892941,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 16,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.07978209599882405,
+    "rounding_bound_fractions": {
+      "residual": 0.005757886496441774,
+      "projection0": 0.0013428500117686078,
+      "projection1": 0.001905343357660686,
+      "plane": 0.11059758756948154,
+      "region": 0.032575741110703736
+    }
+  },
+  {
+    "operator": 16,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.07978209599882405,
+    "rounding_bound_fractions": {
+      "residual": 0.005190076585349409,
+      "projection0": 0.0016090751307335826,
+      "projection1": 0.0014687027401034994,
+      "plane": 0.09862628263610675,
+      "region": 0.04683136668082671
+    }
+  },
+  {
+    "operator": 16,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.07978209599882405,
+    "rounding_bound_fractions": {
+      "residual": 0.0059720347032668954,
+      "projection0": 0.0010832684784945062,
+      "projection1": 0.002055625177219764,
+      "plane": 0.09980798371162905,
+      "region": 0.034548726339994965
+    }
+  },
+  {
+    "operator": 16,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.021956792924894955,
+    "rounding_bound_fractions": {
+      "residual": 0.006423842515253742,
+      "plane": 0.0,
+      "region": 0.06038591069389134
+    }
+  },
+  {
+    "operator": 16,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.021956792924894955,
+    "rounding_bound_fractions": {
+      "residual": 0.005876488450648087,
+      "plane": 0.0,
+      "region": 0.021026896695670594
+    }
+  },
+  {
+    "operator": 16,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.021956792924894955,
+    "rounding_bound_fractions": {
+      "residual": 0.006023947465236365,
+      "plane": 0.0,
+      "region": 0.023841641936769152
+    }
+  },
+  {
+    "operator": 16,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.021956792924894955,
+    "rounding_bound_fractions": {
+      "residual": 0.005640227384914611,
+      "plane": 0.0,
+      "region": 0.021828978560933635
+    }
+  },
+  {
+    "operator": 16,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.021956792924894955,
+    "rounding_bound_fractions": {
+      "residual": 0.006733481503763045,
+      "projection0": 0.0013191265047746792,
+      "plane": 0.0,
+      "region": 0.03836421680889283
+    }
+  },
+  {
+    "operator": 16,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.021956792924894955,
+    "rounding_bound_fractions": {
+      "residual": 0.005296608502858698,
+      "projection0": 0.0016965143541264782,
+      "plane": 0.12119179018543988,
+      "region": 0.011928062303575682
+    }
+  },
+  {
+    "operator": 16,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.021956792924894955,
+    "rounding_bound_fractions": {
+      "residual": 0.004823668978025922,
+      "projection0": 0.0013253767818969557,
+      "plane": 0.12340249232823321,
+      "region": 0.02307041675357493
+    }
+  },
+  {
+    "operator": 16,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.021956792924894955,
+    "rounding_bound_fractions": {
+      "residual": 0.004812719292403036,
+      "projection0": 0.0009399341754665358,
+      "plane": 0.12094566141093237,
+      "region": 0.016071317091407814
+    }
+  },
+  {
+    "operator": 16,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.021956792924894955,
+    "rounding_bound_fractions": {
+      "residual": 0.005645686083247403,
+      "projection0": 0.0013191265047746792,
+      "projection1": 0.0022125465864217693,
+      "plane": 0.0,
+      "region": 0.04880547625745622
+    }
+  },
+  {
+    "operator": 16,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.021956792924894955,
+    "rounding_bound_fractions": {
+      "residual": 0.0053735283883576,
+      "projection0": 0.0016965143541264782,
+      "projection1": 0.0013751139209899888,
+      "plane": 0.10157834872872923,
+      "region": 0.009097530796471315
+    }
+  },
+  {
+    "operator": 16,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.021956792924894955,
+    "rounding_bound_fractions": {
+      "residual": 0.004967742476773267,
+      "projection0": 0.0013253767818969557,
+      "projection1": 0.0016650406970282281,
+      "plane": 0.09436369153398873,
+      "region": 0.019923352296350588
+    }
+  },
+  {
+    "operator": 16,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.021956792924894955,
+    "rounding_bound_fractions": {
+      "residual": 0.0052117877316540445,
+      "projection0": 0.0009399341754665358,
+      "projection1": 0.0014661480498596498,
+      "plane": 0.10015093871680472,
+      "region": 0.01712507129014476
+    }
+  },
+  {
+    "operator": 17,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.007135824869863556,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 17,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005446512997213958,
+      "plane": 0.0,
+      "region": 0.03317428744572116
+    }
+  },
+  {
+    "operator": 17,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005177384749202932,
+      "plane": 0.0,
+      "region": 0.03237475177625068
+    }
+  },
+  {
+    "operator": 17,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004462727528472556,
+      "plane": 0.0,
+      "region": 0.034242596477293205
+    }
+  },
+  {
+    "operator": 17,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.007389422915858305,
+      "projection0": 0.0013622693282235954,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 17,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004839693529046802,
+      "projection0": 0.0009684313281999358,
+      "plane": 0.14616578000861766,
+      "region": 0.02782321475485094
+    }
+  },
+  {
+    "operator": 17,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004770931817329048,
+      "projection0": 0.0007863134578655281,
+      "plane": 0.15252753283481343,
+      "region": 0.047373207547353094
+    }
+  },
+  {
+    "operator": 17,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004451117485475968,
+      "projection0": 0.0009208201360261572,
+      "plane": 0.1640354181077213,
+      "region": 0.04763380122268639
+    }
+  },
+  {
+    "operator": 17,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.006718960739123624,
+      "projection0": 0.0013622693282235954,
+      "projection1": 0.001558302438994706,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 17,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.00549004456648985,
+      "projection0": 0.0009684313281999358,
+      "projection1": 0.0007031280160857238,
+      "plane": 0.15910117829832654,
+      "region": 0.026256045528555875
+    }
+  },
+  {
+    "operator": 17,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004572677579278393,
+      "projection0": 0.0007863134578655281,
+      "projection1": 0.0007557041737430691,
+      "plane": 0.16723931958825558,
+      "region": 0.03639830032997309
+    }
+  },
+  {
+    "operator": 17,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0055801635191994724,
+      "projection0": 0.0009208201360261572,
+      "projection1": 0.0006259680461655426,
+      "plane": 0.13297790417215163,
+      "region": 0.039261917696802255
+    }
+  },
+  {
+    "operator": 17,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.006201080177024939,
+      "plane": 0.0,
+      "region": 0.030799199136451953
+    }
+  },
+  {
+    "operator": 17,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004697622417667919,
+      "plane": 0.0,
+      "region": 0.026095215681824536
+    }
+  },
+  {
+    "operator": 17,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0053360668989208895,
+      "plane": 0.0,
+      "region": 0.02255012373450681
+    }
+  },
+  {
+    "operator": 17,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.00521578047165367,
+      "plane": 0.0,
+      "region": 0.030146759033557333
+    }
+  },
+  {
+    "operator": 17,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.007529254170380846,
+      "projection0": 0.0008952689721717935,
+      "plane": 0.0,
+      "region": 0.031713983923636974
+    }
+  },
+  {
+    "operator": 17,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004761067359453324,
+      "projection0": 0.0007707151883947266,
+      "plane": 0.12241079732311323,
+      "region": 0.022400020276379922
+    }
+  },
+  {
+    "operator": 17,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004868639430278214,
+      "projection0": 0.000614322163958304,
+      "plane": 0.136408354076209,
+      "region": 0.03218942188684967
+    }
+  },
+  {
+    "operator": 17,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004534462350939519,
+      "projection0": 0.0009459901083819026,
+      "plane": 0.13027900008599216,
+      "region": 0.012205708587702924
+    }
+  },
+  {
+    "operator": 17,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.006891738235581438,
+      "projection0": 0.0008952689721717935,
+      "projection1": 0.0014203077427446384,
+      "plane": 0.0,
+      "region": 0.01902528842631862
+    }
+  },
+  {
+    "operator": 17,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004813546178632677,
+      "projection0": 0.0007707151883947266,
+      "projection1": 0.0007422843669985366,
+      "plane": 0.15049492101659245,
+      "region": 0.028894155940959457
+    }
+  },
+  {
+    "operator": 17,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.004756401110392245,
+      "projection0": 0.000614322163958304,
+      "projection1": 0.0009947092720264264,
+      "plane": 0.11770768003091897,
+      "region": 0.015316378475230498
+    }
+  },
+  {
+    "operator": 17,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.005635043592944456,
+      "projection0": 0.0009459901083819026,
+      "projection1": 0.0005856849454274161,
+      "plane": 0.10674611615245205,
+      "region": 0.01728119391385073
+    }
+  },
+  {
+    "operator": 18,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.014396855460344025,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 18,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010000532595509128,
+      "plane": 0.0,
+      "region": 0.03302159879487906
+    }
+  },
+  {
+    "operator": 18,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010952193915393982,
+      "plane": 0.0,
+      "region": 0.03228466054686818
+    }
+  },
+  {
+    "operator": 18,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010002802942794433,
+      "plane": 0.0,
+      "region": 0.04154347785973378
+    }
+  },
+  {
+    "operator": 18,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.014374272612361018,
+      "projection0": 0.0033935186549024976,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 18,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.009954940351819326,
+      "projection0": 0.002918488541660871,
+      "plane": 0.12310623259041385,
+      "region": 0.04181400128237898
+    }
+  },
+  {
+    "operator": 18,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010476314594618405,
+      "projection0": 0.002840380072917108,
+      "plane": 0.12354908266233566,
+      "region": 0.03858695659306099
+    }
+  },
+  {
+    "operator": 18,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.012797619426525129,
+      "projection0": 0.002271302318864286,
+      "plane": 0.12521266197111403,
+      "region": 0.04107920410342014
+    }
+  },
+  {
+    "operator": 18,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.013106337403196434,
+      "projection0": 0.0033935186549024976,
+      "projection1": 0.0041608278544576,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 18,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.011327037611187436,
+      "projection0": 0.002918488541660871,
+      "projection1": 0.003524269011339067,
+      "plane": 0.10751860656532414,
+      "region": 0.04278825475380029
+    }
+  },
+  {
+    "operator": 18,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.012723148523980913,
+      "projection0": 0.002840380072917108,
+      "projection1": 0.005867916484880312,
+      "plane": 0.09755109393608358,
+      "region": 0.04894121026985617
+    }
+  },
+  {
+    "operator": 18,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.011128166756021593,
+      "projection0": 0.002271302318864286,
+      "projection1": 0.002548691746051177,
+      "plane": 0.10053445572842205,
+      "region": 0.02512143524452446
+    }
+  },
+  {
+    "operator": 18,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.013219814605658424,
+      "plane": 0.0,
+      "region": 0.08129496369334123
+    }
+  },
+  {
+    "operator": 18,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.009906348876750366,
+      "plane": 0.0,
+      "region": 0.03130841256011723
+    }
+  },
+  {
+    "operator": 18,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.008892599846024292,
+      "plane": 0.0,
+      "region": 0.04027079574799779
+    }
+  },
+  {
+    "operator": 18,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010120675807616117,
+      "plane": 0.0,
+      "region": 0.034894553220815
+    }
+  },
+  {
+    "operator": 18,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.013389848637764849,
+      "projection0": 0.0034670855676554417,
+      "plane": 0.0,
+      "region": 0.0469498919512926
+    }
+  },
+  {
+    "operator": 18,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010020188141807307,
+      "projection0": 0.0035953691327983987,
+      "plane": 0.12153066891523144,
+      "region": 0.026769768103772986
+    }
+  },
+  {
+    "operator": 18,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.009659242078696027,
+      "projection0": 0.002372968222096693,
+      "plane": 0.11929496022580215,
+      "region": 0.03562854287479247
+    }
+  },
+  {
+    "operator": 18,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.00898155120594531,
+      "projection0": 0.0019690409105211464,
+      "plane": 0.11939477935019849,
+      "region": 0.0355966747355659
+    }
+  },
+  {
+    "operator": 18,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.012889167113279523,
+      "projection0": 0.0034670855676554417,
+      "projection1": 0.0037193016455157085,
+      "plane": 0.0,
+      "region": 0.02942451000538439
+    }
+  },
+  {
+    "operator": 18,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.01182193410129319,
+      "projection0": 0.0035953691327983987,
+      "projection1": 0.003292709169100671,
+      "plane": 0.10262005847189813,
+      "region": 0.01860741338400567
+    }
+  },
+  {
+    "operator": 18,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010176547444454202,
+      "projection0": 0.002372968222096693,
+      "projection1": 0.0026903416033409737,
+      "plane": 0.10958894151971484,
+      "region": 0.030523071702578255
+    }
+  },
+  {
+    "operator": 18,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010676262242814533,
+      "projection0": 0.0019690409105211464,
+      "projection1": 0.002363851612423792,
+      "plane": 0.10464090757901981,
+      "region": 0.030086983402180516
+    }
+  },
+  {
+    "operator": 19,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.06982574047430794,
+    "rounding_bound_fractions": {
+      "residual": 0.012974696083878768,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 19,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.06982574047430794,
+    "rounding_bound_fractions": {
+      "residual": 0.011338329358776886,
+      "plane": 0.0,
+      "region": 0.03797888793334862
+    }
+  },
+  {
+    "operator": 19,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.06982574047430794,
+    "rounding_bound_fractions": {
+      "residual": 0.010799905954887787,
+      "plane": 0.0,
+      "region": 0.05432456574496544
+    }
+  },
+  {
+    "operator": 19,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.06982574047430794,
+    "rounding_bound_fractions": {
+      "residual": 0.01172997456432702,
+      "plane": 0.0,
+      "region": 0.04571608559575784
+    }
+  },
+  {
+    "operator": 19,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.06982574047430794,
+    "rounding_bound_fractions": {
+      "residual": 0.014221739864655072,
+      "projection0": 0.004770836426828235,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 19,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.06982574047430794,
+    "rounding_bound_fractions": {
+      "residual": 0.010366927699289515,
+      "projection0": 0.004587801210671535,
+      "plane": 0.12480147654921248,
+      "region": 0.04174994990615741
+    }
+  },
+  {
+    "operator": 19,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.06982574047430794,
+    "rounding_bound_fractions": {
+      "residual": 0.010763056859791542,
+      "projection0": 0.00412709578375387,
+      "plane": 0.11806475529852715,
+      "region": 0.028121962564744772
+    }
+  },
+  {
+    "operator": 19,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.06982574047430794,
+    "rounding_bound_fractions": {
+      "residual": 0.011611126543314088,
+      "projection0": 0.003923652941341312,
+      "plane": 0.12003582288021913,
+      "region": 0.049921636633326806
+    }
+  },
+  {
+    "operator": 19,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.06982574047430794,
+    "rounding_bound_fractions": {
+      "residual": 0.01542826231294925,
+      "projection0": 0.004770836426828235,
+      "projection1": 0.006515162175331503,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 19,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.06982574047430794,
+    "rounding_bound_fractions": {
+      "residual": 0.012290199215706333,
+      "projection0": 0.004587801210671535,
+      "projection1": 0.0035857140958404617,
+      "plane": 0.10049133243789382,
+      "region": 0.04428144003928888
+    }
+  },
+  {
+    "operator": 19,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.06982574047430794,
+    "rounding_bound_fractions": {
+      "residual": 0.010926093229081097,
+      "projection0": 0.00412709578375387,
+      "projection1": 0.004682097134530222,
+      "plane": 0.10919914304904067,
+      "region": 0.03446091463860393
+    }
+  },
+  {
+    "operator": 19,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.06982574047430794,
+    "rounding_bound_fractions": {
+      "residual": 0.011687001470407604,
+      "projection0": 0.003923652941341312,
+      "projection1": 0.0056937725469998635,
+      "plane": 0.09947576746951498,
+      "region": 0.04227982899136874
+    }
+  },
+  {
+    "operator": 19,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.017351827255872573,
+    "rounding_bound_fractions": {
+      "residual": 0.014971846275112107,
+      "plane": 0.0,
+      "region": 0.041236549478672065
+    }
+  },
+  {
+    "operator": 19,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.017351827255872573,
+    "rounding_bound_fractions": {
+      "residual": 0.009984858965006976,
+      "plane": 0.0,
+      "region": 0.025157754440056218
+    }
+  },
+  {
+    "operator": 19,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.017351827255872573,
+    "rounding_bound_fractions": {
+      "residual": 0.010193802031589561,
+      "plane": 0.0,
+      "region": 0.022583735348239035
+    }
+  },
+  {
+    "operator": 19,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.017351827255872573,
+    "rounding_bound_fractions": {
+      "residual": 0.010345724493931346,
+      "plane": 0.0,
+      "region": 0.021956160756005837
+    }
+  },
+  {
+    "operator": 19,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.017351827255872573,
+    "rounding_bound_fractions": {
+      "residual": 0.012142352327195153,
+      "projection0": 0.0032497957214416106,
+      "plane": 0.0,
+      "region": 0.027417158504372235
+    }
+  },
+  {
+    "operator": 19,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.017351827255872573,
+    "rounding_bound_fractions": {
+      "residual": 0.010452558482205254,
+      "projection0": 0.003952144993598568,
+      "plane": 0.12406764814152123,
+      "region": 0.018213547864945924
+    }
+  },
+  {
+    "operator": 19,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.017351827255872573,
+    "rounding_bound_fractions": {
+      "residual": 0.010993765641804168,
+      "projection0": 0.0026986353520214983,
+      "plane": 0.11719597795987095,
+      "region": 0.021327844327521238
+    }
+  },
+  {
+    "operator": 19,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.017351827255872573,
+    "rounding_bound_fractions": {
+      "residual": 0.011325512044412928,
+      "projection0": 0.0028988482752400793,
+      "plane": 0.11662932963556426,
+      "region": 0.021900165226141837
+    }
+  },
+  {
+    "operator": 19,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.017351827255872573,
+    "rounding_bound_fractions": {
+      "residual": 0.012627876999282488,
+      "projection0": 0.0032497957214416106,
+      "projection1": 0.003826649671497292,
+      "plane": 0.0,
+      "region": 0.03661328309112152
+    }
+  },
+  {
+    "operator": 19,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.017351827255872573,
+    "rounding_bound_fractions": {
+      "residual": 0.010509323847095776,
+      "projection0": 0.003952144993598568,
+      "projection1": 0.0038159342173802254,
+      "plane": 0.10217060529759737,
+      "region": 0.011721432632440099
+    }
+  },
+  {
+    "operator": 19,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.017351827255872573,
+    "rounding_bound_fractions": {
+      "residual": 0.009765713704540706,
+      "projection0": 0.0026986353520214983,
+      "projection1": 0.0047033798294244785,
+      "plane": 0.10062050473315425,
+      "region": 0.019641733686096046
+    }
+  },
+  {
+    "operator": 19,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.017351827255872573,
+    "rounding_bound_fractions": {
+      "residual": 0.010039912603616273,
+      "projection0": 0.0028988482752400793,
+      "projection1": 0.004848507245753056,
+      "plane": 0.09510089045799071,
+      "region": 0.03332647307149004
+    }
+  },
+  {
+    "operator": 20,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.014333733577101524,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 20,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.009685456031694515,
+      "plane": 0.0,
+      "region": 0.04219182277578473
+    }
+  },
+  {
+    "operator": 20,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010294190515981854,
+      "plane": 0.0,
+      "region": 0.040138646766425735
+    }
+  },
+  {
+    "operator": 20,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010573127132014531,
+      "plane": 0.0,
+      "region": 0.038258551641721004
+    }
+  },
+  {
+    "operator": 20,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.014909999550556902,
+      "projection0": 0.0033803071298504944,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 20,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010672760072964993,
+      "projection0": 0.0029456916399031993,
+      "plane": 0.12361935319564074,
+      "region": 0.04849582695662778
+    }
+  },
+  {
+    "operator": 20,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010058682030557186,
+      "projection0": 0.002808492447620844,
+      "plane": 0.12194716110340052,
+      "region": 0.0419042300941618
+    }
+  },
+  {
+    "operator": 20,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010787763173339276,
+      "projection0": 0.0022960617141367413,
+      "plane": 0.11915879877732587,
+      "region": 0.040213995197833266
+    }
+  },
+  {
+    "operator": 20,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.014992929464253072,
+      "projection0": 0.0033803071298504944,
+      "projection1": 0.004064768652456985,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 20,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.011432312200231021,
+      "projection0": 0.0029456916399031993,
+      "projection1": 0.003059012703905144,
+      "plane": 0.10745786662092403,
+      "region": 0.030625681454017575
+    }
+  },
+  {
+    "operator": 20,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010806477007625088,
+      "projection0": 0.002808492447620844,
+      "projection1": 0.002619831319075381,
+      "plane": 0.09846584433918655,
+      "region": 0.059239576317897585
+    }
+  },
+  {
+    "operator": 20,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010492618190134952,
+      "projection0": 0.0022960617141367413,
+      "projection1": 0.0022736841333155975,
+      "plane": 0.09891777986493884,
+      "region": 0.03652719543943955
+    }
+  },
+  {
+    "operator": 20,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.014892477801616696,
+      "plane": 0.0,
+      "region": 0.04385956734405518
+    }
+  },
+  {
+    "operator": 20,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010763753580555783,
+      "plane": 0.0,
+      "region": 0.020734620631616456
+    }
+  },
+  {
+    "operator": 20,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.009929753328587303,
+      "plane": 0.0,
+      "region": 0.052819200543611715
+    }
+  },
+  {
+    "operator": 20,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.009732477610163222,
+      "plane": 0.0,
+      "region": 0.030766021285380012
+    }
+  },
+  {
+    "operator": 20,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.012670280398269057,
+      "projection0": 0.0034432907553468882,
+      "plane": 0.0,
+      "region": 0.0524786323432507
+    }
+  },
+  {
+    "operator": 20,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010660646034577996,
+      "projection0": 0.0022889069884191138,
+      "plane": 0.11907640044001472,
+      "region": 0.03510830734920248
+    }
+  },
+  {
+    "operator": 20,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.011628490648537108,
+      "projection0": 0.0023223015286863154,
+      "plane": 0.12403164465868045,
+      "region": 0.038904431104887165
+    }
+  },
+  {
+    "operator": 20,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.009504776710458898,
+      "projection0": 0.0035751727343157685,
+      "plane": 0.11962075498192688,
+      "region": 0.030215952112815973
+    }
+  },
+  {
+    "operator": 20,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.01518206420268601,
+      "projection0": 0.0034432907553468882,
+      "projection1": 0.0032519047346749267,
+      "plane": 0.0,
+      "region": 0.04780964276141101
+    }
+  },
+  {
+    "operator": 20,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010225522520679391,
+      "projection0": 0.0022889069884191138,
+      "projection1": 0.0035627314641286795,
+      "plane": 0.09718223669405972,
+      "region": 0.028729673374966656
+    }
+  },
+  {
+    "operator": 20,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.009978059722631313,
+      "projection0": 0.0023223015286863154,
+      "projection1": 0.0021808129847183865,
+      "plane": 0.09852462264709584,
+      "region": 0.030831573190387276
+    }
+  },
+  {
+    "operator": 20,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.011028508868343286,
+      "projection0": 0.0035751727343157685,
+      "projection1": 0.0022181812760085334,
+      "plane": 0.09771045704771632,
+      "region": 0.03089688994177101
+    }
+  },
+  {
+    "operator": 21,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.06296277704270632,
+    "rounding_bound_fractions": {
+      "residual": 0.014989340988417036,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 21,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.06296277704270632,
+    "rounding_bound_fractions": {
+      "residual": 0.010462942648637693,
+      "plane": 0.0,
+      "region": 0.0353595434346228
+    }
+  },
+  {
+    "operator": 21,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.06296277704270632,
+    "rounding_bound_fractions": {
+      "residual": 0.010731504607696861,
+      "plane": 0.0,
+      "region": 0.04133148438224137
+    }
+  },
+  {
+    "operator": 21,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.06296277704270632,
+    "rounding_bound_fractions": {
+      "residual": 0.010662948955179267,
+      "plane": 0.0,
+      "region": 0.04998063546396777
+    }
+  },
+  {
+    "operator": 21,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.06296277704270632,
+    "rounding_bound_fractions": {
+      "residual": 0.01526275606120699,
+      "projection0": 0.005022773763806874,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 21,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.06296277704270632,
+    "rounding_bound_fractions": {
+      "residual": 0.009690465227887968,
+      "projection0": 0.004289204191780608,
+      "plane": 0.12113071845667867,
+      "region": 0.02503580696203568
+    }
+  },
+  {
+    "operator": 21,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.06296277704270632,
+    "rounding_bound_fractions": {
+      "residual": 0.012055870416028779,
+      "projection0": 0.004678317574791649,
+      "plane": 0.12370023372826625,
+      "region": 0.04802769842194474
+    }
+  },
+  {
+    "operator": 21,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.06296277704270632,
+    "rounding_bound_fractions": {
+      "residual": 0.009945796930973722,
+      "projection0": 0.003651171602954164,
+      "plane": 0.12192880824430638,
+      "region": 0.03972900881131829
+    }
+  },
+  {
+    "operator": 21,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.06296277704270632,
+    "rounding_bound_fractions": {
+      "residual": 0.014435661506714416,
+      "projection0": 0.005022773763806874,
+      "projection1": 0.0061142412019207105,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 21,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.06296277704270632,
+    "rounding_bound_fractions": {
+      "residual": 0.011170695070909117,
+      "projection0": 0.004289204191780608,
+      "projection1": 0.005714860482018245,
+      "plane": 0.10240732459162082,
+      "region": 0.037384396334234085
+    }
+  },
+  {
+    "operator": 21,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.06296277704270632,
+    "rounding_bound_fractions": {
+      "residual": 0.011585592728020101,
+      "projection0": 0.004678317574791649,
+      "projection1": 0.005051669788662986,
+      "plane": 0.10268542110741022,
+      "region": 0.038948230102396834
+    }
+  },
+  {
+    "operator": 21,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.06296277704270632,
+    "rounding_bound_fractions": {
+      "residual": 0.010377299978192842,
+      "projection0": 0.003651171602954164,
+      "projection1": 0.005831451173388287,
+      "plane": 0.10655490965623547,
+      "region": 0.03605224468011515
+    }
+  },
+  {
+    "operator": 21,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.016217969826538742,
+    "rounding_bound_fractions": {
+      "residual": 0.01513964925392253,
+      "plane": 0.0,
+      "region": 0.03504868909642448
+    }
+  },
+  {
+    "operator": 21,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.016217969826538742,
+    "rounding_bound_fractions": {
+      "residual": 0.011161321775667577,
+      "plane": 0.0,
+      "region": 0.02427331678122224
+    }
+  },
+  {
+    "operator": 21,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.016217969826538742,
+    "rounding_bound_fractions": {
+      "residual": 0.010536318661773375,
+      "plane": 0.0,
+      "region": 0.023506342898459185
+    }
+  },
+  {
+    "operator": 21,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.016217969826538742,
+    "rounding_bound_fractions": {
+      "residual": 0.010312716849977909,
+      "plane": 0.0,
+      "region": 0.02010192560315656
+    }
+  },
+  {
+    "operator": 21,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.016217969826538742,
+    "rounding_bound_fractions": {
+      "residual": 0.014305811223342192,
+      "projection0": 0.004110411079946876,
+      "plane": 0.0,
+      "region": 0.061261581086065456
+    }
+  },
+  {
+    "operator": 21,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.016217969826538742,
+    "rounding_bound_fractions": {
+      "residual": 0.011883106684347706,
+      "projection0": 0.004576843802320818,
+      "plane": 0.11927514779066506,
+      "region": 0.029781865314822905
+    }
+  },
+  {
+    "operator": 21,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.016217969826538742,
+    "rounding_bound_fractions": {
+      "residual": 0.012379192967840328,
+      "projection0": 0.00340071098474626,
+      "plane": 0.11839629342595154,
+      "region": 0.025055484667038167
+    }
+  },
+  {
+    "operator": 21,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.016217969826538742,
+    "rounding_bound_fractions": {
+      "residual": 0.011142686228830396,
+      "projection0": 0.0027548763375474087,
+      "plane": 0.11617561208244026,
+      "region": 0.01711156984857887
+    }
+  },
+  {
+    "operator": 21,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.016217969826538742,
+    "rounding_bound_fractions": {
+      "residual": 0.014745887505944128,
+      "projection0": 0.004110411079946876,
+      "projection1": 0.004832561516038984,
+      "plane": 0.0,
+      "region": 0.048806181312451145
+    }
+  },
+  {
+    "operator": 21,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.016217969826538742,
+    "rounding_bound_fractions": {
+      "residual": 0.010000771573700858,
+      "projection0": 0.004576843802320818,
+      "projection1": 0.004573265546014204,
+      "plane": 0.1016333428290088,
+      "region": 0.01515286479027009
+    }
+  },
+  {
+    "operator": 21,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.016217969826538742,
+    "rounding_bound_fractions": {
+      "residual": 0.011927001442516799,
+      "projection0": 0.00340071098474626,
+      "projection1": 0.004569431541673721,
+      "plane": 0.09759724426176766,
+      "region": 0.0192079773703476
+    }
+  },
+  {
+    "operator": 21,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.016217969826538742,
+    "rounding_bound_fractions": {
+      "residual": 0.01148582209853744,
+      "projection0": 0.0027548763375474087,
+      "projection1": 0.00596167283098886,
+      "plane": 0.0993158474110263,
+      "region": 0.023364347156981956
+    }
+  },
+  {
+    "operator": 22,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.01525676452251836,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 22,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.01095080316506772,
+      "plane": 0.0,
+      "region": 0.05866147288828178
+    }
+  },
+  {
+    "operator": 22,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010296476434264196,
+      "plane": 0.0,
+      "region": 0.047983541920927304
+    }
+  },
+  {
+    "operator": 22,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.011485449649703938,
+      "plane": 0.0,
+      "region": 0.04167103983707947
+    }
+  },
+  {
+    "operator": 22,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.015354863220461683,
+      "projection0": 0.0027644213485274196,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 22,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.01073722349672721,
+      "projection0": 0.002095329977592658,
+      "plane": 0.11976465241276602,
+      "region": 0.04424140689575956
+    }
+  },
+  {
+    "operator": 22,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0109836806814304,
+      "projection0": 0.0022975181608185452,
+      "plane": 0.12373177506510527,
+      "region": 0.04655890955941208
+    }
+  },
+  {
+    "operator": 22,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010384492405567347,
+      "projection0": 0.0022630986844248808,
+      "plane": 0.11899053103893462,
+      "region": 0.03484758477566099
+    }
+  },
+  {
+    "operator": 22,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.01497326829117515,
+      "projection0": 0.0027644213485274196,
+      "projection1": 0.005330427199534232,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 22,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010992396510005106,
+      "projection0": 0.002095329977592658,
+      "projection1": 0.002544434791090297,
+      "plane": 0.09915996616300621,
+      "region": 0.036847364444815386
+    }
+  },
+  {
+    "operator": 22,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.009885136724123982,
+      "projection0": 0.0022975181608185452,
+      "projection1": 0.003316027210263658,
+      "plane": 0.10093577708613083,
+      "region": 0.036183653201962755
+    }
+  },
+  {
+    "operator": 22,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.011034481868054466,
+      "projection0": 0.0022630986844248808,
+      "projection1": 0.003460237563945336,
+      "plane": 0.10199951607695747,
+      "region": 0.04823470008152653
+    }
+  },
+  {
+    "operator": 22,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.015330291455791263,
+      "plane": 0.0,
+      "region": 0.04165859603672709
+    }
+  },
+  {
+    "operator": 22,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010374350396226844,
+      "plane": 0.0,
+      "region": 0.03690559602587565
+    }
+  },
+  {
+    "operator": 22,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.011287680423875755,
+      "plane": 0.0,
+      "region": 0.034928335008514236
+    }
+  },
+  {
+    "operator": 22,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0111733977798638,
+      "plane": 0.0,
+      "region": 0.06632024296976673
+    }
+  },
+  {
+    "operator": 22,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.015306318866303884,
+      "projection0": 0.002980943081981297,
+      "plane": 0.0,
+      "region": 0.03931324660472013
+    }
+  },
+  {
+    "operator": 22,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.009553062903470806,
+      "projection0": 0.0031193181814489226,
+      "plane": 0.12298873568855735,
+      "region": 0.02656721621429165
+    }
+  },
+  {
+    "operator": 22,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.00940234656880381,
+      "projection0": 0.002106559802445738,
+      "plane": 0.12196319234446228,
+      "region": 0.053092087247745716
+    }
+  },
+  {
+    "operator": 22,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.011812578222931526,
+      "projection0": 0.002106156600992125,
+      "plane": 0.12540646197137711,
+      "region": 0.038032853508942664
+    }
+  },
+  {
+    "operator": 22,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.0138606944128055,
+      "projection0": 0.002980943081981297,
+      "projection1": 0.0029441215709390648,
+      "plane": 0.0,
+      "region": 0.033960443208796175
+    }
+  },
+  {
+    "operator": 22,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.009774592607263582,
+      "projection0": 0.0031193181814489226,
+      "projection1": 0.0023415381808855906,
+      "plane": 0.10162960679483204,
+      "region": 0.027152531896787537
+    }
+  },
+  {
+    "operator": 22,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010307203202525523,
+      "projection0": 0.002106559802445738,
+      "projection1": 0.002295651161352938,
+      "plane": 0.09706033856592512,
+      "region": 0.03728078292020498
+    }
+  },
+  {
+    "operator": 22,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.0,
+    "rounding_bound_fractions": {
+      "residual": 0.010273547697651231,
+      "projection0": 0.002106156600992125,
+      "projection1": 0.0029657358232883903,
+      "plane": 0.0975123363772489,
+      "region": 0.02566442551588617
+    }
+  },
+  {
+    "operator": 23,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.07393466612014003,
+    "rounding_bound_fractions": {
+      "residual": 0.01459664953937038,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 23,
+    "family": "f2",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.07393466612014003,
+    "rounding_bound_fractions": {
+      "residual": 0.009998064943008972,
+      "plane": 0.0,
+      "region": 0.03456779111457774
+    }
+  },
+  {
+    "operator": 23,
+    "family": "f2",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.07393466612014003,
+    "rounding_bound_fractions": {
+      "residual": 0.010295958130899542,
+      "plane": 0.0,
+      "region": 0.05788836664624094
+    }
+  },
+  {
+    "operator": 23,
+    "family": "f2",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.07393466612014003,
+    "rounding_bound_fractions": {
+      "residual": 0.010878198996650683,
+      "plane": 0.0,
+      "region": 0.032489434467011746
+    }
+  },
+  {
+    "operator": 23,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.07393466612014003,
+    "rounding_bound_fractions": {
+      "residual": 0.01515869579408824,
+      "projection0": 0.004368730651176186,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 23,
+    "family": "f2",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.07393466612014003,
+    "rounding_bound_fractions": {
+      "residual": 0.012131669587753063,
+      "projection0": 0.005248963933909954,
+      "plane": 0.12418498052663797,
+      "region": 0.032377725120798784
+    }
+  },
+  {
+    "operator": 23,
+    "family": "f2",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.07393466612014003,
+    "rounding_bound_fractions": {
+      "residual": 0.010283174742252491,
+      "projection0": 0.004641376965588263,
+      "plane": 0.12289631684062026,
+      "region": 0.038818132972788556
+    }
+  },
+  {
+    "operator": 23,
+    "family": "f2",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.07393466612014003,
+    "rounding_bound_fractions": {
+      "residual": 0.011048261925651191,
+      "projection0": 0.0028695317460749646,
+      "plane": 0.12389066800409895,
+      "region": 0.05728151716955647
+    }
+  },
+  {
+    "operator": 23,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.07393466612014003,
+    "rounding_bound_fractions": {
+      "residual": 0.01415345081380171,
+      "projection0": 0.004368730651176186,
+      "projection1": 0.006817866647115346,
+      "plane": 0.0,
+      "region": 0.0
+    }
+  },
+  {
+    "operator": 23,
+    "family": "f2",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.07393466612014003,
+    "rounding_bound_fractions": {
+      "residual": 0.011262026328007844,
+      "projection0": 0.005248963933909954,
+      "projection1": 0.00501968795177675,
+      "plane": 0.13953133546514326,
+      "region": 0.04665612048310083
+    }
+  },
+  {
+    "operator": 23,
+    "family": "f2",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.07393466612014003,
+    "rounding_bound_fractions": {
+      "residual": 0.011021182717986897,
+      "projection0": 0.004641376965588263,
+      "projection1": 0.005328017171850307,
+      "plane": 0.09955572284040524,
+      "region": 0.031235566440970988
+    }
+  },
+  {
+    "operator": 23,
+    "family": "f2",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.07393466612014003,
+    "rounding_bound_fractions": {
+      "residual": 0.010002307741221654,
+      "projection0": 0.0028695317460749646,
+      "projection1": 0.004871676728046291,
+      "plane": 0.12680701929639474,
+      "region": 0.039269871464831234
+    }
+  },
+  {
+    "operator": 23,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.015464070607587687,
+    "rounding_bound_fractions": {
+      "residual": 0.01487340280492285,
+      "plane": 0.0,
+      "region": 0.05409378302864165
+    }
+  },
+  {
+    "operator": 23,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.015464070607587687,
+    "rounding_bound_fractions": {
+      "residual": 0.008764608032642866,
+      "plane": 0.0,
+      "region": 0.025035410450326225
+    }
+  },
+  {
+    "operator": 23,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.015464070607587687,
+    "rounding_bound_fractions": {
+      "residual": 0.010384375460726259,
+      "plane": 0.0,
+      "region": 0.019443894770446016
+    }
+  },
+  {
+    "operator": 23,
+    "family": "sfc46",
+    "rank": 0,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.015464070607587687,
+    "rounding_bound_fractions": {
+      "residual": 0.010045131625893588,
+      "plane": 0.0,
+      "region": 0.03978054648731907
+    }
+  },
+  {
+    "operator": 23,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.015464070607587687,
+    "rounding_bound_fractions": {
+      "residual": 0.015178885629796537,
+      "projection0": 0.004292794079625295,
+      "plane": 0.0,
+      "region": 0.053455679211029165
+    }
+  },
+  {
+    "operator": 23,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.015464070607587687,
+    "rounding_bound_fractions": {
+      "residual": 0.00951890378511012,
+      "projection0": 0.0041046716116129,
+      "plane": 0.11311424347426623,
+      "region": 0.01673772307735574
+    }
+  },
+  {
+    "operator": 23,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.015464070607587687,
+    "rounding_bound_fractions": {
+      "residual": 0.010949512215697078,
+      "projection0": 0.002789675111086793,
+      "plane": 0.1226905133452223,
+      "region": 0.02040906039632566
+    }
+  },
+  {
+    "operator": 23,
+    "family": "sfc46",
+    "rank": 1,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.015464070607587687,
+    "rounding_bound_fractions": {
+      "residual": 0.010350747073305818,
+      "projection0": 0.0030470180662947937,
+      "plane": 0.12178447553374176,
+      "region": 0.0243119624431132
+    }
+  },
+  {
+    "operator": 23,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp64",
+    "source_rounding_bound_fraction": 0.015464070607587687,
+    "rounding_bound_fractions": {
+      "residual": 0.013701782301483906,
+      "projection0": 0.004292794079625295,
+      "projection1": 0.004467111382064169,
+      "plane": 0.0,
+      "region": 0.04464350113771686
+    }
+  },
+  {
+    "operator": 23,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "fp32",
+    "source_rounding_bound_fraction": 0.015464070607587687,
+    "rounding_bound_fractions": {
+      "residual": 0.011101593406033236,
+      "projection0": 0.0041046716116129,
+      "projection1": 0.005606101732579219,
+      "plane": 0.1057982754210118,
+      "region": 0.014697656506938809
+    }
+  },
+  {
+    "operator": 23,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "pot",
+    "source_rounding_bound_fraction": 0.015464070607587687,
+    "rounding_bound_fractions": {
+      "residual": 0.010384930281473382,
+      "projection0": 0.002789675111086793,
+      "projection1": 0.0046185128650620905,
+      "plane": 0.11154764556721282,
+      "region": 0.021041522160781447
+    }
+  },
+  {
+    "operator": 23,
+    "family": "sfc46",
+    "rank": 2,
+    "format": "dyadic3",
+    "source_rounding_bound_fraction": 0.015464070607587687,
+    "rounding_bound_fractions": {
+      "residual": 0.010459707502759263,
+      "projection0": 0.0030470180662947937,
+      "projection1": 0.0033688613484528602,
+      "plane": 0.09856742918696607,
+      "region": 0.015509989361430202
+    }
+  }
+]
