@@ -32,6 +32,7 @@ SOURCES = (
     "symbolic_fourier_46.py",
     "tensor_filter_forms.py",
     "bilinear_filter_forms.py",
+    "rational_winograd.py",
 )
 
 
