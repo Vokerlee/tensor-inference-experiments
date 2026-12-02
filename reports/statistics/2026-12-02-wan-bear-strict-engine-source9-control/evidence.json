@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-bear-strict-engine-source9-control-20261202/a8-w7.npz",
+      "archive": "wan-bear-strict-engine-source9-control-20261202/a8-w7.npz",
+      "bytes": 5114907,
+      "sha256": "a17ef6fa334e9a35d951d3e4e99ac0441ca677697f95c2ae233f836edb5cbb5f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-bear-strict-engine-source9-control-20261202.log",
+      "archive": "wan-bear-strict-engine-source9-control-20261202.log",
+      "bytes": 448,
+      "sha256": "f8fe637ee9986d6bf1ed156479214235124602f734b5fdee386b3f0770a8a26b",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
