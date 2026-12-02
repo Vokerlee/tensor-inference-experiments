@@ -173,6 +173,21 @@ def estimate(proxy, gate, *, random_bits=16):
     return RiskBounds(v, l, ideal, finite, bias)
 
 
+def deterministic_bound(source_error_squared, gate):
+    """Established norm bound for an actual RNE source error, without RNG.
+
+    Source-error norms can be reduced while quantizing, before the receiving
+    product. The budget denominator is the known residual, not an unknown output.
+    """
+    error = _finite(
+        source_error_squared, "source error squared norms", ndim=1, nonnegative=True
+    )
+    result = error[:, None] * gate.spectral_coefficients
+    if not np.isfinite(result).all():
+        raise ValueError("FP64 deterministic norm estimate overflow")
+    return result
+
+
 def accept(bounds, residual_panel_squared, tolerance):
     """Budget against the known carried residual, never an unknown GEMM output."""
     residual = _finite(
