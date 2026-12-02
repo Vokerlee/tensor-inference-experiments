@@ -52,3 +52,23 @@ physical transfer protocol or target timing/energy model. Repeated state stores,
 headers, channel padding, reductions, read/write ports, live FP32 workspaces and
 alternative algorithms all require separate accounting. It introduces no claim
 that block floating-point or intermediate-result quantization is new.
+
+## Ordered retained linear sums
+
+`retained_linear_sum.accumulate` consumes FP32 `[terms,...,channels]`
+contributions and an FP32 `[outputs,terms]` coefficient matrix. It multiplies
+and adds in the given term order. Zero coefficients do not update a state; an
+output's final nonzero contribution does not cause an intermediate store.
+Every earlier update is explicitly encoded and decoded in the selected format.
+
+The returned events contain codes, exponents and cohort storage-error energies.
+FP32 follows the same events as lossy formats, making it a matched arithmetic
+control. `valid_fp32_write_bytes` separately counts an unpadded FP32 comparator;
+it must not be replaced by padded payload when a narrow output permits cheaper
+FP32 storage. Operation counters describe performed scalar multiplies/adds,
+including unit coefficients; optimized sign/shift implementations can differ.
+
+This executor keeps contributions and every recorded state for numerical
+auditing. It does not construct a bounded liveness/port schedule. Repeated
+quantization errors need not be independent: later contributions can cancel
+large existing values, leaving a previously small storage error significant.
