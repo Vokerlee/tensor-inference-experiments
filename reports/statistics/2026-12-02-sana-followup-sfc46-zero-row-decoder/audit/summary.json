@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "campaign_report_sha256": "4eed08dab562f893f000836de1d0332f6af3033e8b1a9759eac66837a6dd5667",
+  "source_commit": "bd9614b4eceed3337398165a6e628001ef91e19f",
+  "auditor_sha256": {
+    "report_bilinear_decoder.py": "9b2d4cd7b5de87d98a69bd33c176c8bc39546dea38dbd8d1faa8eb64710591dd",
+    "report_shared_source.py": "52ccf7f2af0addcb3059e7708a379afe7fe9bd7fed15a1c0736916f7063abbeb",
+    "report_winograd.py": "96530bd57534c782b1970b08e50bb00c8ab18675000759d9ca995d66c4d9acf0",
+    "report_winograd_families.py": "f1f60e166a59f49a810dca325898c1cf8b157da38eeba42ff16df63e741b1d2e",
+    "campaign_source_audit.py": "663cd670e04a9abdbdc3f9b943b1a29e86afa8cc5fbd2e68e31d8d27eecb17ee"
+  },
+  "original_outputs_byte_identical": true,
+  "aggregate_containers_checked": 4,
+  "per_input_containers_checked": 16,
+  "call_records_checked": 288,
+  "dense_control_outputs_independently_byte_checked": true,
+  "reported_execution_counters_sanity_checked": true,
+  "cases": [
+    {
+      "case": "original",
+      "dense_input_vectors": 0,
+      "rmse": 0.0,
+      "mean_error": 0.0,
+      "maximum_absolute_error": 0.0,
+      "relative_mse": 0.0,
+      "psnr_unit_range": null,
+      "identical": true
+    },
+    {
+      "case": "mixed-linear-f2",
+      "dense_input_vectors": 205594624,
+      "rmse": 0.006895163993955826,
+      "mean_error": -2.6395699630180996e-05,
+      "maximum_absolute_error": 0.55078125,
+      "relative_mse": 0.0001753274596577531,
+      "psnr_unit_range": 43.22910800289357,
+      "identical": false,
+      "reported_selected_input_vectors": 184492032
+    },
+    {
+      "case": "mixed-linear-sfc4",
+      "dense_input_vectors": 170696704,
+      "rmse": 0.00692370522442803,
+      "mean_error": -2.824484060208003e-05,
+      "maximum_absolute_error": 0.283203125,
+      "relative_mse": 0.00017678193358257912,
+      "psnr_unit_range": 43.19322860833458,
+      "identical": false,
+      "reported_selected_input_vectors": 152608768
+    },
+    {
+      "case": "mixed-linear-sfc4-46",
+      "dense_input_vectors": 163717120,
+      "rmse": 0.006918842863962325,
+      "mean_error": -2.538350721200307e-05,
+      "maximum_absolute_error": 0.328125,
+      "relative_mse": 0.00017653372092007948,
+      "psnr_unit_range": 43.199330653688214,
+      "identical": false,
+      "reported_selected_input_vectors": 147890176
+    }
+  ],
+  "limitations": [
+    "Independent complete-array metrics, BF16 image reconstruction, native bytes, per-input concatenation and dense work geometry; no candidate product replay",
+    "Selected-row counts are reported aggregate counters with consistency checks; row masks, operand zero legality and skipped products are not independently replayed",
+    "Prepared coefficients, observer cost, SRAM transactions and scheduling need separate evidence",
+    "Pixel fidelity on reused inputs is not generative task quality, energy or chip timing"
+  ]
+}

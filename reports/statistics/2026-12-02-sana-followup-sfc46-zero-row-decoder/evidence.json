@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "decoder-inputs-holdout-20261123/inputs.json",
+      "archive": "decoder-inputs-holdout-20261123/inputs.json",
+      "bytes": 3576,
+      "sha256": "d7799886d2f25a2c21c912eca55ab7b03a49f97597337bb36f8f5bea3aac5648",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "decoder-inputs-holdout-20261123/inputs.npz",
+      "archive": "decoder-inputs-holdout-20261123/inputs.npz",
+      "bytes": 34206728,
+      "sha256": "f6c6997829c3afb520c1ee9d7bd9e3e08039208bf5da16c24574e38364bf11a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-f2/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-f2/arrays.npz",
+      "bytes": 33972223,
+      "sha256": "a529a667005e156d6a45d72a5905d04eabbe1c572097632519fcd0615ec01056",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-f2/input-0000/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-f2/input-0000/arrays.npz",
+      "bytes": 7725762,
+      "sha256": "47b028255fe364d00d1d88f0ada50af6e834f359e8fad305fb7f21a62646d156",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-f2/input-0001/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-f2/input-0001/arrays.npz",
+      "bytes": 7937329,
+      "sha256": "7ff3e3b5f63ab906a2b148854d604a0e175613a325fa27d49f09cbc19c66802d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-f2/input-0002/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-f2/input-0002/arrays.npz",
+      "bytes": 9069343,
+      "sha256": "45816e4c7e900c78c2bd551a74a2219f4749de068b4568550f9417d4dc756049",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-f2/input-0003/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-f2/input-0003/arrays.npz",
+      "bytes": 9239685,
+      "sha256": "9211196e718cd3b2e7b546fc2e682e2d259f1f099701f6caeec97553273e3dac",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4/arrays.npz",
+      "bytes": 33971490,
+      "sha256": "d60ca365b8c3bdff0768dcf46b5987392461c06016f1da49b664c44dd5775b5a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4/input-0000/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4/input-0000/arrays.npz",
+      "bytes": 7725275,
+      "sha256": "dc4926ea72fbea37cdd35b711c0f4a282c2ca6c9b2e4a2bd6e25d0b5e8a11f5a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4/input-0001/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4/input-0001/arrays.npz",
+      "bytes": 7939211,
+      "sha256": "32e272f09a5a2a6367179236d2c029f0a1cb28f96d3fc0f1b690f74b6029ef92",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4/input-0002/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4/input-0002/arrays.npz",
+      "bytes": 9069476,
+      "sha256": "85a84dad1b379da20e3263568eab481f58dc72e12b92ae7c9001e0917175bcd3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4/input-0003/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4/input-0003/arrays.npz",
+      "bytes": 9237932,
+      "sha256": "c3e49e24ca192731dce92410924c6dfc59fb92fdca4d79f7997ee9cc5bd749e1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4-46/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4-46/arrays.npz",
+      "bytes": 33970202,
+      "sha256": "3411d17607fcb7feba7ff0626f35125026915003a63e905f7619f4050a7a4f3b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4-46/input-0000/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4-46/input-0000/arrays.npz",
+      "bytes": 7722757,
+      "sha256": "7549ac534c4531ed3b03b39d15248e5e9f0c0fc20cadc82e08c65a5fd56ec2a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4-46/input-0001/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4-46/input-0001/arrays.npz",
+      "bytes": 7938866,
+      "sha256": "5772e365a4d4dca0bb513d1cfebc9106a6a533e6ec854addc640e051b08f53e3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4-46/input-0002/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4-46/input-0002/arrays.npz",
+      "bytes": 9069600,
+      "sha256": "10be64584e1607d42f159194cfa7f69dd1ea8d51111f6e78fa60a50fd44bf93d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4-46/input-0003/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4-46/input-0003/arrays.npz",
+      "bytes": 9239465,
+      "sha256": "e721f99131eace9e603093aad70f644acc8d39e50f143f9df2fb57987cbeab77",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/original/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/original/arrays.npz",
+      "bytes": 33964172,
+      "sha256": "bbced909d0743f1436d6acc2492892549210b3db6e95842a962be90396f2227e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/original/input-0000/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/original/input-0000/arrays.npz",
+      "bytes": 7729680,
+      "sha256": "ddbda4585e28ea47960b263af2c44db5e0d5ff3907829e41a24bb2b5323a3dce",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/original/input-0001/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/original/input-0001/arrays.npz",
+      "bytes": 7935066,
+      "sha256": "79e0c7ef70c795bbad5cca5fc46c2bfc18b35eb79a6110bfcb754306167acd10",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/original/input-0002/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/original/input-0002/arrays.npz",
+      "bytes": 9064160,
+      "sha256": "0d257a5a9ba176477c5bf609f438e604cf78be85818cd45222bac5d8b2626285",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/original/input-0003/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/original/input-0003/arrays.npz",
+      "bytes": 9235773,
+      "sha256": "7937e3011c2321b06de4079d6d7f95452c52387e3edc132bdd957fe49ea09f8e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202/previous-dense-output-byte-comparison.json",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/previous-dense-output-byte-comparison.json",
+      "bytes": 157,
+      "sha256": "3a828908434c62ec42c28716940280a328b6510db144d73ee4cc92fbf3fbe640",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-full-decoder-20261202.log",
+      "archive": "sana-followup-sfc46-full-decoder-20261202.log",
+      "bytes": 1303,
+      "sha256": "3f13b76d9e993ac72e47bc1b0d11a7d4100966af3e3ddbd529a1c326bab529cc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/mixed-linear-f2/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-f2/arrays.npz",
+      "bytes": 33972223,
+      "sha256": "a529a667005e156d6a45d72a5905d04eabbe1c572097632519fcd0615ec01056",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/mixed-linear-f2/input-0000/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-f2/input-0000/arrays.npz",
+      "bytes": 7725762,
+      "sha256": "47b028255fe364d00d1d88f0ada50af6e834f359e8fad305fb7f21a62646d156",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/mixed-linear-f2/input-0001/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-f2/input-0001/arrays.npz",
+      "bytes": 7937329,
+      "sha256": "7ff3e3b5f63ab906a2b148854d604a0e175613a325fa27d49f09cbc19c66802d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/mixed-linear-f2/input-0002/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-f2/input-0002/arrays.npz",
+      "bytes": 9069343,
+      "sha256": "45816e4c7e900c78c2bd551a74a2219f4749de068b4568550f9417d4dc756049",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/mixed-linear-f2/input-0003/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-f2/input-0003/arrays.npz",
+      "bytes": 9239685,
+      "sha256": "9211196e718cd3b2e7b546fc2e682e2d259f1f099701f6caeec97553273e3dac",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/mixed-linear-sfc4/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4/arrays.npz",
+      "bytes": 33971490,
+      "sha256": "d60ca365b8c3bdff0768dcf46b5987392461c06016f1da49b664c44dd5775b5a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/mixed-linear-sfc4/input-0000/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4/input-0000/arrays.npz",
+      "bytes": 7725275,
+      "sha256": "dc4926ea72fbea37cdd35b711c0f4a282c2ca6c9b2e4a2bd6e25d0b5e8a11f5a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/mixed-linear-sfc4/input-0001/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4/input-0001/arrays.npz",
+      "bytes": 7939211,
+      "sha256": "32e272f09a5a2a6367179236d2c029f0a1cb28f96d3fc0f1b690f74b6029ef92",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/mixed-linear-sfc4/input-0002/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4/input-0002/arrays.npz",
+      "bytes": 9069476,
+      "sha256": "85a84dad1b379da20e3263568eab481f58dc72e12b92ae7c9001e0917175bcd3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/mixed-linear-sfc4/input-0003/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4/input-0003/arrays.npz",
+      "bytes": 9237932,
+      "sha256": "c3e49e24ca192731dce92410924c6dfc59fb92fdca4d79f7997ee9cc5bd749e1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/mixed-linear-sfc4-46/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4-46/arrays.npz",
+      "bytes": 33970202,
+      "sha256": "3411d17607fcb7feba7ff0626f35125026915003a63e905f7619f4050a7a4f3b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/mixed-linear-sfc4-46/input-0000/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4-46/input-0000/arrays.npz",
+      "bytes": 7722757,
+      "sha256": "7549ac534c4531ed3b03b39d15248e5e9f0c0fc20cadc82e08c65a5fd56ec2a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/mixed-linear-sfc4-46/input-0001/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4-46/input-0001/arrays.npz",
+      "bytes": 7938866,
+      "sha256": "5772e365a4d4dca0bb513d1cfebc9106a6a533e6ec854addc640e051b08f53e3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/mixed-linear-sfc4-46/input-0002/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4-46/input-0002/arrays.npz",
+      "bytes": 9069600,
+      "sha256": "10be64584e1607d42f159194cfa7f69dd1ea8d51111f6e78fa60a50fd44bf93d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/mixed-linear-sfc4-46/input-0003/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/mixed-linear-sfc4-46/input-0003/arrays.npz",
+      "bytes": 9239465,
+      "sha256": "e721f99131eace9e603093aad70f644acc8d39e50f143f9df2fb57987cbeab77",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/original/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/original/arrays.npz",
+      "bytes": 33964172,
+      "sha256": "bbced909d0743f1436d6acc2492892549210b3db6e95842a962be90396f2227e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/original/input-0000/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/original/input-0000/arrays.npz",
+      "bytes": 7729680,
+      "sha256": "ddbda4585e28ea47960b263af2c44db5e0d5ff3907829e41a24bb2b5323a3dce",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/original/input-0001/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/original/input-0001/arrays.npz",
+      "bytes": 7935066,
+      "sha256": "79e0c7ef70c795bbad5cca5fc46c2bfc18b35eb79a6110bfcb754306167acd10",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/original/input-0002/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/original/input-0002/arrays.npz",
+      "bytes": 9064160,
+      "sha256": "0d257a5a9ba176477c5bf609f438e604cf78be85818cd45222bac5d8b2626285",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202/original/input-0003/arrays.npz",
+      "archive": "sana-followup-sfc46-full-decoder-20261202/original/input-0003/arrays.npz",
+      "bytes": 9235773,
+      "sha256": "7937e3011c2321b06de4079d6d7f95452c52387e3edc132bdd957fe49ea09f8e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-followup-sfc46-zero-row-decoder-20261202.log",
+      "archive": "sana-followup-sfc46-full-decoder-20261202.log",
+      "bytes": 1303,
+      "sha256": "3f13b76d9e993ac72e47bc1b0d11a7d4100966af3e3ddbd529a1c326bab529cc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "zero-row-model-controls-tests-20261202.log",
+      "archive": "zero-row-model-controls-tests-20261202.log",
+      "bytes": 99,
+      "sha256": "cda20d8220f522e3c348fe4ecdaa4a3367cab65b804304cb7ced4196c1e860be",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
