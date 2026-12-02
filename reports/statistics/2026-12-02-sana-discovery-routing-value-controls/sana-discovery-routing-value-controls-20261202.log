@@ -1,0 +1,6 @@
+legacy-r1-fp64-margin2 {"accepted_regions": 105, "actual_sse": 980510.0278925647, "matched_expected_sse": 999672.9580379341, "sse_advantage_over_matched_expectation": 19162.930145369493, "best_same_count_sse": 966154.6764474651}
+legacy-r1-fp32-margin2 {"accepted_regions": 105, "actual_sse": 980510.0278925647, "matched_expected_sse": 999672.9580379341, "sse_advantage_over_matched_expectation": 19162.930145369493, "best_same_count_sse": 966154.6764474651}
+legacy-r1-pot-margin2 {"accepted_regions": 121, "actual_sse": 979519.8055245457, "matched_expected_sse": 1001687.3062869391, "sse_advantage_over_matched_expectation": 22167.50076239335, "best_same_count_sse": 966314.9358079592}
+legacy-r1-dyadic3-margin2 {"accepted_regions": 104, "actual_sse": 980510.7915902256, "matched_expected_sse": 999672.7161222937, "sse_advantage_over_matched_expectation": 19161.92453206808, "best_same_count_sse": 966153.5375079005}
+integer-ipot8-r12-margin2 {"accepted_regions": 121, "actual_sse": 979519.8055245457, "matched_expected_sse": 1001687.3062869391, "sse_advantage_over_matched_expectation": 22167.50076239335, "best_same_count_sse": 966314.9358079592}
+integer-int8-r12-margin2 {"accepted_regions": 105, "actual_sse": 980299.5458171421, "matched_expected_sse": 999792.936969257, "sse_advantage_over_matched_expectation": 19493.39115211484, "best_same_count_sse": 966505.0409719715}
