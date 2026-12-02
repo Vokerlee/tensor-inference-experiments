@@ -12,6 +12,31 @@ import report_bilinear_decoder as audit
 from report_bilinear_decoder import audit_call
 
 
+def test_flat46_partial_count_does_not_square_a_separable_rank():
+    call = sfc_record()
+    call.update(
+        real_products=46,
+        integer_partial_vectors=736,
+        activation_groups=368,
+        activation_scale_logical_bits=11776,
+        output_dequant_scalar_multiplications=94944,
+    )
+    assert audit_call(call, "mixed-linear-sfc4-46", False) == 736
+    call["real_products"] = 49
+    with pytest.raises(ValueError, match="real-product"):
+        audit_call(call, "mixed-linear-sfc4-46", False)
+
+
+def test_optional_hermitian_case_requires_explicit_declaration():
+    report = {"settings": {}}
+    assert audit.expected_cases(report) == list(audit.CASES)
+    report["settings"]["include_hermitian46"] = True
+    assert audit.expected_cases(report) == [*audit.CASES, "mixed-linear-sfc4-46"]
+    report["settings"]["include_hermitian46"] = "true"
+    with pytest.raises(ValueError):
+        audit.expected_cases(report)
+
+
 def sfc_record():
     return {
         "input_shape": [1, 257, 5, 7],
