@@ -1,0 +1,2650 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/arrays.npz",
+      "bytes": 34289752,
+      "sha256": "d6ebf431b5de76f54d0fe9d098e75c2318f66f9eb094f873aa8e0cf19a00c6ce",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000001.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000001.npz",
+      "bytes": 2579,
+      "sha256": "3a5f213d9bcde856d5dacab1adccb0b01cd3a4cb3ecd7a92c11f2d654d0d72ce",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000002.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000002.npz",
+      "bytes": 7953,
+      "sha256": "525e2ea2da860e98dbc101704661ddc325add5532e491eedc848f3b63f03e6af",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000003.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000003.npz",
+      "bytes": 29661,
+      "sha256": "6abb633c64a4d00a7bd09ea226a8083c9d9af387a61e51274eba144a78d50824",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000004.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000004.npz",
+      "bytes": 29788,
+      "sha256": "4aa021941682fb7579edd486262c2e33f22e68bbb60416449408a853d03defc8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000005.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000005.npz",
+      "bytes": 28573,
+      "sha256": "033ef3c1d131c78e37a9ce06fe5ed0c3d18fac82ee9ef0f88bdb9286898c7336",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000006.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000006.npz",
+      "bytes": 29868,
+      "sha256": "7ca5ab31a3c24f1cc93eb364a318c44c639c72975806d4e4abac9a7adcb0ea83",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000007.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000007.npz",
+      "bytes": 29096,
+      "sha256": "1de16d48685f8fb0d5f8733b72afd99c2e9ca9a9b1a553fa107f2b8c968a3b5f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000008.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000008.npz",
+      "bytes": 29988,
+      "sha256": "21c3f35c601205f52ea2d85766691395b32ec99ac16ec398fae6e2cca5594cd9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000009.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000009.npz",
+      "bytes": 28779,
+      "sha256": "1786feb2dc17ad4c9d455cd28244b272e8a61f4c08fee1fcd168fb9554788d5f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000010.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000010.npz",
+      "bytes": 115910,
+      "sha256": "6af19e1eaaca9333f2793d4bfc4cbc27558176a89256c1351fec8903d2f65cbe",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000011.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000011.npz",
+      "bytes": 117905,
+      "sha256": "60fd75c2fd4f2c056d3f32b7983293d8dccea72db11b6ad54d5394ecea5cb612",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000012.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000012.npz",
+      "bytes": 114048,
+      "sha256": "9575fdad07d1d723b61d1fa877c9d8a7a2ff8226c9549fc76da4af6a67e5ca8d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000013.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000013.npz",
+      "bytes": 117138,
+      "sha256": "37417d0f32bc2c09576fe286aee5a86cca262d568b9b3cf9dd2fe6024b42fabb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000014.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000014.npz",
+      "bytes": 113084,
+      "sha256": "7c715eda3c2d18c56dfe6343958968018e713b3a4f6fc6451e31cd29b2a78720",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000015.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000015.npz",
+      "bytes": 117013,
+      "sha256": "18a52edc267d8af61c38c45565ffd1ad811081619395941d33199adaf802a1ad",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000016.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000016.npz",
+      "bytes": 115510,
+      "sha256": "d2d89b37e31edab31cfc2183d6ef89b2995214f6928d61a39ee705d9bc86d539",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000017.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000017.npz",
+      "bytes": 470191,
+      "sha256": "df2149d7c44ec51eb99edad057a7054ac3d04e1c5e6bf2874c6f27bf306a36b9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000025.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000025.npz",
+      "bytes": 2539,
+      "sha256": "f844a6bc954ec97f2386e06ecd31d9b64abdcc2ea517cfb97278ade49eff1346",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000026.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000026.npz",
+      "bytes": 8021,
+      "sha256": "d52795eb88c3e4472130c224432944e73696491cdf4be3e9aa70dfea3a088a17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000027.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000027.npz",
+      "bytes": 30334,
+      "sha256": "70cbb33de9df3ab98337e41e6302e7d5eb70054093fc1e04ce9a7ddae103faa4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000028.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000028.npz",
+      "bytes": 30438,
+      "sha256": "8005f73eef40f85d6556301fe3eaf90344498315f7f0fadb0219770581d07f11",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000029.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000029.npz",
+      "bytes": 28818,
+      "sha256": "8a86c255ff86b7c37b11cc335c57c844c69314e48f3049e32328bcd8f736aaf7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000030.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000030.npz",
+      "bytes": 30271,
+      "sha256": "dfc2fd71e3a8f8d24042e8738773dbe80927c63149bf84e1623d68b5ee253417",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000031.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000031.npz",
+      "bytes": 28945,
+      "sha256": "831aee39af8e64d17bd38ff2306d0b244e37ce4a9853050c0fc35934e81f1f58",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000032.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000032.npz",
+      "bytes": 30076,
+      "sha256": "9b638da6dcccae593b41d0acebb88ac069e00d57e1fea2850f65a0d2905036ea",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000033.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000033.npz",
+      "bytes": 28915,
+      "sha256": "52d48469991bd0e6bc66f5f797304a7daad69b35e014874b6dd5a7a221c528fc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000034.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000034.npz",
+      "bytes": 118390,
+      "sha256": "bc824a5015b1602b6b3f94348863fae88f12338b4d69b84f7602d97bf004c72a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000035.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000035.npz",
+      "bytes": 118500,
+      "sha256": "06f952c91a652b72ee4eac3937f3297974805ed13f14b8524e1b48419185f41b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000036.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000036.npz",
+      "bytes": 115526,
+      "sha256": "b78e200e5f10775a2a1d54a7a309a064bb202990090771dd4abe2d75d87fc3ba",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000037.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000037.npz",
+      "bytes": 118256,
+      "sha256": "674542baa3c37c69360227a47fe61db356453cf2c42426102eb6343c80aed46d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000038.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000038.npz",
+      "bytes": 114617,
+      "sha256": "1ec3bce55f50ee68773c92b5f7eb627e7d7f3d6552a982225c9114e6b44a1b55",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000039.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000039.npz",
+      "bytes": 118140,
+      "sha256": "5fa575287c1037f24c2d86f1658a2db3338abb973e88fbd72abe78174daf274a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000040.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000040.npz",
+      "bytes": 116124,
+      "sha256": "fab8d92e13d8155b04dc2959dba4b4eb12aea7064952cfe8dda6d8d6432729eb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000041.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000041.npz",
+      "bytes": 469644,
+      "sha256": "1b3377508776ac50ad49715e67aa327343f9dc57509b2e6eca453da5eda07760",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000049.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000049.npz",
+      "bytes": 2561,
+      "sha256": "bd7562a7d5112dfd4b2531017f86fc607dcb866a158345ea8874114be0f6c27f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000050.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000050.npz",
+      "bytes": 7952,
+      "sha256": "878bd92b6edc3e1ff557864e450d6563def4136e2f97dda15dc0714d18308df7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000051.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000051.npz",
+      "bytes": 29861,
+      "sha256": "be702405f518ddfc349b4ae29c56ed48bee9462c967060f38fc0fbc174428f31",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000052.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000052.npz",
+      "bytes": 30016,
+      "sha256": "ef176943d73761165ce8f6140afbf3901b29624065937a2c7c8c671f433a8589",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000053.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000053.npz",
+      "bytes": 28577,
+      "sha256": "8185d1759e1ce6235bc7a3eec5aa58cb1dd022bf5ce74a76011bcc65a17341ad",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000054.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000054.npz",
+      "bytes": 30146,
+      "sha256": "1ea18b9b02f97aa4f013e4f7be21e150b500df5821182081cdd665e143fae893",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000055.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000055.npz",
+      "bytes": 29296,
+      "sha256": "0f006b395c9c484a65f90aa987a81eddbdcff3e2b88dd5fa91d9a0384217b049",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000056.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000056.npz",
+      "bytes": 30219,
+      "sha256": "4b2dea524e24cceaf4510a3919b4af26556134e4ea19b24a376b6f0714c4f228",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000057.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000057.npz",
+      "bytes": 28775,
+      "sha256": "78b8051e97775d348c609e43d3aac410ea0e3b7155a7c498da29a28568492655",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000058.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000058.npz",
+      "bytes": 116695,
+      "sha256": "3ee4eb791aff6c7cdaa6a93efd02c314e93b72ae25c944ba5cad6ac8beb08861",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000059.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000059.npz",
+      "bytes": 116745,
+      "sha256": "a29f3c8f3871a192021f2db090ba08afba104299eeb1b7cdd73f577316ad0472",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000060.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000060.npz",
+      "bytes": 114166,
+      "sha256": "18b87d0762f5877147dc46883e050c2110cef68d25a363ebd609fc3645a96826",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000061.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000061.npz",
+      "bytes": 116753,
+      "sha256": "85dbbabe49b561f7d51fff0db951188900a3085c7b3cff61a7304f22ddc4f50a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000062.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000062.npz",
+      "bytes": 113284,
+      "sha256": "11027d2aeba0e70fa208f8b74c2a2819357463c3df866f3d9f92d5aa80e81dd3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000063.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000063.npz",
+      "bytes": 116661,
+      "sha256": "09fb7df629e4869d4bdf15ec2d98986099eb48fea544c5a43909b07b6108fcb4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000064.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000064.npz",
+      "bytes": 114833,
+      "sha256": "54008d51ee6ffe0a849a3da27854baeaad5f0de542b4329a0ffc4f942582ff20",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000065.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000065.npz",
+      "bytes": 470328,
+      "sha256": "4e7227818533414c82d9b7452779f49ace7892c2af281fb6414387141139026f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000073.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000073.npz",
+      "bytes": 2487,
+      "sha256": "ca58c7684e1cd1af5e70a99c2ad3d0bd86b2533a0f2e13a1137565d40965e121",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000074.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000074.npz",
+      "bytes": 7838,
+      "sha256": "07d52313e9571b6a6c86d5eb784c81623bc8af666414a7cbac77c0d0548bd0b5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000075.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000075.npz",
+      "bytes": 29911,
+      "sha256": "18536d0f037273c276b105175277019d3df181a8b1c47cf496993b082807c544",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000076.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000076.npz",
+      "bytes": 30156,
+      "sha256": "c34994049fea3045d12426ac3ca5fa6c976e2398b6f7c7df9d0245a19091b197",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000077.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000077.npz",
+      "bytes": 28506,
+      "sha256": "798be72e275644d02968aa8f957d2db7ec937b03cb105de42d3ef11e1aa04764",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000078.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000078.npz",
+      "bytes": 29674,
+      "sha256": "7ead063bbd09336c51226ba218970808a4b0ff6ab790dcc0b97582b367ce4056",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000079.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000079.npz",
+      "bytes": 28793,
+      "sha256": "1715b5bc56f3f7fb6c3138de9ae58d43914cc74db07eb36bc80c1143fe21f0ef",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000080.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000080.npz",
+      "bytes": 29512,
+      "sha256": "459cf4c090f8d2aaf79aefcf24db9183ffc9cce6f0bd9416cce0bd9b6c2f2ef3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000081.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000081.npz",
+      "bytes": 28854,
+      "sha256": "6761ed262f95044fb453ecb35e0dfe55d6890ecbb62dcffc045cf46a1530bad5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000082.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000082.npz",
+      "bytes": 116850,
+      "sha256": "6d72f2c7a39ef020bc96a2dbdb5603e1c8a25ae8566ccbc92a9a3bd251009816",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000083.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000083.npz",
+      "bytes": 117330,
+      "sha256": "46ca5483e99d61509d9128638025223fb17dd658f40717f95963aca8d038a612",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000084.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000084.npz",
+      "bytes": 116270,
+      "sha256": "a09bcf78fe265021c49903eb6097e098f25ff740d93f39b0919ae149ddd326d5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000085.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000085.npz",
+      "bytes": 116692,
+      "sha256": "b25661a791ad36b37ee9659ef445e66b1df513e3d95914f0867dad47beb0a1d8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000086.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000086.npz",
+      "bytes": 115188,
+      "sha256": "ae8ca275de39f492945a0c07996680523eb30b6280dd4d7230e77c93ec4963f1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000087.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000087.npz",
+      "bytes": 116647,
+      "sha256": "abbbb6430dd1a09ee62113d1be7868c5054f1b949908d11991c9cd618888514f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000088.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000088.npz",
+      "bytes": 116370,
+      "sha256": "b1ff5d54d5155f0b8fe6ee6df1d169a803bc9d171640ca1d7090652d4ef85d85",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000089.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000089.npz",
+      "bytes": 467298,
+      "sha256": "ec3977892b5ef2536722190beb31503c6fbdb71c8f14cf41c7faf39bff0bdcd4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/input-0000/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/input-0000/arrays.npz",
+      "bytes": 8116326,
+      "sha256": "53e36653d128d6ded3ef94c7bf286bfcd29e85bde5e4bfe35e9273939db4b644",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/input-0001/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/input-0001/arrays.npz",
+      "bytes": 9417834,
+      "sha256": "f89d2b837271d1aa5c4fa878172f0383a4bf1f5b4571e9bcecbd33aca87e93bd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/input-0002/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/input-0002/arrays.npz",
+      "bytes": 7353818,
+      "sha256": "33fe072779a7fee571fc3223fa77d9335931f2cf18598d400872e745ec8886b3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/input-0003/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/input-0003/arrays.npz",
+      "bytes": 9402519,
+      "sha256": "552b624a88fe561e36650a0c09b94e509c9ee32e9f025e4d1f002fb488805242",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/arrays.npz",
+      "bytes": 34289755,
+      "sha256": "72e61e30ca864768955498d34c33b29041a71ba830468de9dac865b246bddf8e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000001.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000001.npz",
+      "bytes": 2576,
+      "sha256": "f9fea0cc008eeb81a6151639b6ee246293403b3f938ae6a4e3b82822a243fb24",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000002.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000002.npz",
+      "bytes": 7960,
+      "sha256": "2d24c22a012cbdfde2853d336e9e8f572d617b41e9ddac435a3012e7ed1daad0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000003.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000003.npz",
+      "bytes": 29642,
+      "sha256": "008a5599a01d16f28e97ea2e958727556f5d680fab6ef887015d647c0b8eadc5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000004.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000004.npz",
+      "bytes": 29768,
+      "sha256": "081bc4d57e1c2f710862be5ec027d932fc83e23853185ceff5d9850f01628c35",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000005.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000005.npz",
+      "bytes": 28582,
+      "sha256": "2f9884b067bb45c0713b359de4f8df8bc76008cb39d9e47664cdba1f03ae6fce",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000006.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000006.npz",
+      "bytes": 29896,
+      "sha256": "f4e3ab63eabb95633af260087904fd7a6951580d5e350b2c08b18011c8a4b5fa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000007.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000007.npz",
+      "bytes": 29098,
+      "sha256": "9366bfaf7156bdb0059d1a9a2f52e8cdb8f1a03196aae25e10a5309df97be5bb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000008.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000008.npz",
+      "bytes": 30008,
+      "sha256": "2f38b01b48889ce42177eb80ec8aa18234ad9762d308397a69d406c8aa3ce280",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000009.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000009.npz",
+      "bytes": 28796,
+      "sha256": "9f921cb6e1641d935928c4246c3ae454757437f648ef603b6c52172ae496db3d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000010.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000010.npz",
+      "bytes": 115825,
+      "sha256": "404fb53908b8b2e4d2db0dcf4ba337e689223fb1b9f2c66927f36d191fd25b5d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000011.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000011.npz",
+      "bytes": 117929,
+      "sha256": "7422680500298ec0f6191cc58e0fef645e8a3245d12899df4ed137ba4645abd3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000012.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000012.npz",
+      "bytes": 114046,
+      "sha256": "1aa411add3a06e8c5985680dd035858ec098064c17cb6043e1866793d36eecad",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000013.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000013.npz",
+      "bytes": 117135,
+      "sha256": "197e5d5a35869b5553ef600f70f73444e17f2ef3bf8ff34a8a739359916a2eed",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000014.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000014.npz",
+      "bytes": 113163,
+      "sha256": "66e483de96171f42f5772353b0d1fd59536b189c84ea80c1031d04fbad48692e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000015.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000015.npz",
+      "bytes": 117062,
+      "sha256": "0e444a0f343b7778a10638792d52953801786fad2e5bb4dd8ca16128428d8b7c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000016.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000016.npz",
+      "bytes": 115507,
+      "sha256": "5fde23a288fc976d1a89b58ff8ddab9ca72c5d8bb4c93912632804a50d5fba7c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000017.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000017.npz",
+      "bytes": 470235,
+      "sha256": "f9896373e4357dbc0e54827102b4027fe339eeb68e8abdc21f98be1010622231",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000025.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000025.npz",
+      "bytes": 2542,
+      "sha256": "744d5db2e6fa297c2f25bd1b9fcb63c012562c685f07469a191b75bc62110161",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000026.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000026.npz",
+      "bytes": 8029,
+      "sha256": "4e9586234c6f53d63f0bd85faa949496bbb9868c5f3db0c49349320ef5e1b981",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000027.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000027.npz",
+      "bytes": 30348,
+      "sha256": "83337f68a39fb75eb5b15347db810ded39cdebf6a6c02fdfa8b7b3c19b6b4b4e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000028.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000028.npz",
+      "bytes": 30409,
+      "sha256": "b7a537b6301bfd6d54e8b9943660c491aeb5e44c3cd99a2f68d5c38b908cd449",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000029.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000029.npz",
+      "bytes": 28827,
+      "sha256": "6fc6d2fff402911b9aa4bd947d7e01feb08516d2f86d1f86353b34d9cab82cbb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000030.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000030.npz",
+      "bytes": 30266,
+      "sha256": "ed8d0939f379c8ab8c8a565aea278d4de766a684d02a6ed9980e9dd49e3609f5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000031.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000031.npz",
+      "bytes": 28949,
+      "sha256": "864aabd497b4c5f601574c90315d8bcc96a3647dd5048c7fcaff8cc1135fc211",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000032.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000032.npz",
+      "bytes": 30100,
+      "sha256": "90c5a5088222cf8468da2d2a0254240bd122b6c5aabbfedd2f800d4fb2c3b65b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000033.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000033.npz",
+      "bytes": 28928,
+      "sha256": "c86c8d00e430d5d4e55ceeacb9b9b2a005bbb267e3c4f312c9eba1d236995f5f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000034.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000034.npz",
+      "bytes": 118344,
+      "sha256": "916274bbdfdaa1ab24c9a5483c76c65ad04881c64c9bb3b672f32246a3fa682b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000035.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000035.npz",
+      "bytes": 118505,
+      "sha256": "c5aca6f89a2a0580cfa720ff88c81c3641c85357a606e4143bc588d9153fe3cd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000036.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000036.npz",
+      "bytes": 115511,
+      "sha256": "5e4b91e6424701b15505f1a720a7e7745e528b612cafdef09e4645c335ae0077",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000037.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000037.npz",
+      "bytes": 118242,
+      "sha256": "a1b79a3540dbc6f71560ed0f484129ca332eb590597ba71166c5c28d8d42ad39",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000038.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000038.npz",
+      "bytes": 114601,
+      "sha256": "e359649813eb16103c17be2d32a763d1b46de5bf4ca4dbea914bac1ed8d05cfb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000039.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000039.npz",
+      "bytes": 118177,
+      "sha256": "0d1e8e230544360399d388be79f719627cbcefaf622d4843e45e268ac6e2c588",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000040.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000040.npz",
+      "bytes": 116132,
+      "sha256": "4a5eda420f58713551c9590c800111eda9d092fec532499a80565f345e5b47e6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000041.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000041.npz",
+      "bytes": 469878,
+      "sha256": "a23ed50b908e8f7cbe0c4275052426ca395f4ad749a45cec1ddafda424be2b34",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000049.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000049.npz",
+      "bytes": 2563,
+      "sha256": "f1b5e385054631e3db0c456219bbb1631a96d020eb648960d9f7218ac68678e0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000050.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000050.npz",
+      "bytes": 7948,
+      "sha256": "3f281fc43b6b081ea41e3a4b7e633e9de1ee5b022469c41828f0d2f3ad92c766",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000051.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000051.npz",
+      "bytes": 29876,
+      "sha256": "e4b64b0cb058021b1e207f4ddf96ced0da8cf90163eeb98c89b8b9bf97f5a4f5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000052.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000052.npz",
+      "bytes": 30020,
+      "sha256": "5995483778dcb25f7174810174e2782f00fac1c8ecd5c2e1ba0590765de782cc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000053.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000053.npz",
+      "bytes": 28601,
+      "sha256": "8b90e6ba834fda92a53c2ff10c8a68849cffb289b28090e33c3577d6930e37e9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000054.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000054.npz",
+      "bytes": 30162,
+      "sha256": "63e17abd3925b791a4400589dbe460bf7e58ebf824508a7fbefbd4341adeae30",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000055.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000055.npz",
+      "bytes": 29255,
+      "sha256": "dd70c0db72622e5ffd044078976af2bf3261549fedf96cb0b55dc8a108e38486",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000056.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000056.npz",
+      "bytes": 30203,
+      "sha256": "f7cca189f559ba85d934be0281aa3c1fd533832cfcff27b004a3a20f0e221b16",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000057.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000057.npz",
+      "bytes": 28756,
+      "sha256": "5e57ba7bc680639930e146c4635d01e8463f4ecf9170d495ab76f4943a3acf53",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000058.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000058.npz",
+      "bytes": 116687,
+      "sha256": "cc2327a7993e3b1262ef8bf2865b43cc4e3bc15bc5693aee5592d3ac8110ea00",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000059.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000059.npz",
+      "bytes": 116719,
+      "sha256": "d11e828f8500d4d23473c01b0e305dafa825bc516e8361dfb7232dbb35f8119c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000060.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000060.npz",
+      "bytes": 114210,
+      "sha256": "8d8fda9ac3cde98f63138e81c46592da57a6c28c4af68018fec196c4c02f58b3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000061.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000061.npz",
+      "bytes": 116725,
+      "sha256": "c4f3a446ca35ad6589a7cf98868a5e95ee85149a73332f2831a05e766d57a0d2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000062.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000062.npz",
+      "bytes": 113312,
+      "sha256": "458e145b6e22404558bb1a9cd63f6c690bc89f3c8fee31813dc4b05858be7f83",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000063.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000063.npz",
+      "bytes": 116665,
+      "sha256": "83a51377bf19b704902b197f923f27d94325328c70e8ab08969d6178986bde01",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000064.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000064.npz",
+      "bytes": 114858,
+      "sha256": "ac9a486e572538e2dd12a3cc07f2d55d1ff4711510d418de0923790b06d15c34",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000065.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000065.npz",
+      "bytes": 470436,
+      "sha256": "20814e9836dce69eb355d07b750d153118d7b53612552896364590a45b194ad4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000073.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000073.npz",
+      "bytes": 2488,
+      "sha256": "2d1775c1e4542139583ed26f679f6c99c4f6af5ee19ae4d92052734ba6f4cffa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000074.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000074.npz",
+      "bytes": 7850,
+      "sha256": "328653028cf82f3fdff61f094d4615857e04ea966178f7a6a5c07404a9a9cea7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000075.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000075.npz",
+      "bytes": 29908,
+      "sha256": "7b0273f26faa4105a2d0dfe6193a07583a60d9d535987756c4f9dbecfea372be",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000076.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000076.npz",
+      "bytes": 30134,
+      "sha256": "f13d7324c8a574024a6d2b88f8815bec19212438cf8c082d33cf03f033fbcd2a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000077.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000077.npz",
+      "bytes": 28521,
+      "sha256": "291c1f96fa8d9e974744fb6a3c8f257fb9bf291633a3674d49c76b062492689a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000078.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000078.npz",
+      "bytes": 29674,
+      "sha256": "843ced77922ef63c81996969ac0c5471b532c45e98328b9336f7f6dc2cb9a426",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000079.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000079.npz",
+      "bytes": 28786,
+      "sha256": "50aceb55336d2e27ba4a40846fec2c1c52b203805666a14dcd5b6782ca7addbc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000080.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000080.npz",
+      "bytes": 29495,
+      "sha256": "c7979953e7c89024dd290c35709fbb019cfa244f26bb134765214d775d3cd12a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000081.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000081.npz",
+      "bytes": 28839,
+      "sha256": "2d38c97c5aab5c12ea40b80129650f6d527f5a716de122d5c276055852d363ff",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000082.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000082.npz",
+      "bytes": 116867,
+      "sha256": "3fe387576030900968a9397e6a0881b2b6eddc1cff933d30b1b865bbac9793db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000083.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000083.npz",
+      "bytes": 117353,
+      "sha256": "733ed96e24925daa9095acab0c85745dc67270d9d336b8f4ce81f3b74fcf21e2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000084.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000084.npz",
+      "bytes": 116268,
+      "sha256": "5bb39479e82227262725756f5998aad660eb1aa815c187b994d11368f83c7abc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000085.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000085.npz",
+      "bytes": 116687,
+      "sha256": "ce3dc00d3c95960a05ad98f602b0a6106297c1d457f36eb3dab228dd98e740d6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000086.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000086.npz",
+      "bytes": 115189,
+      "sha256": "e3c570560908f856ca3c41aa7f2f6023802b91d4f1038484d030ef730666eeb1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000087.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000087.npz",
+      "bytes": 116676,
+      "sha256": "f15473e43fcda7039a53832ebe59709b401210009e7569755649732caef3e9b2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000088.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000088.npz",
+      "bytes": 116282,
+      "sha256": "7281d244828021df73f8cb076ea1f2a9a74b074e06643b84e8accd809d510f3f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000089.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000089.npz",
+      "bytes": 467279,
+      "sha256": "96d0f128a74a42a457ca6460ca45bf3be0e277bf4fa5b2926dbeab7710bbe78c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/input-0000/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/input-0000/arrays.npz",
+      "bytes": 8119790,
+      "sha256": "ee769848342957aff1848fd3eef82fc7958245825fffae108ad4137f913dd326",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/input-0001/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/input-0001/arrays.npz",
+      "bytes": 9417199,
+      "sha256": "79cc9c68f144d5f796ebe461699966652064a043136b8e84653a49810f694503",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/input-0002/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/input-0002/arrays.npz",
+      "bytes": 7353018,
+      "sha256": "3ae40143b750cdbd28d8df64cbc638b55376ea763c769825c50569a64cef7d48",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/input-0003/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/input-0003/arrays.npz",
+      "bytes": 9400579,
+      "sha256": "2baf15d909b34f18e30d33a4eef554052e8adc198d6f29cfff12653546ca2183",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/arrays.npz",
+      "bytes": 34291167,
+      "sha256": "f9cfd4efc6790d859eec260c769135a235bacff125dbcf4848b04d15941048e1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000001.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "1a0d511d505cfd810bebbee35563097884e728d2ff3b906ecdd1582269e39568",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000002.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "0b02fed34ff0761ce8c824e3e85f6b1f86c157b78b76ebb33b1a05927abd4d17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000004.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000005.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000006.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000007.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000008.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000009.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000011.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000012.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000013.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000014.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000015.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000016.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000017.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "b61798529dfc2b20a61b7cb38d24b0b0b72d85cbda70b8fa93b591f6c12c37c9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000025.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "1a0d511d505cfd810bebbee35563097884e728d2ff3b906ecdd1582269e39568",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000026.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "0b02fed34ff0761ce8c824e3e85f6b1f86c157b78b76ebb33b1a05927abd4d17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000027.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000028.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000029.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000030.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000031.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000032.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000033.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000034.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000035.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000036.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000037.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000038.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000039.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000040.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000041.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "b61798529dfc2b20a61b7cb38d24b0b0b72d85cbda70b8fa93b591f6c12c37c9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000049.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "1a0d511d505cfd810bebbee35563097884e728d2ff3b906ecdd1582269e39568",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000050.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "0b02fed34ff0761ce8c824e3e85f6b1f86c157b78b76ebb33b1a05927abd4d17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000051.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000052.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000053.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000054.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000055.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000056.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000057.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000058.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000059.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000060.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000061.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000062.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000063.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000064.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000065.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "b61798529dfc2b20a61b7cb38d24b0b0b72d85cbda70b8fa93b591f6c12c37c9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000073.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "1a0d511d505cfd810bebbee35563097884e728d2ff3b906ecdd1582269e39568",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000074.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "0b02fed34ff0761ce8c824e3e85f6b1f86c157b78b76ebb33b1a05927abd4d17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000075.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000076.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000077.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000078.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000079.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000080.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000081.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000082.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000083.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000084.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000085.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000086.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000087.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000088.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000089.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "b61798529dfc2b20a61b7cb38d24b0b0b72d85cbda70b8fa93b591f6c12c37c9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/input-0000/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/input-0000/arrays.npz",
+      "bytes": 8119116,
+      "sha256": "f69208a1320e7bedf0be40a6e3a90153cd6c6c75cef29f7811cd7b8e8759c6ae",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/input-0001/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/input-0001/arrays.npz",
+      "bytes": 9418330,
+      "sha256": "4920fe7c79a0293eea531e59c11a53499a41272ed6114b93c6d8a28ce1efaabb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/input-0002/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/input-0002/arrays.npz",
+      "bytes": 7354662,
+      "sha256": "f4e925f155319780a6f779a1d5241f3270846cbdc608ff7c9f4b4a798393c818",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/input-0003/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/input-0003/arrays.npz",
+      "bytes": 9399855,
+      "sha256": "bbbf491cd43ef769fe72cb1ba88bbff01e6bc46bc6e789b450e0d96d7094a2bd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/arrays.npz",
+      "bytes": 34289527,
+      "sha256": "a0517d870ea30ac93a07d94216e27a1b96d7bbf19c0da413bd16b1b0bacba4c0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000001.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "5eef2a84e8d2abc9ae12749472697d1f25a95c66ddd2261e5bd7e53941b21be4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000002.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "59e3f1e4f63302bff386e56fa5acd2b1078c4335b3b5500e04182de7b795fd0a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000004.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000005.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000006.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000007.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000008.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000009.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000011.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000012.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000013.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000014.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000015.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000016.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000017.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "84a52f814874a73651c319647842cce71deda9840fb85ca0414263b18ccf35ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000025.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "5eef2a84e8d2abc9ae12749472697d1f25a95c66ddd2261e5bd7e53941b21be4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000026.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "59e3f1e4f63302bff386e56fa5acd2b1078c4335b3b5500e04182de7b795fd0a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000027.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000028.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000029.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000030.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000031.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000032.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000033.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000034.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000035.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000036.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000037.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000038.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000039.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000040.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000041.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "84a52f814874a73651c319647842cce71deda9840fb85ca0414263b18ccf35ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000049.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "5eef2a84e8d2abc9ae12749472697d1f25a95c66ddd2261e5bd7e53941b21be4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000050.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "59e3f1e4f63302bff386e56fa5acd2b1078c4335b3b5500e04182de7b795fd0a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000051.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000052.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000053.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000054.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000055.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000056.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000057.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000058.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000059.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000060.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000061.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000062.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000063.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000064.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000065.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "84a52f814874a73651c319647842cce71deda9840fb85ca0414263b18ccf35ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000073.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "5eef2a84e8d2abc9ae12749472697d1f25a95c66ddd2261e5bd7e53941b21be4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000074.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "59e3f1e4f63302bff386e56fa5acd2b1078c4335b3b5500e04182de7b795fd0a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000075.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000076.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000077.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000078.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000079.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000080.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000081.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000082.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000083.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000084.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000085.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000086.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000087.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000088.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000089.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "84a52f814874a73651c319647842cce71deda9840fb85ca0414263b18ccf35ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/input-0000/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/input-0000/arrays.npz",
+      "bytes": 8117977,
+      "sha256": "7c84d8f285f599036cb19a7017e044047d91828079cd9d04204ab5dd751c6208",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/input-0001/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/input-0001/arrays.npz",
+      "bytes": 9418340,
+      "sha256": "60c5cbcd1e753df644c013c410f261ad0a39ebd660967ce6ca01a074eb697b7e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/input-0002/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/input-0002/arrays.npz",
+      "bytes": 7353267,
+      "sha256": "35cc0c71d85e1e89a4004370f1675d7ad2bdf395cfb746ecfd5340f97dd220b8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/input-0003/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/input-0003/arrays.npz",
+      "bytes": 9401010,
+      "sha256": "522e3aee1e705b3c963a3c58425121696433ea9cdf7e009a2f2df636ae61b8bf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/original/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/original/arrays.npz",
+      "bytes": 34272130,
+      "sha256": "6127bebe0633cbfc09f43b02887fa1970fde02e877a70c3e3ecaae30c925b152",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/original/input-0000/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/original/input-0000/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/original/input-0001/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/original/input-0001/arrays.npz",
+      "bytes": 9414802,
+      "sha256": "9c683e0fc688e7fec94450f9e3ebd67f793c7371227ba362d2927ed097bac3e4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/original/input-0002/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/original/input-0002/arrays.npz",
+      "bytes": 7346342,
+      "sha256": "4efcd5d3a3994259331d2beaa9bcf4466de4fdbf16ce7f1041533dd71d47dd99",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202/original/input-0003/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/original/input-0003/arrays.npz",
+      "bytes": 9399847,
+      "sha256": "f16bf561460ee30536551236e41ed224e2218ce16b26392d84237d9f6ee0c40e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-full-decoder-20261202.log",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202.log",
+      "bytes": 1545,
+      "sha256": "93a589fb8de183691490ccb9ac4484788f516b230899785458310ed006dc6366",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/input-0000/arrays.npz",
+      "bytes": 8116326,
+      "sha256": "53e36653d128d6ded3ef94c7bf286bfcd29e85bde5e4bfe35e9273939db4b644",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/decisions/call-000001.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000001.npz",
+      "bytes": 2579,
+      "sha256": "3a5f213d9bcde856d5dacab1adccb0b01cd3a4cb3ecd7a92c11f2d654d0d72ce",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/decisions/call-000002.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000002.npz",
+      "bytes": 7953,
+      "sha256": "525e2ea2da860e98dbc101704661ddc325add5532e491eedc848f3b63f03e6af",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/decisions/call-000003.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000003.npz",
+      "bytes": 29661,
+      "sha256": "6abb633c64a4d00a7bd09ea226a8083c9d9af387a61e51274eba144a78d50824",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/decisions/call-000004.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000004.npz",
+      "bytes": 29788,
+      "sha256": "4aa021941682fb7579edd486262c2e33f22e68bbb60416449408a853d03defc8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/decisions/call-000005.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000005.npz",
+      "bytes": 28573,
+      "sha256": "033ef3c1d131c78e37a9ce06fe5ed0c3d18fac82ee9ef0f88bdb9286898c7336",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/decisions/call-000006.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000006.npz",
+      "bytes": 29868,
+      "sha256": "7ca5ab31a3c24f1cc93eb364a318c44c639c72975806d4e4abac9a7adcb0ea83",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/decisions/call-000007.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000007.npz",
+      "bytes": 29096,
+      "sha256": "1de16d48685f8fb0d5f8733b72afd99c2e9ca9a9b1a553fa107f2b8c968a3b5f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/decisions/call-000008.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000008.npz",
+      "bytes": 29988,
+      "sha256": "21c3f35c601205f52ea2d85766691395b32ec99ac16ec398fae6e2cca5594cd9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/decisions/call-000009.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000009.npz",
+      "bytes": 28779,
+      "sha256": "1786feb2dc17ad4c9d455cd28244b272e8a61f4c08fee1fcd168fb9554788d5f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/decisions/call-000010.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000010.npz",
+      "bytes": 115910,
+      "sha256": "6af19e1eaaca9333f2793d4bfc4cbc27558176a89256c1351fec8903d2f65cbe",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/decisions/call-000011.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000011.npz",
+      "bytes": 117905,
+      "sha256": "60fd75c2fd4f2c056d3f32b7983293d8dccea72db11b6ad54d5394ecea5cb612",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/decisions/call-000012.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000012.npz",
+      "bytes": 114048,
+      "sha256": "9575fdad07d1d723b61d1fa877c9d8a7a2ff8226c9549fc76da4af6a67e5ca8d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/decisions/call-000013.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000013.npz",
+      "bytes": 117138,
+      "sha256": "37417d0f32bc2c09576fe286aee5a86cca262d568b9b3cf9dd2fe6024b42fabb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/decisions/call-000014.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000014.npz",
+      "bytes": 113084,
+      "sha256": "7c715eda3c2d18c56dfe6343958968018e713b3a4f6fc6451e31cd29b2a78720",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/decisions/call-000015.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000015.npz",
+      "bytes": 117013,
+      "sha256": "18a52edc267d8af61c38c45565ffd1ad811081619395941d33199adaf802a1ad",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/decisions/call-000016.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000016.npz",
+      "bytes": 115510,
+      "sha256": "d2d89b37e31edab31cfc2183d6ef89b2995214f6928d61a39ee705d9bc86d539",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/decisions/call-000017.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/decisions/call-000017.npz",
+      "bytes": 470191,
+      "sha256": "df2149d7c44ec51eb99edad057a7054ac3d04e1c5e6bf2874c6f27bf306a36b9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-fp32/input-0000/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-fp32/input-0000/arrays.npz",
+      "bytes": 8116326,
+      "sha256": "53e36653d128d6ded3ef94c7bf286bfcd29e85bde5e4bfe35e9273939db4b644",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/input-0000/arrays.npz",
+      "bytes": 8119790,
+      "sha256": "ee769848342957aff1848fd3eef82fc7958245825fffae108ad4137f913dd326",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/decisions/call-000001.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000001.npz",
+      "bytes": 2576,
+      "sha256": "f9fea0cc008eeb81a6151639b6ee246293403b3f938ae6a4e3b82822a243fb24",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/decisions/call-000002.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000002.npz",
+      "bytes": 7960,
+      "sha256": "2d24c22a012cbdfde2853d336e9e8f572d617b41e9ddac435a3012e7ed1daad0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/decisions/call-000003.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000003.npz",
+      "bytes": 29642,
+      "sha256": "008a5599a01d16f28e97ea2e958727556f5d680fab6ef887015d647c0b8eadc5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/decisions/call-000004.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000004.npz",
+      "bytes": 29768,
+      "sha256": "081bc4d57e1c2f710862be5ec027d932fc83e23853185ceff5d9850f01628c35",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/decisions/call-000005.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000005.npz",
+      "bytes": 28582,
+      "sha256": "2f9884b067bb45c0713b359de4f8df8bc76008cb39d9e47664cdba1f03ae6fce",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/decisions/call-000006.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000006.npz",
+      "bytes": 29896,
+      "sha256": "f4e3ab63eabb95633af260087904fd7a6951580d5e350b2c08b18011c8a4b5fa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/decisions/call-000007.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000007.npz",
+      "bytes": 29098,
+      "sha256": "9366bfaf7156bdb0059d1a9a2f52e8cdb8f1a03196aae25e10a5309df97be5bb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/decisions/call-000008.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000008.npz",
+      "bytes": 30008,
+      "sha256": "2f38b01b48889ce42177eb80ec8aa18234ad9762d308397a69d406c8aa3ce280",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/decisions/call-000009.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000009.npz",
+      "bytes": 28796,
+      "sha256": "9f921cb6e1641d935928c4246c3ae454757437f648ef603b6c52172ae496db3d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/decisions/call-000010.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000010.npz",
+      "bytes": 115825,
+      "sha256": "404fb53908b8b2e4d2db0dcf4ba337e689223fb1b9f2c66927f36d191fd25b5d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/decisions/call-000011.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000011.npz",
+      "bytes": 117929,
+      "sha256": "7422680500298ec0f6191cc58e0fef645e8a3245d12899df4ed137ba4645abd3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/decisions/call-000012.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000012.npz",
+      "bytes": 114046,
+      "sha256": "1aa411add3a06e8c5985680dd035858ec098064c17cb6043e1866793d36eecad",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/decisions/call-000013.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000013.npz",
+      "bytes": 117135,
+      "sha256": "197e5d5a35869b5553ef600f70f73444e17f2ef3bf8ff34a8a739359916a2eed",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/decisions/call-000014.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000014.npz",
+      "bytes": 113163,
+      "sha256": "66e483de96171f42f5772353b0d1fd59536b189c84ea80c1031d04fbad48692e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/decisions/call-000015.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000015.npz",
+      "bytes": 117062,
+      "sha256": "0e444a0f343b7778a10638792d52953801786fad2e5bb4dd8ca16128428d8b7c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/decisions/call-000016.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000016.npz",
+      "bytes": 115507,
+      "sha256": "5fde23a288fc976d1a89b58ff8ddab9ca72c5d8bb4c93912632804a50d5fba7c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/decisions/call-000017.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/decisions/call-000017.npz",
+      "bytes": 470235,
+      "sha256": "f9896373e4357dbc0e54827102b4027fe339eeb68e8abdc21f98be1010622231",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/auto-r1-int8-r12/input-0000/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/auto-r1-int8-r12/input-0000/arrays.npz",
+      "bytes": 8119790,
+      "sha256": "ee769848342957aff1848fd3eef82fc7958245825fffae108ad4137f913dd326",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/input-0000/arrays.npz",
+      "bytes": 8119116,
+      "sha256": "f69208a1320e7bedf0be40a6e3a90153cd6c6c75cef29f7811cd7b8e8759c6ae",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/decisions/call-000001.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "1a0d511d505cfd810bebbee35563097884e728d2ff3b906ecdd1582269e39568",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/decisions/call-000002.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "0b02fed34ff0761ce8c824e3e85f6b1f86c157b78b76ebb33b1a05927abd4d17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/decisions/call-000004.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/decisions/call-000005.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/decisions/call-000006.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/decisions/call-000007.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/decisions/call-000008.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/decisions/call-000009.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/decisions/call-000011.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/decisions/call-000012.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/decisions/call-000013.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/decisions/call-000014.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/decisions/call-000015.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/decisions/call-000016.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/decisions/call-000017.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "b61798529dfc2b20a61b7cb38d24b0b0b72d85cbda70b8fa93b591f6c12c37c9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-f2/input-0000/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-f2/input-0000/arrays.npz",
+      "bytes": 8119116,
+      "sha256": "f69208a1320e7bedf0be40a6e3a90153cd6c6c75cef29f7811cd7b8e8759c6ae",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/input-0000/arrays.npz",
+      "bytes": 8117977,
+      "sha256": "7c84d8f285f599036cb19a7017e044047d91828079cd9d04204ab5dd751c6208",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/decisions/call-000001.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "5eef2a84e8d2abc9ae12749472697d1f25a95c66ddd2261e5bd7e53941b21be4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/decisions/call-000002.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "59e3f1e4f63302bff386e56fa5acd2b1078c4335b3b5500e04182de7b795fd0a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/decisions/call-000004.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/decisions/call-000005.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/decisions/call-000006.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/decisions/call-000007.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/decisions/call-000008.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/decisions/call-000009.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/decisions/call-000011.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/decisions/call-000012.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/decisions/call-000013.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/decisions/call-000014.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/decisions/call-000015.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/decisions/call-000016.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/decisions/call-000017.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "84a52f814874a73651c319647842cce71deda9840fb85ca0414263b18ccf35ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/fixed-sfc46/input-0000/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/fixed-sfc46/input-0000/arrays.npz",
+      "bytes": 8117977,
+      "sha256": "7c84d8f285f599036cb19a7017e044047d91828079cd9d04204ab5dd751c6208",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/original/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/original/input-0000/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202/original/input-0000/arrays.npz",
+      "archive": "sana-discovery-integer-observer-full-decoder-20261202/original/input-0000/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-integer-observer-smoke-decoder-20261202.log",
+      "archive": "sana-discovery-integer-observer-smoke-decoder-20261202.log",
+      "bytes": 1139,
+      "sha256": "3f4d130cbb2861b82a887c793b27d6e662d721e3a74414c540b940a2abcb3859",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}

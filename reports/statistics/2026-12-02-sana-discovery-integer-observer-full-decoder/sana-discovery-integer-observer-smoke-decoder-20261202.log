@@ -1,0 +1,10 @@
+original: preserved 1/1
+original {'rmse': 0.0, 'mean_error': 0.0, 'maximum_absolute_error': 0.0, 'relative_mse': 0.0, 'psnr_unit_range': None, 'identical': True}
+fixed-f2: preserved 1/1
+fixed-f2 {'rmse': 0.0021797676646011016, 'mean_error': 0.0002651152511437734, 'maximum_absolute_error': 0.078125, 'relative_mse': 2.6993240691127118e-05, 'psnr_unit_range': 53.23179588349444, 'identical': False}
+fixed-sfc46: preserved 1/1
+fixed-sfc46 {'rmse': 0.0022427194821936264, 'mean_error': 0.00027090000609556836, 'maximum_absolute_error': 0.109375, 'relative_mse': 2.8574887352057153e-05, 'psnr_unit_range': 52.984500885488266, 'identical': False}
+auto-r1-fp32: preserved 1/1
+auto-r1-fp32 {'rmse': 0.0021868620610003115, 'mean_error': 0.0002849213778972626, 'maximum_absolute_error': 0.0703125, 'relative_mse': 2.7169234112186e-05, 'psnr_unit_range': 53.20357219508348, 'identical': False}
+auto-r1-int8-r12: preserved 1/1
+auto-r1-int8-r12 {'rmse': 0.0022122193816810254, 'mean_error': 0.0002946648746728897, 'maximum_absolute_error': 0.07421875, 'relative_mse': 2.7802957858484565e-05, 'psnr_unit_range': 53.103436141115694, 'identical': False}
