@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sana-discovery-paired-error-observer-20261202/report.json",
+      "archive": "sana-discovery-paired-error-observer-20261202/report.json.gz",
+      "source_sha256": "d836b8c8891838af1783f73fd8206a003464162dfdb35a00c9dc37c0c8b0357e",
+      "payload_sha256": "d836b8c8891838af1783f73fd8206a003464162dfdb35a00c9dc37c0c8b0357e",
+      "archive_sha256": "fccdb3ad8757dbebe2a04bb709c060f77fd498a7c58ded4cea9f71f09dedf0f4",
+      "source_bytes": 633866,
+      "payload_bytes": 633866,
+      "archive_bytes": 39777,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "463c60e6b84d8e33f82ed2dc54bc383df11c5888",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
