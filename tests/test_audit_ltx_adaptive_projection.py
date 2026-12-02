@@ -86,6 +86,30 @@ def test_complete_row_mode_has_one_source_encoding_and_rechecks_allowed_fanout()
         audit_call(entry, tensors, settings)
 
 
+def test_whole_row_budget_is_a_single_norm_contract_not_a_panel_predicate():
+    entry, tensors, settings = evidence()
+    tensors.update(
+        bound_squared=np.array([[0.1], [1.0], [1.0], [1.0]]),
+        residual_panel_squared=np.ones((4, 1)),
+        selected=np.array(
+            [[True, True], [False, False], [False, False], [False, False]]
+        ),
+    )
+    entry.update(
+        selection_granularity="row-bound",
+        low_windows=2,
+        useful_rng_source_values=257,
+        proposed_k256_or_k128_partial_vectors=22,
+        rows_with_any_low_panel=1,
+    )
+    settings["selection_granularity"] = "row-bound"
+    _, inventory = audit_call(entry, tensors, settings)
+    assert inventory["mixed_rows"] == 0
+    tensors["selected"][0, 1] = False
+    with pytest.raises(ValueError):
+        audit_call(entry, tensors, settings)
+
+
 @pytest.mark.parametrize("corruption", ["mask", "seed", "work", "grid", "norm"])
 def test_corrupt_policy_evidence_is_rejected(corruption):
     entry, tensors, settings = evidence()
