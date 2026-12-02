@@ -1,0 +1,1753 @@
+{
+  "schema": 1,
+  "kind": "ltx-encoded-convolution-controls-audit",
+  "status": "complete",
+  "experiments": {
+    "commit": "0264a7e4a796a9fc5020ea3d617464e7d80f25a9",
+    "dirty": false
+  },
+  "source_sha256": {
+    "audit_ltx_convolution_controls.py": "4dca6cc4d57538bc10cb4861ad8333ad19cf2667508cdaee2d775599e526893c",
+    "convolution3d_replay.py": "37d832feeafaae2d0dd0e89c66032e669af641d9a63a9cd850fa1133da722c0c",
+    "encoded_product_replay.py": "057a97980042edb789c8bf29de922f5286c9dda1e9d2360f445d2f2c4e3147e9",
+    "ltx_capture_data.py": "72c6aebd34358ca88accc6eb6c2716c99692353368156aff37b8f9e27405d875",
+    "array_evidence_audit.py": "64ea8bc5a81c8a692468a4d7cd9cec19228dbb3045b4fd5f988ce85739e45d79",
+    "campaign_source_audit.py": "663cd670e04a9abdbdc3f9b943b1a29e86afa8cc5fbd2e68e31d8d27eecb17ee",
+    "symbolic_fourier.py": "1ab384dcc5aee863a975e9776aa9b4fdb3022c48f5b0662aec04753f4a8d5b46",
+    "symbolic_fourier_46.py": "890fe29cf6e9cf83eb75c5dbb3d0b32ac75522c11e65748750fcfd32e8a64ca4",
+    "tensor_filter_forms.py": "22ba4c2101aaeda8db8be3247c07282c61e9a068085cb5fb156b624045f72c0d",
+    "bilinear_filter_forms.py": "443ec9b88fa2a6df7c93eb58fa314f2ca3d657de8c33cfb42a51122f4f58bde1"
+  },
+  "campaign_report_sha256": "a8d6dbd5e411ece77f8e846e39154aee9b39f94ef275a24b877d59e332a36153",
+  "capture_report_sha256": "cdd267f996519ce1d8de991a76ed8d755405e867e74765f0f0a1ba16176e09d6",
+  "parent_report_sha256": "2a2b4e7d283e4df5c876dd204e37e2e2397f42615e1e91a812cbe12962322160",
+  "weight_arrays_external": true,
+  "checks": [
+    "INT32 dots, ordered FP32 scales/K sum and zero flags byte exact",
+    "Exact descriptor coefficients and independent output-coordinate mapping",
+    "FP64 valid convolution/reference with gamma(4K+8) FP64 envelope",
+    "FP32 inverse with gamma4096 absolute envelope, including bias",
+    "Per-region errors, aggregate metrics, encoded payload and conditional issue counts"
+  ],
+  "limitations": [
+    "Inherited quantized operands; source/weight encoders are not independently regenerated",
+    "Sampled local operators, not a modified whole model or task-quality evaluation",
+    "Inverse envelope is not bit reproduction of vendor-specific floating reductions",
+    "No target-device latency, transfers or energy are established"
+  ],
+  "operators": [
+    {
+      "operator": 0,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 1359872,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012199734991003368
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00022933139412405405
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00028255439610641304
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.000268820125578002
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00030157489220019543
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0004059706463439953
+        }
+      ]
+    },
+    {
+      "operator": 1,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012197903021367545
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00029276699943184606
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0004989741688599432
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0006149267231827808
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0005463327797427746
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0007678188199322848
+        }
+      ]
+    },
+    {
+      "operator": 2,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012196312852643694
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0002427029362160142
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00038079894983676356
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00035521629863964475
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0004320523230206275
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0005355777001292256
+        }
+      ]
+    },
+    {
+      "operator": 3,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012200482476334373
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0002881014915459507
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0004438604336217139
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00037219514441282455
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0005944119584323137
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0007571886995434853
+        }
+      ]
+    },
+    {
+      "operator": 4,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012197513435289927
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00021470087728135977
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00030154622466958386
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00031397329086562493
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00028170879042016875
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.000419602016703852
+        }
+      ]
+    },
+    {
+      "operator": 5,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012199826603930038
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00027084630509284144
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00043571532531920423
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0005941680198299885
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0005405041410969309
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0008127722490886058
+        }
+      ]
+    },
+    {
+      "operator": 6,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012198661913459343
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00023392560457255422
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00035680171600360223
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0003054485153359328
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0002658099700071068
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00030951561218388383
+        }
+      ]
+    },
+    {
+      "operator": 7,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012200454843923284
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0002761131170660904
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0004522373804317849
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00042592995617676225
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0006808319754494758
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0005496542215089155
+        }
+      ]
+    },
+    {
+      "operator": 8,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012199319114700122
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00020274484118286258
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0003223270233181707
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0002661630975140055
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00028949825934091556
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0005232122879419658
+        }
+      ]
+    },
+    {
+      "operator": 9,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012199269676745578
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00031103998482045884
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00051926679304346
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0005585482166175956
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0005432605272900016
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.000559657839857561
+        }
+      ]
+    },
+    {
+      "operator": 10,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012200761716143528
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.000245044798131273
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00039149195013587124
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0003643820938613132
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0003982472793807747
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0005457195323590538
+        }
+      ]
+    },
+    {
+      "operator": 11,
+      "excluded": false,
+      "reference_values": 131072,
+      "integer_dot_values": 32178176,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 131072,
+          "maximum_inverse_envelope_fraction": 0.00012200933338618219
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 131072,
+          "maximum_inverse_envelope_fraction": 0.00026822826826205343
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 131072,
+          "maximum_inverse_envelope_fraction": 0.0005045025425135919
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 131072,
+          "maximum_inverse_envelope_fraction": 0.0006826344635382892
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 131072,
+          "maximum_inverse_envelope_fraction": 0.00038168593759060985
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 131072,
+          "maximum_inverse_envelope_fraction": 0.0004268153307360359
+        }
+      ]
+    },
+    {
+      "operator": 12,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00012201061331403417
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0003069787903351469
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0004425227086877097
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0007517903516246059
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0005451487537618054
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0006048056285036182
+        }
+      ]
+    },
+    {
+      "operator": 13,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00012200985698978497
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0002987593429975352
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00038130036360935226
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0007258843622773152
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00043885366332736565
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0005689117618332963
+        }
+      ]
+    },
+    {
+      "operator": 14,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00012200249786257227
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0002801141059019078
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.000407269629810269
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0006438567926247247
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0003988140931852109
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0005028082663171199
+        }
+      ]
+    },
+    {
+      "operator": 15,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00012200734082467546
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0002618605539887938
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00030657089939925775
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0005530953823759927
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0002490902034204467
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0003539048279210477
+        }
+      ]
+    },
+    {
+      "operator": 16,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00012200891159765931
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00028958267075143945
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0004367164181966641
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0005760867526764409
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00045645396029085915
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0005529899040336137
+        }
+      ]
+    },
+    {
+      "operator": 17,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00012200227972017553
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0002656778103931284
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00040975905212337977
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0005844491283897822
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00029884729017511726
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0004326016328029412
+        }
+      ]
+    },
+    {
+      "operator": 18,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00012200370493126817
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0003102008705956211
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0004157566169198499
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0005953292697494272
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0004693421548973578
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00046505957159649077
+        }
+      ]
+    },
+    {
+      "operator": 19,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00012200249786257227
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00031418791887876697
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0004921425049861887
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0005469796514389612
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0003647361561347221
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0005024317487436086
+        }
+      ]
+    },
+    {
+      "operator": 20,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00012200776260233795
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0002780202201267781
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.000456420148736207
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0005624983346667493
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0004477006601062335
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0006043948167705944
+        }
+      ]
+    },
+    {
+      "operator": 21,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 8044544,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0001220065118219065
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0003208130127033696
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00047093378657444716
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0007725540618695181
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00045584817039388885
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0006218204624293354
+        }
+      ]
+    },
+    {
+      "operator": 22,
+      "excluded": false,
+      "reference_values": 262144,
+      "integer_dot_values": 32178176,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 262144,
+          "maximum_inverse_envelope_fraction": 0.00012200750080896278
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 262144,
+          "maximum_inverse_envelope_fraction": 0.0002718262728603985
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 262144,
+          "maximum_inverse_envelope_fraction": 0.000602931425832308
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 262144,
+          "maximum_inverse_envelope_fraction": 0.0006942341553222277
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 262144,
+          "maximum_inverse_envelope_fraction": 0.0009592063160757695
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 262144,
+          "maximum_inverse_envelope_fraction": 0.00047820479546097685
+        }
+      ]
+    },
+    {
+      "operator": 23,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 4022272,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00012199977840978206
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00028296294413773175
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0003369614502102958
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0007280689476868741
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0004054905656751265
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0005662407733691304
+        }
+      ]
+    },
+    {
+      "operator": 24,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 4022272,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00012200364675873503
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00027972019235238474
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00034835914047507235
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.000645715554801086
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0004208979600544269
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00045925413399020227
+        }
+      ]
+    },
+    {
+      "operator": 25,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 4022272,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0001220075735292321
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00027483279103177776
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00040768635277649035
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0006236263666257967
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0004925592280196079
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00045688413615092486
+        }
+      ]
+    },
+    {
+      "operator": 26,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 4022272,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00012199972024099327
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00026925048124434295
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0003671384377789883
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0005850294809921303
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0003545896226933584
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00039788728629135096
+        }
+      ]
+    },
+    {
+      "operator": 27,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 4022272,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00012200559556879492
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.000278409014461658
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00038130828744503166
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0006191647938814058
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0004089351846609188
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0005327341517016265
+        }
+      ]
+    },
+    {
+      "operator": 28,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 4022272,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00012200177072428347
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0002491966021767317
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00035984513130891304
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0005827633970043992
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0004584897267236695
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0005141921652702174
+        }
+      ]
+    },
+    {
+      "operator": 29,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 4022272,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00012199621567381396
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.000276136778919659
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00045240121409014097
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0006206916203606363
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0004550162685605032
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0005681789616857303
+        }
+      ]
+    },
+    {
+      "operator": 30,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 4022272,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00012200515926262633
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0002613185610957707
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00025762368573783117
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0007847377468167742
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00037670662006182717
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0003587964681213565
+        }
+      ]
+    },
+    {
+      "operator": 31,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 4022272,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0001220080243968366
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0002981492325297876
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0003845932777641548
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0006073383728731686
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0003603823604384958
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0004475681052572021
+        }
+      ]
+    },
+    {
+      "operator": 32,
+      "excluded": false,
+      "reference_values": 65536,
+      "integer_dot_values": 4022272,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.00012200126173263842
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0003617265451130144
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0004750656242578738
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0008309516942212413
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0005489341195731898
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 65536,
+          "maximum_inverse_envelope_fraction": 0.0007811208995257893
+        }
+      ]
+    },
+    {
+      "operator": 33,
+      "excluded": false,
+      "reference_values": 262144,
+      "integer_dot_values": 16089088,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 262144,
+          "maximum_inverse_envelope_fraction": 0.00012200947883117662
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 262144,
+          "maximum_inverse_envelope_fraction": 0.0002915974006502037
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 262144,
+          "maximum_inverse_envelope_fraction": 0.0008039816841109544
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 262144,
+          "maximum_inverse_envelope_fraction": 0.000983514717238891
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 262144,
+          "maximum_inverse_envelope_fraction": 0.001135743551546675
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 262144,
+          "maximum_inverse_envelope_fraction": 0.0007324853617494084
+        }
+      ]
+    },
+    {
+      "operator": 34,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 1359872,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012200761716143528
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00028560300812747016
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00040903979925770444
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00041503415267077836
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00032148777178052666
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0005995247975047627
+        }
+      ]
+    },
+    {
+      "operator": 35,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 1359872,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012200763170550995
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00024972384105434475
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0002872372517368681
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00031757019105852814
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0003573272497254626
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00040628951134957125
+        }
+      ]
+    },
+    {
+      "operator": 36,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 1359872,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012199137359485695
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0002997111733965247
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0003419590082400123
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0004309941584335004
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0004119579693843189
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0004962762456088046
+        }
+      ]
+    },
+    {
+      "operator": 37,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 1359872,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012200754444111395
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00027816341172739805
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00038103375315062875
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0004539710731378287
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00034296333267558337
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.000425246237614559
+        }
+      ]
+    },
+    {
+      "operator": 38,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 1359872,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012200876615401728
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0002716313618450339
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0003675912658645419
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0004501122530382371
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0004329834745149587
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0006061576423129693
+        }
+      ]
+    },
+    {
+      "operator": 39,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 1359872,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012200345769838541
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0003056935665021997
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0004110034011855931
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00047815484385915877
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00043819928985718
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0006217664532726622
+        }
+      ]
+    },
+    {
+      "operator": 40,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 1359872,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012199484880177757
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.000290730155193063
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00039042674195863573
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00046433491814289174
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0003573072790094317
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0005465006635132613
+        }
+      ]
+    },
+    {
+      "operator": 41,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 1359872,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012200926066381503
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0002850679248029321
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00042552521223286307
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0004058964652669124
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0004884284822984766
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.000699555780443212
+        }
+      ]
+    },
+    {
+      "operator": 42,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 1359872,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012199637562892647
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00027596518492051415
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00036119606455976816
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0003829550028273569
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0004913678752473356
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.000529761943687967
+        }
+      ]
+    },
+    {
+      "operator": 43,
+      "excluded": false,
+      "reference_values": 32768,
+      "integer_dot_values": 1359872,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00012199525595194711
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0003301834171615055
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0005234176322941628
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0005070286856801237
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.00041956474500982145
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 32768,
+          "maximum_inverse_envelope_fraction": 0.0005960240715850759
+        }
+      ]
+    },
+    {
+      "operator": 44,
+      "excluded": false,
+      "reference_values": 12288,
+      "integer_dot_values": 509952,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "inverse_values": 12288,
+          "maximum_inverse_envelope_fraction": 0.00012198070202128638
+        },
+        {
+          "scheme": "spatial-f2",
+          "inverse_values": 12288,
+          "maximum_inverse_envelope_fraction": 0.000260763650703649
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "inverse_values": 12288,
+          "maximum_inverse_envelope_fraction": 0.00034817737134751743
+        },
+        {
+          "scheme": "full-3d-f2",
+          "inverse_values": 12288,
+          "maximum_inverse_envelope_fraction": 0.0004547452067320905
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "inverse_values": 12288,
+          "maximum_inverse_envelope_fraction": 0.0003535120450617827
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46-factorized-inverse",
+          "inverse_values": 12288,
+          "maximum_inverse_envelope_fraction": 0.000305445396375862
+        }
+      ]
+    }
+  ],
+  "integer_dot_values": 297027584,
+  "reference_values": 2666496,
+  "inverse_values": 15998976
+}

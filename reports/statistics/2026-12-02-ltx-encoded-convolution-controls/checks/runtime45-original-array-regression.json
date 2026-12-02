@@ -1,0 +1,1150 @@
+{
+  "status": "complete",
+  "scope": "Replay modular 3D runtime against preserved original encoded GPU arrays.",
+  "experiments": {
+    "commit": "1e13f9db3ec621d8e8533b85afaaf4355511e91d",
+    "dirty": false
+  },
+  "original_report_sha256": "d3bd6b61a1222580cd848f41d89f711d08a11c1b51ed6f0715f3311e7c4eff2d",
+  "script_sha256": "d72e1d8d4229f7d7aa9561ebcfb20e8707d749c737922fad4034b538203238b7",
+  "library_sha256": "8aead96d8971cf451966408a59cae6214aefac6564060fa5006d4988c1bb838a",
+  "sources": {
+    "convolution3d_runtime.py": "9f66ff2a5309e1aa5bcf78b959cd654f1065557c96e8137338e029cd5dde79ab",
+    "block_scale_formats.py": "e09926e2c2a0e092bf2fe580a889fe648b29f3692077d0204f1a77d1aeb2394e",
+    "encoded_block_products.py": "80fea7f493f5c674b68b59f851110a83d671091ccac7d9fe4593b7e0ef8677d3",
+    "winograd_streaming.py": "ba8bb5f69c06444bd5d31dfc864ce202e40c0b4ecbe3f7ab4a894b2ecc0f97d7",
+    "winograd_reference.py": "c4f0c51e5610240536c1409df6acf758d656164073c01057975761f1d1958f27",
+    "symbolic_fourier.py": "1ab384dcc5aee863a975e9776aa9b4fdb3022c48f5b0662aec04753f4a8d5b46",
+    "symbolic_fourier_46.py": "890fe29cf6e9cf83eb75c5dbb3d0b32ac75522c11e65748750fcfd32e8a64ca4",
+    "tensor_filter_forms.py": "22ba4c2101aaeda8db8be3247c07282c61e9a068085cb5fb156b624045f72c0d",
+    "ltx_capture_data.py": "72c6aebd34358ca88accc6eb6c2716c99692353368156aff37b8f9e27405d875"
+  },
+  "operators": [
+    {
+      "operator": 0,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 1,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 2,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 3,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 4,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 5,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 6,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 7,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 8,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 9,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 10,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 11,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 12,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 13,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 14,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 15,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 16,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 17,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 18,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 19,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 20,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 21,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 22,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 23,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 24,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 25,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 26,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 27,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 28,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 29,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 30,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 31,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 32,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 33,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 34,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 35,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 36,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 37,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 38,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 39,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 40,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 41,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 42,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 43,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "operator": 44,
+      "schemes": [
+        {
+          "scheme": "direct-im2col",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-f2",
+          "matched": true
+        },
+        {
+          "scheme": "spatial-sfc46",
+          "matched": true
+        },
+        {
+          "scheme": "full-3d-f2",
+          "matched": true
+        },
+        {
+          "scheme": "temporal-f2-spatial-sfc46",
+          "matched": true
+        }
+      ]
+    }
+  ],
+  "matched_arrays": 1935
+}

@@ -1,0 +1,193 @@
+{
+  "status": "complete",
+  "script_sha256": "6f4fef15c709d55eeb860e6c1364bc49376a50d8d6585380c7c8c428b8776078",
+  "original_report_sha256": "d3bd6b61a1222580cd848f41d89f711d08a11c1b51ed6f0715f3311e7c4eff2d",
+  "portable_report_sha256": "a8d6dbd5e411ece77f8e846e39154aee9b39f94ef275a24b877d59e332a36153",
+  "operators": [
+    {
+      "operator": 0,
+      "matched": true
+    },
+    {
+      "operator": 1,
+      "matched": true
+    },
+    {
+      "operator": 2,
+      "matched": true
+    },
+    {
+      "operator": 3,
+      "matched": true
+    },
+    {
+      "operator": 4,
+      "matched": true
+    },
+    {
+      "operator": 5,
+      "matched": true
+    },
+    {
+      "operator": 6,
+      "matched": true
+    },
+    {
+      "operator": 7,
+      "matched": true
+    },
+    {
+      "operator": 8,
+      "matched": true
+    },
+    {
+      "operator": 9,
+      "matched": true
+    },
+    {
+      "operator": 10,
+      "matched": true
+    },
+    {
+      "operator": 11,
+      "matched": true
+    },
+    {
+      "operator": 12,
+      "matched": true
+    },
+    {
+      "operator": 13,
+      "matched": true
+    },
+    {
+      "operator": 14,
+      "matched": true
+    },
+    {
+      "operator": 15,
+      "matched": true
+    },
+    {
+      "operator": 16,
+      "matched": true
+    },
+    {
+      "operator": 17,
+      "matched": true
+    },
+    {
+      "operator": 18,
+      "matched": true
+    },
+    {
+      "operator": 19,
+      "matched": true
+    },
+    {
+      "operator": 20,
+      "matched": true
+    },
+    {
+      "operator": 21,
+      "matched": true
+    },
+    {
+      "operator": 22,
+      "matched": true
+    },
+    {
+      "operator": 23,
+      "matched": true
+    },
+    {
+      "operator": 24,
+      "matched": true
+    },
+    {
+      "operator": 25,
+      "matched": true
+    },
+    {
+      "operator": 26,
+      "matched": true
+    },
+    {
+      "operator": 27,
+      "matched": true
+    },
+    {
+      "operator": 28,
+      "matched": true
+    },
+    {
+      "operator": 29,
+      "matched": true
+    },
+    {
+      "operator": 30,
+      "matched": true
+    },
+    {
+      "operator": 31,
+      "matched": true
+    },
+    {
+      "operator": 32,
+      "matched": true
+    },
+    {
+      "operator": 33,
+      "matched": true
+    },
+    {
+      "operator": 34,
+      "matched": true
+    },
+    {
+      "operator": 35,
+      "matched": true
+    },
+    {
+      "operator": 36,
+      "matched": true
+    },
+    {
+      "operator": 37,
+      "matched": true
+    },
+    {
+      "operator": 38,
+      "matched": true
+    },
+    {
+      "operator": 39,
+      "matched": true
+    },
+    {
+      "operator": 40,
+      "matched": true
+    },
+    {
+      "operator": 41,
+      "matched": true
+    },
+    {
+      "operator": 42,
+      "matched": true
+    },
+    {
+      "operator": 43,
+      "matched": true
+    },
+    {
+      "operator": 44,
+      "matched": true
+    }
+  ],
+  "byte_exact_arrays": 585,
+  "exact_weight_identities": 450,
+  "exact_metric_values": 810,
+  "native_metric_maximum_absolute_difference": 4.336808689942018e-19,
+  "native_metric_note": "Original metric reduces squared errors globally; portable metric reduces by region then sums. FP64 last-bit differences are expected and independently audited."
+}

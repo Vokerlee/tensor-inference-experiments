@@ -1,0 +1,2027 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "checks/compare-portable-ltx-encoded-20261202.py",
+      "archive": "checks/compare-portable-ltx-encoded-20261202.py",
+      "bytes": 3030,
+      "sha256": "6f4fef15c709d55eeb860e6c1364bc49376a50d8d6585380c7c8c428b8776078",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/compare-portable-ltx-encoded-v1-20261202.py",
+      "archive": "checks/compare-portable-ltx-encoded-v1-20261202.py",
+      "bytes": 2538,
+      "sha256": "647ad5996ade30fd35fbe6050cf9f5cc8a61cdf0aa4625469f266a28dad8b8cf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/ltx-portable-encoded-regression-20261202.json",
+      "archive": "checks/ltx-portable-encoded-regression-20261202.json",
+      "bytes": 3231,
+      "sha256": "6be6558d1c7e193e7bd06a072a484985f6b492614070e66c586be06b6a9c0939",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/ltx-portable-encoded-regression-v1-failure-20261202.log",
+      "archive": "checks/ltx-portable-encoded-regression-v1-failure-20261202.log",
+      "bytes": 399,
+      "sha256": "a7266d5294b5c2a4ab741ef25ecddc4922faecf420ef7fbd6de87e531b062ae7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/ltx-portable-encoded-regression-v1-partial-20261202.json",
+      "archive": "checks/ltx-portable-encoded-regression-v1-partial-20261202.json",
+      "bytes": 494,
+      "sha256": "948a377e702a85d56620bb35f02c5a7825722c843cc3948b02e314f0c2584b69",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/replay-convolution3d-runtime-20261202.py",
+      "archive": "checks/replay-convolution3d-runtime-20261202.py",
+      "bytes": 6034,
+      "sha256": "d72e1d8d4229f7d7aa9561ebcfb20e8707d749c737922fad4034b538203238b7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/runtime45-original-array-regression.json",
+      "archive": "checks/runtime45-original-array-regression.json",
+      "bytes": 23336,
+      "sha256": "57e7125618720126615403fef506547d3c893df963201185569a9fbce4a37eff",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/three-operation-full-operand-report.json",
+      "archive": "checks/three-operation-full-operand-report.json",
+      "bytes": 42418,
+      "sha256": "48709acc2ce27eb4f0bbf906a2507cb785309017edab1140c81d44d9f9cb03f1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/three-operation-independent-audit.json",
+      "archive": "checks/three-operation-independent-audit.json",
+      "bytes": 5904,
+      "sha256": "aebc5dd15cf435ec7aa2b8f433002579fdc0d1c03cddd2e878d651220cfcddc8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/ltx-encoded-controls-compact-20261202.log",
+      "archive": "logs/ltx-encoded-controls-compact-20261202.log",
+      "bytes": 14310,
+      "sha256": "33ff23e5cf877b8c00843949a98c914e51210b01ce71d2f07451c6e43313ba23",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/ltx-encoded-controls-compact-audit-20261202.log",
+      "archive": "logs/ltx-encoded-controls-compact-audit-20261202.log",
+      "bytes": 372,
+      "sha256": "d4087d53068d7204f6110fe248560285b8a12e61a93389f1f386bcf21b4d3182",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/ltx-encoded-controls-smoke-audit-20261202.log",
+      "archive": "logs/ltx-encoded-controls-smoke-audit-20261202.log",
+      "bytes": 41,
+      "sha256": "63cdb205670bf7d91d34bf8bcdcc584060e9baec450413db6df5658390bba303",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/ltx-encoded-controls-smoke-full-20261202.log",
+      "archive": "logs/ltx-encoded-controls-smoke-full-20261202.log",
+      "bytes": 956,
+      "sha256": "cd1eb3d7b36355ab5aec4c66d122c2e68a1540eb4f990969f7cd2ef72af68315",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/ltx-portable-encoded-regression-20261202.log",
+      "archive": "logs/ltx-portable-encoded-regression-20261202.log",
+      "bytes": 17,
+      "sha256": "29a16794f1906902422026d8d5096f5d55b537c0672efcdb3cd06db1a9d99626",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator000-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator000-direct-im2col-operands.npz",
+      "bytes": 138364,
+      "sha256": "fc7f752b80cbb1935b75c24632c3eeb82c042832fa839106f37704782e7b74cc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator000-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator000-full-3d-f2-operands.npz",
+      "bytes": 1008599,
+      "sha256": "30fe7c8bd3ab68236a19dd5390cae28d85f014ba192112e1944d84adbf6b5db2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator000-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator000-outputs.npz",
+      "bytes": 991961,
+      "sha256": "46cb7ced2e6b68fbc964346470363ac95a6299e8633bf1d14abf1fcc51b9045d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator000-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator000-spatial-f2-operands.npz",
+      "bytes": 512322,
+      "sha256": "d84c51902bfd1eb51509124d41262a601fade18f0d7676dbac3b7a27c991a55d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator000-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator000-spatial-sfc46-operands.npz",
+      "bytes": 370079,
+      "sha256": "dac691d938f5dfae7eb091a29bbafbf46cbef84d5a61bb5af22eff97c84caf42",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator000-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator000-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 731657,
+      "sha256": "61b712e437fb99c6bcebc2952c62f3b02c379830860e5c262d41d22f93607dfe",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator001-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator001-direct-im2col-operands.npz",
+      "bytes": 251244,
+      "sha256": "3d0307fa9d8959d883d6048297665730f12fd7e9cc540d9301ec8b621f4f05ab",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator001-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator001-full-3d-f2-operands.npz",
+      "bytes": 1191245,
+      "sha256": "08e250aefc250c067a839af2c8a6cf593daa7e663b9c31ac9be30a972ef70403",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator001-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator001-outputs.npz",
+      "bytes": 1023237,
+      "sha256": "b0595590c815f7ce5bc541f5ffe5eebad2094b4a259174e1a69969f7057e2a1a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator001-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator001-spatial-f2-operands.npz",
+      "bytes": 601920,
+      "sha256": "b93b692aa23f40d23ec40dd0272bef1a4c88a385382e6b3237892eb901804968",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator001-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator001-spatial-sfc46-operands.npz",
+      "bytes": 435036,
+      "sha256": "e366f6ea78c12984274d29c83177e28bfbf78b3809bc7b78ca09c9ebaa4c0c47",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator001-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator001-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 862294,
+      "sha256": "2948a9dd515a16d4e167bdc32170bf41d39e3e72b89c85b9ef22b116ff8a25af",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator002-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator002-direct-im2col-operands.npz",
+      "bytes": 259129,
+      "sha256": "4851f213057d3efdc071b6c75dec792169152007a2b28b6f18a568a73a929ffa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator002-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator002-full-3d-f2-operands.npz",
+      "bytes": 1189404,
+      "sha256": "7092eb259233b46a2c5eee32612e8e3c11c8c4d7e7802b247523c63f02ca3230",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator002-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator002-outputs.npz",
+      "bytes": 1010328,
+      "sha256": "ab076fb948b958593f8d3b54e57359bc46874910d1573ea53f36a1dbd77e4dec",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator002-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator002-spatial-f2-operands.npz",
+      "bytes": 598556,
+      "sha256": "842c8966d2d61af71c5d1e8b3b0f60b5a17bd56515b4f19956af9e908c5d4021",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator002-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator002-spatial-sfc46-operands.npz",
+      "bytes": 432808,
+      "sha256": "12fe664502470d36a27b724f4525fd5f77fb5e0dce9a1083bfdf0c2993440299",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator002-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator002-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 860471,
+      "sha256": "ba5fb0af13e7f0a14913e04abb4a0a6b956ac63ce9768a25888612a51b4bb8c4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator003-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator003-direct-im2col-operands.npz",
+      "bytes": 264280,
+      "sha256": "d5d400085e22e0dbeff210d1d4e60ce69452f0c728e159d9c34122855272fbd2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator003-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator003-full-3d-f2-operands.npz",
+      "bytes": 1198630,
+      "sha256": "5498f1901d73c86d209fe7f490264ea898e45998c94efd915c939c6724fabec0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator003-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator003-outputs.npz",
+      "bytes": 1021885,
+      "sha256": "d5e6767e600d6b9bae6924e54c424ac7779c539384275c1be1794ddc40365f0c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator003-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator003-spatial-f2-operands.npz",
+      "bytes": 607790,
+      "sha256": "4c3a277f38a9aedea820133bf3499109c4d065a27152a626b22cf9d894f532d4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator003-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator003-spatial-sfc46-operands.npz",
+      "bytes": 438331,
+      "sha256": "efd6a27221efaa411eaf389e1a2c5add46f3506e17151b6f00d77aca200e67ec",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator003-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator003-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 865889,
+      "sha256": "2b8754ff0789ef0a5200f033988ad69f3b94ec457eb38e750142f937e5dc36a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator004-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator004-direct-im2col-operands.npz",
+      "bytes": 263559,
+      "sha256": "e37dead1fbe90f9496176767d34c36c74ed373f7c219b506b3924579557a2c7a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator004-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator004-full-3d-f2-operands.npz",
+      "bytes": 1188949,
+      "sha256": "490e6cc8497cd44ff10b6e391ec9b717fe05da563812d6ebad13404616fc6d4c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator004-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator004-outputs.npz",
+      "bytes": 1006541,
+      "sha256": "3ec7b5a0ae6dda668cb5acf1628cb5af43dbcbc8a9645c8f97d11bf3b499b3c7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator004-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator004-spatial-f2-operands.npz",
+      "bytes": 598610,
+      "sha256": "9af5e92681bb1dcb0cc90200f835eae0e22290114be206a53dff23b8cd223569",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator004-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator004-spatial-sfc46-operands.npz",
+      "bytes": 432080,
+      "sha256": "397de405db50cba8097f32272e10a6fe6cb71b2b2903e034ab7de170ff2462c1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator004-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator004-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 859976,
+      "sha256": "2f5e5ee442ead60ff37526af98956f5fef8947fea9ab13a65bd6d87054beefd0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator005-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator005-direct-im2col-operands.npz",
+      "bytes": 267218,
+      "sha256": "bd6fddb6f5ad53905f0ec26a67965432dacd70327d7c058b5f5ce93ca920ffbc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator005-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator005-full-3d-f2-operands.npz",
+      "bytes": 1200636,
+      "sha256": "d5f105f256186cde8fcf88f6696c46ac388a5fc3da869079ad557f37576d972d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator005-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator005-outputs.npz",
+      "bytes": 1023022,
+      "sha256": "93bba53f0021d5ea004f6552fc9a4195c6befb310976fb28b43e9865f0d7c608",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator005-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator005-spatial-f2-operands.npz",
+      "bytes": 609512,
+      "sha256": "fa9104a3db71a5fe7b9b7bc70244132907a44dbf2ca0f525844efba79b107a4e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator005-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator005-spatial-sfc46-operands.npz",
+      "bytes": 438926,
+      "sha256": "3e67f7d1a9c094c46d71fffa082122001b0578f2fd2ad031ca63ff9df2a221eb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator005-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator005-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 866790,
+      "sha256": "64a7f49732d012936b0576712c399560d2d23e99cc4ee01d57fca8e723a42f9f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator006-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator006-direct-im2col-operands.npz",
+      "bytes": 268085,
+      "sha256": "e264d8279982ee70c1ad4a816a44e5eab9160d7d1e20e4b35657fdc71266ab6a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator006-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator006-full-3d-f2-operands.npz",
+      "bytes": 1188168,
+      "sha256": "6c0c09f1c6b8a4a8d61f9e1d141c81b1f1c87b0f37413692c28160d529eb0b27",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator006-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator006-outputs.npz",
+      "bytes": 1002940,
+      "sha256": "8907d1dc176427757b90dc39801b0642335e651f52a61c5d22e284655b81b1b4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator006-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator006-spatial-f2-operands.npz",
+      "bytes": 600519,
+      "sha256": "5edc24bcf0cb3f997f040ef02ba7f56d86d236bb7ce1d6699e5a4cf065f13d0d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator006-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator006-spatial-sfc46-operands.npz",
+      "bytes": 433101,
+      "sha256": "93936ce253c917e8c4b02d12cdc8394811db84e7500d8a8781a65b2ca665b96e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator006-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator006-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 859340,
+      "sha256": "73e16a08e0ebf52e0aa370d2fa22353a47d7251ce60abea508408daa763c9156",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator007-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator007-direct-im2col-operands.npz",
+      "bytes": 265738,
+      "sha256": "b410fcc6b3785e80d44353826d90aa928080e08c3b1badd204a51c74ff6ec717",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator007-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator007-full-3d-f2-operands.npz",
+      "bytes": 1200060,
+      "sha256": "5a13f11a980cec0c060ae7fb18cbb1460d65309dc928fcc4dd2503a13bf6fb4f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator007-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator007-outputs.npz",
+      "bytes": 1024124,
+      "sha256": "a12af7b0e898576cfecd48b6df51baaf5988c0dc82ce1528ef575b6d3dbbfcf9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator007-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator007-spatial-f2-operands.npz",
+      "bytes": 608978,
+      "sha256": "a9d52928df50b9671b9426d931336209fdeb7ba5191f5f587c1781235c7565e0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator007-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator007-spatial-sfc46-operands.npz",
+      "bytes": 438468,
+      "sha256": "f2cfaffab50696d35c0b61dad352a6e842de55c257046e2ea4166f4402f2f8c0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator007-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator007-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 866295,
+      "sha256": "ba5cd2c8ecba7334ce892e3f7ece79e7b8666690a3ff5c63cc570bf1c0006827",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator008-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator008-direct-im2col-operands.npz",
+      "bytes": 268280,
+      "sha256": "f9e074bdc2f122ad61462c8f2bb862187e506715f32052d63cc33e26da1f05e7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator008-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator008-full-3d-f2-operands.npz",
+      "bytes": 1189495,
+      "sha256": "ca3c087cebe42eaf3efad41bae58e734aaae3e21c66f76458ba0d58ae00d5a7b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator008-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator008-outputs.npz",
+      "bytes": 1002441,
+      "sha256": "107b90f90eedce4c58734a774831d726af0ec518f8b4542af00451bce664637e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator008-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator008-spatial-f2-operands.npz",
+      "bytes": 601079,
+      "sha256": "0553085bb85b9435d39a731f8f861e4ec0b26c2c2aaee3d597cb7497caf6b67e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator008-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator008-spatial-sfc46-operands.npz",
+      "bytes": 433357,
+      "sha256": "58451987ea00b8caec0b4734120a2abe1b57072055228f7c37dc81c5fd59c34e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator008-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator008-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 860249,
+      "sha256": "15de6cccbda3b58fbc06d904ae910e11356bc6bd473e6b0fb474a6716c245df2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator009-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator009-direct-im2col-operands.npz",
+      "bytes": 262654,
+      "sha256": "0a4b961d25daf12d1749ab2aaa5dee4cac43b1bbe78d960f05c3ee01fac0a268",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator009-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator009-full-3d-f2-operands.npz",
+      "bytes": 1199240,
+      "sha256": "547ee9fbfa552770a53beddeb10e9d20a19394e8bdf196a5744f9ea26f22ed83",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator009-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator009-outputs.npz",
+      "bytes": 1025336,
+      "sha256": "73c39e0b13d0f0c768e2a8d545876f29da62f46996e03ae84978352a3e0174a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator009-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator009-spatial-f2-operands.npz",
+      "bytes": 608235,
+      "sha256": "68a6f287291c2ab8c08e9dcde32fd1a21411f4a26463a86b6c567c4fe68158e4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator009-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator009-spatial-sfc46-operands.npz",
+      "bytes": 437839,
+      "sha256": "7664f0ac8eb8c282facfbe95b4a52b3633e2f310bb0548b7d20cf8aa19432c2a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator009-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator009-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 865999,
+      "sha256": "2b986a60b88debd263deb9c91938ea0d9a2046922723ecef11e9affaebf53d17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator010-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator010-direct-im2col-operands.npz",
+      "bytes": 259225,
+      "sha256": "bfbb2af2aa391ac3f650b2bde39c269c652c0c8676ab3bd4e98ea51ddbab8a20",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator010-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator010-full-3d-f2-operands.npz",
+      "bytes": 1185752,
+      "sha256": "ccbfbefe6856f5c411c9abf5c1d29f3460b2f7d39ad10f867bde7f2d83dcdc6d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator010-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator010-outputs.npz",
+      "bytes": 987637,
+      "sha256": "ff9332c2d80ddc08ba604cf8bd191994257c0045d24dfbe5cbfce01f067f2546",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator010-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator010-spatial-f2-operands.npz",
+      "bytes": 597394,
+      "sha256": "eb6f69a729936f054487fe5ef374a58e4263c4ccbe845ee86f7dc9f81864cd1b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator010-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator010-spatial-sfc46-operands.npz",
+      "bytes": 431438,
+      "sha256": "6275e832b8114fc496455249699569d73f23c638499ae5d2a2ba36342bbe0112",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator010-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator010-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 858150,
+      "sha256": "9cd3f0252506d116a126adff87c7fc09d097e76596e09867af0e5919450a2642",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator011-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator011-direct-im2col-operands.npz",
+      "bytes": 627343,
+      "sha256": "14be6a86a4f4368c60e79527b305e720249e0618ae2109a5b14f48fcd0e18aea",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator011-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator011-full-3d-f2-operands.npz",
+      "bytes": 4131156,
+      "sha256": "fca4cb88be061a1daf7d5031dc0eeb9f601300be5aeda97f1de7af2269b12a03",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator011-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator011-outputs.npz",
+      "bytes": 4012591,
+      "sha256": "39503120c83411f5598d35f2f6b81325e53317108d94891c11aed155b687278c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator011-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator011-spatial-f2-operands.npz",
+      "bytes": 2065033,
+      "sha256": "92c1a98e90f622e2d546c58a7b10188cf55666ce38e41fbbbc66b6f372a72a84",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator011-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator011-spatial-sfc46-operands.npz",
+      "bytes": 1487537,
+      "sha256": "f77f318b9185aa4a87e802eb1ba4b461266a3a7992cf5c803085e9f79a505a81",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator011-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator011-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 2979771,
+      "sha256": "b99d30de43453e3f3e6f8d58bcccf0322c41582b6e6a30df7c2b471a638930bf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator012-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator012-direct-im2col-operands.npz",
+      "bytes": 599849,
+      "sha256": "50435ea258a06a40a75e9035de1c870b26688a089a3c07cd34624f90aa0195dc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator012-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator012-full-3d-f2-operands.npz",
+      "bytes": 2392174,
+      "sha256": "4bbc198ece9aa67781fbcc0b997c250783897d7be0e12685f6be99484f125f27",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator012-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator012-outputs.npz",
+      "bytes": 1996566,
+      "sha256": "fe2a433a6147de656a0df64e372c37a881765482bbeb8ab82449b018215ea1be",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator012-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator012-spatial-f2-operands.npz",
+      "bytes": 1310475,
+      "sha256": "e3bdcc28eea72e4198a0d0c284fbd8828e5698b6e8d46729d4d2d8e9dcb8809c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator012-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator012-spatial-sfc46-operands.npz",
+      "bytes": 945279,
+      "sha256": "2aefb665534c5f2a79a2801571141df764cb2cb57f453ba086d20765bdd9cc8d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator012-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator012-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1727124,
+      "sha256": "aa6fd2dd4542f176af289511c1fa579dff056ffea36ecb7b9776768a1151bc2a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator013-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator013-direct-im2col-operands.npz",
+      "bytes": 636843,
+      "sha256": "51072df608268498d872e0b5a7adbe19344608e697ff6fd8cf5a9ec38de9f0a5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator013-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator013-full-3d-f2-operands.npz",
+      "bytes": 2413262,
+      "sha256": "9354501c6fa20b6ced177e5350a87158cfeebf08430d27e5d1dab3bdf65b72cb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator013-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator013-outputs.npz",
+      "bytes": 2007801,
+      "sha256": "e61e6cd0d8de3295dc36577c12734a604f2fb388e475f86d51f3269a9f2dd86e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator013-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator013-spatial-f2-operands.npz",
+      "bytes": 1326566,
+      "sha256": "2cea403d4cf5e42e30d8e70d7cf2adbd30c5e72db700ce96cb419761b8227b98",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator013-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator013-spatial-sfc46-operands.npz",
+      "bytes": 953747,
+      "sha256": "eea1ff577e8ed0de8eaa9f559c2637b90d0f526f2ea59b49a84026d192dacc88",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator013-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator013-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1735752,
+      "sha256": "01b9a60de24675526fc754ddb385cc9d874b9f0929ac4d923a95df4c8d2c7225",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator014-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator014-direct-im2col-operands.npz",
+      "bytes": 636315,
+      "sha256": "6766915d51c75490eb5da74ac0ea114b93571553278187aa400c5fde24787cc4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator014-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator014-full-3d-f2-operands.npz",
+      "bytes": 2398494,
+      "sha256": "a591e4f8ee6ffd7c589f7602e754fedbefcdc0cd7be9664b3763963ed81e2425",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator014-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator014-outputs.npz",
+      "bytes": 1991440,
+      "sha256": "ee40c098dbfef18a7e9f1f78ad55949493e2efeedcce2221849e7ce2ddae26b0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator014-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator014-spatial-f2-operands.npz",
+      "bytes": 1322367,
+      "sha256": "d67d1affe332cf8ddc2621d420ac0088e100aa2b58a60d3e8537abad8bbcb5a7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator014-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator014-spatial-sfc46-operands.npz",
+      "bytes": 952534,
+      "sha256": "ccd3d1c76cc7a6d1f292be354fa213f26bad0347971a5b3949c63650b9b26247",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator014-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator014-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1730500,
+      "sha256": "7c3ae3b64a7779fc1cecbf1d778525924918b8dc4e1bd66028bd11a38b795f9f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator015-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator015-direct-im2col-operands.npz",
+      "bytes": 649241,
+      "sha256": "ceae824798be420dced6d95fb8dc89a6bbb569cb53293cc2f5adae43175f74eb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator015-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator015-full-3d-f2-operands.npz",
+      "bytes": 2418717,
+      "sha256": "36689d60212d153b71cca1855012d37f57f92ebbf39b6adaf5bbf9a9b31310ba",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator015-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator015-outputs.npz",
+      "bytes": 1996870,
+      "sha256": "bff887015884834812ea513514e5484c29e109026ed616172fcffb92d1011765",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator015-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator015-spatial-f2-operands.npz",
+      "bytes": 1336947,
+      "sha256": "e85cf95585cbd912f3f8622aaa0ffa12b0877ed33f3268d4a66e68c49093e9e4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator015-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator015-spatial-sfc46-operands.npz",
+      "bytes": 962443,
+      "sha256": "3751e80acc84afe238f3373adaba0729e51c24a3ab76d7997f0e866b32a7b7d3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator015-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator015-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1746490,
+      "sha256": "4f3854ee3500699e55384774fa7da6d97eab4840347fdc4e33616727a2a40a41",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator016-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator016-direct-im2col-operands.npz",
+      "bytes": 625149,
+      "sha256": "3e5931d44c1e5c9e654672ea76d1f2dff4e7f09426b43e5467f6bd328cbc0f9f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator016-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator016-full-3d-f2-operands.npz",
+      "bytes": 2385678,
+      "sha256": "3bf2403fcf81963a6ee51b12bf36ce40cd29185b76db970d37804764bc4f4c7f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator016-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator016-outputs.npz",
+      "bytes": 1993607,
+      "sha256": "4a26f647c04e7f135f99d2bf5a3db8435286bc7d59146ff6afce1534c5c0e012",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator016-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator016-spatial-f2-operands.npz",
+      "bytes": 1315558,
+      "sha256": "eef5642a4a5bdd99d4e0dd6557b41c9bdf3c6a78b202cb49be6c3c3bfb5ddfae",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator016-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator016-spatial-sfc46-operands.npz",
+      "bytes": 947403,
+      "sha256": "dcd9ddbbdf29c4d53ba8ff0f6fdac7cf738da1629d391afc96c6a27c63c1c226",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator016-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator016-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1720096,
+      "sha256": "11fe0d60563a8860f2331aeaabcceffc620d75975bb9419163fa23b5c79f37f7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator017-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator017-direct-im2col-operands.npz",
+      "bytes": 631332,
+      "sha256": "24ecaa780ab7dbf19dbc358bf8f801734056a4232a1891b735215c0e0a238193",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator017-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator017-full-3d-f2-operands.npz",
+      "bytes": 2411483,
+      "sha256": "305de01e36874b8d1d4919078271948ec524474c9c0c023bfddcdae4232bc0d4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator017-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator017-outputs.npz",
+      "bytes": 2005752,
+      "sha256": "45268fac00a2a310d8bdd794e9e31fa5cbab0548d15a107cca67c9b048055ab3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator017-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator017-spatial-f2-operands.npz",
+      "bytes": 1326843,
+      "sha256": "c172de04ea03e84ee2f2b7fdc3a8ca720aac93475dfd3916a67ded1e62c52a08",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator017-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator017-spatial-sfc46-operands.npz",
+      "bytes": 954225,
+      "sha256": "67d5b19eee27e2fe9dd2c10746e7811f18deb112be23564d9b4a0110a70b58a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator017-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator017-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1738956,
+      "sha256": "415d46dfd7c81993fb73f5c5bc6ff88b02b72e3796f2ea822c1c5ae9bdf4ca8e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator018-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator018-direct-im2col-operands.npz",
+      "bytes": 637851,
+      "sha256": "91279d9a4ce8fc7ea0508c8da92a0a810a957a10137a57089e60973ffbf16e50",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator018-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator018-full-3d-f2-operands.npz",
+      "bytes": 2391454,
+      "sha256": "d27104e1488facad7e7de33b5153e1312beb04853fa4886505a640a4b010a830",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator018-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator018-outputs.npz",
+      "bytes": 2000657,
+      "sha256": "9d3c430e6da20480987003568220146ed054e798b81b4eb7d3d4cbfe3b71ca33",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator018-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator018-spatial-f2-operands.npz",
+      "bytes": 1319330,
+      "sha256": "631788fbfa3381104b2c522ae7eb30a7fbf6a6cee0eef938b7359f70572f8542",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator018-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator018-spatial-sfc46-operands.npz",
+      "bytes": 949669,
+      "sha256": "b641b0acc36175eefeca3f71fc991b0b9038a48cf2ba128cc45d7058f939cdf1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator018-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator018-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1725832,
+      "sha256": "c4b7ac5e4a494514256cc0f46414c75728b4def7269318a087cb47e79e9c77bd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator019-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator019-direct-im2col-operands.npz",
+      "bytes": 645840,
+      "sha256": "00677d24a7964e0c60f094d9eedf3ba5fa39d593ea2d616fc61cf941db1412c8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator019-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator019-full-3d-f2-operands.npz",
+      "bytes": 2411552,
+      "sha256": "999e4e95a88a03ff7d27668f76dc0b8cb2379921aba8cf6f6b76d7991deeb3a4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator019-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator019-outputs.npz",
+      "bytes": 2005042,
+      "sha256": "d72aeb6a3f1de35297926ec9cc0a2ee76ca2e38827e327e8d90a1545c05ea6b9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator019-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator019-spatial-f2-operands.npz",
+      "bytes": 1328773,
+      "sha256": "f98a7c50dcc50a01790e9392ee4e5d31d96ad8f7f19b6e0e55eed210567aed08",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator019-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator019-spatial-sfc46-operands.npz",
+      "bytes": 954974,
+      "sha256": "e19174da9337339a147ad911bc86a32368bc76ce986b74eaaa84501012d785e4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator019-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator019-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1737160,
+      "sha256": "2fc749434687e6aa3d797d280bd1655c200c9c6d947354485f8c80edbc4236cc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator020-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator020-direct-im2col-operands.npz",
+      "bytes": 601665,
+      "sha256": "41a79224276cfc02843b96329553f845555a2fafc8508ee1048315e28a90200e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator020-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator020-full-3d-f2-operands.npz",
+      "bytes": 2373687,
+      "sha256": "1e332c944a7a3b1c9afa83691f6c9ff7893f955f51fcb867a67357fd6c1a5e82",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator020-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator020-outputs.npz",
+      "bytes": 2006622,
+      "sha256": "b336d2a872bdd7c690b47d15dafec6a10bbf5846e773bc26e58c9e6d6653e6c9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator020-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator020-spatial-f2-operands.npz",
+      "bytes": 1300621,
+      "sha256": "b1772b33681b219fe9d143d71f0c7747d1f53de8e08e7bd351a5e68661d432db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator020-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator020-spatial-sfc46-operands.npz",
+      "bytes": 937521,
+      "sha256": "30a69127bc7accf96821ddc720ac1add5329245c29333fdaa0330a1e6ce445e3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator020-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator020-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1714754,
+      "sha256": "7e72d64de7adecbc7c7598078f654c8b659dbd91a6b8e15551d53b1c8c35b5c6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator021-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator021-direct-im2col-operands.npz",
+      "bytes": 640868,
+      "sha256": "5002e4da8b9f5409a7e34482d93cf85f5c69e0b63d34dd474eec00e8c12d8742",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator021-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator021-full-3d-f2-operands.npz",
+      "bytes": 2408653,
+      "sha256": "f530d97553711b3e30848c4717f6855ef3a2a360cabf8b981c85c0bf2aa97171",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator021-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator021-outputs.npz",
+      "bytes": 2004318,
+      "sha256": "8aa099258bf5335a2e21b7de97992888eab71fa6b9785d87d14e686e59bbe35a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator021-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator021-spatial-f2-operands.npz",
+      "bytes": 1325430,
+      "sha256": "1a81c7f8259e436925664477d744f62c456bb72018f31df28d2d9c836ff32aa1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator021-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator021-spatial-sfc46-operands.npz",
+      "bytes": 951699,
+      "sha256": "d1b0255b160ba87b38eb696b814f12a2ec74199f3f6dd4c0a28ef9d3fc7503b6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator021-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator021-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1735157,
+      "sha256": "6152712eeb16e7acc7520cf1ac38843969f3392833aafd4e2b7700ae1ebf43a0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator022-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator022-direct-im2col-operands.npz",
+      "bytes": 1341083,
+      "sha256": "6dd08adfb5dafb3326d148b214cf6a8305cfe7e2d09f37b5a2dceccf41aa137b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator022-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator022-full-3d-f2-operands.npz",
+      "bytes": 8258643,
+      "sha256": "a79a6053ad748ac83100742d78d0aefd93b57ea8579d195ff4fbb992e332a0a0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator022-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator022-outputs.npz",
+      "bytes": 7996279,
+      "sha256": "de31cd1226dbe9471b8ae0cc906258bd52f395dab44ac2e1fe713a809e589474",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator022-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator022-spatial-f2-operands.npz",
+      "bytes": 4230183,
+      "sha256": "5aa4dccee1ef51d58819e2d6f074a91a555a3fafedc2d2a0816c335c45dc9d87",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator022-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator022-spatial-sfc46-operands.npz",
+      "bytes": 3042032,
+      "sha256": "9cd75c482e164eabe836bd5dc2f6b140ce6d73590f051ee813708aa1fa3f0891",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator022-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator022-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 5942115,
+      "sha256": "8226492571a1611dcf63817f76832f2ab49de1b4fe726ad9bbf965c2b03b1450",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator023-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator023-direct-im2col-operands.npz",
+      "bytes": 519453,
+      "sha256": "684f74f90e9a13532365f881ebfaa00aa5683374e6821f2f4685893f26c495ce",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator023-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator023-full-3d-f2-operands.npz",
+      "bytes": 2398448,
+      "sha256": "d3e2330bd4a6fde05e71eafb2bab013a027b5f9ea5f973a5ea340391a1816333",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator023-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator023-outputs.npz",
+      "bytes": 2007305,
+      "sha256": "2a616af86513335933447fd78edeb52bc18e1dcf17eb92ab8389a418626a6b81",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator023-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator023-spatial-f2-operands.npz",
+      "bytes": 1372721,
+      "sha256": "21c04aaf43f14d9ee9f962659478143bece6da3038e615443dd209a4fb41e295",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator023-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator023-spatial-sfc46-operands.npz",
+      "bytes": 989644,
+      "sha256": "16e5963450331877418dc440e47170154c50a1f3da63d2ab475919166de4f668",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator023-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator023-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1730814,
+      "sha256": "717ea3ca053ee11ebce14e863dd468b76c2323f9bc624bbcc22303211d726472",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator024-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator024-direct-im2col-operands.npz",
+      "bytes": 525144,
+      "sha256": "46ef98de39ef5328b4ae3ca5958de45382ef6e366a2f2ebefd9c1e59cc7371df",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator024-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator024-full-3d-f2-operands.npz",
+      "bytes": 2400657,
+      "sha256": "bbcb2745aa349e45bfb7f24ead73a994362fc6ef02638a112e4e64381cfcd662",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator024-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator024-outputs.npz",
+      "bytes": 1998425,
+      "sha256": "363953b624ca49cc635b7dd58c2333050d9f5b4491309222773a915e4bf1e8fe",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator024-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator024-spatial-f2-operands.npz",
+      "bytes": 1360407,
+      "sha256": "cae47a6ac3c8660751242b69d403fa0b908eff710852e4de484d7d5ae3a89cee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator024-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator024-spatial-sfc46-operands.npz",
+      "bytes": 978669,
+      "sha256": "05556a0a37bf13b41f47e561612e33815ebd89444dbe9ef25870521b173d91e2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator024-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator024-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1732147,
+      "sha256": "27c10d88e710678e50d5ce6165a660b96bd85e77192f5e12b6bb6c734074885d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator025-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator025-direct-im2col-operands.npz",
+      "bytes": 533351,
+      "sha256": "e9967a25733d76658e30a8883acfd1d2ae33f487743c3b3998c2246ed56ca82b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator025-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator025-full-3d-f2-operands.npz",
+      "bytes": 2399690,
+      "sha256": "502608c5048e39eb55b233c809ad0956c8aded86efb7136b48766c1ac1d743ce",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator025-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator025-outputs.npz",
+      "bytes": 2001908,
+      "sha256": "8eff633338dc4cf8cd6edb5897649edc4d0c6341f3d34fd3380673754303c91d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator025-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator025-spatial-f2-operands.npz",
+      "bytes": 1374150,
+      "sha256": "e7510975acc8e0b4edfec2c3b3f913e2fbe9d596b2b0a218d64f249611c7e5c1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator025-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator025-spatial-sfc46-operands.npz",
+      "bytes": 989313,
+      "sha256": "3dd8ff9d2a46593e6a73eeea8991e9fa42842be9bf0274d17cf9eb12a0270140",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator025-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator025-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1731854,
+      "sha256": "9d02be28061811ee347f550adc58a9c0da80672338afbbae419e9144f1cd682e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator026-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator026-direct-im2col-operands.npz",
+      "bytes": 521618,
+      "sha256": "62381ae246f34f5fc78e899a9c969ec309d48cec135fcc53fd7a509b91aa393e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator026-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator026-full-3d-f2-operands.npz",
+      "bytes": 2396077,
+      "sha256": "c3e2a8260a3d64bcf338993e7853e00a337849447d95ff9397c6d31e2f85dee6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator026-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator026-outputs.npz",
+      "bytes": 1992171,
+      "sha256": "de796cb3dec430b4c52bc1983d25439de2b0c0627aa37014a2a75b92f01204c3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator026-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator026-spatial-f2-operands.npz",
+      "bytes": 1362316,
+      "sha256": "638c0310a700bef375e8424fc4d29c936acec2cbcc2c46125383b55ba06a5411",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator026-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator026-spatial-sfc46-operands.npz",
+      "bytes": 982186,
+      "sha256": "dbc6bf76ad6846e93f441a7d3971755624dd7592b482b097e133d40bf3d8bdad",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator026-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator026-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1729959,
+      "sha256": "eddd092b4207c6ab7cefe87eba4761ece5152413d1b772f90b5130b16ba74c78",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator027-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator027-direct-im2col-operands.npz",
+      "bytes": 537224,
+      "sha256": "e342415d06c926a960b7865a16c047c27a0fecc7838f7ad041613bd1e54d8f8c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator027-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator027-full-3d-f2-operands.npz",
+      "bytes": 2400457,
+      "sha256": "83719f65a30f3518e994060c42edcee943766364dd1628dbc50a07d2d39da05c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator027-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator027-outputs.npz",
+      "bytes": 2003722,
+      "sha256": "4b93a31f55a54b9bef3b3e7edcdbd0b68036dff7eb90f30a33ef27496919bd8c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator027-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator027-spatial-f2-operands.npz",
+      "bytes": 1373574,
+      "sha256": "18959f94d6d5866e9551ed985b8db48fe43d89a1b7cfb7e33246eae682d3a6c9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator027-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator027-spatial-sfc46-operands.npz",
+      "bytes": 988450,
+      "sha256": "ff3aae905c06f003259d9ec706aa4fe1ace36ac0cc03e268d6c4a124565011b3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator027-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator027-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1732191,
+      "sha256": "e83b2c3f8f6b71522421b1e5b6c95e5cbb9bb25a06ee9f5790addbcc1c7ea853",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator028-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator028-direct-im2col-operands.npz",
+      "bytes": 520977,
+      "sha256": "28b3c750fea5daa57b2c7cff51d401fbe7966e1ada6ee43ea44b9ed86ae23d11",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator028-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator028-full-3d-f2-operands.npz",
+      "bytes": 2393856,
+      "sha256": "32686928c53605970c30a0047bb48a7a2a152625aa04c1e2616159f9b10509c6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator028-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator028-outputs.npz",
+      "bytes": 1999997,
+      "sha256": "17d8c6203e0e3476e05c522dda046c5399c92e019f82f2b16d4ee25f56ba1bac",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator028-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator028-spatial-f2-operands.npz",
+      "bytes": 1361974,
+      "sha256": "e69f7eb62d5f4adf0ad043b23771bab0dcbc8c135a6b56b194fa323d772f75ff",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator028-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator028-spatial-sfc46-operands.npz",
+      "bytes": 981615,
+      "sha256": "c83b264156e1c85268a71d19f901e57434779529e215bc66f1608c8881a34891",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator028-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator028-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1728780,
+      "sha256": "0f62c93253149c02a05bc14da513da25f2be76a85ee34c8b02f7813dc11acd28",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator029-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator029-direct-im2col-operands.npz",
+      "bytes": 540047,
+      "sha256": "3134da396de1aebdc4ad830ab931d692db1ee1a09ded0d5d9fd24d982b4f7054",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator029-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator029-full-3d-f2-operands.npz",
+      "bytes": 2403387,
+      "sha256": "741a6833a49560b188eaf2100ebe045f3364ce4258f3d1ec40c75febaf772e09",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator029-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator029-outputs.npz",
+      "bytes": 1995716,
+      "sha256": "59e208e9b95e1059f5c8d51fa54d17358f3087e8ce0b61cff8275cdfa2f5c221",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator029-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator029-spatial-f2-operands.npz",
+      "bytes": 1377967,
+      "sha256": "b094dc8456cda3a9a181534418f09f9f8d8ba61603484e2c10b670917e24c79b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator029-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator029-spatial-sfc46-operands.npz",
+      "bytes": 992233,
+      "sha256": "595ee5a41a734b9db5aafcadbaad2c3c3930bec3b20b8cd9c3fff8fbefddc642",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator029-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator029-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1734954,
+      "sha256": "5db229f64be146f01724fc25dfdf20a0c616dd550f12ae8686f6c43a6a617368",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator030-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator030-direct-im2col-operands.npz",
+      "bytes": 517504,
+      "sha256": "b5707f50069571ac9af9940c0911ba5744869f9144035ea0270f82dbd4e89e7a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator030-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator030-full-3d-f2-operands.npz",
+      "bytes": 2388097,
+      "sha256": "83195b168eff25b55feb7bed0f5e61eff484f49c1e766ba4beec89166e953cb0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator030-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator030-outputs.npz",
+      "bytes": 2087071,
+      "sha256": "a9cade3dda467031dd2ec295061921c5fe6a47f09705efc5a5466b6e79bf5126",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator030-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator030-spatial-f2-operands.npz",
+      "bytes": 1357820,
+      "sha256": "8b8c347c7708a724ab15fd40af823ad97fb26a71175839c87cd523e1118f305a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator030-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator030-spatial-sfc46-operands.npz",
+      "bytes": 977997,
+      "sha256": "b3f81fa52077546bd20aa40c645c2c11508dc1cbceeab332046ba5180d8e3b6e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator030-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator030-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1722959,
+      "sha256": "3fbe571051cb81d0acd6501d46d7c9bd0f2afd922d725c05ff03ecb7e4094b36",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator031-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator031-direct-im2col-operands.npz",
+      "bytes": 534087,
+      "sha256": "aa43dd90ae2c208b4fdb42309f70f96dd3059d122c4821b09f313853238c939d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator031-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator031-full-3d-f2-operands.npz",
+      "bytes": 2403849,
+      "sha256": "a314bf174e323245cfb2ac86924f9264d93c24f9c59beb894b23d54d8e0b9290",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator031-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator031-outputs.npz",
+      "bytes": 1996853,
+      "sha256": "4496dca33d7edb119a05ec47862720ad646566e0f731241f9545dc25d222e5aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator031-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator031-spatial-f2-operands.npz",
+      "bytes": 1370700,
+      "sha256": "c16088854b0cc510ac7ec07237b8b7b63761b15c5d80196925f6404cfb01e670",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator031-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator031-spatial-sfc46-operands.npz",
+      "bytes": 987991,
+      "sha256": "ca6ee3e9a5bf94ed2dd5c24aceb5e830c664f92c499652aadd3c82e5c955c8e6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator031-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator031-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1734976,
+      "sha256": "7247eb68dbb0bcefec7b1751264993108ecaccfc9971a90752bbe3b70cae165c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator032-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator032-direct-im2col-operands.npz",
+      "bytes": 519197,
+      "sha256": "c251ab494b6f92e349842d7d31ac6a8a2146791ca1fa3aab8b8d5d2ad1433d83",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator032-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator032-full-3d-f2-operands.npz",
+      "bytes": 2398306,
+      "sha256": "b2b03ca61946a3eb1b61ba7e82f006e0083244b64a7b9b2bf17b3d4b78518ed7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator032-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator032-outputs.npz",
+      "bytes": 2089430,
+      "sha256": "63f59ce8e85d98aa4d289fc3bc73f8996856ea944c977dca634af9b31a233d82",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator032-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator032-spatial-f2-operands.npz",
+      "bytes": 1354614,
+      "sha256": "381f150b83f3f7d04e7807a4dc337f9c910a37308823c97841e781aed2477a60",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator032-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator032-spatial-sfc46-operands.npz",
+      "bytes": 973860,
+      "sha256": "1f1f65127d30f54171bdd8175aa966aead0c0725dfca4bddb4c15db4bc15de71",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator032-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator032-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 1730211,
+      "sha256": "0471d6524a334cc190ff264891e4a741c13811f1e705fe2da7e9f2d610a05878",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator033-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator033-direct-im2col-operands.npz",
+      "bytes": 1237319,
+      "sha256": "86a5ecc3678be2ff2400afee79ed24530618dda4c6fccbb7322529cc8d73810e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator033-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator033-full-3d-f2-operands.npz",
+      "bytes": 8290836,
+      "sha256": "3e076ea46f58a44a3939cca2521fc746e7705849376c6b6b94ff50e76ae679c1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator033-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator033-outputs.npz",
+      "bytes": 7967367,
+      "sha256": "88034c4c7e402447482db44af682fac570d8fa63208843b480258d03e890670d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator033-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator033-spatial-f2-operands.npz",
+      "bytes": 4304329,
+      "sha256": "d128d56a49e82e4106f677280e7c5dcd373233124dec1a31c0cec8133cc23075",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator033-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator033-spatial-sfc46-operands.npz",
+      "bytes": 3095336,
+      "sha256": "580b16c626f33173583514026e22036129f5852e74445365bbcf47f2cc7d90a7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator033-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator033-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 5965570,
+      "sha256": "a295a6f30d1e04e3100b3f191d7d8da79a5978f2f75fc9a2ec9d052ade294c99",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator034-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator034-direct-im2col-operands.npz",
+      "bytes": 462871,
+      "sha256": "2ef209341e7b137048beebd566aa2881ffd1452a0eb025dcc7e8266f94cbbdef",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator034-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator034-full-3d-f2-operands.npz",
+      "bytes": 1217931,
+      "sha256": "9348fdd1145527cf5753e2a93d79cb2011d40a8b59cd3eaf5ec62dff7ff7272a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator034-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator034-outputs.npz",
+      "bytes": 991825,
+      "sha256": "35e96866f602cdad93819c37ca0fa396e3090ef52491396af9792b2810e44d7d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator034-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator034-spatial-f2-operands.npz",
+      "bytes": 772729,
+      "sha256": "a1b4b55e0be4634c86a472ebcbaa74c88981468ab6bd2edb65ceaf54e169e627",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator034-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator034-spatial-sfc46-operands.npz",
+      "bytes": 558363,
+      "sha256": "71d5f60a7b2d742101080a4bd2cbe6f788855c32750b0102ef07d2cfbb388436",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator034-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator034-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 881389,
+      "sha256": "7162ffee3092333397656029cb0afde3267b3205de783ea85079a03f644f07ce",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator035-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator035-direct-im2col-operands.npz",
+      "bytes": 449083,
+      "sha256": "d4b9099d8d6e5d59cc2ceb433ca9f89fbcd277d2ed58d6fde1e65c3bf052c37e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator035-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator035-full-3d-f2-operands.npz",
+      "bytes": 1219397,
+      "sha256": "4e6bc60853dddf29ffdd8c81df37247e545e7917c7c67cec2d9d9463f1f1c270",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator035-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator035-outputs.npz",
+      "bytes": 1018953,
+      "sha256": "68f954446598a366885bb7bf3aedf20219b877a8f3a36669ce99cc50f70e1043",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator035-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator035-spatial-f2-operands.npz",
+      "bytes": 764953,
+      "sha256": "ba0f836c51ca67fb900dbd61de22486c2add3c25e6ff829b66d41a617d852bf3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator035-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator035-spatial-sfc46-operands.npz",
+      "bytes": 553035,
+      "sha256": "953a425817d8f5cfcf1291ba2ec4655543fcff154038cb2e60ea39703cbaf0a4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator035-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator035-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 882184,
+      "sha256": "1e3a451c17b49e493c2fd8d1ddb239f392aafa3b33df01f6852be683619b7900",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator036-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator036-direct-im2col-operands.npz",
+      "bytes": 452754,
+      "sha256": "ca8be7803e53abc167f4e453044d254a6c65e8c8310eaf195453f5cf134f2aae",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator036-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator036-full-3d-f2-operands.npz",
+      "bytes": 1221279,
+      "sha256": "927e99a801deba979cb04193010db73d11cf676dd382cf3ed687bc1a29beaf69",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator036-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator036-outputs.npz",
+      "bytes": 993932,
+      "sha256": "8356f86d50a896d1b15c38e58c5b08161d608c89867600d425e59948c8fd76f4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator036-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator036-spatial-f2-operands.npz",
+      "bytes": 774214,
+      "sha256": "63b4e1c91c86141d37615c5747ac66300a5a810c5c2ed0cc57886dda4751b2cc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator036-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator036-spatial-sfc46-operands.npz",
+      "bytes": 560950,
+      "sha256": "12026b81815dba96465796f40c5179f39563794b03c39ba5e71f085ef8f4f4dc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator036-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator036-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 883746,
+      "sha256": "ed77cd559be8834540c367408eb4229734d74d77d47f482563177548f75dc586",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator037-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator037-direct-im2col-operands.npz",
+      "bytes": 412833,
+      "sha256": "29bcc3cf2dffda0d77d134188a251511b9bb4948fa52267605974488bd6de474",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator037-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator037-full-3d-f2-operands.npz",
+      "bytes": 1218686,
+      "sha256": "dd2d2ed6370d8f7b77c389d381ec57047120f29fa6437e03c4682296a1148885",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator037-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator037-outputs.npz",
+      "bytes": 1000744,
+      "sha256": "d3288bf4d40c347e83a2a138c0cb61386b1efa5236e6bc9131dc3ec348530516",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator037-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator037-spatial-f2-operands.npz",
+      "bytes": 769508,
+      "sha256": "32de5401b7771c0bdcaee986531d57b7a0bb97184bbb29c26b3f9d145911e98b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator037-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator037-spatial-sfc46-operands.npz",
+      "bytes": 559382,
+      "sha256": "7d96570260c195f29643c1d0262d07ab6ecca60bcfa7f13e851c4d607dc6be96",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator037-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator037-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 883041,
+      "sha256": "c90bc05d58ac3f1a921fc53f5cd07240840d1cb47ee7629ff2d3aefddd6af761",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator038-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator038-direct-im2col-operands.npz",
+      "bytes": 462961,
+      "sha256": "27f80ae94b5a46d920ab3b448ce94ff6b00a7e2905c0e37a31834463c6f0851a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator038-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator038-full-3d-f2-operands.npz",
+      "bytes": 1221405,
+      "sha256": "7bfb2573d2c382aa36986c26fb177b89b04b18aabb3cf545c7d9f1083f51c78f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator038-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator038-outputs.npz",
+      "bytes": 993149,
+      "sha256": "38810e88ac8eecc8625c0614c2d6cc3391684e630ba5b58155582eb11f9102e2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator038-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator038-spatial-f2-operands.npz",
+      "bytes": 774884,
+      "sha256": "cb79f3176542c7234155a05477d53912855787cd4efa20d0b307e8dfb1b00058",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator038-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator038-spatial-sfc46-operands.npz",
+      "bytes": 562119,
+      "sha256": "29b925e5a7809c81f7521588b5610a998e00e4b4dc4f756f4a3e4857c7fa71d6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator038-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator038-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 883825,
+      "sha256": "913cdae7fd21b53166abbd6b0fa83ae0047a8d3b726682e55309e66f50f164e2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator039-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator039-direct-im2col-operands.npz",
+      "bytes": 420286,
+      "sha256": "fad97634d0c8349489a0bf3ff7600accc50fc9312b8a7a0d92f5d529f44e86d3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator039-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator039-full-3d-f2-operands.npz",
+      "bytes": 1216422,
+      "sha256": "b2f7ae5ddff682969ef69d71b0097c342649975542c4b1618e04374770fc033b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator039-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator039-outputs.npz",
+      "bytes": 1031328,
+      "sha256": "5e969aea5ef995b94c99b76ad1c50b68732a7074cfd347d5a9f3d34b805c8365",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator039-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator039-spatial-f2-operands.npz",
+      "bytes": 770713,
+      "sha256": "86ffab418ecf6305cac259a69d71a552a2a4535bdfabd41ef4859459beb62314",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator039-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator039-spatial-sfc46-operands.npz",
+      "bytes": 560806,
+      "sha256": "dac885674a9a563155676ff6e8e1e61ec4c1d46353b07d2e12ddfc1be0c158c6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator039-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator039-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 880897,
+      "sha256": "c352556fa9b81ebe158cd91c0b621597cd7b521079374da191fdd3b6cd702a26",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator040-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator040-direct-im2col-operands.npz",
+      "bytes": 469921,
+      "sha256": "3059f1154674cc6964e7ef1e02c226911ba7fba4001ef06f12ca8d8d53390028",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator040-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator040-full-3d-f2-operands.npz",
+      "bytes": 1221869,
+      "sha256": "29f5425fde53a6d28ea8d6b1973245099a91e33babfdf28da7887dfdfdc75859",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator040-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator040-outputs.npz",
+      "bytes": 995778,
+      "sha256": "7558668499ecb5e40e873450a2bbf23c0d766b64e48fdc30e76fc176d4a5c44a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator040-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator040-spatial-f2-operands.npz",
+      "bytes": 780310,
+      "sha256": "0fa99c983c32dc8ddaae51c87603d707d23293f3ffc480f977dc9ee9f2ee5d5d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator040-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator040-spatial-sfc46-operands.npz",
+      "bytes": 563033,
+      "sha256": "e2fa78ee3e2b9c73970679087ef157aabb50159ff54e3235c34fbdf03869fa7a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator040-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator040-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 883416,
+      "sha256": "05fa9c2326f348700fe0236d1cd571bc6263de63bcd34353545624ba1f6fa1ec",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator041-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator041-direct-im2col-operands.npz",
+      "bytes": 307017,
+      "sha256": "aac3939148726cde63f5c44253294aac18bd71a58ab6c024dc5ed178a0e0db91",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator041-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator041-full-3d-f2-operands.npz",
+      "bytes": 1212387,
+      "sha256": "5bbe8e3349a4774cd41fa297904e9d0e1ddf644acc7d726086f89ac219333724",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator041-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator041-outputs.npz",
+      "bytes": 1002142,
+      "sha256": "8afddd5430c9844b0605ad4376877a76361ad27efdd92b4ac8adf880114c80c6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator041-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator041-spatial-f2-operands.npz",
+      "bytes": 760945,
+      "sha256": "182f1063759b20832d2e1cce0ceb5cb0ac32bd7c0cf87c752537bae2b01608df",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator041-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator041-spatial-sfc46-operands.npz",
+      "bytes": 554172,
+      "sha256": "5d919908ae95a70f2ba456c233020d64d7dac7e7a6469d3fa0e8ef35588469a8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator041-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator041-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 878579,
+      "sha256": "51591b0d25d488c68990d37fdabff2625e342c0eec7647c4b28fc1c46d6f1c3c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator042-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator042-direct-im2col-operands.npz",
+      "bytes": 454294,
+      "sha256": "b6ad12a902afb66a7aab49076b79d5e5a10868eefcec009b41492821f2c09ae9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator042-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator042-full-3d-f2-operands.npz",
+      "bytes": 1215795,
+      "sha256": "4d3225117b851c4679ef3e336139445530d48606777fd8c60a3fffc5420659b3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator042-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator042-outputs.npz",
+      "bytes": 995070,
+      "sha256": "a8aacece68e347cedb6b606839efba44eb09c7891129cf77e23e8672a8acf7ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator042-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator042-spatial-f2-operands.npz",
+      "bytes": 768819,
+      "sha256": "675195bd27df0d06cdea88c8734d69c0384bff048c44aa4093e960884152ae6f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator042-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator042-spatial-sfc46-operands.npz",
+      "bytes": 557357,
+      "sha256": "99dc126edff50d0847791a0ea59af969cff84b6e83ad0347430f39874bb3e63f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator042-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator042-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 877941,
+      "sha256": "e9c6aa7ec6e51568992d020b5b0bae62cf53e39d0709f50e9742c6ff2ce0b319",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator043-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator043-direct-im2col-operands.npz",
+      "bytes": 341201,
+      "sha256": "1da19e4f1393d59b08f3071209f05c956776e77df54cf2ec44075e724568fcec",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator043-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator043-full-3d-f2-operands.npz",
+      "bytes": 1208065,
+      "sha256": "1d6b15c9ddd23d2480f104dcf75fde57f1d3cff9e178b376868213026fd0598f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator043-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator043-outputs.npz",
+      "bytes": 998482,
+      "sha256": "60774112131ea9140ff49ac33efb67ae9aa9cdea024db8832d024dbf69fc5e7d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator043-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator043-spatial-f2-operands.npz",
+      "bytes": 756265,
+      "sha256": "4514799a67c97d838e8182d0570a0fec909392a75f948cb8236d2220701e02a8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator043-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator043-spatial-sfc46-operands.npz",
+      "bytes": 552887,
+      "sha256": "81853c4fa8c8df69e3efe7c3247da97a2bb3a6169120308d813197d4f35d1aa5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator043-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator043-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 874411,
+      "sha256": "023b6f5e0f6550d9275ac1f1b4efa5e2277d14c7f841371b2dffb7d17050fc2e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator044-direct-im2col-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator044-direct-im2col-operands.npz",
+      "bytes": 360889,
+      "sha256": "932759c98056458c7c7217d8aeaaa84ecea709af2832bf175a3749beae08b936",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator044-full-3d-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator044-full-3d-f2-operands.npz",
+      "bytes": 592363,
+      "sha256": "ada30a866435fb18df66503205b5e1695dada9359388f853bc310c8f22248b91",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator044-outputs.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator044-outputs.npz",
+      "bytes": 377916,
+      "sha256": "f94a75bfec7feb2bbc10e7602626f01199f86ccf852f73ef3d09dafee231a78b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator044-spatial-f2-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator044-spatial-f2-operands.npz",
+      "bytes": 450490,
+      "sha256": "407650ac0268157cfd2555552584ce8763db33fb78db7384d05119907a06203f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator044-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator044-spatial-sfc46-operands.npz",
+      "bytes": 325756,
+      "sha256": "99e9d818c55bbe73917fc8e23cdaf5503d9b5260b69eee45eae3b9d94b370259",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-encoded-controls-compact-20261202/operator044-temporal-f2-spatial-sfc46-operands.npz",
+      "archive": "ltx-encoded-controls-compact-20261202/operator044-temporal-f2-spatial-sfc46-operands.npz",
+      "bytes": 429493,
+      "sha256": "5a0c7d8f62e0126fc12e1fdef1fc4d6342eabb1795be5d3c9d36765942fc12b2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/fresh-restored-independent-audit.json",
+      "archive": "checks/fresh-restored-independent-audit.json",
+      "bytes": 54932,
+      "sha256": "bf61db3237ac15c5f04538aebe11947bed19da30e7865b2222abd34f84d3c434",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/fresh-restored-independent-audit.log",
+      "archive": "logs/fresh-restored-independent-audit.log",
+      "bytes": 372,
+      "sha256": "d4087d53068d7204f6110fe248560285b8a12e61a93389f1f386bcf21b4d3182",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/complete-source-independent-audit.json",
+      "archive": "checks/complete-source-independent-audit.json",
+      "bytes": 55028,
+      "sha256": "f9dd2d7344ce4be71c9308a4c2736a054d6776c8e3fbe1a891e68f4908e505b3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/complete-source-independent-audit.log",
+      "archive": "logs/complete-source-independent-audit.log",
+      "bytes": 372,
+      "sha256": "d4087d53068d7204f6110fe248560285b8a12e61a93389f1f386bcf21b4d3182",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
