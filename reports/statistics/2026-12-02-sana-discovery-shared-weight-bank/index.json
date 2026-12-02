@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sana-discovery-shared-bank-full-decoder-20261202/report.json",
+      "archive": "sana-discovery-shared-bank-full-decoder-20261202/report.json.gz",
+      "source_sha256": "5f0f6c229fac9e557e839ebfd0990de4e8e6d27f7aa1e2a8b5d4b50fd2663e8f",
+      "payload_sha256": "5f0f6c229fac9e557e839ebfd0990de4e8e6d27f7aa1e2a8b5d4b50fd2663e8f",
+      "archive_sha256": "811e8838352616bd6bd93cfb38d05f94f548fc06744729f07b9d2d6cc63c69d2",
+      "source_bytes": 1609627,
+      "payload_bytes": 1609627,
+      "archive_bytes": 160453,
+      "normalized_fields": [],
+      "model": "dc-ae-sana-decoder",
+      "experiments": {
+        "commit": "8c9ffbea1aafd51b14adf6526b6a8ad4f84d515e",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "8fbecbeac946c262f0303931fe53df7490d1ae18",
+        "dirty": false
+      }
+    },
+    {
+      "source": "sana-discovery-shared-bank-smoke-decoder-20261202/report.json",
+      "archive": "sana-discovery-shared-bank-smoke-decoder-20261202/report.json.gz",
+      "source_sha256": "7c981e248ee1d7a211f2f094c874f7670e1551cbae88b04460b37248518e60d3",
+      "payload_sha256": "7c981e248ee1d7a211f2f094c874f7670e1551cbae88b04460b37248518e60d3",
+      "archive_sha256": "753c8c89fe6b98e36f97e0071b0595dce05d1450501b0f1b27c0f72562143b30",
+      "source_bytes": 794757,
+      "payload_bytes": 794757,
+      "archive_bytes": 117671,
+      "normalized_fields": [],
+      "model": "dc-ae-sana-decoder",
+      "experiments": {
+        "commit": "8c9ffbea1aafd51b14adf6526b6a8ad4f84d515e",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "8fbecbeac946c262f0303931fe53df7490d1ae18",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
