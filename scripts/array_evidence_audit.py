@@ -82,3 +82,23 @@ def write_table(path, rows):
         writer = csv.DictWriter(stream, columns, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+
+
+def array_identity(values):
+    """Numeric array identity with explicit dtype/shape and canonical C-order bytes."""
+    if not isinstance(values, np.ndarray) or values.dtype.kind not in "biufc":
+        raise ValueError("a numeric NumPy array is required for value-byte identity")
+    contiguous = np.ascontiguousarray(values)
+    payload = memoryview(contiguous).cast("B") if contiguous.size else b""
+    return {
+        "dtype": values.dtype.str,
+        "shape": list(values.shape),
+        "sha256": hashlib.sha256(payload).hexdigest(),
+    }
+
+
+def verify_array_identity(values, expected):
+    if array_identity(values) != expected:
+        raise ValueError(
+            "numeric array dtype, shape or value bytes differ from identity"
+        )
