@@ -21,6 +21,7 @@ def convolution(
     padding=1,
     shared_plan=None,
     stream_plan=None,
+    reference_choice=None,
 ):
     reference = next(iter(families.values())).weights
     totals = {
@@ -84,6 +85,7 @@ def convolution(
             margin=margin,
             shared_plan=shared_plan,
             stream_plan=stream_plan,
+            reference_choice=reference_choice,
         )
         for key in (
             "regions",
