@@ -181,3 +181,39 @@ def evaluate(patches, prepared):
             "N": 128,
         },
     )
+
+
+def evaluate_bf16(patches, weight, *, tile=4):
+    """Existing BF16 K128 lowering as a strong shape-dependent control.
+
+    This is a separate numerical reference, without an error observer. Keeping
+    this control prevents crediting INT8 F4 for regions where BF16 F4 already
+    needs the same number of input vectors and generally preserves more bits.
+    """
+    scheme = transforms(tile, dtype=torch.float32, device=weight.device)
+    source = subtile_inputs(patches, tile)
+    coefficients = transform_weights(weight, scheme)
+    channels = source.shape[-1]
+    padded_channels = ceil(channels / 128) * 128
+    source = functional.pad(source, (0, padded_channels - channels)).bfloat16()
+    coefficients = functional.pad(
+        coefficients, (0, 0, 0, padded_channels - channels)
+    ).bfloat16()
+    result = None
+    for first in range(0, padded_channels, 128):
+        partial = product(
+            source[:, :, first : first + 128].contiguous(),
+            coefficients[:, first : first + 128].contiguous(),
+        )
+        result = partial if result is None else result + partial
+    output = restore_products(result, tile)
+    return output, {
+        "K": 128,
+        "N": 128,
+        "bf16_partial_vectors": source.shape[0]
+        * source.shape[1]
+        * (padded_channels // 128)
+        * ceil(weight.shape[0] / 128),
+        "bf16_weight_payload_bytes": coefficients.numel() * 2,
+        "scope": "BF16 transformed operands and ordered FP32 partials; numerical control, no target-energy claim",
+    }

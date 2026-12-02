@@ -21,7 +21,7 @@ from linear_error_sketch import observe
 from modern_models import SANA
 from report_winograd import write_table
 from winograd_decoder_pilot import eligible
-from winograd_error_observer import evaluate, flatten_patches, prepare
+from winograd_error_observer import evaluate, evaluate_bf16, flatten_patches, prepare
 from winograd_rounding_pilot import selected_tiles
 from winograd_streaming import use_product_backend
 
@@ -201,6 +201,20 @@ def main():
                 ),
             }
             norm = squared_norm(reference)
+            for control_tile in (2, 4):
+                control, control_work = evaluate_bf16(
+                    patches, layer.weight.float(), tile=control_tile
+                )
+                if layer.bias is not None:
+                    control += layer.bias.float()[None, :, None, None]
+                arrays[f"f{control_tile}-bf16-output"] = as_array(control)
+                arrays[f"f{control_tile}-bf16-error_squared"] = as_array(
+                    squared_norm(control.double() - reference)
+                )
+                row[f"f{control_tile}_bf16_work"] = control_work
+            row["shape_only_bf16_f4_preferred_to_int8_f2"] = 9 * (
+                (layer.in_channels + 127) // 128
+            ) <= 16 * ((layer.in_channels + 255) // 256)
             for tile in (2, 4):
                 for format in ("pot", "linear"):
                     label = f"f{tile}-{format}"
