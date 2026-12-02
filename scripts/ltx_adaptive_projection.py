@@ -28,6 +28,7 @@ from diffusers import (
 from array_evidence_audit import digest, scalar_metrics
 from ltx_decoder_capture import REPOSITORY, REVISION
 from ltx_projection_context import ExecutionState, modified, prepare
+from ltx_vae_execution import configure, require_matching, settings as vae_settings
 from projection_receiving_backend import BACKENDS, ReceivingBackend
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,6 +36,7 @@ CASES = ("original", "w8-a16", "w8-panel-a16", "w8-a8-rne", "w8-a8-sr16", "w8-ad
 SOURCES = (
     "ltx_adaptive_projection.py",
     "ltx_projection_context.py",
+    "ltx_vae_execution.py",
     "projection_mixed_precision.py",
     "projection_risk_torch.py",
     "projection_receiving_backend.py",
@@ -92,6 +94,11 @@ def arguments():
         "--receiving-backend", choices=BACKENDS, default="torch-bf16linear"
     )
     parser.add_argument("--engine-library", type=Path)
+    parser.add_argument(
+        "--vae-tiling",
+        action="store_true",
+        help="use identical bounded spatial/temporal VAE tiles in every paired case",
+    )
     return parser.parse_args()
 
 
@@ -131,12 +138,14 @@ class Evidence:
                 "monolithic native/weight controls keep their native Torch arithmetic; use panel controls for explicit engines"
             )
         self.references = {}
+        self.vae_execution = vae_settings(args.vae_tiling)
         for label, directory in [
             ("native", args.reference_case),
             ("weight_baseline", args.weight_baseline_case),
         ]:
             if directory is not None:
                 report = read_report(directory)
+                require_matching(self.vae_execution, report)
                 if report["capture_report_sha256"] != digest(
                     args.capture / "report.json"
                 ):
@@ -202,6 +211,7 @@ class Evidence:
                 "activation_seed": args.activation_seed,
                 "output_type": "np",
                 "receiving_backend": args.receiving_backend,
+                "vae_execution": self.vae_execution,
             },
             "phase": "initializing",
             "receiving_arithmetic": self.backend.record,
@@ -215,6 +225,7 @@ class Evidence:
                 "BF16 linear execution is an operand-only control; packed INT8 partial sums/scales are not modeled",
                 "Disjoint receiving work does not eliminate gather, packing, mode-switch or RNG costs",
                 "GPU/CPU-offload time is not target hardware speed/energy",
+                "VAE tiling is an explicit matched decoder execution mode, not numerically equivalent to untiled decoding",
             ],
         }
         self.flush()
@@ -432,6 +443,7 @@ def main():
         scheduler = FlowMatchEulerDiscreteScheduler.from_pretrained(
             checkpoint / "scheduler", local_files_only=True
         )
+        configure(vae, evidence.vae_execution)
         targets = {}
         if args.case != "original":
             evidence.report["phase"] = "preparing_fixed_weights"
