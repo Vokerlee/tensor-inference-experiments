@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sana-discovery-sfc4-hermitian46-regions-20261202/report.json",
+      "archive": "sana-discovery-sfc4-hermitian46-regions-20261202/report.json.gz",
+      "source_sha256": "4983ba3e6dfe7ad9b214c82b80c3cc5d8f43b07456b590a137640e247d86e6a1",
+      "payload_sha256": "4983ba3e6dfe7ad9b214c82b80c3cc5d8f43b07456b590a137640e247d86e6a1",
+      "archive_sha256": "2882996cd3dbec8d321d34a0ca464ea3350ad3d4327c1a8fa1fc118b37502b55",
+      "source_bytes": 205455,
+      "payload_bytes": 205455,
+      "archive_bytes": 13577,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f424b9edca47b37c0e75901c332f0d7eb8575dc8",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "8fbecbeac946c262f0303931fe53df7490d1ae18",
+        "dirty": false
+      }
+    },
+    {
+      "source": "sana-discovery-sfc4-hermitian46-regions-v2-20261202/report.json",
+      "archive": "sana-discovery-sfc4-hermitian46-regions-v2-20261202/report.json.gz",
+      "source_sha256": "4a4cdcbb3b1dfb770402e0fcfe04cc7329d872207365ffdd37264bb7e65bb859",
+      "payload_sha256": "4a4cdcbb3b1dfb770402e0fcfe04cc7329d872207365ffdd37264bb7e65bb859",
+      "archive_sha256": "e1190e612d5a5345ef587c279093bc211553b785e0816855cd679a5093ca4dbd",
+      "source_bytes": 251432,
+      "payload_bytes": 251432,
+      "archive_bytes": 14706,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "9b7898cb6da078088b9712306626e2c4eb3f79ef",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "8fbecbeac946c262f0303931fe53df7490d1ae18",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
