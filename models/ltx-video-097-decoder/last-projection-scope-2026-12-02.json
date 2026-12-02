@@ -1,0 +1,230 @@
+{
+  "status": "complete",
+  "source_sha256": "e1c8ab636b11fb34baee0042467577240cd7a6b129bf797a9452e33bce4f53ac",
+  "profile_sha256": "eb88e44909030fe0034f9f017494b4835c6efafc527c602e8d8ed87e956b5a9e",
+  "records": [
+    {
+      "frames": 9,
+      "height": 128,
+      "width": 128,
+      "guidance_batch": 1,
+      "projection_counts": {
+        "ffn_last": 48,
+        "self_attention_out": 48,
+        "cross_attention_out": 48
+      },
+      "selected_macs_per_call": {
+        "ffn_last": 103079215104,
+        "self_attention_out": 25769803776,
+        "cross_attention_out": 25769803776
+      },
+      "denoiser_macs_per_call": 573395959808,
+      "gated_ffn_plus_self_out_fraction_of_denoiser_macs": 0.2247121150332917,
+      "gated_ffn_plus_self_out_fraction_of_default50_cold_request_macs": 0.21934303352075815,
+      "example_shapes": {
+        "ffn_last": {
+          "M": 32,
+          "K": 16384,
+          "N": 4096
+        },
+        "self_attention_out": {
+          "M": 32,
+          "K": 4096,
+          "N": 4096
+        },
+        "cross_attention_out": {
+          "M": 32,
+          "K": 4096,
+          "N": 4096
+        }
+      }
+    },
+    {
+      "frames": 9,
+      "height": 128,
+      "width": 128,
+      "guidance_batch": 2,
+      "projection_counts": {
+        "ffn_last": 48,
+        "self_attention_out": 48,
+        "cross_attention_out": 48
+      },
+      "selected_macs_per_call": {
+        "ffn_last": 206158430208,
+        "self_attention_out": 51539607552,
+        "cross_attention_out": 51539607552
+      },
+      "denoiser_macs_per_call": 1146791919616,
+      "gated_ffn_plus_self_out_fraction_of_denoiser_macs": 0.2247121150332917,
+      "gated_ffn_plus_self_out_fraction_of_default50_cold_request_macs": 0.21973899494096474,
+      "example_shapes": {
+        "ffn_last": {
+          "M": 64,
+          "K": 16384,
+          "N": 4096
+        },
+        "self_attention_out": {
+          "M": 64,
+          "K": 4096,
+          "N": 4096
+        },
+        "cross_attention_out": {
+          "M": 64,
+          "K": 4096,
+          "N": 4096
+        }
+      }
+    },
+    {
+      "frames": 9,
+      "height": 256,
+      "width": 256,
+      "guidance_batch": 1,
+      "projection_counts": {
+        "ffn_last": 48,
+        "self_attention_out": 48,
+        "cross_attention_out": 48
+      },
+      "selected_macs_per_call": {
+        "ffn_last": 412316860416,
+        "self_attention_out": 103079215104,
+        "cross_attention_out": 103079215104
+      },
+      "denoiser_macs_per_call": 1666700017664,
+      "gated_ffn_plus_self_out_fraction_of_denoiser_macs": 0.30923145740549324,
+      "gated_ffn_plus_self_out_fraction_of_default50_cold_request_macs": 0.30549496671839244,
+      "example_shapes": {
+        "ffn_last": {
+          "M": 128,
+          "K": 16384,
+          "N": 4096
+        },
+        "self_attention_out": {
+          "M": 128,
+          "K": 4096,
+          "N": 4096
+        },
+        "cross_attention_out": {
+          "M": 128,
+          "K": 4096,
+          "N": 4096
+        }
+      }
+    },
+    {
+      "frames": 9,
+      "height": 256,
+      "width": 256,
+      "guidance_batch": 2,
+      "projection_counts": {
+        "ffn_last": 48,
+        "self_attention_out": 48,
+        "cross_attention_out": 48
+      },
+      "selected_macs_per_call": {
+        "ffn_last": 824633720832,
+        "self_attention_out": 206158430208,
+        "cross_attention_out": 206158430208
+      },
+      "denoiser_macs_per_call": 3333400035328,
+      "gated_ffn_plus_self_out_fraction_of_denoiser_macs": 0.30923145740549324,
+      "gated_ffn_plus_self_out_fraction_of_default50_cold_request_macs": 0.3062634707119332,
+      "example_shapes": {
+        "ffn_last": {
+          "M": 256,
+          "K": 16384,
+          "N": 4096
+        },
+        "self_attention_out": {
+          "M": 256,
+          "K": 4096,
+          "N": 4096
+        },
+        "cross_attention_out": {
+          "M": 256,
+          "K": 4096,
+          "N": 4096
+        }
+      }
+    },
+    {
+      "frames": 161,
+      "height": 512,
+      "width": 704,
+      "guidance_batch": 1,
+      "projection_counts": {
+        "ffn_last": 48,
+        "self_attention_out": 48,
+        "cross_attention_out": 48
+      },
+      "selected_macs_per_call": {
+        "ffn_last": 23811298689024,
+        "self_attention_out": 5952824672256,
+        "cross_attention_out": 5952824672256
+      },
+      "denoiser_macs_per_call": 105415896465408,
+      "gated_ffn_plus_self_out_fraction_of_denoiser_macs": 0.2823494782027209,
+      "gated_ffn_plus_self_out_fraction_of_default50_cold_request_macs": 0.28036964491705074,
+      "example_shapes": {
+        "ffn_last": {
+          "M": 7392,
+          "K": 16384,
+          "N": 4096
+        },
+        "self_attention_out": {
+          "M": 7392,
+          "K": 4096,
+          "N": 4096
+        },
+        "cross_attention_out": {
+          "M": 7392,
+          "K": 4096,
+          "N": 4096
+        }
+      }
+    },
+    {
+      "frames": 161,
+      "height": 512,
+      "width": 704,
+      "guidance_batch": 2,
+      "projection_counts": {
+        "ffn_last": 48,
+        "self_attention_out": 48,
+        "cross_attention_out": 48
+      },
+      "selected_macs_per_call": {
+        "ffn_last": 47622597378048,
+        "self_attention_out": 11905649344512,
+        "cross_attention_out": 11905649344512
+      },
+      "denoiser_macs_per_call": 210831792930816,
+      "gated_ffn_plus_self_out_fraction_of_denoiser_macs": 0.2823494782027209,
+      "gated_ffn_plus_self_out_fraction_of_default50_cold_request_macs": 0.28134023021315613,
+      "example_shapes": {
+        "ffn_last": {
+          "M": 14784,
+          "K": 16384,
+          "N": 4096
+        },
+        "self_attention_out": {
+          "M": 14784,
+          "K": 4096,
+          "N": 4096
+        },
+        "cross_attention_out": {
+          "M": 14784,
+          "K": 4096,
+          "N": 4096
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Shape/MAC scope only; no numerical activation or gate measurement",
+    "Decoder optimization and last-projection policies have different coverage",
+    "MAC fractions do not determine energy or speed",
+    "Projection eligibility requires checking actual installed module operations and gating",
+    "No whole-generator approximation or precision selection was executed"
+  ]
+}
