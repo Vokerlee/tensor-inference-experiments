@@ -36,6 +36,7 @@ def project(
     tolerance=0.05,
     row_batch=128,
     granularity="panel",
+    receiving_layout="panels",
     seed_for_batch=None,
     linear=functional.linear
 ):
@@ -43,6 +44,7 @@ def project(
         mode not in MODES
         or granularity not in ("panel", "row", "row-bound")
         or rounding not in ("rne", "sr16")
+        or receiving_layout not in ("panels", "row-wide")
         or not isinstance(row_batch, int)
         or isinstance(row_batch, bool)
         or row_batch < 1
@@ -61,6 +63,12 @@ def project(
         raise ValueError("matching source, fixed weight, bias and geometry required")
     if mode == "adaptive-a8" and rounding != "sr16":
         raise ValueError("the initial adaptive path uses the stochastic SR16 bound")
+    if (
+        receiving_layout == "row-wide"
+        and mode == "adaptive-a8"
+        and granularity == "panel"
+    ):
+        raise ValueError("wide receiving calls require one precision per complete row")
     if mode != "panel-a16" and rounding == "sr16" and seed_for_batch is None:
         raise ValueError("explicit stable per-batch activation RNG seeds required")
     output = torch.empty(
@@ -114,10 +122,15 @@ def project(
         groups = source_groups(values, encoded, selected[:, 0]) if shared else None
         if shared:
             gathered = sum(operands.numel() for _, operands in groups)
-        for panel, left in enumerate(
-            range(0, geometry.output_size, geometry.panel_width)
-        ):
-            right = min(left + geometry.panel_width, geometry.output_size)
+        # A wide GPU launch is an execution aid: the engine internally tiles N.
+        # Physical N128 windows and K128/K256 issue counts remain unchanged.
+        width = (
+            geometry.output_size
+            if receiving_layout == "row-wide"
+            else geometry.panel_width
+        )
+        for panel, left in enumerate(range(0, geometry.output_size, width)):
+            right = min(left + width, geometry.output_size)
             destination = output[start : start + len(values), left:right]
             current_groups = (
                 groups if shared else source_groups(values, encoded, selected[:, panel])
@@ -151,6 +164,7 @@ def project(
                 "rows_with_any_low_panel": used_rows,
                 "rows_with_all_low_panels": int(selected.all(dim=1).sum().item()),
                 "receiving_products": products,
+                "receiving_layout": receiving_layout,
                 "receiving_macs": macs,
                 "materialized_source_gather_values": gathered,
                 "source_gather_policy": "shared-row-fanout" if shared else "per-panel",
