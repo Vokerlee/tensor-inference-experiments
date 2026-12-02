@@ -39,3 +39,24 @@ coverage statistic. It is not a fraction of energy saved. Decoder-only
 MACs also exclude the denoiser/text encoder. A useful next hardware model
 must add actual ports, bank mapping, packing/metadata and a shared producer/
 consumer schedule before making a latency or energy claim.
+
+
+Independently audit the saved counts and geometry denominator:
+
+```sh
+.venv/bin/python scripts/audit_banked_feeder.py \
+    --report results/banked-feeder/report.json \
+    --profiles reports/statistics/2026-11-30-decoder-geometry/*-decoder-meta-20261130-clean.json.gz \
+    --output results/banked-feeder-audit
+```
+
+The auditor imports neither producer nor tensor libraries. It reconstructs
+bank histograms as complete channel rounds plus rotated remainder intervals,
+checks fixed-chunk counts, every source hash, MAC denominator and summary.
+Schedule witnesses are tested separately; this audit does not replay physical
+bank routing or validate a shared read/write schedule.
+
+At fixed packing, all layouts request the same number of payload words.
+Fewer bank-conflict phases do not themselves remove SRAM reads. Any energy
+benefit from shorter stalls must be weighed against bank control/routing;
+this report does not quantify either effect.
