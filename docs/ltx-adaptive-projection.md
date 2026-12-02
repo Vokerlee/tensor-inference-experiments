@@ -89,3 +89,50 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/ltx_adaptive_projection.p
 The six inputs are complete evidence directories. Matching report hashes are
 checked before running. A different prompt, seed or geometry needs its own
 matching native reference; the wrapper does not silently compare unrelated runs.
+
+## Source representation and receiving arithmetic controls
+
+`--selection-granularity row` allows A8 only when every N128 panel of the current
+source row passes its local bound. Otherwise the entire row remains A16. This
+restricts the accepted set and avoids retaining two encodings for a mixed row;
+it does not improve the confidence bound or guarantee final model quality.
+The default `panel` mode permits mixed fanouts. Their receiving-vector count and
+source representation inventory can favor different choices. Neither alone is
+an energy model. Output-panel groups also need an explicitly priced memory and
+receiving schedule before claiming a benefit.
+
+`--receiving-backend engine-bf16linear --engine-library PATH` uses the existing
+engine BF16 GEMM, FP32 bias addition and final BF16 rounding. The alternative
+`ordered-k128linear` uses the existing explicit K128 FMA/reduction contract with
+one accumulator. Both are numerical controls with dequantized operands. The
+library fingerprint and clean engine source revision are recorded; a source
+revision beside a binary is not a reproducible-build certificate. Monolithic
+`original` and `w8-a16` remain native Torch controls.
+
+Before interpreting adaptive changes, compare panelized A16 with other A16
+receiving shapes and test row-compaction/N-panel invariance for the selected
+backend. Eight backend checks cover tails, bias, row permutations and K16384;
+both native contracts produce identical BF16 bytes across these tested
+partitions. This is measured coverage, not a proof for arbitrary shapes.
+
+## Independent saved-evidence audit
+
+Run the NumPy/stdlib auditor on a complete case with all its paired references:
+
+```sh
+OPENBLAS_NUM_THREADS=2 python scripts/audit_ltx_adaptive_projection.py \
+    --case "$TASK_ADAPTIVE_CASE" \
+    --capture "$TASK_NATIVE_CAPTURE" \
+    --reference-case "$TASK_NATIVE_CASE" \
+    --weight-baseline-case "$TASK_WEIGHT_CASE" \
+    --output results/ltx-adaptive-evidence-audit.json
+```
+
+It checks file hashes, recorded source commits, complete step/target inventories,
+saved risk masks, coordinate seeds, disjoint work, all trajectory metrics and
+paired decoded-frame metrics. It also recomputes a nominal dual-source inventory:
+INT8 for rows with any low panel, BF16 for rows with any high panel. This excludes
+headers, alignment, memory ports and actual Torch allocations. The auditor
+inherits the observed bounds and executed native/receiving mathematics; it does
+not replay source codes or certify the statistical RNG assumptions. Preserve the
+original probe audit as separate evidence of the source quantizer contract.
