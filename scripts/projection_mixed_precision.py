@@ -9,6 +9,7 @@ import torch
 import torch.nn.functional as functional
 
 from projection_risk_torch import encode, observe, observe_row, source_grid
+from projection_fp8 import encode_source as encode_fp8
 
 
 MODES = ("panel-a16", "uniform-a8", "adaptive-a8")
@@ -37,6 +38,7 @@ def project(
     row_batch=128,
     granularity="panel",
     receiving_layout="panels",
+    activation_format="int8",
     seed_for_batch=None,
     linear=functional.linear
 ):
@@ -45,6 +47,7 @@ def project(
         or granularity not in ("panel", "row", "row-bound")
         or rounding not in ("rne", "sr16")
         or receiving_layout not in ("panels", "row-wide")
+        or activation_format not in ("int8", "fp8-e4m3")
         or not isinstance(row_batch, int)
         or isinstance(row_batch, bool)
         or row_batch < 1
@@ -63,6 +66,8 @@ def project(
         raise ValueError("matching source, fixed weight, bias and geometry required")
     if mode == "adaptive-a8" and rounding != "sr16":
         raise ValueError("the initial adaptive path uses the stochastic SR16 bound")
+    if activation_format == "fp8-e4m3" and (mode != "uniform-a8" or rounding != "rne"):
+        raise ValueError("FP8 control requires uniform nearest-even encoding")
     if (
         receiving_layout == "row-wide"
         and mode == "adaptive-a8"
@@ -81,13 +86,17 @@ def project(
             geometry.output_size + geometry.panel_width - 1
         ) // geometry.panel_width
         observation = None
+        encoded = None
         if mode == "panel-a16":
             selected = torch.zeros(
                 (len(values), panels), dtype=torch.bool, device=source.device
             )
             scale = active = None
         elif mode == "uniform-a8":
-            scale, active = source_grid(values)
+            if activation_format == "fp8-e4m3":
+                encoded, scale, active = encode_fp8(values)
+            else:
+                scale, active = source_grid(values)
             selected = torch.ones(
                 (len(values), panels), dtype=torch.bool, device=source.device
             )
@@ -106,9 +115,8 @@ def project(
                 selected = selected.all(dim=1, keepdim=True).expand_as(selected)
         any_low = selected.any(dim=1)
         used_rows = int(any_low.sum().item())
-        encoded = None
         seed = None
-        if used_rows:
+        if used_rows and encoded is None:
             generator = None
             if rounding == "sr16":
                 seed = int(seed_for_batch(start))
@@ -165,6 +173,7 @@ def project(
                 "rows_with_all_low_panels": int(selected.all(dim=1).sum().item()),
                 "receiving_products": products,
                 "receiving_layout": receiving_layout,
+                "activation_format": activation_format,
                 "receiving_macs": macs,
                 "materialized_source_gather_values": gathered,
                 "source_gather_policy": "shared-row-fanout" if shared else "per-panel",

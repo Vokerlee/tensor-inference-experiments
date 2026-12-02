@@ -103,6 +103,15 @@ def audit_call(entry, tensors, settings):
         "invalid projection shape",
     )
     m, k, n = math.prod(shape[:-1]), shape[-1], output[-1]
+    activation_format = entry.get("activation_format", "int8")
+    require(activation_format in ("int8", "fp8-e4m3"), "unknown source format")
+    if activation_format == "fp8-e4m3":
+        require(
+            entry["mode"] == "uniform-a8"
+            and entry["rounding"] == "rne"
+            and settings.get("activation_format") == activation_format,
+            "FP8 source control must use uniform nearest-even encoding",
+        )
     panels = (n + 127) // 128
     baseline = m * panels * ((k + 127) // 128)
     counters = dict.fromkeys(COUNTERS, 0)
@@ -309,7 +318,16 @@ def audit_case(directory, capture_directory, references):
             "paired native capture differs",
         )
         require(
-            reference["case"] == ("original" if label == "native" else "w8-a16"),
+            reference["case"]
+            == (
+                "original"
+                if label == "native"
+                else (
+                    "fp8-a16"
+                    if report["settings"].get("weight_format") == "fp8-e4m3"
+                    else "w8-a16"
+                )
+            ),
             "wrong paired control",
         )
     require(
