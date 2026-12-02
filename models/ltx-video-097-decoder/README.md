@@ -143,3 +143,28 @@ K4096,N4096. A full N128 FFN weight panel in INT8 already occupies2MiB before
 source operands or metadata, so the shared2MiB argument memory cannot retain
 that full panel together with the source. A K-strip schedule remains necessary.
 No INT8 support, storage residency or cycle saving follows from MAC coverage.
+
+## Native denoiser operands and local bounds, 2026-12-02
+
+[Current-input projection evidence](../../reports/statistics/2026-12-02-ltx-causal-projection-risk)
+adds real native positive/negative prompt encoding and a complete50-step,
+9-frame256×256 generation trajectory. All50 states repeat byte for byte after
+removing capture hooks. Steps0,24,49 retain four evenly spaced source/output,
+gate and carried-residual rows for every gated projection:288 invocations,
+1,152 sampled rows and96 fixed receiving weights.
+
+Fixed W8/POT preparation uses checkpoint values without activation calibration;
+current activation ranges determine K256 source scales. At a5% local
+residual-relative norm budget, the stochastic bound accepts30,941 of36,864
+output panels, whereas an actual-RNE-source-error deterministic bound accepts
+14,192. These are different guarantee contracts, rather than a measured ranking
+of rounding accuracy. The region, failure budget, source code realizations and
+all four tested local norm budgets remain explicit in the capsule.
+
+The portable numerical producer reproduces384 discovery array containers byte
+for byte. Independent original and fresh-restoration replays each check96
+weights,288 calls and94,371,840 code/RNG values. Portable native text encoding
+also reproduces its container exactly; the corrected complete native producer
+reproduces all390 capture containers. No model weights are stored in the131MiB
+capsule. These sampled local bounds do not establish complete quantized-model
+quality, source-traffic reduction, statistical PRNG independence or energy.
