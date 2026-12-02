@@ -9,7 +9,6 @@ it is not target performance. No quantized complete-generator result is claimed.
 import argparse
 from datetime import datetime, timezone
 import inspect
-import json
 from pathlib import Path
 import shutil
 
