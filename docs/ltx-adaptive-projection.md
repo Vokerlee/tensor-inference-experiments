@@ -16,6 +16,9 @@ loaded only from the pinned local cache; no download is performed.
 | `w8-a8-rne` | Same fixed values | Uniform contained INT8/POT, nearest rounding |
 | `w8-a8-sr16` | Same fixed values | Uniform contained INT8/POT, finite stochastic rounding |
 | `w8-adaptive` | Same fixed values | Current residual-gate/range bound selects A8 or A16 per row/panel |
+| `fp8-a16` | Fixed E4M3/POT | Original monolithic BF16 activation calls |
+| `fp8-panel-a16` | Same fixed FP8 values | Explicit receiving backend with BF16 activations |
+| `fp8-a8` | Same fixed FP8 values | Uniform E4M3/POT current activation groups, nearest-even |
 
 Only the48 FFN output and48 self-attention output projections are changed.
 All other model operations initially retain their native implementations. Fixed
@@ -172,6 +175,31 @@ one accumulator. Both are numerical controls with dequantized operands. The
 library fingerprint and clean engine source revision are recorded; a source
 revision beside a binary is not a reproducible-build certificate. Monolithic
 `original` and `w8-a16` remain native Torch controls.
+
+## Uniform FP8 comparison
+
+FP8 cases use fixed checkpoint-only E4M3/POT weights, with one scale per
+K256×N128 tile. `fp8-a16` separates this weight change from activation encoding;
+`fp8-panel-a16` measures explicit-backend shape effects before interpreting
+`fp8-a8`. Supply `fp8-a16` as `--weight-baseline-case` for the other FP8 cases.
+Mixed references using the INT8 weight baseline are rejected. Activation scales
+come from the current K256 source groups; conversion is nearest-even and needs
+no activation calibration or stochastic random stream. The FP8 uniform control
+does not reuse risk bounds prepared for INT8 weights.
+
+The E4M3/POT operands must be exactly representable in BF16 storage or the run
+fails. Source tails and weight tiles are padded for scale observation and then
+trimmed. Source/weight formats, scale identities and fixed-weight identities
+are recorded. Saved-evidence audits check the uniform format contract and
+recompute work counters; they do not replay all FP8 codes. Separate conversion
+tests use an independently enumerated E4M3 table, including midpoint ties.
+
+This target-matched K256 baseline is not an implementation of NVIDIA's
+128-value blockwise or32-value MXFP8 recipes. Those use different scale groups
+and require additional controls and scale-reconciliation accounting. The BF16
+receiving backend does not emulate native FP8 partial accumulation or packed
+reads. Equal eight-bit code widths do not establish equal energy or storage
+traffic after headers, alignment and dataflow costs.
 
 Before interpreting adaptive changes, compare panelized A16 with other A16
 receiving shapes and test row-compaction/N-panel invariance for the selected
