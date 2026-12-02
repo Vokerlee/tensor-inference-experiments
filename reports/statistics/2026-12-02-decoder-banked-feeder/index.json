@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "profile-banked-feeder-20261202/report.json",
+      "archive": "profile-banked-feeder-20261202/report.json.gz",
+      "source_sha256": "62a0e1bcddb4fed410112a8225f60b9c1009b6c6aff0fd9acf104bae44ac589c",
+      "payload_sha256": "62a0e1bcddb4fed410112a8225f60b9c1009b6c6aff0fd9acf104bae44ac589c",
+      "archive_sha256": "a3e4c07939211c7bacc77604f02023aac546bec5f698186fd8b1803fc9f81b41",
+      "source_bytes": 1750154,
+      "payload_bytes": 1750154,
+      "archive_bytes": 24392,
+      "normalized_fields": []
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
