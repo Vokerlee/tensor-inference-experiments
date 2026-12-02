@@ -8,7 +8,56 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from report_winograd_families import audit_operator, verify_identity
+from report_winograd_families import audit_operator, verify_identity, product_planes
+
+
+def direct_flat_metadata():
+    # Independent spatial-correlation descriptor: one product per output/tap.
+    source, kernel, output = [], [], []
+    for y in range(4):
+        for x in range(4):
+            for r in range(3):
+                for s in range(3):
+                    b, g, a = [0] * 36, [0] * 9, [0] * 16
+                    b[(y + r) * 6 + x + s] = 1
+                    g[r * 3 + s] = 1
+                    a[y * 4 + x] = 1
+                    source.append(b)
+                    kernel.append(g)
+                    output.append(a)
+    return {
+        "forms": {"source": source, "kernel": kernel, "output": output},
+        "real_products": 144,
+        "source_extent": 6,
+        "output_tile": 4,
+        "output_denominator": 1,
+        "nonzero_coefficients": dict.fromkeys(("source", "kernel", "output"), 144),
+    }
+
+
+def test_flat_identity_is_independent_of_separability_and_product_count():
+    metadata = direct_flat_metadata()
+    assert verify_identity(metadata) == 5184
+    assert product_planes(metadata) == 144
+
+
+@pytest.mark.parametrize(
+    "damage", ["coefficient", "denominator", "boolean", "planes", "missing"]
+)
+def test_flat_recorded_coefficient_corruption_is_rejected(damage):
+    metadata = direct_flat_metadata()
+    if damage == "coefficient":
+        metadata["forms"]["source"][0][0] = -1
+    elif damage == "denominator":
+        metadata["output_denominator"] = 2
+    elif damage == "boolean":
+        metadata["forms"]["kernel"][0][0] = True
+    elif damage == "planes":
+        metadata["real_products"] = 145
+    else:
+        del metadata["forms"]
+    with pytest.raises(ValueError):
+        verify_identity(metadata)
 
 
 def standard_metadata():
@@ -97,6 +146,9 @@ def fixture():
                 "weight_payload_bytes": 18432 if bf16 else 9216,
                 "weight_scale_bytes": 0 if bf16 else 144,
                 "activation_groups": 0 if bf16 else 72,
+                "activation_scale_logical_bits": (
+                    0 if bf16 else 72 * (16 if format == "pot" else 32)
+                ),
                 "output_dequant_scalar_multiplications": 0 if bf16 else 144,
                 "transformed_source_values": 18432,
                 "baseline_sample_sse": 32.0,
@@ -114,7 +166,9 @@ def test_matching_metrics_retain_oracle_scope_and_stronger_control():
     assert [row["saved_vectors"] for row in checked] == [0, 56, 56]
 
 
-@pytest.mark.parametrize("damage", ["output", "error", "work", "duplicate"])
+@pytest.mark.parametrize(
+    "damage", ["output", "error", "work", "duplicate", "scale-width"]
+)
 def test_modified_outputs_errors_or_accounting_are_rejected(damage):
     arrays, source, operator, rows = deepcopy(fixture())
     if damage == "output":
@@ -123,6 +177,8 @@ def test_modified_outputs_errors_or_accounting_are_rejected(damage):
         arrays["standard-linear-error_squared"][0] += 1
     elif damage == "work":
         rows[0]["input_vectors"] = 0
+    elif damage == "scale-width":
+        rows[2]["activation_scale_logical_bits"] //= 2
     else:
         rows[-1] = rows[0]
     with pytest.raises((ValueError, AssertionError, KeyError)):
