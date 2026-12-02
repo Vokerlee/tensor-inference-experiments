@@ -16,6 +16,7 @@ import torch.nn.functional as functional
 from array_evidence_audit import array_identity
 from projection_mixed_precision import project
 from projection_probe_data import arrays, fixed_weight
+from projection_fp8 import UniformGeometry, prepare_weight as prepare_fp8_weight
 from projection_risk_torch import Geometry, current_gate, current_row_gate
 from stochastic_projection_risk import ProjectionGeometry
 
@@ -25,7 +26,7 @@ class Target:
     name: str
     block: int
     operation: str
-    geometry: Geometry
+    geometry: Geometry | UniformGeometry
 
 
 @dataclass
@@ -34,12 +35,15 @@ class ExecutionState:
 
 
 @torch.no_grad()
-def prepare(model, probe, probe_directory, *, device="cuda"):
-    """Prepare selected fixed W8/POT weights before sequential CPU offload.
+def prepare(model, probe, probe_directory, *, device="cuda", weight_format="int8"):
+    """Prepare selected fixed INT8/POT or FP8/POT weights before CPU offload.
 
     This is weight-only preparation, not activation calibration. Independent
-    probe metadata must match the reconstructed receiving weight exactly.
+    INT8 probe metadata must match its reconstructed receiving weight exactly.
+    FP8 uniform controls do not reuse the INT8 weight's risk geometry.
     """
+    if weight_format not in ("int8", "fp8-e4m3"):
+        raise ValueError("known fixed weight format required")
     targets = {}
     records = []
     for entry in probe["weights"]:
@@ -50,6 +54,27 @@ def prepare(model, probe, probe_directory, *, device="cuda"):
         native = module.weight.detach().float().numpy()
         if array_identity(native) != entry["native_weight_identity"]:
             raise ValueError("loaded model weight differs from the audited checkpoint")
+        if weight_format == "fp8-e4m3":
+            stored, scales, active = prepare_fp8_weight(module.weight.detach())
+            module.weight.data = stored
+            n, k = stored.shape
+            targets[name] = Target(
+                name, entry["block"], entry["operation"], UniformGeometry(k, n)
+            )
+            records.append(
+                {
+                    "name": name,
+                    "block": entry["block"],
+                    "operation": entry["operation"],
+                    "weight_format": weight_format,
+                    "native_weight_identity": entry["native_weight_identity"],
+                    "stored_weight_identity": array_identity(stored.float().numpy()),
+                    "scales_identity": array_identity(scales.numpy()),
+                    "scale_storage": "FP32 POT; K256 by N128 tiles",
+                    "zero_groups": int((~active).sum()),
+                }
+            )
+            continue
         grid, _ = fixed_weight(native.T)
         if array_identity(grid) != entry["fixed_weight_identity"]:
             raise ValueError(
@@ -158,6 +183,7 @@ def modified(
     row_batch=128,
     granularity="panel",
     receiving_layout="panels",
+    activation_format="int8",
     seed=830291,
     linear=functional.linear,
 ):
@@ -200,7 +226,9 @@ def modified(
             prepare_gate = (
                 current_row_gate if granularity == "row-bound" else current_gate
             )
-            current = prepare_gate(target.geometry, gate)
+            current = (
+                prepare_gate(target.geometry, gate) if mode == "adaptive-a8" else None
+            )
             output, records = project(
                 source,
                 module.weight,
@@ -214,6 +242,7 @@ def modified(
                 row_batch=row_batch,
                 granularity=granularity,
                 receiving_layout=receiving_layout,
+                activation_format=activation_format,
                 seed_for_batch=lambda row: batch_seed(
                     seed, state.step, target.name, row
                 ),
@@ -232,6 +261,7 @@ def modified(
                 "selection_granularity": granularity,
                 "receiving_backend": "caller-selected",
                 "receiving_layout": receiving_layout,
+                "activation_format": activation_format,
                 "low_windows": sum(r["low_windows"] for r in records),
                 "total_windows": sum(r["total_windows"] for r in records),
                 "rows_with_any_low_panel": sum(

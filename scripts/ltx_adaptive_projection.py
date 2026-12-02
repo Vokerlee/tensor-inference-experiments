@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Run complete LTX generation with live residual-projection precision choices.
 
-Uses cached checkpoints and matched native prompt/noise. Quantized operands are
-stored as BF16 before the receiving Torch linear backend; this is an operand-only
-control, not an INT8 K-partial arithmetic or target energy/timing experiment.
+Uses cached checkpoints and matched native prompt/noise. Low-precision operands
+are reconstructed into BF16 for the explicit receiving backend. This is an
+operand-only control, not packed partial arithmetic or target energy/timing.
 """
 
 import argparse
@@ -32,7 +32,17 @@ from ltx_vae_execution import configure, require_matching, settings as vae_setti
 from projection_receiving_backend import BACKENDS, ReceivingBackend
 
 ROOT = Path(__file__).resolve().parents[1]
-CASES = ("original", "w8-a16", "w8-panel-a16", "w8-a8-rne", "w8-a8-sr16", "w8-adaptive")
+CASES = (
+    "original",
+    "w8-a16",
+    "w8-panel-a16",
+    "w8-a8-rne",
+    "w8-a8-sr16",
+    "w8-adaptive",
+    "fp8-a16",
+    "fp8-panel-a16",
+    "fp8-a8",
+)
 SOURCES = (
     "ltx_adaptive_projection.py",
     "ltx_projection_context.py",
@@ -41,6 +51,7 @@ SOURCES = (
     "projection_risk_torch.py",
     "projection_receiving_backend.py",
     "projection_probe_data.py",
+    "projection_fp8.py",
     "stochastic_projection_risk.py",
     "block_scale_formats.py",
     "array_evidence_audit.py",
@@ -134,7 +145,7 @@ class Evidence:
                 "positive row batch, finite local tolerance and native video reference required"
             )
         if (
-            args.case in ("original", "w8-a16")
+            args.case in ("original", "w8-a16", "fp8-a16")
             and args.receiving_backend != "torch-bf16linear"
         ):
             raise ValueError(
@@ -142,7 +153,7 @@ class Evidence:
             )
         self.references = {}
         if args.receiving_layout == "row-wide" and (
-            args.case in ("original", "w8-a16")
+            args.case in ("original", "w8-a16", "fp8-a16")
             or args.case == "w8-adaptive"
             and args.selection_granularity == "panel"
         ):
@@ -150,6 +161,8 @@ class Evidence:
                 "row-wide execution requires an explicit row-uniform receiving case"
             )
         self.vae_execution = vae_settings(args.vae_tiling)
+        self.weight_format = "fp8-e4m3" if args.case.startswith("fp8-") else "int8"
+        self.activation_format = "fp8-e4m3" if args.case == "fp8-a8" else "int8"
         for label, directory in [
             ("native", args.reference_case),
             ("weight_baseline", args.weight_baseline_case),
@@ -157,6 +170,12 @@ class Evidence:
             if directory is not None:
                 report = read_report(directory)
                 require_matching(self.vae_execution, report)
+                if label == "weight_baseline" and report["case"] != (
+                    "fp8-a16" if self.weight_format == "fp8-e4m3" else "w8-a16"
+                ):
+                    raise ValueError(
+                        "paired weight-only control uses a different operand format"
+                    )
                 if report["capture_report_sha256"] != digest(
                     args.capture / "report.json"
                 ):
@@ -224,6 +243,21 @@ class Evidence:
                 "receiving_backend": args.receiving_backend,
                 "receiving_layout": args.receiving_layout,
                 "vae_execution": self.vae_execution,
+                "weight_format": (
+                    "native" if args.case == "original" else self.weight_format
+                ),
+                "activation_format": (
+                    "bf16"
+                    if args.case
+                    in (
+                        "original",
+                        "w8-a16",
+                        "fp8-a16",
+                        "w8-panel-a16",
+                        "fp8-panel-a16",
+                    )
+                    else self.activation_format
+                ),
             },
             "phase": "initializing",
             "receiving_arithmetic": self.backend.record,
@@ -461,7 +495,10 @@ def main():
             evidence.report["phase"] = "preparing_fixed_weights"
             evidence.flush()
             targets, evidence.report["preparation"] = prepare(
-                transformer, evidence.probe, args.probe
+                transformer,
+                evidence.probe,
+                args.probe,
+                weight_format=evidence.weight_format,
             )
         pipe = LTXPipeline(
             scheduler=scheduler,
@@ -503,14 +540,14 @@ def main():
         evidence.flush()
         cfg = evidence.capture["settings"]
         with ExitStack() as stack:
-            if args.case in ("original", "w8-a16"):
+            if args.case in ("original", "w8-a16", "fp8-a16"):
                 stack.enter_context(
                     counted(transformer, evidence.probe["weights"], evidence)
                 )
             else:
                 mode = (
                     "panel-a16"
-                    if args.case == "w8-panel-a16"
+                    if args.case in ("w8-panel-a16", "fp8-panel-a16")
                     else "adaptive-a8" if args.case == "w8-adaptive" else "uniform-a8"
                 )
                 stack.enter_context(
@@ -520,11 +557,14 @@ def main():
                         evidence.state,
                         evidence.collect,
                         mode=mode,
-                        rounding="rne" if args.case == "w8-a8-rne" else "sr16",
+                        rounding=(
+                            "rne" if args.case in ("w8-a8-rne", "fp8-a8") else "sr16"
+                        ),
                         tolerance=args.tolerance,
                         row_batch=args.row_batch,
                         granularity=args.selection_granularity,
                         receiving_layout=args.receiving_layout,
+                        activation_format=evidence.activation_format,
                         seed=args.activation_seed,
                         linear=evidence.backend,
                     )
