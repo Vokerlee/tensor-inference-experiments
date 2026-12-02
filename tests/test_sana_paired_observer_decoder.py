@@ -9,7 +9,20 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from activation_pilot import digest
-from sana_paired_observer_decoder import compare_fixed, validate_controls
+from sana_paired_observer_decoder import (
+    CASES,
+    compare_fixed,
+    selected_cases,
+    validate_controls,
+)
+
+
+def test_select_formats_preserves_defaults_and_explicit_integer_controls():
+    assert selected_cases(["dyadic3", "pot"]) == CASES
+    assert selected_cases(["int8-r12"])[-1] == ("auto-r1-int8-r12", "auto", "int8-r12")
+    for formats in ([], ["unknown"], ["int8-r12", "int8-r12"]):
+        with pytest.raises(ValueError):
+            selected_cases(formats)
 
 
 def records():
