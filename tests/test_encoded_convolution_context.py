@@ -61,3 +61,14 @@ def test_failure_restores_an_existing_instance_override_and_rejects_bad_policy()
         with modified(model, dict(calls=[]), schemes={}):
             pass
     assert model.conv.__dict__["forward"] is original
+
+
+def test_model_created_in_inference_mode_has_no_update_counter():
+    with torch.inference_mode():
+        model = Parent().eval()
+        assert torch.is_inference(model.conv.weight)
+        record = dict(calls=[])
+        with modified(model, record, tile_batch=2):
+            value = model(torch.ones(1, 3, 1, 4, 4))
+        assert value.shape == (1, 5, 1, 4, 4)
+        assert len(record["calls"]) == 1
