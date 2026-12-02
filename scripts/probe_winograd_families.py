@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare existing rational F4 transforms on unchanged common-output patches.
+"""Compare published bilinear filters on unchanged common-output patches.
 
 No activation calibration, model download or modified full graph is needed.
 Published interpolation families are controls, not a new convolution algorithm.
@@ -16,6 +16,7 @@ import torch
 
 from activation_pilot import ROOT, ENGINE, digest, revision, write_json
 from rational_winograd import construct, F4_FAMILIES
+from symbolic_fourier import sfc4
 from report_headroom_temporal import verify_source
 from winograd_family_candidate import evaluate
 from winograd_streaming import use_product_backend
@@ -29,6 +30,7 @@ SOURCES = (
     "winograd_reference.py",
     "winograd_streaming.py",
     "activation_pilot.py",
+    "symbolic_fourier.py",
 )
 
 
@@ -42,7 +44,16 @@ def main():
     parser.add_argument("--probe", type=Path, required=True)
     parser.add_argument("--engine-library", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--families",
+        nargs="+",
+        choices=[*F4_FAMILIES, "sfc4"],
+        default=list(F4_FAMILIES),
+        help="Predeclared controls; standard is required for byte comparison",
+    )
     args = parser.parse_args()
+    if "standard" not in args.families or len(set(args.families)) != len(args.families):
+        parser.error("unique families including the standard control required")
     if revision(ROOT)["dirty"] or revision(ENGINE)["dirty"]:
         raise ValueError("committed clean sources required")
     original_path = args.probe / "report.json"
@@ -72,10 +83,17 @@ def main():
     )
     if digest(path) != checkpoint["files_sha256"][filename]:
         raise ValueError("immutable checkpoint changed")
-    families = {name: construct(4, points) for name, points in F4_FAMILIES.items()}
+    families = {
+        name: sfc4() if name == "sfc4" else construct(4, F4_FAMILIES[name])
+        for name in args.families
+    }
     report = {
         "schema": 1,
-        "kind": "verified-winograd-family-probe",
+        "kind": (
+            "verified-bilinear-family-probe"
+            if "sfc4" in families
+            else "verified-winograd-family-probe"
+        ),
         "status": "running",
         "experiments": revision(ROOT),
         "engine": revision(ENGINE),
@@ -91,7 +109,7 @@ def main():
         "operators": [],
         "rows": [],
         "limitations": [
-            "Existing published point families, fixed before examining current inputs; not a new algorithm or trained transform",
+            "Existing published bilinear filtering controls, fixed before examining current inputs; not a new algorithm or trained transform",
             "Same frozen regions and checkpoint as the original probe; no changed full-model trajectory or generative task-quality result",
             "Every candidate is an offline numerical control; no free multi-candidate runtime decision is proposed",
             "Naive transform counts exclude CSE, shifts/multiplier implementation, buffers and coefficient traffic; matrix vectors are not chip timing or energy",
@@ -196,7 +214,7 @@ def main():
                 print(
                     number,
                     operator["layer"],
-                    "three verified families complete",
+                    f"{len(families)} verified families complete",
                     flush=True,
                 )
     report["standard_outputs_byte_exact"] = True
