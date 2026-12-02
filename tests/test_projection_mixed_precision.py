@@ -131,3 +131,42 @@ def test_skipping_an_unused_batch_does_not_shift_later_random_stream(monkeypatch
         records[0]["generated_rng_values"] == 0
         and records[1]["generated_rng_values"] > 0
     )
+
+
+def test_row_granularity_retains_only_complete_low_precision_fanouts(monkeypatch):
+    source, weight, geometry = operands()
+    allowed = torch.tensor([[True, False], [False, True], [True, True], [False, False]])
+    scale, active = source_grid(source)
+    monkeypatch.setattr(
+        runtime,
+        "observe",
+        lambda *a: SimpleNamespace(
+            scales=scale, active=active, accept=lambda t: allowed
+        ),
+    )
+    result, records = runtime.project(
+        source,
+        weight,
+        None,
+        geometry,
+        None,
+        source,
+        mode="adaptive-a8",
+        granularity="row",
+        row_batch=4,
+        seed_for_batch=lambda row: 193,
+    )
+    selected = records[0]["selected"]
+    assert torch.equal(
+        selected,
+        torch.tensor([[False, False], [False, False], [True, True], [False, False]]),
+    )
+    assert (
+        records[0]["rows_with_any_low_panel"]
+        == records[0]["rows_with_all_low_panels"]
+        == 1
+    )
+    native = functional.linear(source, weight)
+    assert torch.equal(result[[0, 1, 3]], native[[0, 1, 3]])
+    quantized = encode(source, scale, generator=torch.Generator("cpu").manual_seed(193))
+    assert torch.equal(result[2], functional.linear(quantized, weight)[2])

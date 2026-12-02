@@ -177,6 +177,16 @@ def audit_call(entry, tensors, settings):
                     "invalid risk arrays",
                 )
                 expected = bound <= settings["local_tolerance"] ** 2 * residual
+                granularity = entry.get("selection_granularity", "panel")
+                require(
+                    granularity == settings.get("selection_granularity", "panel"),
+                    "selection granularity differs",
+                )
+                require(
+                    granularity in ("panel", "row"), "unknown selection granularity"
+                )
+                if granularity == "row":
+                    expected = np.repeat(expected.all(axis=1)[:, None], panels, axis=1)
                 require(
                     np.array_equal(selected, expected), "saved risk decision differs"
                 )
