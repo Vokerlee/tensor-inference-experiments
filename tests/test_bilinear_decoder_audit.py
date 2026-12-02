@@ -6,6 +6,9 @@ import sys
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import numpy as np
+
+import report_bilinear_decoder as audit
 from report_bilinear_decoder import audit_call
 
 
@@ -58,3 +61,59 @@ def test_narrow_control_uses_bf16_k128_in_both_algorithm_cases():
     }
     for case in ("mixed-linear-f2", "mixed-linear-sfc4"):
         assert audit_call(call, case, True) == 288
+
+
+def execution_record():
+    return {
+        "product_invocations": 1,
+        "dense_plane_rows": 8,
+        "selected_plane_rows": 4,
+        "dense_row_n128_windows": 16,
+        "selected_row_n128_windows": 8,
+        "dense_weight_planes": 2,
+        "selected_weight_planes": 1,
+        "nonfinite_rhs_planes": 0,
+        "lhs_scalar_values_inspected": 32,
+        "rhs_scalar_values_inspected": 1032,
+        "lhs_scalar_values_gathered": 0,
+        "output_scalar_values_scattered": 516,
+        "output_scalar_values_zero_initialized": 1032,
+    }
+
+
+def test_selected_accounting_remains_distinct_from_dense_geometry():
+    assert audit.audit_execution(execution_record(), 16) == 8
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("dense_row_n128_windows", 15),
+        ("selected_row_n128_windows", 17),
+        ("selected_plane_rows", -1),
+        ("selected_weight_planes", True),
+        ("lhs_scalar_values_inspected", 7),
+    ],
+)
+def test_execution_counter_corruption_is_rejected(field, value):
+    counters = execution_record()
+    counters[field] = value
+    with pytest.raises(ValueError):
+        audit.audit_execution(counters, 16)
+
+
+def test_comparison_checks_bytes_instead_of_trusting_runner_flag(monkeypatch):
+    record = {"case": "mixed-linear-sfc4", "calls": [{"layer": "conv"}]}
+    values = {"raw": np.array([0.0], np.float32), "images": np.array([0.0], np.float32)}
+    expected = {key: value.copy() for key, value in values.items()}
+    expected["raw"][0] = -0.0
+    monkeypatch.setattr(audit, "load_arrays", lambda *args: expected)
+    with pytest.raises(ValueError, match="output bytes"):
+        audit.compare_dense_case(Path("unused"), record, record, values)
+
+
+def test_different_layer_ledger_cannot_supply_a_byte_identical_control():
+    baseline = {"case": "mixed-linear-f2", "calls": [{"layer": "other"}]}
+    actual = {"case": "mixed-linear-f2", "calls": [{"layer": "conv"}]}
+    with pytest.raises(ValueError, match="layer ledger"):
+        audit.compare_dense_case(Path("unused"), baseline, actual, {})
