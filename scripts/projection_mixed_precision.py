@@ -1,0 +1,145 @@
+"""Execute disjoint row/output-panel precision choices without duplicate GEMMs.
+
+This wrapper dequantizes INT8 operands back to the source storage dtype and
+uses an explicit receiving backend. It is an operand-only numerical control,
+not a packed INT8 accumulator, hardware scheduler or target performance model.
+"""
+
+import torch
+import torch.nn.functional as functional
+
+from projection_risk_torch import encode, observe, source_grid
+
+
+MODES = ("panel-a16", "uniform-a8", "adaptive-a8")
+
+
+def project(
+    source,
+    weight,
+    bias,
+    geometry,
+    gate,
+    residual,
+    *,
+    mode,
+    rounding="sr16",
+    tolerance=0.05,
+    row_batch=128,
+    seed_for_batch=None,
+    linear=functional.linear
+):
+    if (
+        mode not in MODES
+        or rounding not in ("rne", "sr16")
+        or not isinstance(row_batch, int)
+        or isinstance(row_batch, bool)
+        or row_batch < 1
+    ):
+        raise ValueError(
+            "known execution/rounding mode and positive row batch required"
+        )
+    if (
+        source.ndim != 2
+        or weight.shape != (geometry.output_size, geometry.reduction_size)
+        or source.shape[1] != geometry.reduction_size
+        or weight.dtype != source.dtype
+        or weight.device != source.device
+        or (bias is not None and bias.shape != (geometry.output_size,))
+    ):
+        raise ValueError("matching source, fixed weight, bias and geometry required")
+    if mode == "adaptive-a8" and rounding != "sr16":
+        raise ValueError("the initial adaptive path uses the stochastic SR16 bound")
+    if mode != "panel-a16" and rounding == "sr16" and seed_for_batch is None:
+        raise ValueError("explicit stable per-batch activation RNG seeds required")
+    output = torch.empty(
+        (len(source), geometry.output_size), dtype=source.dtype, device=source.device
+    )
+    statistics = []
+    for start in range(0, len(source), row_batch):
+        values = source[start : start + row_batch]
+        panels = (
+            geometry.output_size + geometry.panel_width - 1
+        ) // geometry.panel_width
+        observation = None
+        if mode == "panel-a16":
+            selected = torch.zeros(
+                (len(values), panels), dtype=torch.bool, device=source.device
+            )
+            scale = active = None
+        elif mode == "uniform-a8":
+            scale, active = source_grid(values)
+            selected = torch.ones(
+                (len(values), panels), dtype=torch.bool, device=source.device
+            )
+        else:
+            observation = observe(
+                values, residual[start : start + row_batch], geometry, gate
+            )
+            scale, active = observation.scales, observation.active
+            selected = observation.accept(tolerance)
+        any_low = selected.any(dim=1)
+        used_rows = int(any_low.sum().item())
+        encoded = None
+        seed = None
+        if used_rows:
+            generator = None
+            if rounding == "sr16":
+                seed = int(seed_for_batch(start))
+                generator = torch.Generator(device=source.device).manual_seed(seed)
+            # All rows within a used batch share a stable coordinate stream,
+            # including fallback rows. Unused complete batches generate no RNG.
+            # Hardware counter-based skipping is not implemented or assumed.
+            encoded = encode(values, scale, generator=generator, rounding=rounding)
+        products = macs = 0
+        for panel, left in enumerate(
+            range(0, geometry.output_size, geometry.panel_width)
+        ):
+            right = min(left + geometry.panel_width, geometry.output_size)
+            destination = output[start : start + len(values), left:right]
+            for low in (False, True):
+                rows = torch.nonzero(
+                    selected[:, panel] if low else ~selected[:, panel], as_tuple=False
+                ).flatten()
+                if not rows.numel():
+                    continue
+                operands = (encoded if low else values).index_select(0, rows)
+                result = linear(
+                    operands,
+                    weight[left:right],
+                    None if bias is None else bias[left:right],
+                )
+                destination.index_copy_(0, rows, result)
+                products += 1
+                macs += len(rows) * geometry.reduction_size * (right - left)
+        expected = len(values) * geometry.reduction_size * geometry.output_size
+        if macs != expected:
+            raise RuntimeError(
+                "receiving work is not a disjoint cover of current row/panel pairs"
+            )
+        statistics.append(
+            {
+                "row_start": start,
+                "rows": len(values),
+                "selected": selected,
+                "scales": scale,
+                "active": active,
+                "observation": observation,
+                "low_windows": int(selected.sum().item()),
+                "total_windows": selected.numel(),
+                "rows_with_any_low_panel": used_rows,
+                "rows_with_all_low_panels": int(selected.all(dim=1).sum().item()),
+                "receiving_products": products,
+                "receiving_macs": macs,
+                "activation_seed": seed,
+                "generated_rng_values": (
+                    len(values) * scale.shape[1] * 256
+                    if used_rows and rounding == "sr16"
+                    else 0
+                ),
+                "useful_rng_source_values": (
+                    used_rows * geometry.reduction_size if rounding == "sr16" else 0
+                ),
+            }
+        )
+    return output, statistics

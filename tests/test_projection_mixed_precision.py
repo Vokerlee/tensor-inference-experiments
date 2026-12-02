@@ -1,0 +1,133 @@
+"""Mixed execution covers each row/panel once and keeps batch RNG coordinates."""
+
+from pathlib import Path
+import sys
+from types import SimpleNamespace
+
+import torch
+import torch.nn.functional as functional
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import projection_mixed_precision as runtime
+from projection_risk_torch import encode, source_grid
+
+
+def operands(k=257, n=129):
+    source = (torch.arange(4 * k).reshape(4, k).remainder(47).float() / 13).bfloat16()
+    weight = torch.arange(n * k).reshape(n, k).remainder(5).sub(2).bfloat16()
+    return (
+        source,
+        weight,
+        SimpleNamespace(output_size=n, reduction_size=k, panel_width=128),
+    )
+
+
+def test_uniform_rne_preserves_input_and_exact_receiving_work_with_tails():
+    source, weight, geometry = operands()
+    before = source.clone()
+    scale, _ = source_grid(source)
+    quantized = encode(source, scale, rounding="rne")
+    expected = functional.linear(quantized, weight)
+    result, records = runtime.project(
+        source,
+        weight,
+        None,
+        geometry,
+        None,
+        None,
+        mode="uniform-a8",
+        rounding="rne",
+        row_batch=2,
+    )
+    assert torch.equal(result, expected) and torch.equal(source, before)
+    assert (
+        sum(r["receiving_macs"] for r in records)
+        == source.shape[0] * geometry.output_size * geometry.reduction_size
+    )
+    assert sum(r["generated_rng_values"] for r in records) == 0
+
+
+def test_mixed_panels_choose_disjoint_sources_and_never_repeat_full_work(monkeypatch):
+    source, weight, geometry = operands()
+    selected = torch.tensor(
+        [[True, False], [False, True], [True, True], [False, False]]
+    )
+    scale, active = source_grid(source)
+    monkeypatch.setattr(
+        runtime,
+        "observe",
+        lambda *a: SimpleNamespace(
+            scales=scale, active=active, accept=lambda t: selected
+        ),
+    )
+    seed = lambda start: 487 + start
+    quantized = encode(
+        source, scale, generator=torch.Generator("cpu").manual_seed(seed(0))
+    )
+    result, records = runtime.project(
+        source,
+        weight,
+        None,
+        geometry,
+        None,
+        source,
+        mode="adaptive-a8",
+        row_batch=4,
+        seed_for_batch=seed,
+    )
+    expected = torch.empty_like(result)
+    for row in range(len(source)):
+        for p, left in enumerate(range(0, 129, 128)):
+            values = quantized if selected[row, p] else source
+            expected[row : row + 1, left : left + 128] = functional.linear(
+                values[row : row + 1], weight[left : left + 128]
+            )
+    assert torch.equal(result, expected)
+    assert records[0]["receiving_macs"] == 4 * 257 * 129
+    assert records[0]["receiving_products"] == 4
+    assert records[0]["rows_with_any_low_panel"] == 3
+
+
+def test_skipping_an_unused_batch_does_not_shift_later_random_stream(monkeypatch):
+    source, weight, geometry = operands(k=3, n=2)
+    scale, _ = source_grid(source)
+    seed = lambda start: 7819 + start
+    uniform, _ = runtime.project(
+        source,
+        weight,
+        None,
+        geometry,
+        None,
+        None,
+        mode="uniform-a8",
+        row_batch=2,
+        seed_for_batch=seed,
+    )
+    calls = []
+
+    def observe(values, *args):
+        current_scale, current_active = source_grid(values)
+        current = len(calls)
+        calls.append(current)
+        selected = torch.full((len(values), 1), current > 0, dtype=torch.bool)
+        return SimpleNamespace(
+            scales=current_scale, active=current_active, accept=lambda t: selected
+        )
+
+    monkeypatch.setattr(runtime, "observe", observe)
+    adaptive, records = runtime.project(
+        source,
+        weight,
+        None,
+        geometry,
+        None,
+        source,
+        mode="adaptive-a8",
+        row_batch=2,
+        seed_for_batch=seed,
+    )
+    assert torch.equal(adaptive[2:], uniform[2:])
+    assert (
+        records[0]["generated_rng_values"] == 0
+        and records[1]["generated_rng_values"] > 0
+    )
