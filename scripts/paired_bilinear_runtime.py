@@ -21,6 +21,7 @@ from block_scale_formats import (
 from encoded_block_products import multiply
 from encoded_weight_bank import WeightView
 from shared_encoded_products import multiply as multiply_shared
+from streamed_bilinear_receiver import multiply as multiply_spatial
 from paired_error_metadata import decode_geometry, encode_geometry
 from paired_error_model import Geometry, prepare as prepare_geometry, predict
 from paired_integer_observer import (
@@ -193,7 +194,9 @@ def inverse(products, prepared, regions):
     )
 
 
-def evaluate(patches, families, *, mode="auto", margin=1, shared_plan=None):
+def evaluate(
+    patches, families, *, mode="auto", margin=1, shared_plan=None, stream_plan=None
+):
     if mode not in ("auto", "f2", "sfc46"):
         raise ValueError("forced or current-input routing mode required")
     if shared_plan is not None and (
@@ -202,6 +205,10 @@ def evaluate(patches, families, *, mode="auto", margin=1, shared_plan=None):
         or families["sfc46"].weights is not shared_plan.weights.second
     ):
         raise ValueError("auto routing with the matching shared weight views required")
+    if stream_plan is not None and (
+        shared_plan is None or stream_plan.shared is not shared_plan
+    ):
+        raise ValueError("streamed inverse requires its matching shared receiver plan")
     names = ("f2", "sfc46") if mode == "auto" else (mode,)
     states = {
         name: encode_source(patches, families[name], observe=mode == "auto")
@@ -270,14 +277,23 @@ def evaluate(patches, families, *, mode="auto", margin=1, shared_plan=None):
             selected_sources.extend(
                 (state.codes[:, rows].contiguous(), state.scales[:, rows].contiguous())
             )
-        shared_outputs, work, trace = multiply_shared(*selected_sources, shared_plan)
+        if stream_plan is None:
+            shared_outputs, work, trace = multiply_shared(
+                *selected_sources, shared_plan
+            )
+        else:
+            shared_outputs, work, trace = multiply_spatial(
+                *selected_sources, stream_plan
+            )
         work["selected_source_materialization_bytes"] = sum(
             value.untyped_storage().nbytes() for value in selected_sources
         )
         statistics["shared_receiver"] = work
         shared_trace = {"shared_" + key: value for key, value in trace.items()}
-        statistics["materialized_selected_product_bytes"] = sum(
-            value.numel() * 4 for value in shared_outputs
+        statistics["materialized_selected_product_bytes"] = (
+            sum(value.numel() * 4 for value in shared_outputs)
+            if stream_plan is None
+            else work["maximum_raw_product_bytes"]
         )
         for key in (
             "activation_groups",
@@ -301,10 +317,13 @@ def evaluate(patches, families, *, mode="auto", margin=1, shared_plan=None):
             )
         else:
             products, work = shared_outputs[index], {}
-        result[selected] = inverse(products, prepared, count)
-        statistics["materialized_selected_product_bytes"] = max(
-            statistics["materialized_selected_product_bytes"], products.numel() * 4
+        result[selected] = (
+            inverse(products, prepared, count) if stream_plan is None else products
         )
+        if stream_plan is None:
+            statistics["materialized_selected_product_bytes"] = max(
+                statistics["materialized_selected_product_bytes"], products.numel() * 4
+            )
         for key, value in work.items():
             statistics[key] += value
     decisions = {
