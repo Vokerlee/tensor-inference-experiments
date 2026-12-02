@@ -121,3 +121,54 @@ def test_w8_rejects_representable_operands_with_inexact_fp32_correction():
     assert torch.equal(output, direct)
     assert stats["affine_selected_rows"] == 0
     assert output[0, 0, 0] == 3 * 256 * 127**2 - 127
+
+    exact, integer_stats = evaluate(
+        source, exponents, weights, prepared_source=current, epilogue="int32"
+    )
+    assert torch.equal(exact, direct)
+    assert integer_stats["affine_selected_rows"] == 1
+    assert integer_stats["integer_core_conversion_values"] == 4
+    assert integer_stats["integer_output_conversion_values"] == 2
+
+
+@pytest.mark.parametrize("block", [128, 256])
+@pytest.mark.parametrize("groups", [1, 3])
+def test_integer_epilogue_preserves_full_width_weight_results(block, groups):
+    generator = torch.Generator().manual_seed(60692)
+    source = torch.randint(
+        0, 128, (4, 9, block * groups), generator=generator, dtype=torch.int8
+    )
+    exponents = torch.zeros(4, 9, groups, dtype=torch.int32)
+    codes = torch.randint(
+        64, 128, (3, block * groups, 17), generator=generator, dtype=torch.int8
+    )
+    scales = torch.randint(-4, 5, (groups, 17), generator=generator, dtype=torch.int32)
+    weights = prepare(codes, scales, block)
+    result, stats = evaluate(source, exponents, weights, epilogue="int32")
+    direct, _ = evaluate(source, exponents, weights, force_direct=True)
+    assert torch.equal(result, direct)
+    assert stats["affine_selected_rows"] > 0
+    assert stats["integer_epilogue_rows"] > 0
+    assert (
+        stats["integer_core_conversion_values"]
+        == 2 * stats["integer_output_conversion_values"]
+    )
+
+
+def test_integer_epilogue_wider_alignment_and_zero_weight_modular_narrowing():
+    generator = torch.Generator().manual_seed(60693)
+    source = torch.full((4, 3, 256), 120, dtype=torch.int8)
+    exponents = torch.tensor([0, 1, 0, 1], dtype=torch.int32)[:, None, None].expand(
+        4, 3, 1
+    )
+    codes = torch.randint(-7, 8, (3, 256, 17), generator=generator, dtype=torch.int8)
+    for spread, weight in (
+        (exponents, codes),
+        (exponents * 31, torch.zeros_like(codes)),
+    ):
+        weights = prepare(weight, torch.zeros(1, 17, dtype=torch.int32))
+        result, _ = evaluate(source, spread, weights, epilogue="int32")
+        direct, _ = evaluate(source, spread, weights, force_direct=True)
+        assert torch.equal(result, direct)
+    with pytest.raises(ValueError):
+        evaluate(source, exponents, weights, epilogue="unknown")
