@@ -13,3 +13,5 @@ Source7454efc5 is advertised by `snapshot/sfc4-common-regions-2026-12-02`; stric
 Weights, input/output transforms, metadata, mode selection, source/output queues and memory schedule must be charged separately. Conditional interface capacities, measured GPU execution and actual SRAM traffic are distinct quantities. A complete-model comparison is separate evidence. Inputs have been reused in earlier exploration and are not pristine holdout data.
 
 Primary algorithm: [He et al., ICML2024, Appendix A, Equation18](https://arxiv.org/pdf/2407.02913).
+
+The recorded vector counts describe the dense physical-product controls as executed. They do not elide all-zero activation groups or exploit producer replication. A stronger zero-aware issue/traffic comparison is still required; do not interpret this oracle saving as a gain over every legal gating or producer-specialized implementation.
