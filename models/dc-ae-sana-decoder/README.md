@@ -113,3 +113,43 @@ required before ranking. No task-quality or hardware-energy win is claimed.
 [Prepared-weight scale control linear42](../../reports/statistics/2026-12-01-sana-common-weight-linear42) preserves matched A8 direct outputs and gives 46.4057 dB / 95,383,999 vectors on the same first native1024 input. Known scale-format controls improve some tradeoffs but do not beat the existing two-dimensional F2 baseline in these two measured metrics.
 
 [Prepared-weight scale control dyadic363](../../reports/statistics/2026-12-01-sana-common-weight-dyadic363) preserves matched A8 direct outputs and gives 48.3680 dB / 98,818,832 vectors on the same first native1024 input. Known scale-format controls improve some tradeoffs but do not beat the existing two-dimensional F2 baseline in these two measured metrics.
+
+## Current-region filter routing and observer cost, 2026-12-02
+
+Two reused native-input sets of four complete 1024px decodes compare fixed F2,
+fixed SFC46 and live rank-one signed-POT integer observation. Seven narrow
+convolutions retain BF16-F4; 17 wide convolutions select F2/SFC46 per common
+4 × 4 output region. Both current source encodings and observers execute, and
+only selected receiving products run. The observer uses weight-only setup and
+current quantizer residuals, without activation calibration.
+
+| Input set | Fixed F2 pixel PSNR | Shift-observer pixel PSNR | Issued windows versus fixed F2 |
+| --- | ---: | ---: | ---: |
+| Discovery, four inputs | 46.14424 dB | 46.09469 dB | −7.59515% |
+| Followup, four inputs | 43.22907 dB | 43.33567 dB | −7.58295% |
+
+[Discovery evidence](../../reports/statistics/2026-12-02-sana-discovery-shift-observer-full-decoder)
+and [followup evidence](../../reports/statistics/2026-12-02-sana-followup-shift-observer-full-decoder)
+preserve all raw/image arrays, masks, estimates and work ledgers. Each passes a
+fresh-restored independent audit of four aggregate/16 per-input containers,
+288 layer calls and 204 decision files. Fixed controls retain their previous
+common-region output bytes. Fixed SFC46 remains the lower product-count
+comparator: 147,890,176 versus 184,492,032 issued windows over each four-input
+set, at 45.99134/43.19933 dB respectively. It is not displaced by the adaptive
+path on both measured axes.
+
+The shift observer removes five coefficient products per padded coordinate,
+but retains five shifts with corresponding sign/zero controls, two component squares, floating
+group postscaling and source residual formation. This full-network campaign
+uses the dense observer. In separate frozen-block
+[discovery](../../reports/statistics/2026-12-02-sana-discovery-integer-observer-gating)
+and [followup](../../reports/statistics/2026-12-02-sana-followup-integer-observer-gating)
+probes, actual zero-group compaction reduces observer component squares by
+18.68035% for the 17 wide operators while preserving all dense states/energies
+byte for byte. Flag, index, gather/scatter and diagnostic-buffer costs remain
+explicit. That local result is not combined into the full-network counts above.
+
+These are pixel fidelity and software-issued window counts, not task accuracy,
+generation quality, physical traffic, target speed or energy. The surrogate
+has no strict local-error guarantee, and M64 materializations do not prove a
+finite target-buffer schedule. See [the reproduction guide](../../docs/reproduce-paired-observers.md).
