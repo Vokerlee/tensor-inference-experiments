@@ -23,6 +23,7 @@ from array_evidence_audit import (
 from campaign_source_audit import verify_source
 from paired_decoder_audit import INTEGER_FORMATS, audit_call, audit_narrow
 from paired_observer_policy_audit import match_fields
+from reference_policy_audit import audit_reference_call, audit_reference_case
 from product_execution_audit import audit_execution, audit_layer_totals
 from shared_bank_audit import audit_bank, audit_shared_call
 from streamed_receiver_audit import audit_streamed_call, compare_policy
@@ -186,6 +187,17 @@ def generate(campaign, inputs, fixed_controls, output):
             ("auto-r1-" + format + "-shared-bank-streamed-inverse", "auto", format)
             for format in formats
         )
+    if settings.get("frozen_reference_control", False):
+        if not settings.get("stream_shared_inverse_control", False):
+            raise ValueError("frozen reference requires matched live streamed control")
+        cases += tuple(
+            (
+                "auto-r1-" + format + "-shared-bank-streamed-inverse-frozen-reference",
+                "auto",
+                format,
+            )
+            for format in formats
+        )
     if [row["case"] for row in report["cases"]] != [row[0] for row in cases]:
         raise ValueError("complete unique routed cases required")
     if (
@@ -245,12 +257,15 @@ def generate(campaign, inputs, fixed_controls, output):
         ] != list(range(count)):
             raise ValueError("complete contiguous per-input evidence required")
         values = load_arrays(campaign, case)
-        stream = label.endswith("-shared-bank-streamed-inverse")
+        frozen = label.endswith("-shared-bank-streamed-inverse-frozen-reference")
+        stream = label.endswith("-shared-bank-streamed-inverse") or frozen
         shared = label.endswith("-shared-bank") or stream
         policy_changes = []
         if shared:
             original_label = (
-                label.removesuffix("-streamed-inverse")
+                label.removesuffix("-frozen-reference").removesuffix(
+                    "-streamed-inverse"
+                )
                 if stream
                 else label.removesuffix("-shared-bank")
             )
@@ -385,6 +400,17 @@ def generate(campaign, inputs, fixed_controls, output):
                 else:
                     arrays = decisions(campaign, label, row, number)
                     if shared:
+                        previous_call = baseline_case["calls"][number]
+                        previous_arrays = decisions(
+                            campaign, original_label, previous_call, number
+                        )
+                        reference_mask = (
+                            audit_reference_call(
+                                row, arrays, previous_call, previous_arrays, number
+                            )
+                            if frozen
+                            else None
+                        )
                         checker = audit_streamed_call if stream else audit_shared_call
                         dense = checker(
                             row,
@@ -393,12 +419,9 @@ def generate(campaign, inputs, fixed_controls, output):
                             format=format,
                             margin=1,
                             tile_batch=settings["tile_batch"],
+                            reference_mask=reference_mask,
                         )
-                        previous_call = baseline_case["calls"][number]
-                        previous_arrays = decisions(
-                            campaign, original_label, previous_call, number
-                        )
-                        if stream:
+                        if stream and not frozen:
                             policy_changes.append(
                                 compare_policy(
                                     previous_call, row, previous_arrays, arrays, number
@@ -508,7 +531,9 @@ def generate(campaign, inputs, fixed_controls, output):
                     "policy_calls_byte_identical": count * len(banks),
                 }
             )
-        if stream:
+        if frozen:
+            audit_reference_case(case, baseline_case)
+        if stream and not frozen:
             streamed_comparisons.append(
                 {
                     "case": label,
@@ -573,6 +598,40 @@ def generate(campaign, inputs, fixed_controls, output):
         "fixed_control_comparisons": comparisons,
         "shared_bank_comparisons": shared_comparisons,
         "streamed_inverse_comparisons": streamed_comparisons,
+        "frozen_reference_controls": [
+            {
+                "case": case["case"],
+                "reference_case": case["reference_policy"]["reference_case"],
+                "regions_different_from_live_rule": sum(
+                    row.get("reference_policy", {}).get(
+                        "regions_different_from_live_rule", 0
+                    )
+                    for row in case["calls"]
+                ),
+                "comparisons": {
+                    comparison: {
+                        field: scalar_metrics(
+                            case_arrays[case["case"]][field],
+                            case_arrays[label][field],
+                        )
+                        for field in ("raw", "images")
+                    }
+                    for comparison, label in (
+                        (
+                            "materialized_reference",
+                            case["reference_policy"]["reference_case"],
+                        ),
+                        (
+                            "live_streamed",
+                            case["case"].removesuffix("-frozen-reference"),
+                        ),
+                    )
+                },
+                "scope": "Offline matched choices; differences are conditional interventions, not additive causal shares or a deployed policy",
+            }
+            for case in report["cases"]
+            if "reference_policy" in case
+        ],
         "shared_program_requests": [
             {
                 "case": case["case"],
@@ -605,6 +664,7 @@ def generate(campaign, inputs, fixed_controls, output):
                 "paired_observer_audit.py",
                 "shared_bank_audit.py",
                 "streamed_receiver_audit.py",
+                "reference_policy_audit.py",
             )
         },
         "limitations": [

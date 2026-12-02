@@ -20,7 +20,9 @@ INTEGER_FORMATS = {
 }
 
 
-def audit_call(row, decisions, *, mode, format, margin, tile_batch):
+def audit_call(
+    row, decisions, *, mode, format, margin, tile_batch, reference_mask=None
+):
     if tile_batch < 1 or not np.isfinite(margin) or margin <= 0:
         raise ValueError("positive batch size and finite margin required")
     if mode == "auto" and format not in ("fp32", "pot", "dyadic3", *INTEGER_FORMATS):
@@ -55,14 +57,33 @@ def audit_call(row, decisions, *, mode, format, margin, tile_batch):
         expected = np.full(regions, mode == "sfc46")
     else:
         raise ValueError("unknown routing mode")
-    if set(decisions) != (
+    keys = (
         {"selected_sfc46", "estimated_f2", "estimated_sfc46"}
         if mode == "auto"
         else {"selected_sfc46"}
-    ):
+    )
+    if reference_mask is not None:
+        if mode != "auto" or "reference_policy" not in row:
+            raise ValueError("explicit offline reference metadata required")
+        keys.add("live_selected_sfc46")
+        live = decisions["live_selected_sfc46"]
+        if (
+            live.dtype != np.bool_
+            or live.shape != take.shape
+            or not np.array_equal(live, expected)
+        ):
+            raise ValueError("offline control changed the saved live-estimate rule")
+        if reference_mask.dtype != np.bool_ or reference_mask.shape != take.shape:
+            raise ValueError("matching boolean reference mask required")
+        expected = reference_mask
+    elif "reference_policy" in row:
+        raise ValueError(
+            "offline control requires independently bound reference choices"
+        )
+    if set(decisions) != keys:
         raise ValueError("decision fields differ from mode")
     if not np.array_equal(take, expected):
-        raise ValueError("saved decisions differ from live-estimate rule")
+        raise ValueError("saved decisions differ from live-estimate or reference rule")
     selected = int(take.sum())
     k, windows = ceil(channels / 256), ceil(outputs / 128)
     groups = (64 * (regions - selected) + 46 * selected) * k

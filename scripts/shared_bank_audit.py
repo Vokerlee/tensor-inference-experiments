@@ -105,7 +105,9 @@ def _equal(actual, expected):
         raise ValueError("shared request trace differs from independent flag union")
 
 
-def audit_shared_call(row, arrays, bank, *, format, margin, tile_batch):
+def audit_shared_call(
+    row, arrays, bank, *, format, margin, tile_batch, reference_mask=None
+):
     take = arrays["selected_sfc46"]
     outputs = row["output_shape"][1]
     groups = ceil(row["input_shape"][1] / 256)
@@ -114,6 +116,8 @@ def audit_shared_call(row, arrays, bank, *, format, margin, tile_batch):
     original_peak, shared_peak = 0, 0
     raw_peak = 0
     expected_keys = {"selected_sfc46", "estimated_f2", "estimated_sfc46"}
+    if reference_mask is not None:
+        expected_keys.add("live_selected_sfc46")
 
     def add(key, value):
         work[key] = work.get(key, 0) + int(value)
@@ -247,8 +251,19 @@ def audit_shared_call(row, arrays, bank, *, format, margin, tile_batch):
     )
     base = {
         key: arrays[key]
-        for key in ("selected_sfc46", "estimated_f2", "estimated_sfc46")
+        for key in (
+            "selected_sfc46",
+            "estimated_f2",
+            "estimated_sfc46",
+            *(("live_selected_sfc46",) if reference_mask is not None else ()),
+        )
     }
     return audit_call(
-        original, base, mode="auto", format=format, margin=margin, tile_batch=tile_batch
+        original,
+        base,
+        mode="auto",
+        format=format,
+        margin=margin,
+        tile_batch=tile_batch,
+        reference_mask=reference_mask,
     )
