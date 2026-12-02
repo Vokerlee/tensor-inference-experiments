@@ -1,0 +1,288 @@
+{
+  "status": "complete",
+  "scope": "Rehydrate captured weight attachments from pinned local checkpoint tensors.\n\nCompact source/native-region arrays and the original parent report are required.\nNo network download or model execution; each reconstructed NPZ must match its\noriginal whole-file SHA256 before the parent report is installed.\n",
+  "experiments": {
+    "commit": "d1650aeea25ac19e10643f6f094a30ce781ac302",
+    "dirty": false
+  },
+  "source_sha256": {
+    "restore_ltx_capture_weights.py": "7422b23f57f71363fc43cdae123aeabb1155058fed12d2fe2625f67070207e6a",
+    "ltx_capture_data.py": "72c6aebd34358ca88accc6eb6c2716c99692353368156aff37b8f9e27405d875",
+    "array_evidence_audit.py": "05d467296e5dc81066c48734441f1cdbfd0e66905224b3b50328b10781e2df5d"
+  },
+  "compact_report_sha256": "11635d94a61bcfa75a0f0a04656031a704a004b21978cfb070de76232329ecbe",
+  "parent_report_sha256": "2a2b4e7d283e4df5c876dd204e37e2e2397f42615e1e91a812cbe12962322160",
+  "checkpoint_sha256": "3419989c7059923ee4134b858e0511d0b294a7c88b7745169763b37ebc4db7f0",
+  "calls": [
+    {
+      "index": 0,
+      "arrays": "call000.npz",
+      "arrays_sha256": "872016ae8aec345d35d7964d18c51d9d9d9766b049d3bf92e63abe22c7016287",
+      "checkpoint_tensor": "decoder.conv_in.conv.weight"
+    },
+    {
+      "index": 1,
+      "arrays": "call001.npz",
+      "arrays_sha256": "c78494f2629bab6917802678ee2bb84be2e48f6f2835f64d012ade2f61dddee0",
+      "checkpoint_tensor": "decoder.mid_block.resnets.0.conv1.conv.weight"
+    },
+    {
+      "index": 2,
+      "arrays": "call002.npz",
+      "arrays_sha256": "94f132c7d155be8571ae7e9ee00f8d9d351283c4748fbdc9b4e0960a1156affa",
+      "checkpoint_tensor": "decoder.mid_block.resnets.0.conv2.conv.weight"
+    },
+    {
+      "index": 3,
+      "arrays": "call003.npz",
+      "arrays_sha256": "a7697e0f18a0808c817ebc70c6cb65d4a93d1cb65ee26ff6f932f5dd3acfd2e1",
+      "checkpoint_tensor": "decoder.mid_block.resnets.1.conv1.conv.weight"
+    },
+    {
+      "index": 4,
+      "arrays": "call004.npz",
+      "arrays_sha256": "3474d2a7b2f00ed6e8a984594727373f5c665d539b26a87cbae84ed97f016bc3",
+      "checkpoint_tensor": "decoder.mid_block.resnets.1.conv2.conv.weight"
+    },
+    {
+      "index": 5,
+      "arrays": "call005.npz",
+      "arrays_sha256": "f6a3811a7a019a3fcbeb2779559491cfd0c2abf08b1f03b756bf8591e56f8e6c",
+      "checkpoint_tensor": "decoder.mid_block.resnets.2.conv1.conv.weight"
+    },
+    {
+      "index": 6,
+      "arrays": "call006.npz",
+      "arrays_sha256": "8eb544834ed0a3769590b40b71a43bb023924bca5d285749182d223da2f7a862",
+      "checkpoint_tensor": "decoder.mid_block.resnets.2.conv2.conv.weight"
+    },
+    {
+      "index": 7,
+      "arrays": "call007.npz",
+      "arrays_sha256": "db884ba2a24165d5c3a40686d1126ebdf2d0679b4cc225233558f2441ed15a1e",
+      "checkpoint_tensor": "decoder.mid_block.resnets.3.conv1.conv.weight"
+    },
+    {
+      "index": 8,
+      "arrays": "call008.npz",
+      "arrays_sha256": "92cebd946ce0bde92df4fa12b397477fd4613924b5fda4fdc2ffb9970fe68c01",
+      "checkpoint_tensor": "decoder.mid_block.resnets.3.conv2.conv.weight"
+    },
+    {
+      "index": 9,
+      "arrays": "call009.npz",
+      "arrays_sha256": "2942788bd4658e0189da061cd6dd1db7f117db1de70c9f595ea9289f188056ce",
+      "checkpoint_tensor": "decoder.mid_block.resnets.4.conv1.conv.weight"
+    },
+    {
+      "index": 10,
+      "arrays": "call010.npz",
+      "arrays_sha256": "17649143bde74723268f711bb7aa35b7c6b83e830666583be325494c01140bc2",
+      "checkpoint_tensor": "decoder.mid_block.resnets.4.conv2.conv.weight"
+    },
+    {
+      "index": 11,
+      "arrays": "call011.npz",
+      "arrays_sha256": "f1c13570a3af51c2cbb4dbb46770b35d4fa794fd71db7b5fc2aacefeb4daf514",
+      "checkpoint_tensor": "decoder.up_blocks.0.upsamplers.0.conv.conv.weight"
+    },
+    {
+      "index": 12,
+      "arrays": "call012.npz",
+      "arrays_sha256": "69043bd49adad048e27b22b6558829ae576a8411b00482327ce2cd8afa5b93a7",
+      "checkpoint_tensor": "decoder.up_blocks.0.resnets.0.conv1.conv.weight"
+    },
+    {
+      "index": 13,
+      "arrays": "call013.npz",
+      "arrays_sha256": "ba6cc42643ca2211c0b5c4d57d4f7edd67913243cebcb6101531a1f0405e9c5b",
+      "checkpoint_tensor": "decoder.up_blocks.0.resnets.0.conv2.conv.weight"
+    },
+    {
+      "index": 14,
+      "arrays": "call014.npz",
+      "arrays_sha256": "398675d97c99481fede391e0c8fbe839fb0b1a2465554ddc063ae2f3e1cc27e9",
+      "checkpoint_tensor": "decoder.up_blocks.0.resnets.1.conv1.conv.weight"
+    },
+    {
+      "index": 15,
+      "arrays": "call015.npz",
+      "arrays_sha256": "c4bce3ad196db32272043ef9f3226d57604b1ea9f8a238c92e01b010fed69e0b",
+      "checkpoint_tensor": "decoder.up_blocks.0.resnets.1.conv2.conv.weight"
+    },
+    {
+      "index": 16,
+      "arrays": "call016.npz",
+      "arrays_sha256": "39f729acf587ee081b2fb3cc6d60d5059cdf90c2e7e1dd8f3e0cbccb374d7e24",
+      "checkpoint_tensor": "decoder.up_blocks.0.resnets.2.conv1.conv.weight"
+    },
+    {
+      "index": 17,
+      "arrays": "call017.npz",
+      "arrays_sha256": "aebeca12aae96afb0d26eaea3b64e9e5ac5b3726fe4f5a57fe317f6c15d5ca05",
+      "checkpoint_tensor": "decoder.up_blocks.0.resnets.2.conv2.conv.weight"
+    },
+    {
+      "index": 18,
+      "arrays": "call018.npz",
+      "arrays_sha256": "200e486e7a909d9a8755dabb50ee47dd75898d2a0ffdaae8243248a8a06dea0e",
+      "checkpoint_tensor": "decoder.up_blocks.0.resnets.3.conv1.conv.weight"
+    },
+    {
+      "index": 19,
+      "arrays": "call019.npz",
+      "arrays_sha256": "5bb54d54a5ce4c840e099d8e9bc463fa40eebb4ce5aa2a1213baf76888c60b9c",
+      "checkpoint_tensor": "decoder.up_blocks.0.resnets.3.conv2.conv.weight"
+    },
+    {
+      "index": 20,
+      "arrays": "call020.npz",
+      "arrays_sha256": "4291ff2948632cda77e5a945c2db55f7c52d97d72a4178e6dbc8edf41e85a34e",
+      "checkpoint_tensor": "decoder.up_blocks.0.resnets.4.conv1.conv.weight"
+    },
+    {
+      "index": 21,
+      "arrays": "call021.npz",
+      "arrays_sha256": "785c97c6161efed48f1cf6b977bd7959d74c1549ae5f1e29e30eac4cc7e7a2c8",
+      "checkpoint_tensor": "decoder.up_blocks.0.resnets.4.conv2.conv.weight"
+    },
+    {
+      "index": 22,
+      "arrays": "call022.npz",
+      "arrays_sha256": "63c4d5628459fa9ffff732a42d610eb0b84afe7a91c2fb7d2d72dfec2878c5f4",
+      "checkpoint_tensor": "decoder.up_blocks.1.upsamplers.0.conv.conv.weight"
+    },
+    {
+      "index": 23,
+      "arrays": "call023.npz",
+      "arrays_sha256": "efc36d41c6808d10c801a8188d1c68f896b6e0847e76721b41111c1e25988c79",
+      "checkpoint_tensor": "decoder.up_blocks.1.resnets.0.conv1.conv.weight"
+    },
+    {
+      "index": 24,
+      "arrays": "call024.npz",
+      "arrays_sha256": "3536e1c2f9c081d0f467d764b8c988fceb16ff24fb03c55554cd7e182b5af3c6",
+      "checkpoint_tensor": "decoder.up_blocks.1.resnets.0.conv2.conv.weight"
+    },
+    {
+      "index": 25,
+      "arrays": "call025.npz",
+      "arrays_sha256": "d9f147523880b6805e070aae84617a11564edc7f87d0312936166a6eacc67f28",
+      "checkpoint_tensor": "decoder.up_blocks.1.resnets.1.conv1.conv.weight"
+    },
+    {
+      "index": 26,
+      "arrays": "call026.npz",
+      "arrays_sha256": "f18239ca20bd85de532575c298bb47221a7680ef5c714f41d5576ebf5475e6c7",
+      "checkpoint_tensor": "decoder.up_blocks.1.resnets.1.conv2.conv.weight"
+    },
+    {
+      "index": 27,
+      "arrays": "call027.npz",
+      "arrays_sha256": "74bcfc9b8ea19a6ad7769ea8db955f5acd9616b1014dc566eefe285091bfa3d5",
+      "checkpoint_tensor": "decoder.up_blocks.1.resnets.2.conv1.conv.weight"
+    },
+    {
+      "index": 28,
+      "arrays": "call028.npz",
+      "arrays_sha256": "eefeeec2e675466343b2ce9766f799985a535aa1d52b234de8d50f201995c8ba",
+      "checkpoint_tensor": "decoder.up_blocks.1.resnets.2.conv2.conv.weight"
+    },
+    {
+      "index": 29,
+      "arrays": "call029.npz",
+      "arrays_sha256": "2f2da160ad41b84ae2aa09c54ae2d924d93ca31746869bba7851139a65634ecd",
+      "checkpoint_tensor": "decoder.up_blocks.1.resnets.3.conv1.conv.weight"
+    },
+    {
+      "index": 30,
+      "arrays": "call030.npz",
+      "arrays_sha256": "ae355af57626925aea026fc49c9b5d0e4943f821c0dcbcb1b1d394fee9074d4a",
+      "checkpoint_tensor": "decoder.up_blocks.1.resnets.3.conv2.conv.weight"
+    },
+    {
+      "index": 31,
+      "arrays": "call031.npz",
+      "arrays_sha256": "7e7f70e333859c556ec991de6c91b327b934949a9fcbf5c5bc35cfbf3091851b",
+      "checkpoint_tensor": "decoder.up_blocks.1.resnets.4.conv1.conv.weight"
+    },
+    {
+      "index": 32,
+      "arrays": "call032.npz",
+      "arrays_sha256": "745819f3d87fae7e0e3642733d7421592c85aa45f542cd6915c4c826d91ba423",
+      "checkpoint_tensor": "decoder.up_blocks.1.resnets.4.conv2.conv.weight"
+    },
+    {
+      "index": 33,
+      "arrays": "call033.npz",
+      "arrays_sha256": "c1bce448638a3460fa31546e23881729ce49c7eef4065e1d517312c810c389c6",
+      "checkpoint_tensor": "decoder.up_blocks.2.upsamplers.0.conv.conv.weight"
+    },
+    {
+      "index": 34,
+      "arrays": "call034.npz",
+      "arrays_sha256": "d3282dad8d8aca9372000a3e675a153f03eda505717c2810e57817273aee6585",
+      "checkpoint_tensor": "decoder.up_blocks.2.resnets.0.conv1.conv.weight"
+    },
+    {
+      "index": 35,
+      "arrays": "call035.npz",
+      "arrays_sha256": "7ea0f426835a3c64a24e9c8da5d0cc2d1da25d6a489ff0d6703f092326e60e3a",
+      "checkpoint_tensor": "decoder.up_blocks.2.resnets.0.conv2.conv.weight"
+    },
+    {
+      "index": 36,
+      "arrays": "call036.npz",
+      "arrays_sha256": "ed619681d33bd844993f15be5351be216810e0d531357945b6b9fd5c01e94cdc",
+      "checkpoint_tensor": "decoder.up_blocks.2.resnets.1.conv1.conv.weight"
+    },
+    {
+      "index": 37,
+      "arrays": "call037.npz",
+      "arrays_sha256": "610988cef3d1d3faeacff56af50e65ba9f5eb4d928fe90ceb5d4c4623a919197",
+      "checkpoint_tensor": "decoder.up_blocks.2.resnets.1.conv2.conv.weight"
+    },
+    {
+      "index": 38,
+      "arrays": "call038.npz",
+      "arrays_sha256": "364c3b87a0c378f4bb2edfcfd781840429fa5b7c5ca24fc759029e005781533c",
+      "checkpoint_tensor": "decoder.up_blocks.2.resnets.2.conv1.conv.weight"
+    },
+    {
+      "index": 39,
+      "arrays": "call039.npz",
+      "arrays_sha256": "89bccb44c22acfd3feb5c7fad6d3dbd31f3eb617f4c83b78c4e9769ffeac5cfc",
+      "checkpoint_tensor": "decoder.up_blocks.2.resnets.2.conv2.conv.weight"
+    },
+    {
+      "index": 40,
+      "arrays": "call040.npz",
+      "arrays_sha256": "b4aa26b2bb5ff6a8bb29d97720a6a91d6f510b7d3deb5ee56e2c8782bca2be15",
+      "checkpoint_tensor": "decoder.up_blocks.2.resnets.3.conv1.conv.weight"
+    },
+    {
+      "index": 41,
+      "arrays": "call041.npz",
+      "arrays_sha256": "3c9c614cb171c03a3c2dbbf260145866f59d3f596657403dbdeff5ec29dbad42",
+      "checkpoint_tensor": "decoder.up_blocks.2.resnets.3.conv2.conv.weight"
+    },
+    {
+      "index": 42,
+      "arrays": "call042.npz",
+      "arrays_sha256": "1e0038d5df18c3fe715a853e76ec26dd4de9c82814f0c311065938ed423ef32d",
+      "checkpoint_tensor": "decoder.up_blocks.2.resnets.4.conv1.conv.weight"
+    },
+    {
+      "index": 43,
+      "arrays": "call043.npz",
+      "arrays_sha256": "e297b48f59f20d4cd4810254e6cff4d7e802aeb9c219fbaf0f7b479a1d3f8993",
+      "checkpoint_tensor": "decoder.up_blocks.2.resnets.4.conv2.conv.weight"
+    },
+    {
+      "index": 44,
+      "arrays": "call044.npz",
+      "arrays_sha256": "da0411e4740181206c0700802d955f5f786f103893714f9f85ac7931379cd184",
+      "checkpoint_tensor": "decoder.conv_out.conv.weight"
+    }
+  ]
+}
