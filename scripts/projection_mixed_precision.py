@@ -14,6 +14,15 @@ from projection_risk_torch import encode, observe, observe_row, source_grid
 MODES = ("panel-a16", "uniform-a8", "adaptive-a8")
 
 
+def source_groups(values, encoded, selected):
+    groups = []
+    for low in (False, True):
+        rows = torch.nonzero(selected if low else ~selected, as_tuple=False).flatten()
+        if rows.numel():
+            groups.append((rows, (encoded if low else values).index_select(0, rows)))
+    return groups
+
+
 def project(
     source,
     weight,
@@ -100,19 +109,22 @@ def project(
             # including fallback rows. Unused complete batches generate no RNG.
             # Hardware counter-based skipping is not implemented or assumed.
             encoded = encode(values, scale, generator=generator, rounding=rounding)
-        products = macs = 0
+        products = macs = gathered = 0
+        shared = mode != "adaptive-a8" or granularity != "panel"
+        groups = source_groups(values, encoded, selected[:, 0]) if shared else None
+        if shared:
+            gathered = sum(operands.numel() for _, operands in groups)
         for panel, left in enumerate(
             range(0, geometry.output_size, geometry.panel_width)
         ):
             right = min(left + geometry.panel_width, geometry.output_size)
             destination = output[start : start + len(values), left:right]
-            for low in (False, True):
-                rows = torch.nonzero(
-                    selected[:, panel] if low else ~selected[:, panel], as_tuple=False
-                ).flatten()
-                if not rows.numel():
-                    continue
-                operands = (encoded if low else values).index_select(0, rows)
+            current_groups = (
+                groups if shared else source_groups(values, encoded, selected[:, panel])
+            )
+            for rows, operands in current_groups:
+                if not shared:
+                    gathered += operands.numel()
                 result = linear(
                     operands,
                     weight[left:right],
@@ -140,6 +152,8 @@ def project(
                 "rows_with_all_low_panels": int(selected.all(dim=1).sum().item()),
                 "receiving_products": products,
                 "receiving_macs": macs,
+                "materialized_source_gather_values": gathered,
+                "source_gather_policy": "shared-row-fanout" if shared else "per-panel",
                 "activation_seed": seed,
                 "generated_rng_values": (
                     len(values) * scale.shape[1] * 256

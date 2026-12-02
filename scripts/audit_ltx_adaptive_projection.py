@@ -239,6 +239,23 @@ def audit_call(entry, tensors, settings):
             },
             entry,
         )
+    if "materialized_source_gather_values" in entry:
+        mode = entry["mode"]
+        shared = (
+            mode != "adaptive-a8"
+            or entry.get("selection_granularity", "panel") != "panel"
+        )
+        policy = (
+            "none"
+            if mode == "monolithic-a16"
+            else "shared-row-fanout" if shared else "per-panel"
+        )
+        require(
+            entry["source_gather_policy"] == policy, "source gathering policy differs"
+        )
+        counters["materialized_source_gather_values"] = (
+            0 if mode == "monolithic-a16" else m * k * (1 if shared else panels)
+        )
     compare_fields(counters, entry)
     return counters, inventory
 
@@ -305,7 +322,7 @@ def audit_case(directory, capture_directory, references):
                 report["settings"],
             )
             for key, value in counters.items():
-                totals[key] += value
+                totals[key] = totals.get(key, 0) + value
             for key, value in counts.items():
                 inventory[key] = inventory.get(key, 0) + value
     compare_fields(totals, report["totals"])
