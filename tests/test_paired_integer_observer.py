@@ -8,7 +8,7 @@ import pytest
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from paired_error_model import prepare as prepare_float
+from paired_error_model import Geometry, prepare as prepare_float
 from paired_integer_observer import (
     FORMATS,
     fractional_codes,
@@ -65,6 +65,16 @@ def test_integer_state_and_energy_against_independent_scalar_executor(format):
                     )
                     zp, ze = packed.projection_codes[plane, group, channel].tolist()
                     rb, ra, rc = packed.residual_codes[plane, group, channel].tolist()
+                    if format.startswith("ipot"):
+
+                        def decode(tag):
+                            return (
+                                (1 if tag > 0 else -1) * (1 << (abs(tag) - 1))
+                                if tag
+                                else 0
+                            )
+
+                        zp, ze, rb, ra, rc = map(decode, (zp, ze, rb, ra, rc))
                     z += code * zp + error * ze
                     a = round((code * rb + error * ra) / (1 << shift))
                     b = round(((128 * code - error) * rc) / (1 << (7 + shift)))
@@ -89,11 +99,14 @@ def test_integer_state_and_energy_against_independent_scalar_executor(format):
         v.numel() * v.element_size() for v in packed.tensors.values()
     )
     assert packed.projection_codes.dtype == (
-        torch.int8 if format.startswith("int8") else torch.int16
+        torch.int16 if format == "int12-r12" else torch.int8
     )
     assert actual.work["integer_additions_before_reductions"] == 4 * q.numel()
     assert actual.work["integer_reduction_additions"] == 2 * 255 * scales.numel()
     assert actual.work["source_fractional_residual_extra_divisions"] == 0
+    if format.startswith("ipot"):
+        assert actual.work["integer_coefficient_multiplications"] == 0
+        assert actual.work["integer_coefficient_shift_selections"] == 5 * q.numel()
 
 
 def test_projection_is_summed_across_k_groups_before_squaring():
@@ -149,3 +162,23 @@ def test_zero_geometry_and_range_errors_are_explicit():
         predict(q, torch.zeros(q.shape[:-1]), q, packed)
     with pytest.raises(ValueError, match="rank-one"):
         prepare(prepare_float(zero, zero, rank=0))
+
+
+def test_pot_midpoint_rules_and_shift_tag_bounds_are_explicit():
+    from dataclasses import replace
+
+    values = torch.tensor([0, 0.5, 0.75, 1, 1.5, 3, 6, 64], dtype=torch.float64)
+    geometry = Geometry(
+        values[None, :, None],
+        torch.zeros(1, 8, 1),
+        torch.zeros(1, 8, 3),
+        torch.empty(0),
+    )
+    packed = prepare(geometry, "ipot8-r12")
+    assert packed.projection_header.item() == 0
+    assert packed.projection_codes[0, 0, :8, 1].tolist() == [0, 0, 1, 1, 1, 2, 3, 7]
+    bad = packed.projection_codes.clone()
+    bad[0, 0, 0, 0] = 127
+    q = torch.zeros(1, 1, 1, 256, dtype=torch.int8)
+    with pytest.raises(ValueError, match="shift tags"):
+        predict(q, torch.ones(q.shape[:-1]), q, replace(packed, projection_codes=bad))
