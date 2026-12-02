@@ -63,6 +63,19 @@ class Weights:
     format: str
 
 
+def dequantize_weights(weights: Weights, *, dtype=torch.float64):
+    """Reconstruct real coefficients for preparation/audits, trimming K padding.
+
+    This materialized tensor is not an implemented packed hardware reader.
+    """
+    codes = weights.codes.to(dtype).reshape(
+        weights.codes.shape[0], -1, weights.block, weights.codes.shape[-1]
+    )
+    return (codes * weights.scales.to(dtype)[:, :, None]).flatten(1, 2)[
+        :, :weights.channels
+    ]
+
+
 def prepare(coefficients: torch.Tensor, format: str, block: int = 256) -> Weights:
     if coefficients.ndim != 3 or min(coefficients.shape) < 1 or block not in (128, 256):
         raise ValueError("nonempty [planes,C,O] coefficients and K128/256 required")
