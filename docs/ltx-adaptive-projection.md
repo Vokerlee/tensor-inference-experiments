@@ -24,7 +24,7 @@ remain unchanged. The monolithic/panelized A16 comparison measures receiving
 kernel-shape effects separately from activation approximation.
 
 These are **operand-only** controls: low operands are dequantized to BF16, and
-Torch linear kernels perform the receiving products. They do not emulate packed
+the selected BF16 backend performs the receiving products. They do not emulate packed
 integer readers, INT32 K256 partials, FP32 partial rescaling or hardware stores.
 Those require additional matched numerical controls. The engine is not implicitly
 replaced by a hardware timing model.
@@ -89,6 +89,16 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/ltx_adaptive_projection.p
 The six inputs are complete evidence directories. Matching report hashes are
 checked before running. A different prompt, seed or geometry needs its own
 matching native reference; the wrapper does not silently compare unrelated runs.
+
+For memory-bounded video decoding, supply `--vae-tiling` to **every** paired
+case, including `original` and `w8-a16`. This explicitly enables spatial tiles
+of256×256 sample pixels with224-pixel strides and temporal tiles of16 sample
+intervals with8-interval strides. The installed LTX decoder includes the causal
+endpoint frame in each temporal chunk. Both spatial and framewise flags are set;
+Diffusers0.35.2 `enable_tiling` alone does not enable temporal splitting. The
+actual requested configuration is recorded and compared before loading models.
+Tiled pixels are not asserted equivalent to untiled pixels. Tiling is a matched
+research execution setting, not a proposed accelerator speed improvement.
 
 ## Prepare inputs from the local checkpoint
 
@@ -168,6 +178,17 @@ receiving shapes and test row-compaction/N-panel invariance for the selected
 backend. Eight backend checks cover tails, bias, row permutations and K16384;
 both native contracts produce identical BF16 bytes across these tested
 partitions. This is measured coverage, not a proof for arbitrary shapes.
+
+`--receiving-layout row-wide` executes each precision subset once across all
+output columns, instead of a separate Python/GPU call for each N128 panel. It is
+available for explicit A16 and uniform A8 controls and for row/row-bound adaptive
+selection; panel-dependent adaptive masks are rejected. The engine still tiles
+the receiving matrix internally. `receiving_products` counts GPU calls, whereas
+N128 windows, MACs and proposed K128/K256 vector counts retain their original
+physical geometry. This execution aid does not permit giant target matrices or
+establish a target latency reduction. Native tests compare actual BF16 bytes for
+both K4096 and K16384 with N4096, including stochastic mixed row groups. A matched
+full-network A16 control remains necessary when interpreting modified runs.
 
 ## Independent saved-evidence audit
 
