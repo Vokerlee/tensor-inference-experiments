@@ -219,15 +219,8 @@ def fractional_codes(normalized, codes):
     return result.to(torch.int8)
 
 
-def predict(codes, scales, residual_codes, geometry, *, dtype=torch.float32):
-    """Execute five coefficient products or shifts, and two component squares.
-
-    Group postscaling and across-group state reductions use the requested
-    floating dtype. INT64 tensors are the reference execution containers, even
-    where analytic bounds permit24/28-bit projection or32-bit residual sums.
-    Counters describe the explicit expression, excluding validation assertions;
-    they are not instruction counts, cycles, physical traffic or energy.
-    """
+def validate_inputs(codes, scales, residual_codes, geometry, dtype):
+    """Validate the common dense/compacted observer input contract."""
     shape = codes.shape
     if (
         codes.dtype != torch.int8
@@ -252,7 +245,6 @@ def predict(codes, scales, residual_codes, geometry, *, dtype=torch.float32):
         raise ValueError(
             "matching bounded Q/E groups, positive scales and geometry required"
         )
-    q, e = codes.long(), residual_codes.long()
     pc, rc = geometry.projection_codes.long(), geometry.residual_codes.long()
     if geometry.coefficient_encoding not in ("linear", "signed_pot_tags"):
         raise ValueError("known coefficient encoding required")
@@ -261,17 +253,22 @@ def predict(codes, scales, residual_codes, geometry, *, dtype=torch.float32):
         or (rc.abs() > geometry.coefficient_bits - 1).any()
     ):
         raise ValueError("shift tags exceed prepared integer coefficient bounds")
+
+
+def integer_groups(q, e, pc, rc, shift, geometry):
+    """Evaluate independent K256 groups with broadcast-compatible INT64 fields.
+
+    The leading dimensions may be dense plane/row/group axes or a compact
+    active-group axis. This function performs no cross-group state reduction.
+    """
     multiply = (
         _shift_product
         if geometry.coefficient_encoding == "signed_pot_tags"
         else torch.mul
     )
-    projected = (
-        multiply(q, pc[:, None, :, :, 0]) + multiply(e, pc[:, None, :, :, 1])
-    ).sum(-1)
-    first = multiply(q, rc[:, None, :, :, 0]) + multiply(e, rc[:, None, :, :, 1])
-    second = multiply((q << 7) - e, rc[:, None, :, :, 2])
-    shift = geometry.residual_shift.long()[:, None, :, None]
+    projected = (multiply(q, pc[..., 0]) + multiply(e, pc[..., 1])).sum(-1)
+    first = multiply(q, rc[..., 0]) + multiply(e, rc[..., 1])
+    second = multiply((q << 7) - e, rc[..., 2])
     first, second = round_shift(first, shift), round_shift(second, 7 + shift)
     limit = (1 << (geometry.component_bits - 1)) - 1
     if (first.abs() > limit).any() or (second.abs() > limit).any():
@@ -281,24 +278,30 @@ def predict(codes, scales, residual_codes, geometry, *, dtype=torch.float32):
     residual_limit = 2 * BLOCK * limit**2
     if (projected.abs() > projection_limit).any() or (residual > residual_limit).any():
         raise ValueError("integer accumulator bound violated")
+    return projected, residual, first.to(torch.int16), second.to(torch.int16)
+
+
+def postscale_groups(projected, residual, scales, ph, rh, shift, dtype):
+    """Postscale independent integer groups, preserving the dense operation order."""
     s = scales.to(dtype)
-    z = s * torch.ldexp(
-        projected.to(dtype), geometry.projection_header.int()[:, None] - 7
-    )
+    z = s * torch.ldexp(projected.to(dtype), ph.int() - 7)
     r = s.square() * torch.ldexp(
         residual.to(dtype),
-        2
-        * (
-            geometry.residual_header.int()[:, None]
-            - 7
-            + geometry.residual_shift.int()[:, None]
-        ),
+        2 * (rh.int() - 7 + shift.int()),
     )
-    energy = z.sum(-1).square() + r.sum(-1)
-    if not torch.isfinite(energy).all():
-        raise ValueError("floating postscale overflow")
+    return z, r
+
+
+def expression_work(shape, geometry, *, active_groups=None):
+    """Explicit expression work; compaction keeps source residual formation dense.
+
+    Cross-group reductions still cover the original dense group layout. The
+    compacted reader must add its own flag, gather/scatter and storage costs.
+    """
     planes, rows, groups, _ = shape
-    cells, terms, group_values = codes.numel(), planes * rows, scales.numel()
+    source_cells = planes * rows * groups * BLOCK
+    group_values = planes * rows * groups if active_groups is None else active_groups
+    cells, terms = group_values * BLOCK, planes * rows
     work = {
         "integer_coefficient_multiplications": (
             5 * cells if geometry.coefficient_encoding == "linear" else 0
@@ -312,10 +315,10 @@ def predict(codes, scales, residual_codes, geometry, *, dtype=torch.float32):
         "floating_group_power_of_two_scalings": 2 * group_values,
         "floating_state_squares": terms,
         "floating_reduction_and_final_additions": 2 * (groups - 1) * terms + terms,
-        "source_fractional_residual_subtractions": cells,
-        "source_fractional_residual_power_of_two_scalings": cells,
-        "source_fractional_residual_roundings": cells,
-        "source_fractional_residual_conversions": cells,
+        "source_fractional_residual_subtractions": source_cells,
+        "source_fractional_residual_power_of_two_scalings": source_cells,
+        "source_fractional_residual_roundings": source_cells,
+        "source_fractional_residual_conversions": source_cells,
         "source_fractional_residual_extra_divisions": 0,
         "runtime_metadata_unique_bytes": geometry.runtime_metadata_bytes,
         "runtime_metadata_logical_coefficient_uses": 5 * cells,
@@ -329,6 +332,44 @@ def predict(codes, scales, residual_codes, geometry, *, dtype=torch.float32):
             integer_coefficient_sign_controls=5 * cells,
             integer_coefficient_zero_controls=5 * cells,
         )
+    return work
+
+
+def predict(codes, scales, residual_codes, geometry, *, dtype=torch.float32):
+    """Execute five coefficient products or shifts, and two component squares.
+
+    Group postscaling and across-group state reductions use the requested
+    floating dtype. INT64 tensors are the reference execution containers, even
+    where analytic bounds permit24/28-bit projection or32-bit residual sums.
+    Counters describe the explicit expression, excluding validation assertions;
+    they are not instruction counts, cycles, physical traffic or energy.
+    """
+    validate_inputs(codes, scales, residual_codes, geometry, dtype)
+    projected, residual, first, second = integer_groups(
+        codes.long(),
+        residual_codes.long(),
+        geometry.projection_codes.long()[:, None],
+        geometry.residual_codes.long()[:, None],
+        geometry.residual_shift.long()[:, None, :, None],
+        geometry,
+    )
+    z, r = postscale_groups(
+        projected,
+        residual,
+        scales,
+        geometry.projection_header[:, None],
+        geometry.residual_header[:, None],
+        geometry.residual_shift[:, None],
+        dtype,
+    )
+    energy = z.sum(-1).square() + r.sum(-1)
+    if not torch.isfinite(energy).all():
+        raise ValueError("floating postscale overflow")
     return IntegerPrediction(
-        energy, projected, residual, first.to(torch.int16), second.to(torch.int16), work
+        energy,
+        projected,
+        residual,
+        first,
+        second,
+        expression_work(codes.shape, geometry),
     )
