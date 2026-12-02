@@ -29,12 +29,19 @@ def verify_identity(stages):
         for name in ("input", "weight", "output")
     }
     a, b, g = (matrices[name] for name in ("output", "input", "weight"))
-    if [list(map(len, matrix)) for matrix in (a, b, g)] != [[6] * 4, [6] * 6, [3] * 6]:
-        raise ValueError("complete F4 convolution identity required")
+    rank = len(b)
+    if rank < 6 or [list(map(len, matrix)) for matrix in (a, b, g)] != [
+        [rank] * 4,
+        [6] * rank,
+        [3] * rank,
+    ]:
+        raise ValueError("complete common-output convolution identity required")
     for output in range(4):
         for tap in range(3):
             for source in range(6):
-                value = sum(a[output][p] * b[p][source] * g[p][tap] for p in range(6))
+                value = sum(
+                    a[output][p] * b[p][source] * g[p][tap] for p in range(rank)
+                )
                 if value != int(source == output + tap):
                     raise ValueError(
                         "recorded transform fails exact convolution identity"
@@ -59,6 +66,7 @@ def audit_operator(arrays, source, operator, rows, number, families):
         raise ValueError("complete unique family and precision controls required")
     checked = []
     for family in families:
+        planes = len(families[family]["stages"]["input"]["coefficients"]) ** 2
         for format in FORMATS:
             name = family + "-" + format
             value = arrays[name + "-output"]
@@ -74,7 +82,7 @@ def audit_operator(arrays, source, operator, rows, number, families):
             ):
                 raise ValueError("standard-family output bytes changed")
             k, itemsize = (128, 2) if format == "bf16" else (256, 1)
-            vectors = 36 * ceil(channels / k) * ceil(outputs / 128)
+            vectors = planes * ceil(channels / k) * ceil(outputs / 128)
             opportunity = oracle_switch(
                 baseline, error, np.full(count, bv), np.full(count, vectors), 1
             )
@@ -91,21 +99,23 @@ def audit_operator(arrays, source, operator, rows, number, families):
                 "K": k,
                 "N": 128,
                 "input_vectors": count * vectors,
-                "weight_payload_bytes": 36
+                "weight_payload_bytes": planes
                 * ceil(channels / k)
                 * k
                 * outputs
                 * itemsize,
                 "weight_scale_bytes": (
-                    0 if format == "bf16" else 36 * ceil(channels / k) * outputs * 4
+                    0 if format == "bf16" else planes * ceil(channels / k) * outputs * 4
                 ),
                 "activation_groups": (
-                    0 if format == "bf16" else 36 * count * ceil(channels / k)
+                    0 if format == "bf16" else planes * count * ceil(channels / k)
                 ),
                 "output_dequant_scalar_multiplications": (
-                    0 if format == "bf16" else 72 * count * ceil(channels / k) * outputs
+                    0
+                    if format == "bf16"
+                    else 2 * planes * count * ceil(channels / k) * outputs
                 ),
-                "transformed_source_values": 36
+                "transformed_source_values": planes
                 * count
                 * (ceil(channels / k) * k if format == "bf16" else channels),
             }
@@ -123,7 +133,8 @@ def generate(campaign, source_directory, output):
     source_path = source_directory / "report.json"
     original = json.loads(source_path.read_text())
     if (
-        report["kind"] != "verified-winograd-family-probe"
+        report["kind"]
+        not in ("verified-winograd-family-probe", "verified-bilinear-family-probe")
         or report["status"] != "complete"
         or not report["standard_outputs_byte_exact"]
         or digest(source_path) != report["source_probe_sha256"]
