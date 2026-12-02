@@ -1,0 +1,2793 @@
+{
+  "status": "complete",
+  "scope": "Private native LTX decoder capture from an already cached real video.\n\nUnmodified encode/decode only. No model/media download or target-chip timing.\n",
+  "checkpoint": {
+    "repository": "Lightricks/LTX-Video-0.9.7-dev",
+    "revision": "2101082f5eb5540770a2df43747feadb6f69b889",
+    "config_sha256": "122ae7eafa88fe5c865fe48578bfc06c9330806c2cf75dc44d75a96877c4a746",
+    "weight_sha256": "3419989c7059923ee4134b858e0511d0b294a7c88b7745169763b37ebc4db7f0"
+  },
+  "original_media_manifest": {
+    "url": "https://chromium.googlesource.com/chromium/src/+/refs/tags/130.0.6723.69/media/test/data/bear.mp4?format=TEXT",
+    "sha256": "aa2786362e3d61646390ba23cb0639b6ae9c9f48b58a882a7622d94c8afe7fe1",
+    "bytes": 41358,
+    "scope": "real short media-test clip; not representative video benchmark"
+  },
+  "original_frames_sha256": "fe476ecef732208e7f6574a46d547f38e7c22f80233044b81956b9837ab75e52",
+  "settings": {
+    "frames": 9,
+    "height": 128,
+    "width": 128,
+    "posterior": "mode",
+    "decoder_timestep": 0,
+    "samples_per_call": 8,
+    "model_config": {
+      "_class_name": "AutoencoderKLLTXVideo",
+      "_diffusers_version": "0.34.0.dev0",
+      "block_out_channels": [
+        128,
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "decoder_block_out_channels": [
+        256,
+        512,
+        1024
+      ],
+      "decoder_causal": false,
+      "decoder_inject_noise": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "decoder_layers_per_block": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "decoder_spatio_temporal_scaling": [
+        true,
+        true,
+        true
+      ],
+      "down_block_types": [
+        "LTXVideo095DownBlock3D",
+        "LTXVideo095DownBlock3D",
+        "LTXVideo095DownBlock3D",
+        "LTXVideo095DownBlock3D"
+      ],
+      "downsample_type": [
+        "spatial",
+        "temporal",
+        "spatiotemporal",
+        "spatiotemporal"
+      ],
+      "encoder_causal": true,
+      "in_channels": 3,
+      "latent_channels": 128,
+      "layers_per_block": [
+        4,
+        6,
+        6,
+        2,
+        2
+      ],
+      "out_channels": 3,
+      "patch_size": 4,
+      "patch_size_t": 1,
+      "resnet_norm_eps": 1e-06,
+      "scaling_factor": 1.0,
+      "spatial_compression_ratio": 32,
+      "spatio_temporal_scaling": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "temporal_compression_ratio": 8,
+      "timestep_conditioning": true,
+      "upsample_factor": [
+        2,
+        2,
+        2
+      ],
+      "upsample_residual": [
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "installed_source_sha256": "190108cb99ae5d49ddc18447e2394215441a9db8225021cb35a12755c2f6f3a8",
+  "script_sha256": "898cb99a769ff6b5fd1c87a440fa078339de148a02ba7ba4346966777711766d",
+  "calls": [
+    {
+      "layer": "conv_in.conv",
+      "input_shape": [
+        1,
+        128,
+        4,
+        4,
+        4
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        4,
+        4
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 113246208,
+      "eligible": true,
+      "complete_regions": 1,
+      "unpaired_frames": 0,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        128,
+        4,
+        6,
+        6
+      ],
+      "arrays": "call000.npz",
+      "arrays_sha256": "872016ae8aec345d35d7964d18c51d9d9d9766b049d3bf92e63abe22c7016287",
+      "samples": 1,
+      "weight_sha256": "fc64b260af0c7cc46ad171166f470dde1221511f55e002721804e64c06ee86dd",
+      "bias_present": true
+    },
+    {
+      "layer": "mid_block.resnets.0.conv1.conv",
+      "input_shape": [
+        1,
+        1024,
+        4,
+        4,
+        4
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        4,
+        4
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 905969664,
+      "eligible": true,
+      "complete_regions": 1,
+      "unpaired_frames": 0,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        1024,
+        4,
+        6,
+        6
+      ],
+      "arrays": "call001.npz",
+      "arrays_sha256": "c78494f2629bab6917802678ee2bb84be2e48f6f2835f64d012ade2f61dddee0",
+      "samples": 1,
+      "weight_sha256": "88426824b8428cc423ae5f8c539da32ad060c8b2a90a7edc3c3bad3b6a0fb29c",
+      "bias_present": true
+    },
+    {
+      "layer": "mid_block.resnets.0.conv2.conv",
+      "input_shape": [
+        1,
+        1024,
+        4,
+        4,
+        4
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        4,
+        4
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 905969664,
+      "eligible": true,
+      "complete_regions": 1,
+      "unpaired_frames": 0,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        1024,
+        4,
+        6,
+        6
+      ],
+      "arrays": "call002.npz",
+      "arrays_sha256": "94f132c7d155be8571ae7e9ee00f8d9d351283c4748fbdc9b4e0960a1156affa",
+      "samples": 1,
+      "weight_sha256": "8bcdceee4cb385c40244da2994bcdfce03da99771b9e05708d8855d5b5e539c7",
+      "bias_present": true
+    },
+    {
+      "layer": "mid_block.resnets.1.conv1.conv",
+      "input_shape": [
+        1,
+        1024,
+        4,
+        4,
+        4
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        4,
+        4
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 905969664,
+      "eligible": true,
+      "complete_regions": 1,
+      "unpaired_frames": 0,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        1024,
+        4,
+        6,
+        6
+      ],
+      "arrays": "call003.npz",
+      "arrays_sha256": "a7697e0f18a0808c817ebc70c6cb65d4a93d1cb65ee26ff6f932f5dd3acfd2e1",
+      "samples": 1,
+      "weight_sha256": "e975d6513fc478bc606fc92da027b415db7fa6ce6dd57a5158afdd127a7bbd4b",
+      "bias_present": true
+    },
+    {
+      "layer": "mid_block.resnets.1.conv2.conv",
+      "input_shape": [
+        1,
+        1024,
+        4,
+        4,
+        4
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        4,
+        4
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 905969664,
+      "eligible": true,
+      "complete_regions": 1,
+      "unpaired_frames": 0,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        1024,
+        4,
+        6,
+        6
+      ],
+      "arrays": "call004.npz",
+      "arrays_sha256": "3474d2a7b2f00ed6e8a984594727373f5c665d539b26a87cbae84ed97f016bc3",
+      "samples": 1,
+      "weight_sha256": "95eb5b6264c0df4fd35e643adbb52a7947acfb597aa7a2f5d7c21993fa3cfca5",
+      "bias_present": true
+    },
+    {
+      "layer": "mid_block.resnets.2.conv1.conv",
+      "input_shape": [
+        1,
+        1024,
+        4,
+        4,
+        4
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        4,
+        4
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 905969664,
+      "eligible": true,
+      "complete_regions": 1,
+      "unpaired_frames": 0,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        1024,
+        4,
+        6,
+        6
+      ],
+      "arrays": "call005.npz",
+      "arrays_sha256": "f6a3811a7a019a3fcbeb2779559491cfd0c2abf08b1f03b756bf8591e56f8e6c",
+      "samples": 1,
+      "weight_sha256": "520aa85470c5b8593aa33c294d1ba13c9f0ae593ca88121198aacc4cd1a83154",
+      "bias_present": true
+    },
+    {
+      "layer": "mid_block.resnets.2.conv2.conv",
+      "input_shape": [
+        1,
+        1024,
+        4,
+        4,
+        4
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        4,
+        4
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 905969664,
+      "eligible": true,
+      "complete_regions": 1,
+      "unpaired_frames": 0,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        1024,
+        4,
+        6,
+        6
+      ],
+      "arrays": "call006.npz",
+      "arrays_sha256": "8eb544834ed0a3769590b40b71a43bb023924bca5d285749182d223da2f7a862",
+      "samples": 1,
+      "weight_sha256": "76fb7fd2766daa929d7c12a033c159ff8c43f25411b0c32b757adf05af1fde9e",
+      "bias_present": true
+    },
+    {
+      "layer": "mid_block.resnets.3.conv1.conv",
+      "input_shape": [
+        1,
+        1024,
+        4,
+        4,
+        4
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        4,
+        4
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 905969664,
+      "eligible": true,
+      "complete_regions": 1,
+      "unpaired_frames": 0,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        1024,
+        4,
+        6,
+        6
+      ],
+      "arrays": "call007.npz",
+      "arrays_sha256": "db884ba2a24165d5c3a40686d1126ebdf2d0679b4cc225233558f2441ed15a1e",
+      "samples": 1,
+      "weight_sha256": "035f3a49080351a7ff94c299d093d73a14462d112852dca307f74ad2e9f6c24e",
+      "bias_present": true
+    },
+    {
+      "layer": "mid_block.resnets.3.conv2.conv",
+      "input_shape": [
+        1,
+        1024,
+        4,
+        4,
+        4
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        4,
+        4
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 905969664,
+      "eligible": true,
+      "complete_regions": 1,
+      "unpaired_frames": 0,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        1024,
+        4,
+        6,
+        6
+      ],
+      "arrays": "call008.npz",
+      "arrays_sha256": "92cebd946ce0bde92df4fa12b397477fd4613924b5fda4fdc2ffb9970fe68c01",
+      "samples": 1,
+      "weight_sha256": "895041af2f6fc08b26f73db1fad4e2100b2d8b12f942d5025e1bff532f82aa7a",
+      "bias_present": true
+    },
+    {
+      "layer": "mid_block.resnets.4.conv1.conv",
+      "input_shape": [
+        1,
+        1024,
+        4,
+        4,
+        4
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        4,
+        4
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 905969664,
+      "eligible": true,
+      "complete_regions": 1,
+      "unpaired_frames": 0,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        1024,
+        4,
+        6,
+        6
+      ],
+      "arrays": "call009.npz",
+      "arrays_sha256": "2942788bd4658e0189da061cd6dd1db7f117db1de70c9f595ea9289f188056ce",
+      "samples": 1,
+      "weight_sha256": "954eb5c590989cc35f4b094530c5a48a192f3fa660e267bc0d463f47f59af518",
+      "bias_present": true
+    },
+    {
+      "layer": "mid_block.resnets.4.conv2.conv",
+      "input_shape": [
+        1,
+        1024,
+        4,
+        4,
+        4
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        4,
+        4
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 905969664,
+      "eligible": true,
+      "complete_regions": 1,
+      "unpaired_frames": 0,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        1024,
+        4,
+        6,
+        6
+      ],
+      "arrays": "call010.npz",
+      "arrays_sha256": "17649143bde74723268f711bb7aa35b7c6b83e830666583be325494c01140bc2",
+      "samples": 1,
+      "weight_sha256": "3337365a91d06b1ffa2d41b968f338a120c34078f36a44b5210f2c48b8fdd138",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.0.upsamplers.0.conv.conv",
+      "input_shape": [
+        1,
+        1024,
+        4,
+        4,
+        4
+      ],
+      "output_shape": [
+        1,
+        4096,
+        2,
+        4,
+        4
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 3623878656,
+      "eligible": true,
+      "complete_regions": 1,
+      "unpaired_frames": 0,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        1024,
+        4,
+        6,
+        6
+      ],
+      "arrays": "call011.npz",
+      "arrays_sha256": "f1c13570a3af51c2cbb4dbb46770b35d4fa794fd71db7b5fc2aacefeb4daf514",
+      "samples": 1,
+      "weight_sha256": "05fb5ecb9a1c33645af4abe0355982a1e4790fa92cf55551ed7d0a82165feb95",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.0.resnets.0.conv1.conv",
+      "input_shape": [
+        1,
+        512,
+        5,
+        8,
+        8
+      ],
+      "output_shape": [
+        1,
+        512,
+        3,
+        8,
+        8
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 1358954496,
+      "eligible": true,
+      "complete_regions": 4,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        512,
+        5,
+        10,
+        10
+      ],
+      "arrays": "call012.npz",
+      "arrays_sha256": "69043bd49adad048e27b22b6558829ae576a8411b00482327ce2cd8afa5b93a7",
+      "samples": 4,
+      "weight_sha256": "b6a20e77da9fcc7e7f0ec7e31e9fdbe8b0b0cb1d8e2702883b0c6e71405fe6a0",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.0.resnets.0.conv2.conv",
+      "input_shape": [
+        1,
+        512,
+        5,
+        8,
+        8
+      ],
+      "output_shape": [
+        1,
+        512,
+        3,
+        8,
+        8
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 1358954496,
+      "eligible": true,
+      "complete_regions": 4,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        512,
+        5,
+        10,
+        10
+      ],
+      "arrays": "call013.npz",
+      "arrays_sha256": "ba6cc42643ca2211c0b5c4d57d4f7edd67913243cebcb6101531a1f0405e9c5b",
+      "samples": 4,
+      "weight_sha256": "b16177afabb2ff983cb2daeae22c45c7a6a9a79cdc1975f639187fa7a57db5fc",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.0.resnets.1.conv1.conv",
+      "input_shape": [
+        1,
+        512,
+        5,
+        8,
+        8
+      ],
+      "output_shape": [
+        1,
+        512,
+        3,
+        8,
+        8
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 1358954496,
+      "eligible": true,
+      "complete_regions": 4,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        512,
+        5,
+        10,
+        10
+      ],
+      "arrays": "call014.npz",
+      "arrays_sha256": "398675d97c99481fede391e0c8fbe839fb0b1a2465554ddc063ae2f3e1cc27e9",
+      "samples": 4,
+      "weight_sha256": "3f535f7a55ec9507ab9dd482ff66a2a00f1321f907531ffed4098eeafede58c4",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.0.resnets.1.conv2.conv",
+      "input_shape": [
+        1,
+        512,
+        5,
+        8,
+        8
+      ],
+      "output_shape": [
+        1,
+        512,
+        3,
+        8,
+        8
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 1358954496,
+      "eligible": true,
+      "complete_regions": 4,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        512,
+        5,
+        10,
+        10
+      ],
+      "arrays": "call015.npz",
+      "arrays_sha256": "c4bce3ad196db32272043ef9f3226d57604b1ea9f8a238c92e01b010fed69e0b",
+      "samples": 4,
+      "weight_sha256": "8e439e013d5ae57639d8ccebbaa8da97e92a4b03a506f386c6d70d716ac7af39",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.0.resnets.2.conv1.conv",
+      "input_shape": [
+        1,
+        512,
+        5,
+        8,
+        8
+      ],
+      "output_shape": [
+        1,
+        512,
+        3,
+        8,
+        8
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 1358954496,
+      "eligible": true,
+      "complete_regions": 4,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        512,
+        5,
+        10,
+        10
+      ],
+      "arrays": "call016.npz",
+      "arrays_sha256": "39f729acf587ee081b2fb3cc6d60d5059cdf90c2e7e1dd8f3e0cbccb374d7e24",
+      "samples": 4,
+      "weight_sha256": "ba850c97ce923f9cb4f32821cfa18e01c29567c5cfaaac64aa81d5c590907709",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.0.resnets.2.conv2.conv",
+      "input_shape": [
+        1,
+        512,
+        5,
+        8,
+        8
+      ],
+      "output_shape": [
+        1,
+        512,
+        3,
+        8,
+        8
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 1358954496,
+      "eligible": true,
+      "complete_regions": 4,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        512,
+        5,
+        10,
+        10
+      ],
+      "arrays": "call017.npz",
+      "arrays_sha256": "aebeca12aae96afb0d26eaea3b64e9e5ac5b3726fe4f5a57fe317f6c15d5ca05",
+      "samples": 4,
+      "weight_sha256": "5f054035a098d3eee73461768e1e9680c0bb6b911f014d448bdb1d62b833d00f",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.0.resnets.3.conv1.conv",
+      "input_shape": [
+        1,
+        512,
+        5,
+        8,
+        8
+      ],
+      "output_shape": [
+        1,
+        512,
+        3,
+        8,
+        8
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 1358954496,
+      "eligible": true,
+      "complete_regions": 4,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        512,
+        5,
+        10,
+        10
+      ],
+      "arrays": "call018.npz",
+      "arrays_sha256": "200e486e7a909d9a8755dabb50ee47dd75898d2a0ffdaae8243248a8a06dea0e",
+      "samples": 4,
+      "weight_sha256": "b71e8dd78ebc574393d25815154b8e9cc38f7ff9a6a4285b4735b4b0cf7afb00",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.0.resnets.3.conv2.conv",
+      "input_shape": [
+        1,
+        512,
+        5,
+        8,
+        8
+      ],
+      "output_shape": [
+        1,
+        512,
+        3,
+        8,
+        8
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 1358954496,
+      "eligible": true,
+      "complete_regions": 4,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        512,
+        5,
+        10,
+        10
+      ],
+      "arrays": "call019.npz",
+      "arrays_sha256": "5bb54d54a5ce4c840e099d8e9bc463fa40eebb4ce5aa2a1213baf76888c60b9c",
+      "samples": 4,
+      "weight_sha256": "7bb2e632f6f761407c36252184c400577ada6bf9d08e4600be92ee909adf1c6f",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.0.resnets.4.conv1.conv",
+      "input_shape": [
+        1,
+        512,
+        5,
+        8,
+        8
+      ],
+      "output_shape": [
+        1,
+        512,
+        3,
+        8,
+        8
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 1358954496,
+      "eligible": true,
+      "complete_regions": 4,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        512,
+        5,
+        10,
+        10
+      ],
+      "arrays": "call020.npz",
+      "arrays_sha256": "4291ff2948632cda77e5a945c2db55f7c52d97d72a4178e6dbc8edf41e85a34e",
+      "samples": 4,
+      "weight_sha256": "463bbf8bf517882bef733c9f8bc8848d9897b5402a98737827e0c7be18797d37",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.0.resnets.4.conv2.conv",
+      "input_shape": [
+        1,
+        512,
+        5,
+        8,
+        8
+      ],
+      "output_shape": [
+        1,
+        512,
+        3,
+        8,
+        8
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 1358954496,
+      "eligible": true,
+      "complete_regions": 4,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        512,
+        5,
+        10,
+        10
+      ],
+      "arrays": "call021.npz",
+      "arrays_sha256": "785c97c6161efed48f1cf6b977bd7959d74c1549ae5f1e29e30eac4cc7e7a2c8",
+      "samples": 4,
+      "weight_sha256": "59ffa7758a73e09cb1f3b388a9ae97f783c277c5dec2437bc0c4aff2f2cc90e8",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.1.upsamplers.0.conv.conv",
+      "input_shape": [
+        1,
+        512,
+        5,
+        8,
+        8
+      ],
+      "output_shape": [
+        1,
+        2048,
+        3,
+        8,
+        8
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 5435817984,
+      "eligible": true,
+      "complete_regions": 4,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        512,
+        5,
+        10,
+        10
+      ],
+      "arrays": "call022.npz",
+      "arrays_sha256": "63c4d5628459fa9ffff732a42d610eb0b84afe7a91c2fb7d2d72dfec2878c5f4",
+      "samples": 4,
+      "weight_sha256": "6bb7e8b112874c43750073f94c6a4cddd6a432947de9dc1b24ec0bbeefc72b05",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv1.conv",
+      "input_shape": [
+        1,
+        256,
+        7,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        256,
+        5,
+        16,
+        16
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 2264924160,
+      "eligible": true,
+      "complete_regions": 32,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        256,
+        7,
+        18,
+        18
+      ],
+      "arrays": "call023.npz",
+      "arrays_sha256": "efc36d41c6808d10c801a8188d1c68f896b6e0847e76721b41111c1e25988c79",
+      "samples": 8,
+      "weight_sha256": "3103b366ef774692b94d6869ddcddd736f77c36b245cf17be21b24c7e4f8a437",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.1.resnets.0.conv2.conv",
+      "input_shape": [
+        1,
+        256,
+        7,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        256,
+        5,
+        16,
+        16
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 2264924160,
+      "eligible": true,
+      "complete_regions": 32,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        256,
+        7,
+        18,
+        18
+      ],
+      "arrays": "call024.npz",
+      "arrays_sha256": "3536e1c2f9c081d0f467d764b8c988fceb16ff24fb03c55554cd7e182b5af3c6",
+      "samples": 8,
+      "weight_sha256": "512e03df64f04a6cc04de006f19a1f3994c76a29ce41b78a278bb89b4daca806",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv1.conv",
+      "input_shape": [
+        1,
+        256,
+        7,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        256,
+        5,
+        16,
+        16
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 2264924160,
+      "eligible": true,
+      "complete_regions": 32,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        256,
+        7,
+        18,
+        18
+      ],
+      "arrays": "call025.npz",
+      "arrays_sha256": "d9f147523880b6805e070aae84617a11564edc7f87d0312936166a6eacc67f28",
+      "samples": 8,
+      "weight_sha256": "7eba71b2ed63acf1fff288a17b5bddb8e47c00b297f97cf8f93493f254a47f11",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.1.resnets.1.conv2.conv",
+      "input_shape": [
+        1,
+        256,
+        7,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        256,
+        5,
+        16,
+        16
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 2264924160,
+      "eligible": true,
+      "complete_regions": 32,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        256,
+        7,
+        18,
+        18
+      ],
+      "arrays": "call026.npz",
+      "arrays_sha256": "f18239ca20bd85de532575c298bb47221a7680ef5c714f41d5576ebf5475e6c7",
+      "samples": 8,
+      "weight_sha256": "10472d999b8a0489d035e38ce4db0547d4bb1cc21afcec86b8e0b397c196627f",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv1.conv",
+      "input_shape": [
+        1,
+        256,
+        7,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        256,
+        5,
+        16,
+        16
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 2264924160,
+      "eligible": true,
+      "complete_regions": 32,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        256,
+        7,
+        18,
+        18
+      ],
+      "arrays": "call027.npz",
+      "arrays_sha256": "74bcfc9b8ea19a6ad7769ea8db955f5acd9616b1014dc566eefe285091bfa3d5",
+      "samples": 8,
+      "weight_sha256": "1ec6a7f53d8048d56860908f9483a99a0bf07a2e0bf033f6e6b2eba23c0472a8",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.1.resnets.2.conv2.conv",
+      "input_shape": [
+        1,
+        256,
+        7,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        256,
+        5,
+        16,
+        16
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 2264924160,
+      "eligible": true,
+      "complete_regions": 32,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        256,
+        7,
+        18,
+        18
+      ],
+      "arrays": "call028.npz",
+      "arrays_sha256": "eefeeec2e675466343b2ce9766f799985a535aa1d52b234de8d50f201995c8ba",
+      "samples": 8,
+      "weight_sha256": "610756af1aef67f6104740a5bdfc0351345e235979336681af02aa469852fb0b",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.1.resnets.3.conv1.conv",
+      "input_shape": [
+        1,
+        256,
+        7,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        256,
+        5,
+        16,
+        16
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 2264924160,
+      "eligible": true,
+      "complete_regions": 32,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        256,
+        7,
+        18,
+        18
+      ],
+      "arrays": "call029.npz",
+      "arrays_sha256": "2f2da160ad41b84ae2aa09c54ae2d924d93ca31746869bba7851139a65634ecd",
+      "samples": 8,
+      "weight_sha256": "32c74b17834387eb523cdb77358e4836f250c574ceb0c76d45cd6daa95cd40eb",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.1.resnets.3.conv2.conv",
+      "input_shape": [
+        1,
+        256,
+        7,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        256,
+        5,
+        16,
+        16
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 2264924160,
+      "eligible": true,
+      "complete_regions": 32,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        256,
+        7,
+        18,
+        18
+      ],
+      "arrays": "call030.npz",
+      "arrays_sha256": "ae355af57626925aea026fc49c9b5d0e4943f821c0dcbcb1b1d394fee9074d4a",
+      "samples": 8,
+      "weight_sha256": "c83d13299d10d936c7d7672ab4169132604198ccfc35aee4a16b54a002b57143",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.1.resnets.4.conv1.conv",
+      "input_shape": [
+        1,
+        256,
+        7,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        256,
+        5,
+        16,
+        16
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 2264924160,
+      "eligible": true,
+      "complete_regions": 32,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        256,
+        7,
+        18,
+        18
+      ],
+      "arrays": "call031.npz",
+      "arrays_sha256": "7e7f70e333859c556ec991de6c91b327b934949a9fcbf5c5bc35cfbf3091851b",
+      "samples": 8,
+      "weight_sha256": "1f42c235ac9f9170be05aeb726cb410bf8516c9c56f6e8d79630238408ac28a0",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.1.resnets.4.conv2.conv",
+      "input_shape": [
+        1,
+        256,
+        7,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        256,
+        5,
+        16,
+        16
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 2264924160,
+      "eligible": true,
+      "complete_regions": 32,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        256,
+        7,
+        18,
+        18
+      ],
+      "arrays": "call032.npz",
+      "arrays_sha256": "745819f3d87fae7e0e3642733d7421592c85aa45f542cd6915c4c826d91ba423",
+      "samples": 8,
+      "weight_sha256": "e2fe34a7942bd188111e53a4b8f649192f27dbc62f2445cf723b1a9ffd3dc3ef",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.2.upsamplers.0.conv.conv",
+      "input_shape": [
+        1,
+        256,
+        7,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        5,
+        16,
+        16
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 9059696640,
+      "eligible": true,
+      "complete_regions": 32,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        256,
+        7,
+        18,
+        18
+      ],
+      "arrays": "call033.npz",
+      "arrays_sha256": "c1bce448638a3460fa31546e23881729ce49c7eef4065e1d517312c810c389c6",
+      "samples": 8,
+      "weight_sha256": "826c322006d4c9037c69539b566ac29a1234d3a7c3694079b1ecca3d59076d83",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv1.conv",
+      "input_shape": [
+        1,
+        128,
+        11,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        128,
+        9,
+        32,
+        32
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 4076863488,
+      "eligible": true,
+      "complete_regions": 256,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        128,
+        11,
+        34,
+        34
+      ],
+      "arrays": "call034.npz",
+      "arrays_sha256": "d3282dad8d8aca9372000a3e675a153f03eda505717c2810e57817273aee6585",
+      "samples": 8,
+      "weight_sha256": "944d25103e5d8aab6c9ee668770314f00ffc2aa4f2bd598fa18a3833d348aead",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.2.resnets.0.conv2.conv",
+      "input_shape": [
+        1,
+        128,
+        11,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        128,
+        9,
+        32,
+        32
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 4076863488,
+      "eligible": true,
+      "complete_regions": 256,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        128,
+        11,
+        34,
+        34
+      ],
+      "arrays": "call035.npz",
+      "arrays_sha256": "7ea0f426835a3c64a24e9c8da5d0cc2d1da25d6a489ff0d6703f092326e60e3a",
+      "samples": 8,
+      "weight_sha256": "ce3d03027730496dcd4411e08927d601ccb7768747fe7e38db1288f1f6485f6a",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv1.conv",
+      "input_shape": [
+        1,
+        128,
+        11,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        128,
+        9,
+        32,
+        32
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 4076863488,
+      "eligible": true,
+      "complete_regions": 256,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        128,
+        11,
+        34,
+        34
+      ],
+      "arrays": "call036.npz",
+      "arrays_sha256": "ed619681d33bd844993f15be5351be216810e0d531357945b6b9fd5c01e94cdc",
+      "samples": 8,
+      "weight_sha256": "7d2e6cc9043cf3410042fd7e969a47b320e3cfe505636ac78f343553fb0a645d",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.2.resnets.1.conv2.conv",
+      "input_shape": [
+        1,
+        128,
+        11,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        128,
+        9,
+        32,
+        32
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 4076863488,
+      "eligible": true,
+      "complete_regions": 256,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        128,
+        11,
+        34,
+        34
+      ],
+      "arrays": "call037.npz",
+      "arrays_sha256": "610988cef3d1d3faeacff56af50e65ba9f5eb4d928fe90ceb5d4c4623a919197",
+      "samples": 8,
+      "weight_sha256": "db5cb775b3598f05a737c32ed2a53dc200f36232673112a6e2a7f59f317543df",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv1.conv",
+      "input_shape": [
+        1,
+        128,
+        11,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        128,
+        9,
+        32,
+        32
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 4076863488,
+      "eligible": true,
+      "complete_regions": 256,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        128,
+        11,
+        34,
+        34
+      ],
+      "arrays": "call038.npz",
+      "arrays_sha256": "364c3b87a0c378f4bb2edfcfd781840429fa5b7c5ca24fc759029e005781533c",
+      "samples": 8,
+      "weight_sha256": "7b0fbc2f3bc021aace23918ef1eb61e9e58af19de02781a420537d8c2df3b237",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.2.resnets.2.conv2.conv",
+      "input_shape": [
+        1,
+        128,
+        11,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        128,
+        9,
+        32,
+        32
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 4076863488,
+      "eligible": true,
+      "complete_regions": 256,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        128,
+        11,
+        34,
+        34
+      ],
+      "arrays": "call039.npz",
+      "arrays_sha256": "89bccb44c22acfd3feb5c7fad6d3dbd31f3eb617f4c83b78c4e9769ffeac5cfc",
+      "samples": 8,
+      "weight_sha256": "8c69f580d4f3522889970bb82d8c1e766b23949e674158b371dc4ec265e803aa",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.2.resnets.3.conv1.conv",
+      "input_shape": [
+        1,
+        128,
+        11,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        128,
+        9,
+        32,
+        32
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 4076863488,
+      "eligible": true,
+      "complete_regions": 256,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        128,
+        11,
+        34,
+        34
+      ],
+      "arrays": "call040.npz",
+      "arrays_sha256": "b4aa26b2bb5ff6a8bb29d97720a6a91d6f510b7d3deb5ee56e2c8782bca2be15",
+      "samples": 8,
+      "weight_sha256": "15d16dfb660a954798c4e2c6667217a715596d447e5e908edb6f20f93df4a68f",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.2.resnets.3.conv2.conv",
+      "input_shape": [
+        1,
+        128,
+        11,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        128,
+        9,
+        32,
+        32
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 4076863488,
+      "eligible": true,
+      "complete_regions": 256,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        128,
+        11,
+        34,
+        34
+      ],
+      "arrays": "call041.npz",
+      "arrays_sha256": "3c9c614cb171c03a3c2dbbf260145866f59d3f596657403dbdeff5ec29dbad42",
+      "samples": 8,
+      "weight_sha256": "729013084926558e10a1db074e0e6d11abd4d721040475ade5287f3c6aa2c62f",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.2.resnets.4.conv1.conv",
+      "input_shape": [
+        1,
+        128,
+        11,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        128,
+        9,
+        32,
+        32
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 4076863488,
+      "eligible": true,
+      "complete_regions": 256,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        128,
+        11,
+        34,
+        34
+      ],
+      "arrays": "call042.npz",
+      "arrays_sha256": "1e0038d5df18c3fe715a853e76ec26dd4de9c82814f0c311065938ed423ef32d",
+      "samples": 8,
+      "weight_sha256": "eaad73951c1fd6e45420c3a7ed5a008e8480ae8f6f049991af0bcdb4a901a7f7",
+      "bias_present": true
+    },
+    {
+      "layer": "up_blocks.2.resnets.4.conv2.conv",
+      "input_shape": [
+        1,
+        128,
+        11,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        128,
+        9,
+        32,
+        32
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 4076863488,
+      "eligible": true,
+      "complete_regions": 256,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        128,
+        11,
+        34,
+        34
+      ],
+      "arrays": "call043.npz",
+      "arrays_sha256": "e297b48f59f20d4cd4810254e6cff4d7e802aeb9c219fbaf0f7b479a1d3f8993",
+      "samples": 8,
+      "weight_sha256": "ba8001b47b49e040b63885ea14ca8d5f12785cf6942c8328397c9c86459edcd8",
+      "bias_present": true
+    },
+    {
+      "layer": "conv_out.conv",
+      "input_shape": [
+        1,
+        128,
+        11,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        48,
+        9,
+        32,
+        32
+      ],
+      "kernel": [
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "module_padding": [
+        0,
+        1,
+        1
+      ],
+      "padding_mode": "zeros",
+      "macs": 1528823808,
+      "eligible": true,
+      "complete_regions": 256,
+      "unpaired_frames": 1,
+      "spatial_tail": [
+        0,
+        0
+      ],
+      "padded_source_shape": [
+        1,
+        128,
+        11,
+        34,
+        34
+      ],
+      "arrays": "call044.npz",
+      "arrays_sha256": "da0411e4740181206c0700802d955f5f786f103893714f9f85ac7931379cd184",
+      "samples": 8,
+      "weight_sha256": "8e4b078eeebd5ab0fc02e42734d0668ea046db35333d3c7eb9c3043f2079bbaf",
+      "bias_present": true
+    }
+  ],
+  "limitations": [
+    "One resized media-test clip is not representative generative-task quality.",
+    "No optimization is applied; recorded activation regions are bounded deterministic samples.",
+    "This pinned LTX decoder is noncausal; repeated temporal-edge padding is performed by its parent modules.",
+    "Only complete2x4x4output regions are sampled; unpaired frames/spatial tails are recorded, not silently accelerated.",
+    "Native BF16 GPU arithmetic and software memory are not target-chip cycles/energy."
+  ],
+  "baseline": {
+    "arrays": "baseline.npz",
+    "sha256": "cf015e3af8840c95f36daf1d517dd7da19462dbb0cd50a1791bf8ea41fe60ad6",
+    "latent_shape": [
+      1,
+      128,
+      2,
+      4,
+      4
+    ],
+    "output_shape": [
+      1,
+      3,
+      9,
+      128,
+      128
+    ]
+  },
+  "capture_matches_native": true,
+  "native_dense_macs": 105828581376,
+  "sampled_calls": 45,
+  "cuda_peak_allocated_bytes": 2972256768
+}
