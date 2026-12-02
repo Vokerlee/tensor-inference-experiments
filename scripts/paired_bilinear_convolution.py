@@ -20,6 +20,7 @@ def convolution(
     tile_batch=64,
     padding=1,
     shared_plan=None,
+    stream_plan=None,
 ):
     reference = next(iter(families.values())).weights
     totals = {
@@ -70,12 +71,19 @@ def convolution(
             shared_receiver={},
         )
     decisions = {}
+    if stream_plan is not None:
+        totals["inverse_schedule"] = "plane-spatial"
     epoch = 0
 
     def consume(patches):
         nonlocal epoch
         output, stats, current = evaluate(
-            patches, families, mode=mode, margin=margin, shared_plan=shared_plan
+            patches,
+            families,
+            mode=mode,
+            margin=margin,
+            shared_plan=shared_plan,
+            stream_plan=stream_plan,
         )
         for key in (
             "regions",
@@ -116,6 +124,13 @@ def convolution(
             ledger[key] = (
                 max(ledger.get(key, 0), value)
                 if key.startswith("maximum_")
+                or key
+                in (
+                    "explicit_result_buffer_upper_bound_bytes",
+                    "proposed_int8_argument_panel_bytes",
+                    "proposed_int8_result_panel_bound_bytes",
+                    "materialized_return_output_bytes",
+                )
                 else ledger.get(key, 0) + value
             )
         epoch += 1
