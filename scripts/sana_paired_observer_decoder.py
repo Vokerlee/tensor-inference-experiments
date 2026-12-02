@@ -18,6 +18,7 @@ from paired_filter_context import routed
 from paired_integer_observer import FORMATS as INTEGER_FORMATS
 from sana_bilinear_decoder import SOURCES as BASELINE_SOURCES
 from sana_decoder_feedback import metrics
+from shared_decoder_comparison import compare as compare_shared
 from winograd_decoder_pilot import eligible
 from winograd_streaming import use_product_backend
 
@@ -36,6 +37,10 @@ SOURCES = tuple(
                 "paired_error_metadata.py",
                 "paired_integer_observer.py",
                 "coefficient_codecs.py",
+                "encoded_weight_bank.py",
+                "shared_encoded_products.py",
+                "paired_shared_weights.py",
+                "shared_decoder_comparison.py",
             )
         )
     )
@@ -127,10 +132,20 @@ def main():
     parser.add_argument("--fixed-controls", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--observer-formats", nargs="+", default=["dyadic3", "pot"])
+    parser.add_argument(
+        "--shared-weight-control",
+        action="store_true",
+        help="also run each auto case with verified shared RHS codes and row fusion",
+    )
     args = parser.parse_args()
     if min(args.count, args.tile_batch) < 1:
         parser.error("positive count and tile batch required")
-    cases = selected_cases(args.observer_formats)
+    cases = [(*case, False) for case in selected_cases(args.observer_formats)]
+    if args.shared_weight_control:
+        cases.extend(
+            ("auto-r1-" + format + "-shared-bank", "auto", format, True)
+            for format in args.observer_formats
+        )
     if revision(ROOT)["dirty"] or revision(ENGINE)["dirty"]:
         raise ValueError("committed clean sources required")
     torch.set_num_threads(4)
@@ -201,13 +216,16 @@ def main():
             "margin": 1,
             "formats": args.observer_formats,
             "zero_aware": True,
+            "shared_weight_control": args.shared_weight_control,
             "TF32": False,
         },
         "limitations": [
             "Known filters and a low-rank/block-diagonal surrogate; no strict local-error guarantee",
             "Live source encodings and both observers are charged; only selected receiving products execute",
             "Weight-only FP64 preparation and the source-scale numerical oracle are not finite hardware implementations",
-            "POT/dyadic metadata decodes to FP32; integer metadata executes in INT64 with FP32 group postscaling; sharing is disabled",
+            "POT/dyadic metadata decodes to FP32; integer metadata executes in INT64 with FP32 group postscaling; observer descriptors are not shared",
+            "Optional shared-bank cases verify code aliases but retain original scales/factors; gather/copy counters are explicit",
+            "Conditional shared RHS programming assumes cold residency per current tile batch; it is not measured chip traffic or energy",
             "E7 reuses quantizer normalization but its subtraction/rounding/conversion and storage remain charged",
             "Logical materialization counters do not prove2MiB buffer fit or a bank schedule",
             "CUDA execution is not target timing/energy; reused native inputs are not pristine holdout task quality",
@@ -230,7 +248,7 @@ def main():
     if not layers:
         raise ValueError("no eligible decoder convolutions")
     contexts = {"original": lambda row: nullcontext()}
-    for label, mode, format in cases:
+    for label, mode, format, shared in cases:
         contexts[label] = partial(
             routed,
             layers,
@@ -240,6 +258,7 @@ def main():
             tile_batch=args.tile_batch,
             output=args.output,
             zero_aware=True,
+            shared_weights=shared,
         )
 
     def decode(values):
@@ -260,6 +279,8 @@ def main():
         report["fixed_control_comparisons"] = compare_fixed(
             fixed, args.fixed_controls, report
         )
+        if args.shared_weight_control:
+            report["shared_bank_comparisons"] = compare_shared(report, args.output)
     except Exception:
         report["status"] = "invalid"
         write_json(args.output / "report.json", report)
