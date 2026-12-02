@@ -1,0 +1,1607 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "checks/bitchecked-audit-128.json",
+      "archive": "checks/bitchecked-audit-128.json",
+      "bytes": 12955,
+      "sha256": "c79ef5ecf1da232e0d86972d890c38c92e1700d342ff6d0e74355c5feca89aa1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/bitchecked-audit-256.json",
+      "archive": "checks/bitchecked-audit-256.json",
+      "bytes": 12981,
+      "sha256": "8173d714da5bc43d8aa777ac611f5161e7e9d567c77b229a43727ce087024771",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/bitchecked-regression-128.json",
+      "archive": "checks/bitchecked-regression-128.json",
+      "bytes": 459,
+      "sha256": "1c043d2519b67a9cf79b6a01de2048491e0f6ebf76d7a95b2636001f8a203b84",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/bitchecked-regression-256.json",
+      "archive": "checks/bitchecked-regression-256.json",
+      "bytes": 459,
+      "sha256": "1810597f7c981266b46fbc79340d3ff3f1a80ef55f8bb8606c81379715ab9a9d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/bitchecked-regression-source.py",
+      "archive": "checks/bitchecked-regression-source.py",
+      "bytes": 2246,
+      "sha256": "3e455afb3a5d38f588f2d1e991d7501a14b9325556756a1cdacad5abb2395372",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/native-capture-audit-128.json",
+      "archive": "checks/native-capture-audit-128.json",
+      "bytes": 12955,
+      "sha256": "a29d01d2b4b441bc2904b63da2beb11eabad454630439296518301b259af9668",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/native-capture-audit-256.json",
+      "archive": "checks/native-capture-audit-256.json",
+      "bytes": 12981,
+      "sha256": "806b5a96697930bafb2747296606eaa2dc9c929aefd483ac15167fed8bac98e7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/original-native256-report.json",
+      "archive": "checks/original-native256-report.json",
+      "bytes": 58539,
+      "sha256": "04ca1c1e8a1bedfceccfbd840888047cdc79674139c44e77e7ecc88d0cf26ba2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/original-regression-128.json",
+      "archive": "checks/original-regression-128.json",
+      "bytes": 459,
+      "sha256": "de404c5b61295237b01cea1363646fa54da3eb6127dea6fd1e5cb112d2a30d83",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/original-regression-256.json",
+      "archive": "checks/original-regression-256.json",
+      "bytes": 459,
+      "sha256": "a57997067e0706c1ae9b47b640a49340d6e2838e3ff0b3f4f76db041f19bce5a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/original-regression-source.py",
+      "archive": "checks/original-regression-source.py",
+      "bytes": 2074,
+      "sha256": "04165740e9f7265ee43725bf16df75e27722abdb420a40ae1d61b32779b05034",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/weight-restoration.json",
+      "archive": "checks/weight-restoration.json",
+      "bytes": 11404,
+      "sha256": "8cf724e43903828617dd82771bcb1d049acfe41b2e84c982006d1d5c78febf0b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/ltx-bitchecked-native128-20261202.log",
+      "archive": "logs/ltx-bitchecked-native128-20261202.log",
+      "bytes": 2301,
+      "sha256": "222f8333717a4b31cc56b9fc7865e4ec681e1896417112bc286bc0c34e465264",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/ltx-bitchecked-native128-audit-20261202.log",
+      "archive": "logs/ltx-bitchecked-native128-audit-20261202.log",
+      "bytes": 643,
+      "sha256": "f9f239513d75f855667df6c95b5829b8be69ce706fd58c14a1c97ab3da569ff5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/ltx-bitchecked-native256-20261202.log",
+      "archive": "logs/ltx-bitchecked-native256-20261202.log",
+      "bytes": 2301,
+      "sha256": "fbd27c13c0854f277512218e0dd55f61c0a1bada12451eff8dddbeb5537e6d5d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/ltx-bitchecked-native256-audit-20261202.log",
+      "archive": "logs/ltx-bitchecked-native256-audit-20261202.log",
+      "bytes": 664,
+      "sha256": "69b699b1f5e540456ca0e2ff9076c072fc606eb218c643fa192f805055b1a0ce",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/ltx-portable-native128-20261202.log",
+      "archive": "logs/ltx-bitchecked-native128-20261202.log",
+      "bytes": 2301,
+      "sha256": "222f8333717a4b31cc56b9fc7865e4ec681e1896417112bc286bc0c34e465264",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/ltx-portable-native128-audit-20261202.log",
+      "archive": "logs/ltx-bitchecked-native128-audit-20261202.log",
+      "bytes": 643,
+      "sha256": "f9f239513d75f855667df6c95b5829b8be69ce706fd58c14a1c97ab3da569ff5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/ltx-portable-native256-20261202.log",
+      "archive": "logs/ltx-bitchecked-native256-20261202.log",
+      "bytes": 2301,
+      "sha256": "fbd27c13c0854f277512218e0dd55f61c0a1bada12451eff8dddbeb5537e6d5d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/ltx-portable-native256-audit-20261202.log",
+      "archive": "logs/ltx-bitchecked-native256-audit-20261202.log",
+      "bytes": 664,
+      "sha256": "69b699b1f5e540456ca0e2ff9076c072fc606eb218c643fa192f805055b1a0ce",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "logs/weight-restoration.log",
+      "archive": "logs/weight-restoration.log",
+      "bytes": 902,
+      "sha256": "fe2ffafecbc3ac10175033340619f06a4644ea9063d593d2f183d9f349abdd02",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/baseline.npz",
+      "archive": "ltx-bitchecked-native128-20261202/baseline.npz",
+      "bytes": 1176038,
+      "sha256": "cf015e3af8840c95f36daf1d517dd7da19462dbb0cd50a1791bf8ea41fe60ad6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/bear.mp4",
+      "archive": "ltx-bitchecked-native128-20261202/bear.mp4",
+      "bytes": 41358,
+      "sha256": "aa2786362e3d61646390ba23cb0639b6ae9c9f48b58a882a7622d94c8afe7fe1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call000.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call000.npz",
+      "bytes": 75882,
+      "sha256": "5a67892039c5e7518c629e35a9007fdf3aca137671ddfb48c853f1a050afd382",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call001.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call001.npz",
+      "bytes": 145812,
+      "sha256": "fbb7110414af211386541c8d08e5b4d597fab8a7ec252ffefbeaa694da3fad33",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call002.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call002.npz",
+      "bytes": 136719,
+      "sha256": "bf5018af71c7bf537cdaa1ad0dd1c5c1daea7af3fd82f574970853bebc01be25",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call003.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call003.npz",
+      "bytes": 145729,
+      "sha256": "18011a2ecd2e3acb9a1838f53613f7f0cc8acf68ad9b044b964de81a26f724f1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call004.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call004.npz",
+      "bytes": 139174,
+      "sha256": "95d3f58382ac3b991258e8544ad24a442c977b98f89430105d4ff165dbeb6dab",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call005.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call005.npz",
+      "bytes": 145635,
+      "sha256": "916ea4bd8a59df04b0e713f0c254f38dced6d9b1a2b7404a670c2b13e22a105c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call006.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call006.npz",
+      "bytes": 137786,
+      "sha256": "2f71b5fbef8173980499a1b38bd554bb66d01fc5fc5a2effa03889aaa6a337d6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call007.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call007.npz",
+      "bytes": 145716,
+      "sha256": "ce9cd5ca011e251438d2025dec7235464981a970d1085f2dc4195e53c4068070",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call008.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call008.npz",
+      "bytes": 136747,
+      "sha256": "f0bc5b56c26ed40b90b222f38452a725f8c2b86ddf55e705668e28eb0c930733",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call009.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call009.npz",
+      "bytes": 145919,
+      "sha256": "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call010.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call010.npz",
+      "bytes": 133667,
+      "sha256": "e75909482ef3be1a79c6283821fc80608769b8e22763cb422ee5a31dc2e3db29",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call011.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call011.npz",
+      "bytes": 337559,
+      "sha256": "a2eb286db56add435a247cc72590803df7c27f50085d7a91584887e8d4c962d1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call012.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call012.npz",
+      "bytes": 439935,
+      "sha256": "53b1f492966fe053eb18073c9c568a83b3738cfeba55944475914be91ca2a974",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call013.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call013.npz",
+      "bytes": 449176,
+      "sha256": "ea6d0a6ebddc4953aa6777d1011257038bfad6340d9572d17bb112652a18c0fa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call014.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call014.npz",
+      "bytes": 444176,
+      "sha256": "d87cb58d1d8637aa68b7a2fb06a98ae9567c4aef5857bfd49205ee418f701c52",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call015.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call015.npz",
+      "bytes": 450532,
+      "sha256": "20b183c3f29d9b49ab7fa00f940b2b46bdc043e2aee1ddef9b1e458c5036fc85",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call016.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call016.npz",
+      "bytes": 437988,
+      "sha256": "b1e6976b109652bd10a658aead1bfc80333b11785fed138a96f9375f985152a1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call017.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call017.npz",
+      "bytes": 446864,
+      "sha256": "384fd5bbe6725eec6644ba2f18ff0288c1378c957fcb09a598dd59d07f4c2e05",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call018.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call018.npz",
+      "bytes": 441452,
+      "sha256": "81f8e13750e1af5ed38299bdfcf649df4e452cacecfcb69868e022699a712f56",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call019.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call019.npz",
+      "bytes": 453025,
+      "sha256": "b851a4a702452cf08f920aee5d22c600b6d4df710d564deb03f6ddaf163b8086",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call020.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call020.npz",
+      "bytes": 427734,
+      "sha256": "0f4702eb2cb2ae702b440653b22bd90c05cc3617f3ae3d3bf35cfef327bb6594",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call021.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call021.npz",
+      "bytes": 446732,
+      "sha256": "d78e5a9e9220b81e7dfe9f8545c6ea127da3b7523fef38cca1edc1bd3dcf030b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call022.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call022.npz",
+      "bytes": 830594,
+      "sha256": "1918229377c2d23c3b84d8874fa6bc27c5e76b8dd708cce101bd8c589df23dfa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call023.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call023.npz",
+      "bytes": 539855,
+      "sha256": "0727b02fc54a7a275ad53062ebadfdf4bfd51fa94e8f0cb0abdb963d80aa654c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call024.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call024.npz",
+      "bytes": 532813,
+      "sha256": "c0a106957fdbfda1be5b8b8507a39573c5ad6f85262bc8806f93bbfc3cb63cd5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call025.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call025.npz",
+      "bytes": 543833,
+      "sha256": "71a06f0c32738a7b7ff1dd59446fcea9658699c99e81f53dd2e766049785aa64",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call026.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call026.npz",
+      "bytes": 529636,
+      "sha256": "fdd4e65c79bacec1b9fc7bb4e22c0d769eeb5d2c094b60278217ba8549e85bc5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call027.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call027.npz",
+      "bytes": 543326,
+      "sha256": "0aa331992c4e893145d0c16945dc2f1bdfc5fb15d91f4bcd12f7bdac5cee33e3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call028.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call028.npz",
+      "bytes": 526477,
+      "sha256": "f24a00522411f7e2f3ffdc80f59841e75168f246447e43271a7166a7eecb10e7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call029.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call029.npz",
+      "bytes": 541706,
+      "sha256": "8e43d7bd7881916e5b6ba24fe2f3ed80dd7c0c1735f6610ee8f7684eef3eb15f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call030.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call030.npz",
+      "bytes": 513198,
+      "sha256": "66a959b9b9aa25e2f9062e13b0efd719a4c29369eb501b67c2c720cc6b44ce28",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call031.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call031.npz",
+      "bytes": 542774,
+      "sha256": "c9a3f16e74c76df8c11da199aa99ac2d3dc4f48487f4b6d33336e2f35aac0ce5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call032.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call032.npz",
+      "bytes": 515656,
+      "sha256": "857d605f89421ce66b77c2da085c8c38b22a695009ad5da977f8c565f4b79084",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call033.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call033.npz",
+      "bytes": 926221,
+      "sha256": "de05643fd586a077ef45352321dd8a5967721d71ded450842ec213152b99792d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call034.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call034.npz",
+      "bytes": 296117,
+      "sha256": "89c5766d3acfb2884454f8a1cb4381ed51f66e841aaa26173f0f3fdde8942364",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call035.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call035.npz",
+      "bytes": 291562,
+      "sha256": "75d9acd120c6ca8ef95578c7c0834b42597f29c9894b66dc91d40593f3667f8c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call036.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call036.npz",
+      "bytes": 295928,
+      "sha256": "a130c4e85d032a4a8a062e31720180a0c66592518f37ac92d033b8595a0577d5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call037.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call037.npz",
+      "bytes": 290785,
+      "sha256": "74a719a90bc13cdb29efaed6f0fcfa55f4d0ecee2912a9865d1b8478eac574a4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call038.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call038.npz",
+      "bytes": 296885,
+      "sha256": "0fecfc5047c1db46e40dacec11867ad627c0ae97b8de58e8e076b95cecc62edd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call039.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call039.npz",
+      "bytes": 292554,
+      "sha256": "81d0d7aced230b01a4223da34d859469b90847928e6fee3a19f6435652afa3eb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call040.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call040.npz",
+      "bytes": 299407,
+      "sha256": "1e443c6ebe82f17a924662db3a9b314c6c91af185b811ed7b2c43294ac019ba7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call041.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call041.npz",
+      "bytes": 293109,
+      "sha256": "e77e843f89dd16c6a5a50acda328e4b5114150dd19e6c31f5b5b02090fcfd12d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call042.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call042.npz",
+      "bytes": 299463,
+      "sha256": "ace4cd079b9632f20650f9fcd658e9336a003ac9f065f9d4dd52c265cbd05c36",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call043.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call043.npz",
+      "bytes": 287138,
+      "sha256": "4a17c739c5db6a3ac4ceb2f1ab2d487e5726d6e426cbda04b32e1b693253cf39",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/call044.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call044.npz",
+      "bytes": 260937,
+      "sha256": "ac5bb9701681ad27cb5dd55f720f061cbc5bb34269f370fe56127914709850a4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/frames.rgb",
+      "archive": "ltx-bitchecked-native128-20261202/frames.rgb",
+      "bytes": 1769472,
+      "sha256": "fe476ecef732208e7f6574a46d547f38e7c22f80233044b81956b9837ab75e52",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/installed_autoencoder_kl_ltx.py",
+      "archive": "ltx-bitchecked-native128-20261202/installed_autoencoder_kl_ltx.py",
+      "bytes": 64433,
+      "sha256": "190108cb99ae5d49ddc18447e2394215441a9db8225021cb35a12755c2f6f3a8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native128-20261202/source.json",
+      "archive": "ltx-bitchecked-native128-20261202/source.json",
+      "bytes": 300,
+      "sha256": "d30a7dcb010847234efe2f14fac4962bd66c03139b74b7d338f5703bf70373fc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/baseline.npz",
+      "archive": "ltx-bitchecked-native256-20261202/baseline.npz",
+      "bytes": 4237844,
+      "sha256": "abfd580c710a493cd93642afda75290810915fbe9d346b8fc6bd010a9b1a2543",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/bear.mp4",
+      "archive": "ltx-bitchecked-native128-20261202/bear.mp4",
+      "bytes": 41358,
+      "sha256": "aa2786362e3d61646390ba23cb0639b6ae9c9f48b58a882a7622d94c8afe7fe1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call000.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call000.npz",
+      "bytes": 310192,
+      "sha256": "a491b2c078f02dcc33a3489deb43fe94c86358e38e66d85a725d3aea61c1ab96",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call001.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call001.npz",
+      "bytes": 713089,
+      "sha256": "381e11d5526548f202b248dc0b6fc86bcc4c5660ca0b68f674c8b467c0c62edd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call002.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call002.npz",
+      "bytes": 667551,
+      "sha256": "2d45acf4db57d1ac42a5cb9675e4257bc88821007bc1f4556415766adb6d1b07",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call003.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call003.npz",
+      "bytes": 710261,
+      "sha256": "f882481185ae2681b2b7ca77852a83adabdcbfb8d4721b13d7a88ee1dce879e0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call004.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call004.npz",
+      "bytes": 666458,
+      "sha256": "a3e44cb463da892c99a88f046495719ffb5789e83eecf78e7ec266adb7c71a00",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call005.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call005.npz",
+      "bytes": 710001,
+      "sha256": "b1ace1012d85eddd4619e145a2195a41bba07cd142b8f13e41f45246d023245b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call006.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call006.npz",
+      "bytes": 657097,
+      "sha256": "233fdca78fba9dff4ec17f986eec405f6c6e49c8ed872f5f73b12114b2e71b2d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call007.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call007.npz",
+      "bytes": 711178,
+      "sha256": "002644e7212bad9c140d732505b08e4613db57739b46f72f0dff61334a9b6d56",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call008.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call008.npz",
+      "bytes": 650154,
+      "sha256": "4f78f586619466f618366aef74ee7383ad28f1a158e2e195b4f4ef4bf71d6391",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call009.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call009.npz",
+      "bytes": 711233,
+      "sha256": "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call010.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call010.npz",
+      "bytes": 633841,
+      "sha256": "ee73c72a2a6e2c8303597a7fdf13af427031c364b30fc498429fa95032fbd7ad",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call011.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call011.npz",
+      "bytes": 1464989,
+      "sha256": "18c43babd615a8502a60502df8f63ded1455b22ff1da4a3d0372f1cadcd1013f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call012.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call012.npz",
+      "bytes": 952155,
+      "sha256": "fabd15fa2b2241619a5fc0b18262b7db09f2f0960cb8423378e0b3b8a5c531f0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call013.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call013.npz",
+      "bytes": 975701,
+      "sha256": "ccdf06f0974f70b433cb5b6a4455625f36fd0125bd646d5572b6f339cc9e129b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call014.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call014.npz",
+      "bytes": 957788,
+      "sha256": "240e7dfc002b5ebc5ab3ea6d222bd3398f1aa8b6ab711751b2d6792721bf1e71",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call015.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call015.npz",
+      "bytes": 976227,
+      "sha256": "ffc4631b09f1d4fe86c1340d6a0c23c4590ed6db949d5519593e434aaca156c6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call016.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call016.npz",
+      "bytes": 941782,
+      "sha256": "82f8b8fa4a70caa69155d5b48b31e0f7f82441174c78fcd595d162e120199986",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call017.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call017.npz",
+      "bytes": 960133,
+      "sha256": "08ab8e9ac04b9807b38ae61072c349b761614a942d9ad4046302a3cba3cbd191",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call018.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call018.npz",
+      "bytes": 954978,
+      "sha256": "f8c2f61ad8890847ae4d0c19db7918a1043d86330ab17c97f8c55f279acda3aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call019.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call019.npz",
+      "bytes": 983284,
+      "sha256": "355a7299e9f9013016985f1c0b3fc0c7c524a237b5dc3e10c6bb9430aa4b7d70",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call020.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call020.npz",
+      "bytes": 929734,
+      "sha256": "2fa96f1b8cd973aeaac05308220fb72e44d8458ea2ae2d4af03de7a43d283584",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call021.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call021.npz",
+      "bytes": 967134,
+      "sha256": "03ca6e7d1cc06a227fbbba7061a8f1c53bfe7b2a671d53a678ce59be68ef6cb0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call022.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call022.npz",
+      "bytes": 1742201,
+      "sha256": "c28ad6479818e72a6a3424a586a0181c2c0e7a73aa88401c3f87e0f2a9b6bb3b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call023.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call023.npz",
+      "bytes": 561985,
+      "sha256": "6eb5c55da82b214ed2de9a326dd721ced8794f97852a7fb5540ab5ac41fe05f7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call024.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call024.npz",
+      "bytes": 554053,
+      "sha256": "e40c5b694cbe28914cd412b2a94d1b1e8b1b122a8ea731bd64d20f2595477a30",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call025.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call025.npz",
+      "bytes": 565984,
+      "sha256": "e28fa0c171fe9887b721f8908d9e0894e63a7d946c99ecaeb803ffd922c2dfc3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call026.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call026.npz",
+      "bytes": 550114,
+      "sha256": "dbb9bbf7a46336c1f2e442fee1785b69928be3f00e75e28d11e2a63080d8c6b0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call027.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call027.npz",
+      "bytes": 564575,
+      "sha256": "79012905e4aca5f5408051d5089b1b1d0fddb899b0eb7f8c3d815069c526ba81",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call028.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call028.npz",
+      "bytes": 541984,
+      "sha256": "044027e064ecbb881164e3ac9dfa6d3b5a81f32b4d5e973ecda8f09f19370901",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call029.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call029.npz",
+      "bytes": 562278,
+      "sha256": "236a23c8a638b1e8657d7e40e08cd7409395d7446a6db9e5ab693a88ba7223e7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call030.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call030.npz",
+      "bytes": 533102,
+      "sha256": "6ebf577ee3aa672d2fb1e9de6c5914df15eade20907f6865f0da5d3d83f4958f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call031.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call031.npz",
+      "bytes": 562907,
+      "sha256": "fa626c65f870c5dd6d844bbed134417ebb0652704e5af9aaaba34cadd9160285",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call032.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call032.npz",
+      "bytes": 529772,
+      "sha256": "9f3c3b69ca1f7d84970543f396fb6a5054f67d344ba35e0472fc3d736e113c37",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call033.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call033.npz",
+      "bytes": 952735,
+      "sha256": "9700658af5530121d91cb04528117280d24297c917468aa0955d07f28f794c4f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call034.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call034.npz",
+      "bytes": 293930,
+      "sha256": "8442c1bbfc87ad7415f97502ac769596a694e68b705b64a80c11768b0fee0701",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call035.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call035.npz",
+      "bytes": 291151,
+      "sha256": "fc07c88341bb05ae918d8cef93d46dd94587e44ecdde801b621e010cbf5d22b0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call036.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call036.npz",
+      "bytes": 293363,
+      "sha256": "3080d7811e40b37985f9445d28b6cf81ffa4b7273c6a668fad5a51724746d153",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call037.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call037.npz",
+      "bytes": 290120,
+      "sha256": "6217f4e0c6b972ff9068eceeb3144ed2528ff30206aa1763807a78d52ef447af",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call038.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call038.npz",
+      "bytes": 295608,
+      "sha256": "55d1274b338cd9cf42412d961bdadfba174b59ffb5e0bd7e79178b362da557b8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call039.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call039.npz",
+      "bytes": 292080,
+      "sha256": "ecf0d6407f82a3c14aecf93307fd3943307ca0181c0651f1753a0d163abd6c69",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call040.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call040.npz",
+      "bytes": 297066,
+      "sha256": "425ca45bb00a7a101dfe1d59435510a8fa52ad075eb0f2b0fbe67795d0275048",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call041.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call041.npz",
+      "bytes": 293174,
+      "sha256": "d53474ad73c370ee76622e5ff8abb6b056d4f823d348fef976fac45b4d5e8af8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call042.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call042.npz",
+      "bytes": 296823,
+      "sha256": "31393a909d03bd8cc51a5dd1ee67fd24cd644b887527364c2e131d1f13d08caa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call043.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call043.npz",
+      "bytes": 286164,
+      "sha256": "5d3d478693569802724763e69b697e4dbe2067dfa25852220455f1093d794bca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/call044.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call044.npz",
+      "bytes": 254522,
+      "sha256": "08f37a1b215df46fb2ae7bfa5afb7824872e6c08df4362c597f6a2d303a95f31",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/frames.rgb",
+      "archive": "ltx-bitchecked-native128-20261202/frames.rgb",
+      "bytes": 1769472,
+      "sha256": "fe476ecef732208e7f6574a46d547f38e7c22f80233044b81956b9837ab75e52",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/installed_autoencoder_kl_ltx.py",
+      "archive": "ltx-bitchecked-native128-20261202/installed_autoencoder_kl_ltx.py",
+      "bytes": 64433,
+      "sha256": "190108cb99ae5d49ddc18447e2394215441a9db8225021cb35a12755c2f6f3a8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/source.json",
+      "archive": "ltx-bitchecked-native128-20261202/source.json",
+      "bytes": 300,
+      "sha256": "d30a7dcb010847234efe2f14fac4962bd66c03139b74b7d338f5703bf70373fc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/baseline.npz",
+      "archive": "ltx-bitchecked-native128-20261202/baseline.npz",
+      "bytes": 1176038,
+      "sha256": "cf015e3af8840c95f36daf1d517dd7da19462dbb0cd50a1791bf8ea41fe60ad6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/bear.mp4",
+      "archive": "ltx-bitchecked-native128-20261202/bear.mp4",
+      "bytes": 41358,
+      "sha256": "aa2786362e3d61646390ba23cb0639b6ae9c9f48b58a882a7622d94c8afe7fe1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call000.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call000.npz",
+      "bytes": 75882,
+      "sha256": "5a67892039c5e7518c629e35a9007fdf3aca137671ddfb48c853f1a050afd382",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call001.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call001.npz",
+      "bytes": 145812,
+      "sha256": "fbb7110414af211386541c8d08e5b4d597fab8a7ec252ffefbeaa694da3fad33",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call002.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call002.npz",
+      "bytes": 136719,
+      "sha256": "bf5018af71c7bf537cdaa1ad0dd1c5c1daea7af3fd82f574970853bebc01be25",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call003.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call003.npz",
+      "bytes": 145729,
+      "sha256": "18011a2ecd2e3acb9a1838f53613f7f0cc8acf68ad9b044b964de81a26f724f1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call004.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call004.npz",
+      "bytes": 139174,
+      "sha256": "95d3f58382ac3b991258e8544ad24a442c977b98f89430105d4ff165dbeb6dab",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call005.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call005.npz",
+      "bytes": 145635,
+      "sha256": "916ea4bd8a59df04b0e713f0c254f38dced6d9b1a2b7404a670c2b13e22a105c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call006.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call006.npz",
+      "bytes": 137786,
+      "sha256": "2f71b5fbef8173980499a1b38bd554bb66d01fc5fc5a2effa03889aaa6a337d6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call007.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call007.npz",
+      "bytes": 145716,
+      "sha256": "ce9cd5ca011e251438d2025dec7235464981a970d1085f2dc4195e53c4068070",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call008.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call008.npz",
+      "bytes": 136747,
+      "sha256": "f0bc5b56c26ed40b90b222f38452a725f8c2b86ddf55e705668e28eb0c930733",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call009.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call009.npz",
+      "bytes": 145919,
+      "sha256": "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call010.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call010.npz",
+      "bytes": 133667,
+      "sha256": "e75909482ef3be1a79c6283821fc80608769b8e22763cb422ee5a31dc2e3db29",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call011.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call011.npz",
+      "bytes": 337559,
+      "sha256": "a2eb286db56add435a247cc72590803df7c27f50085d7a91584887e8d4c962d1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call012.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call012.npz",
+      "bytes": 439935,
+      "sha256": "53b1f492966fe053eb18073c9c568a83b3738cfeba55944475914be91ca2a974",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call013.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call013.npz",
+      "bytes": 449176,
+      "sha256": "ea6d0a6ebddc4953aa6777d1011257038bfad6340d9572d17bb112652a18c0fa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call014.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call014.npz",
+      "bytes": 444176,
+      "sha256": "d87cb58d1d8637aa68b7a2fb06a98ae9567c4aef5857bfd49205ee418f701c52",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call015.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call015.npz",
+      "bytes": 450532,
+      "sha256": "20b183c3f29d9b49ab7fa00f940b2b46bdc043e2aee1ddef9b1e458c5036fc85",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call016.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call016.npz",
+      "bytes": 437988,
+      "sha256": "b1e6976b109652bd10a658aead1bfc80333b11785fed138a96f9375f985152a1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call017.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call017.npz",
+      "bytes": 446864,
+      "sha256": "384fd5bbe6725eec6644ba2f18ff0288c1378c957fcb09a598dd59d07f4c2e05",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call018.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call018.npz",
+      "bytes": 441452,
+      "sha256": "81f8e13750e1af5ed38299bdfcf649df4e452cacecfcb69868e022699a712f56",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call019.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call019.npz",
+      "bytes": 453025,
+      "sha256": "b851a4a702452cf08f920aee5d22c600b6d4df710d564deb03f6ddaf163b8086",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call020.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call020.npz",
+      "bytes": 427734,
+      "sha256": "0f4702eb2cb2ae702b440653b22bd90c05cc3617f3ae3d3bf35cfef327bb6594",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call021.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call021.npz",
+      "bytes": 446732,
+      "sha256": "d78e5a9e9220b81e7dfe9f8545c6ea127da3b7523fef38cca1edc1bd3dcf030b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call022.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call022.npz",
+      "bytes": 830594,
+      "sha256": "1918229377c2d23c3b84d8874fa6bc27c5e76b8dd708cce101bd8c589df23dfa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call023.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call023.npz",
+      "bytes": 539855,
+      "sha256": "0727b02fc54a7a275ad53062ebadfdf4bfd51fa94e8f0cb0abdb963d80aa654c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call024.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call024.npz",
+      "bytes": 532813,
+      "sha256": "c0a106957fdbfda1be5b8b8507a39573c5ad6f85262bc8806f93bbfc3cb63cd5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call025.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call025.npz",
+      "bytes": 543833,
+      "sha256": "71a06f0c32738a7b7ff1dd59446fcea9658699c99e81f53dd2e766049785aa64",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call026.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call026.npz",
+      "bytes": 529636,
+      "sha256": "fdd4e65c79bacec1b9fc7bb4e22c0d769eeb5d2c094b60278217ba8549e85bc5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call027.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call027.npz",
+      "bytes": 543326,
+      "sha256": "0aa331992c4e893145d0c16945dc2f1bdfc5fb15d91f4bcd12f7bdac5cee33e3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call028.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call028.npz",
+      "bytes": 526477,
+      "sha256": "f24a00522411f7e2f3ffdc80f59841e75168f246447e43271a7166a7eecb10e7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call029.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call029.npz",
+      "bytes": 541706,
+      "sha256": "8e43d7bd7881916e5b6ba24fe2f3ed80dd7c0c1735f6610ee8f7684eef3eb15f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call030.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call030.npz",
+      "bytes": 513198,
+      "sha256": "66a959b9b9aa25e2f9062e13b0efd719a4c29369eb501b67c2c720cc6b44ce28",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call031.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call031.npz",
+      "bytes": 542774,
+      "sha256": "c9a3f16e74c76df8c11da199aa99ac2d3dc4f48487f4b6d33336e2f35aac0ce5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call032.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call032.npz",
+      "bytes": 515656,
+      "sha256": "857d605f89421ce66b77c2da085c8c38b22a695009ad5da977f8c565f4b79084",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call033.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call033.npz",
+      "bytes": 926221,
+      "sha256": "de05643fd586a077ef45352321dd8a5967721d71ded450842ec213152b99792d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call034.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call034.npz",
+      "bytes": 296117,
+      "sha256": "89c5766d3acfb2884454f8a1cb4381ed51f66e841aaa26173f0f3fdde8942364",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call035.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call035.npz",
+      "bytes": 291562,
+      "sha256": "75d9acd120c6ca8ef95578c7c0834b42597f29c9894b66dc91d40593f3667f8c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call036.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call036.npz",
+      "bytes": 295928,
+      "sha256": "a130c4e85d032a4a8a062e31720180a0c66592518f37ac92d033b8595a0577d5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call037.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call037.npz",
+      "bytes": 290785,
+      "sha256": "74a719a90bc13cdb29efaed6f0fcfa55f4d0ecee2912a9865d1b8478eac574a4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call038.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call038.npz",
+      "bytes": 296885,
+      "sha256": "0fecfc5047c1db46e40dacec11867ad627c0ae97b8de58e8e076b95cecc62edd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call039.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call039.npz",
+      "bytes": 292554,
+      "sha256": "81d0d7aced230b01a4223da34d859469b90847928e6fee3a19f6435652afa3eb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call040.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call040.npz",
+      "bytes": 299407,
+      "sha256": "1e443c6ebe82f17a924662db3a9b314c6c91af185b811ed7b2c43294ac019ba7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call041.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call041.npz",
+      "bytes": 293109,
+      "sha256": "e77e843f89dd16c6a5a50acda328e4b5114150dd19e6c31f5b5b02090fcfd12d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call042.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call042.npz",
+      "bytes": 299463,
+      "sha256": "ace4cd079b9632f20650f9fcd658e9336a003ac9f065f9d4dd52c265cbd05c36",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call043.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call043.npz",
+      "bytes": 287138,
+      "sha256": "4a17c739c5db6a3ac4ceb2f1ab2d487e5726d6e426cbda04b32e1b693253cf39",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/call044.npz",
+      "archive": "ltx-bitchecked-native128-20261202/call044.npz",
+      "bytes": 260937,
+      "sha256": "ac5bb9701681ad27cb5dd55f720f061cbc5bb34269f370fe56127914709850a4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/frames.rgb",
+      "archive": "ltx-bitchecked-native128-20261202/frames.rgb",
+      "bytes": 1769472,
+      "sha256": "fe476ecef732208e7f6574a46d547f38e7c22f80233044b81956b9837ab75e52",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/installed_autoencoder_kl_ltx.py",
+      "archive": "ltx-bitchecked-native128-20261202/installed_autoencoder_kl_ltx.py",
+      "bytes": 64433,
+      "sha256": "190108cb99ae5d49ddc18447e2394215441a9db8225021cb35a12755c2f6f3a8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native128-20261202/source.json",
+      "archive": "ltx-bitchecked-native128-20261202/source.json",
+      "bytes": 300,
+      "sha256": "d30a7dcb010847234efe2f14fac4962bd66c03139b74b7d338f5703bf70373fc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/baseline.npz",
+      "archive": "ltx-bitchecked-native256-20261202/baseline.npz",
+      "bytes": 4237844,
+      "sha256": "abfd580c710a493cd93642afda75290810915fbe9d346b8fc6bd010a9b1a2543",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/bear.mp4",
+      "archive": "ltx-bitchecked-native128-20261202/bear.mp4",
+      "bytes": 41358,
+      "sha256": "aa2786362e3d61646390ba23cb0639b6ae9c9f48b58a882a7622d94c8afe7fe1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call000.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call000.npz",
+      "bytes": 310192,
+      "sha256": "a491b2c078f02dcc33a3489deb43fe94c86358e38e66d85a725d3aea61c1ab96",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call001.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call001.npz",
+      "bytes": 713089,
+      "sha256": "381e11d5526548f202b248dc0b6fc86bcc4c5660ca0b68f674c8b467c0c62edd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call002.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call002.npz",
+      "bytes": 667551,
+      "sha256": "2d45acf4db57d1ac42a5cb9675e4257bc88821007bc1f4556415766adb6d1b07",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call003.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call003.npz",
+      "bytes": 710261,
+      "sha256": "f882481185ae2681b2b7ca77852a83adabdcbfb8d4721b13d7a88ee1dce879e0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call004.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call004.npz",
+      "bytes": 666458,
+      "sha256": "a3e44cb463da892c99a88f046495719ffb5789e83eecf78e7ec266adb7c71a00",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call005.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call005.npz",
+      "bytes": 710001,
+      "sha256": "b1ace1012d85eddd4619e145a2195a41bba07cd142b8f13e41f45246d023245b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call006.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call006.npz",
+      "bytes": 657097,
+      "sha256": "233fdca78fba9dff4ec17f986eec405f6c6e49c8ed872f5f73b12114b2e71b2d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call007.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call007.npz",
+      "bytes": 711178,
+      "sha256": "002644e7212bad9c140d732505b08e4613db57739b46f72f0dff61334a9b6d56",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call008.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call008.npz",
+      "bytes": 650154,
+      "sha256": "4f78f586619466f618366aef74ee7383ad28f1a158e2e195b4f4ef4bf71d6391",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call009.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call009.npz",
+      "bytes": 711233,
+      "sha256": "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call010.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call010.npz",
+      "bytes": 633841,
+      "sha256": "ee73c72a2a6e2c8303597a7fdf13af427031c364b30fc498429fa95032fbd7ad",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call011.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call011.npz",
+      "bytes": 1464989,
+      "sha256": "18c43babd615a8502a60502df8f63ded1455b22ff1da4a3d0372f1cadcd1013f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call012.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call012.npz",
+      "bytes": 952155,
+      "sha256": "fabd15fa2b2241619a5fc0b18262b7db09f2f0960cb8423378e0b3b8a5c531f0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call013.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call013.npz",
+      "bytes": 975701,
+      "sha256": "ccdf06f0974f70b433cb5b6a4455625f36fd0125bd646d5572b6f339cc9e129b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call014.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call014.npz",
+      "bytes": 957788,
+      "sha256": "240e7dfc002b5ebc5ab3ea6d222bd3398f1aa8b6ab711751b2d6792721bf1e71",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call015.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call015.npz",
+      "bytes": 976227,
+      "sha256": "ffc4631b09f1d4fe86c1340d6a0c23c4590ed6db949d5519593e434aaca156c6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call016.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call016.npz",
+      "bytes": 941782,
+      "sha256": "82f8b8fa4a70caa69155d5b48b31e0f7f82441174c78fcd595d162e120199986",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call017.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call017.npz",
+      "bytes": 960133,
+      "sha256": "08ab8e9ac04b9807b38ae61072c349b761614a942d9ad4046302a3cba3cbd191",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call018.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call018.npz",
+      "bytes": 954978,
+      "sha256": "f8c2f61ad8890847ae4d0c19db7918a1043d86330ab17c97f8c55f279acda3aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call019.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call019.npz",
+      "bytes": 983284,
+      "sha256": "355a7299e9f9013016985f1c0b3fc0c7c524a237b5dc3e10c6bb9430aa4b7d70",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call020.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call020.npz",
+      "bytes": 929734,
+      "sha256": "2fa96f1b8cd973aeaac05308220fb72e44d8458ea2ae2d4af03de7a43d283584",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call021.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call021.npz",
+      "bytes": 967134,
+      "sha256": "03ca6e7d1cc06a227fbbba7061a8f1c53bfe7b2a671d53a678ce59be68ef6cb0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call022.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call022.npz",
+      "bytes": 1742201,
+      "sha256": "c28ad6479818e72a6a3424a586a0181c2c0e7a73aa88401c3f87e0f2a9b6bb3b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call023.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call023.npz",
+      "bytes": 561985,
+      "sha256": "6eb5c55da82b214ed2de9a326dd721ced8794f97852a7fb5540ab5ac41fe05f7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call024.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call024.npz",
+      "bytes": 554053,
+      "sha256": "e40c5b694cbe28914cd412b2a94d1b1e8b1b122a8ea731bd64d20f2595477a30",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call025.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call025.npz",
+      "bytes": 565984,
+      "sha256": "e28fa0c171fe9887b721f8908d9e0894e63a7d946c99ecaeb803ffd922c2dfc3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call026.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call026.npz",
+      "bytes": 550114,
+      "sha256": "dbb9bbf7a46336c1f2e442fee1785b69928be3f00e75e28d11e2a63080d8c6b0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call027.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call027.npz",
+      "bytes": 564575,
+      "sha256": "79012905e4aca5f5408051d5089b1b1d0fddb899b0eb7f8c3d815069c526ba81",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call028.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call028.npz",
+      "bytes": 541984,
+      "sha256": "044027e064ecbb881164e3ac9dfa6d3b5a81f32b4d5e973ecda8f09f19370901",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call029.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call029.npz",
+      "bytes": 562278,
+      "sha256": "236a23c8a638b1e8657d7e40e08cd7409395d7446a6db9e5ab693a88ba7223e7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call030.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call030.npz",
+      "bytes": 533102,
+      "sha256": "6ebf577ee3aa672d2fb1e9de6c5914df15eade20907f6865f0da5d3d83f4958f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call031.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call031.npz",
+      "bytes": 562907,
+      "sha256": "fa626c65f870c5dd6d844bbed134417ebb0652704e5af9aaaba34cadd9160285",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call032.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call032.npz",
+      "bytes": 529772,
+      "sha256": "9f3c3b69ca1f7d84970543f396fb6a5054f67d344ba35e0472fc3d736e113c37",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call033.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call033.npz",
+      "bytes": 952735,
+      "sha256": "9700658af5530121d91cb04528117280d24297c917468aa0955d07f28f794c4f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call034.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call034.npz",
+      "bytes": 293930,
+      "sha256": "8442c1bbfc87ad7415f97502ac769596a694e68b705b64a80c11768b0fee0701",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call035.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call035.npz",
+      "bytes": 291151,
+      "sha256": "fc07c88341bb05ae918d8cef93d46dd94587e44ecdde801b621e010cbf5d22b0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call036.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call036.npz",
+      "bytes": 293363,
+      "sha256": "3080d7811e40b37985f9445d28b6cf81ffa4b7273c6a668fad5a51724746d153",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call037.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call037.npz",
+      "bytes": 290120,
+      "sha256": "6217f4e0c6b972ff9068eceeb3144ed2528ff30206aa1763807a78d52ef447af",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call038.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call038.npz",
+      "bytes": 295608,
+      "sha256": "55d1274b338cd9cf42412d961bdadfba174b59ffb5e0bd7e79178b362da557b8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call039.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call039.npz",
+      "bytes": 292080,
+      "sha256": "ecf0d6407f82a3c14aecf93307fd3943307ca0181c0651f1753a0d163abd6c69",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call040.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call040.npz",
+      "bytes": 297066,
+      "sha256": "425ca45bb00a7a101dfe1d59435510a8fa52ad075eb0f2b0fbe67795d0275048",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call041.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call041.npz",
+      "bytes": 293174,
+      "sha256": "d53474ad73c370ee76622e5ff8abb6b056d4f823d348fef976fac45b4d5e8af8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call042.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call042.npz",
+      "bytes": 296823,
+      "sha256": "31393a909d03bd8cc51a5dd1ee67fd24cd644b887527364c2e131d1f13d08caa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call043.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call043.npz",
+      "bytes": 286164,
+      "sha256": "5d3d478693569802724763e69b697e4dbe2067dfa25852220455f1093d794bca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/call044.npz",
+      "archive": "ltx-bitchecked-native256-20261202/call044.npz",
+      "bytes": 254522,
+      "sha256": "08f37a1b215df46fb2ae7bfa5afb7824872e6c08df4362c597f6a2d303a95f31",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/frames.rgb",
+      "archive": "ltx-bitchecked-native128-20261202/frames.rgb",
+      "bytes": 1769472,
+      "sha256": "fe476ecef732208e7f6574a46d547f38e7c22f80233044b81956b9837ab75e52",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/installed_autoencoder_kl_ltx.py",
+      "archive": "ltx-bitchecked-native128-20261202/installed_autoencoder_kl_ltx.py",
+      "bytes": 64433,
+      "sha256": "190108cb99ae5d49ddc18447e2394215441a9db8225021cb35a12755c2f6f3a8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-portable-native256-20261202/source.json",
+      "archive": "ltx-bitchecked-native128-20261202/source.json",
+      "bytes": 300,
+      "sha256": "d30a7dcb010847234efe2f14fac4962bd66c03139b74b7d338f5703bf70373fc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-parent/original-capture-source.py",
+      "archive": "owned-parent/original-capture-source.py",
+      "bytes": 7101,
+      "sha256": "898cb99a769ff6b5fd1c87a440fa078339de148a02ba7ba4346966777711766d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-parent/original-followup256-source.py",
+      "archive": "owned-parent/original-followup256-source.py",
+      "bytes": 10629,
+      "sha256": "0b8fc7be5dcc769fb04366e1184d3e4ed94e7b45aade106cd137b889097b7fff",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-parent/report.json",
+      "archive": "owned-parent/report.json",
+      "bytes": 51442,
+      "sha256": "2a2b4e7d283e4df5c876dd204e37e2e2397f42615e1e91a812cbe12962322160",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "checks/fresh-native128-audit.json",
+      "archive": "checks/fresh-native128-audit.json",
+      "bytes": 12955,
+      "sha256": "c79ef5ecf1da232e0d86972d890c38c92e1700d342ff6d0e74355c5feca89aa1",
+      "kind": "independent-fresh-audit"
+    },
+    {
+      "source": "logs/fresh-native128-audit.log",
+      "archive": "logs/fresh-native128-audit.log",
+      "bytes": 643,
+      "sha256": "f9f239513d75f855667df6c95b5829b8be69ce706fd58c14a1c97ab3da569ff5",
+      "kind": "independent-fresh-audit"
+    },
+    {
+      "source": "checks/fresh-native256-audit.json",
+      "archive": "checks/fresh-native256-audit.json",
+      "bytes": 12981,
+      "sha256": "8173d714da5bc43d8aa777ac611f5161e7e9d567c77b229a43727ce087024771",
+      "kind": "independent-fresh-audit"
+    },
+    {
+      "source": "logs/fresh-native256-audit.log",
+      "archive": "logs/fresh-native256-audit.log",
+      "bytes": 664,
+      "sha256": "69b699b1f5e540456ca0e2ff9076c072fc606eb218c643fa192f805055b1a0ce",
+      "kind": "independent-fresh-audit"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "ltx-bitchecked-native128-20261202/report.json",
+      "archive": "ltx-bitchecked-native128-20261202/report.json.gz",
+      "source_sha256": "cdd267f996519ce1d8de991a76ed8d755405e867e74765f0f0a1ba16176e09d6",
+      "payload_sha256": "cdd267f996519ce1d8de991a76ed8d755405e867e74765f0f0a1ba16176e09d6",
+      "archive_sha256": "537a4d6a17d709255f40ec8d2eace3caba70c9a5efd2565d9fcb503cec9e17bb",
+      "source_bytes": 69783,
+      "payload_bytes": 69783,
+      "archive_bytes": 9148,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "7639ae40942e5356b63a0272190fd8f751480ec8",
+        "dirty": false
+      }
+    },
+    {
+      "source": "ltx-bitchecked-native256-20261202/report.json",
+      "archive": "ltx-bitchecked-native256-20261202/report.json.gz",
+      "source_sha256": "4ddd51ae3565b6d01279dd8cd04a0bacec5a7f9bcfdb67322a9c32f2d24169b4",
+      "payload_sha256": "4ddd51ae3565b6d01279dd8cd04a0bacec5a7f9bcfdb67322a9c32f2d24169b4",
+      "archive_sha256": "494ee1b5168c392394d2fd113e03df43d55f94929c4b1170ccace5d118b80bdb",
+      "source_bytes": 69907,
+      "payload_bytes": 69907,
+      "archive_bytes": 9146,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "7639ae40942e5356b63a0272190fd8f751480ec8",
+        "dirty": false
+      }
+    },
+    {
+      "source": "ltx-portable-native128-20261202/report.json",
+      "archive": "ltx-portable-native128-20261202/report.json.gz",
+      "source_sha256": "11635d94a61bcfa75a0f0a04656031a704a004b21978cfb070de76232329ecbe",
+      "payload_sha256": "11635d94a61bcfa75a0f0a04656031a704a004b21978cfb070de76232329ecbe",
+      "archive_sha256": "c1bdebf6639aba2c82ddc9bf2746204c56b73b513775f2d50736fece2a4854b8",
+      "source_bytes": 69743,
+      "payload_bytes": 69743,
+      "archive_bytes": 9142,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "c8a064597d51c9e4453d5bb1db4d6c06c8a48175",
+        "dirty": false
+      }
+    },
+    {
+      "source": "ltx-portable-native256-20261202/report.json",
+      "archive": "ltx-portable-native256-20261202/report.json.gz",
+      "source_sha256": "61c3d6ca61cefdaf16566329161a6c4ba785b456b06c48bef171945cf0243b67",
+      "payload_sha256": "61c3d6ca61cefdaf16566329161a6c4ba785b456b06c48bef171945cf0243b67",
+      "archive_sha256": "e91d601187b4bde24c6e9628d59583f60d6541e35a179b17e3c091d08610e828",
+      "source_bytes": 69867,
+      "payload_bytes": 69867,
+      "archive_bytes": 9138,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "c8a064597d51c9e4453d5bb1db4d6c06c8a48175",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
