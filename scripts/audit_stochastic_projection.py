@@ -270,8 +270,35 @@ def main():
                 ("bound_squared", finite),
             ]:
                 close(value, saved[key])
+            if probe["settings"].get("deterministic_baseline"):
+                source_error2 = np.square(nearest - source).sum(axis=1)
+                deterministic = source_error2[:, None] * (h2 * spectral)
+                close(source_error2, saved["source_rne_error_norm_squared"])
+                close(deterministic, saved["rne_deterministic_bound_squared"])
             for tolerance in probe["settings"]["tolerances"]:
                 selected = finite <= tolerance**2 * residual
+                if probe["settings"].get("deterministic_baseline"):
+                    deterministic_selected = deterministic <= tolerance**2 * residual
+                    np.testing.assert_array_equal(
+                        deterministic_selected,
+                        saved[f"deterministic_accepted_{tolerance}"],
+                    )
+                    deterministic_policy = next(
+                        p
+                        for p in numerical["deterministic_policies"]
+                        if p["tolerance"] == tolerance
+                    )
+                    assert deterministic_policy["accepted_windows"] == int(
+                        deterministic_selected.sum()
+                    )
+                    assert (
+                        deterministic_policy["total_windows"]
+                        == deterministic_selected.size
+                    )
+                    assert deterministic_policy["all_int8_rows"] == int(
+                        np.all(deterministic_selected, axis=1).sum()
+                    )
+
                 np.testing.assert_array_equal(selected, saved[f"accepted_{tolerance}"])
                 policy = next(
                     p for p in numerical["policies"] if p["tolerance"] == tolerance
@@ -300,6 +327,16 @@ def main():
             ]
             for key in ("accepted_windows", "total_windows", "all_int8_rows"):
                 assert summary[key] == sum(p[key] for p in matches)
+        if probe["settings"].get("deterministic_baseline"):
+            for summary in probe["deterministic_summary"]:
+                matches = [
+                    p
+                    for c in probe["calls"]
+                    for p in c["deterministic_policies"]
+                    if p["tolerance"] == summary["tolerance"]
+                ]
+                for key in ("accepted_windows", "total_windows", "all_int8_rows"):
+                    assert summary[key] == sum(p[key] for p in matches)
         report["status"] = "complete"
         save()
         print(json.dumps(report), flush=True)

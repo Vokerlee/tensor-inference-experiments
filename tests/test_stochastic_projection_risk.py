@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from stochastic_projection_risk import (
     accept,
     current_gate,
+    deterministic_bound,
     estimate,
     prepare_geometry,
     rounding_proxy,
@@ -117,3 +118,18 @@ def test_invalid_live_statistics_rejected():
     bounds = estimate(np.ones((1, 2)), current_gate(geometry, np.ones(2)))
     with pytest.raises(ValueError):
         accept(bounds, np.ones((1, 2)), 0.1)
+
+
+def test_deterministic_baseline_bounds_every_error_without_rounding_assumptions():
+    weight = np.array([[1.0, -2.0, 0.5], [3.0, 1.0, -1.0]])
+    gates = np.array([-0.5, 1.2, 2.0])
+    errors = np.array([[0.2, -0.3], [0.0, 0.0]])
+    geometry = prepare_geometry(weight, group_size=1, panel_width=2)
+    live = current_gate(geometry, gates)
+    actual = (errors @ weight) * gates
+    bound = deterministic_bound(np.square(errors).sum(axis=1), live)
+    assert np.all(np.square(actual[:, :2]).sum(axis=1) <= bound[:, 0])
+    assert np.all(np.square(actual[:, 2:]).sum(axis=1) <= bound[:, 1])
+    assert not bound[1].any()
+    with pytest.raises(ValueError):
+        deterministic_bound(np.array([-1.0]), live)
