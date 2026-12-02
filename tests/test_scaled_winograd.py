@@ -22,8 +22,7 @@ def test_complete_convolution_matches_explicitly_reconstructed_operands(tile, fo
     weight = torch.randn(7, 13, 3, 3, generator=generator)
     prepared = prepare(weight, format=format, tile=tile)
     result, stats = convolution(source, prepared, format=format, tile_batch=3)
-    right = (prepared.weights.codes.float()
-             * prepared.weights.scales[:, 0, None, :])
+    right = prepared.weights.codes.float() * prepared.weights.scales[:, 0, None, :]
     scheme = transforms(tile, dtype=torch.float32)
 
     def consume(values):
@@ -38,3 +37,29 @@ def test_complete_convolution_matches_explicitly_reconstructed_operands(tile, fo
     assert stats["K"] == 256 and stats["N"] == 128
     rows = ((5 + tile - 1) // tile) * ((7 + tile - 1) // tile)
     assert stats["integer_partial_vectors"] == (tile + 2) ** 2 * rows
+
+
+def test_rectangular_sfc_controls_stream_complete_spatial_tails():
+    from symbolic_fourier import sfc4
+    from winograd_reference import (
+        input_tiles,
+        inverse_outputs,
+        restore_tiles,
+        transform_inputs,
+    )
+    from block_scale_formats import multiply
+
+    generator = torch.Generator().manual_seed(60716)
+    values = torch.randn(2, 3, 7, 9, generator=generator).bfloat16().float()
+    weight = torch.randn(5, 3, 3, 3, generator=generator).bfloat16().float()
+    scheme = sfc4().torch(dtype=torch.float32)
+    prepared = prepare(weight, format="linear", scheme=scheme)
+    actual, stats = convolution(values, prepared, format="linear", tile_batch=3)
+    patches, shape = input_tiles(values, 4, 1)
+    products, _ = multiply(
+        transform_inputs(patches, scheme), prepared.weights, "linear"
+    )
+    expected = restore_tiles(inverse_outputs(products, scheme), shape, 4)
+    assert torch.equal(actual, expected)
+    assert actual.shape == (2, 5, 7, 9)
+    assert stats["integer_partial_vectors"] == 49 * len(patches)
