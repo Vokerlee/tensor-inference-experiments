@@ -205,3 +205,35 @@ a separate spatial-inverse case that changes FP32 summation. Its comparisons
 measure output differences and downstream policy/work changes; they do not
 require byte equality with the materialized inverse. This option is outside the
 published five-path controls above.
+
+## Offline matched-routing diagnostic
+
+The complete [one-input streamed-inverse screen](../reports/statistics/2026-12-02-sana-streamed-inverse-smoke)
+retains a failed exploratory numerical gate. Similar image PSNR against the
+native output did not imply small differences between the two approximations.
+It is not a task-quality or energy result.
+
+Add `--frozen-reference-control` together with `--shared-weight-control` and
+`--stream-shared-inverse-control` to separate policy feedback from other
+numerical effects. For one observer format, the runner executes seven cases:
+original, fixed F2, fixed SFC46, independent auto, materialized shared-bank auto,
+live streamed inverse, and streamed inverse with reference choices. The last
+case replays only the materialized shared-bank selection masks from the same
+completed campaign. It still recomputes source transformations, source ranges,
+quantization, both observers and selected receiving products on its own current
+activations. No reference activation or output is substituted.
+
+`reference_policy.py` binds each mask to its recorded full call index, layer,
+input/output geometry and container hash. Replay must consume every region and
+call. The evidence saves both the actual `selected_sfc46` mask and the
+`live_selected_sfc46` mask that the current observer would choose. Per-call and
+case metadata identify the offline intervention and count disagreements. Replay
+storage, hashing and host comparisons are evaluation overhead, not a proposed
+hardware controller or a per-network calibration procedure.
+
+The same NumPy auditor binds forced choices to the earlier independently
+checked case, checks current live masks against their current saved estimates,
+and audits work using the choices actually executed. Its summary compares the
+frozen control with both materialized and live-streamed outputs. These are
+conditional interventions: interactions between quantization, accumulation and
+routing prevent interpreting their differences as additive causal percentages.
