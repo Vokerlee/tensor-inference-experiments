@@ -31,6 +31,11 @@ FIELDS = (
 )
 
 
+def execution_snapshot():
+    counters = _ACTIVITY.get()
+    return None if counters is None else {key: counters[key] for key in FIELDS}
+
+
 @contextmanager
 def elide_zero_rows():
     counters = dict.fromkeys(FIELDS, 0)
