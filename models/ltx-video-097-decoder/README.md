@@ -97,3 +97,26 @@ restoration audits. Reconstruction errors retain their cross terms with the
 native reconstruction error. These are one clip's fixed-path decoder controls,
 not a live quality controller, representative video-generation assessment or
 whole-generator energy improvement. Weight/transform/port costs remain required.
+
+## Complete-request scope, 2026-12-02
+
+[Configuration-only full request profiles](../../reports/statistics/2026-12-02-ltx-complete-request-work)
+retain the text encoder, actual packed-latent transformer shapes and decoder,
+with independently checked projection/convolution/attention counts. The pinned
+transformer has 13,042,569,344 parameters; no numerical weights are loaded by
+this profile. All 3,150 linear projection records include M/K/N and declared
+BF16/FP8 interface capacities.
+
+At the installed default 50 denoiser calls with classifier-free doubled batch,
+128-token positive/negative prompt encoding and one decode, decoder MAC shares
+are 0.180522% for 9×128×128, 0.251560% for 9×256×256 and 0.346181% for
+161×512×704. Decoder counts include 24,379,392 conditioning projection MACs
+beyond the convolution-only native capture counts. A decoder-only improvement
+cannot therefore be treated as the same percentage of the complete request.
+
+These dense mathematical work shares are not energy shares or proof of
+compute-bound execution. Cold/cached prompt and 1/2/4/8/50-step variants remain
+explicit; shorter scenarios do not establish valid distilled models. Both
+independent shape-formula checks and fresh-restoration audits pass. Numerical
+quality remains covered only by the separate native and fixed-path decoder
+experiments, rather than by these meta profiles.
