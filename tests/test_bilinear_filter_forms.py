@@ -11,6 +11,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from bilinear_filter_forms import BilinearForms
 
 
+def test_serialized_metadata_preserves_exact_forms_without_float_conversion():
+    forms = BilinearForms([[1]], [[2]], [[3]], 6)
+    metadata = forms.metadata()
+    stored = metadata["forms"]
+    restored = BilinearForms(
+        stored["source"],
+        stored["kernel"],
+        stored["output"],
+        metadata["output_denominator"],
+    )
+    assert restored.verify() == 1
+    assert metadata["exact_identity_entries"] == 1
+    assert metadata["nonzero_coefficients"] == {"source": 1, "kernel": 1, "output": 1}
+
+
 def test_exact_single_cell_filter_and_immutable_coefficients():
     value = np.array([[1]], dtype=np.int64)
     form = BilinearForms(value, value, value)
