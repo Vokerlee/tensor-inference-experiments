@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sana-discovery-frozen-routing-smoke-decoder-20261202/report.json",
+      "archive": "sana-discovery-frozen-routing-smoke-decoder-20261202/report.json.gz",
+      "source_sha256": "b8b0dcc419fee478c259e93caf16be6e22d2dba06ac5432b8e529da83f9e8c5e",
+      "payload_sha256": "b8b0dcc419fee478c259e93caf16be6e22d2dba06ac5432b8e529da83f9e8c5e",
+      "archive_sha256": "08075ffd4696bb907aed28e0d186d96efe134e4bfbc7ff80804396f291dcc4d6",
+      "source_bytes": 1898158,
+      "payload_bytes": 1898158,
+      "archive_bytes": 293406,
+      "normalized_fields": [],
+      "model": "dc-ae-sana-decoder",
+      "experiments": {
+        "commit": "9a3c7841d1f66ccb04f9b67903940ff11ed0c306",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "8fbecbeac946c262f0303931fe53df7490d1ae18",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
