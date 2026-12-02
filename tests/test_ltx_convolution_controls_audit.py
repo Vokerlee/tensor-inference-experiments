@@ -1,5 +1,6 @@
 """Corrupted replay evidence must fail before being accepted."""
 
+import ast
 from pathlib import Path
 import sys
 
@@ -9,6 +10,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from array_evidence_audit import array_identity
 from audit_ltx_convolution_controls import (
+    SOURCES,
     check_metrics,
     products,
     same_bytes,
@@ -101,3 +103,24 @@ def test_error_metrics_recomputed_from_the_actual_outputs():
         check_metrics(actual, expected, row, errors)
     with pytest.raises(ValueError):
         check_metrics(actual, expected, dict(row, pooled_sse=63))
+
+
+def test_fingerprints_cover_local_module_imports():
+    scripts = Path(__file__).resolve().parents[1] / "scripts"
+    declared = set(SOURCES)
+    for name in declared:
+        tree = ast.parse((scripts / name).read_text())
+        for node in tree.body:
+            modules = (
+                [node.module]
+                if isinstance(node, ast.ImportFrom) and node.module
+                else (
+                    [item.name for item in node.names]
+                    if isinstance(node, ast.Import)
+                    else []
+                )
+            )
+            for module in modules:
+                relative = module.split(".")[0] + ".py"
+                if (scripts / relative).is_file():
+                    assert relative in declared, (name, relative)
