@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-long-vtest-hybrid-source9-20261201/auto7-w7.npz",
+      "archive": "wan-long-vtest-hybrid-source9-20261201/auto7-w7.npz",
+      "bytes": 23185939,
+      "sha256": "ee92b90a513794221345938e02abc35635470d58f6eb40f50c6653a14a8bb79f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-long-vtest-hybrid-source9-20261201.log",
+      "archive": "wan-long-vtest-hybrid-source9-20261201.log",
+      "bytes": 1454,
+      "sha256": "d7b9dda807adfcb8ea080e7947b1d53eb5dd893a9dcda3ee23aee06dd19fc62d",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
