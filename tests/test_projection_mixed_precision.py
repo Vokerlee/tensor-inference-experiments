@@ -170,3 +170,37 @@ def test_row_granularity_retains_only_complete_low_precision_fanouts(monkeypatch
     assert torch.equal(result[[0, 1, 3]], native[[0, 1, 3]])
     quantized = encode(source, scale, generator=torch.Generator("cpu").manual_seed(193))
     assert torch.equal(result[2], functional.linear(quantized, weight)[2])
+
+
+def test_whole_row_bound_dispatches_the_row_observer_and_covers_each_pair_once(
+    monkeypatch,
+):
+    source, weight, geometry = operands()
+    allowed = torch.tensor([[False], [True], [False], [True]])
+    scale, active = source_grid(source)
+    monkeypatch.setattr(
+        runtime,
+        "observe_row",
+        lambda *a: SimpleNamespace(
+            scales=scale, active=active, accept=lambda t: allowed
+        ),
+    )
+
+    def forbidden(*args):
+        raise AssertionError("panel observer entered for whole-row risk")
+
+    monkeypatch.setattr(runtime, "observe", forbidden)
+    _, records = runtime.project(
+        source,
+        weight,
+        None,
+        geometry,
+        None,
+        source,
+        mode="adaptive-a8",
+        granularity="row-bound",
+        row_batch=4,
+        seed_for_batch=lambda row: 193,
+    )
+    assert torch.equal(records[0]["selected"], allowed.expand(4, 2))
+    assert records[0]["receiving_macs"] == 4 * 257 * 129

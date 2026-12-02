@@ -16,7 +16,7 @@ import torch.nn.functional as functional
 from array_evidence_audit import array_identity
 from projection_mixed_precision import project
 from projection_probe_data import arrays, fixed_weight
-from projection_risk_torch import Geometry, current_gate
+from projection_risk_torch import Geometry, current_gate, current_row_gate
 from stochastic_projection_risk import ProjectionGeometry
 
 
@@ -196,7 +196,10 @@ def modified(
             shape = input.shape
             source = input.reshape(-1, shape[-1])
             carried = residual.reshape(-1, residual.shape[-1])
-            current = current_gate(target.geometry, gate)
+            prepare_gate = (
+                current_row_gate if granularity == "row-bound" else current_gate
+            )
+            current = prepare_gate(target.geometry, gate)
             output, records = project(
                 source,
                 module.weight,

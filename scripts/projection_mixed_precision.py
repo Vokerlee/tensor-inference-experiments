@@ -8,7 +8,7 @@ not a packed INT8 accumulator, hardware scheduler or target performance model.
 import torch
 import torch.nn.functional as functional
 
-from projection_risk_torch import encode, observe, source_grid
+from projection_risk_torch import encode, observe, observe_row, source_grid
 
 
 MODES = ("panel-a16", "uniform-a8", "adaptive-a8")
@@ -32,7 +32,7 @@ def project(
 ):
     if (
         mode not in MODES
-        or granularity not in ("panel", "row")
+        or granularity not in ("panel", "row", "row-bound")
         or rounding not in ("rne", "sr16")
         or not isinstance(row_batch, int)
         or isinstance(row_batch, bool)
@@ -75,11 +75,14 @@ def project(
                 (len(values), panels), dtype=torch.bool, device=source.device
             )
         else:
-            observation = observe(
+            observer = observe_row if granularity == "row-bound" else observe
+            observation = observer(
                 values, residual[start : start + row_batch], geometry, gate
             )
             scale, active = observation.scales, observation.active
             selected = observation.accept(tolerance)
+            if granularity == "row-bound":
+                selected = selected.expand(len(values), panels)
             if granularity == "row":
                 # Keep only rows whose complete receiving fanout accepts A8.
                 # One encoding suffices; no mixed BF16/INT8 row is retained.

@@ -161,12 +161,23 @@ def audit_call(entry, tensors, settings):
             if mode == "uniform-a8":
                 require(selected.all(), "uniform A8 control contains fallback windows")
             else:
+                granularity = entry.get("selection_granularity", "panel")
+                require(
+                    granularity == settings.get("selection_granularity", "panel"),
+                    "selection granularity differs",
+                )
+                require(
+                    granularity in ("panel", "row", "row-bound"),
+                    "unknown selection granularity",
+                )
                 bound, residual = (
                     tensors["bound_squared"],
                     tensors["residual_panel_squared"],
                 )
                 require(
-                    bound.shape == selected.shape and residual.shape == selected.shape,
+                    bound.shape
+                    == residual.shape
+                    == ((m, 1) if granularity == "row-bound" else selected.shape),
                     "risk array shape mismatch",
                 )
                 require(
@@ -177,14 +188,8 @@ def audit_call(entry, tensors, settings):
                     "invalid risk arrays",
                 )
                 expected = bound <= settings["local_tolerance"] ** 2 * residual
-                granularity = entry.get("selection_granularity", "panel")
-                require(
-                    granularity == settings.get("selection_granularity", "panel"),
-                    "selection granularity differs",
-                )
-                require(
-                    granularity in ("panel", "row"), "unknown selection granularity"
-                )
+                if granularity == "row-bound":
+                    expected = np.repeat(expected, panels, axis=1)
                 if granularity == "row":
                     expected = np.repeat(expected.all(axis=1)[:, None], panels, axis=1)
                 require(
