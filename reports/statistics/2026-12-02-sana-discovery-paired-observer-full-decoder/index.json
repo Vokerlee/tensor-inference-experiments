@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sana-discovery-paired-observer-full-decoder-20261202/report.json",
+      "archive": "sana-discovery-paired-observer-full-decoder-20261202/report.json.gz",
+      "source_sha256": "950882cdb9073be996a5e054b603d289fa692a83164a5e8f5dfc928cfa1052fb",
+      "payload_sha256": "950882cdb9073be996a5e054b603d289fa692a83164a5e8f5dfc928cfa1052fb",
+      "archive_sha256": "14b140c342fb47699a9bff17184c334e5ac6f929fb8955822a5f5bc79ba11cc2",
+      "source_bytes": 925408,
+      "payload_bytes": 925408,
+      "archive_bytes": 73397,
+      "normalized_fields": [],
+      "model": "dc-ae-sana-decoder",
+      "experiments": {
+        "commit": "5b6c0d7df4dc551e22cfed3606db5399a2ce4d50",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "8fbecbeac946c262f0303931fe53df7490d1ae18",
+        "dirty": false
+      }
+    },
+    {
+      "source": "sana-discovery-paired-observer-smoke-decoder-20261202/report.json",
+      "archive": "sana-discovery-paired-observer-smoke-decoder-20261202/report.json.gz",
+      "source_sha256": "798a6ccb15f91509a1429d4c34635b56dfe1ccdd51cee8f5ba5326797b8095d0",
+      "payload_sha256": "798a6ccb15f91509a1429d4c34635b56dfe1ccdd51cee8f5ba5326797b8095d0",
+      "archive_sha256": "68f49ba9e9cc3d4a7cf4afd10234e49f96fb09c557167c88402975ecd9423e68",
+      "source_bytes": 307339,
+      "payload_bytes": 307339,
+      "archive_bytes": 40158,
+      "normalized_fields": [],
+      "model": "dc-ae-sana-decoder",
+      "experiments": {
+        "commit": "5b6c0d7df4dc551e22cfed3606db5399a2ce4d50",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "8fbecbeac946c262f0303931fe53df7490d1ae18",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
