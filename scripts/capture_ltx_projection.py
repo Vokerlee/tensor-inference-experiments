@@ -62,6 +62,7 @@ def capture(args):
     out = args.output
     out.mkdir(parents=True, exist_ok=False)
     selected_steps = args.capture_steps
+    requested_rows = args.rows_per_projection
     report = {
         "status": "running",
         "scope": __doc__,
@@ -178,7 +179,7 @@ def capture(args):
                 matrix = hidden.reshape(-1, hidden.shape[-1])
                 indices = np.rint(
                     np.linspace(
-                        0, len(matrix) - 1, min(args.rows_per_projection, len(matrix))
+                    0, len(matrix) - 1, min(requested_rows, len(matrix))
                     )
                 ).astype(np.int64)
                 contexts[number] = {
