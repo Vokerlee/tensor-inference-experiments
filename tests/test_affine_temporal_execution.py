@@ -1,0 +1,84 @@
+from pathlib import Path
+import sys
+import torch
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from affine_temporal import exact_fp32_mask, plan, prepare_weights
+from affine_temporal_execution import prepare, prepare_source, evaluate
+from two_tap_temporal import direct_group
+
+
+@pytest.mark.parametrize("block", [128, 256])
+@pytest.mark.parametrize("groups", [1, 3])
+@pytest.mark.parametrize(
+    "kind", ["positive", "mixed", "constant", "wider", "weight-offset"]
+)
+def test_exact_old_direct_and_abstract_cost_gates(block, groups, kind):
+    generator = torch.Generator().manual_seed(6071201)
+    q = torch.randint(
+        -127, 128, (4, 9, block * groups), generator=generator, dtype=torch.int8
+    )
+    exponents = torch.zeros(4, 9, groups, dtype=torch.int32)
+    w = torch.randint(
+        -42, 43, (3, block * groups, 17), generator=generator, dtype=torch.int8
+    )
+    if kind == "positive":
+        q = q.abs()
+    elif kind == "constant":
+        q.fill_(127)
+    elif kind == "wider":
+        q.fill_(120)
+        exponents[1] = 1
+        exponents[3] = 1
+        w = torch.randint(-7, 8, w.shape, generator=generator, dtype=torch.int8)
+    elif kind == "weight-offset":
+        q = q.abs()
+        w = w.abs() + 20
+    scales = torch.randint(-4, 5, (groups, 17), generator=generator, dtype=torch.int32)
+    weights = prepare(w, scales, block)
+    expected = None
+    for group in range(groups):
+        first, last = group * block, (group + 1) * block
+        partial, _ = direct_group(
+            q[:, :, first:last], exponents[:, :, group], w[:, first:last], scales[group]
+        )
+        expected = partial if expected is None else expected + partial
+    shared = prepare_source(q, exponents, block)
+    for budget, cost, force in (
+        (0, 0.0, False),
+        (10**9, 0.0, False),
+        (0, 10**9, False),
+        (0, 0.0, True),
+    ):
+        output, stats = evaluate(
+            q,
+            exponents,
+            weights,
+            prepared_source=shared,
+            setup_budget_vectors=budget,
+            vector_update_cost=cost,
+            force_direct=force,
+        )
+        assert torch.equal(output, expected)
+        assert stats["issued_partial_vectors"] <= stats["direct_reuse_partial_vectors"]
+        if force or budget or cost:
+            assert stats["affine_selected_rows"] == 0
+    if kind in ("positive", "constant", "weight-offset"):
+        _, stats = evaluate(q, exponents, weights, prepared_source=shared)
+        assert stats["affine_selected_rows"] > 0
+
+
+def test_plan_borrow_and_cost_validation():
+    q = torch.zeros(4, 2, 256, dtype=torch.int8)
+    e = torch.zeros(4, 2, 1, dtype=torch.int32)
+    w = prepare(
+        torch.zeros(3, 256, 7, dtype=torch.int8), torch.zeros(1, 7, dtype=torch.int32)
+    )
+    source = prepare_source(q, e)
+    with pytest.raises(ValueError):
+        evaluate(q.clone(), e, w, prepared_source=source)
+    with pytest.raises(ValueError):
+        evaluate(q, e, w, vector_update_cost=float("nan"))
+    with pytest.raises(ValueError):
+        evaluate(q, e, w, setup_budget_vectors=True)
