@@ -16,13 +16,14 @@ from huggingface_hub import snapshot_download
 import numpy as np
 import torch
 
-from activation_pilot import ROOT, ENGINE, digest, revision
+from activation_pilot import ROOT, ENGINE, digest, revision, write_json
 from decoder_trial import run
 from modern_models import SANA
 from symbolic_fourier import sfc4
 from winograd_decoder_pilot import eligible, modified
 from winograd_scale_decoder import changed
 from winograd_streaming import use_product_backend
+from zero_product_rows import elide_zero_rows
 
 
 SOURCES = (
@@ -39,11 +40,12 @@ SOURCES = (
     "sana_decoder_feedback.py",
     "modern_models.py",
     "activation_pilot.py",
+    "zero_product_rows.py",
 )
 
 
 @contextmanager
-def mixed(layers, record, *, method, tile_batch):
+def mixed(layers, record, *, method, tile_batch, zero_aware=False):
     narrow = {
         name: layer
         for name, layer in layers.items()
@@ -75,6 +77,8 @@ def mixed(layers, record, *, method, tile_batch):
         )
         record["narrow_layers"] = list(narrow)
         record["wide_method"] = method
+        if zero_aware:
+            record["product_execution"] = stack.enter_context(elide_zero_rows())
         yield
 
 
@@ -88,7 +92,17 @@ def main():
     parser.add_argument("--tile-batch", type=int, default=64)
     parser.add_argument("--engine-library", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--zero-aware", action="store_true")
+    parser.add_argument(
+        "--dense-controls",
+        type=Path,
+        help="Frozen complete dense controls required for zero-row replay",
+    )
     args = parser.parse_args()
+    if args.zero_aware and args.dense_controls is None:
+        parser.error(
+            "--zero-aware requires --dense-controls for output-byte validation"
+        )
     if min(args.count, args.tile_batch) < 1:
         parser.error("positive input and tile batch counts required")
     if revision(ROOT)["dirty"] or revision(ENGINE)["dirty"]:
@@ -111,6 +125,32 @@ def main():
         )
     if len(inputs) != args.count:
         raise ValueError("requested native inputs unavailable")
+    dense_reference = None
+    reference_path = None
+    if args.zero_aware:
+        reference_path = args.dense_controls / "report.json"
+        dense_reference = json.loads(reference_path.read_text())
+        if (
+            dense_reference["status"] != "complete"
+            or dense_reference["kind"] != "sana-bilinear-decoder-controls"
+            or dense_reference["input_sha256"] != digest(input_path)
+            or dense_reference["settings"]["count"] != args.count
+            or dense_reference["settings"]["tile_batch"] != args.tile_batch
+            or dense_reference["product_library_sha256"] != digest(args.engine_library)
+            or dense_reference["engine"]["commit"] != revision(ENGINE)["commit"]
+            or [case["case"] for case in dense_reference["cases"]]
+            != ["original", "mixed-linear-f2", "mixed-linear-sfc4"]
+        ):
+            raise ValueError("matching frozen dense control campaign required")
+        for case in dense_reference["cases"]:
+            relative = Path(case["arrays"]).relative_to(
+                Path("results") / args.dense_controls.name
+            )
+            if (
+                ".." in relative.parts
+                or digest(args.dense_controls / relative) != case["arrays_sha256"]
+            ):
+                raise ValueError("frozen dense output container changed")
     directory = Path(
         snapshot_download(
             SANA[0], revision=SANA[1], allow_patterns=["vae/*"], local_files_only=True
@@ -164,6 +204,7 @@ def main():
             "activation_format": "linear",
             "weight_format": "linear",
             "TF32": False,
+            "zero_aware": args.zero_aware,
         },
         "limitations": [
             "Established F2/SFC-4 controls and current-group scales; no new identity, calibrated transform or per-input path selector",
@@ -177,7 +218,11 @@ def main():
     contexts = {"original": lambda row: nullcontext()}
     for method in ("f2", "sfc4"):
         contexts["mixed-linear-" + method] = partial(
-            mixed, layers, method=method, tile_batch=args.tile_batch
+            mixed,
+            layers,
+            method=method,
+            tile_batch=args.tile_batch,
+            zero_aware=args.zero_aware,
         )
 
     def decode(values):
@@ -192,6 +237,40 @@ def main():
 
     with use_product_backend("engine", args.engine_library):
         run(args.output, report, inputs, reference, decode, contexts)
+    if args.zero_aware:
+        report["dense_control_report_sha256"] = digest(reference_path)
+        identical = True
+        for case, baseline in zip(report["cases"], dense_reference["cases"]):
+            if case["case"] != baseline["case"]:
+                raise ValueError("control case order changed")
+            relative = Path(baseline["arrays"]).relative_to(
+                Path("results") / args.dense_controls.name
+            )
+            with np.load(Path(case["arrays"]), allow_pickle=False) as actual, np.load(
+                args.dense_controls / relative, allow_pickle=False
+            ) as expected:
+                identical &= all(
+                    actual[key].tobytes() == expected[key].tobytes()
+                    for key in ("raw", "images")
+                )
+            if case["case"] != "original":
+                dense_vectors = sum(
+                    row.get("integer_partial_vectors", 0)
+                    + row.get("floating_partial_vectors", 0)
+                    for row in case["calls"]
+                )
+                if dense_vectors != case["product_execution"]["dense_row_n128_windows"]:
+                    raise ValueError(
+                        "product-execution counter differs from dense geometry"
+                    )
+        report["dense_control_outputs_byte_identical"] = bool(identical)
+        if not identical:
+            report["status"] = "invalid"
+        write_json(args.output / "report.json", report)
+        if not identical:
+            raise ValueError(
+                "zero-row execution changed frozen output bytes; evidence retained"
+            )
 
 
 if __name__ == "__main__":
