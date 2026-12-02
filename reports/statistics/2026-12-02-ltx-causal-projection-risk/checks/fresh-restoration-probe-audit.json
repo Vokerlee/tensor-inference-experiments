@@ -1,0 +1,30 @@
+{
+  "status": "complete",
+  "scope": "Independent numerical LTX local-risk replay using the existing audit reference.\n\nQuantizer/controller modules are not imported. Torch/safetensors read and widen\ncheckpoint BF16 data only; the numerical replay is NumPy. Native network math,\ncapture alignment and statistical independence of PRNG streams remain inherited.\n",
+  "script_sha256": "fa0856911eb2bf63a9a6446e0a417b20807a61671b3765a7a7cb0215661d4fcb",
+  "experiments": {
+    "commit": "659f76bbf22ceb96971b16c20e71b2e354f66654",
+    "dirty": false
+  },
+  "source_sha256": {
+    "audit_ltx_projection.py": "fa0856911eb2bf63a9a6446e0a417b20807a61671b3765a7a7cb0215661d4fcb",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "audit_stochastic_projection.py": "75b5c8bfb3f1e1964edc53f6638f2cdd2aa2a700e6aa660777f89f45eb7a283c",
+    "array_evidence_audit.py": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41",
+    "campaign_source_audit.py": "663cd670e04a9abdbdc3f9b943b1a29e86afa8cc5fbd2e68e31d8d27eecb17ee",
+    "ltx_decoder_capture.py": "199faefd1bd005746cead61411c2d0e164b38e1a8bb5bd9bce47196ce01c94e6",
+    "convolution_regions.py": "d58b7cb049fb629b8846a808ce92805639dd6bbfde71f405a45e7db9e2750f49",
+    "video_input.py": "fc8a33529f138a4bd5e671aa5b7ec798fbfdfdd887d131922a288712b54cd25a"
+  },
+  "capture_report_sha256": "990540a831e153fadf3fb0528f4cf4e78dd967d54aaa0583372b48625b22b0a6",
+  "probe_report_sha256": "66a00685dfdc860d86c169f5af1ad47b7a8aee69b2d939c3a165af3e31be895c",
+  "experiments_commit": "659f76bbf22ceb96971b16c20e71b2e354f66654",
+  "native_state_pairs_checked": 50,
+  "weights_checked": 96,
+  "calls_checked": 288,
+  "rows_checked": 1152,
+  "stochastic_realizations_checked": 2304,
+  "source_code_values_checked": 94371840,
+  "coordinate_rng_code_values_checked": 94371840,
+  "numerical_projection_values_checked": 37748736
+}

@@ -71,9 +71,15 @@ data; numerical reconstruction uses NumPy and independent reference formulas.
 `owned-sources` retains the exact executed discovery scripts as provenance,
 including their original directory assumptions. Use the explicit-argument
 scripts for new experiments. Original and portable logs and the byte-regression
-check are retained. The native producer CLI's separate GPU equivalence check
-is not implied by the numerical probe regression.
+check are retained. The separate native-producer check now matches the complete prompt container
+and all390 native capture containers byte for byte. Additional checks retain
+these portable reports, their executed comparison source and a fresh-restoration
+numerical audit. Attachment names in these check reports refer to the matching
+canonical native/probe datasets, rather than additional copies of their arrays.
 
 FP64 metadata and logical precision decisions do not establish SRAM traffic,
 RNG throughput, target speed or energy. INT8 K256/N128 is a proposed mode;
 available FP8 geometry alone does not establish support for it.
+
+The immutable `snapshot/ltx-portable-row-risk-v1-2026-12-02` source ref preserves
+the executed portable scripts and all source commits named by these reports.
