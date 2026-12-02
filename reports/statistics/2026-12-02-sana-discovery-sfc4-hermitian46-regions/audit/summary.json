@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "campaign_report_sha256": "4a4cdcbb3b1dfb770402e0fcfe04cc7329d872207365ffdd37264bb7e65bb859",
+  "source_probe_sha256": "38b9e8f3a734eefaeaa67a75a024576dc85bb2ba2bd226bd2ccfc5c2229f1a03",
+  "auditor_sha256": {
+    "report_winograd_families.py": "f1f60e166a59f49a810dca325898c1cf8b157da38eeba42ff16df63e741b1d2e",
+    "winograd_selection_audit.py": "69e8dfdb8ce7e7a661dbafe3b2b77d70817b7ddf50752b221e9c256dd95d4778",
+    "campaign_source_audit.py": "663cd670e04a9abdbdc3f9b943b1a29e86afa8cc5fbd2e68e31d8d27eecb17ee"
+  },
+  "exact_family_identities_checked": 3,
+  "exact_identity_entries_checked": 5328,
+  "candidate_operator_records_checked": 216,
+  "candidate_region_outputs_checked": 3456,
+  "same_sse_oracles": {
+    "standard-bf16": {
+      "regions": 384,
+      "accepted_regions": 0,
+      "baseline_vectors": 131968,
+      "selected_vectors": 131968,
+      "saved_vectors": 0,
+      "baseline_sample_sse": 1003770.0271887559,
+      "selected_sample_sse": 1003770.0271887559
+    },
+    "standard-pot": {
+      "regions": 384,
+      "accepted_regions": 0,
+      "baseline_vectors": 131968,
+      "selected_vectors": 131968,
+      "saved_vectors": 0,
+      "baseline_sample_sse": 1003770.0271887559,
+      "selected_sample_sse": 1003770.0271887559
+    },
+    "standard-linear": {
+      "regions": 384,
+      "accepted_regions": 0,
+      "baseline_vectors": 131968,
+      "selected_vectors": 131968,
+      "saved_vectors": 0,
+      "baseline_sample_sse": 1003770.0271887559,
+      "selected_sample_sse": 1003770.0271887559
+    },
+    "sfc4-bf16": {
+      "regions": 384,
+      "accepted_regions": 0,
+      "baseline_vectors": 131968,
+      "selected_vectors": 131968,
+      "saved_vectors": 0,
+      "baseline_sample_sse": 1003770.0271887559,
+      "selected_sample_sse": 1003770.0271887559
+    },
+    "sfc4-pot": {
+      "regions": 384,
+      "accepted_regions": 3,
+      "baseline_vectors": 131968,
+      "selected_vectors": 131923,
+      "saved_vectors": 45,
+      "baseline_sample_sse": 1003770.0271887559,
+      "selected_sample_sse": 998009.2750652587
+    },
+    "sfc4-linear": {
+      "regions": 384,
+      "accepted_regions": 87,
+      "baseline_vectors": 131968,
+      "selected_vectors": 119878,
+      "saved_vectors": 12090,
+      "baseline_sample_sse": 1003770.0271887559,
+      "selected_sample_sse": 968465.5895764347
+    },
+    "sfc4-46-bf16": {
+      "regions": 384,
+      "accepted_regions": 0,
+      "baseline_vectors": 131968,
+      "selected_vectors": 131968,
+      "saved_vectors": 0,
+      "baseline_sample_sse": 1003770.0271887559,
+      "selected_sample_sse": 1003770.0271887559
+    },
+    "sfc4-46-pot": {
+      "regions": 384,
+      "accepted_regions": 3,
+      "baseline_vectors": 131968,
+      "selected_vectors": 131914,
+      "saved_vectors": 54,
+      "baseline_sample_sse": 1003770.0271887559,
+      "selected_sample_sse": 998021.7140993878
+    },
+    "sfc4-46-linear": {
+      "regions": 384,
+      "accepted_regions": 99,
+      "baseline_vectors": 131968,
+      "selected_vectors": 116740,
+      "saved_vectors": 15228,
+      "baseline_sample_sse": 1003770.0271887559,
+      "selected_sample_sse": 964520.9471692123
+    }
+  },
+  "limitations": [
+    "Independently verifies recorded rational convolution identities, output/error metrics, physical counters and standard-output byte equality; does not reexecute candidate products or rebuild quantized coefficients",
+    "Original spatial FP64 references and native graph equality come from the frozen source probe",
+    "An actual-error oracle is not a deployable controller; all decision, buffering, transform and traffic costs remain separate",
+    "Equally weighted deterministic sample regions; no final-network, generative task or energy result"
+  ]
+}
