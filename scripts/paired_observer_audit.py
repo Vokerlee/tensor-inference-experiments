@@ -159,8 +159,102 @@ def decode_factors(codes, header, format):
     return result
 
 
+def audit_factors(arrays, original, rank, format, outputs):
+    """Bind every lower-precision descriptor to the recorded FP64 preparation.
+
+    FP64 preparation itself remains a separately declared input. Checking its
+    basis geometry does not reconstruct receiving weights or prove the model.
+    """
+    fields = np.concatenate(
+        [original[key] for key in ("factor_delta", "factor_source", "residual_factor")],
+        axis=-1,
+    )
+    planes, channels, width = fields.shape
+    if width != 2 * rank + 3:
+        raise ValueError("factor field count differs from rank")
+    finite(fields, (planes, channels, width), np.float64, "prepared FP64 factors")
+    basis = finite(
+        original["output_basis"], (planes, outputs, rank), np.float64, "basis"
+    )
+    if rank:
+        gram = np.einsum("pnr,pns->prs", basis, basis)
+        expected = np.zeros_like(gram)
+        for column in range(rank):
+            expected[:, column, column] = np.where(gram[:, column, column] > 0.5, 1, 0)
+        bounded(
+            gram, expected, np.ones_like(gram), 16 * outputs, np.float64, "basis Gram"
+        )
+    dtype = np.float64 if format == "fp64" else np.float32
+    runtime = planes * channels * width * np.dtype(dtype).itemsize
+    if format in ("pot", "dyadic3"):
+        codes, exponents = encode_factors(fields, format)
+        identical(arrays["packed_codes"], codes, "packed coefficient words")
+        identical(arrays["packed_exponents"], exponents, "packed field exponents")
+        expected = decode_factors(codes, exponents, format)
+        storage = codes.nbytes + exponents.nbytes
+        temporary = runtime
+    elif format in ("fp32", "fp64"):
+        expected = fields.astype(dtype)
+        storage, temporary = runtime, 0
+    else:
+        raise ValueError("unknown observer metadata format")
+    actual = np.concatenate(
+        [arrays[key] for key in ("factor_delta", "factor_source", "residual_factor")],
+        axis=-1,
+    )
+    identical(actual, expected, "decoded runtime factors")
+    return runtime, storage, temporary
 
 
+def audit_source_inputs(arrays, patches, family, flat):
+    """Check transformed input rounding, exact K256 codes and inverse weights."""
+    regions, channels = patches.shape[:2]
+    if patches.shape != (regions, channels, 6, 6) or not np.isfinite(patches).all():
+        raise ValueError("finite common6x6 source regions required")
+    if family == "f2":
+        b = np.array([[1, 0, -1, 0], [0, 1, 1, 0], [0, -1, 1, 0], [0, 1, 0, -1]])
+        tiles = np.concatenate(
+            [patches[..., y : y + 4, x : x + 4] for y in (0, 2) for x in (0, 2)]
+        )
+        expected = np.einsum(
+            "yi,mcij,xj->yxmc", b, tiles.astype(np.float64), b
+        ).reshape(16, 4 * regions, channels)
+        magnitude = np.einsum(
+            "yi,mcij,xj->yxmc", np.abs(b), np.abs(tiles.astype(np.float64)), np.abs(b)
+        ).reshape(expected.shape)
+        v = np.array([1, 2, 2, 1], dtype=np.float64)
+        inverse = np.outer(v, v).reshape(-1)
+        planes, subtiles, count = 16, 4, 12
+    elif family == "sfc46":
+        b = np.asarray(flat["forms"]["source"], dtype=np.float64)
+        a = (
+            np.asarray(flat["forms"]["output"], dtype=np.float64)
+            / flat["output_denominator"]
+        )
+        expected = np.einsum(
+            "mci,pi->pmc", patches.astype(np.float64).reshape(regions, channels, 36), b
+        )
+        magnitude = np.einsum(
+            "mci,pi->pmc",
+            np.abs(patches.astype(np.float64).reshape(regions, channels, 36)),
+            np.abs(b),
+        )
+        inverse = np.sum(a * a, axis=-1)
+        planes, subtiles, count = 46, 1, 72
+    else:
+        raise ValueError("unknown observer family")
+    source = finite(
+        arrays["source_fp32"],
+        (planes, regions * subtiles, channels),
+        np.float32,
+        "source",
+    )
+    ratio = bounded(source, expected, magnitude, count, np.float32, "source transform")
+    codes, scales = encode_source(source)
+    identical(arrays["codes"], codes, "source INT8 codes")
+    identical(arrays["scales"], scales, "source FP32 scales")
+    identical(arrays["inverse_energy"], inverse, "inverse column energies")
+    return regions, subtiles, ratio
 
 
 def audit_prediction(
