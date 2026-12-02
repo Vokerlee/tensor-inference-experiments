@@ -67,6 +67,25 @@ def test_mixed_policy_counts_tail_windows_and_dual_source_inventory():
     }
 
 
+def test_complete_row_mode_has_one_source_encoding_and_rechecks_allowed_fanout():
+    entry, tensors, settings = evidence()
+    tensors["selected"] = np.repeat(tensors["selected"].all(axis=1)[:, None], 2, axis=1)
+    entry.update(
+        selection_granularity="row",
+        low_windows=2,
+        useful_rng_source_values=257,
+        proposed_k256_or_k128_partial_vectors=22,
+        rows_with_any_low_panel=1,
+    )
+    settings["selection_granularity"] = "row"
+    _, inventory = audit_call(entry, tensors, settings)
+    assert inventory["mixed_rows"] == 0
+    assert inventory["dual_source_code_bytes"] == 1799
+    tensors["selected"][0] = True
+    with pytest.raises(ValueError):
+        audit_call(entry, tensors, settings)
+
+
 @pytest.mark.parametrize("corruption", ["mask", "seed", "work", "grid", "norm"])
 def test_corrupt_policy_evidence_is_rejected(corruption):
     entry, tensors, settings = evidence()
