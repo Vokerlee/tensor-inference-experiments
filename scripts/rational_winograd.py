@@ -33,6 +33,10 @@ class RationalTransforms:
 
     @property
     def extent(self):
+        return len(self.input[0])
+
+    @property
+    def rank(self):
         return len(self.input)
 
     def verify(self):
@@ -44,7 +48,7 @@ class RationalTransforms:
                         self.output[output][plane]
                         * self.weight[plane][tap]
                         * self.input[plane][source]
-                        for plane in range(self.extent)
+                        for plane in range(self.rank)
                     )
                     if value != int(source == output + tap):
                         raise ValueError("exact valid-correlation identity failed")
