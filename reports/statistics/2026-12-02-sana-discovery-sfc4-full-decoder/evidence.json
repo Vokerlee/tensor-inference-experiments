@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "bilinear-full-audit-tests-20261202.log",
+      "archive": "bilinear-full-audit-tests-20261202.log",
+      "bytes": 99,
+      "sha256": "a0d4255a27d4eccef060b3d021a62dce1efaaffa159d8ce8bfba6532ce89e353",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "decoder-inputs-20261123/inputs.json",
+      "archive": "decoder-inputs-20261123/inputs.json",
+      "bytes": 3531,
+      "sha256": "4c80f84b4725f0c557268a284375c666ca4c4c3ea2ad3e100c4e0cebeb896447",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "decoder-inputs-20261123/inputs.npz",
+      "archive": "decoder-inputs-20261123/inputs.npz",
+      "bytes": 34515096,
+      "sha256": "08bf4173d73d505aa99524912a80b819006b73efdd514f186295beee6802e1aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-f2/arrays.npz",
+      "archive": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-f2/arrays.npz",
+      "bytes": 34288877,
+      "sha256": "d5ac02fd2cb0909c7e473d1cdc801fcf96270cd74d1cdeafe3e3fdb6f99249b7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-f2/input-0000/arrays.npz",
+      "archive": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-f2/input-0000/arrays.npz",
+      "bytes": 8119424,
+      "sha256": "c0c84dbffe8b36125e6fec3c96b78144fdd6599405916f216f5895e3d264f0ae",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-f2/input-0001/arrays.npz",
+      "archive": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-f2/input-0001/arrays.npz",
+      "bytes": 9416474,
+      "sha256": "e3e3b24524ac0d8434ca8f81cb4b1357cfeede190323dbb69d5f4a80302bb17d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-f2/input-0002/arrays.npz",
+      "archive": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-f2/input-0002/arrays.npz",
+      "bytes": 7354231,
+      "sha256": "e8cff4516a2c4416ae6dcc09361d422346be5319f99c8f0b7dbe48c94760fced",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-f2/input-0003/arrays.npz",
+      "archive": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-f2/input-0003/arrays.npz",
+      "bytes": 9399746,
+      "sha256": "f7713d5f3ef9f1bc37bc15fcf45cd1bcf653320341925648dd5fd3fc211b1d55",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-sfc4/arrays.npz",
+      "archive": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-sfc4/arrays.npz",
+      "bytes": 34286679,
+      "sha256": "3a65351ea3d88446ab14437169f5ce405d3156fe35caaafd6e8bfaf579a82e22",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-sfc4/input-0000/arrays.npz",
+      "archive": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-sfc4/input-0000/arrays.npz",
+      "bytes": 8117967,
+      "sha256": "c00efa32959e41e712de3012d45fdc80326d0955541ae9240dd4133cdfae9869",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-sfc4/input-0001/arrays.npz",
+      "archive": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-sfc4/input-0001/arrays.npz",
+      "bytes": 9417299,
+      "sha256": "e7f7f60753a088962804147291b9e777b4164208bba62e0d97e463306f11d19e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-sfc4/input-0002/arrays.npz",
+      "archive": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-sfc4/input-0002/arrays.npz",
+      "bytes": 7352695,
+      "sha256": "c161ffd307e94904d685fd374d10991b37cd7482eb6441ce53438adecf5395b8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-sfc4/input-0003/arrays.npz",
+      "archive": "sana-discovery-sfc4-full-decoder-20261202/mixed-linear-sfc4/input-0003/arrays.npz",
+      "bytes": 9399367,
+      "sha256": "97c323d9a2e4e03fe2fdb20323c1b9d791b890399b6c04e1fad3fdf4cea9fc16",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-sfc4-full-decoder-20261202/original/arrays.npz",
+      "archive": "sana-discovery-sfc4-full-decoder-20261202/original/arrays.npz",
+      "bytes": 34272130,
+      "sha256": "6127bebe0633cbfc09f43b02887fa1970fde02e877a70c3e3ecaae30c925b152",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-sfc4-full-decoder-20261202/original/input-0000/arrays.npz",
+      "archive": "sana-discovery-sfc4-full-decoder-20261202/original/input-0000/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-sfc4-full-decoder-20261202/original/input-0001/arrays.npz",
+      "archive": "sana-discovery-sfc4-full-decoder-20261202/original/input-0001/arrays.npz",
+      "bytes": 9414802,
+      "sha256": "9c683e0fc688e7fec94450f9e3ebd67f793c7371227ba362d2927ed097bac3e4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-sfc4-full-decoder-20261202/original/input-0002/arrays.npz",
+      "archive": "sana-discovery-sfc4-full-decoder-20261202/original/input-0002/arrays.npz",
+      "bytes": 7346342,
+      "sha256": "4efcd5d3a3994259331d2beaa9bcf4466de4fdbf16ce7f1041533dd71d47dd99",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-sfc4-full-decoder-20261202/original/input-0003/arrays.npz",
+      "archive": "sana-discovery-sfc4-full-decoder-20261202/original/input-0003/arrays.npz",
+      "bytes": 9399847,
+      "sha256": "f16bf561460ee30536551236e41ed224e2218ce16b26392d84237d9f6ee0c40e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-sfc4-full-decoder-20261202.log",
+      "archive": "sana-discovery-sfc4-full-decoder-20261202.log",
+      "bytes": 935,
+      "sha256": "eca2b6461c061e7f2083e518b357e595622a8a337041e2165a05cb2311c99aa2",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
