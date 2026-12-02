@@ -280,6 +280,11 @@ def audit_case(directory, capture_directory, references):
     )
     for label, (path, reference) in references.items():
         require(
+            report["settings"].get("vae_execution", {"mode": "untiled"})
+            == reference["settings"].get("vae_execution", {"mode": "untiled"}),
+            "paired VAE execution settings differ",
+        )
+        require(
             report["reference_report_sha256"][label] == digest(path / "report.json"),
             "paired report changed",
         )
