@@ -160,7 +160,7 @@ def observe(source, residual, geometry, gate):
 
 
 def observe_row(source, residual, geometry, gate):
-    """Observe ranges and one carried-residual norm, using O(M*K/256) work."""
+    """Observe ranges/norms; risk products use O(M*K/256) work."""
     if (
         source.ndim != 2
         or source.shape[1] != geometry.reduction_size
