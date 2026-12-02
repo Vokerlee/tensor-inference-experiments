@@ -27,7 +27,8 @@ campaign, run from the experiments root into a new output directory:
 ```
 
 `--observer-formats` accepts unique entries from `fp32`, `pot`, `dyadic3`,
-`int8-r12`, `int8-r16` and `int12-r12`. The default remains `dyadic3 pot`.
+`int8-r12`, `int8-r16`, `int12-r12`, `ipot8-r12` and `ipot12-r12`.
+The default remains `dyadic3 pot`.
 All cases retain the same current source quantizer, products and inverse
 transforms. Fixed controls prepare no observer and form no fractional residual.
 Preparation uses immutable receiving weights, without activation calibration.
@@ -54,9 +55,15 @@ docstring defines the variables and complete expression.
 | `int8-r12` | ±127 | ±2047 | 512×2047², fits signed INT32 |
 | `int8-r16` | ±127 | ±32767 | 512×32767², requires signed 40 bits |
 | `int12-r12` | ±2047 | ±2047 | 512×2047², fits signed INT32 |
+| `ipot8-r12` | zero or signed powers 1..64 | ±2047 | 512×2047², fits signed INT32 |
+| `ipot12-r12` | zero or signed powers 1..1024 | ±2047 | 512×2047², fits signed INT32 |
 
 The executor uses Torch INT64 containers and checks the narrower bounds. It is
-not a packed native kernel. Twelve-bit coefficients occupy actual INT16 storage.
+not a packed native kernel. Linear twelve-bit coefficients occupy actual INT16
+storage. Both `ipot` formats store signed INT8 shift tags: zero represents zero;
+tag ±k represents ±2^(k−1). Their header normalization limits the maximum numeric
+coefficient to 64 or 1024, respectively. Coefficient rounding chooses the nearest
+allowed nonnegative power (or zero), with ties toward the smaller value.
 Group postscaling and state aggregation use FP32 in decoder trials; FP64 is an
 explicit numerical-reference option in the standalone predictor. Signed shifts
 round to nearest even; the second component uses one combined shift to avoid
@@ -69,6 +76,13 @@ K reductions, floating group operations, E7 formation and spatial weighting have
 separate counters. Assertions and their synchronization costs are validation
 overhead, excluded from these arithmetic expression counts. Padding is charged;
 zero observer groups are not elided by this implementation.
+
+In `ipot` formats, five coefficient products instead execute as five integer
+shift/sign/zero controls. Both component squares, the additions, component
+rounding and floating group work remain. The ledger reports zero coefficient
+multiplications and separate control counts; it does not treat shifts or
+metadata delivery as free. Descriptors execute directly as integer tags,
+without per-coordinate floating coefficient decoding.
 
 ## Evidence and independent checks
 
