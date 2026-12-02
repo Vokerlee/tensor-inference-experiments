@@ -1,4 +1,4 @@
-"""Independent inclusion-probability moments and sorted-key draw replay.
+"""Independent pairwise-difference moments and sorted-key draw replay.
 
 Does not import the producer's routing, aggregation or statistics functions.
 It evaluates already saved error labels, not receiving products or energy.
@@ -37,12 +37,10 @@ def audit_statistics(baseline, candidate, take, offsets, saved, draws):
         if k in (0, n):
             var = 0.0
         else:
-            pairs = math.fsum(float(a) * float(b) for a, b in combinations(delta, 2))
-            same = k * (k - 1) / (n * (n - 1))
-            var = (probability - probability**2) * math.fsum(
-                float(x) ** 2 for x in delta
+            squared_gaps = math.fsum(
+                (float(a) - float(b)) ** 2 for a, b in combinations(delta, 2)
             )
-            var += 2 * (same - probability**2) * pairs
+            var = k * (n - k) / (n * n * (n - 1)) * squared_gaps
         best = math.fsum(sorted(delta)[:k])
         match_fields(
             row,
@@ -75,10 +73,26 @@ def audit_statistics(baseline, candidate, take, offsets, saved, draws):
         matched_expected_sse=expectation,
         matched_sse_variance=variance,
         best_same_count_sse=oracle,
-        sse_advantage_over_matched_expectation=expectation - actual,
         monte_carlo_sse_mean=float(draws.mean()),
     )
     audit_fields(expected, saved)
+    # A difference between two large sums needs an absolute forward-error
+    # allowance at zero, even when both sums separately agree to FP64 precision.
+    operations = 2 * len(baseline) + 3 * len(offsets) + 6
+    unit = np.finfo(np.float64).eps / 2
+    gamma = operations * unit / (1 - operations * unit)
+    scale = (
+        math.fsum(baseline)
+        + math.fsum(candidate)
+        + math.fsum(np.abs(candidate - baseline))
+    )
+    allowance = gamma * scale
+    gain = expectation - actual
+    if abs(saved["sse_advantage_over_matched_expectation"] - gain) > allowance:
+        raise ValueError("conditional gain exceeds FP64 summation allowance")
+    expected.update(
+        sse_advantage_over_matched_expectation=gain, gain_roundoff_allowance=allowance
+    )
     # The producer's recorded threshold is audited above; use it for the exact
     # empirical count, avoiding a different FP64 sum tree at an equality boundary.
     count = int(np.count_nonzero(draws <= saved["actual_sse"]))
