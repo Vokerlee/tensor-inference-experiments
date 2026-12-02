@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "wan-bear-affine-bank-execution-20261202/report.json",
+      "archive": "wan-bear-affine-bank-execution-20261202/report.json.gz",
+      "source_sha256": "f73f0ee004fbea54dcbb1ec507518d6a5bfd6865ee046b924797cff8d71a2f32",
+      "payload_sha256": "f73f0ee004fbea54dcbb1ec507518d6a5bfd6865ee046b924797cff8d71a2f32",
+      "archive_sha256": "97f7d7f9ed3878d68a6e34f29222ee2edefbe681ee7da685ad92a89a0f1735bb",
+      "source_bytes": 225517,
+      "payload_bytes": 225517,
+      "archive_bytes": 11886,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "782c6a933b1f6ed66875170ff49f6ac2d12113e4",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
