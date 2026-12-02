@@ -1,0 +1,767 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "wan-heldout-vtest-capture-20261201/baseline.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/baseline.npz",
+      "bytes": 4214485,
+      "sha256": "67cf90be9b96bfed040e6844d524459aecbe37a38412aebe76fe1489b5b444fe",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/frames.rgb",
+      "archive": "wan-heldout-vtest-capture-20261201/frames.rgb",
+      "bytes": 1769472,
+      "sha256": "3a342b92103d4bd1758c93b3af01ede7734e4e251c316576206e95766cebfce1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/installed_autoencoder_kl_wan.py",
+      "archive": "wan-heldout-vtest-capture-20261201/installed_autoencoder_kl_wan.py",
+      "bytes": 52618,
+      "sha256": "2b4ab9e71a221ecc538d196b8dd3bf312972cc2affee5cc3ae1c09b24ffec571",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0044.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0044.npz",
+      "bytes": 353080,
+      "sha256": "8f36491e4c3b438f0496a71edd59116893837e7349eaa1e9e9e9a875d81777ef",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0045.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0045.npz",
+      "bytes": 377515,
+      "sha256": "584277723df0aa1fa3324d957452a12639ee8d3759bace4d99ea88b4e6812b8a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0046.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0046.npz",
+      "bytes": 366788,
+      "sha256": "8c45bfd0867b47be9ef8ae5ba2edad803581b1a3074ad72c0bf0fe49166f5d8d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0047.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0047.npz",
+      "bytes": 376030,
+      "sha256": "26bb7e0c70abc7f878d0057dcfb199eee4d2cb9fd8aa2cfe3c1ad1766bc8a0ac",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0048.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0048.npz",
+      "bytes": 354371,
+      "sha256": "141db7fe69f30334af74247ecb2dffdfa1824d9e1265f680b9f236c5e0932b44",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0049.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0049.npz",
+      "bytes": 360038,
+      "sha256": "e9f5a35757f5928c66da6c32a1fe2aae48e1e110e1c7b27a27702ea757b05e85",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0052.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0052.npz",
+      "bytes": 793709,
+      "sha256": "864b1fb48b7a997ea106ec7ca9c918a76e561172b4ffdad7d93298a179b8382b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0053.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0053.npz",
+      "bytes": 404617,
+      "sha256": "fb076452613eb12defd367ce9669288e6e4c2ee39a0a70edbea769be270afde1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0054.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0054.npz",
+      "bytes": 402629,
+      "sha256": "4d09443d310bf743b177260afc0812dfd250574a7dbd52a856a6e6dc1371142b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0055.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0055.npz",
+      "bytes": 401533,
+      "sha256": "c797b071635d15fe914889da0d9ac732150e0f707039d53948c82e9370c6d510",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0056.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0056.npz",
+      "bytes": 406860,
+      "sha256": "8a8d1fca9cdf0c9146b68a745932af2be922924489b13e8cdbea03647d110e4f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0057.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0057.npz",
+      "bytes": 399672,
+      "sha256": "cc9a3c9a088ff599801566d63627f764b1156e3c7f97de13d56d5943012c6854",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0059.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0059.npz",
+      "bytes": 407724,
+      "sha256": "171dafcd39659059e44cc5a1d5a295a02703ae85f144b26e896b83738875d330",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0060.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0060.npz",
+      "bytes": 201760,
+      "sha256": "3da6897bb56b22474df7a9355fb1b42522194bbbf680d6f9b934f4ecc2ff6e10",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0061.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0061.npz",
+      "bytes": 212736,
+      "sha256": "f8669d3c78732ddf76b19d2ac5e130d15de9d3b5007b784ff2529011a34f94c8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0062.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0062.npz",
+      "bytes": 204527,
+      "sha256": "2b013f4c875434880f707fdf741b118448b504ca20700d3199bb554a161040f5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0063.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0063.npz",
+      "bytes": 214380,
+      "sha256": "f0eba8cd8470f289441024988ca1535d698833e3d609de01bebf0d0cfd2361e8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0064.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0064.npz",
+      "bytes": 201692,
+      "sha256": "05e1ae8d33d7de37edbef9982069eaa0ceb012c9a6fdbf1e88a167d127eb237b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0065.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0065.npz",
+      "bytes": 217265,
+      "sha256": "4303ce9d5ec9b9ab183d693479779d4116f1d4e3bd341909cfe7656c9da7c230",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0078.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0078.npz",
+      "bytes": 465790,
+      "sha256": "c101e988ee3e296e22fe09fbfbcdd7f941b02685da4afff70f3c6c0ed8be45a8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0079.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0079.npz",
+      "bytes": 500922,
+      "sha256": "57e554cd3c4af8f82740d32044fa8398cec338066e1dd6119be1a30f511fe675",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0080.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0080.npz",
+      "bytes": 484887,
+      "sha256": "f34867d7d29973950d002a698cd25125c911d345416290914c4d11e2b68b1faa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0081.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0081.npz",
+      "bytes": 499046,
+      "sha256": "d8e415026405cd9b0eb244fbffa78b890a4a6ea13ff16b55f3354d332ec4b1bc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0082.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0082.npz",
+      "bytes": 468626,
+      "sha256": "4c8289d4601c76aefbef96fbf8e3418c436475de0b98f95deb4a2518a561e22c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0083.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0083.npz",
+      "bytes": 465034,
+      "sha256": "3312d0a7386dfb6724dfe6b52deb988be35f40bb29cfc5b5399134e2bbaf1883",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0086.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0086.npz",
+      "bytes": 902539,
+      "sha256": "27642604f7fc536c3364194198bc7a97983eafbb36f9d1ac48fee23bf3a1d4d3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0087.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0087.npz",
+      "bytes": 460263,
+      "sha256": "3e4cc2b76092a0eaa957c289a9a22e742d6361235ffdae7197e79545d1713eec",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0088.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0088.npz",
+      "bytes": 461006,
+      "sha256": "419412cfdc0204660a5acce88521558b765d73669dca53c1a947c9c650bcd53c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0089.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0089.npz",
+      "bytes": 457152,
+      "sha256": "f82e651827abe84ea9376a8d12e6de1bb592fc4b77af681de562913768e28922",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0090.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0090.npz",
+      "bytes": 465527,
+      "sha256": "e2d9d54ba68eaa3ad3a5223ae8881d8bd3d715b7b868f00cf72cc6d9d9486d5b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0091.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0091.npz",
+      "bytes": 455746,
+      "sha256": "9945c13199cd263b33db02ae7b075ba3a4785dba2757d4ab7b2016e2ba061f7d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0093.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0093.npz",
+      "bytes": 464003,
+      "sha256": "560af04b11a11dfd93856408d66342e796faa421acf84ecb4d17da3d1c5955ae",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0094.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0094.npz",
+      "bytes": 228918,
+      "sha256": "df3d7e183352488252fd8bacd76d66b13937d0aea33395746f58e66442f925a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0095.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0095.npz",
+      "bytes": 241782,
+      "sha256": "a341f0b620c72ff050991d350f40db07ac139655dd4e3f234d3187a8fd037296",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0096.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0096.npz",
+      "bytes": 233835,
+      "sha256": "c70abc8b860076a85ec2b9612e64d7c9715084383690827a5576dae52036d0b7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0097.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0097.npz",
+      "bytes": 243509,
+      "sha256": "7c3cd271d2cbe0235ae978b1333326487168948d5baa7f97ff5313c4dfc645c3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0098.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0098.npz",
+      "bytes": 229261,
+      "sha256": "fc3cd231cf73bdb84778bf370baa8ec7de8a33d55239baf2a77c9b3e15264c65",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/samples/call-0099.npz",
+      "archive": "wan-heldout-vtest-capture-20261201/samples/call-0099.npz",
+      "bytes": 247313,
+      "sha256": "7112b14afadade01fecacff8acc0939e9411f63408802111f949e1e91d041a31",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/source.json",
+      "archive": "wan-heldout-vtest-capture-20261201/source.json",
+      "bytes": 1054,
+      "sha256": "a4288a6247d5c392310c79d21439f6b7d7390bc75ec8d97b845359f7a7b15ead",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-heldout-vtest-capture-20261201/vtest.avi",
+      "archive": "wan-heldout-vtest-capture-20261201/vtest.avi",
+      "bytes": 8131690,
+      "sha256": "45cddc9490be69345cbdab64ca583be65987e864ca408038e648db99e10516cf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0044-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0044-pair0.npz",
+      "bytes": 321259,
+      "sha256": "79d3a45c9498c8ca7706ddd1365f833c25a2728f5d1701d1e3b8f22f88916da5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0045-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0045-pair0.npz",
+      "bytes": 324225,
+      "sha256": "f0501c41328acd2f1618a0a94cb0189132fb6b546e482ee4c9f5a92e897636be",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0046-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0046-pair0.npz",
+      "bytes": 305618,
+      "sha256": "493c225b5cfe666f35b88de182419c8b733d43e256ef48d945918704f3447a04",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0047-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0047-pair0.npz",
+      "bytes": 327106,
+      "sha256": "7c1f6f806386b8e1029fdf6b63d3f87a3369a088ebe36e8af5b1bf6bd57b1016",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0048-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0048-pair0.npz",
+      "bytes": 319820,
+      "sha256": "22d02831bf702c7f93c0113c237503dc0554e313cdda2becab1e0f601b7e9ccb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0049-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0049-pair0.npz",
+      "bytes": 333752,
+      "sha256": "076933aa413f92b565fa72b784c0edcbdd55211c12c249270940a9cd82ee58d9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0052-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0052-pair0.npz",
+      "bytes": 228298,
+      "sha256": "84891412241dea4c5f67f54f8e43f9cf6587f7ab6feef1908a65c7908c9a6dd1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0052-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0052-pair1.npz",
+      "bytes": 277346,
+      "sha256": "d9ee25ad0902a61142af761780f9d9212557dfbacf15a0a8e299d271afb820ef",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0053-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0053-pair0.npz",
+      "bytes": 157921,
+      "sha256": "a369df191fc35abd4e981afed48db20ebfe7417d6cba07771118ca5f53801efc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0053-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0053-pair1.npz",
+      "bytes": 183313,
+      "sha256": "e457df89af422e81351e9b55ad90181d92d60addb2d85c338e56b2394a5ae128",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0054-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0054-pair0.npz",
+      "bytes": 156538,
+      "sha256": "976431a542ed2207540057da90e8d49a108736c233654736ed237234902c5493",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0054-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0054-pair1.npz",
+      "bytes": 181529,
+      "sha256": "4653f140952118eb7abdb82eba1387f6ba728fbdfc2f89d5fa251cc5d9113da3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0055-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0055-pair0.npz",
+      "bytes": 157796,
+      "sha256": "a529b8e752fc8467bba27a571de4f25a5904f657dc23d640251b3532a8955d49",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0055-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0055-pair1.npz",
+      "bytes": 180817,
+      "sha256": "9a2b5d9e0cf0e44f430e6324bb111aec21688a70ff362b3131e40a2fc2ed577a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0056-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0056-pair0.npz",
+      "bytes": 156893,
+      "sha256": "b7dfac366ff1bfb9a8d4eaad461bbaf064f6168e5eb210b9533ed531b23770ea",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0056-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0056-pair1.npz",
+      "bytes": 180473,
+      "sha256": "48b00790d95bf897a1e3efec1cfa97b8db8213225d4a4c7fe52ffbaf2ae694a8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0057-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0057-pair0.npz",
+      "bytes": 155617,
+      "sha256": "30decaa062a918daf3dd955796d7921565430b7e950999f1e9bd4e435fa88b66",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0057-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0057-pair1.npz",
+      "bytes": 179419,
+      "sha256": "7beb97ae989bb11e64ab7b0603a9cc5f8c09c8fbefd5dd38fcf04dad0df0e575",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0059-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0059-pair0.npz",
+      "bytes": 116491,
+      "sha256": "86da36bd0913eecc1715763c91b6630fde25643ecbd411c96a49d922f743397d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0059-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0059-pair1.npz",
+      "bytes": 142282,
+      "sha256": "476b72478cc5580386bad311bb7a7f74ac9237eaab4c52c1c0cb2852c61c5785",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0060-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0060-pair0.npz",
+      "bytes": 76782,
+      "sha256": "d3a52b3a50a7849b58faedbc6c1189928676f42cf2cca85be36e6affcf61c104",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0060-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0060-pair1.npz",
+      "bytes": 88198,
+      "sha256": "b5c3ccdc48bb6209534028445c1f58b980827995199db072afea0b77441a4633",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0061-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0061-pair0.npz",
+      "bytes": 79556,
+      "sha256": "6c019b885df1252c8e20661f40f13fe04724c1d09563aaedb0ab4f0004af2741",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0061-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0061-pair1.npz",
+      "bytes": 92764,
+      "sha256": "02f0e7f6ed77b032911bd037205dd060e849518fad7b6e54bc086f4463f193d6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0062-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0062-pair0.npz",
+      "bytes": 76341,
+      "sha256": "5069d5c7d32ccf8e24ebf030373d059d965b9ce2e32d7014cab812d8aa180a1e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0062-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0062-pair1.npz",
+      "bytes": 86963,
+      "sha256": "5032fe6a3710a041250358a0f3eb347ab519d75c2963c061b16b3450ecb2b3ba",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0063-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0063-pair0.npz",
+      "bytes": 79912,
+      "sha256": "d775af702eba9ca4e5201719720d429c6d0d33081fd582d4aab1df68f45e773d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0063-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0063-pair1.npz",
+      "bytes": 92673,
+      "sha256": "a0ab8fdcec404db67be7858fb1e97b76bdb87a284e0fd7d309e88a9be7a7b5dc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0064-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0064-pair0.npz",
+      "bytes": 76510,
+      "sha256": "6e66501e55ba472f07429dfacec793a927daa1cc5d7885b5d4b2d47fb07b518a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0064-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0064-pair1.npz",
+      "bytes": 87413,
+      "sha256": "e93d449d14c0e0338490905c538d9fd15a1d82b6c8c3d177b302912fa63f956e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0065-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0065-pair0.npz",
+      "bytes": 44694,
+      "sha256": "06244da0d88c0ae3089227b07fdce540c1673d8548d2a97c1bb4dff459e02aa4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0065-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0065-pair1.npz",
+      "bytes": 58127,
+      "sha256": "808ee494a016013738660565964f69f51a62c6acf49b6b1db8d547cf4709175c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0078-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0078-pair0.npz",
+      "bytes": 372011,
+      "sha256": "b667e07034b07c6369eeb84bee9452d9187b0a0ec7e682e85013924ae0e74d87",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0079-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0079-pair0.npz",
+      "bytes": 369266,
+      "sha256": "16b61d40a0dfd4dcf970b5e98d1d5d99337eb5cd4443c52ea35287f58a989d40",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0080-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0080-pair0.npz",
+      "bytes": 352812,
+      "sha256": "851ff3014d0e10ca9d1f591f0e7cf8f100836ae03407b97f8b7694d973c7cfe2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0081-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0081-pair0.npz",
+      "bytes": 373246,
+      "sha256": "ac0700a3dadd31d46275e48441f2ffe7069eb221e4c493e53672ec013b9e7b11",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0082-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0082-pair0.npz",
+      "bytes": 375736,
+      "sha256": "d6c2a2fed0e6a1041c1109df2762202135ef5b6882d9be69b6d975d54cabad7e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0083-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0083-pair0.npz",
+      "bytes": 385309,
+      "sha256": "19aa5ae5ca450faf7a5fafd301d571c6b94ee72171e7fa26705798c448346de3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0086-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0086-pair0.npz",
+      "bytes": 276946,
+      "sha256": "8aef2b36b9c76b7c0e5c7369f43beb9ed64647c0fafbd40fa2fe43347e1a40cf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0086-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0086-pair1.npz",
+      "bytes": 276509,
+      "sha256": "781e4bf99e5527d1a81c98c3057baec1026a56ff8746942c21ca7a75d0edb101",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0087-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0087-pair0.npz",
+      "bytes": 183817,
+      "sha256": "48aba7ca8bb5cfd7e360f724860e45a1c9310fd85fc92c633b42806b6f4b717d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0087-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0087-pair1.npz",
+      "bytes": 181955,
+      "sha256": "fc5f005cae38d99fca24a7892e0ed8adbd4ef5b204bf697ee0313a0e55b2e7db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0088-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0088-pair0.npz",
+      "bytes": 180530,
+      "sha256": "648b7f226b06392f3598f718c05e886ab762f541c39b31cf8813b458bec4813b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0088-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0088-pair1.npz",
+      "bytes": 179163,
+      "sha256": "b87f80f3fb6b5244932a900b21de2d117a1ff649214f0464aa3b177f6880b925",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0089-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0089-pair0.npz",
+      "bytes": 181431,
+      "sha256": "28f53f11d9ec26ff5645c146d799671feebe513750e35cac3eb45443e197b96e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0089-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0089-pair1.npz",
+      "bytes": 179827,
+      "sha256": "b8cf86d35f999fa721f53b68ddffb7c12f5b0df9e40cf9597931ddf810b6e84c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0090-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0090-pair0.npz",
+      "bytes": 181337,
+      "sha256": "6bcf32e5304d279c8aa013246948cc6fd7b0731caa6b823ccaad5ca9fec0a3d6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0090-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0090-pair1.npz",
+      "bytes": 182341,
+      "sha256": "b79cfd66cd090fb6a99916e7a4c82fcebb075f5fbfb80886cda04b09e67ae195",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0091-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0091-pair0.npz",
+      "bytes": 180050,
+      "sha256": "971ae27e75eb95cea405269a108cc1e20aee0be4d3c9c372e253e91a1ec42287",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0091-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0091-pair1.npz",
+      "bytes": 179620,
+      "sha256": "8f06fe0f1475d51b2de0d1c440481636c1f143722a47d519ce93b34adfc44f66",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0093-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0093-pair0.npz",
+      "bytes": 140793,
+      "sha256": "cbeca65d9357ebe463430e67090e4c4930f9258c46dc1fa9af80ac4928788a51",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0093-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0093-pair1.npz",
+      "bytes": 138660,
+      "sha256": "49dfe9f8fd1aff4368fc8d040a51bcc3dce0fa8ba1516c0c04a1307e724458e1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0094-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0094-pair0.npz",
+      "bytes": 88485,
+      "sha256": "b85c431018dc3e37b0a51de70344e9598475df2741f71d79a88bdc1e85fb4e7c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0094-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0094-pair1.npz",
+      "bytes": 88246,
+      "sha256": "00add3833c21e3209019c04482e30624987bb2c524ff9b377311cf2fd116bb89",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0095-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0095-pair0.npz",
+      "bytes": 92503,
+      "sha256": "87566c60db67818cee3c700fcbd187e6bccf4ddf334f7724276966370f6f6e78",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0095-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0095-pair1.npz",
+      "bytes": 92093,
+      "sha256": "5810a8e19b6bd65568d4e6bbaa2ae7e6ecc0024a0d34d642b56cc070ed00d34c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0096-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0096-pair0.npz",
+      "bytes": 86818,
+      "sha256": "79584445816f24e28984eb031cfd95b42576e3fbdc16108afbbccd0b4adf0dbd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0096-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0096-pair1.npz",
+      "bytes": 86704,
+      "sha256": "3c78a765bea8be62cea2b850dcf9f17474a0f983154c70ddf68f817c4f603ce9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0097-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0097-pair0.npz",
+      "bytes": 92456,
+      "sha256": "97d6f9b7dc300087fa53c344c1089e3fa04416c7b0e2423c7aa4cf436eb16bce",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0097-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0097-pair1.npz",
+      "bytes": 92207,
+      "sha256": "d04f54fcc8b598b3bab0c997c37d218478479cc73b8e3c0c93d0d1e2c9b6de74",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0098-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0098-pair0.npz",
+      "bytes": 87577,
+      "sha256": "13d102f314d99e8c996b8b47670dc24b90a6e83e5aff749a9fe683e49ad281b6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0098-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0098-pair1.npz",
+      "bytes": 87332,
+      "sha256": "c9d16422f77542c68e5ba1445cd3427da7de3cb25134f6cd6c8f17c55760f1b0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0099-pair0.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0099-pair0.npz",
+      "bytes": 57923,
+      "sha256": "edc4309632cf6f4b93fddf6a3fc41a011beb124159839538dbe70c7048ea77c7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202/call0099-pair1.npz",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202/call0099-pair1.npz",
+      "bytes": 57441,
+      "sha256": "8eb03c97c886e0ca1fba4d2207fa26c833dc8acbdfcbb062024ce3e1c795e237",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "wan-vtest-posterior-activation-all-paired-20261202.log",
+      "archive": "wan-vtest-posterior-activation-all-paired-20261202.log",
+      "bytes": 1832,
+      "sha256": "43a4cbf7d8773b702fd314d9016e77a903f4298855af089f4c7e00a867ca5808",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
