@@ -1,0 +1,704 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/arrays.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/arrays.npz",
+      "bytes": 8116705,
+      "sha256": "173bfd70e0c0e739fb7cddcec0e7f1db1d0735ef3044f8b9d55a89269ec50e47",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000001.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000001.npz",
+      "bytes": 2548,
+      "sha256": "3e57cf69f46e07a69bdb00bb46031456d6407c568642b89fe50cf239ab6504b9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000002.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000002.npz",
+      "bytes": 7914,
+      "sha256": "4bf2710991056d9878c77b778c457307999fb630c59725d48e3157cd6f7ab616",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000003.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000003.npz",
+      "bytes": 29513,
+      "sha256": "8604b06f3f4b9faaee69bd915bb88ba116d8f284d6afabc97af43e6248887665",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000004.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000004.npz",
+      "bytes": 29847,
+      "sha256": "4544310a882f435741b9850abb66c684dd3ac8fdf0fc05798c6d6fdca3f6df40",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000005.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000005.npz",
+      "bytes": 28548,
+      "sha256": "b393cf86d587a7c2a74a76f447a28605556db518379a1197060aa7d5f711f22c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000006.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000006.npz",
+      "bytes": 29952,
+      "sha256": "4eb22963c89a6f7d6827162ead31a432b0c3e908449950b7f0b1a62662e518d0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000007.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000007.npz",
+      "bytes": 29205,
+      "sha256": "842fe109286e7be2c028e00051049a84c1ff7e2aa8d4ae0660bc70e5a05eab62",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000008.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000008.npz",
+      "bytes": 29946,
+      "sha256": "18c72d8ce0302760974b811711b62d4b27d9cf52d8865962ac36304642ce2620",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000009.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000009.npz",
+      "bytes": 28741,
+      "sha256": "6b06dd8bd8eadf78f9415e53721e08cf8a7ac2a800e73d9af31a194cce18a1e0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000010.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000010.npz",
+      "bytes": 115154,
+      "sha256": "4d104e4321b264a433c2a510137a38f0856a05d8b880299692d5e74fe34b3e4d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000011.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000011.npz",
+      "bytes": 118204,
+      "sha256": "0895a9127af9f89e4d80dbf1b00570b7bdeb172170fdeff2e91e769174cf1227",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000012.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000012.npz",
+      "bytes": 114316,
+      "sha256": "183f5f51d8ff1dd640fcb118e408a7bf90be92d6ff5b1e8f71c03c8080b098f6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000013.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000013.npz",
+      "bytes": 117113,
+      "sha256": "d387182597517aa00bf7ce2a3d0f1fdae1f9ef16253a07ef0fe5b7d81bbb2bc5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000014.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000014.npz",
+      "bytes": 114195,
+      "sha256": "487956f328dc9f8d2c3d41807eb3d40767091e4d8cb65be079cbd8d879aed01f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000015.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000015.npz",
+      "bytes": 116725,
+      "sha256": "b2239bca54fb7c14a673d6f977e542aedaec6df85cc92f26a9ccf185a2a4774d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000016.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000016.npz",
+      "bytes": 116953,
+      "sha256": "cb9386e43b1d289b19628f84f3c60972f38d1f142ecf5b1b93681d40bdb380b4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000017.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/decisions/call-000017.npz",
+      "bytes": 470379,
+      "sha256": "51ac661b34485042d01d13ee41092519f74a85d2e0795d8f00bd5bc5c7993f7f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/input-0000/arrays.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/arrays.npz",
+      "bytes": 8116705,
+      "sha256": "173bfd70e0c0e739fb7cddcec0e7f1db1d0735ef3044f8b9d55a89269ec50e47",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/arrays.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/arrays.npz",
+      "bytes": 8116705,
+      "sha256": "173bfd70e0c0e739fb7cddcec0e7f1db1d0735ef3044f8b9d55a89269ec50e47",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000001.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000001.npz",
+      "bytes": 9704,
+      "sha256": "88b6e94391ada79bbc8fa43273389a59faa65d50b33d84fb90e909081ba12822",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000002.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000002.npz",
+      "bytes": 36282,
+      "sha256": "9f757d711ccf327ea6c7e883b19f2fd8392475b2d3925c2bba33002b0005c0ec",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000003.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000003.npz",
+      "bytes": 142409,
+      "sha256": "73c69cc3d9c7e14aa390b7b4237a2de582892a24cb8c6e6824b88cc04f2ee807",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000004.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000004.npz",
+      "bytes": 137367,
+      "sha256": "a129d3c4cef480edd2ac02da5ba3bd8f6b19e4ed5a8795b73c92dc871c8e72a1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000005.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000005.npz",
+      "bytes": 136146,
+      "sha256": "412331cd5ff501fae795bcb04ffd6e39d45fc83e03cc2c87ca80571cb9d01d70",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000006.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000006.npz",
+      "bytes": 137472,
+      "sha256": "cf81814f6505a99c6b008432ed67e782a4fd14a50edeac84987996bb255bed99",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000007.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000007.npz",
+      "bytes": 136729,
+      "sha256": "07ae0cd4944d4024a5955755f64fd667ea3b99e1dfef6546aa7e6818ddd688a9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000008.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000008.npz",
+      "bytes": 137466,
+      "sha256": "26254f0dd5e06a9320202ea3dc847fbd425d8de3e0f94d091ba9c192da4cfdd0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000009.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000009.npz",
+      "bytes": 136337,
+      "sha256": "93c69f4bb7ad62bacb51fd2a1d87f2e757c1eaa930e1feaeba605f1f43b0662c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000010.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000010.npz",
+      "bytes": 564434,
+      "sha256": "84661befd31c266b4cb326154b94ebfd3c05abd583d6041f44b1c50d6baf2829",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000011.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000011.npz",
+      "bytes": 547260,
+      "sha256": "3435683a4073958d424f36abe9a7de375fddbc0fe20c12fe9bfde0797f363239",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000012.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000012.npz",
+      "bytes": 543525,
+      "sha256": "4c2c1df606ed19abb5c9ec742388432c192a616ee6a6e9d10f8134b9c2abae0a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000013.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000013.npz",
+      "bytes": 546169,
+      "sha256": "a988ba394229142c0a890ef7db76ca2dbdabcc5fc5048e85ecf0607c2cb729d4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000014.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000014.npz",
+      "bytes": 543260,
+      "sha256": "eeb825c998735f3eeb8438872fdef1d50eee1280b34bda2c72eebc7991e64874",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000015.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000015.npz",
+      "bytes": 545781,
+      "sha256": "2d62875d3ebf3479e8ad729af04f88b2ade5a9c60331703dcded1b2436dcb53b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000016.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000016.npz",
+      "bytes": 546036,
+      "sha256": "2f9db37ad536f76df654cdcf55f73ee461546f25030903ae027497bfdaffad51",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000017.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000017.npz",
+      "bytes": 2242923,
+      "sha256": "f14c93a52bbef0ffd84640960404eb242e83c9a9ebe0186feb4832969edc4a4a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/input-0000/arrays.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12/arrays.npz",
+      "bytes": 8116705,
+      "sha256": "173bfd70e0c0e739fb7cddcec0e7f1db1d0735ef3044f8b9d55a89269ec50e47",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/arrays.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/arrays.npz",
+      "bytes": 8118383,
+      "sha256": "190c7039a78c790d5c489d030d7059bd8d05d94056ffa4e113304bd4744aee08",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000001.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank/decisions/call-000001.npz",
+      "bytes": 9704,
+      "sha256": "88b6e94391ada79bbc8fa43273389a59faa65d50b33d84fb90e909081ba12822",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000002.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000002.npz",
+      "bytes": 36290,
+      "sha256": "9a825b781a5d945f242f15be43677ece42d3535646d05eb5c304b84a8c5b5918",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000003.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000003.npz",
+      "bytes": 142428,
+      "sha256": "b66f7c59382fb2f0f72b07217735702b2b4b17d8f8d86be702e093512fc45b08",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000004.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000004.npz",
+      "bytes": 137361,
+      "sha256": "1684c5fb340ebc7966cf121e808aa158b9d7c135011ffd7f5750d3b1c9dc8511",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000005.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000005.npz",
+      "bytes": 136134,
+      "sha256": "306f47adb016734758baf484e216f460bb8458964b1b9a88475d2c8ddb5876b5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000006.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000006.npz",
+      "bytes": 137462,
+      "sha256": "42f483541b84276c089992c3c48bef0004feef319d28fbe7c663823d831a226e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000007.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000007.npz",
+      "bytes": 136718,
+      "sha256": "ca07537c49c4414d098c4833c5fb42353a9addb9149b7f01ec1113e8f1a9ba4d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000008.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000008.npz",
+      "bytes": 137450,
+      "sha256": "49c5bcdf755f31508e162cf433ad994f752712374cc7bce7e3b572f72ab60c12",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000009.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000009.npz",
+      "bytes": 136337,
+      "sha256": "0dce9f9f7ca26df1a5b91f0b50d41be1685086abc7b5f9c0dc5e46c7cfa327bd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000010.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000010.npz",
+      "bytes": 564414,
+      "sha256": "ae00844d43fe6205becc3b8e04151785bb6664b16c12b00a16f2b148aa1f842c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000011.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000011.npz",
+      "bytes": 547289,
+      "sha256": "13e014319685ab0dfea02a8fe4a6733b924b1bb154f8191fcbf2b6223208bcaf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000012.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000012.npz",
+      "bytes": 543522,
+      "sha256": "7d3f6447301f3a450a4a8e302e0af17fa41df33513824e2e42f38f7554d86ee2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000013.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000013.npz",
+      "bytes": 546109,
+      "sha256": "e32f10855975f4818a4319b432f94e6158f7b0f280204d3c32ddb6289acdd655",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000014.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000014.npz",
+      "bytes": 543328,
+      "sha256": "9c9b318b025686f671b7e979c0b9d18d9fb34e412a4dcc750118b7fb55dc11f9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000015.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000015.npz",
+      "bytes": 545855,
+      "sha256": "e69555ea0c887ca7a045da8a376b013b04517452ac9e780ce442a28c2821325b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000016.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000016.npz",
+      "bytes": 546015,
+      "sha256": "893a1b6527e3f2d4d6fc197bb3bfdcaf140a823fabb209b23e1007004cd36463",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000017.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/decisions/call-000017.npz",
+      "bytes": 2242967,
+      "sha256": "34ff1b364591abb109521599739ee81f34484172f43139e552fc1ded230a0276",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/input-0000/arrays.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/auto-r1-ipot8-r12-shared-bank-streamed-inverse/arrays.npz",
+      "bytes": 8118383,
+      "sha256": "190c7039a78c790d5c489d030d7059bd8d05d94056ffa4e113304bd4744aee08",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/arrays.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/arrays.npz",
+      "bytes": 8119116,
+      "sha256": "f69208a1320e7bedf0be40a6e3a90153cd6c6c75cef29f7811cd7b8e8759c6ae",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000001.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "1a0d511d505cfd810bebbee35563097884e728d2ff3b906ecdd1582269e39568",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000002.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "0b02fed34ff0761ce8c824e3e85f6b1f86c157b78b76ebb33b1a05927abd4d17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000004.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000005.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000006.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000007.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000008.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000009.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "0be73ec9f2621650242da3ec842f202918753e8fc17ebefc8a778944b705d5a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000011.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000012.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000013.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000014.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000015.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000016.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000010.npz",
+      "bytes": 269,
+      "sha256": "3504889d3a59e0be77b4548db1e2d8c6e4edfe17ca7578844fae79d134611233",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000017.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "b61798529dfc2b20a61b7cb38d24b0b0b72d85cbda70b8fa93b591f6c12c37c9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/input-0000/arrays.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-f2/arrays.npz",
+      "bytes": 8119116,
+      "sha256": "f69208a1320e7bedf0be40a6e3a90153cd6c6c75cef29f7811cd7b8e8759c6ae",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/arrays.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/arrays.npz",
+      "bytes": 8117977,
+      "sha256": "7c84d8f285f599036cb19a7017e044047d91828079cd9d04204ab5dd751c6208",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000001.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000001.npz",
+      "bytes": 227,
+      "sha256": "5eef2a84e8d2abc9ae12749472697d1f25a95c66ddd2261e5bd7e53941b21be4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000002.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000002.npz",
+      "bytes": 233,
+      "sha256": "59e3f1e4f63302bff386e56fa5acd2b1078c4335b3b5500e04182de7b795fd0a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000004.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000005.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000006.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000007.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000008.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000009.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000003.npz",
+      "bytes": 253,
+      "sha256": "aa73e6b30ce39252e2feca449feee8b0e3d983e96eb9a77e57383e4b79bf1392",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000011.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000012.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000013.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000014.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000015.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000016.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000010.npz",
+      "bytes": 270,
+      "sha256": "eb201c72772e5908b68bfc9ef19f19f51d8cb55ac07291ad4f6d977f3fe6f7a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000017.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/decisions/call-000017.npz",
+      "bytes": 316,
+      "sha256": "84a52f814874a73651c319647842cce71deda9840fb85ca0414263b18ccf35ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/input-0000/arrays.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/fixed-sfc46/arrays.npz",
+      "bytes": 8117977,
+      "sha256": "7c84d8f285f599036cb19a7017e044047d91828079cd9d04204ab5dd751c6208",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/original/arrays.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/original/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/original/input-0000/arrays.npz",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/original/arrays.npz",
+      "bytes": 8112725,
+      "sha256": "edb0377695196f5c348cae994e489f1956d8afb0406e012170d132bcbae8f7aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202-screen.json",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202-screen.json",
+      "bytes": 543,
+      "sha256": "7ce9a2cde57ddfbdec71d4d03bc4740b75e41df9401edd1ea697de89757d33af",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202.log",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202.log",
+      "bytes": 1488,
+      "sha256": "e02541f794ac5115436a2d1859e72e6b294fe991d50daac9652c4baa1d7bb970",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}

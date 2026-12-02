@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sana-discovery-streamed-inverse-smoke-decoder-20261202/report.json",
+      "archive": "sana-discovery-streamed-inverse-smoke-decoder-20261202/report.json.gz",
+      "source_sha256": "9e5740d1db79fc3719c53e384c4ed82d0959ba8c586722a27c82640c266063f4",
+      "payload_sha256": "9e5740d1db79fc3719c53e384c4ed82d0959ba8c586722a27c82640c266063f4",
+      "archive_sha256": "8c89cc00d8c38a2d689823fc60bb2d97c6c6a048fccb96f15eefbea644a7f7a2",
+      "source_bytes": 1345146,
+      "payload_bytes": 1345146,
+      "archive_bytes": 205307,
+      "normalized_fields": [],
+      "model": "dc-ae-sana-decoder",
+      "experiments": {
+        "commit": "db7a4dd9e2d97d8f01014dbb81a5b7fb560e82f2",
+        "dirty": false
+      },
+      "engine": {
+        "commit": "8fbecbeac946c262f0303931fe53df7490d1ae18",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
