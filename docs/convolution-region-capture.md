@@ -83,3 +83,26 @@ steps for K scalar products; it does not certify vendor arithmetic bit for bit.
 Preprocessing and whole native encode/decode remain inherited observations.
 Only sampled regions receive this local numerical check. No task-quality or
 physical timing/energy conclusion follows from a passing audit.
+
+## Reconstructing an owned weight attachment set
+
+`restore_ltx_capture_weights.py` reconstructs an earlier owned-weight capture
+from a compact capture of the same regions, its original parent report and the
+pinned local safetensors checkpoint. It reads CPU tensors directly; no model
+forward or GPU is needed. This permits small evidence capsules to retain source
+patches and native results without copying all fixed weight tensors into Git.
+
+```sh
+python scripts/restore_ltx_capture_weights.py \
+    --compact results/ltx-native-128-compact \
+    --parent-report /path/to/original-owned-report.json \
+    --checkpoint /path/to/snapshot/vae/diffusion_pytorch_model.safetensors \
+    --output results/ltx-native-128-owned
+```
+
+Every reconstructed weight array and entire original NPZ container must match
+its declared SHA256. The original parent report is installed only after all
+attachments, baseline and installed model source match. The compact capture
+must contain the same sampled regions as that parent; a higher-resolution
+follow-up is not an interchangeable substitute. Serialization differences cause
+an explicit failure, retaining the partial reconstruction for inspection.
