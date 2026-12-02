@@ -9,7 +9,7 @@ import torch
 import torch.nn.functional as functional
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from convolution_regions import _positions, sample
+from convolution_regions import _positions, same_bits, sample
 
 
 def test_parent_temporal_padding_and_module_spatial_padding_are_preserved():
@@ -99,3 +99,14 @@ def test_fp64_is_rejected_instead_of_silently_truncating_the_capture():
     values = torch.ones(1, 1, 4, 6, 6, dtype=torch.float64)
     with pytest.raises(ValueError):
         sample(layer, values, layer(values))
+
+
+def test_native_repeat_check_distinguishes_zero_sign_and_nan_payloads():
+    positive = torch.tensor([0.0], dtype=torch.bfloat16)
+    negative = torch.tensor([-0.0], dtype=torch.bfloat16)
+    assert torch.equal(positive, negative) and not same_bits(positive, negative)
+    assert same_bits(positive, positive.clone())
+    assert not same_bits(positive, positive.float())
+    nan = torch.from_numpy(np.array([0x7FC00001], np.uint32).view(np.float32))
+    other = torch.from_numpy(np.array([0x7FC00002], np.uint32).view(np.float32))
+    assert same_bits(nan, nan.clone()) and not same_bits(nan, other)
