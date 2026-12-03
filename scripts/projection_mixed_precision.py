@@ -39,6 +39,7 @@ def project(
     granularity="panel",
     receiving_layout="panels",
     activation_format="int8",
+    residual_budget=None,
     seed_for_batch=None,
     linear=functional.linear
 ):
@@ -66,6 +67,10 @@ def project(
         raise ValueError("matching source, fixed weight, bias and geometry required")
     if mode == "adaptive-a8" and rounding != "sr16":
         raise ValueError("the initial adaptive path uses the stochastic SR16 bound")
+    if residual_budget is not None and (
+        granularity != "row-bound" or mode not in ("panel-a16", "adaptive-a8")
+    ):
+        raise ValueError("producer budgets require a whole-row adaptive or A16 control")
     if activation_format == "fp8-e4m3" and (mode != "uniform-a8" or rounding != "rne"):
         raise ValueError("FP8 control requires uniform nearest-even encoding")
     if (
@@ -102,8 +107,15 @@ def project(
             )
         else:
             observer = observe_row if granularity == "row-bound" else observe
+            arguments = (
+                {}
+                if residual_budget is None
+                else {
+                    "residual_budget": residual_budget.rows(start, start + len(values))
+                }
+            )
             observation = observer(
-                values, residual[start : start + row_batch], geometry, gate
+                values, residual[start : start + row_batch], geometry, gate, **arguments
             )
             scale, active = observation.scales, observation.active
             selected = observation.accept(tolerance)
@@ -161,6 +173,16 @@ def project(
             )
         statistics.append(
             {
+                "residual_statistics": (
+                    "unused"
+                    if mode != "adaptive-a8"
+                    else "producer-rms" if residual_budget is not None else "recomputed"
+                ),
+                "residual_norm_read_values": (
+                    len(values) * geometry.output_size
+                    if mode == "adaptive-a8" and residual_budget is None
+                    else 0
+                ),
                 "row_start": start,
                 "rows": len(values),
                 "selected": selected,
