@@ -331,6 +331,12 @@ class Evidence:
 
     def collect(self, summary, arrays):
         summary = dict(summary, receiving_backend=self.args.receiving_backend)
+        for field in (
+            "residual_norm_read_values",
+            "producer_statistic_rows",
+            "producer_domain_values_checked",
+        ):
+            summary.setdefault(field, 0)
         if arrays:
             filename = f'call{len(self.report["calls"]):04d}.npz'
             np.savez_compressed(self.args.output / filename, **arrays)
