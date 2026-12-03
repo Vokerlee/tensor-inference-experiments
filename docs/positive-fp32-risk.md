@@ -94,3 +94,49 @@ patterns widened to FP32 for scale containment, boundary maxima, zero gates,
 invalid-domain fallback and the probability constants. Large live-model
 measurements require their own captured-input, independent-replay and complete
 modified-network evidence; these unit checks provide none of those results.
+
+## Native-row reproduction without a model run
+
+The following commands consume the native capture, fixed-weight local probe and
+independent local audit described in
+[the complete LTX controls](ltx-adaptive-projection.md). Input report hashes,
+unique call coverage and fixed-weight inventory must agree. Install the pinned
+diffusion requirements for the RMS producer; the independent auditors use NumPy
+and the standard library. No checkpoint is loaded and no GPU is used here.
+Commit the sources before running; every output directory must be new.
+
+```sh
+python scripts/probe_ltx_rms_statistics.py \
+    --capture "$TASK_CAPTURE" --probe "$TASK_PROBE" \
+    --probe-audit "$TASK_PROBE_AUDIT" --output results/rms-probe
+python scripts/audit_ltx_rms_statistics.py \
+    --capture "$TASK_CAPTURE" --probe "$TASK_PROBE" \
+    --probe-audit "$TASK_PROBE_AUDIT" --evidence results/rms-probe \
+    --output results/rms-audit
+python scripts/probe_ltx_projection_fp32.py \
+    --capture "$TASK_CAPTURE" --probe "$TASK_PROBE" \
+    --probe-audit "$TASK_PROBE_AUDIT" \
+    --rms results/rms-probe --rms-audit results/rms-audit \
+    --output results/fp32-probe
+python scripts/audit_ltx_projection_fp32.py \
+    --capture "$TASK_CAPTURE" --probe "$TASK_PROBE" \
+    --probe-audit "$TASK_PROBE_AUDIT" \
+    --rms results/rms-probe --rms-audit results/rms-audit \
+    --evidence results/fp32-probe --output results/fp32-audit
+```
+
+The RMS probe saves the actual CPU mean, version-checked lower statistic and both
+ordinary/observed normalization outputs as BF16 bit arrays. Its independent audit
+checks their equality, exact rational residual norms, source-scale reconstruction,
+current-row decisions and aggregate counters. The separate ordinary normalization
+is validation work, rather than a second deployed normalization.
+
+The FP32 audit imports none of the candidate arithmetic, scale decoder or risk
+functions. It checks exact rational enclosures relative to the provided fixed
+norm metadata. It explicitly requires a valid normal-domain corpus; unsupported
+domains are refused. Fallback behavior for such domains is covered by the
+numerical-module tests and must also be checked in a deployed controller.
+Optional `--compare` checks every common array against an earlier completed
+FP32 probe. A successful replay inherits native execution, producer binding and
+static-weight norm validity; it does not re-execute the generator or certify
+PRNG independence, actual receiving arithmetic or final-network quality.
