@@ -12,6 +12,7 @@ import torch
 import torch.nn.functional as functional
 
 from block_scale_formats import scales as contained_scales
+from rms_norm_statistics import RowSquaredNormLower
 
 
 @dataclass(frozen=True)
@@ -61,6 +62,7 @@ class Observation:
     active: torch.Tensor
     residual_squared: torch.Tensor
     bound_squared: torch.Tensor
+    valid: torch.Tensor | None = None
 
     def accept(self, tolerance):
         if (
@@ -70,7 +72,8 @@ class Observation:
             or tolerance < 0
         ):
             raise ValueError("finite nonnegative local tolerance required")
-        return self.bound_squared <= tolerance**2 * self.residual_squared
+        selected = self.bound_squared <= tolerance**2 * self.residual_squared
+        return selected if self.valid is None else selected & self.valid
 
 
 def current_gate(geometry, gate, *, alpha=2**-10):
@@ -159,19 +162,60 @@ def observe(source, residual, geometry, gate):
     return Observation(scale, active, norms, bound)
 
 
-def observe_row(source, residual, geometry, gate):
-    """Observe ranges/norms; risk products use O(M*K/256) work."""
+def observe_row(source, residual, geometry, gate, *, residual_budget=None):
+    """Observe ranges; optionally use a producer budget without reading residuals.
+
+    The producer owns the lower-bound validity contract. Supplying an arbitrary
+    scalar is not a substitute for that contract. This path validates O(M)
+    budget data and residual metadata, while the default still reads O(M*N).
+    """
     if (
         source.ndim != 2
         or source.shape[1] != geometry.reduction_size
         or residual.shape != (len(source), geometry.output_size)
         or source.device != residual.device
         or source.device != gate.trace.device
-        or not torch.isfinite(residual).all()
     ):
         raise ValueError(
             "matching finite source/residual rows and row geometry required"
         )
+    valid = None
+    if residual_budget is None:
+        if not torch.isfinite(residual).all():
+            raise ValueError("finite residual rows required")
+        norms = residual.double().square().sum(dim=1)
+    else:
+        if (
+            not isinstance(residual_budget, RowSquaredNormLower)
+            or residual_budget.width != geometry.output_size
+            or any(
+                t.shape != (len(source),)
+                for t in (
+                    residual_budget.mean,
+                    residual_budget.lower,
+                    residual_budget.valid,
+                )
+            )
+            or any(
+                t.device != source.device
+                for t in (
+                    residual_budget.mean,
+                    residual_budget.lower,
+                    residual_budget.valid,
+                )
+            )
+            or residual_budget.mean.dtype != torch.float32
+            or residual_budget.lower.dtype != torch.float32
+            or residual_budget.valid.dtype != torch.bool
+            or not torch.isfinite(residual_budget.lower).all()
+            or (residual_budget.lower < 0).any()
+            or residual_budget.lower[~residual_budget.valid].any()
+        ):
+            raise ValueError(
+                "matching finite producer lower budgets and row flags required"
+            )
+        norms = residual_budget.lower.double()
+        valid = residual_budget.valid[:, None]
     scale, active = source_grid(source, group=geometry.group_size)
     proxy = scale.double().square() * 0.25 * active
     v = proxy @ gate.trace
@@ -180,10 +224,9 @@ def observe_row(source, residual, geometry, gate):
         1.0625 * (2 * v + 3 * gate.log_failure * l)
         + 17 * geometry.reduction_size * l / 2**32
     )
-    norms = residual.double().square().sum(dim=1)
     if not torch.isfinite(bound).all() or not torch.isfinite(norms).all():
         raise ValueError("FP64 whole-row observation overflow")
-    return Observation(scale, active, norms[:, None], bound[:, None])
+    return Observation(scale, active, norms[:, None], bound[:, None], valid)
 
 
 def encode(source, scale, *, generator=None, rounding="sr16", return_codes=False):
