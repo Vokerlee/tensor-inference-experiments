@@ -239,3 +239,62 @@ headers, alignment, memory ports and actual Torch allocations. The auditor
 inherits the observed bounds and executed native/receiving mathematics; it does
 not replay source codes or certify the statistical RNG assumptions. Preserve the
 original probe audit as separate evidence of the source quantizer contract.
+
+## Reusing an existing RMS producer statistic
+
+`--residual-statistics producer-rms --selection-granularity row-bound` enables
+an experimental alternative to recomputing the carried residual's squared norm.
+Use `w8-panel-a16` first, with the explicit receiving backend and the existing
+`w8-a16` weight baseline. This control must preserve every paired latent state
+and decoded frame byte or it fails. Then use the same options with
+`w8-adaptive`, keeping the same activation seed, row batch, decoder and references.
+Uniform activation cases and panel-relative budgets reject this statistic mode.
+
+The adapter observes the original pinned Diffusers RMSNorm square and mean;
+it does not execute another normalization. Norm1 supplies the self-attention
+branch's carried residual statistic. Norm2 supplies the FFN residual after
+cross-attention, rather than reusing the block's earlier input. Each observation
+is consumed once and bound to the exact tensor object, storage layout and Torch
+version counter. Ordinary in-place changes, altered row mapping, stale statistics
+and unversioned inference tensors are rejected. Direct `.data` or external
+pointer writes are outside this contract.
+
+In this mode, the generation call creates ordinary versioned tensors under
+`inference_mode(False)` and `no_grad()`. Gradients remain disabled. The original
+control mode retains its existing inference-mode execution. The mandatory A16
+comparison therefore checks both observation and this execution-context change.
+Settings record the selected statistic source and tensor-version mode.
+
+The numerical contract assumes exact normal FP32 squares of BF16 values,
+a power-of-two row width `N`, ordinary positive FP32 reduction/division with
+at most `N+2` rounding operations, and no unreported intermediate overflow.
+With `u = 2^-24` and `gamma_t = t*u/(1-t*u)`, a coefficient strictly below
+`N/(1+gamma_(N+2))`, followed by a downward FP32 product adjustment, gives a
+conservative lower squared norm from the observed mean. This uses the standard
+**deterministic** rounding bound, not an independence assumption about
+normalization rounding; see [Higham and Mary, equations (1.1), (1.2) and
+Lemma 2.2](https://eprints.maths.manchester.ac.uk/2731/1/paper.pdf).
+The coefficient and final adjustment have explicit FP32 boundary tests.
+
+Rows outside the normal domain or with nonfinite/overflowing statistics keep
+BF16, including when a zero risk bound would otherwise pass. The implementation
+never inverts a rounded reciprocal RMS to recover the norm. This lower budget
+can reject extra low-precision rows; it cannot preserve the old per-panel
+relative-error constraints, and no complete-network quality guarantee follows.
+The ordinary FP32 contract still needs verification for any actual target unit.
+
+Saved evidence includes `rms_mean`, `rms_lower`, `rms_valid`, producer fingerprint,
+source shape and the completed version check. The NumPy auditor independently
+replays lower-budget arithmetic, validity-dependent fallback and work counters.
+Actual means, domain flags and source binding remain inherited for complete
+runs; local probes with saved original rows can check the domain separately.
+
+`residual_norm_read_values` counts the additional residual values read by the
+consumer's norm observation. It is zero in producer mode.
+`producer_statistic_rows` and `producer_domain_values_checked` separately record
+exported rows and cells covered by domain checks. These are semantic work
+counts, not physical memory transactions. The prototype performs additional
+flag operations and extends the lifetime of producer intermediates. A future
+fused implementation must price those checks, statistic storage, descriptors
+and ports before claiming reduced traffic or energy. This is a potential
+component of a precision controller, not an established standalone energy gain.
