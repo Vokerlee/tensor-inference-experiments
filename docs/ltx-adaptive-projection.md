@@ -334,3 +334,54 @@ flag operations and extends the lifetime of producer intermediates. A future
 fused implementation must price those checks, statistic storage, descriptors
 and ports before claiming reduced traffic or energy. This is a potential
 component of a precision controller, not an established standalone energy gain.
+
+## Reproduce local source-scale and receiving-arithmetic comparisons
+
+The portable native-row experiment separates three effects: quantization on the
+ideal INT8 grid, reconstruction into BF16 operands, and a declared integer-partial
+receiving calculation. It accepts completed native capture/probe/audit directories
+and the already cached checkpoint. By default it selects the first and last
+captured blocks; `--blocks` selects explicit available block numbers. Every native
+invocation of each selected receiver is included. This is a sampled native-trajectory
+experiment, rather than a changed-generator evaluation.
+
+```sh
+OPENBLAS_NUM_THREADS=2 python scripts/probe_ltx_source_scales.py \
+    --capture "$TASK_NATIVE_CAPTURE" \
+    --probe "$TASK_LOCAL_PROBE" \
+    --probe-audit "$TASK_LOCAL_AUDIT" \
+    --output results/ltx-source-scales
+OPENBLAS_NUM_THREADS=2 python scripts/audit_ltx_source_scales.py \
+    --capture "$TASK_NATIVE_CAPTURE" \
+    --probe "$TASK_LOCAL_PROBE" \
+    --probe-audit "$TASK_LOCAL_AUDIT" \
+    --evidence results/ltx-source-scales \
+    --output results/ltx-source-scales-audit
+```
+
+Both commands accept `--checkpoint` for an explicit local snapshot and `--threads`
+for CPU thread count. Existing output directories are refused. No download occurs.
+Sources must be committed before recording evidence.
+
+For each source format, preserved arrays contain integer codes, scales, activity,
+ideal and BF16-reconstructed sources, FP64 receiving references, signed INT32 K256
+partials, the FP32 accumulator and the final BF16 output. The declared arithmetic
+converts each partial to FP32, multiplies by its source scale and then its W8/POT
+weight scale, adds K groups in ascending order, adds bias and rounds to BF16.
+It is an explicit numerical control, not an implementation of the current BF16
+CUTLASS receiver or an assertion about a target device. FP64 reference products
+are offline measurements and are not proposed extra deployed matrix products.
+
+The independent auditor does not import candidate scale selection, source encoding
+or receiving-product implementations. It uses exact rational containment tests,
+an enumerated dyadic mantissa codebook, INT64 products and explicit FP32 rescaling.
+It checks parent/source fingerprints, complete selected call coverage, checkpoint
+weights and biases, array hashes, scalar metrics and row aggregates. POT signed-zero
+reconstruction is checked separately from integer zero codes.
+
+Per-row squared errors are gated at the receiving branch. Their absolute sum over
+receivers with different magnitudes is a corpus summary, not a universal quality
+score. A smaller source step need not improve every fixed vector. Final-network
+quality, scale metadata, reciprocals, output rescaling, physical traffic, target
+cycles and energy require separate comparisons. The scale formats themselves are
+established baselines; this experiment makes no new quantizer claim.
