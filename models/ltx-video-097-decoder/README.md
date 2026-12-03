@@ -168,3 +168,19 @@ also reproduces its container exactly; the corrected complete native producer
 reproduces all390 capture containers. No model weights are stored in the131MiB
 capsule. These sampled local bounds do not establish complete quantized-model
 quality, source-traffic reduction, statistical PRNG independence or energy.
+
+## Scale-format and receiving-arithmetic sensitivity, 2026-12-04
+
+A [local receiver diagnostic](../../reports/statistics/2026-12-04-projection-scale-error-alignment)
+uses48 sampled rows from12 native calls at the default161-frame512×704 geometry.
+With fixed W8/POT receiving weights, a contained linear source grid reduces
+ideal activation-output error relative to POT in all48 rows, but reduces total
+error relative to native weights in only42. Six rows lose part of the previous
+weight/activation error compensation. After declared INT32 K256 partials, FP32
+rescaling, bias and BF16 storage, the corresponding counts are44 and43.
+
+These are local observations from one input, not a universal advantage or final
+quality result. The first/last block selection, branch gates, receiving arithmetic
+and native/fixed-weight references must remain explicit when reusing the finding.
+The diagnostic report is archived; its full-resolution parent arrays are currently
+local and are not supplied by the earlier small-input public evidence capsule.
