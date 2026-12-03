@@ -70,6 +70,10 @@ def run(args):
         "calls_checked": 0,
         "rows_checked": 0,
         "normalization_output_values_checked": 0,
+        "invalid_rows_checked": 0,
+        "policies": {
+            str(t): {key: 0 for key in evidence["policies"][str(t)]} for t in TOLERANCES
+        },
         "policies_checked": 0,
         "exact_rational_lower_rows_checked": 0,
         "fp64_reference_nonidentical_rows": 0,
@@ -152,7 +156,9 @@ def run(args):
                 np.array_equal(gates, np.repeat(gates[:1], len(gates), axis=0)),
                 "current gate is not broadcast",
             )
-            maxima = np.max(gates[0].reshape(-1, 128) ** 2, axis=1)
+            maxima = np.array(
+                [np.max(gates[0, p : p + 128] ** 2) for p in range(0, width, 128)]
+            )
             d = np.sum(metadata["panel_frobenius_squared"] * maxima[None, :], axis=1)
             spectral = np.sum(metadata["panel_spectral_squared_upper"] * maxima)
             source = native["source_rows"]
@@ -196,16 +202,36 @@ def run(args):
                     counts == entry["policies"][str(tolerance)],
                     "saved policy counts differ",
                 )
+                for key, value in counts.items():
+                    report["policies"][str(tolerance)][key] += value
                 report["policies_checked"] += len(changed)
             report["calls_checked"] += 1
             report["rows_checked"] += len(residual)
+            report["invalid_rows_checked"] += int((~saved["valid"]).sum())
             report["minimum_lower_to_exact_ratio"] = min(
                 report["minimum_lower_to_exact_ratio"],
-                float((lower.astype(np.float64) / exact).min()),
+                float(
+                    np.divide(
+                        lower, exact, out=np.ones_like(exact), where=exact > 0
+                    ).min()
+                ),
             )
             save_report(target, report)
         require(
             report["rows_checked"] == evidence["rows"], "producer row total differs"
+        )
+        require(
+            report["policies"] == evidence["policies"], "aggregate policy counts differ"
+        )
+        require(
+            report["invalid_rows_checked"] == evidence["invalid_rows"],
+            "invalid row total differs",
+        )
+        require(
+            report["normalization_output_values_checked"]
+            == evidence["logical_residual_norm_values_avoided"]
+            and report["rows_checked"] == evidence["mean_values_exported"],
+            "producer semantic payload counters differ",
         )
         report["status"] = "complete"
         save_report(target, report)
