@@ -18,6 +18,42 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def exact_squared_norm(row):
+    """Exact rational norm of a finite BF16 row widened to FP32.
+
+    This independent audit reference preserves subnormals and both zero signs.
+    It is intentionally not a deployed producer or an FP64 sum approximation.
+    """
+    row = np.asarray(row)
+    require(
+        row.dtype == np.float32 and row.ndim == 1 and len(row) > 0,
+        "nonempty FP32 row required for the exact BF16 reference",
+    )
+    bits = row.view(np.uint32)
+    require(np.all((bits & 0xFFFF) == 0), "row is not widened BF16")
+    exponent = ((bits >> 23) & 255).astype(np.int64)
+    require(np.all(exponent < 255), "finite BF16 row required")
+    mantissa = ((bits >> 16) & 127).astype(np.int64)
+    terms = []
+    for e, m in zip(exponent, mantissa, strict=True):
+        if e:
+            m += 128
+            e = int(e) - 134
+        else:
+            e = -133
+        if m:
+            terms.append((int(m) ** 2, 2 * e))
+    if not terms:
+        return Fraction(0)
+    minimum = min(e for _, e in terms)
+    numerator = sum(m << (e - minimum) for m, e in terms)
+    return (
+        Fraction(numerator, 1 << (-minimum))
+        if minimum < 0
+        else Fraction(numerator << minimum)
+    )
+
+
 def coefficient(width):
     require(
         isinstance(width, int)
