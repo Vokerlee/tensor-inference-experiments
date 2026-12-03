@@ -14,6 +14,7 @@ import torch
 import torch.nn.functional as functional
 
 from array_evidence_audit import array_identity
+from ltx_rms_statistics import SUPPORTED_FORWARD_SHA256, observe as observe_rms
 from projection_mixed_precision import project
 from projection_probe_data import arrays, fixed_weight
 from projection_fp8 import UniformGeometry, prepare_weight as prepare_fp8_weight
@@ -184,10 +185,19 @@ def modified(
     granularity="panel",
     receiving_layout="panels",
     activation_format="int8",
+    residual_statistics="recomputed",
     seed=830291,
     linear=functional.linear,
 ):
     """Restore patched forwards/hooks even when a model or collector raises."""
+    if residual_statistics not in ("recomputed", "producer-rms"):
+        raise ValueError("known residual-statistic source required")
+    if residual_statistics == "producer-rms" and (
+        mode not in ("panel-a16", "adaptive-a8") or granularity != "row-bound"
+    ):
+        raise ValueError(
+            "producer RMS statistics require a whole-row adaptive or A16 control"
+        )
     contexts = {}
     handles = []
     originals = []
@@ -209,9 +219,24 @@ def modified(
 
     def block_post(number):
         def hook(layer, args, result):
-            contexts.pop(number, None)
+            context = contexts.pop(number, {})
+            if any(name.endswith("_statistic") for name in context):
+                raise ValueError(
+                    "producer statistic was not consumed by its projection"
+                )
 
         return hook
+
+    def normalization(module, number, operation, original):
+        def forward(hidden_states):
+            name = operation + "_statistic"
+            if name in contexts[number]:
+                raise ValueError("producer statistic overwritten before consumption")
+            output, observation = observe_rms(module, hidden_states, forward=original)
+            contexts[number][name] = observation
+            return output
+
+        return forward
 
     def replacement(module, target, block):
         def forward(input):
@@ -220,6 +245,10 @@ def modified(
             residual = context[
                 "self_skip" if target.operation == "self_attention_out" else "ffn_skip"
             ]
+            budget = None
+            if residual_statistics == "producer-rms":
+                observation = context.pop(target.operation + "_statistic")
+                budget = observation.consume(residual)
             shape = input.shape
             source = input.reshape(-1, shape[-1])
             carried = residual.reshape(-1, residual.shape[-1])
@@ -243,6 +272,7 @@ def modified(
                 granularity=granularity,
                 receiving_layout=receiving_layout,
                 activation_format=activation_format,
+                residual_budget=budget,
                 seed_for_batch=lambda row: batch_seed(
                     seed, state.step, target.name, row
                 ),
@@ -264,6 +294,14 @@ def modified(
                 "activation_format": (
                     "bf16" if mode == "panel-a16" else activation_format
                 ),
+                "residual_statistics": residual_statistics,
+                "residual_norm_read_values": sum(
+                    r["residual_norm_read_values"] for r in records
+                ),
+                "producer_statistic_rows": 0 if budget is None else len(budget.mean),
+                "producer_domain_values_checked": (
+                    0 if budget is None else residual.numel()
+                ),
                 "low_windows": sum(r["low_windows"] for r in records),
                 "total_windows": sum(r["total_windows"] for r in records),
                 "rows_with_any_low_panel": sum(
@@ -283,7 +321,19 @@ def modified(
                     r["useful_rng_source_values"] for r in records
                 ),
             }
-            collect(summary, preserved_arrays(records, gate))
+            evidence = preserved_arrays(records, gate)
+            if budget is not None:
+                summary.update(
+                    producer_forward_sha256=SUPPORTED_FORWARD_SHA256,
+                    producer_source_version_checked=True,
+                    producer_source_shape=list(residual.shape),
+                )
+                evidence.update(
+                    rms_mean=budget.mean.detach().cpu().numpy(),
+                    rms_lower=budget.lower.detach().cpu().numpy(),
+                    rms_valid=budget.valid.detach().cpu().numpy(),
+                )
+            collect(summary, evidence)
             return output.reshape(*shape[:-1], output.shape[-1])
 
         return forward
@@ -300,17 +350,37 @@ def modified(
                     block.register_forward_hook(block_post(number)),
                 ]
             )
+            if residual_statistics == "producer-rms":
+                operations = sorted(
+                    {t.operation for t in targets.values() if t.block == number}
+                )
+                for operation in operations:
+                    norm = (
+                        block.norm1
+                        if operation == "self_attention_out"
+                        else block.norm2
+                    )
+                    attribute = (
+                        "_old_forward" if hasattr(norm, "_old_forward") else "forward"
+                    )
+                    original = getattr(norm, attribute)
+                    originals.append((norm, attribute, original))
+                    setattr(
+                        norm,
+                        attribute,
+                        normalization(norm, number, operation, original),
+                    )
         for target in targets.values():
             module = model.get_submodule(target.name)
             if not hasattr(module, "_old_forward"):
                 raise ValueError("enable sequential CPU offload before interception")
-            originals.append((module, module._old_forward))
+            originals.append((module, "_old_forward", module._old_forward))
             block = model.transformer_blocks[target.block]
             module._old_forward = replacement(module, target, block)
         yield
     finally:
-        for module, original in originals:
-            module._old_forward = original
+        for module, attribute, original in originals:
+            setattr(module, attribute, original)
         for handle in handles:
             handle.remove()
         contexts.clear()
