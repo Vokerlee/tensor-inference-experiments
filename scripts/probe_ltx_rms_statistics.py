@@ -167,7 +167,13 @@ def run(args):
             report["invalid_rows"] += int((~statistic.valid).sum())
             report["minimum_lower_to_exact_ratio"] = min(
                 report["minimum_lower_to_exact_ratio"],
-                float((statistic.lower.double() / exact.residual_squared[:, 0]).min()),
+                float(
+                    torch.where(
+                        exact.residual_squared[:, 0] > 0,
+                        statistic.lower.double() / exact.residual_squared[:, 0],
+                        torch.ones_like(exact.residual_squared[:, 0]),
+                    ).min()
+                ),
             )
             report["logical_residual_norm_values_avoided"] += residual.numel()
             report["mean_values_exported"] += len(residual)
