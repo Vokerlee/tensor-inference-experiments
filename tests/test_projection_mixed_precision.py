@@ -6,10 +6,12 @@ from types import SimpleNamespace
 
 import torch
 import torch.nn.functional as functional
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import projection_mixed_precision as runtime
 from projection_risk_torch import encode, source_grid
+from projection_scale_formats import encode_source
 
 
 def operands(k=257, n=129):
@@ -45,6 +47,55 @@ def test_uniform_rne_preserves_input_and_exact_receiving_work_with_tails():
         == source.shape[0] * geometry.output_size * geometry.reduction_size
     )
     assert sum(r["generated_rng_values"] for r in records) == 0
+
+
+@pytest.mark.parametrize("format", ["dyadic3", "linear"])
+def test_uniform_general_scales_execute_one_product_cover_without_rng(format):
+    source, weight, geometry = operands()
+    before = source.clone()
+    expected_source, scales, active = encode_source(source, format=format)
+    expected = functional.linear(expected_source, weight)
+    result, records = runtime.project(
+        source,
+        weight,
+        None,
+        geometry,
+        None,
+        None,
+        mode="uniform-a8",
+        rounding="rne",
+        activation_scale_format=format,
+        row_batch=2,
+    )
+    assert torch.equal(result, expected) and torch.equal(source, before)
+    assert torch.equal(torch.cat([row["scales"] for row in records]), scales)
+    assert torch.equal(torch.cat([row["active"] for row in records]), active)
+    assert (
+        sum(row["receiving_macs"] for row in records)
+        == source.numel() * geometry.output_size
+    )
+    assert sum(row["generated_rng_values"] for row in records) == 0
+    assert all(row["activation_scale_format"] == format for row in records)
+
+
+@pytest.mark.parametrize(
+    "mode,rounding",
+    [("adaptive-a8", "sr16"), ("uniform-a8", "sr16"), ("panel-a16", "rne")],
+)
+def test_general_scale_control_cannot_inherit_the_pot_stochastic_policy(mode, rounding):
+    source, weight, geometry = operands()
+    with pytest.raises(ValueError, match="uniform nearest-even"):
+        runtime.project(
+            source,
+            weight,
+            None,
+            geometry,
+            None,
+            None,
+            mode=mode,
+            rounding=rounding,
+            activation_scale_format="linear",
+        )
 
 
 def test_mixed_panels_choose_disjoint_sources_and_never_repeat_full_work(monkeypatch):
