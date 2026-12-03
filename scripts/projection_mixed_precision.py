@@ -10,6 +10,8 @@ import torch.nn.functional as functional
 
 from projection_risk_torch import encode, observe, observe_row, source_grid
 from projection_fp8 import encode_source as encode_fp8
+from projection_scale_formats import encode_source as encode_scaled_int8
+from block_scale_formats import FORMATS
 
 
 MODES = ("panel-a16", "uniform-a8", "adaptive-a8")
@@ -39,6 +41,7 @@ def project(
     granularity="panel",
     receiving_layout="panels",
     activation_format="int8",
+    activation_scale_format="pot",
     residual_budget=None,
     seed_for_batch=None,
     linear=functional.linear
@@ -49,6 +52,7 @@ def project(
         or rounding not in ("rne", "sr16")
         or receiving_layout not in ("panels", "row-wide")
         or activation_format not in ("int8", "fp8-e4m3")
+        or activation_scale_format not in FORMATS
         or not isinstance(row_batch, int)
         or isinstance(row_batch, bool)
         or row_batch < 1
@@ -73,6 +77,10 @@ def project(
         raise ValueError("producer budgets require a whole-row adaptive or A16 control")
     if activation_format == "fp8-e4m3" and (mode != "uniform-a8" or rounding != "rne"):
         raise ValueError("FP8 control requires uniform nearest-even encoding")
+    if activation_scale_format != "pot" and (
+        activation_format != "int8" or mode != "uniform-a8" or rounding != "rne"
+    ):
+        raise ValueError("general INT8 scales require a uniform nearest-even control")
     if (
         receiving_layout == "row-wide"
         and mode == "adaptive-a8"
@@ -100,6 +108,10 @@ def project(
         elif mode == "uniform-a8":
             if activation_format == "fp8-e4m3":
                 encoded, scale, active = encode_fp8(values)
+            elif activation_scale_format != "pot":
+                encoded, scale, active = encode_scaled_int8(
+                    values, format=activation_scale_format
+                )
             else:
                 scale, active = source_grid(values)
             selected = torch.ones(
@@ -195,6 +207,7 @@ def project(
                 "rows_with_all_low_panels": int(selected.all(dim=1).sum().item()),
                 "receiving_products": products,
                 "receiving_layout": receiving_layout,
+                "activation_scale_format": activation_scale_format,
                 "activation_format": (
                     "bf16" if mode == "panel-a16" else activation_format
                 ),
