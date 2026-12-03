@@ -17,6 +17,7 @@ import numpy as np
 
 from array_evidence_audit import digest
 from campaign_source_audit import verify_source
+from rms_norm_audit import FORWARD_SHA256, recorded_budget
 
 ROOT = Path(__file__).resolve().parents[1]
 COUNTERS = (
@@ -103,6 +104,30 @@ def audit_call(entry, tensors, settings):
         "invalid projection shape",
     )
     m, k, n = math.prod(shape[:-1]), shape[-1], output[-1]
+    statistic_source = settings.get("residual_statistics", "recomputed")
+    require(
+        statistic_source in ("recomputed", "producer-rms"),
+        "unknown residual-statistic source",
+    )
+    require(
+        entry.get("residual_statistics", statistic_source) == statistic_source,
+        "residual-statistic source differs",
+    )
+    producer = None
+    if statistic_source == "producer-rms":
+        require(
+            settings.get("versioned_activation_tensors") is True
+            and settings.get("rms_forward_sha256") == FORWARD_SHA256
+            and entry["mode"] in ("panel-a16", "adaptive-a8")
+            and settings.get("selection_granularity") == "row-bound",
+            "producer RMS mode lacks its versioned whole-row contract",
+        )
+        producer = recorded_budget(entry, tensors, m, n)
+    else:
+        require(
+            not any(name.startswith("rms_") for name in tensors),
+            "unexpected producer RMS evidence",
+        )
     activation_format = entry.get(
         "activation_format",
         "bf16" if entry["mode"] in ("monolithic-a16", "panel-a16") else "int8",
@@ -204,6 +229,14 @@ def audit_call(entry, tensors, settings):
                     "invalid risk arrays",
                 )
                 expected = bound <= settings["local_tolerance"] ** 2 * residual
+                if producer is not None:
+                    lower, valid = producer
+                    require(
+                        granularity == "row-bound"
+                        and np.array_equal(residual[:, 0], lower.astype(np.float64)),
+                        "policy did not use the recorded producer lower budget",
+                    )
+                    expected &= valid[:, None]
                 if granularity == "row-bound":
                     expected = np.repeat(expected, panels, axis=1)
                 if granularity == "row":
@@ -288,6 +321,16 @@ def audit_call(entry, tensors, settings):
         counters["materialized_source_gather_values"] = (
             0 if mode == "monolithic-a16" else m * k * (1 if shared else panels)
         )
+    if "residual_statistics" in settings:
+        counters.update(
+            residual_norm_read_values=(
+                m * n
+                if statistic_source == "recomputed" and entry["mode"] == "adaptive-a8"
+                else 0
+            ),
+            producer_statistic_rows=m if producer is not None else 0,
+            producer_domain_values_checked=m * n if producer is not None else 0,
+        )
     compare_fields(counters, entry)
     return counters, inventory
 
@@ -306,6 +349,21 @@ def audit_case(directory, capture_directory, references):
         "native capture link differs",
     )
     verify_source(report, ROOT)
+    if report["settings"].get("residual_statistics") == "producer-rms":
+        require(
+            report["case"] in ("w8-panel-a16", "w8-adaptive")
+            and "weight_baseline" in references,
+            "producer RMS case lacks a paired weight control",
+        )
+        require(
+            "weight_baseline_frame_bytes_match" in report,
+            "producer RMS case lacks a frame byte comparison",
+        )
+        if report["case"] == "w8-panel-a16":
+            require(
+                report.get("producer_a16_matches_weight_baseline_bytes") is True,
+                "producer A16 byte control was not verified",
+            )
     require(
         set(references) == set(report["reference_report_sha256"]),
         "supply every paired reference",
@@ -373,6 +431,7 @@ def audit_case(directory, capture_directory, references):
                 inventory[key] = inventory.get(key, 0) + value
     compare_fields(totals, report["totals"])
     native_matches = True
+    weight_matches = True
     for index, entry in enumerate(report["steps"]):
         native = capture["capture_steps"][index]
         require(
@@ -394,10 +453,13 @@ def audit_case(directory, capture_directory, references):
         native_matches &= current["identical_bytes"]
         for label, (path, reference) in references.items():
             other = arrays(path, reference["steps"][index])["latent"]
+            comparison = metrics(value, other, latent=True)
             compare_fields(
-                metrics(value, other, latent=True),
+                comparison,
                 entry["latent_metrics_vs_" + label + "_case"],
             )
+            if label == "weight_baseline":
+                weight_matches &= comparison["identical_bytes"]
     require(
         native_matches == report["all_native_steps_match_bytes"],
         "native byte-match summary differs",
@@ -419,6 +481,31 @@ def audit_case(directory, capture_directory, references):
     for label, (path, reference) in references.items():
         location = checked_file(path, reference["frames"], reference["frames_sha256"])
         with np.load(location, allow_pickle=False) as archive:
+            if (
+                label == "weight_baseline"
+                and "weight_baseline_frame_bytes_match" in report
+            ):
+                other = archive["frames"]
+                same_frames = (
+                    frames.dtype == other.dtype
+                    and frames.shape == other.shape
+                    and frames.tobytes() == other.tobytes()
+                )
+                require(
+                    report["weight_baseline_frame_bytes_match"] == same_frames,
+                    "paired frame byte summary differs",
+                )
+                if (
+                    report["settings"].get("residual_statistics") == "producer-rms"
+                    and report["case"] == "w8-panel-a16"
+                ):
+                    require(
+                        same_frames
+                        and weight_matches
+                        and report.get("producer_a16_matches_weight_baseline_bytes")
+                        is True,
+                        "producer A16 control changed the paired trajectory/frames",
+                    )
             compare_fields(
                 metrics(frames, archive["frames"]),
                 report["paired_pixel_fidelity"][label],
@@ -472,10 +559,12 @@ def main():
                 "audit_ltx_adaptive_projection.py",
                 "array_evidence_audit.py",
                 "campaign_source_audit.py",
+                "rms_norm_audit.py",
             )
         },
         limitations=[
             "Saved observations and native network outputs inherited, not re-executed",
+            "Actual RMS means/domain flags and tensor-version binding inherited; recorded FP32 lower arithmetic and fallback decisions are replayed",
             "No source-code, receiving-GEMM or actual PRNG replay for this full-model run",
             "Nominal code inventory excludes headers, masks, alignment, port costs and observed Torch storage",
             "Logical K256 INT8 receiving geometry is proposed, not established by FP8 support",
