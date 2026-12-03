@@ -55,6 +55,7 @@ SOURCES = (
     "projection_receiving_backend.py",
     "projection_probe_data.py",
     "projection_fp8.py",
+    "projection_scale_formats.py",
     "stochastic_projection_risk.py",
     "block_scale_formats.py",
     "array_evidence_audit.py",
@@ -105,6 +106,9 @@ def arguments():
     parser.add_argument("--tolerance", type=float, default=0.05)
     parser.add_argument("--activation-seed", type=int, default=830291)
     parser.add_argument(
+        "--activation-scale-format", choices=("pot", "dyadic3", "linear"), default="pot"
+    )
+    parser.add_argument(
         "--residual-statistics",
         choices=("recomputed", "producer-rms"),
         default="recomputed",
@@ -135,6 +139,14 @@ def require_statistic_mode(args):
         )
 
 
+def require_scale_mode(args):
+    format = getattr(args, "activation_scale_format", "pot")
+    if format not in ("pot", "dyadic3", "linear") or (
+        format != "pot" and args.case != "w8-a8-rne"
+    ):
+        raise ValueError("general source scales require the uniform W8A8 RNE case")
+
+
 def require_unchanged_producer_control(report):
     if (
         report["settings"]["residual_statistics"] != "producer-rms"
@@ -160,6 +172,7 @@ class Evidence:
     def __init__(self, args):
         self.args = args
         require_statistic_mode(args)
+        require_scale_mode(args)
         self.capture = read_report(args.capture)
         self.prompt = read_report(args.prompt)
         self.probe = read_report(args.probe)
@@ -280,6 +293,7 @@ class Evidence:
                 "selection_granularity": args.selection_granularity,
                 "local_tolerance": args.tolerance,
                 "activation_seed": args.activation_seed,
+                "activation_scale_format": args.activation_scale_format,
                 "residual_statistics": args.residual_statistics,
                 "versioned_activation_tensors": args.residual_statistics
                 == "producer-rms",
@@ -318,6 +332,7 @@ class Evidence:
                 "Local probability budget does not certify complete-network accuracy",
                 "Paired latent/pixel fidelity is not a distributional generation-quality benchmark",
                 "BF16 linear execution is an operand-only control; packed INT8 partial sums/scales are not modeled",
+                "General-scale integer grids incur an additional BF16 reconstruction rounding in this operand-only control",
                 "Disjoint receiving work does not eliminate gather, packing, mode-switch or RNG costs",
                 "GPU/CPU-offload time is not target hardware speed/energy",
                 "VAE tiling is an explicit matched decoder execution mode, not numerically equivalent to untiled decoding",
@@ -636,6 +651,7 @@ def main():
                         granularity=args.selection_granularity,
                         receiving_layout=args.receiving_layout,
                         activation_format=evidence.activation_format,
+                        activation_scale_format=args.activation_scale_format,
                         residual_statistics=args.residual_statistics,
                         seed=args.activation_seed,
                         linear=evidence.backend,
