@@ -67,6 +67,48 @@ def test_mixed_policy_counts_tail_windows_and_dual_source_inventory():
     }
 
 
+@pytest.mark.parametrize("format,scale", [("linear", 1.1), ("dyadic3", 1.125)])
+def test_uniform_general_scale_evidence_keeps_code_width_and_zero_rng(format, scale):
+    entry, tensors, settings = evidence()
+    entry.update(
+        mode="uniform-a8",
+        rounding="rne",
+        activation_format="int8",
+        activation_scale_format=format,
+        low_windows=8,
+        receiving_products=2,
+        generated_rng_values=0,
+        useful_rng_source_values=0,
+        proposed_k256_or_k128_partial_vectors=16,
+        rows_with_any_low_panel=4,
+        rows_with_all_low_panels=4,
+    )
+    settings.update(activation_format="int8", activation_scale_format=format)
+    tensors.update(
+        selected=np.ones((4, 2), dtype=bool),
+        scales=np.full((4, 2), scale, dtype=np.float32),
+        batch_seeds=np.array([-1], dtype=np.int64),
+    )
+    tensors.pop("bound_squared")
+    tensors.pop("residual_panel_squared")
+    counters, inventory = audit_call(entry, tensors, settings)
+    assert counters["generated_rng_values"] == 0
+    assert inventory["dual_source_code_bytes"] == 1028
+    entry["mode"] = "adaptive-a8"
+    with pytest.raises(ValueError, match="uniform INT8"):
+        audit_call(entry, tensors, settings)
+
+
+def test_mislabeled_dyadic_mantissa_cannot_pass_as_a_general_scale():
+    entry, tensors, settings = evidence()
+    entry.update(mode="uniform-a8", rounding="rne", activation_scale_format="dyadic3")
+    settings["activation_scale_format"] = "dyadic3"
+    tensors["selected"] = np.ones((4, 2), dtype=bool)
+    tensors["scales"] = np.full((4, 2), 1.1, dtype=np.float32)
+    with pytest.raises(ValueError, match="dyadic3 source grid"):
+        audit_call(entry, tensors, settings)
+
+
 def test_complete_row_mode_has_one_source_encoding_and_rechecks_allowed_fanout():
     entry, tensors, settings = evidence()
     tensors["selected"] = np.repeat(tensors["selected"].all(axis=1)[:, None], 2, axis=1)
