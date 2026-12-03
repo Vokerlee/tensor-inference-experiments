@@ -137,6 +137,19 @@ def audit_call(entry, tensors, settings):
         activation_format == settings.get("activation_format", activation_format),
         "source format differs from the case settings",
     )
+    scale_format = settings.get("activation_scale_format", "pot")
+    require(
+        scale_format in ("pot", "dyadic3", "linear")
+        and entry.get("activation_scale_format", scale_format) == scale_format,
+        "source scale format differs from the declared case",
+    )
+    if scale_format != "pot":
+        require(
+            activation_format == "int8"
+            and entry["mode"] == "uniform-a8"
+            and entry["rounding"] == "rne",
+            "general source scales require uniform INT8 nearest-even encoding",
+        )
     if activation_format == "fp8-e4m3":
         require(
             entry["mode"] == "uniform-a8"
@@ -193,7 +206,22 @@ def audit_call(entry, tensors, settings):
                 np.isfinite(scales).all() and (scales > 0).all(),
                 "invalid source scales",
             )
-            require((np.frexp(scales)[0] == 0.5).all(), "non power-of-two source grid")
+            if scale_format != "pot":
+                require(
+                    scales.dtype == np.float32
+                    and (scales >= np.finfo(np.float32).tiny).all(),
+                    "general source grids require normal FP32 scales",
+                )
+            if scale_format == "pot":
+                require(
+                    (np.frexp(scales)[0] == 0.5).all(), "non power-of-two source grid"
+                )
+            elif scale_format == "dyadic3":
+                mantissa = np.frexp(scales)[0] * 16
+                require(
+                    (mantissa == np.floor(mantissa)).all(),
+                    "invalid dyadic3 source grid",
+                )
             require(
                 tensors["active"].shape == scales.shape
                 and tensors["active"].dtype == np.bool_,
