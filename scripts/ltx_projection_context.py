@@ -185,6 +185,7 @@ def modified(
     granularity="panel",
     receiving_layout="panels",
     activation_format="int8",
+    activation_scale_format="pot",
     residual_statistics="recomputed",
     seed=830291,
     linear=functional.linear,
@@ -272,6 +273,7 @@ def modified(
                 granularity=granularity,
                 receiving_layout=receiving_layout,
                 activation_format=activation_format,
+                activation_scale_format=activation_scale_format,
                 residual_budget=budget,
                 seed_for_batch=lambda row: batch_seed(
                     seed, state.step, target.name, row
@@ -291,6 +293,7 @@ def modified(
                 "selection_granularity": granularity,
                 "receiving_backend": "caller-selected",
                 "receiving_layout": receiving_layout,
+                "activation_scale_format": activation_scale_format,
                 "activation_format": (
                     "bf16" if mode == "panel-a16" else activation_format
                 ),
