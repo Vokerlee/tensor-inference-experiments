@@ -28,6 +28,7 @@ from diffusers import (
 from array_evidence_audit import digest, scalar_metrics
 from ltx_decoder_capture import REPOSITORY, REVISION
 from ltx_projection_context import ExecutionState, modified, prepare
+from ltx_rms_statistics import SUPPORTED_FORWARD_SHA256
 from ltx_vae_execution import configure, require_matching, settings as vae_settings
 from projection_receiving_backend import BACKENDS, ReceivingBackend
 
@@ -46,6 +47,8 @@ CASES = (
 SOURCES = (
     "ltx_adaptive_projection.py",
     "ltx_projection_context.py",
+    "ltx_rms_statistics.py",
+    "rms_norm_statistics.py",
     "ltx_vae_execution.py",
     "projection_mixed_precision.py",
     "projection_risk_torch.py",
@@ -102,6 +105,11 @@ def arguments():
     parser.add_argument("--tolerance", type=float, default=0.05)
     parser.add_argument("--activation-seed", type=int, default=830291)
     parser.add_argument(
+        "--residual-statistics",
+        choices=("recomputed", "producer-rms"),
+        default="recomputed",
+    )
+    parser.add_argument(
         "--receiving-backend", choices=BACKENDS, default="torch-bf16linear"
     )
     parser.add_argument("--engine-library", type=Path)
@@ -116,9 +124,42 @@ def arguments():
     return parser.parse_args()
 
 
+def require_statistic_mode(args):
+    if args.residual_statistics == "producer-rms" and (
+        args.case not in ("w8-panel-a16", "w8-adaptive")
+        or args.selection_granularity != "row-bound"
+        or args.weight_baseline_case is None
+    ):
+        raise ValueError(
+            "producer RMS mode needs an explicit W8 A16/adaptive whole-row case and weight baseline"
+        )
+
+
+def require_unchanged_producer_control(report):
+    if (
+        report["settings"]["residual_statistics"] != "producer-rms"
+        or report["case"] != "w8-panel-a16"
+    ):
+        return
+    same = (
+        bool(report["steps"])
+        and all(
+            step["latent_metrics_vs_weight_baseline_case"]["identical_bytes"]
+            for step in report["steps"]
+        )
+        and report["weight_baseline_frame_bytes_match"]
+    )
+    if not same:
+        raise ValueError(
+            "producer A16 control changed the paired weight-baseline trajectory/frames"
+        )
+    report["producer_a16_matches_weight_baseline_bytes"] = True
+
+
 class Evidence:
     def __init__(self, args):
         self.args = args
+        require_statistic_mode(args)
         self.capture = read_report(args.capture)
         self.prompt = read_report(args.prompt)
         self.probe = read_report(args.probe)
@@ -239,6 +280,14 @@ class Evidence:
                 "selection_granularity": args.selection_granularity,
                 "local_tolerance": args.tolerance,
                 "activation_seed": args.activation_seed,
+                "residual_statistics": args.residual_statistics,
+                "versioned_activation_tensors": args.residual_statistics
+                == "producer-rms",
+                "rms_forward_sha256": (
+                    SUPPORTED_FORWARD_SHA256
+                    if args.residual_statistics == "producer-rms"
+                    else None
+                ),
                 "output_type": "np",
                 "receiving_backend": args.receiving_backend,
                 "receiving_layout": args.receiving_layout,
@@ -272,6 +321,7 @@ class Evidence:
                 "Disjoint receiving work does not eliminate gather, packing, mode-switch or RNG costs",
                 "GPU/CPU-offload time is not target hardware speed/energy",
                 "VAE tiling is an explicit matched decoder execution mode, not numerically equivalent to untiled decoding",
+                "Producer RMS domain flags and statistic lifetimes are extra prototype operations; future fused hardware costs are not measured",
             ],
         }
         self.flush()
@@ -360,6 +410,13 @@ class Evidence:
             if digest(directory / report["frames"]) != report["frames_sha256"]:
                 raise ValueError("reference decoded frame container changed")
             with np.load(directory / report["frames"]) as archive:
+                if label == "weight_baseline":
+                    reference = archive["frames"]
+                    self.report["weight_baseline_frame_bytes_match"] = (
+                        frames.dtype == reference.dtype
+                        and frames.shape == reference.shape
+                        and frames.tobytes() == reference.tobytes()
+                    )
                 self.report["paired_pixel_fidelity"][label] = scalar_metrics(
                     frames, archive["frames"]
                 )
@@ -376,6 +433,7 @@ class Evidence:
             r["latent_metrics_vs_native"]["identical_bytes"]
             for r in self.report["steps"]
         )
+        require_unchanged_producer_control(self.report)
         counters = (
             "low_windows",
             "total_windows",
@@ -386,9 +444,13 @@ class Evidence:
             "useful_rng_source_values",
             "baseline_k128_partial_vectors",
             "proposed_k256_or_k128_partial_vectors",
+            "residual_norm_read_values",
+            "producer_statistic_rows",
+            "producer_domain_values_checked",
         )
         self.report["totals"] = {
-            name: sum(row[name] for row in self.report["calls"]) for name in counters
+            name: sum(row.get(name, 0) for row in self.report["calls"])
+            for name in counters
         }
         self.report["status"] = "complete"
         self.report["phase"] = "complete"
@@ -540,6 +602,9 @@ def main():
         evidence.flush()
         cfg = evidence.capture["settings"]
         with ExitStack() as stack:
+            if args.residual_statistics == "producer-rms":
+                stack.enter_context(torch.inference_mode(False))
+                stack.enter_context(torch.no_grad())
             if args.case in ("original", "w8-a16", "fp8-a16"):
                 stack.enter_context(
                     counted(transformer, evidence.probe["weights"], evidence)
@@ -565,6 +630,7 @@ def main():
                         granularity=args.selection_granularity,
                         receiving_layout=args.receiving_layout,
                         activation_format=evidence.activation_format,
+                        residual_statistics=args.residual_statistics,
                         seed=args.activation_seed,
                         linear=evidence.backend,
                     )
