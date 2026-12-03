@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "ltx-source-scale-row-errors-20261204/report.json",
+      "archive": "ltx-source-scale-row-errors-20261204/report.json.gz",
+      "source_sha256": "06e1363cc44d86786da0a8a2215a09b69f4928cee22df4b233d8991e466f18f9",
+      "payload_sha256": "06e1363cc44d86786da0a8a2215a09b69f4928cee22df4b233d8991e466f18f9",
+      "archive_sha256": "e650b146a21bdd33c37582e33cb8df286189045576f2197d92d5059787bf4ce6",
+      "source_bytes": 189197,
+      "payload_bytes": 189197,
+      "archive_bytes": 31610,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "71995d1acbd78616304ab90434611dd16a1afd97",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
