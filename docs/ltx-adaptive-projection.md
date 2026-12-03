@@ -32,6 +32,42 @@ integer readers, INT32 K256 partials, FP32 partial rescaling or hardware stores.
 Those require additional matched numerical controls. The engine is not implicitly
 replaced by a hardware timing model.
 
+## Source scale-format controls
+
+For `w8-a8-rne`, `--activation-scale-format` selects `pot` (the unchanged
+default), `dyadic3` or `linear`. All use symmetric INT8 codes and current K256
+source maxima. Fixed receiving weights remain the same audited W8/POT values;
+no activation calibration or network-specific scale search is introduced.
+
+`dyadic3` uses a power-of-two exponent and a three-bit normalized mantissa.
+`linear` uses the smallest FP32 value containing `maximum/127`. Both reuse
+the established [scale-format references](../scripts/block_scale_formats.py).
+Their scale preparation currently uses FP64. This is a numerical baseline,
+rather than a claimed cheap target reciprocal or scale implementation.
+
+For example, add the following options to the paired invocation:
+
+```sh
+--case w8-a8-rne --activation-scale-format linear
+```
+
+The software reconstructs operands by FP32 multiplication followed by the
+original source-storage cast. General-scale integer grids are usually not
+exactly representable in BF16, so this path includes additional BF16 rounding.
+Separate the ideal integer grid, this operand surrogate, and an explicitly
+declared INT32-partial/FP32-rescale model before interpreting a hardware result.
+Integer zero codes reconstruct positive zero; a floating RNE reference may
+preserve negative zero. A smaller scale also need not improve every fixed
+vector because grid alignment changes.
+
+General scales are currently restricted to uniform RNE controls. They cannot
+inherit the POT stochastic policy's probability/arithmetic contract. The saved
+case and each receiving call name their scale format; the independent full-case
+auditor checks format membership and disjoint work. It inherits the actual
+observed maxima and encoded source values, as for the existing operand controls.
+Headers, scale conversion, output rescaling, physical traffic and energy remain
+separate costs.
+
 ## Live decisions and disjoint receiving work
 
 For adaptive execution, the wrapper reads the current branch gate and carried
