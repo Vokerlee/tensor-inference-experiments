@@ -1,0 +1,297 @@
+{
+  "scope": "Private analytical census from native original g/a, no receiving products or task result. Group gains minimize norm-weighted preprojection real error perK256; not a new low-cost hardware policy or measured energy.",
+  "calls": [
+    {
+      "layer": "stages.0.blocks.0.mlp.grn",
+      "gain_min": -0.07373575540759703,
+      "gain_max": 1.3640041978080077,
+      "group_gains": [
+        0.6689979460784602,
+        0.8339280132081331
+      ],
+      "real_gain_operator_relative_l2": 0.3455721426207312,
+      "norm_gain_residual_squared": 49490.53037603696,
+      "reference_gain_energy": 414423.76945613005
+    },
+    {
+      "layer": "stages.0.blocks.1.mlp.grn",
+      "gain_min": -2.039289674406632,
+      "gain_max": 2.093755506882701,
+      "group_gains": [
+        0.5461120077659889,
+        0.6922161021093826
+      ],
+      "real_gain_operator_relative_l2": 0.5859496334369613,
+      "norm_gain_residual_squared": 38925.98620915545,
+      "reference_gain_energy": 113375.45699649683
+    },
+    {
+      "layer": "stages.0.blocks.2.mlp.grn",
+      "gain_min": -0.8151792281967118,
+      "gain_max": 2.823879159800157,
+      "group_gains": [
+        0.8439866627085714,
+        0.5528565725297608
+      ],
+      "real_gain_operator_relative_l2": 0.5961674844660673,
+      "norm_gain_residual_squared": 41075.42924721009,
+      "reference_gain_energy": 115570.11344209047
+    },
+    {
+      "layer": "stages.1.blocks.0.mlp.grn",
+      "gain_min": -0.9004150512074602,
+      "gain_max": 2.2265276365114914,
+      "group_gains": [
+        0.5218223562334042,
+        0.6700457207967747,
+        0.8118769976725055
+      ],
+      "real_gain_operator_relative_l2": 0.5432084845705619,
+      "norm_gain_residual_squared": 6079.343343597464,
+      "reference_gain_energy": 20602.673603521594
+    },
+    {
+      "layer": "stages.1.blocks.1.mlp.grn",
+      "gain_min": -0.29876130575451043,
+      "gain_max": 1.8469442070633875,
+      "group_gains": [
+        0.6847573095109325,
+        0.7787804434177414,
+        0.6786695878894438
+      ],
+      "real_gain_operator_relative_l2": 0.4693898166759503,
+      "norm_gain_residual_squared": 7614.124973660724,
+      "reference_gain_energy": 34558.32415163494
+    },
+    {
+      "layer": "stages.1.blocks.2.mlp.grn",
+      "gain_min": -0.47622642655585423,
+      "gain_max": 3.344795229252327,
+      "group_gains": [
+        1.3769265479438242,
+        0.8117204566635389,
+        1.4070844833325793
+      ],
+      "real_gain_operator_relative_l2": 0.5364365443998939,
+      "norm_gain_residual_squared": 15488.153786496256,
+      "reference_gain_energy": 53822.38515920805
+    },
+    {
+      "layer": "stages.2.blocks.0.mlp.grn",
+      "gain_min": -1.9259693348333258,
+      "gain_max": 2.0808228399762214,
+      "group_gains": [
+        0.5325717736653038,
+        0.47189696773428264,
+        0.48898138738113434,
+        0.6617696915080474,
+        0.5500604843250784,
+        0.6225801199881634
+      ],
+      "real_gain_operator_relative_l2": 0.645794029438655,
+      "norm_gain_residual_squared": 2469.3767714884507,
+      "reference_gain_energy": 5921.0578949505725
+    },
+    {
+      "layer": "stages.2.blocks.1.mlp.grn",
+      "gain_min": -0.9987822701115192,
+      "gain_max": 2.490083846788366,
+      "group_gains": [
+        0.6569627824651693,
+        0.6405161080107604,
+        0.9598498040778607,
+        0.6353565890035507,
+        0.6300472360682369,
+        0.6274417972942254
+      ],
+      "real_gain_operator_relative_l2": 0.5822708884364596,
+      "norm_gain_residual_squared": 2874.114361582534,
+      "reference_gain_energy": 8477.228509056455
+    },
+    {
+      "layer": "stages.2.blocks.2.mlp.grn",
+      "gain_min": -2.2016016488336163,
+      "gain_max": 1.6418079176767222,
+      "group_gains": [
+        0.8019098724330768,
+        0.603681069103913,
+        0.8143707336818623,
+        0.7208294133582855,
+        0.5553341186345058,
+        0.558414365883464
+      ],
+      "real_gain_operator_relative_l2": 0.5897455280061221,
+      "norm_gain_residual_squared": 3281.079881273077,
+      "reference_gain_energy": 9433.817950255525
+    },
+    {
+      "layer": "stages.2.blocks.3.mlp.grn",
+      "gain_min": -0.9200960455751925,
+      "gain_max": 3.410539986584908,
+      "group_gains": [
+        0.4964941385348085,
+        0.31595755402977016,
+        0.31337068490072767,
+        0.3666918643755638,
+        0.513684557207743,
+        0.419674842100028
+      ],
+      "real_gain_operator_relative_l2": 0.7783522144176069,
+      "norm_gain_residual_squared": 7822.59551677122,
+      "reference_gain_energy": 12912.149450217508
+    },
+    {
+      "layer": "stages.2.blocks.4.mlp.grn",
+      "gain_min": -1.0099821411064624,
+      "gain_max": 3.1894430726391363,
+      "group_gains": [
+        0.26719616061204216,
+        0.2580385529493622,
+        0.28476569810305347,
+        0.280764155050324,
+        0.30107084067229467,
+        0.27491033612678484
+      ],
+      "real_gain_operator_relative_l2": 0.8572492942596767,
+      "norm_gain_residual_squared": 12999.233347149679,
+      "reference_gain_energy": 17689.007549056412
+    },
+    {
+      "layer": "stages.2.blocks.5.mlp.grn",
+      "gain_min": -0.3104913233191624,
+      "gain_max": 5.310520165584819,
+      "group_gains": [
+        0.2911873120164632,
+        0.5956922503327732,
+        0.42326089296265307,
+        0.5513896497961752,
+        0.5421761437670888,
+        0.3187307593527236
+      ],
+      "real_gain_operator_relative_l2": 0.799442092217133,
+      "norm_gain_residual_squared": 14051.324593055238,
+      "reference_gain_energy": 21985.84917484986
+    },
+    {
+      "layer": "stages.2.blocks.6.mlp.grn",
+      "gain_min": -0.6931077798468408,
+      "gain_max": 4.131113634305507,
+      "group_gains": [
+        0.8863758714588205,
+        0.8034566271608392,
+        0.8353737521487764,
+        1.1435198572663425,
+        0.8323262005147253,
+        1.00975378800803
+      ],
+      "real_gain_operator_relative_l2": 0.6827528748464547,
+      "norm_gain_residual_squared": 13504.673184743593,
+      "reference_gain_energy": 28970.567571211956
+    },
+    {
+      "layer": "stages.2.blocks.7.mlp.grn",
+      "gain_min": -1.2442359905316067,
+      "gain_max": 4.615686126903313,
+      "group_gains": [
+        0.9744432368259675,
+        1.3797751030490493,
+        1.056550164734841,
+        0.8236569740712835,
+        1.477035860141839,
+        1.001378424021995
+      ],
+      "real_gain_operator_relative_l2": 0.6345467540341151,
+      "norm_gain_residual_squared": 13721.095148608554,
+      "reference_gain_energy": 34077.01317978621
+    },
+    {
+      "layer": "stages.2.blocks.8.mlp.grn",
+      "gain_min": -0.79712760907762,
+      "gain_max": 12.11433107690516,
+      "group_gains": [
+        1.5842029746747819,
+        1.4938097760465865,
+        1.3246084209138487,
+        2.994376471678109,
+        1.8123923916444598,
+        2.382278978387443
+      ],
+      "real_gain_operator_relative_l2": 0.6400066054306026,
+      "norm_gain_residual_squared": 123056.58256186718,
+      "reference_gain_energy": 300424.9083760453
+    },
+    {
+      "layer": "stages.3.blocks.0.mlp.grn",
+      "gain_min": -3.6605274772762186,
+      "gain_max": 6.5860779518530705,
+      "group_gains": [
+        1.024310956109679,
+        0.6687782733720344,
+        0.7608597521930176,
+        0.8498586245291772,
+        0.6590429613863246,
+        0.9870013827784574,
+        1.1288528390212604,
+        0.6498031251990246,
+        1.1288301628796333,
+        0.8069206914418614,
+        0.9050436773195198,
+        0.6654854707257832
+      ],
+      "real_gain_operator_relative_l2": 0.780961367130719,
+      "norm_gain_residual_squared": 13620.724068283125,
+      "reference_gain_energy": 22332.69289523743
+    },
+    {
+      "layer": "stages.3.blocks.1.mlp.grn",
+      "gain_min": -0.6336821280244465,
+      "gain_max": 11.59790482914309,
+      "group_gains": [
+        0.5405023324049957,
+        0.5666426419515737,
+        0.50159334848075,
+        0.5267840825081624,
+        0.6763318880356435,
+        0.34410392520979133,
+        0.5322547542749787,
+        3.158705503254601,
+        0.6189713207310868,
+        0.5326923524962707,
+        0.6229479396003429,
+        0.9516193535963173
+      ],
+      "real_gain_operator_relative_l2": 0.8142771273395194,
+      "norm_gain_residual_squared": 23272.903233778066,
+      "reference_gain_energy": 35099.917209483814
+    },
+    {
+      "layer": "stages.3.blocks.2.mlp.grn",
+      "gain_min": -1.0580295479463189,
+      "gain_max": 8.129857468082378,
+      "group_gains": [
+        2.055964105195032,
+        1.6242256393589773,
+        1.4092496498406837,
+        1.2259786269724686,
+        1.2432411769889542,
+        1.391088570542698,
+        2.0150759947008106,
+        1.432470616219258,
+        1.9900744595049087,
+        1.3867850609210883,
+        1.0905705780850998,
+        0.7132827431722941
+      ],
+      "real_gain_operator_relative_l2": 0.6374822643598894,
+      "norm_gain_residual_squared": 17224.631464793303,
+      "reference_gain_energy": 42385.15009147916
+    }
+  ],
+  "status": "complete",
+  "arithmetic": "FP64 saved original_g, gamma and original_n; no actual receiving product",
+  "parent_report": {
+    "report": "results/spatial-grn-native224-20261204/report.json",
+    "sha256": "7c25b2d00eba4dd2540c1dc95b37c40d74a129a41d43a96cd17c72775371e5ab"
+  },
+  "formula": "a_c=1+gamma_c*n_c; t_group=sum(g_c^2*a_c)/sum(g_c^2); numerator=sum(g_c^2*(a_c-t_group)^2); denominator=sum(g_c^2*a_c^2)"
+}

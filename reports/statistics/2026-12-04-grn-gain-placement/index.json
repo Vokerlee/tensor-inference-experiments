@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "grn-gain-placement-20261204/report.json",
+      "archive": "grn-gain-placement-20261204/report.json.gz",
+      "source_sha256": "0484446ec3cc2a4268674f0058e0c8cdab3f8a1d5542568f90a07bb37c223a4d",
+      "payload_sha256": "0484446ec3cc2a4268674f0058e0c8cdab3f8a1d5542568f90a07bb37c223a4d",
+      "archive_sha256": "580379c76e17c52a71046b38d6dc925b356a7fd6457402e017901ef323a1adf6",
+      "source_bytes": 393318,
+      "payload_bytes": 393318,
+      "archive_bytes": 53380,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "cf049aeadd80f5921d31fefc163b8108ae54f964",
+        "dirty": false
+      }
+    },
+    {
+      "source": "grn-gain-placement-audit-20261204/report.json",
+      "archive": "grn-gain-placement-audit-20261204/report.json.gz",
+      "source_sha256": "2739d8085fd49c495a7b9c792ea49c3b3f12ab9fdba2289d2bf4fc0da1cf71f8",
+      "payload_sha256": "2739d8085fd49c495a7b9c792ea49c3b3f12ab9fdba2289d2bf4fc0da1cf71f8",
+      "archive_sha256": "36ac571d682e94b1175a5246fc830b14b5c05db6b39c8d0024407ac5fadc6730",
+      "source_bytes": 5405,
+      "payload_bytes": 5405,
+      "archive_bytes": 1054,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "cf049aeadd80f5921d31fefc163b8108ae54f964",
+        "dirty": false
+      }
+    },
+    {
+      "source": "grn-post-baselines-20261204/report.json",
+      "archive": "grn-post-baselines-20261204/report.json.gz",
+      "source_sha256": "8000ec2bce1a25ae8dbca39cd24727b9b788811c670534bfb610bce5e7730d94",
+      "payload_sha256": "8000ec2bce1a25ae8dbca39cd24727b9b788811c670534bfb610bce5e7730d94",
+      "archive_sha256": "d0fe593aec56220b1f4279a6987b4ecd58dd9f7e6bb5ad2bba3064511e107a74",
+      "source_bytes": 85590,
+      "payload_bytes": 85590,
+      "archive_bytes": 14503,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "59df6a96993e227f7ec3775ddbacec1a68023e91",
+        "dirty": false
+      }
+    },
+    {
+      "source": "grn-post-baselines-audit-20261204/report.json",
+      "archive": "grn-post-baselines-audit-20261204/report.json.gz",
+      "source_sha256": "004ce5d71904ee6cf821603b5c809974688f96bed7dbae400545eba7ce8ba23f",
+      "payload_sha256": "004ce5d71904ee6cf821603b5c809974688f96bed7dbae400545eba7ce8ba23f",
+      "archive_sha256": "8e2284140be48a65338369517c2d7e3e06a071bf460015f8f5da0a63861ff07b",
+      "source_bytes": 4418,
+      "payload_bytes": 4418,
+      "archive_bytes": 953,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "59df6a96993e227f7ec3775ddbacec1a68023e91",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

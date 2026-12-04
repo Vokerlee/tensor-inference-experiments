@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "grn-gain-group-screen-20261204.json",
+      "archive": "grn-gain-group-screen-20261204.json",
+      "bytes": 9533,
+      "kind": "supplement",
+      "sha256": "36f0df53a538705427648ae94043b6e16be02a7683bdcf9353d99b7a2206bd43"
+    },
+    {
+      "source": "grn-gain-placement-20261204/stages.0.blocks.0.mlp.grn.npz",
+      "archive": "grn-gain-placement-20261204/stages.0.blocks.0.mlp.grn.npz",
+      "bytes": 366446,
+      "kind": "referenced-array",
+      "sha256": "ce51df807a8a52e243ef03a4201f3cf789afd3fc3704c40a12c548f3f4ba5d2c"
+    },
+    {
+      "source": "grn-gain-placement-20261204/stages.0.blocks.1.mlp.grn.npz",
+      "archive": "grn-gain-placement-20261204/stages.0.blocks.1.mlp.grn.npz",
+      "bytes": 367651,
+      "kind": "referenced-array",
+      "sha256": "073c9c95c23398a5c25278cf240793dd6597bd94d07bd02c53559adcb127e853"
+    },
+    {
+      "source": "grn-gain-placement-20261204/stages.0.blocks.2.mlp.grn.npz",
+      "archive": "grn-gain-placement-20261204/stages.0.blocks.2.mlp.grn.npz",
+      "bytes": 370057,
+      "kind": "referenced-array",
+      "sha256": "ce0b986937dda057d95db992f290f15045a785552edc7a6773263370fb30cfdd"
+    },
+    {
+      "source": "grn-gain-placement-20261204/stages.1.blocks.0.mlp.grn.npz",
+      "archive": "grn-gain-placement-20261204/stages.1.blocks.0.mlp.grn.npz",
+      "bytes": 361691,
+      "kind": "referenced-array",
+      "sha256": "944c8f431472f8698872595ea6c80b122b2c247cd173b69e44b5e8f0cbe3a952"
+    },
+    {
+      "source": "grn-gain-placement-20261204/stages.1.blocks.1.mlp.grn.npz",
+      "archive": "grn-gain-placement-20261204/stages.1.blocks.1.mlp.grn.npz",
+      "bytes": 368620,
+      "kind": "referenced-array",
+      "sha256": "7c23f5e61a51e80c4959bc83b2037ddf919d1bd43eeeaab0814a60c729a36c1e"
+    },
+    {
+      "source": "grn-gain-placement-20261204/stages.1.blocks.2.mlp.grn.npz",
+      "archive": "grn-gain-placement-20261204/stages.1.blocks.2.mlp.grn.npz",
+      "bytes": 371062,
+      "kind": "referenced-array",
+      "sha256": "4b58d93a37f20aa56780fecbabdb9ea520f78d9bc25b6be94f5d2348367c7099"
+    },
+    {
+      "source": "grn-gain-placement-20261204/stages.2.blocks.0.mlp.grn.npz",
+      "archive": "grn-gain-placement-20261204/stages.2.blocks.0.mlp.grn.npz",
+      "bytes": 1121416,
+      "kind": "referenced-array",
+      "sha256": "a1f7736d8d8cebf8646d2f02d261443f39c20b9ce17a81a311e409912dcca56e"
+    },
+    {
+      "source": "grn-gain-placement-20261204/stages.2.blocks.1.mlp.grn.npz",
+      "archive": "grn-gain-placement-20261204/stages.2.blocks.1.mlp.grn.npz",
+      "bytes": 1124280,
+      "kind": "referenced-array",
+      "sha256": "8dff8f447731ec5ee6b76e4ae015efa79875b6e072fee1d5ec2d39052cac0885"
+    },
+    {
+      "source": "grn-gain-placement-20261204/stages.2.blocks.2.mlp.grn.npz",
+      "archive": "grn-gain-placement-20261204/stages.2.blocks.2.mlp.grn.npz",
+      "bytes": 1135612,
+      "kind": "referenced-array",
+      "sha256": "131c382d45ab5f6ca8f3fac3b0bda5dcc22479baa9b40f9ab671d5127b87021a"
+    },
+    {
+      "source": "grn-gain-placement-20261204/stages.2.blocks.3.mlp.grn.npz",
+      "archive": "grn-gain-placement-20261204/stages.2.blocks.3.mlp.grn.npz",
+      "bytes": 1130368,
+      "kind": "referenced-array",
+      "sha256": "a316af798abb2d20ebee4e902e95dee0417fd7232c2d020ba21176863fe19937"
+    },
+    {
+      "source": "grn-gain-placement-20261204/stages.2.blocks.4.mlp.grn.npz",
+      "archive": "grn-gain-placement-20261204/stages.2.blocks.4.mlp.grn.npz",
+      "bytes": 1125749,
+      "kind": "referenced-array",
+      "sha256": "e65ad63500e3d4491c07664674fd2a8c7d77c96c9b9c74337da85a536846eb47"
+    },
+    {
+      "source": "grn-gain-placement-20261204/stages.2.blocks.5.mlp.grn.npz",
+      "archive": "grn-gain-placement-20261204/stages.2.blocks.5.mlp.grn.npz",
+      "bytes": 1145643,
+      "kind": "referenced-array",
+      "sha256": "3889a4ad86ad312d50bf01b1076c013700e34daf0a5968ffb5212d779e9f481a"
+    },
+    {
+      "source": "grn-gain-placement-20261204/stages.2.blocks.6.mlp.grn.npz",
+      "archive": "grn-gain-placement-20261204/stages.2.blocks.6.mlp.grn.npz",
+      "bytes": 1152774,
+      "kind": "referenced-array",
+      "sha256": "5bf6c24f274cabfa138fa3ebf854702e9b2158a4e94182cdf54ea9cbe842593e"
+    },
+    {
+      "source": "grn-gain-placement-20261204/stages.2.blocks.7.mlp.grn.npz",
+      "archive": "grn-gain-placement-20261204/stages.2.blocks.7.mlp.grn.npz",
+      "bytes": 1159087,
+      "kind": "referenced-array",
+      "sha256": "f817513711a9676f236df0dfef42fe3ce92d078c0f08ed7dd0f20d9050bea4f1"
+    },
+    {
+      "source": "grn-gain-placement-20261204/stages.2.blocks.8.mlp.grn.npz",
+      "archive": "grn-gain-placement-20261204/stages.2.blocks.8.mlp.grn.npz",
+      "bytes": 1160317,
+      "kind": "referenced-array",
+      "sha256": "908ffcec0a11377a05ec07d5f0ac3d8d0484409aef6d628f4e8437bbacd7adba"
+    },
+    {
+      "source": "grn-gain-placement-20261204/stages.3.blocks.0.mlp.grn.npz",
+      "archive": "grn-gain-placement-20261204/stages.3.blocks.0.mlp.grn.npz",
+      "bytes": 4450758,
+      "kind": "referenced-array",
+      "sha256": "7e04c13a41c71616e77e17b6142f36121e7c9a14210ba84d0539a82f46ba2ef0"
+    },
+    {
+      "source": "grn-gain-placement-20261204/stages.3.blocks.1.mlp.grn.npz",
+      "archive": "grn-gain-placement-20261204/stages.3.blocks.1.mlp.grn.npz",
+      "bytes": 4491159,
+      "kind": "referenced-array",
+      "sha256": "6aac6a86ff6b553e39c361f9e9b657af3dec2da1353254c4841163a57e2477dc"
+    },
+    {
+      "source": "grn-gain-placement-20261204/stages.3.blocks.2.mlp.grn.npz",
+      "archive": "grn-gain-placement-20261204/stages.3.blocks.2.mlp.grn.npz",
+      "bytes": 4477263,
+      "kind": "referenced-array",
+      "sha256": "d4df96eafd1fa70053c26f6c84d5f05b76228ce72cc09034f2f96613bcecd00a"
+    },
+    {
+      "source": "grn-gain-placement-20261204.log",
+      "archive": "grn-gain-placement-20261204.log",
+      "bytes": 667,
+      "kind": "supplement",
+      "sha256": "99dd770cc7f295c18152cf2694dfcb65c57a1ccb947bb1cf932580a9bce0af73"
+    },
+    {
+      "source": "grn-gain-placement-audit-20261204.log",
+      "archive": "grn-gain-placement-audit-20261204.log",
+      "bytes": 665,
+      "kind": "supplement",
+      "sha256": "29c8473b99ace900adf255197d64287081970be94bfe981daa2f3bdd01de3099"
+    },
+    {
+      "source": "grn-post-baselines-20261204/stages.0.blocks.0.mlp.grn.npz",
+      "archive": "grn-post-baselines-20261204/stages.0.blocks.0.mlp.grn.npz",
+      "bytes": 74732,
+      "kind": "referenced-array",
+      "sha256": "f4ec14e4274c8fb51d4f36278fe270e381a29caaab9f49ea18ae9f72306983a4"
+    },
+    {
+      "source": "grn-post-baselines-20261204/stages.0.blocks.1.mlp.grn.npz",
+      "archive": "grn-post-baselines-20261204/stages.0.blocks.1.mlp.grn.npz",
+      "bytes": 74744,
+      "kind": "referenced-array",
+      "sha256": "6776b54fa06846e29d325beff664d9191ce4dc473cf8c5f271b52863b8cc46e8"
+    },
+    {
+      "source": "grn-post-baselines-20261204/stages.0.blocks.2.mlp.grn.npz",
+      "archive": "grn-post-baselines-20261204/stages.0.blocks.2.mlp.grn.npz",
+      "bytes": 74831,
+      "kind": "referenced-array",
+      "sha256": "83c23f5d776b224cc74da258994e23277a4fb16fea21ee7439671f43aaf925b2"
+    },
+    {
+      "source": "grn-post-baselines-20261204/stages.1.blocks.0.mlp.grn.npz",
+      "archive": "grn-post-baselines-20261204/stages.1.blocks.0.mlp.grn.npz",
+      "bytes": 23765,
+      "kind": "referenced-array",
+      "sha256": "95e4e5c922f954a73fa989bcac458035ae1be5eac905a18528a133f71428a71f"
+    },
+    {
+      "source": "grn-post-baselines-20261204/stages.1.blocks.1.mlp.grn.npz",
+      "archive": "grn-post-baselines-20261204/stages.1.blocks.1.mlp.grn.npz",
+      "bytes": 23722,
+      "kind": "referenced-array",
+      "sha256": "67cf11669b18ebf5ca26181238d9ce8075ba1295bb0920f328b21e4eeaade5b2"
+    },
+    {
+      "source": "grn-post-baselines-20261204/stages.1.blocks.2.mlp.grn.npz",
+      "archive": "grn-post-baselines-20261204/stages.1.blocks.2.mlp.grn.npz",
+      "bytes": 23864,
+      "kind": "referenced-array",
+      "sha256": "cf7b05a224f189e4c6a65847b0a44fa70fe17350485a5f43926ec535473b8c21"
+    },
+    {
+      "source": "grn-post-baselines-20261204/stages.2.blocks.0.mlp.grn.npz",
+      "archive": "grn-post-baselines-20261204/stages.2.blocks.0.mlp.grn.npz",
+      "bytes": 14778,
+      "kind": "referenced-array",
+      "sha256": "4276bb5c8cf4fe92a23b15e0876a33627aa362f382461d7099f5b2b7e1cad53b"
+    },
+    {
+      "source": "grn-post-baselines-20261204/stages.2.blocks.1.mlp.grn.npz",
+      "archive": "grn-post-baselines-20261204/stages.2.blocks.1.mlp.grn.npz",
+      "bytes": 14779,
+      "kind": "referenced-array",
+      "sha256": "f3dad97b923b94d750af17f03aea7e3ea9ac488b231aadc572549fc9f0150448"
+    },
+    {
+      "source": "grn-post-baselines-20261204/stages.2.blocks.2.mlp.grn.npz",
+      "archive": "grn-post-baselines-20261204/stages.2.blocks.2.mlp.grn.npz",
+      "bytes": 14793,
+      "kind": "referenced-array",
+      "sha256": "7db1e51a6cf6234d2d9974fc42bec7f3441db7d9c306edff9ee77985a49c5596"
+    },
+    {
+      "source": "grn-post-baselines-20261204/stages.2.blocks.3.mlp.grn.npz",
+      "archive": "grn-post-baselines-20261204/stages.2.blocks.3.mlp.grn.npz",
+      "bytes": 14802,
+      "kind": "referenced-array",
+      "sha256": "e37344909586998da946ce731665380da7a64ea049630ffafc39d056662062f9"
+    },
+    {
+      "source": "grn-post-baselines-20261204/stages.2.blocks.4.mlp.grn.npz",
+      "archive": "grn-post-baselines-20261204/stages.2.blocks.4.mlp.grn.npz",
+      "bytes": 14828,
+      "kind": "referenced-array",
+      "sha256": "6954fd5a09383314fda90358edaa0f3b4830cf2b3d28b2b7d300bbd24197c84b"
+    },
+    {
+      "source": "grn-post-baselines-20261204/stages.2.blocks.5.mlp.grn.npz",
+      "archive": "grn-post-baselines-20261204/stages.2.blocks.5.mlp.grn.npz",
+      "bytes": 14820,
+      "kind": "referenced-array",
+      "sha256": "ac1db83f3e81d3decfab62576e33b61b4eb65c63bba5e0ee57af8c87b13d9730"
+    },
+    {
+      "source": "grn-post-baselines-20261204/stages.2.blocks.6.mlp.grn.npz",
+      "archive": "grn-post-baselines-20261204/stages.2.blocks.6.mlp.grn.npz",
+      "bytes": 14807,
+      "kind": "referenced-array",
+      "sha256": "d416d71146d4d63357dfe646213df719bff09a9d4ae9ccd6261fa6ad8470afb3"
+    },
+    {
+      "source": "grn-post-baselines-20261204/stages.2.blocks.7.mlp.grn.npz",
+      "archive": "grn-post-baselines-20261204/stages.2.blocks.7.mlp.grn.npz",
+      "bytes": 14808,
+      "kind": "referenced-array",
+      "sha256": "3d172f9c547091d5e22aa7d2a41761f698b8980dbb4477ab7efa33fc74bbdcdd"
+    },
+    {
+      "source": "grn-post-baselines-20261204/stages.2.blocks.8.mlp.grn.npz",
+      "archive": "grn-post-baselines-20261204/stages.2.blocks.8.mlp.grn.npz",
+      "bytes": 14787,
+      "kind": "referenced-array",
+      "sha256": "c4b1c12a8768df68e5c675595e7a240f393e429dfd2ab1f72257194cfc21e444"
+    },
+    {
+      "source": "grn-post-baselines-20261204/stages.3.blocks.0.mlp.grn.npz",
+      "archive": "grn-post-baselines-20261204/stages.3.blocks.0.mlp.grn.npz",
+      "bytes": 20108,
+      "kind": "referenced-array",
+      "sha256": "b69884f84c892a6a9cd10353685f1dfd9529cd4661a3a2a00c9c1cbb0053348d"
+    },
+    {
+      "source": "grn-post-baselines-20261204/stages.3.blocks.1.mlp.grn.npz",
+      "archive": "grn-post-baselines-20261204/stages.3.blocks.1.mlp.grn.npz",
+      "bytes": 20160,
+      "kind": "referenced-array",
+      "sha256": "9e95fae03440aca57e48c84c9c93f9c2b5f43c94e4f6155019b777d9f3dffb20"
+    },
+    {
+      "source": "grn-post-baselines-20261204/stages.3.blocks.2.mlp.grn.npz",
+      "archive": "grn-post-baselines-20261204/stages.3.blocks.2.mlp.grn.npz",
+      "bytes": 20123,
+      "kind": "referenced-array",
+      "sha256": "c9392075e9340ccd1b55608397402a9f4d74ff13b55d44402ce3b316c78722a9"
+    },
+    {
+      "source": "grn-post-baselines-20261204.log",
+      "archive": "grn-post-baselines-20261204.log",
+      "bytes": 900,
+      "kind": "supplement",
+      "sha256": "3bd2b9fbc9cb1de4183608c709bb4651f7bd1de440c382eea5b3802cde83cac5"
+    },
+    {
+      "source": "grn-post-baselines-audit-20261204.log",
+      "archive": "grn-post-baselines-audit-20261204.log",
+      "bytes": 882,
+      "kind": "supplement",
+      "sha256": "f8b9dd5a72b4fc8a9f659a01579a46753ff64a57f92a1446351aed428b1013fa"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
