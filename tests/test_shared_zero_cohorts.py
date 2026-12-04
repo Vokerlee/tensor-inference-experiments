@@ -1,0 +1,54 @@
+"""Independent mask counts and cases where zeros cannot remove K256 issues."""
+
+from pathlib import Path
+import sys
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from shared_zero_cohorts import census, quantize
+
+
+def test_independent_union_counts_with_short_final_cohort():
+    rng = np.random.default_rng(42)
+    codes = rng.integers(-1, 2, (11, 12), dtype=np.int8)
+    result = census(codes, np.zeros((11, 3), np.int16), 4, reduction=4)
+    expected = 0
+    for row in result["cohorts"]:
+        active = {
+            index
+            for vector in codes[row["start"] : row["start"] + row["rows"]]
+            for index, value in enumerate(vector)
+            if value != 0
+        }
+        expected += row["rows"] * (12 - len(active))
+        assert sum(row["active_k_by_group"]) == len(active)
+    assert result["cohorts"][-1]["rows"] == 3
+    assert result["common_zero_fraction"] == expected / codes.size
+
+
+def test_dense_union_and_scale_barrier_defeat_scalar_sparsity():
+    codes = np.zeros((4, 512), np.int8)
+    codes[:, 0] = codes[:, 256] = 1
+    different = census(codes, np.array([[0, 1]] * 4, np.int16), 4)
+    assert different["scalar_zero_fraction"] > 0.99
+    assert different["totals"]["within_group_row_blocks"] == 8
+    assert different["totals"]["scale_compatible_row_blocks"] == 8
+    assert different["totals"]["optimistic_row_blocks"] == 4
+    same = census(codes, np.zeros((4, 2), np.int16), 4)
+    assert same["totals"]["scale_compatible_row_blocks"] == 4
+    rotating = np.eye(256, dtype=np.int8)
+    assert (
+        census(rotating, np.zeros((256, 1), np.int16), 256)["common_zero_fraction"] == 0
+    )
+
+
+def test_exact_binary_boundary_even_rounding_and_zero_group():
+    source = np.zeros((2, 256))
+    source[0, :7] = [7, 0.5, 1.5, 2.5, -0.5, -1.5, -2.5]
+    codes, exponents = quantize(source, 4)
+    np.testing.assert_array_equal(codes[0, :7], [7, 0, 2, 2, 0, -2, -2])
+    assert not exponents.any()
+    source[0, 0] = np.nextafter(7.0, np.inf)
+    _, exponents = quantize(source, 4)
+    assert exponents[0, 0] == 1
