@@ -223,3 +223,12 @@ diagnostic accepts 37,193 groups, losing 48 source-reference choices rather
 than the header/count bound's 4,805. All-finite-BF16 unit bounds and native
 cell/group enclosures are exact-audited. This reduces statistic payload but
 does not establish a complete hardware controller, model quality or energy gain.
+
+A [direct linear precision-pair replay](../../reports/statistics/2026-12-04-linear-pair-storage)
+preserves both INT8 and one chosen lower query in nine bits per source value.
+However, a cheaper fine-only requantizer adds only 0.4995% summed source squared
+error for INT4 on these same rows, while exact pair storage costs 12.403% more
+bytes than fine-only INT8 with the same maximum headers. INT6/INT7 differences
+are larger. At INT2, code differences coexist with equal summed source error.
+These observations support comparing practical quality and physical costs;
+exact code preservation alone does not establish an advantage.
