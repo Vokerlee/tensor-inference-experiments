@@ -12,7 +12,7 @@ import json
 from spatial_inverse_program import InverseProgram, compile_inverse
 
 
-def audit(result, contract, *, inverse=True):
+def audit(result, contract, *, inverse=True, fold_normalization=False):
     epoch = (result["k_groups"] - 1) * (
         contract.weight_setup
         + result["retained_rows"]
@@ -42,7 +42,7 @@ def audit(result, contract, *, inverse=True):
         assert row["issue_end"] - row["issue_begin"] == len(active)
         assert row["read_barrier"] == max(release.values(), default=row["arrival"])
         program = (
-            compile_inverse(size, mask)
+            compile_inverse(size, mask, fold_normalization)
             if inverse and size > 1
             else InverseProgram(
                 size,

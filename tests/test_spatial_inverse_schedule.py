@@ -74,3 +74,15 @@ def test_persisted_trace_checks_and_rejects_resource_overbooking():
     restored["packets"][0]["writes"][0] = restored["packets"][0]["read_barrier"] - 1
     with pytest.raises(AssertionError):
         audit(restored, c)
+
+
+def test_folded_input_contract_removes_half_issues_without_changing_density():
+    c = Contract(product_latency=3, inverse_lanes=2)
+    arguments = dict(size=4, edge_rows=1, groups=2, contract=c, trace=True)
+    original = receiver([0xFFFF, 1, 0x7355], **arguments)
+    folded = receiver([0xFFFF, 1, 0x7355], fold_normalization=True, **arguments)
+    audit(folded, c, fold_normalization=True)
+    assert folded["inverse_halves"] == 0 < original["inverse_halves"]
+    assert folded["inverse_adds"] == original["inverse_adds"]
+    assert folded["final_result_writes"] == original["final_result_writes"]
+    assert folded["schedule_ticks"] < original["schedule_ticks"]
