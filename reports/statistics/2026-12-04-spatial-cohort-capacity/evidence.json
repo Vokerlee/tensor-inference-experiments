@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/full-row-native-20261204/receiver.npz",
+      "archive": "results/full-row-native-20261204/receiver.npz",
+      "bytes": 30845083,
+      "kind": "referenced-array",
+      "sha256": "6b378b8769edf45e89eb848562d3f73bde134cc041dcded91914a9361c51df51"
+    },
+    {
+      "source": "results/spatial-cohort-capacity-20261204/modes.npz",
+      "archive": "results/spatial-cohort-capacity-20261204/modes.npz",
+      "bytes": 715029,
+      "kind": "referenced-array",
+      "sha256": "b47241163d87872a13bf4a54d2af05269eefbdc80f32db06e28fb6f553951192"
+    },
+    {
+      "source": "results/spatial-cohort-capacity-20261204.log",
+      "archive": "results/spatial-cohort-capacity-20261204.log",
+      "bytes": 1315,
+      "kind": "supplement",
+      "sha256": "c09025fd3cedb858a9d96af30e29d873c2566881fc101b1963e9e80ff1e2dc77"
+    },
+    {
+      "source": "results/spatial-cohort-derived-20261204/comparison.json",
+      "archive": "results/spatial-cohort-derived-20261204/comparison.json",
+      "bytes": 7574,
+      "kind": "supplement",
+      "sha256": "9490a6c76708a8e00b08ff22df6f63a0d4a4f7b6a9508514783936faaeb8bed9"
+    },
+    {
+      "source": "results/spatial-cohort-derived-20261204/execution.json",
+      "archive": "results/spatial-cohort-derived-20261204/execution.json",
+      "bytes": 554,
+      "kind": "supplement",
+      "sha256": "679c33e983b9de39797c7289b9c79ffc62f7315de1da1a8e773a8256782e307b"
+    },
+    {
+      "source": "results/spatial-cohort-derived-20261204/selected-capacity.csv",
+      "archive": "results/spatial-cohort-derived-20261204/selected-capacity.csv",
+      "bytes": 1444,
+      "kind": "supplement",
+      "sha256": "02c48922b83a1e577d096d7a7b64bc6ff4c0c3001eca6af52f72222a772a7321"
+    },
+    {
+      "source": "results/spatial-cohort-odd-audit-20261204.log",
+      "archive": "results/spatial-cohort-odd-audit-20261204.log",
+      "bytes": 0,
+      "kind": "supplement",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "results/spatial-cohort-odd-controls-20261204/modes.npz",
+      "archive": "results/spatial-cohort-capacity-20261204/modes.npz",
+      "bytes": 715029,
+      "kind": "referenced-array",
+      "sha256": "b47241163d87872a13bf4a54d2af05269eefbdc80f32db06e28fb6f553951192"
+    },
+    {
+      "source": "results/spatial-cohort-odd-controls-20261204.log",
+      "archive": "results/spatial-cohort-odd-controls-20261204.log",
+      "bytes": 1030,
+      "kind": "supplement",
+      "sha256": "e213a8a2c472de07383cd44f81b9d8e843c79627f77a3c8053cffd2d063759ca"
+    },
+    {
+      "source": "results/spatial-cohort-v1-audit-20261204.log",
+      "archive": "results/spatial-cohort-odd-audit-20261204.log",
+      "bytes": 0,
+      "kind": "supplement",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "No model checkpoint is archived. The single native source operand is explicitly preserved through its parent capture report; identical content reuses existing Git blobs and local hardlinks."
+  ]
+}
