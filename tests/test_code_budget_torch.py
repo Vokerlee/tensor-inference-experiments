@@ -1,0 +1,38 @@
+"""Whole Linear operator, context restoration and real source-store controls."""
+
+from pathlib import Path
+import sys
+
+import numpy as np
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from code_budget_torch import POLICIES, modified_linears, transform
+
+
+def test_padded_channels_and_hybrid_respect_observed_local_budget():
+    generator = torch.Generator().manual_seed(42)
+    values = torch.randn((2, 9, 96), generator=generator)
+    for label in ("fine8", "budget4-t3", "prune2-t5", "hybrid4-prune2-t3"):
+        output, record, masks = transform(values, POLICIES[label])
+        assert output.shape == values.shape and output.dtype == torch.float32
+        assert record["source_values"] == values.numel()
+        if label != "fine8":
+            assert record["fp64_diagnostic_poststore_budget_violations"] == 0
+        assert masks["coarse"].dtype == np.uint8
+
+
+def test_linear_context_restores_and_fine_baseline_is_explicit():
+    torch.manual_seed(42)
+    layer = torch.nn.Linear(32, 16).eval()
+    source = torch.randn(4, 32)
+    native = layer(source).detach()
+    records, choices = [], {}
+    with torch.inference_mode(), modified_linears(
+        {"mlp": layer}, POLICIES["fine8"], records, choices
+    ):
+        changed = layer(source)
+    assert torch.equal(layer(source).detach(), native)
+    assert not torch.equal(changed, native)
+    assert records[0]["logical_macs"] == 4 * 32 * 16
+    assert records[0]["coarse_logical_macs"] == 0
