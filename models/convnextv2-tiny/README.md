@@ -109,3 +109,25 @@ four-cell pilot saves about7–8% more payload at moderate local tolerances,
 with all81 allocations independently enumerated. It has no full-network or
 hardware validation yet. All states, masks, controls and unfavorable outcomes
 are retained in the linked capsule; no new model download was required.
+
+
+## Shared-scale cells and disjoint holdout — 4 December 2026
+
+The [packet validation](../../reports/2026-12-04-shared-scale-packet-validation.md)
+retains five100-image policies and three additional200-image holdout policies.
+At a1/16 local budget, four pooled32-value cells sharing one128-value range
+scale preserve100 development predictions at6.9780MB/image, versus7.3953MB
+for whole-packet selection. Independent cells cost7.6250MB and change one.
+This does not establish a general quality or energy advantage.
+
+The disjoint200-image holdout has161 correct answers for fine8, uniform6 and
+pooled1/16. Uniform6 changes seven predictions relative to fine8; pooled changes
+six. Their sole mutual difference is an example both classify incorrectly.
+Pooled storage is about4.1% larger but has smaller logit L2. Do not call this
+an accuracy win. With two unchanged FP32 edges, conditional source-path byte
+savings become4.33% pooled and4.97% uniform6 before weights/other work.
+
+All recorded statistics and states remain in verified bounded NPZ shards;
+all source/model audits pass, along with79 affected tests. The largest new
+container is23.15MiB, and bounded CPU runs needed at most1231MiB RSS. Chunking
+preserves evidence and limits host memory; it is not target hardware tiling.
