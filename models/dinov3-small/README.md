@@ -72,3 +72,10 @@ QK contributes5.03/15.29/24.86% of matrix-and-convolution MACs. Narrow output
 could relax a conditional partitioned-array port bound, but extra taps, state,
 weight contexts, quality and energy remain unverified. Fused attention is a
 required comparator. Full shapes and arithmetic inventories are preserved.
+
+[Probability-mass and value-product controls](../../reports/2026-12-04-attention-mass-transfer.md)
+reuse one image at256/512px and four query rows per head. Prefix rounding,
+ordinary UINT8, E4M3 and value centering change rank across K64/K256/whole-key
+groups. Probability mass alone does not determine PV error; V variation and
+value quantization matter. These are local controls on native trajectories,
+with all source arrays preserved, rather than policy-modified task results.
