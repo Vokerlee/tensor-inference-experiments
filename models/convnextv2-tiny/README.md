@@ -291,3 +291,24 @@ correct answers. Neither that error metric nor source size establishes task
 quality or total hardware energy. All outputs and modes are retained; independent
 artifact checks cover 16200 calls. Direct odd-bit payloads unpack into INT8 and
 do not imply special multiplier throughput or packed whole-model execution.
+
+## Joint row/precision decisions — 4 December 2026
+
+The [joint-mode follow-up](../../reports/2026-12-04-spatial-joint-modes.md)
+preserves four clean-source100/200-input runs, including transform-free controls.
+At200 inputs, Haar t6 with zero retained-row price gives173 correct/197 native
+agreements at6.53% fewer source bytes than direct6(174/193), removing1.59% of
+whole mathematical MACs. A fixed1536 byte-equivalent row price gives175/197,
+2.38% fewer bytes and2.47% mathematical-MAC skipping. Neither task-count change
+is population accuracy evidence, and source B is not physical traffic.
+
+A looser t4 budget with zero row price reduces source bytes13.06% versus direct5
+and removes6.07% of mathematical MACs, but gives170 correct versus173. Identity
+controls can reach177 correct while requiring more source B than direct6.
+Mean logit error, individual predictions and aggregate correctness remain
+different measurements. These are existing exploratory inputs, not new holdouts.
+
+Joint policies need roughly59–61million nominal64-bit score comparisons on200
+inputs; Haar also needs transform/inverse work. Independent audits preserve
+43200 calls and1965600 packets across all runs. The next gate is a charged
+source/controller/inverse schedule, not an asserted hardware-energy win.
