@@ -60,3 +60,15 @@ def test_invalid_packet_statistics_are_rejected():
     for invalid in (bad, good.astype(np.int64), good[:, :3]):
         with pytest.raises(ValueError):
             select(invalid)
+
+
+def test_pooled_budget_never_costs_more_than_feasible_independent_cells():
+    rng = np.random.default_rng(311)
+    stats = observe(
+        rng.integers(-127, 128, (100, 1, 128), dtype=np.int16).astype(np.int8)
+    )
+    for j in range(2, 9):
+        pooled = select(stats, tolerance_bits=j)
+        cells = select(stats, tolerance_bits=j, allocation="cells")
+        assert (pooled["source_code_bytes"] <= cells["source_code_bytes"]).all()
+        assert (cells["increment_squared_codes"] <= cells["budget_squared_codes"]).all()
