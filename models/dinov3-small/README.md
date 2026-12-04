@@ -65,3 +65,10 @@ and fail the declared1pp-loss screen. Balanced rank4 superiority is not
 established. This is a constructed descriptor-recognition task, not the model's
 published classification benchmark. All27900 policy outputs are independently
 audited and preserved.
+
+[Resolution and short-reduction scope](../../reports/2026-12-04-short-reduction-port-scope.md)
+records actual meta-executed Q/K/V shapes at256/512/768px. With head dimension64,
+QK contributes5.03/15.29/24.86% of matrix-and-convolution MACs. Narrow output
+could relax a conditional partitioned-array port bound, but extra taps, state,
+weight contexts, quality and energy remain unverified. Fused attention is a
+required comparator. Full shapes and arithmetic inventories are preserved.
