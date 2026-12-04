@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "results/spatial-order-ascending-holdout200-20261204/energy-t4.npz",
+      "archive": "results/spatial-order-ascending-holdout200-20261204/energy-t4.npz",
+      "bytes": 16693105,
+      "sha256": "885a37908ae11bb6f8c3a00d5c61c5fee5999e929e598cce5987484bbddafe6a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-ascending-holdout200-20261204/native.npz",
+      "archive": "results/spatial-order-ascending-holdout200-20261204/native.npz",
+      "bytes": 744409,
+      "sha256": "febf28d8448b2a7c5125ecce157fc2ac943d5e825beaef1c36d27da68f00a03b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-ascending-holdout200-20261204/pot6.npz",
+      "archive": "results/spatial-order-ascending-holdout200-20261204/pot6.npz",
+      "bytes": 1504669,
+      "sha256": "19d1479ab8f7668bd69c0def3d624859b0bf49b606ea76de40214cb872efde9d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-ascending-holdout200-20261204/progress.json",
+      "archive": "results/spatial-order-ascending-holdout200-20261204/progress.json",
+      "bytes": 50,
+      "sha256": "414a0f1c176c207669ff8fc7be0066031d462c4dc1d57881ff0211688011a313",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-ascending-holdout200-20261204/weights.npz",
+      "archive": "results/spatial-order-ascending-holdout200-20261204/weights.npz",
+      "bytes": 12072134,
+      "sha256": "ec21e82329fe6a9424381d45d01ce8c20e9fac846af7912c1e13c053388979e1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-ascending-holdout200-20261204.log",
+      "archive": "results/spatial-order-ascending-holdout200-20261204.log",
+      "bytes": 550,
+      "sha256": "6d425f43b915a4da6ee7be5f17cc0f086db67d319404d6bd48a060b280a96e77",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-comparison-20261204/table.csv",
+      "archive": "results/spatial-order-comparison-20261204/table.csv",
+      "bytes": 2267,
+      "sha256": "3f0def8d411e9e027bdba5c7bd040c1fc1ead6fd9c3456d43a683b13a8a97c1f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-comparison-20261204.log",
+      "archive": "results/spatial-order-comparison-20261204.log",
+      "bytes": 505,
+      "sha256": "2654b3bbddf8f0de27a51d26c6d152694b254ec5edb5ad39af47517becec1a05",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-fixed-holdout200-20261204/energy-t4.npz",
+      "archive": "results/spatial-order-fixed-holdout200-20261204/energy-t4.npz",
+      "bytes": 15177538,
+      "sha256": "a6b540d636c80115444323e26318a2b156a88cb9c10c599bcc71dcec3af3ae19",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-fixed-holdout200-20261204/native.npz",
+      "archive": "results/spatial-order-ascending-holdout200-20261204/native.npz",
+      "bytes": 744409,
+      "sha256": "febf28d8448b2a7c5125ecce157fc2ac943d5e825beaef1c36d27da68f00a03b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-fixed-holdout200-20261204/progress.json",
+      "archive": "results/spatial-order-fixed-holdout200-20261204/progress.json",
+      "bytes": 50,
+      "sha256": "eb49a66c104034e2cc0e3fff21f83332ed2a3270e9ad6b19b2c75986e4a6b316",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-fixed-holdout200-20261204/weights.npz",
+      "archive": "results/spatial-order-ascending-holdout200-20261204/weights.npz",
+      "bytes": 12072134,
+      "sha256": "ec21e82329fe6a9424381d45d01ce8c20e9fac846af7912c1e13c053388979e1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-fixed-holdout200-20261204.log",
+      "archive": "results/spatial-order-fixed-holdout200-20261204.log",
+      "bytes": 472,
+      "sha256": "160c01e3ca07d97e94733dd0e80f75509064c35b522a75291dc5ebd2ec00425b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-holdout-audit-20261204.log",
+      "archive": "results/spatial-order-holdout-audit-20261204.log",
+      "bytes": 745,
+      "sha256": "a70ad67e6a2eb964c1d1a02b51cf3333316e4a025174f748bdbe63babe32a46f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-holdout-prespecification-20261204.json",
+      "archive": "results/spatial-order-holdout-prespecification-20261204.json",
+      "bytes": 793,
+      "sha256": "dca48ac1c435e44030de7bd3a083dcd09d772a6fc86d772860ea902c8b642400",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-leading-bit-holdout200-20261204/energy-t4.npz",
+      "archive": "results/spatial-order-leading-bit-holdout200-20261204/energy-t4.npz",
+      "bytes": 16545274,
+      "sha256": "814030db4f96795dfe7ca048b1ee502b416b643fb6a85c6dedd74a188ce6b374",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-leading-bit-holdout200-20261204/native.npz",
+      "archive": "results/spatial-order-ascending-holdout200-20261204/native.npz",
+      "bytes": 744409,
+      "sha256": "febf28d8448b2a7c5125ecce157fc2ac943d5e825beaef1c36d27da68f00a03b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-leading-bit-holdout200-20261204/progress.json",
+      "archive": "results/spatial-order-fixed-holdout200-20261204/progress.json",
+      "bytes": 50,
+      "sha256": "eb49a66c104034e2cc0e3fff21f83332ed2a3270e9ad6b19b2c75986e4a6b316",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-leading-bit-holdout200-20261204/weights.npz",
+      "archive": "results/spatial-order-ascending-holdout200-20261204/weights.npz",
+      "bytes": 12072134,
+      "sha256": "ec21e82329fe6a9424381d45d01ce8c20e9fac846af7912c1e13c053388979e1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-order-leading-bit-holdout200-20261204.log",
+      "archive": "results/spatial-order-leading-bit-holdout200-20261204.log",
+      "bytes": 426,
+      "sha256": "b3d5b1a6cb889f2a866997f112e9b224bed2cfd0377f34a8aa120bda69f54780",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}

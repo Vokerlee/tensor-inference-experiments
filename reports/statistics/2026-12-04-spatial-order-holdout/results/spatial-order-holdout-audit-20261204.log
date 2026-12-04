@@ -1,0 +1,8 @@
+Running as unit: phd-spatial-order-holdout-audit-20261204.service; invocation ID: 917d72c05a3148279a5918df6330ab9e
+14400 calls audited; overlaps [{'first': 'spatial-order-fixed-holdout200-20261204', 'second': 'spatial-order-ascending-holdout200-20261204', 'shared_input_hashes': 200}, {'first': 'spatial-order-fixed-holdout200-20261204', 'second': 'spatial-order-leading-bit-holdout200-20261204', 'shared_input_hashes': 200}, {'first': 'spatial-order-ascending-holdout200-20261204', 'second': 'spatial-order-leading-bit-holdout200-20261204', 'shared_input_hashes': 200}]
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.923s
+CPU time consumed: 9.002s
+Memory peak: 428.0K
+Memory swap peak: 0B
