@@ -7,7 +7,14 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from partial_bank_stream import BankStream, pack, unpack
+from partial_bank_stream import (
+    BankStream,
+    SegmentedBanks,
+    pack,
+    pack_segments,
+    unpack,
+    unpack_segments,
+)
 
 
 @pytest.mark.parametrize("mode", ["adaptive", "fixed24"])
@@ -66,3 +73,33 @@ def test_malformed_metadata_tail_and_allocation_limits():
             unpack(bad)
     with pytest.raises(ValueError, match="element limit"):
         unpack(stream, max_elements=1)
+
+
+def test_segment_tails_and_directory_are_real_storage():
+    values = np.full((8, 128), -12, dtype=np.int32)
+    exponents = np.arange(8, dtype=np.int16)
+    continuous = pack_segments(values, exponents, [8])
+    separate = pack_segments(values, exponents, [1] * 8)
+    assert len(continuous.words) == 4
+    assert len(separate.words) == 8
+    assert separate.offsets.tolist() == list(range(9))
+    actual, exponent = unpack_segments(separate)
+    np.testing.assert_array_equal(actual, values)
+    np.testing.assert_array_equal(exponent, exponents)
+    wrong = separate.offsets.copy()
+    wrong[1] = 0
+    with pytest.raises(ValueError):
+        unpack_segments(
+            SegmentedBanks(separate.words, separate.metadata, wrong, separate.lengths)
+        )
+
+
+def test_fixed_width_segments_restore_mixed_signs_without_width_tags():
+    values = np.array(
+        [[-8388608, 8388607], [1, -1], [32768, -32769], [0, 0]], dtype=np.int32
+    )
+    exponents = np.array([-10, 10, 4, 0], dtype=np.int16)
+    encoded = pack_segments(values, exponents, [1, 3], mode="fixed24")
+    actual, exponent = unpack_segments(encoded)
+    np.testing.assert_array_equal(actual, values)
+    np.testing.assert_array_equal(exponent, exponents)
