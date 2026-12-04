@@ -1,8 +1,9 @@
 """Integer current-tile Frobenius budget for Haar coefficient rows.
 
 Existing code-energy observers and orthogonal-transform error additivity are
-reused. A fixed local order prunes whole rows first, then narrows retained rows.
-No global top-k, calibration, floating square or receiver product selects modes.
+reused. Fixed, exact-cost or leading-bit local order prunes rows first; the
+retained-row narrowing order stays fixed. No global top-k, calibration,
+floating square or receiver product selects modes.
 The contract concerns the fine8 coefficient operator, not network correctness.
 """
 
@@ -10,6 +11,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from bounded_row_order import METHODS, inventory, order
 from integer_packet_budget import observe
 from shared_zero_cohorts import quantize
 from spatial_precision import haar
@@ -45,9 +47,14 @@ class EnergySelection:
     squares_observed: int
     fine_codes: np.ndarray
     fine_exponents: np.ndarray
+    omission_upper: np.ndarray
+    drop_indices: np.ndarray
+    ordering: dict[str, int]
 
 
-def select_energy_budget(blocks, *, tolerance_bits=6, use_haar=True):
+def select_energy_budget(
+    blocks, *, tolerance_bits=6, use_haar=True, drop_order="fixed"
+):
     if not isinstance(tolerance_bits, int) or not 1 <= tolerance_bits <= 16:
         raise ValueError("a squared-error tolerance exponent in1..16 required")
     if use_haar:
@@ -63,6 +70,8 @@ def select_energy_budget(blocks, *, tolerance_bits=6, use_haar=True):
             raise ValueError("finite complete spatial blocks required")
     tiles, size, _, channels = transformed.shape
     count = size * size
+    if drop_order not in METHODS or (drop_order != "fixed" and size != 4):
+        raise ValueError("a supported local order; non-fixed ordering requires B4")
     padded = np.pad(transformed.reshape(-1, channels), ((0, 0), (0, (-channels) % 256)))
     codes, exponents = quantize(padded, 8)
     groups = padded.shape[1] // 256
@@ -108,10 +117,20 @@ def select_energy_budget(blocks, *, tolerance_bits=6, use_haar=True):
             index,
         ),
     )
-    for index in priority:
-        accept = spent + upper[0][:, index] <= ceiling
-        widths[accept, index] = 0
-        spent[accept] += upper[0][accept, index]
+    if drop_order == "fixed":
+        full_priority = priority + ([0] if use_haar else [])
+        indices = np.broadcast_to(
+            np.array(full_priority, np.uint8), (tiles, count)
+        ).copy()
+    else:
+        indices = order(upper[0], drop_order, protect_first=use_haar)
+    rows = np.arange(tiles)
+    for position in range(count - int(use_haar)):
+        index = indices[:, position]
+        cost = upper[0][rows, index]
+        accept = spent + cost <= ceiling
+        widths[rows[accept], index[accept]] = 0
+        spent[accept] += cost[accept]
     # Invalid reconstructions cannot pass a real-code certificate and must
     # remain fine8, regardless of the integer residual's theoretical size.
     valid = {
@@ -142,4 +161,7 @@ def select_energy_budget(blocks, *, tolerance_bits=6, use_haar=True):
         3 * codes.size,
         codes.reshape(tiles, count, groups * 256),
         exponents.reshape(tiles, count, groups),
+        upper[0],
+        indices,
+        inventory(tiles, drop_order),
     )
