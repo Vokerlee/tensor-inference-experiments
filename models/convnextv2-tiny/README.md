@@ -246,3 +246,25 @@ quality/cost tradeoff therefore does not establish accuracy dominance. All
 outputs, per-row costs, routing, source certificates and unfavorable cases are
 preserved. Independent audits cover19800 calls and737100 admission/budget tiles;
 all57 relevant tests pass. No new model/data download, training or calibration.
+
+## Native operand capacity and stronger direct controls — 4 December 2026
+
+The [capacity follow-up](../../reports/2026-12-04-spatial-cohort-capacity.md)
+uses fixed 64/72/80/88/96 crops of one retained 96×96×768 MLP-output operand.
+These are overlapping operand studies, not new full-model accuracy samples.
+Direct 4/5/6/7/8-bit payloads and adaptive modes share explicit argument/result
+budgets, charged source/inverse workspace and dense M-indexed partial state.
+Final FP32 output must stream out; FP16 feedback is a storage control only.
+
+At illustrative 2 MiB budgets and crop 88, exact t4 changes three source cohorts
+to two relative to direct 6-bit, reducing weight programs from nine to six.
+Direct 5-bit achieves the same crossing with lower source reconstruction MSE.
+It requires no special multiplier: payloads decode into the same INT8 products.
+At crop 96, all three cases need three cohorts because result capacity matters.
+
+Exact t4 beats direct 5-bit cohort counts in only 28 of 500 chosen contracts,
+ties in 431 and loses in 41. It still removes receiving matrix rows, so this
+does not rank full-device energy. Stricter t6 never improves cohort counts
+against direct 6-bit here. Source quality is not receiving/task quality; direct
+5-bit whole-model quality remains unmeasured. Both raw profiles and independent
+audits preserve 10000 plans and 48869 cohorts. No target cycles/energy claim.
