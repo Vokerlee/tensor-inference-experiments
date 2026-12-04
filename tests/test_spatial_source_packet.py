@@ -15,7 +15,27 @@ from spatial_source_packet import (
     pack_signed,
     read_group,
     read_modes,
+    unpack_signed,
 )
+
+
+@pytest.mark.parametrize("width", (5, 7))
+def test_odd_bit_dense_payload_signed_domain_and_tail_padding(width):
+    values = np.arange(-(1 << (width - 1)), 1 << (width - 1), dtype=np.int16).astype(
+        np.int8
+    )
+    payload = pack_signed(values, width)
+    word = int.from_bytes(payload, "little")
+    mask = (1 << width) - 1
+    raw = [(word >> (i * width)) & mask for i in range(len(values))]
+    expected = [v - (1 << width) if v >= (1 << (width - 1)) else v for v in raw]
+    np.testing.assert_array_equal(expected, values)
+    np.testing.assert_array_equal(unpack_signed(payload, len(values), width), values)
+    tail = pack_signed(values[:3], width)
+    assert len(tail) == (3 * width + 7) // 8
+    np.testing.assert_array_equal(unpack_signed(tail, 3, width), values[:3])
+    with pytest.raises(ValueError, match="row bits"):
+        unpack_signed(tail[:-1] + bytes([tail[-1] | 0x80]), 3, width)
 
 
 def test_exhaustive_fine_codes_and_signed_wire_bytes():
