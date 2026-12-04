@@ -51,6 +51,15 @@ def test_continuous_direct_baseline_avoids_per_packet_burst_padding():
     assert source.source_bytes(0, 2) < 2 * source.source_bytes(0, 1)
 
 
+def test_odd_bit_direct_streams_are_storage_controls_for_int8_products():
+    for bits in (5, 7):
+        source = SourceLayout(768, 2, direct_bits=bits)
+        expected = 3 * ((32 * (2 + 32 * bits) + 63) // 64 * 64)
+        assert source.source_bytes(0, 2) == expected
+        outcome = plan(source, CapacityContract(1 << 20, 1 << 20))
+        assert outcome["rhs_array_programming_events"] == 3
+
+
 def test_scratch_and_dense_state_cap_can_erase_a_compression_advantage():
     direct = SourceLayout(768, 600, direct_bits=6)
     small = SourceLayout(768, 600, packet_lengths=(64,) * 600)

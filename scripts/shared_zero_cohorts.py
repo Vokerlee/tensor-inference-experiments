@@ -15,10 +15,13 @@ def quantize(values, bits, reduction=256):
         values.ndim != 2
         or min(values.shape) < 1
         or values.shape[1] % reduction
-        or bits not in (4, 6, 8)
+        or type(bits) is not int
+        or not 2 <= bits <= 8
         or not np.isfinite(values).all()
     ):
-        raise ValueError("finite complete row/group input and 4/6/8 bits required")
+        raise ValueError(
+            "finite complete row/group input and integer bits in2..8 required"
+        )
     grouped = values.reshape(len(values), -1, reduction)
     maximum = np.max(np.abs(grouped), axis=-1)
     limit = 2 ** (bits - 1) - 1
