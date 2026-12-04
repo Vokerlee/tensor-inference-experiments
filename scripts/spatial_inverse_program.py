@@ -26,6 +26,7 @@ class InverseProgram:
     mask: int
     operations: tuple[Operation, ...]
     outputs: tuple[int, ...]
+    fold_normalization: bool = False
 
     @property
     def adds(self):
@@ -42,8 +43,19 @@ class InverseProgram:
         return self.size**2 + len(self.operations)
 
 
+def normalization_depths(size):
+    """Per-coefficient inverse power-of-two denominator, in stored row order."""
+    if size not in (2, 4, 8):
+        raise ValueError("a bounded Haar size required")
+    depth = np.zeros((size, size), np.int16)
+    for level in range(size.bit_length() - 1):
+        extent = size >> level
+        depth[:extent, :extent] += 1
+    return depth
+
+
 @lru_cache(maxsize=2048)
-def compile_inverse(size, mask):
+def compile_inverse(size, mask, fold_normalization=False):
     if size not in (2, 4, 8) or type(mask) is not int or not 0 <= mask < 1 << size**2:
         raise ValueError("a bounded Haar size and its row-presence bitmap required")
     count = size**2
@@ -75,6 +87,8 @@ def compile_inverse(size, mask):
         return sign * emit("add", sign * left, sign * right, cache)
 
     def half(value, cache):
+        if fold_normalization:
+            return value
         if not value:
             return 0
         return (-1 if value < 0 else 1) * emit("half", abs(value), 0, cache)
@@ -96,12 +110,22 @@ def compile_inverse(size, mask):
                 target[2 * i + 1][2 * j + 1] = half(add(t1, -t3, cache), cache)
         grid = target
     return InverseProgram(
-        size, mask, tuple(operations), tuple(x for row in grid for x in row)
+        size,
+        mask,
+        tuple(operations),
+        tuple(x for row in grid for x in row),
+        fold_normalization,
     )
 
 
-def evaluate(program, coefficients):
-    """Finite FP32 coefficient vectors; only structurally omitted rows are zero."""
+def evaluate(program, coefficients, *, require_normal=False):
+    """Evaluate supplied vectors, already pre-scaled for a folded program.
+
+    Folded inputs must include2**(-normalization_depths), preferably in the
+    existing matrix-partial scale. This routine does not silently rescale them.
+    Numerical normal-domain diagnostics are reference checks, not a cheap
+    proposed runtime hardware test or a universal bit-preservation theorem.
+    """
     source = np.asarray(coefficients)
     size = program.size
     if (
@@ -112,6 +136,10 @@ def evaluate(program, coefficients):
         raise ValueError("FP32 square spatial coefficient vectors required")
     if not np.isfinite(source).all():
         raise ValueError("finite coefficients required")
+    if require_normal and np.any(
+        (source != 0) & (np.abs(source) < np.finfo(np.float32).tiny)
+    ):
+        raise ValueError("subnormal coefficient outside the checked domain")
     rows = source.reshape(size**2, -1)
     active = np.array([bool(program.mask & (1 << i)) for i in range(size**2)])
     if np.any(rows[~active] != 0):
@@ -130,5 +158,11 @@ def evaluate(program, coefficients):
         )
         if not np.isfinite(value).all():
             raise ValueError("nonfinite inverse intermediate")
+        if require_normal and np.any(
+            (value != 0) & (np.abs(value) < np.finfo(np.float32).tiny)
+        ):
+            raise ValueError(
+                "subnormal inverse intermediate outside the checked domain"
+            )
         registers.append(value)
     return np.stack([get(signal) for signal in program.outputs]).reshape(source.shape)

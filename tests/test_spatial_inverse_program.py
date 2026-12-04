@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from spatial_inverse_program import compile_inverse, evaluate
+from spatial_inverse_program import compile_inverse, evaluate, normalization_depths
 from spatial_precision import haar
 
 
@@ -60,3 +60,32 @@ def test_all_protected_ll_b4_masks_match_independent_cell_cost_formula():
 def test_nonzero_omitted_rows_are_rejected():
     with pytest.raises(ValueError, match="omitted"):
         evaluate(compile_inverse(2, 1), np.ones((2, 2, 1), np.float32))
+
+
+@pytest.mark.parametrize("size", [2, 4, 8])
+def test_folded_normalization_has_no_half_nodes_on_normal_values(size):
+    rng = np.random.default_rng(100 + size)
+    for _ in range(50):
+        active = rng.integers(0, 2, size**2).astype(bool)
+        active[0] = True
+        mask = sum(int(bit) << i for i, bit in enumerate(active))
+        source = rng.normal(size=(size, size, 5)).astype(np.float32)
+        source.reshape(size**2, -1)[~active] = 0
+        program = compile_inverse(size, mask, True)
+        scaled = np.ldexp(source, -normalization_depths(size)[..., None])
+        actual = evaluate(program, scaled, require_normal=True)
+        expected = haar(source[None], inverse=True)[0]
+        np.testing.assert_array_equal(actual, expected)
+        assert program.halves == 0
+        assert program.adds == compile_inverse(size, mask).adds
+
+
+def test_finite_subnormal_values_do_not_justify_normalization_reassociation():
+    tiny = np.nextafter(np.float32(0), np.float32(1))
+    source = np.array([[[tiny], [tiny]], [[0], [0]]], np.float32)
+    reference = haar(source[None], inverse=True)[0]
+    scaled = np.ldexp(source, -normalization_depths(2)[..., None])
+    candidate = evaluate(compile_inverse(2, 3, True), scaled)
+    assert not np.array_equal(candidate, reference)
+    with pytest.raises(ValueError, match="subnormal"):
+        evaluate(compile_inverse(2, 3), source, require_normal=True)
