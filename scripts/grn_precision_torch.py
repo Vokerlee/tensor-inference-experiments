@@ -92,7 +92,7 @@ def bf16_stream_bytes(values):
 
 
 @torch.inference_mode()
-def receive(values, layer, pair, case):
+def receive(values, layer, pair, case, *, source_encoder=None):
     if case not in CASES or case == "native":
         raise ValueError("an explicit paired comparison case required")
     if (
@@ -108,7 +108,8 @@ def receive(values, layer, pair, case):
         rows = int(np.prod(x.shape[:-1]))
         case = "early8-w" if rows >= 4 * len(pair.fixed.values) else "bf16-post8"
     g = values.norm(p=2, dim=layer.grn.spatial_dim, keepdim=True)
-    early = source(x, "raw8") if case.startswith("early") else None
+    encode_source = source if source_encoder is None else source_encoder
+    early = encode_source(x, "raw8") if case.startswith("early") else None
     # No current normalization gain is used by the early source encoder.
     n = g / (g.mean(-1, keepdim=True) + layer.grn.eps)
     gamma, beta = layer.grn.weight, layer.grn.bias
@@ -218,13 +219,15 @@ def receive(values, layer, pair, case):
 
 
 @contextmanager
-def changed_mlps(mlps, bank, case, records, arrays):
+def changed_mlps(mlps, bank, case, records, arrays, *, source_encoder=None):
     originals = {name: layer.forward for name, layer in mlps.items()}
 
     def replacement(name, layer):
         def forward(values):
             hidden = layer.drop1(layer.act(layer.fc1(values)))
-            result, record, trace = receive(hidden, layer, bank[name], case)
+            result, record, trace = receive(
+                hidden, layer, bank[name], case, source_encoder=source_encoder
+            )
             prefix = f"call{len(records):05d}"
             records.append(
                 dict(
