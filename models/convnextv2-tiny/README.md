@@ -268,3 +268,26 @@ does not rank full-device energy. Stricter t6 never improves cohort counts
 against direct 6-bit here. Source quality is not receiving/task quality; direct
 5-bit whole-model quality remains unmeasured. Both raw profiles and independent
 audits preserve 10000 plans and 48869 cohorts. No target cycles/energy claim.
+
+## Whole-model odd-bit controls — 4 December 2026
+
+The [direct-precision follow-up](../../reports/2026-12-04-spatial-odd-model-controls.md)
+runs actual grouped INT8/INT32 products with fixed 4/5/7-bit activation codes
+on the same already-used 100/200 inputs. Checkpoint, processed inputs, geometry,
+prepared weights and native output arrays match the earlier reports exactly.
+No new dataset/model download, training or calibration was used.
+
+At 100 inputs, direct5 gives 81 correct/95 native agreements, versus ordered
+Haar t4 at 80/97. At 200, direct5 gives 173/191, versus exact/coarse Haar at
+168/186 and 169/186. Native also has 173 correct, but direct5 gains four and
+loses four correct answers relative to it: equal counts are not output identity.
+The 200 inputs are not a new untouched holdout for these measurements.
+
+Exact Haar source size is only 0.22%/0.07% below direct5, with coarse ordering
+larger than direct5. Haar still removes about 10.5% of whole mathematical MACs;
+its source observation, transform, ordering and inverse costs remain additional.
+On 200 inputs its average logit error is smaller than direct5 despite fewer
+correct answers. Neither that error metric nor source size establishes task
+quality or total hardware energy. All outputs and modes are retained; independent
+artifact checks cover 16200 calls. Direct odd-bit payloads unpack into INT8 and
+do not imply special multiplier throughput or packed whole-model execution.
