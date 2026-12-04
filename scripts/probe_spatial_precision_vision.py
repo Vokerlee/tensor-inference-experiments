@@ -1,7 +1,7 @@
 """Bounded full-network quality controls for local spatial source precision.
 
 Cached ConvNeXtV2/Imagenette only. Selected MLP output projections use explicit
-row compaction and FP32 products of reconstructed operands. Source statistics
+row compaction and either reconstructed FP32 or grouped INT8/INT32 products. Source statistics
 choose precision before those products. No calibration, model download, engine
 timing or accelerator-energy measurement is performed.
 """
@@ -18,9 +18,10 @@ import torch
 
 from array_evidence_audit import array_identity, digest
 from code_budget_weights import prepare_weights
+from cpu_int8_matrix import prepare_weights as prepare_integer_weights
 from experiment_evidence import save_report, source_provenance
 from probe_cpu_code_budget_vision import load_images, load_model, metrics
-from spatial_precision_torch import CASES, changed_linears
+from spatial_precision_torch import CASES, INTEGER_CASES, changed_linears
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,6 +30,9 @@ SOURCES = (
     "spatial_precision.py",
     "spatial_precision_torch.py",
     "spatial_energy_budget.py",
+    "spatial_source_packet.py",
+    "spatial_inverse_program.py",
+    "cpu_int8_matrix.py",
     "integer_packet_budget.py",
     "integer_precision_budget.py",
     "shared_zero_cohorts.py",
@@ -78,6 +82,10 @@ def main():
     parser.add_argument("--sample-offset-per-class", type=int, default=10)
     parser.add_argument("--size", type=int, choices=(2, 4, 8), default=4)
     parser.add_argument("--cases", nargs="+", choices=CASES, default=list(CASES))
+    parser.add_argument(
+        "--product-oracle", choices=("torch-qdq", "cpu-int8"), default="torch-qdq"
+    )
+    parser.add_argument("--fold-inverse-normalization", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if (
@@ -87,6 +95,10 @@ def main():
         or "native" not in args.cases
     ):
         parser.error("bounded sample count and unique cases including native required")
+    if args.product_oracle == "cpu-int8" and not set(args.cases) <= set(INTEGER_CASES):
+        parser.error("CPU integer oracle requires explicitly selected POT/energy cases")
+    if args.fold_inverse_normalization and args.product_oracle != "cpu-int8":
+        parser.error("folded normalization requires the grouped CPU integer oracle")
     if os.environ.get("HF_HUB_OFFLINE") != "1":
         parser.error("HF_HUB_OFFLINE=1 and existing cached inputs required")
     torch.set_num_threads(2)
@@ -107,6 +119,15 @@ def main():
     args.output.relative_to(ROOT)
     args.output.mkdir(parents=True, exist_ok=False)
     bank, weight_record = prepare_weights(layers, args.output / "weights.npz")
+    integer_bank = None
+    if args.product_oracle == "cpu-int8":
+        with np.load(args.output / "weights.npz", allow_pickle=False) as arrays:
+            integer_bank = {
+                name: prepare_integer_weights(
+                    arrays[name + ".codes"], arrays[name + ".steps"]
+                )
+                for name in layers
+            }
     events, handles = inventory(model)
     native = []
     for index, image in enumerate(images):
@@ -136,6 +157,14 @@ def main():
             cases=args.cases,
             source_group=256,
             weight_contract=weight_record["format"],
+            product_oracle=args.product_oracle,
+            fold_inverse_normalization=args.fold_inverse_normalization,
+            integer_order=(
+                "CPU INT8 dot/INT32 partial -> FP32 W-step multiply -> POT activation rescale (minus inverse depth if folded) -> ordered K256 FP32 add; compiled inverse -> bias"
+                if integer_bank is not None
+                else None
+            ),
+            reference_normal_domain_checks=integer_bank is not None,
         ),
         environment=dict(
             torch=torch.__version__,
@@ -155,8 +184,14 @@ def main():
         limitations=[
             "Bounded ten-class validation subset, not ImageNet population accuracy or generation quality",
             "Only MLP output projections change; other graph operations retain native FP32 behavior",
-            "Prepared per-output-channel K256 W8 weights are reconstructed FP32, not native hardware execution",
-            "Products use ordinary Torch FP32 accumulation, not the grouped integer/POT partial contract of local screens",
+            "Prepared per-output-channel K256 W8 codes/scales are fixed without calibration; neither backend is native target hardware execution",
+            (
+                "CPU INT8/INT32 grouped oracle uses normal-domain diagnostics, not a cheap hardware guard or proof for arbitrary FP32 values"
+                if integer_bank is not None
+                else "Products use ordinary Torch FP32 accumulation, not the grouped integer/POT partial contract of local screens"
+            ),
+            "Compiled inverse counters price executed valid-channel nodes; legacy inverse_transform_adds remains a full-skeleton inventory, and neither prices physical ports or cycles",
+            "Inverse normalization folding uses known row depths in the receiving scale; forward source normalization is still explicit",
             "Local fixed84 is a control inspired by WCC/STaMP, not their complete trained/global-sequence implementation",
             "Auto bounds source changes relative to fine8 coefficient coding in a real-linear inverse; FP32 inverse rounding and global network propagation are additional",
             "Normal source steps required by the budget prototype; unsupported numerical domains fail explicitly",
@@ -181,7 +216,14 @@ def main():
                     nullcontext()
                     if case == "native"
                     else changed_linears(
-                        layers, bank, case, calls, arrays, size=args.size
+                        layers,
+                        bank,
+                        case,
+                        calls,
+                        arrays,
+                        size=args.size,
+                        integer_bank=integer_bank,
+                        fold_normalization=args.fold_inverse_normalization,
                     )
                 )
                 with context:
@@ -232,6 +274,9 @@ def main():
                 "hypothetical_mode_bytes",
                 "source_transform_adds",
                 "inverse_transform_adds",
+                "compiled_inverse_adds",
+                "compiled_inverse_halves",
+                "reference_integer_dots",
                 "integer_square_values",
                 "valid_final_fp32_bytes",
             )
