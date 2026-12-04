@@ -232,3 +232,11 @@ bytes than fine-only INT8 with the same maximum headers. INT6/INT7 differences
 are larger. At INT2, code differences coexist with equal summed source error.
 These observations support comparing practical quality and physical costs;
 exact code preservation alone does not establish an advantage.
+
+
+## Transform-axis and output-work geometry, 2026-12-04
+
+In the pinned17-frame meta profile, changing K128 toK256 increases the F2 full3D-no-advantage region from0% to42.616% of eligible MACs. A complete C1282×2×2 region atK256 uses64 partial vectors for either spatial or full3D F2, but80 versus112 external accumulation/inverse additions. This motivates charging the output path; it is not measured energy or new numerical quality evidence.
+
+[Complete comparison and assumptions](../../reports/2026-12-04-winograd-reduction-and-output-cost.md),
+[all per-operator statistics](../../reports/statistics/2026-12-04-winograd-reduction-axis-costs/README.md).

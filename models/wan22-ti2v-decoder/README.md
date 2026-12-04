@@ -98,3 +98,11 @@ No device energy or current FP8-mode speedup follows from proposed INT8 work.
 ## Conditional bank-read geometry
 
 The [four-decoder bank model](../../reports/statistics/2026-12-02-decoder-banked-feeder) records all layouts/packing cases from the pinned geometry. These address-only phase counts do not measure numerical quality, traffic, latency or energy.
+
+
+## Transform-axis and output-work geometry, 2026-12-04
+
+In the pinned causal-chunk profile, spatial F2 is no worse than full3D on16.823% of the full3D-eligible MACs for both K128 andK256. An all-axis-subset screen provides negligible additional partial-vector benefit over direct/spatial/full3D. Per-call tails, input transforms, weight representations and external output arithmetic remain essential costs.
+
+[Complete comparison and assumptions](../../reports/2026-12-04-winograd-reduction-and-output-cost.md),
+[all per-operator statistics](../../reports/statistics/2026-12-04-winograd-reduction-axis-costs/README.md).
