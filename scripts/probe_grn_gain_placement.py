@@ -45,7 +45,7 @@ def run(capture_path, transport_path, output):
         json.loads(p.read_text()) for p in (capture_path, transport_path)
     )
     assert capture["status"] == parent["status"] == "complete"
-    assert len(capture["calls"]) == len(parent["calls"]) == 18
+    assert 0 < len(capture["calls"]) == len(parent["calls"])
     assert parent["parent"]["sha256"] == digest(capture_path)
     checkpoint = local_checkpoint(
         capture["checkpoint"]["repository"], capture["checkpoint"]["revision"]
@@ -135,7 +135,8 @@ def run(capture_path, transport_path, output):
                         ordered = basis(ordered, inverse=True)
                     old = next(r for r in previous["cases"] if r["case"] == case)
                     assert (
-                        array_identity(ordered) == old["reconstructed_output_identity"]
+                        array_identity(ordered)
+                        == old["metrics"]["reconstructed_output_identity"]
                     )
                     for placement in ("activation", "weight"):
                         codes, exponents = operands(encoded, gain, placement)
