@@ -228,6 +228,7 @@ def main():
                 "retained_k256_n128_products",
                 "logical_code_bytes",
                 "hypothetical_scale_bytes_int16",
+                "source_scale_storage_bytes",
                 "hypothetical_mode_bytes",
                 "source_transform_adds",
                 "inverse_transform_adds",
