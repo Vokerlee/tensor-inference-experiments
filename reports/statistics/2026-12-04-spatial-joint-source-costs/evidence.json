@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "spatial-joint-p0-packets-20261204/roundtrip.npz",
+      "archive": "spatial-joint-p0-packets-20261204/roundtrip.npz",
+      "bytes": 1015994,
+      "kind": "referenced-array",
+      "sha256": "af7fb02d0a20f9093e9ec20ac201f217d254f145ce3f2e166cec8f494b907d3a"
+    },
+    {
+      "source": "spatial-joint-p0-packets-20261204.log",
+      "archive": "spatial-joint-p0-packets-20261204.log",
+      "bytes": 3096,
+      "kind": "supplement",
+      "sha256": "3a7fc4167334bcea4effebac4bcf9f2cc022a37df0d497394e075309638f312f"
+    },
+    {
+      "source": "spatial-joint-p0-receiver-20261204/inverse-values.npz",
+      "archive": "spatial-joint-p0-receiver-20261204/inverse-values.npz",
+      "bytes": 1429892,
+      "kind": "referenced-array",
+      "sha256": "84ce14e9afbe03512c3e786546fd73872847e50b3f7807c2cfc1f30d765ba37c"
+    },
+    {
+      "source": "spatial-joint-p0-receiver-20261204.log",
+      "archive": "spatial-joint-p0-receiver-20261204.log",
+      "bytes": 3546,
+      "kind": "supplement",
+      "sha256": "6c7f25e0272d69ba4fc43525429938ea64ec72ff506a0b6ebe32dd1dfafc8c8d"
+    },
+    {
+      "source": "spatial-joint-p0-wire-audit-20261204.log",
+      "archive": "spatial-joint-p0-wire-audit-20261204.log",
+      "bytes": 453,
+      "kind": "supplement",
+      "sha256": "4b501930ac588343eaf9529a18d69884ba1df8fbad95a50bad979b8ea38dce1e"
+    },
+    {
+      "source": "spatial-joint-p1536-packets-20261204/roundtrip.npz",
+      "archive": "spatial-joint-p1536-packets-20261204/roundtrip.npz",
+      "bytes": 1146734,
+      "kind": "referenced-array",
+      "sha256": "5ca54611f9b2769d6c02e861b49840177e1fee22ef9771c6b3957670aec1a7b2"
+    },
+    {
+      "source": "spatial-joint-p1536-packets-20261204.log",
+      "archive": "spatial-joint-p1536-packets-20261204.log",
+      "bytes": 3103,
+      "kind": "supplement",
+      "sha256": "0de3760bff8b033215414b7051150795ca1f2330750b5f8d921384428222dccc"
+    },
+    {
+      "source": "spatial-joint-p1536-receiver-20261204/inverse-values.npz",
+      "archive": "spatial-joint-p1536-receiver-20261204/inverse-values.npz",
+      "bytes": 1322213,
+      "kind": "referenced-array",
+      "sha256": "97e053da3ec7c323ddb56f70932d44a5dd7417710f2b432de5bad0695cc1d42a"
+    },
+    {
+      "source": "spatial-joint-p1536-receiver-20261204.log",
+      "archive": "spatial-joint-p1536-receiver-20261204.log",
+      "bytes": 3546,
+      "kind": "supplement",
+      "sha256": "4458eb4d1a4deb54ac512f61e96f6d7ccc26e066db20799a1fc13c50d48ddaf2"
+    },
+    {
+      "source": "spatial-joint-p1536-wire-audit-20261204.log",
+      "archive": "spatial-joint-p1536-wire-audit-20261204.log",
+      "bytes": 452,
+      "kind": "supplement",
+      "sha256": "53fb0281432444d505b54b21518ac2bc9b388417592389d47f00ba7e466dff3f"
+    },
+    {
+      "source": "spatial-joint-source-obligation-public-audit-20261204.log",
+      "archive": "spatial-joint-source-obligation-public-audit-20261204.log",
+      "bytes": 53,
+      "kind": "supplement",
+      "sha256": "d47cc2b1f59794f01d1f88805404bcdee2c47488a5cbfd9051627fdeb3f85a1d"
+    },
+    {
+      "source": "spatial-joint-source-obligations-20261204.log",
+      "archive": "spatial-joint-source-obligations-20261204.log",
+      "bytes": 6493,
+      "kind": "supplement",
+      "sha256": "f327c15ad46564bf6e7464a3909b4b9c71fdcc4d410ed96cad05f6d30d4a97c8"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
