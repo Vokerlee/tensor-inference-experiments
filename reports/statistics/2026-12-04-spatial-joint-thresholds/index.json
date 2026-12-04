@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "spatial-joint-threshold-replay-20261204/report.json",
+      "archive": "spatial-joint-threshold-replay-20261204/report.json.gz",
+      "source_sha256": "1c1074374b29827d1cce2b767088f132ce0513f0f9475ff36eb17ad264a72031",
+      "payload_sha256": "1c1074374b29827d1cce2b767088f132ce0513f0f9475ff36eb17ad264a72031",
+      "archive_sha256": "8b9cd8a0f5c291f5529c91a7dd06b5642209070e831574647752dfa3674c00c7",
+      "source_bytes": 5705410,
+      "payload_bytes": 5705410,
+      "archive_bytes": 136774,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "08e808ffe1a7ded4f2d02cf5ba4075d25a2f7f95",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
