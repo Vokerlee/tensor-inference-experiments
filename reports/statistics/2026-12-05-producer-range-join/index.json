@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "grn-producer-ranges-20261205/report.json",
+      "archive": "grn-producer-ranges-20261205/report.json.gz",
+      "source_sha256": "4477d7defd3a740166478e06107b4b2995374d0148bfbdeb963af8b0d0788451",
+      "payload_sha256": "4477d7defd3a740166478e06107b4b2995374d0148bfbdeb963af8b0d0788451",
+      "archive_sha256": "5d9883600c5d767311375c29909748d44cd81db5cf1d44d9152c35ba8691305d",
+      "source_bytes": 692716,
+      "payload_bytes": 692716,
+      "archive_bytes": 43090,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "22aee81626d184f2715708e2acbacc165fd12ffc",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
