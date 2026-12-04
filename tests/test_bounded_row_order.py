@@ -16,7 +16,10 @@ def test_zero_one_principle_for_all_sixteen_wire_binary_inputs():
     ) & 1
     actual = order(values, "ascending", protect_first=False)
     np.testing.assert_array_equal(actual, np.argsort(values, axis=1, kind="stable"))
-    assert len(network()) == 10 and sum(map(len, network())) == 80
+    assert len(network()) == 10 and sum(map(len, network())) == 63
+    for stage in network():
+        wires = [wire for pair in stage for wire in pair]
+        assert len(wires) == len(set(wires))
 
 
 @pytest.mark.parametrize("method", ("ascending", "leading-bit"))
@@ -42,7 +45,7 @@ def test_integer_order_matches_independent_tuple_sort_at_range_and_tie_boundarie
         order(values, method, protect_first=protected), expected
     )
     counters = inventory(len(values), method)
-    assert counters["comparator_evaluations"] == 128 * 80
+    assert counters["comparator_evaluations"] == 128 * 63
     assert counters["comparator_key_bits"] == (7 if method == "leading-bit" else 64)
 
 

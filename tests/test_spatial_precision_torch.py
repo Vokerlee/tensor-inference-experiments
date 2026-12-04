@@ -100,7 +100,7 @@ def test_integer_folded_pair_matches_at_real_odd_edges_and_k_n_tails(drop_order)
         record["compiled_inverse_halves"] > 0 and other["compiled_inverse_halves"] == 0
     )
     assert record["reference_integer_dots"] == other["reference_integer_dots"] > 0
-    assert record["source_order_comparators"] == (160 if drop_order != "fixed" else 0)
+    assert record["source_order_comparators"] == (126 if drop_order != "fixed" else 0)
     assert record["source_drop_admissions"] == 30
 
 

@@ -171,6 +171,7 @@ def main():
             ),
             reference_normal_domain_checks=integer_bank is not None,
             drop_order=args.drop_order,
+            ordering_network="odd-even16-v1" if args.drop_order != "fixed" else None,
         ),
         environment=dict(
             torch=torch.__version__,
@@ -204,6 +205,7 @@ def main():
             "Each real edge row uses its declared direct fallback; no synthetic spatial padding counted as saved work",
             "Code/scale/mode bytes and physical product counts are conditional inventories, not memory transfers, cycles or joules",
             "Observers, source tiling, packed variable-width layout, output-state/scatter/inverse and final output bandwidth remain costs",
+            "Sorting network nodes/key widths/depth and admission counts are explicit work inventories, not synthesized area, target cycles or energy; source ordering buffer/ports remain costs",
             "No low-bit multiplication speedup assumed; proposed 4/6 bit sources expand to an INT8 numerical contract",
             "No weights/calibration/data downloads, extra decision GEMM, output-informed policy or trained thresholds",
         ],
