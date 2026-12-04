@@ -28,7 +28,7 @@ def observe(fine):
     return np.stack(fields, axis=-1)
 
 
-def select(statistics, *, tolerance_bits=3):
+def select(statistics, *, tolerance_bits=3, allocation="pooled"):
     """Minimize payload bytes, then integer SSE, then the packed mode byte.
 
     Modes0/1/2 mean4/6/8bits in each32-value cell. All four cells share the
@@ -55,10 +55,30 @@ def select(statistics, *, tolerance_bits=3):
         or (e4 > norm).any()
     ):
         raise ValueError("integer packet statistics exceed the source domain")
+    if allocation not in ("pooled", "cells"):
+        raise ValueError("a pooled or independent-cell budget is required")
+    cell_norm = norm.astype(np.uint64)
     norm = norm.sum(-1, dtype=np.uint64)
     budget = (norm - (norm + 8191) // 8192) >> (2 * tolerance_bits)
     errors = np.stack((e4, e6, np.zeros_like(e4)), axis=-1).astype(np.int64)
     count = len(norm)
+    if allocation == "cells":
+        cell_budget = (cell_norm - (cell_norm + 8191) // 8192) >> (2 * tolerance_bits)
+        modes = np.full((count, 4), 2, dtype=np.uint8)
+        modes[e6 <= cell_budget] = 1
+        modes[e4 <= cell_budget] = 0
+        return {
+            "mode_byte": (modes.astype(np.uint16) << (2 * np.arange(4)))
+            .sum(-1)
+            .astype(np.uint8),
+            "source_code_bytes": (64 + 8 * modes.sum(-1)).astype(np.uint16),
+            "increment_squared_codes": np.take_along_axis(
+                errors, modes[..., None], axis=-1
+            )
+            .sum((1, 2))
+            .astype(np.uint32),
+            "budget_squared_codes": budget.astype(np.uint32),
+        }
     energy = np.full((count, 9), 1 << 60, dtype=np.int64)
     tags = np.full((count, 9), 256, dtype=np.uint16)
     energy[:, 0], tags[:, 0] = 0, 0
