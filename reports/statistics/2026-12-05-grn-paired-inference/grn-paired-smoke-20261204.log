@@ -1,0 +1,7 @@
+native {'samples': 1, 'top1_correct': 1, 'predictions': [566], 'top1_reference_agreement': 1, 'logit_rmse': 0.0, 'logit_relative_l2': 0.0}
+weights8 {'samples': 1, 'top1_correct': 1, 'predictions': [566], 'top1_reference_agreement': 1, 'logit_rmse': 0.009758681214452714, 'logit_relative_l2': 0.012720058846140971}
+paired-float {'samples': 1, 'top1_correct': 1, 'predictions': [566], 'top1_reference_agreement': 1, 'logit_rmse': 0.009758649691951995, 'logit_relative_l2': 0.012720017757795599}
+bf16-post6 {'samples': 1, 'top1_correct': 1, 'predictions': [566], 'top1_reference_agreement': 1, 'logit_rmse': 0.08275338576922144, 'logit_relative_l2': 0.10786579800792631}
+bf16-post8 {'samples': 1, 'top1_correct': 1, 'predictions': [566], 'top1_reference_agreement': 1, 'logit_rmse': 0.02141609647476194, 'logit_relative_l2': 0.02791504317306277}
+early8-a {'samples': 1, 'top1_correct': 1, 'predictions': [566], 'top1_reference_agreement': 1, 'logit_rmse': 0.04216837004772301, 'logit_relative_l2': 0.054964819186684194}
+early8-w {'samples': 1, 'top1_correct': 1, 'predictions': [566], 'top1_reference_agreement': 1, 'logit_rmse': 0.03164640380797931, 'logit_relative_l2': 0.04124984819773233}
