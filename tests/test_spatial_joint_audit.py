@@ -12,18 +12,21 @@ from spatial_precision_torch import spatial_linear
 from spatial_joint_audit import verify
 
 
-def evidence():
+def evidence(zero=False):
     rng = np.random.default_rng(42)
     value = torch.from_numpy(rng.normal(size=(1, 8, 8, 384)).astype(np.float32))
+    if zero:
+        value.zero_()
     _, call, trace = spatial_linear(
         value, torch.zeros((2, 384)), None, "energy-t4", energy_allocator="joint"
     )
     return dict(call, trace_prefix="c"), {"c-" + k: v.copy() for k, v in trace.items()}
 
 
+@pytest.mark.parametrize("zero", (False, True))
 @torch.inference_mode()
-def test_independent_joint_trace_replays_actual_source_modes():
-    call, data = evidence()
+def test_independent_joint_trace_replays_actual_source_modes(zero):
+    call, data = evidence(zero)
     assert verify(call, data, "energy-t4", 4) == 4
 
 

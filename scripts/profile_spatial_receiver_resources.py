@@ -97,6 +97,18 @@ def work(call, widths, size, inverse, *, folded=False):
         source_drop_admissions=call.get("source_drop_admissions", 0),
         source_integer_square_values=call.get("integer_square_values", 0),
         source_transform_scalar_adds=call["source_transform_adds"],
+        **{
+            key: call.get(key, 0)
+            for key in (
+                "source_price_evaluations",
+                "source_mode_score_comparisons",
+                "source_mode_score_adds",
+                "source_mode_error_shifts",
+                "source_mode_cost_shifts",
+                "source_budget_reduce_adds",
+                "source_boundary_admissions",
+            )
+        },
     )
 
 
@@ -196,7 +208,7 @@ def folded_integer_values(packet_report, campaign, campaign_path, output):
         path,
         widths=widths,
         **{name + "_products": value for name, value in products.items()},
-        **{name + "_inverse": value for name, value in outputs.items()}
+        **{name + "_inverse": value for name, value in outputs.items()},
     )
     return dict(
         parent_report=str(packet_report.relative_to(ROOT)),
@@ -296,7 +308,7 @@ def main():
                         campaign["settings"]["tile_size"],
                         inverse,
                         folded=args.normalization_folded,
-                    )
+                    ),
                 )
                 records.append(record)
                 if call["input_index"] != args.input_index:
@@ -349,7 +361,7 @@ def main():
                             input_index=args.input_index,
                             N_panels=(call["shape"][3] + 127) // 128,
                             contract=asdict(contract),
-                            **compact
+                            **compact,
                         )
                     )
         sums = {
@@ -408,7 +420,7 @@ def main():
                 "Known inverse normalization folding changes row rescale exponents, not source decisions, codes, wire bytes or dots; forward source halves remain explicit",
                 "Folded local values use a grouped integer operator; inherited campaign quality may use another arithmetic and is not new integer whole-model evidence",
                 "Source comparator/key-tag bit, leading-bit and admission inventories are once per prepared source, not per N panel; source causality, queues, ports and physical energy are not priced by these counts",
-            ]
+            ],
         ),
     )
     print(
