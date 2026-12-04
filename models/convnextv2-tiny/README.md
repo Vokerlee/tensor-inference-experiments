@@ -61,3 +61,18 @@ change predictions even when separate policies preserve them. A real-source
 error budget also needs an explicit reserve for FP32 operand storage. These
 observations and unfavorable controls are preserved; they do not establish
 packed execution, supported INT6 hardware, global quality or energy gains.
+
+The [fixed-INT8-weight follow-up](../../reports/statistics/2026-12-04-code-budget-fixed-weights)
+checks the same100 inputs with per-output-channel K256 weight vectors. Fine
+INT8 and strict adaptive INT4 still preserve all native predictions. The
+combined INT4/pruning policy changes three predictions and loses two correct
+answers, despite unchanged accuracy for either constituent separately.
+The corrected complete replay passes independent weight/logit/mask audits;
+the initial artifact-name collision and rejected audit remain preserved.
+
+Conditional compact-tail byte accounting gives only1.200% source savings for
+strict INT4, or0.244% when adding one unchanged final FP32 Linear write. Actual
+buffer residency, normalization passes, RHS transfers and hardware energy are
+separate. In particular, global response normalization requires spatial
+statistics before its output can be produced; a Linear-input encoding does not
+by itself remove the expanded intermediate's earlier FP32 lifetime.
