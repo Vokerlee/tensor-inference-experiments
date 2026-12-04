@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "results/spatial-source-packets-20261204/roundtrip.npz",
+      "archive": "results/spatial-source-packets-20261204/roundtrip.npz",
+      "bytes": 1355186,
+      "sha256": "2ccc66d236b05e29695cb1f557ef8c56c5698a5c8824525126b949d30c83cb02",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-source-packets-20261204.log",
+      "archive": "results/spatial-source-packets-20261204.log",
+      "bytes": 2662,
+      "sha256": "b67fc4b123127e59c0aef45cb234d0fe9397da49c78f373f60b46bc5e131b5a6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-source-packets-audit-20261204.log",
+      "archive": "results/spatial-source-packets-audit-20261204.log",
+      "bytes": 452,
+      "sha256": "f3ae38fc733b11e1ff23b4849299338c7afc8c21d99d6b0104146a391ab7a1b2",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}

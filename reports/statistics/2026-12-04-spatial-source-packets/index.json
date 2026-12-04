@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/spatial-source-packets-20261204/report.json",
+      "archive": "results/spatial-source-packets-20261204/report.json.gz",
+      "source_sha256": "ede2dac8f42c2434c713570bfb9635de9e401219578a13bf062040b6018ff8d9",
+      "payload_sha256": "ede2dac8f42c2434c713570bfb9635de9e401219578a13bf062040b6018ff8d9",
+      "archive_sha256": "4aed33e6a5bbee49cf7f4d44d1be3b0b013901e63d969aedb5c53c47c713d1ff",
+      "source_bytes": 5279448,
+      "payload_bytes": 5279448,
+      "archive_bytes": 141855,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "bee906ee41c9ced7a30f46842b3d32a352ad2174",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-source-packets-audit-20261204/report.json",
+      "archive": "results/spatial-source-packets-audit-20261204/report.json.gz",
+      "source_sha256": "f92db2db5a2c4fffd0fb62950ee05689ed11d3b44c89c7e3c75fef936d098503",
+      "payload_sha256": "f92db2db5a2c4fffd0fb62950ee05689ed11d3b44c89c7e3c75fef936d098503",
+      "archive_sha256": "9905976f61271055bed2a7e9e0a9037ff3b45cd117a1fe4f9083668221bee836",
+      "source_bytes": 4415,
+      "payload_bytes": 4415,
+      "archive_bytes": 1232,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fddd4ae785c1d9a7646e632163cd2deb4e945fcc",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
