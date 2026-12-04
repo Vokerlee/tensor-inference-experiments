@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "cpu-codebudget-convnextv2-geometry-20261204.json",
+      "archive": "cpu-codebudget-convnextv2-geometry-20261204.json",
+      "bytes": 86557,
+      "sha256": "c03aa4a0b62b073bb12a7ceca6163ebd0ae5124d6a8fd5563a40bd70253acf0f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-bf16-preserved-100-20261204/fine8.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/fine8.npz",
+      "bytes": 32779284,
+      "sha256": "59ff4a459be48ff54ee7dcaae3614e59ae8bb298954f982a6a1bd2cc9c06f2a4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-bf16-preserved-100-20261204/fixed-weight-vectors.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-bf16-preserved-100-20261204/original.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/original.npz",
+      "bytes": 372517,
+      "sha256": "3c061fb3cfa4b790502696ac669f13df00ed47af9fff829f21311d7d777be4db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-bf16-preserved-100-20261204/weights8.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/weights8.npz",
+      "bytes": 372443,
+      "sha256": "ace4be1e8fd7821a0159ac9a7cf696b60f72a2cd7cdb5f947548dd118a966ac9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-bf16-recomputed-100-20261204/fine8.npz",
+      "archive": "cpu-grn-storage-bf16-recomputed-100-20261204/fine8.npz",
+      "bytes": 32778406,
+      "sha256": "18de40d3b85e3bf3c6702d1bcedac76116aa4888a1a3417b9ea57e5d35565130",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-bf16-recomputed-100-20261204/fixed-weight-vectors.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-bf16-recomputed-100-20261204/original.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/original.npz",
+      "bytes": 372517,
+      "sha256": "3c061fb3cfa4b790502696ac669f13df00ed47af9fff829f21311d7d777be4db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-bf16-recomputed-100-20261204/weights8.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/weights8.npz",
+      "bytes": 372443,
+      "sha256": "ace4be1e8fd7821a0159ac9a7cf696b60f72a2cd7cdb5f947548dd118a966ac9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-fp32-order-100-20261204/fine8.npz",
+      "archive": "cpu-grn-storage-fp32-order-100-20261204/fine8.npz",
+      "bytes": 32977296,
+      "sha256": "293c2c511deb13d58555a0cb15362ed49198d1fb8e2c0a8cd28dfcda75c1aa49",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-fp32-order-100-20261204/fixed-weight-vectors.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-fp32-order-100-20261204/original.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/original.npz",
+      "bytes": 372517,
+      "sha256": "3c061fb3cfa4b790502696ac669f13df00ed47af9fff829f21311d7d777be4db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-fp32-order-100-20261204/weights8.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/weights8.npz",
+      "bytes": 372443,
+      "sha256": "ace4be1e8fd7821a0159ac9a7cf696b60f72a2cd7cdb5f947548dd118a966ac9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-g128-recomputed-100-20261204/fine8.npz",
+      "archive": "cpu-grn-storage-g128-recomputed-100-20261204/fine8.npz",
+      "bytes": 32749076,
+      "sha256": "ef210c96dfc6e4d4c6d3e7cf307ad3da3fa061497d5d4c04cdde571afdd739a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-g128-recomputed-100-20261204/fixed-weight-vectors.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-g128-recomputed-100-20261204/original.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/original.npz",
+      "bytes": 372517,
+      "sha256": "3c061fb3cfa4b790502696ac669f13df00ed47af9fff829f21311d7d777be4db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-g128-recomputed-100-20261204/weights8.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/weights8.npz",
+      "bytes": 372443,
+      "sha256": "ace4be1e8fd7821a0159ac9a7cf696b60f72a2cd7cdb5f947548dd118a966ac9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-preserved-100-20261204/fine8.npz",
+      "archive": "cpu-grn-storage-preserved-100-20261204/fine8.npz",
+      "bytes": 32716042,
+      "sha256": "e5e36be40137c36a0971c1ca2a770327586df0190c4fb027cc3d85ae15a15e39",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-preserved-100-20261204/fixed-weight-vectors.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-preserved-100-20261204/original.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/original.npz",
+      "bytes": 372517,
+      "sha256": "3c061fb3cfa4b790502696ac669f13df00ed47af9fff829f21311d7d777be4db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-preserved-100-20261204/weights8.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/weights8.npz",
+      "bytes": 372443,
+      "sha256": "ace4be1e8fd7821a0159ac9a7cf696b60f72a2cd7cdb5f947548dd118a966ac9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-recomputed-100-20261204/fine8.npz",
+      "archive": "cpu-grn-storage-recomputed-100-20261204/fine8.npz",
+      "bytes": 32713908,
+      "sha256": "4bfe6f953c07648ca8b51bf76cea6c02e95566a6cd7a8ffcab6e6c947b427714",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-recomputed-100-20261204/fixed-weight-vectors.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-recomputed-100-20261204/original.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/original.npz",
+      "bytes": 372517,
+      "sha256": "3c061fb3cfa4b790502696ac669f13df00ed47af9fff829f21311d7d777be4db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-storage-recomputed-100-20261204/weights8.npz",
+      "archive": "cpu-grn-storage-bf16-preserved-100-20261204/weights8.npz",
+      "bytes": 372443,
+      "sha256": "ace4be1e8fd7821a0159ac9a7cf696b60f72a2cd7cdb5f947548dd118a966ac9",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
