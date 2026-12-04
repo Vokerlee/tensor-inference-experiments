@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "quad-accumulator-20261204/report.json",
+      "archive": "quad-accumulator-20261204/report.json.gz",
+      "source_sha256": "6e223bc6845e1178d4e8d564e27978c3de4a13ec8ddfdfd3b80b04ccd740f45f",
+      "payload_sha256": "6e223bc6845e1178d4e8d564e27978c3de4a13ec8ddfdfd3b80b04ccd740f45f",
+      "archive_sha256": "8e3713965a203311a1f6672e7e892e06026b6d27c6bb65ed4e910e08afd22930",
+      "source_bytes": 205771,
+      "payload_bytes": 205771,
+      "archive_bytes": 81340,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "3906f91e0f65f8aec08d72ca3663ee447ce2596c",
+        "dirty": false
+      }
+    },
+    {
+      "source": "quad-audit-20261204/report.json",
+      "archive": "quad-audit-20261204/report.json.gz",
+      "source_sha256": "ad3fe1f8fed5352ad19a7abdf338e57883bf986f2e82fdbd4c997bdb97b424ad",
+      "payload_sha256": "ad3fe1f8fed5352ad19a7abdf338e57883bf986f2e82fdbd4c997bdb97b424ad",
+      "archive_sha256": "4bee54911c042a67e1d5150a74f80e743a4ead3ffa50364177c825b69c7fc061",
+      "source_bytes": 961,
+      "payload_bytes": 961,
+      "archive_bytes": 597,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a0f14bbfbd6afd922dc3b1e537d1ddc030629979",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
