@@ -11,6 +11,7 @@ from contextlib import contextmanager
 import numpy as np
 import torch
 import torch.nn.functional as functional
+from bounded_row_order import METHODS, inventory
 from cpu_int8_matrix import linear as integer_linear
 from spatial_energy_budget import select_energy_budget
 from spatial_inverse_program import compile_inverse, evaluate, normalization_depths
@@ -97,7 +98,15 @@ def integer_coefficients(fine_codes, fine_exponents, widths, weights, *, size, f
 
 
 def spatial_linear(
-    values, weight, bias, case, *, size=4, integer_weight=None, fold_normalization=False
+    values,
+    weight,
+    bias,
+    case,
+    *,
+    size=4,
+    integer_weight=None,
+    fold_normalization=False,
+    drop_order="fixed",
 ):
     if (
         values.device.type != "cpu"
@@ -112,6 +121,8 @@ def spatial_linear(
         raise ValueError("integer oracle requires POT or energy-budget cases")
     if fold_normalization and integer_weight is None:
         raise ValueError("folded inverse requires the declared integer oracle")
+    if drop_order not in METHODS or (drop_order != "fixed" and size != 4):
+        raise ValueError("non-fixed drop ordering requires B4")
     source = values.detach().numpy()[0]
     h, w, channels = source.shape
     outputs = weight.shape[0]
@@ -119,6 +130,8 @@ def spatial_linear(
     trace = {}
     square_values = observer_bytes = 0
     compiled_adds = compiled_halves = 0
+    ordering = inventory(0, drop_order)
+    admissions = 0
     if case == "weights8":
         output = functional.linear(values, weight, bias)
         widths = np.full((rows,), 32, np.uint8)
@@ -149,11 +162,16 @@ def spatial_linear(
                     blocks,
                     tolerance_bits=int(case.rsplit("t", 1)[1]),
                     use_haar=not identity,
+                    drop_order=drop_order,
                 )
                 coefficients, widths = selection.values, selection.widths
                 trace["lower_coefficient_norm"] = selection.lower_norm
                 trace["upper_coefficient_error"] = selection.upper_error
                 trace["energy_unit_exponent"] = selection.unit_exponent
+                trace["omission_upper_error"] = selection.omission_upper
+                trace["drop_indices"] = selection.drop_indices
+                ordering = selection.ordering
+                admissions = len(blocks) * (size * size - int(not identity))
                 square_values = selection.squares_observed
                 observer_bytes = size * size * ((channels + 255) // 256) * 3 * 4
             elif case.startswith("auto-t"):
@@ -295,6 +313,12 @@ def spatial_linear(
         integer_square_values=square_values,
         hypothetical_observer_tile_bytes=observer_bytes,
         inverse_transform_adds=inverse_adds,
+        source_order_comparators=ordering["comparator_evaluations"],
+        source_order_key_bits=ordering["comparator_key_bits"],
+        source_order_tag_bits=ordering["comparator_tag_bits"],
+        source_order_network_depth=ordering["network_depth"],
+        source_order_leading_bit_values=ordering["leading_bit_values"],
+        source_drop_admissions=admissions,
         compiled_inverse_adds=compiled_adds,
         compiled_inverse_halves=compiled_halves,
         reference_integer_dots=(
@@ -327,6 +351,7 @@ def changed_linears(
     size=4,
     integer_bank=None,
     fold_normalization=False,
+    drop_order="fixed",
 ):
     originals = {name: layer.forward for name, layer in layers.items()}
 
@@ -341,6 +366,7 @@ def changed_linears(
                 size=size,
                 integer_weight=None if integer_bank is None else integer_bank[name],
                 fold_normalization=fold_normalization,
+                drop_order=drop_order,
             )
             prefix = f"call{len(records):04d}"
             records.append(dict(layer=name, trace_prefix=prefix, **record))
