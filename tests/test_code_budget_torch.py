@@ -36,3 +36,11 @@ def test_linear_context_restores_and_fine_baseline_is_explicit():
     assert not torch.equal(changed, native)
     assert records[0]["logical_macs"] == 4 * 32 * 16
     assert records[0]["coarse_logical_macs"] == 0
+
+
+def test_periodic_choice_is_content_independent_and_has_no_observer_summary():
+    for source in (torch.ones(12, 256), torch.randn(12, 256)):
+        _, record, masks = transform(source, POLICIES["periodic4-1of12"])
+        selected = np.unpackbits(masks["coarse"], bitorder="little")[:12]
+        assert selected.tolist() == [1] + [0] * 11
+        assert record["coarse_groups"] == 1 and record["summary_array_bytes"] == 0
