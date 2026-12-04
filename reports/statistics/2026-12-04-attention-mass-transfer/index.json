@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/attention-mass-groups-20261204/report.json",
+      "archive": "results/attention-mass-groups-20261204/report.json.gz",
+      "source_sha256": "be5cf9fccdd01279e7ecdccf77fd7cdc22c28f99a18b7401d02f3600a4195705",
+      "payload_sha256": "be5cf9fccdd01279e7ecdccf77fd7cdc22c28f99a18b7401d02f3600a4195705",
+      "archive_sha256": "382287ee0a72ce52cfe29fc43e8d74c6c400a9f6a84e5096110da09f788cfd56",
+      "source_bytes": 3616374,
+      "payload_bytes": 3616374,
+      "archive_bytes": 402428,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "850102c75ea1bfb907b2167a163c502a21a68317",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/attention-mass-transfer-v2-20261204/report.json",
+      "archive": "results/attention-mass-transfer-v2-20261204/report.json.gz",
+      "source_sha256": "71729b694fee2d47ab791f6367e4a86a9dc985c498f87b56087a3e3e6133a5a3",
+      "payload_sha256": "71729b694fee2d47ab791f6367e4a86a9dc985c498f87b56087a3e3e6133a5a3",
+      "archive_sha256": "a989b7c5d5883202b3c11395cf65953e61657334532fee7946ae29be91eff2ba",
+      "source_bytes": 932934,
+      "payload_bytes": 932934,
+      "archive_bytes": 108085,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "16f7c914016a3e0f9657247ea00246a3741f6dda",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
