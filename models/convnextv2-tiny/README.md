@@ -2,6 +2,14 @@
 
 2023 architectural control: depthwise spatial filtering, dense channel mixing and global response normalization. The pinned checkpoint has a1000-class ImageNet head.
 
+[Complete-row common-mask controls](../../reports/2026-12-04-shared-zero-cohorts.md)
+reuse one K768/N128 receiver panel at configured 768px. Grouped INT4 has 78.952%
+scalar zeros but no K256 block reduction across 128-row cohorts. A unified
+whole-vector/weight-panel range gives 11.111% fewer row-block invocations at
+that size, with higher local error. Smaller cohorts trade more compaction for
+more weight configurations; no whole-network quality or hardware energy gain
+is established. All codes, masks and independent replay evidence are retained.
+
 - Source: [paper](https://arxiv.org/abs/2301.00808v1).
 - Checkpoint/configuration: `timm/convnextv2_tiny.fcmae_ft_in22k_in1k` at `b1dd46230e80bf4cc3fa0c3c905db2c3ec53a817`.
 - Profile input: 224×224 image, batch1.
