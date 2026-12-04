@@ -13,6 +13,7 @@ import numpy as np
 
 from array_evidence_audit import array_identity, digest
 from experiment_evidence import save_report, source_provenance
+from spatial_joint_audit import verify as verify_joint
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -155,7 +156,13 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     provenance = source_provenance(
-        ROOT, (Path(__file__).name, "array_evidence_audit.py", "experiment_evidence.py")
+        ROOT,
+        (
+            Path(__file__).name,
+            "spatial_joint_audit.py",
+            "array_evidence_audit.py",
+            "experiment_evidence.py",
+        ),
     )
     report = json.loads(args.evidence.read_text())
     assert report["status"] == "complete"
@@ -169,9 +176,36 @@ def main():
     path = ROOT / campaign["parent_report"]
     assert digest(path) == campaign["parent_report_sha256"]
     parent = json.loads(path.read_text())
+    settings = parent["settings"]
+    assert witness.get("energy_allocator", "admission") == settings.get(
+        "energy_allocator", "admission"
+    )
+    assert witness.get("row_penalty_bytes", 0) == settings.get("row_penalty_bytes", 0)
+    assert witness.get("drop_order", "fixed") == settings.get("drop_order", "fixed")
+    native_case = witness.get("case", "energy-t4")
+    assert witness.get("tolerance_bits", 4) == int(native_case.rsplit("t", 1)[1])
+    assert witness.get("use_haar", True) == (not native_case.startswith("identity"))
+    checked_joint_packets = 0
+    if settings.get("energy_allocator", "admission") == "joint":
+        with load_arrays(ROOT / witness["arrays"], witness["arrays_sha256"]) as arrays:
+            mapped = {
+                "native-" + name.replace("joint_", "joint-", 1): arrays[name]
+                for name in arrays.files
+                if name.startswith("joint_")
+            }
+            for saved, name in (
+                ("widths", "widths"),
+                ("lower_coefficient_norm", "lower_coefficient_norm"),
+                ("upper_coefficient_error", "upper_coefficient_error"),
+            ):
+                mapped["native-" + name] = arrays[saved]
+            checked_joint_packets = verify_joint(
+                witness["joint_call"], mapped, native_case, 4
+            )
     expected_cases = {
         row["case"] for row in parent["cases"] if "energy-t" in row["case"]
     }
+    assert native_case in expected_cases
     assert expected_cases == {row["case"] for row in campaign["cases"]}
     checked, cases = 0, []
     for row in campaign["cases"]:
@@ -215,6 +249,7 @@ def main():
             parent_report_sha256=digest(args.evidence),
             wire=wire,
             checked_calls=checked,
+            checked_joint_packets=checked_joint_packets,
             cases=cases,
             limitations=[
                 "No independent full-model inference, source-statistic rerun, target schedule, hardware cycles or energy"
