@@ -44,3 +44,10 @@ def test_periodic_choice_is_content_independent_and_has_no_observer_summary():
         selected = np.unpackbits(masks["coarse"], bitorder="little")[:12]
         assert selected.tolist() == [1] + [0] * 11
         assert record["coarse_groups"] == 1 and record["summary_array_bytes"] == 0
+
+
+def test_rotating_phase_does_not_lock_one_channel_group():
+    _, record, masks = transform(torch.ones(12, 512), POLICIES["phase4-1of12"])
+    selected = np.unpackbits(masks["coarse"], bitorder="little")[:24].reshape(12, 2)
+    assert selected.sum(0).tolist() == [1, 1]
+    assert record["summary_array_bytes"] == 0
