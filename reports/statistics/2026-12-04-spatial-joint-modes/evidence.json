@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "spatial-joint-comparison-20261204/table.csv",
+      "archive": "spatial-joint-comparison-20261204/table.csv",
+      "bytes": 8296,
+      "kind": "supplement",
+      "sha256": "38a0adab983a2cdd86312a3f3b8a5ac2107a986a3c1b8e9bf4852afa066e4305"
+    },
+    {
+      "source": "spatial-joint-comparison-20261204.log",
+      "archive": "spatial-joint-comparison-20261204.log",
+      "bytes": 217,
+      "kind": "supplement",
+      "sha256": "ff84c5fc4f5c87f40b5bbfc54a2f861814ab288e4ec19f0108912eed37ddc961"
+    },
+    {
+      "source": "spatial-joint-metadata-20261204/identity-check.json",
+      "archive": "spatial-joint-metadata-20261204/identity-check.json",
+      "bytes": 1727,
+      "kind": "supplement",
+      "sha256": "70e56ad4b8f2361556c225f6bdd6b6d53f01e7d3b0c914a25c033de982c288ae"
+    },
+    {
+      "source": "spatial-joint-metadata-20261204/prespecification.json",
+      "archive": "spatial-joint-metadata-20261204/prespecification.json",
+      "bytes": 1524,
+      "kind": "supplement",
+      "sha256": "7364cef29badee17b26f49b6871e3f2704d5982290a35ca892aa37eafd0b20bd"
+    },
+    {
+      "source": "spatial-joint-model-audit-20261204.log",
+      "archive": "spatial-joint-model-audit-20261204.log",
+      "bytes": 731,
+      "kind": "supplement",
+      "sha256": "94451e15d62ed2709768a1128c8c17bc17ef9370d05ceb45044553fe117f0849"
+    },
+    {
+      "source": "spatial-joint-p0-100-20261204/energy-t4.npz",
+      "archive": "spatial-joint-p0-100-20261204/energy-t4.npz",
+      "bytes": 17308599,
+      "kind": "referenced-array",
+      "sha256": "7bbc1b3bd761f79c28cfb12a99938313d6e6be90328ccb9845d7a73e6cdd9eb3"
+    },
+    {
+      "source": "spatial-joint-p0-100-20261204/energy-t6.npz",
+      "archive": "spatial-joint-p0-100-20261204/energy-t6.npz",
+      "bytes": 17554903,
+      "kind": "referenced-array",
+      "sha256": "2cda120b8fd01fbeb520530d55183260c6c6ca7fa51eb47e0b1929715a63081f"
+    },
+    {
+      "source": "spatial-joint-p0-100-20261204/identity-energy-t4.npz",
+      "archive": "spatial-joint-p0-100-20261204/identity-energy-t4.npz",
+      "bytes": 17705613,
+      "kind": "referenced-array",
+      "sha256": "0346de684b7dc1436965cd2266a60ccb0be196edb11bdb3eb5148f1f23f6ba9d"
+    },
+    {
+      "source": "spatial-joint-p0-100-20261204/identity-energy-t6.npz",
+      "archive": "spatial-joint-p0-100-20261204/identity-energy-t6.npz",
+      "bytes": 17485612,
+      "kind": "referenced-array",
+      "sha256": "b12a8429d7149a7657668add334612902a91d19896fb69bdfe3a604f47faca8e"
+    },
+    {
+      "source": "spatial-joint-p0-100-20261204/native.npz",
+      "archive": "spatial-joint-p0-100-20261204/native.npz",
+      "bytes": 372436,
+      "kind": "referenced-array",
+      "sha256": "dcf56dc3a6d9d2b5304baed3bf25f151721eed640a5500859f9e12b355b674e8"
+    },
+    {
+      "source": "spatial-joint-p0-100-20261204/progress.json",
+      "archive": "spatial-joint-p0-100-20261204/progress.json",
+      "bytes": 50,
+      "kind": "supplement",
+      "sha256": "09b96f8185579ff940b86a63cb692fd3f4ec12b207ada6d40fa3374db6d5a20d"
+    },
+    {
+      "source": "spatial-joint-p0-100-20261204/weights.npz",
+      "archive": "spatial-joint-p0-100-20261204/weights.npz",
+      "bytes": 12072134,
+      "kind": "referenced-array",
+      "sha256": "ec21e82329fe6a9424381d45d01ce8c20e9fac846af7912c1e13c053388979e1"
+    },
+    {
+      "source": "spatial-joint-p0-100-20261204.log",
+      "archive": "spatial-joint-p0-100-20261204.log",
+      "bytes": 471,
+      "kind": "supplement",
+      "sha256": "30f266898369fe61f42dccf6c23da2879895fffc1ce6974576a3926de94c8535"
+    },
+    {
+      "source": "spatial-joint-p0-200-20261204/energy-t4.npz",
+      "archive": "spatial-joint-p0-200-20261204/energy-t4.npz",
+      "bytes": 34700201,
+      "kind": "referenced-array",
+      "sha256": "ab6aebae9ffc4286acdc3add38606a924cac0d88808dcdcfb7c665b428cec959"
+    },
+    {
+      "source": "spatial-joint-p0-200-20261204/energy-t6.npz",
+      "archive": "spatial-joint-p0-200-20261204/energy-t6.npz",
+      "bytes": 35163724,
+      "kind": "referenced-array",
+      "sha256": "77555dd3c72fc5b5497c5c7f689736bd0c8c576c0fd09cd71c0cdcc288aac1cc"
+    },
+    {
+      "source": "spatial-joint-p0-200-20261204/identity-energy-t4.npz",
+      "archive": "spatial-joint-p0-200-20261204/identity-energy-t4.npz",
+      "bytes": 35410321,
+      "kind": "referenced-array",
+      "sha256": "6001e3d98211ef833f2544df3e8d1c4fcc319fec6096575bc892d74d025193aa"
+    },
+    {
+      "source": "spatial-joint-p0-200-20261204/identity-energy-t6.npz",
+      "archive": "spatial-joint-p0-200-20261204/identity-energy-t6.npz",
+      "bytes": 34985282,
+      "kind": "referenced-array",
+      "sha256": "51f220d5ca235f9a66f69932504646b02d3d8fefdb0ce6c5fdc47d2f3f1ccca6"
+    },
+    {
+      "source": "spatial-joint-p0-200-20261204/native.npz",
+      "archive": "spatial-joint-p0-200-20261204/native.npz",
+      "bytes": 744409,
+      "kind": "referenced-array",
+      "sha256": "febf28d8448b2a7c5125ecce157fc2ac943d5e825beaef1c36d27da68f00a03b"
+    },
+    {
+      "source": "spatial-joint-p0-200-20261204/progress.json",
+      "archive": "spatial-joint-p0-100-20261204/progress.json",
+      "bytes": 50,
+      "kind": "supplement",
+      "sha256": "09b96f8185579ff940b86a63cb692fd3f4ec12b207ada6d40fa3374db6d5a20d"
+    },
+    {
+      "source": "spatial-joint-p0-200-20261204/weights.npz",
+      "archive": "spatial-joint-p0-100-20261204/weights.npz",
+      "bytes": 12072134,
+      "kind": "referenced-array",
+      "sha256": "ec21e82329fe6a9424381d45d01ce8c20e9fac846af7912c1e13c053388979e1"
+    },
+    {
+      "source": "spatial-joint-p0-200-20261204.log",
+      "archive": "spatial-joint-p0-200-20261204.log",
+      "bytes": 482,
+      "kind": "supplement",
+      "sha256": "28831facc97e7eea9b4f11312e2c4bd3546cc4795cbaf2d9d7c9693d61cd7ffa"
+    },
+    {
+      "source": "spatial-joint-p1536-100-20261204/energy-t4.npz",
+      "archive": "spatial-joint-p1536-100-20261204/energy-t4.npz",
+      "bytes": 17630044,
+      "kind": "referenced-array",
+      "sha256": "3c8153f4cbee85604470907243ea7923e85051a5e9832ba9c61eb3f0eaffba00"
+    },
+    {
+      "source": "spatial-joint-p1536-100-20261204/energy-t6.npz",
+      "archive": "spatial-joint-p1536-100-20261204/energy-t6.npz",
+      "bytes": 17646768,
+      "kind": "referenced-array",
+      "sha256": "c27572671437982e840ff0c705492cbeb163520221710b545f832899ba01427b"
+    },
+    {
+      "source": "spatial-joint-p1536-100-20261204/identity-energy-t4.npz",
+      "archive": "spatial-joint-p1536-100-20261204/identity-energy-t4.npz",
+      "bytes": 17617263,
+      "kind": "referenced-array",
+      "sha256": "70a5125d423b1e1e02765345dd78726e30287a5425fbc0e5f21b78168b95e19c"
+    },
+    {
+      "source": "spatial-joint-p1536-100-20261204/identity-energy-t6.npz",
+      "archive": "spatial-joint-p1536-100-20261204/identity-energy-t6.npz",
+      "bytes": 17429769,
+      "kind": "referenced-array",
+      "sha256": "a9f3b0902ce5400da96120efaecda037391186bb3ec6499aa4a75298b71ac5d2"
+    },
+    {
+      "source": "spatial-joint-p1536-100-20261204/native.npz",
+      "archive": "spatial-joint-p0-100-20261204/native.npz",
+      "bytes": 372436,
+      "kind": "referenced-array",
+      "sha256": "dcf56dc3a6d9d2b5304baed3bf25f151721eed640a5500859f9e12b355b674e8"
+    },
+    {
+      "source": "spatial-joint-p1536-100-20261204/progress.json",
+      "archive": "spatial-joint-p0-100-20261204/progress.json",
+      "bytes": 50,
+      "kind": "supplement",
+      "sha256": "09b96f8185579ff940b86a63cb692fd3f4ec12b207ada6d40fa3374db6d5a20d"
+    },
+    {
+      "source": "spatial-joint-p1536-100-20261204/weights.npz",
+      "archive": "spatial-joint-p0-100-20261204/weights.npz",
+      "bytes": 12072134,
+      "kind": "referenced-array",
+      "sha256": "ec21e82329fe6a9424381d45d01ce8c20e9fac846af7912c1e13c053388979e1"
+    },
+    {
+      "source": "spatial-joint-p1536-100-20261204.log",
+      "archive": "spatial-joint-p1536-100-20261204.log",
+      "bytes": 470,
+      "kind": "supplement",
+      "sha256": "1730cb21f7431fd9521bc2d1809bd598d290c256dfdecd30bba33ff91faed208"
+    },
+    {
+      "source": "spatial-joint-p1536-200-20261204/energy-t4.npz",
+      "archive": "spatial-joint-p1536-200-20261204/energy-t4.npz",
+      "bytes": 35333042,
+      "kind": "referenced-array",
+      "sha256": "ff3da4bd86ec730240fa663b174e2613edeae889ea2cfd837e9543a0591aa370"
+    },
+    {
+      "source": "spatial-joint-p1536-200-20261204/energy-t6.npz",
+      "archive": "spatial-joint-p1536-200-20261204/energy-t6.npz",
+      "bytes": 35346072,
+      "kind": "referenced-array",
+      "sha256": "0fd3013ef79cad3c4519e38ffdb3902a7ec04149e5bd9eff3b66c60193a5107a"
+    },
+    {
+      "source": "spatial-joint-p1536-200-20261204/identity-energy-t4.npz",
+      "archive": "spatial-joint-p1536-200-20261204/identity-energy-t4.npz",
+      "bytes": 35243456,
+      "kind": "referenced-array",
+      "sha256": "eb56dc20d206ce49738ef2fe7765a100134f898c5fb8f97c489113b6ab55da6c"
+    },
+    {
+      "source": "spatial-joint-p1536-200-20261204/identity-energy-t6.npz",
+      "archive": "spatial-joint-p1536-200-20261204/identity-energy-t6.npz",
+      "bytes": 34875485,
+      "kind": "referenced-array",
+      "sha256": "07bcf7717fb52b17357d4ef7fa05cbebe9517bfd912e8faab3e23c26a4a72042"
+    },
+    {
+      "source": "spatial-joint-p1536-200-20261204/native.npz",
+      "archive": "spatial-joint-p0-200-20261204/native.npz",
+      "bytes": 744409,
+      "kind": "referenced-array",
+      "sha256": "febf28d8448b2a7c5125ecce157fc2ac943d5e825beaef1c36d27da68f00a03b"
+    },
+    {
+      "source": "spatial-joint-p1536-200-20261204/progress.json",
+      "archive": "spatial-joint-p0-100-20261204/progress.json",
+      "bytes": 50,
+      "kind": "supplement",
+      "sha256": "09b96f8185579ff940b86a63cb692fd3f4ec12b207ada6d40fa3374db6d5a20d"
+    },
+    {
+      "source": "spatial-joint-p1536-200-20261204/weights.npz",
+      "archive": "spatial-joint-p0-100-20261204/weights.npz",
+      "bytes": 12072134,
+      "kind": "referenced-array",
+      "sha256": "ec21e82329fe6a9424381d45d01ce8c20e9fac846af7912c1e13c053388979e1"
+    },
+    {
+      "source": "spatial-joint-p1536-200-20261204.log",
+      "archive": "spatial-joint-p1536-200-20261204.log",
+      "bytes": 482,
+      "kind": "supplement",
+      "sha256": "6ec338a23cfb7435f5c7c9a24c1add80ae6f59b69763498f3e68a8cc270c85fa"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Terminal arrays and supplements are byte-exact immutable hardlinks locally; logical aliases restore by manifest.",
+    "Preservation does not establish source-budget or network-quality correctness."
+  ]
+}

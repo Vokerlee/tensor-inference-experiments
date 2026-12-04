@@ -1,0 +1,49 @@
+{
+  "recorded_utc": "2026-12-04T16:51:10.737832+00:00",
+  "source": "be09fd7101595efa482c56ac0760e7803a09441d",
+  "input_sets": [
+    {
+      "count": 100,
+      "per_class": 10,
+      "offset": 30
+    },
+    {
+      "count": 200,
+      "per_class": 20,
+      "offset": 50
+    }
+  ],
+  "cases": [
+    "native",
+    "energy-t4",
+    "energy-t6",
+    "identity-energy-t4",
+    "identity-energy-t6"
+  ],
+  "row_penalty_bytes": [
+    0,
+    1536
+  ],
+  "allocator": "joint",
+  "basis_controls": [
+    "B4Haar withprotectedLL8",
+    "identity withall16rowseligible"
+  ],
+  "product_oracle": "CPUINT8/INT32K256W8;FP32stepmultiply/POTrescale/orderedadd;foldedHaarinverse",
+  "purpose": "Exploratory joint mode-allocation versus archived fixed4/5/6/7/8 and originaladmission; existing100/200 inputs are NOTnewuntouchedholdouts",
+  "criteria": [
+    "match native arrays, processed inputs, weights and geometry against retained baselines",
+    "retain all task/logit/mode/budget/bracket/work data, not only favorable policies",
+    "separate sourcebytes, matrixwork, inversework and sourcecontrollerwork; noCPUtime-to-hardware extrapolation",
+    "no per-network activation calibration, labels or receiving products in controller decisions",
+    "if no useful quality/cost point survives strongcontrols, retainnegative and returnotherbranches"
+  ],
+  "limits": {
+    "memory_max_mib": 1800,
+    "memory_high_mib": 1500,
+    "swap_max_bytes": 0,
+    "cpu_quota_percent": 200,
+    "max_concurrent_models": 2,
+    "offline": true
+  }
+}
