@@ -1,0 +1,8 @@
+Running as unit: phd-spatial-integer-artifact-audit-20261204.service; invocation ID: 5da2b76eef0a49d5b05d5ebb9285325a
+7200 calls audited; overlaps [{'first': 'spatial-integer100-20261204', 'second': 'spatial-integer-folded100-20261204', 'shared_input_hashes': 100}]
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 2.905s
+CPU time consumed: 2.982s
+Memory peak: 436.0K
+Memory swap peak: 0B

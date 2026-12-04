@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "results/spatial-arithmetic-divergence-20261204.log",
+      "archive": "results/spatial-arithmetic-divergence-20261204.log",
+      "bytes": 319,
+      "sha256": "f6acbb494c7da36a529f9ea6cac1b3cd869da488ec09c862bc31d0c6ac7aa9e8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-integer-artifact-audit-20261204.log",
+      "archive": "results/spatial-integer-artifact-audit-20261204.log",
+      "bytes": 440,
+      "sha256": "ae993cef43ae206dcefe207113433868974ac17d7bc1ab322259001e5797ee11",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-integer-folded-resources-20261204/inverse-values.npz",
+      "archive": "results/spatial-integer-folded-resources-20261204/inverse-values.npz",
+      "bytes": 1386226,
+      "sha256": "6638f149d8da77d326c83a3c44f03adbb0f3f5bf10d9ccbd65b8f45fdf130d14",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-integer-folded-resources-20261204/schedule-witnesses.json",
+      "archive": "results/spatial-integer-folded-resources-20261204/schedule-witnesses.json",
+      "bytes": 960015,
+      "sha256": "e502a820ccd08c287c774c4704d0c1587be1c59b81f6e79bea4325ff112ed2d9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-integer-folded-resources-20261204.log",
+      "archive": "results/spatial-integer-folded-resources-20261204.log",
+      "bytes": 717,
+      "sha256": "33f8d566a3375ba3de8a8845d6ae68cc78723476801aa26a5c5db6057cface71",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-integer-folded100-20261204/energy-t4.npz",
+      "archive": "results/spatial-integer-folded100-20261204/energy-t4.npz",
+      "bytes": 2992251,
+      "sha256": "5190fbd4eff22d13b2241e42b3875737b4906d41cc0d8fd5a202d915f45abd87",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-integer-folded100-20261204/native.npz",
+      "archive": "results/spatial-integer-folded100-20261204/native.npz",
+      "bytes": 372436,
+      "sha256": "dcf56dc3a6d9d2b5304baed3bf25f151721eed640a5500859f9e12b355b674e8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-integer-folded100-20261204/progress.json",
+      "archive": "results/spatial-integer-folded100-20261204/progress.json",
+      "bytes": 50,
+      "sha256": "eb49a66c104034e2cc0e3fff21f83332ed2a3270e9ad6b19b2c75986e4a6b316",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-integer-folded100-20261204/weights.npz",
+      "archive": "results/spatial-integer-folded100-20261204/weights.npz",
+      "bytes": 12072134,
+      "sha256": "ec21e82329fe6a9424381d45d01ce8c20e9fac846af7912c1e13c053388979e1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-integer-folded100-20261204.log",
+      "archive": "results/spatial-integer-folded100-20261204.log",
+      "bytes": 462,
+      "sha256": "413489e63466c93b71aa02201d45da181e7c9f4cbfd49b145421e2db0f22e33b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-integer-pair-audit-20261204.log",
+      "archive": "results/spatial-integer-pair-audit-20261204.log",
+      "bytes": 313,
+      "sha256": "b33f5847d34e3d842d49411e955bbeb17f861a505cde228c22ffd9a2fa69b5f0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-integer100-20261204/energy-t4.npz",
+      "archive": "results/spatial-integer-folded100-20261204/energy-t4.npz",
+      "bytes": 2992251,
+      "sha256": "5190fbd4eff22d13b2241e42b3875737b4906d41cc0d8fd5a202d915f45abd87",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-integer100-20261204/native.npz",
+      "archive": "results/spatial-integer-folded100-20261204/native.npz",
+      "bytes": 372436,
+      "sha256": "dcf56dc3a6d9d2b5304baed3bf25f151721eed640a5500859f9e12b355b674e8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-integer100-20261204/pot6.npz",
+      "archive": "results/spatial-integer100-20261204/pot6.npz",
+      "bytes": 752591,
+      "sha256": "cec503d6b7c803f0b9b742980cbdb6e8cd25a433f94b6fe3d8fa185efe905580",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-integer100-20261204/pot8.npz",
+      "archive": "results/spatial-integer100-20261204/pot8.npz",
+      "bytes": 752457,
+      "sha256": "ef16a69061755b1d179d22ecfc9b08f3f96ad187863bc852642530d105d97bb2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-integer100-20261204/progress.json",
+      "archive": "results/spatial-integer100-20261204/progress.json",
+      "bytes": 50,
+      "sha256": "6e878738b4c1691e95ac1412bcc0f9f71408cca6f6bad7855617e4b4bec58008",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-integer100-20261204/weights.npz",
+      "archive": "results/spatial-integer-folded100-20261204/weights.npz",
+      "bytes": 12072134,
+      "sha256": "ec21e82329fe6a9424381d45d01ce8c20e9fac846af7912c1e13c053388979e1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-integer100-20261204.log",
+      "archive": "results/spatial-integer100-20261204.log",
+      "bytes": 605,
+      "sha256": "a84e250db1116a9ac1e015f0673caa8618d03dfbbe991d977b3c64e422ded3e9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-inverse-folded-resources-20261204/inverse-values.npz",
+      "archive": "results/spatial-integer-folded-resources-20261204/inverse-values.npz",
+      "bytes": 1386226,
+      "sha256": "6638f149d8da77d326c83a3c44f03adbb0f3f5bf10d9ccbd65b8f45fdf130d14",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-inverse-folded-resources-20261204/schedule-witnesses.json",
+      "archive": "results/spatial-integer-folded-resources-20261204/schedule-witnesses.json",
+      "bytes": 960015,
+      "sha256": "e502a820ccd08c287c774c4704d0c1587be1c59b81f6e79bea4325ff112ed2d9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-inverse-folded-resources-20261204.log",
+      "archive": "results/spatial-inverse-folded-resources-20261204.log",
+      "bytes": 2273,
+      "sha256": "fa22fca1702793ffaebb9b7c244b97504fd74152989c5e721088798bf38572bf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-inverse-resources-20261204/inverse-values.npz",
+      "archive": "results/spatial-inverse-resources-20261204/inverse-values.npz",
+      "bytes": 693753,
+      "sha256": "6c261a3093df778d28d3bedb38fe5ad59f5100001952762b44e17f988cdb96d3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-inverse-resources-20261204/schedule-witnesses.json",
+      "archive": "results/spatial-inverse-resources-20261204/schedule-witnesses.json",
+      "bytes": 1337011,
+      "sha256": "27fd7533f5a3984edbd1d38eece1fed27b5c77c273f6de42460c9335a2d0cfb1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-inverse-resources-20261204.log",
+      "archive": "results/spatial-inverse-resources-20261204.log",
+      "bytes": 2021,
+      "sha256": "6dbe9be6b3dc71ef39904ed1fb72f2d9954934885c8e2a1161380f3a2c3add0d",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}

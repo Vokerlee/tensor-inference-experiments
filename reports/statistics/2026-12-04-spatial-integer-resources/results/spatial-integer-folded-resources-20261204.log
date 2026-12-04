@@ -1,0 +1,9 @@
+Running as unit: phd-spatial-integer-cost-replay-20261204.service; invocation ID: d226118580f741089676cffe22acdded
+energy-t4 {'dense_matrix_vector_issues': 7526400, 'retained_matrix_vector_issues': 6098548, 'dense_fused_partial_bias_uops': 9555000, 'retained_fused_partial_bias_uops': 8127148, 'dense_separate_partial_bias_uops': 15052800, 'retained_separate_partial_bias_uops': 12626753, 'inverse_add_uops': 3479376, 'inverse_half_uops': 0, 'full_inverse_add_uops': 4572000, 'full_inverse_half_uops': 0}
+reservations checked 432 33264 713472
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 4.974s
+CPU time consumed: 5.095s
+Memory peak: 432.0K
+Memory swap peak: 0B
