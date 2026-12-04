@@ -33,6 +33,8 @@ POLICIES = {
     "uniform7": Policy("coarse", coarse_width=7),
     "periodic4-1of12": Policy("periodic", period=12, low_slots=1),
     "periodic6-2of3": Policy("periodic", coarse_width=6),
+    "phase4-1of12": Policy("phase", period=12, low_slots=1),
+    "phase6-2of3": Policy("phase", coarse_width=6),
     "budget4-t2": Policy("budget", tolerance_bits=2),
     "budget4-t3": Policy("budget"),
     "budget6-t4": Policy("budget", coarse_width=6, tolerance_bits=4),
@@ -61,19 +63,23 @@ def transform(values, policy):
     zero_mask = fine == 0
     after_zero = zero_mask.copy()
     summary_bytes = 0
-    if policy.mode in ("coarse", "budget", "hybrid", "periodic"):
+    if policy.mode in ("coarse", "budget", "hybrid", "periodic", "phase"):
         candidate = map_codes(fine, kind="linear", parameter=policy.coarse_width)
         coarse_step = linear_steps(maximum, 2 ** (policy.coarse_width - 1) - 1)
         if policy.mode == "coarse":
             coarse_selected[:] = True
-        elif policy.mode == "periodic":
+        elif policy.mode in ("periodic", "phase"):
             if not 0 <= policy.low_slots <= policy.period or policy.period < 1:
                 raise ValueError(
                     "valid content-independent period and low slots required"
                 )
-            coarse_selected = (
-                np.arange(maximum.size).reshape(maximum.shape) % policy.period
-            ) < policy.low_slots
+            indices = np.arange(maximum.size).reshape(maximum.shape)
+            if policy.mode == "phase":
+                indices = (
+                    np.arange(maximum.shape[0])[:, None]
+                    + np.arange(maximum.shape[1])[None, :]
+                )
+            coarse_selected = (indices % policy.period) < policy.low_slots
         else:
             summary = observe(fine, parameter=policy.coarse_width)
             coarse_selected = select(
@@ -100,7 +106,15 @@ def transform(values, policy):
             changed,
         )
         after_zero = np.where(prune_selected[..., None], candidate == 0, after_zero)
-    if policy.mode not in ("fine", "coarse", "budget", "prune", "hybrid", "periodic"):
+    if policy.mode not in (
+        "fine",
+        "coarse",
+        "budget",
+        "prune",
+        "hybrid",
+        "periodic",
+        "phase",
+    ):
         raise ValueError("unknown numerical policy")
     if not np.isfinite(baseline).all() or not np.isfinite(changed).all():
         raise ValueError("finite FP32 reconstructed products required")
