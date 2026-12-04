@@ -51,7 +51,9 @@ def check_source(record, values):
         if "coarse6" in data
         else (
             coarse
-            if policy.startswith(("uniform6", "budget6", "phase6", "periodic6"))
+            if policy.startswith(
+                ("uniform6", "direct6", "budget6", "phase6", "periodic6")
+            )
             else np.zeros(shape, bool)
         )
     )

@@ -33,6 +33,8 @@ def family_fixture(policy="shift468-t3"):
         "fine8",
         "uniform4",
         "uniform6",
+        "direct4",
+        "direct6",
         "uniform-shift4",
         "uniform-shift6",
         "linear468-t3",
