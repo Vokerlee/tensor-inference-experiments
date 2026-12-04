@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "cpu-grn-family-direct4-100-20261204/fine8.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/fine8.npz",
+      "bytes": 32998727,
+      "sha256": "f4baa5416b6df7a4e681a8665b97fb66a1b882899f76843a11713fe92fad932f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-direct4-100-20261204/fixed-weight-vectors.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-direct4-100-20261204/original.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/original.npz",
+      "bytes": 372517,
+      "sha256": "3c061fb3cfa4b790502696ac669f13df00ed47af9fff829f21311d7d777be4db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-direct4-100-20261204/weights8.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/weights8.npz",
+      "bytes": 372443,
+      "sha256": "ace4be1e8fd7821a0159ac9a7cf696b60f72a2cd7cdb5f947548dd118a966ac9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-direct6-100-20261204/fine8.npz",
+      "archive": "cpu-grn-family-direct6-100-20261204/fine8.npz",
+      "bytes": 33453813,
+      "sha256": "c8064394c82208a227672a021c7ad18e511bd1fbee104d1d9789b8b873c7a2eb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-direct6-100-20261204/fixed-weight-vectors.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-direct6-100-20261204/original.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/original.npz",
+      "bytes": 372517,
+      "sha256": "3c061fb3cfa4b790502696ac669f13df00ed47af9fff829f21311d7d777be4db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-direct6-100-20261204/weights8.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/weights8.npz",
+      "bytes": 372443,
+      "sha256": "ace4be1e8fd7821a0159ac9a7cf696b60f72a2cd7cdb5f947548dd118a966ac9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-linear468-t2-100-20261204/fine8.npz",
+      "archive": "cpu-grn-family-linear468-t2-100-20261204/fine8.npz",
+      "bytes": 85500186,
+      "sha256": "42b71f24b93fa01e8271de8f72b2221e68538319b5ce860d4198f9b7ee9a72b0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-linear468-t2-100-20261204/fixed-weight-vectors.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-linear468-t2-100-20261204/original.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/original.npz",
+      "bytes": 372517,
+      "sha256": "3c061fb3cfa4b790502696ac669f13df00ed47af9fff829f21311d7d777be4db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-linear468-t2-100-20261204/weights8.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/weights8.npz",
+      "bytes": 372443,
+      "sha256": "ace4be1e8fd7821a0159ac9a7cf696b60f72a2cd7cdb5f947548dd118a966ac9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-linear468-t3-100-20261204/fine8.npz",
+      "archive": "cpu-grn-family-linear468-t3-100-20261204/fine8.npz",
+      "bytes": 85018957,
+      "sha256": "82d2d749e97a181d3dbe0f62dc304b30e49b60c16f16d02c9bb56ef068f0fd38",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-linear468-t3-100-20261204/fixed-weight-vectors.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-linear468-t3-100-20261204/original.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/original.npz",
+      "bytes": 372517,
+      "sha256": "3c061fb3cfa4b790502696ac669f13df00ed47af9fff829f21311d7d777be4db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-linear468-t3-100-20261204/weights8.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/weights8.npz",
+      "bytes": 372443,
+      "sha256": "ace4be1e8fd7821a0159ac9a7cf696b60f72a2cd7cdb5f947548dd118a966ac9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-linear468-t4-100-20261204/fine8.npz",
+      "archive": "cpu-grn-family-linear468-t4-100-20261204/fine8.npz",
+      "bytes": 86268568,
+      "sha256": "2684caba164b5685b8215e50053d22e2e545c043e6ca8874fa9c33507162a0bf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-linear468-t4-100-20261204/fixed-weight-vectors.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-linear468-t4-100-20261204/original.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/original.npz",
+      "bytes": 372517,
+      "sha256": "3c061fb3cfa4b790502696ac669f13df00ed47af9fff829f21311d7d777be4db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-linear468-t4-100-20261204/weights8.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/weights8.npz",
+      "bytes": 372443,
+      "sha256": "ace4be1e8fd7821a0159ac9a7cf696b60f72a2cd7cdb5f947548dd118a966ac9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-shift468-t2-100-20261204/fine8.npz",
+      "archive": "cpu-grn-family-shift468-t2-100-20261204/fine8.npz",
+      "bytes": 73530736,
+      "sha256": "0a38965e957c9bede751c94224b83da61b170461246e9c991f3ed4b4278c90f0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-shift468-t2-100-20261204/fixed-weight-vectors.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-shift468-t2-100-20261204/original.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/original.npz",
+      "bytes": 372517,
+      "sha256": "3c061fb3cfa4b790502696ac669f13df00ed47af9fff829f21311d7d777be4db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-shift468-t2-100-20261204/weights8.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/weights8.npz",
+      "bytes": 372443,
+      "sha256": "ace4be1e8fd7821a0159ac9a7cf696b60f72a2cd7cdb5f947548dd118a966ac9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-shift468-t3-100-20261204/fine8.npz",
+      "archive": "cpu-grn-family-shift468-t3-100-20261204/fine8.npz",
+      "bytes": 73116213,
+      "sha256": "0f9bf770f994802d8978c98a440c39641b7198588c80e80d9ca450c87e2b6e11",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-shift468-t3-100-20261204/fixed-weight-vectors.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-shift468-t3-100-20261204/original.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/original.npz",
+      "bytes": 372517,
+      "sha256": "3c061fb3cfa4b790502696ac669f13df00ed47af9fff829f21311d7d777be4db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-shift468-t3-100-20261204/weights8.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/weights8.npz",
+      "bytes": 372443,
+      "sha256": "ace4be1e8fd7821a0159ac9a7cf696b60f72a2cd7cdb5f947548dd118a966ac9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-shift468-t4-100-20261204/fine8.npz",
+      "archive": "cpu-grn-family-shift468-t4-100-20261204/fine8.npz",
+      "bytes": 74458720,
+      "sha256": "4083ccd4f75660aaa0635f859a7a1e6d4c35e561fa4ab4276bf550234a6950d0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-shift468-t4-100-20261204/fixed-weight-vectors.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-shift468-t4-100-20261204/original.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/original.npz",
+      "bytes": 372517,
+      "sha256": "3c061fb3cfa4b790502696ac669f13df00ed47af9fff829f21311d7d777be4db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-shift468-t4-100-20261204/weights8.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/weights8.npz",
+      "bytes": 372443,
+      "sha256": "ace4be1e8fd7821a0159ac9a7cf696b60f72a2cd7cdb5f947548dd118a966ac9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-uniform-shift6-100-20261204/fine8.npz",
+      "archive": "cpu-grn-family-uniform-shift6-100-20261204/fine8.npz",
+      "bytes": 33853159,
+      "sha256": "b9f240d9957d6f54e9a9d7288aa6b3dfcd84abf92cf1313bcd6fe657f2a72c77",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-uniform-shift6-100-20261204/fixed-weight-vectors.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-uniform-shift6-100-20261204/original.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/original.npz",
+      "bytes": 372517,
+      "sha256": "3c061fb3cfa4b790502696ac669f13df00ed47af9fff829f21311d7d777be4db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-uniform-shift6-100-20261204/weights8.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/weights8.npz",
+      "bytes": 372443,
+      "sha256": "ace4be1e8fd7821a0159ac9a7cf696b60f72a2cd7cdb5f947548dd118a966ac9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-uniform4-100-20261204/fine8.npz",
+      "archive": "cpu-grn-family-uniform4-100-20261204/fine8.npz",
+      "bytes": 32990843,
+      "sha256": "e513c5943cd0fe01d15e2447c12e0027f4d5a7caa74f07a1b0b59ec03bcb5c06",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-uniform4-100-20261204/fixed-weight-vectors.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-uniform4-100-20261204/original.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/original.npz",
+      "bytes": 372517,
+      "sha256": "3c061fb3cfa4b790502696ac669f13df00ed47af9fff829f21311d7d777be4db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-uniform4-100-20261204/weights8.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/weights8.npz",
+      "bytes": 372443,
+      "sha256": "ace4be1e8fd7821a0159ac9a7cf696b60f72a2cd7cdb5f947548dd118a966ac9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-uniform6-100-20261204/fine8.npz",
+      "archive": "cpu-grn-family-uniform6-100-20261204/fine8.npz",
+      "bytes": 33443626,
+      "sha256": "5f41d1840aa4142f34a55d99a4face86e9f9dae2f0c64aa8f9bcc146549d5b44",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-uniform6-100-20261204/fixed-weight-vectors.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-uniform6-100-20261204/original.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/original.npz",
+      "bytes": 372517,
+      "sha256": "3c061fb3cfa4b790502696ac669f13df00ed47af9fff829f21311d7d777be4db",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-grn-family-uniform6-100-20261204/weights8.npz",
+      "archive": "cpu-grn-family-direct4-100-20261204/weights8.npz",
+      "bytes": 372443,
+      "sha256": "ace4be1e8fd7821a0159ac9a7cf696b60f72a2cd7cdb5f947548dd118a966ac9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-source-packet-budget-sample-20261204/packets.npz",
+      "archive": "cpu-source-packet-budget-sample-20261204/packets.npz",
+      "bytes": 122089,
+      "sha256": "c53079ac71e76b8a6b47cc03c3a6088118f4d8e894ccc8944353778b61dc9ce8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "packet-mean-removal-screen-20261204.json",
+      "archive": "packet-mean-removal-screen-20261204.json",
+      "bytes": 1854,
+      "sha256": "c7f29b3dce222b013ed172a6518fcc1a9e40c21ca9b336117ed8930aa234cd36",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
