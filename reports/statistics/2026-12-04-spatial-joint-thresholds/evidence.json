@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "spatial-joint-threshold-replay-20261204/arrays.npz",
+      "archive": "spatial-joint-threshold-replay-20261204/arrays.npz",
+      "bytes": 4348187,
+      "kind": "referenced-array",
+      "sha256": "16c48d1017d5cb683c009dddde6ee830acb1c3bab052b29fdcd1f37469df7340"
+    },
+    {
+      "source": "spatial-joint-threshold-replay-20261204/pilot-comparison.json",
+      "archive": "spatial-joint-threshold-replay-20261204/pilot-comparison.json",
+      "bytes": 286,
+      "kind": "supplement",
+      "sha256": "f4c3a9cfaee5c50fa69de8c6aa0724f750cf9ec8adbdf5eec3af3116b801907d"
+    },
+    {
+      "source": "spatial-joint-threshold-replay-20261204.log",
+      "archive": "spatial-joint-threshold-replay-20261204.log",
+      "bytes": 6113,
+      "kind": "supplement",
+      "sha256": "0f42f4b54cdd0d8409939dd911ecb23ad900c66ce72d793b5cfa570569fa6fdb"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
