@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-12-04T16:01:57.664413+00:00",
+  "source": "fcd6e6f77bb38d250460cf2ed647260ba20d5747",
+  "input_sets": [
+    {
+      "count": 100,
+      "per_class": 10,
+      "offset": 30
+    },
+    {
+      "count": 200,
+      "per_class": 20,
+      "offset": 50
+    }
+  ],
+  "cases": [
+    "native",
+    "pot4",
+    "pot5",
+    "pot7"
+  ],
+  "mapping": "18ConvNeXtV2TinyFC2;CPUINT8/INT32K256W8/groupFP32multiply-rescale-add;existingnormalchecks",
+  "purpose": "Stronger fixed-precision baseline measurements on already-used inputs, not new untouched holdouts or calibrated new policy",
+  "criteria": [
+    "match original input hashes/preprocessing/checkpoint and prepared weight/native output bytes",
+    "compare task correct count/native agreement/logit relativeL2 and paired gained/lost to POT6 and POT5",
+    "price concrete continuous sourcebytes and matrix/inverse/controller actions separately",
+    "no inference from CPU timing to target cycles or energy; no population equivalence claim from 100/200counts"
+  ],
+  "limits": {
+    "memory_max_mib": 1800,
+    "memory_high_mib": 1500,
+    "swap_max": 0,
+    "cpu_percent": 200,
+    "max_concurrent_model_jobs": 2,
+    "offline": true
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "scope": "Read-only matched parent identity check; no new model execution",
+  "checks": [
+    {
+      "count": 100,
+      "reference": "spatial-integer100-20261204",
+      "checkpoint_preprocessing_geometry_weight_descriptor_equal": true,
+      "dataset_manifest_equal": true,
+      "native_arrays_byte_equal": true,
+      "process_peak_rss_kib": 1018572,
+      "fresh_report_sha256": "fa516897991ba45f4466bdf46551c711505c362459b7b77b132e0ab360f0f835",
+      "reference_report_sha256": "a15f6c5a8862cc6843ac0053509529292093658dc10d5dbc33801e9ef831f991"
+    },
+    {
+      "count": 200,
+      "reference": "spatial-order-ascending-holdout200-20261204",
+      "checkpoint_preprocessing_geometry_weight_descriptor_equal": true,
+      "dataset_manifest_equal": true,
+      "native_arrays_byte_equal": true,
+      "process_peak_rss_kib": 1200556,
+      "fresh_report_sha256": "17c94664f7c3c6dabb373cdf5db2cc3f1a7acbb0ad352113da1dee26faed11b0",
+      "reference_report_sha256": "9e85abbb9e7e8fb49f0d8457cbec743cba8d6097949c9b240218dbbe4741442e"
+    }
+  ]
+}

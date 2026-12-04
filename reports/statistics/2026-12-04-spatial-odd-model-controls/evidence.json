@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/spatial-direct-odd-comparison-20261204/table.csv",
+      "archive": "results/spatial-direct-odd-comparison-20261204/table.csv",
+      "bytes": 3387,
+      "kind": "supplement",
+      "sha256": "2a0039bfa04902c6c0606321a7750b1faa6f41eea79ebeb9fc105a151992da22"
+    },
+    {
+      "source": "results/spatial-direct-odd-comparison-20261204.log",
+      "archive": "results/spatial-direct-odd-comparison-20261204.log",
+      "bytes": 217,
+      "kind": "supplement",
+      "sha256": "25599acd5a4e65656dad864897581e322d8d5a8d2f54a8c5dc02c8172bbf0e6f"
+    },
+    {
+      "source": "results/spatial-direct-odd-evidence-20261204/spatial-direct-odd-parent-identity-20261204.json",
+      "archive": "results/spatial-direct-odd-evidence-20261204/spatial-direct-odd-parent-identity-20261204.json",
+      "bytes": 1079,
+      "kind": "supplement",
+      "sha256": "9dbb51370bcb01a1c18e2a247783c09743b32bf2536c3fe549a34397a4036ba4"
+    },
+    {
+      "source": "results/spatial-direct-odd-evidence-20261204/spatial-odd-model-prespecification-20261204.json",
+      "archive": "results/spatial-direct-odd-evidence-20261204/spatial-odd-model-prespecification-20261204.json",
+      "bytes": 1210,
+      "kind": "supplement",
+      "sha256": "9e6d9643b31e40361a34c16a944e7ea2580433df054c4145f76e0ccff4158c7d"
+    },
+    {
+      "source": "results/spatial-direct-odd-model-audit-20261204.log",
+      "archive": "results/spatial-direct-odd-model-audit-20261204.log",
+      "bytes": 146,
+      "kind": "supplement",
+      "sha256": "8ea51c557f04526f2e9e6426991e5d6d14c5995af0b96282d0ddf95c1eb5f2f2"
+    },
+    {
+      "source": "results/spatial-direct-odd100-20261204/native.npz",
+      "archive": "results/spatial-direct-odd100-20261204/native.npz",
+      "bytes": 372436,
+      "kind": "referenced-array",
+      "sha256": "dcf56dc3a6d9d2b5304baed3bf25f151721eed640a5500859f9e12b355b674e8"
+    },
+    {
+      "source": "results/spatial-direct-odd100-20261204/pot4.npz",
+      "archive": "results/spatial-direct-odd100-20261204/pot4.npz",
+      "bytes": 752664,
+      "kind": "referenced-array",
+      "sha256": "6d6db109f8447b892cce2c75cf13290763fa0ee35a6397f919d619381bebbe5d"
+    },
+    {
+      "source": "results/spatial-direct-odd100-20261204/pot5.npz",
+      "archive": "results/spatial-direct-odd100-20261204/pot5.npz",
+      "bytes": 752656,
+      "kind": "referenced-array",
+      "sha256": "5555c7a8e283857198d1cb361efd2852896b9d4475f00acb73a9fa4f7ef8e84b"
+    },
+    {
+      "source": "results/spatial-direct-odd100-20261204/pot7.npz",
+      "archive": "results/spatial-direct-odd100-20261204/pot7.npz",
+      "bytes": 752573,
+      "kind": "referenced-array",
+      "sha256": "2912cf405f5dbbccc93c92a7a4fb9d57ae2f779bffdd40eed8c6fe90ca005d48"
+    },
+    {
+      "source": "results/spatial-direct-odd100-20261204/progress.json",
+      "archive": "results/spatial-direct-odd100-20261204/progress.json",
+      "bytes": 50,
+      "kind": "supplement",
+      "sha256": "6e878738b4c1691e95ac1412bcc0f9f71408cca6f6bad7855617e4b4bec58008"
+    },
+    {
+      "source": "results/spatial-direct-odd100-20261204/weights.npz",
+      "archive": "results/spatial-direct-odd100-20261204/weights.npz",
+      "bytes": 12072134,
+      "kind": "supplement",
+      "sha256": "ec21e82329fe6a9424381d45d01ce8c20e9fac846af7912c1e13c053388979e1"
+    },
+    {
+      "source": "results/spatial-direct-odd100-20261204.log",
+      "archive": "results/spatial-direct-odd100-20261204.log",
+      "bytes": 586,
+      "kind": "supplement",
+      "sha256": "e3d891d5f4b806d68e8c037528938f606d4339fb5c083b8679cc937946d7a273"
+    },
+    {
+      "source": "results/spatial-direct-odd200-20261204/native.npz",
+      "archive": "results/spatial-direct-odd200-20261204/native.npz",
+      "bytes": 744409,
+      "kind": "referenced-array",
+      "sha256": "febf28d8448b2a7c5125ecce157fc2ac943d5e825beaef1c36d27da68f00a03b"
+    },
+    {
+      "source": "results/spatial-direct-odd200-20261204/pot4.npz",
+      "archive": "results/spatial-direct-odd200-20261204/pot4.npz",
+      "bytes": 1504752,
+      "kind": "referenced-array",
+      "sha256": "294caea80f89099e7f2aa3fd39c6a3b921c4880b48ad9c56cff24d985cd47056"
+    },
+    {
+      "source": "results/spatial-direct-odd200-20261204/pot5.npz",
+      "archive": "results/spatial-direct-odd200-20261204/pot5.npz",
+      "bytes": 1504695,
+      "kind": "referenced-array",
+      "sha256": "4b0774b9db2ee85464ef6a31879609630fbca5ac8a6d216eb2832240a0548d4c"
+    },
+    {
+      "source": "results/spatial-direct-odd200-20261204/pot7.npz",
+      "archive": "results/spatial-direct-odd200-20261204/pot7.npz",
+      "bytes": 1504637,
+      "kind": "referenced-array",
+      "sha256": "087806b946733c38b2ae287a8c874239ba2637581101014604cff58c212cc5ef"
+    },
+    {
+      "source": "results/spatial-direct-odd200-20261204/progress.json",
+      "archive": "results/spatial-direct-odd100-20261204/progress.json",
+      "bytes": 50,
+      "kind": "supplement",
+      "sha256": "6e878738b4c1691e95ac1412bcc0f9f71408cca6f6bad7855617e4b4bec58008"
+    },
+    {
+      "source": "results/spatial-direct-odd200-20261204/weights.npz",
+      "archive": "results/spatial-direct-odd100-20261204/weights.npz",
+      "bytes": 12072134,
+      "kind": "supplement",
+      "sha256": "ec21e82329fe6a9424381d45d01ce8c20e9fac846af7912c1e13c053388979e1"
+    },
+    {
+      "source": "results/spatial-direct-odd200-20261204.log",
+      "archive": "results/spatial-direct-odd200-20261204.log",
+      "bytes": 544,
+      "kind": "supplement",
+      "sha256": "003821335327fdc0787f00b5ed850508b5c58dfacca65120070d5e269f201222"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Prepared W8 experiment arrays are preserved explicitly and deduplicated; native model checkpoints and dataset inputs remain pinned regenerable dependencies. Earlier adaptive parent reports live in the linked existing capsules."
+  ]
+}
