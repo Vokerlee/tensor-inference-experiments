@@ -31,14 +31,19 @@ def run(args):
         settings = {
             "weights_int8": False,
             "grn_storage": "none",
+            "grn_storage_group": 256,
             **evidence["settings"],
         }
         settings.pop("cases")
         variant = None
         if args.variant_setting:
-            if args.variant_setting not in settings:
+            fields = args.variant_setting.split(",")
+            if len(set(fields)) != len(fields) or not all(
+                field in settings for field in fields
+            ):
                 raise ValueError("variant setting is missing from a campaign")
-            variant = settings.pop(args.variant_setting)
+            variants = {field: settings.pop(field) for field in fields}
+            variant = variants[fields[0]] if len(fields) == 1 else variants
         identity["settings_except_declared_variant"] = settings
         if common is not None and identity != common:
             raise ValueError(

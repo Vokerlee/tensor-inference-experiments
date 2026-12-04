@@ -45,14 +45,18 @@ POLICIES = {
 }
 
 
-def transform(values, policy):
+def transform(values, policy, *, group=256):
+    if group not in (128, 256):
+        raise ValueError("a K128 or K256 source group is required")
     if values.device.type != "cpu" or values.dtype != torch.float32 or values.ndim < 2:
         raise ValueError("finite CPU FP32 Linear operands required")
     source = values.detach().numpy().reshape(-1, values.shape[-1])
     if not np.isfinite(source).all():
         raise ValueError("nonfinite matrix source")
     width = source.shape[-1]
-    cells = np.pad(source, ((0, 0), (0, (-width) % 256))).reshape(len(source), -1, 256)
+    cells = np.pad(source, ((0, 0), (0, (-width) % group))).reshape(
+        len(source), -1, group
+    )
     maximum = np.max(np.abs(cells), axis=-1)
     step = linear_steps(maximum, 127)
     fine = np.rint(cells / step[..., None]).astype(np.int8)
@@ -118,7 +122,7 @@ def transform(values, policy):
         raise ValueError("unknown numerical policy")
     if not np.isfinite(baseline).all() or not np.isfinite(changed).all():
         raise ValueError("finite FP32 reconstructed products required")
-    lengths = np.minimum(256, width - 256 * np.arange(maximum.shape[-1]))
+    lengths = np.minimum(group, width - group * np.arange(maximum.shape[-1]))
     norm = (baseline.astype(np.float64) ** 2).sum(-1)
     error = ((changed.astype(np.float64) - baseline.astype(np.float64)) ** 2).sum(-1)
     ratio = np.divide(error, norm, out=np.zeros_like(error), where=norm > 0)
@@ -127,6 +131,7 @@ def transform(values, policy):
     record = {
         "rows": len(source),
         "K": width,
+        "group_size": group,
         "groups": maximum.size,
         "coarse_groups": int(coarse_selected.sum()),
         "prune_groups": int(prune_selected.sum()),
