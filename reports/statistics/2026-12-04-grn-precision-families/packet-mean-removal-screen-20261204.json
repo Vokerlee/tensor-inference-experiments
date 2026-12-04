@@ -1,0 +1,55 @@
+{
+  "status": "complete",
+  "scope": "Local saved fine-code mean-projection diagnostic, no full network or hardware claim; arithmetic identity is established mean correction, not new by itself",
+  "rows": [
+    {
+      "bits": 4,
+      "correction_group": 32,
+      "groups": 3312,
+      "original_code_sse": 2232050.0,
+      "centered_code_sse": 1909496.5,
+      "removed_sse_fraction": 0.144509979615152,
+      "mean_increment": 0.8035175120772947,
+      "correction_sum_min": -128.0,
+      "correction_sum_max": 200.0
+    },
+    {
+      "bits": 4,
+      "correction_group": 128,
+      "groups": 828,
+      "original_code_sse": 2232050.0,
+      "centered_code_sse": 1954612.796875,
+      "removed_sse_fraction": 0.1242970377567707,
+      "mean_increment": 0.8035175120772947,
+      "correction_sum_min": -333.0,
+      "correction_sum_max": 769.0
+    },
+    {
+      "bits": 6,
+      "correction_group": 32,
+      "groups": 3312,
+      "original_code_sse": 156650.0,
+      "centered_code_sse": 146200.25,
+      "removed_sse_fraction": 0.066707628471114,
+      "mean_increment": 0.08416364734299517,
+      "correction_sum_min": -32.0,
+      "correction_sum_max": 37.0
+    },
+    {
+      "bits": 6,
+      "correction_group": 128,
+      "groups": 828,
+      "original_code_sse": 156650.0,
+      "centered_code_sse": 150007.109375,
+      "removed_sse_fraction": 0.04240594079157356,
+      "mean_increment": 0.08416364734299517,
+      "correction_sum_min": -95.0,
+      "correction_sum_max": 124.0
+    }
+  ],
+  "input_sha256": "c53079ac71e76b8a6b47cc03c3a6088118f4d8e894ccc8944353778b61dc9ce8",
+  "limitations": [
+    "Code-domain energies sum across groups with different real scales; this is not aggregate real-source SSE or final-network error",
+    "Mean removal is an established projection; FP32 reconstruction, metadata and quality are untested"
+  ]
+}
