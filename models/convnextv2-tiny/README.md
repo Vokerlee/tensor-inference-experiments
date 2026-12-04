@@ -434,3 +434,18 @@ peak under panel-major single-service is 2,415,104B raw versus 1,273,236B carrie
 not be actual weight reloads if resident. Concurrent operands, bank/port service,
 additional fine encoder/recoder and actual physical traffic are unpriced.
 No target energy, cycle or complete local-memory-fit claim follows.
+
+
+## Current affine source controls — 5 December 2026
+
+The [matched source gate](../../reports/2026-12-05-affine-source-controls.md)
+compares ten real packed formats on eighteen native pre-GRN tensors. POT
+affine4/c128 has source/gained relative error0.17013/0.20993 versus symmetric5
+0.17931/0.21591, with14.79% fewer packed bytes. Ordinary FP32-scale affine4 has
+smaller source error but larger gained error than corresponding symmetric5.
+C256 offsets use fewer bytes than C128 with nearly identical errors here.
+
+The observations characterize source reconstruction only, not integer receiving
+outputs, modified-network quality or hardware efficiency. Dynamic offset/sum
+corrections, conservative range acquisition, causal buffers and physical
+transactions remain costs. All180 packed payload/header/error traces are saved.
