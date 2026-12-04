@@ -141,6 +141,8 @@ def sample_query(record, values, source_data, states=None, *, policy_name="fine8
             upper = squared + (absolute + (1 << shift) - 1) // (1 << shift) + 1
             upper = np.where(np.square(fine.astype(np.int32)).sum(-1) > 0, upper, 0)
         energies.append(upper)
+        if policy_name in ("direct4", "direct6"):
+            codes = np.rint(padded / scale[..., None]).astype(np.int16)
         chosen = six if bits == 6 else coarse & ~six
         stored = np.where(
             chosen[..., None], codes.astype(np.float32) * scale[..., None], stored

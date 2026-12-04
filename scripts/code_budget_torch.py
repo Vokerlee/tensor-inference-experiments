@@ -37,6 +37,8 @@ POLICIES = {
     "fine8": Policy("fine"),
     "uniform4": Policy("coarse"),
     "uniform6": Policy("coarse", coarse_width=6),
+    "direct4": Policy("direct"),
+    "direct6": Policy("direct", coarse_width=6),
     "uniform7": Policy("coarse", coarse_width=7),
     "periodic4-1of12": Policy("periodic", period=12, low_slots=1),
     "periodic6-2of3": Policy("periodic", coarse_width=6),
@@ -110,10 +112,12 @@ def transform(values, policy, *, group=256, storage_diagnostics=False):
                 changed,
             )
             after_zero = np.where(chosen[..., None], candidate == 0, after_zero)
-    if policy.mode in ("coarse", "budget", "hybrid", "periodic", "phase"):
+    if policy.mode in ("coarse", "direct", "budget", "hybrid", "periodic", "phase"):
         candidate = map_codes(fine, kind="linear", parameter=policy.coarse_width)
         coarse_step = linear_steps(maximum, 2 ** (policy.coarse_width - 1) - 1)
-        if policy.mode == "coarse":
+        if policy.mode == "direct":
+            candidate = np.rint(cells / coarse_step[..., None]).astype(np.int8)
+        if policy.mode in ("coarse", "direct"):
             coarse_selected[:] = True
         elif policy.mode in ("periodic", "phase"):
             if not 0 <= policy.low_slots <= policy.period or policy.period < 1:
@@ -156,6 +160,7 @@ def transform(values, policy, *, group=256, storage_diagnostics=False):
     if policy.mode not in (
         "fine",
         "coarse",
+        "direct",
         "budget",
         "prune",
         "hybrid",
