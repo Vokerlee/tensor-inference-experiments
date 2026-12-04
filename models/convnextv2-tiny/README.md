@@ -44,3 +44,20 @@ same three declared Imagenette inputs. Both selective implementations are slower
 than the complete native reference. All per-case timings and full controller
 arrays are preserved; this is software-emulation evidence, not device energy
 or population task accuracy. Early CNN layers contain successive32-row control blocks.
+
+## Whole-model code-budget controls — 4 December 2026
+
+The [CPU activation-budget capsule](../../reports/statistics/2026-12-04-code-budget-vision)
+covers 100 fixed validation images with original FP32 weights. MLP operands
+represent 93.407% of matrix/convolution MACs. Fine INT8 preserves all native
+predictions in this sample. Uniform INT4 changes eleven; strict adaptive INT4
+preserves all while selecting coarse operands for 7.663% of whole-model MACs.
+Adaptive INT6 covers 60.562% and preserves all predictions; uniform and periodic
+controls remain strong comparators and are retained.
+
+Small-code zeroing increases source zeros but cannot remove a complete nonzero
+K256 group, because its normalized maximum survives. The combined policy can
+change predictions even when separate policies preserve them. A real-source
+error budget also needs an explicit reserve for FP32 operand storage. These
+observations and unfavorable controls are preserved; they do not establish
+packed execution, supported INT6 hardware, global quality or energy gains.
