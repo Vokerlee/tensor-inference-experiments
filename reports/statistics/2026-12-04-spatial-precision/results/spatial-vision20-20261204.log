@@ -1,0 +1,17 @@
+Running as unit: phd-spatial-vision20-20261204.service; invocation ID: 078a4d70ffd54ad993b327aff4e2ca8e
+native 16 correct 20 native agreements, MAC skip 0.0 source bytes 0
+weights8 16 correct 20 native agreements, MAC skip 0.0 source bytes 686407680
+basis-raw 16 correct 20 native agreements, MAC skip 0.0 source bytes 686407680
+pot8 16 correct 20 native agreements, MAC skip 0.0 source bytes 171601920
+linear8 16 correct 20 native agreements, MAC skip 0.0 source bytes 171601920
+linear6 16 correct 20 native agreements, MAC skip 0.0 source bytes 128701440
+fixed84-linear 16 correct 19 native agreements, MAC skip 0.0 source bytes 100753920
+auto-t4 16 correct 20 native agreements, MAC skip 0.0013800633046124665 source bytes 128561568
+auto-t3 16 correct 19 native agreements, MAC skip 0.003280959852782216 source bytes 111851712
+auto-t2 15 correct 19 native agreements, MAC skip 0.012078449731645739 source bytes 99205152
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 30.177s
+CPU time consumed: 51.205s
+Memory peak: 304.0K
+Memory swap peak: 0B

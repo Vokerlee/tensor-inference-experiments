@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "results/spatial-energy20-20261204/energy-t4.npz",
+      "archive": "results/spatial-energy20-20261204/energy-t4.npz",
+      "bytes": 600893,
+      "sha256": "dac39a705d15d95f4271be3b25e86ee99444b01dae695c3fb1b8603d8b229d8f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-energy20-20261204/energy-t6.npz",
+      "archive": "results/spatial-energy20-20261204/energy-t6.npz",
+      "bytes": 590337,
+      "sha256": "ffdc89a49b5e353ccdd357de8cbba0dd605425b9d9e38c3b94bafcc61bef4c6e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-energy20-20261204/energy-t8.npz",
+      "archive": "results/spatial-energy20-20261204/energy-t8.npz",
+      "bytes": 574927,
+      "sha256": "f621f01e9e9468418aeb26714df842623177185839f26946dfd97a9095f7ff06",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-energy20-20261204/native.npz",
+      "archive": "results/spatial-energy20-20261204/native.npz",
+      "bytes": 74748,
+      "sha256": "adcede15d07d1b6ea0f07d9525bc1a32d6587e8f923ced5aff345f48158136e8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-energy20-20261204/weights.npz",
+      "archive": "results/spatial-energy20-20261204/weights.npz",
+      "bytes": 12072134,
+      "sha256": "ec21e82329fe6a9424381d45d01ce8c20e9fac846af7912c1e13c053388979e1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-energy20-20261204.log",
+      "archive": "results/spatial-energy20-20261204.log",
+      "bytes": 634,
+      "sha256": "3368a86c2a84e82e1f66dab9cb9e5678b1c3f7182804fecfb09286a923bdd015",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-native224-20261204/receiver.npz",
+      "archive": "results/spatial-native224-20261204/receiver.npz",
+      "bytes": 2951581,
+      "sha256": "b4852b6238151b3f47047ccfb2963501087bbbfba2e312662112945f8fef2547",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-native224-20261204.log",
+      "archive": "results/spatial-native224-20261204.log",
+      "bytes": 320,
+      "sha256": "26d02640f496ab5c93e7a0170893d558c854551330e9c6de9bebb16a401c287a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-pot100-20261204/native.npz",
+      "archive": "results/spatial-pot100-20261204/native.npz",
+      "bytes": 372436,
+      "sha256": "dcf56dc3a6d9d2b5304baed3bf25f151721eed640a5500859f9e12b355b674e8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-pot100-20261204/pot4.npz",
+      "archive": "results/spatial-pot100-20261204/pot4.npz",
+      "bytes": 752584,
+      "sha256": "4c100e5267abca3c70533f0ddaa3b76a94f25fa982c5ae1e3efd4e4ccad6f153",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-pot100-20261204/pot6.npz",
+      "archive": "results/spatial-pot100-20261204/pot6.npz",
+      "bytes": 752618,
+      "sha256": "bd47c2337c507910cb978eab1258576857cc406205f4a16f2b47ca7ba0cb1d16",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-pot100-20261204/pot8.npz",
+      "archive": "results/spatial-pot100-20261204/pot8.npz",
+      "bytes": 752550,
+      "sha256": "913867f4384e4c8b0b1f5e62ada25072187941f44221bbcd429903d375d446d6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-pot100-20261204/progress.json",
+      "archive": "results/spatial-pot100-20261204/progress.json",
+      "bytes": 50,
+      "sha256": "6e878738b4c1691e95ac1412bcc0f9f71408cca6f6bad7855617e4b4bec58008",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-pot100-20261204/weights.npz",
+      "archive": "results/spatial-energy20-20261204/weights.npz",
+      "bytes": 12072134,
+      "sha256": "ec21e82329fe6a9424381d45d01ce8c20e9fac846af7912c1e13c053388979e1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-pot100-20261204.log",
+      "archive": "results/spatial-pot100-20261204.log",
+      "bytes": 291,
+      "sha256": "02f269898db029dc5462c0953e8291eba8f243e3cf6843e75a9b7f8160729aa2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision-audit-20261204/source/array_evidence_audit.py",
+      "archive": "results/spatial-vision-audit-20261204/source/array_evidence_audit.py",
+      "bytes": 5651,
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision-audit-20261204/source/audit_spatial_precision_vision.py",
+      "archive": "results/spatial-vision-audit-20261204/source/audit_spatial_precision_vision.py",
+      "bytes": 15186,
+      "sha256": "b1a5d794a0f1f3fdcb8d1c5cae4f0b22304181f3c350c7cf944d14e9d9138dd8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision-audit-20261204/source/experiment_evidence.py",
+      "archive": "results/spatial-vision-audit-20261204/source/experiment_evidence.py",
+      "bytes": 2200,
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision-audit-20261204.log",
+      "archive": "results/spatial-vision-audit-20261204.log",
+      "bytes": 633,
+      "sha256": "33d6bb4a457bc4b2f703cd144380d47af023d30768d1387ef2b089e3b319292e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision-audit-v2-20261204.log",
+      "archive": "results/spatial-vision-audit-v2-20261204.log",
+      "bytes": 661,
+      "sha256": "18c911e2c34dd45d1366c4206748f0c083d2870ad6a6755b259a42dd338a8ee9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision100-20261204/basis8-pot.npz",
+      "archive": "results/spatial-vision100-20261204/basis8-pot.npz",
+      "bytes": 755326,
+      "sha256": "209e6fdcce7d065f3b766e43c97ea824ad23ae783fa9bff6dd7cf65616010703",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision100-20261204/energy-t4.npz",
+      "archive": "results/spatial-vision100-20261204/energy-t4.npz",
+      "bytes": 2992150,
+      "sha256": "e7bd9686a95918a8a12bb7fd4c58158cc6749f41a5707e330ea848fba85c3e7a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision100-20261204/energy-t6.npz",
+      "archive": "results/spatial-vision100-20261204/energy-t6.npz",
+      "bytes": 2938689,
+      "sha256": "ec3845b61187220ba3e73d8a3b347137f8adf92378c43f88eb86d9b107aa4d87",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision100-20261204/energy-t8.npz",
+      "archive": "results/spatial-vision100-20261204/energy-t8.npz",
+      "bytes": 2864749,
+      "sha256": "20305f18f818b90970c1f7e7f622bc8b8c4e27633a2ba140ebfa8cb11cfcbaae",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision100-20261204/fixed84-linear.npz",
+      "archive": "results/spatial-vision100-20261204/fixed84-linear.npz",
+      "bytes": 760351,
+      "sha256": "a1a349a41ea255f83b5b134ca8bbe4986b9da4a42c788e9c87359f74ab3fa8d1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision100-20261204/identity-energy-t4.npz",
+      "archive": "results/spatial-vision100-20261204/identity-energy-t4.npz",
+      "bytes": 2938448,
+      "sha256": "6c0f534fa941f2fc9418e4b1b5f6caa22ec40bd11ecce108bb60bc4df16d1a71",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision100-20261204/identity-energy-t6.npz",
+      "archive": "results/spatial-vision100-20261204/identity-energy-t6.npz",
+      "bytes": 2857501,
+      "sha256": "94567fc20cf1187b88435508b82f00a465ab6397e423ec69f249644f8939c4a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision100-20261204/linear4.npz",
+      "archive": "results/spatial-vision100-20261204/linear4.npz",
+      "bytes": 752619,
+      "sha256": "c6a0afa9619f96095adc58f06785c2e7a0daf755a12593d2d3109e934fdb3c97",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision100-20261204/linear6.npz",
+      "archive": "results/spatial-vision100-20261204/linear6.npz",
+      "bytes": 752642,
+      "sha256": "05b0fe500a078ca869b8234e1d3e90213d584fcae632b75b01736029c99dbc8f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision100-20261204/linear8.npz",
+      "archive": "results/spatial-vision100-20261204/linear8.npz",
+      "bytes": 752586,
+      "sha256": "e26b1febbca58dd69b7affcf75c64e34a7f4d734ab67d80900fea38d72daa60e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision100-20261204/native.npz",
+      "archive": "results/spatial-pot100-20261204/native.npz",
+      "bytes": 372436,
+      "sha256": "dcf56dc3a6d9d2b5304baed3bf25f151721eed640a5500859f9e12b355b674e8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision100-20261204/progress.json",
+      "archive": "results/spatial-vision100-20261204/progress.json",
+      "bytes": 51,
+      "sha256": "276d5abc22e09181e73110623fb888acffee3af825ad13639537c018d35003d3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision100-20261204/weights.npz",
+      "archive": "results/spatial-energy20-20261204/weights.npz",
+      "bytes": 12072134,
+      "sha256": "ec21e82329fe6a9424381d45d01ce8c20e9fac846af7912c1e13c053388979e1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision100-20261204/weights8.npz",
+      "archive": "results/spatial-vision100-20261204/weights8.npz",
+      "bytes": 754278,
+      "sha256": "2b26b0a56751cfa784387cbcef0ca364f3129035167871aaf804993633fd5d1d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision100-20261204.log",
+      "archive": "results/spatial-vision100-20261204.log",
+      "bytes": 1325,
+      "sha256": "82ca3794f33ae8e1ebaef4c575037380203961813fa7badfc6ecfed3c4a553ed",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision20-20261204/auto-t2.npz",
+      "archive": "results/spatial-vision20-20261204/auto-t2.npz",
+      "bytes": 581765,
+      "sha256": "4a2b86755b1fad310987ae13dcb56b9ca51df1e50c1370045980231e90cea694",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision20-20261204/auto-t3.npz",
+      "archive": "results/spatial-vision20-20261204/auto-t3.npz",
+      "bytes": 595861,
+      "sha256": "cfb95b141700aea7cf59be386070c65179dbe53c25c5e1fbfd6209cbb3a776be",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision20-20261204/auto-t4.npz",
+      "archive": "results/spatial-vision20-20261204/auto-t4.npz",
+      "bytes": 569690,
+      "sha256": "01fd2402dda8e26e5aa25fe4a6750457def71af3fdaaf8e3d2612ce6de8f06c5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision20-20261204/basis-raw.npz",
+      "archive": "results/spatial-vision20-20261204/basis-raw.npz",
+      "bytes": 151631,
+      "sha256": "bac8688a64df46d7f6e28706fa6b5f46bf0372effb5b21f21d7e373fb04eafda",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision20-20261204/fixed84-linear.npz",
+      "archive": "results/spatial-vision20-20261204/fixed84-linear.npz",
+      "bytes": 152366,
+      "sha256": "19ef7197eb49f37b7d9242779c376f801af4253e6c92d1abad6b4a40e68c6f0f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision20-20261204/linear6.npz",
+      "archive": "results/spatial-vision20-20261204/linear6.npz",
+      "bytes": 150835,
+      "sha256": "2ff9896d6f631266dbab5620ad2a6175a7280c8847e0b5e5fd85fca4ee36816a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision20-20261204/linear8.npz",
+      "archive": "results/spatial-vision20-20261204/linear8.npz",
+      "bytes": 150813,
+      "sha256": "186fd16a9b7b99d1ac043a62dc52a433a69adc33995f2cc589feedd07762f518",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision20-20261204/native.npz",
+      "archive": "results/spatial-energy20-20261204/native.npz",
+      "bytes": 74748,
+      "sha256": "adcede15d07d1b6ea0f07d9525bc1a32d6587e8f923ced5aff345f48158136e8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision20-20261204/pot8.npz",
+      "archive": "results/spatial-vision20-20261204/pot8.npz",
+      "bytes": 150812,
+      "sha256": "d72c12b7c373a9e8fa8c92a03a1095cd5b77378cb2be56a598e93cd0a5199b22",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision20-20261204/weights.npz",
+      "archive": "results/spatial-energy20-20261204/weights.npz",
+      "bytes": 12072134,
+      "sha256": "ec21e82329fe6a9424381d45d01ce8c20e9fac846af7912c1e13c053388979e1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision20-20261204/weights8.npz",
+      "archive": "results/spatial-vision20-20261204/weights8.npz",
+      "bytes": 151162,
+      "sha256": "f3e045e648017ffe73a8b808160dbc80acb286a165af5a886df10ab80d3b00dc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-vision20-20261204.log",
+      "archive": "results/spatial-vision20-20261204.log",
+      "bytes": 1099,
+      "sha256": "ce71683eb1d2b3390df2c02d849f39126a300158e8a9ea143d7f4223108d853b",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}

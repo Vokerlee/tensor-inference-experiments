@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/spatial-energy20-20261204/report.json",
+      "archive": "results/spatial-energy20-20261204/report.json.gz",
+      "source_sha256": "cc3090c2682744bdd1d507b8a33fbe1f315a102cefedce9bf5d228ea59f7fff6",
+      "payload_sha256": "cc3090c2682744bdd1d507b8a33fbe1f315a102cefedce9bf5d228ea59f7fff6",
+      "archive_sha256": "060d6685d28314ba451c2b46aa7b5e3bd54d462ad7a02b43888174a77ea89bc1",
+      "source_bytes": 1218151,
+      "payload_bytes": 1218151,
+      "archive_bytes": 53184,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "810164fe6fe80cdc4ceaf768708b11e637b76156",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-native224-20261204/report.json",
+      "archive": "results/spatial-native224-20261204/report.json.gz",
+      "source_sha256": "36bc78a22a40a26010d41291a0f14015f4b868bf134d4681a58e3601d6ad4dd7",
+      "payload_sha256": "36bc78a22a40a26010d41291a0f14015f4b868bf134d4681a58e3601d6ad4dd7",
+      "archive_sha256": "c7b2a255e9303785bca613a7eef3ea121dfbd685c9c7a162a8e3db4296b72f71",
+      "source_bytes": 29717,
+      "payload_bytes": 29717,
+      "archive_bytes": 11786,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "7c38c440e5476ba7362e03d7cb8511f22360d856",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-pot100-20261204/report.json",
+      "archive": "results/spatial-pot100-20261204/report.json.gz",
+      "source_sha256": "05e847b2c00b8e104799e2a97bc0bd606cc6dd8ec097ecd5cbbbda4437592726",
+      "payload_sha256": "05e847b2c00b8e104799e2a97bc0bd606cc6dd8ec097ecd5cbbbda4437592726",
+      "archive_sha256": "0efd501e4190aab0a755c7b0796e88976799b4a83377e8ce864091a58fa137ff",
+      "source_bytes": 6023293,
+      "payload_bytes": 6023293,
+      "archive_bytes": 78998,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "55e9cbda12e91c2b67d0ecffd04281b024d38134",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-vision-audit-20261204/report.json",
+      "archive": "results/spatial-vision-audit-20261204/report.json.gz",
+      "source_sha256": "7cf9d28defaf56cd5163e645fffd05e895d753571a421e675c0a0f1cbca9e008",
+      "payload_sha256": "7cf9d28defaf56cd5163e645fffd05e895d753571a421e675c0a0f1cbca9e008",
+      "archive_sha256": "61423007d3316a9965b5928faa5459782474345a6d482ecfac19363e12dc76e5",
+      "source_bytes": 20336346,
+      "payload_bytes": 20336346,
+      "archive_bytes": 364759,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "9526b535a7d08ba2d0c1b2768954c615277253c4",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-vision-audit-v2-20261204/report.json",
+      "archive": "results/spatial-vision-audit-v2-20261204/report.json.gz",
+      "source_sha256": "0960b5f2f20be69f3d7c33249bd326b55d4451d081ace6c4a1c343fd05aa200b",
+      "payload_sha256": "0960b5f2f20be69f3d7c33249bd326b55d4451d081ace6c4a1c343fd05aa200b",
+      "archive_sha256": "e13921aecceb69666df23699fc5d891fce03653473de187ae1558391f67353bd",
+      "source_bytes": 24864246,
+      "payload_bytes": 24864246,
+      "archive_bytes": 397285,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "55e9cbda12e91c2b67d0ecffd04281b024d38134",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-vision100-20261204/report.json",
+      "archive": "results/spatial-vision100-20261204/report.json.gz",
+      "source_sha256": "f72497d9ca57fa372026f288b0bf9665fdfd98747d4896536f761a9d05d457f8",
+      "payload_sha256": "f72497d9ca57fa372026f288b0bf9665fdfd98747d4896536f761a9d05d457f8",
+      "archive_sha256": "f8764a063070147f2a14b4a96a2baac18fb7150e13192207a570fd761fd87b7d",
+      "source_bytes": 21160883,
+      "payload_bytes": 21160883,
+      "archive_bytes": 465077,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "8c20e1f670dfdcc5a5a296ebed755e1da7b231ee",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-vision20-20261204/report.json",
+      "archive": "results/spatial-vision20-20261204/report.json.gz",
+      "source_sha256": "5ac990798ac6d00a68adc6691804c71157898accab568e7e0ac76c8abe98c9e1",
+      "payload_sha256": "5ac990798ac6d00a68adc6691804c71157898accab568e7e0ac76c8abe98c9e1",
+      "archive_sha256": "249efa9791ea334899518214b5df6057f741632131f3ce9e28d83debdd81bd14",
+      "source_bytes": 3214324,
+      "payload_bytes": 3214324,
+      "archive_bytes": 71000,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "67d1dcdb003426895ea1c9c755be2aec1dd1528a",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
