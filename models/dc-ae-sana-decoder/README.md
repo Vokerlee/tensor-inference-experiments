@@ -232,3 +232,13 @@ The pinned shape inventory atK256 gives the same row-primary partial-vector tota
 
 [Complete comparison and assumptions](../../reports/2026-12-04-winograd-reduction-and-output-cost.md),
 [all per-operator statistics](../../reports/statistics/2026-12-04-winograd-reduction-axis-costs/README.md).
+
+## Cross-coordinate range-sharing control, 2026-12-04
+
+On the retained F2/F4 native-source samples, sharing all coordinate ranges at
+INT8/K256 adds only0.0050/0.0979 percentage points of potential zero vectors,
+while transformed-source RMS grows about3.56×/4.84×. Sharing four coordinates
+adds no zero vectors and still increases source error. This simple grouping
+is a weak gating candidate; source RMS is not receiving or final image error.
+[All900 records and cost limits](../../reports/2026-12-04-crossplane-scale-sharing.md)
+remain available without retaining another copy of the input arrays.
