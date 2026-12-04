@@ -274,6 +274,7 @@ def run(args):
                 "audit_cpu_code_budget_vision.py",
                 "audit_code_budget_weights.py",
                 "audit_grn_storage.py",
+                "audit_packet_source.py",
                 "audit_integer_precision_family.py",
                 "array_evidence_audit.py",
                 "campaign_source_audit.py",

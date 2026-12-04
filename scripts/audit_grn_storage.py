@@ -11,6 +11,7 @@ import numpy as np
 
 from array_evidence_audit import array_identity
 from audit_integer_precision_family import decode_bits, family_states, sample_query
+from audit_packet_source import check_source as check_packet_source
 
 
 def require(value, message):
@@ -43,6 +44,14 @@ def check_source(record, values):
         for k, v in values.items()
         if k.startswith("source_")
     }
+    if source.get("schema") == "shared-scale-packet-v1":
+        check_packet_source(record, values, data)
+        check_source_layout(
+            record, source, rows, channels, group, record["storage_policy"]
+        )
+        return
+    if "schema" in source:
+        raise ValueError("unknown source schema")
     coarse, prune = (decode_bits(data[k], shape) for k in ("coarse", "prune"))
     require(not (coarse & prune).any(), "overlapping source actions")
     policy = record.get("storage_policy", "fine8")
@@ -77,16 +86,29 @@ def check_source(record, values):
             "family policy binding differs",
         )
     sample_query(source, values, data, states, policy_name=policy)
+    check_source_layout(record, source, rows, channels, group, policy)
+
+
+def check_source_layout(record, source, rows, channels, group, policy):
+    planes = (channels + group - 1) // group
     groups = source["selected_width_groups"]
     counts = source["selected_width_values"]
     tags = (
         rows * planes
-        if policy.startswith(("linear468", "shift468", "budget", "hybrid"))
+        if policy.startswith(
+            ("linear468", "shift468", "budget", "hybrid", "packet468", "cell468")
+        )
         else 0
     )
     offsets = 4 * (planes + 1) if tags else 0
     compact = (sum(int(k) * v for k, v in counts.items()) + 7) // 8
-    padded = (sum(int(k) * v * group for k, v in groups.items()) + 7) // 8
+    padded = (
+        sum(
+            int(k) * v * source.get("precision_group_size", group)
+            for k, v in groups.items()
+        )
+        + 7
+    ) // 8
     scales = rows * planes * 4
     expected = {
         "compact_code_bytes": compact,
