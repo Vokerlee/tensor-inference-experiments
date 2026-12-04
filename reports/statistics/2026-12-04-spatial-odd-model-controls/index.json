@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/spatial-direct-odd-comparison-20261204/report.json",
+      "archive": "results/spatial-direct-odd-comparison-20261204/report.json.gz",
+      "source_sha256": "82a1fbca9813914032f09d844a09b4ecf3d7eec7bfcfa10925977983c5a327f0",
+      "payload_sha256": "82a1fbca9813914032f09d844a09b4ecf3d7eec7bfcfa10925977983c5a327f0",
+      "archive_sha256": "18f70ece808515de53963c9b09955b0ca38db4dc129e3448f1aa4baacfc9f57f",
+      "source_bytes": 109301,
+      "payload_bytes": 109301,
+      "archive_bytes": 18038,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fcd6e6f77bb38d250460cf2ed647260ba20d5747",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-direct-odd-model-audit-20261204/report.json",
+      "archive": "results/spatial-direct-odd-model-audit-20261204/report.json.gz",
+      "source_sha256": "5f92366eae7a45ad36dd4acafb18f416242ddcebbf03782aa0530b5ab9d8907f",
+      "payload_sha256": "5f92366eae7a45ad36dd4acafb18f416242ddcebbf03782aa0530b5ab9d8907f",
+      "archive_sha256": "496c8e998e7fdb5a6cd04ecba9cc58a1b73f9790765cea03c75597589e8d4cd3",
+      "source_bytes": 13577815,
+      "payload_bytes": 13577815,
+      "archive_bytes": 95855,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fcd6e6f77bb38d250460cf2ed647260ba20d5747",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-direct-odd100-20261204/report.json",
+      "archive": "results/spatial-direct-odd100-20261204/report.json.gz",
+      "source_sha256": "fa516897991ba45f4466bdf46551c711505c362459b7b77b132e0ab360f0f835",
+      "payload_sha256": "fa516897991ba45f4466bdf46551c711505c362459b7b77b132e0ab360f0f835",
+      "archive_sha256": "7ac58df85b853bc95ae9d5d3bb7a4c0059ea08f4476e8627590b01b093612a91",
+      "source_bytes": 8089890,
+      "payload_bytes": 8089890,
+      "archive_bytes": 99003,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fcd6e6f77bb38d250460cf2ed647260ba20d5747",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-direct-odd200-20261204/report.json",
+      "archive": "results/spatial-direct-odd200-20261204/report.json.gz",
+      "source_sha256": "17c94664f7c3c6dabb373cdf5db2cc3f1a7acbb0ad352113da1dee26faed11b0",
+      "payload_sha256": "17c94664f7c3c6dabb373cdf5db2cc3f1a7acbb0ad352113da1dee26faed11b0",
+      "archive_sha256": "f439604b393faf81327312d0a36af8a3b2eca71d98f5a30f09a68f69a5553108",
+      "source_bytes": 16136189,
+      "payload_bytes": 16136189,
+      "archive_bytes": 184917,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fcd6e6f77bb38d250460cf2ed647260ba20d5747",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
