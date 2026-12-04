@@ -411,3 +411,26 @@ zero correct lost. Small reused counts do not establish population gains.
   preparation 95.73% to 552,960 values/image; no target energy/speed claim.
 - The 20-image pilot is included within 100, not an independent holdout. Shared
   logits and 2,160 receiver records are byte-identical. All traces/logs are saved.
+
+
+## Causal producer-panel source contract — 5 December 2026
+
+The [source and lifetime gate](../../reports/2026-12-05-producer-range-join.md)
+splits eighteen native operands into producer128 panels and joins receiver256
+POT-scale groups. For each of 2/4/6/8 bits, all codes/exponents match independent
+direct FP64 quantization of original FP32 values. BF16 casting and discarding
+the continuation bit lose that exactness. This reuses known rounding information;
+the explicit FP32 format is a reference implementation change, not new arithmetic.
+
+Substitution along three complete modified trajectories on the same 100 inputs
+preserves 5,400 receiving records and all logits; 4,200 calls actually use early
+coding. All current source codes/scales/widths match. This is equivalence to the
+audited parent, not a new independent quality cohort. Parent quality limitations
+remain. Native outputs before substitution and after restoration are checked.
+
+Producer order changes the footprint conclusion: on M3136/C384, source-only
+peak under panel-major single-service is 2,415,104B raw versus 1,273,236B carrier;
+32-row raw ordering lowers its peak to 1,229,376B. Repeated panel visits need
+not be actual weight reloads if resident. Concurrent operands, bank/port service,
+additional fine encoder/recoder and actual physical traffic are unpriced.
+No target energy, cycle or complete local-memory-fit claim follows.

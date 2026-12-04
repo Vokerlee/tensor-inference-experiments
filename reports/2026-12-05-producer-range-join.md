@@ -69,9 +69,23 @@ widths still use byte slots in this reference; no 4-bit traffic gain is assumed.
 
 ## Scope and reproducibility
 
-This local native-source gate does not establish exactness along a changed
-network, population quality, target timing or energy. A separate full-network
-substitution checker is implemented to test actual modified trajectories.
+The local gate alone does not establish exactness along a changed network.
+A subsequent complete-network substitution now checks the actual modified
+trajectories for early8-a, early8-w and shape-hybrid4 on the same 100 parent inputs.
+All 5,400 receiving records and complete logits are byte-identical to their
+audited parents. Of these calls, 4,200 use early source coding; every source
+code, exponent and width matches direct coding. A one-image smoke also passes.
+Thus this representation adds no numerical change on the tested trajectories.
+
+The checker uses the parent's receiver implementation and compares its saved
+outputs; it is an equivalence gate, not a second independent integer oracle.
+The parent has a separate independent whole-network audit. Direct source coding
+inside this checker is offline verification work, not a proposed controller
+operation. Native outputs match before substitution for all inputs and after
+restoration for the first input. No new quality sample or energy result follows.
+Full statistics, code identities, logits/labels and logs are in the
+[network-equivalence capsule](statistics/2026-12-05-producer-network-equivalence/README.md).
+
 Strong independently scaled producer-vector alternatives require scaled partial
 accumulators or reconciliation inside a wider single-scale reduction; that
 hardware choice must also be compared rather than presumed unavailable.
