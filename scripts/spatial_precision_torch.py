@@ -111,6 +111,8 @@ def spatial_linear(
     integer_weight=None,
     fold_normalization=False,
     drop_order="fixed",
+    energy_allocator="admission",
+    row_penalty_bytes=0,
 ):
     if (
         values.device.type != "cpu"
@@ -136,6 +138,7 @@ def spatial_linear(
     compiled_adds = compiled_halves = 0
     ordering = inventory(0, "fixed")
     admissions = 0
+    joint = None
     if case == "weights8":
         output = functional.linear(values, weight, bias)
         widths = np.full((rows,), 32, np.uint8)
@@ -167,15 +170,37 @@ def spatial_linear(
                     tolerance_bits=int(case.rsplit("t", 1)[1]),
                     use_haar=not identity,
                     drop_order=drop_order,
+                    allocator=energy_allocator,
+                    row_penalty_bytes=row_penalty_bytes,
                 )
                 coefficients, widths = selection.values, selection.widths
                 trace["lower_coefficient_norm"] = selection.lower_norm
                 trace["upper_coefficient_error"] = selection.upper_error
                 trace["energy_unit_exponent"] = selection.unit_exponent
-                trace["omission_upper_error"] = selection.omission_upper
-                trace["drop_indices"] = selection.drop_indices
+                joint = selection.joint
+                if joint is None:
+                    trace["omission_upper_error"] = selection.omission_upper
+                    trace["drop_indices"] = selection.drop_indices
+                else:
+                    for field in (
+                        "errors",
+                        "costs",
+                        "valid",
+                        "low_modes",
+                        "high_modes",
+                        "low_prices",
+                        "high_prices",
+                        "evaluations",
+                        "positive_evaluations",
+                        "boundary_accepted",
+                    ):
+                        trace["joint-" + field] = getattr(joint, field)
                 ordering = selection.ordering
-                admissions = len(blocks) * (size * size - int(not identity))
+                admissions = (
+                    0
+                    if joint is not None
+                    else len(blocks) * (size * size - int(not identity))
+                )
                 square_values = selection.squares_observed
                 observer_bytes = size * size * ((channels + 255) // 256) * 3 * 4
             elif case.startswith("auto-t"):
@@ -345,6 +370,12 @@ def spatial_linear(
             )
         },
     )
+    if joint is not None:
+        record.update(
+            source_allocator="joint",
+            source_row_penalty_bytes=row_penalty_bytes,
+            **joint.inventory(),
+        )
     return output, record, trace
 
 
@@ -360,6 +391,8 @@ def changed_linears(
     integer_bank=None,
     fold_normalization=False,
     drop_order="fixed",
+    energy_allocator="admission",
+    row_penalty_bytes=0,
 ):
     originals = {name: layer.forward for name, layer in layers.items()}
 
@@ -375,6 +408,8 @@ def changed_linears(
                 integer_weight=None if integer_bank is None else integer_bank[name],
                 fold_normalization=fold_normalization,
                 drop_order=drop_order,
+                energy_allocator=energy_allocator,
+                row_penalty_bytes=row_penalty_bytes,
             )
             prefix = f"call{len(records):04d}"
             records.append(dict(layer=name, trace_prefix=prefix, **record))
