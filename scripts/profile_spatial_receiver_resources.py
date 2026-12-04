@@ -61,11 +61,13 @@ def inverse_costs(widths, size):
     )
 
 
-def work(call, widths, size, inverse):
+def work(call, widths, size, inverse, *, folded=False):
     h, w, k, n = call["shape"]
     m, groups, panels = h * w, (k + 255) // 256, (n + 127) // 128
     retained = int(np.count_nonzero(widths)) + call["direct_edge_rows"]
     adds, halves = inverse_costs(widths, size) if inverse else (0, 0)
+    if folded:
+        halves = 0
     return dict(
         dense_matrix_vector_issues=m * groups * panels,
         retained_matrix_vector_issues=retained * groups * panels,
@@ -79,7 +81,9 @@ def work(call, widths, size, inverse):
             ((size**2 - 1) // 3) * 8 * len(widths) * panels if inverse else 0
         ),
         full_inverse_half_uops=(
-            ((size**2 - 1) // 3) * 4 * len(widths) * panels if inverse else 0
+            ((size**2 - 1) // 3) * 4 * len(widths) * panels
+            if inverse and not folded
+            else 0
         ),
     )
 
@@ -132,6 +136,73 @@ def inverse_values(packet_report, campaign, campaign_path, output):
     )
 
 
+def folded_integer_values(packet_report, campaign, campaign_path, output):
+    """Paired grouped integer operator; existing codes, scales and decisions."""
+    import torch
+    from cpu_int8_matrix import prepare_weights
+    from spatial_precision_torch import integer_coefficients
+
+    torch.set_num_threads(2)
+    parent = json.loads(packet_report.read_text())
+    native = parent["native_roundtrip"]
+    with open_arrays(ROOT / native["arrays"], native["arrays_sha256"]) as data:
+        codes, exponents, widths = (
+            data["fine_codes"],
+            data["fine_exponents"],
+            data["widths"],
+        )
+    layer = "stages.1.blocks.0.mlp.fc2"
+    weight = campaign["weights"]
+    with open_arrays(
+        campaign_path.parent / weight["arrays"], weight["arrays_sha256"]
+    ) as data:
+        weights = prepare_weights(
+            data[layer + ".codes"][:128], data[layer + ".steps"][:128]
+        )
+    products, outputs = {}, {}
+    for folded in (False, True):
+        name = "folded" if folded else "explicit"
+        coefficients = integer_coefficients(
+            codes, exponents, widths, weights, size=4, folded=folded
+        )
+        products[name] = coefficients
+        outputs[name] = np.stack(
+            [
+                evaluate(compile_inverse(4, mask, folded), values, require_normal=True)
+                for mask, values in zip(row_masks(widths), coefficients, strict=True)
+            ]
+        )
+    np.testing.assert_array_equal(outputs["explicit"], outputs["folded"])
+    differences = outputs["explicit"].view(np.uint32) != outputs["folded"].view(
+        np.uint32
+    )
+    assert not np.any(
+        differences & ((outputs["explicit"] != 0) | (outputs["folded"] != 0))
+    )
+    path = output / "inverse-values.npz"
+    np.savez_compressed(
+        path,
+        widths=widths,
+        **{name + "_products": value for name, value in products.items()},
+        **{name + "_inverse": value for name, value in outputs.items()}
+    )
+    return dict(
+        parent_report=str(packet_report.relative_to(ROOT)),
+        parent_report_sha256=digest(packet_report),
+        weights_sha256=weight["arrays_sha256"],
+        layer=layer,
+        arrays=str(path.relative_to(ROOT)),
+        arrays_sha256=digest(path),
+        explicit_identity=array_identity(outputs["explicit"]),
+        folded_identity=array_identity(outputs["folded"]),
+        checked_values=outputs["folded"].size,
+        zero_sign_changes=int(differences.sum()),
+        torch=torch.__version__,
+        normal_domain_checks=True,
+        scope="One captured source, same W8/current source codes, ordered K256 INT32-to-FP32 rescaling; before bias, not full-model quality or universal FP32 identity",
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--campaign", type=Path, required=True)
@@ -141,6 +212,7 @@ def main():
     parser.add_argument("--inverse-lanes", type=int, nargs="+", default=[1, 2, 4])
     parser.add_argument("--inverse-latencies", type=int, nargs="+", default=[1, 3])
     parser.add_argument("--buffers", type=int, nargs="+", default=[1, 2])
+    parser.add_argument("--normalization-folded", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     provenance = source_provenance(
@@ -151,6 +223,12 @@ def main():
             "spatial_inverse_schedule.py",
             "spatial_inverse_schedule_audit.py",
             "spatial_precision.py",
+            "spatial_precision_torch.py",
+            "spatial_energy_budget.py",
+            "spatial_source_packet.py",
+            "cpu_int8_matrix.py",
+            "integer_packet_budget.py",
+            "integer_precision_budget.py",
             "linear_pair_storage.py",
             "shared_zero_cohorts.py",
             "array_evidence_audit.py",
@@ -180,7 +258,10 @@ def main():
     args.output = args.output.resolve()
     args.output.relative_to(ROOT)
     args.output.mkdir(parents=True, exist_ok=False)
-    numerical = inverse_values(
+    numerical_oracle = (
+        folded_integer_values if args.normalization_folded else inverse_values
+    )
+    numerical = numerical_oracle(
         args.packet_evidence, campaign, args.campaign, args.output
     )
     summaries, schedules, witnesses = [], [], []
@@ -196,7 +277,13 @@ def main():
                 record = dict(
                     layer=call["layer"],
                     input_index=call["input_index"],
-                    **work(call, widths, campaign["settings"]["tile_size"], inverse)
+                    **work(
+                        call,
+                        widths,
+                        campaign["settings"]["tile_size"],
+                        inverse,
+                        folded=args.normalization_folded,
+                    )
                 )
                 records.append(record)
                 if call["input_index"] != args.input_index:
@@ -210,8 +297,14 @@ def main():
                         contract=contract,
                         inverse=inverse,
                         trace=True,
+                        fold_normalization=args.normalization_folded,
                     )
-                    checked = audit(schedule, contract, inverse=inverse)
+                    checked = audit(
+                        schedule,
+                        contract,
+                        inverse=inverse,
+                        fold_normalization=args.normalization_folded,
+                    )
                     checked_packets += checked["checked_packets"]
                     checked_operations += checked["checked_operations"]
                     if (
@@ -275,6 +368,7 @@ def main():
                 contracts=[asdict(c) for c in configurations],
                 panel_width=128,
                 result_vector_bytes=512,
+                normalization_folded=args.normalization_folded,
             ),
             numerical=numerical,
             all_input_work=summaries,
@@ -297,6 +391,8 @@ def main():
                 "Dense-index partial state and complete-block read barriers avoid unsafe compacted in-place expansion",
                 "Final outputs remain dense; no RHS programming-count reduction, capacity gain or energy measurement is inferred",
                 "Fused versus separate partial/bias ALU work are alternatives, not verified device arithmetic",
+                "Known inverse normalization folding changes row rescale exponents, not source decisions, codes, wire bytes or dots; forward source halves remain explicit",
+                "Folded local values use a grouped integer operator; inherited campaign quality may use another arithmetic and is not new integer whole-model evidence",
             ]
         ),
     )
