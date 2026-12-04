@@ -67,9 +67,29 @@ def run(args):
                     "int8-padded-size": call["hypothetical_padded_int8_scale_bytes"],
                 }
                 if "lossless_bf16_exponent32" in call:
-                    formats["lossless-bf16-exponent32-counted"] = call[
-                        "lossless_bf16_exponent32"
-                    ]["encoded_bytes"]
+                    packed = call["lossless_bf16_exponent32"]
+                    formats["lossless-bf16-exponent32-counted"] = packed[
+                        "encoded_bytes"
+                    ]
+                    formats["lossless-bf16-sequential-counted"] = packed[
+                        "encoded_bytes"
+                    ] - 4 * (packed["groups"] + 1)
+                    channels = call["shape"][-1]
+                    formats["lossless-bf16-sequential-with-plane-index-counted"] = (
+                        formats["lossless-bf16-sequential-counted"]
+                        + 4 * ((channels + 127) // 128 + 1)
+                    )
+                if "conditional_source_bytes" in call:
+                    packed = call["conditional_source_bytes"]
+                    formats["selected-source-compact"] = packed["compact_total_bytes"]
+                    formats["selected-source-padded"] = packed["padded_total_bytes"]
+                    controls = call["source_record"]["lossless_fine8_counts"]
+                    formats["lossless-fine8-signed-width32-counted"] = controls[
+                        "signed_width32_bytes"
+                    ]
+                    formats["lossless-fine8-base-delta32-counted"] = controls[
+                        "base_delta32_bytes"
+                    ]
                 for name, size in formats.items():
                     grouped[call["layer"]][name].append(size)
             for layer, formats in grouped.items():
@@ -112,6 +132,7 @@ def run(args):
                 "Reserved workspace is a sensitivity, not a proved minimum or a realizable schedule",
                 "Fit counts exclude unspecified descriptors, port conflicts and simultaneous allocation lifetimes",
                 "Storage groups may differ from physical output width and receiving K; bridging them needs an explicit schedule",
+                "Sequential BF16 removes cell offsets; optional producerN128 plane-index bytes are counted separately. The generic stream roundtrips finite patterns, but arbitrary views/banks and access cycles are unproved",
             ],
         },
     )
