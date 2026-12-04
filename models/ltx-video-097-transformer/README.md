@@ -41,3 +41,10 @@ the proposed POT grid. Charged 16-byte control accesses give 24.14% less
 feedback traffic; uncoalesced 512-byte control accesses erase the gain.
 A synthetic nonbinary-rescale stress falls back entirely. This is neither
 a full-layer hardware trace nor evidence of full-network quantization quality.
+
+[Metadata-cache replay](../../reports/2026-12-04-accumulator-metadata-locality.md)
+shows why the access assumption matters: the sample's entire 512-byte control
+working set can remain resident across K steps. Modeled original feedback
+then falls 24.91%. Synthetic expansion with conflicting access removes the
+gain; sufficient cache or sequential coalescing retains it. Expanded records
+are repeated samples, not additional measured network rows.
