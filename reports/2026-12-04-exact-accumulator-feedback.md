@@ -77,7 +77,7 @@ result depends on arithmetic structure; it does not apply to arbitrary scales.
 An internal accumulator can retain state and require zero SRAM feedback.
 The candidate cannot beat that feedback count. Its relevance requires a real
 capacity, ordering or port limitation that makes external feedback necessary.
-The sampled final output occupies only 64 or 256 KiB; the experiment does not
+The sampled final output occupies only 64 KiB; the experiment does not
 prove a full-layer spill requirement. A codec after a fixed FP32 array-output
 port also leaves that port unchanged.
 

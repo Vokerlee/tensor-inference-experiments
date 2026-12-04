@@ -65,7 +65,7 @@ Fewer accesses help only if their cost exceeds these additional components.
 
 The numerical reference materializes partials, but hardware need not do so.
 Retaining one sampled N128 panel across four rows needs 2 KiB of FP32 state;
-the whole sampled output is 64 or 256 KiB. Internal accumulation can write
+the whole sampled output is 64 KiB for every call. Internal accumulation can write
 each final vector only once. External SRAM accumulation instead incurs
 read/modify/write feedback. Neither choice is free: capacity, ports, reuse
 distance, dependency latency and arithmetic order determine legality.
