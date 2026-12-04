@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "full-residency-20261204/operand-traces.npz",
+      "archive": "full-residency-20261204/operand-traces.npz",
+      "bytes": 116964,
+      "sha256": "da12c579c974e0de37f1bf00b2e49b267e1c18c04858a13e2ba00801da1f470b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "full-residency-20261204.log",
+      "archive": "full-residency-20261204.log",
+      "bytes": 43,
+      "sha256": "35c9c520aba77454ead217687e8ab85eeae58dfc2fb23b1830c10620906a9015",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "ltx-realistic-native-projections-20261202/report.json",
+      "archive": "ltx-realistic-native-projections-20261202/report.json",
+      "bytes": 221656,
+      "sha256": "a11e56e4e4f25c4ac67c90fa3aff9b37b0b95c552ba21c069f119970e4ea2ce5",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
