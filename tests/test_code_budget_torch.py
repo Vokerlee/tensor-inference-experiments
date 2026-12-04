@@ -60,3 +60,26 @@ def test_storage_group_can_differ_from_later_linear_reduction_group():
     assert a["groups"] == 2 and b["groups"] == 1
     assert torch.equal(fine, source)
     assert not torch.equal(coarse, source)
+
+
+def test_precision_families_respect_actual_stored_source_error_and_keep_state():
+    source = torch.randn(4, 384, generator=torch.Generator().manual_seed(37))
+    for mapping in ("linear", "shift"):
+        for exponent in (2, 3, 4):
+            _, record, arrays = transform(
+                source,
+                POLICIES[f"{mapping}468-t{exponent}"],
+                group=128,
+                storage_diagnostics=True,
+            )
+            assert record["fp64_diagnostic_poststore_budget_violations"] == 0
+            assert (
+                record["coarse4_groups"] + record["coarse6_groups"]
+                == record["coarse_groups"]
+            )
+            assert sum(record["selected_width_values"].values()) == source.numel()
+            assert arrays["budget_family"].shape == (
+                4,
+                3,
+                8 if mapping == "linear" else 7,
+            )
