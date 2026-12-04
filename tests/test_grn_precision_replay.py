@@ -62,3 +62,43 @@ def test_independent_current_trajectory_matches_all_operator_outputs_and_traces(
     assert seen == list(mlps)
     assert expected.numpy().tobytes() == actual.numpy().tobytes()
     assert native_before.numpy().tobytes() == native_after.numpy().tobytes()
+
+
+def test_shape_hybrid_can_select_different_operators_in_one_actual_graph():
+    torch.manual_seed(261205)
+    model = (
+        torch.nn.Sequential(
+            GlobalResponseNormMlp(8, 32, 8), GlobalResponseNormMlp(8, 32, 16)
+        )
+        .eval()
+        .requires_grad_(False)
+    )
+    for layer in model:
+        layer.grn.weight.uniform_(-0.9, 0.9)
+        layer.grn.bias.uniform_(-0.5, 0.5)
+    x = torch.randn(1, 5, 8, 8)
+    mlps = dict(model.named_children())
+    bank, _ = prepare(mlps)
+    independent = {}
+    for name, layer in mlps.items():
+        q, s, w = independent_prepare(layer.fc2.weight.numpy())
+        offset = functional.linear(
+            layer.grn.bias, torch.from_numpy(w), layer.fc2.bias
+        ).numpy()
+        independent[name] = q, s, w, offset
+    calls, arrays, seen = [], {}, []
+    with torch.inference_mode():
+        with changed_mlps(mlps, bank, "shape-hybrid4", calls, arrays):
+            expected = model(x)
+
+        def verify(name, actual, trace):
+            row = calls[len(seen)]
+            assert row["effective_case"] == actual["effective_case"]
+            assert row["output_identity"] == actual["output_identity"]
+            seen.append(name)
+
+        with changed(mlps, independent, "shape-hybrid4", verify):
+            actual = model(x)
+    assert [row["effective_case"] for row in calls] == ["early8-w", "bf16-post8"]
+    assert expected.numpy().tobytes() == actual.numpy().tobytes()
+    assert seen == list(mlps)

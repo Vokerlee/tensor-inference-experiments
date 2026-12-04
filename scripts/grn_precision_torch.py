@@ -27,6 +27,7 @@ CASES = (
     "bf16-post8",
     "early8-a",
     "early8-w",
+    "shape-hybrid4",
 )
 
 
@@ -102,6 +103,10 @@ def receive(values, layer, pair, case):
     ):
         raise ValueError("one CPU FP32 NHWC source required")
     x = values.numpy()
+    requested = case
+    if case == "shape-hybrid4":
+        rows = int(np.prod(x.shape[:-1]))
+        case = "early8-w" if rows >= 4 * len(pair.fixed.values) else "bf16-post8"
     g = values.norm(p=2, dim=layer.grn.spatial_dim, keepdim=True)
     early = source(x, "raw8") if case.startswith("early") else None
     # No current normalization gain is used by the early source encoder.
@@ -207,6 +212,8 @@ def receive(values, layer, pair, case):
         ),
         no_rows_compacted=True,
     )
+    if requested == "shape-hybrid4":
+        record.update(requested_case=requested, effective_case=case, shape_threshold=4)
     return result, record, trace
 
 

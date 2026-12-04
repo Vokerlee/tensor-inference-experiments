@@ -125,6 +125,7 @@ def first_receiver_check(case, record, gain_parent, post_parent):
         return None
     gain = json.loads(gain_parent.read_text())["calls"][0]
     post = json.loads(post_parent.read_text())["calls"][0]
+    case = record.get("effective_case", case)
     assert record["layer"] == gain["layer"] == post["layer"]
     if case == "weights8":
         expected = gain["fixed_reference_identity"]
@@ -200,6 +201,8 @@ def run(args):
             source_group=256,
             output_panel=128,
             trace_chunk_images=5,
+            shape_hybrid_threshold=4,
+            shape_hybrid_rule="early8-w if M>=4*N else bf16-post8; prespecified scalar-work proxy, not target-cost optimum",
         ),
         weights=dict(
             format="static per-output/K256 symmetric W8, upward FP32 steps; no duplicate checkpoint/codebank",
