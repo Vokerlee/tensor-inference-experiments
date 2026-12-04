@@ -174,7 +174,7 @@ quality, source-traffic reduction, statistical PRNG independence or energy.
 A [local receiver diagnostic](../../reports/statistics/2026-12-04-projection-scale-error-alignment)
 uses48 sampled rows from12 native calls at the default161-frame512×704 geometry.
 With fixed W8/POT receiving weights, a contained linear source grid reduces
-ideal activation-output error relative to POT in all48 rows, but reduces total
+ideal activation-output error relative to POT in all 48 rows, but reduces total
 error relative to native weights in only42. Six rows lose part of the previous
 weight/activation error compensation. After declared INT32 K256 partials, FP32
 rescaling, bias and BF16 storage, the corresponding counts are44 and43.
@@ -184,3 +184,18 @@ quality result. The first/last block selection, branch gates, receiving arithmet
 and native/fixed-weight references must remain explicit when reusing the finding.
 The diagnostic report is archived; its full-resolution parent arrays are currently
 local and are not supplied by the earlier small-input public evidence capsule.
+
+## Native-source storage dispersion, 2026-12-04
+
+The [packed source-storage capsule](../../reports/statistics/2026-12-04-bf16-source-storage)
+contains all 288 sampled receiver calls from the default-sized native trajectory.
+A max-relative eleven-bit reference preserves containing integer RNE codes, but
+quantizer-only storage changes fractional observers. Optional BF16 escapes
+restore the original source exactly.
+
+Escape density differs sharply: self-attention output sources have 0.852% escaped
+values and save 21.011% losslessly; FFN output sources have 13.497% escapes and
+save 8.375%. These measurements describe the declared 32-value cells and one input,
+not universal activation distributions. Headers, uint32 cell offsets and escapes
+are included. A wider range, another cell shape or a calibrated lossless baseline
+could change the ranking. There is no model-quality or physical-energy claim.
