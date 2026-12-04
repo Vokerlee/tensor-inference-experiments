@@ -21,7 +21,7 @@ class Packet:
     def __post_init__(self):
         if (
             self.elements < 1
-            or self.bits not in (4, 8, 16, 32)
+            or self.bits not in (4, 6, 8, 16, 32)
             or min(self.scale_bytes, self.header_bytes) < 0
         ):
             raise ValueError(
