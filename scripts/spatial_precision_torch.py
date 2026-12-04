@@ -1,0 +1,193 @@
+"""CPU whole-model wrapper for spatial source precision and row compaction.
+
+Only retained coefficient rows enter the pointwise Linear. Torch multiplies
+reconstructed FP32 operands with prepared W8 weights; this is a quality oracle,
+not an INT32 accumulator, packed execution or accelerator performance model.
+"""
+
+from contextlib import contextmanager
+
+import numpy as np
+import torch
+import torch.nn.functional as functional
+
+from spatial_precision import (
+    dequantize,
+    haar,
+    join_tiles,
+    select_inverse_budget,
+    split_tiles,
+)
+
+
+CASES = (
+    "native",
+    "weights8",
+    "basis-raw",
+    "pot8",
+    "linear8",
+    "linear6",
+    "fixed84-linear",
+    "auto-t4",
+    "auto-t3",
+    "auto-t2",
+)
+
+
+def spatial_linear(values, weight, bias, case, *, size=4):
+    if (
+        values.device.type != "cpu"
+        or values.dtype != torch.float32
+        or values.ndim != 4
+        or len(values) != 1
+    ):
+        raise ValueError("a CPU FP32 batch-one NHWC receiver required")
+    if case not in CASES or case == "native":
+        raise ValueError("an explicit non-native numerical control required")
+    source = values.detach().numpy()[0]
+    h, w, channels = source.shape
+    outputs = weight.shape[0]
+    rows = h * w
+    trace = {}
+    if case == "weights8":
+        output = functional.linear(values, weight, bias)
+        widths = np.full((rows,), 32, np.uint8)
+        kept, edge_rows, source_adds, inverse_adds = rows, rows, 0, 0
+        code_bits = rows * channels * 32
+    elif case in ("pot8", "linear8", "linear6"):
+        bits = 6 if case == "linear6" else 8
+        kind = "pot" if case == "pot8" else "linear"
+        restored = dequantize(source, bits, kind=kind)
+        output = functional.linear(torch.from_numpy(restored)[None], weight, bias)
+        widths = np.full((rows,), bits, np.uint8)
+        kept, edge_rows, source_adds, inverse_adds = rows, rows, 0, 0
+        code_bits = rows * channels * bits
+    else:
+        blocks, hh, ww = split_tiles(source, size)
+        edge_mask = np.ones((h, w), bool)
+        edge_mask[:hh, :ww] = False
+        edge_rows = int(edge_mask.sum())
+        if len(blocks):
+            if case.startswith("auto-t"):
+                selection = select_inverse_budget(blocks, tolerance_bits=int(case[6:]))
+                coefficients, widths = selection.values, selection.widths
+                trace["input_amplitude"] = selection.amplitude
+                trace["real_inverse_error_bound"] = selection.inverse_error_bound
+            else:
+                coefficients = haar(blocks)
+                widths = np.full(
+                    (len(blocks), size * size),
+                    32 if case == "basis-raw" else 4,
+                    np.uint8,
+                )
+                if case == "fixed84-linear":
+                    low = dequantize(coefficients, 4, kind="linear")
+                    low[:, 0, 0] = dequantize(coefficients[:, 0, 0], 8, kind="linear")
+                    coefficients = low
+                    widths[:, 0] = 8
+            active = widths.ravel() > 0
+            encoded = coefficients.reshape(-1, channels)
+            transformed_output = np.zeros((len(encoded), outputs), np.float32)
+            # Selection precedes the only receiver multiplication. No receiver
+            # products, labels or counterfactual outputs inform the decision.
+            transformed_output[active] = functional.linear(
+                torch.from_numpy(np.ascontiguousarray(encoded[active])), weight, None
+            ).numpy()
+            interior = haar(
+                transformed_output.reshape(len(blocks), size, size, outputs),
+                inverse=True,
+            )
+            result = np.empty((h, w, outputs), np.float32)
+            result[:hh, :ww] = join_tiles(interior, hh, ww)
+            kept = int(active.sum()) + edge_rows
+            interior_bits = int(widths.sum()) * channels
+            source_adds = sum(
+                2 * (size >> level) ** 2 * channels * len(blocks)
+                for level in range(size.bit_length() - 1)
+            )
+            inverse_adds = source_adds // channels * outputs
+        else:
+            widths = np.empty((0, size * size), np.uint8)
+            result = np.empty((h, w, outputs), np.float32)
+            kept, interior_bits, source_adds, inverse_adds = edge_rows, 0, 0, 0
+        edge_bits = 32 if case == "basis-raw" else 8
+        if edge_rows:
+            edge = source[edge_mask]
+            if case != "basis-raw":
+                edge = dequantize(
+                    edge, 8, kind="linear" if case == "fixed84-linear" else "pot"
+                )
+            result[edge_mask] = functional.linear(
+                torch.from_numpy(np.ascontiguousarray(edge)), weight, None
+            ).numpy()
+        output = torch.from_numpy(result)[None]
+        if bias is not None:
+            output = output + bias
+        code_bits = interior_bits + edge_rows * channels * edge_bits
+    trace["widths"] = widths
+    if not torch.isfinite(output).all():
+        raise ValueError("nonfinite spatial receiver output")
+    record = dict(
+        shape=[h, w, channels, outputs],
+        dense_rows=rows,
+        retained_rows=kept,
+        direct_edge_rows=edge_rows,
+        dense_mathematical_macs=rows * channels * outputs,
+        retained_mathematical_macs=kept * channels * outputs,
+        dense_k256_n128_products=rows
+        * ((channels + 255) // 256)
+        * 256
+        * ((outputs + 127) // 128)
+        * 128,
+        retained_k256_n128_products=kept
+        * ((channels + 255) // 256)
+        * 256
+        * ((outputs + 127) // 128)
+        * 128,
+        logical_code_bytes=(code_bits + 7) // 8,
+        hypothetical_scale_bytes_int16=(
+            0
+            if case in ("weights8", "basis-raw")
+            else kept * ((channels + 255) // 256) * 2
+        ),
+        hypothetical_mode_bytes=(
+            (widths.size * 2 + 7) // 8 if case.startswith("auto-t") else 0
+        ),
+        source_transform_adds=source_adds,
+        inverse_transform_adds=inverse_adds,
+        valid_final_fp32_bytes=rows * outputs * 4,
+        buffered_raw_tile_bytes=(
+            min(size, h) * min(size, w) * channels * 4 if source_adds else 0
+        ),
+        width_counts={
+            str(bits): int(np.count_nonzero(widths == bits))
+            for bits in (0, 4, 6, 8, 32)
+        },
+    )
+    return output, record, trace
+
+
+@contextmanager
+def changed_linears(layers, bank, case, records, arrays, *, size=4):
+    originals = {name: layer.forward for name, layer in layers.items()}
+
+    def replace(name, layer):
+        def forward(values):
+            weight = layer.weight if case == "basis-raw" else bank[name]
+            output, record, trace = spatial_linear(
+                values, weight, layer.bias, case, size=size
+            )
+            prefix = f"call{len(records):04d}"
+            records.append(dict(layer=name, trace_prefix=prefix, **record))
+            arrays.update({prefix + "-" + key: value for key, value in trace.items()})
+            return output
+
+        return forward
+
+    try:
+        for name, layer in layers.items():
+            layer.forward = replace(name, layer)
+        yield
+    finally:
+        for name, layer in layers.items():
+            layer.forward = originals[name]
