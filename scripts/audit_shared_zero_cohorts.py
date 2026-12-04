@@ -17,6 +17,13 @@ from experiment_evidence import save_report, source_provenance
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def rne(values):
+    lower = np.floor(values)
+    fraction = values - lower
+    increment = (fraction > 0.5) | ((fraction == 0.5) & (lower % 2 == 1))
+    return lower + increment
+
+
 def load_arrays(report):
     path = (ROOT / report["arrays"]).resolve()
     path.relative_to(ROOT)
@@ -45,16 +52,27 @@ def main():
         raise ValueError("parent report digest changed")
     with load_arrays(capture["calls"][0]) as data:
         source = data["source"].astype(np.float64)
+        weight = data["weight_kn"].astype(np.float64)
         native, bias = data["native_output"], data["bias"]
     with load_arrays(baseline) as data:
         qw, old_codes = data["qw"].astype(np.int64), data["qa"]
         old_exponents, old_reference = data["exponents"][..., 0], data["reference"]
-    maximum = np.max(np.abs(source.reshape(len(source), -1, 256)), axis=-1)
-    fraction, old_ea = np.frexp(maximum / 127)
+    old_maximum = np.max(np.abs(source.reshape(len(source), -1, 256)), axis=-1)
+    fraction, old_ea = np.frexp(old_maximum / 127)
     old_ea -= fraction == 0.5
-    old_ea = np.where(maximum > 0, old_ea, 0)
+    old_ea = np.where(old_maximum > 0, old_ea, 0)
     ew = old_exponents - old_ea
     assert np.all(ew == ew[:1])
+    grid = evidence.get("settings", {}).get("source_group", 256)
+    unified = grid != 256
+    maximum = np.max(np.abs(source.reshape(len(source), -1, grid)), axis=-1)
+    if unified:
+        assert grid == source.shape[1]
+        weight_step = np.exp2(np.ceil(np.log2(np.max(np.abs(weight)) / 127)))
+        assert np.max(np.abs(weight)) <= 127 * weight_step
+        assert np.max(np.abs(weight)) > 127 * weight_step / 2
+        qw = rne(weight / weight_step).astype(np.int64)
+        ew = np.full_like(old_exponents, int(np.log2(weight_step)))
     checked_cohorts = checked_codes = checked_outputs = 0
     with load_arrays(evidence) as data:
         for record in evidence["records"]:
@@ -66,18 +84,14 @@ def main():
             steps = np.exp2(np.ceil(np.log2(np.where(maximum > 0, maximum / limit, 1))))
             assert np.all(maximum <= limit * steps)
             assert np.all((maximum == 0) | (maximum > limit * steps / 2))
-            scaled = source.reshape(len(source), -1, 256) / steps[..., None]
-            lower = np.floor(scaled)
-            fraction = scaled - lower
-            increment = (fraction > 0.5) | ((fraction == 0.5) & (lower % 2 == 1))
-            independent_codes = (
-                (lower + increment).astype(np.int8).reshape(source.shape)
-            )
+            scaled = source.reshape(len(source), -1, grid) / steps[..., None]
+            independent_codes = rne(scaled).astype(np.int8).reshape(source.shape)
             np.testing.assert_array_equal(independent_codes, codes)
             np.testing.assert_array_equal(
-                np.log2(steps).astype(np.int16) + ew, exponents
+                np.repeat(np.log2(steps).astype(np.int16), grid // 256, axis=1) + ew,
+                exponents,
             )
-            if bits == 8:
+            if bits == 8 and not unified:
                 assert old_codes.tobytes() == codes.tobytes()
                 assert old_reference.tobytes() == output.tobytes()
             else:

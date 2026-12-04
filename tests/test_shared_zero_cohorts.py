@@ -52,3 +52,24 @@ def test_exact_binary_boundary_even_rounding_and_zero_group():
     source[0, 0] = np.nextafter(7.0, np.inf)
     _, exponents = quantize(source, 4)
     assert exponents[0, 0] == 1
+
+
+def test_unified_scale_removes_barrier_with_an_explicit_accuracy_cost():
+    source = np.zeros((4, 768))
+    source[:, :256] = 1
+    source[:, 256:512] = 2
+    source[:, 512:] = 64
+    grouped, _ = quantize(source, 4)
+    unified, exponent = quantize(source, 4, reduction=768)
+    assert np.count_nonzero(grouped) == source.size
+    assert not unified[:, :512].any()
+    total = np.repeat(exponent, 3, axis=1)
+    schedule = census(unified, total, 4)
+    assert schedule["totals"]["scale_compatible_row_blocks"] == 4
+    weights = np.arange(768 * 3).reshape(768, 3) % 255 - 127
+    full = unified.astype(np.int64) @ weights
+    packed = unified[:, 512:].astype(np.int64) @ weights[512:]
+    np.testing.assert_array_equal(full, packed)
+    # Exactness is relative to the unified quantized operator. The original
+    # small values were actually discarded; this is not lossless inference.
+    assert np.sum(np.square(np.ldexp(unified, total[:, :1]) - source)) > 0
