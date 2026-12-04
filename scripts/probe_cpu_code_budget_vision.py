@@ -217,7 +217,7 @@ def run(args):
         weight_bank = None
         if args.weights_int8:
             weight_bank, report["weight_quantization"] = prepare_weights(
-                layers, args.output / "weights8.npz"
+                layers, args.output / "fixed-weight-vectors.npz"
             )
             save_report(target, report)
         labels = (
