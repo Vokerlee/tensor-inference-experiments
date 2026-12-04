@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "winograd-axis-cost-20261204-audit/report.json",
+      "archive": "winograd-axis-cost-20261204-audit/report.json.gz",
+      "source_sha256": "e13eb1ec75fd5be0ec4dfb08e05419bfd8d2e78481b032894c8fb83c96b7ec14",
+      "payload_sha256": "e13eb1ec75fd5be0ec4dfb08e05419bfd8d2e78481b032894c8fb83c96b7ec14",
+      "archive_sha256": "bac03604c9f1f595a7876190670810d3ed0d39dc678df39c77f562eafab08ebe",
+      "source_bytes": 497,
+      "payload_bytes": 497,
+      "archive_bytes": 345,
+      "normalized_fields": []
+    },
+    {
+      "source": "winograd-axis-cost-20261204/report.json",
+      "archive": "winograd-axis-cost-20261204/report.json.gz",
+      "source_sha256": "27879c7a69267befce59d61885ff6be8c88bd3686aa6655b1315034071bc5e19",
+      "payload_sha256": "27879c7a69267befce59d61885ff6be8c88bd3686aa6655b1315034071bc5e19",
+      "archive_sha256": "96e82968396ddd509dbe324342dd6afc49d8da16ed77bea10dfe9e2a948e99f3",
+      "source_bytes": 5325745,
+      "payload_bytes": 5325745,
+      "archive_bytes": 78206,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a985adfe30f9c7e625cff5a7f909462ea535ee11",
+        "dirty": false
+      }
+    },
+    {
+      "source": "winograd-reduction-geometry-20261204-audit/report.json",
+      "archive": "winograd-reduction-geometry-20261204-audit/report.json.gz",
+      "source_sha256": "15fc1a774872d2e711e54fe36bdffc573d54befb6f2b75471508af8d06673eb1",
+      "payload_sha256": "15fc1a774872d2e711e54fe36bdffc573d54befb6f2b75471508af8d06673eb1",
+      "archive_sha256": "e657de54221c2516b7c4c13fb086488853bfbe3fae00d45bdc73ad06edb3deeb",
+      "source_bytes": 408,
+      "payload_bytes": 408,
+      "archive_bytes": 295,
+      "normalized_fields": []
+    },
+    {
+      "source": "winograd-reduction-geometry-20261204/report.json",
+      "archive": "winograd-reduction-geometry-20261204/report.json.gz",
+      "source_sha256": "981a15a865a018e8afa0e73c75d9cdc8348f8da172e7ee6081d5feb6369b3170",
+      "payload_sha256": "981a15a865a018e8afa0e73c75d9cdc8348f8da172e7ee6081d5feb6369b3170",
+      "archive_sha256": "ee1685b8a53d15ab4c4ebbc64b4320c11ac3b08d68abac803978b170b6669792",
+      "source_bytes": 318230,
+      "payload_bytes": 318230,
+      "archive_bytes": 8836,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "eb23e592f86e8830c045e447b1428b9c4d1bc70d",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
