@@ -8,6 +8,7 @@ from timm.layers.grn import GlobalResponseNorm
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from grn_storage_context import evaluate, modified_grns
+from bf16_exponent_storage import encode as encode_exponents
 
 
 def test_unquantized_order_matches_timm_and_context_restores():
@@ -37,3 +38,16 @@ def test_preserved_and_recomputed_modes_use_identical_encoded_source():
     assert (aa["original_g"] == ab["original_g"]).all()
     assert not torch.equal(a, b)
     assert ra["used_original_statistics"] and not rb["used_original_statistics"]
+
+
+def test_bf16_control_has_exact_fraction_bits_and_counts_actual_lossless_codec():
+    torch.manual_seed(31)
+    layer = GlobalResponseNorm(32).eval().requires_grad_(False)
+    source = torch.randn(1, 3, 5, 32)
+    with torch.inference_mode():
+        _, record, arrays = evaluate(source, layer, "bf16-recomputed", sample=True)
+    restored = source.to(torch.bfloat16).float().reshape(-1, 32).numpy()
+    packed = encode_exponents(restored)
+    assert record["lossless_bf16_exponent32"]["encoded_bytes"] == packed.payload_bytes
+    assert record["lossless_bf16_first_input_actual_roundtrip"]
+    assert not (arrays["sample_stored"].view("uint32") & 65535).any()
