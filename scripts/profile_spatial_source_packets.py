@@ -31,7 +31,15 @@ def open_arrays(path, expected):
     return np.load(path, allow_pickle=False)
 
 
-def roundtrip(capture, output, *, drop_order="fixed"):
+def roundtrip(
+    capture,
+    output,
+    *,
+    drop_order="fixed",
+    case="energy-t4",
+    energy_allocator="admission",
+    row_penalty_bytes=0,
+):
     parent = json.loads(capture.read_text())
     if parent["status"] != "complete" or len(parent["calls"]) != 1:
         raise ValueError("complete single native receiver capture required")
@@ -40,9 +48,27 @@ def roundtrip(capture, output, *, drop_order="fixed"):
         _, h, w, k = call["source_shape"]
         source = data["source"].reshape(h, w, k)
     blocks, _, _ = split_tiles(source, 4)
-    selected = select_energy_budget(blocks, tolerance_bits=4, drop_order=drop_order)
-    fine, exponents = quantize(haar(blocks).reshape(-1, k), 8)
-    fine = fine.reshape(len(blocks), 16, k)
+    if case not in (
+        "energy-t4",
+        "energy-t6",
+        "identity-energy-t4",
+        "identity-energy-t6",
+    ):
+        raise ValueError("a supported local energy-budget case required")
+    use_haar = not case.startswith("identity")
+    tolerance = int(case.rsplit("t", 1)[1])
+    selected = select_energy_budget(
+        blocks,
+        tolerance_bits=tolerance,
+        use_haar=use_haar,
+        drop_order=drop_order,
+        allocator=energy_allocator,
+        row_penalty_bytes=row_penalty_bytes,
+    )
+    transformed = haar(blocks) if use_haar else blocks
+    padded = np.pad(transformed.reshape(-1, k), ((0, 0), (0, (-k) % 256)))
+    fine, exponents = quantize(padded, 8)
+    fine = fine[:, :k].reshape(len(blocks), 16, k)
     exponents = exponents.reshape(len(blocks), 16, -1)
     layout = PacketLayout(16, k)
     packets = [
@@ -63,6 +89,31 @@ def roundtrip(capture, output, *, drop_order="fixed"):
     bits_differ = decoded.view(np.uint32) != selected.values.view(np.uint32)
     if np.any(bits_differ & ((decoded != 0) | (selected.values != 0))):
         raise ValueError("nonzero reconstructed coefficient changed bits")
+    joint_arrays, joint_call = {}, None
+    if selected.joint is not None:
+        joint = selected.joint
+        for name in (
+            "errors",
+            "costs",
+            "valid",
+            "low_modes",
+            "high_modes",
+            "low_prices",
+            "high_prices",
+            "evaluations",
+            "positive_evaluations",
+            "boundary_accepted",
+        ):
+            joint_arrays["joint_" + name] = getattr(joint, name)
+        joint_call = dict(
+            shape=[h, w, k, 128],
+            trace_prefix="native",
+            source_allocator="joint",
+            source_row_penalty_bytes=row_penalty_bytes,
+            source_drop_admissions=0,
+            source_order_comparators=0,
+            **joint.inventory(),
+        )
     path = output / "roundtrip.npz"
     np.savez_compressed(
         path,
@@ -77,6 +128,7 @@ def roundtrip(capture, output, *, drop_order="fixed"):
         lower_coefficient_norm=selected.lower_norm,
         upper_coefficient_error=selected.upper_error,
         energy_unit_exponent=selected.unit_exponent,
+        **joint_arrays,
     )
     return dict(
         parent_report=str(capture.relative_to(ROOT)),
@@ -86,7 +138,12 @@ def roundtrip(capture, output, *, drop_order="fixed"):
         source_shape=call["source_shape"],
         tiles=len(blocks),
         drop_order=drop_order,
-        tolerance_bits=4,
+        tolerance_bits=tolerance,
+        case=case,
+        use_haar=use_haar,
+        energy_allocator=energy_allocator,
+        row_penalty_bytes=row_penalty_bytes,
+        joint_call=joint_call,
         ordering=selected.ordering,
         checked_source_values=decoded.size,
         packet_arena_bytes=len(arena),
@@ -97,6 +154,34 @@ def roundtrip(capture, output, *, drop_order="fixed"):
         zero_sign_changes=int(bits_differ.sum()),
         expected_identity=array_identity(selected.values),
         decoded_identity=array_identity(decoded),
+    )
+
+
+def validate_wire_policy(campaign, witness):
+    """Reject a numerical wire witness from another controller or basis."""
+    settings = campaign["settings"]
+    case = witness.get("case", "energy-t4")
+    actual = (
+        witness.get("energy_allocator", "admission"),
+        witness.get("row_penalty_bytes", 0),
+        witness.get("drop_order", "fixed"),
+    )
+    expected = (
+        settings.get("energy_allocator", "admission"),
+        settings.get("row_penalty_bytes", 0),
+        settings.get("drop_order", "fixed"),
+    )
+    if actual != expected or case not in {row["case"] for row in campaign["cases"]}:
+        raise ValueError("packet witness policy does not match model campaign")
+    if witness.get("use_haar", True) != (not case.startswith("identity")):
+        raise ValueError("packet witness basis does not match declared case")
+    if witness.get("tolerance_bits", 4) != int(case.rsplit("t", 1)[1]):
+        raise ValueError("packet witness tolerance does not match declared case")
+    return dict(
+        case=case,
+        energy_allocator=expected[0],
+        row_penalty_bytes=expected[1],
+        drop_order=expected[2],
     )
 
 
@@ -189,17 +274,36 @@ def main():
     parser.add_argument("--capture", type=Path, required=True)
     parser.add_argument("--campaign", type=Path, required=True)
     parser.add_argument("--drop-order", choices=METHODS, default="fixed")
+    parser.add_argument(
+        "--case",
+        choices=("energy-t4", "energy-t6", "identity-energy-t4", "identity-energy-t6"),
+        default="energy-t4",
+    )
+    parser.add_argument(
+        "--energy-allocator", choices=("admission", "joint"), default="admission"
+    )
+    parser.add_argument("--row-penalty-bytes", type=int, default=0)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     parent = json.loads(args.campaign.read_text())
-    if parent["settings"].get("drop_order", "fixed") != args.drop_order:
-        parser.error("native wire control must declare the campaign's drop order")
+    validate_wire_policy(
+        parent,
+        dict(
+            case=args.case,
+            energy_allocator=args.energy_allocator,
+            row_penalty_bytes=args.row_penalty_bytes,
+            drop_order=args.drop_order,
+            tolerance_bits=int(args.case.rsplit("t", 1)[1]),
+            use_haar=not args.case.startswith("identity"),
+        ),
+    )
     provenance = source_provenance(
         ROOT,
         (
             Path(__file__).name,
             "spatial_source_packet.py",
             "spatial_energy_budget.py",
+            "spatial_joint_modes.py",
             "bounded_row_order.py",
             "spatial_precision.py",
             "integer_packet_budget.py",
@@ -213,7 +317,15 @@ def main():
     args.output = args.output.resolve()
     args.output.relative_to(ROOT)
     args.output.mkdir(parents=True, exist_ok=False)
-    native = roundtrip(args.capture.resolve(), args.output, drop_order=args.drop_order)
+    native = roundtrip(
+        args.capture.resolve(),
+        args.output,
+        drop_order=args.drop_order,
+        case=args.case,
+        energy_allocator=args.energy_allocator,
+        row_penalty_bytes=args.row_penalty_bytes,
+    )
+    validate_wire_policy(parent, native)
     campaign = price_campaign(args.campaign.resolve())
     save_report(
         args.output / "report.json",
