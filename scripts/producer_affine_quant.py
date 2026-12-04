@@ -13,11 +13,12 @@ import numpy as np
 
 
 def pack_codes(codes, bits):
+    if type(bits) is not int or not 1 <= bits <= 8:
+        raise ValueError("a signed storage width from one to eight required")
     shift = 1 << (bits - 1)
     if (
         codes.dtype != np.int8
         or codes.ndim != 2
-        or not 2 <= bits <= 8
         or codes.shape[-1] % 8
         or np.any(codes < -shift)
         or np.any(codes.astype(np.int16) >= shift)
