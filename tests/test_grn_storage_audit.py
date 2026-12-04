@@ -11,6 +11,65 @@ from array_evidence_audit import array_identity
 from audit_grn_storage import check_call
 
 
+def family_fixture(policy="shift468-t3"):
+    import torch
+    from timm.layers.grn import GlobalResponseNorm
+    from grn_storage_context import evaluate
+
+    torch.manual_seed(307)
+    layer = GlobalResponseNorm(384).eval().requires_grad_(False)
+    source = torch.randn(1, 3, 5, 384)
+    with torch.inference_mode():
+        _, record, arrays = evaluate(
+            source, layer, "recomputed", group=128, policy_name=policy, sample=True
+        )
+    record["array_keys"] = {key: key for key in arrays}
+    return record, arrays
+
+
+@pytest.mark.parametrize(
+    "policy",
+    [
+        "fine8",
+        "uniform4",
+        "uniform6",
+        "uniform-shift4",
+        "uniform-shift6",
+        "linear468-t3",
+        "shift468-t3",
+        "prune2-t3",
+        "hybrid4-prune2-t3",
+    ],
+)
+def test_source_queries_and_byte_counts_have_an_independent_audit(policy):
+    record, arrays = family_fixture(policy)
+    assert check_call(record, arrays) == set(arrays)
+
+
+@pytest.mark.parametrize(
+    "field", ["mask", "statistics", "sample", "bytes", "histogram"]
+)
+def test_rehashed_source_poison_is_rejected(field):
+    record, arrays = family_fixture()
+    if field == "mask":
+        arrays["source_coarse"][0] ^= 1
+    elif field == "statistics":
+        arrays["source_budget_family"][0, 0, 0] ^= 1
+    elif field == "sample":
+        arrays["sample_stored"][0, 0] += np.float32(0.1)
+    elif field == "bytes":
+        record["conditional_source_bytes"]["plane_offset_bytes"] += 4
+    else:
+        record["source_record"]["lossless_fine8_counts"]["signed_width_histogram"][
+            0
+        ] += 1
+    record["array_identities"] = {
+        key: array_identity(value) for key, value in arrays.items()
+    }
+    with pytest.raises(ValueError):
+        check_call(record, arrays)
+
+
 def test_changed_normalization_ratio_cannot_hide_behind_updated_identity():
     state = np.ones((1, 1, 1, 32), dtype=np.float32)
     arrays = {
