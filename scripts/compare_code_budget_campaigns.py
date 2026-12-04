@@ -43,6 +43,7 @@ def run(args):
             "grn_storage": "none",
             "grn_storage_group": 256,
             "grn_storage_policy": "fine8",
+            "sample_offset_per_class": 0,
             **evidence["settings"],
         }
         settings.pop("cases")

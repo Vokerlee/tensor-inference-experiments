@@ -11,7 +11,6 @@ from contextlib import ExitStack, nullcontext
 import json
 from pathlib import Path
 import platform
-import random
 import resource
 
 import numpy as np
@@ -28,8 +27,14 @@ from array_evidence_audit import array_identity, digest
 from array_shards import ArrayShardWriter
 from code_budget_torch import POLICIES, modified_linears
 from code_budget_weights import fixed_weights, prepare_weights
-from experiment_evidence import local_checkpoint, save_report, source_provenance
+from experiment_evidence import (
+    complete_report,
+    local_checkpoint,
+    save_report,
+    source_provenance,
+)
 from grn_storage_context import MODES as GRN_MODES, STORAGE_POLICIES, modified_grns
+from vision_sample_indices import select as select_image_indices
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = (
@@ -78,24 +83,12 @@ def load_model():
     )
 
 
-def load_images(transform, per_class):
+def load_images(transform, per_class, *, offset=0):
     cache = Path.home() / ".cache/tensor-inference-experiments/datasets"
     dataset = Imagenette(cache, split="val", size="160px", download=False)
     categories = ViT_B_16_Weights.IMAGENET1K_V1.meta["categories"]
     targets = [categories.index(names[0]) for names in dataset.classes]
-    generator = random.Random(20261122)
-    indices = []
-    for label in range(10):
-        available = [
-            i for i, (_, target) in enumerate(dataset._samples) if target == label
-        ]
-        generator.shuffle(available)
-        # Match the established split rule: reserve first eight for diagnostics.
-        selected = available[8 : 8 + per_class]
-        if len(selected) != per_class:
-            raise ValueError("insufficient cached class images")
-        indices.extend(selected)
-    generator.shuffle(indices)
+    indices = select_image_indices(dataset._samples, per_class, offset=offset)
     images, labels, manifest = [], [], []
     for index in indices:
         path, target = dataset._samples[index]
@@ -145,6 +138,7 @@ def run(args):
     torch.set_num_interop_threads(1)
     if (
         args.per_class < 1
+        or args.sample_offset_per_class < 0
         or args.per_class > 100
         or any(c not in POLICIES for c in args.cases)
         or len(set(args.cases)) != len(args.cases)
@@ -153,7 +147,27 @@ def run(args):
             "bounded positive sample count and unique known cases required"
         )
     model, transform, configuration, checkpoint = load_model()
-    images, targets, manifest = load_images(transform, args.per_class)
+    images, targets, manifest = load_images(
+        transform, args.per_class, offset=args.sample_offset_per_class
+    )
+    disjoint = None
+    if args.disjoint_from:
+        reference = complete_report(args.disjoint_from)
+        old = reference["dataset"]["manifest"]
+        if (
+            {v["path"] for v in old} & {v["path"] for v in manifest}
+            or {v["sha256"] for v in old} & {v["sha256"] for v in manifest}
+            or {v["processed_identity"]["sha256"] for v in old}
+            & {v["processed_identity"]["sha256"] for v in manifest}
+        ):
+            raise ValueError("requested holdout overlaps the reference image manifest")
+        disjoint = {
+            "campaign": args.disjoint_from.name,
+            "report_sha256": digest(args.disjoint_from / "report.json"),
+            "reference_images": len(old),
+            "overlap_paths_or_file_hashes": 0,
+            "overlap_processed_hashes": 0,
+        }
     layers = {
         name: layer
         for name, layer in model.named_modules()
@@ -191,6 +205,7 @@ def run(args):
                 "array_shards.py",
                 "packet_source_torch.py",
                 "integer_packet_budget.py",
+                "vision_sample_indices.py",
             ),
         ),
         "checkpoint": checkpoint,
@@ -211,6 +226,7 @@ def run(args):
         },
         "settings": {
             "samples_per_class": args.per_class,
+            "sample_offset_per_class": args.sample_offset_per_class,
             "group": 256,
             "cases": args.cases,
             "weights_int8": args.weights_int8,
@@ -236,6 +252,8 @@ def run(args):
         ],
     }
     target = args.output / "report.json"
+    if disjoint:
+        report["dataset"]["disjoint_from"] = disjoint
     save_report(target, report)
     logits_by_case = {}
     try:
@@ -365,6 +383,8 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--per-class", type=int, default=2)
+    parser.add_argument("--sample-offset-per-class", type=int, default=0)
+    parser.add_argument("--disjoint-from", type=Path)
     parser.add_argument("--cases", nargs="+", default=list(DEFAULT_CASES))
     parser.add_argument("--weights-int8", action="store_true")
     parser.add_argument("--array-shard-images", type=int, default=0)
