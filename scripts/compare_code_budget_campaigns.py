@@ -28,6 +28,18 @@ def run(args):
             "dataset": evidence["dataset"],
             "environment": evidence["environment"],
         }
+        settings = {
+            "weights_int8": False,
+            "grn_storage": "none",
+            **evidence["settings"],
+        }
+        settings.pop("cases")
+        variant = None
+        if args.variant_setting:
+            if args.variant_setting not in settings:
+                raise ValueError("variant setting is missing from a campaign")
+            variant = settings.pop(args.variant_setting)
+        identity["settings_except_declared_variant"] = settings
         if common is not None and identity != common:
             raise ValueError(
                 "campaign checkpoint, inputs or arithmetic environment differs"
@@ -41,9 +53,11 @@ def run(args):
                 "audit_sha256": digest(audit_dir / "report.json"),
             }
         )
+        if not set(args.controls).issubset(c["case"] for c in evidence["cases"]):
+            raise ValueError("declared control missing from campaign")
         for case in evidence["cases"]:
             name = case["case"]
-            if name in ("original", "fine8"):
+            if name in args.controls:
                 value = arrays(campaign, case)["logits"]
                 if name in controls:
                     if value.tobytes() != controls[name].tobytes():
@@ -65,6 +79,7 @@ def run(args):
                 {
                     "campaign": campaign.name,
                     "case": name,
+                    "variant": variant,
                     "top1_correct": case["vs_native"]["top1_correct"],
                     "samples": audit["samples"],
                     "native_prediction_agreement": case["vs_native"][
@@ -86,6 +101,18 @@ def run(args):
                         "poststore_budget_violations"
                     ],
                     "summary_array_bytes_constructed": totals["summary_array_bytes"],
+                    "grn_calls": len(case.get("grn_calls", [])),
+                    "grn_original_fp32_bytes": sum(
+                        c["original_fp32_bytes"] for c in case.get("grn_calls", [])
+                    ),
+                    "grn_compact_int8_scale_bytes": sum(
+                        c["hypothetical_compact_int8_scale_bytes"]
+                        for c in case.get("grn_calls", [])
+                    ),
+                    "grn_bf16_exponent32_counted_bytes": sum(
+                        c.get("lossless_bf16_exponent32", {}).get("encoded_bytes", 0)
+                        for c in case.get("grn_calls", [])
+                    ),
                 }
             )
     args.output.mkdir(parents=True, exist_ok=False)
@@ -103,6 +130,8 @@ def run(args):
         "scope": __doc__,
         "inputs": inputs,
         "repeated_controls": repeated,
+        "controls": args.controls,
+        "variant_setting": args.variant_setting,
         "rows": rows,
         "limitations": [
             "Audits inherit model execution and source-level decisions",
@@ -126,6 +155,8 @@ def main():
     parser.add_argument("--evidence", type=Path, nargs="+", required=True)
     parser.add_argument("--audit", type=Path, nargs="+", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--controls", nargs="+", default=["original", "fine8"])
+    parser.add_argument("--variant-setting")
     run(parser.parse_args())
 
 
