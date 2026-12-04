@@ -20,6 +20,7 @@ from spatial_inverse_program import compile_inverse, evaluate
 from spatial_inverse_schedule import Contract, receiver
 from spatial_inverse_schedule_audit import audit
 from spatial_precision import haar
+from profile_spatial_source_packets import validate_wire_policy
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -249,6 +250,8 @@ def main():
             "spatial_precision.py",
             "spatial_precision_torch.py",
             "spatial_energy_budget.py",
+            "spatial_joint_modes.py",
+            "profile_spatial_source_packets.py",
             "bounded_row_order.py",
             "spatial_source_packet.py",
             "cpu_int8_matrix.py",
@@ -269,6 +272,14 @@ def main():
         campaign["dataset"]["manifest"]
     ):
         parser.error("complete campaign and in-range selected input required")
+    packet_parent = json.loads(args.packet_evidence.read_text())
+    if packet_parent["saved_mode_costs"]["parent_report_sha256"] != digest(
+        args.campaign
+    ):
+        parser.error("packet ledger must reference the same model campaign")
+    native_policy = validate_wire_policy(campaign, packet_parent["native_roundtrip"])
+    if native_policy["case"].startswith("identity"):
+        parser.error("the local inverse numerical witness requires a Haar case")
     configurations = [
         Contract(product_latency=p, inverse_lanes=l, inverse_latency=d, buffers=b)
         for p, l, d, b in itertools.product(
@@ -395,6 +406,13 @@ def main():
                 result_vector_bytes=512,
                 normalization_folded=args.normalization_folded,
                 source_drop_order=campaign["settings"].get("drop_order", "fixed"),
+                source_energy_allocator=campaign["settings"].get(
+                    "energy_allocator", "admission"
+                ),
+                source_row_penalty_bytes=campaign["settings"].get(
+                    "row_penalty_bytes", 0
+                ),
+                native_wire_policy=native_policy,
             ),
             numerical=numerical,
             all_input_work=summaries,
