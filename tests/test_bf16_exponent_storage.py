@@ -9,6 +9,28 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from bf16_exponent_storage import GROUPS, decode, encode
+from bf16_exponent_storage import decode_stream, encode_stream
+
+
+def test_sequential_stream_preserves_every_finite_signed_pattern_without_offsets():
+    raw = np.arange(65536, dtype=np.uint32)
+    raw = raw[(raw & 32767) < 0x7F80]
+    source = (raw.reshape(-1, 32) << 16).view(np.float32)
+    stream = encode_stream(source)
+    indexed = encode(source)
+    assert stream.payload_bytes == indexed.payload_bytes - indexed.offsets.nbytes
+    assert decode_stream(stream).tobytes() == source.tobytes()
+
+
+def test_sequential_tail_stream_is_strict_and_can_expand():
+    source = np.full((2, 32), np.float32(2**-126))
+    source[:, -1] = np.float32(2**120)
+    stream = encode_stream(source)
+    assert stream.payload_bytes > source.size * 2
+    assert decode_stream(stream).tobytes() == source.tobytes()
+    for bad in (stream.payload[:-1], np.r_[stream.payload, np.uint8(0)]):
+        with pytest.raises(ValueError, match="truncated|trailing"):
+            decode_stream(replace(stream, payload=bad))
 
 
 @pytest.mark.parametrize("group", GROUPS)
