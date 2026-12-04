@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 
 from array_evidence_audit import array_identity, digest
+from bounded_row_order import METHODS
 from experiment_evidence import save_report, source_provenance
 from shared_zero_cohorts import quantize
 from spatial_energy_budget import select_energy_budget
@@ -30,7 +31,7 @@ def open_arrays(path, expected):
     return np.load(path, allow_pickle=False)
 
 
-def roundtrip(capture, output):
+def roundtrip(capture, output, *, drop_order="fixed"):
     parent = json.loads(capture.read_text())
     if parent["status"] != "complete" or len(parent["calls"]) != 1:
         raise ValueError("complete single native receiver capture required")
@@ -39,7 +40,7 @@ def roundtrip(capture, output):
         _, h, w, k = call["source_shape"]
         source = data["source"].reshape(h, w, k)
     blocks, _, _ = split_tiles(source, 4)
-    selected = select_energy_budget(blocks, tolerance_bits=4)
+    selected = select_energy_budget(blocks, tolerance_bits=4, drop_order=drop_order)
     fine, exponents = quantize(haar(blocks).reshape(-1, k), 8)
     fine = fine.reshape(len(blocks), 16, k)
     exponents = exponents.reshape(len(blocks), 16, -1)
@@ -71,6 +72,11 @@ def roundtrip(capture, output):
         expected_coefficients=selected.values,
         packet_arena=np.frombuffer(arena, np.uint8),
         packet_directory=np.frombuffer(offsets, np.uint8),
+        drop_indices=selected.drop_indices,
+        omission_upper_error=selected.omission_upper,
+        lower_coefficient_norm=selected.lower_norm,
+        upper_coefficient_error=selected.upper_error,
+        energy_unit_exponent=selected.unit_exponent,
     )
     return dict(
         parent_report=str(capture.relative_to(ROOT)),
@@ -79,6 +85,9 @@ def roundtrip(capture, output):
         arrays_sha256=digest(path),
         source_shape=call["source_shape"],
         tiles=len(blocks),
+        drop_order=drop_order,
+        tolerance_bits=4,
+        ordering=selected.ordering,
         checked_source_values=decoded.size,
         packet_arena_bytes=len(arena),
         directory_valid_bytes=len(offsets),
@@ -179,8 +188,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--capture", type=Path, required=True)
     parser.add_argument("--campaign", type=Path, required=True)
+    parser.add_argument("--drop-order", choices=METHODS, default="fixed")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    parent = json.loads(args.campaign.read_text())
+    if parent["settings"].get("drop_order", "fixed") != args.drop_order:
+        parser.error("native wire control must declare the campaign's drop order")
     provenance = source_provenance(
         ROOT,
         (
@@ -200,7 +213,7 @@ def main():
     args.output = args.output.resolve()
     args.output.relative_to(ROOT)
     args.output.mkdir(parents=True, exist_ok=False)
-    native = roundtrip(args.capture.resolve(), args.output)
+    native = roundtrip(args.capture.resolve(), args.output, drop_order=args.drop_order)
     campaign = price_campaign(args.campaign.resolve())
     save_report(
         args.output / "report.json",
