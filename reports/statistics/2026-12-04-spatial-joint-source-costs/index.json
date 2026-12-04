@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "spatial-joint-p0-packets-20261204/report.json",
+      "archive": "spatial-joint-p0-packets-20261204/report.json.gz",
+      "source_sha256": "01dc52181507299b65b53ac13c3527cdaa9ba5827b970f9e6b9fccce8cbe329b",
+      "payload_sha256": "01dc52181507299b65b53ac13c3527cdaa9ba5827b970f9e6b9fccce8cbe329b",
+      "archive_sha256": "7573cec6444c77b537f9f394f21a9918afee1cea258ce28776c39f87b6416590",
+      "source_bytes": 4223675,
+      "payload_bytes": 4223675,
+      "archive_bytes": 111658,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fc75311f01e4e8800201ca4ebce6741e7c3e0df1",
+        "dirty": false
+      }
+    },
+    {
+      "source": "spatial-joint-p0-receiver-20261204/report.json",
+      "archive": "spatial-joint-p0-receiver-20261204/report.json.gz",
+      "source_sha256": "8f36ebee19c1410d565af79ed84dd489c2f55a215727ffc4f2a70d2060519a3e",
+      "payload_sha256": "8f36ebee19c1410d565af79ed84dd489c2f55a215727ffc4f2a70d2060519a3e",
+      "archive_sha256": "9811c79f2c5c9f82176cdcc934e66bdb9454103459bbe87caa1cd2d3b5687f45",
+      "source_bytes": 8372530,
+      "payload_bytes": 8372530,
+      "archive_bytes": 205782,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fc75311f01e4e8800201ca4ebce6741e7c3e0df1",
+        "dirty": false
+      }
+    },
+    {
+      "source": "spatial-joint-p0-wire-audit-20261204/report.json",
+      "archive": "spatial-joint-p0-wire-audit-20261204/report.json.gz",
+      "source_sha256": "0b4b818c7a56ad52e2710818dbcdd8c146feea072984476c6df4ed070e65886a",
+      "payload_sha256": "0b4b818c7a56ad52e2710818dbcdd8c146feea072984476c6df4ed070e65886a",
+      "archive_sha256": "ae8f38180f31c8bc1ead21b9bc66081ecc97b96b91ef6ba2bf08693e5aa08525",
+      "source_bytes": 4009,
+      "payload_bytes": 4009,
+      "archive_bytes": 1269,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fc75311f01e4e8800201ca4ebce6741e7c3e0df1",
+        "dirty": false
+      }
+    },
+    {
+      "source": "spatial-joint-p1536-packets-20261204/report.json",
+      "archive": "spatial-joint-p1536-packets-20261204/report.json.gz",
+      "source_sha256": "401b3390826e39bc2f201c5a26984e0d149e5adf26a47eee2bf5bce0f014e6a3",
+      "payload_sha256": "401b3390826e39bc2f201c5a26984e0d149e5adf26a47eee2bf5bce0f014e6a3",
+      "archive_sha256": "e79334d2e6ec4757f356e9a11d42ff6ebc9a8a6cd1c72acf09d11e22363cb3db",
+      "source_bytes": 4223681,
+      "payload_bytes": 4223681,
+      "archive_bytes": 112144,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fc75311f01e4e8800201ca4ebce6741e7c3e0df1",
+        "dirty": false
+      }
+    },
+    {
+      "source": "spatial-joint-p1536-receiver-20261204/report.json",
+      "archive": "spatial-joint-p1536-receiver-20261204/report.json.gz",
+      "source_sha256": "d024f799e307520683885f85bb2c5b692e95bbbb1b75ff93d2abc193fd9377f0",
+      "payload_sha256": "d024f799e307520683885f85bb2c5b692e95bbbb1b75ff93d2abc193fd9377f0",
+      "archive_sha256": "011b682aa49154ec478dc7350741ed5f6bac83f64c7aad803266669cd9f4a8bc",
+      "source_bytes": 8371860,
+      "payload_bytes": 8371860,
+      "archive_bytes": 223650,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fc75311f01e4e8800201ca4ebce6741e7c3e0df1",
+        "dirty": false
+      }
+    },
+    {
+      "source": "spatial-joint-p1536-wire-audit-20261204/report.json",
+      "archive": "spatial-joint-p1536-wire-audit-20261204/report.json.gz",
+      "source_sha256": "ed601b907998fa33d8c7503cf54a27333922d47fe435f368c3e448c9cf462c1b",
+      "payload_sha256": "ed601b907998fa33d8c7503cf54a27333922d47fe435f368c3e448c9cf462c1b",
+      "archive_sha256": "69fec29df625c87b1d9993c1bfcc994e92a875fef7941de772d96fceca761f94",
+      "source_bytes": 4011,
+      "payload_bytes": 4011,
+      "archive_bytes": 1264,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fc75311f01e4e8800201ca4ebce6741e7c3e0df1",
+        "dirty": false
+      }
+    },
+    {
+      "source": "spatial-joint-source-obligation-public-audit-20261204/report.json",
+      "archive": "spatial-joint-source-obligation-public-audit-20261204/report.json.gz",
+      "source_sha256": "e33ac443fa227ec0478424b4fa20427f95fc555f3605b9262783adaafa2eba06",
+      "payload_sha256": "e33ac443fa227ec0478424b4fa20427f95fc555f3605b9262783adaafa2eba06",
+      "archive_sha256": "8e09d97abfd0862821ca725e3fdd6db4345cbf77e76b7d034aa15ddaff01084e",
+      "source_bytes": 37312,
+      "payload_bytes": 37312,
+      "archive_bytes": 4153,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "48d57fddbd3ee980d01537b0716fb4defc890a03",
+        "dirty": false
+      }
+    },
+    {
+      "source": "spatial-joint-source-obligations-20261204/report.json",
+      "archive": "spatial-joint-source-obligations-20261204/report.json.gz",
+      "source_sha256": "9d4ae1e8a38d051e98a6687d48bf1d2a8bb1b64cce8b5d2034925befa1929b09",
+      "payload_sha256": "9d4ae1e8a38d051e98a6687d48bf1d2a8bb1b64cce8b5d2034925befa1929b09",
+      "archive_sha256": "19f537f4253b98f31f6cd8bd3899f8068b6da704660afeb4b82ca69f04cd73db",
+      "source_bytes": 24866443,
+      "payload_bytes": 24866443,
+      "archive_bytes": 696072,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "916669400c59d8849436c3a848b013445de50fed",
+        "dirty": false
+      }
+    },
+    {
+      "source": "spatial-joint-p0-receiver-20261204/schedule-witnesses.json",
+      "archive": "spatial-joint-p0-receiver-20261204/schedule-witnesses.json.gz",
+      "source_sha256": "854949d7471f395b0ef4e5a4ab8a4e041f4de098cbae749d201ee1fd551432ca",
+      "payload_sha256": "854949d7471f395b0ef4e5a4ab8a4e041f4de098cbae749d201ee1fd551432ca",
+      "archive_sha256": "5b75e321db1aef55cc5c57624469ee6e7da24dfc1d0204ba8496d59a3896fede",
+      "source_bytes": 1001866,
+      "payload_bytes": 1001866,
+      "archive_bytes": 60526,
+      "normalized_fields": []
+    },
+    {
+      "source": "spatial-joint-p1536-receiver-20261204/schedule-witnesses.json",
+      "archive": "spatial-joint-p1536-receiver-20261204/schedule-witnesses.json.gz",
+      "source_sha256": "05e3bffab4c0ebb55984d6d99e487e91493b960a0deb9fc5f81740d6551f8e97",
+      "payload_sha256": "05e3bffab4c0ebb55984d6d99e487e91493b960a0deb9fc5f81740d6551f8e97",
+      "archive_sha256": "1c4229c914652610c0830c749eeeefbf984008c80246a310d06db2e38e3e0298",
+      "source_bytes": 954984,
+      "payload_bytes": 954984,
+      "archive_bytes": 60460,
+      "normalized_fields": []
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
