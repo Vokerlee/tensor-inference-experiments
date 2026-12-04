@@ -8,9 +8,10 @@ inventories, not demonstrated physical transfers or energy savings.
 ## Reference and scope
 
 The retained parent uses four receiving projections in the LTX-Video 0.9.7
-transformer: self-attention output and FFN input projections in the first and
+transformer: self-attention output and FFN output projections in the first and
 last blocks. Three sampled denoising invocations and four rows per call give
-12 calls. RNE and one stochastic-rounding variant are two arithmetic controls,
+12 calls. The receivers use (K, N)=(4096, 4096) and (16384, 4096)
+respectively; `ff.net.2` contracts the FFN hidden dimension. RNE and one stochastic-rounding variant are two arithmetic controls,
 not independent media or model samples. These transformer results are separate
 from the decoder's Winograd geometry.
 

@@ -9,13 +9,14 @@ The current codec experiment reuses sampled arrays; it does not rerun this
 complete generation or load model weights.
 
 Four projections, in the first and last blocks, cover self-attention output
-and FFN input. Three invocations at steps 0, 24 and 49 contribute four sampled
-rows per projection. All use K4096 and output width 4096 or 16384, with a
-proposed K256/N128 INT8/POT reference. RNE and one stochastic-rounding draw
+and FFN output (the `ff.net.2` contraction). Three invocations at steps 0, 24 and 49 contribute four sampled
+rows per projection. The self-attention receiver has K=4096, N=4096; the
+FFN receiver has K=16384, N=4096. Both use a proposed K256/N128 INT8/POT
+reference. Their reductions therefore contain 16 and 64 K groups respectively. RNE and one stochastic-rounding draw
 are distinct arithmetic controls, not independent prompts.
 
 In this capture, 76–93% of self-attention-output partial vectors and 98–100%
-of FFN-input vectors fit signed INT16. This is a property of the sampled
+of FFN-output vectors fit signed INT16. This is a property of the sampled
 quantized dot products and scales, not a universal transformer rule or a
 whole-model operator-energy distribution. No partial vector is all zero.
 
