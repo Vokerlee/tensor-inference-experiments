@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "spatial-joint-comparison-20261204/report.json",
+      "archive": "spatial-joint-comparison-20261204/report.json.gz",
+      "source_sha256": "f6a97f1b3a441f41e797409f333344cc079c8f917aed9dbae5300706a69f404d",
+      "payload_sha256": "f6a97f1b3a441f41e797409f333344cc079c8f917aed9dbae5300706a69f404d",
+      "archive_sha256": "0f985d3d322171812b1c636b5f3390c00dce7ad9a339d80fddf424925b1e54a1",
+      "source_bytes": 200621,
+      "payload_bytes": 200621,
+      "archive_bytes": 22207,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "be09fd7101595efa482c56ac0760e7803a09441d",
+        "dirty": false
+      }
+    },
+    {
+      "source": "spatial-joint-model-audit-20261204/report.json",
+      "archive": "spatial-joint-model-audit-20261204/report.json.gz",
+      "source_sha256": "a13471194c7478fcf7f79eb184128f3c5c738666869311efcbe4b7b39af8f504",
+      "payload_sha256": "a13471194c7478fcf7f79eb184128f3c5c738666869311efcbe4b7b39af8f504",
+      "archive_sha256": "7f790cd91de1c35bf1ce9c4879eed8ab8a8871b9769a84b1bf548a4327397f6c",
+      "source_bytes": 36591055,
+      "payload_bytes": 36591055,
+      "archive_bytes": 1072474,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "be09fd7101595efa482c56ac0760e7803a09441d",
+        "dirty": false
+      }
+    },
+    {
+      "source": "spatial-joint-p0-100-20261204/report.json",
+      "archive": "spatial-joint-p0-100-20261204/report.json.gz",
+      "source_sha256": "51159aca5e8e0c78ba1d22106a84ec91b7a30020e26361136b765063f8ca09cc",
+      "payload_sha256": "51159aca5e8e0c78ba1d22106a84ec91b7a30020e26361136b765063f8ca09cc",
+      "archive_sha256": "7463fb9eee96ae74e0194c49490e2d427066edb9d03848353e581cd6900f0f8b",
+      "source_bytes": 14269276,
+      "payload_bytes": 14269276,
+      "archive_bytes": 451762,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "be09fd7101595efa482c56ac0760e7803a09441d",
+        "dirty": false
+      }
+    },
+    {
+      "source": "spatial-joint-p0-200-20261204/report.json",
+      "archive": "spatial-joint-p0-200-20261204/report.json.gz",
+      "source_sha256": "1ba5ee78f1e1451ad57dfdc0cd1124f6cb9faec01500bb47d6e1740ccde33718",
+      "payload_sha256": "1ba5ee78f1e1451ad57dfdc0cd1124f6cb9faec01500bb47d6e1740ccde33718",
+      "archive_sha256": "60173497d1910f381fc6ccc90303e7d25a8110d07a9c3c5960a3f2f432236473",
+      "source_bytes": 28493729,
+      "payload_bytes": 28493729,
+      "archive_bytes": 892317,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "be09fd7101595efa482c56ac0760e7803a09441d",
+        "dirty": false
+      }
+    },
+    {
+      "source": "spatial-joint-p1536-100-20261204/report.json",
+      "archive": "spatial-joint-p1536-100-20261204/report.json.gz",
+      "source_sha256": "ccae53c45113504f734b0fbcfc7b27efcefe78e063441ce7aba2bc94f649759f",
+      "payload_sha256": "ccae53c45113504f734b0fbcfc7b27efcefe78e063441ce7aba2bc94f649759f",
+      "archive_sha256": "8ac7c3123bb1274d0aeb29d14ba9cb37991d824e0bed443980a171a7dfde9d9e",
+      "source_bytes": 14290959,
+      "payload_bytes": 14290959,
+      "archive_bytes": 496580,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "be09fd7101595efa482c56ac0760e7803a09441d",
+        "dirty": false
+      }
+    },
+    {
+      "source": "spatial-joint-p1536-200-20261204/report.json",
+      "archive": "spatial-joint-p1536-200-20261204/report.json.gz",
+      "source_sha256": "6b25ceac831c6bb042e09eaf35b290c9bde506c46ace1d51914f19bdafee451b",
+      "payload_sha256": "6b25ceac831c6bb042e09eaf35b290c9bde506c46ace1d51914f19bdafee451b",
+      "archive_sha256": "d2d2296833ce717cffcffae3c2466d7042404dbcf87e9b9ba6c438522c66f69f",
+      "source_bytes": 28536845,
+      "payload_bytes": 28536845,
+      "archive_bytes": 980197,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "be09fd7101595efa482c56ac0760e7803a09441d",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

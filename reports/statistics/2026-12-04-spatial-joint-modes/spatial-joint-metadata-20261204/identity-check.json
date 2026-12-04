@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "checks": [
+    {
+      "campaign": "spatial-joint-p0-100-20261204",
+      "parent": "results/spatial-direct-odd100-20261204/report.json",
+      "report_sha256": "51159aca5e8e0c78ba1d22106a84ec91b7a30020e26361136b765063f8ca09cc",
+      "parent_sha256": "fa516897991ba45f4466bdf46551c711505c362459b7b77b132e0ab360f0f835",
+      "native_arrays_bit_identical": true,
+      "checkpoint_dataset_geometry_weights_identical": true
+    },
+    {
+      "campaign": "spatial-joint-p0-200-20261204",
+      "parent": "results/spatial-direct-odd200-20261204/report.json",
+      "report_sha256": "1ba5ee78f1e1451ad57dfdc0cd1124f6cb9faec01500bb47d6e1740ccde33718",
+      "parent_sha256": "17c94664f7c3c6dabb373cdf5db2cc3f1a7acbb0ad352113da1dee26faed11b0",
+      "native_arrays_bit_identical": true,
+      "checkpoint_dataset_geometry_weights_identical": true
+    },
+    {
+      "campaign": "spatial-joint-p1536-100-20261204",
+      "parent": "results/spatial-direct-odd100-20261204/report.json",
+      "report_sha256": "ccae53c45113504f734b0fbcfc7b27efcefe78e063441ce7aba2bc94f649759f",
+      "parent_sha256": "fa516897991ba45f4466bdf46551c711505c362459b7b77b132e0ab360f0f835",
+      "native_arrays_bit_identical": true,
+      "checkpoint_dataset_geometry_weights_identical": true
+    },
+    {
+      "campaign": "spatial-joint-p1536-200-20261204",
+      "parent": "results/spatial-direct-odd200-20261204/report.json",
+      "report_sha256": "6b25ceac831c6bb042e09eaf35b290c9bde506c46ace1d51914f19bdafee451b",
+      "parent_sha256": "17c94664f7c3c6dabb373cdf5db2cc3f1a7acbb0ad352113da1dee26faed11b0",
+      "native_arrays_bit_identical": true,
+      "checkpoint_dataset_geometry_weights_identical": true
+    }
+  ]
+}
