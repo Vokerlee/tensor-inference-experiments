@@ -1,12 +1,13 @@
 """Bounded CPU whole-model screen of activation budgets on cached vision data.
 
-Weights stay fixed FP32; only MLP Linear operands change. This is a numerical
+Only MLP Linear operands change. Optional fixed INT8 weight vectors are
+reconstructed as FP32, with a separate weights-only control. This is a numerical
 control, not low-bit execution, engine timing or accelerator energy evaluation.
 No checkpoint or dataset download is performed.
 """
 
 import argparse
-from contextlib import nullcontext
+from contextlib import ExitStack, nullcontext
 import json
 from pathlib import Path
 import platform
@@ -24,6 +25,7 @@ from torchvision.models import ViT_B_16_Weights
 
 from array_evidence_audit import array_identity, digest
 from code_budget_torch import POLICIES, modified_linears
+from code_budget_weights import fixed_weights, prepare_weights
 from experiment_evidence import local_checkpoint, save_report, source_provenance
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -166,6 +168,7 @@ def run(args):
             (
                 "probe_cpu_code_budget_vision.py",
                 "code_budget_torch.py",
+                "code_budget_weights.py",
                 "integer_precision_budget.py",
                 "linear_pair_storage.py",
                 "experiment_evidence.py",
@@ -192,12 +195,13 @@ def run(args):
             "samples_per_class": args.per_class,
             "group": 256,
             "cases": args.cases,
+            "weights_int8": args.weights_int8,
         },
         "eligible_layers": list(layers),
         "cases": [],
         "limitations": [
             "Small fixed ten-class subset, not full ImageNet accuracy or statistical significance",
-            "Complete model runs; modifications cover MLP Linear activation operands only, with unchanged FP32 weights",
+            "Complete model runs; modifications cover MLP Linear operands only; native convolution, bias, norm and head arithmetic remains",
             "Reconstructed FP32 operands and Torch kernels, not packed low-bit execution or the custom engine",
             "Integer bounds concern additional real source error relative to a fine INT8 query on each current input",
             "They do not certify original-source, receiving output or final network error; FP32 store is checked diagnostically",
@@ -210,17 +214,31 @@ def run(args):
     save_report(target, report)
     logits_by_case = {}
     try:
-        for label in ("original", *args.cases):
+        weight_bank = None
+        if args.weights_int8:
+            weight_bank, report["weight_quantization"] = prepare_weights(
+                layers, args.output / "weights8.npz"
+            )
+            save_report(target, report)
+        labels = (
+            ("original", "weights8", *args.cases)
+            if weight_bank
+            else ("original", *args.cases)
+        )
+        for label in labels:
             calls, choices, outputs = [], {}, []
             case = {"case": label, "status": "running", "calls": calls}
             report["cases"].append(case)
             save_report(target, report)
             context = (
                 nullcontext()
-                if label == "original"
+                if label in ("original", "weights8")
                 else modified_linears(layers, POLICIES[label], calls, choices)
             )
-            with context:
+            with ExitStack() as stack:
+                if weight_bank and label != "original":
+                    stack.enter_context(fixed_weights(layers, weight_bank))
+                stack.enter_context(context)
                 for index in range(len(images)):
                     first = len(calls)
                     outputs.append(model(images[index : index + 1]).numpy().copy())
@@ -250,6 +268,11 @@ def run(args):
                 vs_fine8=(
                     metrics(logits, targets, logits_by_case["fine8"])
                     if "fine8" in logits_by_case
+                    else None
+                ),
+                vs_weights8=(
+                    metrics(logits, targets, logits_by_case["weights8"])
+                    if "weights8" in logits_by_case
                     else None
                 ),
             )
@@ -290,6 +313,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--per-class", type=int, default=2)
     parser.add_argument("--cases", nargs="+", default=list(DEFAULT_CASES))
+    parser.add_argument("--weights-int8", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     run(parser.parse_args())
 
