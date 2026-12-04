@@ -24,6 +24,7 @@ def main():
     parser.add_argument("--capture", type=Path, required=True)
     parser.add_argument("--baseline", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--unified-range", action="store_true")
     args = parser.parse_args()
     provenance = source_provenance(
         ROOT,
@@ -58,13 +59,19 @@ def main():
         raise ValueError("arithmetic baseline changed")
     with np.load(path, allow_pickle=False) as data:
         old_codes, old_reference = data["qa"], data["reference"]
-    prepared, ew = fixed_weight(weight)
     m, k = source.shape
     if weight.shape != (k, 128):
         raise ValueError("one valid N128 receiver panel required")
+    grid = k if args.unified_range else 256
+    prepared, ew = fixed_weight(weight, group=grid)
+    ew = np.repeat(ew, grid // 256, axis=0)
+    qw_full = np.rint(prepared / np.repeat(np.exp2(ew), 256, axis=0))
+    if args.unified_range and k * 127**2 >= 2**24:
+        raise ValueError("unified exact integer FP32 replay needs a bounded K")
     records, retained = [], {}
     for bits in (8, 6, 4):
-        codes, ea = quantize(source, bits)
+        codes, ea = quantize(source, bits, reduction=grid)
+        ea = np.repeat(ea, grid // 256, axis=1)
         exponents = ea + ew[:, 0]
         output = np.zeros((m, 128), np.float32)
         for group, start in enumerate(range(0, k, 256)):
@@ -75,9 +82,13 @@ def main():
                 raise ValueError("integer oracle failed")
             output += np.ldexp(dot.astype(np.float32), exponents[:, group, None])
         output += bias
-        if bits == 8 and (
-            codes.tobytes() != old_codes.tobytes()
-            or output.tobytes() != old_reference.tobytes()
+        if (
+            bits == 8
+            and not args.unified_range
+            and (
+                codes.tobytes() != old_codes.tobytes()
+                or output.tobytes() != old_reference.tobytes()
+            )
         ):
             raise ValueError("A8 baseline changed")
         retained[f"codes{bits}"] = codes
@@ -86,6 +97,28 @@ def main():
         rows = [
             census(codes, exponents, size) for size in (1, 4, 16, 32, 128, 512, 4096, m)
         ]
+        if args.unified_range:
+            for schedule in rows:
+                if schedule["cohort_rows"] not in (16, 128):
+                    continue
+                replay = np.zeros_like(output)
+                for cohort in schedule["cohorts"]:
+                    start = cohort["start"]
+                    end = start + cohort["rows"]
+                    active = np.flatnonzero(np.any(codes[start:end] != 0, axis=0))
+                    for left in range(0, len(active), 256):
+                        columns = active[left : left + 256]
+                        dot = (
+                            codes[start:end][:, columns].astype(np.float64)
+                            @ qw_full[columns]
+                        )
+                        replay[start:end] += np.ldexp(
+                            dot.astype(np.float32), exponents[start:end, :1]
+                        )
+                replay += bias
+                if replay.tobytes() != output.tobytes():
+                    raise ValueError("unified common-mask packed replay changed output")
+                schedule["packed_replay_matches_bytes"] = True
         records.append(
             dict(
                 bits=bits,
@@ -112,6 +145,7 @@ def main():
             status="complete",
             scope=__doc__,
             **provenance,
+            settings=dict(source_group=grid, weight_group=grid, physical_reduction=256),
             capture_report_sha256=digest(args.capture),
             baseline_report_sha256=digest(args.baseline),
             arrays=str(path.relative_to(ROOT)),
