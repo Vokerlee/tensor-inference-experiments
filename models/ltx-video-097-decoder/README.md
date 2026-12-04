@@ -199,3 +199,11 @@ save 8.375%. These measurements describe the declared 32-value cells and one inp
 not universal activation distributions. Headers, uint32 cell offsets and escapes
 are included. A wider range, another cell shape or a calibrated lossless baseline
 could change the ranking. There is no model-quality or physical-energy claim.
+
+An [uncalibrated exponent-window control](../../reports/statistics/2026-12-04-bf16-storage-baselines)
+changes the aggregate ranking on exactly those source rows. At 32 values per
+cell it saves 14.410% losslessly versus 10.902% for ranks. Self-attention output
+sources still favor ranks (21.011% versus 15.604%), whereas FFN sources favor
+exponents (14.112% versus 8.375%). Increasing the exponent cell to 256 values
+raises its storage saving to 21.897%, with different access granularity. These
+are packed-byte measurements on one input, not a hardware energy ranking.
