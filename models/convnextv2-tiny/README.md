@@ -131,3 +131,12 @@ All recorded statistics and states remain in verified bounded NPZ shards;
 all source/model audits pass, along with79 affected tests. The largest new
 container is23.15MiB, and bounded CPU runs needed at most1231MiB RSS. Chunking
 preserves evidence and limits host memory; it is not target hardware tiling.
+
+[Complete receiver-row state comparison](../../reports/2026-12-04-full-row-accumulator.md)
+captures all 9,216 rows of stage1/block0 FC2 at configured 768px input, using
+128 valid output columns. All 4,608 nonterminal cohorts fit the tested exact
+INT24 representation. Ordinary FP16 halves logical feedback with very small
+additional local error, making it a necessary stronger baseline. This one-image
+native CPU capture is separate from the task evaluations above; no storage
+policy is installed in its network trajectory. Raw data and independent audit
+are preserved with exact scope and source hashes.
