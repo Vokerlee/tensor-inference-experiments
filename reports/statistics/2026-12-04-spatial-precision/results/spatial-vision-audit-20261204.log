@@ -1,0 +1,8 @@
+Running as unit: phd-spatial-evidence-audit-20261204.service; invocation ID: 1b2690f08c2b453ebec10913a78c157d
+24120 calls audited; overlaps [{'first': 'spatial-vision20-20261204', 'second': 'spatial-energy20-20261204', 'shared_input_hashes': 20}, {'first': 'spatial-vision20-20261204', 'second': 'spatial-vision100-20261204', 'shared_input_hashes': 0}, {'first': 'spatial-energy20-20261204', 'second': 'spatial-vision100-20261204', 'shared_input_hashes': 0}]
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 5.674s
+CPU time consumed: 5.730s
+Memory peak: 580.0K
+Memory swap peak: 0B
