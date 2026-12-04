@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-12-04T14:54:55.197739+00:00",
+  "source": "a096cfb779ad7be6083bf88c6bf27ad1f51b507f",
+  "primary": "ascending energy-t4",
+  "secondary": "leading-bit energy-t4",
+  "baselines": [
+    "native",
+    "direct POT6",
+    "fixed energy-t4"
+  ],
+  "samples_per_class": 20,
+  "sample_offset_per_class": 50,
+  "total_inputs": 200,
+  "tile_size": 4,
+  "products": "cpu-int8 with folded inverse",
+  "selection_basis": "Development100: primary80correct/97agreement,10.57%wholeMACskip; coarse80/96,10.50%; check task/byte/compute tradeoff, no target-energy claim",
+  "no_tuning": "No new tolerance, selected layer or model/weight changes on holdout. Same constantt4 for allcases; inputs disjoint from this spatial-order development, not claimed unseen by all earlier research."
+}
