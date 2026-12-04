@@ -189,6 +189,8 @@ def run(args):
                 "experiment_evidence.py",
                 "array_evidence_audit.py",
                 "array_shards.py",
+                "packet_source_torch.py",
+                "integer_packet_budget.py",
             ),
         ),
         "checkpoint": checkpoint,
