@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "quad-accumulator-20261204/call000-rne-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call000-rne-nonbinary-rescale-stress.npz",
+      "bytes": 122049,
+      "sha256": "ba0c216b4e0c41cecfc1be3c2f777c1078b51d56565d6a8a3d01f78d3f1e6d03",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call000-rne-original.npz",
+      "archive": "quad-accumulator-20261204/call000-rne-original.npz",
+      "bytes": 98442,
+      "sha256": "853b3ef33ead11b850e54dc5c7083dce1620cf22df4acaa224500f3aa2874e17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call000-sr16-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call000-sr16-nonbinary-rescale-stress.npz",
+      "bytes": 122110,
+      "sha256": "4095d62b0512ea299629d585fc4ce896a00664a1af1e066cf563fd1946332ad1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call000-sr16-original.npz",
+      "archive": "quad-accumulator-20261204/call000-sr16-original.npz",
+      "bytes": 98404,
+      "sha256": "8c010e4f61a51145f756d02c0edb60f2523bc6624c0d986352919cb38843eff4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call001-rne-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call001-rne-nonbinary-rescale-stress.npz",
+      "bytes": 121412,
+      "sha256": "426b46c163269ecdcc32fa63a0b2defadb2586b27c77a8b4e7645da9b7880848",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call001-rne-original.npz",
+      "archive": "quad-accumulator-20261204/call001-rne-original.npz",
+      "bytes": 97476,
+      "sha256": "fa063b26533efb2a50a4cc29a0bbea85585aaaf2226f2a9681bfaba79ef32a18",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call001-sr16-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call001-sr16-nonbinary-rescale-stress.npz",
+      "bytes": 121482,
+      "sha256": "6281f9c2dac01c542220226e407363186f839e2b36affbed7f41da371accbca5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call001-sr16-original.npz",
+      "archive": "quad-accumulator-20261204/call001-sr16-original.npz",
+      "bytes": 97458,
+      "sha256": "cf299d4475239a4463e995232607f1559584b239a0db89790a0ba5e00f66bc57",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call002-rne-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call002-rne-nonbinary-rescale-stress.npz",
+      "bytes": 121541,
+      "sha256": "038027fb07ee38104a31abfa841115b675556dbde7b36066b85a327656cf8190",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call002-rne-original.npz",
+      "archive": "quad-accumulator-20261204/call002-rne-original.npz",
+      "bytes": 97829,
+      "sha256": "2b969e4cbef49373a9b86a96bb1d36d6ecb8fbd80324fc2b77613708b121a2b0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call002-sr16-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call002-sr16-nonbinary-rescale-stress.npz",
+      "bytes": 121437,
+      "sha256": "f4c82ebc7e482a1dff8dabd218ea35f540d6e744bdb3c6caacee93dabe888f7a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call002-sr16-original.npz",
+      "archive": "quad-accumulator-20261204/call002-sr16-original.npz",
+      "bytes": 97755,
+      "sha256": "0380f5afe698b534c267b05c9e0ffa242df2e4b12dcb27d77240bad859c13d19",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call003-rne-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call003-rne-nonbinary-rescale-stress.npz",
+      "bytes": 123855,
+      "sha256": "0144bdb70675153c5481839583025fe0c3478d5aa36f02e397c78cec00482271",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call003-rne-original.npz",
+      "archive": "quad-accumulator-20261204/call003-rne-original.npz",
+      "bytes": 104604,
+      "sha256": "de06c98f6df3157a1a579ea7095bb56f74035485b7050a337cb39c6a1c503a3d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call003-sr16-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call003-sr16-nonbinary-rescale-stress.npz",
+      "bytes": 123868,
+      "sha256": "cc31d48f699a371354c314e9f65209dd1b27542b88729ee3dc89ac73d96b3abc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call003-sr16-original.npz",
+      "archive": "quad-accumulator-20261204/call003-sr16-original.npz",
+      "bytes": 104571,
+      "sha256": "a93dbbce05b9fbd8840a93734aba0f2ba39703484d05daeead99f4360aa6e55c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call004-rne-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call004-rne-nonbinary-rescale-stress.npz",
+      "bytes": 123758,
+      "sha256": "d653e3868f73623390da0e488aa8acc79a0faed1281ddaac9a1f44ebe4cef422",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call004-rne-original.npz",
+      "archive": "quad-accumulator-20261204/call004-rne-original.npz",
+      "bytes": 104884,
+      "sha256": "79d53b47fbb75442f171998ceb91407ea18c7fe7ca62687d24ecb25053c7b8b6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call004-sr16-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call004-sr16-nonbinary-rescale-stress.npz",
+      "bytes": 123747,
+      "sha256": "2ce572676a8313ea3c90068e32006c536ccdb9282fe8e0e3700905174414e4a9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call004-sr16-original.npz",
+      "archive": "quad-accumulator-20261204/call004-sr16-original.npz",
+      "bytes": 105010,
+      "sha256": "19dcba3f419f2e50ff505942bf175da24c77d3b847afc470751d5876273ddda7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call005-rne-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call005-rne-nonbinary-rescale-stress.npz",
+      "bytes": 123481,
+      "sha256": "0d1f9e234e41f72a20e29f09cca6d3b06e59b72802e86a28462ff7b1e6b97c85",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call005-rne-original.npz",
+      "archive": "quad-accumulator-20261204/call005-rne-original.npz",
+      "bytes": 105763,
+      "sha256": "0ddc90398b56d65cec23d608df435667e4248cc451b83b0d6bd262427df87b09",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call005-sr16-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call005-sr16-nonbinary-rescale-stress.npz",
+      "bytes": 123400,
+      "sha256": "dfda07ed1d983056fc87ceb6b3b9ae83c90da12e4a4ed28fa0b55d873715468e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call005-sr16-original.npz",
+      "archive": "quad-accumulator-20261204/call005-sr16-original.npz",
+      "bytes": 105845,
+      "sha256": "514cdc6fea5740318120cd990ceae04a9cba35a46bc3649c414712d35fce44fd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call006-rne-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call006-rne-nonbinary-rescale-stress.npz",
+      "bytes": 122338,
+      "sha256": "210f1da9713e1c50e19362488c6f43a57edb79b6f99fa490d8498d5a78f9d42c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call006-rne-original.npz",
+      "archive": "quad-accumulator-20261204/call006-rne-original.npz",
+      "bytes": 98456,
+      "sha256": "50702494dcd2dd8c22f20e676a8b8759a118f676236c26f978456e470d19aab1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call006-sr16-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call006-sr16-nonbinary-rescale-stress.npz",
+      "bytes": 122423,
+      "sha256": "2b330f87cdba5d79a1d38bf7bf6f9a6655c20c6a1ca5dea3f067ade4fb50cbaf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call006-sr16-original.npz",
+      "archive": "quad-accumulator-20261204/call006-sr16-original.npz",
+      "bytes": 98513,
+      "sha256": "1dd5513bacd8a2faa9a56ba03a09bfc730327e6c37910a13b2fede7fbb5634ef",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call007-rne-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call007-rne-nonbinary-rescale-stress.npz",
+      "bytes": 122189,
+      "sha256": "c5b28d5b661716bb32314044a37cf08d29abf06be9384796ca3009bca89cf87f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call007-rne-original.npz",
+      "archive": "quad-accumulator-20261204/call007-rne-original.npz",
+      "bytes": 98631,
+      "sha256": "27df5ace3942089af8558c2f03a4cc54a873d1341b07d439d1104aa7b05aef21",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call007-sr16-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call007-sr16-nonbinary-rescale-stress.npz",
+      "bytes": 122196,
+      "sha256": "338345053e7516717047dc67286b09e1cb78f599fbc84de4349b0b0b72040671",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call007-sr16-original.npz",
+      "archive": "quad-accumulator-20261204/call007-sr16-original.npz",
+      "bytes": 98626,
+      "sha256": "b0c0326e563eb0c0530b357138fa1c3967bb5d961a04b83aae846d8cce37c356",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call008-rne-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call008-rne-nonbinary-rescale-stress.npz",
+      "bytes": 121908,
+      "sha256": "1939bfd8d5573b66b160c509f9c5842f2e36de31901a7a98ebc7ce84c96cb6f9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call008-rne-original.npz",
+      "archive": "quad-accumulator-20261204/call008-rne-original.npz",
+      "bytes": 97816,
+      "sha256": "fd982543a39e4d23fcc7f27fc225ebdfc964213faaf2e3b5b3188a027c768760",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call008-sr16-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call008-sr16-nonbinary-rescale-stress.npz",
+      "bytes": 121916,
+      "sha256": "875d0f5fe1330bb560de2da1d8c4db7df63b6173509c80c5f224de7cd1e4bf2e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call008-sr16-original.npz",
+      "archive": "quad-accumulator-20261204/call008-sr16-original.npz",
+      "bytes": 97839,
+      "sha256": "4d6ee349ca62fb21bd3361e6be2397ecc5e2d094b799d818881cd6eb366a2ee6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call009-rne-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call009-rne-nonbinary-rescale-stress.npz",
+      "bytes": 123561,
+      "sha256": "c68591a7cb7bd763526e55862af810c72fd2e82c75e0f9985775865e49918ecf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call009-rne-original.npz",
+      "archive": "quad-accumulator-20261204/call009-rne-original.npz",
+      "bytes": 101176,
+      "sha256": "8e343b37b48bf7ddd29ff62e19b177e520b9a021cbaec5c46dcad33f77f387bb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call009-sr16-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call009-sr16-nonbinary-rescale-stress.npz",
+      "bytes": 123586,
+      "sha256": "9303016fad9c1f83df409b359f8bcb8bd55f11ab12a8c6ee4b33ad0881cbabb7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call009-sr16-original.npz",
+      "archive": "quad-accumulator-20261204/call009-sr16-original.npz",
+      "bytes": 101128,
+      "sha256": "6a8e65b4b80339eedcbdf0cb83a3ad4356b47895aadb7dd63cf385301b3980e9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call010-rne-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call010-rne-nonbinary-rescale-stress.npz",
+      "bytes": 122807,
+      "sha256": "11d242459745e07cebecbaf2e6b7a6f991a459d69f4985f8374b14725aaf27fd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call010-rne-original.npz",
+      "archive": "quad-accumulator-20261204/call010-rne-original.npz",
+      "bytes": 98371,
+      "sha256": "0c1fac8663c58efd98602b0cd6abc2391cd4f7b23404ce4a66d319a3c53103e2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call010-sr16-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call010-sr16-nonbinary-rescale-stress.npz",
+      "bytes": 122784,
+      "sha256": "171961e74438ffa0429062c2fb5eb45f5a1a917c9d7f4b46be25350d73c336fb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call010-sr16-original.npz",
+      "archive": "quad-accumulator-20261204/call010-sr16-original.npz",
+      "bytes": 98374,
+      "sha256": "71fdb4612152bed9bb5b1a2af4b8d9b79e1fe5ffadaa68cc78f7e9a8da7f906e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call011-rne-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call011-rne-nonbinary-rescale-stress.npz",
+      "bytes": 122847,
+      "sha256": "dbdf462c16184d07f0fb348f9417d8e6f63aadfb8528a93741efa849e94dd7b5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call011-rne-original.npz",
+      "archive": "quad-accumulator-20261204/call011-rne-original.npz",
+      "bytes": 99578,
+      "sha256": "5be94811e58ee0fb4b087383bb8174e0634ad23b3c0a39b7b572d69bab22b27d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call011-sr16-nonbinary-rescale-stress.npz",
+      "archive": "quad-accumulator-20261204/call011-sr16-nonbinary-rescale-stress.npz",
+      "bytes": 122802,
+      "sha256": "575d5147ce8afa6c5a4b3c32a90db721ee726654e9f19a5ca9f79fd96266276f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204/call011-sr16-original.npz",
+      "archive": "quad-accumulator-20261204/call011-sr16-original.npz",
+      "bytes": 99524,
+      "sha256": "07e2a12c2f0020241f69281581270037ed69713780d6413be8650e013fa27d47",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-accumulator-20261204.log",
+      "archive": "quad-accumulator-20261204.log",
+      "bytes": 1296,
+      "sha256": "2511f700f47e387180aa6e6463adac76307e046148be0b995e04998d8df74f40",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "quad-audit-20261204.log",
+      "archive": "quad-audit-20261204.log",
+      "bytes": 290,
+      "sha256": "4750eb674974251d19e373f19c6432e638ccc9c68edb501fd6bda230d4049adf",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
