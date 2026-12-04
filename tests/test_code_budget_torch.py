@@ -51,3 +51,12 @@ def test_rotating_phase_does_not_lock_one_channel_group():
     selected = np.unpackbits(masks["coarse"], bitorder="little")[:24].reshape(12, 2)
     assert selected.sum(0).tolist() == [1, 1]
     assert record["summary_array_bytes"] == 0
+
+
+def test_storage_group_can_differ_from_later_linear_reduction_group():
+    source = torch.cat((torch.full((1, 128), 127.0), torch.full((1, 128), 12700.0)), -1)
+    fine, a, _ = transform(source, POLICIES["fine8"], group=128)
+    coarse, b, _ = transform(source, POLICIES["fine8"], group=256)
+    assert a["groups"] == 2 and b["groups"] == 1
+    assert torch.equal(fine, source)
+    assert not torch.equal(coarse, source)
