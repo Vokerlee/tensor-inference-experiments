@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/short-reduction-port-scope-20261204/report.json",
+      "archive": "results/short-reduction-port-scope-20261204/report.json.gz",
+      "source_sha256": "5f4ef8ed41609dba963827635b836ebbf18806f26ea746e9d8bd35a95ba61e75",
+      "payload_sha256": "5f4ef8ed41609dba963827635b836ebbf18806f26ea746e9d8bd35a95ba61e75",
+      "archive_sha256": "c534777bb7f6e991185d9386f9f6e5515f2d9b3009be673225b2285ed3f8a723",
+      "source_bytes": 139198,
+      "payload_bytes": 139198,
+      "archive_bytes": 6312,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e9c5e806495dd448b02f39114746f36fd48f323",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
