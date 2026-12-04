@@ -312,3 +312,18 @@ Joint policies need roughly59–61million nominal64-bit score comparisons on200
 inputs; Haar also needs transform/inverse work. Independent audits preserve
 43200 calls and1965600 packets across all runs. The next gate is a charged
 source/controller/inverse schedule, not an asserted hardware-energy win.
+
+## Decision-preserving controller work — 4 December 2026
+
+The [threshold/hint replay](../../reports/2026-12-04-spatial-joint-thresholds.md)
+checks62899200 actual bracket row choices on1965600 packets. Shared thresholds
+preserve all modes. Causal previous-price search reduces total checks48.64%,
+median3 reduces48.93% and Q4 EMAhalf reduces47.98%, while some packets worsen
+and the worst case becomes9 checks. Predictors reset per input/layer call and
+never use the current threshold to predict its seed.
+
+These are exact bracket checks and monotone-predicate work replay, not another
+network inference or physical controller measurement. The previously observed
+network outputs stay applicable only because modes are unchanged. Source
+observation, transform/inverse, buffer and port costs remain unchanged. This
+grouped result supports a future source-service gate without claiming energy.
