@@ -11,10 +11,31 @@ import numpy as np
 import torch
 
 from array_evidence_audit import array_identity
+from bf16_exponent_storage import decode as decode_exponents, encode as encode_exponents
+from bf16_quantizer_storage import bf16_bits
 from code_budget_torch import POLICIES, transform
 
 
-MODES = ("fp32-order", "preserved", "recomputed")
+MODES = ("fp32-order", "preserved", "recomputed", "bf16-preserved", "bf16-recomputed")
+
+
+def lossless_bf16_count(values):
+    """Count the existing lossless exponent32 layout, including all metadata."""
+    raw = bf16_bits(values)
+    if raw.shape[-1] % 32:
+        raise ValueError("whole32-channel cells required by this comparison")
+    cells = raw.reshape(len(raw), -1, 32)
+    maximum_exponent = ((cells & 32767).max(-1) >> 7).astype(np.int16)
+    exponent = (cells >> 7) & 255
+    tails = int(((exponent > 0) & (maximum_exponent[..., None] - exponent >= 14)).sum())
+    groups = cells.size // 32
+    return {
+        "group": 32,
+        "groups": groups,
+        "tails": tails,
+        "encoded_bytes": 3 * cells.size // 2 + 6 * groups + 4 + tails,
+        "scope": "Counted existing exponent32 layout with sign/mantissa, max headers, uint32 offsets and exponent escapes",
+    }
 
 
 def evaluate(values, layer, mode, *, sample=False):
@@ -28,12 +49,17 @@ def evaluate(values, layer, mode, *, sample=False):
         changed = values
         source_record = None
         changed_g = original_g
+    elif mode.startswith("bf16-"):
+        changed = values.to(torch.bfloat16).float()
+        source_record = None
+        changed_g = changed.norm(p=2, dim=layer.spatial_dim, keepdim=True)
     else:
         changed, source_record, _ = transform(values, POLICIES["fine8"])
         # This second norm is diagnostic only in the original-stat path.
         changed_g = changed.norm(p=2, dim=layer.spatial_dim, keepdim=True)
     changed_n = changed_g / (changed_g.mean(dim=-1, keepdim=True) + layer.eps)
-    selected_n = changed_n if mode == "recomputed" else original_n
+    recomputed = mode.endswith("recomputed")
+    selected_n = changed_n if recomputed else original_n
     bias, weight = layer.bias.view(layer.wb_shape), layer.weight.view(layer.wb_shape)
     result = changed + torch.addcmul(bias, weight, changed * selected_n)
     reference = values + torch.addcmul(bias, weight, values * original_n)
@@ -57,7 +83,10 @@ def evaluate(values, layer, mode, *, sample=False):
             if reference_energy > 0
             else None
         ),
-        "used_original_statistics": mode != "recomputed",
+        "used_original_statistics": not recomputed,
+        "storage_bits": (
+            32 if mode == "fp32-order" else (16 if mode.startswith("bf16-") else 8)
+        ),
         "eps": layer.eps,
     }
     arrays = {
@@ -65,6 +94,18 @@ def evaluate(values, layer, mode, *, sample=False):
         "changed_g": changed_g.numpy().copy(),
         "selected_n": selected_n.numpy().copy(),
     }
+    if mode.startswith("bf16-"):
+        source = changed.reshape(rows, channels).numpy()
+        record["lossless_bf16_exponent32"] = lossless_bf16_count(source)
+        if sample:
+            encoded = encode_exponents(source)
+            if (
+                encoded.payload_bytes
+                != record["lossless_bf16_exponent32"]["encoded_bytes"]
+                or decode_exponents(encoded).tobytes() != source.tobytes()
+            ):
+                raise ValueError("lossless BF16 count/roundtrip differs")
+            record["lossless_bf16_first_input_actual_roundtrip"] = True
     if sample:
         indices = np.linspace(0, rows - 1, min(4, rows), dtype=np.int64)
         arrays["sample_indices"] = indices
