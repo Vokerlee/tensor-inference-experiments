@@ -37,7 +37,7 @@ def check_call(record, arrays):
             and (value >= 0).all(),
             "invalid GRN channel state",
         )
-    original = record["mode"] != "recomputed"
+    original = not record["mode"].endswith("recomputed")
     require(
         record["used_original_statistics"] == original, "wrong GRN statistic source"
     )
@@ -73,6 +73,23 @@ def check_call(record, arrays):
                 "GRN sample shape differs",
             )
     rows = batch * height * width
+    if record["mode"].startswith("bf16-"):
+        packed = record["lossless_bf16_exponent32"]
+        count = rows * channels
+        require(
+            packed["group"] == 32
+            and packed["groups"] == count // 32
+            and channels % 32 == 0
+            and 0 <= packed["tails"] <= count
+            and packed["encoded_bytes"]
+            == 3 * count // 2 + 6 * (count // 32) + 4 + packed["tails"],
+            "BF16 lossless byte ledger differs",
+        )
+        if "sample_stored" in values:
+            require(
+                not (values["sample_stored"].view(np.uint32) & 65535).any(),
+                "stored BF16 sample contains extra fraction bits",
+            )
     require(
         record["original_fp32_bytes"] == rows * channels * 4
         and record["hypothetical_compact_int8_scale_bytes"]

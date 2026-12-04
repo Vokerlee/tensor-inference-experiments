@@ -179,6 +179,8 @@ def run(args):
                 "code_budget_torch.py",
                 "code_budget_weights.py",
                 "grn_storage_context.py",
+                "bf16_exponent_storage.py",
+                "bf16_quantizer_storage.py",
                 "integer_precision_budget.py",
                 "linear_pair_storage.py",
                 "experiment_evidence.py",
