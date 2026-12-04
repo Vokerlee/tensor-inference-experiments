@@ -148,3 +148,35 @@ additional local error, making it a necessary stronger baseline. This one-image
 native CPU capture is separate from the task evaluations above; no storage
 policy is installed in its network trajectory. Raw data and independent audit
 are preserved with exact scope and source hashes.
+
+## Local spatial precision and row elision — 4 December 2026
+
+The [spatial-basis study](../../reports/2026-12-04-spatial-precision.md) changes
+all18 MLP output projections, covering46.7037% of matrix/convolution mathematical
+MACs at224px. Complete4x4 spatial blocks use Haar coefficients, a current-input
+integer error budget and whole-row0/4/6/8 modes; real incomplete boundaries use
+direct8. Channel weights remain unchanged across basis selection, and bias is
+applied after inverse transformation. No calibration or extra selector GEMM.
+
+On100 inputs disjoint from the20 mechanism pilots, Haar energy-t4 removes8.48%
+of whole-model mathematical MACs, with80 correct answers and94 native prediction
+agreements. Uniform POT6 has81 correct/96 agreements and no row elision. The
+adaptive format counts601.525MB source codes/scales/modes across100 inputs,
+versus651.151MB POT6. Fixed LL8/detail4 is smaller still, at519.058MB, with80
+correct/97 agreements and no row removal. These are quality/work/storage
+tradeoffs, not a population accuracy or energy win.
+
+The same-budget identity control has78 correct and removes3.70% whole MACs,
+but avoids forward/inverse transforms. A previous max-residual controller was
+weak at matched prediction agreement and is retained in the complete capsule.
+Inverse placement can reverse a conditional result-traffic benefit: fused
+inverse gives-15.31%, materialized inverse+9.25%, relative to SRAM-mediated K
+partials; PE-local K retention removes that saving. Packed layout, source
+placement, weight reuse and inverse bandwidth remain implementation gates.
+
+All logits, modes and source-certificate traces are preserved and29,520 calls
+are independently artifact-audited. Torch computes reconstructed FP32 operands
+with prepared W8 weights; grouped integer hardware arithmetic and physical
+energy are not measured. WCC, STaMP and ASC already establish related transform,
+mixed-precision and live compression mechanisms; generality or novelty does not
+follow from this one-model experiment.
