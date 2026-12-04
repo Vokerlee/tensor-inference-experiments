@@ -235,13 +235,13 @@ def main():
                 len(observation["capacity_cases"]) == len(contracts)
                 and contracts == expected
             )
+    direct_bits = tuple(parent["settings"].get("direct_bits", (8, 6, 4)))
+    assert direct_bits in ((8, 6, 4), (8, 7, 6, 5, 4))
     expected_cases = {
         (size, case)
         for size in parent["settings"]["crop_sizes"]
         for case in (
-            "direct-pot8",
-            "direct-pot6",
-            "direct-pot4",
+            *(f"direct-pot{bits}" for bits in direct_bits),
             *(
                 f"haar-t{t}-{o}"
                 for t in (4, 6)

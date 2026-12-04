@@ -25,6 +25,7 @@ from spatial_source_packet import align64
 
 ROOT = Path(__file__).resolve().parents[1]
 CAPACITIES = (524288, 1048576, 1572864, 2097152, 3145728)
+DIRECT_BITS = (8, 7, 6, 5, 4)
 
 
 def workspace(channels, widths=None, *, order="fixed"):
@@ -136,7 +137,7 @@ def main():
         crop = source[:size, :size].copy()
         blocks, _, _ = split_tiles(crop, 4)
         tile_count = len(blocks)
-        for bits in (8, 6, 4):
+        for bits in DIRECT_BITS:
             codes, exponents = quantize(blocks.reshape(-1, channels), bits)
             restored = np.ldexp(
                 codes.reshape(-1, channels // 256, 256).astype(np.float32),
@@ -220,6 +221,7 @@ def main():
                 N_panel=128,
                 K_block=256,
                 capacities_bytes=list(CAPACITIES),
+                direct_bits=list(DIRECT_BITS),
                 cohort_order="native B4 tiles in row-major tile order",
                 final_output="FP32 streamed to backing after each inverse/direct tile",
                 state16="counterfactual FP16 feedback; numerical impact not executed",

@@ -26,7 +26,8 @@ class SourceLayout:
             or self.channels % 256
             or type(self.packet_count) is not int
             or self.packet_count < 1
-            or self.direct_bits not in (0, 4, 6, 8)
+            or type(self.direct_bits) is not int
+            or self.direct_bits not in (0, 2, 3, 4, 5, 6, 7, 8)
         ):
             raise ValueError(
                 "positive complete K256/B4 geometry and supported mode required"

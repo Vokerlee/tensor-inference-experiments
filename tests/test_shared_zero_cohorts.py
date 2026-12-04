@@ -9,6 +9,31 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from shared_zero_cohorts import census, quantize
 
 
+def test_five_and_seven_bit_controls_match_independent_containment_and_rne():
+    source = np.random.default_rng(42).normal(size=(9, 768)).astype(np.float32)
+    source[0] = 0
+    for bits in (5, 7):
+        codes, exponents = quantize(source, bits)
+        grouped = source.astype(np.float64).reshape(9, 3, 256)
+        limit = (1 << (bits - 1)) - 1
+        amax = np.abs(grouped).max(-1)
+        steps = np.exp2(np.ceil(np.log2(np.maximum(amax, 1e-100) / limit)))
+        steps[amax == 0] = 1
+        scaled = grouped / steps[..., None]
+        lower = np.floor(scaled)
+        fraction = scaled - lower
+        independent = lower + (
+            (fraction > 0.5) | ((fraction == 0.5) & (lower % 2 == 1))
+        )
+        np.testing.assert_array_equal(codes.reshape(grouped.shape), independent)
+        np.testing.assert_array_equal(np.exp2(exponents), steps)
+        assert np.max(np.abs(codes.astype(np.int16))) <= limit
+        for exponent in (-10, 0, 10):
+            boundary = np.full((1, 256), np.ldexp(float(limit), exponent), np.float32)
+            _, actual = quantize(boundary, bits)
+            assert actual.item() == exponent
+
+
 def test_independent_union_counts_with_short_final_cohort():
     rng = np.random.default_rng(42)
     codes = rng.integers(-1, 2, (11, 12), dtype=np.int8)
