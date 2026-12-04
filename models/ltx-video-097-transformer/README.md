@@ -48,3 +48,11 @@ working set can remain resident across K steps. Modeled original feedback
 then falls 24.91%. Synthetic expansion with conflicting access removes the
 gain; sufficient cache or sequential coalescing retains it. Expanded records
 are repeated samples, not additional measured network rows.
+
+[Bounded fourth-word exception tiers](../../reports/2026-12-04-pooled-accumulator-capacity.md)
+reduce the sample's proposed fast resident reservation from 65,536 raw data
+bytes to 50,824 bytes with two fast slots, including control/free-index storage
+but excluding staging. Another 15,360 bytes are reserved in a secondary tier.
+Original samples need no secondary feedback in that configuration; an all-raw
+stress does. Global data reservation is unchanged and hardware costs remain
+unmeasured. Full-row coverage and operand-retention alternatives are still needed.
