@@ -1,0 +1,27 @@
+# LTX-Video 0.9.7 transformer: sampled receiver arithmetic
+
+Checkpoint: `Lightricks/LTX-Video-0.9.7-dev`, revision
+`2101082f5eb5540770a2df43747feadb6f69b889`; 48 transformer blocks.
+The original byte-repeated native capture used 161 frames at 512×704,
+50 denoising steps, guidance 3.0 and seed 382711. Configuration provenance is
+[retained separately](../../reports/statistics/2026-12-04-integer-partial-codec-recheck/README.md).
+The current codec experiment reuses sampled arrays; it does not rerun this
+complete generation or load model weights.
+
+Four projections, in the first and last blocks, cover self-attention output
+and FFN input. Three invocations at steps 0, 24 and 49 contribute four sampled
+rows per projection. All use K4096 and output width 4096 or 16384, with a
+proposed K256/N128 INT8/POT reference. RNE and one stochastic-rounding draw
+are distinct arithmetic controls, not independent prompts.
+
+In this capture, 76–93% of self-attention-output partial vectors and 98–100%
+of FFN-input vectors fit signed INT16. This is a property of the sampled
+quantized dot products and scales, not a universal transformer rule or a
+whole-model operator-energy distribution. No partial vector is all zero.
+
+[Lossless INT16/INT24 storage](../../reports/2026-12-04-lossless-integer-partials.md)
+retains exact integer, FP32 rescale/ascending-K and BF16-store bytes. Packed
+bytes fall 31.31% versus fixed INT24; separate 64-byte alignment limits that
+to 15.43%. A fixed FP32 output port, required partial lifetimes, bank layout
+and codec throughput can change the hardware outcome. Keep this transformer
+card separate from the [decoder profile](../ltx-video-097-decoder/README.md).
