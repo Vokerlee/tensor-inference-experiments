@@ -1,9 +1,9 @@
 """Integer current-tile Frobenius budget for Haar coefficient rows.
 
 Existing code-energy observers and orthogonal-transform error additivity are
-reused. Fixed, exact-cost or leading-bit local order prunes rows first; the
-retained-row narrowing order stays fixed. No global top-k, calibration,
-floating square or receiver product selects modes.
+reused. The default prunes rows in fixed/exact/coarse order before narrowing.
+An optional bounded integer allocator jointly prices row omission and precision.
+No global top-k, calibration, floating square or receiver product selects modes.
 The contract concerns the fine8 coefficient operator, not network correctness.
 """
 

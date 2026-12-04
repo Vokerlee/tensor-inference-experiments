@@ -31,6 +31,7 @@ SOURCES = (
     "spatial_precision.py",
     "spatial_precision_torch.py",
     "spatial_energy_budget.py",
+    "spatial_joint_modes.py",
     "bounded_row_order.py",
     "spatial_source_packet.py",
     "spatial_inverse_program.py",
@@ -89,6 +90,10 @@ def main():
     )
     parser.add_argument("--fold-inverse-normalization", action="store_true")
     parser.add_argument("--drop-order", choices=METHODS, default="fixed")
+    parser.add_argument(
+        "--energy-allocator", choices=("admission", "joint"), default="admission"
+    )
+    parser.add_argument("--row-penalty-bytes", type=int, default=0)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if (
@@ -104,6 +109,16 @@ def main():
         parser.error("folded normalization requires the grouped CPU integer oracle")
     if args.drop_order != "fixed" and args.size != 4:
         parser.error("non-fixed drop ordering requires B4")
+    if args.row_penalty_bytes < 0 or (
+        args.energy_allocator == "admission" and args.row_penalty_bytes
+    ):
+        parser.error("a nonnegative joint-only row penalty is required")
+    if args.energy_allocator == "joint" and (
+        args.size != 4
+        or args.drop_order != "fixed"
+        or any(c.startswith("identity") for c in args.cases)
+    ):
+        parser.error("joint allocation requires B4 Haar without a separate drop order")
     if os.environ.get("HF_HUB_OFFLINE") != "1":
         parser.error("HF_HUB_OFFLINE=1 and existing cached inputs required")
     torch.set_num_threads(2)
@@ -172,6 +187,8 @@ def main():
             reference_normal_domain_checks=integer_bank is not None,
             drop_order=args.drop_order,
             ordering_network="odd-even16-v1" if args.drop_order != "fixed" else None,
+            energy_allocator=args.energy_allocator,
+            row_penalty_bytes=args.row_penalty_bytes,
         ),
         environment=dict(
             torch=torch.__version__,
@@ -233,6 +250,8 @@ def main():
                         integer_bank=integer_bank,
                         fold_normalization=args.fold_inverse_normalization,
                         drop_order=args.drop_order,
+                        energy_allocator=args.energy_allocator,
+                        row_penalty_bytes=args.row_penalty_bytes,
                     )
                 )
                 with context:
@@ -291,8 +310,17 @@ def main():
                 "reference_integer_dots",
                 "integer_square_values",
                 "valid_final_fp32_bytes",
+                "source_price_evaluations",
+                "source_mode_score_comparisons",
+                "source_mode_score_adds",
+                "source_mode_error_shifts",
+                "source_mode_cost_shifts",
+                "source_budget_reduce_adds",
+                "source_boundary_admissions",
             )
-            row["totals"] = {key: sum(call[key] for call in calls) for key in counted}
+            row["totals"] = {
+                key: sum(call.get(key, 0) for call in calls) for key in counted
+            }
             row["whole_model_mathematical_mac_skip_fraction"] = (
                 row["totals"]["dense_mathematical_macs"]
                 - row["totals"]["retained_mathematical_macs"]

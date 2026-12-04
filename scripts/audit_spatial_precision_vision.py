@@ -16,6 +16,7 @@ from safetensors import safe_open
 from array_evidence_audit import array_identity, digest
 from experiment_evidence import local_checkpoint, save_report, source_provenance
 from spatial_order_audit import verify as verify_order
+from spatial_joint_audit import verify as verify_joint
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -254,7 +255,7 @@ def audit(campaign):
         ROOT / native_case["arrays"], native_case["arrays_sha256"]
     ) as data:
         native = data["logits"]
-    results, call_count, certificates, admission_tiles = [], 0, 0, 0
+    results, call_count, certificates, admission_tiles, joint_tiles = [], 0, 0, 0, 0
     for row in report["cases"]:
         assert row["status"] == "complete"
         ledger, coverage = [], set()
@@ -297,12 +298,19 @@ def audit(campaign):
                 checked, costs = verify_call(
                     call, data, row["case"], report["settings"]["tile_size"]
                 )
-                admission_tiles += verify_order(
-                    call,
-                    data,
-                    row["case"],
-                    report["settings"]["tile_size"],
-                    report["settings"].get("drop_order", "fixed"),
+                joint_tiles += verify_joint(
+                    call, data, row["case"], report["settings"]["tile_size"]
+                )
+                admission_tiles += (
+                    0
+                    if call.get("source_allocator") == "joint"
+                    else verify_order(
+                        call,
+                        data,
+                        row["case"],
+                        report["settings"]["tile_size"],
+                        report["settings"].get("drop_order", "fixed"),
+                    )
                 )
                 if report["settings"].get("product_oracle") == "cpu-int8":
                     verify_integer_inventory(
@@ -357,6 +365,7 @@ def audit(campaign):
         checked_calls=call_count,
         checked_certificate_records=certificates,
         checked_admission_tiles=admission_tiles,
+        checked_joint_tiles=joint_tiles,
         checked_integer_inventory_calls=(
             call_count if report["settings"].get("product_oracle") == "cpu-int8" else 0
         ),
@@ -374,6 +383,7 @@ def main():
         (
             Path(__file__).name,
             "spatial_order_audit.py",
+            "spatial_joint_audit.py",
             "array_evidence_audit.py",
             "experiment_evidence.py",
         ),
