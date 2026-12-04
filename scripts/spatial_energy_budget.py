@@ -43,6 +43,8 @@ class EnergySelection:
     upper_error: np.ndarray
     unit_exponent: np.ndarray
     squares_observed: int
+    fine_codes: np.ndarray
+    fine_exponents: np.ndarray
 
 
 def select_energy_budget(blocks, *, tolerance_bits=6, use_haar=True):
@@ -138,4 +140,6 @@ def select_energy_budget(blocks, *, tolerance_bits=6, use_haar=True):
         spent,
         2 * maximum,
         3 * codes.size,
+        codes.reshape(tiles, count, groups * 256),
+        exponents.reshape(tiles, count, groups),
     )
