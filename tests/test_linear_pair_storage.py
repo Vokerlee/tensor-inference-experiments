@@ -45,6 +45,7 @@ def test_fp32_neighbors_of_quantizer_boundaries(width):
     # where retaining only the fine integer can lose the second query.
     for maximum in (
         np.float32(2**-119),
+        np.nextafter(np.float32(127 * np.finfo(np.float32).tiny), np.float32(0)),
         np.float32(1),
         np.float32(127),
         np.finfo(np.float32).max,
