@@ -130,7 +130,7 @@ def spatial_linear(
     trace = {}
     square_values = observer_bytes = 0
     compiled_adds = compiled_halves = 0
-    ordering = inventory(0, drop_order)
+    ordering = inventory(0, "fixed")
     admissions = 0
     if case == "weights8":
         output = functional.linear(values, weight, bias)

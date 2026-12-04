@@ -15,6 +15,7 @@ from safetensors import safe_open
 
 from array_evidence_audit import array_identity, digest
 from experiment_evidence import local_checkpoint, save_report, source_provenance
+from spatial_order_audit import verify as verify_order
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -249,7 +250,7 @@ def audit(campaign):
         ROOT / native_case["arrays"], native_case["arrays_sha256"]
     ) as data:
         native = data["logits"]
-    results, call_count, certificates = [], 0, 0
+    results, call_count, certificates, admission_tiles = [], 0, 0, 0
     for row in report["cases"]:
         assert row["status"] == "complete"
         ledger, coverage = [], set()
@@ -291,6 +292,13 @@ def audit(campaign):
                 assert call["shape"] == expected_shapes[call["layer"]]
                 checked, costs = verify_call(
                     call, data, row["case"], report["settings"]["tile_size"]
+                )
+                admission_tiles += verify_order(
+                    call,
+                    data,
+                    row["case"],
+                    report["settings"]["tile_size"],
+                    report["settings"].get("drop_order", "fixed"),
                 )
                 if report["settings"].get("product_oracle") == "cpu-int8":
                     verify_integer_inventory(
@@ -344,6 +352,7 @@ def audit(campaign):
         checked_weight_codes=weight_codes,
         checked_calls=call_count,
         checked_certificate_records=certificates,
+        checked_admission_tiles=admission_tiles,
         checked_integer_inventory_calls=(
             call_count if report["settings"].get("product_oracle") == "cpu-int8" else 0
         ),
@@ -357,7 +366,13 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     provenance = source_provenance(
-        ROOT, (Path(__file__).name, "array_evidence_audit.py", "experiment_evidence.py")
+        ROOT,
+        (
+            Path(__file__).name,
+            "spatial_order_audit.py",
+            "array_evidence_audit.py",
+            "experiment_evidence.py",
+        ),
     )
     reports = [audit(path.resolve()) for path in args.campaign]
     overlaps = [
