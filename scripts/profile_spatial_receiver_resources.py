@@ -85,6 +85,18 @@ def work(call, widths, size, inverse, *, folded=False):
             if inverse and not folded
             else 0
         ),
+        source_order_comparators=call.get("source_order_comparators", 0),
+        source_order_key_tag_bit_inventory=(
+            call.get("source_order_comparators", 0)
+            * (
+                call.get("source_order_key_bits", 0)
+                + call.get("source_order_tag_bits", 0)
+            )
+        ),
+        source_order_leading_bit_values=call.get("source_order_leading_bit_values", 0),
+        source_drop_admissions=call.get("source_drop_admissions", 0),
+        source_integer_square_values=call.get("integer_square_values", 0),
+        source_transform_scalar_adds=call["source_transform_adds"],
     )
 
 
@@ -225,6 +237,7 @@ def main():
             "spatial_precision.py",
             "spatial_precision_torch.py",
             "spatial_energy_budget.py",
+            "bounded_row_order.py",
             "spatial_source_packet.py",
             "cpu_int8_matrix.py",
             "integer_packet_budget.py",
@@ -369,6 +382,7 @@ def main():
                 panel_width=128,
                 result_vector_bytes=512,
                 normalization_folded=args.normalization_folded,
+                source_drop_order=campaign["settings"].get("drop_order", "fixed"),
             ),
             numerical=numerical,
             all_input_work=summaries,
@@ -393,6 +407,7 @@ def main():
                 "Fused versus separate partial/bias ALU work are alternatives, not verified device arithmetic",
                 "Known inverse normalization folding changes row rescale exponents, not source decisions, codes, wire bytes or dots; forward source halves remain explicit",
                 "Folded local values use a grouped integer operator; inherited campaign quality may use another arithmetic and is not new integer whole-model evidence",
+                "Source comparator/key-tag bit, leading-bit and admission inventories are once per prepared source, not per N panel; source causality, queues, ports and physical energy are not priced by these counts",
             ]
         ),
     )

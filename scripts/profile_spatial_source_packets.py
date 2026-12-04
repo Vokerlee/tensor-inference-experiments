@@ -187,6 +187,7 @@ def main():
             Path(__file__).name,
             "spatial_source_packet.py",
             "spatial_energy_budget.py",
+            "bounded_row_order.py",
             "spatial_precision.py",
             "integer_packet_budget.py",
             "integer_precision_budget.py",
