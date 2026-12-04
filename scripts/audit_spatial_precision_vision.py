@@ -184,6 +184,34 @@ def verify_call(call, data, case, size):
     )
 
 
+def verify_integer_inventory(call, data, case, size, folded):
+    """Independent cell counts; no compiler, selector or receiver imports."""
+    _, _, k, n = call["shape"]
+    padded_n = ((n + 127) // 128) * 128
+    assert (
+        call["reference_integer_dots"]
+        == call["retained_rows"] * ((k + 255) // 256) * padded_n
+    )
+    adds = halves = 0
+    if case.startswith("energy-t"):
+        widths = data[call["trace_prefix"] + "-widths"]
+        assert np.all(widths[:, 0] == 8)
+        for level in range(1, size.bit_length()):
+            half = (1 << level) // 2
+            for i in range(half):
+                for j in range(half):
+                    children = [
+                        i * size + j + half,
+                        (i + half) * size + j,
+                        (i + half) * size + j + half,
+                    ]
+                    active = (widths[:, children] > 0).sum(axis=1)
+                    adds += int(np.array([0, 2, 6, 8])[active].sum())
+                    halves += int(np.array([1, 2, 4, 4])[active].sum())
+    assert call["compiled_inverse_adds"] == adds * n
+    assert call["compiled_inverse_halves"] == (0 if folded else halves * n)
+
+
 def audit(campaign):
     report_path = campaign / "report.json"
     report = json.loads(report_path.read_text())
@@ -264,6 +292,14 @@ def audit(campaign):
                 checked, costs = verify_call(
                     call, data, row["case"], report["settings"]["tile_size"]
                 )
+                if report["settings"].get("product_oracle") == "cpu-int8":
+                    verify_integer_inventory(
+                        call,
+                        data,
+                        row["case"],
+                        report["settings"]["tile_size"],
+                        report["settings"]["fold_inverse_normalization"],
+                    )
                 certificates += checked
                 ledger.append(costs)
                 call_count += 1
@@ -308,6 +344,9 @@ def audit(campaign):
         checked_weight_codes=weight_codes,
         checked_calls=call_count,
         checked_certificate_records=certificates,
+        checked_integer_inventory_calls=(
+            call_count if report["settings"].get("product_oracle") == "cpu-int8" else 0
+        ),
         cases=results,
     )
 
