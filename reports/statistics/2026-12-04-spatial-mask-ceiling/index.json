@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/spatial-mask-ceiling-20261204/report.json",
+      "archive": "results/spatial-mask-ceiling-20261204/report.json.gz",
+      "source_sha256": "552706e2bb5b8ac849b064d588f78de02ae077ca7d50a6b437fc604e286074a4",
+      "payload_sha256": "552706e2bb5b8ac849b064d588f78de02ae077ca7d50a6b437fc604e286074a4",
+      "archive_sha256": "1d3cd7152c99848b3d6c4540e580f1ebceb15e355eea6be1b2bf197080a7ccc6",
+      "source_bytes": 99979,
+      "payload_bytes": 99979,
+      "archive_bytes": 4818,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "99c43a7ade9c77f000a5b8fa24dc840d7aacc284",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
