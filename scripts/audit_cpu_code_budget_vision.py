@@ -14,6 +14,7 @@ import numpy as np
 from array_evidence_audit import array_identity, digest
 from audit_code_budget_weights import audit_weights
 from audit_grn_storage import audit_case as audit_grn_case
+from audit_holdout import check as check_holdout
 from audit_integer_precision_family import family_states
 from campaign_source_audit import verify_source
 from experiment_evidence import (
@@ -94,6 +95,7 @@ def run(args):
     evidence = complete_report(args.evidence)
     legacy_norm = evidence.get("metric_arithmetic") != "float64-logit-norms-v1"
     verify_source(evidence, ROOT)
+    holdout = check_holdout(evidence, args.evidence.parent)
     checkpoint = evidence["checkpoint"]
     local = local_checkpoint(checkpoint["repository"], checkpoint["revision"])
     for name, expected in checkpoint["files_sha256"].items():
@@ -274,6 +276,7 @@ def run(args):
                 "audit_cpu_code_budget_vision.py",
                 "audit_code_budget_weights.py",
                 "audit_grn_storage.py",
+                "audit_holdout.py",
                 "audit_packet_source.py",
                 "audit_integer_precision_family.py",
                 "array_evidence_audit.py",
@@ -285,6 +288,7 @@ def run(args):
         "scope": __doc__,
         "evidence_sha256": digest(args.evidence / "report.json"),
         "samples": len(targets),
+        "heldout_disjointness": holdout,
         "cases": inventory,
         "geometry": geometry,
         "weight_audit": weight_audit,
