@@ -26,6 +26,8 @@ CASES = (
     "weights8",
     "basis-raw",
     "pot8",
+    "pot6",
+    "pot4",
     "linear8",
     "linear6",
     "linear4",
@@ -63,9 +65,9 @@ def spatial_linear(values, weight, bias, case, *, size=4):
         widths = np.full((rows,), 32, np.uint8)
         kept, edge_rows, source_adds, inverse_adds = rows, rows, 0, 0
         code_bits = rows * channels * 32
-    elif case in ("pot8", "linear8", "linear6", "linear4"):
+    elif case.startswith(("pot", "linear")):
         bits = int(case[-1])
-        kind = "pot" if case == "pot8" else "linear"
+        kind = "pot" if case.startswith("pot") else "linear"
         restored = dequantize(source, bits, kind=kind)
         output = functional.linear(torch.from_numpy(restored)[None], weight, bias)
         widths = np.full((rows,), bits, np.uint8)
@@ -174,6 +176,13 @@ def spatial_linear(values, weight, bias, case, *, size=4):
             0
             if case in ("weights8", "basis-raw")
             else kept * ((channels + 255) // 256) * 2
+        ),
+        source_scale_storage_bytes=(
+            0
+            if case in ("weights8", "basis-raw")
+            else kept
+            * ((channels + 255) // 256)
+            * (4 if case.startswith("linear") or case == "fixed84-linear" else 2)
         ),
         hypothetical_mode_bytes=(
             (widths.size * 2 + 7) // 8
