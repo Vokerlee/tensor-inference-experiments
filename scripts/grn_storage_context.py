@@ -13,13 +13,21 @@ import torch
 from array_evidence_audit import array_identity
 from bf16_exponent_storage import decode as decode_exponents, encode as encode_exponents
 from bf16_quantizer_storage import bf16_bits
-from code_budget_torch import POLICIES, transform
+from code_budget_torch import POLICIES, Policy, transform
+from packet_source_torch import transform as transform_packet
 
 
 MODES = ("fp32-order", "preserved", "recomputed", "bf16-preserved", "bf16-recomputed")
 STORAGE_POLICIES = {
     name: policy for name, policy in POLICIES.items() if policy.coarse_width != 7
 }
+STORAGE_POLICIES.update(
+    {
+        f"{name}468-t{j}": Policy("packet", tolerance_bits=j, mapping=allocation)
+        for name, allocation in (("packet", "pooled"), ("cell", "cells"))
+        for j in (2, 3, 4)
+    }
+)
 
 
 def lossless_bf16_count(values):
@@ -64,9 +72,19 @@ def evaluate(values, layer, mode, *, sample=False, group=256, policy_name="fine8
         source_record = None
         changed_g = changed.norm(p=2, dim=layer.spatial_dim, keepdim=True)
     else:
-        changed, source_record, source_arrays = transform(
-            values, STORAGE_POLICIES[policy_name], group=group, storage_diagnostics=True
-        )
+        policy = STORAGE_POLICIES[policy_name]
+        if policy.mode == "packet":
+            if group != 128:
+                raise ValueError(
+                    "shared-scale packet storage requires128-value range groups"
+                )
+            changed, source_record, source_arrays = transform_packet(
+                values, tolerance_bits=policy.tolerance_bits, allocation=policy.mapping
+            )
+        else:
+            changed, source_record, source_arrays = transform(
+                values, policy, group=group, storage_diagnostics=True
+            )
         # This second norm is diagnostic only in the original-stat path.
         changed_g = changed.norm(p=2, dim=layer.spatial_dim, keepdim=True)
     changed_n = changed_g / (changed_g.mean(dim=-1, keepdim=True) + layer.eps)
@@ -119,12 +137,16 @@ def evaluate(values, layer, mode, *, sample=False, group=256, policy_name="fine8
             sum(int(bits) * count for bits, count in width_values.items()) + 7
         ) // 8
         padded_bytes = (
-            sum(int(bits) * count * group for bits, count in width_groups.items()) + 7
+            sum(
+                int(bits) * count * source_record.get("precision_group_size", group)
+                for bits, count in width_groups.items()
+            )
+            + 7
         ) // 8
         scales = source_record["groups"] * 4
         tags = (
             source_record["groups"]
-            if policy.mode in ("family", "budget", "hybrid")
+            if policy.mode in ("family", "budget", "hybrid", "packet")
             else 0
         )
         descriptors = 4 * ((channels + group - 1) // group + 1) if tags else 0
