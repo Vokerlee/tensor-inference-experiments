@@ -224,3 +224,11 @@ policies,286720draws,1680operator-policystrata and96integeraggregations each.
 The [reproduction guide](../../docs/reproduce-routing-value.md) explains parent
 audit bindings, saved masks/estimates and conditional interpretation. These
 inputs and settings are reused, so this is not a pristine holdout comparison.
+
+
+## Transform-axis and output-work geometry, 2026-12-04
+
+The pinned shape inventory atK256 gives the same row-primary partial-vector total after adding one-axis F2 alternatives, while external accumulation/inverse additions fall15.522% and input-transform additions11.740% relative to the best direct/spatial/full3D F2 alternative. These conditional component counts do not override the earlier unfavorable full-decoder one-axis quality control.
+
+[Complete comparison and assumptions](../../reports/2026-12-04-winograd-reduction-and-output-cost.md),
+[all per-operator statistics](../../reports/statistics/2026-12-04-winograd-reduction-axis-costs/README.md).
