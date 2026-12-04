@@ -188,3 +188,29 @@ continuous POT6 (-5.645%); uncached header walks leave4.210%. An actual one-sour
 wire roundtrip preserves602,112 coefficient values numerically, with37,940 zero
 sign changes. An independent auditor checks wire codes and all9000 mode/geometry
 ledgers. Full-model packed execution and physical pipeline costs remain untested.
+
+
+## Grouped integer arithmetic and inverse resources — 4 December 2026
+
+The [matched integer follow-up](../../reports/2026-12-04-spatial-integer-resources.md)
+uses actual CPU INT8/INT32 K256 products, W8 scale multiplication, current POT
+rescaling and ordered FP32 partial addition. Explicit and scale-folded inverse
+variants have byte-identical full100 logits, source modes and certificate
+arrays (7204 arrays checked). Folding removes207,335,712 valid-channel scalar
+half operations; forward source normalization remains explicit.
+
+Integer Haar t4 has80 correct/94 native agreements and removes8.489% whole-model
+mathematical MACs. Matched direct POT6 has80/97. This is the same100 inputs used
+before, not a new held-out selection. Do not mix the older FP32-QDQ quality
+oracle with this arithmetic: their later mode decisions differ on2.393% of rows,
+although first-receiver modes are identical and fixed-input local arithmetic
+is close. This does not isolate a universal propagation law.
+
+Constructive input0 receiver service improves by1.925% with two inverse vector
+lanes/two buffers and3.644% with four lanes/two buffers under the declared
+latencies. One buffer or one lane loses. Ticks are not target cycles; source,
+decode, ports, routing, bank effects and PPA remain unpriced. Safe dense-index
+partial state prevents a false capacity saving from in-place sparse expansion.
+Neither accuracy dominance nor end-to-end hardware speed/energy is established.
+The complete capsule preserves all explicit/folded controls, model data and
+independent metric, budget, weight, operation and reservation audits.
