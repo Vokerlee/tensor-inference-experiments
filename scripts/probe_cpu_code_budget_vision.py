@@ -209,6 +209,7 @@ def run(args):
             "cases": args.cases,
             "weights_int8": args.weights_int8,
             "grn_storage": args.grn_storage,
+            "grn_storage_group": args.grn_storage_group,
         },
         "eligible_layers": list(layers),
         "eligible_grns": list(grns),
@@ -260,7 +261,13 @@ def run(args):
                     stack.enter_context(fixed_weights(layers, weight_bank))
                 if args.grn_storage != "none" and label not in ("original", "weights8"):
                     stack.enter_context(
-                        modified_grns(grns, args.grn_storage, grn_calls, choices)
+                        modified_grns(
+                            grns,
+                            args.grn_storage,
+                            grn_calls,
+                            choices,
+                            group=args.grn_storage_group,
+                        )
                     )
                 stack.enter_context(context)
                 for index in range(len(images)):
@@ -341,6 +348,9 @@ def main():
     parser.add_argument("--cases", nargs="+", default=list(DEFAULT_CASES))
     parser.add_argument("--weights-int8", action="store_true")
     parser.add_argument("--grn-storage", choices=("none", *GRN_MODES), default="none")
+    parser.add_argument(
+        "--grn-storage-group", type=int, choices=(128, 256), default=256
+    )
     parser.add_argument("--output", type=Path, required=True)
     run(parser.parse_args())
 

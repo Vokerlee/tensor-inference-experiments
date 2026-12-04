@@ -38,7 +38,9 @@ def lossless_bf16_count(values):
     }
 
 
-def evaluate(values, layer, mode, *, sample=False):
+def evaluate(values, layer, mode, *, sample=False, group=256):
+    if group not in (128, 256):
+        raise ValueError("source storage groups must have128 or256 channels")
     if mode not in MODES or values.ndim != 4 or layer.channel_dim != -1:
         raise ValueError("a declared mode and NHWC GRN are required")
     if values.device.type != "cpu" or values.dtype != torch.float32:
@@ -54,7 +56,7 @@ def evaluate(values, layer, mode, *, sample=False):
         source_record = None
         changed_g = changed.norm(p=2, dim=layer.spatial_dim, keepdim=True)
     else:
-        changed, source_record, _ = transform(values, POLICIES["fine8"])
+        changed, source_record, _ = transform(values, POLICIES["fine8"], group=group)
         # This second norm is diagnostic only in the original-stat path.
         changed_g = changed.norm(p=2, dim=layer.spatial_dim, keepdim=True)
     changed_n = changed_g / (changed_g.mean(dim=-1, keepdim=True) + layer.eps)
@@ -71,10 +73,13 @@ def evaluate(values, layer, mode, *, sample=False):
         "mode": mode,
         "shape": list(values.shape),
         "source_record": source_record,
+        "storage_group": group,
         "original_fp32_bytes": values.numel() * 4,
         "hypothetical_compact_int8_scale_bytes": rows
-        * (channels + 4 * ((channels + 255) // 256)),
-        "hypothetical_padded_int8_scale_bytes": rows * ((channels + 255) // 256) * 260,
+        * (channels + 4 * ((channels + group - 1) // group)),
+        "hypothetical_padded_int8_scale_bytes": rows
+        * ((channels + group - 1) // group)
+        * (group + 4),
         "original_norm_state_bytes": original_g.numel() * 4,
         "grn_local_error_squared": float(error.square().sum()),
         "grn_reference_squared_norm": float(reference_energy),
@@ -125,14 +130,14 @@ def evaluate(values, layer, mode, *, sample=False):
 
 
 @contextmanager
-def modified_grns(layers, mode, records, choices):
+def modified_grns(layers, mode, records, choices, *, group=256):
     originals = {name: layer.forward for name, layer in layers.items()}
     seen = set()
 
     def replacement(name, layer):
         def forward(values):
             result, record, arrays = evaluate(
-                values, layer, mode, sample=name not in seen
+                values, layer, mode, sample=name not in seen, group=group
             )
             seen.add(name)
             index = len(records)

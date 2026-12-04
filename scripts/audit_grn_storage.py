@@ -73,6 +73,8 @@ def check_call(record, arrays):
                 "GRN sample shape differs",
             )
     rows = batch * height * width
+    group = record.get("storage_group", 256)
+    require(group in (128, 256), "invalid GRN storage group")
     if record["mode"].startswith("bf16-"):
         packed = record["lossless_bf16_exponent32"]
         count = rows * channels
@@ -93,9 +95,9 @@ def check_call(record, arrays):
     require(
         record["original_fp32_bytes"] == rows * channels * 4
         and record["hypothetical_compact_int8_scale_bytes"]
-        == rows * (channels + 4 * ((channels + 255) // 256))
+        == rows * (channels + 4 * ((channels + group - 1) // group))
         and record["hypothetical_padded_int8_scale_bytes"]
-        == rows * ((channels + 255) // 256) * 260
+        == rows * ((channels + group - 1) // group) * (group + 4)
         and record["original_norm_state_bytes"] == batch * channels * 4,
         "GRN conditional byte count differs",
     )
@@ -119,6 +121,11 @@ def audit_case(case, arrays, evidence):
     )
     keys = set()
     for index, record in enumerate(records):
+        require(
+            record.get("storage_group", 256)
+            == evidence["settings"].get("grn_storage_group", 256),
+            "GRN storage group differs from campaign settings",
+        )
         require(
             record["mode"] == active
             and record["layer"] == layers[index % len(layers)]
