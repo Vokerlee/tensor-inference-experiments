@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/arithmetic-polarity-20261204/report.json",
+      "archive": "results/arithmetic-polarity-20261204/report.json.gz",
+      "source_sha256": "d3808c7da8b963e38f11d7208dfebf274cff95629d1a472d61cd56fc2162e292",
+      "payload_sha256": "d3808c7da8b963e38f11d7208dfebf274cff95629d1a472d61cd56fc2162e292",
+      "archive_sha256": "b28c1905b7f3c872c675df6e5d73a33fe39920050b7f2357dd25df55dcbd1908",
+      "source_bytes": 50224,
+      "payload_bytes": 50224,
+      "archive_bytes": 4131,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "7c62ea756bc35f3022f5457b58851c07aa179cb3",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

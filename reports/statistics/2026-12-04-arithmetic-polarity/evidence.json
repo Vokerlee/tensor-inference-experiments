@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/arithmetic-polarity-20261204/flags.npz",
+      "archive": "results/arithmetic-polarity-20261204/flags.npz",
+      "bytes": 1057850,
+      "kind": "referenced-array",
+      "sha256": "9c8c0c43b80fc62dd924ce75f0653666f0dbf1f5fbd3da87ce5ffb887c00b9b6"
+    },
+    {
+      "source": "results/arithmetic-polarity-20261204.log",
+      "archive": "results/arithmetic-polarity-20261204.log",
+      "bytes": 40,
+      "kind": "supplement",
+      "sha256": "854cb792ee9e83b13f6be5ae1c5d4ea8cd0b3aec98507931760b421966c739c8"
+    }
+  ],
+  "content_deduplicated": false,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
