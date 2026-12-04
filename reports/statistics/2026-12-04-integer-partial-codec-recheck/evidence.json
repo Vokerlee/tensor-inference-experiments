@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "integer-partial-codec-capsule-recheck-20261204/capture-configuration.json",
+      "archive": "integer-partial-codec-capsule-recheck-20261204/capture-configuration.json",
+      "bytes": 686,
+      "sha256": "92eead21405668cb67c788d515ba521c646d6eb0040a1f3ae392a3ba14283fc7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "integer-partial-codec-capsule-recheck-20261204/vector-statistics.npz",
+      "archive": "integer-partial-codec-capsule-recheck-20261204/vector-statistics.npz",
+      "bytes": 35937,
+      "sha256": "e925ea4ed466c381cf6cd4110f785eb8f78a6e42faf56559e85469e4e80c166c",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
