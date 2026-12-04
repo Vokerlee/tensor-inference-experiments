@@ -92,7 +92,7 @@ def audit_weights(evidence, directory, checkpoint):
         and record["bits"] == 8,
         "weight format changed",
     )
-    path = directory / "weights8.npz"
+    path = directory / "fixed-weight-vectors.npz"
     require(
         record["arrays"] == path.name and digest(path) == record["arrays_sha256"],
         "weight archive differs",
