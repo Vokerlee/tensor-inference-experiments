@@ -45,10 +45,20 @@ class EnergySelection:
     squares_observed: int
 
 
-def select_energy_budget(blocks, *, tolerance_bits=6):
+def select_energy_budget(blocks, *, tolerance_bits=6, use_haar=True):
     if not isinstance(tolerance_bits, int) or not 1 <= tolerance_bits <= 16:
         raise ValueError("a squared-error tolerance exponent in1..16 required")
-    transformed = haar(blocks)
+    if use_haar:
+        transformed = haar(blocks)
+    else:
+        transformed = np.asarray(blocks).copy()
+        if (
+            transformed.ndim != 4
+            or transformed.shape[1] not in (2, 4, 8)
+            or transformed.shape[1] != transformed.shape[2]
+            or not np.isfinite(transformed).all()
+        ):
+            raise ValueError("finite complete spatial blocks required")
     tiles, size, _, channels = transformed.shape
     count = size * size
     padded = np.pad(transformed.reshape(-1, channels), ((0, 0), (0, (-channels) % 256)))
@@ -90,7 +100,7 @@ def select_energy_budget(blocks, *, tolerance_bits=6):
     widths = np.full((tiles, count), 8, np.uint8)
     spent = np.zeros(tiles, np.uint64)
     priority = sorted(
-        range(1, count),
+        range(1 if use_haar else 0, count),
         key=lambda index: (
             -max((index // size).bit_length(), (index % size).bit_length()),
             index,

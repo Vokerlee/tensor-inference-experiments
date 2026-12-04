@@ -28,6 +28,8 @@ CASES = (
     "pot8",
     "linear8",
     "linear6",
+    "linear4",
+    "basis8-pot",
     "fixed84-linear",
     "auto-t4",
     "auto-t3",
@@ -35,6 +37,8 @@ CASES = (
     "energy-t8",
     "energy-t6",
     "energy-t4",
+    "identity-energy-t6",
+    "identity-energy-t4",
 )
 
 
@@ -59,8 +63,8 @@ def spatial_linear(values, weight, bias, case, *, size=4):
         widths = np.full((rows,), 32, np.uint8)
         kept, edge_rows, source_adds, inverse_adds = rows, rows, 0, 0
         code_bits = rows * channels * 32
-    elif case in ("pot8", "linear8", "linear6"):
-        bits = 6 if case == "linear6" else 8
+    elif case in ("pot8", "linear8", "linear6", "linear4"):
+        bits = int(case[-1])
         kind = "pot" if case == "pot8" else "linear"
         restored = dequantize(source, bits, kind=kind)
         output = functional.linear(torch.from_numpy(restored)[None], weight, bias)
@@ -73,8 +77,13 @@ def spatial_linear(values, weight, bias, case, *, size=4):
         edge_mask[:hh, :ww] = False
         edge_rows = int(edge_mask.sum())
         if len(blocks):
-            if case.startswith("energy-t"):
-                selection = select_energy_budget(blocks, tolerance_bits=int(case[8:]))
+            identity = case.startswith("identity-energy-t")
+            if "energy-t" in case:
+                selection = select_energy_budget(
+                    blocks,
+                    tolerance_bits=int(case.rsplit("t", 1)[1]),
+                    use_haar=not identity,
+                )
                 coefficients, widths = selection.values, selection.widths
                 trace["lower_coefficient_norm"] = selection.lower_norm
                 trace["upper_coefficient_error"] = selection.upper_error
@@ -90,7 +99,7 @@ def spatial_linear(values, weight, bias, case, *, size=4):
                 coefficients = haar(blocks)
                 widths = np.full(
                     (len(blocks), size * size),
-                    32 if case == "basis-raw" else 4,
+                    32 if case == "basis-raw" else 8 if case == "basis8-pot" else 4,
                     np.uint8,
                 )
                 if case == "fixed84-linear":
@@ -98,6 +107,8 @@ def spatial_linear(values, weight, bias, case, *, size=4):
                     low[:, 0, 0] = dequantize(coefficients[:, 0, 0], 8, kind="linear")
                     coefficients = low
                     widths[:, 0] = 8
+                elif case == "basis8-pot":
+                    coefficients = dequantize(coefficients, 8)
             active = widths.ravel() > 0
             encoded = coefficients.reshape(-1, channels)
             transformed_output = np.zeros((len(encoded), outputs), np.float32)
@@ -106,10 +117,9 @@ def spatial_linear(values, weight, bias, case, *, size=4):
             transformed_output[active] = functional.linear(
                 torch.from_numpy(np.ascontiguousarray(encoded[active])), weight, None
             ).numpy()
-            interior = haar(
-                transformed_output.reshape(len(blocks), size, size, outputs),
-                inverse=True,
-            )
+            interior = transformed_output.reshape(len(blocks), size, size, outputs)
+            if not identity:
+                interior = haar(interior, inverse=True)
             result = np.empty((h, w, outputs), np.float32)
             result[:hh, :ww] = join_tiles(interior, hh, ww)
             kept = int(active.sum()) + edge_rows
@@ -119,6 +129,8 @@ def spatial_linear(values, weight, bias, case, *, size=4):
                 for level in range(size.bit_length() - 1)
             )
             inverse_adds = source_adds // channels * outputs
+            if identity:
+                source_adds = inverse_adds = 0
         else:
             widths = np.empty((0, size * size), np.uint8)
             result = np.empty((h, w, outputs), np.float32)
@@ -164,7 +176,9 @@ def spatial_linear(values, weight, bias, case, *, size=4):
             else kept * ((channels + 255) // 256) * 2
         ),
         hypothetical_mode_bytes=(
-            (widths.size * 2 + 7) // 8 if case.startswith(("auto-t", "energy-t")) else 0
+            (widths.size * 2 + 7) // 8
+            if case.startswith("auto-t") or "energy-t" in case
+            else 0
         ),
         source_transform_adds=source_adds,
         integer_square_values=square_values,
@@ -172,7 +186,9 @@ def spatial_linear(values, weight, bias, case, *, size=4):
         inverse_transform_adds=inverse_adds,
         valid_final_fp32_bytes=rows * outputs * 4,
         buffered_raw_tile_bytes=(
-            min(size, h) * min(size, w) * channels * 4 if source_adds else 0
+            min(size, h) * min(size, w) * channels * 4
+            if source_adds or "energy-t" in case
+            else 0
         ),
         width_counts={
             str(bits): int(np.count_nonzero(widths == bits))

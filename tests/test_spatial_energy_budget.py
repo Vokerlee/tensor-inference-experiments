@@ -52,3 +52,12 @@ def test_zero_and_constant_tiles_elide_only_zero_detail_rows():
         assert np.count_nonzero(selected.widths) == 1
         assert selected.upper_error[0] == 0
         np.testing.assert_array_equal(haar(selected.values, inverse=True), x)
+
+
+def test_identity_control_has_its_own_direct_source_energy_contract():
+    rng = np.random.default_rng(42)
+    x = rng.normal(size=(1, 4, 4, 256)).astype(np.float32)
+    result = select_energy_budget(x, tolerance_bits=4, use_haar=False)
+    fine = dequantize(x, 8).astype(np.float64)
+    error = np.square(result.values.astype(np.float64) - fine).sum()
+    assert error <= np.square(fine).sum() / 16
