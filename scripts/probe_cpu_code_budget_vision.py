@@ -25,6 +25,7 @@ from torchvision.datasets import Imagenette
 from torchvision.models import ViT_B_16_Weights
 
 from array_evidence_audit import array_identity, digest
+from array_shards import ArrayShardWriter
 from code_budget_torch import POLICIES, modified_linears
 from code_budget_weights import fixed_weights, prepare_weights
 from experiment_evidence import local_checkpoint, save_report, source_provenance
@@ -187,6 +188,7 @@ def run(args):
                 "linear_pair_storage.py",
                 "experiment_evidence.py",
                 "array_evidence_audit.py",
+                "array_shards.py",
             ),
         ),
         "checkpoint": checkpoint,
@@ -218,6 +220,7 @@ def run(args):
         "eligible_grns": list(grns),
         "fine8_reference_scope": "Receiving Linear activation query on the same GRN storage trajectory; this is not a separate globally fine-storage teacher",
         "cases": [],
+        "artifact_layout": {"array_shard_images": args.array_shard_images},
         "limitations": [
             "Small fixed ten-class subset, not full ImageNet accuracy or statistical significance",
             "Complete model runs; modifications cover MLP Linear operands and optionally pre-GRN source retention; convolutions and the classifier head remain native",
@@ -247,11 +250,13 @@ def run(args):
         )
         for label in labels:
             calls, choices, outputs, grn_calls = [], {}, [], []
+            shard_writer = ArrayShardWriter(args.output, label)
             case = {
                 "case": label,
                 "status": "running",
                 "calls": calls,
                 "grn_calls": grn_calls,
+                "array_shards": shard_writer.descriptors,
             }
             report["cases"].append(case)
             save_report(target, report)
@@ -282,6 +287,11 @@ def run(args):
                         call["input_index"] = index
                     for call in grn_calls[first_grn:]:
                         call["input_index"] = index
+                    if (
+                        args.array_shard_images
+                        and (index + 1) % args.array_shard_images == 0
+                    ):
+                        shard_writer.flush(choices)
                     if (index + 1) % 10 == 0:
                         print(label, index + 1, "/", len(images), flush=True)
             logits = np.concatenate(outputs)
@@ -292,6 +302,8 @@ def run(args):
                 if repeat.tobytes() != logits[:1].tobytes():
                     raise ValueError("native CPU repeat differs")
                 report["native_repeat_byte_identical"] = True
+            if args.array_shard_images:
+                shard_writer.flush(choices)
             filename = label + ".npz"
             np.savez_compressed(
                 args.output / filename, logits=logits, targets=targets, **choices
@@ -302,6 +314,7 @@ def run(args):
                 arrays=filename,
                 arrays_sha256=digest(args.output / filename),
                 logits_identity=array_identity(logits),
+                array_shards=shard_writer.descriptors,
                 vs_native=metrics(logits, targets, logits_by_case["original"]),
                 vs_fine8=(
                     metrics(logits, targets, logits_by_case["fine8"])
@@ -352,6 +365,7 @@ def main():
     parser.add_argument("--per-class", type=int, default=2)
     parser.add_argument("--cases", nargs="+", default=list(DEFAULT_CASES))
     parser.add_argument("--weights-int8", action="store_true")
+    parser.add_argument("--array-shard-images", type=int, default=0)
     parser.add_argument("--grn-storage", choices=("none", *GRN_MODES), default="none")
     parser.add_argument(
         "--grn-storage-group", type=int, choices=(128, 256), default=256
@@ -360,7 +374,10 @@ def main():
     parser.add_argument(
         "--grn-storage-policy", choices=tuple(STORAGE_POLICIES), default="fine8"
     )
-    run(parser.parse_args())
+    args = parser.parse_args()
+    if args.array_shard_images < 0:
+        parser.error("array shard interval must be nonnegative")
+    run(args)
 
 
 if __name__ == "__main__":
