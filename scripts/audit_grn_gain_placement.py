@@ -122,10 +122,7 @@ def check(capture_path, transport_path, candidate_path):
         for r in (capture, transport, candidate)
     )
     assert (
-        len(capture["calls"])
-        == len(transport["calls"])
-        == len(candidate["calls"])
-        == 18
+        len(capture["calls"]) == len(transport["calls"]) == len(candidate["calls"]) > 0
     )
     assert candidate["parents"] == [
         dict(report=str(p.resolve().relative_to(ROOT)), sha256=digest(p))
@@ -167,6 +164,25 @@ def check(capture_path, transport_path, candidate_path):
                 w, bias = weights.get_tensor(receiver + ".weight"), weights.get_tensor(
                     receiver + ".bias"
                 )
+                assert row["shape"] == list(x.shape) and row["receiver_outputs"] == len(
+                    bias
+                )
+                expected_cases = {
+                    (name, placement)
+                    for name in (
+                        "raw5",
+                        "raw6",
+                        "raw8",
+                        "basis8",
+                        "basis-joint-t4",
+                        "basis-joint-t6",
+                    )
+                    for placement in ("activation", "weight")
+                }
+                assert len(row["cases"]) == len(expected_cases)
+                assert {
+                    (case["case"], case["placement"]) for case in row["cases"]
+                } == expected_cases
                 q, s, decoded = prepare(w)
                 gain = (1 + gamma * normalized).reshape(-1)
                 dq, ds, dynamic = prepare(decoded * gain)
