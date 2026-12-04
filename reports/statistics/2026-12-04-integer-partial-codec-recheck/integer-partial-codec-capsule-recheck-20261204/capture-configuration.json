@@ -1,0 +1,24 @@
+{
+  "repository": "Lightricks/LTX-Video-0.9.7-dev",
+  "revision": "2101082f5eb5540770a2df43747feadb6f69b889",
+  "settings": {
+    "frames": 161,
+    "height": 512,
+    "width": 704,
+    "steps": 50,
+    "guidance_scale": 3.0,
+    "seed": 382711,
+    "selected_steps": [
+      0,
+      24,
+      49
+    ],
+    "rows_per_projection": 4,
+    "output_type": "latent",
+    "dtype": "torch.bfloat16"
+  },
+  "block_count": 48,
+  "native_repeat_matches_bytes": true,
+  "capture_report_sha256": "a11e56e4e4f25c4ac67c90fa3aff9b37b0b95c552ba21c069f119970e4ea2ce5",
+  "scope": "Configuration provenance only; codec uses the sampled integer arithmetic capsule, without loading the complete model"
+}
