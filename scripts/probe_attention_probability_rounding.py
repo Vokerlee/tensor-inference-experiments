@@ -31,6 +31,11 @@ def main() -> None:
     parser.add_argument("--image-size", type=int, action="append")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    args.output = args.output.resolve()
+    try:
+        args.output.relative_to(ROOT)
+    except ValueError:
+        parser.error("output must be inside the experiments repository")
     sizes = args.image_size or [256, 512]
     if any(size < 16 or size % 16 for size in sizes):
         parser.error("image sizes must be positive multiples of 16")
