@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "cpu-grn-heldout-comparison-20261204/report.json",
+      "archive": "cpu-grn-heldout-comparison-20261204/report.json.gz",
+      "source_sha256": "498ab4a341e3755d591f8eeb170b123cef37030a5c1766c50a9933480af28044",
+      "payload_sha256": "498ab4a341e3755d591f8eeb170b123cef37030a5c1766c50a9933480af28044",
+      "archive_sha256": "2009e59abe8dae6fae89b2d79e3080bf18d26b53ab3faae5af0a11c2f8217e05",
+      "source_bytes": 10030,
+      "payload_bytes": 10030,
+      "archive_bytes": 1771,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "4242b4a459b2164ee7a56af7818fe53574c235f1",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-grn-heldout-fine8-200-holdout-20261204-audit/report.json",
+      "archive": "cpu-grn-heldout-fine8-200-holdout-20261204-audit/report.json.gz",
+      "source_sha256": "08750221bf5c16328ede68e4cc9f39ce52987aaadc5cc5f27bb75feb60403fb4",
+      "payload_sha256": "08750221bf5c16328ede68e4cc9f39ce52987aaadc5cc5f27bb75feb60403fb4",
+      "archive_sha256": "6dd5464c526d50a2e08624cd818af1278f38672e40733231eed946627e7f31b1",
+      "source_bytes": 9086,
+      "payload_bytes": 9086,
+      "archive_bytes": 2573,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fa0178103d2d366c947e4f83fd7b9dbaa5fb9dc3",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-grn-heldout-fine8-200-holdout-20261204/report.json",
+      "archive": "cpu-grn-heldout-fine8-200-holdout-20261204/report.json.gz",
+      "source_sha256": "51a3d0c7e33c8443414eb30588c64653b79fce34a7ae31324826004596e1bfd7",
+      "payload_sha256": "51a3d0c7e33c8443414eb30588c64653b79fce34a7ae31324826004596e1bfd7",
+      "archive_sha256": "9ce61626f288c1b4d067b644b2023e9b1c691eb53a586c5db91dc8309e2dfe90",
+      "source_bytes": 22929079,
+      "payload_bytes": 22929079,
+      "archive_bytes": 1218056,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fa0178103d2d366c947e4f83fd7b9dbaa5fb9dc3",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-grn-heldout-packet468-t4-200-holdout-20261204-audit/report.json",
+      "archive": "cpu-grn-heldout-packet468-t4-200-holdout-20261204-audit/report.json.gz",
+      "source_sha256": "f9a66f005bcad6718476b2a7dd0c28efb10cf1b25f17755a80f198474d4a33f4",
+      "payload_sha256": "f9a66f005bcad6718476b2a7dd0c28efb10cf1b25f17755a80f198474d4a33f4",
+      "archive_sha256": "e8a6c048a8908c719173a9e0e39839f663867fb22c121bc8e2608f5b56254930",
+      "source_bytes": 9086,
+      "payload_bytes": 9086,
+      "archive_bytes": 2574,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fa0178103d2d366c947e4f83fd7b9dbaa5fb9dc3",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-grn-heldout-packet468-t4-200-holdout-20261204/report.json",
+      "archive": "cpu-grn-heldout-packet468-t4-200-holdout-20261204/report.json.gz",
+      "source_sha256": "aeee9b02c996290946409c84fba236bed4c8a717728ff3047643516c82c59bd9",
+      "payload_sha256": "aeee9b02c996290946409c84fba236bed4c8a717728ff3047643516c82c59bd9",
+      "archive_sha256": "ca82765ba5562419135cf95b8767698fe948d3c99132286589af8456a6a4def6",
+      "source_bytes": 24761427,
+      "payload_bytes": 24761427,
+      "archive_bytes": 1875170,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fa0178103d2d366c947e4f83fd7b9dbaa5fb9dc3",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-grn-heldout-uniform6-200-holdout-20261204-audit/report.json",
+      "archive": "cpu-grn-heldout-uniform6-200-holdout-20261204-audit/report.json.gz",
+      "source_sha256": "902814b3bfc995c8fdb8aee69f0a8c92bba35bdf3ba784516a23e72f1ad9e344",
+      "payload_sha256": "902814b3bfc995c8fdb8aee69f0a8c92bba35bdf3ba784516a23e72f1ad9e344",
+      "archive_sha256": "f7ecaa9a083530caa1ef893d8a611d13d72a2e29adda9ad7fc97c934ae3a9e44",
+      "source_bytes": 9086,
+      "payload_bytes": 9086,
+      "archive_bytes": 2575,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fa0178103d2d366c947e4f83fd7b9dbaa5fb9dc3",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-grn-heldout-uniform6-200-holdout-20261204/report.json",
+      "archive": "cpu-grn-heldout-uniform6-200-holdout-20261204/report.json.gz",
+      "source_sha256": "29033fd42fae44794bbe713b438e1ab2c4bf3cbbba721a56f50bd02145491ea9",
+      "payload_sha256": "29033fd42fae44794bbe713b438e1ab2c4bf3cbbba721a56f50bd02145491ea9",
+      "archive_sha256": "15469d223103a0fdfbec827fe61e31defca1957893ad4b2295dfa2b9a0ca19b0",
+      "source_bytes": 23211448,
+      "payload_bytes": 23211448,
+      "archive_bytes": 1452371,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fa0178103d2d366c947e4f83fd7b9dbaa5fb9dc3",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-grn-packet-frontier-20261204/report.json",
+      "archive": "cpu-grn-packet-frontier-20261204/report.json.gz",
+      "source_sha256": "2949d0e7962db40449540e8e7a1cf6e479cd27487fd8cd5195a28e8e425337a5",
+      "payload_sha256": "2949d0e7962db40449540e8e7a1cf6e479cd27487fd8cd5195a28e8e425337a5",
+      "archive_sha256": "e0f1261ca8dc954d48e59cec677ce357aa6a3be602afb31172ab7c15f517af1c",
+      "source_bytes": 18956,
+      "payload_bytes": 18956,
+      "archive_bytes": 2275,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "4242b4a459b2164ee7a56af7818fe53574c235f1",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
