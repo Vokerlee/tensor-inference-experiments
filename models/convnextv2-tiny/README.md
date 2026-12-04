@@ -367,3 +367,26 @@ The result motivates a paired normalization/receiver integration with explicit
 post-gain requantization and matrix bias after inverse. It applies to the GRN->
 linear adjacency, not arbitrary normalization/nonlinearity graphs. Known basis
 invariance is not novelty and all source/buffer/inverse/physical costs remain.
+
+
+## Current normalization gains and pre-barrier storage —2026-12-04
+
+One existing native224 input supplies eighteen local GRN->fc2 comparisons.
+216 early-source and54 BF16-retained post-GRN integer outputs pass independent
+bytewise arithmetic replay. Original current norms are preserved; these local
+cases do not form a modified classifier trajectory or task-quality result.
+
+- Current gain placement has opposite shape costs: M/N32.67 at stage0,
+  4.08 at stage1,0.510 at stage2 and0.0638 at stage3. Moving all gains to
+  weights increases total gain/recode values despite early-stage savings.
+- Direct early8 weight-side retains8660928B summed versus17160192B BF16,
+  with pooled local receiver error0.00921 versus post8 0.01010. Largest retained
+  sources1216768/2408448B exclude scratch/current norms. Layer rankings differ;
+  dynamic weight programming/reuse is unpriced, and basis8 adds transforms.
+- Strong post5/6 controls weaken early jointt4/t6 claims. Norm-weighted constant
+  K256 gains have large source residuals0.346–0.857, a weak shortcut rather
+  than an exact replacement for channel-dependent gain.
+
+[Arithmetic, stage costs and scope](../../reports/2026-12-04-grn-gain-placement.md)
+and [all statistics](../../reports/statistics/2026-12-04-grn-gain-placement/README.md)
+retain the observations. No target energy or full-network improvement follows.
