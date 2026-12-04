@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/full-row-native-20261204/report.json",
+      "archive": "results/full-row-native-20261204/report.json.gz",
+      "source_sha256": "f31fb0a1f6a705151d956a65064a9145fefca0002b5451784c8f27d959db8410",
+      "payload_sha256": "f31fb0a1f6a705151d956a65064a9145fefca0002b5451784c8f27d959db8410",
+      "archive_sha256": "e987465f3856c5e5c3faee0bce9b53efcf3781eb6b807011ccad5ed5e44080f9",
+      "source_bytes": 29420,
+      "payload_bytes": 29420,
+      "archive_bytes": 11810,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "804cf02c831fa902f070456f3ab03954d45efe28",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-cohort-capacity-20261204/report.json",
+      "archive": "results/spatial-cohort-capacity-20261204/report.json.gz",
+      "source_sha256": "ddc690b1a1df1ccb31ba2005b6af5c19df17fd13f57a91e30acd5fb70f8fcc89",
+      "payload_sha256": "ddc690b1a1df1ccb31ba2005b6af5c19df17fd13f57a91e30acd5fb70f8fcc89",
+      "archive_sha256": "0520aa5b19940a16b8e1c9467b45daa1a174eeeb55f9b31b1c03148d0df664b8",
+      "source_bytes": 14317121,
+      "payload_bytes": 14317121,
+      "archive_bytes": 336986,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fcc70dab99eeb3c49727bc7832b257e7a7532889",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-cohort-odd-audit-20261204/report.json",
+      "archive": "results/spatial-cohort-odd-audit-20261204/report.json.gz",
+      "source_sha256": "1cf6747053322125b3b5d59ecd3de29af5674d63b681c1b7b1393b9198e3b0bc",
+      "payload_sha256": "1cf6747053322125b3b5d59ecd3de29af5674d63b681c1b7b1393b9198e3b0bc",
+      "archive_sha256": "5c6c57281ad3e541924bf9dca25c12a9a55516b782d1e21691e5a36c5feacde0",
+      "source_bytes": 1369,
+      "payload_bytes": 1369,
+      "archive_bytes": 819,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "2c54dfc683ab6223d0fa95b4768cca9b04143c09",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-cohort-odd-controls-20261204/report.json",
+      "archive": "results/spatial-cohort-odd-controls-20261204/report.json.gz",
+      "source_sha256": "68d9ff95de47c580ac44ac2cb18c27a316d702cc18f9f78eea02754d125dca26",
+      "payload_sha256": "68d9ff95de47c580ac44ac2cb18c27a316d702cc18f9f78eea02754d125dca26",
+      "archive_sha256": "03b67ddac9d33370a68d61aeb242460e3e33a17d14495c9b28c3c3539a12aaee",
+      "source_bytes": 17411385,
+      "payload_bytes": 17411385,
+      "archive_bytes": 390889,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "2c54dfc683ab6223d0fa95b4768cca9b04143c09",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-cohort-v1-audit-20261204/report.json",
+      "archive": "results/spatial-cohort-v1-audit-20261204/report.json.gz",
+      "source_sha256": "53d3c395f963a64269b7be426cfd75382a98ddf3b336be8bb69ad7f269fd3864",
+      "payload_sha256": "53d3c395f963a64269b7be426cfd75382a98ddf3b336be8bb69ad7f269fd3864",
+      "archive_sha256": "d69737a96c10e598204c722f16b5254f15563256305a3a5b2d98d7154f9eb0d5",
+      "source_bytes": 1365,
+      "payload_bytes": 1365,
+      "archive_bytes": 815,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "2c54dfc683ab6223d0fa95b4768cca9b04143c09",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

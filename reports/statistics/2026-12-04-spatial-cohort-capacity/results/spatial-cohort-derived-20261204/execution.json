@@ -1,0 +1,16 @@
+{
+  "scope": "Operational execution contract, not target hardware",
+  "memory_max_mib": 1600,
+  "memory_high_mib": 1300,
+  "memory_swap_max_bytes": 0,
+  "cpu_quota_percent": 200,
+  "threads": 2,
+  "devices": "CPU only; retained input; no downloads/new model execution",
+  "process_peak_rss_kib": [
+    587488,
+    667844
+  ],
+  "service_peak_warning": "Transient service peak counters did not measure process RSS reliably",
+  "profile_v1": "phd-spatial-cohort-capacity-20261204",
+  "profile_v2_and_audits": "phd-spatial-cohort-odd-ledgers-v2-20261204"
+}

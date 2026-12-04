@@ -1,0 +1,294 @@
+{
+  "status": "complete",
+  "common_observations_identical": 45,
+  "common_arrays_byte_identical": 180,
+  "first_source": {
+    "commit": "fcc70dab99eeb3c49727bc7832b257e7a7532889",
+    "dirty": false
+  },
+  "augmented_source": {
+    "commit": "2c54dfc683ab6223d0fa95b4768cca9b04143c09",
+    "dirty": false
+  },
+  "comparison": [
+    {
+      "baseline": "direct-pot5",
+      "variant": "haar-t4-fixed",
+      "lower_cohort_count": 0,
+      "equal_cohort_count": 292,
+      "higher_cohort_count": 208
+    },
+    {
+      "baseline": "direct-pot5",
+      "variant": "haar-t4-ascending",
+      "lower_cohort_count": 28,
+      "equal_cohort_count": 431,
+      "higher_cohort_count": 41
+    },
+    {
+      "baseline": "direct-pot5",
+      "variant": "haar-t4-leading-bit",
+      "lower_cohort_count": 2,
+      "equal_cohort_count": 431,
+      "higher_cohort_count": 67
+    },
+    {
+      "baseline": "direct-pot5",
+      "variant": "haar-t6-ascending",
+      "lower_cohort_count": 0,
+      "equal_cohort_count": 221,
+      "higher_cohort_count": 279
+    },
+    {
+      "baseline": "direct-pot6",
+      "variant": "haar-t4-fixed",
+      "lower_cohort_count": 36,
+      "equal_cohort_count": 428,
+      "higher_cohort_count": 36
+    },
+    {
+      "baseline": "direct-pot6",
+      "variant": "haar-t4-ascending",
+      "lower_cohort_count": 233,
+      "equal_cohort_count": 231,
+      "higher_cohort_count": 36
+    },
+    {
+      "baseline": "direct-pot6",
+      "variant": "haar-t4-leading-bit",
+      "lower_cohort_count": 200,
+      "equal_cohort_count": 264,
+      "higher_cohort_count": 36
+    },
+    {
+      "baseline": "direct-pot6",
+      "variant": "haar-t6-ascending",
+      "lower_cohort_count": 0,
+      "equal_cohort_count": 331,
+      "higher_cohort_count": 169
+    }
+  ],
+  "illustration": [
+    {
+      "crop": 80,
+      "case": "direct-pot8",
+      "matrix_rows": 6400,
+      "source_relative_mse": 0.0006278503922959683,
+      "source_bytes": 4953600,
+      "cohort_count": 3,
+      "weight_programming_events": 9
+    },
+    {
+      "crop": 80,
+      "case": "direct-pot7",
+      "matrix_rows": 6400,
+      "source_relative_mse": 0.0025555930618847097,
+      "source_bytes": 4339392,
+      "cohort_count": 3,
+      "weight_programming_events": 9
+    },
+    {
+      "crop": 80,
+      "case": "direct-pot6",
+      "matrix_rows": 6400,
+      "source_relative_mse": 0.010264662687878666,
+      "source_bytes": 3724800,
+      "cohort_count": 2,
+      "weight_programming_events": 6
+    },
+    {
+      "crop": 80,
+      "case": "direct-pot5",
+      "matrix_rows": 6400,
+      "source_relative_mse": 0.04765531187513169,
+      "source_bytes": 3110400,
+      "cohort_count": 2,
+      "weight_programming_events": 6
+    },
+    {
+      "crop": 80,
+      "case": "direct-pot4",
+      "matrix_rows": 6400,
+      "source_relative_mse": 0.12722571816493605,
+      "source_bytes": 2496000,
+      "cohort_count": 2,
+      "weight_programming_events": 6
+    },
+    {
+      "crop": 80,
+      "case": "haar-t4-ascending",
+      "matrix_rows": 4637,
+      "source_relative_mse": 0.06270702867390163,
+      "source_bytes": 2924928,
+      "cohort_count": 2,
+      "weight_programming_events": 6
+    },
+    {
+      "crop": 80,
+      "case": "haar-t4-leading-bit",
+      "matrix_rows": 4692,
+      "source_relative_mse": 0.06276200376931132,
+      "source_bytes": 3058752,
+      "cohort_count": 2,
+      "weight_programming_events": 6
+    },
+    {
+      "crop": 80,
+      "case": "haar-t6-ascending",
+      "matrix_rows": 5884,
+      "source_relative_mse": 0.016038319026512444,
+      "source_bytes": 3999552,
+      "cohort_count": 2,
+      "weight_programming_events": 6
+    },
+    {
+      "crop": 88,
+      "case": "direct-pot8",
+      "matrix_rows": 7744,
+      "source_relative_mse": 0.0006335840977062519,
+      "source_bytes": 5993856,
+      "cohort_count": 3,
+      "weight_programming_events": 9
+    },
+    {
+      "crop": 88,
+      "case": "direct-pot7",
+      "matrix_rows": 7744,
+      "source_relative_mse": 0.002582368278734776,
+      "source_bytes": 5250624,
+      "cohort_count": 3,
+      "weight_programming_events": 9
+    },
+    {
+      "crop": 88,
+      "case": "direct-pot6",
+      "matrix_rows": 7744,
+      "source_relative_mse": 0.010369468441967915,
+      "source_bytes": 4507008,
+      "cohort_count": 3,
+      "weight_programming_events": 9
+    },
+    {
+      "crop": 88,
+      "case": "direct-pot5",
+      "matrix_rows": 7744,
+      "source_relative_mse": 0.04810884834781161,
+      "source_bytes": 3763584,
+      "cohort_count": 2,
+      "weight_programming_events": 6
+    },
+    {
+      "crop": 88,
+      "case": "direct-pot4",
+      "matrix_rows": 7744,
+      "source_relative_mse": 0.12863927413146967,
+      "source_bytes": 3020160,
+      "cohort_count": 2,
+      "weight_programming_events": 6
+    },
+    {
+      "crop": 88,
+      "case": "haar-t4-ascending",
+      "matrix_rows": 5636,
+      "source_relative_mse": 0.06270896433863213,
+      "source_bytes": 3558848,
+      "cohort_count": 2,
+      "weight_programming_events": 6
+    },
+    {
+      "crop": 88,
+      "case": "haar-t4-leading-bit",
+      "matrix_rows": 5701,
+      "source_relative_mse": 0.06276193720531542,
+      "source_bytes": 3719936,
+      "cohort_count": 2,
+      "weight_programming_events": 6
+    },
+    {
+      "crop": 88,
+      "case": "haar-t6-ascending",
+      "matrix_rows": 7133,
+      "source_relative_mse": 0.01604168988113546,
+      "source_bytes": 4854912,
+      "cohort_count": 3,
+      "weight_programming_events": 9
+    },
+    {
+      "crop": 96,
+      "case": "direct-pot8",
+      "matrix_rows": 9216,
+      "source_relative_mse": 0.0006399030426300035,
+      "source_bytes": 7133184,
+      "cohort_count": 4,
+      "weight_programming_events": 12
+    },
+    {
+      "crop": 96,
+      "case": "direct-pot7",
+      "matrix_rows": 9216,
+      "source_relative_mse": 0.0026080862548209104,
+      "source_bytes": 6248832,
+      "cohort_count": 4,
+      "weight_programming_events": 12
+    },
+    {
+      "crop": 96,
+      "case": "direct-pot6",
+      "matrix_rows": 9216,
+      "source_relative_mse": 0.010462907300860908,
+      "source_bytes": 5363712,
+      "cohort_count": 3,
+      "weight_programming_events": 9
+    },
+    {
+      "crop": 96,
+      "case": "direct-pot5",
+      "matrix_rows": 9216,
+      "source_relative_mse": 0.04857409737561847,
+      "source_bytes": 4478976,
+      "cohort_count": 3,
+      "weight_programming_events": 9
+    },
+    {
+      "crop": 96,
+      "case": "direct-pot4",
+      "matrix_rows": 9216,
+      "source_relative_mse": 0.13002012838354607,
+      "source_bytes": 3594240,
+      "cohort_count": 3,
+      "weight_programming_events": 9
+    },
+    {
+      "crop": 96,
+      "case": "haar-t4-ascending",
+      "matrix_rows": 6794,
+      "source_relative_mse": 0.06271357131112021,
+      "source_bytes": 4301440,
+      "cohort_count": 3,
+      "weight_programming_events": 9
+    },
+    {
+      "crop": 96,
+      "case": "haar-t4-leading-bit",
+      "matrix_rows": 6875,
+      "source_relative_mse": 0.06276288566456537,
+      "source_bytes": 4487872,
+      "cohort_count": 3,
+      "weight_programming_events": 9
+    },
+    {
+      "crop": 96,
+      "case": "haar-t6-ascending",
+      "matrix_rows": 8534,
+      "source_relative_mse": 0.01604064336924008,
+      "source_bytes": 5794624,
+      "cohort_count": 3,
+      "weight_programming_events": 9
+    }
+  ],
+  "rss_kib": [
+    587488,
+    667844
+  ],
+  "scope": "Derived comparisons of preserved profiler records; not new inference, timing, energy, or task quality measurements."
+}
