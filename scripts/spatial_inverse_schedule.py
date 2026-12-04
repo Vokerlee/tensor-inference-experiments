@@ -75,7 +75,17 @@ def list_schedule(program, release, *, earliest, lanes, latency=1):
     return ready, events
 
 
-def receiver(masks, *, size, edge_rows, groups, contract, inverse=True, trace=False):
+def receiver(
+    masks,
+    *,
+    size,
+    edge_rows,
+    groups,
+    contract,
+    inverse=True,
+    fold_normalization=False,
+    trace=False
+):
     """One N128 panel, K-major reuse, dense-index partial state and final scatter.
 
     Each block owns disjoint original spatial addresses. Final writes wait until
@@ -114,7 +124,7 @@ def receiver(masks, *, size, edge_rows, groups, contract, inverse=True, trace=Fa
         count = block**2
         active = [row for row in range(count) if mask & (1 << row)]
         program = (
-            compile_inverse(block, mask)
+            compile_inverse(block, mask, fold_normalization)
             if inverse and block > 1
             else InverseProgram(
                 block,
