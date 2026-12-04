@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/short-reduction-port-scope-20261204.log",
+      "archive": "results/short-reduction-port-scope-20261204.log",
+      "bytes": 2125,
+      "kind": "supplement",
+      "sha256": "2bce73dcd3bb985cd5f83e28c9c047d9671544c5c682158791c4de097fb1ef48"
+    }
+  ],
+  "content_deduplicated": false,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
