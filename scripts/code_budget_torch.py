@@ -13,7 +13,13 @@ import torch
 import torch.nn.functional as functional
 
 from integer_precision_budget import map_codes, observe, select
+from integer_precision_family import (
+    choose as choose_family,
+    map_query,
+    observe as observe_family,
+)
 from linear_pair_storage import linear_steps
+from source_storage_counts import fine8_counts
 
 
 @dataclass(frozen=True)
@@ -24,6 +30,7 @@ class Policy:
     tolerance_bits: int = 3
     period: int = 3
     low_slots: int = 2
+    mapping: str = "linear"
 
 
 POLICIES = {
@@ -42,10 +49,18 @@ POLICIES = {
     "prune2-t5": Policy("prune", tolerance_bits=5),
     "prune2-t3": Policy("prune"),
     "hybrid4-prune2-t3": Policy("hybrid"),
+    "linear468-t2": Policy("family", tolerance_bits=2),
+    "linear468-t3": Policy("family", tolerance_bits=3),
+    "linear468-t4": Policy("family", tolerance_bits=4),
+    "shift468-t2": Policy("family", tolerance_bits=2, mapping="shift"),
+    "shift468-t3": Policy("family", tolerance_bits=3, mapping="shift"),
+    "shift468-t4": Policy("family", tolerance_bits=4, mapping="shift"),
+    "uniform-shift4": Policy("shift", mapping="shift"),
+    "uniform-shift6": Policy("shift", coarse_width=6, mapping="shift"),
 }
 
 
-def transform(values, policy, *, group=256):
+def transform(values, policy, *, group=256, storage_diagnostics=False):
     if group not in (128, 256):
         raise ValueError("a K128 or K256 source group is required")
     if values.device.type != "cpu" or values.dtype != torch.float32 or values.ndim < 2:
@@ -67,6 +82,34 @@ def transform(values, policy, *, group=256):
     zero_mask = fine == 0
     after_zero = zero_mask.copy()
     summary_bytes = 0
+    family = None
+    coarse6_selected = np.zeros(maximum.shape, dtype=bool)
+    if policy.mode in ("family", "shift"):
+        if policy.mode == "shift" and policy.coarse_width not in (4, 6):
+            raise ValueError("a fixed shift query must have4 or6 bits")
+        if policy.mode == "family":
+            family = observe_family(fine, mapping=policy.mapping)
+            widths = choose_family(
+                family, tolerance_bits=policy.tolerance_bits, fp32_store_guard=True
+            )
+            summary_bytes = family.payload_bytes
+        else:
+            widths = np.full(maximum.shape, policy.coarse_width, dtype=np.uint8)
+        coarse_selected, coarse6_selected = widths < 8, widths == 6
+        for bits in (4, 6):
+            candidate = map_query(fine, policy.mapping, bits)
+            candidate_step = (
+                linear_steps(maximum, (1 << (bits - 1)) - 1)
+                if policy.mapping == "linear"
+                else np.ldexp(step, 8 - bits)
+            )
+            chosen = widths == bits
+            changed = np.where(
+                chosen[..., None],
+                candidate.astype(np.float32) * candidate_step[..., None],
+                changed,
+            )
+            after_zero = np.where(chosen[..., None], candidate == 0, after_zero)
     if policy.mode in ("coarse", "budget", "hybrid", "periodic", "phase"):
         candidate = map_codes(fine, kind="linear", parameter=policy.coarse_width)
         coarse_step = linear_steps(maximum, 2 ** (policy.coarse_width - 1) - 1)
@@ -118,16 +161,19 @@ def transform(values, policy, *, group=256):
         "hybrid",
         "periodic",
         "phase",
+        "family",
+        "shift",
     ):
         raise ValueError("unknown numerical policy")
     if not np.isfinite(baseline).all() or not np.isfinite(changed).all():
         raise ValueError("finite FP32 reconstructed products required")
     lengths = np.minimum(group, width - group * np.arange(maximum.shape[-1]))
     norm = (baseline.astype(np.float64) ** 2).sum(-1)
-    error = ((changed.astype(np.float64) - baseline.astype(np.float64)) ** 2).sum(-1)
+    difference = changed.astype(np.float64) - baseline.astype(np.float64)
+    error = (difference**2).sum(-1)
     ratio = np.divide(error, norm, out=np.zeros_like(error), where=norm > 0)
     selected = coarse_selected | prune_selected
-    checked = policy.mode in ("budget", "prune", "hybrid")
+    checked = policy.mode in ("budget", "prune", "hybrid", "family")
     record = {
         "rows": len(source),
         "K": width,
@@ -159,6 +205,56 @@ def transform(values, policy, *, group=256):
         "coarse": np.packbits(coarse_selected.ravel(), bitorder="little"),
         "prune": np.packbits(prune_selected.ravel(), bitorder="little"),
     }
+    if policy.mode in ("family", "shift"):
+        record.update(
+            family_mapping=policy.mapping,
+            family_tolerance_bits=policy.tolerance_bits,
+            coarse4_groups=int((coarse_selected & ~coarse6_selected).sum()),
+            coarse6_groups=int(coarse6_selected.sum()),
+            coarse6_logical_reduction_values=int((coarse6_selected * lengths).sum()),
+        )
+        masks["coarse6"] = np.packbits(coarse6_selected.ravel(), bitorder="little")
+        if family is not None:
+            masks["budget_family"] = family.payload
+    if storage_diagnostics:
+        coarse_values = record["coarse_logical_reduction_values"]
+        six_groups = (
+            int(coarse6_selected.sum())
+            if policy.mode in ("family", "shift")
+            else (record["coarse_groups"] if policy.coarse_width == 6 else 0)
+        )
+        six = (
+            int((coarse6_selected * lengths).sum())
+            if policy.mode in ("family", "shift")
+            else (coarse_values if policy.coarse_width == 6 else 0)
+        )
+        if (
+            coarse_values
+            and policy.mode not in ("family", "shift")
+            and policy.coarse_width not in (4, 6)
+        ):
+            raise ValueError("storage diagnostics support source widths4/6/8")
+        record["selected_width_values"] = {
+            "4": coarse_values - six,
+            "6": six,
+            "8": source.size - coarse_values,
+        }
+        record["selected_width_groups"] = {
+            "4": record["coarse_groups"] - six_groups,
+            "6": six_groups,
+            "8": record["groups"] - record["coarse_groups"],
+        }
+        delta = difference.reshape(len(source), -1)[:, :width]
+        squared = float(np.square(delta).sum())
+        total = float(delta.sum())
+        record.update(
+            increment_signed_mean_vs_fine8=total / source.size,
+            increment_rms_vs_fine8=float(np.sqrt(squared / source.size)),
+            constant_direction_error_fraction=(
+                total * total / (source.size * squared) if squared else 0
+            ),
+            lossless_fine8_counts=fine8_counts(fine, width),
+        )
     result = changed.reshape(len(source), -1)[:, :width].copy().reshape(values.shape)
     return torch.from_numpy(result), record, masks
 
@@ -179,8 +275,8 @@ def modified_linears(layers, policy, records, choices):
                 coarse_logical_macs=record["coarse_logical_reduction_values"]
                 * layer.out_features,
             )
-            choices[f"coarse_{index:05d}"] = masks["coarse"]
-            choices[f"prune_{index:05d}"] = masks["prune"]
+            for kind, array in masks.items():
+                choices[f"{kind}_{index:05d}"] = array
             records.append(record)
             return output
 
