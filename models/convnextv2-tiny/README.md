@@ -76,3 +76,17 @@ buffer residency, normalization passes, RHS transfers and hardware energy are
 separate. In particular, global response normalization requires spatial
 statistics before its output can be produced; a Linear-input encoding does not
 by itself remove the expanded intermediate's earlier FP32 lifetime.
+
+The [GRN source-retention study](../../reports/statistics/2026-12-04-grn-retention)
+adds six100-image controls before global normalization. BF16 and INT8 source
+queries, with original or recomputed spatial statistics, preserve all native
+predictions in this subset. G128 storage is declared separately from K256
+receiving quantization. It gives relative logit L2 of0.02631 versus0.02752 for
+G256 recomputed-stat storage, at slightly greater scale metadata cost.
+
+Lossless exponent32 coding is an important BF16 baseline: the first source
+needs2.044–2.086MB, compared with1.242MB for INT8 G128 and2.408MB for raw BF16.
+Workspace changes the capacity result; encoded size alone does not establish a
+legal bank schedule. INT8 zeros are only about5.6–6.1% here, so a plain zero-mask
+storage scheme expands the data before extra metadata. Complete state/output
+records and unfavorable comparisons remain available in the capsule.
