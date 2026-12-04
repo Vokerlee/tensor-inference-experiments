@@ -13,6 +13,7 @@ import numpy as np
 
 from array_evidence_audit import array_identity, digest
 from audit_code_budget_weights import audit_weights
+from audit_grn_storage import audit_case as audit_grn_case
 from campaign_source_audit import verify_source
 from experiment_evidence import (
     complete_report,
@@ -154,7 +155,7 @@ def run(args):
                 decoded["weights8"]["logits"],
                 legacy_norm=legacy_norm,
             )
-        keys = {"targets", "logits"}
+        keys = {"targets", "logits"} | audit_grn_case(record, data, evidence)
         coarse_macs = 0
         for index, call in enumerate(record["calls"]):
             rows, k, n = call["rows"], call["K"], call["N"]
@@ -251,6 +252,7 @@ def run(args):
             (
                 "audit_cpu_code_budget_vision.py",
                 "audit_code_budget_weights.py",
+                "audit_grn_storage.py",
                 "array_evidence_audit.py",
                 "campaign_source_audit.py",
                 "experiment_evidence.py",
@@ -266,6 +268,7 @@ def run(args):
         "legacy_fp32_reference_norm_in_original_reports": legacy_norm,
         "inherited": [
             "Model execution and current source operand values",
+            "Actual spatial GRN norms and local error diagnostics; saved state and inventory are checked separately",
             "Correctness of local source decisions and their FP32 rounding contracts",
             "Recorded zero counts and diagnostic source-error ratios beyond their domain checks",
         ],
