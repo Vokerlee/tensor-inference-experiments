@@ -90,3 +90,22 @@ Workspace changes the capacity result; encoded size alone does not establish a
 legal bank schedule. INT8 zeros are only about5.6–6.1% here, so a plain zero-mask
 storage scheme expands the data before extra metadata. Complete state/output
 records and unfavorable comparisons remain available in the capsule.
+
+
+## Pre-GRN precision families and matched controls — 4 December 2026
+
+The [full precision-family study](../../reports/2026-12-04-grn-precision-families.md)
+retains eleven100-image runs plus the earlier fine8 control. Remapped uniform6
+preserves100 original predictions with6.7032MB counted GRN source bytes/image
+versus8.848224MB for fine8. Adaptive families alter1–9 original predictions;
+local source budgets do not certify final quality. Direct6 has smaller logit L2
+than remapped uniform6 but changes two predictions, showing that logit norm
+alone does not order task outcomes. These are small fixed-subset observations.
+
+A stronger sequential lossless BF16 baseline already fits the illustrative2MiB
+budget with96KiB reserved on all100 first-layer observations; do not claim an
+exclusive capacity transition from INT8. A separate828-packet shared-scale
+four-cell pilot saves about7–8% more payload at moderate local tolerances,
+with all81 allocations independently enumerated. It has no full-network or
+hardware validation yet. All states, masks, controls and unfavorable outcomes
+are retained in the linked capsule; no new model download was required.
