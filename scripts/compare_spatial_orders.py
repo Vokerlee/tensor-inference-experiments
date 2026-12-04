@@ -18,6 +18,15 @@ from profile_spatial_source_packets import dense_stream_bytes, price_call
 
 
 ROOT = Path(__file__).resolve().parents[1]
+JOINT_WORK = (
+    "source_price_evaluations",
+    "source_mode_score_comparisons",
+    "source_mode_score_adds",
+    "source_mode_error_shifts",
+    "source_mode_cost_shifts",
+    "source_budget_reduce_adds",
+    "source_boundary_admissions",
+)
 
 
 def open_arrays(row):
@@ -40,6 +49,16 @@ def summarize(path, *, reference=False):
         name = case["case"]
         if reference and name not in ("native", "pot5", "pot6", "pot7", "pot8"):
             continue
+        allocator = (
+            report["settings"].get("energy_allocator", "admission")
+            if "energy-t" in name
+            else "none"
+        )
+        penalty = (
+            report["settings"].get("row_penalty_bytes", 0)
+            if allocator == "joint"
+            else 0
+        )
         packet_bytes = comparisons = key_tags = leading = adds = issues = admissions = 0
         with open_arrays(case) as data:
             labels, logits = data["labels"], data["logits"]
@@ -75,6 +94,8 @@ def summarize(path, *, reference=False):
                 input_set=identity,
                 samples=len(hashes),
                 case=name,
+                allocator=allocator,
+                row_penalty_bytes=penalty,
                 order=(
                     report["settings"].get("drop_order", "fixed")
                     if "energy-t" in name
@@ -97,6 +118,10 @@ def summarize(path, *, reference=False):
                 predictions=prediction.tolist(),
                 labels=labels.tolist(),
                 logits_identity=case["logits_identity"],
+                **{
+                    key: sum(call.get(key, 0) for call in case["calls"])
+                    for key in JOINT_WORK
+                },
             )
         )
     return report, identity, hashes, rows
@@ -125,7 +150,13 @@ def compare(paths, reference):
             )
         )
         for case in cases:
-            key = identity, case["case"], case["order"]
+            key = (
+                identity,
+                case["case"],
+                case["order"],
+                case["allocator"],
+                case["row_penalty_bytes"],
+            )
             if key in rows:
                 assert rows[key] == case, key
             else:
@@ -133,7 +164,7 @@ def compare(paths, reference):
     output = list(rows.values())
     for row in output:
         for bits in (6, 5):
-            baseline = rows.get((row["input_set"], f"pot{bits}", "-"))
+            baseline = rows.get((row["input_set"], f"pot{bits}", "-", "none", 0))
             if baseline is None:
                 assert bits != 6, "matched direct POT6 required for every input set"
                 continue
