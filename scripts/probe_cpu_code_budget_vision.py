@@ -1,0 +1,295 @@
+"""Bounded CPU whole-model screen of activation budgets on cached vision data.
+
+Weights stay fixed FP32; only MLP Linear operands change. This is a numerical
+control, not low-bit execution, engine timing or accelerator energy evaluation.
+No checkpoint or dataset download is performed.
+"""
+
+import argparse
+from contextlib import nullcontext
+import json
+from pathlib import Path
+import platform
+import random
+import resource
+
+import numpy as np
+import timm
+import torch
+import torchvision
+from PIL import Image
+from safetensors.torch import load_file
+from torchvision.datasets import Imagenette
+from torchvision.models import ViT_B_16_Weights
+
+from array_evidence_audit import array_identity, digest
+from code_budget_torch import POLICIES, modified_linears
+from experiment_evidence import local_checkpoint, save_report, source_provenance
+
+ROOT = Path(__file__).resolve().parents[1]
+MODEL = (
+    "timm/convnextv2_tiny.fcmae_ft_in22k_in1k",
+    "b1dd46230e80bf4cc3fa0c3c905db2c3ec53a817",
+)
+DEFAULT_CASES = (
+    "fine8",
+    "uniform4",
+    "budget4-t2",
+    "budget4-t3",
+    "budget6-t4",
+    "prune1-t6",
+    "prune2-t5",
+    "prune2-t3",
+    "hybrid4-prune2-t3",
+)
+
+
+def load_model():
+    directory = local_checkpoint(*MODEL)
+    config = json.loads((directory / "config.json").read_text())
+    model = timm.create_model(
+        config["architecture"],
+        pretrained=False,
+        num_classes=config["num_classes"],
+        pretrained_cfg=config["pretrained_cfg"],
+    )
+    model.load_state_dict(load_file(directory / "model.safetensors"), strict=True)
+    model.eval().requires_grad_(False).to(memory_format=torch.channels_last)
+    configuration = timm.data.resolve_model_data_config(model)
+    transform = timm.data.create_transform(**configuration, is_training=False)
+    return (
+        model,
+        transform,
+        configuration,
+        {
+            "repository": MODEL[0],
+            "revision": MODEL[1],
+            "files_sha256": {
+                name: digest(directory / name)
+                for name in ("config.json", "model.safetensors")
+            },
+            "parameters": sum(p.numel() for p in model.parameters()),
+        },
+    )
+
+
+def load_images(transform, per_class):
+    cache = Path.home() / ".cache/tensor-inference-experiments/datasets"
+    dataset = Imagenette(cache, split="val", size="160px", download=False)
+    categories = ViT_B_16_Weights.IMAGENET1K_V1.meta["categories"]
+    targets = [categories.index(names[0]) for names in dataset.classes]
+    generator = random.Random(20261122)
+    indices = []
+    for label in range(10):
+        available = [
+            i for i, (_, target) in enumerate(dataset._samples) if target == label
+        ]
+        generator.shuffle(available)
+        # Match the established split rule: reserve first eight for diagnostics.
+        selected = available[8 : 8 + per_class]
+        if len(selected) != per_class:
+            raise ValueError("insufficient cached class images")
+        indices.extend(selected)
+    generator.shuffle(indices)
+    images, labels, manifest = [], [], []
+    for index in indices:
+        path, target = dataset._samples[index]
+        with Image.open(path) as image:
+            values = transform(image.convert("RGB"))
+        images.append(values)
+        labels.append(targets[target])
+        manifest.append(
+            {
+                "path": str(Path(path).relative_to(cache)),
+                "sha256": digest(Path(path)),
+                "target": targets[target],
+                "processed_identity": array_identity(values.numpy()),
+            }
+        )
+    return (
+        torch.stack(images).contiguous(memory_format=torch.channels_last),
+        np.array(labels, dtype=np.int64),
+        manifest,
+    )
+
+
+def metrics(values, targets, reference=None):
+    prediction = values.argmax(-1)
+    result = {
+        "samples": len(targets),
+        "top1_correct": int(np.count_nonzero(prediction == targets)),
+        "predictions": prediction.tolist(),
+    }
+    if reference is not None:
+        delta = values.astype(np.float64) - reference.astype(np.float64)
+        result.update(
+            top1_reference_agreement=int(
+                np.count_nonzero(prediction == reference.argmax(-1))
+            ),
+            logit_rmse=float(np.sqrt(np.mean(delta**2))),
+            logit_relative_l2=float(np.linalg.norm(delta) / np.linalg.norm(reference)),
+        )
+    return result
+
+
+@torch.inference_mode()
+def run(args):
+    torch.set_num_threads(2)
+    torch.set_num_interop_threads(1)
+    if (
+        args.per_class < 1
+        or args.per_class > 100
+        or any(c not in POLICIES for c in args.cases)
+        or len(set(args.cases)) != len(args.cases)
+    ):
+        raise ValueError(
+            "bounded positive sample count and unique known cases required"
+        )
+    model, transform, configuration, checkpoint = load_model()
+    images, targets, manifest = load_images(transform, args.per_class)
+    layers = {
+        name: layer
+        for name, layer in model.named_modules()
+        if isinstance(layer, torch.nn.Linear) and ".mlp." in name
+    }
+    if not layers:
+        raise ValueError("expected MLP Linear layers in the cached model")
+    args.output.mkdir(parents=True, exist_ok=False)
+    report = {
+        "status": "running",
+        "scope": __doc__,
+        **source_provenance(
+            ROOT,
+            (
+                "probe_cpu_code_budget_vision.py",
+                "code_budget_torch.py",
+                "integer_precision_budget.py",
+                "linear_pair_storage.py",
+                "experiment_evidence.py",
+                "array_evidence_audit.py",
+            ),
+        ),
+        "checkpoint": checkpoint,
+        "dataset": {
+            "name": "Imagenette2-160 validation subset",
+            "manifest": manifest,
+            "preprocessing": configuration,
+        },
+        "environment": {
+            "python": platform.python_version(),
+            "torch": torch.__version__,
+            "torchvision": torchvision.__version__,
+            "numpy": np.__version__,
+            "timm": timm.__version__,
+            "device": "cpu",
+            "dtype": "float32",
+            "threads": 2,
+        },
+        "settings": {
+            "samples_per_class": args.per_class,
+            "group": 256,
+            "cases": args.cases,
+        },
+        "eligible_layers": list(layers),
+        "cases": [],
+        "limitations": [
+            "Small fixed ten-class subset, not full ImageNet accuracy or statistical significance",
+            "Complete model runs; modifications cover MLP Linear activation operands only, with unchanged FP32 weights",
+            "Reconstructed FP32 operands and Torch kernels, not packed low-bit execution or the custom engine",
+            "Integer bounds concern additional real source error relative to a fine INT8 query on each current input",
+            "They do not certify original-source, receiving output or final network error; FP32 store is checked diagnostically",
+            "All original inputs remain in this CPU oracle; no traffic or storage reduction is measured",
+            "Coarse logical MAC share and added zeros are opportunities, not measured cycle/energy savings",
+            "Every reader, producer range, FIFO, lookup port, weight format and supported multiplier mode needs hardware accounting",
+        ],
+    }
+    target = args.output / "report.json"
+    save_report(target, report)
+    logits_by_case = {}
+    try:
+        for label in ("original", *args.cases):
+            calls, choices, outputs = [], {}, []
+            case = {"case": label, "status": "running", "calls": calls}
+            report["cases"].append(case)
+            save_report(target, report)
+            context = (
+                nullcontext()
+                if label == "original"
+                else modified_linears(layers, POLICIES[label], calls, choices)
+            )
+            with context:
+                for index in range(len(images)):
+                    first = len(calls)
+                    outputs.append(model(images[index : index + 1]).numpy().copy())
+                    for call in calls[first:]:
+                        call["input_index"] = index
+                    if (index + 1) % 10 == 0:
+                        print(label, index + 1, "/", len(images), flush=True)
+            logits = np.concatenate(outputs)
+            if not np.isfinite(logits).all():
+                raise ValueError("nonfinite model output")
+            if label == "original":
+                repeat = model(images[:1]).numpy()
+                if repeat.tobytes() != logits[:1].tobytes():
+                    raise ValueError("native CPU repeat differs")
+                report["native_repeat_byte_identical"] = True
+            filename = label + ".npz"
+            np.savez_compressed(
+                args.output / filename, logits=logits, targets=targets, **choices
+            )
+            logits_by_case[label] = logits
+            case.update(
+                status="complete",
+                arrays=filename,
+                arrays_sha256=digest(args.output / filename),
+                logits_identity=array_identity(logits),
+                vs_native=metrics(logits, targets, logits_by_case["original"]),
+                vs_fine8=(
+                    metrics(logits, targets, logits_by_case["fine8"])
+                    if "fine8" in logits_by_case
+                    else None
+                ),
+            )
+            integers = (
+                "groups",
+                "coarse_groups",
+                "prune_groups",
+                "source_values",
+                "fine_zero_values",
+                "selected_zero_values",
+                "summary_array_bytes",
+                "logical_macs",
+                "coarse_logical_macs",
+            )
+            case["totals"] = {key: sum(call[key] for call in calls) for key in integers}
+            case["totals"]["poststore_budget_violations"] = sum(
+                call["fp64_diagnostic_poststore_budget_violations"] or 0
+                for call in calls
+            )
+            save_report(target, report)
+            print(label, case["vs_native"], flush=True)
+        restored = model(images[:1]).numpy()
+        if restored.tobytes() != logits_by_case["original"][:1].tobytes():
+            raise ValueError("restored model no longer matches native")
+        report.update(
+            status="complete",
+            restored_native_byte_identical=True,
+            max_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+        )
+        save_report(target, report)
+    except Exception as error:
+        report.update(status="failed", error=repr(error))
+        save_report(target, report)
+        raise
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--per-class", type=int, default=2)
+    parser.add_argument("--cases", nargs="+", default=list(DEFAULT_CASES))
+    parser.add_argument("--output", type=Path, required=True)
+    run(parser.parse_args())
+
+
+if __name__ == "__main__":
+    main()
