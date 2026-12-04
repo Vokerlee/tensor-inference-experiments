@@ -1,7 +1,7 @@
 """Bounded CPU whole-model screen of activation budgets on cached vision data.
 
-Only MLP Linear operands change. Optional fixed INT8 weight vectors are
-reconstructed as FP32, with a separate weights-only control. This is a numerical
+MLP Linear operands and optional pre-GRN source retention change. Fixed INT8
+weight vectors are reconstructed as FP32, with a weights-only control. This is a numerical
 control, not low-bit execution, engine timing or accelerator energy evaluation.
 No checkpoint or dataset download is performed.
 """
@@ -20,6 +20,7 @@ import torch
 import torchvision
 from PIL import Image
 from safetensors.torch import load_file
+from timm.layers.grn import GlobalResponseNorm
 from torchvision.datasets import Imagenette
 from torchvision.models import ViT_B_16_Weights
 
@@ -27,6 +28,7 @@ from array_evidence_audit import array_identity, digest
 from code_budget_torch import POLICIES, modified_linears
 from code_budget_weights import fixed_weights, prepare_weights
 from experiment_evidence import local_checkpoint, save_report, source_provenance
+from grn_storage_context import MODES as GRN_MODES, modified_grns
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = (
@@ -158,6 +160,13 @@ def run(args):
     }
     if not layers:
         raise ValueError("expected MLP Linear layers in the cached model")
+    grns = {
+        name: layer
+        for name, layer in model.named_modules()
+        if isinstance(layer, GlobalResponseNorm)
+    }
+    if args.grn_storage != "none" and not grns:
+        raise ValueError("GRN storage requires matching normalization layers")
     args.output.mkdir(parents=True, exist_ok=False)
     report = {
         "status": "running",
@@ -169,6 +178,7 @@ def run(args):
                 "probe_cpu_code_budget_vision.py",
                 "code_budget_torch.py",
                 "code_budget_weights.py",
+                "grn_storage_context.py",
                 "integer_precision_budget.py",
                 "linear_pair_storage.py",
                 "experiment_evidence.py",
@@ -196,18 +206,21 @@ def run(args):
             "group": 256,
             "cases": args.cases,
             "weights_int8": args.weights_int8,
+            "grn_storage": args.grn_storage,
         },
         "eligible_layers": list(layers),
+        "eligible_grns": list(grns),
         "cases": [],
         "limitations": [
             "Small fixed ten-class subset, not full ImageNet accuracy or statistical significance",
-            "Complete model runs; modifications cover MLP Linear operands only; native convolution, bias, norm and head arithmetic remains",
+            "Complete model runs; modifications cover MLP Linear operands and optionally pre-GRN source retention; convolutions and the classifier head remain native",
             "Reconstructed FP32 operands and Torch kernels, not packed low-bit execution or the custom engine",
             "Integer bounds concern additional real source error relative to a fine INT8 query on each current input",
             "They do not certify original-source, receiving output or final network error; FP32 store is checked diagnostically",
             "All original inputs remain in this CPU oracle; no traffic or storage reduction is measured",
             "Coarse logical MAC share and added zeros are opportunities, not measured cycle/energy savings",
             "Every reader, producer range, FIFO, lookup port, weight format and supported multiplier mode needs hardware accounting",
+            "Preserved GRN statistics are gathered from each current input before encoding, not from offline calibration; diagnostic recomputation is not required by that proposed path",
         ],
     }
     target = args.output / "report.json"
@@ -226,8 +239,13 @@ def run(args):
             else ("original", *args.cases)
         )
         for label in labels:
-            calls, choices, outputs = [], {}, []
-            case = {"case": label, "status": "running", "calls": calls}
+            calls, choices, outputs, grn_calls = [], {}, [], []
+            case = {
+                "case": label,
+                "status": "running",
+                "calls": calls,
+                "grn_calls": grn_calls,
+            }
             report["cases"].append(case)
             save_report(target, report)
             context = (
@@ -238,11 +256,17 @@ def run(args):
             with ExitStack() as stack:
                 if weight_bank and label != "original":
                     stack.enter_context(fixed_weights(layers, weight_bank))
+                if args.grn_storage != "none" and label not in ("original", "weights8"):
+                    stack.enter_context(
+                        modified_grns(grns, args.grn_storage, grn_calls, choices)
+                    )
                 stack.enter_context(context)
                 for index in range(len(images)):
-                    first = len(calls)
+                    first, first_grn = len(calls), len(grn_calls)
                     outputs.append(model(images[index : index + 1]).numpy().copy())
                     for call in calls[first:]:
+                        call["input_index"] = index
+                    for call in grn_calls[first_grn:]:
                         call["input_index"] = index
                     if (index + 1) % 10 == 0:
                         print(label, index + 1, "/", len(images), flush=True)
@@ -314,6 +338,7 @@ def main():
     parser.add_argument("--per-class", type=int, default=2)
     parser.add_argument("--cases", nargs="+", default=list(DEFAULT_CASES))
     parser.add_argument("--weights-int8", action="store_true")
+    parser.add_argument("--grn-storage", choices=("none", *GRN_MODES), default="none")
     parser.add_argument("--output", type=Path, required=True)
     run(parser.parse_args())
 
