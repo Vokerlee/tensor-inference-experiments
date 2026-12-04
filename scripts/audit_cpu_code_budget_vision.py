@@ -14,6 +14,7 @@ import numpy as np
 from array_evidence_audit import array_identity, digest
 from audit_code_budget_weights import audit_weights
 from audit_grn_storage import audit_case as audit_grn_case
+from audit_integer_precision_family import family_states
 from campaign_source_audit import verify_source
 from experiment_evidence import (
     complete_report,
@@ -177,6 +178,26 @@ def run(args):
             require(
                 not (masks[0] & masks[1]).any(), "two actions selected for one group"
             )
+            if "coarse6_groups" in call:
+                key = f"coarse6_{index:05d}"
+                keys.add(key)
+                six = decode_mask(data[key], rows * groups).reshape(rows, groups)
+                require(
+                    not (six & ~masks[0]).any()
+                    and int(six.sum()) == call["coarse6_groups"]
+                    and int((six * np.minimum(256, k - 256 * np.arange(groups))).sum())
+                    == call["coarse6_logical_reduction_values"],
+                    "six-bit inventory differs",
+                )
+                if f"budget_family_{index:05d}" in data:
+                    keys.add(f"budget_family_{index:05d}")
+                    family_states(
+                        call,
+                        {
+                            kind: data[f"{kind}_{index:05d}"]
+                            for kind in ("coarse", "prune", "coarse6", "budget_family")
+                        },
+                    )
             useful = int(
                 (masks[0] * np.minimum(256, k - 256 * np.arange(groups))).sum()
             )
@@ -253,6 +274,7 @@ def run(args):
                 "audit_cpu_code_budget_vision.py",
                 "audit_code_budget_weights.py",
                 "audit_grn_storage.py",
+                "audit_integer_precision_family.py",
                 "array_evidence_audit.py",
                 "campaign_source_audit.py",
                 "experiment_evidence.py",
@@ -269,7 +291,7 @@ def run(args):
         "inherited": [
             "Model execution and current source operand values",
             "Actual spatial GRN norms and local error diagnostics; saved state and inventory are checked separately",
-            "Correctness of local source decisions and their FP32 rounding contracts",
+            "Fine source codes and summary construction outside saved raw rows; family decisions are independently checked against all saved summaries",
             "Recorded zero counts and diagnostic source-error ratios beyond their domain checks",
         ],
         "limitations": [
