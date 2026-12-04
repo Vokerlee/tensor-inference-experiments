@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 
 from array_evidence_audit import array_identity, digest
+from audit_code_budget_weights import audit_weights
 from campaign_source_audit import verify_source
 from experiment_evidence import (
     complete_report,
@@ -95,6 +96,7 @@ def run(args):
     local = local_checkpoint(checkpoint["repository"], checkpoint["revision"])
     for name, expected in checkpoint["files_sha256"].items():
         require(digest(local / name) == expected, "checkpoint differs")
+    weight_audit = audit_weights(evidence, args.evidence, local)
     manifest = evidence["dataset"]["manifest"]
     cache = Path.home() / ".cache/tensor-inference-experiments/datasets"
     for item in manifest:
@@ -142,6 +144,14 @@ def run(args):
                 targets,
                 record["vs_fine8"],
                 decoded["fine8"]["logits"],
+                legacy_norm=legacy_norm,
+            )
+        if record.get("vs_weights8") is not None:
+            metric_check(
+                logits,
+                targets,
+                record["vs_weights8"],
+                decoded["weights8"]["logits"],
                 legacy_norm=legacy_norm,
             )
         keys = {"targets", "logits"}
@@ -219,7 +229,7 @@ def run(args):
         )
         total = meta["geometry"]["matrix_and_conv_macs"]
         for name, c in records.items():
-            if name != "original":
+            if name not in ("original", "weights8"):
                 require(
                     c["totals"]["logical_macs"] == eligible * len(targets),
                     "eligible MAC coverage differs",
@@ -240,6 +250,7 @@ def run(args):
             ROOT,
             (
                 "audit_cpu_code_budget_vision.py",
+                "audit_code_budget_weights.py",
                 "array_evidence_audit.py",
                 "campaign_source_audit.py",
                 "experiment_evidence.py",
@@ -251,6 +262,7 @@ def run(args):
         "samples": len(targets),
         "cases": inventory,
         "geometry": geometry,
+        "weight_audit": weight_audit,
         "legacy_fp32_reference_norm_in_original_reports": legacy_norm,
         "inherited": [
             "Model execution and current source operand values",
