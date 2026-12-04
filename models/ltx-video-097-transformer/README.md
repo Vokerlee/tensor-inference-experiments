@@ -32,3 +32,11 @@ uses 32.43 MB including metadata, versus 47.44 MB for fixed INT24; assigning
 a full 512-byte bank word to every vector removes the advantage. The four-row
 candidate traversals are not observed full-layer hardware traces. Near-core
 accumulation that avoids storing partials remains a stronger comparator.
+
+[Exact recurrent FP32 slab storage](../../reports/2026-12-04-exact-accumulator-feedback.md)
+preserves every tested prefix in a separate feedback experiment. On these
+selected rows, 29,856 of 29,952 nonterminal four-vector states fit INT24 on
+the proposed POT grid. Charged 16-byte control accesses give 24.14% less
+feedback traffic; uncoalesced 512-byte control accesses erase the gain.
+A synthetic nonbinary-rescale stress falls back entirely. This is neither
+a full-layer hardware trace nor evidence of full-network quantization quality.
