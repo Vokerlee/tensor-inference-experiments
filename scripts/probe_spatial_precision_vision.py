@@ -201,7 +201,15 @@ def main():
                     call["input_index"] = index
                 outputs.append(logits)
                 row["inputs_complete"] = index + 1
-                save_report(target, report)
+                save_report(
+                    args.output / "progress.json",
+                    dict(
+                        status="running",
+                        case=case,
+                        inputs_complete=index + 1,
+                        inputs_total=len(images),
+                    ),
+                )
             values = np.concatenate(outputs)
             arrays.update(logits=values, labels=targets)
             path = args.output / (case + ".npz")
@@ -252,6 +260,10 @@ def main():
             process_peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         )
         save_report(target, report)
+        save_report(
+            args.output / "progress.json",
+            dict(status="complete", cases_complete=len(report["cases"])),
+        )
     except Exception as error:
         report.update(
             status="failed",
@@ -259,6 +271,14 @@ def main():
             process_peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         )
         save_report(target, report)
+        if outputs:
+            partial = dict(arrays)
+            partial["partial_logits"] = np.concatenate(outputs)
+            np.savez_compressed(args.output / (case + "-partial.npz"), **partial)
+        save_report(
+            args.output / "progress.json",
+            dict(status="failed", case=case, failure=repr(error)),
+        )
         raise
 
 
