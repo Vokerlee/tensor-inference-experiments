@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "results/spatial-mask-ceiling-20261204/arrays.npz",
+      "archive": "results/spatial-mask-ceiling-20261204/arrays.npz",
+      "bytes": 48424,
+      "sha256": "81e52abcb2454ab601204374ed30566a7a9c702ba1b4796f1184f0a79c0123ab",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/spatial-mask-ceiling-20261204.log",
+      "archive": "results/spatial-mask-ceiling-20261204.log",
+      "bytes": 995,
+      "sha256": "6d9a4acb9546a958c8b830e634807e23c8792987b4a9110efda8e97552f12419",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
