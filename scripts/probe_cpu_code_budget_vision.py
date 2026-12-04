@@ -28,7 +28,7 @@ from array_evidence_audit import array_identity, digest
 from code_budget_torch import POLICIES, modified_linears
 from code_budget_weights import fixed_weights, prepare_weights
 from experiment_evidence import local_checkpoint, save_report, source_provenance
-from grn_storage_context import MODES as GRN_MODES, modified_grns
+from grn_storage_context import MODES as GRN_MODES, STORAGE_POLICIES, modified_grns
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = (
@@ -182,6 +182,8 @@ def run(args):
                 "bf16_exponent_storage.py",
                 "bf16_quantizer_storage.py",
                 "integer_precision_budget.py",
+                "integer_precision_family.py",
+                "source_storage_counts.py",
                 "linear_pair_storage.py",
                 "experiment_evidence.py",
                 "array_evidence_audit.py",
@@ -210,9 +212,11 @@ def run(args):
             "weights_int8": args.weights_int8,
             "grn_storage": args.grn_storage,
             "grn_storage_group": args.grn_storage_group,
+            "grn_storage_policy": args.grn_storage_policy,
         },
         "eligible_layers": list(layers),
         "eligible_grns": list(grns),
+        "fine8_reference_scope": "Receiving Linear activation query on the same GRN storage trajectory; this is not a separate globally fine-storage teacher",
         "cases": [],
         "limitations": [
             "Small fixed ten-class subset, not full ImageNet accuracy or statistical significance",
@@ -267,6 +271,7 @@ def run(args):
                             grn_calls,
                             choices,
                             group=args.grn_storage_group,
+                            policy_name=args.grn_storage_policy,
                         )
                     )
                 stack.enter_context(context)
@@ -352,6 +357,9 @@ def main():
         "--grn-storage-group", type=int, choices=(128, 256), default=256
     )
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--grn-storage-policy", choices=tuple(STORAGE_POLICIES), default="fine8"
+    )
     run(parser.parse_args())
 
 

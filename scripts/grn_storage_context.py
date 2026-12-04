@@ -1,6 +1,6 @@
-"""CPU oracle for INT8 retention across a global-response-normalization barrier.
+"""CPU oracle for compressed retention across a global-normalization barrier.
 
-Original-stat and recomputed-stat modes use the same fine INT8 source query.
+Original-stat and recomputed-stat modes use the same selected source query.
 All original tensors remain available for numerical diagnostics in this oracle;
 no deployed storage schedule or traffic saving is established by these hooks.
 """
@@ -17,6 +17,9 @@ from code_budget_torch import POLICIES, transform
 
 
 MODES = ("fp32-order", "preserved", "recomputed", "bf16-preserved", "bf16-recomputed")
+STORAGE_POLICIES = {
+    name: policy for name, policy in POLICIES.items() if policy.coarse_width != 7
+}
 
 
 def lossless_bf16_count(values):
@@ -38,13 +41,18 @@ def lossless_bf16_count(values):
     }
 
 
-def evaluate(values, layer, mode, *, sample=False, group=256):
+def evaluate(values, layer, mode, *, sample=False, group=256, policy_name="fine8"):
     if group not in (128, 256):
         raise ValueError("source storage groups must have128 or256 channels")
     if mode not in MODES or values.ndim != 4 or layer.channel_dim != -1:
         raise ValueError("a declared mode and NHWC GRN are required")
     if values.device.type != "cpu" or values.dtype != torch.float32:
         raise ValueError("CPU FP32 GRN input required")
+    if policy_name not in STORAGE_POLICIES or (
+        policy_name != "fine8" and (mode == "fp32-order" or mode.startswith("bf16-"))
+    ):
+        raise ValueError("integer storage policy requires an integer GRN mode")
+    source_arrays = {}
     original_g = values.norm(p=2, dim=layer.spatial_dim, keepdim=True)
     original_n = original_g / (original_g.mean(dim=-1, keepdim=True) + layer.eps)
     if mode == "fp32-order":
@@ -56,7 +64,9 @@ def evaluate(values, layer, mode, *, sample=False, group=256):
         source_record = None
         changed_g = changed.norm(p=2, dim=layer.spatial_dim, keepdim=True)
     else:
-        changed, source_record, _ = transform(values, POLICIES["fine8"], group=group)
+        changed, source_record, source_arrays = transform(
+            values, STORAGE_POLICIES[policy_name], group=group, storage_diagnostics=True
+        )
         # This second norm is diagnostic only in the original-stat path.
         changed_g = changed.norm(p=2, dim=layer.spatial_dim, keepdim=True)
     changed_n = changed_g / (changed_g.mean(dim=-1, keepdim=True) + layer.eps)
@@ -74,6 +84,7 @@ def evaluate(values, layer, mode, *, sample=False, group=256):
         "shape": list(values.shape),
         "source_record": source_record,
         "storage_group": group,
+        "storage_policy": policy_name,
         "original_fp32_bytes": values.numel() * 4,
         "hypothetical_compact_int8_scale_bytes": rows
         * (channels + 4 * ((channels + group - 1) // group)),
@@ -99,6 +110,37 @@ def evaluate(values, layer, mode, *, sample=False, group=256):
         "changed_g": changed_g.numpy().copy(),
         "selected_n": selected_n.numpy().copy(),
     }
+    arrays.update({"source_" + name: value for name, value in source_arrays.items()})
+    if source_record:
+        policy = STORAGE_POLICIES[policy_name]
+        width_values = source_record["selected_width_values"]
+        width_groups = source_record["selected_width_groups"]
+        code_bytes = (
+            sum(int(bits) * count for bits, count in width_values.items()) + 7
+        ) // 8
+        padded_bytes = (
+            sum(int(bits) * count * group for bits, count in width_groups.items()) + 7
+        ) // 8
+        scales = source_record["groups"] * 4
+        tags = (
+            source_record["groups"]
+            if policy.mode in ("family", "budget", "hybrid")
+            else 0
+        )
+        descriptors = 4 * ((channels + group - 1) // group + 1) if tags else 0
+        record["conditional_source_bytes"] = {
+            "compact_code_bytes": code_bytes,
+            "padded_code_bytes": padded_bytes,
+            "scale_bytes": scales,
+            "width_tag_bytes": tags,
+            "plane_offset_bytes": descriptors,
+            "compact_total_bytes": code_bytes + scales + tags + descriptors,
+            "padded_total_bytes": padded_bytes + scales + tags + descriptors,
+            "reader_contract": "Sequential per source plane with one plane-start/terminal offset table; arbitrary views are outside this count",
+            "observer_summary_bytes_transient": source_record["summary_array_bytes"],
+        }
+        used_widths = [int(bits) for bits, count in width_groups.items() if count]
+        record["storage_bits"] = used_widths[0] if len(used_widths) == 1 else None
     if mode.startswith("bf16-"):
         source = changed.reshape(rows, channels).numpy()
         record["lossless_bf16_exponent32"] = lossless_bf16_count(source)
@@ -130,14 +172,19 @@ def evaluate(values, layer, mode, *, sample=False, group=256):
 
 
 @contextmanager
-def modified_grns(layers, mode, records, choices, *, group=256):
+def modified_grns(layers, mode, records, choices, *, group=256, policy_name="fine8"):
     originals = {name: layer.forward for name, layer in layers.items()}
     seen = set()
 
     def replacement(name, layer):
         def forward(values):
             result, record, arrays = evaluate(
-                values, layer, mode, sample=name not in seen, group=group
+                values,
+                layer,
+                mode,
+                sample=name not in seen,
+                group=group,
+                policy_name=policy_name,
             )
             seen.add(name)
             index = len(records)
