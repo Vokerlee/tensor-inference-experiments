@@ -223,3 +223,26 @@ exhaustive inverse-cost choice saves only28 further vector adds. Retained rows
 are fine8 in this diagnostic, so neither source-byte improvement nor full-model
 quality follows. All masks/frontiers/statistics are preserved. This favors a
 simple-order control before a more complex hardware mask solver on this source.
+
+
+## Bounded omission ordering and disjoint check — 4 December 2026
+
+The [ordering follow-up](../../reports/2026-12-04-spatial-ordering.md) keeps the
+same source-only fine8 error budget and narrowing priority, but orders whole-row
+admissions by exact current cost or integer leading-bit rank. Known odd-even16
+sorting uses63 comparators/depth10 and stable4-bit tags, with64-bit versus7-bit
+keys. Counts are not target cycles, circuit area or energy.
+
+On the same100 development images, exact/coarse orders keep80 correct answers,
+with97/96 native agreements versus94 fixed. Whole-model mathematical MAC removal
+is10.57%/10.50%; concrete source bytes543.237/557.721MB versus651.590MB direct
+POT6. Source observation, transform and inverse/dataflow overhead remain costs.
+The conditional input0 four-lane inverse schedule improves by about4.9%, with
+one-lane variants still slower. No whole-device performance/energy claim.
+
+The next200 images (20/class, offset50; zero overlap with this development set)
+have173 native correct,174 direct POT6,168 fixed,168 exact and169 coarse. The
+quality/cost tradeoff therefore does not establish accuracy dominance. All
+outputs, per-row costs, routing, source certificates and unfavorable cases are
+preserved. Independent audits cover19800 calls and737100 admission/budget tiles;
+all57 relevant tests pass. No new model/data download, training or calibration.
