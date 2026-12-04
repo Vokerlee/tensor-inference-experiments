@@ -327,3 +327,23 @@ network inference or physical controller measurement. The previously observed
 network outputs stay applicable only because modes are unchanged. Source
 observation, transform/inverse, buffer and port costs remain unchanged. This
 grouped result supports a future source-service gate without claiming energy.
+
+## Matched source/receiver cost gate — 4 December 2026
+
+The [new source-cost follow-up](../../reports/2026-12-04-spatial-joint-source-costs.md)
+uses matching joint wire policies and independently checks14400 call ledgers.
+On input0 with four inverse lanes/two buffers, Haar t6 loses0.95–1.18% abstract
+receiver service despite assuming prepared sources. Haar t4 gains0.56–3.26%;
+fewer lanes can lose. These are conditional service units, not target cycles.
+
+Materialized fine8 staging adds1.31–1.51GB local traffic per100 inputs across
+these policies. Source staging occurs once, while encoded payload reads repeat
+per N128 panel. Price1536 t6 has smaller one-copy storage than direct6 but
+83072B more encoded execution traffic under the cache contract. Different
+layers' reuse factors matter; storage savings cannot substitute for a ledger.
+
+Known source transforms and observers remain large operation inventories, with
+separate bank/port and global-statistic readiness obligations. The results
+motivate a change in source dataflow or a broader convolution path, not an
+asserted total-energy impossibility or a claim that cheap comparison suffices.
+All packets, modes, inverse values, unfavorable schedules and logs are retained.
