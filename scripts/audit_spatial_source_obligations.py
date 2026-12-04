@@ -40,6 +40,7 @@ def direct_bytes(h, w, k, bits):
 
 
 def check_case(row, parent):
+    assert row["row_penalty_bytes"] == parent["settings"]["row_penalty_bytes"]
     case = next(c for c in parent["cases"] if c["case"] == row["case"])
     assert row["inputs"] == case["inputs_complete"]
     assert row["inherited_metrics"] == case["metrics"]
