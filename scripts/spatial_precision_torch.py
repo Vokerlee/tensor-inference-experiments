@@ -1,8 +1,9 @@
 """CPU whole-model wrapper for spatial source precision and row compaction.
 
-Only retained coefficient rows enter the pointwise Linear. Torch multiplies
-reconstructed FP32 operands with prepared W8 weights; this is a quality oracle,
-not an INT32 accumulator, packed execution or accelerator performance model.
+Only retained coefficient rows enter the pointwise Linear. The default uses
+reconstructed FP32 operands. An optional CPU INT8/INT32 oracle uses ordered
+K256 partial rescaling, with explicit or scale-folded inverse normalization.
+Neither numerical path models packed execution or accelerator performance.
 """
 
 from contextlib import contextmanager
@@ -10,7 +11,11 @@ from contextlib import contextmanager
 import numpy as np
 import torch
 import torch.nn.functional as functional
+from cpu_int8_matrix import linear as integer_linear
 from spatial_energy_budget import select_energy_budget
+from spatial_inverse_program import compile_inverse, evaluate, normalization_depths
+from spatial_source_packet import coarse_codes
+from shared_zero_cohorts import quantize
 
 from spatial_precision import (
     dequantize,
@@ -43,8 +48,57 @@ CASES = (
     "identity-energy-t4",
 )
 
+INTEGER_CASES = (
+    "native",
+    "pot8",
+    "pot6",
+    "pot4",
+    "energy-t8",
+    "energy-t6",
+    "energy-t4",
+    "identity-energy-t6",
+    "identity-energy-t4",
+)
 
-def spatial_linear(values, weight, bias, case, *, size=4):
+
+def integer_pot(values, bits, weights):
+    shape = values.shape
+    rows = values.reshape(-1, shape[-1])
+    padded = np.pad(rows, ((0, 0), (0, (-shape[-1]) % 256)))
+    codes, exponents = quantize(padded, bits)
+    result = integer_linear(codes.reshape(len(rows), -1, 256), exponents, weights)
+    return result.reshape(*shape[:-1], weights.outputs)
+
+
+def integer_coefficients(fine_codes, fine_exponents, widths, weights, *, size, folded):
+    tiles = len(widths)
+    widths = widths.ravel()
+    active = widths > 0
+    fine = fine_codes.reshape(tiles * size * size, -1)[active].copy()
+    exponents = fine_exponents.reshape(tiles * size * size, -1)[active].astype(np.int32)
+    kept_widths = widths[active]
+    for bits in (4, 6):
+        chosen = kept_widths == bits
+        fine[chosen] = coarse_codes(fine[chosen], bits)
+    exponents += 8 - kept_widths[:, None].astype(np.int32)
+    decrement = (
+        np.tile(normalization_depths(size).ravel(), tiles)[active] if folded else None
+    )
+    groups = fine_exponents.shape[-1]
+    products = integer_linear(
+        fine.reshape(len(fine), groups, 256),
+        exponents,
+        weights,
+        row_decrement=decrement,
+    ).numpy()
+    result = np.zeros((tiles * size * size, weights.outputs), np.float32)
+    result[active] = products
+    return result.reshape(tiles, size, size, weights.outputs)
+
+
+def spatial_linear(
+    values, weight, bias, case, *, size=4, integer_weight=None, fold_normalization=False
+):
     if (
         values.device.type != "cpu"
         or values.dtype != torch.float32
@@ -54,12 +108,17 @@ def spatial_linear(values, weight, bias, case, *, size=4):
         raise ValueError("a CPU FP32 batch-one NHWC receiver required")
     if case not in CASES or case == "native":
         raise ValueError("an explicit non-native numerical control required")
+    if integer_weight is not None and case not in INTEGER_CASES:
+        raise ValueError("integer oracle requires POT or energy-budget cases")
+    if fold_normalization and integer_weight is None:
+        raise ValueError("folded inverse requires the declared integer oracle")
     source = values.detach().numpy()[0]
     h, w, channels = source.shape
     outputs = weight.shape[0]
     rows = h * w
     trace = {}
     square_values = observer_bytes = 0
+    compiled_adds = compiled_halves = 0
     if case == "weights8":
         output = functional.linear(values, weight, bias)
         widths = np.full((rows,), 32, np.uint8)
@@ -68,8 +127,13 @@ def spatial_linear(values, weight, bias, case, *, size=4):
     elif case.startswith(("pot", "linear")):
         bits = int(case[-1])
         kind = "pot" if case.startswith("pot") else "linear"
-        restored = dequantize(source, bits, kind=kind)
-        output = functional.linear(torch.from_numpy(restored)[None], weight, bias)
+        if integer_weight is None:
+            restored = dequantize(source, bits, kind=kind)
+            output = functional.linear(torch.from_numpy(restored)[None], weight, bias)
+        else:
+            output = integer_pot(source, bits, integer_weight)[None]
+            if bias is not None:
+                output = output + bias
         widths = np.full((rows,), bits, np.uint8)
         kept, edge_rows, source_adds, inverse_adds = rows, rows, 0, 0
         code_bits = rows * channels * bits
@@ -112,16 +176,47 @@ def spatial_linear(values, weight, bias, case, *, size=4):
                 elif case == "basis8-pot":
                     coefficients = dequantize(coefficients, 8)
             active = widths.ravel() > 0
-            encoded = coefficients.reshape(-1, channels)
-            transformed_output = np.zeros((len(encoded), outputs), np.float32)
             # Selection precedes the only receiver multiplication. No receiver
             # products, labels or counterfactual outputs inform the decision.
-            transformed_output[active] = functional.linear(
-                torch.from_numpy(np.ascontiguousarray(encoded[active])), weight, None
-            ).numpy()
-            interior = transformed_output.reshape(len(blocks), size, size, outputs)
-            if not identity:
-                interior = haar(interior, inverse=True)
+            if integer_weight is None:
+                encoded = coefficients.reshape(-1, channels)
+                transformed_output = np.zeros((len(encoded), outputs), np.float32)
+                transformed_output[active] = functional.linear(
+                    torch.from_numpy(np.ascontiguousarray(encoded[active])),
+                    weight,
+                    None,
+                ).numpy()
+                interior = transformed_output.reshape(len(blocks), size, size, outputs)
+                if not identity:
+                    interior = haar(interior, inverse=True)
+            else:
+                interior = integer_coefficients(
+                    selection.fine_codes,
+                    selection.fine_exponents,
+                    selection.widths,
+                    integer_weight,
+                    size=size,
+                    folded=fold_normalization and not identity,
+                )
+                if not identity:
+                    programs = [
+                        compile_inverse(
+                            size,
+                            sum(int(bit > 0) << i for i, bit in enumerate(row)),
+                            fold_normalization,
+                        )
+                        for row in widths
+                    ]
+                    interior = np.stack(
+                        [
+                            evaluate(program, values, require_normal=True)
+                            for program, values in zip(programs, interior, strict=True)
+                        ]
+                    )
+                    compiled_adds = sum(program.adds for program in programs) * outputs
+                    compiled_halves = (
+                        sum(program.halves for program in programs) * outputs
+                    )
             result = np.empty((h, w, outputs), np.float32)
             result[:hh, :ww] = join_tiles(interior, hh, ww)
             kept = int(active.sum()) + edge_rows
@@ -140,13 +235,20 @@ def spatial_linear(values, weight, bias, case, *, size=4):
         edge_bits = 32 if case == "basis-raw" else 8
         if edge_rows:
             edge = source[edge_mask]
-            if case != "basis-raw":
+            if case != "basis-raw" and integer_weight is None:
                 edge = dequantize(
                     edge, 8, kind="linear" if case == "fixed84-linear" else "pot"
                 )
-            result[edge_mask] = functional.linear(
-                torch.from_numpy(np.ascontiguousarray(edge)), weight, None
-            ).numpy()
+            if integer_weight is None:
+                result[edge_mask] = functional.linear(
+                    torch.from_numpy(np.ascontiguousarray(edge)), weight, None
+                ).numpy()
+            else:
+                # Integer inputs must be coded from the original real edge,
+                # not from a previously reconstructed/rounded edge tensor.
+                result[edge_mask] = integer_pot(
+                    source[edge_mask], 8, integer_weight
+                ).numpy()
         output = torch.from_numpy(result)[None]
         if bias is not None:
             output = output + bias
@@ -193,6 +295,13 @@ def spatial_linear(values, weight, bias, case, *, size=4):
         integer_square_values=square_values,
         hypothetical_observer_tile_bytes=observer_bytes,
         inverse_transform_adds=inverse_adds,
+        compiled_inverse_adds=compiled_adds,
+        compiled_inverse_halves=compiled_halves,
+        reference_integer_dots=(
+            kept * ((channels + 255) // 256) * integer_weight.steps.shape[1]
+            if integer_weight is not None
+            else 0
+        ),
         valid_final_fp32_bytes=rows * outputs * 4,
         buffered_raw_tile_bytes=(
             min(size, h) * min(size, w) * channels * 4
@@ -208,14 +317,30 @@ def spatial_linear(values, weight, bias, case, *, size=4):
 
 
 @contextmanager
-def changed_linears(layers, bank, case, records, arrays, *, size=4):
+def changed_linears(
+    layers,
+    bank,
+    case,
+    records,
+    arrays,
+    *,
+    size=4,
+    integer_bank=None,
+    fold_normalization=False,
+):
     originals = {name: layer.forward for name, layer in layers.items()}
 
     def replace(name, layer):
         def forward(values):
             weight = layer.weight if case == "basis-raw" else bank[name]
             output, record, trace = spatial_linear(
-                values, weight, layer.bias, case, size=size
+                values,
+                weight,
+                layer.bias,
+                case,
+                size=size,
+                integer_weight=None if integer_bank is None else integer_bank[name],
+                fold_normalization=fold_normalization,
             )
             prefix = f"call{len(records):04d}"
             records.append(dict(layer=name, trace_prefix=prefix, **record))

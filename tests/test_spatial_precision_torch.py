@@ -9,6 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from spatial_precision_torch import changed_linears, spatial_linear
+from cpu_int8_matrix import prepare_weights
 
 
 @pytest.mark.parametrize("case", ("auto-t4", "energy-t6"))
@@ -63,3 +64,53 @@ def test_context_restores_forward_after_failure_and_non_native_weights_are_expli
         pass
     assert layer.forward == original
     assert len(records) == 1 and arrays["call0000-widths"].shape == (4,)
+
+
+@torch.inference_mode()
+def test_integer_folded_pair_matches_at_real_odd_edges_and_k_n_tails():
+    torch.set_num_threads(2)
+    rng = np.random.default_rng(42)
+    codes = rng.integers(-127, 128, (96, 2, 256), dtype=np.int16).astype(np.int8)
+    codes[:, 1, 128:] = 0
+    steps = rng.uniform(0.001, 0.01, (96, 2)).astype(np.float32)
+    integer = prepare_weights(codes, steps)
+    weight = torch.from_numpy(
+        (codes.astype(np.float32) * steps[..., None]).reshape(96, -1)[:, :384].copy()
+    )
+    source = torch.from_numpy(rng.normal(size=(1, 7, 9, 384)).astype(np.float32))
+    bias = torch.arange(96, dtype=torch.float32) / 32
+    normal, record, trace = spatial_linear(
+        source, weight, bias, "energy-t4", integer_weight=integer
+    )
+    folded, other, other_trace = spatial_linear(
+        source,
+        weight,
+        bias,
+        "energy-t4",
+        integer_weight=integer,
+        fold_normalization=True,
+    )
+    assert normal.numpy().tobytes() == folded.numpy().tobytes()
+    for key in trace:
+        np.testing.assert_array_equal(trace[key], other_trace[key])
+    assert record["direct_edge_rows"] == 31
+    assert (
+        record["compiled_inverse_halves"] > 0 and other["compiled_inverse_halves"] == 0
+    )
+    assert record["reference_integer_dots"] == other["reference_integer_dots"] > 0
+
+
+@torch.inference_mode()
+def test_integer_identity_all_zero_blocks_need_no_products():
+    codes = np.ones((96, 2, 256), np.int8)
+    weights = prepare_weights(codes, np.ones((96, 2), np.float32))
+    bias = torch.arange(96, dtype=torch.float32)
+    output, record, _ = spatial_linear(
+        torch.zeros(1, 4, 4, 384),
+        torch.zeros(96, 384),
+        bias,
+        "identity-energy-t4",
+        integer_weight=weights,
+    )
+    torch.testing.assert_close(output, bias.expand(1, 4, 4, 96), rtol=0, atol=0)
+    assert record["retained_rows"] == record["reference_integer_dots"] == 0
