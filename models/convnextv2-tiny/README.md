@@ -180,3 +180,11 @@ with prepared W8 weights; grouped integer hardware arithmetic and physical
 energy are not measured. WCC, STaMP and ASC already establish related transform,
 mixed-precision and live compression mechanisms; generality or novelty does not
 follow from this one-model experiment.
+
+The [concrete packet follow-up](../../reports/2026-12-04-spatial-source-packets.md)
+charges K-major strip alignment, mode headers, directory, scales and real edges.
+Haar t4 uses614.807MB across the same100 saved mode traces versus651.590MB
+continuous POT6 (-5.645%); uncached header walks leave4.210%. An actual one-source
+wire roundtrip preserves602,112 coefficient values numerically, with37,940 zero
+sign changes. An independent auditor checks wire codes and all9000 mode/geometry
+ledgers. Full-model packed execution and physical pipeline costs remain untested.
