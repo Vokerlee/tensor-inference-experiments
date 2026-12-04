@@ -1,0 +1,10 @@
+Running as unit: phd-shared-zero-cohorts-v2-20261204.service; invocation ID: ddc2fdacb2dd4d4ab228584fb44e59c2
+8 zeros 0.05425234194155092 M128 {'baseline_weight_configurations': 216, 'baseline_row_blocks': 27648, 'within_group_weight_configurations': 216, 'within_group_row_blocks': 27648, 'scale_compatible_weight_configurations': 216, 'scale_compatible_row_blocks': 27648, 'optimistic_weight_configurations': 216, 'optimistic_row_blocks': 27648}
+6 zeros 0.22932151511863427 M128 {'baseline_weight_configurations': 216, 'baseline_row_blocks': 27648, 'within_group_weight_configurations': 216, 'within_group_row_blocks': 27648, 'scale_compatible_weight_configurations': 216, 'scale_compatible_row_blocks': 27648, 'optimistic_weight_configurations': 216, 'optimistic_row_blocks': 27648}
+4 zeros 0.7895198398166232 M128 {'baseline_weight_configurations': 216, 'baseline_row_blocks': 27648, 'within_group_weight_configurations': 216, 'within_group_row_blocks': 27648, 'scale_compatible_weight_configurations': 216, 'scale_compatible_row_blocks': 27648, 'optimistic_weight_configurations': 216, 'optimistic_row_blocks': 27648}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 2.168s
+CPU time consumed: 2.497s
+Memory peak: 288.0K
+Memory swap peak: 0B

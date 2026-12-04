@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/shared-zero-cohorts-20261204/report.json",
+      "archive": "results/shared-zero-cohorts-20261204/report.json.gz",
+      "source_sha256": "438a0750752d9c554e0178a36ba0df338e364bfdbed374449c1795f4c94d5094",
+      "payload_sha256": "438a0750752d9c554e0178a36ba0df338e364bfdbed374449c1795f4c94d5094",
+      "archive_sha256": "23be550720f52bea9f1de775a904574f0a2f066104fe321371e9c006be0793d4",
+      "source_bytes": 16782283,
+      "payload_bytes": 16782283,
+      "archive_bytes": 415328,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "c14b54f6fcf2ea4fc6b5bc7128560e1433b26aba",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/shared-zero-cohorts-audit-20261204/report.json",
+      "archive": "results/shared-zero-cohorts-audit-20261204/report.json.gz",
+      "source_sha256": "941da672fc1f0d2187a1e20f02be795339f9daa1ec4377c83d0f1fcc9dfed55b",
+      "payload_sha256": "941da672fc1f0d2187a1e20f02be795339f9daa1ec4377c83d0f1fcc9dfed55b",
+      "archive_sha256": "a4fc843e2d0a49f9e056575b3d7938b9d1b4e600c9572614adffe3c1368e8cbf",
+      "source_bytes": 1117,
+      "payload_bytes": 1117,
+      "archive_bytes": 686,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "37149cdfe6ec64872448b229a302a1a2b124e7fb",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/shared-zero-cohorts-audit-v2-20261204/report.json",
+      "archive": "results/shared-zero-cohorts-audit-v2-20261204/report.json.gz",
+      "source_sha256": "988b3a871822d5541c1920e38d6166bc908e3a916702cf24cfc17244bbe6bca9",
+      "payload_sha256": "988b3a871822d5541c1920e38d6166bc908e3a916702cf24cfc17244bbe6bca9",
+      "archive_sha256": "d5f8baa417622364870f08ed7606779218d9b6a3288b7d1a4865d6baad9fd1a0",
+      "source_bytes": 1117,
+      "payload_bytes": 1117,
+      "archive_bytes": 684,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a27c792f5f2a4a89bbba0e116c3b634ccd14c9af",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/shared-zero-unified-20261204/report.json",
+      "archive": "results/shared-zero-unified-20261204/report.json.gz",
+      "source_sha256": "96e2b818383c4ef80480978cd5a69c949adb5b61dfa11aa3ca469ed03e5e9f54",
+      "payload_sha256": "96e2b818383c4ef80480978cd5a69c949adb5b61dfa11aa3ca469ed03e5e9f54",
+      "archive_sha256": "8959f1321a88dc30505220710d070524703e100cc4df48fcd0ab546ce032ee4c",
+      "source_bytes": 16743617,
+      "payload_bytes": 16743617,
+      "archive_bytes": 394811,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a27c792f5f2a4a89bbba0e116c3b634ccd14c9af",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/shared-zero-unified-audit-20261204/report.json",
+      "archive": "results/shared-zero-unified-audit-20261204/report.json.gz",
+      "source_sha256": "3190ef2686c0bfff81c381723e1ef8101a2f78d2e1141a78a1efbd73e39b0666",
+      "payload_sha256": "3190ef2686c0bfff81c381723e1ef8101a2f78d2e1141a78a1efbd73e39b0666",
+      "archive_sha256": "42deb8ba405db57b6beefb8c02319071c43e0aa1fafa59d3cd4e7fff3a92c05c",
+      "source_bytes": 1117,
+      "payload_bytes": 1117,
+      "archive_bytes": 683,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a27c792f5f2a4a89bbba0e116c3b634ccd14c9af",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

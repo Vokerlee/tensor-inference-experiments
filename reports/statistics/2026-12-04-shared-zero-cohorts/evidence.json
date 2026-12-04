@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/shared-zero-cohorts-20261204/cohorts.npz",
+      "archive": "results/shared-zero-cohorts-20261204/cohorts.npz",
+      "bytes": 22553948,
+      "kind": "referenced-array",
+      "sha256": "03c8106b2d299d51d343665c3b97f56962a942ce5f181747ed4f8a31365e1b3e"
+    },
+    {
+      "source": "results/shared-zero-cohorts-20261204-launch1.log",
+      "archive": "results/shared-zero-cohorts-20261204-launch1.log",
+      "bytes": 345,
+      "kind": "supplement",
+      "sha256": "0ad37e48d8f142ac1f511f73d778da3affe9ec4a1ff7dde523c8ba2dc7a7432b"
+    },
+    {
+      "source": "results/shared-zero-cohorts-20261204.log",
+      "archive": "results/shared-zero-cohorts-20261204.log",
+      "bytes": 1297,
+      "kind": "supplement",
+      "sha256": "3eaf97517992bae09fc476fd013f558fdcf9c043e4bb650db0a391aebbd99d60"
+    },
+    {
+      "source": "results/shared-zero-cohorts-audit-20261204.log",
+      "archive": "results/shared-zero-cohorts-audit-20261204.log",
+      "bytes": 348,
+      "kind": "supplement",
+      "sha256": "995826f889cfd6ee27bb5531c1b3d9aca59b0ae48dc4a2d2baa48797bd1cf9b1"
+    },
+    {
+      "source": "results/shared-zero-unified-20261204/cohorts.npz",
+      "archive": "results/shared-zero-unified-20261204/cohorts.npz",
+      "bytes": 20890992,
+      "kind": "referenced-array",
+      "sha256": "ed96cae062aac82447fdb86435c282498917e43b5a794b3915686865dd1bc444"
+    },
+    {
+      "source": "results/shared-zero-unified-20261204.log",
+      "archive": "results/shared-zero-unified-20261204.log",
+      "bytes": 1431,
+      "kind": "supplement",
+      "sha256": "fc93c586ea0d9c1bbc76b9ab8c7c0a575f0e14b9e4e0c98952801169530a8341"
+    }
+  ],
+  "content_deduplicated": false,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
