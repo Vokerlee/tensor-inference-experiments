@@ -56,3 +56,12 @@ but excluding staging. Another 15,360 bytes are reserved in a secondary tier.
 Original samples need no secondary feedback in that configuration; an all-raw
 stress does. Global data reservation is unchanged and hardware costs remain
 unmeasured. Full-row coverage and operand-retention alternatives are still needed.
+
+[Full receiver geometry and residency](../../reports/2026-12-04-full-receiver-residency.md)
+preserve the exact original native-capture metadata. Inputs are
+(2,7392,4096)/(2,7392,16384), so flattening gives 14,784 rows; the codec's four
+sampled rows do not represent the full working set. Conditional WS schedules
+separate backing fetches, internal weight programming and accumulator accesses.
+All 384 cases and 91 deduplicated traces are retained, including stronger MIN
+reuse bounds and unfavorable small-tile programming costs. This shape study
+does not execute a quantized complete network or measure target energy.
