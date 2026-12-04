@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "grn-producer-network-100-20261205/early8-a.npz",
+      "archive": "grn-producer-network-100-20261205/early8-a.npz",
+      "bytes": 372368,
+      "kind": "referenced-array",
+      "sha256": "1dd2ad728362e5d99fa8f5871d48e6164c5df1cc978b14ea0cddea44b71c11e8"
+    },
+    {
+      "source": "grn-producer-network-100-20261205/early8-w.npz",
+      "archive": "grn-producer-network-100-20261205/early8-w.npz",
+      "bytes": 372435,
+      "kind": "referenced-array",
+      "sha256": "f08da5447b9d7fb63a3ca64598b39acd9336bd2a909d9664f09481bbeae24f54"
+    },
+    {
+      "source": "grn-producer-network-100-20261205/shape-hybrid4.npz",
+      "archive": "grn-producer-network-100-20261205/shape-hybrid4.npz",
+      "bytes": 372410,
+      "kind": "referenced-array",
+      "sha256": "89dbd38084b6ee93bbab8ea0b6a469396cbeb61d3fb6a84e67dfd9878187b992"
+    },
+    {
+      "source": "grn-producer-network-100-20261205.log",
+      "archive": "grn-producer-network-100-20261205.log",
+      "bytes": 1943,
+      "kind": "supplement",
+      "sha256": "d49c00bd1ecefe73a43b3c370caaa740e6adb5305db4747afda0fa30992abb4a"
+    },
+    {
+      "source": "grn-producer-network-smoke-20261205/early8-a.npz",
+      "archive": "grn-producer-network-smoke-20261205/early8-a.npz",
+      "bytes": 4151,
+      "kind": "referenced-array",
+      "sha256": "ceb3eaf76c8f7bbc4ec18033043b301cf28fe579b8f0351c68779de96d44e5c8"
+    },
+    {
+      "source": "grn-producer-network-smoke-20261205/early8-w.npz",
+      "archive": "grn-producer-network-smoke-20261205/early8-w.npz",
+      "bytes": 4153,
+      "kind": "referenced-array",
+      "sha256": "7f7e3ba55b0c52a4a4bedccf94d4949a0efabe09652332a1e0785d2c30643a7b"
+    },
+    {
+      "source": "grn-producer-network-smoke-20261205/shape-hybrid4.npz",
+      "archive": "grn-producer-network-smoke-20261205/shape-hybrid4.npz",
+      "bytes": 4160,
+      "kind": "referenced-array",
+      "sha256": "4ed8463018f37b716f934f826c7e8ddc2217e28d5e16fa1e87f72228808691cb"
+    },
+    {
+      "source": "grn-producer-network-smoke-20261205.log",
+      "archive": "grn-producer-network-smoke-20261205.log",
+      "bytes": 0,
+      "kind": "supplement",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
