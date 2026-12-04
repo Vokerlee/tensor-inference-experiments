@@ -215,3 +215,11 @@ screening accepts 37,241 of 46,080 groups; a compact-source header/count bound
 accepts 32,436. A separately stored, exactly audited tail-power upper recovers
 all reference decisions in this diagnostic. The statistic costs producer work
 and bytes; it does not certify receiving-output error or complete-model quality.
+
+A [uint16 lookup/shift alternative](../../reports/statistics/2026-12-04-bf16-integer-tail-power)
+avoids FP32 tail squaring in its producer recipe. With three retained mantissa
+fraction bits and directed integer group alignment, the same linear INT8/2%
+diagnostic accepts 37,193 groups, losing 48 source-reference choices rather
+than the header/count bound's 4,805. All-finite-BF16 unit bounds and native
+cell/group enclosures are exact-audited. This reduces statistic payload but
+does not establish a complete hardware controller, model quality or energy gain.
