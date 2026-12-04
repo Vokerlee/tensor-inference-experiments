@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "full-residency-20261204/report.json",
+      "archive": "full-residency-20261204/report.json.gz",
+      "source_sha256": "c14c3bf6136c9b263ce28ca26c97965bbb163131f6d1b2807e77c310d421c9fd",
+      "payload_sha256": "c14c3bf6136c9b263ce28ca26c97965bbb163131f6d1b2807e77c310d421c9fd",
+      "archive_sha256": "d2024a189da000e1f991eca8cec4de3958542e3f5c93eeea07d2882b8c3bdbeb",
+      "source_bytes": 924353,
+      "payload_bytes": 924353,
+      "archive_bytes": 18204,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "c2f81d1958fd7b26a3e1970d14da78a0dff97a5f",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
