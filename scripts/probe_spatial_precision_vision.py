@@ -114,11 +114,9 @@ def main():
     ):
         parser.error("a nonnegative joint-only row penalty is required")
     if args.energy_allocator == "joint" and (
-        args.size != 4
-        or args.drop_order != "fixed"
-        or any(c.startswith("identity") for c in args.cases)
+        args.size != 4 or args.drop_order != "fixed"
     ):
-        parser.error("joint allocation requires B4 Haar without a separate drop order")
+        parser.error("joint allocation requires B4 without a separate drop order")
     if os.environ.get("HF_HUB_OFFLINE") != "1":
         parser.error("HF_HUB_OFFLINE=1 and existing cached inputs required")
     torch.set_num_threads(2)

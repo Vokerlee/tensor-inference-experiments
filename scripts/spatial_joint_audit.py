@@ -27,7 +27,9 @@ def _best(errors, costs, price, valid):
 def verify(call, arrays, case, size):
     if call.get("source_allocator") != "joint":
         return 0
-    assert size == 4 and case.startswith("energy-t")
+    assert size == 4 and "energy-t" in case
+    protected = not case.startswith("identity")
+    assert call["source_joint_protect_first"] == protected
     prefix = call["trace_prefix"]
 
     def field(name):
@@ -39,8 +41,13 @@ def verify(call, arrays, case, size):
     assert errors.dtype == np.uint64 and errors.shape == (count, 16, 4)
     assert valid.dtype == np.bool_ and valid.shape == errors.shape
     assert np.all(errors < 2**47) and np.all(errors[:, :, :-1] >= errors[:, :, 1:])
-    assert not errors[:, :, 3].any() and valid[:, :, 3].all() and valid[:, 1:, 0].all()
-    assert not valid[:, 0, :3].any()
+    assert (
+        not errors[:, :, 3].any()
+        and valid[:, :, 3].all()
+        and valid[:, int(protected) :, 0].all()
+    )
+    if protected:
+        assert not valid[:, 0, :3].any()
     k = call["shape"][2]
     penalty = call["source_row_penalty_bytes"]
     groups = (k + 255) // 256
@@ -86,7 +93,7 @@ def verify(call, arrays, case, size):
     accepted = np.zeros((count, 16), bool)
     rows = np.arange(count)
     priority = sorted(
-        range(1, 16),
+        range(int(protected), 16),
         key=lambda i: (-max((i // 4).bit_length(), (i % 4).bit_length()), i),
     )
     for i in priority:
@@ -102,7 +109,9 @@ def verify(call, arrays, case, size):
     np.testing.assert_array_equal(accepted, field("boundary_accepted"))
     np.testing.assert_array_equal(widths, np.array([0, 4, 6, 8], np.uint8)[modes])
     np.testing.assert_array_equal(spent, arrays[prefix + "-upper_coefficient_error"])
-    assert np.all(spent <= budget) and np.all(widths[:, 0] == 8)
+    assert np.all(spent <= budget)
+    if protected:
+        assert np.all(widths[:, 0] == 8)
     total, p = int(evaluations.sum()), int(positive.sum())
     expected_work = dict(
         source_price_evaluations=total,
@@ -111,7 +120,7 @@ def verify(call, arrays, case, size):
         source_mode_error_shifts=64 * p,
         source_mode_cost_shifts=4 * (total - p),
         source_budget_reduce_adds=15 * total,
-        source_boundary_admissions=15 * count,
+        source_boundary_admissions=(16 - int(protected)) * count,
         source_mode_score_key_bits=64,
     )
     assert all(call[key] == value for key, value in expected_work.items())

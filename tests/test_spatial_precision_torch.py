@@ -175,8 +175,9 @@ def test_integer_folded_pair_matches_at_real_odd_edges_and_k_n_tails(
         )
 
 
+@pytest.mark.parametrize("allocator", ("admission", "joint"))
 @torch.inference_mode()
-def test_integer_identity_all_zero_blocks_need_no_products():
+def test_integer_identity_all_zero_blocks_need_no_products(allocator):
     codes = np.ones((96, 2, 256), np.int8)
     weights = prepare_weights(codes, np.ones((96, 2), np.float32))
     bias = torch.arange(96, dtype=torch.float32)
@@ -186,6 +187,7 @@ def test_integer_identity_all_zero_blocks_need_no_products():
         bias,
         "identity-energy-t4",
         integer_weight=weights,
+        energy_allocator=allocator,
     )
     torch.testing.assert_close(output, bias.expand(1, 4, 4, 96), rtol=0, atol=0)
     assert record["retained_rows"] == record["reference_integer_dots"] == 0

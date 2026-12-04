@@ -82,10 +82,8 @@ def select_energy_budget(
         allocator == "admission" and row_penalty_bytes != 0
     ):
         raise ValueError("a supported allocator and joint-only row penalty required")
-    if allocator == "joint" and (size != 4 or not use_haar or drop_order != "fixed"):
-        raise ValueError(
-            "joint allocation requires B4 Haar and no separate drop ordering"
-        )
+    if allocator == "joint" and (size != 4 or drop_order != "fixed"):
+        raise ValueError("joint allocation requires B4 and no separate drop ordering")
     if drop_order not in METHODS or (drop_order != "fixed" and size != 4):
         raise ValueError("a supported local order; non-fixed ordering requires B4")
     padded = np.pad(transformed.reshape(-1, channels), ((0, 0), (0, (-channels) % 256)))
@@ -145,6 +143,7 @@ def select_energy_budget(
             tolerance_bits=tolerance_bits,
             row_penalty_bytes=row_penalty_bytes,
             valid=valid,
+            protect_first=use_haar,
         )
         values = np.zeros_like(candidates[8])
         for bits, candidate in candidates.items():
