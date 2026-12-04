@@ -127,7 +127,9 @@ def metrics(values, targets, reference=None):
                 np.count_nonzero(prediction == reference.argmax(-1))
             ),
             logit_rmse=float(np.sqrt(np.mean(delta**2))),
-            logit_relative_l2=float(np.linalg.norm(delta) / np.linalg.norm(reference)),
+            logit_relative_l2=float(
+                np.linalg.norm(delta) / np.linalg.norm(reference.astype(np.float64))
+            ),
         )
     return result
 
@@ -158,6 +160,7 @@ def run(args):
     report = {
         "status": "running",
         "scope": __doc__,
+        "metric_arithmetic": "float64-logit-norms-v1",
         **source_provenance(
             ROOT,
             (
