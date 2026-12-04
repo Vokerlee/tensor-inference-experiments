@@ -15,6 +15,7 @@ from bounded_row_order import METHODS, inventory, order
 from integer_packet_budget import observe
 from shared_zero_cohorts import quantize
 from spatial_precision import haar
+from spatial_joint_modes import JointSelection, allocate as allocate_joint
 
 
 def align_squares(statistics, exponents, maximum):
@@ -50,10 +51,17 @@ class EnergySelection:
     omission_upper: np.ndarray
     drop_indices: np.ndarray
     ordering: dict[str, int]
+    joint: JointSelection | None = None
 
 
 def select_energy_budget(
-    blocks, *, tolerance_bits=6, use_haar=True, drop_order="fixed"
+    blocks,
+    *,
+    tolerance_bits=6,
+    use_haar=True,
+    drop_order="fixed",
+    allocator="admission",
+    row_penalty_bytes=0,
 ):
     if not isinstance(tolerance_bits, int) or not 1 <= tolerance_bits <= 16:
         raise ValueError("a squared-error tolerance exponent in1..16 required")
@@ -70,6 +78,14 @@ def select_energy_budget(
             raise ValueError("finite complete spatial blocks required")
     tiles, size, _, channels = transformed.shape
     count = size * size
+    if allocator not in ("admission", "joint") or (
+        allocator == "admission" and row_penalty_bytes != 0
+    ):
+        raise ValueError("a supported allocator and joint-only row penalty required")
+    if allocator == "joint" and (size != 4 or not use_haar or drop_order != "fixed"):
+        raise ValueError(
+            "joint allocation requires B4 Haar and no separate drop ordering"
+        )
     if drop_order not in METHODS or (drop_order != "fixed" and size != 4):
         raise ValueError("a supported local order; non-fixed ordering requires B4")
     padded = np.pad(transformed.reshape(-1, channels), ((0, 0), (0, (-channels) % 256)))
@@ -108,6 +124,46 @@ def select_energy_budget(
             )
             with np.errstate(over="ignore", invalid="raise"):
                 candidates[bits] = code.astype(np.float32) * np.ldexp(scales, shift)
+    if allocator == "joint":
+        errors = np.stack(
+            [upper[0], upper[4], upper[6], np.zeros_like(upper[0])], axis=2
+        )
+        valid = np.stack(
+            [
+                np.ones((tiles, count), bool),
+                *(
+                    np.isfinite(candidates[bits]).all(1).reshape(tiles, count)
+                    for bits in (4, 6, 8)
+                ),
+            ],
+            axis=2,
+        )
+        joint = allocate_joint(
+            errors,
+            lower_norm,
+            channels=channels,
+            tolerance_bits=tolerance_bits,
+            row_penalty_bytes=row_penalty_bytes,
+            valid=valid,
+        )
+        values = np.zeros_like(candidates[8])
+        for bits, candidate in candidates.items():
+            chosen = joint.widths.ravel() == bits
+            values[chosen] = candidate[chosen]
+        return EnergySelection(
+            values[:, :channels].reshape(transformed.shape),
+            joint.widths,
+            lower_norm,
+            joint.error,
+            2 * maximum,
+            3 * codes.size,
+            codes.reshape(tiles, count, groups * 256),
+            exponents.reshape(tiles, count, groups),
+            upper[0],
+            np.empty((tiles, 0), np.uint8),
+            inventory(tiles, "fixed"),
+            joint,
+        )
     widths = np.full((tiles, count), 8, np.uint8)
     spent = np.zeros(tiles, np.uint64)
     priority = sorted(
