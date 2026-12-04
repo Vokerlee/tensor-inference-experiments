@@ -1,13 +1,15 @@
 """Known rescale/ascending-K outputs and poisoned-reference rejection."""
 
 from pathlib import Path
+import gzip
+import hashlib
 import sys
 
 import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from probe_integer_partial_codec import check_case
+from probe_integer_partial_codec import check_case, read_parent
 
 
 def test_lossless_storage_preserves_explicit_rescale_then_sum():
@@ -25,3 +27,12 @@ def test_lossless_storage_preserves_explicit_rescale_then_sum():
     poisoned[0, 0, 0] += 1
     with pytest.raises(ValueError, match="identity"):
         check_case(q, exponent, poisoned, reference)
+
+
+def test_parent_capsule_can_be_used_without_copying_its_arrays(tmp_path):
+    raw = b'{"status": "complete"}\n'
+    (tmp_path / "report.json.gz").write_bytes(gzip.compress(raw, mtime=0))
+    assert read_parent(tmp_path) == (
+        {"status": "complete"},
+        hashlib.sha256(raw).hexdigest(),
+    )

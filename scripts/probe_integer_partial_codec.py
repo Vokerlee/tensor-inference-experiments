@@ -6,6 +6,7 @@ shrink an existing fixed output port without an explicit hardware change.
 """
 
 import argparse
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -17,6 +18,17 @@ from experiment_evidence import source_provenance, save_report
 from integer_partial_codec import HEADER, decode, encode, widths
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def read_parent(directory):
+    """Use raw results or their byte-preserved compressed capsule directly."""
+    path = directory / "report.json"
+    raw = (
+        path.read_bytes()
+        if path.is_file()
+        else gzip.decompress((directory / "report.json.gz").read_bytes())
+    )
+    return json.loads(raw), hashlib.sha256(raw).hexdigest()
 
 
 def load_arrays(directory, record):
@@ -95,8 +107,7 @@ def main():
             "array_evidence_audit.py",
         ),
     )
-    parent_path = args.parent / "report.json"
-    parent = json.loads(parent_path.read_text())
+    parent, parent_sha256 = read_parent(args.parent)
     if parent["status"] != "complete":
         raise ValueError("complete parent arithmetic evidence required")
     weights = {record["key"]: record for record in parent["weights"]}
@@ -143,7 +154,7 @@ def main():
         status="complete",
         scope=__doc__,
         **provenance,
-        parent_report_sha256=digest(parent_path),
+        parent_report_sha256=parent_sha256,
         arrays=arrays.name,
         arrays_sha256=digest(arrays),
         calls=rows,
