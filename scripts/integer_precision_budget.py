@@ -122,12 +122,13 @@ def observe(fine, *, kind="linear", parameter=4):
     return CodeBudget(pack(upper, norm), kind, parameter, fine.shape[-1])
 
 
-def select(summary, *, tolerance_bits):
+def select(summary, *, tolerance_bits, fp32_store_guard=False):
     """Prove ||increment|| <= 2^-tolerance_bits * ||fine|| per group.
 
     Linear mode assumes same current maximum and normal finite upward FP32
-    scales. Pruning keeps the exact same scale. The criterion needs only an
-    integer shift, constant multiplication and comparison after observation.
+    scales. Pruning keeps the exact same scale. Optional guarding reserves a
+    fraction 2^-13 of the squared budget for ordinary FP32 reconstruction of
+    both fine and candidate values. Nonzero products must remain finite normal.
     """
     if (
         not isinstance(tolerance_bits, int)
@@ -135,8 +136,11 @@ def select(summary, *, tolerance_bits):
         or not 2 <= tolerance_bits <= 8
     ):
         raise ValueError("a dyadic tolerance exponent from two to eight required")
+    if not isinstance(fp32_store_guard, bool):
+        raise ValueError("explicit boolean reconstruction guard required")
     upper, norm = unpack(summary)
     limit = validate_action(summary.kind, summary.parameter)
-    return (
-        upper.astype(np.uint64) << (2 * tolerance_bits)
-    ) <= limit**2 * norm.astype(np.uint64)
+    budget = limit**2 * norm.astype(np.uint64)
+    if fp32_store_guard:
+        budget = budget - ((budget + 8191) >> 13)
+    return (upper.astype(np.uint64) << (2 * tolerance_bits)) <= budget
