@@ -46,6 +46,9 @@ def bf16_count(values):
 def evaluate(values, layer, fixed, case):
     q, s, w, offset = fixed
     x = values.numpy()
+    requested = case
+    if case == "shape-hybrid4":
+        case = "early8-w" if int(np.prod(x.shape[:-1])) >= 4 * len(w) else "bf16-post8"
     g = values.norm(p=2, dim=(1, 2), keepdim=True)
     n = g / (g.mean(-1, keepdim=True) + layer.grn.eps)
     gain = (1 + layer.grn.weight * n).reshape(-1).numpy()
@@ -145,6 +148,10 @@ def evaluate(values, layer, fixed, case):
         ),
         no_rows_compacted=True,
     )
+    if requested == "shape-hybrid4":
+        expected.update(
+            requested_case=requested, effective_case=case, shape_threshold=4
+        )
     return torch.from_numpy(result), expected, trace
 
 

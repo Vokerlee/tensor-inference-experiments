@@ -162,10 +162,19 @@ def run(path):
             )
             expected_trace_keys = sum(
                 2
-                + (2 if row["case"] == "early8-w" else 0)
-                + (1 if row["case"].startswith("early") else 0)
-                + (1 if row["case"] in ("early8-a", "bf16-post6", "bf16-post8") else 0)
-                for _ in row["calls"]
+                + (2 if call.get("effective_case", row["case"]) == "early8-w" else 0)
+                + (
+                    1
+                    if call.get("effective_case", row["case"]).startswith("early")
+                    else 0
+                )
+                + (
+                    1
+                    if call.get("effective_case", row["case"])
+                    in ("early8-a", "bf16-post6", "bf16-post8")
+                    else 0
+                )
+                for call in row["calls"]
             )
             assert len(traces) == expected_trace_keys
             check_metrics(actual, labels, native, row["metrics"])
