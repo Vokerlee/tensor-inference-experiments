@@ -66,8 +66,9 @@ def test_context_restores_forward_after_failure_and_non_native_weights_are_expli
     assert len(records) == 1 and arrays["call0000-widths"].shape == (4,)
 
 
+@pytest.mark.parametrize("drop_order", ("fixed", "ascending", "leading-bit"))
 @torch.inference_mode()
-def test_integer_folded_pair_matches_at_real_odd_edges_and_k_n_tails():
+def test_integer_folded_pair_matches_at_real_odd_edges_and_k_n_tails(drop_order):
     torch.set_num_threads(2)
     rng = np.random.default_rng(42)
     codes = rng.integers(-127, 128, (96, 2, 256), dtype=np.int16).astype(np.int8)
@@ -80,7 +81,7 @@ def test_integer_folded_pair_matches_at_real_odd_edges_and_k_n_tails():
     source = torch.from_numpy(rng.normal(size=(1, 7, 9, 384)).astype(np.float32))
     bias = torch.arange(96, dtype=torch.float32) / 32
     normal, record, trace = spatial_linear(
-        source, weight, bias, "energy-t4", integer_weight=integer
+        source, weight, bias, "energy-t4", integer_weight=integer, drop_order=drop_order
     )
     folded, other, other_trace = spatial_linear(
         source,
@@ -89,6 +90,7 @@ def test_integer_folded_pair_matches_at_real_odd_edges_and_k_n_tails():
         "energy-t4",
         integer_weight=integer,
         fold_normalization=True,
+        drop_order=drop_order,
     )
     assert normal.numpy().tobytes() == folded.numpy().tobytes()
     for key in trace:
@@ -98,6 +100,8 @@ def test_integer_folded_pair_matches_at_real_odd_edges_and_k_n_tails():
         record["compiled_inverse_halves"] > 0 and other["compiled_inverse_halves"] == 0
     )
     assert record["reference_integer_dots"] == other["reference_integer_dots"] > 0
+    assert record["source_order_comparators"] == (160 if drop_order != "fixed" else 0)
+    assert record["source_drop_admissions"] == 30
 
 
 @torch.inference_mode()

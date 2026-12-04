@@ -17,6 +17,7 @@ import numpy as np
 import torch
 
 from array_evidence_audit import array_identity, digest
+from bounded_row_order import METHODS
 from code_budget_weights import prepare_weights
 from cpu_int8_matrix import prepare_weights as prepare_integer_weights
 from experiment_evidence import save_report, source_provenance
@@ -30,6 +31,7 @@ SOURCES = (
     "spatial_precision.py",
     "spatial_precision_torch.py",
     "spatial_energy_budget.py",
+    "bounded_row_order.py",
     "spatial_source_packet.py",
     "spatial_inverse_program.py",
     "cpu_int8_matrix.py",
@@ -86,6 +88,7 @@ def main():
         "--product-oracle", choices=("torch-qdq", "cpu-int8"), default="torch-qdq"
     )
     parser.add_argument("--fold-inverse-normalization", action="store_true")
+    parser.add_argument("--drop-order", choices=METHODS, default="fixed")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if (
@@ -99,6 +102,8 @@ def main():
         parser.error("CPU integer oracle requires explicitly selected POT/energy cases")
     if args.fold_inverse_normalization and args.product_oracle != "cpu-int8":
         parser.error("folded normalization requires the grouped CPU integer oracle")
+    if args.drop_order != "fixed" and args.size != 4:
+        parser.error("non-fixed drop ordering requires B4")
     if os.environ.get("HF_HUB_OFFLINE") != "1":
         parser.error("HF_HUB_OFFLINE=1 and existing cached inputs required")
     torch.set_num_threads(2)
@@ -165,6 +170,7 @@ def main():
                 else None
             ),
             reference_normal_domain_checks=integer_bank is not None,
+            drop_order=args.drop_order,
         ),
         environment=dict(
             torch=torch.__version__,
@@ -224,6 +230,7 @@ def main():
                         size=args.size,
                         integer_bank=integer_bank,
                         fold_normalization=args.fold_inverse_normalization,
+                        drop_order=args.drop_order,
                     )
                 )
                 with context:
@@ -274,6 +281,9 @@ def main():
                 "hypothetical_mode_bytes",
                 "source_transform_adds",
                 "inverse_transform_adds",
+                "source_order_comparators",
+                "source_order_leading_bit_values",
+                "source_drop_admissions",
                 "compiled_inverse_adds",
                 "compiled_inverse_halves",
                 "reference_integer_dots",
