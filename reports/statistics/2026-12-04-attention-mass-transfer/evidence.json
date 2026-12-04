@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/attention-mass-groups-20261204/products.npz",
+      "archive": "results/attention-mass-groups-20261204/products.npz",
+      "bytes": 7509397,
+      "kind": "referenced-array",
+      "sha256": "40244b4a26f131450b10614a0a5e3fd663ded5b2f781b2599277041f45dab498"
+    },
+    {
+      "source": "results/attention-mass-groups-20261204.log",
+      "archive": "results/attention-mass-groups-20261204.log",
+      "bytes": 68,
+      "kind": "supplement",
+      "sha256": "a6d3559530a05894bde3266a2bc20b0ebf1c15ad6e4329f7e083543983299a71"
+    },
+    {
+      "source": "results/attention-mass-transfer-20261204.log",
+      "archive": "results/attention-mass-transfer-20261204.log",
+      "bytes": 1090,
+      "kind": "supplement",
+      "sha256": "eeaf41877f62d9d58f3ce74671e11f821ca614c0da8d93ab7f001826a9a2b02b"
+    },
+    {
+      "source": "results/attention-mass-transfer-v2-20261204/resolution-256.npz",
+      "archive": "results/attention-mass-transfer-v2-20261204/resolution-256.npz",
+      "bytes": 6049067,
+      "kind": "referenced-array",
+      "sha256": "e55c013f15b336448ffaa4845fd16fa52afacca2f308e0c44b0bba7ec6acd587"
+    },
+    {
+      "source": "results/attention-mass-transfer-v2-20261204/resolution-512.npz",
+      "archive": "results/attention-mass-transfer-v2-20261204/resolution-512.npz",
+      "bytes": 19888411,
+      "kind": "referenced-array",
+      "sha256": "61edd83db711d3624b1fe83e78bd9f1c0a526886aa85f9501cc5d957f0567cd6"
+    },
+    {
+      "source": "results/attention-mass-transfer-v2-20261204.log",
+      "archive": "results/attention-mass-transfer-v2-20261204.log",
+      "bytes": 70,
+      "kind": "supplement",
+      "sha256": "4715ddcffbbe0a42f5443e362f882d7fa48291a989714ec544e244c2b7a60855"
+    }
+  ],
+  "content_deduplicated": false,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
