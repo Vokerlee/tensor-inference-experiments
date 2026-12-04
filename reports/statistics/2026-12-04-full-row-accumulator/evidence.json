@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/full-row-native-20261204/receiver.npz",
+      "archive": "results/full-row-native-20261204/receiver.npz",
+      "bytes": 30845083,
+      "kind": "referenced-array",
+      "sha256": "6b378b8769edf45e89eb848562d3f73bde134cc041dcded91914a9361c51df51"
+    },
+    {
+      "source": "results/full-row-native-20261204.log",
+      "archive": "results/full-row-native-20261204.log",
+      "bytes": 42,
+      "kind": "supplement",
+      "sha256": "91d34341bc6ecf0e4b55cce54fdd03e011731eeba5e3ce33d13bfef519f2a759"
+    },
+    {
+      "source": "results/full-row-state-20261204/arithmetic.npz",
+      "archive": "results/full-row-state-20261204/arithmetic.npz",
+      "bytes": 38954418,
+      "kind": "referenced-array",
+      "sha256": "ff2776682a9ba5e2012ba7f7ec819865cc23b773cf9a6240dec3f7b2d9a9fd67"
+    },
+    {
+      "source": "results/full-row-state-20261204.log",
+      "archive": "results/full-row-state-20261204.log",
+      "bytes": 50,
+      "kind": "supplement",
+      "sha256": "63354540ee5dffa74b7099e9deb6717a062361b890df8cd25633bd181075f757"
+    },
+    {
+      "source": "results/full-row-state-audit-20261204.log",
+      "archive": "results/full-row-state-audit-20261204.log",
+      "bytes": 63,
+      "kind": "supplement",
+      "sha256": "f4f3c53c2abb7a604b8a4c725bb615a93c8eb5cb5b7c3269b915585f80785f30"
+    }
+  ],
+  "content_deduplicated": false,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
