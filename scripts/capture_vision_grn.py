@@ -15,7 +15,7 @@ import resource
 import numpy as np
 from PIL import Image
 import timm
-from timm.layers import GlobalResponseNorm
+from timm.layers.grn import GlobalResponseNorm
 import torch
 
 from array_evidence_audit import array_identity, digest

@@ -13,7 +13,7 @@ from pathlib import Path
 import resource
 
 import numpy as np
-from timm.layers import GlobalResponseNorm
+from timm.layers.grn import GlobalResponseNorm
 import torch
 
 from array_evidence_audit import array_identity, digest, round_bf16
