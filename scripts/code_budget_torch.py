@@ -62,7 +62,9 @@ def transform(values, policy):
             coarse_selected[:] = True
         else:
             summary = observe(fine, parameter=policy.coarse_width)
-            coarse_selected = select(summary, tolerance_bits=policy.tolerance_bits)
+            coarse_selected = select(
+                summary, tolerance_bits=policy.tolerance_bits, fp32_store_guard=True
+            )
             summary_bytes += summary.payload_bytes
         changed = np.where(
             coarse_selected[..., None],
@@ -74,7 +76,8 @@ def transform(values, policy):
         candidate = map_codes(fine, kind="prune", parameter=policy.threshold)
         summary = observe(fine, kind="prune", parameter=policy.threshold)
         prune_selected = (
-            select(summary, tolerance_bits=policy.tolerance_bits) & ~coarse_selected
+            select(summary, tolerance_bits=policy.tolerance_bits, fp32_store_guard=True)
+            & ~coarse_selected
         )
         summary_bytes += summary.payload_bytes
         changed = np.where(
@@ -85,6 +88,8 @@ def transform(values, policy):
         after_zero = np.where(prune_selected[..., None], candidate == 0, after_zero)
     if policy.mode not in ("fine", "coarse", "budget", "prune", "hybrid"):
         raise ValueError("unknown numerical policy")
+    if not np.isfinite(baseline).all() or not np.isfinite(changed).all():
+        raise ValueError("finite FP32 reconstructed products required")
     lengths = np.minimum(256, width - 256 * np.arange(maximum.shape[-1]))
     norm = (baseline.astype(np.float64) ** 2).sum(-1)
     error = ((changed.astype(np.float64) - baseline.astype(np.float64)) ** 2).sum(-1)
