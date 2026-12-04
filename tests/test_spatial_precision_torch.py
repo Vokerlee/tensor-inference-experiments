@@ -5,17 +5,19 @@ import sys
 
 import numpy as np
 import torch
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from spatial_precision_torch import changed_linears, spatial_linear
 
 
+@pytest.mark.parametrize("case", ("auto-t4", "energy-t6"))
 @torch.inference_mode()
-def test_constant_source_row_elision_preserves_bias_and_integer_affine_values():
+def test_constant_source_row_elision_preserves_bias_and_integer_affine_values(case):
     value = torch.ones(1, 8, 8, 384)
     weight = torch.arange(96 * 384, dtype=torch.float32).reshape(96, 384) % 15 - 7
     bias = torch.arange(96, dtype=torch.float32)
-    output, record, _ = spatial_linear(value, weight, bias, "auto-t4", size=8)
+    output, record, _ = spatial_linear(value, weight, bias, case, size=8)
     torch.testing.assert_close(
         output, torch.nn.functional.linear(value, weight, bias), rtol=0, atol=0
     )

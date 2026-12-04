@@ -10,6 +10,7 @@ from contextlib import contextmanager
 import numpy as np
 import torch
 import torch.nn.functional as functional
+from spatial_energy_budget import select_energy_budget
 
 from spatial_precision import (
     dequantize,
@@ -31,6 +32,9 @@ CASES = (
     "auto-t4",
     "auto-t3",
     "auto-t2",
+    "energy-t8",
+    "energy-t6",
+    "energy-t4",
 )
 
 
@@ -49,6 +53,7 @@ def spatial_linear(values, weight, bias, case, *, size=4):
     outputs = weight.shape[0]
     rows = h * w
     trace = {}
+    square_values = observer_bytes = 0
     if case == "weights8":
         output = functional.linear(values, weight, bias)
         widths = np.full((rows,), 32, np.uint8)
@@ -68,7 +73,15 @@ def spatial_linear(values, weight, bias, case, *, size=4):
         edge_mask[:hh, :ww] = False
         edge_rows = int(edge_mask.sum())
         if len(blocks):
-            if case.startswith("auto-t"):
+            if case.startswith("energy-t"):
+                selection = select_energy_budget(blocks, tolerance_bits=int(case[8:]))
+                coefficients, widths = selection.values, selection.widths
+                trace["lower_coefficient_norm"] = selection.lower_norm
+                trace["upper_coefficient_error"] = selection.upper_error
+                trace["energy_unit_exponent"] = selection.unit_exponent
+                square_values = selection.squares_observed
+                observer_bytes = size * size * ((channels + 255) // 256) * 3 * 4
+            elif case.startswith("auto-t"):
                 selection = select_inverse_budget(blocks, tolerance_bits=int(case[6:]))
                 coefficients, widths = selection.values, selection.widths
                 trace["input_amplitude"] = selection.amplitude
@@ -151,9 +164,11 @@ def spatial_linear(values, weight, bias, case, *, size=4):
             else kept * ((channels + 255) // 256) * 2
         ),
         hypothetical_mode_bytes=(
-            (widths.size * 2 + 7) // 8 if case.startswith("auto-t") else 0
+            (widths.size * 2 + 7) // 8 if case.startswith(("auto-t", "energy-t")) else 0
         ),
         source_transform_adds=source_adds,
+        integer_square_values=square_values,
+        hypothetical_observer_tile_bytes=observer_bytes,
         inverse_transform_adds=inverse_adds,
         valid_final_fp32_bytes=rows * outputs * 4,
         buffered_raw_tile_bytes=(

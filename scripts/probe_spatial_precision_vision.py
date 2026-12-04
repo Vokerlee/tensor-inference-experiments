@@ -28,6 +28,9 @@ SOURCES = (
     "probe_spatial_precision_vision.py",
     "spatial_precision.py",
     "spatial_precision_torch.py",
+    "spatial_energy_budget.py",
+    "integer_packet_budget.py",
+    "integer_precision_budget.py",
     "shared_zero_cohorts.py",
     "code_budget_weights.py",
     "linear_pair_storage.py",
@@ -220,6 +223,7 @@ def main():
                 "hypothetical_mode_bytes",
                 "source_transform_adds",
                 "inverse_transform_adds",
+                "integer_square_values",
                 "valid_final_fp32_bytes",
             )
             row["totals"] = {key: sum(call[key] for call in calls) for key in counted}
