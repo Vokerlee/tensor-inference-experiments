@@ -22,11 +22,17 @@ class Policy:
     coarse_width: int = 4
     threshold: int = 2
     tolerance_bits: int = 3
+    period: int = 3
+    low_slots: int = 2
 
 
 POLICIES = {
     "fine8": Policy("fine"),
     "uniform4": Policy("coarse"),
+    "uniform6": Policy("coarse", coarse_width=6),
+    "uniform7": Policy("coarse", coarse_width=7),
+    "periodic4-1of12": Policy("periodic", period=12, low_slots=1),
+    "periodic6-2of3": Policy("periodic", coarse_width=6),
     "budget4-t2": Policy("budget", tolerance_bits=2),
     "budget4-t3": Policy("budget"),
     "budget6-t4": Policy("budget", coarse_width=6, tolerance_bits=4),
@@ -55,11 +61,19 @@ def transform(values, policy):
     zero_mask = fine == 0
     after_zero = zero_mask.copy()
     summary_bytes = 0
-    if policy.mode in ("coarse", "budget", "hybrid"):
+    if policy.mode in ("coarse", "budget", "hybrid", "periodic"):
         candidate = map_codes(fine, kind="linear", parameter=policy.coarse_width)
         coarse_step = linear_steps(maximum, 2 ** (policy.coarse_width - 1) - 1)
         if policy.mode == "coarse":
             coarse_selected[:] = True
+        elif policy.mode == "periodic":
+            if not 0 <= policy.low_slots <= policy.period or policy.period < 1:
+                raise ValueError(
+                    "valid content-independent period and low slots required"
+                )
+            coarse_selected = (
+                np.arange(maximum.size).reshape(maximum.shape) % policy.period
+            ) < policy.low_slots
         else:
             summary = observe(fine, parameter=policy.coarse_width)
             coarse_selected = select(
@@ -86,7 +100,7 @@ def transform(values, policy):
             changed,
         )
         after_zero = np.where(prune_selected[..., None], candidate == 0, after_zero)
-    if policy.mode not in ("fine", "coarse", "budget", "prune", "hybrid"):
+    if policy.mode not in ("fine", "coarse", "budget", "prune", "hybrid", "periodic"):
         raise ValueError("unknown numerical policy")
     if not np.isfinite(baseline).all() or not np.isfinite(changed).all():
         raise ValueError("finite FP32 reconstructed products required")
