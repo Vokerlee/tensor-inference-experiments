@@ -31,6 +31,92 @@ class ExponentSource:
         )
 
 
+@dataclass(frozen=True)
+class ExponentStream:
+    payload: np.ndarray
+    shape: tuple[int, int]
+    group: int
+
+    @property
+    def payload_bytes(self):
+        return self.payload.nbytes
+
+
+def encode_stream(values, *, group=32):
+    """Sequential cells: max16, packed codes, inferred-count exponent escapes.
+
+    Geometry is caller-known. There is no random-access index or per-plane
+    address table in this stream. It may expand; no RAW admission is implied.
+    """
+    source = encode(values, group=group)
+    cells = source.maxima.size
+    size = source.payload_bytes - source.offsets.nbytes
+    stream = np.empty(size, dtype=np.uint8)
+    position = 0
+    for i, (maximum, payload) in enumerate(
+        zip(source.maxima.ravel(), source.payload.reshape(cells, -1), strict=True)
+    ):
+        tails = source.tails[source.offsets[i] : source.offsets[i + 1]]
+        end = position + 2 + payload.size + tails.size
+        stream[position : position + 2] = [int(maximum) & 255, int(maximum) >> 8]
+        stream[position + 2 : position + 2 + payload.size] = payload
+        stream[position + 2 + payload.size : end] = tails
+        position = end
+    return ExponentStream(stream, source.shape, group)
+
+
+def decode_stream(source):
+    """Parse inferred escape counts, then reuse the validated lossless decoder."""
+    group = source.group
+    if (
+        group not in GROUPS
+        or len(source.shape) != 2
+        or min(source.shape) < 1
+        or source.shape[1] % group
+        or source.payload.dtype != np.uint8
+        or source.payload.ndim != 1
+    ):
+        raise ValueError("finite sequential-stream geometry required")
+    cells = source.shape[0] * source.shape[1] // group
+    width = group * 12 // 8
+    maxima = np.empty(cells, dtype=np.uint16)
+    payload = np.empty((cells, width), dtype=np.uint8)
+    offsets = np.zeros(cells + 1, dtype=np.uint32)
+    tails = []
+    position = 0
+    for i in range(cells):
+        end = position + 2 + width
+        if end > source.payload.size:
+            raise ValueError("truncated sequential cell")
+        maxima[i] = int(source.payload[position]) | (
+            int(source.payload[position + 1]) << 8
+        )
+        payload[i] = source.payload[position + 2 : end]
+        bits = np.unpackbits(payload[i], bitorder="little").reshape(group, 12)
+        escapes = int(bits[:, 8:].all(-1).sum())
+        if end + escapes > source.payload.size:
+            raise ValueError("truncated sequential exponent escapes")
+        tails.append(source.payload[end : end + escapes])
+        count = int(offsets[i]) + escapes
+        if count > np.iinfo(np.uint32).max:
+            raise ValueError("tail arena exceeds uint32 offset domain")
+        offsets[i + 1] = count
+        position = end + escapes
+    if position != source.payload.size:
+        raise ValueError("trailing sequential bytes")
+    cell_shape = (source.shape[0], source.shape[1] // group)
+    return decode(
+        ExponentSource(
+            payload.reshape(*cell_shape, width),
+            maxima.reshape(cell_shape),
+            offsets,
+            np.concatenate(tails),
+            source.shape,
+            group,
+        )
+    )
+
+
 def encode(values, *, group=32):
     raw = bf16_bits(values)
     if group not in GROUPS or raw.shape[1] % group:
