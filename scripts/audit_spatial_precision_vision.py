@@ -84,7 +84,11 @@ def verify_call(call, data, case, size):
     else:
         assert widths.shape == (rows,)
         edges, kept, code_bits = rows, rows, int(widths.sum()) * k
-    assert set(np.unique(widths)) <= {0, 4, 6, 8, 32}
+    counted_bits = (0, 4, 6, 8, 32)
+    if case in ("pot5", "pot7"):
+        assert not tiled and np.all(widths == int(case[-1]))
+        counted_bits = sorted({*counted_bits, int(case[-1])})
+    assert set(np.unique(widths)) <= set(counted_bits)
     assert call["dense_rows"] == rows and call["retained_rows"] == kept
     assert call["direct_edge_rows"] == edges
     assert call["logical_code_bytes"] == (code_bits + 7) // 8
@@ -102,7 +106,7 @@ def verify_call(call, data, case, size):
     assert call["hypothetical_scale_bytes_int16"] == scale_bytes
     assert call["hypothetical_mode_bytes"] == mode_bytes
     assert call["width_counts"] == {
-        str(b): int(np.count_nonzero(widths == b)) for b in (0, 4, 6, 8, 32)
+        str(b): int(np.count_nonzero(widths == b)) for b in counted_bits
     }
     active_inverse = bool(call["inverse_transform_adds"])
     source_adds = (

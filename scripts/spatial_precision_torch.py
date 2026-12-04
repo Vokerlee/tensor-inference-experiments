@@ -32,7 +32,9 @@ CASES = (
     "weights8",
     "basis-raw",
     "pot8",
+    "pot7",
     "pot6",
+    "pot5",
     "pot4",
     "linear8",
     "linear6",
@@ -52,7 +54,9 @@ CASES = (
 INTEGER_CASES = (
     "native",
     "pot8",
+    "pot7",
     "pot6",
+    "pot5",
     "pot4",
     "energy-t8",
     "energy-t6",
@@ -334,7 +338,11 @@ def spatial_linear(
         ),
         width_counts={
             str(bits): int(np.count_nonzero(widths == bits))
-            for bits in (0, 4, 6, 8, 32)
+            for bits in (
+                sorted({0, 4, 6, 8, 32, int(case[-1])})
+                if case in ("pot5", "pot7")
+                else (0, 4, 6, 8, 32)
+            )
         },
     )
     return output, record, trace

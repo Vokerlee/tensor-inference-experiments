@@ -10,6 +10,55 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from spatial_precision_torch import changed_linears, spatial_linear
 from cpu_int8_matrix import prepare_weights
+from audit_spatial_precision_vision import verify_call, verify_integer_inventory
+
+
+@pytest.mark.parametrize("bits", (5, 7))
+@torch.inference_mode()
+def test_odd_bit_direct_control_matches_independent_grouped_integer_oracle(bits):
+    torch.set_num_threads(2)
+    rng = np.random.default_rng(42)
+    raw = rng.normal(size=(1, 3, 5, 384)).astype(np.float32)
+    raw[0, 0, 0] = 0
+    wc = rng.integers(-127, 128, (96, 2, 256), dtype=np.int16).astype(np.int8)
+    wc[:, 1, 128:] = 0
+    steps = rng.uniform(0.001, 0.01, (96, 2)).astype(np.float32)
+    integer = prepare_weights(wc, steps)
+    weight = torch.from_numpy((wc * steps[..., None]).reshape(96, -1)[:, :384].copy())
+    bias = torch.arange(96, dtype=torch.float32) / 32
+    output, record, trace = spatial_linear(
+        torch.from_numpy(raw), weight, bias, f"pot{bits}", integer_weight=integer
+    )
+    # Independent containment and floor/remainder RNE; no producer quantizer.
+    grouped = np.pad(raw.reshape(15, 384), ((0, 0), (0, 128))).reshape(15, 2, 256)
+    limit = (1 << (bits - 1)) - 1
+    maximum = np.max(np.abs(grouped.astype(np.float64)), axis=-1)
+    exponent = np.ceil(np.log2(np.maximum(maximum, 1e-100) / limit)).astype(np.int32)
+    exponent[maximum == 0] = 0
+    scaled = np.ldexp(grouped.astype(np.float64), -exponent[..., None])
+    lower = np.floor(scaled)
+    fraction = scaled - lower
+    codes = lower + ((fraction > 0.5) | ((fraction == 0.5) & (lower % 2 == 1)))
+    expected = np.zeros((15, 96), np.float32)
+    for group in range(2):
+        dot = codes[:, group].astype(np.int64) @ wc[:, group].astype(np.int64).T
+        weighted = np.multiply(
+            dot.astype(np.float32), steps[:, group], dtype=np.float32
+        )
+        partial = np.ldexp(weighted, exponent[:, group, None])
+        expected = np.add(expected, partial, dtype=np.float32)
+    expected = np.add(expected, bias.numpy(), dtype=np.float32)
+    assert output.numpy().tobytes() == expected.reshape(1, 3, 5, 96).tobytes()
+    assert record["retained_rows"] == record["dense_rows"] == 15
+    assert record["logical_code_bytes"] == 15 * 384 * bits // 8
+    assert record["integer_square_values"] == record["source_order_comparators"] == 0
+    call = dict(record, trace_prefix="c")
+    arrays = {f"c-{key}": value for key, value in trace.items()}
+    verify_call(call, arrays, f"pot{bits}", 4)
+    verify_integer_inventory(call, arrays, f"pot{bits}", 4, False)
+    arrays["c-widths"][0] = 4
+    with pytest.raises(AssertionError):
+        verify_call(call, arrays, f"pot{bits}", 4)
 
 
 @pytest.mark.parametrize("case", ("auto-t4", "energy-t6"))
