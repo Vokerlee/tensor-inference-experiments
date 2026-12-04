@@ -121,28 +121,35 @@ def test_nonfixed_order_fails_explicitly_outside_b4():
 
 @pytest.mark.parametrize("tolerance", (4, 6))
 @pytest.mark.parametrize("penalty", (0, 1536))
+@pytest.mark.parametrize("use_haar", (False, True))
 def test_joint_modes_bound_actual_reconstruction_in_exact_dyadic_units(
-    tolerance, penalty
+    tolerance, penalty, use_haar
 ):
     rng = np.random.default_rng(42)
     blocks = rng.integers(-20, 21, (3, 4, 4, 384)).astype(np.float32) / 32
     blocks[..., 256:] *= 2**-14
     result = select_energy_budget(
-        blocks, tolerance_bits=tolerance, allocator="joint", row_penalty_bytes=penalty
+        blocks,
+        tolerance_bits=tolerance,
+        allocator="joint",
+        row_penalty_bytes=penalty,
+        use_haar=use_haar,
     )
-    fine = dequantize(haar(blocks), 8).astype(np.float64)
+    fine = dequantize(haar(blocks) if use_haar else blocks, 8).astype(np.float64)
     errors = np.square(result.values.astype(np.float64) - fine).sum((1, 2, 3))
     upper = np.ldexp(result.upper_error.astype(np.float64), result.unit_exponent)
     assert np.all(errors <= upper) and np.all(
         result.upper_error <= result.lower_norm >> tolerance
     )
-    assert np.all(result.widths[:, 0] == 8) and result.joint is not None
+    assert result.joint is not None
+    if use_haar:
+        assert np.all(result.widths[:, 0] == 8)
     assert result.ordering["comparator_evaluations"] == 0
 
 
 def test_joint_rejects_unsupported_source_grains_instead_of_ignoring_flags():
     source = np.ones((1, 4, 4, 256), np.float32)
-    with pytest.raises(ValueError, match="B4 Haar"):
-        select_energy_budget(source, allocator="joint", use_haar=False)
+    with pytest.raises(ValueError, match="B4"):
+        select_energy_budget(np.ones((1, 8, 8, 256), np.float32), allocator="joint")
     with pytest.raises(ValueError, match="joint-only"):
         select_energy_budget(source, row_penalty_bytes=1)

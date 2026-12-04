@@ -51,11 +51,17 @@ def test_random_integer_modes_are_feasible_and_price_boundaries_are_true_minima(
         assert result.evaluations[t] <= 8
 
 
-def test_zero_packet_ties_keep_only_protected_ll_and_avoid_extra_price_passes():
+@pytest.mark.parametrize("protected", (False, True))
+def test_zero_packet_ties_keep_only_protected_ll_and_avoid_extra_price_passes(
+    protected,
+):
     result = allocate(
-        np.zeros((1, 16, 4), np.uint64), np.zeros(1, np.uint64), channels=768
+        np.zeros((1, 16, 4), np.uint64),
+        np.zeros(1, np.uint64),
+        channels=768,
+        protect_first=protected,
     )
-    np.testing.assert_array_equal(result.widths, [[8] + [0] * 15])
+    np.testing.assert_array_equal(result.widths, [[8 if protected else 0] + [0] * 15])
     assert result.evaluations.item() == 1 and result.error.item() == 0
     assert result.inventory()["source_mode_score_comparisons"] == 48
 

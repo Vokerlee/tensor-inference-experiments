@@ -1,9 +1,10 @@
-"""Bounded integer rate-distortion control for sixteen Haar coefficient rows.
+"""Bounded integer rate-distortion control for sixteen source rows.
 
 Known Lagrangian allocation and feasible boundary mixing are used as controls,
 not claimed as new optimization principles. Distortions use one common squared
 unit per packet; prices are byte-equivalent hints, not measured energy. No
-receiver matrix product enters a decision. Physical controller costs remain.
+receiver matrix product enters a decision. Haar LL protection can be disabled
+for a transform-free source control. Physical controller costs remain.
 """
 
 from dataclasses import dataclass
@@ -36,6 +37,7 @@ class JointSelection:
     evaluations: np.ndarray
     positive_evaluations: np.ndarray
     boundary_accepted: np.ndarray
+    protect_first: bool
 
     def inventory(self):
         evaluations = int(self.evaluations.sum())
@@ -47,8 +49,10 @@ class JointSelection:
             source_mode_error_shifts=64 * positive,
             source_mode_cost_shifts=4 * (evaluations - positive),
             source_budget_reduce_adds=15 * evaluations,
-            source_boundary_admissions=len(self.widths) * 15,
+            source_boundary_admissions=len(self.widths)
+            * (16 - int(self.protect_first)),
             source_mode_score_key_bits=64,
+            source_joint_protect_first=self.protect_first,
         )
 
 
@@ -83,10 +87,19 @@ def _choose(errors, costs, prices, valid):
 
 
 def allocate(
-    errors, lower_norm, *, channels, tolerance_bits=6, row_penalty_bytes=0, valid=None
+    errors,
+    lower_norm,
+    *,
+    channels,
+    tolerance_bits=6,
+    row_penalty_bytes=0,
+    valid=None,
+    protect_first=True,
 ):
     errors, lower_norm = np.asarray(errors), np.asarray(lower_norm)
     costs = row_costs(channels, row_penalty_bytes)
+    if type(protect_first) is not bool:
+        raise ValueError("a Boolean first-row protection flag required")
     if (
         errors.dtype != np.uint64
         or errors.ndim != 3
@@ -117,7 +130,8 @@ def allocate(
         valid = valid.copy()
     if not valid[:, :, 3].all() or not valid[:, :, 0].all():
         raise ValueError("finite fine8 and zero reconstructions required")
-    valid[:, 0, :3] = False  # Protected LL remains fine8.
+    if protect_first:
+        valid[:, 0, :3] = False  # Haar LL remains fine8.
     count = len(errors)
     budget = lower_norm >> tolerance_bits
     low = np.full(count, PRICE_MIN, np.int16)
@@ -158,7 +172,7 @@ def allocate(
     modes, spent = high_modes.copy(), high_error.copy()
     accepted = np.zeros((count, 16), bool)
     rows = np.arange(count)
-    for i in BOUNDARY_ORDER:
+    for i in BOUNDARY_ORDER if protect_first else (*BOUNDARY_ORDER, 0):
         current, alternative = modes[:, i], low_modes[:, i]
         old_error, new_error = errors[rows, i, current], errors[rows, i, alternative]
         candidates = np.flatnonzero(
@@ -182,4 +196,5 @@ def allocate(
         evaluations,
         positive,
         accepted,
+        protect_first,
     )
