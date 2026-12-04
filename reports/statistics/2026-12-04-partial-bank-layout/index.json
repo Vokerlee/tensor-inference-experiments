@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "partial-bank-audit-20261204/report.json",
+      "archive": "partial-bank-audit-20261204/report.json.gz",
+      "source_sha256": "c75bcc85d2221b0c818894a7675ff61ee93fae11e84d52c43d4db4fd819598d4",
+      "payload_sha256": "c75bcc85d2221b0c818894a7675ff61ee93fae11e84d52c43d4db4fd819598d4",
+      "archive_sha256": "ac6d912903faf5953e1a8bd847b6ed0f5c4bf7b3c2a1e7d778d5c8c1cde9c280",
+      "source_bytes": 968,
+      "payload_bytes": 968,
+      "archive_bytes": 599,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "77a3de24f0d3b01656e03b3f1cd9d24cfcee268d",
+        "dirty": false
+      }
+    },
+    {
+      "source": "partial-bank-layout-20261204/report.json",
+      "archive": "partial-bank-layout-20261204/report.json.gz",
+      "source_sha256": "9df4d33b1591d011c2e120fc881db1a73bd877a4b07f79c3cc2e91c0ca867193",
+      "payload_sha256": "9df4d33b1591d011c2e120fc881db1a73bd877a4b07f79c3cc2e91c0ca867193",
+      "archive_sha256": "0e1c3e526cc9c140892e7391bf250ad1d7a7844f63bc50535083d1ecab6caf4a",
+      "source_bytes": 1876776,
+      "payload_bytes": 1876776,
+      "archive_bytes": 105199,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "eb659bcce69598f745618e30f6c34b8299c65101",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
