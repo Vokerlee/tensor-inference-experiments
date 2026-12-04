@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "spatial-grn-native224-20261204/stages.0.blocks.0.mlp.grn.npz",
+      "archive": "spatial-grn-native224-20261204/stages.0.blocks.0.mlp.grn.npz",
+      "bytes": 4470065,
+      "kind": "referenced-array",
+      "sha256": "2f800d85860daf142c638873e248819eeae1223979d128675075f7dcdade682b"
+    },
+    {
+      "source": "spatial-grn-native224-20261204/stages.0.blocks.1.mlp.grn.npz",
+      "archive": "spatial-grn-native224-20261204/stages.0.blocks.1.mlp.grn.npz",
+      "bytes": 4443240,
+      "kind": "referenced-array",
+      "sha256": "9b1c80c20fc2e2f7bde91ce086991caa7dd63869b0105219f902cc274cff7024"
+    },
+    {
+      "source": "spatial-grn-native224-20261204/stages.0.blocks.2.mlp.grn.npz",
+      "archive": "spatial-grn-native224-20261204/stages.0.blocks.2.mlp.grn.npz",
+      "bytes": 4436565,
+      "kind": "referenced-array",
+      "sha256": "e8930fc3f326d494e8bef60f2249b62be410720bf90971149b4169ab9d8248f7"
+    },
+    {
+      "source": "spatial-grn-native224-20261204/stages.1.blocks.0.mlp.grn.npz",
+      "archive": "spatial-grn-native224-20261204/stages.1.blocks.0.mlp.grn.npz",
+      "bytes": 2173716,
+      "kind": "referenced-array",
+      "sha256": "cb67473c4b863ccd930ecb5ed47156dea47cc330fa9612c7ece47a21039f1fd1"
+    },
+    {
+      "source": "spatial-grn-native224-20261204/stages.1.blocks.1.mlp.grn.npz",
+      "archive": "spatial-grn-native224-20261204/stages.1.blocks.1.mlp.grn.npz",
+      "bytes": 2202399,
+      "kind": "referenced-array",
+      "sha256": "cf0438c300ea86ea4f1e4fc40b7f8eada0c311c8fb7d64e8fca0c2dc4cd7f33e"
+    },
+    {
+      "source": "spatial-grn-native224-20261204/stages.1.blocks.2.mlp.grn.npz",
+      "archive": "spatial-grn-native224-20261204/stages.1.blocks.2.mlp.grn.npz",
+      "bytes": 2192481,
+      "kind": "referenced-array",
+      "sha256": "ddbc7c1c7b29cfb24b4fea626c7ad7f175621dc3cb03ee871006745f9499ae37"
+    },
+    {
+      "source": "spatial-grn-native224-20261204/stages.2.blocks.0.mlp.grn.npz",
+      "archive": "spatial-grn-native224-20261204/stages.2.blocks.0.mlp.grn.npz",
+      "bytes": 1101932,
+      "kind": "referenced-array",
+      "sha256": "f3a1c45d972576627522f20377a53d142fc37eeae9082f584dd1969f876ed630"
+    },
+    {
+      "source": "spatial-grn-native224-20261204/stages.2.blocks.1.mlp.grn.npz",
+      "archive": "spatial-grn-native224-20261204/stages.2.blocks.1.mlp.grn.npz",
+      "bytes": 1102566,
+      "kind": "referenced-array",
+      "sha256": "c9be0e589b555f33a726e3989ba0be26f87a55202d38f622e438108dbf40f94e"
+    },
+    {
+      "source": "spatial-grn-native224-20261204/stages.2.blocks.2.mlp.grn.npz",
+      "archive": "spatial-grn-native224-20261204/stages.2.blocks.2.mlp.grn.npz",
+      "bytes": 1106587,
+      "kind": "referenced-array",
+      "sha256": "66146ffbd2913a241bd126bf7788442d0f580893cf55059d2425c25c373d37a3"
+    },
+    {
+      "source": "spatial-grn-native224-20261204/stages.2.blocks.3.mlp.grn.npz",
+      "archive": "spatial-grn-native224-20261204/stages.2.blocks.3.mlp.grn.npz",
+      "bytes": 1120544,
+      "kind": "referenced-array",
+      "sha256": "abb982f0e8374eaf6069692112c5094dc6e4d683bf838c0da565b05ffe0ca2ab"
+    },
+    {
+      "source": "spatial-grn-native224-20261204/stages.2.blocks.4.mlp.grn.npz",
+      "archive": "spatial-grn-native224-20261204/stages.2.blocks.4.mlp.grn.npz",
+      "bytes": 1130804,
+      "kind": "referenced-array",
+      "sha256": "6ab503b0a3812d7fc6ed69c4861f8df9432001e8bd3e19e296c705b219ecef0e"
+    },
+    {
+      "source": "spatial-grn-native224-20261204/stages.2.blocks.5.mlp.grn.npz",
+      "archive": "spatial-grn-native224-20261204/stages.2.blocks.5.mlp.grn.npz",
+      "bytes": 1132045,
+      "kind": "referenced-array",
+      "sha256": "ca9e280171f35e97414b74fc63ed5874b2c483a47c9628b0bc71825f727aff75"
+    },
+    {
+      "source": "spatial-grn-native224-20261204/stages.2.blocks.6.mlp.grn.npz",
+      "archive": "spatial-grn-native224-20261204/stages.2.blocks.6.mlp.grn.npz",
+      "bytes": 1125731,
+      "kind": "referenced-array",
+      "sha256": "35a422718069c5e0385d29786f31238e11dc777eab5fa0b60549ebdae4e5e772"
+    },
+    {
+      "source": "spatial-grn-native224-20261204/stages.2.blocks.7.mlp.grn.npz",
+      "archive": "spatial-grn-native224-20261204/stages.2.blocks.7.mlp.grn.npz",
+      "bytes": 1126768,
+      "kind": "referenced-array",
+      "sha256": "cc94dff8089bdb39afac712fe6f36dea4a3959ea3c240826d9933e02b5c240b3"
+    },
+    {
+      "source": "spatial-grn-native224-20261204/stages.2.blocks.8.mlp.grn.npz",
+      "archive": "spatial-grn-native224-20261204/stages.2.blocks.8.mlp.grn.npz",
+      "bytes": 1143525,
+      "kind": "referenced-array",
+      "sha256": "e85c91dc34e91b77912e7a201ac09d8bc5f6013b5412c503970640c597c8fc65"
+    },
+    {
+      "source": "spatial-grn-native224-20261204/stages.3.blocks.0.mlp.grn.npz",
+      "archive": "spatial-grn-native224-20261204/stages.3.blocks.0.mlp.grn.npz",
+      "bytes": 593477,
+      "kind": "referenced-array",
+      "sha256": "18adbb97f142019403c9cc93fa5faf3dfb08590a81b691ad736aa5dee840fc41"
+    },
+    {
+      "source": "spatial-grn-native224-20261204/stages.3.blocks.1.mlp.grn.npz",
+      "archive": "spatial-grn-native224-20261204/stages.3.blocks.1.mlp.grn.npz",
+      "bytes": 597748,
+      "kind": "referenced-array",
+      "sha256": "d313ab8f7c41226035efddc70be8df61bf8a1598ab610f638bd8bac74617398c"
+    },
+    {
+      "source": "spatial-grn-native224-20261204/stages.3.blocks.2.mlp.grn.npz",
+      "archive": "spatial-grn-native224-20261204/stages.3.blocks.2.mlp.grn.npz",
+      "bytes": 594030,
+      "kind": "referenced-array",
+      "sha256": "6c441109f7d270fa179cb4d8bed10c5966badb57d98d872e7aa4739987251e3d"
+    },
+    {
+      "source": "spatial-grn-native224-20261204.log",
+      "archive": "spatial-grn-native224-20261204.log",
+      "bytes": 60,
+      "kind": "supplement",
+      "sha256": "9ee233c06504af3f44b33374c235da94dcac1b2b85d183b853d81105546c2cca"
+    },
+    {
+      "source": "spatial-grn-transport-20261204/stages.0.blocks.0.mlp.grn.npz",
+      "archive": "spatial-grn-transport-20261204/stages.0.blocks.0.mlp.grn.npz",
+      "bytes": 278615,
+      "kind": "referenced-array",
+      "sha256": "06331c493d2018f0bd54fd00e0bc9e5d0e76eca4b546572b8656e93ee5f8e472"
+    },
+    {
+      "source": "spatial-grn-transport-20261204/stages.0.blocks.1.mlp.grn.npz",
+      "archive": "spatial-grn-transport-20261204/stages.0.blocks.1.mlp.grn.npz",
+      "bytes": 275097,
+      "kind": "referenced-array",
+      "sha256": "578640e62dd971bad4268461aaa9045c6391b5b265370f7ee8e1c68f066eaeac"
+    },
+    {
+      "source": "spatial-grn-transport-20261204/stages.0.blocks.2.mlp.grn.npz",
+      "archive": "spatial-grn-transport-20261204/stages.0.blocks.2.mlp.grn.npz",
+      "bytes": 268453,
+      "kind": "referenced-array",
+      "sha256": "156c5998a07d10223e0fd009f78094675017bac23d87f9bc22a1b56b85602e61"
+    },
+    {
+      "source": "spatial-grn-transport-20261204/stages.1.blocks.0.mlp.grn.npz",
+      "archive": "spatial-grn-transport-20261204/stages.1.blocks.0.mlp.grn.npz",
+      "bytes": 128055,
+      "kind": "referenced-array",
+      "sha256": "9a71930c4b09e27dbda619e3d492fa0b35bbf1af6b8d8050ac9f4813578dd51a"
+    },
+    {
+      "source": "spatial-grn-transport-20261204/stages.1.blocks.1.mlp.grn.npz",
+      "archive": "spatial-grn-transport-20261204/stages.1.blocks.1.mlp.grn.npz",
+      "bytes": 128457,
+      "kind": "referenced-array",
+      "sha256": "9508bf663512b49c78df061de84ae2c36738f27295a2defa362eba7b1bde5d99"
+    },
+    {
+      "source": "spatial-grn-transport-20261204/stages.1.blocks.2.mlp.grn.npz",
+      "archive": "spatial-grn-transport-20261204/stages.1.blocks.2.mlp.grn.npz",
+      "bytes": 126896,
+      "kind": "referenced-array",
+      "sha256": "b34a5922abe68c3d365cf3a8a95565df65fbb92a2af5afff7ba8ffab03106b76"
+    },
+    {
+      "source": "spatial-grn-transport-20261204/stages.2.blocks.0.mlp.grn.npz",
+      "archive": "spatial-grn-transport-20261204/stages.2.blocks.0.mlp.grn.npz",
+      "bytes": 138016,
+      "kind": "referenced-array",
+      "sha256": "517f49d827626ce5ab02469692319b5bad1c3e8bac61bc831784d0106df649f8"
+    },
+    {
+      "source": "spatial-grn-transport-20261204/stages.2.blocks.1.mlp.grn.npz",
+      "archive": "spatial-grn-transport-20261204/stages.2.blocks.1.mlp.grn.npz",
+      "bytes": 138068,
+      "kind": "referenced-array",
+      "sha256": "6ca9bf8e33c6243326f478256c98d3e188bf72655b28e006a781d6212c1de8cf"
+    },
+    {
+      "source": "spatial-grn-transport-20261204/stages.2.blocks.2.mlp.grn.npz",
+      "archive": "spatial-grn-transport-20261204/stages.2.blocks.2.mlp.grn.npz",
+      "bytes": 138123,
+      "kind": "referenced-array",
+      "sha256": "b317d334dad161cbc8e4e08d32cb8b5e18b33ae1e655c334900e4ec37d85514a"
+    },
+    {
+      "source": "spatial-grn-transport-20261204/stages.2.blocks.3.mlp.grn.npz",
+      "archive": "spatial-grn-transport-20261204/stages.2.blocks.3.mlp.grn.npz",
+      "bytes": 139097,
+      "kind": "referenced-array",
+      "sha256": "1102456e3b541c7821ab9b1bfa50e28b4d26135b96b6003f6509d59977dcd25a"
+    },
+    {
+      "source": "spatial-grn-transport-20261204/stages.2.blocks.4.mlp.grn.npz",
+      "archive": "spatial-grn-transport-20261204/stages.2.blocks.4.mlp.grn.npz",
+      "bytes": 140186,
+      "kind": "referenced-array",
+      "sha256": "6500e514f8880c66c3d06cb70e1ea3adc50540b71b060249032f082ee2cc54bb"
+    },
+    {
+      "source": "spatial-grn-transport-20261204/stages.2.blocks.5.mlp.grn.npz",
+      "archive": "spatial-grn-transport-20261204/stages.2.blocks.5.mlp.grn.npz",
+      "bytes": 139977,
+      "kind": "referenced-array",
+      "sha256": "4a92dc55bc2c06f51742059f62712e628e3d3a3e761a94fd2c3fc77d6fcbbd9c"
+    },
+    {
+      "source": "spatial-grn-transport-20261204/stages.2.blocks.6.mlp.grn.npz",
+      "archive": "spatial-grn-transport-20261204/stages.2.blocks.6.mlp.grn.npz",
+      "bytes": 139775,
+      "kind": "referenced-array",
+      "sha256": "c83f7e2d0f7a8639b04cfef425c240fa8d39c3ab07ccf6b533d81c728d0e3f4a"
+    },
+    {
+      "source": "spatial-grn-transport-20261204/stages.2.blocks.7.mlp.grn.npz",
+      "archive": "spatial-grn-transport-20261204/stages.2.blocks.7.mlp.grn.npz",
+      "bytes": 139845,
+      "kind": "referenced-array",
+      "sha256": "eb68b911b017b780ab45890bd6c0ab2dd2fdbe07335ecadff6f675ee297cf8d4"
+    },
+    {
+      "source": "spatial-grn-transport-20261204/stages.2.blocks.8.mlp.grn.npz",
+      "archive": "spatial-grn-transport-20261204/stages.2.blocks.8.mlp.grn.npz",
+      "bytes": 141131,
+      "kind": "referenced-array",
+      "sha256": "4a06f5b84d63125f46a4dd46d914f55abcd852b4c3e8ee48f643ca60276fc73b"
+    },
+    {
+      "source": "spatial-grn-transport-20261204/stages.3.blocks.0.mlp.grn.npz",
+      "archive": "spatial-grn-transport-20261204/stages.3.blocks.0.mlp.grn.npz",
+      "bytes": 239165,
+      "kind": "referenced-array",
+      "sha256": "3763b1484cdfe8420d624e4715ed277d442ca1b9ed10b6913a8039acc01c0827"
+    },
+    {
+      "source": "spatial-grn-transport-20261204/stages.3.blocks.1.mlp.grn.npz",
+      "archive": "spatial-grn-transport-20261204/stages.3.blocks.1.mlp.grn.npz",
+      "bytes": 238406,
+      "kind": "referenced-array",
+      "sha256": "c2d6a19a9829c6ebb482fad67239bf8a9624da8e7d4d72e53206cd123811603f"
+    },
+    {
+      "source": "spatial-grn-transport-20261204/stages.3.blocks.2.mlp.grn.npz",
+      "archive": "spatial-grn-transport-20261204/stages.3.blocks.2.mlp.grn.npz",
+      "bytes": 239843,
+      "kind": "referenced-array",
+      "sha256": "28cc8adb36ea96786d159f4e7dae48a5ee48c248bcc43eea709de5fb84008dba"
+    },
+    {
+      "source": "spatial-grn-transport-20261204.log",
+      "archive": "spatial-grn-transport-20261204.log",
+      "bytes": 7833,
+      "kind": "supplement",
+      "sha256": "9d057e184a5d94d077726f3a24c81784797ff6dbf14c8e7158f528bd009e544a"
+    },
+    {
+      "source": "spatial-grn-transport-audit-20261204.log",
+      "archive": "spatial-grn-transport-audit-20261204.log",
+      "bytes": 59,
+      "kind": "supplement",
+      "sha256": "9aca6c9cd50e77075a4afa10b8e50916d3fd4ebceb985df0e6f56449bd1e3cfd"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
