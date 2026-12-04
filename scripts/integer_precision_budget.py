@@ -103,33 +103,37 @@ def unpack(summary):
     return upper, norm
 
 
+def linear_upper_summary(fine, norm, parameter):
+    """Linear-map U, reusing an already computed exact sum of fine-code squares."""
+    limit = validate_action("linear", parameter)
+    candidate = map_codes(fine, kind="linear", parameter=parameter).astype(np.int32)
+    values = fine.astype(np.int32)
+    residual = 127 * candidate - limit * values
+    squared = (residual * residual).sum(-1, dtype=np.uint32)
+    absolute = np.abs(residual).sum(-1, dtype=np.uint32)
+    shift = 22 - (254 * limit - 1).bit_length()
+    upper = squared + ((absolute + (1 << (shift - 1)) - 1) >> (shift - 1)) + 1
+    return np.where(norm > 0, upper, 0).astype(np.uint32)
+
+
 def observe(fine, *, kind="linear", parameter=4):
     check_codes(fine)
-    limit = validate_action(kind, parameter)
-    candidate = map_codes(fine, kind=kind, parameter=parameter).astype(np.int32)
+    validate_action(kind, parameter)
     values = fine.astype(np.int32)
     norm = (values * values).sum(-1, dtype=np.uint32)
     if kind == "linear":
-        residual = 127 * candidate - limit * values
-        squared = (residual * residual).sum(-1, dtype=np.uint32)
-        absolute = np.abs(residual).sum(-1, dtype=np.uint32)
-        shift = 22 - (254 * limit - 1).bit_length()
-        upper = squared + ((absolute + (1 << (shift - 1)) - 1) >> (shift - 1)) + 1
-        upper = np.where(norm > 0, upper, 0).astype(np.uint32)
+        upper = linear_upper_summary(fine, norm, parameter)
     else:
+        candidate = map_codes(fine, kind=kind, parameter=parameter).astype(np.int32)
         residual = values - candidate
         upper = (residual * residual).sum(-1, dtype=np.uint32)
     return CodeBudget(pack(upper, norm), kind, parameter, fine.shape[-1])
 
 
-def select(summary, *, tolerance_bits, fp32_store_guard=False):
-    """Prove ||increment|| <= 2^-tolerance_bits * ||fine|| per group.
-
-    Linear mode assumes same current maximum and normal finite upward FP32
-    scales. Pruning keeps the exact same scale. Optional guarding reserves a
-    fraction 2^-13 of the squared budget for ordinary FP32 reconstruction of
-    both fine and candidate values. Nonzero products must remain finite normal.
-    """
+def accepts_dyadic_budget(
+    upper, norm, limit, *, tolerance_bits, fp32_store_guard=False
+):
+    """Compare a bounded integer U/F source certificate, with optional store guard."""
     if (
         not isinstance(tolerance_bits, int)
         or isinstance(tolerance_bits, bool)
@@ -138,9 +142,37 @@ def select(summary, *, tolerance_bits, fp32_store_guard=False):
         raise ValueError("a dyadic tolerance exponent from two to eight required")
     if not isinstance(fp32_store_guard, bool):
         raise ValueError("explicit boolean reconstruction guard required")
-    upper, norm = unpack(summary)
-    limit = validate_action(summary.kind, summary.parameter)
+    if (
+        upper.dtype != np.uint32
+        or norm.dtype != np.uint32
+        or upper.shape != norm.shape
+        or np.any(upper >= 1 << 20)
+        or np.any(norm >= 1 << 22)
+        or not isinstance(limit, int)
+        or isinstance(limit, bool)
+        or not 1 <= limit <= 63
+    ):
+        raise ValueError(
+            "matching bounded uint32 arrays and integer limit1..63 required"
+        )
     budget = limit**2 * norm.astype(np.uint64)
     if fp32_store_guard:
         budget = budget - ((budget + 8191) >> 13)
     return (upper.astype(np.uint64) << (2 * tolerance_bits)) <= budget
+
+
+def select(summary, *, tolerance_bits, fp32_store_guard=False):
+    """Bound additional source L2 error relative to fine INT8.
+
+    Linear mode uses current maximum and normal finite upward FP32 scales.
+    Optional guarding covers ordinary FP32 reconstruction with normal finite
+    nonzero products; receiving arithmetic and later operators are separate.
+    """
+    upper, norm = unpack(summary)
+    return accepts_dyadic_budget(
+        upper,
+        norm,
+        validate_action(summary.kind, summary.parameter),
+        tolerance_bits=tolerance_bits,
+        fp32_store_guard=fp32_store_guard,
+    )
