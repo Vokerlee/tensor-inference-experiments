@@ -12,11 +12,15 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import audit_grn_gain_placement as audit
 import probe_grn_gain_placement as probe
+import audit_grn_post_baselines as post_audit
+import probe_grn_post_baselines as post_probe
 from array_evidence_audit import array_identity, digest
 from spatial_grn_replay import spatial
 
 
-def test_real_framework_evidence_schema_and_all_twelve_receivers(tmp_path, monkeypatch):
+def test_real_framework_evidence_schema_and_all_fifteen_receivers(
+    tmp_path, monkeypatch
+):
     torch.set_num_threads(2)
     rng = np.random.default_rng(20261204)
     x = rng.normal(size=(1, 4, 4, 5)).astype(np.float32)
@@ -105,7 +109,7 @@ def test_real_framework_evidence_schema_and_all_twelve_receivers(tmp_path, monke
     )
     transport_path = tmp_path / "transport.json"
     transport_path.write_text(json.dumps(parent))
-    for module in (probe, audit):
+    for module in (probe, audit, post_probe, post_audit):
         monkeypatch.setattr(module, "ROOT", tmp_path)
         monkeypatch.setattr(module, "local_checkpoint", lambda *args: tmp_path)
     out = tmp_path / "output"
@@ -125,3 +129,20 @@ def test_real_framework_evidence_schema_and_all_twelve_receivers(tmp_path, monke
     checked = audit.check(capture_path, transport_path, candidate_path)
     assert len(checked) == 1 and checked[0]["cases"] == 12
     assert checked[0]["all_integer_outputs_byte_identical"]
+    post_dir = tmp_path / "post"
+    post_dir.mkdir()
+    post_calls = post_probe.run(capture_path, post_dir)
+    post_path = tmp_path / "post.json"
+    post_path.write_text(
+        json.dumps(
+            dict(
+                status="complete",
+                experiments=dict(dirty=False),
+                calls=post_calls,
+                parent=dict(report=capture_path.name, sha256=digest(capture_path)),
+            )
+        )
+    )
+    post_checked = post_audit.check(capture_path, post_path)
+    assert len(post_checked) == 1 and post_checked[0]["cases"] == 3
+    assert post_checked[0]["all_integer_outputs_byte_identical"]
