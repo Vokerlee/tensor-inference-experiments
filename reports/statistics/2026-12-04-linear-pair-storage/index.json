@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "linear-rom-continuation-screen-20261204/report.json",
+      "archive": "linear-rom-continuation-screen-20261204/report.json.gz",
+      "source_sha256": "f213b55eb3cadadc2cd5d41b771b0e2ea8cff68edb565fd11139eb906db20d46",
+      "payload_sha256": "f213b55eb3cadadc2cd5d41b771b0e2ea8cff68edb565fd11139eb906db20d46",
+      "archive_sha256": "0ac604ce8d5d37e2a98656a6d1fb7dc7686ea4c505066e031f569b3b5337baef",
+      "source_bytes": 16954,
+      "payload_bytes": 16954,
+      "archive_bytes": 1571,
+      "normalized_fields": []
+    },
+    {
+      "source": "ltx-linear-pair-storage-20261204/report.json",
+      "archive": "ltx-linear-pair-storage-20261204/report.json.gz",
+      "source_sha256": "6ef5e85972ecc3052a5605f235536866388d9f5ed2210502fc03f1c1340df5e5",
+      "payload_sha256": "6ef5e85972ecc3052a5605f235536866388d9f5ed2210502fc03f1c1340df5e5",
+      "archive_sha256": "4035870799932ac800289e9bd28821cc29b4629a39d4cd49bbb5e95a2bf64485",
+      "source_bytes": 4804925,
+      "payload_bytes": 4804925,
+      "archive_bytes": 448299,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "527fe5763cbc820d2e9fa501a90bfca78b507a25",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
