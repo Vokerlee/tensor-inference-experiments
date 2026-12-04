@@ -347,3 +347,23 @@ separate bank/port and global-statistic readiness obligations. The results
 motivate a change in source dataflow or a broader convolution path, not an
 asserted total-energy impossibility or a claim that cheap comparison suffices.
 All packets, modes, inverse values, unfavorable schedules and logs are retained.
+
+## Early spatial retention across GRN — 4 December 2026
+
+The [new local transport study](../../reports/2026-12-04-spatial-grn-transport.md)
+checks eighteen native pre-GRN operands from one reused224px image. Hooked/
+unhooked/native-parent logits are byte-identical. Original current-input norms
+are preserved; transported bias is LL-only inside each complete Haar block.
+All1809 t4 and79 t6 omitted detail rows remain zero after GRN.
+
+Early t4 uses4.714MB summed storage versus raw5 at5.445MB, with larger pooled
+local output error0.27537 versus0.24485; potential receiving MAC removal is12.654%.
+T6 uses5.861MB versus raw6 at6.516MB, error0.14602 versus0.12311 and only0.756%
+potential MAC removal. Summed storage is not peak memory and these local cases
+do not compose into a changed network. No receiving products or task result
+were measured. Independent replay checks144 outputs and1638 fresh-source budgets.
+
+The result motivates a paired normalization/receiver integration with explicit
+post-gain requantization and matrix bias after inverse. It applies to the GRN->
+linear adjacency, not arbitrary normalization/nonlinearity graphs. Known basis
+invariance is not novelty and all source/buffer/inverse/physical costs remain.
