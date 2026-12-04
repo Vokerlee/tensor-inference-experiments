@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "crossplane-scale-control-20261204-audit/report.json",
+      "archive": "crossplane-scale-control-20261204-audit/report.json.gz",
+      "source_sha256": "284ee65e14a06d567cca90d9d5edb01909b278dec428735a5de9c8ebacc72cd1",
+      "payload_sha256": "284ee65e14a06d567cca90d9d5edb01909b278dec428735a5de9c8ebacc72cd1",
+      "archive_sha256": "d2ae44b59034852c1001f9fbde8bf629f28bff2cc3030dbda6b119b6c3b9e769",
+      "source_bytes": 344,
+      "payload_bytes": 344,
+      "archive_bytes": 261,
+      "normalized_fields": []
+    },
+    {
+      "source": "crossplane-scale-control-20261204/report.json",
+      "archive": "crossplane-scale-control-20261204/report.json.gz",
+      "source_sha256": "6786e9a5fef4a604faec89b377907ecef051e6cf141a0b1c584b5f7c09b8d7dd",
+      "payload_sha256": "6786e9a5fef4a604faec89b377907ecef051e6cf141a0b1c584b5f7c09b8d7dd",
+      "archive_sha256": "41b91ba5a2279799e5cb0e370995a3ddf5ed21a26e26f9e3845e498c3fc8c292",
+      "source_bytes": 559298,
+      "payload_bytes": 559298,
+      "archive_bytes": 22342,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f58d753bea407d44b45e6eb62be09a6aa345c8d9",
+        "dirty": false
+      }
+    },
+    {
+      "source": "crossplane-scale-range-audit-20261204/report.json",
+      "archive": "crossplane-scale-range-audit-20261204/report.json.gz",
+      "source_sha256": "ca7572238c4b32679370caca1b2e2c857f21359072d18f257549d1ecd97be58d",
+      "payload_sha256": "ca7572238c4b32679370caca1b2e2c857f21359072d18f257549d1ecd97be58d",
+      "archive_sha256": "6d6bd77a6dea7efb7c7b79cc65d6152f3550e493b90421955f164e421f1e71f6",
+      "source_bytes": 734,
+      "payload_bytes": 734,
+      "archive_bytes": 473,
+      "normalized_fields": []
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
