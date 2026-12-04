@@ -43,6 +43,12 @@ def test_selected_energy_contract_by_independent_reconstructed_coefficients(size
     assert np.all(selected.upper_error <= selected.lower_norm >> 4)
     assert np.all(error <= norm / 16)
     assert selected.squares_observed == 3 * 2 * size * size * 512
+    decoded_fine = np.ldexp(
+        selected.fine_codes.reshape(2 * size * size, 2, 256).astype(np.float32),
+        selected.fine_exponents.reshape(2 * size * size, 2)[..., None],
+    ).reshape(2, size, size, 512)[..., :384]
+    np.testing.assert_array_equal(decoded_fine, fine)
+    assert not selected.fine_codes[..., 384:].any()
 
 
 def test_zero_and_constant_tiles_elide_only_zero_detail_rows():
