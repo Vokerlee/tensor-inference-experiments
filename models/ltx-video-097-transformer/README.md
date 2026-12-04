@@ -25,3 +25,10 @@ bytes fall 31.31% versus fixed INT24; separate 64-byte alignment limits that
 to 15.43%. A fixed FP32 output port, required partial lifetimes, bank layout
 and codec throughput can change the hardware outcome. Keep this transformer
 card separate from the [decoder profile](../ltx-video-097-decoder/README.md).
+
+[Bank-layout replay](../../reports/2026-12-04-partial-bank-layout.md) preserves
+all sampled arithmetic but exposes allocation sensitivity: continuous packing
+uses 32.43 MB including metadata, versus 47.44 MB for fixed INT24; assigning
+a full 512-byte bank word to every vector removes the advantage. The four-row
+candidate traversals are not observed full-layer hardware traces. Near-core
+accumulation that avoids storing partials remains a stronger comparator.
