@@ -57,3 +57,34 @@ def test_constant_coarse_table_and_packet_contracts():
     for invalid in (1, 9, True, 3.0):
         with pytest.raises(ValueError):
             select(good, tolerance_bits=invalid)
+
+
+def test_guard_covers_fine_and_candidate_fp32_rounding_for_all_tolerances():
+    unit = Fraction(1, 1 << 24)
+    for exponent in range(2, 9):
+        tau = Fraction(1, 1 << exponent)
+        upper_ratio = ((1 + unit) * tau * (1 - Fraction(1, 1 << 14)) + 2 * unit) / (
+            1 - unit
+        )
+        assert upper_ratio <= tau
+
+
+def test_budget_equality_can_fail_after_fp32_store_but_guard_declines():
+    fine = np.zeros((1, 1, 256), dtype=np.int8)
+    fine[0, 0, :8] = [1, 1, 1, 1, 127, 11, 11, 3]
+    summary = observe(fine, kind="prune", parameter=1)
+    upper, norm = unpack(summary)
+    assert upper.item() == 4 and norm.item() == 16384
+    assert select(summary, tolerance_bits=6).item()
+    assert not select(summary, tolerance_bits=6, fp32_store_guard=True).item()
+    witnessed = False
+    for raw in range(0x3F80, 0x4000):
+        maximum = (np.array(raw, dtype=np.uint32) << 16).view(np.float32).item()
+        scale = step_for(maximum, "linear", 8)
+        reconstructed = np.multiply(
+            fine.astype(np.float32), scale, dtype=np.float32
+        ).ravel()
+        actual_norm = sum(Fraction(float(x)) ** 2 for x in reconstructed)
+        removed = 4 * Fraction(float(scale)) ** 2
+        witnessed |= removed * 4096 > actual_norm
+    assert witnessed
