@@ -67,3 +67,53 @@ def test_identity_control_has_its_own_direct_source_energy_contract():
     fine = dequantize(x, 8).astype(np.float64)
     error = np.square(result.values.astype(np.float64) - fine).sum()
     assert error <= np.square(fine).sum() / 16
+
+
+@pytest.mark.parametrize("method", ("ascending", "leading-bit"))
+@pytest.mark.parametrize("use_haar", (False, True))
+def test_ordered_admission_preserves_exact_source_budget_and_permutation(
+    method, use_haar
+):
+    rng = np.random.default_rng(16)
+    x = rng.normal(size=(8, 4, 4, 384)).astype(np.float32)
+    x[:, :, :, 256:] *= 2**-14
+    selected = select_energy_budget(
+        x, tolerance_bits=4, use_haar=use_haar, drop_order=method
+    )
+    source = haar(x) if use_haar else x
+    fine = dequantize(source, 8).astype(np.float64)
+    actual = np.square(selected.values.astype(np.float64) - fine).sum((1, 2, 3))
+    bound = np.ldexp(selected.upper_error.astype(np.float64), selected.unit_exponent)
+    assert np.all(actual <= bound) and np.all(
+        selected.upper_error <= selected.lower_norm >> 4
+    )
+    np.testing.assert_array_equal(
+        np.sort(selected.drop_indices, axis=1), np.tile(np.arange(16), (8, 1))
+    )
+    if use_haar:
+        assert np.all(selected.drop_indices[:, -1] == 0) and np.all(
+            selected.widths[:, 0] == 8
+        )
+    assert selected.ordering["comparator_evaluations"] == 8 * 80
+    # Greedy admission of equal-benefit rows in ascending cost maximizes count.
+    if method == "ascending":
+        for costs, ceiling, widths in zip(
+            selected.omission_upper,
+            selected.lower_norm >> 4,
+            selected.widths,
+            strict=True,
+        ):
+            candidates = sorted(int(costs[i]) for i in range(int(use_haar), 16))
+            total = count = 0
+            for value in candidates:
+                if total + value <= int(ceiling):
+                    total += value
+                    count += 1
+            assert np.count_nonzero(widths == 0) == count
+
+
+def test_nonfixed_order_fails_explicitly_outside_b4():
+    with pytest.raises(ValueError, match="B4"):
+        select_energy_budget(
+            np.ones((1, 8, 8, 256), np.float32), drop_order="ascending"
+        )
