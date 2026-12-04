@@ -1,0 +1,434 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/spatial-arithmetic-divergence-20261204/report.json",
+      "archive": "results/spatial-arithmetic-divergence-20261204/report.json.gz",
+      "source_sha256": "a8e500de6de992ac97ff1b1d4743074c16cbf92905f0dc03d8c49240d1573f28",
+      "payload_sha256": "a8e500de6de992ac97ff1b1d4743074c16cbf92905f0dc03d8c49240d1573f28",
+      "archive_sha256": "5c20fbad7285b67e484ccebfe752f705f6ec045bb4a3c9146efc1fba80d0ad69",
+      "source_bytes": 7203,
+      "payload_bytes": 7203,
+      "archive_bytes": 1674,
+      "normalized_fields": [],
+      "model": {
+        "case": "energy-t4",
+        "logits": {
+          "values": 100000,
+          "changed_values": 99999,
+          "max_absolute": 0.2836706042289734,
+          "relative_l2": 0.030748527627211822
+        },
+        "per_layer": {
+          "stages.0.blocks.0.mlp.fc2": {
+            "changed_modes": 0,
+            "modes": 313600
+          },
+          "stages.0.blocks.1.mlp.fc2": {
+            "changed_modes": 26,
+            "modes": 313600
+          },
+          "stages.0.blocks.2.mlp.fc2": {
+            "changed_modes": 422,
+            "modes": 313600
+          },
+          "stages.1.blocks.0.mlp.fc2": {
+            "changed_modes": 776,
+            "modes": 78400
+          },
+          "stages.1.blocks.1.mlp.fc2": {
+            "changed_modes": 2488,
+            "modes": 78400
+          },
+          "stages.1.blocks.2.mlp.fc2": {
+            "changed_modes": 6250,
+            "modes": 78400
+          },
+          "stages.2.blocks.0.mlp.fc2": {
+            "changed_modes": 1508,
+            "modes": 14400
+          },
+          "stages.2.blocks.1.mlp.fc2": {
+            "changed_modes": 1650,
+            "modes": 14400
+          },
+          "stages.2.blocks.2.mlp.fc2": {
+            "changed_modes": 2047,
+            "modes": 14400
+          },
+          "stages.2.blocks.3.mlp.fc2": {
+            "changed_modes": 2335,
+            "modes": 14400
+          },
+          "stages.2.blocks.4.mlp.fc2": {
+            "changed_modes": 2530,
+            "modes": 14400
+          },
+          "stages.2.blocks.5.mlp.fc2": {
+            "changed_modes": 2551,
+            "modes": 14400
+          },
+          "stages.2.blocks.6.mlp.fc2": {
+            "changed_modes": 2455,
+            "modes": 14400
+          },
+          "stages.2.blocks.7.mlp.fc2": {
+            "changed_modes": 2547,
+            "modes": 14400
+          },
+          "stages.2.blocks.8.mlp.fc2": {
+            "changed_modes": 2967,
+            "modes": 14400
+          },
+          "stages.3.blocks.0.mlp.fc2": {
+            "changed_modes": 295,
+            "modes": 1600
+          },
+          "stages.3.blocks.1.mlp.fc2": {
+            "changed_modes": 223,
+            "modes": 1600
+          },
+          "stages.3.blocks.2.mlp.fc2": {
+            "changed_modes": 286,
+            "modes": 1600
+          }
+        },
+        "changed_modes": 31356,
+        "modes": 1310400,
+        "qdq_metrics": {
+          "samples": 100,
+          "top1_correct": 80,
+          "predictions": [
+            491,
+            0,
+            482,
+            491,
+            200,
+            497,
+            867,
+            566,
+            406,
+            217,
+            745,
+            663,
+            217,
+            569,
+            574,
+            566,
+            491,
+            569,
+            481,
+            701,
+            675,
+            571,
+            701,
+            482,
+            217,
+            217,
+            497,
+            571,
+            491,
+            569,
+            232,
+            701,
+            497,
+            482,
+            571,
+            571,
+            218,
+            571,
+            574,
+            442,
+            566,
+            0,
+            701,
+            701,
+            701,
+            0,
+            442,
+            701,
+            566,
+            482,
+            912,
+            566,
+            442,
+            491,
+            569,
+            482,
+            884,
+            701,
+            574,
+            566,
+            217,
+            977,
+            574,
+            210,
+            569,
+            574,
+            811,
+            875,
+            574,
+            566,
+            574,
+            569,
+            574,
+            217,
+            0,
+            571,
+            574,
+            574,
+            571,
+            571,
+            481,
+            491,
+            491,
+            491,
+            482,
+            566,
+            0,
+            0,
+            571,
+            571,
+            0,
+            569,
+            569,
+            0,
+            566,
+            0,
+            884,
+            491,
+            0,
+            701
+          ],
+          "top1_reference_agreement": 94,
+          "logit_rmse": 0.1835976594470399,
+          "logit_relative_l2": 0.2224330585242675
+        },
+        "integer_metrics": {
+          "samples": 100,
+          "top1_correct": 80,
+          "predictions": [
+            491,
+            0,
+            482,
+            491,
+            200,
+            497,
+            867,
+            566,
+            406,
+            217,
+            745,
+            663,
+            217,
+            569,
+            574,
+            566,
+            491,
+            569,
+            481,
+            701,
+            675,
+            571,
+            701,
+            482,
+            217,
+            217,
+            497,
+            571,
+            491,
+            569,
+            232,
+            701,
+            497,
+            482,
+            571,
+            571,
+            218,
+            571,
+            574,
+            442,
+            566,
+            0,
+            701,
+            701,
+            701,
+            0,
+            442,
+            701,
+            566,
+            482,
+            912,
+            566,
+            442,
+            491,
+            569,
+            482,
+            884,
+            701,
+            574,
+            566,
+            217,
+            977,
+            574,
+            210,
+            569,
+            574,
+            811,
+            875,
+            574,
+            566,
+            574,
+            569,
+            574,
+            217,
+            0,
+            571,
+            574,
+            574,
+            571,
+            571,
+            481,
+            491,
+            491,
+            491,
+            482,
+            566,
+            0,
+            0,
+            571,
+            571,
+            0,
+            569,
+            569,
+            0,
+            566,
+            0,
+            884,
+            491,
+            0,
+            701
+          ],
+          "top1_reference_agreement": 94,
+          "logit_rmse": 0.18367349299525304,
+          "logit_relative_l2": 0.22252493272418167
+        }
+      },
+      "experiments": {
+        "commit": "3531aa969619a3c7fb6059edab84887bd6eff99b",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-integer-artifact-audit-20261204/report.json",
+      "archive": "results/spatial-integer-artifact-audit-20261204/report.json.gz",
+      "source_sha256": "2095eb868a35edfd1fe5240242279e1ddcf459fe3a3e98057c64905b7ea96258",
+      "payload_sha256": "2095eb868a35edfd1fe5240242279e1ddcf459fe3a3e98057c64905b7ea96258",
+      "archive_sha256": "464007965b2edc81fc990df1abf2238ff11e56a1814551f51e005b4fce724882",
+      "source_bytes": 6087699,
+      "payload_bytes": 6087699,
+      "archive_bytes": 158511,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "7f273db1d98e1be90435267db7a5b0199a9b0a4d",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-integer-folded-resources-20261204/report.json",
+      "archive": "results/spatial-integer-folded-resources-20261204/report.json.gz",
+      "source_sha256": "7b4c4f2dbf059c3d4216f8f433ff7f19f90363db4c0dac59ec2582af79f27de4",
+      "payload_sha256": "7b4c4f2dbf059c3d4216f8f433ff7f19f90363db4c0dac59ec2582af79f27de4",
+      "archive_sha256": "2ace33225af50baadac4a344a9a9c7ed566a3b6bc826aaa1a672bfe56486dfd8",
+      "source_bytes": 1382591,
+      "payload_bytes": 1382591,
+      "archive_bytes": 53669,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "3531aa969619a3c7fb6059edab84887bd6eff99b",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-integer-folded100-20261204/report.json",
+      "archive": "results/spatial-integer-folded100-20261204/report.json.gz",
+      "source_sha256": "2b98f0c7843c1123571b991a506d184239a1b51bcdfec8b32ac6ca623e1eb121",
+      "payload_sha256": "2b98f0c7843c1123571b991a506d184239a1b51bcdfec8b32ac6ca623e1eb121",
+      "archive_sha256": "196affddbc7dbd31b5b71c5e7b03ef81d10335947febab819fdb285c5d9c192c",
+      "source_bytes": 2337616,
+      "payload_bytes": 2337616,
+      "archive_bytes": 115658,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "96cdb1eee87693ec873b40ce7d52f874b06fb233",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-integer-pair-audit-20261204/report.json",
+      "archive": "results/spatial-integer-pair-audit-20261204/report.json.gz",
+      "source_sha256": "6e0533ffda248088d5b6b31e11c1640a94c691e1f79c1a343bbfa9d5fc388757",
+      "payload_sha256": "6e0533ffda248088d5b6b31e11c1640a94c691e1f79c1a343bbfa9d5fc388757",
+      "archive_sha256": "3f20afe38d7fafe6e6f34906c84f689057e1a4f4660f6f0194fb3a64ea82706c",
+      "source_bytes": 2059,
+      "payload_bytes": 2059,
+      "archive_bytes": 946,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "7f273db1d98e1be90435267db7a5b0199a9b0a4d",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-integer100-20261204/report.json",
+      "archive": "results/spatial-integer100-20261204/report.json.gz",
+      "source_sha256": "a15f6c5a8862cc6843ac0053509529292093658dc10d5dbc33801e9ef831f991",
+      "payload_sha256": "a15f6c5a8862cc6843ac0053509529292093658dc10d5dbc33801e9ef831f991",
+      "archive_sha256": "90ca0e7a13b5086e33e6ef6685dfbadbe912f51b871b3e661b90c58251443a21",
+      "source_bytes": 6741960,
+      "payload_bytes": 6741960,
+      "archive_bytes": 172727,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "96cdb1eee87693ec873b40ce7d52f874b06fb233",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-inverse-folded-resources-20261204/report.json",
+      "archive": "results/spatial-inverse-folded-resources-20261204/report.json.gz",
+      "source_sha256": "b47c124ea105bd6fb680786ac6fbd474f3ca9af7d028e6506e9aa2d1e828dba9",
+      "payload_sha256": "b47c124ea105bd6fb680786ac6fbd474f3ca9af7d028e6506e9aa2d1e828dba9",
+      "archive_sha256": "adbdda85c6ea44c6d5e04ee27e04ee679f1e14fa60958e1bda0ab4f6c4a46328",
+      "source_bytes": 6863767,
+      "payload_bytes": 6863767,
+      "archive_bytes": 165437,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "96cdb1eee87693ec873b40ce7d52f874b06fb233",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/spatial-inverse-resources-20261204/report.json",
+      "archive": "results/spatial-inverse-resources-20261204/report.json.gz",
+      "source_sha256": "bdee696d86c49f6b326d013bccc81f05790ec5d9f294753572c9fd956574d293",
+      "payload_sha256": "bdee696d86c49f6b326d013bccc81f05790ec5d9f294753572c9fd956574d293",
+      "archive_sha256": "e671be98e247aad271d35ee1695bec89cda9b9368ffa65264e75be422ef4edc2",
+      "source_bytes": 6890314,
+      "payload_bytes": 6890314,
+      "archive_bytes": 173863,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "e5310ad071bd7f787c29ec84b1f429f95ee87877",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
