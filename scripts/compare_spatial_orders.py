@@ -38,7 +38,7 @@ def summarize(path, *, reference=False):
     rows = []
     for case in report["cases"]:
         name = case["case"]
-        if reference and name not in ("native", "pot6", "pot8"):
+        if reference and name not in ("native", "pot5", "pot6", "pot7", "pot8"):
             continue
         packet_bytes = comparisons = key_tags = leading = adds = issues = admissions = 0
         with open_arrays(case) as data:
@@ -132,19 +132,28 @@ def compare(paths, reference):
                 rows[key] = case
     output = list(rows.values())
     for row in output:
-        baseline = rows.get((row["input_set"], "pot6", "-"))
-        assert baseline is not None, "matched direct POT6 required for every input set"
-        a, b, labels = (
-            np.array(row["predictions"]),
-            np.array(baseline["predictions"]),
-            np.array(row["labels"]),
-        )
-        np.testing.assert_array_equal(labels, baseline["labels"])
-        row.update(
-            pot6_agreement=int(np.count_nonzero(a == b)),
-            correct_gained_vs_pot6=int(np.count_nonzero((a == labels) & (b != labels))),
-            correct_lost_vs_pot6=int(np.count_nonzero((a != labels) & (b == labels))),
-        )
+        for bits in (6, 5):
+            baseline = rows.get((row["input_set"], f"pot{bits}", "-"))
+            if baseline is None:
+                assert bits != 6, "matched direct POT6 required for every input set"
+                continue
+            a, b, labels = (
+                np.array(row["predictions"]),
+                np.array(baseline["predictions"]),
+                np.array(row["labels"]),
+            )
+            np.testing.assert_array_equal(labels, baseline["labels"])
+            row.update(
+                {
+                    f"pot{bits}_agreement": int(np.count_nonzero(a == b)),
+                    f"correct_gained_vs_pot{bits}": int(
+                        np.count_nonzero((a == labels) & (b != labels))
+                    ),
+                    f"correct_lost_vs_pot{bits}": int(
+                        np.count_nonzero((a != labels) & (b == labels))
+                    ),
+                }
+            )
     overlaps = [
         dict(
             first=a,
@@ -210,7 +219,7 @@ def main():
                 "Saved mode/geometry source inventories, not a packed full-network execution or target traffic/energy measurement",
                 "Disjointness is checked for listed input sets; these images are not claimed unseen by all earlier research",
                 "Task counts on these subsets do not prove population noninferiority, energy advantage or novelty",
-            ]
+            ],
         ),
     )
     print(
