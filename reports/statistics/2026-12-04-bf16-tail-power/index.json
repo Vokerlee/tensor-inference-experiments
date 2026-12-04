@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "ltx-tail-power-20261204/report.json",
+      "archive": "ltx-tail-power-20261204/report.json.gz",
+      "source_sha256": "88394a395bc0d89aaf8ae0c36a92a7391c0446d4cbb5d247a8909b287ebbecab",
+      "payload_sha256": "88394a395bc0d89aaf8ae0c36a92a7391c0446d4cbb5d247a8909b287ebbecab",
+      "archive_sha256": "67922fa57a8c0d79478909d598dcaca7e02c570b675cf88d001a7a3bc73b44c3",
+      "source_bytes": 6509292,
+      "payload_bytes": 6509292,
+      "archive_bytes": 157928,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "14ef255d234cd52047f60fba0238c7b5a046e168",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

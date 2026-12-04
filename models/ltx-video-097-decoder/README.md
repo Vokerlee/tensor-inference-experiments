@@ -207,3 +207,11 @@ sources still favor ranks (21.011% versus 15.604%), whereas FFN sources favor
 exponents (14.112% versus 8.375%). Increasing the exponent cell to 256 values
 raises its storage saving to 21.897%, with different access granularity. These
 are packed-byte measurements on one input, not a hardware energy ranking.
+
+A [tail-power diagnostic](../../reports/statistics/2026-12-04-bf16-tail-power)
+shows why preserving integer codes does not automatically preserve a controller.
+For linear INT8 at a 2% relative source-error budget, original-source FP64
+screening accepts 37,241 of 46,080 groups; a compact-source header/count bound
+accepts 32,436. A separately stored, exactly audited tail-power upper recovers
+all reference decisions in this diagnostic. The statistic costs producer work
+and bytes; it does not certify receiving-output error or complete-model quality.
