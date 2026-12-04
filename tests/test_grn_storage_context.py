@@ -51,3 +51,22 @@ def test_bf16_control_has_exact_fraction_bits_and_counts_actual_lossless_codec()
     assert record["lossless_bf16_exponent32"]["encoded_bytes"] == packed.payload_bytes
     assert record["lossless_bf16_first_input_actual_roundtrip"]
     assert not (arrays["sample_stored"].view("uint32") & 65535).any()
+
+
+def test_family_storage_keeps_raw_states_and_prices_tags_and_plane_offsets():
+    torch.manual_seed(79)
+    layer = GlobalResponseNorm(384).eval().requires_grad_(False)
+    source = torch.randn(1, 3, 5, 384)
+    with torch.inference_mode():
+        _, record, arrays = evaluate(
+            source,
+            layer,
+            "recomputed",
+            group=128,
+            policy_name="shift468-t3",
+            sample=True,
+        )
+    assert record["source_record"]["fp64_diagnostic_poststore_budget_violations"] == 0
+    assert record["conditional_source_bytes"]["width_tag_bytes"] == 45
+    assert record["conditional_source_bytes"]["plane_offset_bytes"] == 16
+    assert arrays["source_budget_family"].shape == (15, 3, 7)

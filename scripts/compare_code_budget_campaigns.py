@@ -10,6 +10,16 @@ from projection_probe_data import arrays
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def selected_source_bytes(call):
+    if "conditional_source_bytes" in call:
+        return call["conditional_source_bytes"]["compact_total_bytes"]
+    if call["mode"] == "fp32-order":
+        return call["original_fp32_bytes"]
+    if call["mode"].startswith("bf16-"):
+        return call["original_fp32_bytes"] // 2
+    return call["hypothetical_compact_int8_scale_bytes"]
+
+
 def run(args):
     if len(args.evidence) != len(args.audit) or not args.evidence:
         raise ValueError("matching nonempty campaign/audit lists required")
@@ -32,6 +42,7 @@ def run(args):
             "weights_int8": False,
             "grn_storage": "none",
             "grn_storage_group": 256,
+            "grn_storage_policy": "fine8",
             **evidence["settings"],
         }
         settings.pop("cases")
@@ -113,6 +124,9 @@ def run(args):
                     "grn_compact_int8_scale_bytes": sum(
                         c["hypothetical_compact_int8_scale_bytes"]
                         for c in case.get("grn_calls", [])
+                    ),
+                    "grn_selected_source_bytes": sum(
+                        selected_source_bytes(c) for c in case.get("grn_calls", [])
                     ),
                     "grn_bf16_exponent32_counted_bytes": sum(
                         c.get("lossless_bf16_exponent32", {}).get("encoded_bytes", 0)
