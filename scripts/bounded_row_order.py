@@ -1,6 +1,6 @@
 """Stable sixteen-row ordering controls with explicit comparison-network work.
 
-Exact uint64 costs or integer leading-bit ranks enter the same bitonic network.
+Exact uint64 costs or integer leading-bit ranks enter the same odd-even network.
 No timing, circuit area or energy follows from the node/depth inventory.
 """
 
@@ -14,19 +14,35 @@ METHODS = ("fixed", "ascending", "leading-bit")
 
 @lru_cache(maxsize=1)
 def network():
-    stages = []
-    for extent in (2, 4, 8, 16):
-        distance = extent // 2
-        while distance:
-            stages.append(
-                tuple(
-                    (i, i ^ distance, not bool(i & extent))
-                    for i in range(16)
-                    if i < (i ^ distance)
-                )
+    comparisons = []
+
+    def merge(start, count, distance):
+        stride = distance * 2
+        if stride < count:
+            merge(start, count, stride)
+            merge(start + distance, count, stride)
+            comparisons.extend(
+                (i, i + distance)
+                for i in range(start + distance, start + count - distance, stride)
             )
-            distance //= 2
-    return tuple(stages)
+        else:
+            comparisons.append((start, start + distance))
+
+    def sort(start, count):
+        if count > 1:
+            sort(start, count // 2)
+            sort(start + count // 2, count // 2)
+            merge(start, count, 1)
+
+    sort(0, 16)
+    stages, ready = [], [0] * 16
+    for left, right in comparisons:
+        level = max(ready[left], ready[right])
+        if level == len(stages):
+            stages.append([])
+        stages[level].append((left, right))
+        ready[left] = ready[right] = level + 1
+    return tuple(tuple(stage) for stage in stages)
 
 
 def leading_bits(values):
@@ -58,12 +74,10 @@ def order(costs, method, *, protect_first):
     if protect_first:
         keys[:, 0] = 127 if coarse else 2**63
     for stage in network():
-        for left, right, ascending in stage:
+        for left, right in stage:
             a, b = keys[:, left], keys[:, right]
             i, j = indices[:, left], indices[:, right]
-            greater = (a > b) | ((a == b) & (i > j))
-            smaller = (a < b) | ((a == b) & (i < j))
-            swap = greater if ascending else smaller
+            swap = (a > b) | ((a == b) & (i > j))
             # Copies preserve both inputs while writing the two destinations.
             low, high = np.where(swap, b, a), np.where(swap, a, b)
             first, second = np.where(swap, j, i), np.where(swap, i, j)

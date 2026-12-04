@@ -94,7 +94,7 @@ def test_ordered_admission_preserves_exact_source_budget_and_permutation(
         assert np.all(selected.drop_indices[:, -1] == 0) and np.all(
             selected.widths[:, 0] == 8
         )
-    assert selected.ordering["comparator_evaluations"] == 8 * 80
+    assert selected.ordering["comparator_evaluations"] == 8 * 63
     # Greedy admission of equal-benefit rows in ascending cost maximizes count.
     if method == "ascending":
         for costs, ceiling, widths in zip(
