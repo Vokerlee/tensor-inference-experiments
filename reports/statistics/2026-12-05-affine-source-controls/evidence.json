@@ -1,0 +1,1278 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "grn-affine-source-20261205/call00-linear-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call00-linear-affine4-c128.npz",
+      "bytes": 522206,
+      "kind": "referenced-array",
+      "sha256": "4d50ee6267efdcb36ff1e8e6ca515cd8ea9bd44870f9b41bfe479b477bc8bef1"
+    },
+    {
+      "source": "grn-affine-source-20261205/call00-linear-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call00-linear-affine4-c256.npz",
+      "bytes": 513225,
+      "kind": "referenced-array",
+      "sha256": "8b99c2143311d58217444cc8bc31162bb6132c7871382a544680ad2c1ea81b98"
+    },
+    {
+      "source": "grn-affine-source-20261205/call00-linear-s4.npz",
+      "archive": "grn-affine-source-20261205/call00-linear-s4.npz",
+      "bytes": 362170,
+      "kind": "referenced-array",
+      "sha256": "412f3e3d691078ce4a5a8bf4f9b2916b360b6d1e9d161b14073b806ecb2bb66a"
+    },
+    {
+      "source": "grn-affine-source-20261205/call00-linear-s5.npz",
+      "archive": "grn-affine-source-20261205/call00-linear-s5.npz",
+      "bytes": 611373,
+      "kind": "referenced-array",
+      "sha256": "d0c1636e30998ea6aef034b4f29d0096bbf5fc286c25ccf606352bd9b5b1d90f"
+    },
+    {
+      "source": "grn-affine-source-20261205/call00-linear-s6.npz",
+      "archive": "grn-affine-source-20261205/call00-linear-s6.npz",
+      "bytes": 726794,
+      "kind": "referenced-array",
+      "sha256": "1beee9c98290aa3e09291c56d8667b4b0ec97c81b89e035c17ac5a2b0eb7ec75"
+    },
+    {
+      "source": "grn-affine-source-20261205/call00-pot-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call00-pot-affine4-c128.npz",
+      "bytes": 426083,
+      "kind": "referenced-array",
+      "sha256": "294297eeab054369bbca217bb52466eb7d5776ab9bec47509f521def27bfa890"
+    },
+    {
+      "source": "grn-affine-source-20261205/call00-pot-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call00-pot-affine4-c256.npz",
+      "bytes": 419431,
+      "kind": "referenced-array",
+      "sha256": "79c3943a98cb7e041f88ed6459638542f9299e258a2c2945ff78b8abc9935a8b"
+    },
+    {
+      "source": "grn-affine-source-20261205/call00-pot-s4.npz",
+      "archive": "grn-affine-source-20261205/call00-pot-s4.npz",
+      "bytes": 297112,
+      "kind": "referenced-array",
+      "sha256": "88d66621f3c59cf2cc7a9ea606e289bff510a164be30238278054de1f758e36c"
+    },
+    {
+      "source": "grn-affine-source-20261205/call00-pot-s5.npz",
+      "archive": "grn-affine-source-20261205/call00-pot-s5.npz",
+      "bytes": 477487,
+      "kind": "referenced-array",
+      "sha256": "fef540f567f950cd5242506e97c22b028d776b038a78445406f2d795722211ad"
+    },
+    {
+      "source": "grn-affine-source-20261205/call00-pot-s6.npz",
+      "archive": "grn-affine-source-20261205/call00-pot-s6.npz",
+      "bytes": 646777,
+      "kind": "referenced-array",
+      "sha256": "2d1e0f9afb1098a58970148e6e649eee9e145e90db583e8fcdda507b30d4fe69"
+    },
+    {
+      "source": "grn-affine-source-20261205/call01-linear-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call01-linear-affine4-c128.npz",
+      "bytes": 549622,
+      "kind": "referenced-array",
+      "sha256": "5c25d29d32542fa55512e8662384ea50dbc51c8e25d75150926d22b838865d60"
+    },
+    {
+      "source": "grn-affine-source-20261205/call01-linear-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call01-linear-affine4-c256.npz",
+      "bytes": 540602,
+      "kind": "referenced-array",
+      "sha256": "4c8063d699576687d59e7bd85ec73e393bc0afa2c2daf6141717f5476caec451"
+    },
+    {
+      "source": "grn-affine-source-20261205/call01-linear-s4.npz",
+      "archive": "grn-affine-source-20261205/call01-linear-s4.npz",
+      "bytes": 424288,
+      "kind": "referenced-array",
+      "sha256": "7f5d0c7cd0a0204899a08537e5d1d19b2ec9a5badcb65a10b22cfdd2e71a9271"
+    },
+    {
+      "source": "grn-affine-source-20261205/call01-linear-s5.npz",
+      "archive": "grn-affine-source-20261205/call01-linear-s5.npz",
+      "bytes": 652950,
+      "kind": "referenced-array",
+      "sha256": "dc29c5d079e462664e3fbaccd3301dad14b65af67f170ba6c2806f867dec9cd7"
+    },
+    {
+      "source": "grn-affine-source-20261205/call01-linear-s6.npz",
+      "archive": "grn-affine-source-20261205/call01-linear-s6.npz",
+      "bytes": 795043,
+      "kind": "referenced-array",
+      "sha256": "732991f7c5eae2ad3c4b07d2d78729b2e3945935df1dded9a664ed9be50da2aa"
+    },
+    {
+      "source": "grn-affine-source-20261205/call01-pot-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call01-pot-affine4-c128.npz",
+      "bytes": 465116,
+      "kind": "referenced-array",
+      "sha256": "e9283102203b0f1b21a7f38c37f2408eab78a02abff357584ff63ff1b18cccbb"
+    },
+    {
+      "source": "grn-affine-source-20261205/call01-pot-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call01-pot-affine4-c256.npz",
+      "bytes": 458494,
+      "kind": "referenced-array",
+      "sha256": "08088df1e9702024ccef49e1b10688449bc0e7f6db73e2d98716242ad175c83c"
+    },
+    {
+      "source": "grn-affine-source-20261205/call01-pot-s4.npz",
+      "archive": "grn-affine-source-20261205/call01-pot-s4.npz",
+      "bytes": 323573,
+      "kind": "referenced-array",
+      "sha256": "0e6dd42f6890e2ca388ae3fcfb3aad63e6cebc834189014ac06cc4c55bcae641"
+    },
+    {
+      "source": "grn-affine-source-20261205/call01-pot-s5.npz",
+      "archive": "grn-affine-source-20261205/call01-pot-s5.npz",
+      "bytes": 587636,
+      "kind": "referenced-array",
+      "sha256": "981258192faaa93225b43e16efc356dfa695d95ad207bc7e2438186c5163924a"
+    },
+    {
+      "source": "grn-affine-source-20261205/call01-pot-s6.npz",
+      "archive": "grn-affine-source-20261205/call01-pot-s6.npz",
+      "bytes": 675709,
+      "kind": "referenced-array",
+      "sha256": "a94bfea06baea5f4c28628a7894296d481c59f5f3094431dddc47e8f03a8e6b2"
+    },
+    {
+      "source": "grn-affine-source-20261205/call02-linear-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call02-linear-affine4-c128.npz",
+      "bytes": 511048,
+      "kind": "referenced-array",
+      "sha256": "3a4d908822adf6316a78c4d5a35df3b8bf5b94351db5f30e91b226659ddd4308"
+    },
+    {
+      "source": "grn-affine-source-20261205/call02-linear-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call02-linear-affine4-c256.npz",
+      "bytes": 501972,
+      "kind": "referenced-array",
+      "sha256": "73bd2f6000ccbfd74f2524c11aecdbc72f4357441ba1a29249945d9eda4846f8"
+    },
+    {
+      "source": "grn-affine-source-20261205/call02-linear-s4.npz",
+      "archive": "grn-affine-source-20261205/call02-linear-s4.npz",
+      "bytes": 389872,
+      "kind": "referenced-array",
+      "sha256": "9a0fd6dd41358e8839052956a9abfe7ef70ea92a4ac68100232e55ee32eca7f6"
+    },
+    {
+      "source": "grn-affine-source-20261205/call02-linear-s5.npz",
+      "archive": "grn-affine-source-20261205/call02-linear-s5.npz",
+      "bytes": 595965,
+      "kind": "referenced-array",
+      "sha256": "ea8241ff1fcf745663d9866c93b2e02a0f0f2299684bf6e9cdf825d6b9ac53db"
+    },
+    {
+      "source": "grn-affine-source-20261205/call02-linear-s6.npz",
+      "archive": "grn-affine-source-20261205/call02-linear-s6.npz",
+      "bytes": 738772,
+      "kind": "referenced-array",
+      "sha256": "bc37ed5619d59d1c25ffa64e12faf8708a4dd4f1c3c8317df3ac4d8160b44bb1"
+    },
+    {
+      "source": "grn-affine-source-20261205/call02-pot-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call02-pot-affine4-c128.npz",
+      "bytes": 430460,
+      "kind": "referenced-array",
+      "sha256": "463464f9be7f1921bf77695389c612d0eb2cf910daaa5ad5dd2945ac95684639"
+    },
+    {
+      "source": "grn-affine-source-20261205/call02-pot-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call02-pot-affine4-c256.npz",
+      "bytes": 423635,
+      "kind": "referenced-array",
+      "sha256": "4667e852751737f865c17c3939c84ddc2d1fd83ca7883d346b9ab2fdd3362913"
+    },
+    {
+      "source": "grn-affine-source-20261205/call02-pot-s4.npz",
+      "archive": "grn-affine-source-20261205/call02-pot-s4.npz",
+      "bytes": 287782,
+      "kind": "referenced-array",
+      "sha256": "0a768de9696625ef4ed27ba59c49041a73e0df61b49b973417657459e1c66d2b"
+    },
+    {
+      "source": "grn-affine-source-20261205/call02-pot-s5.npz",
+      "archive": "grn-affine-source-20261205/call02-pot-s5.npz",
+      "bytes": 534016,
+      "kind": "referenced-array",
+      "sha256": "299652df11bd97888afb8a1690793bf15ea5a43277e0f93d890e12d68c697f0d"
+    },
+    {
+      "source": "grn-affine-source-20261205/call02-pot-s6.npz",
+      "archive": "grn-affine-source-20261205/call02-pot-s6.npz",
+      "bytes": 625612,
+      "kind": "referenced-array",
+      "sha256": "6156b8e3169f36bd1a6d1b250baf1c951032ad948367fc741c0de7710fef6d87"
+    },
+    {
+      "source": "grn-affine-source-20261205/call03-linear-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call03-linear-affine4-c128.npz",
+      "bytes": 218690,
+      "kind": "referenced-array",
+      "sha256": "fca83f9054a52595929a7ac8d114ef81795f23daab5cc969d2ac1b8fe8c99713"
+    },
+    {
+      "source": "grn-affine-source-20261205/call03-linear-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call03-linear-affine4-c256.npz",
+      "bytes": 212065,
+      "kind": "referenced-array",
+      "sha256": "0fa4586394567a38aa8e4cd5864d847c8440142696d1f874f6a9ef11183066b3"
+    },
+    {
+      "source": "grn-affine-source-20261205/call03-linear-s4.npz",
+      "archive": "grn-affine-source-20261205/call03-linear-s4.npz",
+      "bytes": 171697,
+      "kind": "referenced-array",
+      "sha256": "543571507b51fe45283cfaf3986ceae1c07d4500c04d4b6a5b847f6ca3d3dd3c"
+    },
+    {
+      "source": "grn-affine-source-20261205/call03-linear-s5.npz",
+      "archive": "grn-affine-source-20261205/call03-linear-s5.npz",
+      "bytes": 271963,
+      "kind": "referenced-array",
+      "sha256": "ee753317dc8b08d4c78afd1be34e5b5602c88c79f69fbd3dd5ee51c598ab9f53"
+    },
+    {
+      "source": "grn-affine-source-20261205/call03-linear-s6.npz",
+      "archive": "grn-affine-source-20261205/call03-linear-s6.npz",
+      "bytes": 344839,
+      "kind": "referenced-array",
+      "sha256": "6913c79e296b7e0d418078a54a27c1a6c05948807b6c9c064f3b22d09ee833e0"
+    },
+    {
+      "source": "grn-affine-source-20261205/call03-pot-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call03-pot-affine4-c128.npz",
+      "bytes": 182324,
+      "kind": "referenced-array",
+      "sha256": "150e72c2f579d78c1c94f8338b67fa7e2ebeb891b6c3b3e882ca7682dd0904a0"
+    },
+    {
+      "source": "grn-affine-source-20261205/call03-pot-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call03-pot-affine4-c256.npz",
+      "bytes": 177415,
+      "kind": "referenced-array",
+      "sha256": "bcd555aa58b5bb540379cb4ff9d9dfa4f360228d3f75a5f4fe0664682f2bfff6"
+    },
+    {
+      "source": "grn-affine-source-20261205/call03-pot-s4.npz",
+      "archive": "grn-affine-source-20261205/call03-pot-s4.npz",
+      "bytes": 150317,
+      "kind": "referenced-array",
+      "sha256": "da9a87f01c9f3ab3c7492c3c776a6e0f7b691074e5462acb58637e892591f61a"
+    },
+    {
+      "source": "grn-affine-source-20261205/call03-pot-s5.npz",
+      "archive": "grn-affine-source-20261205/call03-pot-s5.npz",
+      "bytes": 209826,
+      "kind": "referenced-array",
+      "sha256": "ade63785edeec2f9a5aae19460bc4cfe41c7e45a2fbba7b2b37b8db5a62632a3"
+    },
+    {
+      "source": "grn-affine-source-20261205/call03-pot-s6.npz",
+      "archive": "grn-affine-source-20261205/call03-pot-s6.npz",
+      "bytes": 296820,
+      "kind": "referenced-array",
+      "sha256": "9459123becd97b928032437b926341cb2654e6f84a9727e811c55a726027c791"
+    },
+    {
+      "source": "grn-affine-source-20261205/call04-linear-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call04-linear-affine4-c128.npz",
+      "bytes": 235080,
+      "kind": "referenced-array",
+      "sha256": "7adc16d7cbe084b8123f41a3693eaae2811281003d85f563b70283694d920dbc"
+    },
+    {
+      "source": "grn-affine-source-20261205/call04-linear-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call04-linear-affine4-c256.npz",
+      "bytes": 228473,
+      "kind": "referenced-array",
+      "sha256": "861c76f6a10acd2496ac8f22edb41b993b4f15b668806384b49a41f4e72a98a2"
+    },
+    {
+      "source": "grn-affine-source-20261205/call04-linear-s4.npz",
+      "archive": "grn-affine-source-20261205/call04-linear-s4.npz",
+      "bytes": 190942,
+      "kind": "referenced-array",
+      "sha256": "8c2e77f3afae64d0c78e1a55c2ef19ca2f43d10038f5b96d4137528a01191238"
+    },
+    {
+      "source": "grn-affine-source-20261205/call04-linear-s5.npz",
+      "archive": "grn-affine-source-20261205/call04-linear-s5.npz",
+      "bytes": 288691,
+      "kind": "referenced-array",
+      "sha256": "713dfdb76c4f1acb22ab785c57ea1b6072ca1328d7da43fe1cfedc865f7668c7"
+    },
+    {
+      "source": "grn-affine-source-20261205/call04-linear-s6.npz",
+      "archive": "grn-affine-source-20261205/call04-linear-s6.npz",
+      "bytes": 359208,
+      "kind": "referenced-array",
+      "sha256": "d4e8a752a7c2bb411961bd80bc43e37c94b94ba51ffa84d3716d8b094758e3cc"
+    },
+    {
+      "source": "grn-affine-source-20261205/call04-pot-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call04-pot-affine4-c128.npz",
+      "bytes": 196194,
+      "kind": "referenced-array",
+      "sha256": "b7baf2fad2c9f62b748bb0d2c9e3eed3377de83b8795bfc967aa34bb5ba33968"
+    },
+    {
+      "source": "grn-affine-source-20261205/call04-pot-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call04-pot-affine4-c256.npz",
+      "bytes": 191181,
+      "kind": "referenced-array",
+      "sha256": "ebd00e7655a9911a7857be49394adba789b8e2354799a54b4730804a4ed1e0fd"
+    },
+    {
+      "source": "grn-affine-source-20261205/call04-pot-s4.npz",
+      "archive": "grn-affine-source-20261205/call04-pot-s4.npz",
+      "bytes": 147701,
+      "kind": "referenced-array",
+      "sha256": "44ec7d071afc685c156eee62705b8bb349ba4803c8e7e434d4d9d01af2b6c794"
+    },
+    {
+      "source": "grn-affine-source-20261205/call04-pot-s5.npz",
+      "archive": "grn-affine-source-20261205/call04-pot-s5.npz",
+      "bytes": 248429,
+      "kind": "referenced-array",
+      "sha256": "3e5c298156e11303bd558dedaf663230d20892365cd1584897f7fee9333779b3"
+    },
+    {
+      "source": "grn-affine-source-20261205/call04-pot-s6.npz",
+      "archive": "grn-affine-source-20261205/call04-pot-s6.npz",
+      "bytes": 315964,
+      "kind": "referenced-array",
+      "sha256": "a6101f607d16978f8b7be4c6ae80be674e97da8a43502725fcda39f3e086b742"
+    },
+    {
+      "source": "grn-affine-source-20261205/call05-linear-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call05-linear-affine4-c128.npz",
+      "bytes": 217529,
+      "kind": "referenced-array",
+      "sha256": "e00cb7caa5abac7d86f040bd236b145c7a5dea9d981cf5d13684f672cad283d0"
+    },
+    {
+      "source": "grn-affine-source-20261205/call05-linear-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call05-linear-affine4-c256.npz",
+      "bytes": 210493,
+      "kind": "referenced-array",
+      "sha256": "cacea09b2b60b47efd26c83944cf0995273c13af2eb7fc72427162fcb55e3984"
+    },
+    {
+      "source": "grn-affine-source-20261205/call05-linear-s4.npz",
+      "archive": "grn-affine-source-20261205/call05-linear-s4.npz",
+      "bytes": 163695,
+      "kind": "referenced-array",
+      "sha256": "7863eb9384955253301bd3cb8530773c39e16c50a36f8b9467c9cb39e6e4342d"
+    },
+    {
+      "source": "grn-affine-source-20261205/call05-linear-s5.npz",
+      "archive": "grn-affine-source-20261205/call05-linear-s5.npz",
+      "bytes": 277983,
+      "kind": "referenced-array",
+      "sha256": "68960a52789ce25e072d2c991d8258cabea014579047ed23c8c21a888d6a3c68"
+    },
+    {
+      "source": "grn-affine-source-20261205/call05-linear-s6.npz",
+      "archive": "grn-affine-source-20261205/call05-linear-s6.npz",
+      "bytes": 350449,
+      "kind": "referenced-array",
+      "sha256": "67de00f7ac68e956eae371c4ebee96a20769bac46349fccbd42c48c5ed6c966d"
+    },
+    {
+      "source": "grn-affine-source-20261205/call05-pot-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call05-pot-affine4-c128.npz",
+      "bytes": 178751,
+      "kind": "referenced-array",
+      "sha256": "4d8f4de0dafaba099753bc9003babf606f30ffdc46a9e85e0a4b20d181169700"
+    },
+    {
+      "source": "grn-affine-source-20261205/call05-pot-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call05-pot-affine4-c256.npz",
+      "bytes": 173435,
+      "kind": "referenced-array",
+      "sha256": "fbc25d53c957bb2c9e42cd1e499fbeeb38db52eb2bd4b03b01ab9ef0f8f4e0b1"
+    },
+    {
+      "source": "grn-affine-source-20261205/call05-pot-s4.npz",
+      "archive": "grn-affine-source-20261205/call05-pot-s4.npz",
+      "bytes": 134171,
+      "kind": "referenced-array",
+      "sha256": "bc16e383fa5939953d12c8dfc32ed3e37f4bba6e1fe6c27945b0a9b0b3b07faf"
+    },
+    {
+      "source": "grn-affine-source-20261205/call05-pot-s5.npz",
+      "archive": "grn-affine-source-20261205/call05-pot-s5.npz",
+      "bytes": 229290,
+      "kind": "referenced-array",
+      "sha256": "02ea2bd214aa85dbd07f0d6f361a5580516685fbe7f51f5199869ecbc87e6d1b"
+    },
+    {
+      "source": "grn-affine-source-20261205/call05-pot-s6.npz",
+      "archive": "grn-affine-source-20261205/call05-pot-s6.npz",
+      "bytes": 295202,
+      "kind": "referenced-array",
+      "sha256": "2e9b78ca3f9967fcba4d9d1444ea20d53ba196faa42f48ff6911981fb3c538bc"
+    },
+    {
+      "source": "grn-affine-source-20261205/call06-linear-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call06-linear-affine4-c128.npz",
+      "bytes": 105478,
+      "kind": "referenced-array",
+      "sha256": "d0d2f02b13d5e1a9ef0e59fd63b61925408b23675211b59f5b4d079ccc9a7e55"
+    },
+    {
+      "source": "grn-affine-source-20261205/call06-linear-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call06-linear-affine4-c256.npz",
+      "bytes": 102019,
+      "kind": "referenced-array",
+      "sha256": "111337d09aa9e810980abcb0a5c45a820e21e43f036de16002ed041bf04b5f77"
+    },
+    {
+      "source": "grn-affine-source-20261205/call06-linear-s4.npz",
+      "archive": "grn-affine-source-20261205/call06-linear-s4.npz",
+      "bytes": 79474,
+      "kind": "referenced-array",
+      "sha256": "182e54cfb4c807c7fd0f8da756298e5c6dc4ece7515ee89262dacbda75d14db1"
+    },
+    {
+      "source": "grn-affine-source-20261205/call06-linear-s5.npz",
+      "archive": "grn-affine-source-20261205/call06-linear-s5.npz",
+      "bytes": 136071,
+      "kind": "referenced-array",
+      "sha256": "61ac20920facd9b1bfd1be2521f540dea465d008be3a2d6067a6b45959209641"
+    },
+    {
+      "source": "grn-affine-source-20261205/call06-linear-s6.npz",
+      "archive": "grn-affine-source-20261205/call06-linear-s6.npz",
+      "bytes": 173762,
+      "kind": "referenced-array",
+      "sha256": "6cae7b7323f72191d8bc8797caee1c36302582c97144b4583513ed6b4b84d877"
+    },
+    {
+      "source": "grn-affine-source-20261205/call06-pot-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call06-pot-affine4-c128.npz",
+      "bytes": 86817,
+      "kind": "referenced-array",
+      "sha256": "7f8adc867337534b4cef1c51d9577c22937e9c0fae97516f13e041fb554f8c59"
+    },
+    {
+      "source": "grn-affine-source-20261205/call06-pot-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call06-pot-affine4-c256.npz",
+      "bytes": 84225,
+      "kind": "referenced-array",
+      "sha256": "bb2d3f6df91f8033eed849d2251f899ee2ce2e6200452e7f18de7569b10d2f84"
+    },
+    {
+      "source": "grn-affine-source-20261205/call06-pot-s4.npz",
+      "archive": "grn-affine-source-20261205/call06-pot-s4.npz",
+      "bytes": 71045,
+      "kind": "referenced-array",
+      "sha256": "dc539aaacc576d0647d100e3314692a378f611f3aa5e16ce54c89a2d7563fe86"
+    },
+    {
+      "source": "grn-affine-source-20261205/call06-pot-s5.npz",
+      "archive": "grn-affine-source-20261205/call06-pot-s5.npz",
+      "bytes": 104400,
+      "kind": "referenced-array",
+      "sha256": "6dafac83d40efa23473c474270248a14264f15663cdacfaae7a12cd3604c88fc"
+    },
+    {
+      "source": "grn-affine-source-20261205/call06-pot-s6.npz",
+      "archive": "grn-affine-source-20261205/call06-pot-s6.npz",
+      "bytes": 147222,
+      "kind": "referenced-array",
+      "sha256": "efe95fe2433cf7527237008460135258c0c7288f33e20893b6b3a67296581aeb"
+    },
+    {
+      "source": "grn-affine-source-20261205/call07-linear-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call07-linear-affine4-c128.npz",
+      "bytes": 106863,
+      "kind": "referenced-array",
+      "sha256": "8b97d3acffc7f54ae5889aa1e1c2b6841032bc8c0a30dd6cb220a9602c488c4d"
+    },
+    {
+      "source": "grn-affine-source-20261205/call07-linear-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call07-linear-affine4-c256.npz",
+      "bytes": 103348,
+      "kind": "referenced-array",
+      "sha256": "1c515a070a23b10274fc681e59767111e1f0d27aca2a1212964a9a4253633abe"
+    },
+    {
+      "source": "grn-affine-source-20261205/call07-linear-s4.npz",
+      "archive": "grn-affine-source-20261205/call07-linear-s4.npz",
+      "bytes": 82084,
+      "kind": "referenced-array",
+      "sha256": "3e6ac812e26e2d2f9af6a18f9c28673c70469cdd3c5ae145761602fc103a29d5"
+    },
+    {
+      "source": "grn-affine-source-20261205/call07-linear-s5.npz",
+      "archive": "grn-affine-source-20261205/call07-linear-s5.npz",
+      "bytes": 138916,
+      "kind": "referenced-array",
+      "sha256": "26deed74d3eb841307656b125b6bcb1e5c869b7ccb238e900a5c7b5d9b20cbac"
+    },
+    {
+      "source": "grn-affine-source-20261205/call07-linear-s6.npz",
+      "archive": "grn-affine-source-20261205/call07-linear-s6.npz",
+      "bytes": 176029,
+      "kind": "referenced-array",
+      "sha256": "6fa16d57fc0c1f52c486a9c416060297f331e1e28033d56eb5ae91d8b88fa56d"
+    },
+    {
+      "source": "grn-affine-source-20261205/call07-pot-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call07-pot-affine4-c128.npz",
+      "bytes": 88212,
+      "kind": "referenced-array",
+      "sha256": "654eb7c5f90e7aad62370e8a8ba0f5909fe4c5d2f5c044b9298e2b819b7d8e56"
+    },
+    {
+      "source": "grn-affine-source-20261205/call07-pot-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call07-pot-affine4-c256.npz",
+      "bytes": 85644,
+      "kind": "referenced-array",
+      "sha256": "3697303e5a3a927478b4be32c0680c69c907c35a498f1fe4751190212af0f8d8"
+    },
+    {
+      "source": "grn-affine-source-20261205/call07-pot-s4.npz",
+      "archive": "grn-affine-source-20261205/call07-pot-s4.npz",
+      "bytes": 72119,
+      "kind": "referenced-array",
+      "sha256": "be75596ddd518f66c60e5910661290faa61516ead8d79b339df051d441a704cc"
+    },
+    {
+      "source": "grn-affine-source-20261205/call07-pot-s5.npz",
+      "archive": "grn-affine-source-20261205/call07-pot-s5.npz",
+      "bytes": 109085,
+      "kind": "referenced-array",
+      "sha256": "87fb50c0f9c4c6a353ddae7c7bf7b59f7eff467161bc87404f77833c5c7d96d1"
+    },
+    {
+      "source": "grn-affine-source-20261205/call07-pot-s6.npz",
+      "archive": "grn-affine-source-20261205/call07-pot-s6.npz",
+      "bytes": 149869,
+      "kind": "referenced-array",
+      "sha256": "5ee27f46a2be1f7ab9774b69fe1136a280c6ae96857f448e8b80a5470fe8827a"
+    },
+    {
+      "source": "grn-affine-source-20261205/call08-linear-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call08-linear-affine4-c128.npz",
+      "bytes": 104916,
+      "kind": "referenced-array",
+      "sha256": "0da16391be5dd994e79edba0fa2ca769989d46721a79cdd9e29401ddbf06f40e"
+    },
+    {
+      "source": "grn-affine-source-20261205/call08-linear-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call08-linear-affine4-c256.npz",
+      "bytes": 101438,
+      "kind": "referenced-array",
+      "sha256": "2ef046c2d803584a64f350005616eb3ae7f0369ca6c26b0e6784712cb28e8cff"
+    },
+    {
+      "source": "grn-affine-source-20261205/call08-linear-s4.npz",
+      "archive": "grn-affine-source-20261205/call08-linear-s4.npz",
+      "bytes": 81110,
+      "kind": "referenced-array",
+      "sha256": "8fff4a5e1ebd82ca3a4c365e372bb035d8ea9ae687e9ab6ff5fe085c0e7b5b51"
+    },
+    {
+      "source": "grn-affine-source-20261205/call08-linear-s5.npz",
+      "archive": "grn-affine-source-20261205/call08-linear-s5.npz",
+      "bytes": 134246,
+      "kind": "referenced-array",
+      "sha256": "3fb1c36c106ad6c0da77e84a24de961f27a764808377b6c64f990ac0a28b06f9"
+    },
+    {
+      "source": "grn-affine-source-20261205/call08-linear-s6.npz",
+      "archive": "grn-affine-source-20261205/call08-linear-s6.npz",
+      "bytes": 170720,
+      "kind": "referenced-array",
+      "sha256": "7aca9e8f22a3e95e275110258a67098f2cb7f4b3f5d7ca97def245bc8ae6674d"
+    },
+    {
+      "source": "grn-affine-source-20261205/call08-pot-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call08-pot-affine4-c128.npz",
+      "bytes": 86670,
+      "kind": "referenced-array",
+      "sha256": "df3eb9b1334abc8258456eff84f6f787b2cf1f38aa4eb1b225aa5b4642920106"
+    },
+    {
+      "source": "grn-affine-source-20261205/call08-pot-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call08-pot-affine4-c256.npz",
+      "bytes": 84073,
+      "kind": "referenced-array",
+      "sha256": "1875637aff833f4ad8926400859bd18ea1160139f31d1cae141310635e0e6a8e"
+    },
+    {
+      "source": "grn-affine-source-20261205/call08-pot-s4.npz",
+      "archive": "grn-affine-source-20261205/call08-pot-s4.npz",
+      "bytes": 70482,
+      "kind": "referenced-array",
+      "sha256": "bab822c2c6bf5832a62af6a53409ea8a4e9a545149dd1d92659edf21789cd931"
+    },
+    {
+      "source": "grn-affine-source-20261205/call08-pot-s5.npz",
+      "archive": "grn-affine-source-20261205/call08-pot-s5.npz",
+      "bytes": 104376,
+      "kind": "referenced-array",
+      "sha256": "93c59593b309cb23dbbd93523860b54c58bde3a92ace2dc4c930449f7d8f4ed3"
+    },
+    {
+      "source": "grn-affine-source-20261205/call08-pot-s6.npz",
+      "archive": "grn-affine-source-20261205/call08-pot-s6.npz",
+      "bytes": 146495,
+      "kind": "referenced-array",
+      "sha256": "c513b2bdad6ffa6c711a1cda1bc1c31284b11ddfdadf4b208b86d0f8f339472a"
+    },
+    {
+      "source": "grn-affine-source-20261205/call09-linear-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call09-linear-affine4-c128.npz",
+      "bytes": 106050,
+      "kind": "referenced-array",
+      "sha256": "73b304eb1c427dcf29d6782fff80089682cc6c9b4ba0325dcb7a96c9c5fbc226"
+    },
+    {
+      "source": "grn-affine-source-20261205/call09-linear-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call09-linear-affine4-c256.npz",
+      "bytes": 102657,
+      "kind": "referenced-array",
+      "sha256": "afef5cf53d8abc098a34e7801235938a9a05efd510274019455e56ca470c09a8"
+    },
+    {
+      "source": "grn-affine-source-20261205/call09-linear-s4.npz",
+      "archive": "grn-affine-source-20261205/call09-linear-s4.npz",
+      "bytes": 81276,
+      "kind": "referenced-array",
+      "sha256": "f3b6219676dbafa0343f9db84bd62a04b84a09e1d3645f16ae8543a24b4e4bc3"
+    },
+    {
+      "source": "grn-affine-source-20261205/call09-linear-s5.npz",
+      "archive": "grn-affine-source-20261205/call09-linear-s5.npz",
+      "bytes": 130466,
+      "kind": "referenced-array",
+      "sha256": "093a8e594910977fb1e11d9967ff81e5d76f4e54420097ea2d9b3b74c40ed045"
+    },
+    {
+      "source": "grn-affine-source-20261205/call09-linear-s6.npz",
+      "archive": "grn-affine-source-20261205/call09-linear-s6.npz",
+      "bytes": 165253,
+      "kind": "referenced-array",
+      "sha256": "bab3a7362c70003df88538419bd0c7bbc4766f1471c074d674f9dc40ca8bc563"
+    },
+    {
+      "source": "grn-affine-source-20261205/call09-pot-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call09-pot-affine4-c128.npz",
+      "bytes": 87959,
+      "kind": "referenced-array",
+      "sha256": "08e2ab2369b52ac91df569dfcb5c26bdc12a08dec02a4799ae00935d24c6322f"
+    },
+    {
+      "source": "grn-affine-source-20261205/call09-pot-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call09-pot-affine4-c256.npz",
+      "bytes": 85331,
+      "kind": "referenced-array",
+      "sha256": "a09b1334b8eb27075f7b80f3b2de2a5470a805758cfb73a511df924f9e2a344a"
+    },
+    {
+      "source": "grn-affine-source-20261205/call09-pot-s4.npz",
+      "archive": "grn-affine-source-20261205/call09-pot-s4.npz",
+      "bytes": 60990,
+      "kind": "referenced-array",
+      "sha256": "71b677ddcf7bd5a69536377afb80232af53b0fa9639c45851e7d3d5daaed1b8f"
+    },
+    {
+      "source": "grn-affine-source-20261205/call09-pot-s5.npz",
+      "archive": "grn-affine-source-20261205/call09-pot-s5.npz",
+      "bytes": 111879,
+      "kind": "referenced-array",
+      "sha256": "a9ad12529e36d320036171b4396d2fd90eb66027e123620df10dfdb144d600a4"
+    },
+    {
+      "source": "grn-affine-source-20261205/call09-pot-s6.npz",
+      "archive": "grn-affine-source-20261205/call09-pot-s6.npz",
+      "bytes": 141517,
+      "kind": "referenced-array",
+      "sha256": "21c3139d2d982eea008f00235195fb86c86b688a698b94acb7ba996106d07d54"
+    },
+    {
+      "source": "grn-affine-source-20261205/call10-linear-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call10-linear-affine4-c128.npz",
+      "bytes": 107477,
+      "kind": "referenced-array",
+      "sha256": "04ff8d97688d00baca29511966db182584d2c6a2aa86cdaf44ca6a17c4f8ea29"
+    },
+    {
+      "source": "grn-affine-source-20261205/call10-linear-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call10-linear-affine4-c256.npz",
+      "bytes": 104026,
+      "kind": "referenced-array",
+      "sha256": "5f2f29e93e867a4301ed4777e6071b07c2dd5e0f65c285f7e442389e6814753a"
+    },
+    {
+      "source": "grn-affine-source-20261205/call10-linear-s4.npz",
+      "archive": "grn-affine-source-20261205/call10-linear-s4.npz",
+      "bytes": 75958,
+      "kind": "referenced-array",
+      "sha256": "8a789cd1ef0e4cfb032984f0597cd2d4ad68aa5292f088c291edbe1a8adbba88"
+    },
+    {
+      "source": "grn-affine-source-20261205/call10-linear-s5.npz",
+      "archive": "grn-affine-source-20261205/call10-linear-s5.npz",
+      "bytes": 130449,
+      "kind": "referenced-array",
+      "sha256": "22b41f9ffed01b2ffc4739bba9428f4b073f3f22a99023a05d199d663a612ada"
+    },
+    {
+      "source": "grn-affine-source-20261205/call10-linear-s6.npz",
+      "archive": "grn-affine-source-20261205/call10-linear-s6.npz",
+      "bytes": 163799,
+      "kind": "referenced-array",
+      "sha256": "16b12175d8b62961990eef1c53866fa919f478ca0ad582d903bb1d990c8d4a52"
+    },
+    {
+      "source": "grn-affine-source-20261205/call10-pot-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call10-pot-affine4-c128.npz",
+      "bytes": 89668,
+      "kind": "referenced-array",
+      "sha256": "b5f7cba5bfa81a1a306c4be79b34dce2895bb523ab0c75d1596e51579df9f893"
+    },
+    {
+      "source": "grn-affine-source-20261205/call10-pot-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call10-pot-affine4-c256.npz",
+      "bytes": 87044,
+      "kind": "referenced-array",
+      "sha256": "207cdafac6af2a349e8fde1b83d8b7d852ff43f2b41b9153929f0ac02a853927"
+    },
+    {
+      "source": "grn-affine-source-20261205/call10-pot-s4.npz",
+      "archive": "grn-affine-source-20261205/call10-pot-s4.npz",
+      "bytes": 55597,
+      "kind": "referenced-array",
+      "sha256": "9d960c9b8a99b1701663ed32c3400747aada68e508f567d6d257a4edbf573e5f"
+    },
+    {
+      "source": "grn-affine-source-20261205/call10-pot-s5.npz",
+      "archive": "grn-affine-source-20261205/call10-pot-s5.npz",
+      "bytes": 115031,
+      "kind": "referenced-array",
+      "sha256": "cbaca78df6a424a75738a5021c589a920bda92bdbc481109e0d7ba53a12f6e7c"
+    },
+    {
+      "source": "grn-affine-source-20261205/call10-pot-s6.npz",
+      "archive": "grn-affine-source-20261205/call10-pot-s6.npz",
+      "bytes": 137273,
+      "kind": "referenced-array",
+      "sha256": "43583a1c901c4e56a0936ec4a0619fbce806cc54c4812f8fdc8770f1d5c7bd71"
+    },
+    {
+      "source": "grn-affine-source-20261205/call11-linear-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call11-linear-affine4-c128.npz",
+      "bytes": 100705,
+      "kind": "referenced-array",
+      "sha256": "08b9fe32bc717f1ee8c7afa72d429e9cad223fb8996c4b1be48fce5162b3bfd0"
+    },
+    {
+      "source": "grn-affine-source-20261205/call11-linear-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call11-linear-affine4-c256.npz",
+      "bytes": 97139,
+      "kind": "referenced-array",
+      "sha256": "d5e22338e7349ff99dee87d6ace985acc6fa5ff65cac55794deedee552963285"
+    },
+    {
+      "source": "grn-affine-source-20261205/call11-linear-s4.npz",
+      "archive": "grn-affine-source-20261205/call11-linear-s4.npz",
+      "bytes": 69307,
+      "kind": "referenced-array",
+      "sha256": "4191754cfcce5ba24f399e2da6ed36df0747161a805df603b7bdb6800703ce4c"
+    },
+    {
+      "source": "grn-affine-source-20261205/call11-linear-s5.npz",
+      "archive": "grn-affine-source-20261205/call11-linear-s5.npz",
+      "bytes": 121006,
+      "kind": "referenced-array",
+      "sha256": "2d927c25484b284240e1d8c126d4c36183088bcc76ff0cfa11664ecf2f31a3e5"
+    },
+    {
+      "source": "grn-affine-source-20261205/call11-linear-s6.npz",
+      "archive": "grn-affine-source-20261205/call11-linear-s6.npz",
+      "bytes": 155231,
+      "kind": "referenced-array",
+      "sha256": "0d72d39696d79608d4690cfdeda1f59c96474ca6bbf5498a1a1224ee106cae92"
+    },
+    {
+      "source": "grn-affine-source-20261205/call11-pot-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call11-pot-affine4-c128.npz",
+      "bytes": 84725,
+      "kind": "referenced-array",
+      "sha256": "e86548ac9e25407515c778dc298bf375ba9893ffb6c5055eb59ef8733406f431"
+    },
+    {
+      "source": "grn-affine-source-20261205/call11-pot-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call11-pot-affine4-c256.npz",
+      "bytes": 81962,
+      "kind": "referenced-array",
+      "sha256": "8946e5c8ac0fbc72eb6397f9cece06d54fffa5cab9a2a0d2637b5d9f98a6a571"
+    },
+    {
+      "source": "grn-affine-source-20261205/call11-pot-s4.npz",
+      "archive": "grn-affine-source-20261205/call11-pot-s4.npz",
+      "bytes": 50603,
+      "kind": "referenced-array",
+      "sha256": "9a25938f347cb2fca3981e94a1e39a3ccfc2b146946969e9da50188419a78ea4"
+    },
+    {
+      "source": "grn-affine-source-20261205/call11-pot-s5.npz",
+      "archive": "grn-affine-source-20261205/call11-pot-s5.npz",
+      "bytes": 103108,
+      "kind": "referenced-array",
+      "sha256": "6c3484699428641a6b09f7e0fd38195dd03633ff2dea44b2aa95ac990cf46a43"
+    },
+    {
+      "source": "grn-affine-source-20261205/call11-pot-s6.npz",
+      "archive": "grn-affine-source-20261205/call11-pot-s6.npz",
+      "bytes": 130174,
+      "kind": "referenced-array",
+      "sha256": "e22ffcadb98fc4552daa1bf6c41c6c73c04c96b182e42a843020e97207353734"
+    },
+    {
+      "source": "grn-affine-source-20261205/call12-linear-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call12-linear-affine4-c128.npz",
+      "bytes": 101337,
+      "kind": "referenced-array",
+      "sha256": "f14f141f898cfd82bc27cfee072b5fda5769337a9c533e7b5986ed672f9a9784"
+    },
+    {
+      "source": "grn-affine-source-20261205/call12-linear-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call12-linear-affine4-c256.npz",
+      "bytes": 97603,
+      "kind": "referenced-array",
+      "sha256": "f1c7daf8c28f99c5b482e815c1579464dcaa0490c63ed682599d02b9a9315e66"
+    },
+    {
+      "source": "grn-affine-source-20261205/call12-linear-s4.npz",
+      "archive": "grn-affine-source-20261205/call12-linear-s4.npz",
+      "bytes": 71577,
+      "kind": "referenced-array",
+      "sha256": "2dd0c8161f464fb7077c973e498748a3fc019b8c5cb5726422e60e9e30385e64"
+    },
+    {
+      "source": "grn-affine-source-20261205/call12-linear-s5.npz",
+      "archive": "grn-affine-source-20261205/call12-linear-s5.npz",
+      "bytes": 126569,
+      "kind": "referenced-array",
+      "sha256": "7c776671fc29a43cd6f98bedbe2df4a49d093f15cfdef3c7aaffaf61e0c45d84"
+    },
+    {
+      "source": "grn-affine-source-20261205/call12-linear-s6.npz",
+      "archive": "grn-affine-source-20261205/call12-linear-s6.npz",
+      "bytes": 161310,
+      "kind": "referenced-array",
+      "sha256": "bee00be846200d13b9eb1841aed26daa505010cc44d5ae88ba085e163c97b668"
+    },
+    {
+      "source": "grn-affine-source-20261205/call12-pot-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call12-pot-affine4-c128.npz",
+      "bytes": 83260,
+      "kind": "referenced-array",
+      "sha256": "de5e9eb88cff6aae4587a2baf4c9d1489f016c76814c532466498b37d3abdae5"
+    },
+    {
+      "source": "grn-affine-source-20261205/call12-pot-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call12-pot-affine4-c256.npz",
+      "bytes": 80373,
+      "kind": "referenced-array",
+      "sha256": "1a854bc0ee642552bc5cebbff70de086cb9fe4a599043cc9e780e53c32c48d27"
+    },
+    {
+      "source": "grn-affine-source-20261205/call12-pot-s4.npz",
+      "archive": "grn-affine-source-20261205/call12-pot-s4.npz",
+      "bytes": 54757,
+      "kind": "referenced-array",
+      "sha256": "c3278e0005cbb312efcd5e4b6bd6f01bd5e12c6e6bd087c12b537018cd943f66"
+    },
+    {
+      "source": "grn-affine-source-20261205/call12-pot-s5.npz",
+      "archive": "grn-affine-source-20261205/call12-pot-s5.npz",
+      "bytes": 103934,
+      "kind": "referenced-array",
+      "sha256": "d35b16b552492e1a7ac22cb74816911b0c9135e1b4455dd91e46dc8d909410d8"
+    },
+    {
+      "source": "grn-affine-source-20261205/call12-pot-s6.npz",
+      "archive": "grn-affine-source-20261205/call12-pot-s6.npz",
+      "bytes": 137036,
+      "kind": "referenced-array",
+      "sha256": "569776b68156dc96d50af9b8647b00b70dce54b788ce8a15bcab8c450d005d95"
+    },
+    {
+      "source": "grn-affine-source-20261205/call13-linear-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call13-linear-affine4-c128.npz",
+      "bytes": 99203,
+      "kind": "referenced-array",
+      "sha256": "7aa3e1cd4003ccbaa2266b3601582c073b82039162ebe497b4722744cb4aa026"
+    },
+    {
+      "source": "grn-affine-source-20261205/call13-linear-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call13-linear-affine4-c256.npz",
+      "bytes": 95514,
+      "kind": "referenced-array",
+      "sha256": "b1474fb68864be8aa29967f02ac16383528e47d1c6178a92eb97489d51a777f5"
+    },
+    {
+      "source": "grn-affine-source-20261205/call13-linear-s4.npz",
+      "archive": "grn-affine-source-20261205/call13-linear-s4.npz",
+      "bytes": 70110,
+      "kind": "referenced-array",
+      "sha256": "de7a2cfe1f2e5c12cd3070f2541ca3dc14436aaa43a54cc15fdc3324065aefc1"
+    },
+    {
+      "source": "grn-affine-source-20261205/call13-linear-s5.npz",
+      "archive": "grn-affine-source-20261205/call13-linear-s5.npz",
+      "bytes": 122829,
+      "kind": "referenced-array",
+      "sha256": "b6e2b4cf5eeeb7146245d221ddd9ece1e4ed00336734bf888c83a8421250053a"
+    },
+    {
+      "source": "grn-affine-source-20261205/call13-linear-s6.npz",
+      "archive": "grn-affine-source-20261205/call13-linear-s6.npz",
+      "bytes": 157935,
+      "kind": "referenced-array",
+      "sha256": "8481de0e914eb2fde967e4f2630095d374d3472184f1938c8f41860a663a3b33"
+    },
+    {
+      "source": "grn-affine-source-20261205/call13-pot-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call13-pot-affine4-c128.npz",
+      "bytes": 81325,
+      "kind": "referenced-array",
+      "sha256": "7319998595aef5bc8bb2c733877844294be5e4bf8fae32cd83a2a9d3d021f98d"
+    },
+    {
+      "source": "grn-affine-source-20261205/call13-pot-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call13-pot-affine4-c256.npz",
+      "bytes": 78425,
+      "kind": "referenced-array",
+      "sha256": "6f0dd85b639f926fbe728d76976a3aef72bac8c019695535a86fc761986d91dc"
+    },
+    {
+      "source": "grn-affine-source-20261205/call13-pot-s4.npz",
+      "archive": "grn-affine-source-20261205/call13-pot-s4.npz",
+      "bytes": 52237,
+      "kind": "referenced-array",
+      "sha256": "356de7ab8b4d9cd4db77ecfd5400c0048141762a0fc892f95eecb53d14615fcd"
+    },
+    {
+      "source": "grn-affine-source-20261205/call13-pot-s5.npz",
+      "archive": "grn-affine-source-20261205/call13-pot-s5.npz",
+      "bytes": 100418,
+      "kind": "referenced-array",
+      "sha256": "d7c6f6629e61be0918265acddd10a3a3414355d5c2ee64dfa869ddef54e74d3d"
+    },
+    {
+      "source": "grn-affine-source-20261205/call13-pot-s6.npz",
+      "archive": "grn-affine-source-20261205/call13-pot-s6.npz",
+      "bytes": 134377,
+      "kind": "referenced-array",
+      "sha256": "c4907bbacf298a549818537ef1ae46aa0a7e0631824427eec67809cc0115a459"
+    },
+    {
+      "source": "grn-affine-source-20261205/call14-linear-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call14-linear-affine4-c128.npz",
+      "bytes": 86215,
+      "kind": "referenced-array",
+      "sha256": "365640b312e91cdb6eb04d49fbcede86bce35f90743b28dc1fffa8c9f8c58a05"
+    },
+    {
+      "source": "grn-affine-source-20261205/call14-linear-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call14-linear-affine4-c256.npz",
+      "bytes": 82523,
+      "kind": "referenced-array",
+      "sha256": "8020b404c85d80e8fbaeec4cdc32bf74efee793758b0a3ddc190ddb4df7546e9"
+    },
+    {
+      "source": "grn-affine-source-20261205/call14-linear-s4.npz",
+      "archive": "grn-affine-source-20261205/call14-linear-s4.npz",
+      "bytes": 44619,
+      "kind": "referenced-array",
+      "sha256": "9b4815ec038685bfb895f9fee42220f09ef339519a20208e3ecfdae53bc8d999"
+    },
+    {
+      "source": "grn-affine-source-20261205/call14-linear-s5.npz",
+      "archive": "grn-affine-source-20261205/call14-linear-s5.npz",
+      "bytes": 93359,
+      "kind": "referenced-array",
+      "sha256": "70ff303678fb612aa2d85d36370ab123c0e5e63c2b411206f600da6c04aab4ec"
+    },
+    {
+      "source": "grn-affine-source-20261205/call14-linear-s6.npz",
+      "archive": "grn-affine-source-20261205/call14-linear-s6.npz",
+      "bytes": 123001,
+      "kind": "referenced-array",
+      "sha256": "ba22d3573baf20392fc64d53c0a3b0849bb7fbda094631b5e819463193a71ca6"
+    },
+    {
+      "source": "grn-affine-source-20261205/call14-pot-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call14-pot-affine4-c128.npz",
+      "bytes": 68412,
+      "kind": "referenced-array",
+      "sha256": "7ef27159cf52eda0e5e213a61af4822da451e613acce6dfd3d7954e6e13aa851"
+    },
+    {
+      "source": "grn-affine-source-20261205/call14-pot-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call14-pot-affine4-c256.npz",
+      "bytes": 65494,
+      "kind": "referenced-array",
+      "sha256": "27b8816699fd18906447111d177987af2b638a1123891ad001f7a9b75a50a3fc"
+    },
+    {
+      "source": "grn-affine-source-20261205/call14-pot-s4.npz",
+      "archive": "grn-affine-source-20261205/call14-pot-s4.npz",
+      "bytes": 32720,
+      "kind": "referenced-array",
+      "sha256": "acf44ed0253b04e58a1164f6b99e3f810166c927d6f22fa50bca902d3eabd8c7"
+    },
+    {
+      "source": "grn-affine-source-20261205/call14-pot-s5.npz",
+      "archive": "grn-affine-source-20261205/call14-pot-s5.npz",
+      "bytes": 73392,
+      "kind": "referenced-array",
+      "sha256": "67eb80a3c769790e6c5c80e314c53089d355a56b1958b024c166d26dc4782098"
+    },
+    {
+      "source": "grn-affine-source-20261205/call14-pot-s6.npz",
+      "archive": "grn-affine-source-20261205/call14-pot-s6.npz",
+      "bytes": 101674,
+      "kind": "referenced-array",
+      "sha256": "48f065527d26511f43f46f0339843246f84d71adb80b27c0ae5c7a4bafe28260"
+    },
+    {
+      "source": "grn-affine-source-20261205/call15-linear-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call15-linear-affine4-c128.npz",
+      "bytes": 48130,
+      "kind": "referenced-array",
+      "sha256": "63cc42bb46bea0a6d6716acba63a95f6388d692ccfc42ec897952405c2560bbf"
+    },
+    {
+      "source": "grn-affine-source-20261205/call15-linear-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call15-linear-affine4-c256.npz",
+      "bytes": 46251,
+      "kind": "referenced-array",
+      "sha256": "630fd4dc60dd294f53ef02ed5b3867a91942aacb73d9dc8d4f8526459e8d48d9"
+    },
+    {
+      "source": "grn-affine-source-20261205/call15-linear-s4.npz",
+      "archive": "grn-affine-source-20261205/call15-linear-s4.npz",
+      "bytes": 32543,
+      "kind": "referenced-array",
+      "sha256": "65ca382e6654c1595cb8e939cae1e8bd3e0d843b6397ac29aaf0dda95803a506"
+    },
+    {
+      "source": "grn-affine-source-20261205/call15-linear-s5.npz",
+      "archive": "grn-affine-source-20261205/call15-linear-s5.npz",
+      "bytes": 60158,
+      "kind": "referenced-array",
+      "sha256": "6649c33685f72d4d1b65777fc4792968a94b58e4bc8a2d4d4330df0ce6ea41bc"
+    },
+    {
+      "source": "grn-affine-source-20261205/call15-linear-s6.npz",
+      "archive": "grn-affine-source-20261205/call15-linear-s6.npz",
+      "bytes": 76640,
+      "kind": "referenced-array",
+      "sha256": "45b6d0e7a7b4d3b58788a854242d4c845b517ab04c2cf2aec38f8105797ceda4"
+    },
+    {
+      "source": "grn-affine-source-20261205/call15-pot-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call15-pot-affine4-c128.npz",
+      "bytes": 39237,
+      "kind": "referenced-array",
+      "sha256": "cd05f6e163fbb37b58243b860efc14c93e24eb244ee9b4da73eedb334422a1db"
+    },
+    {
+      "source": "grn-affine-source-20261205/call15-pot-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call15-pot-affine4-c256.npz",
+      "bytes": 37750,
+      "kind": "referenced-array",
+      "sha256": "c62974d4ffa91f4cdd7b83281b65639efc459cd88d601f3db28e1b22fcf2f04f"
+    },
+    {
+      "source": "grn-affine-source-20261205/call15-pot-s4.npz",
+      "archive": "grn-affine-source-20261205/call15-pot-s4.npz",
+      "bytes": 24400,
+      "kind": "referenced-array",
+      "sha256": "fde1094e5fa901e34fe3e4d80aa0c57d08b31015d994b379878b5505f55819a3"
+    },
+    {
+      "source": "grn-affine-source-20261205/call15-pot-s5.npz",
+      "archive": "grn-affine-source-20261205/call15-pot-s5.npz",
+      "bytes": 49181,
+      "kind": "referenced-array",
+      "sha256": "308749b5ebd30f742f2cecef7fc0112452efae49272f564e0ffa50b8296f9281"
+    },
+    {
+      "source": "grn-affine-source-20261205/call15-pot-s6.npz",
+      "archive": "grn-affine-source-20261205/call15-pot-s6.npz",
+      "bytes": 64354,
+      "kind": "referenced-array",
+      "sha256": "d6f0f180f445ddeb2a3a9f7ad6e3721412f363391d3b3096c16df80398b9f441"
+    },
+    {
+      "source": "grn-affine-source-20261205/call16-linear-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call16-linear-affine4-c128.npz",
+      "bytes": 46616,
+      "kind": "referenced-array",
+      "sha256": "5e9fbf256685c0b14c33c83f32934a1bff3729ee1381545b4f58b7400b8336c0"
+    },
+    {
+      "source": "grn-affine-source-20261205/call16-linear-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call16-linear-affine4-c256.npz",
+      "bytes": 44682,
+      "kind": "referenced-array",
+      "sha256": "9e4a654c5010870560d9d177c1fcd7dbb5589aa26e56997fd4f7ea182ee2e7a9"
+    },
+    {
+      "source": "grn-affine-source-20261205/call16-linear-s4.npz",
+      "archive": "grn-affine-source-20261205/call16-linear-s4.npz",
+      "bytes": 29028,
+      "kind": "referenced-array",
+      "sha256": "c7b0663c8b99b0e1ba63f40b01a397571ff9ae98153744e7993f3b028f53d67e"
+    },
+    {
+      "source": "grn-affine-source-20261205/call16-linear-s5.npz",
+      "archive": "grn-affine-source-20261205/call16-linear-s5.npz",
+      "bytes": 54543,
+      "kind": "referenced-array",
+      "sha256": "310c1c7c6f403425719ff6fe280de4a70eacca55e32aeb76b5a41fcdef5d5474"
+    },
+    {
+      "source": "grn-affine-source-20261205/call16-linear-s6.npz",
+      "archive": "grn-affine-source-20261205/call16-linear-s6.npz",
+      "bytes": 71111,
+      "kind": "referenced-array",
+      "sha256": "fbf3d12a8faf21cacc2c1ffcc62ac92b9d5e2b440c4375f4a1d5ec6fdbfd13eb"
+    },
+    {
+      "source": "grn-affine-source-20261205/call16-pot-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call16-pot-affine4-c128.npz",
+      "bytes": 36963,
+      "kind": "referenced-array",
+      "sha256": "2c70ebff80457fd7c1ebd931dcc368029a63ceeedbd9f2273f1ece13b687df14"
+    },
+    {
+      "source": "grn-affine-source-20261205/call16-pot-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call16-pot-affine4-c256.npz",
+      "bytes": 35327,
+      "kind": "referenced-array",
+      "sha256": "27b9c142070a82d099bdc299cfcf2b91ff84be6400f3294ed24a76819f2baea2"
+    },
+    {
+      "source": "grn-affine-source-20261205/call16-pot-s4.npz",
+      "archive": "grn-affine-source-20261205/call16-pot-s4.npz",
+      "bytes": 21294,
+      "kind": "referenced-array",
+      "sha256": "bac3fa98b1b039a967e423c20a2b45650d7ba196f7a902293676b3b27f658f44"
+    },
+    {
+      "source": "grn-affine-source-20261205/call16-pot-s5.npz",
+      "archive": "grn-affine-source-20261205/call16-pot-s5.npz",
+      "bytes": 43564,
+      "kind": "referenced-array",
+      "sha256": "e8f753c091e0696ddda9d0039c86baab62af299df550786f9a35114339e33a46"
+    },
+    {
+      "source": "grn-affine-source-20261205/call16-pot-s6.npz",
+      "archive": "grn-affine-source-20261205/call16-pot-s6.npz",
+      "bytes": 59683,
+      "kind": "referenced-array",
+      "sha256": "58e5c703bf2ea10a46a1d2c68ca934751563f8cb2daabef7f8ce5b7d7f84a0ce"
+    },
+    {
+      "source": "grn-affine-source-20261205/call17-linear-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call17-linear-affine4-c128.npz",
+      "bytes": 50106,
+      "kind": "referenced-array",
+      "sha256": "5ffa0a10d530627135db9aa1728863d9cddbff72aac03d552f9c72d91682fe76"
+    },
+    {
+      "source": "grn-affine-source-20261205/call17-linear-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call17-linear-affine4-c256.npz",
+      "bytes": 48181,
+      "kind": "referenced-array",
+      "sha256": "931564c2a08ed289e715d38316590775eac8b9f5cc96b9f072299781a03830e1"
+    },
+    {
+      "source": "grn-affine-source-20261205/call17-linear-s4.npz",
+      "archive": "grn-affine-source-20261205/call17-linear-s4.npz",
+      "bytes": 35165,
+      "kind": "referenced-array",
+      "sha256": "afa480479bec9dfd114bfb434a47ed1de222a293cb5916aa74e7c3adefc91b92"
+    },
+    {
+      "source": "grn-affine-source-20261205/call17-linear-s5.npz",
+      "archive": "grn-affine-source-20261205/call17-linear-s5.npz",
+      "bytes": 62954,
+      "kind": "referenced-array",
+      "sha256": "001fca2e33e382c75441e865683d4f30d191236efd2e71da7e5d91b1a9f482e1"
+    },
+    {
+      "source": "grn-affine-source-20261205/call17-linear-s6.npz",
+      "archive": "grn-affine-source-20261205/call17-linear-s6.npz",
+      "bytes": 80485,
+      "kind": "referenced-array",
+      "sha256": "8b4ac0f8272adc6236ffc6562de2f7466b5155e50fb5a5252970501def798aa0"
+    },
+    {
+      "source": "grn-affine-source-20261205/call17-pot-affine4-c128.npz",
+      "archive": "grn-affine-source-20261205/call17-pot-affine4-c128.npz",
+      "bytes": 40883,
+      "kind": "referenced-array",
+      "sha256": "22cd23fe89df62dc432b647d5d60c30430a1b6e8e3a170e488349059d0398ad0"
+    },
+    {
+      "source": "grn-affine-source-20261205/call17-pot-affine4-c256.npz",
+      "archive": "grn-affine-source-20261205/call17-pot-affine4-c256.npz",
+      "bytes": 39344,
+      "kind": "referenced-array",
+      "sha256": "446c301661a3a48ecab62a2d0a63772256d0e68ad1b926c4539088c4be266ecd"
+    },
+    {
+      "source": "grn-affine-source-20261205/call17-pot-s4.npz",
+      "archive": "grn-affine-source-20261205/call17-pot-s4.npz",
+      "bytes": 27080,
+      "kind": "referenced-array",
+      "sha256": "e277ee6c71df7e202cdee784820507b6cd02840fc8bbc10a9e1570db08486844"
+    },
+    {
+      "source": "grn-affine-source-20261205/call17-pot-s5.npz",
+      "archive": "grn-affine-source-20261205/call17-pot-s5.npz",
+      "bytes": 52180,
+      "kind": "referenced-array",
+      "sha256": "8243184be2114dee334ff01da310f8ccefdd134388331f05344baf3d529cc5b2"
+    },
+    {
+      "source": "grn-affine-source-20261205/call17-pot-s6.npz",
+      "archive": "grn-affine-source-20261205/call17-pot-s6.npz",
+      "bytes": 68256,
+      "kind": "referenced-array",
+      "sha256": "6cefa13ee6c7c6d142588463f4d5758f669c12f3f20679f590e06a83e0646f95"
+    },
+    {
+      "source": "grn-affine-source-20261205.log",
+      "archive": "grn-affine-source-20261205.log",
+      "bytes": 990,
+      "kind": "supplement",
+      "sha256": "8b4e16adfd3b9e09d3367b23094b4a43fb88d859873010389de9b878aac510df"
+    }
+  ],
+  "content_deduplicated": false,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}

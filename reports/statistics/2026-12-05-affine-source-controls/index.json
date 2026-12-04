@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "grn-affine-source-20261205/report.json",
+      "archive": "grn-affine-source-20261205/report.json.gz",
+      "source_sha256": "7629fece3ffe18eeaeca703eb5a75a34ad1ebecc7fc4e5184c55699e62bc2163",
+      "payload_sha256": "7629fece3ffe18eeaeca703eb5a75a34ad1ebecc7fc4e5184c55699e62bc2163",
+      "archive_sha256": "cb3fcc9493634724e51d728afc554fa853da52a95e281b9760d8e14d704eda80",
+      "source_bytes": 913237,
+      "payload_bytes": 913237,
+      "archive_bytes": 52546,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "48c361a00142d1e62a1d3ac84abb90399619782b",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
