@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "pooled-accumulator-20261204/report.json",
+      "archive": "pooled-accumulator-20261204/report.json.gz",
+      "source_sha256": "4a38c522ee2beb4e1256517dd4cf653ba38654b0e72550263576a157d1e69690",
+      "payload_sha256": "4a38c522ee2beb4e1256517dd4cf653ba38654b0e72550263576a157d1e69690",
+      "archive_sha256": "97aa7acbf9f7f0f3a4b57d19c3cce67b7086595e7c3a1f5b10dc430f42192a0d",
+      "source_bytes": 723559,
+      "payload_bytes": 723559,
+      "archive_bytes": 94615,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "d14265692a9d494d1a6d73efc3f63f1a3f91bb32",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
