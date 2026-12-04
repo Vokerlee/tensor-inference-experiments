@@ -214,3 +214,12 @@ partial state prevents a false capacity saving from in-place sparse expansion.
 Neither accuracy dominance nor end-to-end hardware speed/energy is established.
 The complete capsule preserves all explicit/folded controls, model data and
 independent metric, budget, weight, operation and reservation audits.
+
+
+A [native mask ceiling](../../reports/2026-12-04-spatial-integer-resources.md#native-mask-ceiling-follow-up)
+on49 existing B4 blocks finds638 retained rows possible versus695 with fixed
+admission. Ascending omission-error cost reaches the same row count; an
+exhaustive inverse-cost choice saves only28 further vector adds. Retained rows
+are fine8 in this diagnostic, so neither source-byte improvement nor full-model
+quality follows. All masks/frontiers/statistics are preserved. This favors a
+simple-order control before a more complex hardware mask solver on this source.

@@ -169,15 +169,42 @@ ports, final writes and weight residency all require pricing. GPU or CPU elapsed
 time cannot substitute for those target costs. A second network's task result
 alone would not settle this cost gate.
 
-A discriminating next model-local screen is an exhaustive mask ceiling on the
-existing captured4x4 blocks, under the same source error budget, pricing both
-retained rows and inverse dependencies. It can determine whether a better
-admission order has meaningful headroom before building another controller.
-Such a search would be an offline diagnostic only; it is not the proposed
-runtime algorithm and cannot claim its own search cost free.
+The native-source mask ceiling below tests admission-order headroom before
+building another controller. Its exhaustive search is an offline diagnostic,
+not the proposed runtime algorithm, and its own cost cannot be claimed free.
 
 The related [TREWA](https://link.springer.com/chapter/10.1007/978-3-032-31654-7_39)
 already uses live wavelet token reduction, and
 [DPACS](https://hub.hku.hk/handle/10722/324825) already co-designs dynamic pruning
 and sparse hardware dataflow. Their mechanisms and constraints differ; generic
 wavelet pruning or generic hardware co-design is not sufficient novelty.
+
+
+## Native mask ceiling follow-up
+
+The [new bounded capsule](statistics/2026-12-04-spatial-mask-ceiling/README.md)
+preserves an exhaustive screen of all32768 protected-LL masks on each of49
+existing native B4 blocks, K768. Only row omission spends the same t4 directed
+integer source-error budget; retained rows stay fine8. This isolates pruning
+headroom and does not establish a packed-byte or task-quality advantage.
+
+| Admission | Retained rows | Folded inverse vector adds |
+|---|---:|---:|
+| Original fixed drop order |695|1758|
+| Ascending row error-cost order |638|1590|
+| Exhaustive row/add work ceiling |638|1562|
+
+Sorting current row omission costs reaches the minimum retained count, removing
+57 additional rows (8.20% of originally retained rows). Across hypothetical
+inverse-add/matrix-issue work weights0,1/4,1/2,1,2,4,8 the exhaustive choices
+have the same totals638/1562. The extra inverse dependency optimization saves
+only28 adds beyond simple ordering (1.79% of oracle inverse work). These weights
+are sensitivity probes, not measured energy coefficients.
+
+The simple order is a stronger next control than another elaborate mask solver
+on this source. Its ordering work still needs charging, and remaining fine8 rows
+can require more source bytes than the current0/4/6/8 representation. Next test
+an optional bounded local drop order while retaining the old narrowing stage,
+then compare full-network quality, source bytes and the same resource schedule.
+No extra receiver product is needed to choose the order. The screen does not
+establish generality, hardware efficiency or novelty of sorting/pruning.
