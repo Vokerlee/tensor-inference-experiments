@@ -27,14 +27,28 @@ def load_capture(directory):
 
 
 def arrays(directory, record):
-    relative = Path(record["arrays"])
-    if relative.is_absolute() or ".." in relative.parts:
-        raise ValueError("array path escapes the supplied capture directory")
-    path = Path(directory) / relative
-    if digest(path) != record["arrays_sha256"]:
-        raise ValueError("preserved captured array container changed")
-    with np.load(path, allow_pickle=False) as data:
-        return {key: data[key] for key in data.files}
+    shards = record.get("array_shards", [])
+    if not isinstance(shards, list):
+        raise ValueError("array shards must be a descriptor list")
+    result, paths = {}, set()
+    for descriptor in (record, *shards):
+        relative = Path(descriptor["arrays"])
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError("array path escapes the supplied capture directory")
+        if relative in paths:
+            raise ValueError("duplicate array container")
+        paths.add(relative)
+        path = Path(directory) / relative
+        if digest(path) != descriptor["arrays_sha256"]:
+            raise ValueError("preserved captured array container changed")
+        with np.load(path, allow_pickle=False) as data:
+            if (
+                len(set(data.files)) != len(data.files)
+                or set(data.files) & result.keys()
+            ):
+                raise ValueError("duplicate array key across containers")
+            result.update({key: data[key] for key in data.files})
+    return result
 
 
 def pot_steps(values, axis):
