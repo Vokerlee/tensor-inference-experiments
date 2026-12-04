@@ -390,3 +390,24 @@ cases do not form a modified classifier trajectory or task-quality result.
 [Arithmetic, stage costs and scope](../../reports/2026-12-04-grn-gain-placement.md)
 and [all statistics](../../reports/statistics/2026-12-04-grn-gain-placement/README.md)
 retain the observations. No target energy or full-network improvement follows.
+
+
+## Whole-network current-statistic placement — 5 December 2026
+
+The [paired study](../../reports/2026-12-05-grn-paired-inference.md) changes all 18
+GRN/fc2 pairs and independently replays12600 receiver invocations on 100 reused
+images. Surrounding operators remain FP32; current statistics use each actual
+modified input. Native/post8 have 80 correct, early8-a/w and shape hybrid 82. Four
+predictions change for each early path: two corrected, two changed while wrong,
+zero correct lost. Small reused counts do not establish population gains.
+
+- Post8 whole-logit relative L2 0.028408 is smaller than early8-w 0.041536,
+  reversing the earlier isolated native-receiver ranking. Different references
+  and trajectories preclude treating this as a formal theorem/counterexample.
+- Strong lossless BF16 counts average 13.459MB versus early8 8.661MB summed
+  retained representations; largest1.931/1.217MB. These exclude producer queues,
+  concurrent buffers/ports and physical transfers, not whole-network RAM.
+- Shape-only M>=4*N hybrid keeps the early maximum and reduces current weight
+  preparation 95.73% to 552,960 values/image; no target energy/speed claim.
+- The 20-image pilot is included within 100, not an independent holdout. Shared
+  logits and 2,160 receiver records are byte-identical. All traces/logs are saved.
