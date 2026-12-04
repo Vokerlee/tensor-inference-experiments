@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "metadata-cache-20261204/report.json",
+      "archive": "metadata-cache-20261204/report.json.gz",
+      "source_sha256": "635a42812a61ce74bcb7c112f16b4db8b0c4cf25c1a8a94b772ce2f20f08b444",
+      "payload_sha256": "635a42812a61ce74bcb7c112f16b4db8b0c4cf25c1a8a94b772ce2f20f08b444",
+      "archive_sha256": "eeabba940c967a8a1cb85001a48400dc554dfb2422390fe0805241b61951aa84",
+      "source_bytes": 242584,
+      "payload_bytes": 242584,
+      "archive_bytes": 8022,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "9a1c1710ccc38a2a43fa6e719dd20d1000ecacdc",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

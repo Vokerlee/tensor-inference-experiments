@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "metadata-cache-20261204/transfers.npz",
+      "archive": "metadata-cache-20261204/transfers.npz",
+      "bytes": 97379,
+      "sha256": "d1f3116ed892177044bd82a1e6fdb1fbb360dd7b222d811b53783aa6e97553c5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "metadata-cache-20261204.log",
+      "archive": "metadata-cache-20261204.log",
+      "bytes": 1520,
+      "sha256": "b44015febe37782f433e908fca83012c11c7d164d72f68c9de28e6a67c0cbfac",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
