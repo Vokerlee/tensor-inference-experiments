@@ -72,3 +72,26 @@ def test_zero_gating_and_invalid_basis_are_explicit():
     invalid[0, 0] = [127, -127, 127]
     with pytest.raises(ValueError):
         unpack_basis(invalid)
+
+
+def test_frozen_patch_assembly_and_bias_match_spatial_positions():
+    from probe_compatible_integer_modes import prepare_weights, replay
+
+    patches = np.arange(1, 73, dtype=np.float32).reshape(2, 1, 6, 6)
+    weights = np.arange(1, 19, dtype=np.float32).reshape(2, 1, 3, 3)
+    bias = np.array([0.5, -0.5], np.float32)
+    _, q, steps, _ = prepare_weights(weights)
+    expected = np.empty((2, 2, 4, 4), np.float32)
+    for p in range(4):
+        for r in range(4):
+            value = np.einsum(
+                "mcij,ocij->mo",
+                patches[:, :, p : p + 3, r : r + 3].astype(np.float64),
+                q,
+            )
+            expected[:, :, p, r] = value.astype(np.float32) * steps[None] + bias[None]
+    outputs, groups, statistics = replay(patches, weights, bias)
+    assert statistics["source_values_changed_by_alignment"] == 0
+    assert len(groups) == 1
+    for output in outputs.values():
+        np.testing.assert_array_equal(output, expected)
