@@ -551,3 +551,16 @@ not a supported adaptive optimization. Coordinate trailing-zero trimming and
 physical costs remain strong-control requirements. Real prefixes fit INT32,
 but a valid synthetic case overflows it; wider support or a safe cheap bound
 cannot be omitted.
+
+## Strong packed mode baseline —6 December
+
+The [matched K256 packing correction](../../reports/2026-12-06-compatible-mode-packing.md)
+retains all sources, codes, group integers and final FP32 outputs bitwise. Packed
+winners are direct14 groups, one-axis2 and F2254. Hindsight per-group selection
+uses181671/186877 vectors versus F2184044/189394, about1.3% less. A post-hoc fixed
+mode per layer already reaches181724/186946: almost all benefit comes from direct
+conv_in(C32). Additional per-group headroom is below0.04% of F2 vectors on these
+two sources. This supersedes any general no-diversity inference from unpacked
+taps, but still does not justify a complex live policy. Quality is unchanged;
+trailing-zero normalization, physical banks, mixed weight setup and full-model
+quality remain missing strong-control/cost checks.
