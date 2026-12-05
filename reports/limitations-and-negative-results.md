@@ -81,6 +81,11 @@ whole-system result.
 
 ## Compatible integer modes show no vector-selection diversity
 
+This first counter leaves short direct/one-axis taps unpacked. Multiple taps
+can share a K256 packet under the same logical source/weight scale. Therefore
+its no-diversity observation does not reject a packed selector; do not promote
+it to a general negative result until the stronger packed comparison is run.
+
 The [complete48-operator gate](2026-12-06-compatible-integer-modes.md) preserves one
 prepared spatial/Winograd operator and verifies exact equality among direct,
 one-axis and F2 implementations. All270 groups favor F2 in the current diagnostic

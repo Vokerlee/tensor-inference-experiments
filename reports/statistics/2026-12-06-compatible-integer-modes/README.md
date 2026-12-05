@@ -1,5 +1,10 @@
 # Matched integer convolution modes: complete local evidence
 
+This capsule records an **unpacked-tap** comparator. It does not merge short
+direct/one-axis tap fragments into K256 packets. Its all-F2 vector ranking cannot
+establish the result for a properly packed baseline; numerical equality remains
+valid. See the report's strong-control correction before interpreting counts.
+
 - [Complete native report](compatible-integer-modes-20261206/report.json.gz):
   all48 previously frozen SANA operators, two existing source captures and270
   K256/N128 groups. All3 integer modes match a separate direct FP64 integer

@@ -1,5 +1,13 @@
 # Compatible operator replay: exactness succeeds, mode diversity does not
 
+**Strong-control correction:** this version issues each direct spatial tap and
+each one-axis width tap separately. A short C group can instead pack several
+taps into physical K256 packets while preserving its common numerical scale.
+For C32, direct9×C uses2 packets rather than9; one-axis3×C uses1 rather than3.
+Thus the table below is an unpacked comparator, and its absence of mode diversity
+cannot reject a properly packed selector. A matched packed replay is required.
+Keep the original counters as recorded; do not silently relabel them packed.
+
 Direct convolution, one-axis Winograd and F(2,3) produce identical integer and
 FP32 local outputs under the shared representation. However,F2 wins every
 current per-group vector comparison. The present diagnostic does not support
