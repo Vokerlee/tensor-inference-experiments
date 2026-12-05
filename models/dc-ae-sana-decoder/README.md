@@ -534,6 +534,11 @@ are existing literature, not novelty claims.
 
 ## Exact matched-mode replay —6 December
 
+Correction: the first replay counts each direct/one-axis tap separately. Short
+C groups can pack multiple taps into K256 without changing their common scale.
+Its no-diversity finding is conditional on that weaker unpacked schedule; it
+cannot reject the packed alternative. A matched strong-control replay is pending.
+
 The [complete compatible-mode gate](../../reports/2026-12-06-compatible-integer-modes.md)
 checks all48 old operators and270 K/N groups. Direct, one-axis and F2 match an
 independent direct integer oracle on8.847M unique group values and are bit-identical
