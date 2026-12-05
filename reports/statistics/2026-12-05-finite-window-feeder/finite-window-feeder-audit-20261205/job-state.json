@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "started_at": "2026-12-05T21:07:14.808460+00:00",
+  "source_commit": "613068bfdc77103920507e8ba6c06187315ef0f9",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "--unit=phd-finite-feeder-audit-20261205",
+    "-p",
+    "MemoryMax=1800M",
+    "-p",
+    "MemoryHigh=1500M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/audit_finite_window_feeder.py",
+    "--source",
+    "results/finite-window-feeder-v2-20261205/report.json",
+    "--output",
+    "results/finite-window-feeder-audit-20261205"
+  ],
+  "output": "results/finite-window-feeder-audit-20261205",
+  "log": "execution.log",
+  "returncode": 0,
+  "finished_at": "2026-12-05T21:07:42.891245+00:00"
+}
