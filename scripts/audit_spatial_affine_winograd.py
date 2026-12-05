@@ -200,8 +200,13 @@ def replay_group(source, weights, rows, saved, tag):
 
 
 def run(args):
+    digit_mode = bool(getattr(args, "digits", False))
+    if digit_mode:
+        from spatial_digit_audit import replay_digits
     provenance = source_provenance(
-        ROOT, (Path(__file__).name, "array_evidence_audit.py", "experiment_evidence.py")
+        ROOT,
+        (Path(__file__).name, "array_evidence_audit.py", "experiment_evidence.py")
+        + (("spatial_digit_audit.py",) if digit_mode else ()),
     )
     source = json.loads(args.source.read_text())
     assert source["status"] == "complete"
@@ -210,14 +215,22 @@ def run(args):
     args.output.mkdir(parents=True, exist_ok=False)
     report = dict(
         status="running",
-        scope=__doc__,
+        scope=(
+            "Independent low/high digit replay and exact integer witnesses"
+            if digit_mode
+            else __doc__
+        ),
         **provenance,
         source_report=str(args.source.resolve().relative_to(ROOT)),
         source_report_sha256=digest(args.source),
         operators=[],
         limitations=[
             "Checks all recorded masks/byte/work counters and a bounded exact integer-output witness, not full modified-network quality",
-            "Repacked-column counts are additional hindsight opportunity ceilings with unpriced scatter/layout/weight setup, not measured hardware savings",
+            (
+                "Digit counts do not price transforms, extra shifts/adds, weight-bank setup, memory ports or hardware energy"
+                if digit_mode
+                else "Repacked-column counts are additional hindsight opportunity ceilings with unpriced scatter/layout/weight setup, not measured hardware savings"
+            ),
         ],
     )
     save_report(args.output / "report.json", report)
@@ -260,24 +273,25 @@ def run(args):
                 audited = []
                 with np.load(data_path, allow_pickle=False) as saved:
                     for group, start in enumerate(range(0, patches.shape[1], 256)):
-                        for abits in source["source_bits"]:
+                        for abits in [8] if digit_mode else source["source_bits"]:
                             sc, se = encode(patches[:, start : start + 256], abits)
-                            np.testing.assert_array_equal(
-                                saved[f"g{group}-a{abits}-exponents"], se
-                            )
-                            for wbits in source["weight_bits"]:
+                            if not digit_mode:
+                                np.testing.assert_array_equal(
+                                    saved[f"g{group}-a{abits}-exponents"], se
+                                )
+                            for wbits in [8] if digit_mode else source["weight_bits"]:
                                 wc, we = encode(weights[:, start : start + 256], wbits)
                                 rows = [
                                     r
                                     for r in item["rows"]
                                     if (
                                         r["group"],
-                                        r["activation_bits"],
-                                        r["weight_bits"],
+                                        r.get("activation_bits", 8),
+                                        r.get("weight_bits", 8),
                                     )
                                     == (group, abits, wbits)
                                 ]
-                                assert len(rows) == 6
+                                assert len(rows) == (12 if digit_mode else 6)
                                 for row in rows:
                                     assert (
                                         array_identity(sc)
@@ -287,13 +301,22 @@ def run(args):
                                         and array_identity(we)
                                         == row["weight_exponent_identity"]
                                     )
+                                    if digit_mode:
+                                        assert (
+                                            array_identity(se)
+                                            == row["source_exponent_identity"]
+                                        )
                                 audited.extend(
-                                    replay_group(
+                                    (replay_digits if digit_mode else replay_group)(
                                         sc,
                                         wc,
                                         rows,
                                         saved,
-                                        f"g{group}-a{abits}-w{wbits}-",
+                                        (
+                                            f"g{group}-"
+                                            if digit_mode
+                                            else f"g{group}-a{abits}-w{wbits}-"
+                                        ),
                                     )
                                 )
                 report["operators"].append(
@@ -324,6 +347,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--digits",
+        action="store_true",
+        help="audit the exact two-digit producer contract",
+    )
     args = parser.parse_args()
     try:
         run(args)
