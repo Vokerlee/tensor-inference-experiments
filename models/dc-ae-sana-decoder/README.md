@@ -366,3 +366,26 @@ array containers, reports, per-operator statistics and logs are preserved,
 including weak cases. These repeated frozen inputs are not a holdout or final
 image-quality measurement, and neither vector counts nor CPU runtimes measure
 target energy.
+
+### Stronger post-transform precision and zero-aware work
+
+The [next complete control](../../reports/2026-12-05-winograd-precision-controls.md)
+executes all INT8 digit terms for post-F2 A8W8, A9W8, A10W8, A8W9 and A9W9.
+Independent replay checks 176947200 integer values, 22609920 FP32 outputs and
+240 quality records. The actual zero-aware A8W8 count is 110912 per input,
+below the previous 138240 dense shape denominator; retain the stronger count.
+
+A10W8 reduces pooled relative L2 to 0.012748/0.012110 and beats regional
+linear8 on all 48 operators. It needs 221824 vectors per input, compared with
+203591/207966 for the regional method, but only 70778880 aggregate prepared
+weight-bank bytes versus 120913920. Source precision 9 and 10 have equal
+measured part occupancy here, with A10W8 more accurate on every operator.
+The regional path therefore retains a modest matrix-work advantage requiring
+full source/vector/memory costs; it is not selected by its direct-only savings.
+
+The new A8W8 implementation exactly matches a fresh established Torch CPU
+control. Historical GPU outputs differ slightly, and those differences are
+preserved separately. Both an initial cross-platform identity failure and a
+pooled-sum rounding failure remain archived alongside the successful independent
+audit. These are frozen reused samples; complete-network quality and hardware
+energy remain separate evaluations.
