@@ -1,0 +1,70 @@
+operator 1: conv_in, all modes bit-identical
+operator 2: up_blocks.4.0.conv, all modes bit-identical
+operator 3: up_blocks.3.0.conv, all modes bit-identical
+operator 4: up_blocks.2.0.conv, all modes bit-identical
+operator 5: up_blocks.2.1.conv1, all modes bit-identical
+operator 6: up_blocks.2.1.conv2, all modes bit-identical
+operator 7: up_blocks.2.2.conv1, all modes bit-identical
+operator 8: up_blocks.2.2.conv2, all modes bit-identical
+operator 9: up_blocks.2.3.conv1, all modes bit-identical
+operator 10: up_blocks.2.3.conv2, all modes bit-identical
+operator 11: up_blocks.1.0.conv, all modes bit-identical
+operator 12: up_blocks.1.1.conv1, all modes bit-identical
+operator 13: up_blocks.1.1.conv2, all modes bit-identical
+operator 14: up_blocks.1.2.conv1, all modes bit-identical
+operator 15: up_blocks.1.2.conv2, all modes bit-identical
+operator 16: up_blocks.1.3.conv1, all modes bit-identical
+operator 17: up_blocks.1.3.conv2, all modes bit-identical
+operator 18: up_blocks.0.0.conv, all modes bit-identical
+operator 19: up_blocks.0.1.conv1, all modes bit-identical
+operator 20: up_blocks.0.1.conv2, all modes bit-identical
+operator 21: up_blocks.0.2.conv1, all modes bit-identical
+operator 22: up_blocks.0.2.conv2, all modes bit-identical
+operator 23: up_blocks.0.3.conv1, all modes bit-identical
+operator 24: up_blocks.0.3.conv2, all modes bit-identical
+operator 25: conv_in, all modes bit-identical
+operator 26: up_blocks.4.0.conv, all modes bit-identical
+operator 27: up_blocks.3.0.conv, all modes bit-identical
+operator 28: up_blocks.2.0.conv, all modes bit-identical
+operator 29: up_blocks.2.1.conv1, all modes bit-identical
+operator 30: up_blocks.2.1.conv2, all modes bit-identical
+operator 31: up_blocks.2.2.conv1, all modes bit-identical
+operator 32: up_blocks.2.2.conv2, all modes bit-identical
+operator 33: up_blocks.2.3.conv1, all modes bit-identical
+operator 34: up_blocks.2.3.conv2, all modes bit-identical
+operator 35: up_blocks.1.0.conv, all modes bit-identical
+operator 36: up_blocks.1.1.conv1, all modes bit-identical
+operator 37: up_blocks.1.1.conv2, all modes bit-identical
+operator 38: up_blocks.1.2.conv1, all modes bit-identical
+operator 39: up_blocks.1.2.conv2, all modes bit-identical
+operator 40: up_blocks.1.3.conv1, all modes bit-identical
+operator 41: up_blocks.1.3.conv2, all modes bit-identical
+operator 42: up_blocks.0.0.conv, all modes bit-identical
+operator 43: up_blocks.0.1.conv1, all modes bit-identical
+operator 44: up_blocks.0.1.conv2, all modes bit-identical
+operator 45: up_blocks.0.2.conv1, all modes bit-identical
+operator 46: up_blocks.0.2.conv2, all modes bit-identical
+operator 47: up_blocks.0.3.conv1, all modes bit-identical
+operator 48: up_blocks.0.3.conv2, all modes bit-identical
+{
+  "0": {
+    "sum_squared_error": 33593673.0751636,
+    "reference_squared_energy": 75443807578.8134,
+    "relative_l2": 0.02110167579956318,
+    "issued_vectors": {
+      "direct": 860925,
+      "one-axis": 394062,
+      "winograd": 184044
+    }
+  },
+  "1": {
+    "sum_squared_error": 25975767.822803274,
+    "reference_squared_energy": 63605011861.48961,
+    "relative_l2": 0.020208707032582346,
+    "issued_vectors": {
+      "direct": 868836,
+      "one-axis": 402072,
+      "winograd": 189394
+    }
+  }
+}
