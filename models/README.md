@@ -49,3 +49,25 @@ integrity checks, immutable snapshots and large-array handling.
 add19 full reports, including all window-level phase traces and an independent
 1000-image ConvNeXt-V2 holdout. The SANA card now distinguishes denoiser-only
 and complete cold-prompt request profiles; MAC shares are not energy shares.
+
+
+## Finite-cohort source reuse controls —2026-12-05
+
+The [finite feeder study](../reports/2026-12-05-finite-window-feeder.md) selects
+one first eligible dense spatial3x3 operator per recorded decoder profile:
+
+| Decoder | Selected source channels | Cells in hypothetical6x6 cohort |
+|---|---:|---:|
+| SANA DC-AE | 1024 | 288 |
+| SDXL | 512 | 144 |
+| LTX-Video | 128 | 36 |
+| Wan2.2 | 1024 | 288 |
+
+These are representative test shapes, not dominant layers or full-network
+optimization results. Video contributes one spatial slice. Strong channel-major
+direct reuse removes much of an apparent Winograd-only read advantage. The
+[code/scale layout follow-up](../reports/2026-12-05-scale-memory-layout.md) uses
+these cell counts plus explicit tails; it measures no neural arithmetic or new
+network behavior. Both studies retain complete unfavorable cases and source
+ownership audits. Cache service, transforms, weights, temporal accumulation and
+energy cannot be inferred from shape/source-read counts alone.
