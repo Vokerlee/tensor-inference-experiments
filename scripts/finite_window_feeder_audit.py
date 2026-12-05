@@ -97,6 +97,8 @@ def audit(geometry, contract, result):
                                 )
                         split.append(current)
         expected = split
+        if g.get("loop_order", "window") == "channel":
+            expected.sort(key=lambda words: (min(words) // stride) % groups)
     feasible = (
         total <= g["banks"] * g["bank_depth"]
         and max(map(len, expected)) <= c["cache_words"]
