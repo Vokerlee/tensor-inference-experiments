@@ -200,7 +200,7 @@ def read_pair(format, first_cell, *, cached_scales=False, words_per_phase=128):
 def read_cohort(format, *, packet_slots=2, cached_scales=False):
     """Gather concurrent packets from a preloaded cohort with finite storage.
 
-    Each slot reserves13016-bit words. Ordered retirement sees only earlier
+    Each slot reserves130 16-bit words. Ordered retirement sees only earlier
     reads, at most one packet per phase. Routing, masks and cached-scale service
     are unpriced. This does not execute a concurrent writer or matrix unit.
     """

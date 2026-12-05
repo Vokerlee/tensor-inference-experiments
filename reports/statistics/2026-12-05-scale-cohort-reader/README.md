@@ -13,7 +13,7 @@ completed runs and content-deduplicated. Parent code/scale evidence is separatel
 archived and hash-bound. There are no new model weights or activation tensors.
 
 The reader consumes an already committed cohort, with1/2/4/8 packet slots and
-13016-bit words reserved per slot (260 bytes). Cold cases include all scales;
+130 16-bit words reserved per slot (260 bytes). Cold cases include all scales;
 cached-scale cases have an unpaid external metadata precondition. Independent
 bank addressing, arbitrary routing/reassembly and one descriptor retirement per
 phase are declared abstractions. Producer/writer concurrency, matrix execution,
