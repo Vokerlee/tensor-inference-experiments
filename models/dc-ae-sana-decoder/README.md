@@ -472,3 +472,18 @@ all144metrics and all work/code/scale identities. These are stronger frozen
 operator baselines; an adaptive policy still needs complete source/weight/result
 lifetimes and whole-network quality, rather than a favorable pooled bit-width
 comparison. No target energy result follows from equal product counts.
+
+
+## Producer-created codes and exact transform controls — 5 December
+
+On the same two frozen inputs and48 sampled operators, pixel128 POT8 source
+codes pass through an integer F2 transform without further source quantization
+when scale spread fits six-bit headroom (all tested cases did). Exact trimming
+and an equally capable floating-transform/dyadic-packing baseline have identical
+code/work/output identities. Pooled relative L2 is0.017036/0.016482, with
+172771/177542 actual modeled matrix vectors. Same-producer linear8 has error
+0.021639/0.020621 at110912 vectors; original-source stronger post controls remain
+more accurate. This is a local representation tradeoff, not full-model quality
+or an integer-only energy gain. [Complete comparison and evidence](../../reports/2026-12-05-producer-exact-winograd.md)
+retain every control and independent212M-integer replay. Finite lifetimes and
+actual service costs remain open.
