@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/audit_scale_memory_layout.py", line 142, in <module>
+    main()
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/audit_scale_memory_layout.py", line 123, in main
+    result = dict(
+             ^^^^^
+TypeError: dict() got multiple values for keyword argument 'source_sha256'

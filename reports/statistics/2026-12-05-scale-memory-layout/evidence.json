@@ -1,0 +1,1404 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "scale-memory-layout-20261205/failed-audit-execution.log",
+      "archive": "scale-memory-layout-20261205/failed-audit-execution.log",
+      "bytes": 491,
+      "sha256": "470669bf1d759bb580022f40d6bdeb5dcdaf9b9963e3d7339ad4a558098cca89",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/failed-audit-job-state.json",
+      "archive": "scale-memory-layout-20261205/failed-audit-job-state.json",
+      "bytes": 954,
+      "sha256": "a195bc90021379b1a989245b72d3d6fe32c8cd2d6c5d200b49166f74418e37ce",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/native-execution.log",
+      "archive": "scale-memory-layout-20261205/native-execution.log",
+      "bytes": 355,
+      "sha256": "f452c39741fc314a9128dac1230e67b25b80c70f080a6b6988373188a6163916",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/native-job-state.json",
+      "archive": "scale-memory-layout-20261205/native-job-state.json",
+      "bytes": 996,
+      "sha256": "871ca9d125c899657ef22ec7e67bd692fe43c9892605229a97724a327c85b48d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/reads.json.gz",
+      "archive": "scale-memory-layout-20261205/reads.json.gz",
+      "bytes": 1640135,
+      "sha256": "342de629eef07ffb7622f8a4e9d32db1df638f556048b25bccd526fbb314b065",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write000.json.gz",
+      "archive": "scale-memory-layout-20261205/write000.json.gz",
+      "bytes": 386,
+      "sha256": "971502df66b486564c6e22a24b2ad1683ce23b8bf2cf1b4fb75bf02cd5b64752",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write001.json.gz",
+      "archive": "scale-memory-layout-20261205/write000.json.gz",
+      "bytes": 386,
+      "sha256": "971502df66b486564c6e22a24b2ad1683ce23b8bf2cf1b4fb75bf02cd5b64752",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write002.json.gz",
+      "archive": "scale-memory-layout-20261205/write000.json.gz",
+      "bytes": 386,
+      "sha256": "971502df66b486564c6e22a24b2ad1683ce23b8bf2cf1b4fb75bf02cd5b64752",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write003.json.gz",
+      "archive": "scale-memory-layout-20261205/write000.json.gz",
+      "bytes": 386,
+      "sha256": "971502df66b486564c6e22a24b2ad1683ce23b8bf2cf1b4fb75bf02cd5b64752",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write004.json.gz",
+      "archive": "scale-memory-layout-20261205/write000.json.gz",
+      "bytes": 386,
+      "sha256": "971502df66b486564c6e22a24b2ad1683ce23b8bf2cf1b4fb75bf02cd5b64752",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write005.json.gz",
+      "archive": "scale-memory-layout-20261205/write000.json.gz",
+      "bytes": 386,
+      "sha256": "971502df66b486564c6e22a24b2ad1683ce23b8bf2cf1b4fb75bf02cd5b64752",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write006.json.gz",
+      "archive": "scale-memory-layout-20261205/write000.json.gz",
+      "bytes": 386,
+      "sha256": "971502df66b486564c6e22a24b2ad1683ce23b8bf2cf1b4fb75bf02cd5b64752",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write007.json.gz",
+      "archive": "scale-memory-layout-20261205/write000.json.gz",
+      "bytes": 386,
+      "sha256": "971502df66b486564c6e22a24b2ad1683ce23b8bf2cf1b4fb75bf02cd5b64752",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write008.json.gz",
+      "archive": "scale-memory-layout-20261205/write000.json.gz",
+      "bytes": 386,
+      "sha256": "971502df66b486564c6e22a24b2ad1683ce23b8bf2cf1b4fb75bf02cd5b64752",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write009.json.gz",
+      "archive": "scale-memory-layout-20261205/write000.json.gz",
+      "bytes": 386,
+      "sha256": "971502df66b486564c6e22a24b2ad1683ce23b8bf2cf1b4fb75bf02cd5b64752",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write010.json.gz",
+      "archive": "scale-memory-layout-20261205/write000.json.gz",
+      "bytes": 386,
+      "sha256": "971502df66b486564c6e22a24b2ad1683ce23b8bf2cf1b4fb75bf02cd5b64752",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write011.json.gz",
+      "archive": "scale-memory-layout-20261205/write000.json.gz",
+      "bytes": 386,
+      "sha256": "971502df66b486564c6e22a24b2ad1683ce23b8bf2cf1b4fb75bf02cd5b64752",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write012.json.gz",
+      "archive": "scale-memory-layout-20261205/write000.json.gz",
+      "bytes": 386,
+      "sha256": "971502df66b486564c6e22a24b2ad1683ce23b8bf2cf1b4fb75bf02cd5b64752",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write013.json.gz",
+      "archive": "scale-memory-layout-20261205/write000.json.gz",
+      "bytes": 386,
+      "sha256": "971502df66b486564c6e22a24b2ad1683ce23b8bf2cf1b4fb75bf02cd5b64752",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write014.json.gz",
+      "archive": "scale-memory-layout-20261205/write000.json.gz",
+      "bytes": 386,
+      "sha256": "971502df66b486564c6e22a24b2ad1683ce23b8bf2cf1b4fb75bf02cd5b64752",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write015.json.gz",
+      "archive": "scale-memory-layout-20261205/write000.json.gz",
+      "bytes": 386,
+      "sha256": "971502df66b486564c6e22a24b2ad1683ce23b8bf2cf1b4fb75bf02cd5b64752",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write016.json.gz",
+      "archive": "scale-memory-layout-20261205/write000.json.gz",
+      "bytes": 386,
+      "sha256": "971502df66b486564c6e22a24b2ad1683ce23b8bf2cf1b4fb75bf02cd5b64752",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write017.json.gz",
+      "archive": "scale-memory-layout-20261205/write000.json.gz",
+      "bytes": 386,
+      "sha256": "971502df66b486564c6e22a24b2ad1683ce23b8bf2cf1b4fb75bf02cd5b64752",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write018.json.gz",
+      "archive": "scale-memory-layout-20261205/write018.json.gz",
+      "bytes": 392,
+      "sha256": "ad0eab10c3ded3b3ad8a9004707880c493aec492339945224b102c7dba1f18bf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write019.json.gz",
+      "archive": "scale-memory-layout-20261205/write018.json.gz",
+      "bytes": 392,
+      "sha256": "ad0eab10c3ded3b3ad8a9004707880c493aec492339945224b102c7dba1f18bf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write020.json.gz",
+      "archive": "scale-memory-layout-20261205/write018.json.gz",
+      "bytes": 392,
+      "sha256": "ad0eab10c3ded3b3ad8a9004707880c493aec492339945224b102c7dba1f18bf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write021.json.gz",
+      "archive": "scale-memory-layout-20261205/write018.json.gz",
+      "bytes": 392,
+      "sha256": "ad0eab10c3ded3b3ad8a9004707880c493aec492339945224b102c7dba1f18bf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write022.json.gz",
+      "archive": "scale-memory-layout-20261205/write018.json.gz",
+      "bytes": 392,
+      "sha256": "ad0eab10c3ded3b3ad8a9004707880c493aec492339945224b102c7dba1f18bf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write023.json.gz",
+      "archive": "scale-memory-layout-20261205/write018.json.gz",
+      "bytes": 392,
+      "sha256": "ad0eab10c3ded3b3ad8a9004707880c493aec492339945224b102c7dba1f18bf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write024.json.gz",
+      "archive": "scale-memory-layout-20261205/write024.json.gz",
+      "bytes": 982,
+      "sha256": "314d0306780f6777a64ea0c09856f301f66180ae8722a7d14d5e04dba4160a27",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write025.json.gz",
+      "archive": "scale-memory-layout-20261205/write025.json.gz",
+      "bytes": 1000,
+      "sha256": "7c3bb0512b69bb273c1d7897884856c0b7ba24ad5379d4210198e6ce80d6078f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write026.json.gz",
+      "archive": "scale-memory-layout-20261205/write024.json.gz",
+      "bytes": 982,
+      "sha256": "314d0306780f6777a64ea0c09856f301f66180ae8722a7d14d5e04dba4160a27",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write027.json.gz",
+      "archive": "scale-memory-layout-20261205/write025.json.gz",
+      "bytes": 1000,
+      "sha256": "7c3bb0512b69bb273c1d7897884856c0b7ba24ad5379d4210198e6ce80d6078f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write028.json.gz",
+      "archive": "scale-memory-layout-20261205/write024.json.gz",
+      "bytes": 982,
+      "sha256": "314d0306780f6777a64ea0c09856f301f66180ae8722a7d14d5e04dba4160a27",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write029.json.gz",
+      "archive": "scale-memory-layout-20261205/write025.json.gz",
+      "bytes": 1000,
+      "sha256": "7c3bb0512b69bb273c1d7897884856c0b7ba24ad5379d4210198e6ce80d6078f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write030.json.gz",
+      "archive": "scale-memory-layout-20261205/write030.json.gz",
+      "bytes": 1006,
+      "sha256": "bf0eeca0c17913f086d0ec939607abe26dc9b6a4f58b2b13cb8051540494d768",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write031.json.gz",
+      "archive": "scale-memory-layout-20261205/write031.json.gz",
+      "bytes": 1012,
+      "sha256": "06b7b7e1949fdd74c01cbcdead1a492c059de32b6d783bbebf65ad10fd498236",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write032.json.gz",
+      "archive": "scale-memory-layout-20261205/write030.json.gz",
+      "bytes": 1006,
+      "sha256": "bf0eeca0c17913f086d0ec939607abe26dc9b6a4f58b2b13cb8051540494d768",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write033.json.gz",
+      "archive": "scale-memory-layout-20261205/write031.json.gz",
+      "bytes": 1012,
+      "sha256": "06b7b7e1949fdd74c01cbcdead1a492c059de32b6d783bbebf65ad10fd498236",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write034.json.gz",
+      "archive": "scale-memory-layout-20261205/write030.json.gz",
+      "bytes": 1006,
+      "sha256": "bf0eeca0c17913f086d0ec939607abe26dc9b6a4f58b2b13cb8051540494d768",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write035.json.gz",
+      "archive": "scale-memory-layout-20261205/write031.json.gz",
+      "bytes": 1012,
+      "sha256": "06b7b7e1949fdd74c01cbcdead1a492c059de32b6d783bbebf65ad10fd498236",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write036.json.gz",
+      "archive": "scale-memory-layout-20261205/write036.json.gz",
+      "bytes": 1003,
+      "sha256": "ad409f77d38ab1329be9a1947b377bdf9f8c72f18801216436432d9e17942561",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write037.json.gz",
+      "archive": "scale-memory-layout-20261205/write031.json.gz",
+      "bytes": 1012,
+      "sha256": "06b7b7e1949fdd74c01cbcdead1a492c059de32b6d783bbebf65ad10fd498236",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write038.json.gz",
+      "archive": "scale-memory-layout-20261205/write038.json.gz",
+      "bytes": 987,
+      "sha256": "cd04dd1af61d270bdcfac407a67655b0539e4b60411d210864f4aa1328060c00",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write039.json.gz",
+      "archive": "scale-memory-layout-20261205/write031.json.gz",
+      "bytes": 1012,
+      "sha256": "06b7b7e1949fdd74c01cbcdead1a492c059de32b6d783bbebf65ad10fd498236",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write040.json.gz",
+      "archive": "scale-memory-layout-20261205/write038.json.gz",
+      "bytes": 987,
+      "sha256": "cd04dd1af61d270bdcfac407a67655b0539e4b60411d210864f4aa1328060c00",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write041.json.gz",
+      "archive": "scale-memory-layout-20261205/write031.json.gz",
+      "bytes": 1012,
+      "sha256": "06b7b7e1949fdd74c01cbcdead1a492c059de32b6d783bbebf65ad10fd498236",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write042.json.gz",
+      "archive": "scale-memory-layout-20261205/write042.json.gz",
+      "bytes": 988,
+      "sha256": "e6c5cd2c2c3d0189f56d0f940ebca79c63fb506321200cf3617e8885778330b4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write043.json.gz",
+      "archive": "scale-memory-layout-20261205/write043.json.gz",
+      "bytes": 1007,
+      "sha256": "0f003bf4eb24dfbb8574e4330e2b3a89780186dc63b7592cccc379228b52ebbe",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write044.json.gz",
+      "archive": "scale-memory-layout-20261205/write042.json.gz",
+      "bytes": 988,
+      "sha256": "e6c5cd2c2c3d0189f56d0f940ebca79c63fb506321200cf3617e8885778330b4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write045.json.gz",
+      "archive": "scale-memory-layout-20261205/write043.json.gz",
+      "bytes": 1007,
+      "sha256": "0f003bf4eb24dfbb8574e4330e2b3a89780186dc63b7592cccc379228b52ebbe",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write046.json.gz",
+      "archive": "scale-memory-layout-20261205/write042.json.gz",
+      "bytes": 988,
+      "sha256": "e6c5cd2c2c3d0189f56d0f940ebca79c63fb506321200cf3617e8885778330b4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write047.json.gz",
+      "archive": "scale-memory-layout-20261205/write043.json.gz",
+      "bytes": 1007,
+      "sha256": "0f003bf4eb24dfbb8574e4330e2b3a89780186dc63b7592cccc379228b52ebbe",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write048.json.gz",
+      "archive": "scale-memory-layout-20261205/write048.json.gz",
+      "bytes": 12139,
+      "sha256": "965b5a936ea5636895f0b69c24b578d7fbbd04fec47ffc3c3fbff17de8ee7486",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write049.json.gz",
+      "archive": "scale-memory-layout-20261205/write049.json.gz",
+      "bytes": 11954,
+      "sha256": "014c1c9766e825de1d824807030e69647ed3eea1078fc8ab3b2a2c92642f1aa2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write050.json.gz",
+      "archive": "scale-memory-layout-20261205/write048.json.gz",
+      "bytes": 12139,
+      "sha256": "965b5a936ea5636895f0b69c24b578d7fbbd04fec47ffc3c3fbff17de8ee7486",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write051.json.gz",
+      "archive": "scale-memory-layout-20261205/write049.json.gz",
+      "bytes": 11954,
+      "sha256": "014c1c9766e825de1d824807030e69647ed3eea1078fc8ab3b2a2c92642f1aa2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write052.json.gz",
+      "archive": "scale-memory-layout-20261205/write048.json.gz",
+      "bytes": 12139,
+      "sha256": "965b5a936ea5636895f0b69c24b578d7fbbd04fec47ffc3c3fbff17de8ee7486",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write053.json.gz",
+      "archive": "scale-memory-layout-20261205/write049.json.gz",
+      "bytes": 11954,
+      "sha256": "014c1c9766e825de1d824807030e69647ed3eea1078fc8ab3b2a2c92642f1aa2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write054.json.gz",
+      "archive": "scale-memory-layout-20261205/write054.json.gz",
+      "bytes": 12334,
+      "sha256": "659e5e78de23ea98d7a4e7050c95ed10625da14ee5c1bc21dafc5b3dbf89d07b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write055.json.gz",
+      "archive": "scale-memory-layout-20261205/write055.json.gz",
+      "bytes": 12195,
+      "sha256": "a2bf911a0501eb06bd1d4fbb4f71b39f4242747f508d37f0d2c79c8ccd819182",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write056.json.gz",
+      "archive": "scale-memory-layout-20261205/write054.json.gz",
+      "bytes": 12334,
+      "sha256": "659e5e78de23ea98d7a4e7050c95ed10625da14ee5c1bc21dafc5b3dbf89d07b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write057.json.gz",
+      "archive": "scale-memory-layout-20261205/write055.json.gz",
+      "bytes": 12195,
+      "sha256": "a2bf911a0501eb06bd1d4fbb4f71b39f4242747f508d37f0d2c79c8ccd819182",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write058.json.gz",
+      "archive": "scale-memory-layout-20261205/write054.json.gz",
+      "bytes": 12334,
+      "sha256": "659e5e78de23ea98d7a4e7050c95ed10625da14ee5c1bc21dafc5b3dbf89d07b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write059.json.gz",
+      "archive": "scale-memory-layout-20261205/write055.json.gz",
+      "bytes": 12195,
+      "sha256": "a2bf911a0501eb06bd1d4fbb4f71b39f4242747f508d37f0d2c79c8ccd819182",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write060.json.gz",
+      "archive": "scale-memory-layout-20261205/write060.json.gz",
+      "bytes": 12425,
+      "sha256": "45d315c429e3efec69886d63c461262829fa50fbd3d8c9be7a543bb60ee1cce4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write061.json.gz",
+      "archive": "scale-memory-layout-20261205/write055.json.gz",
+      "bytes": 12195,
+      "sha256": "a2bf911a0501eb06bd1d4fbb4f71b39f4242747f508d37f0d2c79c8ccd819182",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write062.json.gz",
+      "archive": "scale-memory-layout-20261205/write062.json.gz",
+      "bytes": 12107,
+      "sha256": "0535cd04897861382de39244d9c881c29f7fd5957621db573fd30a1d941f7e44",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write063.json.gz",
+      "archive": "scale-memory-layout-20261205/write055.json.gz",
+      "bytes": 12195,
+      "sha256": "a2bf911a0501eb06bd1d4fbb4f71b39f4242747f508d37f0d2c79c8ccd819182",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write064.json.gz",
+      "archive": "scale-memory-layout-20261205/write062.json.gz",
+      "bytes": 12107,
+      "sha256": "0535cd04897861382de39244d9c881c29f7fd5957621db573fd30a1d941f7e44",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write065.json.gz",
+      "archive": "scale-memory-layout-20261205/write055.json.gz",
+      "bytes": 12195,
+      "sha256": "a2bf911a0501eb06bd1d4fbb4f71b39f4242747f508d37f0d2c79c8ccd819182",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write066.json.gz",
+      "archive": "scale-memory-layout-20261205/write066.json.gz",
+      "bytes": 12065,
+      "sha256": "d4c27b845b4600e5c7c0de52f3b055c6ac11115c4e227cbc2d26bc67f626162e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write067.json.gz",
+      "archive": "scale-memory-layout-20261205/write067.json.gz",
+      "bytes": 12091,
+      "sha256": "84f0b146ab04acb4f62970199b740d2849e14d975e217360d3898fa569d048c8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write068.json.gz",
+      "archive": "scale-memory-layout-20261205/write066.json.gz",
+      "bytes": 12065,
+      "sha256": "d4c27b845b4600e5c7c0de52f3b055c6ac11115c4e227cbc2d26bc67f626162e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write069.json.gz",
+      "archive": "scale-memory-layout-20261205/write067.json.gz",
+      "bytes": 12091,
+      "sha256": "84f0b146ab04acb4f62970199b740d2849e14d975e217360d3898fa569d048c8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write070.json.gz",
+      "archive": "scale-memory-layout-20261205/write066.json.gz",
+      "bytes": 12065,
+      "sha256": "d4c27b845b4600e5c7c0de52f3b055c6ac11115c4e227cbc2d26bc67f626162e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write071.json.gz",
+      "archive": "scale-memory-layout-20261205/write067.json.gz",
+      "bytes": 12091,
+      "sha256": "84f0b146ab04acb4f62970199b740d2849e14d975e217360d3898fa569d048c8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write072.json.gz",
+      "archive": "scale-memory-layout-20261205/write072.json.gz",
+      "bytes": 21767,
+      "sha256": "97e839eed04866ad6419bc698d330c58b91809d2d574cd13023045ad1ec03b78",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write073.json.gz",
+      "archive": "scale-memory-layout-20261205/write073.json.gz",
+      "bytes": 21451,
+      "sha256": "6c275ac1295ab81b5a79d082c15b6ea9a53c6c8aa7194a4086f71883b1a30f00",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write074.json.gz",
+      "archive": "scale-memory-layout-20261205/write072.json.gz",
+      "bytes": 21767,
+      "sha256": "97e839eed04866ad6419bc698d330c58b91809d2d574cd13023045ad1ec03b78",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write075.json.gz",
+      "archive": "scale-memory-layout-20261205/write073.json.gz",
+      "bytes": 21451,
+      "sha256": "6c275ac1295ab81b5a79d082c15b6ea9a53c6c8aa7194a4086f71883b1a30f00",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write076.json.gz",
+      "archive": "scale-memory-layout-20261205/write072.json.gz",
+      "bytes": 21767,
+      "sha256": "97e839eed04866ad6419bc698d330c58b91809d2d574cd13023045ad1ec03b78",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write077.json.gz",
+      "archive": "scale-memory-layout-20261205/write073.json.gz",
+      "bytes": 21451,
+      "sha256": "6c275ac1295ab81b5a79d082c15b6ea9a53c6c8aa7194a4086f71883b1a30f00",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write078.json.gz",
+      "archive": "scale-memory-layout-20261205/write078.json.gz",
+      "bytes": 22176,
+      "sha256": "d6514e0bf844f1c642efc17e101aeca02d7f18a72c4431b995d1be648c3842c6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write079.json.gz",
+      "archive": "scale-memory-layout-20261205/write079.json.gz",
+      "bytes": 21839,
+      "sha256": "4f870d50c120cfc8452f02c4343dd67f60e73858d5cfec9bb24bed078e2bf6d8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write080.json.gz",
+      "archive": "scale-memory-layout-20261205/write078.json.gz",
+      "bytes": 22176,
+      "sha256": "d6514e0bf844f1c642efc17e101aeca02d7f18a72c4431b995d1be648c3842c6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write081.json.gz",
+      "archive": "scale-memory-layout-20261205/write079.json.gz",
+      "bytes": 21839,
+      "sha256": "4f870d50c120cfc8452f02c4343dd67f60e73858d5cfec9bb24bed078e2bf6d8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write082.json.gz",
+      "archive": "scale-memory-layout-20261205/write078.json.gz",
+      "bytes": 22176,
+      "sha256": "d6514e0bf844f1c642efc17e101aeca02d7f18a72c4431b995d1be648c3842c6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write083.json.gz",
+      "archive": "scale-memory-layout-20261205/write079.json.gz",
+      "bytes": 21839,
+      "sha256": "4f870d50c120cfc8452f02c4343dd67f60e73858d5cfec9bb24bed078e2bf6d8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write084.json.gz",
+      "archive": "scale-memory-layout-20261205/write084.json.gz",
+      "bytes": 22267,
+      "sha256": "e87a7bb6bb554993b3896f264cd0bf8c7c2d6b5a3d3cea176b41288e698d4bff",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write085.json.gz",
+      "archive": "scale-memory-layout-20261205/write079.json.gz",
+      "bytes": 21839,
+      "sha256": "4f870d50c120cfc8452f02c4343dd67f60e73858d5cfec9bb24bed078e2bf6d8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write086.json.gz",
+      "archive": "scale-memory-layout-20261205/write086.json.gz",
+      "bytes": 21839,
+      "sha256": "8aceaa2acf512672eb2c70838948fb9af6e5ab1550793d8270c2a9112af7bb02",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write087.json.gz",
+      "archive": "scale-memory-layout-20261205/write079.json.gz",
+      "bytes": 21839,
+      "sha256": "4f870d50c120cfc8452f02c4343dd67f60e73858d5cfec9bb24bed078e2bf6d8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write088.json.gz",
+      "archive": "scale-memory-layout-20261205/write086.json.gz",
+      "bytes": 21839,
+      "sha256": "8aceaa2acf512672eb2c70838948fb9af6e5ab1550793d8270c2a9112af7bb02",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write089.json.gz",
+      "archive": "scale-memory-layout-20261205/write079.json.gz",
+      "bytes": 21839,
+      "sha256": "4f870d50c120cfc8452f02c4343dd67f60e73858d5cfec9bb24bed078e2bf6d8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write090.json.gz",
+      "archive": "scale-memory-layout-20261205/write090.json.gz",
+      "bytes": 21717,
+      "sha256": "e4f5df71aeb43cd176f1543c7ca60cfedd56e54467c5424ae89e96f5e474d726",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write091.json.gz",
+      "archive": "scale-memory-layout-20261205/write091.json.gz",
+      "bytes": 21628,
+      "sha256": "aa0f7f3a22043d9402f07b93f2c7e685a6701a81b266f3d9d721880e7737b8f2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write092.json.gz",
+      "archive": "scale-memory-layout-20261205/write090.json.gz",
+      "bytes": 21717,
+      "sha256": "e4f5df71aeb43cd176f1543c7ca60cfedd56e54467c5424ae89e96f5e474d726",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write093.json.gz",
+      "archive": "scale-memory-layout-20261205/write091.json.gz",
+      "bytes": 21628,
+      "sha256": "aa0f7f3a22043d9402f07b93f2c7e685a6701a81b266f3d9d721880e7737b8f2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write094.json.gz",
+      "archive": "scale-memory-layout-20261205/write090.json.gz",
+      "bytes": 21717,
+      "sha256": "e4f5df71aeb43cd176f1543c7ca60cfedd56e54467c5424ae89e96f5e474d726",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write095.json.gz",
+      "archive": "scale-memory-layout-20261205/write091.json.gz",
+      "bytes": 21628,
+      "sha256": "aa0f7f3a22043d9402f07b93f2c7e685a6701a81b266f3d9d721880e7737b8f2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write096.json.gz",
+      "archive": "scale-memory-layout-20261205/write096.json.gz",
+      "bytes": 41635,
+      "sha256": "8d4fa3e1180b925961225789f431d9e12c88df9b1cdfa50b967e001d96453e40",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write097.json.gz",
+      "archive": "scale-memory-layout-20261205/write097.json.gz",
+      "bytes": 41319,
+      "sha256": "9b04257bd6cddc9ad335dba54a845a74139fad712b1b3ff6be0b11f6ddd9cb85",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write098.json.gz",
+      "archive": "scale-memory-layout-20261205/write096.json.gz",
+      "bytes": 41635,
+      "sha256": "8d4fa3e1180b925961225789f431d9e12c88df9b1cdfa50b967e001d96453e40",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write099.json.gz",
+      "archive": "scale-memory-layout-20261205/write097.json.gz",
+      "bytes": 41319,
+      "sha256": "9b04257bd6cddc9ad335dba54a845a74139fad712b1b3ff6be0b11f6ddd9cb85",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write100.json.gz",
+      "archive": "scale-memory-layout-20261205/write096.json.gz",
+      "bytes": 41635,
+      "sha256": "8d4fa3e1180b925961225789f431d9e12c88df9b1cdfa50b967e001d96453e40",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write101.json.gz",
+      "archive": "scale-memory-layout-20261205/write097.json.gz",
+      "bytes": 41319,
+      "sha256": "9b04257bd6cddc9ad335dba54a845a74139fad712b1b3ff6be0b11f6ddd9cb85",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write102.json.gz",
+      "archive": "scale-memory-layout-20261205/write102.json.gz",
+      "bytes": 42796,
+      "sha256": "e60c7a6990a816768c3a7fee606b40f53d053f23e9ec27b7926558336902d3f8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write103.json.gz",
+      "archive": "scale-memory-layout-20261205/write103.json.gz",
+      "bytes": 42423,
+      "sha256": "da3cbaa147555fa0646953c04084ba2e67f848fbe724322034d7ed2a5c267d30",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write104.json.gz",
+      "archive": "scale-memory-layout-20261205/write102.json.gz",
+      "bytes": 42796,
+      "sha256": "e60c7a6990a816768c3a7fee606b40f53d053f23e9ec27b7926558336902d3f8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write105.json.gz",
+      "archive": "scale-memory-layout-20261205/write103.json.gz",
+      "bytes": 42423,
+      "sha256": "da3cbaa147555fa0646953c04084ba2e67f848fbe724322034d7ed2a5c267d30",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write106.json.gz",
+      "archive": "scale-memory-layout-20261205/write102.json.gz",
+      "bytes": 42796,
+      "sha256": "e60c7a6990a816768c3a7fee606b40f53d053f23e9ec27b7926558336902d3f8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write107.json.gz",
+      "archive": "scale-memory-layout-20261205/write103.json.gz",
+      "bytes": 42423,
+      "sha256": "da3cbaa147555fa0646953c04084ba2e67f848fbe724322034d7ed2a5c267d30",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write108.json.gz",
+      "archive": "scale-memory-layout-20261205/write108.json.gz",
+      "bytes": 43010,
+      "sha256": "ccf51a99befe5cb278932c0f100493de942fe89fc281ac7497257c0903c9aa8d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write109.json.gz",
+      "archive": "scale-memory-layout-20261205/write103.json.gz",
+      "bytes": 42423,
+      "sha256": "da3cbaa147555fa0646953c04084ba2e67f848fbe724322034d7ed2a5c267d30",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write110.json.gz",
+      "archive": "scale-memory-layout-20261205/write110.json.gz",
+      "bytes": 42155,
+      "sha256": "ec35058d75d372a17a2a24e4b988d0458066f1f72583dcbd2f8c3df5390beb31",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write111.json.gz",
+      "archive": "scale-memory-layout-20261205/write103.json.gz",
+      "bytes": 42423,
+      "sha256": "da3cbaa147555fa0646953c04084ba2e67f848fbe724322034d7ed2a5c267d30",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write112.json.gz",
+      "archive": "scale-memory-layout-20261205/write110.json.gz",
+      "bytes": 42155,
+      "sha256": "ec35058d75d372a17a2a24e4b988d0458066f1f72583dcbd2f8c3df5390beb31",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write113.json.gz",
+      "archive": "scale-memory-layout-20261205/write103.json.gz",
+      "bytes": 42423,
+      "sha256": "da3cbaa147555fa0646953c04084ba2e67f848fbe724322034d7ed2a5c267d30",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write114.json.gz",
+      "archive": "scale-memory-layout-20261205/write114.json.gz",
+      "bytes": 41774,
+      "sha256": "85c30caab5969b223985e1c91c1c738ac0441cac8aa787a72381ad9e15302f5c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write115.json.gz",
+      "archive": "scale-memory-layout-20261205/write115.json.gz",
+      "bytes": 41924,
+      "sha256": "c4895075b0e1c5ded1d3b297e0de4d3b67ab29ede75852dd64e96ba069853cdc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write116.json.gz",
+      "archive": "scale-memory-layout-20261205/write114.json.gz",
+      "bytes": 41774,
+      "sha256": "85c30caab5969b223985e1c91c1c738ac0441cac8aa787a72381ad9e15302f5c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write117.json.gz",
+      "archive": "scale-memory-layout-20261205/write115.json.gz",
+      "bytes": 41924,
+      "sha256": "c4895075b0e1c5ded1d3b297e0de4d3b67ab29ede75852dd64e96ba069853cdc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write118.json.gz",
+      "archive": "scale-memory-layout-20261205/write114.json.gz",
+      "bytes": 41774,
+      "sha256": "85c30caab5969b223985e1c91c1c738ac0441cac8aa787a72381ad9e15302f5c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write119.json.gz",
+      "archive": "scale-memory-layout-20261205/write115.json.gz",
+      "bytes": 41924,
+      "sha256": "c4895075b0e1c5ded1d3b297e0de4d3b67ab29ede75852dd64e96ba069853cdc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write120.json.gz",
+      "archive": "scale-memory-layout-20261205/write120.json.gz",
+      "bytes": 46057,
+      "sha256": "06267501570a50a03057adcb33f60cd425baa8b287cd026e5862a6ad0b5a180e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write121.json.gz",
+      "archive": "scale-memory-layout-20261205/write121.json.gz",
+      "bytes": 45752,
+      "sha256": "a0b14016f07b13f589f033c86052e3cabc74a2629e03c644addd73ceab5bd20b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write122.json.gz",
+      "archive": "scale-memory-layout-20261205/write120.json.gz",
+      "bytes": 46057,
+      "sha256": "06267501570a50a03057adcb33f60cd425baa8b287cd026e5862a6ad0b5a180e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write123.json.gz",
+      "archive": "scale-memory-layout-20261205/write121.json.gz",
+      "bytes": 45752,
+      "sha256": "a0b14016f07b13f589f033c86052e3cabc74a2629e03c644addd73ceab5bd20b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write124.json.gz",
+      "archive": "scale-memory-layout-20261205/write120.json.gz",
+      "bytes": 46057,
+      "sha256": "06267501570a50a03057adcb33f60cd425baa8b287cd026e5862a6ad0b5a180e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write125.json.gz",
+      "archive": "scale-memory-layout-20261205/write121.json.gz",
+      "bytes": 45752,
+      "sha256": "a0b14016f07b13f589f033c86052e3cabc74a2629e03c644addd73ceab5bd20b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write126.json.gz",
+      "archive": "scale-memory-layout-20261205/write126.json.gz",
+      "bytes": 47408,
+      "sha256": "9115305445f3ef7b854b45e2b003980e4c5290c82a00f5ab7db82462b5a0b9aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write127.json.gz",
+      "archive": "scale-memory-layout-20261205/write127.json.gz",
+      "bytes": 47131,
+      "sha256": "8f5159b2f90927aeafc332fa02b4d50b411707298a9fb98fb7c7507633256173",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write128.json.gz",
+      "archive": "scale-memory-layout-20261205/write126.json.gz",
+      "bytes": 47408,
+      "sha256": "9115305445f3ef7b854b45e2b003980e4c5290c82a00f5ab7db82462b5a0b9aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write129.json.gz",
+      "archive": "scale-memory-layout-20261205/write127.json.gz",
+      "bytes": 47131,
+      "sha256": "8f5159b2f90927aeafc332fa02b4d50b411707298a9fb98fb7c7507633256173",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write130.json.gz",
+      "archive": "scale-memory-layout-20261205/write126.json.gz",
+      "bytes": 47408,
+      "sha256": "9115305445f3ef7b854b45e2b003980e4c5290c82a00f5ab7db82462b5a0b9aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write131.json.gz",
+      "archive": "scale-memory-layout-20261205/write127.json.gz",
+      "bytes": 47131,
+      "sha256": "8f5159b2f90927aeafc332fa02b4d50b411707298a9fb98fb7c7507633256173",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write132.json.gz",
+      "archive": "scale-memory-layout-20261205/write132.json.gz",
+      "bytes": 47694,
+      "sha256": "a293c52b3c6ecf303d5252a6ef54517659abf311fad3b5bed212b3671884c4ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write133.json.gz",
+      "archive": "scale-memory-layout-20261205/write127.json.gz",
+      "bytes": 47131,
+      "sha256": "8f5159b2f90927aeafc332fa02b4d50b411707298a9fb98fb7c7507633256173",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write134.json.gz",
+      "archive": "scale-memory-layout-20261205/write134.json.gz",
+      "bytes": 46664,
+      "sha256": "7be011bcd900d9693356bc3824e82814cccf908c34368864940d49d2a61f87c2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write135.json.gz",
+      "archive": "scale-memory-layout-20261205/write127.json.gz",
+      "bytes": 47131,
+      "sha256": "8f5159b2f90927aeafc332fa02b4d50b411707298a9fb98fb7c7507633256173",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write136.json.gz",
+      "archive": "scale-memory-layout-20261205/write134.json.gz",
+      "bytes": 46664,
+      "sha256": "7be011bcd900d9693356bc3824e82814cccf908c34368864940d49d2a61f87c2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write137.json.gz",
+      "archive": "scale-memory-layout-20261205/write127.json.gz",
+      "bytes": 47131,
+      "sha256": "8f5159b2f90927aeafc332fa02b4d50b411707298a9fb98fb7c7507633256173",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write138.json.gz",
+      "archive": "scale-memory-layout-20261205/write138.json.gz",
+      "bytes": 46195,
+      "sha256": "0f3e423104578d18bd6f58f34cee0a823e7ed0668e0de19847f9130cd8e74849",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write139.json.gz",
+      "archive": "scale-memory-layout-20261205/write139.json.gz",
+      "bytes": 46512,
+      "sha256": "6770d28fa97871ae47fc46d09c072a2dea7bb7face68eb3100886a1040d5934d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write140.json.gz",
+      "archive": "scale-memory-layout-20261205/write138.json.gz",
+      "bytes": 46195,
+      "sha256": "0f3e423104578d18bd6f58f34cee0a823e7ed0668e0de19847f9130cd8e74849",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write141.json.gz",
+      "archive": "scale-memory-layout-20261205/write139.json.gz",
+      "bytes": 46512,
+      "sha256": "6770d28fa97871ae47fc46d09c072a2dea7bb7face68eb3100886a1040d5934d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write142.json.gz",
+      "archive": "scale-memory-layout-20261205/write138.json.gz",
+      "bytes": 46195,
+      "sha256": "0f3e423104578d18bd6f58f34cee0a823e7ed0668e0de19847f9130cd8e74849",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write143.json.gz",
+      "archive": "scale-memory-layout-20261205/write139.json.gz",
+      "bytes": 46512,
+      "sha256": "6770d28fa97871ae47fc46d09c072a2dea7bb7face68eb3100886a1040d5934d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write144.json.gz",
+      "archive": "scale-memory-layout-20261205/write144.json.gz",
+      "bytes": 82358,
+      "sha256": "962a44e768bbb10505eca2e83251eec705ffb5ba660f2dfa0cda4b1419133504",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write145.json.gz",
+      "archive": "scale-memory-layout-20261205/write145.json.gz",
+      "bytes": 83599,
+      "sha256": "afd7c5d29af5d1f12cee0535e22516c1b8540dfa8bf36f84ce0e11dcfebb84bd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write146.json.gz",
+      "archive": "scale-memory-layout-20261205/write144.json.gz",
+      "bytes": 82358,
+      "sha256": "962a44e768bbb10505eca2e83251eec705ffb5ba660f2dfa0cda4b1419133504",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write147.json.gz",
+      "archive": "scale-memory-layout-20261205/write145.json.gz",
+      "bytes": 83599,
+      "sha256": "afd7c5d29af5d1f12cee0535e22516c1b8540dfa8bf36f84ce0e11dcfebb84bd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write148.json.gz",
+      "archive": "scale-memory-layout-20261205/write144.json.gz",
+      "bytes": 82358,
+      "sha256": "962a44e768bbb10505eca2e83251eec705ffb5ba660f2dfa0cda4b1419133504",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write149.json.gz",
+      "archive": "scale-memory-layout-20261205/write145.json.gz",
+      "bytes": 83599,
+      "sha256": "afd7c5d29af5d1f12cee0535e22516c1b8540dfa8bf36f84ce0e11dcfebb84bd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write150.json.gz",
+      "archive": "scale-memory-layout-20261205/write150.json.gz",
+      "bytes": 86277,
+      "sha256": "840d4cc8cc268fdd51966d5c4d851b98b231013db52737f659ea0f6620bfc4dd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write151.json.gz",
+      "archive": "scale-memory-layout-20261205/write151.json.gz",
+      "bytes": 85985,
+      "sha256": "5b0a5e639dadfce1b68fcc255abee405dcef10a9440ad542d5a6b3210551f223",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write152.json.gz",
+      "archive": "scale-memory-layout-20261205/write150.json.gz",
+      "bytes": 86277,
+      "sha256": "840d4cc8cc268fdd51966d5c4d851b98b231013db52737f659ea0f6620bfc4dd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write153.json.gz",
+      "archive": "scale-memory-layout-20261205/write151.json.gz",
+      "bytes": 85985,
+      "sha256": "5b0a5e639dadfce1b68fcc255abee405dcef10a9440ad542d5a6b3210551f223",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write154.json.gz",
+      "archive": "scale-memory-layout-20261205/write150.json.gz",
+      "bytes": 86277,
+      "sha256": "840d4cc8cc268fdd51966d5c4d851b98b231013db52737f659ea0f6620bfc4dd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write155.json.gz",
+      "archive": "scale-memory-layout-20261205/write151.json.gz",
+      "bytes": 85985,
+      "sha256": "5b0a5e639dadfce1b68fcc255abee405dcef10a9440ad542d5a6b3210551f223",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write156.json.gz",
+      "archive": "scale-memory-layout-20261205/write156.json.gz",
+      "bytes": 86574,
+      "sha256": "333a5b10f64aa717bc5a903930a9c101d294e870768e3fdc218bc5d5bc2d8e59",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write157.json.gz",
+      "archive": "scale-memory-layout-20261205/write151.json.gz",
+      "bytes": 85985,
+      "sha256": "5b0a5e639dadfce1b68fcc255abee405dcef10a9440ad542d5a6b3210551f223",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write158.json.gz",
+      "archive": "scale-memory-layout-20261205/write158.json.gz",
+      "bytes": 83695,
+      "sha256": "f78a7dae2ecbfa6c5aa4437d439add496987932c766808daf1ec5d8b296a76f3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write159.json.gz",
+      "archive": "scale-memory-layout-20261205/write151.json.gz",
+      "bytes": 85985,
+      "sha256": "5b0a5e639dadfce1b68fcc255abee405dcef10a9440ad542d5a6b3210551f223",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write160.json.gz",
+      "archive": "scale-memory-layout-20261205/write158.json.gz",
+      "bytes": 83695,
+      "sha256": "f78a7dae2ecbfa6c5aa4437d439add496987932c766808daf1ec5d8b296a76f3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write161.json.gz",
+      "archive": "scale-memory-layout-20261205/write151.json.gz",
+      "bytes": 85985,
+      "sha256": "5b0a5e639dadfce1b68fcc255abee405dcef10a9440ad542d5a6b3210551f223",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write162.json.gz",
+      "archive": "scale-memory-layout-20261205/write162.json.gz",
+      "bytes": 82734,
+      "sha256": "5a634ae0e610ce1e620cdb1a433efd4d9af672f9fad3fb00e0bc58d640a00141",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write163.json.gz",
+      "archive": "scale-memory-layout-20261205/write163.json.gz",
+      "bytes": 84777,
+      "sha256": "836ddc753ea2173d2a38ba3107d21e850556e63393bad0d6eff3c844f359b79a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write164.json.gz",
+      "archive": "scale-memory-layout-20261205/write162.json.gz",
+      "bytes": 82734,
+      "sha256": "5a634ae0e610ce1e620cdb1a433efd4d9af672f9fad3fb00e0bc58d640a00141",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write165.json.gz",
+      "archive": "scale-memory-layout-20261205/write163.json.gz",
+      "bytes": 84777,
+      "sha256": "836ddc753ea2173d2a38ba3107d21e850556e63393bad0d6eff3c844f359b79a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write166.json.gz",
+      "archive": "scale-memory-layout-20261205/write162.json.gz",
+      "bytes": 82734,
+      "sha256": "5a634ae0e610ce1e620cdb1a433efd4d9af672f9fad3fb00e0bc58d640a00141",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write167.json.gz",
+      "archive": "scale-memory-layout-20261205/write163.json.gz",
+      "bytes": 84777,
+      "sha256": "836ddc753ea2173d2a38ba3107d21e850556e63393bad0d6eff3c844f359b79a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write168.json.gz",
+      "archive": "scale-memory-layout-20261205/write168.json.gz",
+      "bytes": 91851,
+      "sha256": "6efd82d54f0a375a0bb8d3ca98f7aa6a6b956aa430f15aa60cb80ad0c56d1a1d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write169.json.gz",
+      "archive": "scale-memory-layout-20261205/write169.json.gz",
+      "bytes": 93507,
+      "sha256": "e41db48410ca9cc24662616ca327a73647c94b2e84c66f92407fb8b1d9ddec35",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write170.json.gz",
+      "archive": "scale-memory-layout-20261205/write168.json.gz",
+      "bytes": 91851,
+      "sha256": "6efd82d54f0a375a0bb8d3ca98f7aa6a6b956aa430f15aa60cb80ad0c56d1a1d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write171.json.gz",
+      "archive": "scale-memory-layout-20261205/write169.json.gz",
+      "bytes": 93507,
+      "sha256": "e41db48410ca9cc24662616ca327a73647c94b2e84c66f92407fb8b1d9ddec35",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write172.json.gz",
+      "archive": "scale-memory-layout-20261205/write168.json.gz",
+      "bytes": 91851,
+      "sha256": "6efd82d54f0a375a0bb8d3ca98f7aa6a6b956aa430f15aa60cb80ad0c56d1a1d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write173.json.gz",
+      "archive": "scale-memory-layout-20261205/write169.json.gz",
+      "bytes": 93507,
+      "sha256": "e41db48410ca9cc24662616ca327a73647c94b2e84c66f92407fb8b1d9ddec35",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write174.json.gz",
+      "archive": "scale-memory-layout-20261205/write174.json.gz",
+      "bytes": 96470,
+      "sha256": "159f0a357f844530391e07f4d62b36c39530504f81ad83a0dda8e6b6cc7d7614",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write175.json.gz",
+      "archive": "scale-memory-layout-20261205/write175.json.gz",
+      "bytes": 96112,
+      "sha256": "14b64ea820c3381ea594b6563a54e9b3cb5237b63208ac412f2cdb13891362ed",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write176.json.gz",
+      "archive": "scale-memory-layout-20261205/write174.json.gz",
+      "bytes": 96470,
+      "sha256": "159f0a357f844530391e07f4d62b36c39530504f81ad83a0dda8e6b6cc7d7614",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write177.json.gz",
+      "archive": "scale-memory-layout-20261205/write175.json.gz",
+      "bytes": 96112,
+      "sha256": "14b64ea820c3381ea594b6563a54e9b3cb5237b63208ac412f2cdb13891362ed",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write178.json.gz",
+      "archive": "scale-memory-layout-20261205/write174.json.gz",
+      "bytes": 96470,
+      "sha256": "159f0a357f844530391e07f4d62b36c39530504f81ad83a0dda8e6b6cc7d7614",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write179.json.gz",
+      "archive": "scale-memory-layout-20261205/write175.json.gz",
+      "bytes": 96112,
+      "sha256": "14b64ea820c3381ea594b6563a54e9b3cb5237b63208ac412f2cdb13891362ed",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write180.json.gz",
+      "archive": "scale-memory-layout-20261205/write180.json.gz",
+      "bytes": 96836,
+      "sha256": "2698cef59b5d5eaaad51bbfc839a97ea853b3b4e296b91e3ac99869fbce2645c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write181.json.gz",
+      "archive": "scale-memory-layout-20261205/write175.json.gz",
+      "bytes": 96112,
+      "sha256": "14b64ea820c3381ea594b6563a54e9b3cb5237b63208ac412f2cdb13891362ed",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write182.json.gz",
+      "archive": "scale-memory-layout-20261205/write182.json.gz",
+      "bytes": 93285,
+      "sha256": "ce78ca7b912ed34d5bdc181a27ea8b3790bcab45c61920ad82acce778a7020e6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write183.json.gz",
+      "archive": "scale-memory-layout-20261205/write175.json.gz",
+      "bytes": 96112,
+      "sha256": "14b64ea820c3381ea594b6563a54e9b3cb5237b63208ac412f2cdb13891362ed",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write184.json.gz",
+      "archive": "scale-memory-layout-20261205/write182.json.gz",
+      "bytes": 93285,
+      "sha256": "ce78ca7b912ed34d5bdc181a27ea8b3790bcab45c61920ad82acce778a7020e6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write185.json.gz",
+      "archive": "scale-memory-layout-20261205/write175.json.gz",
+      "bytes": 96112,
+      "sha256": "14b64ea820c3381ea594b6563a54e9b3cb5237b63208ac412f2cdb13891362ed",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write186.json.gz",
+      "archive": "scale-memory-layout-20261205/write186.json.gz",
+      "bytes": 92253,
+      "sha256": "ee937a32fba50d0365bb3d9d139a58ec2071d84c6664948294f417d9915d139d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write187.json.gz",
+      "archive": "scale-memory-layout-20261205/write187.json.gz",
+      "bytes": 94791,
+      "sha256": "71965c5950d161f008acbfa596553da9497bb758fe4f61a445a736e70cf909bb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write188.json.gz",
+      "archive": "scale-memory-layout-20261205/write186.json.gz",
+      "bytes": 92253,
+      "sha256": "ee937a32fba50d0365bb3d9d139a58ec2071d84c6664948294f417d9915d139d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write189.json.gz",
+      "archive": "scale-memory-layout-20261205/write187.json.gz",
+      "bytes": 94791,
+      "sha256": "71965c5950d161f008acbfa596553da9497bb758fe4f61a445a736e70cf909bb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write190.json.gz",
+      "archive": "scale-memory-layout-20261205/write186.json.gz",
+      "bytes": 92253,
+      "sha256": "ee937a32fba50d0365bb3d9d139a58ec2071d84c6664948294f417d9915d139d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-20261205/write191.json.gz",
+      "archive": "scale-memory-layout-20261205/write187.json.gz",
+      "bytes": 94791,
+      "sha256": "71965c5950d161f008acbfa596553da9497bb758fe4f61a445a736e70cf909bb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-audit-v2-20261205/audit-execution.log",
+      "archive": "scale-memory-layout-audit-v2-20261205/audit-execution.log",
+      "bytes": 1003,
+      "sha256": "5ca96dcecb4782c08776245dc354c015e27a3bcce8add5fc89cc85f0751b05dc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "scale-memory-layout-audit-v2-20261205/audit-job-state.json",
+      "archive": "scale-memory-layout-audit-v2-20261205/audit-job-state.json",
+      "bytes": 968,
+      "sha256": "df4287af8d844a9fb7d1a38220a4ef315a593a4c6059351a94fdbc1a88979531",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
