@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "winograd-output-oracle-20261205/report.json",
+      "archive": "winograd-output-oracle-20261205/report.json.gz",
+      "source_sha256": "64b1737169238e31ca6bb96748db6ed27031dc5b3f15567eb1e8e7dd6ee53142",
+      "payload_sha256": "64b1737169238e31ca6bb96748db6ed27031dc5b3f15567eb1e8e7dd6ee53142",
+      "archive_sha256": "325bcc51b8c24dde6e8eb8c84836749bc9a8e9286ee03c90a557331cde448c97",
+      "source_bytes": 677367,
+      "payload_bytes": 677367,
+      "archive_bytes": 18620,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "68cf105f2a35be0e909cd0a09f4c8638bee2a414",
+        "dirty": false
+      }
+    },
+    {
+      "source": "winograd-output-oracle-audit-20261205/report.json",
+      "archive": "winograd-output-oracle-audit-20261205/report.json.gz",
+      "source_sha256": "3efb22e65e955e720beef85edf53e5fee0bd8f3ab7451b9674da7baf2a8d7ed2",
+      "payload_sha256": "3efb22e65e955e720beef85edf53e5fee0bd8f3ab7451b9674da7baf2a8d7ed2",
+      "archive_sha256": "cb1833354accfa3de16efbc39cf543cffa94915426f0af6b28b04e8b88006618",
+      "source_bytes": 5207,
+      "payload_bytes": 5207,
+      "archive_bytes": 825,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "3340274bfaf8d3fa7af210f5d2de87f20ba4000a",
+        "dirty": false
+      }
+    },
+    {
+      "source": "winograd-tile-basis-20261205/report.json",
+      "archive": "winograd-tile-basis-20261205/report.json.gz",
+      "source_sha256": "dc0d53a2b8e74dd904080f6a29c4ad1e02a7fa786ade36d543c62290c28c80ed",
+      "payload_sha256": "dc0d53a2b8e74dd904080f6a29c4ad1e02a7fa786ade36d543c62290c28c80ed",
+      "archive_sha256": "3f534e3d27e68aaf314637447cf2c988c84e1aaf1f91956bfcb4003443531203",
+      "source_bytes": 183781,
+      "payload_bytes": 183781,
+      "archive_bytes": 9391,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "9c25e8ce11c3197eb457c6068dcf60944baa15b2",
+        "dirty": false
+      }
+    },
+    {
+      "source": "winograd-tile-basis-audit-20261205/report.json",
+      "archive": "winograd-tile-basis-audit-20261205/report.json.gz",
+      "source_sha256": "a5a525c36d53b68534e2b16bbdf42292c306348ce4ea1767ac0ad1f1e430a191",
+      "payload_sha256": "a5a525c36d53b68534e2b16bbdf42292c306348ce4ea1767ac0ad1f1e430a191",
+      "archive_sha256": "f929df3fc167a10c794df486a70f1a3e3624606e728dda44eb44a0907a809716",
+      "source_bytes": 5156,
+      "payload_bytes": 5156,
+      "archive_bytes": 824,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "3340274bfaf8d3fa7af210f5d2de87f20ba4000a",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
