@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "spatial-affine-winograd-20261205/report.json",
+      "archive": "spatial-affine-winograd-20261205/report.json.gz",
+      "source_sha256": "b7f5c96b550e1bb7721f5ddc8d67c9d01d533a9076c2c63f05a908b46b341e32",
+      "payload_sha256": "b7f5c96b550e1bb7721f5ddc8d67c9d01d533a9076c2c63f05a908b46b341e32",
+      "archive_sha256": "aac00fb77c249692d2b416c7420b7a8c74651235bb3b080e1c30a582252159f7",
+      "source_bytes": 9386131,
+      "payload_bytes": 9386131,
+      "archive_bytes": 130399,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "52f1acd61d30ef30c66cb2ed7f1daa9c6a69aede",
+        "dirty": false
+      }
+    },
+    {
+      "source": "spatial-affine-winograd-audit-20261205/report.json",
+      "archive": "spatial-affine-winograd-audit-20261205/report.json.gz",
+      "source_sha256": "f348dd215a3ee9ffa5fcdef112877b2abba1ea1851dfb8b4d5cca64a2a7a1a04",
+      "payload_sha256": "f348dd215a3ee9ffa5fcdef112877b2abba1ea1851dfb8b4d5cca64a2a7a1a04",
+      "archive_sha256": "f876c19ff2d07d894d04dc3550e89ecd3b68bbfcbeaa251eb5f698f351b2bc05",
+      "source_bytes": 3294990,
+      "payload_bytes": 3294990,
+      "archive_bytes": 39871,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "7bb386e1e852e6e6c367bb75d0b2d4de13c32979",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
