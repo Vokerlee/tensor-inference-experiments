@@ -500,3 +500,18 @@ strongly worse. [All controls, choices and independent checks](../../reports/202
 are retained; no full-network or energy advantage is established. Source-only
 SSE is a useful comparator; this weighted variant is not supported as a leading
 optimization by the current gate.
+
+
+## Producer stripes and stronger local-memory controls —5 December
+
+The [current producer-stripe replay](../../reports/2026-12-05-producer-stripe-receiver.md)
+retains all48 frozen operators and270 matched integer/FP32 frontend records.
+All old coordinate products and encoded reference outputs match; known early
+inverse controls change local outputs by less than9e-7 of the existing
+quantization-error norm on the two captures. This is neither bit identity nor
+new full-network quality evidence. A hypothetical C/O1024 cohort admits an
+FP32 stripe frontend under2MiB argument/result budgets, charging8×source rereads
+and1.5×inverse/accumulation additions. Original-order stripes also fit but read
+more. Shared encoded source, stronger raw/post-transform controls and physical
+bank/codec/weight/result costs must be compared before attributing savings to
+integer arithmetic or source compression alone.
