@@ -7,6 +7,11 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from winograd_column_lifetime import Geometry, footprint, inverse_columns
+from array_evidence_audit import array_identity
+from exact_dyadic_packing import normalize_integer
+from probe_winograd_column_lifetime import check_output
+from producer_exact_winograd import execute_codes, prepare_source
+from winograd_precision_control import coefficients
 
 
 def test_storage_components_and_source_format_are_explicit():
@@ -60,3 +65,23 @@ def test_reject_invalid_geometry_or_product_shape():
         inverse_columns(
             lambda *a: np.zeros((2, 2), np.float64), groups=1, windows=2, outputs=2
         )
+
+
+@pytest.mark.parametrize("zeros", [False, True])
+def test_complete_scaled_group_and_n_panel_replay(zeros):
+    rng = np.random.default_rng(16)
+    patches = rng.normal(size=(2, 257, 6, 6)).astype(np.float32)
+    if zeros:
+        patches[:] = 0
+    weights = rng.normal(size=(129, 257, 3, 3)).astype(np.float32)
+    bias = rng.normal(size=129).astype(np.float32)
+    source = prepare_source(patches)
+    expanded = np.broadcast_to(source.exponents[None], (16, *source.exponents.shape))
+    code, exponents, _ = normalize_integer(source.codes, expanded)
+    _, kernel = coefficients(source.grid.reconstructed().numpy(), weights)
+    expected, _ = execute_codes(code, exponents, kernel, bias)
+    actual, products = check_output(
+        patches, weights, bias, dict(output_identity=array_identity(expected))
+    )
+    np.testing.assert_array_equal(actual, expected)
+    assert len(products) == 16 * 2 * 2
