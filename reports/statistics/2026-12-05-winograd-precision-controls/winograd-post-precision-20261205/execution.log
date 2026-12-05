@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/probe_winograd_precision_control.py", line 191, in <module>
+    main()
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/probe_winograd_precision_control.py", line 141, in main
+    np.testing.assert_array_equal(
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 69886 / 262144 (26.7%)
+First 5 mismatches are at indices:
+ [0, 0, 0, 1]: -1.22248113155365 (ACTUAL), -1.2224810123443604 (DESIRED)
+ [0, 0, 0, 3]: -1.5668127536773682 (ACTUAL), -1.5668128728866577 (DESIRED)
+ [0, 0, 1, 1]: -0.17966850101947784 (ACTUAL), -0.17966851592063904 (DESIRED)
+ [0, 0, 1, 3]: 0.14854519069194794 (ACTUAL), 0.14854520559310913 (DESIRED)
+ [0, 0, 2, 3]: 0.180998757481575 (ACTUAL), 0.1809987723827362 (DESIRED)
+Max absolute difference among violations: 9.536743e-07
+Max relative difference among violations: 0.00666667
+ ACTUAL: array([[[[-2.139765e-02, -1.222481e+00, -1.498546e+00, -1.566813e+00],
+         [-5.867641e-01, -1.796685e-01, -3.426150e-01,  1.485452e-01],
+         [-7.108730e-02,  3.367108e-01, -6.909543e-02,  1.809988e-01],...
+ DESIRED: array([[[[-2.139765e-02, -1.222481e+00, -1.498546e+00, -1.566813e+00],
+         [-5.867641e-01, -1.796685e-01, -3.426150e-01,  1.485452e-01],
+         [-7.108730e-02,  3.367108e-01, -6.909543e-02,  1.809988e-01],...

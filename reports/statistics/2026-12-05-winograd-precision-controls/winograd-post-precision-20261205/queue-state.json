@@ -1,0 +1,47 @@
+{
+  "status": "failed",
+  "source_commit": "47ce2d2bf23326a7e4c49202c9a7ed89dee0d816",
+  "created_at": "2026-12-05T15:52:53.241240+00:00",
+  "jobs": [
+    {
+      "label": "probe",
+      "status": "failed",
+      "started_at": "2026-12-05T15:52:53.271969+00:00",
+      "unit": "phd-post-precision-probe-20261205",
+      "output": "results/winograd-post-precision-20261205",
+      "report": "results/winograd-post-precision-20261205/report.json",
+      "command": [
+        "systemd-run",
+        "--user",
+        "--quiet",
+        "--scope",
+        "--unit=phd-post-precision-probe-20261205",
+        "-p",
+        "MemoryMax=1800M",
+        "-p",
+        "MemoryHigh=1500M",
+        "-p",
+        "MemorySwapMax=0",
+        "-p",
+        "CPUQuota=200%",
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        "OMP_NUM_THREADS=2",
+        ".venv/bin/python",
+        "scripts/probe_winograd_precision_control.py",
+        "--source",
+        "results/spatial-winograd-digits-20261205/report.json",
+        "--regional",
+        "results/spatial-linear-linear-quality-20261205/report.json",
+        "--output",
+        "results/winograd-post-precision-20261205"
+      ],
+      "log": "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/winograd-post-precision-probe.log",
+      "pid": 609992,
+      "returncode": 1,
+      "finished_at": "2026-12-05T15:52:55.708054+00:00"
+    }
+  ],
+  "failure": "AssertionError(('probe', 1))",
+  "finished_at": "2026-12-05T15:52:55.708618+00:00"
+}
