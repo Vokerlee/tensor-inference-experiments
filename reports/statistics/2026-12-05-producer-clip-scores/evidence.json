@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "producer-clip-audit-20261205/execution.log",
+      "archive": "producer-clip-audit-20261205/execution.log",
+      "bytes": 1493,
+      "kind": "supplement",
+      "sha256": "2303eae50dd2ff441520e5d9a6a943e6dfa7710ab1315f0f36d18bed3c2a12fe"
+    },
+    {
+      "source": "producer-clip-audit-20261205/job-state.json",
+      "archive": "producer-clip-audit-20261205/job-state.json",
+      "bytes": 820,
+      "kind": "supplement",
+      "sha256": "fe5f0255870c204000ea1eab056ea9c5e6dbc5626b0b570a8e5c190d26e4f3af"
+    },
+    {
+      "source": "producer-clip-scores-20261205/execution.log",
+      "archive": "producer-clip-scores-20261205/execution.log",
+      "bytes": 2596,
+      "kind": "supplement",
+      "sha256": "750461574d83a74c5af31811da65793f815322f41833372044017da9253c7d1d"
+    },
+    {
+      "source": "producer-clip-scores-20261205/job-state.json",
+      "archive": "producer-clip-scores-20261205/job-state.json",
+      "bytes": 824,
+      "kind": "supplement",
+      "sha256": "a5937faa4a96d6e6d62d7d8b804acfa03347df98b8c542d47b0a0a6997e50f02"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator000.npz",
+      "archive": "producer-clip-scores-20261205/operator000.npz",
+      "bytes": 17266,
+      "kind": "referenced-array",
+      "sha256": "d0a0b370f925e3a2e1b34acfbee5547e7f3576504741391575a271bf8c4c3c5f"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator001.npz",
+      "archive": "producer-clip-scores-20261205/operator001.npz",
+      "bytes": 64214,
+      "kind": "referenced-array",
+      "sha256": "a9aa46072ca62cee2cba66a8e855a090fd47befed48c4cf738bb3316838839c3"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator002.npz",
+      "archive": "producer-clip-scores-20261205/operator002.npz",
+      "bytes": 73063,
+      "kind": "referenced-array",
+      "sha256": "4b3b47803324add975bd20311b51f640a4ee389f82da16717f5fc2df3ce5d67d"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator003.npz",
+      "archive": "producer-clip-scores-20261205/operator003.npz",
+      "bytes": 37814,
+      "kind": "referenced-array",
+      "sha256": "70bdf95f8759fed1b90455740eb5578455353525791d8057f99caca7732361c5"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator004.npz",
+      "archive": "producer-clip-scores-20261205/operator004.npz",
+      "bytes": 72006,
+      "kind": "referenced-array",
+      "sha256": "1b42c661e60dec330f31da6315823c1b0317c8b7d0699c6c4885f64e069e68c1"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator005.npz",
+      "archive": "producer-clip-scores-20261205/operator005.npz",
+      "bytes": 73348,
+      "kind": "referenced-array",
+      "sha256": "e28bfe7832a3397b9aed219380ddd4808df0ef09fa79c5a51aeccfafeb6feea0"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator006.npz",
+      "archive": "producer-clip-scores-20261205/operator006.npz",
+      "bytes": 72103,
+      "kind": "referenced-array",
+      "sha256": "5db204bc158ef08a2955cae2e80ab064516329607edf272f1ff7587caacda521"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator007.npz",
+      "archive": "producer-clip-scores-20261205/operator007.npz",
+      "bytes": 73381,
+      "kind": "referenced-array",
+      "sha256": "a466c265bd08da4dcd896511c1de3dc10956b808db827d3e804c6f4f768358e3"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator008.npz",
+      "archive": "producer-clip-scores-20261205/operator008.npz",
+      "bytes": 72152,
+      "kind": "referenced-array",
+      "sha256": "eafa295c8a30e048d1145c0c2dadcddede6296191ddd90552a8e7cef4c827ad6"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator009.npz",
+      "archive": "producer-clip-scores-20261205/operator009.npz",
+      "bytes": 73147,
+      "kind": "referenced-array",
+      "sha256": "a36121c4fcfe7c2206a099a4cedb4b56a7d0535d9dcfb1323c78d054f0061ff1"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator010.npz",
+      "archive": "producer-clip-scores-20261205/operator010.npz",
+      "bytes": 37638,
+      "kind": "referenced-array",
+      "sha256": "e4fec7e47b54d54d5736030d281d563cd990ad8e9d5853535b7fc60093979d60"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator011.npz",
+      "archive": "producer-clip-scores-20261205/operator011.npz",
+      "bytes": 38466,
+      "kind": "referenced-array",
+      "sha256": "ecf7485c5a534f3d76cad84c6145f9ea76db1cee6595630c570f8154f72b021a"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator012.npz",
+      "archive": "producer-clip-scores-20261205/operator012.npz",
+      "bytes": 38871,
+      "kind": "referenced-array",
+      "sha256": "9431e0284dd6d6e78b41ad79ea126a28b5c99368989ff6c779960fef267d9f11"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator013.npz",
+      "archive": "producer-clip-scores-20261205/operator013.npz",
+      "bytes": 38543,
+      "kind": "referenced-array",
+      "sha256": "41b2294d4883eea3fb9ed63cbe1ef98206bb6dafb251f35ae0dce82763ab8aea"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator014.npz",
+      "archive": "producer-clip-scores-20261205/operator014.npz",
+      "bytes": 38810,
+      "kind": "referenced-array",
+      "sha256": "cee9e7f71fffdd8d6bd25b40e3c573838a552b91b736a901896d908013ef69fc"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator015.npz",
+      "archive": "producer-clip-scores-20261205/operator015.npz",
+      "bytes": 38542,
+      "kind": "referenced-array",
+      "sha256": "998d934b1627712bfb17dbfd06a02ced41ce0b5ca5f57b53c48df60c91e72c76"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator016.npz",
+      "archive": "producer-clip-scores-20261205/operator016.npz",
+      "bytes": 38808,
+      "kind": "referenced-array",
+      "sha256": "2fce98ee9c19862b7c42654bc0f220adf1f60c43eaed56d104165eb7bdeadb18"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator017.npz",
+      "archive": "producer-clip-scores-20261205/operator017.npz",
+      "bytes": 21163,
+      "kind": "referenced-array",
+      "sha256": "78612f0824c651e4e4ddfb6fb552d4069b4b4067b1eac626dc5849df731726a5"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator018.npz",
+      "archive": "producer-clip-scores-20261205/operator018.npz",
+      "bytes": 21231,
+      "kind": "referenced-array",
+      "sha256": "97e4c1a95d7930427a423a27616dee26dd30be4110b3e93c3163f2facfabe0f4"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator019.npz",
+      "archive": "producer-clip-scores-20261205/operator019.npz",
+      "bytes": 21458,
+      "kind": "referenced-array",
+      "sha256": "0d25f6558f3112db4d44cecff9e0b0311f96c33a6c9dfc379da40178af6de5b7"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator020.npz",
+      "archive": "producer-clip-scores-20261205/operator020.npz",
+      "bytes": 21290,
+      "kind": "referenced-array",
+      "sha256": "c639fbfc14f279ab19646c995302c24a4879b7e0084e6fc32a60dc249adf8192"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator021.npz",
+      "archive": "producer-clip-scores-20261205/operator021.npz",
+      "bytes": 21493,
+      "kind": "referenced-array",
+      "sha256": "b78f31c394c58bb00e30eb863f9bb90fb500dbc160baa087f307346fb443d7a6"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator022.npz",
+      "archive": "producer-clip-scores-20261205/operator022.npz",
+      "bytes": 21262,
+      "kind": "referenced-array",
+      "sha256": "20d216e9f08bbc619407e1e6c2d24a657ad261242b1591058164d26364ce6ff1"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator023.npz",
+      "archive": "producer-clip-scores-20261205/operator023.npz",
+      "bytes": 21480,
+      "kind": "referenced-array",
+      "sha256": "9a8890da250b2f5cb4ed1c44df69a7eab569c0e8bfd25da1ecd66c7e1a4e72bd"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator024.npz",
+      "archive": "producer-clip-scores-20261205/operator024.npz",
+      "bytes": 17221,
+      "kind": "referenced-array",
+      "sha256": "ce0761db6951f6b1df12b74c50924b4e447b1fbdec7feeda6e0453876f352d91"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator025.npz",
+      "archive": "producer-clip-scores-20261205/operator025.npz",
+      "bytes": 64362,
+      "kind": "referenced-array",
+      "sha256": "46e28b8eed79c2ebd6db2bff4cd746e17d218d5e0542661bf5ba0d33d2550ab1"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator026.npz",
+      "archive": "producer-clip-scores-20261205/operator026.npz",
+      "bytes": 73194,
+      "kind": "referenced-array",
+      "sha256": "787b7f1cb6a884d8155a47147879875bd34f6f4fd8f8bd0581190d19adb6476a"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator027.npz",
+      "archive": "producer-clip-scores-20261205/operator027.npz",
+      "bytes": 38329,
+      "kind": "referenced-array",
+      "sha256": "f287ddea5cae6abd3daeab3fdf0da860c2d9e68a2c0c9bda3984bdf4c3540bd7"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator028.npz",
+      "archive": "producer-clip-scores-20261205/operator028.npz",
+      "bytes": 71884,
+      "kind": "referenced-array",
+      "sha256": "06289f77d38bc08308d588e5aa2b6d3031823c57bbc8052c691f9c7153a3afcc"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator029.npz",
+      "archive": "producer-clip-scores-20261205/operator029.npz",
+      "bytes": 73411,
+      "kind": "referenced-array",
+      "sha256": "114736f53a3948a0e1f74fc81d470197f6b3039f6781aef4b3cadf3edad6ebde"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator030.npz",
+      "archive": "producer-clip-scores-20261205/operator030.npz",
+      "bytes": 72090,
+      "kind": "referenced-array",
+      "sha256": "339a5b740fb065e4a7e78878dd8d6f8bc9e4e1dd76f8ca3bd138450921179660"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator031.npz",
+      "archive": "producer-clip-scores-20261205/operator031.npz",
+      "bytes": 73384,
+      "kind": "referenced-array",
+      "sha256": "2575ab246952aaf74b22433f7a2ae4449133dda2d688583cc7c7d31f29b3cd73"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator032.npz",
+      "archive": "producer-clip-scores-20261205/operator032.npz",
+      "bytes": 72147,
+      "kind": "referenced-array",
+      "sha256": "2462a61db00444792fda6c67b09b4fa07c4b1fef55a5ec5309e577ed1478c093"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator033.npz",
+      "archive": "producer-clip-scores-20261205/operator033.npz",
+      "bytes": 73226,
+      "kind": "referenced-array",
+      "sha256": "7ad98e8af7f5fb3d2011709a3f2006c43275b513dff34783282f9d363ae4416f"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator034.npz",
+      "archive": "producer-clip-scores-20261205/operator034.npz",
+      "bytes": 37907,
+      "kind": "referenced-array",
+      "sha256": "40e0575f46e4e5371fbb55c7738b2c5ab6d90e86b7dafbba866f4bc09e39a077"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator035.npz",
+      "archive": "producer-clip-scores-20261205/operator035.npz",
+      "bytes": 38440,
+      "kind": "referenced-array",
+      "sha256": "d1ff011cdaead12671f6145b2e52bfdd5b475bff0e4dfdce76551fb9562faab1"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator036.npz",
+      "archive": "producer-clip-scores-20261205/operator036.npz",
+      "bytes": 38920,
+      "kind": "referenced-array",
+      "sha256": "e73db6344d3c6506e620578a0a928107db1c019d9d60c27db9b38c7c954e0b0b"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator037.npz",
+      "archive": "producer-clip-scores-20261205/operator037.npz",
+      "bytes": 38490,
+      "kind": "referenced-array",
+      "sha256": "97202e98e003a5ca636550c4848ec3674ab1626f0d7cec26889e2532e1720b23"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator038.npz",
+      "archive": "producer-clip-scores-20261205/operator038.npz",
+      "bytes": 38783,
+      "kind": "referenced-array",
+      "sha256": "2dfc340eb4938be66809306cf54e33c691f2dadc658e68ed5f0718f235eadd60"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator039.npz",
+      "archive": "producer-clip-scores-20261205/operator039.npz",
+      "bytes": 38483,
+      "kind": "referenced-array",
+      "sha256": "be8804d054910dfa567e802ab2405837c0e40d7a238ccd0837927c709f8a5f6a"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator040.npz",
+      "archive": "producer-clip-scores-20261205/operator040.npz",
+      "bytes": 38814,
+      "kind": "referenced-array",
+      "sha256": "2e02e3915ae91e9e335da0568dbb8588d16a8eb69d7eeac53863a07cf8e3ee15"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator041.npz",
+      "archive": "producer-clip-scores-20261205/operator041.npz",
+      "bytes": 21036,
+      "kind": "referenced-array",
+      "sha256": "c6dddb90d13afa2efd66f7edb2fb6822af4dc8a2989a177acbe3e12429f95ad9"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator042.npz",
+      "archive": "producer-clip-scores-20261205/operator042.npz",
+      "bytes": 21348,
+      "kind": "referenced-array",
+      "sha256": "d665dbea4e4522fe330013f4eae087ce51c62f65b4b21c5d69156cc58f1bce52"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator043.npz",
+      "archive": "producer-clip-scores-20261205/operator043.npz",
+      "bytes": 21522,
+      "kind": "referenced-array",
+      "sha256": "2616e917843e673e4ade2c8967c0080c5115271ae78e38f6049451f9525b778a"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator044.npz",
+      "archive": "producer-clip-scores-20261205/operator044.npz",
+      "bytes": 21360,
+      "kind": "referenced-array",
+      "sha256": "62732d70d3f8cddaca5f26033cdf281357ea8751bc736bba3ceae9e1afaa5611"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator045.npz",
+      "archive": "producer-clip-scores-20261205/operator045.npz",
+      "bytes": 21507,
+      "kind": "referenced-array",
+      "sha256": "72ed88c1f3b2d8ec758b768120a09c82ebb87daf36bb0f04818d725a76c5b907"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator046.npz",
+      "archive": "producer-clip-scores-20261205/operator046.npz",
+      "bytes": 21371,
+      "kind": "referenced-array",
+      "sha256": "25afb5f94fb724b1f99205249105af82cd70a7842f7f58e0620f77131519de53"
+    },
+    {
+      "source": "producer-clip-scores-20261205/operator047.npz",
+      "archive": "producer-clip-scores-20261205/operator047.npz",
+      "bytes": 21414,
+      "kind": "referenced-array",
+      "sha256": "a4cb06c07d305ebc657cc10b13fd216f7cd0f820c785617611c32fccfb55256a"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}

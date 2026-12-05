@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "started_at": "2026-12-05T20:19:27.839935+00:00",
+  "source_commit": "34474605b96227078dc9f499493be9aaf2ed7a94",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "--unit=phd-producer-clip-audit-20261205",
+    "-p",
+    "MemoryMax=1800M",
+    "-p",
+    "MemoryHigh=1500M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/audit_producer_clip_scores.py",
+    "--source",
+    "results/producer-clip-scores-20261205/report.json",
+    "--output",
+    "results/producer-clip-audit-20261205"
+  ],
+  "output": "results/producer-clip-audit-20261205",
+  "log": "execution.log",
+  "returncode": 0,
+  "finished_at": "2026-12-05T20:19:46.051406+00:00"
+}
