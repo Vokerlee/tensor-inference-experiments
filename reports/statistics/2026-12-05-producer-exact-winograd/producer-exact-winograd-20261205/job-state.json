@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "started_at": "2026-12-05T19:13:09.985795+00:00",
+  "source_commit": "3b2bb3811601673bc41ba1a66ea9eda616f71cfc",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "--unit=phd-producer-exact-probe-20261205",
+    "-p",
+    "MemoryMax=1800M",
+    "-p",
+    "MemoryHigh=1500M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/probe_producer_exact_winograd.py",
+    "--post",
+    "results/one-sided-post-precision-20261205/report.json",
+    "--output",
+    "results/producer-exact-winograd-20261205"
+  ],
+  "output": "results/producer-exact-winograd-20261205",
+  "log": "execution.log",
+  "returncode": 0,
+  "finished_at": "2026-12-05T19:13:21.137781+00:00"
+}
