@@ -347,3 +347,22 @@ below192402/195175 for the no-offset digit path. Current POT/POT is therefore
 a verified reference, rather than a selected energy optimization. The next
 matched control separates source and weight linear/POT scales, measures its
 actual extra digit products and then revisits finite memory/programming costs.
+
+### Current source/weight scale ablations
+
+The [three changed-scale controls](../../reports/2026-12-05-spatial-linear-controls.md)
+now have complete execution and independent arithmetic/work replay. Linear
+scales on both operands reduce pooled frozen-operator relative L2 to
+0.014056/0.014027, compared with 0.019875/0.019544 for POT/POT. Issued vectors
+increase to 203591/207966; saved work against matched direct convolution falls
+to 28.509%/26.973%. The new point beats post-F2 linear8 on 28 of 48 individual
+operators, but uses about 47–50% more matrix vectors than its dense control.
+It is a quality/work tradeoff requiring higher-precision post-F2 comparisons.
+
+All three changed encodings have small nonzero FP32 retirement differences;
+exact integer reconstruction does not imply floating bit identity. Prepared
+linear weight-digit banks also grow to 120913920 aggregate bytes. All 144 new
+array containers, reports, per-operator statistics and logs are preserved,
+including weak cases. These repeated frozen inputs are not a holdout or final
+image-quality measurement, and neither vector counts nor CPU runtimes measure
+target energy.
