@@ -204,7 +204,7 @@ def dependencies(bad, escaped):
     return needed & escaped
 
 
-def query(prefix, reader, *, transaction_bytes, fractional=False):
+def query(prefix, reader, *, transaction_bytes, fractional=False, word_addresses=None):
     if transaction_bytes not in (2, 32, 64):
         raise ValueError(
             "two-byte scalar or declared32/64-byte backing transactions required"
@@ -214,9 +214,25 @@ def query(prefix, reader, *, transaction_bytes, fractional=False):
     needed = dependencies(first["bad"], escaped)
     words_per_block = transaction_bytes // 2
     requested = np.flatnonzero(needed.ravel())
-    blocks = np.unique(requested // words_per_block)
-    fetched = (blocks[:, None] * words_per_block + np.arange(words_per_block)).ravel()
-    fetched = fetched[fetched < lower.size]
+    addresses = (
+        np.arange(lower.size, dtype=np.int64)
+        if word_addresses is None
+        else np.asarray(word_addresses).ravel()
+    )
+    if (
+        addresses.dtype != np.int64
+        or addresses.shape != (lower.size,)
+        or np.any(addresses < -1)
+    ):
+        raise ValueError(
+            "INT64 backing-word addresses or implicit-padding sentinel required"
+        )
+    if np.any(addresses[requested] < 0):
+        raise ValueError("implicit padding must have an exact prefix")
+    blocks = np.unique(addresses[requested] // words_per_block)
+    fetched = np.flatnonzero(
+        (addresses >= 0) & np.isin(addresses // words_per_block, blocks)
+    )
     if len(fetched):
         values = reader(fetched)
         if (

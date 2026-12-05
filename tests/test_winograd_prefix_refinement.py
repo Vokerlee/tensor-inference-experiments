@@ -8,7 +8,15 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from winograd_prefix_refinement import MODES, bounds, certify, interval_f2, make, query
+from winograd_prefix_refinement import (
+    MODES,
+    bounds,
+    certify,
+    exponents,
+    interval_f2,
+    make,
+    query,
+)
 
 
 def source():
@@ -110,5 +118,49 @@ def test_invalid_tail_bound_and_unsupported_step_are_rejected():
         query(
             make(tiny, "tail_max"),
             lambda indices: tiny.ravel()[indices],
+            transaction_bytes=64,
+        )
+
+
+def test_containing_header_at_exact_threshold_and_float32_neighbors():
+    powers = np.arange(-126, 121, dtype=np.int16)
+    threshold = np.ldexp(np.full(len(powers), 127, np.float32), powers)
+    np.testing.assert_array_equal(exponents(threshold), powers)
+    np.testing.assert_array_equal(
+        exponents(np.nextafter(threshold, np.float32(0))), powers
+    )
+    np.testing.assert_array_equal(
+        exponents(np.nextafter(threshold, np.float32(np.inf))), powers + 1
+    )
+
+
+def test_shared_physical_backing_lines_are_fetched_once_and_padding_is_implicit():
+    one = source()[:1].copy()
+    one[:, :, 0] = 0
+    patches = np.concatenate((one, one))
+    raw = patches.transpose(0, 2, 3, 1).copy()
+    mapping = np.tile(np.arange(raw[0].size).reshape(raw.shape[1:]), (2, 1, 1, 1))
+    mapping[:, 0] = -1
+    result = query(
+        make(patches, "tail_max"),
+        lambda ix: raw.ravel()[ix],
+        transaction_bytes=64,
+        fractional=True,
+        word_addresses=mapping,
+    )
+    required = result["required_source_values"]
+    expected = np.unique(mapping[required] // 32)
+    assert result["backing_transactions"] == len(expected)
+    assert np.all(mapping.ravel()[result["fetched_source_indices"]] >= 0)
+    point = certify(*interval_f2(raw, raw), fractional=True)
+    np.testing.assert_array_equal(result["codes"], point["codes"])
+
+
+def test_backing_values_must_obey_the_prefix_contract():
+    patches = source()
+    with pytest.raises(ValueError, match="contradict"):
+        query(
+            make(patches, "header"),
+            lambda ix: np.full(len(ix), 2**20, np.float32),
             transaction_bytes=64,
         )
