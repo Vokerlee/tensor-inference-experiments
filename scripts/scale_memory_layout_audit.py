@@ -142,3 +142,68 @@ def audit_reads(configuration, result):
     return dict(
         phases=result["phases"], reads=len(seen), simple_lower_bound=lower_bound
     )
+
+
+def audit_cohort(configuration, result):
+    """Verify slot admission, next-phase retirement and every staged word."""
+    mapping, _ = addresses(configuration)
+    cells, slots = configuration["cells"], result["packet_slots"]
+    assert slots > 0
+    requests = [
+        {
+            cell * 65 + lane
+            for cell in range(first, min(first + 2, cells))
+            for lane in range(64 if result["cached_scales"] else 65)
+        }
+        for first in range(0, cells, 2)
+    ]
+    seen = [set() for _ in requests]
+    resident = deque()
+    next_packet = retired = 0
+    inflight_peak = staged_peak = 0
+    for event in result["trace"]:
+        delivered = None
+        if resident and seen[resident[0]] == requests[resident[0]]:
+            delivered = resident.popleft()
+            assert delivered == retired
+            retired += 1
+        assert event["retired"] == delivered
+        admitted = []
+        while next_packet < len(requests) and len(resident) < slots:
+            admitted.append(next_packet)
+            resident.append(next_packet)
+            next_packet += 1
+        assert event["admitted"] == admitted
+        inflight_peak = max(inflight_peak, len(resident))
+        assert len(event["reads"]) <= 128
+        banks = set()
+        for packet, word, physical in event["reads"]:
+            assert (
+                packet in resident
+                and word in requests[packet]
+                and word not in seen[packet]
+            )
+            assert physical == mapping[word] and physical % 128 not in banks
+            banks.add(physical % 128)
+            seen[packet].add(word)
+        staged = sum(len(seen[p]) for p in resident)
+        assert event["staged_words"] == staged and staged <= slots * 130
+        staged_peak = max(staged_peak, staged)
+    assert retired == len(requests) and not resident
+    assert all(a == b for a, b in zip(seen, requests))
+    loads = Counter(mapping[w] % 128 for packet in requests for w in packet)
+    words = sum(len(p) for p in requests)
+    expected = dict(
+        packet_slots=slots,
+        cached_scales=result["cached_scales"],
+        packets=len(requests),
+        phases=len(result["trace"]),
+        reads=words,
+        reserved_packet_words=130 * slots,
+        inflight_peak=inflight_peak,
+        staged_words_peak=staged_peak,
+        read_service_lower_bound=max(ceil(words / 128), max(loads.values())),
+    )
+    assert expected["phases"] >= expected["read_service_lower_bound"] + 1
+    assert expected == {k: v for k, v in result.items() if k != "trace"}
+    return expected
