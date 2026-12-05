@@ -285,3 +285,25 @@ adds no zero vectors and still increases source error. This simple grouping
 is a weak gating candidate; source RMS is not receiving or final image error.
 [All900 records and cost limits](../../reports/2026-12-04-crossplane-scale-sharing.md)
 remain available without retaining another copy of the input arrays.
+
+## Exact integer-transform headroom and output panels, 2026-12-05
+
+The retained two-input/48-operator screen shows a weight-panel bottleneck:
+after affine recentering,7175 of17280 W7 group/output columns individually
+fit INT8 transformed weights, but no originalN128 panel fits completely.
+Input representability alone therefore overstates available fast paths.
+Free per-group output-column regrouping offers only0.287%/0.350% saved vectors
+for A8/W8, before scatter, state, transforms and programming. This variant
+is weak at that precision even under favorable packing assumptions.
+
+At A8/W6 the actual original-panel selector saves7.675%/8.881% sampled
+vectors against zero-aware direct convolution that packs all nine live taps
+beforeK256 padding. Lower source/weight widths offer larger conditional
+counts but need their own full-decoder quality tests. The offsets preserve
+the declared integer source/weight code result; they do not establish native
+FP32 bit identity or hardware energy savings. Existing post-transform F2/SFC
+controls have different source/weight quantizers and remain strong baselines.
+
+[All4104 cases, independent replay and correction/bank costs](../../reports/2026-12-05-spatial-affine-winograd.md)
+are preserved with48 NPZ files and both logs. These are exploratory reused
+regions, not an independent generative-quality dataset or a new filtering identity.
