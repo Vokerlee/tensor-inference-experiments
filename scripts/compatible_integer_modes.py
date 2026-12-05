@@ -73,6 +73,18 @@ class _Receiver:
         return self.observe(left + sign * right)
 
     def dot(self, left, right, context):
+        """Pack taps before slicing physical K256; keep the logical scale."""
+        output = None
+        for packet, first in enumerate(range(0, left.shape[1], 256)):
+            value = self._packet(
+                left[:, first : first + 256],
+                right[:, first : first + 256],
+                (*context, packet),
+            )
+            output = value if output is None else self.add(output, value)
+        return output
+
+    def _packet(self, left, right, context):
         """Execute full-signed INT8 dots; reconstruct in integer arithmetic."""
         lhs = split256(left.astype(np.int32))
         rhs = split256(right.astype(np.int32))
@@ -122,7 +134,7 @@ def _inverse_axis(values, axis, receiver):
     return np.moveaxis(np.stack((first, second), axis=-1), -1, axis)
 
 
-def execute(source, transformed, mode, *, accumulator_bits=64):
+def execute(source, transformed, mode, *, accumulator_bits=64, pack_taps=True):
     """One group: M,C,4,4 source and O,C,4,4 compatible INT8 weights.
 
     Direct spatial coefficients may be10-bit; one-axis coefficients9-bit.
@@ -145,6 +157,7 @@ def execute(source, transformed, mode, *, accumulator_bits=64):
         or transformed.shape[1:] != (source.shape[1], 4, 4)
         or not len(transformed)
         or mode not in ("direct", "one-axis", "winograd")
+        or type(pack_taps) is not bool
     ):
         raise ValueError(
             "bounded integer source/compatible weight group and valid mode required"
@@ -158,6 +171,15 @@ def execute(source, transformed, mode, *, accumulator_bits=64):
         output = np.zeros((len(x), len(q), 2, 2), np.int64)
         for p in range(2):
             for r in range(2):
+                if pack_taps:
+                    left = (
+                        x[:, :, p : p + 3, r : r + 3]
+                        .transpose(0, 2, 3, 1)
+                        .reshape(len(x), -1)
+                    )
+                    right = q.transpose(0, 2, 3, 1).reshape(len(q), -1)
+                    output[:, :, p, r] = receiver.dot(left, right, ("direct",))
+                    continue
                 first = True
                 for i in range(3):
                     for j in range(3):
@@ -176,6 +198,15 @@ def execute(source, transformed, mode, *, accumulator_bits=64):
         partial = np.zeros((len(x), len(q), 4, 2), np.int64)
         for i in range(4):
             for r in range(2):
+                if pack_taps:
+                    left = (
+                        source_t[:, :, i, r : r + 3]
+                        .transpose(0, 2, 1)
+                        .reshape(len(x), -1)
+                    )
+                    right = weights_t[:, :, i, :].transpose(0, 2, 1).reshape(len(q), -1)
+                    partial[:, :, i, r] = receiver.dot(left, right, ("axis", i))
+                    continue
                 for j in range(3):
                     term = receiver.dot(
                         source_t[:, :, i, r + j], weights_t[:, :, i, j], (i, j)
@@ -202,6 +233,7 @@ def execute(source, transformed, mode, *, accumulator_bits=64):
         dict(
             mode=mode,
             accumulator_bits=accumulator_bits,
+            pack_taps=pack_taps,
             issued_vectors=int(receiver.vectors.sum()),
             digit_pair_vectors=receiver.vectors.tolist(),
             distinct_prepared_digit_bank_bytes=32768 * len(receiver.banks),

@@ -95,3 +95,21 @@ def test_frozen_patch_assembly_and_bias_match_spatial_positions():
     assert len(groups) == 1
     for output in outputs.values():
         np.testing.assert_array_equal(output, expected)
+
+
+@pytest.mark.parametrize("channels", [1, 32, 128, 256])
+def test_packed_taps_keep_integer_scale_and_remove_short_dense_packet_padding(channels):
+    rng = np.random.default_rng(channels)
+    weights = rng.normal(size=(2 * channels, 3, 3)).astype(np.float32)
+    steps = containing_steps(np.abs(G @ weights.astype(np.float64) @ G.T).max((1, 2)))
+    u = round_filters(weights, steps).transformed.reshape(2, channels, 4, 4)
+    source = rng.integers(-127, 128, size=(2, channels, 4, 4), dtype=np.int32)
+    for mode in ("direct", "one-axis"):
+        packed = execute(source, u, mode, pack_taps=True)
+        old = execute(source, u, mode, pack_taps=False)
+        np.testing.assert_array_equal(packed.output, old.output)
+        assert packed.statistics["issued_vectors"] <= old.statistics["issued_vectors"]
+        if channels <= 32:
+            assert (
+                packed.statistics["issued_vectors"] < old.statistics["issued_vectors"]
+            )
