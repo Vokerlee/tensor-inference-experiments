@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "grn-bound-storage-20261205/report.json",
+      "archive": "grn-bound-storage-20261205/report.json.gz",
+      "source_sha256": "fe4e0b0974e2eaafa28885f64806bd1fe322636d8cfa13e12da4f09061b5e738",
+      "payload_sha256": "fe4e0b0974e2eaafa28885f64806bd1fe322636d8cfa13e12da4f09061b5e738",
+      "archive_sha256": "1352662bf6a91cb6b2144ec40bfc045c2831fe98cc82eb3ceba7f210af063aed",
+      "source_bytes": 141402,
+      "payload_bytes": 141402,
+      "archive_bytes": 14539,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "283d8c112fb2a69044b1251cc57ad2dc539559ec",
+        "dirty": false
+      }
+    },
+    {
+      "source": "grn-bound-storage-audit-20261205/report.json",
+      "archive": "grn-bound-storage-audit-20261205/report.json.gz",
+      "source_sha256": "bd844a201ae60a29ae4357a8f4c62bbdb0a03ad5d744c7640ccc4bdbf115e8ab",
+      "payload_sha256": "bd844a201ae60a29ae4357a8f4c62bbdb0a03ad5d744c7640ccc4bdbf115e8ab",
+      "archive_sha256": "91dcf529e2189ccc5c8d0068cebf3b1d0971fd9c2d59bbb8df01012a0dcbac6b",
+      "source_bytes": 11523,
+      "payload_bytes": 11523,
+      "archive_bytes": 1037,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "4f65f705414ac49288d7288ea18210d2a84c48bc",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
