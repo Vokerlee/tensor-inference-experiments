@@ -330,3 +330,20 @@ That is not a simultaneous-residency or compulsory-transfer measurement.
 Source sparsity alone therefore cannot select a schedule. Complete operator
 fidelity, post-transform F2 controls, finite bank reuse and input/output costs
 remain the next gates before treating this as a hardware-energy result.
+
+### Complete-output gate for the initial POT/POT encoding
+
+[Actual execution and independent full-array replay](../../reports/2026-12-05-spatial-digit-quality.md)
+now check all captured channels/positions:26542080 integer values over three
+source-offset implementations, with8847360 canonical group values and both
+FP32 retirement graphs independently regenerated. All48 native POT cases have
+byte-identical group/physical-partial results; a constructed valid INT8
+convolution shows why this is not a universal floating-point identity.
+
+The regional candidate beats post-transform F2/POT in31 of48 operators but
+F2/linear in zero. Pooled relativeL2 is0.019875/0.019544 versus0.018390/0.017366
+for F2/linear. That stronger control also needs138240 dense vectors per input,
+below192402/195175 for the no-offset digit path. Current POT/POT is therefore
+a verified reference, rather than a selected energy optimization. The next
+matched control separates source and weight linear/POT scales, measures its
+actual extra digit products and then revisits finite memory/programming costs.
