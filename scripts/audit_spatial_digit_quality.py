@@ -17,12 +17,46 @@ from safetensors import safe_open
 from array_evidence_audit import array_identity, digest
 from audit_spatial_affine_winograd import encode
 from experiment_evidence import local_checkpoint, save_report, source_provenance
+from spatial_current_work_audit import current_work
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def audit_arrays(patches, weights, bias, arrays):
+def encode_current(values, kind):
+    """Independent stated FP32 linear formula or the existing independent POT."""
+    if kind == "pot":
+        codes, exponent = encode(values, 8)
+        step = np.ldexp(np.ones(len(values), np.float32), exponent)
+        return codes, step, exponent, 0
+    if kind != "linear":
+        raise ValueError("unsupported encoding")
+    maximum = np.max(np.abs(values).reshape(len(values), -1), axis=1)
+    with np.errstate(under="ignore"):
+        least = np.nextafter(np.float32(0), np.float32(1))
+        raw = np.divide(maximum, np.float32(127), dtype=np.float32)
+        step = np.where(maximum == 0, np.float32(1), np.where(raw == 0, least, raw))
+        ratio = np.divide(
+            values,
+            step.reshape((len(values),) + (1,) * (values.ndim - 1)),
+            dtype=np.float32,
+        )
+    rounded = np.rint(ratio)
+    assert np.isfinite(rounded).all() and np.abs(rounded).max(initial=0) <= 127
+    return rounded.astype(np.int8), step, None, int(((maximum > 0) & (raw == 0)).sum())
+
+
+def audit_arrays(
+    patches,
+    weights,
+    bias,
+    arrays,
+    *,
+    source_encoding="pot",
+    weight_encoding="pot",
+    execution=None,
+    legacy=False
+):
     regions, channels = patches.shape[:2]
     outputs = len(weights)
     groups = (channels + 255) // 256
@@ -34,10 +68,60 @@ def audit_arrays(patches, weights, bias, arrays):
     integer_retired = np.zeros((regions, outputs, 4, 4), np.float32)
     physical_retired = np.zeros_like(integer_retired)
     for group, start in enumerate(range(0, channels, 256)):
-        source, se = encode(patches[:, start : start + 256], 8)
-        kernel, we = encode(weights[:, start : start + 256], 8)
-        np.testing.assert_array_equal(arrays["source_exponents"][group], se)
-        np.testing.assert_array_equal(arrays["weight_exponents"][group], we)
+        source, ss, se, sclamp = encode_current(
+            patches[:, start : start + 256], source_encoding
+        )
+        kernel, ws, we, wclamp = encode_current(
+            weights[:, start : start + 256], weight_encoding
+        )
+        for prefix, steps, exponent in [("source", ss, se), ("weight", ws, we)]:
+            if exponent is None:
+                assert prefix + "_exponents" not in arrays
+            else:
+                np.testing.assert_array_equal(
+                    arrays[prefix + "_exponents"][group], exponent
+                )
+            if prefix + "_steps" in arrays:
+                assert arrays[prefix + "_steps"].dtype == np.float32
+                np.testing.assert_array_equal(arrays[prefix + "_steps"][group], steps)
+            else:
+                assert legacy
+
+        def retire(values):
+            if source_encoding == weight_encoding == "pot":
+                return np.ldexp(
+                    values.astype(np.float32),
+                    se[:, None, None, None] + we[None, :, None, None],
+                )
+            scaled = values.astype(np.float32) * ss[:, None, None, None]
+            return scaled * ws[None, :, None, None]
+
+        if execution is not None:
+            for row in [r for r in execution if r["group"] == group]:
+                expected = current_work(source, kernel, row["source_mode"])
+                for key, value in expected.items():
+                    if legacy and key not in row:
+                        continue
+                    assert row[key] == value, (key, row.get(key), value)
+                assert row["source_code_identity"] == array_identity(source) and row[
+                    "weight_code_identity"
+                ] == array_identity(kernel)
+                if not legacy:
+                    assert row["source_step_identity"] == array_identity(ss) and row[
+                        "weight_step_identity"
+                    ] == array_identity(ws)
+                    assert (
+                        row["source_minimum_step_clamped_groups"] == sclamp
+                        and row["weight_minimum_step_clamped_groups"] == wclamp
+                    )
+                    shared = source_encoding == weight_encoding == "pot"
+                    assert row["parent_pot_work_matched"] == shared
+                    assert row["group_retirement_fp32_multiplications"] == (
+                        0 if shared else 2 * regions * 16 * outputs
+                    )
+                    assert row["group_retirement_power2_scales"] == (
+                        regions * 16 * outputs if shared else 0
+                    )
         windows = np.lib.stride_tricks.sliding_window_view(
             source, (3, 3), axis=(-2, -1)
         )
@@ -55,8 +139,7 @@ def audit_arrays(patches, weights, bias, arrays):
             for tile, (y, x) in enumerate(((0, 0), (0, 2), (2, 0), (2, 2))):
                 actual[r, :, y : y + 2, x : x + 2] = stored[group, 4 * r + tile]
         np.testing.assert_array_equal(actual, expected)
-        exponent = se[:, None, None, None] + we[None, :, None, None]
-        integer_retired += np.ldexp(expected.astype(np.float32), exponent)
+        integer_retired += retire(expected)
         # A distinct full4x4 output row order and tap/channel flattening.
         tap_major = windows.transpose(0, 2, 3, 4, 5, 1).reshape(regions * 16, -1)
         coefficients = kernel.transpose(2, 3, 1, 0).reshape(-1, outputs)
@@ -66,7 +149,7 @@ def audit_arrays(patches, weights, bias, arrays):
             ) @ coefficients[first : first + 256].astype(np.float32)
             assert np.equal(partial, np.rint(partial)).all()
             partial = partial.reshape(regions, 4, 4, outputs).transpose(0, 3, 1, 2)
-            physical_retired += np.ldexp(partial, exponent)
+            physical_retired += retire(partial)
     if bias is not None:
         integer_retired += bias[None, :, None, None]
         physical_retired += bias[None, :, None, None]
@@ -129,6 +212,8 @@ def run(args):
             "audit_spatial_affine_winograd.py",
             "array_evidence_audit.py",
             "experiment_evidence.py",
+            "spatial_current_work_audit.py",
+            "spatial_digit_audit.py",
         ),
     )
     source = json.loads(args.source.read_text())
@@ -149,7 +234,7 @@ def run(args):
         limitations=[
             "Full frozen-array integer/dequantization/metric replay, not modified whole-network or device arithmetic validation",
             "Canonical integer group arrays are preserved once; all source-mode execution checks in the producer share those exact values",
-            "Work counters are rebound to the already-audited earlier digit masks, not physical target scheduling",
+            "Current-code work is independently rederived; only POT/POT is also rebound to earlier masks; this is not physical target scheduling",
             "No quality distribution, energy or target-cycle claim follows from these two reused decoder inputs",
         ]
     )
@@ -203,7 +288,19 @@ def run(args):
                     original_path, allow_pickle=False
                 ) as native:
                     patches = native["patches"]
-                    checked = audit_arrays(patches, weights, bias, data)
+                    contract = source.get("quantization_contract", {})
+                    source_encoding = contract.get("source_encoding", "pot")
+                    weight_encoding = contract.get("weight_encoding", "pot")
+                    checked = audit_arrays(
+                        patches,
+                        weights,
+                        bias,
+                        data,
+                        source_encoding=source_encoding,
+                        weight_encoding=weight_encoding,
+                        execution=record["execution"],
+                        legacy=not contract,
+                    )
                     metrics = audit_metrics(record, data, native)
                     for key, value in record["integer_vs_partial_fp32"].items():
                         assert checked[key] == value
@@ -225,18 +322,19 @@ def run(args):
                             row["integer_values_checked"]
                             == data["integer_group_outputs"][group].size
                         )
-                        assert (
-                            row["issued_vectors"]
-                            == original["selected_core_and_fallback_vectors"]
-                            and row["direct_vectors"] == original["direct_vectors"]
-                            and row["fast_rows"] == original["selected_tile_panels"]
-                        )
-                        assert (
-                            np.array(row["digit_pair_vectors"]).ravel().tolist()
-                            == original[
-                                "low_low_low_high_high_low_high_high_selected_vectors"
-                            ]
-                        )
+                        if source_encoding == weight_encoding == "pot":
+                            assert (
+                                row["issued_vectors"]
+                                == original["selected_core_and_fallback_vectors"]
+                                and row["direct_vectors"] == original["direct_vectors"]
+                                and row["fast_rows"] == original["selected_tile_panels"]
+                            )
+                            assert (
+                                np.array(row["digit_pair_vectors"]).ravel().tolist()
+                                == original[
+                                    "low_low_low_high_high_low_high_high_selected_vectors"
+                                ]
+                            )
                 report["operators"].append(
                     dict(
                         capture=ci,

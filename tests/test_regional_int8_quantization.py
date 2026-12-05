@@ -9,6 +9,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from probe_spatial_affine_winograd import quantize
 from regional_int8_quantization import encode_rows
+from audit_spatial_digit_quality import encode_current
 
 
 def test_pot_preserves_old_codes_and_headers_exactly():
@@ -55,3 +56,16 @@ def test_largest_finite_fp32_rows_keep_finite_scale_and_codes():
 def test_unsupported_rows_are_rejected(bad):
     with pytest.raises(ValueError):
         encode_rows(bad, "linear")
+
+
+def test_independent_linear_replay_agrees_at_zero_subnormal_tie_and_maximum():
+    tiny = np.nextafter(np.float32(0), np.float32(1))
+    large = np.finfo(np.float32).max
+    values = np.array(
+        [[0, 0], [tiny, -tiny], [127, 0.5], [128, 127], [large, -large]], np.float32
+    )
+    produced = encode_rows(values, "linear")
+    codes, steps, exponent, clamped = encode_current(values, "linear")
+    np.testing.assert_array_equal(produced.codes, codes)
+    np.testing.assert_array_equal(produced.steps, steps)
+    assert exponent is None and clamped == produced.minimum_step_clamped_groups == 1
