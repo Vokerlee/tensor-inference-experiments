@@ -438,3 +438,20 @@ Full-bank expansion and live-masked writes are distinct conditional interfaces;
 compressed-resident inline decoding is another established hardware option.
 Lossless storage does not establish a row-delivery schedule, energy gain or a
 new complete-network quality result.
+
+### Wider regional source precision
+
+The [four-width numerical screen](../../reports/2026-12-05-regional-wide-source.md)
+keeps prepared W8 fixed and raises current-region source precision to 9/10/11
+bits. Pooled relative L2 falls from about0.0140 to0.0111–0.0119, but source
+high-digit density grows from about0.24% to12.8–13.9%. Forced-F2 presence counts
+grow from220986/224579 to358946/360658; these counts do not execute the array or
+include the original direct fallback. A9 improves pooled error against post-A10W8
+but beats it on only14of48 individual operators. Stronger post precision and
+complete storage/lifetime costs remain necessary controls.
+
+All eight-bit integer groups and retired outputs match the original execution.
+Independent replay regenerates35.39million integer and18.09million FP32 values,
+all192quality records and presence metadata. Only per-region errors and hashes
+are stored again. These reused local operators establish neither a wider
+hardware executor nor full-network quality or energy gains.
