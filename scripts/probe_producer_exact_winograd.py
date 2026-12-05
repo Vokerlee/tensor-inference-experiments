@@ -123,10 +123,10 @@ def main():
             saved[key + "-region-error-squared"] = per_region
             if "source_exponent_values" in result:
                 saved[key + "-exponents"] = result["source_exponent_values"]
-            for new, previous in zip(result["groups"], w8["groups"]):
+            for new, prior_group in zip(result["groups"], w8["groups"]):
                 assert (
-                    new["weight_codes"] == previous["weight_codes"]
-                    and new["weight_steps"] == previous["weight_steps"]
+                    new["weight_codes"] == prior_group["weight_codes"]
+                    and new["weight_steps"] == prior_group["weight_steps"]
                 )
             cases.append(
                 dict(
@@ -196,7 +196,7 @@ def main():
         )
         save_report(output / "report.json", report)
         print(
-            f"operator {index}: {identity['layer']}, producer/exact and three matched controls",
+            f"operator {index}: {identity['layer']}, producer/exact and six matched controls",
             flush=True,
         )
     report.update(
