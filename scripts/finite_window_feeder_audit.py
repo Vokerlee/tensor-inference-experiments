@@ -46,6 +46,57 @@ def audit(geometry, contract, result):
     expected = windows_for(
         g["height"], g["width"], g["channels"], g["tile"], g["packing"]
     )
+    window_count = len(expected)
+    mode = g.get("request_mode", "window")
+    if mode != "window":
+        split = []
+        for index, words in enumerate(expected):
+            cell_ids = sorted({word // stride for word in words})
+            if g["tile"] == 1:
+                for start in range(0, len(cell_ids), g["packing"]):
+                    split.append(
+                        {
+                            cell * stride + lane
+                            for cell in cell_ids[start : start + g["packing"]]
+                            for lane in range(stride)
+                        }
+                    )
+                continue
+            y = (index // ceil((g["width"] - 2) / 2)) * 2
+            x = (index % ceil((g["width"] - 2) / 2)) * 2
+            # Canonical B coefficients independently define nonzero tap support.
+            b = ((1, 0, -1, 0), (0, 1, 1, 0), (0, -1, 1, 0), (0, 1, 0, -1))
+            for start in range(0, groups, g["packing"]):
+                selected = [
+                    cell
+                    for cell in cell_ids
+                    if start <= cell % groups < start + g["packing"]
+                ]
+                if mode == "reduction":
+                    split.append(
+                        {
+                            cell * stride + lane
+                            for cell in selected
+                            for lane in range(stride)
+                        }
+                    )
+                    continue
+                for i in range(4):
+                    for j in range(4):
+                        current = (
+                            {cell * stride + stride - 1 for cell in selected}
+                            if g["packing"] == 2
+                            else set()
+                        )
+                        for cell in selected:
+                            iy, ix = divmod(cell // groups, g["width"])
+                            if b[i][iy - y] and b[j][ix - x]:
+                                current.update(
+                                    cell * stride + lane
+                                    for lane in range(128 // g["packing"])
+                                )
+                        split.append(current)
+        expected = split
     feasible = (
         total <= g["banks"] * g["bank_depth"]
         and max(map(len, expected)) <= c["cache_words"]
@@ -199,9 +250,10 @@ def audit(geometry, contract, result):
         and result["peak_ready_windows"] == peak_ready
     )
     assert result["source_words"] == total and result["source_sram_bytes"] == total * 2
-    assert result["windows"] == len(expected) and result["output_points"] == (
+    assert result["windows"] == window_count and result["output_points"] == (
         g["height"] - 2
     ) * (g["width"] - 2)
+    assert result.get("work_items", window_count) == len(expected)
     assert result["source_capacity_bytes"] == g["banks"] * g["bank_depth"] * 2
     assert result["producer_backpressure_phases"] == producer_blocked
     return dict(

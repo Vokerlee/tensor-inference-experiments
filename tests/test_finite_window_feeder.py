@@ -65,3 +65,27 @@ def test_independent_audit_rejects_bad_bank_words_ownership_and_counts(field):
         event["consumed"] = 999
     with pytest.raises((AssertionError, KeyError, IndexError)):
         audit(asdict(g), asdict(c), changed)
+
+
+@pytest.mark.parametrize("packing", [1, 2])
+@pytest.mark.parametrize("mode", ["reduction", "coordinate"])
+def test_f2_streaming_gathers_avoid_full_channel_window(packing, mode):
+    g = Geometry(5, 6, 512, tile=2, packing=packing, request_mode=mode)
+    items = g.work_items()
+    c = Contract(
+        cache_words=max(len(w["words"]) for w in items), ready_windows=1, port="1rw"
+    )
+    r = schedule(g, c)
+    checked = audit(asdict(g), asdict(c), r)
+    assert checked["windows_checked"] == len(items) == r["work_items"]
+    assert r["windows"] == 4 and r["output_points"] == 12
+    assert c.cache_words < max(len(w["words"]) for w in g.windows())
+
+
+def test_direct_int8_reduction_packs_across_taps_for_c128():
+    g = Geometry(6, 6, 128, tile=1, packing=2, request_mode="reduction")
+    assert len(g.work_items()) == 16 * 5  # ceil(9*128/256), not9.
+    c = Contract(cache_words=544, port="1r1w")
+    r = schedule(g, c)
+    audit(asdict(g), asdict(c), r)
+    assert r["work_items"] == 80
