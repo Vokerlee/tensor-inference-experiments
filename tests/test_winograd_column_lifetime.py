@@ -1,0 +1,62 @@
+from pathlib import Path
+import sys
+
+import numpy as np
+import pytest
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from winograd_column_lifetime import Geometry, footprint, inverse_columns
+
+
+def test_storage_components_and_source_format_are_explicit():
+    small = footprint(Geometry(4, 4, 1024, 129))
+    larger = footprint(Geometry(8, 8, 1024, 129))
+    assert small["argument_peak_bytes"] == sum(small["argument_components"].values())
+    assert small["result_peak_bytes"] == sum(small["result_components"].values())
+    assert larger["regions"] == small["regions"] * 4
+    assert larger["result_peak_bytes"] == small["result_peak_bytes"] * 4
+    assert larger["argument_peak_bytes"] > small["argument_peak_bytes"]
+    assert small["prepared_plane_programming_events"] == 16 * 4 * 2
+    float_stage = footprint(Geometry(4, 4, 1024, 129, transform_word_bytes=4))
+    assert (
+        float_stage["argument_components"]["first_stage_source"]
+        == 2 * small["argument_components"]["first_stage_source"]
+    )
+    raw = footprint(
+        Geometry(4, 4, 1024, 129, source_word_bytes=2, transform_word_bytes=4)
+    )
+    assert raw["argument_components"]["source_exponents"] == 0
+    assert (
+        raw["argument_components"]["resident_source"]
+        == 2 * small["argument_components"]["resident_source"]
+    )
+
+
+def test_column_replay_preserves_coordinate_k_order_and_matches_fixed_backend():
+    rng = np.random.default_rng(42)
+    pieces = rng.normal(size=(4, 4, 4, 7, 5)).astype(np.float32)
+    visits = []
+
+    def provider(i, j, k):
+        visits.append((i, j, k))
+        return pieces[k, i, j]
+
+    actual = inverse_columns(provider, groups=4, windows=7, outputs=5)
+    expected_visits = [(i, j, k) for j in range(4) for k in range(4) for i in range(4)]
+    assert visits == expected_visits
+    accumulator = pieces[0].copy()
+    for group in range(1, 4):
+        accumulator += pieces[group]
+    grid = torch.from_numpy(accumulator).permute(2, 3, 0, 1)
+    a = torch.tensor([[1, 1, 1, 0], [0, 1, -1, -1]], dtype=torch.float32)
+    np.testing.assert_array_equal(actual, (a @ grid @ a.T).numpy())
+
+
+def test_reject_invalid_geometry_or_product_shape():
+    with pytest.raises(ValueError):
+        Geometry(0, 4, 256, 128)
+    with pytest.raises(ValueError):
+        inverse_columns(
+            lambda *a: np.zeros((2, 2), np.float64), groups=1, windows=2, outputs=2
+        )
