@@ -20,3 +20,7 @@ phase are declared abstractions. Producer/writer concurrency, matrix execution,
 routing circuitry, quantizer costs, final quality and target timing/energy are
 not established. The small buffer is a stronger known baseline, not a new PhD
 algorithm or an actual accelerator speedup.
+
+Packets scan source cells once, not actual im2col/Winograd window requests.
+Window overlap/reuse, range alignment and coefficient production are outside
+this diagnostic; equal service here does not establish equal convolution rates.

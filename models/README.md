@@ -78,3 +78,6 @@ shows why isolated packet latency cannot determine sustained source bandwidth:
 two packet slots remove most cold-read overhead in all three tested layouts.
 This is a stronger shared hardware-model control, not a new property of any
 individual decoder or a neural inference/energy result.
+
+The concurrent-reader control scans adjacent source-cell pairs once; it does
+not execute convolution-window order or prove equal real feeder throughput.
