@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "regional-wide-source-20261205/report.json",
+      "archive": "regional-wide-source-20261205/report.json.gz",
+      "source_sha256": "cb7a0c2bb38736173adcb84476fd5761b8e530e172b74f50b5ee0daf9647709e",
+      "payload_sha256": "cb7a0c2bb38736173adcb84476fd5761b8e530e172b74f50b5ee0daf9647709e",
+      "archive_sha256": "58e9baa2f54eddda88c16bbb953652c85a5b2f07a15699e48a95e786e83adeaa",
+      "source_bytes": 1602061,
+      "payload_bytes": 1602061,
+      "archive_bytes": 128903,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "bf635cf87b6a61bd464ccb6c5b70199976401f03",
+        "dirty": false
+      }
+    },
+    {
+      "source": "regional-wide-source-audit-20261205/report.json",
+      "archive": "regional-wide-source-audit-20261205/report.json.gz",
+      "source_sha256": "1cf5456315407735245011f10547247dc3155e9b1a4675fedd2c26531d1d2c8e",
+      "payload_sha256": "1cf5456315407735245011f10547247dc3155e9b1a4675fedd2c26531d1d2c8e",
+      "archive_sha256": "50f54984fa7121c4b4b018a46844b3d2a6ddb90581dee4318e864aa183f5b8d2",
+      "source_bytes": 6034,
+      "payload_bytes": 6034,
+      "archive_bytes": 1076,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a889ca81f3e04ae0291251e9f9cbe8060dd744f5",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
