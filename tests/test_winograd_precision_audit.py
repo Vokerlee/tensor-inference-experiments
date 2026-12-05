@@ -108,3 +108,12 @@ def test_summary_pools_squared_errors_and_rejects_relabelled_frontiers():
     damaged["inputs"][0]["issued_vectors"] -= 1
     with pytest.raises(AssertionError):
         verify_summaries(damaged)
+    # Builtin sum in the pinned Python3.12 environment uses compensated float
+    # summation. Independent sequential += would falsely reject this report.
+    rows.append(copy.deepcopy(rows[1]))
+    for index, row in enumerate(rows):
+        for case in row["cases"]:
+            case["metrics"]["sum_squared_error"] = 1e16 if index == 0 else 1.0
+    report = dict(operators=rows, inputs=summarize(rows))
+    assert report["inputs"][0]["sum_squared_error"] == 1e16 + 2
+    verify_summaries(report)
