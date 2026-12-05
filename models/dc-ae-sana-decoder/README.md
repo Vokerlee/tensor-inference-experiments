@@ -307,3 +307,26 @@ controls have different source/weight quantizers and remain strong baselines.
 [All4104 cases, independent replay and correction/bank costs](../../reports/2026-12-05-spatial-affine-winograd.md)
 are preserved with48 NPZ files and both logs. These are exploratory reused
 regions, not an independent generative-quality dataset or a new filtering identity.
+
+## Exact overflow terms and cohort granularity, 2026-12-05
+
+The [next matched screen](../../reports/2026-12-05-spatial-winograd-digits.md)
+executes wide F2 values as exact low/high INT8 terms instead of rejecting an
+entire operand. Factoring known endpoint scales and using no offsets saves
+32.438%/31.464% sampled vectors against the same A8/W8 regional-code direct
+convolution. All extra digit products are charged. Independent replay confirms
+912 cases and1488 selected integer-output column witnesses. This establishes
+an integer-code computation contract, not FP32 identity or image quality.
+
+The simpler four-adjacent-tile cohort already saves29.716%/27.843%; fine-row
+compaction adds only2.72/3.62 percentage points of direct work. Larger recorded
+cohorts reduce the count advantage, but may amortize programming differently;
+their selected regions are not necessarily physically adjacent. All5472 cohort
+controls, weak modes and raw masks are preserved, with no target-cycle claim.
+
+Only about0.12% of source values have nonzero high digits, yet prepared weight
+digit banks total119472128 aggregate bytes versus36864000 for direct weights.
+That is not a simultaneous-residency or compulsory-transfer measurement.
+Source sparsity alone therefore cannot select a schedule. Complete operator
+fidelity, post-transform F2 controls, finite bank reuse and input/output costs
+remain the next gates before treating this as a hardware-energy result.
