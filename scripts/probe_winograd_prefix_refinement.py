@@ -47,13 +47,18 @@ def addresses(operator, selected, layout):
     return np.where(valid[..., None], words, -1).astype(np.int64), cells
 
 
+def observer_view(point):
+    """Saved paired-observer rows are tile-major, then region-major."""
+    return point.transpose(2, 1, 0, 3).reshape(16, -1, point.shape[-1])
+
+
 def probe(patches, operator, indices, saved_source=None):
     raw = patches.transpose(0, 2, 3, 1).copy()
     point, _ = interval_f2(raw, raw)
     exact = certify(point, point, fractional=True)
     numeric_match = None
     if saved_source is not None:
-        actual = point.transpose(2, 0, 1, 3).reshape(16, -1, patches.shape[1])
+        actual = observer_view(point)
         assert np.array_equal(actual, saved_source)
         numeric_match = actual.tobytes() == saved_source.tobytes()
     packed = lossless_encode(raw.reshape(-1, raw.shape[-1]), lossless=True)
@@ -168,6 +173,18 @@ def main():
     args = parser.parse_args()
     if args.observer is not None and len(args.observer) != len(args.capture):
         parser.error("each optional observer capture must match one native capture")
+    try:
+        run(args)
+    except Exception as error:
+        path = args.output.resolve() / "report.json"
+        if path.is_file():
+            report = json.loads(path.read_text())
+            report.update(status="failed", failure=repr(error))
+            save_report(path, report)
+        raise
+
+
+def run(args):
     provenance = source_provenance(
         ROOT,
         (

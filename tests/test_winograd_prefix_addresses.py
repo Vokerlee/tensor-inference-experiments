@@ -6,7 +6,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from probe_winograd_prefix_refinement import addresses
+from probe_winograd_prefix_refinement import addresses, observer_view
 
 
 def test_address_maps_match_scalar_native_tensor_coordinates_in_both_layouts():
@@ -31,3 +31,15 @@ def test_address_maps_match_scalar_native_tensor_coordinates_in_both_layouts():
                             expected = -1
                         assert actual[r, y, x, c] == expected
                     assert (cells[r, y, x, 0] >= 0) == (expected >= 0)
+
+
+def test_frozen_observer_uses_tile_major_rows_within_each_coordinate():
+    value = np.arange(3 * 4 * 16 * 2).reshape(3, 4, 16, 2)
+    actual = observer_view(value)
+    for region in range(3):
+        for tile in range(4):
+            for coordinate in range(16):
+                np.testing.assert_array_equal(
+                    actual[coordinate, tile * 3 + region],
+                    value[region, tile, coordinate],
+                )
