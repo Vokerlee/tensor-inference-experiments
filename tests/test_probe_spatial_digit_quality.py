@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from array_evidence_audit import array_identity
@@ -13,6 +14,7 @@ from probe_spatial_digit_quality import (
     error_record,
     execute_operator,
     scale_group,
+    scale_steps,
 )
 from probe_spatial_winograd_digits import screen_group
 from spatial_digit_execution import assemble_tiles, direct_outputs, direct_partials
@@ -85,3 +87,49 @@ def test_relative_errors_keep_zero_reference_and_no_unit_range_psnr():
     )
     assert metric["relative_l2"] is None and metric["sum_squared_error"] == 96
     np.testing.assert_array_equal(per_region, [48, 48])
+
+
+@pytest.mark.parametrize(
+    "source_encoding,weight_encoding",
+    [("pot", "linear"), ("linear", "pot"), ("linear", "linear")],
+)
+def test_changed_scales_use_new_codes_and_keep_full_integer_reconstruction(
+    source_encoding, weight_encoding
+):
+    rng = np.random.default_rng(413)
+    patches = rng.normal(size=(1, 384, 6, 6)).astype(np.float32)
+    weights = (rng.normal(size=(131, 384, 3, 3)) * 0.03125).astype(np.float32)
+    bias = np.linspace(-2, 3, 131, dtype=np.float32)
+    records, arrays = execute_operator(
+        patches,
+        weights,
+        bias,
+        [],
+        ["none"],
+        source_encoding=source_encoding,
+        weight_encoding=weight_encoding,
+    )
+    assert len(records) == 2 and not any(r["parent_pot_work_matched"] for r in records)
+    assert ("source_exponents" in arrays) == (source_encoding == "pot")
+    assert ("weight_exponents" in arrays) == (weight_encoding == "pot")
+    expected = np.zeros((4, 131, 2, 2), np.float32)
+    for group in range(2):
+        expected += scale_steps(
+            arrays["integer_group_outputs"][group],
+            np.repeat(arrays["source_steps"][group], 4),
+            arrays["weight_steps"][group],
+        )
+    np.testing.assert_array_equal(
+        arrays["group_retired_fp32"],
+        assemble_tiles(expected, 1) + bias[None, :, None, None],
+    )
+
+
+def test_linear_retirement_is_two_rounded_multiplications_in_declared_order():
+    integer = np.array([[[[1000002]]]], np.int32)
+    source = np.array([0.1], np.float32)
+    weight = np.array([0.3], np.float32)
+    actual = scale_steps(integer, source, weight)
+    assert actual.view(np.uint32).item() == 1189765152
+    collapsed = integer.astype(np.float32) * (source * weight)[None, :, None, None]
+    assert collapsed.view(np.uint32).item() == 1189765151
