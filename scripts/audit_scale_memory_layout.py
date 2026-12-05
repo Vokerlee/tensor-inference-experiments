@@ -123,8 +123,8 @@ def main():
     result = dict(
         status="complete",
         **provenance,
-        source=str(args.source.resolve().relative_to(ROOT)),
-        source_sha256=digest(args.source),
+        source_report=str(args.source.resolve().relative_to(ROOT)),
+        source_report_sha256=digest(args.source),
         writer_cases=len(expected_writers),
         read_cases=len(expected_reads),
         write_phases_checked=phases,
