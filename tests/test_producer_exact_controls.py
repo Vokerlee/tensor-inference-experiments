@@ -17,6 +17,14 @@ def test_matched_controls_share_weights_and_exact_source_matches_float_without_l
     actual, groups = evaluate(source, right, None)
     assert source.statistics["source_values_changed_by_alignment"] == 0
     np.testing.assert_array_equal(actual, controls["producer-float"]["output"])
+    np.testing.assert_array_equal(actual, controls["exact-producer-trim"]["output"])
+    np.testing.assert_array_equal(
+        actual, controls["producer-float-exactpack"]["output"]
+    )
+    np.testing.assert_array_equal(
+        controls["exact-producer-trim"]["source_exponent_values"],
+        controls["producer-float-exactpack"]["source_exponent_values"],
+    )
     assert controls["producer-float"]["validation_only"]
     assert not controls["producer-requant8"]["validation_only"]
     for control in controls.values():
@@ -27,6 +35,10 @@ def test_matched_controls_share_weights_and_exact_source_matches_float_without_l
     assert all(
         g["digit_pair_vectors"][1] == [0, 0]
         for g in controls["producer-requant8"]["groups"]
+    )
+    assert all(
+        g["digit_pair_vectors"][1] == [0, 0]
+        for g in controls["producer-float-post8"]["groups"]
     )
 
 
