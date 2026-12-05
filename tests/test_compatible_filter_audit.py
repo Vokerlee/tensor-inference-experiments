@@ -10,6 +10,7 @@ from audit_compatible_winograd_weights import (
     exact_floors,
     feasible_masks,
     SIGN,
+    pooled_metrics,
 )
 from constrained_winograd_weights import G, containing_steps, round_filters
 
@@ -41,3 +42,23 @@ def test_feasible_but_inferior_rounding_is_rejected():
             check_controlled(weights, steps, candidate)
         return
     raise AssertionError("test needs a distinct feasible candidate")
+
+
+def test_pooled_nonnegative_metrics_keep_small_layers_in_the_declared_sum():
+    magnitudes = [1e16, 1.0, 1.0]
+    rows = [
+        dict(
+            sum_squared_error=x,
+            reference_squared_energy=1e16,
+            recovered_kernel_mismatch_sse=x,
+            incompatible_filters=1,
+        )
+        for x in magnitudes
+    ]
+    actual = pooled_metrics(rows)
+    from fractions import Fraction
+
+    exact = float(sum(Fraction(x) for x in magnitudes))
+    assert actual["sum_squared_error"] == exact
+    assert actual["recovered_kernel_mismatch_sse"] == exact
+    assert actual["incompatible_filters"] == 3

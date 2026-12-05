@@ -153,6 +153,27 @@ def metrics(weights, codes, steps):
     )
 
 
+def pooled_metrics(rows):
+    """Use the recorded CPython 3.12 compensated-sum aggregation contract.
+
+    Repeated += can differ in the last bit even when all per-layer metrics are
+    identical. Integer counts still use exact integer addition.
+    """
+    result = {
+        field: sum(row[field] for row in rows)
+        for field in (
+            "sum_squared_error",
+            "reference_squared_energy",
+            "recovered_kernel_mismatch_sse",
+            "incompatible_filters",
+        )
+    }
+    result["operator_relative_l2"] = float(
+        np.sqrt(result["sum_squared_error"] / result["reference_squared_energy"])
+    )
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
@@ -250,20 +271,7 @@ def main():
                         np.testing.assert_array_equal(steps, step)
                 expected[key] = metrics(values, codes, steps)
                 assert expected[key] == case["metrics"], (identity["layer"], key)
-                sums = totals.setdefault(
-                    key,
-                    dict.fromkeys(
-                        (
-                            "sum_squared_error",
-                            "reference_squared_energy",
-                            "recovered_kernel_mismatch_sse",
-                            "incompatible_filters",
-                        ),
-                        0,
-                    ),
-                )
-                for field in sums:
-                    sums[field] += expected[key][field]
+                totals.setdefault(key, []).append(expected[key])
         report["operators"].append(
             dict(
                 layer=identity["layer"],
@@ -278,14 +286,11 @@ def main():
             flush=True,
         )
     assert len(report["operators"]) == len(parent["operators"]) == 24
-    for key, sums in totals.items():
-        sums["operator_relative_l2"] = float(
-            np.sqrt(sums["sum_squared_error"] / sums["reference_squared_energy"])
-        )
-        assert sums == parent["pooled"][key]
+    pooled = {key: pooled_metrics(rows) for key, rows in totals.items()}
+    assert pooled == parent["pooled"]
     report.update(
         status="complete",
-        pooled=totals,
+        pooled=pooled,
         maximum_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
     )
     save_report(output / "report.json", report)
