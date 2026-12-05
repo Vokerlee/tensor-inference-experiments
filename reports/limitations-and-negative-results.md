@@ -100,3 +100,10 @@ heterogeneity or a materially better representation frontier. Exact operator
 invariance remains valuable for separating approximation from backend differences.
 Observed INT32 fit does not invalidate the constructed signed-overflow case;
 range validation must precede deployment under that arithmetic contract.
+
+The [subsequent packed control](2026-12-06-compatible-mode-packing.md) does find
+mode diversity: direct14 groups, one-axis2 and F2254. Hindsight saves about1.3%
+of F2 vectors, almost all obtainable by the fixed per-layer choice for conv_in.
+Per-group refinement adds below0.04% of F2 vectors. Thus the corrected result is
+limited selection headroom on these two inputs, not absence of diversity or a
+universal mode ranking. All original numerical outputs remain word-identical.
