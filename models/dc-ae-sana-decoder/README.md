@@ -206,6 +206,30 @@ controller, precision, memory and physical costs. Larger bases/different policie
 remain untested. All96 numerical containers, four reports/logs and independent
 192/576-case matrix audits are retained. No target energy or task-quality gain.
 
+## Prefix refinement and physical read granularity, 5 December 2026
+
+The [source-cache study](../../reports/2026-12-05-winograd-prefix-refinement.md)
+preserves1728 explicit FP32-F2/POT8 queries across three bounds, two observer
+contracts, two backing layouts and scalar/32B/64B accesses. Independent replay
+rebuilds the prefix bytes and fetched-source views without producer helpers.
+Raw BF16 backing remains resident; this is a local-cache alternative.
+
+Signed tail bounds need only393743/392680 scalar values on the two reused
+inputs, but64B NHWC refinement reads4839552/4748288 bytes, approximately half
+the unique sampled raw source payload. Ideal backing/local break-even is only
+0.8631/0.8797 before extra logic. E7 preservation is substantially stricter.
+The header/q8 followup case has a tiny1.0017 ideal ratio margin, not a universal
+negative result. A free offline layer-admission oracle keeps12/24 layers;
+its hindsight is not a deployed policy or model calibration.
+
+All48 saved source tensors match numerically;30 match bytes and18 differ in
+zero signs. This does not establish raw simulator bit identity or preservation
+of the older linear-scale controller. Full lossless11 storage expands on the
+aggregate sampled SiLU-heavy sources, unlike the earlier LTX experience.
+All48 numeric containers, three reports/logs and the initial failed layout
+preflight are retained. Strong raw/lossless cache formats, physical packing,
+causal format choice and actual tier/logic energy remain required comparisons.
+
 ## Fixed-choice streamed-inverse control
 
 The [seven-path diagnostic](../../reports/statistics/2026-12-02-sana-frozen-routing-smoke)
