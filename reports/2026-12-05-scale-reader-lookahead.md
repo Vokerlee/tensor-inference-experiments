@@ -1,4 +1,4 @@
-# Finite packet lookahead removes a false cold-read layout advantage
+# Finite packet lookahead in a once-through source reader
 
 Two concurrently gathered packets eliminate most overhead of the earlier
 packet-at-time cold reader. This applies to inline, planar and fixed-swizzled
@@ -13,6 +13,10 @@ The proposed format is unchanged:128 channel-contiguous INT8 values in64
 16-bit words plus one scale word,128 independently read banks and an aggregate
 128-word read bus per phase. The entire source is committed before reading.
 This is not an experiment with a concurrent writer, quantizer or matrix unit.
+Packets scan adjacent cells once through the source allocation. They do not
+execute actual im2col-window or Winograd request order, repeated window reads,
+window-wide scale reconciliation or coefficient generation. Equal service in
+this control therefore does not prove equal convolution-feeder throughput.
 
 Each packet contains two adjacent source cells; the final odd cell uses no
 physical reads for its virtual zero partner. A slot reserves130 words,260 bytes.

@@ -63,6 +63,7 @@ def main():
         cases=[],
         limitations=[
             "Preloaded source only, not simultaneous producer/writer/matrix/output execution.",
+            "Once-through adjacent source pairs, not actual im2col/Winograd window order, range alignment or coefficient generation.",
             "Proposed channel-contiguous format; no quantizer, routing/valid-mask circuit or target energy measurement.",
             "Each packet slot reserves130 16-bit words; cached-scale cases have an unpaid external metadata precondition.",
             "Greedy oldest-packet reads are a feasible strong control, not a general optimal scheduler.",
