@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "producer-exact-audit-20261205/report.json",
+      "archive": "producer-exact-audit-20261205/report.json.gz",
+      "source_sha256": "ed1d2e617e968af7510795046831554d5ade6db1244487393c86c70f838876d5",
+      "payload_sha256": "ed1d2e617e968af7510795046831554d5ade6db1244487393c86c70f838876d5",
+      "archive_sha256": "98efa4eb8aef75a027b09e755a79bd89f0e82f809d3e7122956029aaa7453045",
+      "source_bytes": 6062,
+      "payload_bytes": 6062,
+      "archive_bytes": 1099,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "41e8a9b3b27050391d400bc68b9ac5f47e67a855",
+        "dirty": false
+      }
+    },
+    {
+      "source": "producer-exact-winograd-20261205/report.json",
+      "archive": "producer-exact-winograd-20261205/report.json.gz",
+      "source_sha256": "e3e741761c3da08c62eb7730a5b6dbdd35fa4b1741c732801fd834c16618e427",
+      "payload_sha256": "e3e741761c3da08c62eb7730a5b6dbdd35fa4b1741c732801fd834c16618e427",
+      "archive_sha256": "032777c86b5f49bebfbe022993949cacca5e9e135f24905795184f674c0b3520",
+      "source_bytes": 1001928,
+      "payload_bytes": 1001928,
+      "archive_bytes": 109800,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "3b2bb3811601673bc41ba1a66ea9eda616f71cfc",
+        "dirty": false
+      }
+    },
+    {
+      "source": "producer-exact-winograd-v2-20261205/report.json",
+      "archive": "producer-exact-winograd-v2-20261205/report.json.gz",
+      "source_sha256": "f1750e82675387b4dd756ef5fecb1afdc5b276012ac078c9ac82c8fc71edff66",
+      "payload_sha256": "f1750e82675387b4dd756ef5fecb1afdc5b276012ac078c9ac82c8fc71edff66",
+      "archive_sha256": "727d6fa560b09bd1de914153683142f3f2390776bbba9c46f642764d6dc079a1",
+      "source_bytes": 3742,
+      "payload_bytes": 3742,
+      "archive_bytes": 1993,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "e20a258871cf86fe7f6b2b3010b8dd71db0c43e8",
+        "dirty": false
+      }
+    },
+    {
+      "source": "producer-exact-winograd-v3-20261205/report.json",
+      "archive": "producer-exact-winograd-v3-20261205/report.json.gz",
+      "source_sha256": "94d71b8b9ed9d94eeed76c93c69952e1686bb1e5e0c091f5ee5db1f8cc1a8f85",
+      "payload_sha256": "94d71b8b9ed9d94eeed76c93c69952e1686bb1e5e0c091f5ee5db1f8cc1a8f85",
+      "archive_sha256": "0e148f60fb2275b72f628d7500e6a97217bab6438e6e24b2a65e8138750153cd",
+      "source_bytes": 3063932,
+      "payload_bytes": 3063932,
+      "archive_bytes": 209220,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "65e180b25105db697daabb2b93e63b30d9d94013",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
