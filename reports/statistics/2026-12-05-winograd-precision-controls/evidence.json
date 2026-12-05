@@ -1,0 +1,389 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "winograd-post-precision-20261205/execution.log",
+      "archive": "winograd-post-precision-20261205/execution.log",
+      "bytes": 2001,
+      "kind": "supplement",
+      "sha256": "5679681e54b9a023b000a32706f33da7f82c40f739b63ae0a8dd9af3a9fd1c50"
+    },
+    {
+      "source": "winograd-post-precision-20261205/queue-state.json",
+      "archive": "winograd-post-precision-20261205/queue-state.json",
+      "bytes": 1537,
+      "kind": "supplement",
+      "sha256": "8c5d8235413fb4ae27e7047c02e4758e9affd3288af2ea703d162c6ca5200de9"
+    },
+    {
+      "source": "winograd-post-precision-audit-v3-20261205/execution.log",
+      "archive": "winograd-post-precision-audit-v3-20261205/execution.log",
+      "bytes": 1493,
+      "kind": "supplement",
+      "sha256": "2303eae50dd2ff441520e5d9a6a943e6dfa7710ab1315f0f36d18bed3c2a12fe"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/execution.log",
+      "archive": "winograd-post-precision-v2-20261205/execution.log",
+      "bytes": 6775,
+      "kind": "supplement",
+      "sha256": "08f1629b0a63f99f44582621a8b8de5c6165909a4002d25e0306663a5a76c8ef"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator000.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator000.npz",
+      "bytes": 5089444,
+      "kind": "referenced-array",
+      "sha256": "5abb0cb215569e722f3aadf0d5dfef76e23a8b71420b28f0b194669883e37dd9"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator001.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator001.npz",
+      "bytes": 5633411,
+      "kind": "referenced-array",
+      "sha256": "c1526f3d16f8bed4ae20b433f6ca8f5e31e17dad396de11072225cf8f88587fc"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator002.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator002.npz",
+      "bytes": 2843759,
+      "kind": "referenced-array",
+      "sha256": "84a4b2294b0b47a919a0ccfedfacd200be85b1bffc515aa3b2a33b7abf2369d9"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator003.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator003.npz",
+      "bytes": 2636501,
+      "kind": "referenced-array",
+      "sha256": "9538ed49f599510361953db54ad8a3709a2bbfb6e5558570d2c34d72ed22a45b"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator004.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator004.npz",
+      "bytes": 2624545,
+      "kind": "referenced-array",
+      "sha256": "6902b363727aacdea0bd70921dd4cdc1b0be096771056d7de95fa753a1ce8235"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator005.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator005.npz",
+      "bytes": 2658460,
+      "kind": "referenced-array",
+      "sha256": "c6b5c7a294cb9126ad99c77873103396fb8426004bc117bef243f6724da43692"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator006.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator006.npz",
+      "bytes": 2626408,
+      "kind": "referenced-array",
+      "sha256": "5343dd23649ccec4361811d173e599790b748c868b36138e9084b45eb05d77ef"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator007.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator007.npz",
+      "bytes": 2659309,
+      "kind": "referenced-array",
+      "sha256": "f2c03971f5a86ff0a392f87fc7e0b89163fa623e89c195454535e9a2968b3c88"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator008.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator008.npz",
+      "bytes": 2634554,
+      "kind": "referenced-array",
+      "sha256": "f98c30180a5a1bca9cac71c783bed57625985606d88e942161db83cd20dcb12d"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator009.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator009.npz",
+      "bytes": 2659614,
+      "kind": "referenced-array",
+      "sha256": "7401289ade9a03d39e94d1fa66ec07edc8b2d76fd44d85dad67e79bd53fafd47"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator010.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator010.npz",
+      "bytes": 1338519,
+      "kind": "referenced-array",
+      "sha256": "7ae61ec4c4448e6ef3dbacee150a5d6ecb6ed1f31e6cfa7893244c55352c60ef"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator011.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator011.npz",
+      "bytes": 1279229,
+      "kind": "referenced-array",
+      "sha256": "8586f20e7403f3cce766682ea7711c7762cd6339478e55087317d8bc952b09bd"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator012.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator012.npz",
+      "bytes": 1290431,
+      "kind": "referenced-array",
+      "sha256": "8d8038b18911538d65f2049b80f5ed1c93e5d95aa6f50f02c6e880c9ac94d888"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator013.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator013.npz",
+      "bytes": 1281496,
+      "kind": "referenced-array",
+      "sha256": "548ee5bcb6e89852536bcb8bab895bfa48e32836815d3f2f53b0a15d2ed485dc"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator014.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator014.npz",
+      "bytes": 1290599,
+      "kind": "referenced-array",
+      "sha256": "883a043da797fb9bc8976153628185e98898ec0e04255958434ec2108969ec6a"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator015.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator015.npz",
+      "bytes": 1285642,
+      "kind": "referenced-array",
+      "sha256": "03286133f0450b727a67d3ef2b03c7994c4137399f4de5857f3b98e5476bfd5f"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator016.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator016.npz",
+      "bytes": 1292334,
+      "kind": "referenced-array",
+      "sha256": "2a9668e25584fe398272f5d69712a363045201ab48b3bd77a3753bbd26b721e0"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator017.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator017.npz",
+      "bytes": 656043,
+      "kind": "referenced-array",
+      "sha256": "6ca0e8f7023a58b0152f110db9729cecd27cabbab465d25cf4578945a51c0f21"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator018.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator018.npz",
+      "bytes": 658560,
+      "kind": "referenced-array",
+      "sha256": "ebf04fbd8626390537e3e4650b41883af6202bd5564544977aa9d7016fdebe49"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator019.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator019.npz",
+      "bytes": 659168,
+      "kind": "referenced-array",
+      "sha256": "b92c36a31299b670d4b7b39595686787063c5bead5ea211a4c5b27d95c0c9feb"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator020.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator020.npz",
+      "bytes": 660770,
+      "kind": "referenced-array",
+      "sha256": "4b0fb6f463f459215274cccf3f287404e2174919d92bbb82e72516b9c51f1d3d"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator021.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator021.npz",
+      "bytes": 658673,
+      "kind": "referenced-array",
+      "sha256": "ef223aa94ce77a56232a210bfab10cc480d7af143034515824ef4a644a66481d"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator022.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator022.npz",
+      "bytes": 659817,
+      "kind": "referenced-array",
+      "sha256": "bfae5a6b44820acc322f79ddd4245ffa3f9ab819eaf7b0dec898f6b0e6fcb63a"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator023.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator023.npz",
+      "bytes": 659717,
+      "kind": "referenced-array",
+      "sha256": "cac4edbdba15f0ae408887051105c96186255823a6553e3e05e6ccbd27e5cbbb"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator024.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator024.npz",
+      "bytes": 5091361,
+      "kind": "referenced-array",
+      "sha256": "190e1ea9d790cc7d6958ab2fb793254b7f4283234a12472369702725ae7873a0"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator025.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator025.npz",
+      "bytes": 5630111,
+      "kind": "referenced-array",
+      "sha256": "05c5e59786baa22bc2a39866457f47205d957c61ed3127dfb50927b3de35c660"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator026.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator026.npz",
+      "bytes": 2842461,
+      "kind": "referenced-array",
+      "sha256": "1c9be21734cb7dca6a7715104df589f7059aec4d7da593e3d01246fb296fdd98"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator027.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator027.npz",
+      "bytes": 2635451,
+      "kind": "referenced-array",
+      "sha256": "b53c737a4741d6e544604d9a3522ba98335d0f12cb209f51030f9446f30b651b"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator028.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator028.npz",
+      "bytes": 2625903,
+      "kind": "referenced-array",
+      "sha256": "ec98125ba1a985ee8f5fa1bbd151a51f7753a0157337e8dc2e25274db245229f"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator029.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator029.npz",
+      "bytes": 2657483,
+      "kind": "referenced-array",
+      "sha256": "a0b8b49df0788eafa4f8979b9db2bd5bb66c27c25e2677b4337bc7e4d103d437"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator030.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator030.npz",
+      "bytes": 2626695,
+      "kind": "referenced-array",
+      "sha256": "72f28fe71aa4e05b14d8eb82e508bce25d307753f319548f06ce40cf3807015d"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator031.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator031.npz",
+      "bytes": 2658102,
+      "kind": "referenced-array",
+      "sha256": "621801c60296c18085de551c2e5b6c9cd7005fe24ef662d9a466613b609f11ef"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator032.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator032.npz",
+      "bytes": 2634829,
+      "kind": "referenced-array",
+      "sha256": "a00e9cd14d4e18337f0ec5d3bd97983f75eb131f89c01b6ccee4dbe065434de4"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator033.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator033.npz",
+      "bytes": 2658813,
+      "kind": "referenced-array",
+      "sha256": "24745a6ac9ca2481ccd058fda141102778c22dfc3978972b1cce3d5334a26742"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator034.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator034.npz",
+      "bytes": 1338212,
+      "kind": "referenced-array",
+      "sha256": "da576e5440c8528c9b336a4ccbfd8ba1dbbf68168895c616e8752ba8cb612f3d"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator035.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator035.npz",
+      "bytes": 1279566,
+      "kind": "referenced-array",
+      "sha256": "d1df590c0e62c50f4b9aebc60bee381f032782694abf35894ebb553f1b100c12"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator036.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator036.npz",
+      "bytes": 1290319,
+      "kind": "referenced-array",
+      "sha256": "ba8bc19391bce1aeaa6331467314f68110dee041992d6de69e4637a66fdbee4b"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator037.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator037.npz",
+      "bytes": 1281626,
+      "kind": "referenced-array",
+      "sha256": "2788a283d8f10e8d3763b79183fae1adc378f734c2ea6117ae7dda3b683a882a"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator038.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator038.npz",
+      "bytes": 1289592,
+      "kind": "referenced-array",
+      "sha256": "7bfe5ed3348a4de01eda87500b3caecdc7e5276715b2d377dc17916b55f0908e"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator039.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator039.npz",
+      "bytes": 1283672,
+      "kind": "referenced-array",
+      "sha256": "6f8a9b77c0385327bbf9395c7bec3a6d5d955be879f95f330d3d686e1574446c"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator040.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator040.npz",
+      "bytes": 1291475,
+      "kind": "referenced-array",
+      "sha256": "b6b1b53186d6497fb7c391e2b101a27ce8817e1bb5e0904b64e459083719cf1b"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator041.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator041.npz",
+      "bytes": 656544,
+      "kind": "referenced-array",
+      "sha256": "5389ee1fdd38c18cdb23584942249e35d55d35db871ce8e91844ab501d850152"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator042.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator042.npz",
+      "bytes": 658204,
+      "kind": "referenced-array",
+      "sha256": "58ac6cb783a0f6ffea6c4bece58ba7efa68528c46fd32eba359e0cc6913e2701"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator043.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator043.npz",
+      "bytes": 658925,
+      "kind": "referenced-array",
+      "sha256": "627703185bcb1ad792f97d6ee86ab7fef9c0b4f4fea5be6da580113c1f8f7c65"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator044.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator044.npz",
+      "bytes": 658549,
+      "kind": "referenced-array",
+      "sha256": "39237d388e7c8fb2186b5eb515d40e13cc4a6eabf5f3d63946cb12f6db5e6582"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator045.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator045.npz",
+      "bytes": 658567,
+      "kind": "referenced-array",
+      "sha256": "422d8237ecf5f7985a04e1f09474d6b69b5ddc2cd51b30bcbdeb37414ab74875"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator046.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator046.npz",
+      "bytes": 658511,
+      "kind": "referenced-array",
+      "sha256": "5b85aead780687ddfaf0f152d0e60a4b7c0588159d0d50185a32d91cead90243"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/operator047.npz",
+      "archive": "winograd-post-precision-v2-20261205/operator047.npz",
+      "bytes": 659112,
+      "kind": "referenced-array",
+      "sha256": "67d894557142cfffa2bb449fc8518d0879d0e8125af0d2c2a4c7e14d8c88b364"
+    },
+    {
+      "source": "winograd-post-precision-v2-20261205/queue-state.json",
+      "archive": "winograd-post-precision-v2-20261205/queue-state.json",
+      "bytes": 2787,
+      "kind": "supplement",
+      "sha256": "ac92f213cac9bc06ab40b10c2b2f902163e7c0dbd0010e23495fb816577b0a35"
+    },
+    {
+      "source": "winograd-post-precision-v2-audit-20261205/execution.log",
+      "archive": "winograd-post-precision-v2-audit-20261205/execution.log",
+      "bytes": 671,
+      "kind": "supplement",
+      "sha256": "fef5fe9f66c1190d1f40aa03e2f62905627587078beffad7a9ceea1fa2e1d510"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
