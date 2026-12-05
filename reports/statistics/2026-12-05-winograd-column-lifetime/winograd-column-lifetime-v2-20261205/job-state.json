@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "started_at": "2026-12-05T20:04:02.032809+00:00",
+  "source_commit": "8383ca65b34451a2039e6f97e4e815d99882c0ee",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "--unit=phd-winograd-column-v2-20261205",
+    "-p",
+    "MemoryMax=1800M",
+    "-p",
+    "MemoryHigh=1500M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/probe_winograd_column_lifetime.py",
+    "--producer",
+    "results/producer-exact-winograd-v3-20261205/report.json",
+    "--output",
+    "results/winograd-column-lifetime-v2-20261205"
+  ],
+  "output": "results/winograd-column-lifetime-v2-20261205",
+  "log": "execution.log",
+  "returncode": 0,
+  "finished_at": "2026-12-05T20:04:10.057951+00:00"
+}
