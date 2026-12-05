@@ -9,6 +9,7 @@ from array_evidence_audit import array_identity
 from exact_dyadic_packing import normalize_integer
 from producer_exact_winograd import execute_codes, prepare_source
 from producer_stripe_receiver import replay
+from producer_stripe_receiver_audit import reference
 from winograd_precision_control import coefficients
 
 
@@ -38,6 +39,16 @@ def test_current_digit_receiver_replays_parent_with_k_and_n_tails(zeros):
         assert any(not row["float_supported"] for row in result.stripes)
     for value in result.outputs.values():
         np.testing.assert_allclose(value, expected, rtol=2e-5, atol=2e-4)
+    independent, partials, stripes, work = reference(x, w, bias)
+    for key in result.outputs:
+        np.testing.assert_array_equal(result.outputs[key], independent[key])
+    assert result.work == work
+    key = lambda row: (row["plane"], row["channel_start"], row["output_start"])
+    old = {key(row): row for row in result.partials}
+    for p in partials:
+        assert all(old[key(p)][field] == value for field, value in p.items())
+    for native, checked in zip(result.stripes, stripes):
+        assert all(native[field] == value for field, value in checked.items())
 
 
 def test_invalid_spatial_geometry_is_rejected():
