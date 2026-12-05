@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "compatible-integer-modes-packed-20261206/report.json",
+      "archive": "compatible-integer-modes-packed-20261206/report.json.gz",
+      "source_sha256": "c25ce3869f93ca7e45156ffea32af622c24f2dee5091f6204194791f85b4088c",
+      "payload_sha256": "c25ce3869f93ca7e45156ffea32af622c24f2dee5091f6204194791f85b4088c",
+      "archive_sha256": "a004db27eb361449b0c9f29d2d6413a8d66fa93c1466a04dc8cdc65fa7763e18",
+      "source_bytes": 1494446,
+      "payload_bytes": 1494446,
+      "archive_bytes": 122493,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "bbb0679ed1d1bad5d6b08a4e38bceb8d2aa5b16d",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
