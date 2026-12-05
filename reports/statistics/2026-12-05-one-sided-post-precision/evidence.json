@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "one-sided-post-audit-20261205/execution.log",
+      "archive": "one-sided-post-audit-20261205/execution.log",
+      "bytes": 1493,
+      "sha256": "2303eae50dd2ff441520e5d9a6a943e6dfa7710ab1315f0f36d18bed3c2a12fe",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-audit-20261205/job-state.json",
+      "archive": "one-sided-post-audit-20261205/job-state.json",
+      "bytes": 960,
+      "sha256": "909c7caf1e582a38f2744037414329aec5784a05bc8e66cfad0744e05eecbfc3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/execution.log",
+      "archive": "one-sided-post-precision-20261205/execution.log",
+      "bytes": 3172,
+      "sha256": "bb40eab62a8c8508caceda5aa11cecb38cbc2aa54644c36bca58edda26fd1ca6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/job-state.json",
+      "archive": "one-sided-post-precision-20261205/job-state.json",
+      "bytes": 1053,
+      "sha256": "c0f4d82a038ca744233f100a97f11d387f1ddc4454267a3619d2bdafa7017293",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator000.npz",
+      "archive": "one-sided-post-precision-20261205/operator000.npz",
+      "bytes": 1109,
+      "sha256": "4f2e4fab748360935158927ebb4537d49e4b2c4915d90c922a012fdd4f5cc0a4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator001.npz",
+      "archive": "one-sided-post-precision-20261205/operator001.npz",
+      "bytes": 1108,
+      "sha256": "57d1627fc77ef37cc5fcf6785cf5684fecf86b8b5736c673008c93d8b15e0587",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator002.npz",
+      "archive": "one-sided-post-precision-20261205/operator002.npz",
+      "bytes": 1109,
+      "sha256": "7e009c7b23b94a5bc50e35367fa6e2d18ec0afeac2927f27f4d8ccda9a942324",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator003.npz",
+      "archive": "one-sided-post-precision-20261205/operator003.npz",
+      "bytes": 1109,
+      "sha256": "ba21cca3e1f7d26c992f0764ad277490fde99b1cde540f899ec9b491ec829aec",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator004.npz",
+      "archive": "one-sided-post-precision-20261205/operator004.npz",
+      "bytes": 1109,
+      "sha256": "1f002bc3023f2ad7722ef31c6da6510faee70357e7958435e2f680ff3a5ae5fd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator005.npz",
+      "archive": "one-sided-post-precision-20261205/operator005.npz",
+      "bytes": 1114,
+      "sha256": "6c4fedc42c06ba7ddfac1d56ba64a6b1f816084523abbc2b991cf082cd372909",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator006.npz",
+      "archive": "one-sided-post-precision-20261205/operator006.npz",
+      "bytes": 1111,
+      "sha256": "d9a842f7e08cfe014d59ca778277529a8ada03c3a5883aa1fc4206f8f2a75f7e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator007.npz",
+      "archive": "one-sided-post-precision-20261205/operator007.npz",
+      "bytes": 1114,
+      "sha256": "3a7cf9234b7c682bfce60e2e424c8c8e03fc5ab445d6795fa0e540e8c0242cf8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator008.npz",
+      "archive": "one-sided-post-precision-20261205/operator008.npz",
+      "bytes": 1111,
+      "sha256": "6cd2383ccb979783d3ec57ca6eec89fe359691f4b5353c076d98e5d8d797b040",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator009.npz",
+      "archive": "one-sided-post-precision-20261205/operator009.npz",
+      "bytes": 1114,
+      "sha256": "55f6147cbe7743f83c54c63337da16cb138c19658b0bb010f80c8fe7e5fa4b8b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator010.npz",
+      "archive": "one-sided-post-precision-20261205/operator010.npz",
+      "bytes": 1109,
+      "sha256": "737aa2255ab3dbf56dbaeba9b5c7d6fe1c7f92d08acfc05cdc6e150fd97b1888",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator011.npz",
+      "archive": "one-sided-post-precision-20261205/operator011.npz",
+      "bytes": 1111,
+      "sha256": "306f02b21e80fbc7323241f7e3ea5deaabea26b9d6b39fb12f82a6aeeae71a3d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator012.npz",
+      "archive": "one-sided-post-precision-20261205/operator012.npz",
+      "bytes": 1110,
+      "sha256": "8f24a315692c4cde25fdef27827f8cad8fd2fb810aeb0821dbe468e6498f473a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator013.npz",
+      "archive": "one-sided-post-precision-20261205/operator013.npz",
+      "bytes": 1112,
+      "sha256": "71ea5e1b6a2015d056fe00eb8c7e0478a6928f1dfbb7eca229caa314aee0e94d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator014.npz",
+      "archive": "one-sided-post-precision-20261205/operator014.npz",
+      "bytes": 1111,
+      "sha256": "bcdd8adf2c6c1bc234f2fdde4723f04dba59c8c1b37fc1c4bb273370e53ffdd9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator015.npz",
+      "archive": "one-sided-post-precision-20261205/operator015.npz",
+      "bytes": 1114,
+      "sha256": "c024518d0bd9b6750eaea8ac5bde5efc770437547576fff02cb7b5e858370e11",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator016.npz",
+      "archive": "one-sided-post-precision-20261205/operator016.npz",
+      "bytes": 1107,
+      "sha256": "c558528d8e574a01a24de6355e203bd8c48f827af163a4b45e1be38d2bf2e344",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator017.npz",
+      "archive": "one-sided-post-precision-20261205/operator017.npz",
+      "bytes": 1113,
+      "sha256": "e0ad48e322314b797bfe8826beda31ff46e87995555d61ff8277f118654a754f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator018.npz",
+      "archive": "one-sided-post-precision-20261205/operator018.npz",
+      "bytes": 1112,
+      "sha256": "868f93ca01fea320b036ef4fa97cd52ae6a0bee7997cdc0f7ee8cbf9a0d379d4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator019.npz",
+      "archive": "one-sided-post-precision-20261205/operator019.npz",
+      "bytes": 1111,
+      "sha256": "e71c3c619aa18c54de2d7db1d9a544adc0bc940aef8a5f11cb461d7bbbe12a72",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator020.npz",
+      "archive": "one-sided-post-precision-20261205/operator020.npz",
+      "bytes": 1111,
+      "sha256": "9f9b1647294d0f6d6c8a58ce83398b2909859a65aae308e47c8fdc9d48791775",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator021.npz",
+      "archive": "one-sided-post-precision-20261205/operator021.npz",
+      "bytes": 1114,
+      "sha256": "cd2f6caa4376bcc949b46f0bad6eb96e88914f855e009c41e4db08436a276167",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator022.npz",
+      "archive": "one-sided-post-precision-20261205/operator022.npz",
+      "bytes": 1111,
+      "sha256": "079ed6f6487a74e52371d50841721d30893925c4b43fb3d82526db4a2c33201d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator023.npz",
+      "archive": "one-sided-post-precision-20261205/operator023.npz",
+      "bytes": 1113,
+      "sha256": "b56acef3ecf49adaaf42b5d10dad8a34997b3da002f1a7c446b6dc1c35e57a14",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator024.npz",
+      "archive": "one-sided-post-precision-20261205/operator024.npz",
+      "bytes": 1112,
+      "sha256": "41a96e5f8f0cb0988e547ad3cfdd14085fe22daba39c82ed683233d7b1c0e170",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator025.npz",
+      "archive": "one-sided-post-precision-20261205/operator025.npz",
+      "bytes": 1109,
+      "sha256": "4cda4cacf88ba7efed3ff9e3c4713ee5bab53dd8e1647281d4d387cfc39e92c7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator026.npz",
+      "archive": "one-sided-post-precision-20261205/operator026.npz",
+      "bytes": 1108,
+      "sha256": "26e397bd3292f3305a028569651980450b7d9ff3c991f3ca68cee89e72e1feb1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator027.npz",
+      "archive": "one-sided-post-precision-20261205/operator027.npz",
+      "bytes": 1109,
+      "sha256": "a9d148bfd1ef9bd516d48e3a57e0a495f5f458b94a0342a522e78714a8150b2a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator028.npz",
+      "archive": "one-sided-post-precision-20261205/operator028.npz",
+      "bytes": 1110,
+      "sha256": "8af0f6636caf91a46c7a1d426efb68117b8d3a7628660e67d257dd026e18a258",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator029.npz",
+      "archive": "one-sided-post-precision-20261205/operator029.npz",
+      "bytes": 1114,
+      "sha256": "5754d0afe183ac5bd5bface71cb26a8b1c5f499a55ae2ebe9cdcb0adca73ce77",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator030.npz",
+      "archive": "one-sided-post-precision-20261205/operator030.npz",
+      "bytes": 1109,
+      "sha256": "6341737f622af660edebdde00f740396d984527babde86762f650570af71e487",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator031.npz",
+      "archive": "one-sided-post-precision-20261205/operator031.npz",
+      "bytes": 1114,
+      "sha256": "a3ad2a2664f4a69ed14fa5b7147f0fb65236719acee2eae756527bb758bbed12",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator032.npz",
+      "archive": "one-sided-post-precision-20261205/operator032.npz",
+      "bytes": 1112,
+      "sha256": "5cc1f03734bb4150a89098ba3d50983e745bb931cd0b9142dc4b5b3235a20b72",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator033.npz",
+      "archive": "one-sided-post-precision-20261205/operator033.npz",
+      "bytes": 1113,
+      "sha256": "2a4ccb9e757bd20bcba511c86d881009eae3f61c72b092a43dd29eec1b054d51",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator034.npz",
+      "archive": "one-sided-post-precision-20261205/operator034.npz",
+      "bytes": 1110,
+      "sha256": "853eaebe59572075840749192f1443e1a7de5f874208900e47348d618fc0390c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator035.npz",
+      "archive": "one-sided-post-precision-20261205/operator035.npz",
+      "bytes": 1110,
+      "sha256": "7ff939f20da3849cff69a51bff394c18f6c74b642ea04e56c59c192fb82e1482",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator036.npz",
+      "archive": "one-sided-post-precision-20261205/operator036.npz",
+      "bytes": 1109,
+      "sha256": "05a882c79cd6ab288914f4f2605d05f489161dce492be63fa43d5866ff25e2a8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator037.npz",
+      "archive": "one-sided-post-precision-20261205/operator037.npz",
+      "bytes": 1114,
+      "sha256": "99ab5aecf13055c9d625a8533627fc2c39fcc18c80a8765d51001473857c45cc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator038.npz",
+      "archive": "one-sided-post-precision-20261205/operator038.npz",
+      "bytes": 1109,
+      "sha256": "9fc3bf2fb91a4ab90a3f809d3096626df82da08c7e5847934f218722d5192896",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator039.npz",
+      "archive": "one-sided-post-precision-20261205/operator039.npz",
+      "bytes": 1113,
+      "sha256": "f6438a17549523090095055eecfd5e0ca22dfaa49cb4667cc43103105dfbee6d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator040.npz",
+      "archive": "one-sided-post-precision-20261205/operator040.npz",
+      "bytes": 1110,
+      "sha256": "b7854f8286862539d3709b13db8062ff141088dcc12b94b688894575b3190614",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator041.npz",
+      "archive": "one-sided-post-precision-20261205/operator041.npz",
+      "bytes": 1112,
+      "sha256": "524d854252857e1a0f41ba316ce39f1a13bd831889e477a18bedbc97fc66c23d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator042.npz",
+      "archive": "one-sided-post-precision-20261205/operator042.npz",
+      "bytes": 1113,
+      "sha256": "517658e49a9802182857a1ad3377787d2edf0806417096b8d82b44e3eed8e6c7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator043.npz",
+      "archive": "one-sided-post-precision-20261205/operator043.npz",
+      "bytes": 1114,
+      "sha256": "825420efb5fbfa11ed1d52a06022f023c354d8eb65f6301a9e70e24428117a85",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator044.npz",
+      "archive": "one-sided-post-precision-20261205/operator044.npz",
+      "bytes": 1113,
+      "sha256": "56f77c65b4e9bca4c82448a0391e8ef5601b1d5eacbf084ec22ab7e070be068e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator045.npz",
+      "archive": "one-sided-post-precision-20261205/operator045.npz",
+      "bytes": 1113,
+      "sha256": "d2154494593bcea6598d34d0eccf80f91eb38df749d931e15f6cf982f99ee9e5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator046.npz",
+      "archive": "one-sided-post-precision-20261205/operator046.npz",
+      "bytes": 1113,
+      "sha256": "c330b552f27ec789c449404e9c869720a3f120ad4fc07c86a8073be3edb8990c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "one-sided-post-precision-20261205/operator047.npz",
+      "archive": "one-sided-post-precision-20261205/operator047.npz",
+      "bytes": 1114,
+      "sha256": "064a1f60f8f361313cccc2c25ddb24aca97759fd4797a4e45f89e661687babae",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
