@@ -16,6 +16,7 @@ B = np.array([[1, 0, -1, 0], [0, 1, 1, 0], [0, -1, 1, 0], [0, 1, 0, -1]], np.int
 H = np.array([[2, 0, 0], [1, 1, 1], [1, -1, 1], [0, 0, 2]], np.int32)
 A = np.array([[1, 1, 1, 0], [0, 1, -1, -1]], np.int64)
 SOURCE_MODES = ("none", "dc", "planes")
+ENDPOINT_FACTORS = np.outer([2, 1, 1, 2], [2, 1, 1, 2]).reshape(16)
 
 
 def _codes(values, extent):
@@ -39,14 +40,35 @@ def transform_source(codes):
     return result.transpose(2, 3, 0, 1).reshape(16, *result.shape[:2])
 
 
-def transform_weights(codes):
+def transform_weights(codes, *, factor_endpoints=False):
     """[N,C,3,3] -> [16,C,N]; twice-scaled G on each axis.
 
     H=diag(2,2,2,2)G, so the final inverse numerator is divided by four.
     Each transformed weight is bounded by 9*127 before recentering.
     """
     result = H @ _codes(codes, 3) @ H.T
-    return result.transpose(2, 3, 1, 0).reshape(16, result.shape[1], result.shape[0])
+    result = result.transpose(2, 3, 1, 0).reshape(16, result.shape[1], result.shape[0])
+    if factor_endpoints:
+        # A stronger known basis: do not spend operand range on common2/4.
+        assert not np.any(result % ENDPOINT_FACTORS[:, None, None])
+        result = (result // ENDPOINT_FACTORS[:, None, None]).astype(np.int32)
+    return result
+
+
+def split_codes(values):
+    """Exact bounded INT8 low/high digits; high is absent for ordinary INT8.
+
+    value=low+128*high. Only overflowing entries receive a high digit.
+    This is established multiword arithmetic, not a novelty claim. A matrix
+    product can require up to four digit products, which must be charged.
+    """
+    values = np.asarray(values)
+    if values.dtype != np.int32 or np.any(np.abs(values.astype(np.int64)) > 1143):
+        raise ValueError("bounded INT32 transform values required")
+    high = np.where(np.abs(values) > 127, (values + 64) // 128, 0)
+    low = values - 128 * high
+    assert np.abs(low).max(initial=0) <= 127 and np.abs(high).max(initial=0) <= 127
+    return low.astype(np.int8), high.astype(np.int8)
 
 
 @dataclass(frozen=True)
@@ -97,7 +119,14 @@ def recode(transformed, *, axis, mode="planes"):
     )
 
 
-def exact_outputs(source, weight, *, source_mode="planes", weight_mode="planes"):
+def exact_outputs(
+    source,
+    weight,
+    *,
+    source_mode="planes",
+    weight_mode="planes",
+    factor_endpoints=False
+):
     """Offline INT64 oracle for one live K<=256, N<=128 reduction window.
 
     The deployed graph would use one INT8 dot per plane and, when needed,
@@ -112,7 +141,11 @@ def exact_outputs(source, weight, *, source_mode="planes", weight_mode="planes")
     ):
         raise ValueError("one common physical K<=256 and N<=128 required")
     lhs = recode(transform_source(source), axis=2, mode=source_mode)
-    rhs = recode(transform_weights(weight), axis=1, mode=weight_mode)
+    rhs = recode(
+        transform_weights(weight, factor_endpoints=factor_endpoints),
+        axis=1,
+        mode=weight_mode,
+    )
     if not lhs.eligible.all() or not rhs.eligible.all():
         raise ValueError(
             "transformed operands exceed symmetric INT8; direct fallback required"
@@ -121,6 +154,8 @@ def exact_outputs(source, weight, *, source_mode="planes", weight_mode="planes")
     source_correction = lhs.offsets[..., None] * rhs.original_sums[:, None, :]
     weight_correction = lhs.sums[..., None] * rhs.offsets[:, None, :]
     products = core + source_correction + weight_correction
+    if factor_endpoints:
+        products *= ENDPOINT_FACTORS[:, None, None]
     grid = products.reshape(4, 4, source.shape[0], weight.shape[0]).transpose(
         2, 3, 0, 1
     )

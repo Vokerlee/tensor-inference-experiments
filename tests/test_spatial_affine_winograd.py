@@ -8,8 +8,10 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from spatial_affine_winograd import (
+    ENDPOINT_FACTORS,
     exact_outputs,
     recode,
+    split_codes,
     transform_source,
     transform_weights,
 )
@@ -91,3 +93,32 @@ def test_weight_transform_bound_is_not_silently_truncated():
     transformed = transform_weights(weights)
     assert transformed.max() == 9 * 127
     assert not recode(transformed, axis=1, mode="none").eligible.any()
+
+
+def test_common_endpoint_factors_do_not_spend_operand_headroom():
+    source = np.full((2, 37, 4, 4), 110, np.int8)
+    weight = np.full((9, 37, 3, 3), 70, np.int8)
+    normal = transform_weights(weight)
+    factored = transform_weights(weight, factor_endpoints=True)
+    np.testing.assert_array_equal(normal, factored * ENDPOINT_FACTORS[:, None, None])
+    result, _ = exact_outputs(source, weight, factor_endpoints=True)
+    np.testing.assert_array_equal(result, direct(source, weight))
+
+
+def test_digit_split_exhaustively_reconstructs_transform_domain():
+    values = np.arange(-1143, 1144, dtype=np.int32)
+    low, high = split_codes(values)
+    np.testing.assert_array_equal(
+        low.astype(np.int32) + 128 * high.astype(np.int32), values
+    )
+    assert np.all(high[np.abs(values) <= 127] == 0)
+
+
+def test_four_digit_products_match_original_wide_integer_dot():
+    rng = np.random.default_rng(413)
+    lhs = rng.integers(-508, 509, (7, 256), dtype=np.int32)
+    rhs = rng.integers(-1143, 1144, (256, 9), dtype=np.int32)
+    low, high = (v.astype(np.int64) for v in split_codes(lhs))
+    wl, wh = (v.astype(np.int64) for v in split_codes(rhs))
+    actual = low @ wl + 128 * (low @ wh + high @ wl) + 16384 * (high @ wh)
+    np.testing.assert_array_equal(actual, lhs.astype(np.int64) @ rhs.astype(np.int64))
