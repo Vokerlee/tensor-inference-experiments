@@ -22,8 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def haar_tiles(values):
     """Orthogonal involution on the four ordered tile rows [00,01,10,11]."""
-    if values.ndim != 4 or values.shape[1:3] != (4, 16):
-        raise ValueError("[region,four tiles,sixteen coordinates,channel] required")
+    if values.ndim != 4 or values.shape[1] != 4 or min(values.shape) < 1:
+        raise ValueError("[region,four tiles,coordinates,channel] required")
     a, b, c, d = (values[:, index] for index in range(4))
     return np.stack(
         (
@@ -69,7 +69,34 @@ def f2_sources(patches):
     return v.reshape(*v.shape[:3], 16).transpose(0, 1, 3, 2)
 
 
-def screen(patches, tolerance_bits):
+def output_tile_energy(reference):
+    """Detail energy of a linear receiver from its already captured output.
+
+    Uniform per-channel bias cancels in detail rows; DC is always protected.
+    This diagnostic uses output information unavailable to a cheap runtime
+    source selector. It assumes a plain linear convolution over the region.
+    """
+    reference = np.asarray(reference, dtype=np.float64)
+    if (
+        reference.ndim != 4
+        or reference.shape[-2:] != (4, 4)
+        or not np.isfinite(reference).all()
+    ):
+        raise ValueError("finite NCHW four-by-four linear outputs required")
+    tiles = np.stack(
+        [
+            reference[..., y : y + 2, x : x + 2]
+            .reshape(*reference.shape[:2], 4)
+            .transpose(0, 2, 1)
+            for y in (0, 2)
+            for x in (0, 2)
+        ],
+        axis=1,
+    )
+    return np.square(haar_tiles(tiles)).sum((2, 3))
+
+
+def screen(patches, tolerance_bits, reference=None):
     source = f2_sources(patches)
     basis = haar_tiles(source)
     # T is a tile-basis row, P is a Winograd coordinate; both have independent
@@ -89,56 +116,77 @@ def screen(patches, tolerance_bits):
     losses = energy @ masks.T
     saved = active.sum((2, 3)) @ masks.T.astype(np.int64)
     total_energy = energy.sum(1)
-    selected = np.zeros((len(basis), len(tolerance_bits)), np.uint8)
+    domains = [("source", energy)]
+    if reference is not None:
+        output_energy = output_tile_energy(reference)
+        if len(output_energy) != len(basis):
+            raise ValueError("source/output region count differs")
+        domains.append(("output_oracle", output_energy))
+    selected = np.zeros((len(basis), len(tolerance_bits) * len(domains)), np.uint8)
     rows = []
-    for column, exponent in enumerate(tolerance_bits):
-        budget = np.ldexp(total_energy, -exponent)
-        for region in range(len(basis)):
-            feasible = np.flatnonzero(losses[region] <= budget[region])
-            # Only eight possibilities: this exact offline opportunity oracle
-            # is not offered as a hardware decision implementation.
-            selected[region, column] = min(
-                feasible,
-                key=lambda mode: (
-                    -int(saved[region, mode]),
-                    -int(masks[mode].sum()),
-                    float(losses[region, mode]),
-                    int(mode),
-                ),
+    for domain, domain_energy in domains:
+        for exponent in tolerance_bits:
+            column = len(rows)
+            domain_losses = domain_energy @ masks.T
+            budget = np.ldexp(domain_energy.sum(1), -exponent)
+            for region in range(len(basis)):
+                feasible = np.flatnonzero(domain_losses[region] <= budget[region])
+                # Only eight possibilities: this exact offline opportunity oracle
+                # is not offered as a hardware decision implementation.
+                selected[region, column] = min(
+                    feasible,
+                    key=lambda mode: (
+                        -int(saved[region, mode]),
+                        -int(masks[mode].sum()),
+                        float(domain_losses[region, mode]),
+                        int(mode),
+                    ),
+                )
+            chosen = masks[selected[:, column]]
+            retained = 4 - chosen.sum(1)
+            source_error = losses[np.arange(len(basis)), selected[:, column]]
+            rows.append(
+                dict(
+                    decision_domain=domain,
+                    tolerance_bits=exponent,
+                    squared_source_error=float(source_error.sum()),
+                    source_energy=float(total_energy.sum()),
+                    baseline_nonzero_k256_vectors=int(direct_active.sum()),
+                    basis_nonzero_k256_vectors_before_omission=int(active.sum()),
+                    basis_nonzero_k256_vectors_after_omission=int(
+                        (active * ~chosen[:, :, None, None]).sum()
+                    ),
+                    regions=len(basis),
+                    retained_tile_rows_histogram=np.bincount(
+                        retained, minlength=5
+                    ).tolist(),
+                    input_haar_scalar_additions=8 * 16 * len(basis) * basis.shape[-1],
+                    baseline_inverse_n128_vector_additions=96 * len(basis),
+                    inverse_after_shared_mask_n128_vector_additions=int(
+                        24 * retained.sum() + 32 * len(basis)
+                    ),
+                    dense_unpruned_inverse_before_haar_n128_vector_additions=224
+                    * len(basis),
+                    accounting_scope="one N128 panel, before natural-zero inverse simplification; scalar half scaling extra",
+                )
             )
-        chosen = masks[selected[:, column]]
-        retained = 4 - chosen.sum(1)
-        source_error = losses[np.arange(len(basis)), selected[:, column]]
-        rows.append(
-            dict(
-                tolerance_bits=exponent,
-                squared_source_error=float(source_error.sum()),
-                source_energy=float(total_energy.sum()),
-                baseline_nonzero_k256_vectors=int(direct_active.sum()),
-                basis_nonzero_k256_vectors_before_omission=int(active.sum()),
-                basis_nonzero_k256_vectors_after_omission=int(
-                    (active * ~chosen[:, :, None, None]).sum()
-                ),
-                regions=len(basis),
-                retained_tile_rows_histogram=np.bincount(
-                    retained, minlength=5
-                ).tolist(),
-                input_haar_scalar_additions=8 * 16 * len(basis) * basis.shape[-1],
-                baseline_inverse_n128_vector_additions=96 * len(basis),
-                inverse_after_shared_mask_n128_vector_additions=int(
-                    24 * retained.sum() + 32 * len(basis)
-                ),
-                dense_unpruned_inverse_before_haar_n128_vector_additions=224
-                * len(basis),
-                accounting_scope="one N128 panel, before natural-zero inverse simplification; scalar half scaling extra",
-            )
-        )
+            if reference is not None:
+                rows[-1].update(
+                    squared_receiver_error=float(
+                        (output_energy @ masks.T)[
+                            np.arange(len(basis)), selected[:, column]
+                        ].sum()
+                    ),
+                    receiver_energy=float(output_energy.sum()),
+                    receiver_error_scope="Real linear shared-mask identity applied to saved FP64 outputs, not a new executed receiver or full-network inference",
+                )
     return rows, dict(
         row_energy=energy,
         active_k_groups=active,
         direct_active_k_groups=direct_active,
         masks=masks,
         selected_mask=selected,
+        **({"output_row_energy": output_energy} if reference is not None else {}),
     )
 
 
@@ -164,12 +212,14 @@ def main():
         status="running",
         scope=__doc__,
         **provenance,
+        tolerance_bits=args.tolerance_bits,
         captures=[],
         operators=[],
         limitations=[
             "Exact enumeration is an offline source-domain opportunity oracle, not the deployed runtime selector",
             "Unquantized dyadic sources; no INT8 numerical or source-encoding compatibility result",
             "Source Frobenius energy does not bound receiving/inverse error or generation quality",
+            "Output oracle reads existing FP64 references and is unavailable to a source-only runtime selector; it assumes a plain linear convolution and uniform channel bias",
             "Shared omission and basis transforms are established ingredients, not a novelty conclusion",
             "Add counts omit natural-zero inverse simplification; half scaling, buffers, sorting, weights, ports and target energy are unpriced",
             "Only captured adjacent regions; no extrapolation to full-model energy or independent quality samples",
@@ -190,7 +240,8 @@ def main():
             assert digest(source_path) == operator["arrays_sha256"]
             with np.load(source_path, allow_pickle=False) as arrays:
                 patches = arrays["patches"]
-            rows, arrays = screen(patches, args.tolerance_bits)
+                reference = arrays["reference_fp64"]
+            rows, arrays = screen(patches, args.tolerance_bits, reference)
             target = args.output / f"capture{capture_index}-operator{index:02d}.npz"
             np.savez_compressed(target, **arrays)
             report["operators"].append(
@@ -198,6 +249,7 @@ def main():
                     capture=capture_index,
                     layer=operator["layer"],
                     source_shape=list(patches.shape),
+                    output_shape=list(reference.shape),
                     source_sha256=operator["arrays_sha256"],
                     rows=rows,
                     arrays=str(target.relative_to(ROOT)),

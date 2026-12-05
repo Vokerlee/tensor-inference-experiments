@@ -7,7 +7,12 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from winograd_tile_basis_screen import f2_sources, haar_tiles, screen
+from winograd_tile_basis_screen import (
+    f2_sources,
+    haar_tiles,
+    output_tile_energy,
+    screen,
+)
 
 
 def test_f2_sources_are_four_adjacent_windows_not_arbitrary_sampled_tiles():
@@ -61,3 +66,45 @@ def test_selected_subset_really_meets_its_declared_source_budget():
         )
     with pytest.raises(ValueError):
         f2_sources(np.zeros((1, 4, 4, 4)))
+
+
+def test_saved_output_detail_energy_equals_executed_shared_mask_error_with_bias():
+    rng = np.random.default_rng(413)
+    x = rng.integers(-4, 5, size=(2, 3, 6, 6)).astype(np.float64)
+    w = rng.integers(-4, 5, size=(5, 3, 3, 3)).astype(np.float64)
+    bias = np.arange(5) * 128
+    reference = np.empty((2, 5, 4, 4))
+    for y in range(4):
+        for z in range(4):
+            reference[:, :, y, z] = (
+                np.einsum("rcij,ncij->rn", x[..., y : y + 3, z : z + 3], w) + bias
+            )
+    g = np.array([[1, 0, 0], [0.5, 0.5, 0.5], [0.5, -0.5, 0.5], [0, 0, 1]])
+    transformed_w = (g @ w @ g.T).reshape(5, 3, 16).transpose(2, 1, 0)
+    a = np.array([[1, 1, 1, 0], [0, 1, -1, -1]])
+    inverse = np.kron(a, a)
+    source = haar_tiles(f2_sources(x))
+    energies = output_tile_energy(reference)
+    no_bias_energies = output_tile_energy(reference - bias[None, :, None, None])
+    np.testing.assert_array_equal(energies[:, 1:], no_bias_energies[:, 1:])
+    for mode in range(8):
+        dropped = np.array([False, *[bool(mode & (1 << k)) for k in range(3)]])
+        products = np.einsum(
+            "rtpc,pcn->rtpn", source * ~dropped[None, :, None, None], transformed_w
+        )
+        tiles = haar_tiles(np.einsum("op,rtpn->rton", inverse, products))
+        actual = np.empty_like(reference)
+        for t, (y, z) in enumerate([(0, 0), (0, 2), (2, 0), (2, 2)]):
+            actual[:, :, y : y + 2, z : z + 2] = (
+                tiles[:, t].transpose(0, 2, 1).reshape(2, 5, 2, 2)
+                + bias[None, :, None, None]
+            )
+        np.testing.assert_array_equal(
+            np.square(actual - reference).sum((1, 2, 3)), (energies * dropped).sum(1)
+        )
+    rows, _ = screen(x, [4, 8, 16], reference)
+    for row in rows:
+        if row["decision_domain"] == "output_oracle":
+            assert row["squared_receiver_error"] <= np.ldexp(
+                row["receiver_energy"], -row["tolerance_bits"]
+            )
