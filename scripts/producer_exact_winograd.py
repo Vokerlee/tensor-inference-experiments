@@ -114,13 +114,27 @@ def prepare_source(patches, group=128):
     ):
         raise ValueError("nonempty FP32 R,C,6,6 patches required")
     grid = quantize(torch.from_numpy(patches), spatial=1, group=group, bits=8)
-    windows = grid.windows(0, 4 * len(patches), tile=2, padding=0)
+    return prepare_grid(grid)
+
+
+def prepare_grid(grid):
+    """Consume an already encoded symmetric pixel grid without requantizing it."""
+    if (
+        not isinstance(grid, ProducerGrid)
+        or grid.spatial != 1
+        or grid.bits != 8
+        or grid.origin != 0
+        or grid.shape[-2:] != (6, 6)
+    ):
+        raise ValueError("a symmetric INT8 pixel grid of frozen6x6 patches is required")
+    regions, channels = grid.shape[:2]
+    windows = grid.windows(0, 4 * regions, tile=2, padding=0)
     aligned = reconcile_k(windows)
     wide = _axis(_axis(aligned.codes, 2).transpose(-1, -2), 2).transpose(-1, -2)
     assert wide.abs().max() <= 32512
     wide = wide.permute(2, 3, 0, 1).flatten(0, 1).contiguous().numpy()
-    codes = tile_major(wide, len(patches), planes=True)
-    exponents = tile_major(aligned.exponents.numpy(), len(patches))
+    codes = tile_major(wide, regions, planes=True)
+    exponents = tile_major(aligned.exponents.numpy(), regions)
     return Source(
         grid,
         windows,
@@ -132,7 +146,7 @@ def prepare_source(patches, group=128):
             patch_local_source_counters=grid.statistics(),
             transformed_code_identity=array_identity(codes),
             common_exponent_identity=array_identity(exponents),
-            source_window_live_values=4 * len(patches) * patches.shape[1] * 16,
+            source_window_live_values=4 * regions * channels * 16,
             **aligned.statistics,
         ),
     )
