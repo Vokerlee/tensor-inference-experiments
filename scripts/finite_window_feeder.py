@@ -21,6 +21,7 @@ class Geometry:
     packing: int = 1
     banks: int = 128
     bank_depth: int = 512
+    request_mode: str = "window"
 
     def __post_init__(self):
         if any(
@@ -41,6 +42,14 @@ class Geometry:
         ):
             raise ValueError(
                 "nonempty valid3x3 output, direct/F2 tile and BF16/INT8 packing required"
+            )
+        if (
+            self.request_mode not in ("window", "reduction", "coordinate")
+            or (self.request_mode != "window" and self.channels % 128)
+            or (self.request_mode == "coordinate" and self.tile != 2)
+        ):
+            raise ValueError(
+                "aligned128 channels and a supported window/reduction/F2-coordinate mode required"
             )
 
     @property
@@ -92,6 +101,85 @@ class Geometry:
                 )
         return result
 
+    def work_items(self):
+        """Strong streaming controls avoid pinning an entire full-C window.
+
+        Direct reduction groups pack128/256 values across taps, including the
+        C128 case. F2 reduction groups fetch one K128/K256 slice. Coordinate
+        gathers fetch four taps plus all available scale cells for that K slice;
+        they recompute the first stage instead of assuming free separable reuse.
+        This specifies required source data; transform/scaler execution is outside
+        the service model and these tasks are not matmul issue instructions.
+        """
+        if self.request_mode == "window":
+            return self.windows()
+        result = []
+        for index, window in enumerate(self.windows()):
+            cells = list(
+                dict.fromkeys(word // self.cell_words for word in window["words"])
+            )
+            if self.tile == 1:
+                for first in range(0, len(cells), self.packing):
+                    result.append(
+                        dict(
+                            window=index,
+                            words=tuple(
+                                cell * self.cell_words + lane
+                                for cell in cells[first : first + self.packing]
+                                for lane in range(self.cell_words)
+                            ),
+                        )
+                    )
+                continue
+            for first in range(0, self.groups, self.packing):
+                selected = [
+                    cell
+                    for cell in cells
+                    if first <= cell % self.groups < first + self.packing
+                ]
+                if self.request_mode == "reduction":
+                    result.append(
+                        dict(
+                            window=index,
+                            words=tuple(
+                                cell * self.cell_words + lane
+                                for cell in selected
+                                for lane in range(self.cell_words)
+                            ),
+                        )
+                    )
+                    continue
+                supports = ((0, 2), (1, 2), (1, 2), (1, 3))
+                metadata = (
+                    tuple(
+                        cell * self.cell_words + self.cell_words - 1
+                        for cell in selected
+                    )
+                    if self.packing == 2
+                    else ()
+                )
+                for i in range(4):
+                    for j in range(4):
+                        taps = {
+                            (window["y"] + dy, window["x"] + dx)
+                            for dy in supports[i]
+                            for dx in supports[j]
+                        }
+                        chosen = [
+                            cell
+                            for cell in selected
+                            if divmod(cell // self.groups, self.width) in taps
+                        ]
+                        code = tuple(
+                            cell * self.cell_words + lane
+                            for cell in chosen
+                            for lane in range(128 // self.packing)
+                        )
+                        result.append(
+                            dict(window=index, plane=i * 4 + j, words=metadata + code)
+                        )
+        return result
+
 
 @dataclass(frozen=True)
 class Contract:
@@ -126,7 +214,7 @@ class Contract:
 
 def schedule(geometry, contract, *, keep_trace=True):
     g, c = geometry, contract
-    windows = g.windows()
+    windows = g.work_items()
     largest = max(len(w["words"]) for w in windows)
     if g.words > g.banks * g.bank_depth or largest > c.cache_words:
         return dict(
@@ -285,7 +373,8 @@ def schedule(geometry, contract, *, keep_trace=True):
         source_words=g.words,
         source_sram_bytes=2 * g.words,
         source_capacity_bytes=2 * g.banks * g.bank_depth,
-        windows=len(windows),
+        windows=len(g.windows()),
+        work_items=len(windows),
         output_points=(g.height - 2) * (g.width - 2),
         source_read_words=reads,
         source_write_words=writes,
