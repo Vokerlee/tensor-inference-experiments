@@ -78,3 +78,20 @@ establish energy savings: multiplier precision, gating, weight movement,
 state/ports and array scheduling remain necessary costs. Preserve both positive
 and negative points rather than treating a local metric or fewer packets as a
 whole-system result.
+
+## Compatible integer modes show no vector-selection diversity
+
+The [complete48-operator gate](2026-12-06-compatible-integer-modes.md) preserves one
+prepared spatial/Winograd operator and verifies exact equality among direct,
+one-axis and F2 implementations. All270 groups favor F2 in the current diagnostic
+vector count, so even hindsight switching gains nothing on that metric. The new
+common-scale compatible weights also yield worse local error/vector points than
+previous post-A8/W8. Do not build a live selector around exactness alone.
+
+This is not a universal lowering or energy result: coordinate trailing-zero
+trimming, observer placement, weight expansion, finite banks and source/result
+traffic are missing comparison costs. Revisit only with useful measured cost
+heterogeneity or a materially better representation frontier. Exact operator
+invariance remains valuable for separating approximation from backend differences.
+Observed INT32 fit does not invalidate the constructed signed-overflow case;
+range validation must precede deployment under that arithmetic contract.
