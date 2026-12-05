@@ -449,3 +449,20 @@ The observations characterize source reconstruction only, not integer receiving
 outputs, modified-network quality or hardware efficiency. Dynamic offset/sum
 corrections, conservative range acquisition, causal buffers and physical
 transactions remain costs. All180 packed payload/header/error traces are saved.
+
+## Lossless sign-storage eligibility — 5 December 2026
+
+On the same eighteen native pre-GRN operands, the
+[bound-derived format](../../reports/2026-12-05-bound-source-storage.md) preserves
+all current codes/scales exactly, verified by an independent bit parser over
+72 actual packed cases. With declared lower bound −0.25, the source exponent
+alone identifies nonnegative codes that fit one fewer unsigned storage bit.
+
+Summed representation savings are 16.0849/2.6813/0.0547/−0.0067% at source
+4/5/6/8 bits. The condition already reaches every nonnegative group in these
+codes; tighter minima cannot improve this admission rule on this capture.
+Count-only signed-width32 and base-delta32 controls are smaller at every width,
+but their implementation costs were not measured. The 4-bit quantizer has no
+new whole-network quality validation. Finite captured bounds do not certify
+arbitrary GELU hardware approximations or tensors after later graph operations.
+This is a limited storage component, not evidence for a new energy optimization.
