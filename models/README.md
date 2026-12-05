@@ -71,3 +71,10 @@ these cell counts plus explicit tails; it measures no neural arithmetic or new
 network behavior. Both studies retain complete unfavorable cases and source
 ownership audits. Cache service, transforms, weights, temporal accumulation and
 energy cannot be inferred from shape/source-read counts alone.
+
+
+A [finite concurrent-reader follow-up](../reports/2026-12-05-scale-reader-lookahead.md)
+shows why isolated packet latency cannot determine sustained source bandwidth:
+two packet slots remove most cold-read overhead in all three tested layouts.
+This is a stronger shared hardware-model control, not a new property of any
+individual decoder or a neural inference/energy result.

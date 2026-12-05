@@ -104,3 +104,12 @@ Our128-element/16-bit-scale proposal is not the concrete32-element/E8M0 MX forma
 and this fixed SRAM permutation is not the Blackwell layout. The useful finding
 is the need to compare live production, cold metadata and strong mappings
 together before crediting a compressed activation format with hardware savings.
+
+
+## Strong concurrent-reader follow-up
+
+[Finite packet lookahead](2026-12-05-scale-reader-lookahead.md) replays every
+isolated pair unchanged, then allows a bounded number of packets in flight.
+Two slots remove most serial cold-read overhead for all three mappings. The
+isolated per-packet difference above is therefore not a sustained bandwidth
+lower bound. Prior write/read results and their original evidence are unchanged.
