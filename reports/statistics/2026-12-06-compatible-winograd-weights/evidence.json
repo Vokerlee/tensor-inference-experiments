@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "compatible-filter-audit-20261206/report.json",
+      "archive": "compatible-filter-audit-20261206/report.json",
+      "bytes": 4577,
+      "sha256": "c78e3f1d42ebd1b583b5490a58bb4de29605750065e2399312f8d5cb43249763",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-process-records-20261206/compatible-filter-audit-state.json",
+      "archive": "compatible-filter-process-records-20261206/compatible-filter-audit-state.json",
+      "bytes": 973,
+      "sha256": "98aa6bac52e5a6ea500de8b524f38e9344e07253a1490af9e26db7d90dc1f067",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-process-records-20261206/compatible-filter-audit-v2-state.json",
+      "archive": "compatible-filter-process-records-20261206/compatible-filter-audit-v2-state.json",
+      "bytes": 987,
+      "sha256": "365d26449966d604ff664163a0474ad6fc47f9c4dbbfdaef021ae2a8e83e45ec",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-process-records-20261206/compatible-filter-audit-v2.log",
+      "archive": "compatible-filter-process-records-20261206/compatible-filter-audit-v2.log",
+      "bytes": 982,
+      "sha256": "ba6ac93dc1519bd43eb683ecc32ac80d0a4f9e3a0fe111f36042ae88699020e8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-process-records-20261206/compatible-filter-audit.log",
+      "archive": "compatible-filter-process-records-20261206/compatible-filter-audit.log",
+      "bytes": 1473,
+      "sha256": "ace5536af5d4c645d348a78c5436309032b2b8bbf28909673b214674e7b25a07",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-process-records-20261206/compatible-filter-screen-state.json",
+      "archive": "compatible-filter-process-records-20261206/compatible-filter-screen-state.json",
+      "bytes": 976,
+      "sha256": "b0edb5f1a2d2a61373a880466748a22616952c103075f989912580b7a65fd137",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-process-records-20261206/compatible-filter-screen.log",
+      "archive": "compatible-filter-process-records-20261206/compatible-filter-screen.log",
+      "bytes": 2367,
+      "sha256": "7e85ec67a58f25fa0b4d6547a7fda438b809f6e9213eddbc7ff48472c3c6369b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator000.npz",
+      "archive": "compatible-filter-screen-20261206/operator000.npz",
+      "bytes": 143470,
+      "sha256": "e2895e0c263ea648a958334c64fc3d15c1458a2d16d811f582f6f9d500f43075",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator001.npz",
+      "archive": "compatible-filter-screen-20261206/operator001.npz",
+      "bytes": 182336,
+      "sha256": "b430e8f028f40516fb16eb11396a4593ddba67efc8e9cf5a2e6b7a0014c66bf9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator002.npz",
+      "archive": "compatible-filter-screen-20261206/operator002.npz",
+      "bytes": 176199,
+      "sha256": "540cb699303631d558a9aca48f2d5a955fcb1bfc2a298fd9a5202fe09ff7b9ac",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator003.npz",
+      "archive": "compatible-filter-screen-20261206/operator003.npz",
+      "bytes": 159290,
+      "sha256": "e2e5a060bb7d4f9f1f4d545b469627eb4ad498014268873110959d18a4f204dc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator004.npz",
+      "archive": "compatible-filter-screen-20261206/operator004.npz",
+      "bytes": 164725,
+      "sha256": "ab9d9d2f4ca40c7e65c705e8fb5460afeeede4d83a5392df79f5014d0be17eb7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator005.npz",
+      "archive": "compatible-filter-screen-20261206/operator005.npz",
+      "bytes": 162891,
+      "sha256": "518de9b8cc034c58f81f4369f378277f9914465104eb5d57c8576d41fe6a5189",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator006.npz",
+      "archive": "compatible-filter-screen-20261206/operator006.npz",
+      "bytes": 162827,
+      "sha256": "48293901a75619a78c73400942b3f002e48fb9771a07ef9a0e07f29423a5cb34",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator007.npz",
+      "archive": "compatible-filter-screen-20261206/operator007.npz",
+      "bytes": 162261,
+      "sha256": "c657ff8e8b682989b0a7e7afe17d4609217a54f09eab5c74c9eafc9448466063",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator008.npz",
+      "archive": "compatible-filter-screen-20261206/operator008.npz",
+      "bytes": 162518,
+      "sha256": "d51a4227d8a53be5564cda2c373fe9b5d8004b89f9f38ff4b8ec0ecf8c3f3403",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator009.npz",
+      "archive": "compatible-filter-screen-20261206/operator009.npz",
+      "bytes": 161137,
+      "sha256": "a0e092b605e4b9cf59ea83cb33aa7d1d5f75f4ecbe429dc129687a21ae850247",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator010.npz",
+      "archive": "compatible-filter-screen-20261206/operator010.npz",
+      "bytes": 145833,
+      "sha256": "bd9c53b3d472ac68614d7d2165b3fab110ff4785d3d1affd2181bb0e23069de1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator011.npz",
+      "archive": "compatible-filter-screen-20261206/operator011.npz",
+      "bytes": 127091,
+      "sha256": "d43910bde769a56afdb724bf459f89a35ed58dc9e118228127690bc30b325099",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator012.npz",
+      "archive": "compatible-filter-screen-20261206/operator012.npz",
+      "bytes": 126277,
+      "sha256": "71fc13df368606618b3c7e9cfd7439e1f9bf3dee537005a773988f7c0db69c14",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator013.npz",
+      "archive": "compatible-filter-screen-20261206/operator013.npz",
+      "bytes": 125712,
+      "sha256": "d5d4a418cad2e9cc486488e991dd1ef5a5be2cd182d10c9c08382ed6f0111d95",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator014.npz",
+      "archive": "compatible-filter-screen-20261206/operator014.npz",
+      "bytes": 125323,
+      "sha256": "a2cf2880b0a475ecef4adcd13a60b56f350b54450476cdb0686e365fd341251d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator015.npz",
+      "archive": "compatible-filter-screen-20261206/operator015.npz",
+      "bytes": 126212,
+      "sha256": "5fea9ebd5bbcec85c99350837f6fe1cb39f641fd0045e3bf016478039b71fda2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator016.npz",
+      "archive": "compatible-filter-screen-20261206/operator016.npz",
+      "bytes": 123533,
+      "sha256": "4243ea94d8485faaa7c63d31b1fa97dae9a4d0992aa185486c6270446f4896af",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator017.npz",
+      "archive": "compatible-filter-screen-20261206/operator017.npz",
+      "bytes": 109325,
+      "sha256": "2ae7c42c616060f4467f36059308d42c261084a910508bc3a9c89bedac4dca32",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator018.npz",
+      "archive": "compatible-filter-screen-20261206/operator018.npz",
+      "bytes": 105998,
+      "sha256": "b5a271df0c5ce86d8f0340f05ecd2c4c95adb83b0dda4db5f533b12293da90c4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator019.npz",
+      "archive": "compatible-filter-screen-20261206/operator019.npz",
+      "bytes": 110853,
+      "sha256": "62ad6c8d0c4f3f89aadc52a4415b1ca1d378656b4e4dc18ea0dbc2a9bde740f5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator020.npz",
+      "archive": "compatible-filter-screen-20261206/operator020.npz",
+      "bytes": 104574,
+      "sha256": "94487ad7b5c4866eb52c792f5ce2731d9990ef0a65ac2161f47bc18c3658e51d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator021.npz",
+      "archive": "compatible-filter-screen-20261206/operator021.npz",
+      "bytes": 110894,
+      "sha256": "334e850830907bf4abf83973c85529d416c0973dc4bcdc91b1f891648ca15e58",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator022.npz",
+      "archive": "compatible-filter-screen-20261206/operator022.npz",
+      "bytes": 105546,
+      "sha256": "cf14402723afe6ecff28e5d00536e314ad44fad93b1facd6c72037e762b30a6d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "compatible-filter-screen-20261206/operator023.npz",
+      "archive": "compatible-filter-screen-20261206/operator023.npz",
+      "bytes": 107895,
+      "sha256": "ff1561a2d7a04bed04218a05c1fad8774e7bceaaf1f9b5af55ff50518ae77eda",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
