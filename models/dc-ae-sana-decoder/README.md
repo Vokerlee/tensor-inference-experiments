@@ -455,3 +455,20 @@ Independent replay regenerates35.39million integer and18.09million FP32 values,
 all192quality records and presence metadata. Only per-region errors and hashes
 are stored again. These reused local operators establish neither a wider
 hardware executor nor full-network quality or energy gains.
+
+### Strong one-sided post-transform control
+
+The [executed high-precision comparison](../../reports/2026-12-05-one-sided-post-precision.md)
+uses balanced radix256 and full signed INT8 dots. Its explicit symmetric32639
+code limit is not the complete INT16 range. Source8191/W127 and source32639/W127
+both execute221824 vectors per input and retain70778880 prepared bank bytes.
+Pooled error changes only from0.012299/0.011662 to0.012295/0.011662; the second
+input and four individual operators become slightly worse on the nonnested
+grid. Raising weight precision instead doubles prepared banks and retains one
+source digit, requiring a different memory/retention comparison.
+
+Independent replay checks106.17million integer values,13.57million FP32 values,
+all144metrics and all work/code/scale identities. These are stronger frozen
+operator baselines; an adaptive policy still needs complete source/weight/result
+lifetimes and whole-network quality, rather than a favorable pooled bit-width
+comparison. No target energy result follows from equal product counts.
