@@ -412,3 +412,29 @@ Bank-obligation counts are not measured physical loads or cache misses. The
 retained weak routes and actual packed programs help separate storage compression
 from sparse execution; these reused local inputs establish neither target energy
 nor full-network quality.
+
+### Matched compressed storage and materialization
+
+The [actual packet comparison](../../reports/2026-12-05-winograd-packet-storage.md)
+applies identical dense/CSR/CSC/bitmap choices to regional and post-transform
+weight digits. Regional high banks compress to 5710272 bytes, including packet
+framing. Their fair zero-aware live-dense control is 47769088 bytes. With low
+digits and shared scales, regional prepared weights total 71346752 bytes;
+post-W8 totals 66688512 and is shared by A8W8/A10W8. These are aggregate
+prepared representations, not simultaneous buffer occupancy or required loads.
+
+Current linear regional source high digits occupy only 0.235/0.250% of values.
+Including scales, one source traversal uses 8129088/8145408 bytes versus
+9791104/9785536 for post10. Combining prepared weights with that traversal,
+regional storage is still about 3.92/3.95% larger than A10W8, although nine
+operators per input favor regional storage. Independent 64-byte packet alignment
+reduces its source advantage further. The 5824 all-zero rows per input coincide
+with native FP32 transform zeros in these captures.
+
+Independent replay regenerates 655360000 bank values and 71565312 source values,
+every complete stream hash and representative saved packets. Only small packet
+witnesses are stored again; original operands and checkpoints are reused.
+Full-bank expansion and live-masked writes are distinct conditional interfaces;
+compressed-resident inline decoding is another established hardware option.
+Lossless storage does not establish a row-delivery schedule, energy gain or a
+new complete-network quality result.
