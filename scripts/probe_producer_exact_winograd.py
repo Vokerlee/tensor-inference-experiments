@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--post", type=Path, required=True)
+    parser.add_argument("--previous", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     provenance = source_provenance(
@@ -29,6 +30,7 @@ def main():
             Path(__file__).name,
             "producer_exact_winograd.py",
             "producer_exact_controls.py",
+            "exact_dyadic_packing.py",
             "producer_grid.py",
             "producer_grid_winograd.py",
             "one_sided_post_precision.py",
@@ -56,6 +58,11 @@ def main():
     assert precision["status"] == "complete"
     work = ROOT / precision["source_report"]
     assert digest(work) == precision["source_report_sha256"]
+    previous = json.loads(args.previous.read_text()) if args.previous else None
+    if previous is not None:
+        assert previous["status"] == "complete" and previous[
+            "post_report_sha256"
+        ] == digest(args.post)
     output = args.output.resolve()
     output.relative_to(ROOT)
     output.mkdir(parents=True, exist_ok=False)
@@ -76,6 +83,11 @@ def main():
             "Integer source transforms and removal of the second quantizer are compared with established producer-grid/requantization controls; no novelty claim from combining known components alone",
         ],
     )
+    if previous is not None:
+        report.update(
+            previous_report=str(args.previous.resolve().relative_to(ROOT)),
+            previous_report_sha256=digest(args.previous),
+        )
     save_report(output / "report.json", report)
     for index, (identity, data, weight, bias) in enumerate(operators(ROOT, work)):
         parent = next(
@@ -109,6 +121,8 @@ def main():
             value = result["output"]
             metrics, per_region = error_record(value, data["reference_fp64"])
             saved[key + "-region-error-squared"] = per_region
+            if "source_exponent_values" in result:
+                saved[key + "-exponents"] = result["source_exponent_values"]
             for new, previous in zip(result["groups"], w8["groups"]):
                 assert (
                     new["weight_codes"] == previous["weight_codes"]
@@ -128,6 +142,23 @@ def main():
                     ),
                 )
             )
+        previous_checked = False
+        if previous is not None:
+            prior = next(
+                o
+                for o in previous["operators"]
+                if (o["capture"], o["layer"])
+                == (identity["capture"], identity["layer"])
+            )
+            assert prior["producer"] == source.statistics
+            current = {c["key"]: c for c in cases}
+            assert all(current[c["key"]] == c for c in prior["cases"])
+            old_path = ROOT / prior["arrays"]
+            assert digest(old_path) == prior["arrays_sha256"]
+            with np.load(old_path, allow_pickle=False) as archive:
+                for key in archive.files:
+                    np.testing.assert_array_equal(saved[key], archive[key])
+            previous_checked = True
         path = output / f"operator{index:03d}.npz"
         np.savez_compressed(path, **saved)
         difference = error_record(actual, controls["producer-float"]["output"])[0]
@@ -141,6 +172,7 @@ def main():
                 candidate_same_code_float_identical=bool(
                     np.array_equal(actual, controls["producer-float"]["output"])
                 ),
+                previous_cases_replayed=previous_checked,
                 post_controls=[
                     dict(
                         key=c["key"],
