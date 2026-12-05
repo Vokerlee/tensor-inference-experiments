@@ -389,3 +389,26 @@ preserved separately. Both an initial cross-platform identity failure and a
 pooled-sum rounding failure remain archived alongside the successful independent
 audit. These are frozen reused samples; complete-network quality and hardware
 energy remain separate evaluations.
+
+### Sparse high-weight corrections and vector obligations
+
+The [exact substitution study](../../reports/2026-12-05-sparse-high-winograd.md)
+executes six prepared-degree routes on the original regional linear8 fast/direct
+subset. All 53084160 integer mode values match the parent outputs. Independent
+direct convolution checks 8847360 canonical values, and packet/work replay
+checks all 4320 programs and binds every reported mode output identity.
+
+Routing every high-weight bank through ELL corrections removes 33.34%/33.91%
+of matrix vectors, but introduces 2.284/2.310 million padded vector steps and
+3.178/3.215 million optimistic fixed-slot read rounds at 128 banks with perfect
+address multicast. Maximum prepared column degree is 194. The unrestricted
+route reduces aggregate array-plus-packet payload from 120913920 to 86153960
+bytes, but cannot be selected from sparse density or matrix counts alone.
+
+Degree-1 routing removes only 0.32–0.34% of matrix work; degree-8 about 3.01–3.17%.
+Charge both the new correction and the old array path's removed reconstruction,
+then account for gathers, setup, source decode and inverse/VPU contention.
+Bank-obligation counts are not measured physical loads or cache misses. The
+retained weak routes and actual packed programs help separate storage compression
+from sparse execution; these reused local inputs establish neither target energy
+nor full-network quality.
