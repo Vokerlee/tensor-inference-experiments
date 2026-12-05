@@ -531,3 +531,18 @@ captured-activation or whole-decoder errors. Exact compatibility is an enabling
 control; practical live selection, wide-code digit work and task/energy benefits
 remain unestablished. Universal spatial/Winograd models and integer transforms
 are existing literature, not novelty claims.
+
+## Exact matched-mode replay —6 December
+
+The [complete compatible-mode gate](../../reports/2026-12-06-compatible-integer-modes.md)
+checks all48 old operators and270 K/N groups. Direct, one-axis and F2 match an
+independent direct integer oracle on8.847M unique group values and are bit-identical
+on4.522M local FP32 outputs. Yet F2 wins every current vector-count comparison;
+a hindsight selector saves nothing. Common-operator local L2 is0.021102/0.020209,
+with untrimmed F2 vectors184044/189394. These points are weaker than prior
+post-A8/W8 on error/vector metrics; observer/traffic/weight costs differ, so no
+total-energy dominance follows. Treat exact compatibility as a reusable control,
+not a supported adaptive optimization. Coordinate trailing-zero trimming and
+physical costs remain strong-control requirements. Real prefixes fit INT32,
+but a valid synthetic case overflows it; wider support or a safe cheap bound
+cannot be omitted.
