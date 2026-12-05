@@ -515,3 +515,19 @@ and1.5×inverse/accumulation additions. Original-order stripes also fit but read
 more. Shared encoded source, stronger raw/post-transform controls and physical
 bank/codec/weight/result costs must be compared before attributing savings to
 integer arithmetic or source compression alone.
+
+## Compatible integer filter preparation —6 December
+
+A [weight-only screen](../../reports/2026-12-06-compatible-winograd-weights.md)
+uses24576 deterministic filters from24 existing BF16 decoder layers, with scales
+covering complete O/K256 groups. Known controlled rounding preserves the F2
+filter-image constraints and an exact shared spatial3×3 operator. Sample-pooled
+impulse-operator relativeL2 is0.019407, versus0.013970 for spatial INT8 and
+0.015161 for independently coordinate-scaled transformed INT8. The compatible
+coarse spatial-limit14 control is much worse,0.124309. Both useful and weak
+controls, exact rational floor/minimum checks and the pooled-audit correction
+are retained. These static coefficient metrics cannot be compared directly to
+captured-activation or whole-decoder errors. Exact compatibility is an enabling
+control; practical live selection, wide-code digit work and task/energy benefits
+remain unestablished. Universal spatial/Winograd models and integer transforms
+are existing literature, not novelty claims.
