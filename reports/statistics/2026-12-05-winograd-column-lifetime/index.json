@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "winograd-column-lifetime-20261205/report.json",
+      "archive": "winograd-column-lifetime-20261205/report.json.gz",
+      "source_sha256": "63f3f848db1cf7bf8a3be56e9bdacda1c5d4a8ee657a050174714d2d266f0669",
+      "payload_sha256": "63f3f848db1cf7bf8a3be56e9bdacda1c5d4a8ee657a050174714d2d266f0669",
+      "archive_sha256": "831886d781f3fe1756be2579934592dfe81a82e4350ad651fde66ff1bdb10ab4",
+      "source_bytes": 2642696,
+      "payload_bytes": 2642696,
+      "archive_bytes": 321141,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a5586b09d068f55e3339a0759ea4baf5a52ff91b",
+        "dirty": false
+      }
+    },
+    {
+      "source": "winograd-column-lifetime-v2-20261205/report.json",
+      "archive": "winograd-column-lifetime-v2-20261205/report.json.gz",
+      "source_sha256": "08dae781b058173638d95358fdac5d129f2c96f850c383bab737ef31b8490d4c",
+      "payload_sha256": "08dae781b058173638d95358fdac5d129f2c96f850c383bab737ef31b8490d4c",
+      "archive_sha256": "31dfb07009f1fdde59d6db37f7f9dcc6250f31bb6c4e60e2d1b606e68cd2d313",
+      "source_bytes": 2983447,
+      "payload_bytes": 2983447,
+      "archive_bytes": 328741,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "8383ca65b34451a2039e6f97e4e815d99882c0ee",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

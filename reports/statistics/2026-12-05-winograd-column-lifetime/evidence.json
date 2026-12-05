@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "winograd-column-lifetime-20261205/execution.log",
+      "archive": "winograd-column-lifetime-20261205/execution.log",
+      "bytes": 1493,
+      "kind": "supplement",
+      "sha256": "d748b6abaa58aa4df28d5a7bfd32c3dac8407f872e023e3f3ae4e16394c86893"
+    },
+    {
+      "source": "winograd-column-lifetime-20261205/job-state.json",
+      "archive": "winograd-column-lifetime-20261205/job-state.json",
+      "bytes": 838,
+      "kind": "supplement",
+      "sha256": "de384d97f20304ffc9680661badd07d2031e3d6e97475de9e39df84207325c80"
+    },
+    {
+      "source": "winograd-column-lifetime-v2-20261205/execution.log",
+      "archive": "winograd-column-lifetime-20261205/execution.log",
+      "bytes": 1493,
+      "kind": "supplement",
+      "sha256": "d748b6abaa58aa4df28d5a7bfd32c3dac8407f872e023e3f3ae4e16394c86893"
+    },
+    {
+      "source": "winograd-column-lifetime-v2-20261205/job-state.json",
+      "archive": "winograd-column-lifetime-v2-20261205/job-state.json",
+      "bytes": 847,
+      "kind": "supplement",
+      "sha256": "35ddaaec804dc0458e2a2ac6266896fbc1d214c3f4960d2c5b595d960dcc83ec"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
