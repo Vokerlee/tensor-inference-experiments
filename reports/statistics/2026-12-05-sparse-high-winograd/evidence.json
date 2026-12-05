@@ -1,0 +1,368 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "sparse-high-winograd-20261205/execution.log",
+      "archive": "sparse-high-winograd-20261205/execution.log",
+      "bytes": 19551,
+      "kind": "supplement",
+      "sha256": "74219c90d5750e3037a6ba5603b888fa7a7357bcb4628fcfec60d863e026761a"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator000.npz",
+      "archive": "sparse-high-winograd-20261205/operator000.npz",
+      "bytes": 28683,
+      "kind": "referenced-array",
+      "sha256": "2e39e9392e85dad667a7f43655c861a220cf9340d553f49115a60ec2f7040427"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator001.npz",
+      "archive": "sparse-high-winograd-20261205/operator001.npz",
+      "bytes": 1424077,
+      "kind": "referenced-array",
+      "sha256": "bffedd4d312f09d03922c724885e2ae737d5bff93645cf973f2e441e641dddc7"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator002.npz",
+      "archive": "sparse-high-winograd-20261205/operator002.npz",
+      "bytes": 831038,
+      "kind": "referenced-array",
+      "sha256": "6c6cb66d7b9471291cae3178ab235aa3abcb7f5ebedeecd2480adabebaf31de2"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator003.npz",
+      "archive": "sparse-high-winograd-20261205/operator003.npz",
+      "bytes": 339821,
+      "kind": "referenced-array",
+      "sha256": "cf045e07d96c6f323901dc0d75a3ca05fb2d0506c492135c17b465538cbdf049"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator004.npz",
+      "archive": "sparse-high-winograd-20261205/operator004.npz",
+      "bytes": 520862,
+      "kind": "referenced-array",
+      "sha256": "df514c3279a9063f337d7fc9d6b0fe2512697ad85f2fbb3ad98297c8b4a66861"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator005.npz",
+      "archive": "sparse-high-winograd-20261205/operator005.npz",
+      "bytes": 456975,
+      "kind": "referenced-array",
+      "sha256": "04c741e7e69a5a92abe97cbb7d9a672ea3f4daa9f08d68d4503284c91260c818"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator006.npz",
+      "archive": "sparse-high-winograd-20261205/operator006.npz",
+      "bytes": 485909,
+      "kind": "referenced-array",
+      "sha256": "329fb84bcd42962e561abeaaa25eff7377a6eb861aa81259bbfadac9005db879"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator007.npz",
+      "archive": "sparse-high-winograd-20261205/operator007.npz",
+      "bytes": 408972,
+      "kind": "referenced-array",
+      "sha256": "36764095ed28dd2c4ec676d7bb27c391cc2fd00f74ff9c28b13aeb8d87cf7cab"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator008.npz",
+      "archive": "sparse-high-winograd-20261205/operator008.npz",
+      "bytes": 498526,
+      "kind": "referenced-array",
+      "sha256": "ce5630bbd0c62fd24222f2ea2e484dd820f17f2c6856c49d19ab7d9ac58ce6ba"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator009.npz",
+      "archive": "sparse-high-winograd-20261205/operator009.npz",
+      "bytes": 400959,
+      "kind": "referenced-array",
+      "sha256": "4d761fec3fa25f075e4e37651910ec17dccf76aec3e010b5937fbe09ad284e57"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator010.npz",
+      "archive": "sparse-high-winograd-20261205/operator010.npz",
+      "bytes": 163789,
+      "kind": "referenced-array",
+      "sha256": "33b8d18b4c9d58f75c13f9aab8e3c0c5bdc68c05c78b508a9bc0b64632961222"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator011.npz",
+      "archive": "sparse-high-winograd-20261205/operator011.npz",
+      "bytes": 112715,
+      "kind": "referenced-array",
+      "sha256": "c8f9055e7dedbdbd40cff9fe740de4d624192f7b2c6f1ff8ef82fb96a3abea61"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator012.npz",
+      "archive": "sparse-high-winograd-20261205/operator012.npz",
+      "bytes": 98193,
+      "kind": "referenced-array",
+      "sha256": "298702fdceb41117c7e4bfe4836c78432f79e162d4dfc94fdad18f7cb1745064"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator013.npz",
+      "archive": "sparse-high-winograd-20261205/operator013.npz",
+      "bytes": 97143,
+      "kind": "referenced-array",
+      "sha256": "ce2da72f177f22be8b0e90b615c815963e5c5272bb293522d045eee594298c94"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator014.npz",
+      "archive": "sparse-high-winograd-20261205/operator014.npz",
+      "bytes": 86557,
+      "kind": "referenced-array",
+      "sha256": "fd9edb5a4852acef08246c32da2875f47d7a52e2f7950c057dfbfdffe482e4e8"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator015.npz",
+      "archive": "sparse-high-winograd-20261205/operator015.npz",
+      "bytes": 108870,
+      "kind": "referenced-array",
+      "sha256": "623af433a0e0bc0adc3a0e0f5a10a322538ecc6499b2ed437f921e2d0afc27dd"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator016.npz",
+      "archive": "sparse-high-winograd-20261205/operator016.npz",
+      "bytes": 67324,
+      "kind": "referenced-array",
+      "sha256": "f7c61abcbb77f75a359c5cc3de7e2ebeeb84e94c96020991f9328696515fc36f"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator017.npz",
+      "archive": "sparse-high-winograd-20261205/operator017.npz",
+      "bytes": 60379,
+      "kind": "referenced-array",
+      "sha256": "d2648bb3273c2cfa71090312afe289c23ed30d6fc6e0ccec584ef848fb2113d3"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator018.npz",
+      "archive": "sparse-high-winograd-20261205/operator018.npz",
+      "bytes": 19284,
+      "kind": "referenced-array",
+      "sha256": "b4eb793b1685115d62bac3502526ed8a578f4d9983a1d100b062924a2a603534"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator019.npz",
+      "archive": "sparse-high-winograd-20261205/operator019.npz",
+      "bytes": 21824,
+      "kind": "referenced-array",
+      "sha256": "a58555d174f90b07a34ef56514800a41072e68b767d4ed5163bacab67070f73c"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator020.npz",
+      "archive": "sparse-high-winograd-20261205/operator020.npz",
+      "bytes": 19070,
+      "kind": "referenced-array",
+      "sha256": "ae3a8e3a1ae4487475265f6a0eecddaf111424eb5d2773d633219552d3ef1aff"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator021.npz",
+      "archive": "sparse-high-winograd-20261205/operator021.npz",
+      "bytes": 20963,
+      "kind": "referenced-array",
+      "sha256": "c3c044a620b8d48b6c28897f3f4a137ef65e8404b64e3f71e6813f2fa23f7e65"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator022.npz",
+      "archive": "sparse-high-winograd-20261205/operator022.npz",
+      "bytes": 19134,
+      "kind": "referenced-array",
+      "sha256": "a518d1f8dca334e4550e6208f46baa0c54117b603052190d2a4e6b717238c634"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator023.npz",
+      "archive": "sparse-high-winograd-20261205/operator023.npz",
+      "bytes": 16370,
+      "kind": "referenced-array",
+      "sha256": "d692fa620c9a2ed0fdb6d6bed4ab9e6ab25c6566362edffdbb40e59db1c848cf"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator024.npz",
+      "archive": "sparse-high-winograd-20261205/operator000.npz",
+      "bytes": 28683,
+      "kind": "referenced-array",
+      "sha256": "2e39e9392e85dad667a7f43655c861a220cf9340d553f49115a60ec2f7040427"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator025.npz",
+      "archive": "sparse-high-winograd-20261205/operator001.npz",
+      "bytes": 1424077,
+      "kind": "referenced-array",
+      "sha256": "bffedd4d312f09d03922c724885e2ae737d5bff93645cf973f2e441e641dddc7"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator026.npz",
+      "archive": "sparse-high-winograd-20261205/operator002.npz",
+      "bytes": 831038,
+      "kind": "referenced-array",
+      "sha256": "6c6cb66d7b9471291cae3178ab235aa3abcb7f5ebedeecd2480adabebaf31de2"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator027.npz",
+      "archive": "sparse-high-winograd-20261205/operator003.npz",
+      "bytes": 339821,
+      "kind": "referenced-array",
+      "sha256": "cf045e07d96c6f323901dc0d75a3ca05fb2d0506c492135c17b465538cbdf049"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator028.npz",
+      "archive": "sparse-high-winograd-20261205/operator004.npz",
+      "bytes": 520862,
+      "kind": "referenced-array",
+      "sha256": "df514c3279a9063f337d7fc9d6b0fe2512697ad85f2fbb3ad98297c8b4a66861"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator029.npz",
+      "archive": "sparse-high-winograd-20261205/operator005.npz",
+      "bytes": 456975,
+      "kind": "referenced-array",
+      "sha256": "04c741e7e69a5a92abe97cbb7d9a672ea3f4daa9f08d68d4503284c91260c818"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator030.npz",
+      "archive": "sparse-high-winograd-20261205/operator006.npz",
+      "bytes": 485909,
+      "kind": "referenced-array",
+      "sha256": "329fb84bcd42962e561abeaaa25eff7377a6eb861aa81259bbfadac9005db879"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator031.npz",
+      "archive": "sparse-high-winograd-20261205/operator007.npz",
+      "bytes": 408972,
+      "kind": "referenced-array",
+      "sha256": "36764095ed28dd2c4ec676d7bb27c391cc2fd00f74ff9c28b13aeb8d87cf7cab"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator032.npz",
+      "archive": "sparse-high-winograd-20261205/operator008.npz",
+      "bytes": 498526,
+      "kind": "referenced-array",
+      "sha256": "ce5630bbd0c62fd24222f2ea2e484dd820f17f2c6856c49d19ab7d9ac58ce6ba"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator033.npz",
+      "archive": "sparse-high-winograd-20261205/operator009.npz",
+      "bytes": 400959,
+      "kind": "referenced-array",
+      "sha256": "4d761fec3fa25f075e4e37651910ec17dccf76aec3e010b5937fbe09ad284e57"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator034.npz",
+      "archive": "sparse-high-winograd-20261205/operator010.npz",
+      "bytes": 163789,
+      "kind": "referenced-array",
+      "sha256": "33b8d18b4c9d58f75c13f9aab8e3c0c5bdc68c05c78b508a9bc0b64632961222"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator035.npz",
+      "archive": "sparse-high-winograd-20261205/operator011.npz",
+      "bytes": 112715,
+      "kind": "referenced-array",
+      "sha256": "c8f9055e7dedbdbd40cff9fe740de4d624192f7b2c6f1ff8ef82fb96a3abea61"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator036.npz",
+      "archive": "sparse-high-winograd-20261205/operator012.npz",
+      "bytes": 98193,
+      "kind": "referenced-array",
+      "sha256": "298702fdceb41117c7e4bfe4836c78432f79e162d4dfc94fdad18f7cb1745064"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator037.npz",
+      "archive": "sparse-high-winograd-20261205/operator013.npz",
+      "bytes": 97143,
+      "kind": "referenced-array",
+      "sha256": "ce2da72f177f22be8b0e90b615c815963e5c5272bb293522d045eee594298c94"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator038.npz",
+      "archive": "sparse-high-winograd-20261205/operator014.npz",
+      "bytes": 86557,
+      "kind": "referenced-array",
+      "sha256": "fd9edb5a4852acef08246c32da2875f47d7a52e2f7950c057dfbfdffe482e4e8"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator039.npz",
+      "archive": "sparse-high-winograd-20261205/operator015.npz",
+      "bytes": 108870,
+      "kind": "referenced-array",
+      "sha256": "623af433a0e0bc0adc3a0e0f5a10a322538ecc6499b2ed437f921e2d0afc27dd"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator040.npz",
+      "archive": "sparse-high-winograd-20261205/operator016.npz",
+      "bytes": 67324,
+      "kind": "referenced-array",
+      "sha256": "f7c61abcbb77f75a359c5cc3de7e2ebeeb84e94c96020991f9328696515fc36f"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator041.npz",
+      "archive": "sparse-high-winograd-20261205/operator017.npz",
+      "bytes": 60379,
+      "kind": "referenced-array",
+      "sha256": "d2648bb3273c2cfa71090312afe289c23ed30d6fc6e0ccec584ef848fb2113d3"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator042.npz",
+      "archive": "sparse-high-winograd-20261205/operator018.npz",
+      "bytes": 19284,
+      "kind": "referenced-array",
+      "sha256": "b4eb793b1685115d62bac3502526ed8a578f4d9983a1d100b062924a2a603534"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator043.npz",
+      "archive": "sparse-high-winograd-20261205/operator019.npz",
+      "bytes": 21824,
+      "kind": "referenced-array",
+      "sha256": "a58555d174f90b07a34ef56514800a41072e68b767d4ed5163bacab67070f73c"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator044.npz",
+      "archive": "sparse-high-winograd-20261205/operator020.npz",
+      "bytes": 19070,
+      "kind": "referenced-array",
+      "sha256": "ae3a8e3a1ae4487475265f6a0eecddaf111424eb5d2773d633219552d3ef1aff"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator045.npz",
+      "archive": "sparse-high-winograd-20261205/operator021.npz",
+      "bytes": 20963,
+      "kind": "referenced-array",
+      "sha256": "c3c044a620b8d48b6c28897f3f4a137ef65e8404b64e3f71e6813f2fa23f7e65"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator046.npz",
+      "archive": "sparse-high-winograd-20261205/operator022.npz",
+      "bytes": 19134,
+      "kind": "referenced-array",
+      "sha256": "a518d1f8dca334e4550e6208f46baa0c54117b603052190d2a4e6b717238c634"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/operator047.npz",
+      "archive": "sparse-high-winograd-20261205/operator023.npz",
+      "bytes": 16370,
+      "kind": "referenced-array",
+      "sha256": "d692fa620c9a2ed0fdb6d6bed4ab9e6ab25c6566362edffdbb40e59db1c848cf"
+    },
+    {
+      "source": "sparse-high-winograd-20261205/queue-state.json",
+      "archive": "sparse-high-winograd-20261205/queue-state.json",
+      "bytes": 2570,
+      "kind": "supplement",
+      "sha256": "a559722069e189e9790fde5d89058b54691395f2216bfb5596c4759bea0926ff"
+    },
+    {
+      "source": "sparse-high-winograd-audit-20261205/execution.log",
+      "archive": "sparse-high-winograd-audit-20261205/execution.log",
+      "bytes": 1493,
+      "kind": "supplement",
+      "sha256": "2303eae50dd2ff441520e5d9a6a943e6dfa7710ab1315f0f36d18bed3c2a12fe"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}

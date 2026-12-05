@@ -1,0 +1,770 @@
+operator 0: conv_in, all six routes exact
+operator 1: up_blocks.4.0.conv, all six routes exact
+operator 2: up_blocks.3.0.conv, all six routes exact
+operator 3: up_blocks.2.0.conv, all six routes exact
+operator 4: up_blocks.2.1.conv1, all six routes exact
+operator 5: up_blocks.2.1.conv2, all six routes exact
+operator 6: up_blocks.2.2.conv1, all six routes exact
+operator 7: up_blocks.2.2.conv2, all six routes exact
+operator 8: up_blocks.2.3.conv1, all six routes exact
+operator 9: up_blocks.2.3.conv2, all six routes exact
+operator 10: up_blocks.1.0.conv, all six routes exact
+operator 11: up_blocks.1.1.conv1, all six routes exact
+operator 12: up_blocks.1.1.conv2, all six routes exact
+operator 13: up_blocks.1.2.conv1, all six routes exact
+operator 14: up_blocks.1.2.conv2, all six routes exact
+operator 15: up_blocks.1.3.conv1, all six routes exact
+operator 16: up_blocks.1.3.conv2, all six routes exact
+operator 17: up_blocks.0.0.conv, all six routes exact
+operator 18: up_blocks.0.1.conv1, all six routes exact
+operator 19: up_blocks.0.1.conv2, all six routes exact
+operator 20: up_blocks.0.2.conv1, all six routes exact
+operator 21: up_blocks.0.2.conv2, all six routes exact
+operator 22: up_blocks.0.3.conv1, all six routes exact
+operator 23: up_blocks.0.3.conv2, all six routes exact
+operator 24: conv_in, all six routes exact
+operator 25: up_blocks.4.0.conv, all six routes exact
+operator 26: up_blocks.3.0.conv, all six routes exact
+operator 27: up_blocks.2.0.conv, all six routes exact
+operator 28: up_blocks.2.1.conv1, all six routes exact
+operator 29: up_blocks.2.1.conv2, all six routes exact
+operator 30: up_blocks.2.2.conv1, all six routes exact
+operator 31: up_blocks.2.2.conv2, all six routes exact
+operator 32: up_blocks.2.3.conv1, all six routes exact
+operator 33: up_blocks.2.3.conv2, all six routes exact
+operator 34: up_blocks.1.0.conv, all six routes exact
+operator 35: up_blocks.1.1.conv1, all six routes exact
+operator 36: up_blocks.1.1.conv2, all six routes exact
+operator 37: up_blocks.1.2.conv1, all six routes exact
+operator 38: up_blocks.1.2.conv2, all six routes exact
+operator 39: up_blocks.1.3.conv1, all six routes exact
+operator 40: up_blocks.1.3.conv2, all six routes exact
+operator 41: up_blocks.0.0.conv, all six routes exact
+operator 42: up_blocks.0.1.conv1, all six routes exact
+operator 43: up_blocks.0.1.conv2, all six routes exact
+operator 44: up_blocks.0.2.conv1, all six routes exact
+operator 45: up_blocks.0.2.conv2, all six routes exact
+operator 46: up_blocks.0.3.conv1, all six routes exact
+operator 47: up_blocks.0.3.conv2, all six routes exact
+[
+  {
+    "capture": 0,
+    "policy": "degree-0",
+    "operators": 24,
+    "original_issued_vectors": 203591,
+    "issued_vectors": 203591,
+    "removed_high_matrix_vectors": 0,
+    "fast_rows": 6912,
+    "fallback_rows": 1728,
+    "fallback_vectors": 38648,
+    "prepared_array_bank_bytes": 120913920,
+    "prepared_ell_payload_bytes": 0,
+    "sparse_vector_steps": 0,
+    "sparse_nonzero_scalar_products": 0,
+    "sparse_physical_lane_cells": 0,
+    "correction_shift_add_vectors": 0,
+    "active_removed_high_bank_loads": 0,
+    "gather_obligations": {
+      "32": {
+        "False": {
+          "read_rounds": 0,
+          "scalar_words": 0
+        },
+        "True": {
+          "read_rounds": 0,
+          "scalar_words": 0
+        }
+      },
+      "64": {
+        "False": {
+          "read_rounds": 0,
+          "scalar_words": 0
+        },
+        "True": {
+          "read_rounds": 0,
+          "scalar_words": 0
+        }
+      },
+      "128": {
+        "False": {
+          "read_rounds": 0,
+          "scalar_words": 0
+        },
+        "True": {
+          "read_rounds": 0,
+          "scalar_words": 0
+        }
+      },
+      "256": {
+        "False": {
+          "read_rounds": 0,
+          "scalar_words": 0
+        },
+        "True": {
+          "read_rounds": 0,
+          "scalar_words": 0
+        }
+      }
+    }
+  },
+  {
+    "capture": 0,
+    "policy": "degree-1",
+    "operators": 24,
+    "original_issued_vectors": 203591,
+    "issued_vectors": 202935,
+    "removed_high_matrix_vectors": 656,
+    "fast_rows": 6912,
+    "fallback_rows": 1728,
+    "fallback_vectors": 38648,
+    "prepared_array_bank_bytes": 119701504,
+    "prepared_ell_payload_bytes": 9620,
+    "sparse_vector_steps": 443,
+    "sparse_nonzero_scalar_products": 1263,
+    "sparse_physical_lane_cells": 56704,
+    "correction_shift_add_vectors": 886,
+    "active_removed_high_bank_loads": 7,
+    "gather_obligations": {
+      "32": {
+        "False": {
+          "read_rounds": 569,
+          "scalar_words": 1263
+        },
+        "True": {
+          "read_rounds": 443,
+          "scalar_words": 1137
+        }
+      },
+      "64": {
+        "False": {
+          "read_rounds": 569,
+          "scalar_words": 1263
+        },
+        "True": {
+          "read_rounds": 443,
+          "scalar_words": 1137
+        }
+      },
+      "128": {
+        "False": {
+          "read_rounds": 569,
+          "scalar_words": 1263
+        },
+        "True": {
+          "read_rounds": 443,
+          "scalar_words": 1137
+        }
+      },
+      "256": {
+        "False": {
+          "read_rounds": 569,
+          "scalar_words": 1263
+        },
+        "True": {
+          "read_rounds": 443,
+          "scalar_words": 1137
+        }
+      }
+    }
+  },
+  {
+    "capture": 0,
+    "policy": "degree-2",
+    "operators": 24,
+    "original_issued_vectors": 203591,
+    "issued_vectors": 202102,
+    "removed_high_matrix_vectors": 1489,
+    "fast_rows": 6912,
+    "fallback_rows": 1728,
+    "fallback_vectors": 38648,
+    "prepared_array_bank_bytes": 119046144,
+    "prepared_ell_payload_bytes": 19940,
+    "sparse_vector_steps": 1585,
+    "sparse_nonzero_scalar_products": 3865,
+    "sparse_physical_lane_cells": 202880,
+    "correction_shift_add_vectors": 2028,
+    "active_removed_high_bank_loads": 16,
+    "gather_obligations": {
+      "32": {
+        "False": {
+          "read_rounds": 1900,
+          "scalar_words": 3865
+        },
+        "True": {
+          "read_rounds": 1585,
+          "scalar_words": 3487
+        }
+      },
+      "64": {
+        "False": {
+          "read_rounds": 1900,
+          "scalar_words": 3865
+        },
+        "True": {
+          "read_rounds": 1585,
+          "scalar_words": 3487
+        }
+      },
+      "128": {
+        "False": {
+          "read_rounds": 1900,
+          "scalar_words": 3865
+        },
+        "True": {
+          "read_rounds": 1585,
+          "scalar_words": 3487
+        }
+      },
+      "256": {
+        "False": {
+          "read_rounds": 1900,
+          "scalar_words": 3865
+        },
+        "True": {
+          "read_rounds": 1585,
+          "scalar_words": 3487
+        }
+      }
+    }
+  },
+  {
+    "capture": 0,
+    "policy": "degree-4",
+    "operators": 24,
+    "original_issued_vectors": 203591,
+    "issued_vectors": 200178,
+    "removed_high_matrix_vectors": 3413,
+    "fast_rows": 6912,
+    "fallback_rows": 1728,
+    "fallback_vectors": 38648,
+    "prepared_array_bank_bytes": 117735424,
+    "prepared_ell_payload_bytes": 55940,
+    "sparse_vector_steps": 6824,
+    "sparse_nonzero_scalar_products": 32202,
+    "sparse_physical_lane_cells": 873472,
+    "correction_shift_add_vectors": 4966,
+    "active_removed_high_bank_loads": 39,
+    "gather_obligations": {
+      "32": {
+        "False": {
+          "read_rounds": 9891,
+          "scalar_words": 32202
+        },
+        "True": {
+          "read_rounds": 7848,
+          "scalar_words": 29008
+        }
+      },
+      "64": {
+        "False": {
+          "read_rounds": 9571,
+          "scalar_words": 32202
+        },
+        "True": {
+          "read_rounds": 7464,
+          "scalar_words": 29008
+        }
+      },
+      "128": {
+        "False": {
+          "read_rounds": 9251,
+          "scalar_words": 32202
+        },
+        "True": {
+          "read_rounds": 7080,
+          "scalar_words": 29008
+        }
+      },
+      "256": {
+        "False": {
+          "read_rounds": 9059,
+          "scalar_words": 32202
+        },
+        "True": {
+          "read_rounds": 6824,
+          "scalar_words": 29008
+        }
+      }
+    }
+  },
+  {
+    "capture": 0,
+    "policy": "degree-8",
+    "operators": 24,
+    "original_issued_vectors": 203591,
+    "issued_vectors": 197454,
+    "removed_high_matrix_vectors": 6137,
+    "fast_rows": 6912,
+    "fallback_rows": 1728,
+    "fallback_vectors": 38648,
+    "prepared_array_bank_bytes": 114786304,
+    "prepared_ell_payload_bytes": 210412,
+    "sparse_vector_steps": 21551,
+    "sparse_nonzero_scalar_products": 340138,
+    "sparse_physical_lane_cells": 2758528,
+    "correction_shift_add_vectors": 9372,
+    "active_removed_high_bank_loads": 80,
+    "gather_obligations": {
+      "32": {
+        "False": {
+          "read_rounds": 59870,
+          "scalar_words": 340138
+        },
+        "True": {
+          "read_rounds": 35475,
+          "scalar_words": 248911
+        }
+      },
+      "64": {
+        "False": {
+          "read_rounds": 51521,
+          "scalar_words": 340138
+        },
+        "True": {
+          "read_rounds": 29466,
+          "scalar_words": 248911
+        }
+      },
+      "128": {
+        "False": {
+          "read_rounds": 48043,
+          "scalar_words": 340138
+        },
+        "True": {
+          "read_rounds": 25797,
+          "scalar_words": 248911
+        }
+      },
+      "256": {
+        "False": {
+          "read_rounds": 46126,
+          "scalar_words": 340138
+        },
+        "True": {
+          "read_rounds": 21551,
+          "scalar_words": 248911
+        }
+      }
+    }
+  },
+  {
+    "capture": 0,
+    "policy": "all",
+    "operators": 24,
+    "original_issued_vectors": 203591,
+    "issued_vectors": 135713,
+    "removed_high_matrix_vectors": 67878,
+    "fast_rows": 6912,
+    "fallback_rows": 1728,
+    "fallback_vectors": 38648,
+    "prepared_array_bank_bytes": 70778880,
+    "prepared_ell_payload_bytes": 15375080,
+    "sparse_vector_steps": 2283695,
+    "sparse_nonzero_scalar_products": 107783766,
+    "sparse_physical_lane_cells": 292312960,
+    "correction_shift_add_vectors": 111200,
+    "active_removed_high_bank_loads": 1023,
+    "gather_obligations": {
+      "32": {
+        "False": {
+          "read_rounds": 10251657,
+          "scalar_words": 107783766
+        },
+        "True": {
+          "read_rounds": 6040030,
+          "scalar_words": 72953313
+        }
+      },
+      "64": {
+        "False": {
+          "read_rounds": 8143908,
+          "scalar_words": 107783766
+        },
+        "True": {
+          "read_rounds": 4306284,
+          "scalar_words": 72953313
+        }
+      },
+      "128": {
+        "False": {
+          "read_rounds": 7150998,
+          "scalar_words": 107783766
+        },
+        "True": {
+          "read_rounds": 3177801,
+          "scalar_words": 72953313
+        }
+      },
+      "256": {
+        "False": {
+          "read_rounds": 6912275,
+          "scalar_words": 107783766
+        },
+        "True": {
+          "read_rounds": 2283695,
+          "scalar_words": 72953313
+        }
+      }
+    }
+  },
+  {
+    "capture": 1,
+    "policy": "degree-0",
+    "operators": 24,
+    "original_issued_vectors": 207966,
+    "issued_vectors": 207966,
+    "removed_high_matrix_vectors": 0,
+    "fast_rows": 6984,
+    "fallback_rows": 1656,
+    "fallback_vectors": 36234,
+    "prepared_array_bank_bytes": 120913920,
+    "prepared_ell_payload_bytes": 0,
+    "sparse_vector_steps": 0,
+    "sparse_nonzero_scalar_products": 0,
+    "sparse_physical_lane_cells": 0,
+    "correction_shift_add_vectors": 0,
+    "active_removed_high_bank_loads": 0,
+    "gather_obligations": {
+      "32": {
+        "False": {
+          "read_rounds": 0,
+          "scalar_words": 0
+        },
+        "True": {
+          "read_rounds": 0,
+          "scalar_words": 0
+        }
+      },
+      "64": {
+        "False": {
+          "read_rounds": 0,
+          "scalar_words": 0
+        },
+        "True": {
+          "read_rounds": 0,
+          "scalar_words": 0
+        }
+      },
+      "128": {
+        "False": {
+          "read_rounds": 0,
+          "scalar_words": 0
+        },
+        "True": {
+          "read_rounds": 0,
+          "scalar_words": 0
+        }
+      },
+      "256": {
+        "False": {
+          "read_rounds": 0,
+          "scalar_words": 0
+        },
+        "True": {
+          "read_rounds": 0,
+          "scalar_words": 0
+        }
+      }
+    }
+  },
+  {
+    "capture": 1,
+    "policy": "degree-1",
+    "operators": 24,
+    "original_issued_vectors": 207966,
+    "issued_vectors": 207253,
+    "removed_high_matrix_vectors": 713,
+    "fast_rows": 6984,
+    "fallback_rows": 1656,
+    "fallback_vectors": 36234,
+    "prepared_array_bank_bytes": 119701504,
+    "prepared_ell_payload_bytes": 9620,
+    "sparse_vector_steps": 448,
+    "sparse_nonzero_scalar_products": 1280,
+    "sparse_physical_lane_cells": 57344,
+    "correction_shift_add_vectors": 896,
+    "active_removed_high_bank_loads": 7,
+    "gather_obligations": {
+      "32": {
+        "False": {
+          "read_rounds": 576,
+          "scalar_words": 1280
+        },
+        "True": {
+          "read_rounds": 448,
+          "scalar_words": 1152
+        }
+      },
+      "64": {
+        "False": {
+          "read_rounds": 576,
+          "scalar_words": 1280
+        },
+        "True": {
+          "read_rounds": 448,
+          "scalar_words": 1152
+        }
+      },
+      "128": {
+        "False": {
+          "read_rounds": 576,
+          "scalar_words": 1280
+        },
+        "True": {
+          "read_rounds": 448,
+          "scalar_words": 1152
+        }
+      },
+      "256": {
+        "False": {
+          "read_rounds": 576,
+          "scalar_words": 1280
+        },
+        "True": {
+          "read_rounds": 448,
+          "scalar_words": 1152
+        }
+      }
+    }
+  },
+  {
+    "capture": 1,
+    "policy": "degree-2",
+    "operators": 24,
+    "original_issued_vectors": 207966,
+    "issued_vectors": 206324,
+    "removed_high_matrix_vectors": 1642,
+    "fast_rows": 6984,
+    "fallback_rows": 1656,
+    "fallback_vectors": 36234,
+    "prepared_array_bank_bytes": 119046144,
+    "prepared_ell_payload_bytes": 19940,
+    "sparse_vector_steps": 1600,
+    "sparse_nonzero_scalar_products": 3904,
+    "sparse_physical_lane_cells": 204800,
+    "correction_shift_add_vectors": 2048,
+    "active_removed_high_bank_loads": 16,
+    "gather_obligations": {
+      "32": {
+        "False": {
+          "read_rounds": 1920,
+          "scalar_words": 3904
+        },
+        "True": {
+          "read_rounds": 1600,
+          "scalar_words": 3520
+        }
+      },
+      "64": {
+        "False": {
+          "read_rounds": 1920,
+          "scalar_words": 3904
+        },
+        "True": {
+          "read_rounds": 1600,
+          "scalar_words": 3520
+        }
+      },
+      "128": {
+        "False": {
+          "read_rounds": 1920,
+          "scalar_words": 3904
+        },
+        "True": {
+          "read_rounds": 1600,
+          "scalar_words": 3520
+        }
+      },
+      "256": {
+        "False": {
+          "read_rounds": 1920,
+          "scalar_words": 3904
+        },
+        "True": {
+          "read_rounds": 1600,
+          "scalar_words": 3520
+        }
+      }
+    }
+  },
+  {
+    "capture": 1,
+    "policy": "degree-4",
+    "operators": 24,
+    "original_issued_vectors": 207966,
+    "issued_vectors": 204212,
+    "removed_high_matrix_vectors": 3754,
+    "fast_rows": 6984,
+    "fallback_rows": 1656,
+    "fallback_vectors": 36234,
+    "prepared_array_bank_bytes": 117735424,
+    "prepared_ell_payload_bytes": 55940,
+    "sparse_vector_steps": 6848,
+    "sparse_nonzero_scalar_products": 32256,
+    "sparse_physical_lane_cells": 876544,
+    "correction_shift_add_vectors": 4992,
+    "active_removed_high_bank_loads": 39,
+    "gather_obligations": {
+      "32": {
+        "False": {
+          "read_rounds": 9920,
+          "scalar_words": 32256
+        },
+        "True": {
+          "read_rounds": 7872,
+          "scalar_words": 29056
+        }
+      },
+      "64": {
+        "False": {
+          "read_rounds": 9600,
+          "scalar_words": 32256
+        },
+        "True": {
+          "read_rounds": 7488,
+          "scalar_words": 29056
+        }
+      },
+      "128": {
+        "False": {
+          "read_rounds": 9280,
+          "scalar_words": 32256
+        },
+        "True": {
+          "read_rounds": 7104,
+          "scalar_words": 29056
+        }
+      },
+      "256": {
+        "False": {
+          "read_rounds": 9088,
+          "scalar_words": 32256
+        },
+        "True": {
+          "read_rounds": 6848,
+          "scalar_words": 29056
+        }
+      }
+    }
+  },
+  {
+    "capture": 1,
+    "policy": "degree-8",
+    "operators": 24,
+    "original_issued_vectors": 207966,
+    "issued_vectors": 201366,
+    "removed_high_matrix_vectors": 6600,
+    "fast_rows": 6984,
+    "fallback_rows": 1656,
+    "fallback_vectors": 36234,
+    "prepared_array_bank_bytes": 114786304,
+    "prepared_ell_payload_bytes": 210412,
+    "sparse_vector_steps": 21926,
+    "sparse_nonzero_scalar_products": 351929,
+    "sparse_physical_lane_cells": 2806528,
+    "correction_shift_add_vectors": 9498,
+    "active_removed_high_bank_loads": 80,
+    "gather_obligations": {
+      "32": {
+        "False": {
+          "read_rounds": 61643,
+          "scalar_words": 351929
+        },
+        "True": {
+          "read_rounds": 36302,
+          "scalar_words": 256889
+        }
+      },
+      "64": {
+        "False": {
+          "read_rounds": 52900,
+          "scalar_words": 351929
+        },
+        "True": {
+          "read_rounds": 30106,
+          "scalar_words": 256889
+        }
+      },
+      "128": {
+        "False": {
+          "read_rounds": 49323,
+          "scalar_words": 351929
+        },
+        "True": {
+          "read_rounds": 26333,
+          "scalar_words": 256889
+        }
+      },
+      "256": {
+        "False": {
+          "read_rounds": 47287,
+          "scalar_words": 351929
+        },
+        "True": {
+          "read_rounds": 21926,
+          "scalar_words": 256889
+        }
+      }
+    }
+  },
+  {
+    "capture": 1,
+    "policy": "all",
+    "operators": 24,
+    "original_issued_vectors": 207966,
+    "issued_vectors": 137444,
+    "removed_high_matrix_vectors": 70522,
+    "fast_rows": 6984,
+    "fallback_rows": 1656,
+    "fallback_vectors": 36234,
+    "prepared_array_bank_bytes": 70778880,
+    "prepared_ell_payload_bytes": 15375080,
+    "sparse_vector_steps": 2309528,
+    "sparse_nonzero_scalar_products": 109269653,
+    "sparse_physical_lane_cells": 295619584,
+    "correction_shift_add_vectors": 112732,
+    "active_removed_high_bank_loads": 1023,
+    "gather_obligations": {
+      "32": {
+        "False": {
+          "read_rounds": 10398111,
+          "scalar_words": 109269653
+        },
+        "True": {
+          "read_rounds": 6113190,
+          "scalar_words": 73882533
+        }
+      },
+      "64": {
+        "False": {
+          "read_rounds": 8261878,
+          "scalar_words": 109269653
+        },
+        "True": {
+          "read_rounds": 4357523,
+          "scalar_words": 73882533
+        }
+      },
+      "128": {
+        "False": {
+          "read_rounds": 7257673,
+          "scalar_words": 109269653
+        },
+        "True": {
+          "read_rounds": 3214766,
+          "scalar_words": 73882533
+        }
+      },
+      "256": {
+        "False": {
+          "read_rounds": 7016636,
+          "scalar_words": 109269653
+        },
+        "True": {
+          "read_rounds": 2309528,
+          "scalar_words": 73882533
+        }
+      }
+    }
+  }
+]
