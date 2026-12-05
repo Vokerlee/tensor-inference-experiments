@@ -4,11 +4,13 @@ import numpy as np
 import torch
 
 from array_evidence_audit import array_identity
+from exact_dyadic_packing import encode_float_groups, normalize_integer
 from one_sided_post_precision import encode_limit, evaluate as post_evaluate
 from producer_exact_winograd import execute_codes, tile_major
 from producer_grid_winograd import encode as grid_encode
 from winograd_error_observer import restore_products
 from winograd_precision_control import coefficients
+from winograd_precision_control import evaluate as narrow_post_evaluate
 
 
 def floating(source_coefficients, weights, bias):
@@ -60,6 +62,31 @@ def same_code_controls(source, spatial_weights, bias):
     results = {
         "producer-float": dict(output=output, groups=groups, validation_only=True)
     }
+    expanded = np.broadcast_to(source.exponents[None], (16, *source.exponents.shape))
+    normalized, exponents, statistics = normalize_integer(source.codes, expanded)
+    output, groups = execute_codes(normalized, exponents, right, bias)
+    results["exact-producer-trim"] = dict(
+        output=output,
+        groups=groups,
+        statistics=statistics,
+        source_exponent_values=exponents,
+        validation_only=False,
+    )
+    encoded, groups = narrow_post_evaluate(
+        left, right, bias, activation_bits=8, weight_bits=8
+    )
+    results["producer-float-post8"] = dict(
+        output=encoded["output"], groups=groups, validation_only=False
+    )
+    exact_codes, exact_exponents = encode_float_groups(left)
+    output, groups = execute_codes(exact_codes, exact_exponents, right, bias)
+    results["producer-float-exactpack"] = dict(
+        output=output,
+        groups=groups,
+        source_exponent_values=exact_exponents,
+        statistics=dict(decoded_fp32_coefficients=left.size),
+        validation_only=False,
+    )
     output, groups = post_evaluate(left, right, bias, "a32639w8")
     results["producer-float-post32639"] = dict(
         output=output, groups=groups, validation_only=False
