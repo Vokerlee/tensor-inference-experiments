@@ -1,0 +1,2062 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "producer-stripe-receiver-20261205/development-domain-counterexample.log",
+      "archive": "producer-stripe-receiver-20261205/development-domain-counterexample.log",
+      "bytes": 2841,
+      "sha256": "ba5ad412cc23cbef780c167f815218a3fd10e4370ab878300d1092d7b17178ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/execution.log",
+      "archive": "producer-stripe-receiver-20261205/execution.log",
+      "bytes": 3066,
+      "sha256": "7ee673f2db3d8bd5810148c92307a9b587d8462b2f4e2c4e336cbbd9bbde87ef",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/job-state.json",
+      "archive": "producer-stripe-receiver-20261205/job-state.json",
+      "bytes": 1057,
+      "sha256": "f7eda8ccba4a4b78392bc3389ca4ff6f1ba06ba02efa55ce42f7be164bc761ad",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime000.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime000.json.gz",
+      "bytes": 7591,
+      "sha256": "8bc052925ac50a56fb992ac5db2d48feb8b5f60e9acffbef66bbda9c56509abc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime001.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime001.json.gz",
+      "bytes": 8406,
+      "sha256": "583128fba99b414599322938c107e2fe9b78ba0eb786c869334b39361b977a56",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime002.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime002.json.gz",
+      "bytes": 8193,
+      "sha256": "d14f5126821979d85c0b0d8898a67676ce41cb421284256f3d029f232e668cb0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime003.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime003.json.gz",
+      "bytes": 7590,
+      "sha256": "531c2cb43f920caad1c5d83929f36a8b9e42a5f4b6c3dd12ce97537e421337cf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime004.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime004.json.gz",
+      "bytes": 8407,
+      "sha256": "1426fc8ffdc18fd4bf94e6fd030581ea1f5c64f706c0f75ee45d704dc4471f5a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime005.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime005.json.gz",
+      "bytes": 8195,
+      "sha256": "489a213a191fa138b4592a3f68910a1d6fbee280165d60acd53a7b9acbdb6fcb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime006.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime006.json.gz",
+      "bytes": 7597,
+      "sha256": "7ee85f63510f8c3f2b58982493343e3fb4234ec4226bd5eac57b4956888f4de1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime007.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime007.json.gz",
+      "bytes": 8416,
+      "sha256": "0f58c5bcc0e070caf60d660c74da2abffb4cb165a9a7aac22dd9d16a35609dd1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime008.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime008.json.gz",
+      "bytes": 8204,
+      "sha256": "f516d1be673b27e2b5132d41df0fe7096590cd9845aedaf311d3def35de878f7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime009.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime009.json.gz",
+      "bytes": 7593,
+      "sha256": "f8b07c472c2ccff2b67107db6c55aa5099b845514e882a17ae21a4b945763b20",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime010.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime010.json.gz",
+      "bytes": 8412,
+      "sha256": "fe9ee7aac3c3841724db06dc79c24f80a6af083518b83de9d78f5ff73bf8522e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime011.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime011.json.gz",
+      "bytes": 8202,
+      "sha256": "5abf39aa33da5d8c175c5eee75a7b92596dd27ead85c3d5c87f436b5bc7079f5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime012.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime012.json.gz",
+      "bytes": 7605,
+      "sha256": "fe1e29a945e37310e108350a012eda5076358d308fb58597003e09b0e2da55fc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime013.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime013.json.gz",
+      "bytes": 8427,
+      "sha256": "d793b20acb656f81e640e239868a6d00f890e49791ff1eb6215b0d2bb1921dab",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime014.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime014.json.gz",
+      "bytes": 8214,
+      "sha256": "e78be9cf337e0922724e076db12bab733e88b2d206a898d8a3131f83fdeddc31",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime015.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime015.json.gz",
+      "bytes": 7604,
+      "sha256": "2a6c2ddb2e31b36d4739615e9afa356b010b635b169b339f4d73e0afb860e0b9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime016.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime016.json.gz",
+      "bytes": 8427,
+      "sha256": "08e1c1cac4703cb9480f505bc42d1767d321fb68422c5b4e09817a8b6ed6afb9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime017.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime017.json.gz",
+      "bytes": 8216,
+      "sha256": "e4fb2c2a93d2677817e38060dbfe39c77123fb85d1df9079b41d04eade689db3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime018.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime018.json.gz",
+      "bytes": 7617,
+      "sha256": "585c374e2653ba3609a17908616083699a1ef410095a89f41484b3442bbd8c5b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime019.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime019.json.gz",
+      "bytes": 8436,
+      "sha256": "2aebd836cd3a647aba5c7cc8146361533497c15862a94119756c5f2306466431",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime020.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime020.json.gz",
+      "bytes": 8221,
+      "sha256": "0e0dde444a3ff659abc9c9b017350dea761fd289df56786d683ae8d68487d2be",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime021.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime021.json.gz",
+      "bytes": 7608,
+      "sha256": "d82ff3806b946f6ac7a990e22a7b818532286827654f6f9b8820932c29d11c25",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime022.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime022.json.gz",
+      "bytes": 8427,
+      "sha256": "cd41e048c272917115f1dbe21d9693969ce1628e935e9c90d8a8c245d1bb9f8f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime023.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime023.json.gz",
+      "bytes": 8216,
+      "sha256": "c6fa5974dfd2b8c91b98713e5ef9820bf5b86d4348a1e93dcc33db0da31cc9eb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime024.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime024.json.gz",
+      "bytes": 384,
+      "sha256": "213a7347862769c06d000b21695a423d72c1191edf8202c5337d8765e52d34b6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime025.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime024.json.gz",
+      "bytes": 384,
+      "sha256": "213a7347862769c06d000b21695a423d72c1191edf8202c5337d8765e52d34b6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime026.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime026.json.gz",
+      "bytes": 391,
+      "sha256": "5ca51dc25caa0a65f825003e0ffe9d45616e1ed6009b7fc0ae251fba5611492f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime027.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime027.json.gz",
+      "bytes": 384,
+      "sha256": "623eb2a22d3e271854f39c33a32fca0ef9a5d2d09a1efb3dd25c361ca9d79594",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime028.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime027.json.gz",
+      "bytes": 384,
+      "sha256": "623eb2a22d3e271854f39c33a32fca0ef9a5d2d09a1efb3dd25c361ca9d79594",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime029.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime029.json.gz",
+      "bytes": 395,
+      "sha256": "f91947ea4518d834704b4aa519eb6ed76b7b908816f839aa961dc3c79ba44d4e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime030.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime030.json.gz",
+      "bytes": 1609,
+      "sha256": "e24370010420a7594ddffeda7fea4ac1a5b8466bc305ea3cca393ceba4b172e7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime031.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime031.json.gz",
+      "bytes": 1685,
+      "sha256": "ac7b41424caa535d40755d2887cfc5c78833bdc06b4ed4ce9a3855c1a62286f5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime032.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime032.json.gz",
+      "bytes": 1669,
+      "sha256": "9bf078d3bcaf85794d8845962140c2da61362910b2f1c2388ba9faa4408babd8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime033.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime033.json.gz",
+      "bytes": 1607,
+      "sha256": "bc8f2cb9ad56ed67e3f27ae573674c237007dab99bad15fc634673a33b92abc9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime034.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime034.json.gz",
+      "bytes": 1683,
+      "sha256": "d4565b7fd5b398b34c4876ef7eb3c007d7e5b153ba8e2190c3b4c07c8a15a1fd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime035.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime035.json.gz",
+      "bytes": 1667,
+      "sha256": "e716088f2b51a1316ab7b824b22b381f737f911814e40946f83c4b31eb11efbd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime036.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime036.json.gz",
+      "bytes": 1624,
+      "sha256": "e30d936b08b4457333d5955a0598e4814d0e7d281c91aa0d0b9f5b9e83d7241b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime037.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime037.json.gz",
+      "bytes": 1698,
+      "sha256": "7f3d37b9c2c29be177dbba6ee6a28c71b1d0162b205de6a271ada7b4cb73b2d1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime038.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime038.json.gz",
+      "bytes": 1680,
+      "sha256": "fb882ebee300561d8f20826143284b809544fa50900299fc083cb08d265f77bf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime039.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime039.json.gz",
+      "bytes": 1618,
+      "sha256": "4d4f71d853362b64d49d9d4f6f56efe3675c01a15a30e088478d854d150ad459",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime040.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime040.json.gz",
+      "bytes": 1695,
+      "sha256": "fe8c59f83f737a6a51e2a45b5c112eab02f39e2d5365247803fa0947e70682f3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime041.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime041.json.gz",
+      "bytes": 1678,
+      "sha256": "61197677e5b7388fd116b326719bf6528dc6cff318021f5166b4ea556005d44b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime042.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime042.json.gz",
+      "bytes": 1628,
+      "sha256": "3c05b9a4948280f3e3393cd09a0bc64756d611263b388388ed8c8661c29949e0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime043.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime043.json.gz",
+      "bytes": 1708,
+      "sha256": "b1296aa4295b442b43129462a69613d97fe4b4710651ca8db7741ac3e4aaa81a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime044.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime044.json.gz",
+      "bytes": 1687,
+      "sha256": "52c51f4138cca6deea041be6de1c512ac6d002b9a51fcf9a135d4cc53d351d96",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime045.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime045.json.gz",
+      "bytes": 1627,
+      "sha256": "61deafe3271b57a0f4cba810e3db7268e1971aa6c207d176c6cdc683617ef809",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime046.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime046.json.gz",
+      "bytes": 1707,
+      "sha256": "6c5bf6412fe7488c7b554383ce5f6ddbc42b3f63b43affe2dd02f27cf569d516",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime047.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime047.json.gz",
+      "bytes": 1685,
+      "sha256": "d136d7ed2f284cc77f8be6e60ff45003ec855d8725c8d0bc309b0793a849f49a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime048.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime048.json.gz",
+      "bytes": 1643,
+      "sha256": "c3ca6a9843b0db8f435506c4c7b0cac2cb872e309a59ba77528e50751b6cf6a0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime049.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime049.json.gz",
+      "bytes": 1724,
+      "sha256": "c2da28856a98009f1deb60f0126afecbf702ad1b70ccf0830a2cf6aff58d48ef",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime050.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime050.json.gz",
+      "bytes": 1699,
+      "sha256": "84841e8c4daf7cac6a66082e82724c2fc6a8912d30a0b127fbec674f2f5e43e1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime051.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime051.json.gz",
+      "bytes": 1633,
+      "sha256": "39fec5dfae5ca1a7d7202d303e798796d9fbc69f8665348a8fe52bc4865db754",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime052.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime052.json.gz",
+      "bytes": 1712,
+      "sha256": "61caf031c729b1216dcb4ab898170be37577153fb4458aa53f55aba5e4d8ed8e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime053.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime053.json.gz",
+      "bytes": 1691,
+      "sha256": "d076c2257f694408a20544a56bab4bdf3cd9592ed5417aa184b88f2448e3a3e2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime054.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime054.json.gz",
+      "bytes": 383,
+      "sha256": "2df809f00cf93725c8dca6d1623f1cbd3f4b1a31b142444870d602afb68a6b21",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime055.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime054.json.gz",
+      "bytes": 383,
+      "sha256": "2df809f00cf93725c8dca6d1623f1cbd3f4b1a31b142444870d602afb68a6b21",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime056.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime056.json.gz",
+      "bytes": 390,
+      "sha256": "e02ba0f8cf2fde07a7a2a9765c05526e0371fc050ec66a8982a6c69b5001aeb2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime057.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime057.json.gz",
+      "bytes": 384,
+      "sha256": "10a7573ce4fea93164814287f2a674f5b23c41cdc8b223682474db39c4471e8b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime058.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime057.json.gz",
+      "bytes": 384,
+      "sha256": "10a7573ce4fea93164814287f2a674f5b23c41cdc8b223682474db39c4471e8b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime059.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime059.json.gz",
+      "bytes": 395,
+      "sha256": "095e684876e93bd051c87b0824b21c9bdda12dd429fec7fa4592a60c9c774eac",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime060.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime060.json.gz",
+      "bytes": 1616,
+      "sha256": "feef6075969e8695848a1162c0dbc85ce11b657db937b681dae65db2d301144b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime061.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime061.json.gz",
+      "bytes": 1694,
+      "sha256": "bdf29b535f801f6feafd0f1840cdbcbe890f05a6816c256bd08aed9735cf1a3f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime062.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime062.json.gz",
+      "bytes": 1675,
+      "sha256": "472624fcf1c00755350665ccfbfce796e3be14355444090266161f08f2323341",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime063.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime063.json.gz",
+      "bytes": 1610,
+      "sha256": "3706dc21233a818fbfd166ae02a8a59f647197b4a0244ddae95f3a88d0979c4c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime064.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime064.json.gz",
+      "bytes": 1686,
+      "sha256": "e2c5109eec5ca132afcba1646d73c83c7e59871d51483767d03e0b2651b68212",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime065.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime065.json.gz",
+      "bytes": 1671,
+      "sha256": "7db10e244e44c6e79c91b59ccf6b8de6ddcb4aede942c350d43224842c93fd3b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime066.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime066.json.gz",
+      "bytes": 1621,
+      "sha256": "699cbd6db13ec959b2207a358991e1fdcf4e6b3a8703e900a5ba4266b986e5d7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime067.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime067.json.gz",
+      "bytes": 1697,
+      "sha256": "8e03db28f510d44574bb0309bee3148b08e6b91bde67d48ea5d4e39f7516b9fa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime068.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime068.json.gz",
+      "bytes": 1677,
+      "sha256": "35e76397f460d37e4cce808f5a4f3fa3d05debc73119ff8b8271e22ee9bf6211",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime069.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime069.json.gz",
+      "bytes": 1619,
+      "sha256": "5e72600ea9340b9c8e0ec6f91507226a918394e192370dbf595410b717fc665b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime070.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime070.json.gz",
+      "bytes": 1696,
+      "sha256": "16af7378ad2eec14ddd84e56f9839c262f55b8b410859580b38e4868ac7d19a0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime071.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime071.json.gz",
+      "bytes": 1678,
+      "sha256": "0e4e597771f3b94242150898368938d326f00edd38d14a58167f338a596d5e77",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime072.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime072.json.gz",
+      "bytes": 1631,
+      "sha256": "e9e9528072401eda2eaae2a8738a127649d5a038a7819b9dd32e71405fd0af96",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime073.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime073.json.gz",
+      "bytes": 1711,
+      "sha256": "6fe313898e58036ed7522d7d483af14edcc4089475ee1ab61298594f84cdef39",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime074.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime074.json.gz",
+      "bytes": 1689,
+      "sha256": "8a45d3a0dcba7b54b8792497d781be4ccd39b624c124ae8cbd7680b1fcb2ae21",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime075.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime075.json.gz",
+      "bytes": 1628,
+      "sha256": "24eeebb123d7460fa316ff550b08c35a17c15ab6d0a6fe78254782f5c5285c9a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime076.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime076.json.gz",
+      "bytes": 1708,
+      "sha256": "0938828957f13b61f3878f321d9140c70736105321437a85cf7ce834ccded43e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime077.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime077.json.gz",
+      "bytes": 1692,
+      "sha256": "98a459b5e250fce5640faa14d9b25aed636f7ab1094481b8a063302a21babeba",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime078.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime078.json.gz",
+      "bytes": 1649,
+      "sha256": "2b9601bdd2af5b2b1144a972527ab711affcebb531ac8505f3951fd28253f991",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime079.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime079.json.gz",
+      "bytes": 1729,
+      "sha256": "8bad5d2257603177658f2415e76d7b2c27182793afdee3313bca1e716f02cd81",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime080.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime080.json.gz",
+      "bytes": 1703,
+      "sha256": "210a3a0a86571609616e2c455c0f0554170bae58fdae0029c35a63fbc5008b31",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime081.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime081.json.gz",
+      "bytes": 1640,
+      "sha256": "25c1582282b01ef2745c341c0b39d8c1b31ca85555191f0bc3592e9caccad6c3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime082.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime082.json.gz",
+      "bytes": 1719,
+      "sha256": "397396350634a91d1417311d1eec55f1772d602128131e6b2767231f3ad9d214",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime083.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime083.json.gz",
+      "bytes": 1705,
+      "sha256": "4fa8cd6251275de75884a241ef583c080b185ca1df779a39ce9b14c7152d02f8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime084.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime084.json.gz",
+      "bytes": 384,
+      "sha256": "aac9cc4916b6f229af7ca340b5ccb6c77887401e5895dbba76698d0ad49cc100",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime085.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime084.json.gz",
+      "bytes": 384,
+      "sha256": "aac9cc4916b6f229af7ca340b5ccb6c77887401e5895dbba76698d0ad49cc100",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime086.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime086.json.gz",
+      "bytes": 393,
+      "sha256": "653b7d4e0964cd4893a6098ea5f0121a94ff46af1d30e8584f1eb40919231799",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime087.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime087.json.gz",
+      "bytes": 382,
+      "sha256": "83d531c64dd83068b4d4cadccd33ec4f1fb7e0ea9141d3bbe71165dc5a00a230",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime088.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime087.json.gz",
+      "bytes": 382,
+      "sha256": "83d531c64dd83068b4d4cadccd33ec4f1fb7e0ea9141d3bbe71165dc5a00a230",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime089.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime089.json.gz",
+      "bytes": 395,
+      "sha256": "fe8678ade19ff225362d49cc9a6c6907e1f4f20977a205e059edcc03a9a9c8a5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime090.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime090.json.gz",
+      "bytes": 2499,
+      "sha256": "dd25465218ace50892ba825363d0f399685eba60fd05b957a2e62264fbbb0788",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime091.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime091.json.gz",
+      "bytes": 2685,
+      "sha256": "b40ccb5964cdc2973c96e5e7544dc01515ea167895d07d862c62cd0cbdc5717b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime092.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime092.json.gz",
+      "bytes": 2654,
+      "sha256": "c46ac926b684193ec05553ad19bd3bcf8e3f75f20b7e77c008c900f481d5424f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime093.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime093.json.gz",
+      "bytes": 2494,
+      "sha256": "88fb95cfb77eba3e140880cf60a80ff9458c501c59a61717ab3031ff81244eb5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime094.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime094.json.gz",
+      "bytes": 2679,
+      "sha256": "c4fc2d223f3b90693f67eb83978d0d4e07b12ea43808d4935137002113eede03",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime095.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime095.json.gz",
+      "bytes": 2650,
+      "sha256": "412641ffd94c8c39b91db53ffe38404d6376e80fb294662ca1ddb1d149f9e86f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime096.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime096.json.gz",
+      "bytes": 2507,
+      "sha256": "8d1617ac736552f77a790d219534618d5182e35f587be861da060ed656fb5c6d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime097.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime097.json.gz",
+      "bytes": 2693,
+      "sha256": "364a494088c37f6ee5c8125079eb26c763ed973c3ed5d9a665acac1c5ebc6f6d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime098.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime098.json.gz",
+      "bytes": 2656,
+      "sha256": "72cdf16dc26eb35eb2862f1c79eb403a859e635bc2d42468345adc74a8e26ee2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime099.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime099.json.gz",
+      "bytes": 2506,
+      "sha256": "2a0e6d6af1bbf1bfca7d7471dd5937357985fe0c059049fb304fcb01d04a1118",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime100.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime100.json.gz",
+      "bytes": 2693,
+      "sha256": "cf9994a8837cc479ea894de868f173bb66f8aa8936eba079206bde436f5e7198",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime101.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime101.json.gz",
+      "bytes": 2655,
+      "sha256": "002b10a7c1082e3a951e0cd252948f5149263949886f013b3da8d2efde6d4aed",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime102.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime102.json.gz",
+      "bytes": 2518,
+      "sha256": "8dbdc503edf2474106226c758016c8647a6a6249958d9c0dac290ac86b24148e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime103.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime103.json.gz",
+      "bytes": 2706,
+      "sha256": "f41a8f0fe1326e80906fad5c079dd2ae01e1a4c6d53b2344b421fd0708829500",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime104.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime104.json.gz",
+      "bytes": 2668,
+      "sha256": "108f91e160034493aece72c968433597507ea9fd1c7f1ab5bd068d436b9de685",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime105.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime105.json.gz",
+      "bytes": 2514,
+      "sha256": "e441a4a646a4aba420205a2b7d2e32c944a911206ecbd364e0208d9ff5672ea1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime106.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime106.json.gz",
+      "bytes": 2702,
+      "sha256": "f3eb234f073ae18a2956e23d5dc2f11aebd1f04c87a39ccb8a73e641fd04f727",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime107.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime107.json.gz",
+      "bytes": 2672,
+      "sha256": "3e297958edbc1861b1b10898b3f509e1bcf345e7dd24fe2d04bffc61ead31635",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime108.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime108.json.gz",
+      "bytes": 2535,
+      "sha256": "bc562e9a87d62049a766e5c5408d76beaf5060430f5eb1104f013e7964f9544f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime109.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime109.json.gz",
+      "bytes": 2725,
+      "sha256": "b38f2992b1b1038ca2a62fc613bed207c4c39098d74776dfa7f10fd797738f18",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime110.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime110.json.gz",
+      "bytes": 2687,
+      "sha256": "2e4417f3d4b2b62b64724258510e16628ef963073c5b82b472f6f3c8b6159b43",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime111.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime111.json.gz",
+      "bytes": 2524,
+      "sha256": "2b16d10746ae690c73373843bc49253e9322bcaf34ee4486bfd2c2ca6a785b6d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime112.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime112.json.gz",
+      "bytes": 2713,
+      "sha256": "4dc404d54d24fba46671998445885ed0556292225b8c51ad8b0abd3055a9b486",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime113.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime113.json.gz",
+      "bytes": 2686,
+      "sha256": "e0a00523071d66f10b231ad23e905286abee0f9314be0b51bbea537385c71e8b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime114.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime114.json.gz",
+      "bytes": 384,
+      "sha256": "bd7867bbbe7c8935d751cc6533be5bfad681e4ad113ecb7269ea13d5669e4f7a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime115.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime114.json.gz",
+      "bytes": 384,
+      "sha256": "bd7867bbbe7c8935d751cc6533be5bfad681e4ad113ecb7269ea13d5669e4f7a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime116.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime116.json.gz",
+      "bytes": 392,
+      "sha256": "1f3c0169adf5a508042e74ecd26a238c0f06eabdfbf15cefccf796d1503a7a0a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime117.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime117.json.gz",
+      "bytes": 382,
+      "sha256": "f31a23aa11b77377c97d61a132b24ae3d0ed8d81eade0dbceb838ed5568d7e45",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime118.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime117.json.gz",
+      "bytes": 382,
+      "sha256": "f31a23aa11b77377c97d61a132b24ae3d0ed8d81eade0dbceb838ed5568d7e45",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime119.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime119.json.gz",
+      "bytes": 395,
+      "sha256": "35b668bf33af293a6254640efa229050cfbd7fe7eb7c3e9fe6163f393c0e91ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime120.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime120.json.gz",
+      "bytes": 4191,
+      "sha256": "9d359b3d1355a2da80e7af181afab84f659e9a31f50c352444a6b649fb153a66",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime121.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime121.json.gz",
+      "bytes": 4545,
+      "sha256": "6abc173031645d2c53cf4f981007ba08c67eeb249a7a5cee241b1fb808f0dddb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime122.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime122.json.gz",
+      "bytes": 4504,
+      "sha256": "5f4393ef922e2a70652bd8d87cc9fd66c34a369879a8a55912951aacb6678b1f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime123.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime123.json.gz",
+      "bytes": 4188,
+      "sha256": "ffa6dbfb46c043dd79e2f4200d2bab7b0966e9669e143c0f39af49513765df33",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime124.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime124.json.gz",
+      "bytes": 4537,
+      "sha256": "a50a1f4259c9927adaf0a2b2a204c1b6afdbffe3f86e052a58e80966b4644373",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime125.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime125.json.gz",
+      "bytes": 4497,
+      "sha256": "9e558a06905964ee38fe502df9d512f6568293f37c52d2b3c0451a5af7ca9cf2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime126.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime126.json.gz",
+      "bytes": 4203,
+      "sha256": "d6c8d70028da38e81b7e1e09bc286620deb2ffb35bb64ef416adcc3caa0c23c5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime127.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime127.json.gz",
+      "bytes": 4553,
+      "sha256": "a0c0b6f3db0466247ebf1bc3d11f26d0e9575f52bda4a4dfa1184baeb69e0280",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime128.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime128.json.gz",
+      "bytes": 4511,
+      "sha256": "1360cd31bd50f001101612f07d92b6e88317dcc9fb459bee185bcf9ec7e4e53f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime129.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime129.json.gz",
+      "bytes": 4198,
+      "sha256": "73068e171ad75ea3aa7a68c4604b18578cd5a5d87032f3c44a2d4589c1d419d9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime130.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime130.json.gz",
+      "bytes": 4549,
+      "sha256": "54d41240c9b9b46736cb23a10f7b59b8186e8e7ee213752c1b56bac0ae3f79b9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime131.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime131.json.gz",
+      "bytes": 4508,
+      "sha256": "ad610a406073010c240edf17d963fee2aa7ba3422d4a0a5cd161f14a5bfba248",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime132.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime132.json.gz",
+      "bytes": 4216,
+      "sha256": "79e86dfda9eee87595e5ca0a9520d2f1b77bca4e1443789ddde5eaa0b97be9f2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime133.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime133.json.gz",
+      "bytes": 4564,
+      "sha256": "f213fadd7f29c8ac58aa0842fcf8bfd7c86436e81e0607322738ad9d476c1697",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime134.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime134.json.gz",
+      "bytes": 4528,
+      "sha256": "7c21ef21e81ad2cb11c761217bd870206aa1e4439035379f35bff506705d012e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime135.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime135.json.gz",
+      "bytes": 4218,
+      "sha256": "e4c4e727fbcdcc0c57e685a42c183180b66f5fc5b1f51a7788f8efa4f71d350b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime136.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime136.json.gz",
+      "bytes": 4559,
+      "sha256": "678cfdc1136276589f879955af4f16ed78b679fbf5c9931bc2d8e39243eee995",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime137.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime137.json.gz",
+      "bytes": 4532,
+      "sha256": "0d9c540946d5ccb2ae711999cec0948bd7b0069678c279f18439063444aa30a8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime138.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime138.json.gz",
+      "bytes": 4217,
+      "sha256": "a6e95ff44778db90f10df4d9e112ace856cbd98854b019803a5d11e819c26fc8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime139.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime139.json.gz",
+      "bytes": 4584,
+      "sha256": "9e8e31e5df71fd1c9c23698050e25c353700df9eb5c7a4e73f3dc76f77fd5d75",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime140.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime140.json.gz",
+      "bytes": 4542,
+      "sha256": "f58fbd1934ee71ab56a3cfaeb89cd5f0734fddee17d568b3fc43b6f3efa74a6d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime141.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime141.json.gz",
+      "bytes": 4217,
+      "sha256": "432c2de72456150209f72ec5eb1b44fd347c3539227efc6f487b3326ef06fc0e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime142.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime142.json.gz",
+      "bytes": 4569,
+      "sha256": "6be51c378036f35e2d05a9456188336ffb44ddb26a034995c75da41ebca74dfc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime143.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime143.json.gz",
+      "bytes": 4540,
+      "sha256": "ea39e1312325e70ce06244c1d8330b8adc0159d3fc4de61d07393d32f54e892e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime144.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime144.json.gz",
+      "bytes": 386,
+      "sha256": "f07e25cf38a24c0b1dbfbc6fc2ad721ab8933aae87a18563e3aac2297f5181a4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime145.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime145.json.gz",
+      "bytes": 383,
+      "sha256": "39c5a4e7469cd74b82e4c6b142da72030dcb4dda3ffe3dc9fe23fd0070a3e691",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime146.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime146.json.gz",
+      "bytes": 392,
+      "sha256": "0010573fda97d971ac64b5564c40b5692de0159d75b15ffa59abf858e1b3936a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime147.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime147.json.gz",
+      "bytes": 384,
+      "sha256": "2a9067cc423924f1a0bb06884b646fea1f9e3aa5e517927d20749aa16adea8eb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime148.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime148.json.gz",
+      "bytes": 382,
+      "sha256": "50b1896d02f4e10de440c6aa53d307481ae79f5b94d1d0a59d5f7aca823299bc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime149.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime149.json.gz",
+      "bytes": 395,
+      "sha256": "4225ce9929d2285512db1f555b5ab2c93cdcc9758370f2e90b8dbf524a227297",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime150.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime150.json.gz",
+      "bytes": 7459,
+      "sha256": "0345d1705c62dddd270f80007a011e81509022f012369f4fdb5883489dad4be6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime151.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime151.json.gz",
+      "bytes": 8251,
+      "sha256": "953812e6bb46dca829a5b8715963e30d8990d9e20432235753e889e4e10b1b49",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime152.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime152.json.gz",
+      "bytes": 8160,
+      "sha256": "dc17d86cdaa5962513b820c22c9580ecd6f3917f23deb0c5418f861db12d8c4d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime153.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime153.json.gz",
+      "bytes": 7453,
+      "sha256": "424116f8a38749423a62215bdc0ba3fee835f2f0b471b7ad7ca5ca67daa79663",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime154.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime154.json.gz",
+      "bytes": 8244,
+      "sha256": "2f19fe63ad9b4879937114f86f57f7f03040376263afb2673058466daec5009a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime155.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime155.json.gz",
+      "bytes": 8152,
+      "sha256": "bfd581044821768cb7c0758435fb924e9aa4f5a6a63c43da4f75baa7fb46a61a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime156.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime156.json.gz",
+      "bytes": 7474,
+      "sha256": "3a304599792a307617b39ddec1434b23826f19ecd2e0db110b28737dd4432e95",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime157.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime157.json.gz",
+      "bytes": 8258,
+      "sha256": "3d4dd52010ab6e8373c69af4cf7b4e076d4703d5fb7f2c1df9d7b4f1d91fbf01",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime158.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime158.json.gz",
+      "bytes": 8167,
+      "sha256": "9136a7268d883a4593fc3d014fed32347a7e21f336949252f99d0b9c323c7198",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime159.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime159.json.gz",
+      "bytes": 7468,
+      "sha256": "f473163661e3cc679e246521cdd17cee6405848587536615d72b27de48603dde",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime160.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime160.json.gz",
+      "bytes": 8254,
+      "sha256": "c3ca13a3356de3534bd30f42fe0c1349bbf4b31f7618fe4decc35e1fabeacbad",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime161.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime161.json.gz",
+      "bytes": 8164,
+      "sha256": "1042b91ec6f3773dac7c69323d959603373520deb9982758d9cfa1a4120e8048",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime162.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime162.json.gz",
+      "bytes": 7493,
+      "sha256": "2c0d96098035245a56b58431a49766bd7cdc742efbc4e380d9c2ef60998a6802",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime163.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime163.json.gz",
+      "bytes": 8272,
+      "sha256": "b5060d173f6072cb3c2fc6f1d4f72c2531a9330ffd9363a1000c42fcefa07ca7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime164.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime164.json.gz",
+      "bytes": 8197,
+      "sha256": "ca4dfad3f432e0a78821bca884639be1614b6a410fcb7b212e8764df358c54a0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime165.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime165.json.gz",
+      "bytes": 7495,
+      "sha256": "ff4f2a60f36e53bc57f52990c1c72d6905202afc65deaa5f8ed896cdd562523c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime166.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime166.json.gz",
+      "bytes": 8265,
+      "sha256": "96f6c82792e9a60a9fce6cea4780a09cda581f485101d8a6e621fbe9b3450f39",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime167.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime167.json.gz",
+      "bytes": 8199,
+      "sha256": "5874ed9873bbcd37b206e0b4088b6f8413a7c39f5c1afdaf4f18eaff908569a5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime168.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime168.json.gz",
+      "bytes": 7490,
+      "sha256": "89812701424191a205fb5cdd1113ac19babb00e853dd0ab32605607d67da6abe",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime169.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime169.json.gz",
+      "bytes": 8290,
+      "sha256": "f07a9b30e1c71508382ab0f389e5d466f1bcf43dff481b150fdf46ec1963d0ca",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime170.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime170.json.gz",
+      "bytes": 8207,
+      "sha256": "76ccaa7b82d4a2daa3a9a1445376d01c452f1e0c4b9063eb0cfd9c5e7b632b9a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime171.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime171.json.gz",
+      "bytes": 7491,
+      "sha256": "b7a20d2dfbd400833d9233e1ee72faad0ac8f522559f5be72ffec075a26f23b0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime172.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime172.json.gz",
+      "bytes": 8276,
+      "sha256": "a64c58d3452062c7c91d798406c3e69897e6892d8184cc63db599e04402b8350",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime173.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime173.json.gz",
+      "bytes": 8207,
+      "sha256": "3889972938d1b91299717addb92d37aeedb9c2f2821b8f2bf0f9a9eccda9db2a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime174.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime174.json.gz",
+      "bytes": 388,
+      "sha256": "27c959890a14712c13e1dfe093b6dafec6a5a5c6b04d2926e0b22a9a4b42e213",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime175.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime175.json.gz",
+      "bytes": 383,
+      "sha256": "29e796b4b5044a53b2eaa5fc7bb45672184173841934d5b5b01d72ae1b0743c7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime176.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime176.json.gz",
+      "bytes": 392,
+      "sha256": "12282c7d45d2aefe89ac9915cd5e267deb4dbd4c6286aa0dc1fb3ebcdd72977a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime177.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime177.json.gz",
+      "bytes": 385,
+      "sha256": "83fcc5e825d3c87458a45872421d77e40d6fcfefdfceeba7b2430b7f8c9e2bc9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime178.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime178.json.gz",
+      "bytes": 382,
+      "sha256": "362713669b7fab25d04bcf9a47e93f165d3f9b69196e5e40801a98032aec77e2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime179.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime179.json.gz",
+      "bytes": 395,
+      "sha256": "f171d7c29482bd410bdf9444132d40d64bf2c833ada5945655490b9f598d19ac",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime180.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime180.json.gz",
+      "bytes": 13725,
+      "sha256": "d890aa17dc3a4f3588ce486557d972ca2e1b99305cd683e3b95251efcbbaa448",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime181.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime181.json.gz",
+      "bytes": 15426,
+      "sha256": "292e6288e328e40fde71c2b0ffb3b88ba820d87078bc323d5eabb2f6fd9c7c4e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime182.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime182.json.gz",
+      "bytes": 15539,
+      "sha256": "e7fd5531998ddf9bd9986bd9b91e69fa0898647da3ae19d9fe247b486135bbe2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime183.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime183.json.gz",
+      "bytes": 13720,
+      "sha256": "d9a3b879655aef9222e86450e1a7dd762222759a221f95fb003b7ca516fd3b51",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime184.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime184.json.gz",
+      "bytes": 15416,
+      "sha256": "73af77c36223145ebe9f8acac128d58f1f5ed9813445ebd89abf4fae95e80949",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime185.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime185.json.gz",
+      "bytes": 15528,
+      "sha256": "d385be74c6729ed2e2acb0cd6fe885e191fa3b47dcfb96bc8e02ae5499fa6a50",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime186.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime186.json.gz",
+      "bytes": 13784,
+      "sha256": "9fb034df08f7a64886892abf3d7c2f9fa83228cc647eab119867debce88d8325",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime187.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime187.json.gz",
+      "bytes": 15441,
+      "sha256": "9f7b8648d3149834883b831411cc84773ea441d05ec0f9dbdff7791f61245568",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime188.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime188.json.gz",
+      "bytes": 15548,
+      "sha256": "d732a5f556725b82504b4eb3f91f4320ac5b969d86aca6987f0696f81a728a42",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime189.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime189.json.gz",
+      "bytes": 13786,
+      "sha256": "f9ebb744a4eecefd710a4c329f5eb7a437dd25744dac6d40ac32b99a1476c044",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime190.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime190.json.gz",
+      "bytes": 15437,
+      "sha256": "762d12b161daf7e8f205cf5eaf9a8cf61a287c4f533add21fdbae6a6e72e5505",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime191.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime191.json.gz",
+      "bytes": 15543,
+      "sha256": "3c82c53608008b49d130a8ffaf49c7a2a583aa2775b6cd71a333d8c5117b1916",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime192.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime192.json.gz",
+      "bytes": 13801,
+      "sha256": "ec939aaebf1ef1928f515709610a96198ffd3bcd8fe9e25495fc6a64ebcc6ed7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime193.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime193.json.gz",
+      "bytes": 15448,
+      "sha256": "8be89278965be6b22f60548be74e7f6f7627fcd253ac43c8c324fbe6328ed48e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime194.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime194.json.gz",
+      "bytes": 15592,
+      "sha256": "df982b3b279719f434c47d0f0e7bac60118fd2bd6d1e3d40c17edd52c487d644",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime195.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime195.json.gz",
+      "bytes": 13799,
+      "sha256": "ff441a3bbfa4accd28d7939dca3f4e9ada5749a10a1ef19fca473e3249efb5ba",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime196.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime196.json.gz",
+      "bytes": 15440,
+      "sha256": "c2aa93078cf8e1bca2ccefe2a944a95ccb5b3ba54006825d032b505508f215d9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime197.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime197.json.gz",
+      "bytes": 15594,
+      "sha256": "7c5f81032873a69855f8be07271e500a936d9050a87888d98195a7808e525f7e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime198.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime198.json.gz",
+      "bytes": 13807,
+      "sha256": "8d3c2449d8ff66d68f708ede223ab3b9ea3f9db612b98968ae75e21c464178de",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime199.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime199.json.gz",
+      "bytes": 15473,
+      "sha256": "0638f91165251765d53ec47eef50b4d814ddf535b213faf224ba8e77b8086ca5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime200.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime200.json.gz",
+      "bytes": 15600,
+      "sha256": "a8863064ed71f8fe3dff63f2f59bf35cfe2143bb8046f281c5e14bc3b016628c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime201.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime201.json.gz",
+      "bytes": 375,
+      "sha256": "58d1d1fea3e4f60f430fd632a66b1193e12ae5e64aa86558d7e605f5845ef0d8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime202.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime202.json.gz",
+      "bytes": 15456,
+      "sha256": "ca0ab5dd0b21c4565c795485e55489f8166a38adc2a3010619d9a5084247f797",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime203.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime203.json.gz",
+      "bytes": 15597,
+      "sha256": "1acedd1d357e58878d294c689c3f44276e8cc859228b31cab91ffd35428247a4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime204.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime204.json.gz",
+      "bytes": 387,
+      "sha256": "73f9c0b8082cc123abe63c7d8a18a62fa9bd6779c5751ef4e9929ab7166c3596",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime205.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime205.json.gz",
+      "bytes": 383,
+      "sha256": "6dc98c6b9199f58cc04c39960fc8f0f8a4a6b5663cb8273639bfd9f24c7f4f56",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime206.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime206.json.gz",
+      "bytes": 392,
+      "sha256": "d130e932e87120e3301a5f94f9ad58c7f6fa67f6be08971a827b243f8723fd2f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime207.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime207.json.gz",
+      "bytes": 390,
+      "sha256": "bc4ed32ea0be15a513f2e3f20be4ce4185e82c06612f529ad1c1dc0e05a1bdfd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime208.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime208.json.gz",
+      "bytes": 382,
+      "sha256": "cd9e052ae8225f8d4c62690a7495aaf130824232643a534cdea75d1cf01dd509",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime209.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime209.json.gz",
+      "bytes": 395,
+      "sha256": "a649e675f0721c7ea4ddf179efa26908a4d5f72110ec0c0116595f578350ba7d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime210.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime210.json.gz",
+      "bytes": 26475,
+      "sha256": "8e7f10737771b8a86e4ce6dd238fb832097ebb40bd75f703f7d32f58f75255b9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime211.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime211.json.gz",
+      "bytes": 30001,
+      "sha256": "a69449edb50477edca4e24630899514ddd515ef2d4bdb92bcebb711661a8d7d8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime212.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime212.json.gz",
+      "bytes": 30248,
+      "sha256": "21df58972ee995b474e1eb67fb43ccba90e2458cc3d967ae13133a87dbc1278a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime213.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime213.json.gz",
+      "bytes": 26470,
+      "sha256": "948100f41315ee4745540951db5984020522e8e3514554b8aee7be42c292caa8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime214.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime214.json.gz",
+      "bytes": 29992,
+      "sha256": "68f0199eac4d0d394db509dfb0063c9b0e3af42b6395b95b88d6dc8448a2654a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime215.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime215.json.gz",
+      "bytes": 30238,
+      "sha256": "7a48029df1a447c1a650a57781d3fa962667c9783ab1a114e9c9b454c071d5f1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime216.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime216.json.gz",
+      "bytes": 26574,
+      "sha256": "40b9e7a28aa847ba3984faaa135508267bddf3fd8a169f512ca72d10fe7acb7d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime217.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime217.json.gz",
+      "bytes": 30013,
+      "sha256": "49254482ef08e56e03b8f478cc4b488c93410f9c41b955520eff185c94121b2c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime218.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime218.json.gz",
+      "bytes": 30256,
+      "sha256": "cd4927983ae4e057eec6912b13550342056c205e0809c848711be57e5c2663fc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime219.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime219.json.gz",
+      "bytes": 26576,
+      "sha256": "6c0b2b8ac35114c76bebb962c1b5b40445401e801217ee2c62cf4843631eca49",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime220.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime220.json.gz",
+      "bytes": 30010,
+      "sha256": "d82ff5741339880b79e4b9d520384cc534094b58aa51ad0afaf9051f7ae729fc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime221.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime221.json.gz",
+      "bytes": 30251,
+      "sha256": "26b852fa89e629dcd0e55fd32452f854cbb7c86117f58d93c416ab8fc2dce32b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime222.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime222.json.gz",
+      "bytes": 26599,
+      "sha256": "34f0b286ba3760860f55277acb86a8d13c1ff0a0f99be55c576cd6c4be1581a9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime223.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime223.json.gz",
+      "bytes": 30027,
+      "sha256": "196f457d71e3ff19aa01ae788ef7f7b9ce4905d17bc80cc506ea93de25b024bb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime224.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime224.json.gz",
+      "bytes": 30326,
+      "sha256": "349dcbbecc6674b1e4e8420931ec8517fa93030c97a77771d06988504cf80bed",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime225.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime225.json.gz",
+      "bytes": 26597,
+      "sha256": "cb6161e613542121d2e1e638ef94dacae89656404c677226e2414cace7108635",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime226.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime226.json.gz",
+      "bytes": 30019,
+      "sha256": "6a7ac95686f573515f3f2f3b25e8bf0355f07425635d914f4c7098acb02121f4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime227.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime227.json.gz",
+      "bytes": 30327,
+      "sha256": "2f710c96278553998820d1f7b070da9dae91c954da58b88ae492d120994237e3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime228.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime228.json.gz",
+      "bytes": 26601,
+      "sha256": "68916477b99bc77cbf32c4d2514070e4ae126637df7e97ff679b41aee50ae96d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime229.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime229.json.gz",
+      "bytes": 30060,
+      "sha256": "2f5fe98f461b79e045974670976f3a5551c095527b43758160b34c19de7138c3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime230.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime230.json.gz",
+      "bytes": 30320,
+      "sha256": "3b7eb73846e24731b77c56832f5e51aff22d6d5954284280b78ed5be0bdb0d44",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime231.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime231.json.gz",
+      "bytes": 375,
+      "sha256": "4d129d802e52e6a74e9dfb2b4e29ace71a9d613b67aed8e346aecbf188f1a8e3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime232.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime232.json.gz",
+      "bytes": 30041,
+      "sha256": "21fa9ceac6bb8ba713507de55c69d520af40f3aa828f45699a43bbefefcc914c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime233.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime233.json.gz",
+      "bytes": 30317,
+      "sha256": "4d968a871140b05f92f5e5e2eef7ab07297286833770150df08c8ff15c3227c4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime234.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime234.json.gz",
+      "bytes": 388,
+      "sha256": "2fd5a604d3b776de4ac7b8105a84e2b6299fef2af069dc4d17f2400ce02cc0ec",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime235.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime235.json.gz",
+      "bytes": 383,
+      "sha256": "a0b0ce8640070d3e519331e166fec2306e01127a909d67114f8238d80f93339b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime236.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime236.json.gz",
+      "bytes": 392,
+      "sha256": "c23ad08755751ca812eef76cbf0c5de1d5cc76b4cda147b75cec75123bdab296",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime237.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime237.json.gz",
+      "bytes": 390,
+      "sha256": "70b284c8bf3693e3d835d0f749924c3700198e14999e42376476dfbd5954ead1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime238.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime238.json.gz",
+      "bytes": 382,
+      "sha256": "2ddee04e3a1593f88cb81b93e3c6ddc19eb386bf991ee19fa1f134750504a27c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/lifetime239.json.gz",
+      "archive": "producer-stripe-receiver-20261205/lifetime239.json.gz",
+      "bytes": 395,
+      "sha256": "2b21de6a39cdfd0776b3795ca3b39b2292291ad65cf6fabe4808173070b28f5f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator000.npz",
+      "archive": "producer-stripe-receiver-20261205/operator000.npz",
+      "bytes": 2557,
+      "sha256": "9ea8e7dd6df400525a4344a4d1ec1ee34c1b6a1a0a72099842426b05b3d083ec",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator001.npz",
+      "archive": "producer-stripe-receiver-20261205/operator001.npz",
+      "bytes": 2996,
+      "sha256": "9fb6a3785c5a8642948c253d3e75984c7a717346206ba2a064a7223388fd5cf5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator002.npz",
+      "archive": "producer-stripe-receiver-20261205/operator002.npz",
+      "bytes": 2996,
+      "sha256": "11259e3b9baae4739f31ee5d5819a37f7d71b24a89caee1cf927ca7cb5efe49f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator003.npz",
+      "archive": "producer-stripe-receiver-20261205/operator003.npz",
+      "bytes": 2983,
+      "sha256": "f4ef6e27e01e521b27040286b7d4aa4a37a24e5b60682e7513def1e21fffddd2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator004.npz",
+      "archive": "producer-stripe-receiver-20261205/operator004.npz",
+      "bytes": 3007,
+      "sha256": "3c6f99114217f69dd787c002ccc277408fd6e136990b1c7d9d56a18467d68797",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator005.npz",
+      "archive": "producer-stripe-receiver-20261205/operator005.npz",
+      "bytes": 2986,
+      "sha256": "3bdf55af53ebaa59f354a6e865a3d767b777f5e0ba3cf4480bec68cd616d2bed",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator006.npz",
+      "archive": "producer-stripe-receiver-20261205/operator006.npz",
+      "bytes": 2993,
+      "sha256": "c57816344fa5ec0f8ad731b748ff2db3041545bc2c2793d57b6cc6e2ef6d6166",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator007.npz",
+      "archive": "producer-stripe-receiver-20261205/operator007.npz",
+      "bytes": 2996,
+      "sha256": "11f13eaa13daeb02d6ede16ec1292e906b17f38e32e091d371d879b0b8719de7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator008.npz",
+      "archive": "producer-stripe-receiver-20261205/operator008.npz",
+      "bytes": 2992,
+      "sha256": "00f9f5afe3e797528b08f59e1f04c053feccc6bdde98fcebbaa2fea3c145a6e9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator009.npz",
+      "archive": "producer-stripe-receiver-20261205/operator009.npz",
+      "bytes": 2999,
+      "sha256": "e04ba6908677d88b9ff1ce212c54ee4b9a20ee429e06bdba97685a80c199cd0c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator010.npz",
+      "archive": "producer-stripe-receiver-20261205/operator010.npz",
+      "bytes": 2993,
+      "sha256": "2712c69aa7ffd9ce95c5a9fde5740460f195ce479e2be75f90d81f6866c429e0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator011.npz",
+      "archive": "producer-stripe-receiver-20261205/operator011.npz",
+      "bytes": 2560,
+      "sha256": "5c3082972193b52d1fb4157eb160b2c60048ce67ade792fba0b70d19048619fb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator012.npz",
+      "archive": "producer-stripe-receiver-20261205/operator012.npz",
+      "bytes": 2554,
+      "sha256": "b8f84880060bac76ed2ec03f0248d974e46e3127243138a20babc34b5321c73e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator013.npz",
+      "archive": "producer-stripe-receiver-20261205/operator013.npz",
+      "bytes": 2566,
+      "sha256": "58b0e0c9b92b1758f3eccd4137044ab82ec9e3de040909c46dbef22d6eaa35c9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator014.npz",
+      "archive": "producer-stripe-receiver-20261205/operator014.npz",
+      "bytes": 2557,
+      "sha256": "e65d90b5020864b893ff6763abcc7739d089667b958da56b7d765c5f579c628d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator015.npz",
+      "archive": "producer-stripe-receiver-20261205/operator015.npz",
+      "bytes": 2557,
+      "sha256": "5b3471fb111c576c4604d09d9b177efcee917b4bb67d7922aa4248d4d15ca857",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator016.npz",
+      "archive": "producer-stripe-receiver-20261205/operator016.npz",
+      "bytes": 2557,
+      "sha256": "c09b576546ca985222bce28f63ac1b20fd5a01a7ea0e8161b7992b40e24bc690",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator017.npz",
+      "archive": "producer-stripe-receiver-20261205/operator017.npz",
+      "bytes": 2557,
+      "sha256": "91b62b6b9caecf0337114498f5c2dd62af38ba97d5f6baf12b140196a633f6c2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator018.npz",
+      "archive": "producer-stripe-receiver-20261205/operator018.npz",
+      "bytes": 2557,
+      "sha256": "a2d5f95b19df711298b9da0b819684297daf2f632006484e647cad2fc52aa700",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator019.npz",
+      "archive": "producer-stripe-receiver-20261205/operator019.npz",
+      "bytes": 2563,
+      "sha256": "6f29b16b12bb1205e0f11e5057f4b6a65bfc58df395ca0db7fa81b39b6932b20",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator020.npz",
+      "archive": "producer-stripe-receiver-20261205/operator020.npz",
+      "bytes": 2557,
+      "sha256": "2fa3dfb21f04eee6a5a7cb5ae13b15f706f19f790c57d688615c948e997e20c6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator021.npz",
+      "archive": "producer-stripe-receiver-20261205/operator021.npz",
+      "bytes": 2560,
+      "sha256": "d31055d466d7e96933138d58651005e952881c2a3ddc8c85dea87a7066b2d832",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator022.npz",
+      "archive": "producer-stripe-receiver-20261205/operator022.npz",
+      "bytes": 2554,
+      "sha256": "3191ee7fe6d4d49db85722feb3502063e27a0e23695a1be1776e7fbf81723a3c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator023.npz",
+      "archive": "producer-stripe-receiver-20261205/operator023.npz",
+      "bytes": 2563,
+      "sha256": "2432ff218f27e004cb34a08741716d21ac1aa3a373f3d4a1e1515337c4b751b5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator024.npz",
+      "archive": "producer-stripe-receiver-20261205/operator024.npz",
+      "bytes": 2554,
+      "sha256": "98a4e8078384b558d48ef13cb20e3d0f6e71ef0b2fd988b76586b81a51a70006",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator025.npz",
+      "archive": "producer-stripe-receiver-20261205/operator025.npz",
+      "bytes": 3001,
+      "sha256": "4e10302c3d49dec56b674c3690fe52ef8a2879fdf3ec3c5878d9efec7546c354",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator026.npz",
+      "archive": "producer-stripe-receiver-20261205/operator026.npz",
+      "bytes": 2994,
+      "sha256": "3f3d05e8f6d2da3410eda204a569869b6e243d33b140f5e3e507b3d41cb34782",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator027.npz",
+      "archive": "producer-stripe-receiver-20261205/operator027.npz",
+      "bytes": 2983,
+      "sha256": "afd48b102a94e75b52d392ba03110941488c34bc5c8513616306a9eb6f972ed5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator028.npz",
+      "archive": "producer-stripe-receiver-20261205/operator028.npz",
+      "bytes": 2999,
+      "sha256": "3807f71e69b2e8dc90e634b1dd800ca4daf5b6e25bdee9dc5dc17f6b8a6d186a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator029.npz",
+      "archive": "producer-stripe-receiver-20261205/operator029.npz",
+      "bytes": 2995,
+      "sha256": "c0797950c3a73b04567cc64014fe0b21a4db8c20a03403ca4003a15fdbd171f9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator030.npz",
+      "archive": "producer-stripe-receiver-20261205/operator030.npz",
+      "bytes": 2998,
+      "sha256": "83c84b7a7415fa56a0c061896a274d32d3648eef62fb7cf12049e0ed46c49963",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator031.npz",
+      "archive": "producer-stripe-receiver-20261205/operator031.npz",
+      "bytes": 2995,
+      "sha256": "f8242ef78bab2068c81b4c944a72faa9a6f952fcdb78fa13795c04d37c1136d8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator032.npz",
+      "archive": "producer-stripe-receiver-20261205/operator032.npz",
+      "bytes": 3001,
+      "sha256": "86ab9da5438b9eec1c321fac696f2bd41cd59cd0eaa5cf575d4cf6e179770b93",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator033.npz",
+      "archive": "producer-stripe-receiver-20261205/operator033.npz",
+      "bytes": 2996,
+      "sha256": "c8c4018e31299cf1cb8006378fe6e0a45ef992db09ddf5972f95957c19a96766",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator034.npz",
+      "archive": "producer-stripe-receiver-20261205/operator034.npz",
+      "bytes": 2988,
+      "sha256": "4952956204918ffe70dd5ac019b2ec73446941e70a437b7dd7bd1bcbdd195200",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator035.npz",
+      "archive": "producer-stripe-receiver-20261205/operator035.npz",
+      "bytes": 2560,
+      "sha256": "9997db63f15d565a25b86953ed20bdb95a4023fa34d19f63af47a1759aa27fa0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator036.npz",
+      "archive": "producer-stripe-receiver-20261205/operator036.npz",
+      "bytes": 2557,
+      "sha256": "686482b0da5641fd1dbc3d8728cc29a6901f40f0b9f0d42cee1f8486bc24a062",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator037.npz",
+      "archive": "producer-stripe-receiver-20261205/operator037.npz",
+      "bytes": 2563,
+      "sha256": "f9d63fb3a4368410a90a18f869777944810ed0ac985c0c3403e541c47b3a3449",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator038.npz",
+      "archive": "producer-stripe-receiver-20261205/operator038.npz",
+      "bytes": 2557,
+      "sha256": "5ffb5521cee6176ae5911e19d158acb1d0062bc1273ba8c3a7974721a1b530e3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator039.npz",
+      "archive": "producer-stripe-receiver-20261205/operator039.npz",
+      "bytes": 2560,
+      "sha256": "65371430a1c4d35745648fd2d1a9dd28fae7035d32619b44978f4b62b70decd9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator040.npz",
+      "archive": "producer-stripe-receiver-20261205/operator040.npz",
+      "bytes": 2566,
+      "sha256": "7a4006c3400d51a43099e750c89c056f23580236a10f0675658b2d37f298311e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator041.npz",
+      "archive": "producer-stripe-receiver-20261205/operator041.npz",
+      "bytes": 2560,
+      "sha256": "4d47d376a68165c2ff13c14d5437bf3dcc72f4c57033668e1227edbe023ae89d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator042.npz",
+      "archive": "producer-stripe-receiver-20261205/operator042.npz",
+      "bytes": 2557,
+      "sha256": "1abcf0f7205a164f2eca790fe97de444ed88d59ef27413e37b8854a233a545c5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator043.npz",
+      "archive": "producer-stripe-receiver-20261205/operator043.npz",
+      "bytes": 2560,
+      "sha256": "a0da043ed6aacba939e7e74f12748020d3e83cc57e366bd8ffa2a4169e775c61",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator044.npz",
+      "archive": "producer-stripe-receiver-20261205/operator044.npz",
+      "bytes": 2557,
+      "sha256": "28d49c47fe3b700bcf240b6585c58f5909b11d542554f257f825c8849a968989",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator045.npz",
+      "archive": "producer-stripe-receiver-20261205/operator045.npz",
+      "bytes": 2560,
+      "sha256": "d8cfaf59bfdc3a2798a5b81f7c72fca40472a61014049031c31929908b9f63a7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator046.npz",
+      "archive": "producer-stripe-receiver-20261205/operator046.npz",
+      "bytes": 2557,
+      "sha256": "7f1a534b695e3c6c225d456fd79c7ebf25156d3cad6e1d2a43e05f704bc839bd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-20261205/operator047.npz",
+      "archive": "producer-stripe-receiver-20261205/operator047.npz",
+      "bytes": 2563,
+      "sha256": "9aad95234736e1cad7c763d36f5569e0e2ca0dc61f28bacb57f17cf88992aa3a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-audit-20261205/execution.log",
+      "archive": "producer-stripe-receiver-audit-20261205/execution.log",
+      "bytes": 2202,
+      "sha256": "fbe3ccb365b4dad384bb277e55d6bb74bc8c361c81a230c6a858b4dbaa5b102c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-stripe-receiver-audit-20261205/job-state.json",
+      "archive": "producer-stripe-receiver-audit-20261205/job-state.json",
+      "bytes": 982,
+      "sha256": "8e415b967cef7cf14fb084ae7cd52ec509c9bd152c60e8b1ad83539e20bdb138",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
