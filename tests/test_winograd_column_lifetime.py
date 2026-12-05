@@ -85,3 +85,50 @@ def test_complete_scaled_group_and_n_panel_replay(zeros):
     )
     np.testing.assert_array_equal(actual, expected)
     assert len(products) == 16 * 2 * 2
+
+
+def test_floating_microbatch_controls_charge_real_reuse_tradeoffs():
+    full = footprint(Geometry(8, 8, 1024, 1024, transform_word_bytes=4))
+    repeat_context = footprint(
+        Geometry(
+            8,
+            8,
+            1024,
+            1024,
+            transform_word_bytes=4,
+            transform_rows=64,
+            stage_policy="reuse",
+        )
+    )
+    repeat_transform = footprint(
+        Geometry(
+            8,
+            8,
+            1024,
+            1024,
+            transform_word_bytes=4,
+            transform_rows=64,
+            stage_policy="recompute",
+        )
+    )
+    assert repeat_context["argument_peak_bytes"] < full["argument_peak_bytes"]
+    assert (
+        repeat_transform["argument_peak_bytes"] < repeat_context["argument_peak_bytes"]
+    )
+    assert (
+        repeat_context["prepared_plane_programming_events"]
+        == full["prepared_plane_programming_events"] * 4
+    )
+    assert repeat_context["source_transform_adds"] == full["source_transform_adds"]
+    assert (
+        repeat_transform["prepared_plane_programming_events"]
+        == full["prepared_plane_programming_events"]
+    )
+    assert (
+        repeat_transform["source_transform_adds"] * 2
+        == full["source_transform_adds"] * 3
+    )
+    assert (
+        repeat_transform["source_transform_value_reads"]
+        == full["source_transform_value_reads"] * 2
+    )
