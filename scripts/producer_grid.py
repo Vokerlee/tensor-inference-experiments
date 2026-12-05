@@ -97,7 +97,7 @@ def quantize(values: torch.Tensor, *, group: int = 32, spatial: int = 4,
              bits: int = 8, origin: int = 0) -> ProducerGrid:
     """POT max scaling on disjoint cells, before any convolution-window reuse."""
     if (values.ndim != 4 or min(values.shape) < 1 or not values.is_floating_point()
-            or group not in (32, 128, 256) or spatial not in (2, 4, 8)
+            or group not in (32, 128, 256) or spatial not in (1, 2, 4, 8)
             or bits not in (4, 8) or not isinstance(origin, int)
             or not -spatial < origin <= 0 or not torch.isfinite(values).all()):
         raise ValueError("finite NCHW tensor and supported source grid/precision required")
