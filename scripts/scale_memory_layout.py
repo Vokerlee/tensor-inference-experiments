@@ -195,3 +195,69 @@ def read_pair(format, first_cell, *, cached_scales=False, words_per_phase=128):
         simple_lower_bound=lower_bound,
         trace=trace,
     )
+
+
+def read_cohort(format, *, packet_slots=2, cached_scales=False):
+    """Gather concurrent packets from a preloaded cohort with finite storage.
+
+    Each slot reserves13016-bit words. Ordered retirement sees only earlier
+    reads, at most one packet per phase. Routing, masks and cached-scale service
+    are unpriced. This does not execute a concurrent writer or matrix unit.
+    """
+    if packet_slots < 1:
+        raise ValueError("finite positive packet capacity required")
+    requests = [
+        [
+            cell * 65 + lane
+            for cell in range(first, min(first + 2, format.cells))
+            for lane in range(64 if cached_scales else 65)
+        ]
+        for first in range(0, format.cells, 2)
+    ]
+    remaining = [list(words) for words in requests]
+    resident = deque()
+    next_packet = retired = 0
+    trace = []
+    inflight_peak = staged_peak = 0
+    while retired < len(requests):
+        delivered = None
+        if resident and not remaining[resident[0]]:
+            delivered = resident.popleft()
+            retired += 1
+        admitted = []
+        while next_packet < len(requests) and len(resident) < packet_slots:
+            admitted.append(next_packet)
+            resident.append(next_packet)
+            next_packet += 1
+        inflight_peak = max(inflight_peak, len(resident))
+        banks, reads = set(), []
+        for packet in resident:
+            later = []
+            for word in remaining[packet]:
+                physical = format.physical(word)
+                bank = physical % 128
+                if bank not in banks and len(reads) < 128:
+                    reads.append([packet, word, physical])
+                    banks.add(bank)
+                else:
+                    later.append(word)
+            remaining[packet] = later
+        staged = sum(len(requests[p]) - len(remaining[p]) for p in resident)
+        staged_peak = max(staged_peak, staged)
+        trace.append(
+            dict(admitted=admitted, retired=delivered, reads=reads, staged_words=staged)
+        )
+    all_words = [w for packet in requests for w in packet]
+    loads = Counter(format.physical(w) % 128 for w in all_words)
+    return dict(
+        packet_slots=packet_slots,
+        cached_scales=cached_scales,
+        packets=len(requests),
+        phases=len(trace),
+        reads=len(all_words),
+        reserved_packet_words=130 * packet_slots,
+        inflight_peak=inflight_peak,
+        staged_words_peak=staged_peak,
+        read_service_lower_bound=max(ceil(len(all_words) / 128), max(loads.values())),
+        trace=trace,
+    )
