@@ -180,8 +180,8 @@ def verify_summaries(source):
                     activation_bits=key[1],
                     weight_bits=key[2],
                     operators=0,
-                    sum_squared_error=0,
-                    reference_squared_energy=0,
+                    squared_errors=[],
+                    energies=[],
                     issued_vectors=0,
                     dense_one_digit_vectors=0,
                     prepared_digit_bank_bytes=0,
@@ -189,8 +189,8 @@ def verify_summaries(source):
                 ),
             )
             entry["operators"] += 1
-            for name in ("sum_squared_error", "reference_squared_energy"):
-                entry[name] += case["metrics"][name]
+            entry["squared_errors"].append(case["metrics"]["sum_squared_error"])
+            entry["energies"].append(case["metrics"]["reference_squared_energy"])
             for name in (
                 "issued_vectors",
                 "dense_one_digit_vectors",
@@ -205,6 +205,10 @@ def verify_summaries(source):
     for item in source["inputs"]:
         key = (item["capture"], item["activation_bits"], item["weight_bits"])
         target = expected.pop(key)
+        # Python3.12 sum compensates float errors; a sequential += loop has
+        # a different reduction graph. Replay the producer's declared pooling.
+        target["sum_squared_error"] = sum(target.pop("squared_errors"))
+        target["reference_squared_energy"] = sum(target.pop("energies"))
         energy = target["reference_squared_energy"]
         target["relative_l2"] = (
             float(np.sqrt(target["sum_squared_error"] / energy)) if energy else None
