@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "scale-cohort-reader-20261205/report.json",
+      "archive": "scale-cohort-reader-20261205/report.json.gz",
+      "source_sha256": "6fb57353c8c31d362ad9e771f854338371265475b73adbf762de0a1d462938b6",
+      "payload_sha256": "6fb57353c8c31d362ad9e771f854338371265475b73adbf762de0a1d462938b6",
+      "archive_sha256": "b1d2483dd575ecd25eb1aee5b946d2156c64d7ac7c4944566a69c94bc57e94d6",
+      "source_bytes": 110239,
+      "payload_bytes": 110239,
+      "archive_bytes": 9924,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "29b4fbb05e46843ada3dc8d1b6bbdaba624ca085",
+        "dirty": false
+      }
+    },
+    {
+      "source": "scale-cohort-reader-audit-20261205/report.json",
+      "archive": "scale-cohort-reader-audit-20261205/report.json.gz",
+      "source_sha256": "610bc9095778b274465403fad86e0ee98449b911f5b9e9ec53d0ff96b5ce2a05",
+      "payload_sha256": "610bc9095778b274465403fad86e0ee98449b911f5b9e9ec53d0ff96b5ce2a05",
+      "archive_sha256": "03042f4c073629df01efeb4d1b3c2fe89ce8261c6be96462f22d46da4ad5adab",
+      "source_bytes": 962,
+      "payload_bytes": 962,
+      "archive_bytes": 578,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "29b4fbb05e46843ada3dc8d1b6bbdaba624ca085",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
