@@ -1,0 +1,61 @@
+operator 1: conv_in, filters=1024
+operator 2: up_blocks.4.0.conv, filters=1024
+operator 3: up_blocks.3.0.conv, filters=1024
+operator 4: up_blocks.2.0.conv, filters=1024
+operator 5: up_blocks.2.1.conv1, filters=1024
+operator 6: up_blocks.2.1.conv2, filters=1024
+operator 7: up_blocks.2.2.conv1, filters=1024
+operator 8: up_blocks.2.2.conv2, filters=1024
+operator 9: up_blocks.2.3.conv1, filters=1024
+operator 10: up_blocks.2.3.conv2, filters=1024
+operator 11: up_blocks.1.0.conv, filters=1024
+operator 12: up_blocks.1.1.conv1, filters=1024
+operator 13: up_blocks.1.1.conv2, filters=1024
+operator 14: up_blocks.1.2.conv1, filters=1024
+operator 15: up_blocks.1.2.conv2, filters=1024
+operator 16: up_blocks.1.3.conv1, filters=1024
+operator 17: up_blocks.1.3.conv2, filters=1024
+operator 18: up_blocks.0.0.conv, filters=1024
+operator 19: up_blocks.0.1.conv1, filters=1024
+operator 20: up_blocks.0.1.conv2, filters=1024
+operator 21: up_blocks.0.2.conv1, filters=1024
+operator 22: up_blocks.0.2.conv2, filters=1024
+operator 23: up_blocks.0.3.conv1, filters=1024
+operator 24: up_blocks.0.3.conv2, filters=1024
+{
+  "spatial8": {
+    "sum_squared_error": 0.40602747431306313,
+    "reference_squared_energy": 2080.4920388332284,
+    "operator_relative_l2": 0.01396994452961904,
+    "recovered_kernel_mismatch_sse": 0.0,
+    "incompatible_filters": 0
+  },
+  "spatial14": {
+    "sum_squared_error": 32.14909735618265,
+    "reference_squared_energy": 2080.4920388332284,
+    "operator_relative_l2": 0.12430865365428842,
+    "recovered_kernel_mismatch_sse": 0.0,
+    "incompatible_filters": 0
+  },
+  "common8-independent": {
+    "sum_squared_error": 1.371891441647038,
+    "reference_squared_energy": 2080.4920388332284,
+    "operator_relative_l2": 0.02567892532063165,
+    "recovered_kernel_mismatch_sse": 1.2869293252986787,
+    "incompatible_filters": 22377
+  },
+  "coordinate8-independent": {
+    "sum_squared_error": 0.4782119716318484,
+    "reference_squared_energy": 2080.4920388332284,
+    "operator_relative_l2": 0.015160977140433662,
+    "recovered_kernel_mismatch_sse": 0.4589966520695191,
+    "incompatible_filters": 24576
+  },
+  "compatible8": {
+    "sum_squared_error": 0.7836047243103986,
+    "reference_squared_energy": 2080.4920388332284,
+    "operator_relative_l2": 0.0194073167316662,
+    "recovered_kernel_mismatch_sse": 0.0,
+    "incompatible_filters": 0
+  }
+}

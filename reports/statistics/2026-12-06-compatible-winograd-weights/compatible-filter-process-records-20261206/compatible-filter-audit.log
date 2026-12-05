@@ -1,0 +1,31 @@
+independent layer 1: conv_in
+independent layer 2: up_blocks.4.0.conv
+independent layer 3: up_blocks.3.0.conv
+independent layer 4: up_blocks.2.0.conv
+independent layer 5: up_blocks.2.1.conv1
+independent layer 6: up_blocks.2.1.conv2
+independent layer 7: up_blocks.2.2.conv1
+independent layer 8: up_blocks.2.2.conv2
+independent layer 9: up_blocks.2.3.conv1
+independent layer 10: up_blocks.2.3.conv2
+independent layer 11: up_blocks.1.0.conv
+independent layer 12: up_blocks.1.1.conv1
+independent layer 13: up_blocks.1.1.conv2
+independent layer 14: up_blocks.1.2.conv1
+independent layer 15: up_blocks.1.2.conv2
+independent layer 16: up_blocks.1.3.conv1
+independent layer 17: up_blocks.1.3.conv2
+independent layer 18: up_blocks.0.0.conv
+independent layer 19: up_blocks.0.1.conv1
+independent layer 20: up_blocks.0.1.conv2
+independent layer 21: up_blocks.0.2.conv1
+independent layer 22: up_blocks.0.2.conv2
+independent layer 23: up_blocks.0.3.conv1
+independent layer 24: up_blocks.0.3.conv2
+Traceback (most recent call last):
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/audit_compatible_winograd_weights.py", line 295, in <module>
+    main()
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/audit_compatible_winograd_weights.py", line 285, in main
+    assert sums == parent["pooled"][key]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

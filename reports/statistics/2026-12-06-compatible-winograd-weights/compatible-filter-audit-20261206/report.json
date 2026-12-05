@@ -1,0 +1,165 @@
+{
+  "status": "running",
+  "experiments": {
+    "commit": "cf805d1eb4783818f07c01ca6c4ce06c99e1ebf7",
+    "dirty": false
+  },
+  "source_sha256": {
+    "audit_compatible_winograd_weights.py": "42408d70aaf9c5462c496f9cda36c5c3fafa209e2fbf59a8dc9125a8bbd8df9b",
+    "frozen_spatial_inputs.py": "d398c3820c60c6ad4710befea3686fe61a5b2b976dd668a59b05ed1a1ccd0502",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "array_evidence_audit.py": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+  },
+  "source_report": "results/compatible-filter-screen-20261206/report.json",
+  "source_report_sha256": "1fdb55c405e1aa5ee699308f8a193ea2cdfeb618855c613a96e5f097b1a373c0",
+  "operators": [
+    {
+      "layer": "conv_in",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.4.0.conv",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.3.0.conv",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.2.0.conv",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.2.1.conv1",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.2.1.conv2",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.2.2.conv1",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.2.2.conv2",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.2.3.conv1",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.2.3.conv2",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.1.0.conv",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.1.1.conv1",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.1.1.conv2",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.1.2.conv1",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.1.2.conv2",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.1.3.conv1",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.1.3.conv2",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.0.0.conv",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.0.1.conv1",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.0.1.conv2",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.0.2.conv1",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.0.2.conv2",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.0.3.conv1",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    },
+    {
+      "layer": "up_blocks.0.3.conv2",
+      "filters_checked": 1024,
+      "exact_floor_entries_checked": 16384,
+      "cases_checked": 5
+    }
+  ],
+  "limitations": [
+    "Same cached weight sample, not activation/task or target hardware results.",
+    "Does not import rounding/screen implementations; shared capture reader and evidence helpers are explicit."
+  ]
+}
