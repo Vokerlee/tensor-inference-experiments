@@ -487,3 +487,16 @@ more accurate. This is a local representation tradeoff, not full-model quality
 or an integer-only energy gain. [Complete comparison and evidence](../../reports/2026-12-05-producer-exact-winograd.md)
 retain every control and independent212M-integer replay. Finite lifetimes and
 actual service costs remain open.
+
+
+## Current-block clipping objective screen — 5 December
+
+For the same48 frozen operators, current unweighted source SSE selects a smaller
+POT step in a minority of cells and improves pooled local relative L2 from
+0.017036/0.016482 to0.016689/0.016323. Actual modeled vectors rise from
+172771/177542 to174125/179139. Prepared weight-diagonal scores offer inconsistent
+extra benefit and add scalar operations/metadata. Fixed half/quarter clipping is
+strongly worse. [All controls, choices and independent checks](../../reports/2026-12-05-producer-clip-scores.md)
+are retained; no full-network or energy advantage is established. Source-only
+SSE is a useful comparator; this weighted variant is not supported as a leading
+optimization by the current gate.
