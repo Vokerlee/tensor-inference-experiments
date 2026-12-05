@@ -89,3 +89,24 @@ def test_direct_int8_reduction_packs_across_taps_for_c128():
     r = schedule(g, c)
     audit(asdict(g), asdict(c), r)
     assert r["work_items"] == 80
+
+
+@pytest.mark.parametrize("packing", [1, 2])
+@pytest.mark.parametrize(
+    "tile,mode", [(1, "reduction"), (2, "reduction"), (2, "coordinate")]
+)
+def test_channel_outer_order_preserves_all_source_requests_but_changes_lifetimes(
+    packing, tile, mode
+):
+    g = Geometry(
+        5, 6, 512, tile=tile, packing=packing, request_mode=mode, loop_order="channel"
+    )
+    ordinary = Geometry(5, 6, 512, tile=tile, packing=packing, request_mode=mode)
+    assert sorted(tuple(x["words"]) for x in g.work_items()) == sorted(
+        tuple(x["words"]) for x in ordinary.work_items()
+    )
+    keys = [(x["words"][0] // g.cell_words) % g.groups for x in g.work_items()]
+    assert keys == sorted(keys)
+    c = Contract(cache_words=4096, port="1rw")
+    r = schedule(g, c)
+    audit(asdict(g), asdict(c), r)

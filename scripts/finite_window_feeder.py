@@ -22,6 +22,7 @@ class Geometry:
     banks: int = 128
     bank_depth: int = 512
     request_mode: str = "window"
+    loop_order: str = "window"
 
     def __post_init__(self):
         if any(
@@ -51,6 +52,11 @@ class Geometry:
             raise ValueError(
                 "aligned128 channels and a supported window/reduction/F2-coordinate mode required"
             )
+
+        if self.loop_order not in ("window", "channel") or (
+            self.loop_order == "channel" and self.request_mode == "window"
+        ):
+            raise ValueError("channel-major order requires streaming requests")
 
     @property
     def groups(self):
@@ -178,6 +184,13 @@ class Geometry:
                         result.append(
                             dict(window=index, plane=i * 4 + j, words=metadata + code)
                         )
+        if self.loop_order == "channel":
+            # Keep each128/256-channel source slice resident across windows.
+            # This changes the downstream partial-sum order/lifetimes; neither
+            # numerical equivalence nor free result/weight storage is assumed.
+            result.sort(
+                key=lambda item: (item["words"][0] // self.cell_words) % self.groups
+            )
         return result
 
 
