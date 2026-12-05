@@ -294,7 +294,17 @@ def main():
                 output, count = replay(data["patches"], weight, bias, case, saved)
                 verify_metric(output, data["reference_fp64"], case, saved)
                 if case["activation_bits"] == case["weight_bits"] == 8:
-                    np.testing.assert_array_equal(output, data["f2-linear-output"])
+                    difference = output.astype(np.float64) - data[
+                        "f2-linear-output"
+                    ].astype(np.float64)
+                    assert original["historical_gpu_linear8_difference"] == dict(
+                        different_values=int(np.count_nonzero(difference)),
+                        maximum_absolute_difference=float(
+                            np.abs(difference).max(initial=0)
+                        ),
+                        sum_squared_difference=float(np.square(difference).sum()),
+                        current_cpu_control_byte_identical=True,
+                    )
                 report["integer_group_values_checked"] += count
                 report["output_values_checked"] += output.size
                 report["metrics_checked"] += 1

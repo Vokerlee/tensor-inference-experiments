@@ -8,10 +8,13 @@ import resource
 import numpy as np
 
 from array_evidence_audit import digest
+from block_scale_formats import multiply, prepare
 from experiment_evidence import save_report, source_provenance
 from frozen_spatial_inputs import operators
 from probe_spatial_digit_quality import error_record
 from winograd_precision_control import coefficients, evaluate
+from winograd_error_observer import restore_products
+import torch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,6 +83,9 @@ def main():
             "winograd_reference.py",
             "winograd_error_observer.py",
             "probe_spatial_digit_quality.py",
+            "block_scale_formats.py",
+            "winograd_streaming.py",
+            "zero_product_rows.py",
             "array_evidence_audit.py",
             "experiment_evidence.py",
         ),
@@ -108,6 +114,7 @@ def main():
             "Zero-aware digit work includes all extra products; matrix vectors and aggregate bank payloads are not target cycles or energy",
             "FP64 wide products are offline verification only, never runtime policy work",
             "Source transforms, quantization, statistics, digit preparation, inverse, compaction, ports and programming require a separate cost model",
+            "Historical outputs used GPU FP32 transforms/retirement; the new CPU graph is compared separately rather than assumed bit-identical",
         ],
     )
     save_report(args.output / "report.json", report)
@@ -122,6 +129,15 @@ def main():
         for name in ("source_arrays_sha256", "weight_fp32_sha256", "bias_fp32_sha256"):
             assert identity[name] == previous[name]
         source, kernel = coefficients(data["patches"], weight)
+        legacy_products, _ = multiply(
+            torch.from_numpy(source),
+            prepare(torch.from_numpy(kernel), "linear"),
+            "linear",
+        )
+        legacy_cpu = restore_products(legacy_products, 2).numpy()
+        if bias is not None:
+            legacy_cpu += bias[None, :, None, None]
+        historical_difference = None
         saved = dict(
             reference_region_squared_energy=np.square(data["reference_fp64"]).sum(
                 (1, 2, 3)
@@ -138,8 +154,17 @@ def main():
                 weight_bits=weight_bits,
             )
             if activation == weight_bits == 8:
-                np.testing.assert_array_equal(
-                    arrays["output"], data["f2-linear-output"]
+                np.testing.assert_array_equal(arrays["output"], legacy_cpu)
+                difference = arrays["output"].astype(np.float64) - data[
+                    "f2-linear-output"
+                ].astype(np.float64)
+                historical_difference = dict(
+                    different_values=int(np.count_nonzero(difference)),
+                    maximum_absolute_difference=float(
+                        np.abs(difference).max(initial=0)
+                    ),
+                    sum_squared_difference=float(np.square(difference).sum()),
+                    current_cpu_control_byte_identical=True,
                 )
             metric, error = error_record(arrays["output"], data["reference_fp64"])
             saved.update({key + "_" + name: value for name, value in arrays.items()})
@@ -168,6 +193,7 @@ def main():
                     for g in previous["execution"]
                     if g["source_mode"] == "none"
                 ),
+                historical_gpu_linear8_difference=historical_difference,
                 cases=cases,
                 arrays=str(target.relative_to(ROOT)),
                 arrays_sha256=digest(target),
