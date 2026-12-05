@@ -1,0 +1,54 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_stripes_reuse_original_cells_and_preserve_full_grid_canonical_codes[1] __
+
+channels = 1
+
+    @pytest.mark.parametrize("channels", [1, 128, 257, 512])
+    def test_stripes_reuse_original_cells_and_preserve_full_grid_canonical_codes(channels):
+        x = (
+            np.random.default_rng(channels)
+            .normal(size=(2, channels, 6, 6))
+            .astype(np.float32)
+        )
+        full = prepare_source(x)
+        refs = np.broadcast_to(full.exponents[None], (16, *full.exponents.shape))
+        codes, exponents, _ = normalize_integer(full.codes, refs)
+        for k, start in enumerate(range(0, channels, 256)):
+            view = grid_stripe(full.grid, start)
+            assert (
+                view.codes.untyped_storage().data_ptr()
+                == full.grid.codes.untyped_storage().data_ptr()
+            )
+            assert (
+                view.exponents.untyped_storage().data_ptr()
+                == full.grid.exponents.untyped_storage().data_ptr()
+            )
+            integer = prepare_stripe(full.grid, start)
+            floating = prepare_stripe(full.grid, start, frontend="fp32")
+            np.testing.assert_array_equal(integer.codes, codes[:, :, start : start + 256])
+            np.testing.assert_array_equal(integer.exponents, exponents[:, :, k : k + 1])
+>           np.testing.assert_array_equal(floating.codes, integer.codes)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 16 / 32768 (0.0488%)
+E           First 5 mismatches are at indices:
+E            [4, 4, 0]: -27315 (ACTUAL), -6829 (DESIRED)
+E            [4, 6, 0]: -13725 (ACTUAL), -3431 (DESIRED)
+E            [5, 4, 0]: -18957 (ACTUAL), -4739 (DESIRED)
+E            [6, 4, 0]: 16243 (ACTUAL), 4061 (DESIRED)
+E            [8, 4, 0]: -14381 (ACTUAL), -3595 (DESIRED)
+E           Max absolute difference among violations: 20486
+E           Max relative difference among violations: 3.004329
+E            ACTUAL: array([[[   17,     0,     0, ...,     0,     0,     0],
+E                   [ -245,     0,     0, ...,     0,     0,     0],
+E                   [ -111,     0,     0, ...,     0,     0,     0],...
+E            DESIRED: array([[[   17,     0,     0, ...,     0,     0,     0],
+E                   [ -245,     0,     0, ...,     0,     0,     0],
+E                   [ -111,     0,     0, ...,     0,     0,     0],...
+
+tests/test_producer_grid_stripes.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_producer_grid_stripes.py::test_stripes_reuse_original_cells_and_preserve_full_grid_canonical_codes[1]
+1 failed in 0.85s

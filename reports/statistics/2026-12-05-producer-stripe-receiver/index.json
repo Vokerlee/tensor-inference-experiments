@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "producer-stripe-receiver-20261205/report.json",
+      "archive": "producer-stripe-receiver-20261205/report.json.gz",
+      "source_sha256": "4352c5dacac2b165b61dd7165a28add6310ba86afaf0ef53b5816d51dacddae6",
+      "payload_sha256": "4352c5dacac2b165b61dd7165a28add6310ba86afaf0ef53b5816d51dacddae6",
+      "archive_sha256": "b71b8e9fa7c3ee4486548f3ee9d28933d20b54cf731d1114b059bbb50a243fbd",
+      "source_bytes": 6989073,
+      "payload_bytes": 6989073,
+      "archive_bytes": 773400,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "3baeccd4fe587a58d1195367ec306cdc9e8f7c49",
+        "dirty": false
+      }
+    },
+    {
+      "source": "producer-stripe-receiver-audit-20261205/report.json",
+      "archive": "producer-stripe-receiver-audit-20261205/report.json.gz",
+      "source_sha256": "487b56fbd65f42a54ac9ce0891ca5bed06efcc75afe9a3b9fb3616b65c9dc85d",
+      "payload_sha256": "487b56fbd65f42a54ac9ce0891ca5bed06efcc75afe9a3b9fb3616b65c9dc85d",
+      "archive_sha256": "1989f4029e581771e974ee9ec7441cbf3d3ac907a059899c3d35f3422de1fedd",
+      "source_bytes": 116841,
+      "payload_bytes": 116841,
+      "archive_bytes": 4569,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "3baeccd4fe587a58d1195367ec306cdc9e8f7c49",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
