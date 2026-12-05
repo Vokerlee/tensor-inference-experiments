@@ -8,6 +8,8 @@ entries contribute one spatial slice, not a complete temporal convolution.
 import argparse
 from dataclasses import asdict
 import gzip
+import hashlib
+import os
 import json
 from pathlib import Path
 import resource
@@ -67,6 +69,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profiles", nargs="+", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--previous", type=Path)
     args = parser.parse_args()
     provenance = source_provenance(
         ROOT,
@@ -80,6 +83,17 @@ def main():
     parents, selected = selected_shapes(args.profiles)
     channels = sorted({o["resident_channels"] for o in selected if o["supported"]})
     assert channels
+    previous = json.loads(args.previous.read_text()) if args.previous else None
+    if previous is not None:
+        assert previous["status"] == "complete" and previous["parents"] == parents
+
+    def identity(row):
+        geometry = {k: v for k, v in row["geometry"].items() if k != "loop_order"}
+        return json.dumps([geometry, row["contract"]], sort_keys=True)
+
+    old_cases = {identity(row): row for row in previous["cases"]} if previous else {}
+    stored = {}
+    replayed = 0
     output = args.output.resolve()
     output.relative_to(ROOT)
     output.mkdir(parents=True, exist_ok=False)
@@ -100,67 +114,101 @@ def main():
             "Cache service is one feasible deterministic policy, not an optimality/lower-bound proof.",
         ],
     )
+    report["channel_order_control"] = True
+    report["limitations"].append(
+        "Channel-major source order changes partial-sum and weight lifetimes/association; these costs and numerical validity are not inferred from source service."
+    )
+    if args.previous:
+        report.update(
+            previous_report=str(args.previous.resolve().relative_to(ROOT)),
+            previous_report_sha256=digest(args.previous),
+        )
     save_report(output / "report.json", report)
     for channel_count in channels:
-        for tile, mode in (
-            (1, "window"),
-            (1, "reduction"),
-            (2, "window"),
-            (2, "reduction"),
-            (2, "coordinate"),
-        ):
-            for packing in (1, 2):
-                for port in ("1r1w", "1rw"):
-                    for cache in (1024, 4096, 16384):
-                        g = Geometry(
-                            6,
-                            6,
-                            channel_count,
-                            tile=tile,
-                            packing=packing,
-                            banks=128,
-                            bank_depth=1024,
-                            request_mode=mode,
-                        )
-                        c = Contract(cache_words=cache, port=port)
-                        result = schedule(g, c)
-                        summary = {
-                            k: v
-                            for k, v in result.items()
-                            if k not in ("trace", "completion")
-                        }
-                        row = dict(
-                            index=len(report["cases"]),
-                            geometry=asdict(g),
-                            contract=asdict(c),
-                            result=summary,
-                        )
-                        if result["feasible"]:
-                            payload = dict(
-                                trace=result["trace"], completion=result["completion"]
+        for order in ("window", "channel"):
+            for tile, mode in (
+                (1, "window"),
+                (1, "reduction"),
+                (2, "window"),
+                (2, "reduction"),
+                (2, "coordinate"),
+            ):
+                if order == "channel" and mode == "window":
+                    continue
+                for packing in (1, 2):
+                    for port in ("1r1w", "1rw"):
+                        for cache in (1024, 4096, 16384):
+                            g = Geometry(
+                                6,
+                                6,
+                                channel_count,
+                                tile=tile,
+                                packing=packing,
+                                banks=128,
+                                bank_depth=1024,
+                                request_mode=mode,
+                                loop_order=order,
                             )
-                            path = output / f"case{row['index']:03d}.json.gz"
-                            path.write_bytes(
-                                gzip.compress(
-                                    (
-                                        json.dumps(payload, separators=(",", ":"))
-                                        + "\n"
-                                    ).encode(),
-                                    compresslevel=6,
-                                    mtime=0,
+                            c = Contract(cache_words=cache, port=port)
+                            result = schedule(g, c)
+                            summary = {
+                                k: v
+                                for k, v in result.items()
+                                if k not in ("trace", "completion")
+                            }
+                            row = dict(
+                                index=len(report["cases"]),
+                                geometry=asdict(g),
+                                contract=asdict(c),
+                                result=summary,
+                            )
+                            prior = (
+                                old_cases.get(identity(row))
+                                if order == "window"
+                                else None
+                            )
+                            if previous is not None and order == "window":
+                                assert prior is not None and prior["result"] == summary
+                                row["prior_case_index"] = prior["index"]
+                                replayed += 1
+                            if result["feasible"]:
+                                raw = (
+                                    json.dumps(
+                                        dict(
+                                            trace=result["trace"],
+                                            completion=result["completion"],
+                                        ),
+                                        separators=(",", ":"),
+                                    )
+                                    + "\n"
+                                ).encode()
+                                packed = gzip.compress(raw, compresslevel=6, mtime=0)
+                                sha = hashlib.sha256(packed).hexdigest()
+                                path = output / f"case{row['index']:03d}.json.gz"
+                                if prior is not None:
+                                    assert sha == prior["witness"]["sha256"]
+                                    prior_path = ROOT / prior["witness"]["path"]
+                                    assert digest(prior_path) == sha
+                                    stored[sha] = prior_path
+                                if sha in stored:
+                                    os.link(stored[sha], path)
+                                else:
+                                    path.write_bytes(packed)
+                                    stored[sha] = path
+                                row["witness"] = dict(
+                                    path=str(path.relative_to(ROOT)),
+                                    sha256=sha,
+                                    bytes=path.stat().st_size,
                                 )
+                            report["cases"].append(row)
+                            save_report(output / "report.json", report)
+                            print(
+                                f"case {row['index']}: C{channel_count} t{tile}/{mode} {order} pack{packing} {port} cache{cache} feasible={result['feasible']}",
+                                flush=True,
                             )
-                            row["witness"] = dict(
-                                path=str(path.relative_to(ROOT)),
-                                sha256=digest(path),
-                                bytes=path.stat().st_size,
-                            )
-                        report["cases"].append(row)
-                        save_report(output / "report.json", report)
-                        print(
-                            f"case {row['index']}: C{channel_count} t{tile}/{mode} pack{packing} {port} cache{cache} feasible={result['feasible']}",
-                            flush=True,
-                        )
+    if previous is not None:
+        assert replayed == len(previous["cases"])
+    report["previous_cases_replayed"] = replayed
     report.update(
         status="complete",
         maximum_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
