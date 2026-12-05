@@ -147,6 +147,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--parent",
+        type=Path,
+        help="require identical original unpacked operator/group outputs",
+    )
     args = parser.parse_args()
     provenance = source_provenance(ROOT, (Path(__file__).name, *SOURCES))
     output = args.output.resolve()
@@ -168,9 +173,26 @@ def main():
             "Validation arrays exceed proposed deployed buffers; host storage does not prove local-memory feasibility.",
         ],
     )
+    parent = None
+    if args.parent is not None:
+        parent = json.loads(args.parent.read_text())
+        assert parent["status"] == "complete"
+        assert parent["work_report_sha256"] == report["work_report_sha256"]
+        report["parent_report"] = str(args.parent.resolve().relative_to(ROOT))
+        report["parent_report_sha256"] = digest(args.parent)
     for identity, data, weight, bias in operators(ROOT, args.work):
         outputs, groups, source = replay(data["patches"], weight, bias)
         metrics, per_region = error_record(outputs["direct"], data["reference_fp64"])
+        if parent is not None:
+            old = parent["operators"][len(report["operators"])]
+            assert all(old[k] == v for k, v in identity.items())
+            assert old["metrics"] == metrics
+            assert old["output_identity"] == array_identity(outputs["direct"])
+            assert old["source"] == source and len(old["groups"]) == len(groups)
+            for before, after in zip(old["groups"], groups):
+                assert {k: v for k, v in before.items() if k != "work"} == {
+                    k: v for k, v in after.items() if k != "work"
+                }
         path = output / f"operator{len(report['operators']):03d}.npz"
         np.savez_compressed(path, region_sse=per_region)
         report["operators"].append(
@@ -214,6 +236,9 @@ def main():
         pooled=pooled,
         maximum_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
     )
+    if parent is not None:
+        assert len(parent["operators"]) == len(report["operators"])
+        report["all_parent_integer_and_fp32_outputs_identical"] = True
     save_report(output / "report.json", report)
     print(json.dumps(pooled, indent=2), flush=True)
 
