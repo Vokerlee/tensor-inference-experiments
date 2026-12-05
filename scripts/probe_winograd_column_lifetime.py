@@ -127,6 +127,7 @@ def main():
             "Adjacent source cohorts are hypothetical geometry, not adjacency of frozen sampled regions.",
             "Column replay imports the previously audited encoding path; it is not an independent quantizer audit.",
             "Whole-layer source production/fanout, traffic, programming and output cadence remain required.",
+            "Microbatch storage/work alternatives are analytical, not executed feeder programs or optimal schedules.",
         ],
     )
     save_report(output / "report.json", report)
@@ -154,24 +155,28 @@ def main():
                 ("producer-fp32-transform", 1, 4),
                 ("raw-bf16-fp32-transform", 2, 4),
             ):
-                g = Geometry(
-                    rows,
-                    columns,
-                    channels,
-                    outputs,
-                    source_word_bytes=sw,
-                    transform_word_bytes=tw,
-                )
-                report["storage_contracts"].append(
-                    dict(
-                        channels=channels,
-                        outputs=outputs,
-                        region_rows=rows,
-                        region_columns=columns,
-                        source_route=name,
-                        **footprint(g),
+                for batch, policy in ((0, "reuse"), (64, "reuse"), (64, "recompute")):
+                    g = Geometry(
+                        rows,
+                        columns,
+                        channels,
+                        outputs,
+                        source_word_bytes=sw,
+                        transform_word_bytes=tw,
+                        transform_rows=batch,
+                        stage_policy=policy,
                     )
-                )
+                    report["storage_contracts"].append(
+                        dict(
+                            channels=channels,
+                            outputs=outputs,
+                            region_rows=rows,
+                            region_columns=columns,
+                            source_route=name,
+                            microbatch_schedule_executed=False,
+                            **footprint(g),
+                        )
+                    )
     assert len(report["operators"]) == len(source["operators"])
     report.update(
         status="complete",
