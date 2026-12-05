@@ -88,6 +88,11 @@ def integer_planes(values):
 
 def prepare(patches):
     code, exponent = pixel_codes(patches)
+    return prepare_encoded(patches, code, exponent)
+
+
+def prepare_encoded(patches, code, exponent):
+    """Independent downstream replay of supplied producer codes and metadata."""
     wc = windows(code)
     we = windows(exponent)
     wc = np.pad(wc, ((0, 0), (0, (-wc.shape[1]) % 256), (0, 0), (0, 0)))
