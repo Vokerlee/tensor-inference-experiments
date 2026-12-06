@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "cpu-sana-quantization-audit128-20261206/report.json",
+      "archive": "cpu-sana-quantization-audit128-20261206/report.json.gz",
+      "source_sha256": "cf0a795bf2c65c5f137b701ff3bcff0bc353c10eb2ef90835277af41c6cfbb8e",
+      "payload_sha256": "cf0a795bf2c65c5f137b701ff3bcff0bc353c10eb2ef90835277af41c6cfbb8e",
+      "archive_sha256": "b4e1cf67dac77f18b91d7b3639f2109eddaf8a325a34bf6cd0a4a69448df9ff6",
+      "source_bytes": 919,
+      "payload_bytes": 919,
+      "archive_bytes": 570,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fbb1ea3d33b00f8f97b9b41ad37661bd3282afab",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-quantization-audit256-20261206/report.json",
+      "archive": "cpu-sana-quantization-audit256-20261206/report.json.gz",
+      "source_sha256": "9280d36fc5afd76426b6f15b3d499ad15cd6244b809b015f8df27c35700880a2",
+      "payload_sha256": "9280d36fc5afd76426b6f15b3d499ad15cd6244b809b015f8df27c35700880a2",
+      "archive_sha256": "bf9e6477bdd0bcb4fdd05b3b4e29ea3c400cecadf2b10577ec643cd37682de01",
+      "source_bytes": 920,
+      "payload_bytes": 920,
+      "archive_bytes": 572,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fbb1ea3d33b00f8f97b9b41ad37661bd3282afab",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-quantization128-20261206/report.json",
+      "archive": "cpu-sana-quantization128-20261206/report.json.gz",
+      "source_sha256": "93478dee05e277b44575f5f4ad327db698e4afb3e336b133104ec86c3872f4d1",
+      "payload_sha256": "93478dee05e277b44575f5f4ad327db698e4afb3e336b133104ec86c3872f4d1",
+      "archive_sha256": "59ef42523edb6aebaeb49985e93888f996d3f0ef90e77505fe49a1930810190e",
+      "source_bytes": 20664,
+      "payload_bytes": 20664,
+      "archive_bytes": 5044,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "84586130c0480409e2cf17a9b9aa08f73866c243",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-quantization256-20261206/report.json",
+      "archive": "cpu-sana-quantization256-20261206/report.json.gz",
+      "source_sha256": "8f37d0e1ca049d35906b6fc0829a5b33d13ac1f45bf3c5d03549013179dce348",
+      "payload_sha256": "8f37d0e1ca049d35906b6fc0829a5b33d13ac1f45bf3c5d03549013179dce348",
+      "archive_sha256": "aff734048f885fd34be9897887a5762e699f9e8dfaeb25c89fb80c0203dab546",
+      "source_bytes": 20733,
+      "payload_bytes": 20733,
+      "archive_bytes": 5055,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "84586130c0480409e2cf17a9b9aa08f73866c243",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
