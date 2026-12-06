@@ -151,7 +151,9 @@ def check_summary(record, choices, saved, norm):
     mask = choices >= 0
     row, group = np.indices(norm.shape)
     index = (choices.clip(0), row, group)
-    error = float(saved["source_sse"][index][mask].sum())
+    # Preserve the report's declared reduction shape: compacting the mask
+    # changes pairwise FP64 summation by a few ULP even when all terms agree.
+    error = float(np.where(mask, saved["source_sse"][index], 0).sum())
     energy = float(norm[mask].sum())
     expected = dict(
         eligible_windows=int(mask.sum()),
