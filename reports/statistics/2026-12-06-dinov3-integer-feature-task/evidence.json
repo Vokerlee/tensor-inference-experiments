@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "dinov3-integer-feature-first100-20261206/command-state.json",
+      "archive": "dinov3-integer-feature-first100-20261206/command-state.json",
+      "bytes": 690,
+      "sha256": "5160c9113db5a0a8f6981e4282b18e2b2f0bb2ed7ac4c39d65726aa7c79a1597",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "dinov3-integer-feature-first100-20261206/features.npz",
+      "archive": "dinov3-integer-feature-first100-20261206/features.npz",
+      "bytes": 1355816,
+      "sha256": "a194ba86c63723071307516415e98cbbe48e372e6129ce3eb11556ead1688f32",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "dinov3-integer-feature-first100-20261206/first-audit-failure.json",
+      "archive": "dinov3-integer-feature-first100-20261206/first-audit-failure.json",
+      "bytes": 800,
+      "sha256": "7516154047509824f611c49d72e0da830040c040de1ea09f3f7ff55c23f88e59",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "dinov3-integer-feature-first100-20261206/first-audit-failure.log",
+      "archive": "dinov3-integer-feature-first100-20261206/first-audit-failure.log",
+      "bytes": 1895,
+      "sha256": "90b2667624ea584d53e81e6198c22c3269132f262ffcdf2aaaed56639cdabd6d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "dinov3-integer-feature-first100-20261206/first-auditor.py",
+      "archive": "dinov3-integer-feature-first100-20261206/first-auditor.py",
+      "bytes": 7723,
+      "sha256": "aeebd360b8cb401ee18634fb0dd1e5af5f897365891c829c1968288d4a5a55f0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "dinov3-integer-feature-first100-20261206/independent-audit.json",
+      "archive": "dinov3-integer-feature-first100-20261206/independent-audit.json",
+      "bytes": 79988,
+      "sha256": "db95dd2d33e190fb458b73809c6ba869fadeb1756eb5248310e6aa923261be15",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "dinov3-integer-feature-first100-20261206/run.log",
+      "archive": "dinov3-integer-feature-first100-20261206/run.log",
+      "bytes": 6996,
+      "sha256": "c4528c17116d47a6196fc6af7736e2ad6fe62b680263d1968d8d291b8fa593d1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "dinov3-integer-feature-pilot-20261206/command-state.json",
+      "archive": "dinov3-integer-feature-pilot-20261206/command-state.json",
+      "bytes": 716,
+      "sha256": "eb46e9b75abc21d6765388d93084dc29f52a9a9fb7924dc63ca59a6408c71e6a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "dinov3-integer-feature-pilot-20261206/features.npz",
+      "archive": "dinov3-integer-feature-pilot-20261206/features.npz",
+      "bytes": 147499,
+      "sha256": "28eb9bdad627a759b8a23ba2d893eb1a31181d610eb831b08f14210b68bcd9da",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "dinov3-integer-feature-pilot-20261206/run.log",
+      "archive": "dinov3-integer-feature-pilot-20261206/run.log",
+      "bytes": 2609,
+      "sha256": "d4ff8396fd536bc793a96e8de92373d1379c8a41c35e2f4e9eee085e9149f6b8",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}

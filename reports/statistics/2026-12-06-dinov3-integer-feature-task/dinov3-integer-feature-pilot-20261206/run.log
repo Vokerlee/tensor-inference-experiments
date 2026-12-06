@@ -1,0 +1,18 @@
+{"case": "native", "completed": 10, "total": 10}
+{"case": "native", "metrics": {"queries": 10, "correct": 5, "native_prediction_agreement": 10, "mean_relative_feature_l2": 0.0, "maximum_relative_feature_l2": 0.0, "mean_feature_cosine": 1.0}}
+{"case": "weights8", "completed": 10, "total": 10}
+{"case": "weights8", "metrics": {"queries": 10, "correct": 5, "native_prediction_agreement": 10, "mean_relative_feature_l2": 0.023796514652173983, "maximum_relative_feature_l2": 0.03069587135542355, "mean_feature_cosine": 0.9997118911057425}}
+{"case": "uniform8", "completed": 10, "total": 10}
+{"case": "uniform8", "metrics": {"queries": 10, "correct": 5, "native_prediction_agreement": 10, "mean_relative_feature_l2": 0.04834704941138683, "maximum_relative_feature_l2": 0.05680818358189973, "mean_feature_cosine": 0.9988207177604391}}
+{"case": "uniform6", "completed": 10, "total": 10}
+{"case": "uniform6", "metrics": {"queries": 10, "correct": 6, "native_prediction_agreement": 7, "mean_relative_feature_l2": 0.2182660809733362, "maximum_relative_feature_l2": 0.2747995351468313, "mean_feature_cosine": 0.9752063458726641}}
+{"case": "uniform5", "completed": 10, "total": 10}
+{"case": "uniform5", "metrics": {"queries": 10, "correct": 6, "native_prediction_agreement": 5, "mean_relative_feature_l2": 0.5420893623795799, "maximum_relative_feature_l2": 0.6505294399661055, "mean_feature_cosine": 0.8485217278630645}}
+{"case": "linear5", "completed": 10, "total": 10}
+{"case": "linear5", "metrics": {"queries": 10, "correct": 6, "native_prediction_agreement": 6, "mean_relative_feature_l2": 0.32168031343245623, "maximum_relative_feature_l2": 0.4827088239787988, "mean_feature_cosine": 0.9446410352914931}}
+{"case": "integer-fp4-m10", "completed": 10, "total": 10}
+{"case": "integer-fp4-m10", "metrics": {"queries": 10, "correct": 6, "native_prediction_agreement": 9, "mean_relative_feature_l2": 0.22369106132298358, "maximum_relative_feature_l2": 0.34153746912930033, "mean_feature_cosine": 0.9736430653050652}}
+{"case": "lattice-proxy", "completed": 10, "total": 10}
+{"case": "lattice-proxy", "metrics": {"queries": 10, "correct": 6, "native_prediction_agreement": 6, "mean_relative_feature_l2": 0.25748210252548015, "maximum_relative_feature_l2": 0.3385498410261271, "mean_feature_cosine": 0.9647730454581442}}
+{"case": "range-fp4-pot5", "completed": 10, "total": 10}
+{"case": "range-fp4-pot5", "metrics": {"queries": 10, "correct": 6, "native_prediction_agreement": 6, "mean_relative_feature_l2": 0.29970047948500866, "maximum_relative_feature_l2": 0.35960802381981405, "mean_feature_cosine": 0.9538353848780213}}
