@@ -102,3 +102,31 @@ def test_unsupported_numeric_domain_rejects_without_an_implicit_unpriced_fallbac
             outputs=128,
             policy=POLICY,
         )
+
+
+def test_every_threshold_is_exact_normal_bf16_across_the_admitted_base_domain():
+    powers = np.ldexp(np.ones(246, np.float32), np.arange(-125, 121))
+    thresholds = (
+        powers[:, None, None]
+        * np.arange(1, 11, dtype=np.float32)[None, :, None]
+        * CUTS.astype(np.float32)[None, None, :]
+    )
+    assert np.isfinite(thresholds).all()
+    assert thresholds.min() >= np.finfo(np.float32).tiny
+    assert not np.any(thresholds.view(np.uint32) & np.uint32(65535))
+
+
+def test_microfactor_midpoint_ties_use_the_nearest_even_integer_factor():
+    for m in range(1, 10):
+        x = np.zeros((1, 256), np.float32)
+        x[0, :32] = 12 * m + 6
+        x[0, -1] = 120
+        result = encode(x, outputs=128, policy=POLICY)
+        chosen = m if m % 2 == 0 else m + 1
+        expected = {value: 0 for value in range(1, 11)}
+        expected[1] += 6
+        expected[10] += 1
+        expected[chosen] += 1
+        assert {
+            value: result.counts[f"microfactor_{value}_groups"] for value in expected
+        } == expected
