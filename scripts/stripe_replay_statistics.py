@@ -6,8 +6,8 @@ from array_evidence_audit import array_identity
 from probe_spatial_digit_quality import error_record
 
 
-def measure(outputs, reference):
-    baseline = outputs["retained-late"]
+def measure(outputs, reference, *, baseline_key="retained-late"):
+    baseline = outputs[baseline_key]
     original_error = baseline.astype(np.float64) - reference
     original_sse = float(np.square(original_error).sum())
     records, arrays = [], {}
