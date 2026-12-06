@@ -1,0 +1,1007 @@
+{
+  "status": "complete",
+  "scope": "existing frozen48 source patches; no model/weights/products, metadata-only readiness contrast, not final quality",
+  "source_report": "results/producer-exact-winograd-v3-20261205/report.json",
+  "source_sha256": "94d71b8b9ed9d94eeed76c93c69952e1686bb1e5e0c091f5ee5db1f8cc1a8f85",
+  "operators": [
+    {
+      "capture": 0,
+      "layer": "conv_in",
+      "empty_producer_cells": 46,
+      "producer_cells": 576,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 32768,
+          "metadata_cells": 1024
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.4.0.conv",
+      "empty_producer_cells": 176,
+      "producer_cells": 4608,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 3,
+          "largest_common_step_increase_bits": 1,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 3,
+          "largest_common_step_increase_bits": 1,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 512,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 768,
+          "windows": 64,
+          "metadata_only_common_different": 6,
+          "largest_common_step_increase_bits": 1,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.3.0.conv",
+      "empty_producer_cells": 176,
+      "producer_cells": 4608,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 512,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 768,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.0.conv",
+      "empty_producer_cells": 88,
+      "producer_cells": 2304,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.1.conv1",
+      "empty_producer_cells": 88,
+      "producer_cells": 2304,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.1.conv2",
+      "empty_producer_cells": 88,
+      "producer_cells": 2304,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.2.conv1",
+      "empty_producer_cells": 88,
+      "producer_cells": 2304,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.2.conv2",
+      "empty_producer_cells": 88,
+      "producer_cells": 2304,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.3.conv1",
+      "empty_producer_cells": 88,
+      "producer_cells": 2304,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.3.conv2",
+      "empty_producer_cells": 88,
+      "producer_cells": 2304,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.1.0.conv",
+      "empty_producer_cells": 88,
+      "producer_cells": 2304,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.1.1.conv1",
+      "empty_producer_cells": 44,
+      "producer_cells": 1152,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.1.1.conv2",
+      "empty_producer_cells": 44,
+      "producer_cells": 1152,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.1.2.conv1",
+      "empty_producer_cells": 44,
+      "producer_cells": 1152,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.1.2.conv2",
+      "empty_producer_cells": 44,
+      "producer_cells": 1152,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.1.3.conv1",
+      "empty_producer_cells": 44,
+      "producer_cells": 1152,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.1.3.conv2",
+      "empty_producer_cells": 44,
+      "producer_cells": 1152,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.0.0.conv",
+      "empty_producer_cells": 44,
+      "producer_cells": 1152,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.0.1.conv1",
+      "empty_producer_cells": 22,
+      "producer_cells": 576,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 6,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 131072,
+          "metadata_cells": 1024
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.0.1.conv2",
+      "empty_producer_cells": 22,
+      "producer_cells": 576,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 3,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 131072,
+          "metadata_cells": 1024
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.0.2.conv1",
+      "empty_producer_cells": 22,
+      "producer_cells": 576,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 6,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 131072,
+          "metadata_cells": 1024
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.0.2.conv2",
+      "empty_producer_cells": 22,
+      "producer_cells": 576,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 6,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 131072,
+          "metadata_cells": 1024
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.0.3.conv1",
+      "empty_producer_cells": 22,
+      "producer_cells": 576,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 6,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 131072,
+          "metadata_cells": 1024
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.0.3.conv2",
+      "empty_producer_cells": 22,
+      "producer_cells": 576,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 6,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 131072,
+          "metadata_cells": 1024
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "conv_in",
+      "empty_producer_cells": 46,
+      "producer_cells": 576,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 32768,
+          "metadata_cells": 1024
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.4.0.conv",
+      "empty_producer_cells": 176,
+      "producer_cells": 4608,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 3,
+          "largest_common_step_increase_bits": 1,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 3,
+          "largest_common_step_increase_bits": 2,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 512,
+          "windows": 64,
+          "metadata_only_common_different": 1,
+          "largest_common_step_increase_bits": 1,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 768,
+          "windows": 64,
+          "metadata_only_common_different": 6,
+          "largest_common_step_increase_bits": 2,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.3.0.conv",
+      "empty_producer_cells": 176,
+      "producer_cells": 4608,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 512,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 768,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.0.conv",
+      "empty_producer_cells": 88,
+      "producer_cells": 2304,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.1.conv1",
+      "empty_producer_cells": 88,
+      "producer_cells": 2304,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.1.conv2",
+      "empty_producer_cells": 88,
+      "producer_cells": 2304,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.2.conv1",
+      "empty_producer_cells": 88,
+      "producer_cells": 2304,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.2.conv2",
+      "empty_producer_cells": 88,
+      "producer_cells": 2304,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.3.conv1",
+      "empty_producer_cells": 88,
+      "producer_cells": 2304,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.3.conv2",
+      "empty_producer_cells": 88,
+      "producer_cells": 2304,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.1.0.conv",
+      "empty_producer_cells": 88,
+      "producer_cells": 2304,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        },
+        {
+          "first_channel": 256,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.1.1.conv1",
+      "empty_producer_cells": 44,
+      "producer_cells": 1152,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.1.1.conv2",
+      "empty_producer_cells": 44,
+      "producer_cells": 1152,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.1.2.conv1",
+      "empty_producer_cells": 44,
+      "producer_cells": 1152,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.1.2.conv2",
+      "empty_producer_cells": 44,
+      "producer_cells": 1152,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.1.3.conv1",
+      "empty_producer_cells": 44,
+      "producer_cells": 1152,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.1.3.conv2",
+      "empty_producer_cells": 44,
+      "producer_cells": 1152,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.0.0.conv",
+      "empty_producer_cells": 44,
+      "producer_cells": 1152,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 0,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 262144,
+          "metadata_cells": 2048
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.0.1.conv1",
+      "empty_producer_cells": 22,
+      "producer_cells": 576,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 6,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 131072,
+          "metadata_cells": 1024
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.0.1.conv2",
+      "empty_producer_cells": 22,
+      "producer_cells": 576,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 2,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 131072,
+          "metadata_cells": 1024
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.0.2.conv1",
+      "empty_producer_cells": 22,
+      "producer_cells": 576,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 6,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 131072,
+          "metadata_cells": 1024
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.0.2.conv2",
+      "empty_producer_cells": 22,
+      "producer_cells": 576,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 6,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 131072,
+          "metadata_cells": 1024
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.0.3.conv1",
+      "empty_producer_cells": 22,
+      "producer_cells": 576,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 6,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 131072,
+          "metadata_cells": 1024
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.0.3.conv2",
+      "empty_producer_cells": 22,
+      "producer_cells": 576,
+      "groups": [
+        {
+          "first_channel": 0,
+          "windows": 64,
+          "metadata_only_common_different": 6,
+          "largest_common_step_increase_bits": 0,
+          "old_code_scan_values": 131072,
+          "metadata_cells": 1024
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "empty_cells": 3084,
+    "cells": 79488,
+    "different_common_headers": 90,
+    "common_headers": 4864,
+    "original_code_values_scanned": 17891328
+  }
+}
