@@ -162,7 +162,11 @@ def main():
                 arrays_sha256=digest(path),
             )
         )
-        save_report(output / "report.json", report)
+        # Position histograms make the complete report large. Keep progress in
+        # the per-operator log and avoid rewriting every earlier histogram
+        # after each short case; final completion still saves every statistic.
+        if (index + 1) % 12 == 0:
+            save_report(output / "report.json", report)
         print(
             json.dumps(
                 dict(
