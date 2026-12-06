@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/adaptive-headroom-20261206/report.json",
+      "archive": "results/adaptive-headroom-20261206/report.json.gz",
+      "source_sha256": "ab8ff695ae1e5b2065705efe860df400c9739025589ae433b78743531a6920c5",
+      "payload_sha256": "ab8ff695ae1e5b2065705efe860df400c9739025589ae433b78743531a6920c5",
+      "archive_sha256": "043be89310fb2288aa97d2a4b9b618a46f3c1eadf001c59aa416714bc0e94ca5",
+      "source_bytes": 1899740,
+      "payload_bytes": 1899740,
+      "archive_bytes": 66544,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "668b5991c0c9ba312f3fdb12a48e817d0eec3828",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/adaptive-headroom-audit-20261206/report.json",
+      "archive": "results/adaptive-headroom-audit-20261206/report.json.gz",
+      "source_sha256": "d7972f27bcd1cdef01b930d002df55712f45a62eb66bfd78b4e1048274d19ae5",
+      "payload_sha256": "d7972f27bcd1cdef01b930d002df55712f45a62eb66bfd78b4e1048274d19ae5",
+      "archive_sha256": "888477f60d68bc7d8598199557cb2c8d366be3e8f418bd6b5032698ea32d8462",
+      "source_bytes": 1701,
+      "payload_bytes": 1701,
+      "archive_bytes": 583,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "665fbf19ebddcbdecca1571755c7e9aeb72da6c4",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/adaptive-headroom-audit-v2-20261206/report.json",
+      "archive": "results/adaptive-headroom-audit-v2-20261206/report.json.gz",
+      "source_sha256": "4aa178b39dab61b1a8676840d6d3de0b5cf2a878a9ff655bcbe9d82fd01eae97",
+      "payload_sha256": "4aa178b39dab61b1a8676840d6d3de0b5cf2a878a9ff655bcbe9d82fd01eae97",
+      "archive_sha256": "ce7b3ab6542a44e7bad75cd514c4ab7b7c1be2ede4570d597e1f02151ee485f4",
+      "source_bytes": 10931,
+      "payload_bytes": 10931,
+      "archive_bytes": 805,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "ed55acf42e0bf94e854d173b99670266fb82441e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/adaptive-headroom-summary-20261206/report.json",
+      "archive": "results/adaptive-headroom-summary-20261206/report.json.gz",
+      "source_sha256": "14acf5d9b27d35b5ce8b0ce27813f373d8c0b98c13229c718320f2cd55798c72",
+      "payload_sha256": "14acf5d9b27d35b5ce8b0ce27813f373d8c0b98c13229c718320f2cd55798c72",
+      "archive_sha256": "be565db86d719a4b3808b55d9a13bfc094c78c213b3a5279f9c4ac1f3d1acb35",
+      "source_bytes": 2078585,
+      "payload_bytes": 2078585,
+      "archive_bytes": 73731,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "986cfefdc740179a0142d4f8abbd5a8bed91a976",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

@@ -1,0 +1,17 @@
+{"capture": 0, "layer": "conv_in", "windows": 64, "source_values": 18432, "transformed_values": 1835008, "decisions_checked": 768, "passed": true}
+{"capture": 0, "layer": "up_blocks.4.0.conv", "windows": 256, "source_values": 589824, "transformed_values": 7340032, "decisions_checked": 3072, "passed": true}
+{"capture": 0, "layer": "up_blocks.3.0.conv", "windows": 256, "source_values": 589824, "transformed_values": 7340032, "decisions_checked": 3072, "passed": true}
+{"capture": 0, "layer": "up_blocks.2.0.conv", "windows": 128, "source_values": 294912, "transformed_values": 3670016, "decisions_checked": 1536, "passed": true}
+{"capture": 0, "layer": "up_blocks.2.1.conv1", "windows": 128, "source_values": 294912, "transformed_values": 3670016, "decisions_checked": 1536, "passed": true}
+Traceback (most recent call last):
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/audit_adaptive_winograd_headroom.py", line 327, in <module>
+    main()
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/audit_adaptive_winograd_headroom.py", line 314, in main
+    result = audit_operator(ROOT, old)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/audit_adaptive_winograd_headroom.py", line 271, in audit_operator
+    check_summary(
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/audit_adaptive_winograd_headroom.py", line 170, in check_summary
+    assert record[key] == value, key
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: eligible_source_sse
