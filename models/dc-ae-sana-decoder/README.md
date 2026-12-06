@@ -685,3 +685,27 @@ All5376 conditional cache cases are independently replayed and preserved.
 Neither result establishes target energy, physical bank service or a general
 full-image hit rate. Zero-gated arrays, coalesced outputs and sparse injection
 remain necessary hardware controls before claiming an efficient implementation.
+
+
+## Same-code array activity and correction service —6 December
+
+The [conditional partial-forwarding replay](../../reports/2026-12-06-systolic-partial-activity.md)
+retains1152 topology/order/schedule cases across4320 frozen plane/K/N128 contexts.
+All76 integer group outputs match the previous independently audited A9/S8
+identities. Same selected precision needs169544/170949 LOW+HIGH array vectors;
+full A9's221824 is a different-quality comparator. HIGH contains only1.27%/1.30%
+of the nonzero products, so dense active-MAC estimates are an unfair baseline.
+
+In the declared128-stage adjacent-dual-K chain, front tails and window-major
+sample order, removing HIGH reduces internal XOR counts by31.32%/31.91% against
+batched parts. This is potential forwarding activity, not measured energy; an
+output-stationary or transparent-stage array requires a different model.
+Coalescing outputs eliminates the extra HIGH FP32 boundary transfer, while
+batched coalescing requires up to32KiB of partial values plus row tags.
+
+One128-component correction step per cycle has an optimistic258338/265343-slot
+service floor, exceeding the ideal same-code array's169544/170949 input slots.
+Parallel narrow correction and its weight ports remain possible design choices,
+with no target-cycle conclusion. General FP32 VPU correction is not established
+as efficient just because fewer array vectors are issued. Target dataflow and
+fresh strong asymmetric activation quantization are explicit next comparisons.
