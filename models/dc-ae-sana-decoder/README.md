@@ -791,3 +791,20 @@ The historical integer identities match, and a separate parser/statistics
 audit verifies the new packets. Dynamic zero-point8 and POT-E4M3 source controls
 are retained. LTX projection roles have sharply different fine-selection
 coverage, limiting transfer of a favorable decoder result to other sources.
+
+## Actual prefix rejection and consumer-width tradeoffs — 6 December
+
+The [causal prefix encoder](../../reports/2026-12-06-prefix-refinement.md)
+preserves every historical S8 code and final result on all 48 operators while
+avoiding 10.84%/10.33% of encoding visits relative to a zero-aware full-trial
+lazy comparator. It evaluates 128-value chunks, stops on excess carries and
+re-encodes the held original source into the exact A8 grid. Neither target
+latency nor total inference energy is established by these value counts.
+
+A global full-consumer-width budget also yields a measured point with fewer
+encoding visits, fewer nonzero-weight repairs and lower pooled error than S8.
+At ratio 16, two layers per input regress by up to 11.93%/14.46%, while fourteen
+improve and eight are unchanged.
+This is retained for a whole-model test rather than treated as uniform
+dominance or rejected from local norms alone. All six ratios, compact-tail
+packet costs, per-region errors and independent reconstruction are preserved.
