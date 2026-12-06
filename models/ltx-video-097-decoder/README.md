@@ -240,3 +240,21 @@ In the pinned17-frame meta profile, changing K128 toK256 increases the F2 full3D
 
 [Complete comparison and assumptions](../../reports/2026-12-04-winograd-reduction-and-output-cost.md),
 [all per-operator statistics](../../reports/statistics/2026-12-04-winograd-reduction-axis-costs/README.md).
+
+## Native projection roles have different sparse-extension coverage — 6 December
+
+The [source-only format comparison](../../reports/2026-12-06-cross-model-extension-statistics.md)
+uses 288 existing calls from the nine-frame, 256×256 native trajectory, with four
+sampled rows per call at steps 0, 24 and 49. The global degree-eight A9 rule
+refines 89.77% of last-FFN groups but only 7.78% of self-attention-output groups.
+For FFN the fractions change from 94.90% to 88.26% and 86.14% over these steps;
+attention fractions are 6.58%, 10.32% and 6.45%. These sampled steps are not
+consecutive-time prediction evidence.
+
+Full-A9 index/bitmap headers occupy 3.68% of LOW bytes for FFN and 11.07% for
+attention. Avoiding failed S8 encoding trials can save source work, but all
+captured consumers have 4096 outputs: extra precision also increases potential
+resident-weight correction work. Source errors and packet bytes cannot decide
+that joint tradeoff or predict generated-video quality. Every packet and source
+statistic was independently reconstructed; compact errors, masks and headers
+are preserved without new model downloads or receiving-weight copies.
