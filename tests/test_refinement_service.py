@@ -117,3 +117,38 @@ def test_no_corrections_has_no_extra_completion_or_pending_result_state():
     assert (
         result["peak_pending_rows"] == 0 and result["peak_required_weight_banks"] == 1
     )
+
+
+def test_event_stream_preserves_bank_loop_order_and_skips_zero_rows():
+    from refinement_service import events
+
+    selected = np.zeros((16, 12), np.uint8)
+    selected[4] = 2
+    live = np.ones_like(selected)
+    live[0, 0] = 0
+    arrays = {"d0": selected, "d1": selected, "l0": live, "l1": live}
+    groups = [
+        dict(
+            arrays=dict(
+                selected_degree=dict(key="d" + str(i)), live=dict(key="l" + str(i))
+            )
+        )
+        for i in range(2)
+    ]
+    count = 4 * sum(int(arrays["l" + str(i)].sum()) for i in range(2))
+    steps = 4 * sum(int(arrays["d" + str(i)].sum()) for i in range(2))
+    case = dict(
+        issued_vectors=count,
+        layers=[dict(work=dict(padded_vector_correction_steps=steps))],
+        row_trace=dict(
+            layers=[dict(batches=[dict(windows=4), dict(windows=8)], groups=groups)]
+        ),
+    )
+    context, degree = events(case, arrays)
+    assert len(context) == count and int(degree.sum()) == steps
+    np.testing.assert_array_equal(
+        context[:7], np.array([0, 0, 0, 4, 4, 4, 4], np.int32)
+    )
+    assert np.all(degree[3:7] == 2)
+    # The second source batch reuses the same physical weight identities.
+    assert context[4 * 2 * (16 * 4 - 1)] == 0
