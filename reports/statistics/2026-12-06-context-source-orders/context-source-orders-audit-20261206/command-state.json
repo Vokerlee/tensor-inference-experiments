@@ -1,0 +1,32 @@
+{
+  "source": "4d11f4862722042a5c389bf3fe0f8c22c9356af8",
+  "status": "complete",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "-p",
+    "MemoryMax=1000M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "HF_HUB_OFFLINE=1",
+    "HF_DATASETS_OFFLINE=1",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/audit_context_source_replay.py",
+    "--source",
+    "results/context-source-orders-20261206/report.json",
+    "--output",
+    "results/context-source-orders-audit-20261206"
+  ],
+  "started": 1796575314.6634495,
+  "log": "context-source-audit.log",
+  "output": "results/context-source-orders-audit-20261206",
+  "returncode": 0,
+  "finished": 1796575327.9308143
+}
