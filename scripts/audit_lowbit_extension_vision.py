@@ -1,9 +1,12 @@
 """Independent artifact/weight checks, not a second hidden-activation replay."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
+import re
 import resource
+import subprocess
 import time
 
 import numpy as np
@@ -15,6 +18,20 @@ from experiment_evidence import save_report, source_provenance
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = (Path(__file__).name, "array_evidence_audit.py", "experiment_evidence.py")
+
+
+def historical_sources(root, report):
+    """Verify recorded source blobs without requiring today's checkout to match."""
+    revision = report["experiments"]["commit"]
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("a full immutable producer revision is required")
+    for name, expected in report["source_sha256"].items():
+        if Path(name).name != name or not name.endswith(".py"):
+            raise ValueError("direct Python source filenames required")
+        blob = subprocess.check_output(
+            ["git", "show", f"{revision}:scripts/{name}"], cwd=root
+        )
+        assert hashlib.sha256(blob).hexdigest() == expected
 
 
 def check_metrics(values, labels, reference, recorded):
@@ -154,8 +171,7 @@ def main():
         path = directory / "report.json"
         report = json.loads(path.read_text())
         assert report["status"] == "complete" and report["native_repeat_identical"]
-        for name, expected in report["source_sha256"].items():
-            assert digest(ROOT / "scripts" / name) == expected
+        historical_sources(ROOT, report)
         artifact = ROOT / report["arrays"]
         assert digest(artifact) == report["arrays_sha256"]
         with np.load(artifact, allow_pickle=False) as stored:
@@ -219,7 +235,7 @@ def main():
             "Shared-input matching checks deterministic replay across campaign orders, not independent samples or population accuracy. Layout counts remain unsynthesized inventories, not packets or energy.",
         ],
         elapsed_seconds=time.monotonic() - started,
-        maximum_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        maximum_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
     )
     save_report(output / "report.json", result)
     print(json.dumps(result), flush=True)

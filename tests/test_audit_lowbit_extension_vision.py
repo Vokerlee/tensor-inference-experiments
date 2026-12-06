@@ -1,11 +1,54 @@
 from pathlib import Path
 import sys
+import hashlib
+import subprocess
 
 import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from audit_lowbit_extension_vision import check_inventory, check_metrics
+from audit_lowbit_extension_vision import (
+    check_inventory,
+    check_metrics,
+    historical_sources,
+)
+
+
+def test_historical_source_verification_survives_a_later_checkout_edit(tmp_path):
+    subprocess.run(["git", "init", "--quiet", str(tmp_path)], check=True)
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    source = scripts / "producer.py"
+    original = b"value = 1\n"
+    source.write_bytes(original)
+    subprocess.run(["git", "add", "scripts/producer.py"], cwd=tmp_path, check=True)
+    subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=test@example.invalid",
+            "commit",
+            "--quiet",
+            "-m",
+            "original",
+        ],
+        cwd=tmp_path,
+        check=True,
+    )
+    revision = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=tmp_path, text=True
+    ).strip()
+    report = dict(
+        experiments=dict(commit=revision),
+        source_sha256={"producer.py": hashlib.sha256(original).hexdigest()},
+    )
+    source.write_text("value = 2\n")
+    historical_sources(tmp_path, report)
+    report["source_sha256"]["producer.py"] = "0" * 64
+    with pytest.raises(AssertionError):
+        historical_sources(tmp_path, report)
 
 
 def test_changed_predictions_cannot_be_hidden_by_a_forged_agreement_count():
