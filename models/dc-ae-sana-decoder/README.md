@@ -874,3 +874,19 @@ from32 to1 in the minimum-context selection, increasing backing fetches32→3328
 A32-fetch column alternative exists with215 rather than100 spatial cohorts.
 Frontend arithmetic reduction alone is therefore insufficient to select retention.
 The encoded numerical policy still needs its separate complete-network gate.
+
+## Unexpanded nearest-source control — 6 December 2026
+
+The [virtual nearest study](../../reports/2026-12-06-virtual-nearest-source.md)
+strengthens the preceding comparison: both raw and encoded controls keep input
+before nearest2 replication. All120 matched streaming policy pairs then have
+equal minimum programming counts for the five upsample convolutions. Earlier
+expanded-source counts remain valid under their declared ownership; they do not
+establish a quantization-specific advantage for these operators.
+
+The720 profiles/2367 points pass independent address/capacity/replay checks.
+Mapping/ports remain conditional and generic frontend/inverse work stays paid.
+At512px C512, raw and encoded virtual streams both fetch36 weight banks under
+the selected policy; encoded columns fetch2886. The ordinary convolutions of
+similar geometry cannot use this projection. Preserve their surviving source/
+weight-residency opportunities and test numerical quality there separately.
