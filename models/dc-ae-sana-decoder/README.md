@@ -709,3 +709,27 @@ Parallel narrow correction and its weight ports remain possible design choices,
 with no target-cycle conclusion. General FP32 VPU correction is not established
 as efficient just because fewer array vectors are issued. Target dataflow and
 fresh strong asymmetric activation quantization are explicit next comparisons.
+
+
+## Strong affine8 baseline and scalar-error counterexamples —6 December
+
+The [post-F2 affine replay](../../reports/2026-12-06-post-affine-controls.md)
+uses the original48 sources, fixed W8 and inverse. Current zero-point8 improves
+all24 operators per input: pooled error0.016259/0.015597 versus symmetric A8
+0.018390/0.017366. Adaptive A9/S8 remains more accurate at0.014165/0.013876,
+with more correction steps. All three historical controls replay exactly.
+
+The free-FP32-offset control instead improves17/24 per input and has worst layer
+ratios1.3050/1.2947 to symmetric A8. Smaller containing range alone does not
+establish better operator fidelity. Against zero-point8 it has lower ideal source
+SSE on23/48 operators but lower output error on18/48; eight cases have lower
+source SSE and higher output error. This does not isolate a causal mechanism or
+establish changed-network quality, but it is a useful scalar-error counterexample.
+
+Prepared I16 weight sums require256B per padded N128 bank; a once-per-context
+read is a stronger control than reading that sum again for every source row.
+Offset arithmetic, resident state and metadata remain charged. New independent
+replay verifies35.78M source values,70.78M dot values and9.04M final values;
+headers, clipping, source errors and per-region errors are all preserved.
+Zero-point8 is an established baseline, not a new algorithm. Range-aware
+selection between it and sparse A9 is the next coupled variant to execute.
