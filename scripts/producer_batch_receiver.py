@@ -31,6 +31,7 @@ class Replay:
     output: np.ndarray
     partials: list
     work: dict
+    source_statistics: tuple = ()
 
 
 @torch.inference_mode()
@@ -71,13 +72,18 @@ def prepare(weight, bias=None):
 
 
 @torch.inference_mode()
-def replay(grid, prepared, *, record_partials=True):
-    if grid.shape[1] != prepared.channels or type(record_partials) is not bool:
+def replay(grid, prepared, *, record_partials=True, source_prepare=prepare_stripe):
+    if (
+        grid.shape[1] != prepared.channels
+        or type(record_partials) is not bool
+        or not callable(source_prepare)
+    ):
         raise ValueError("prepared bank must match the source channel count")
     regions, channels = grid.shape[:2]
     windows, groups = 4 * regions, (channels + 255) // 256
     output = np.empty((regions, prepared.outputs, 4, 4), np.float32)
     records = []
+    source_statistics = []
     work = dict(
         low_vectors=0,
         high_vectors=0,
@@ -104,8 +110,17 @@ def replay(grid, prepared, *, record_partials=True):
             scatter.output.nbytes + scatter.vertical.nbytes,
         )
         for group, first in enumerate(range(0, channels, 256)):
-            stripe = prepare_stripe(grid, first)
+            stripe = source_prepare(grid, first)
             k = stripe.channels
+            observed = dict(
+                channel_start=first, channels=k, statistics=stripe.statistics
+            )
+            if panel == 0:
+                source_statistics.append(observed)
+            else:
+                assert (
+                    observed == source_statistics[group]
+                ), "source preparation changed across output panels"
             for column in range(4):
                 values = np.empty((4, windows, outputs), np.float32)
                 work["peak_oracle_column_product_bytes"] = max(
@@ -153,4 +168,4 @@ def replay(grid, prepared, *, record_partials=True):
         work["scalar_inverse_additions"] += scatter.scalar_additions
     if not np.isfinite(output).all():
         raise ArithmeticError("batched inverse exceeded finite FP32")
-    return Replay(output, records, work)
+    return Replay(output, records, work, tuple(source_statistics))

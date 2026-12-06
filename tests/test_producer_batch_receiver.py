@@ -50,6 +50,14 @@ def test_all_partial_hashes_and_final_bits_match_scalar_receiver(channels, outpu
         actual.work["software_integer_matmul_calls"]
         <= expected.work["integer_product_calls"]
     )
+    assert len(actual.source_statistics) == (channels + 255) // 256
+    for row in actual.source_statistics:
+        norm = row["statistics"]["normalization"]
+        assert sum(norm["common_shift_histogram"].values()) == 16 * 8
+        assert (
+            sum(row["statistics"]["reconciliation"]["scale_spread_histogram"].values())
+            == 8
+        )
 
 
 def test_reused_preparation_and_disabled_fingerprints_preserve_results():
@@ -60,4 +68,27 @@ def test_reused_preparation_and_disabled_fingerprints_preserve_results():
     a = replay(tagged.grid, prepared)
     b = replay(tagged.grid, prepared, record_partials=False)
     assert not b.partials and a.work == b.work
+    assert a.source_statistics == b.source_statistics
+    np.testing.assert_array_equal(a.output.view(np.uint32), b.output.view(np.uint32))
+
+
+def test_source_provider_records_once_per_group_without_changing_results():
+    from producer_grid_stripes import prepare_stripe
+
+    rng = np.random.default_rng(413)
+    grid = quantize(
+        torch.from_numpy(rng.normal(size=(1, 257, 6, 6)).astype(np.float32))
+    ).grid
+    prepared = prepare(rng.normal(size=(129, 257, 3, 3)).astype(np.float32))
+    calls = []
+
+    def provider(grid, first):
+        calls.append(first)
+        return prepare_stripe(grid, first)
+
+    a = replay(grid, prepared)
+    b = replay(grid, prepared, source_prepare=provider)
+    assert calls == [0, 256, 0, 256]
+    assert len(b.source_statistics) == 2 and a.source_statistics == b.source_statistics
+    assert a.partials == b.partials and a.work == b.work
     np.testing.assert_array_equal(a.output.view(np.uint32), b.output.view(np.uint32))
