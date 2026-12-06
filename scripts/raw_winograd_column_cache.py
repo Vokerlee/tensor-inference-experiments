@@ -24,6 +24,30 @@ class ColumnCache:
     counters: dict
 
 
+@dataclass(frozen=True)
+class CoordinateRow:
+    window: int
+    codes: np.ndarray
+    step: np.float32
+    transform_scratch_bytes: int
+    code_buffer_bytes: int
+
+
+def _validate_windows(windows):
+    if (
+        windows.dtype != np.float32
+        or windows.ndim != 4
+        or windows.shape[-2:] != (4, 4)
+        or windows.shape[0] < 1
+        or not 1 <= windows.shape[1] <= 256
+    ):
+        raise ValueError("BF16-exact finite FP32 M,K<=256,4,4 windows required")
+    # Offline domain validation, never a deployed observation of future rows.
+    for value in np.nditer(windows):
+        if not np.isfinite(value) or value.view(np.uint32) & np.uint32(65535):
+            raise ValueError("finite BF16-exact source values required")
+
+
 def _encode_row(values, destination, reciprocal):
     maximum = max(abs(float(value)) for value in values)
     ideal = maximum / 127 if maximum else 1.0
@@ -53,21 +77,9 @@ def prepare_column(windows, column, *, reciprocal=False):
     Scalar-streamed finite/BF16 checks validate the offline oracle domain; they
     are not deployed statistics and are excluded from the transform counters.
     """
-    if (
-        windows.dtype != np.float32
-        or windows.ndim != 4
-        or windows.shape[-2:] != (4, 4)
-        or windows.shape[0] < 1
-        or not 1 <= windows.shape[1] <= 256
-        or type(column) is not int
-        or not 0 <= column < 4
-    ):
-        raise ValueError(
-            "BF16-exact finite FP32 M,K<=256,4,4 windows and column0..3 required"
-        )
-    for value in np.nditer(windows):
-        if not np.isfinite(value) or value.view(np.uint32) & np.uint32(65535):
-            raise ValueError("finite BF16-exact source values required")
+    _validate_windows(windows)
+    if type(column) is not int or not 0 <= column < 4:
+        raise ValueError("column0..3 required")
     m, k = windows.shape[:2]
     codes = np.empty((4, m, k), np.int8)
     steps = np.empty((4, m), np.float32)
@@ -101,3 +113,32 @@ def prepare_column(windows, column, *, reciprocal=False):
             scalar_control_bytes_not_priced=True,
         ),
     )
+
+
+def coordinate_rows(windows, coordinate, column, *, reciprocal=False):
+    """Stream one direct-rematerialized coordinate with no M-sized code cache.
+
+    The producer owns two K-element FP32 scratch vectors and one I8 K-vector.
+    Each read-only code view MUST be consumed before advancing this iterator:
+    the same buffer is reused. Range/scale selection depends only on this row.
+    A physical interface needs backpressure or a separately charged queue.
+    This models arithmetic/state, not frontend rate or host performance.
+    """
+    _validate_windows(windows)
+    if any(type(x) is not int or not 0 <= x < 4 for x in (coordinate, column)):
+        raise ValueError("coordinate/column0..3 required")
+    k = windows.shape[1]
+    scratch = np.empty((2, k), np.float32)
+    codes = np.empty(k, np.int8)
+    readonly = codes.view()
+    readonly.flags.writeable = False
+    r0, r1, vertical_plus = VERTICAL[coordinate]
+    c0, c1, horizontal_plus = HORIZONTAL[column]
+    horizontal = np.add if horizontal_plus else np.subtract
+    vertical = np.add if vertical_plus else np.subtract
+    for m in range(len(windows)):
+        horizontal(windows[m, :, r0, c0], windows[m, :, r0, c1], out=scratch[0])
+        horizontal(windows[m, :, r1, c0], windows[m, :, r1, c1], out=scratch[1])
+        vertical(scratch[0], scratch[1], out=scratch[0])
+        step = _encode_row(scratch[0], codes, reciprocal)
+        yield CoordinateRow(m, readonly, step, scratch.nbytes, codes.nbytes)
