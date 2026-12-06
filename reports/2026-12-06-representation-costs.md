@@ -122,7 +122,13 @@ rounding contract before claiming an integer frontend beats raw quantization.
 The earlier BF16-intermediate transform controls also remain relevant.
 
 Logical source-value uses are not physical SRAM reads. Register/line-buffer reuse,
-packing, bank conflicts and ports can change the realized cost. Specialized
+packing, bank conflicts and ports can change the realized cost. The action set
+also does not separately price operand-code-buffer reads, including the explicit
+prepared-column copy into a retained transform cache; step-buffer reads are
+listed separately. For the declared non-bypassed graphs those code reads must
+be added before any total-energy calculation. Direct filling can remove a copy,
+while a physical bypass can remove a buffer operation; neither follows from the
+current aggregate counters alone. Specialized
 Winograd grouping also has hardware precedent: the [documented NVDLA atom](https://nvdla.org/hw/v1/ias/unit_description.html#winograd-convolution) and
 inverse reduction are not an ordinary giant GEMM. Moving a reduction or converter
 must account for the partial state and feedback traffic it creates.

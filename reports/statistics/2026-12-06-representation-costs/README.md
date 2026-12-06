@@ -30,3 +30,10 @@ graph tensors, bank mapping, quantizer implementation and final-network quality
 still need their own evidence. Old reciprocal-encoding results are retained in
 the summary so per-element prototype divisions are not mistaken for mandatory
 hardware arithmetic.
+
+
+Action completeness remains a separate requirement: operand-code-buffer reads
+and the explicit column-copy reads are not a separately priced field in this
+snapshot. The independently checked vectors cover the declared action schema;
+they do not establish that it is a complete physical energy accounting. Add
+those reads or justified bypasses before using a total-energy cost map.
