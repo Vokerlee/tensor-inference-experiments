@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "systolic-partial-activity-20261206/reproduction.json",
+      "archive": "systolic-partial-activity-20261206/reproduction.json",
+      "bytes": 768,
+      "kind": "supplement",
+      "sha256": "9a731a6112a7200899a86ad1a310f4942298a15a8b6bd903ddb75395ebde7f1e"
+    },
+    {
+      "source": "systolic-partial-activity-20261206/run.log",
+      "archive": "systolic-partial-activity-20261206/run.log",
+      "bytes": 2458,
+      "kind": "supplement",
+      "sha256": "89ac1ad697aa8869d0372b0a2e0b77754826c913f2e978f451e58848c89f4a2a"
+    }
+  ],
+  "content_deduplicated": false,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}

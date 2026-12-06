@@ -1,0 +1,31 @@
+{
+  "source_commit": "8035c92894dea4d3d26f57cb964900736e1a5b61",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "-p",
+    "MemoryMax=1800M",
+    "-p",
+    "MemoryHigh=1500M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/probe_systolic_partial_activity.py",
+    "--adaptive",
+    "results/opportunistic-precision-20261206/report.json",
+    "--audit",
+    "results/opportunistic-precision-audit-20261206/report.json",
+    "--output",
+    "results/systolic-partial-activity-20261206"
+  ],
+  "started_at": "2026-12-06T07:34:54.519569+00:00",
+  "finished_at": "2026-12-06T07:38:17.869309+00:00",
+  "returncode": 0
+}

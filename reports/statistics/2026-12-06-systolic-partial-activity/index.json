@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "systolic-partial-activity-20261206/report.json",
+      "archive": "systolic-partial-activity-20261206/report.json.gz",
+      "source_sha256": "b79b0bd94f995f67d1cbce028e15296e14d8cbb8d21ecf7a695d4919952b9cfa",
+      "payload_sha256": "b79b0bd94f995f67d1cbce028e15296e14d8cbb8d21ecf7a695d4919952b9cfa",
+      "archive_sha256": "4076b2f7eec95461ec50863f3c878c8d7bc052c6799ae4be945ca9aae66782e8",
+      "source_bytes": 1958907,
+      "payload_bytes": 1958907,
+      "archive_bytes": 65984,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "8035c92894dea4d3d26f57cb964900736e1a5b61",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
