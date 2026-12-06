@@ -36,6 +36,16 @@ def test_independent_encoder_preserves_zero_rows_and_reciprocal_halfway_witness(
     assert encode8(values, True)[0][0, 0, 1] == 77
 
 
+def test_dense_legacy_keeps_signed_zero_semantics_separate_from_sparse_add_graph():
+    values = np.full((1, 1, 6, 6), np.float32(-0.0))
+    values[:, :, 2, :] = np.float32(0.0)
+    for mode in MODES:
+        np.testing.assert_array_equal(
+            frontend(values, mode).view(np.uint32),
+            transform(values, mode).values.view(np.uint32),
+        )
+
+
 def test_independent_receiver_matches_integer_hashes_and_both_inverse_word_orders():
     rng = np.random.default_rng(5)
     for channels in (7, 257):
