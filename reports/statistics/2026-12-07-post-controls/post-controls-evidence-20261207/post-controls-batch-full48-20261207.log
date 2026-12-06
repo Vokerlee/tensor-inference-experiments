@@ -1,0 +1,32 @@
+{"operator": 1, "values_checked": 524288}
+{"operator": 2, "values_checked": 1048576}
+{"operator": 3, "values_checked": 1310720}
+{"operator": 4, "values_checked": 1572864}
+{"operator": 5, "values_checked": 1835008}
+Traceback (most recent call last):
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/probe_post_control_batch_receiver.py", line 171, in <module>
+    main()
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/probe_post_control_batch_receiver.py", line 142, in main
+    np.testing.assert_array_equal(
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 5039 / 131072 (3.84%)
+First 5 mismatches are at indices:
+ [1, 0, 1, 2]: 1088146334 (ACTUAL), 1088146330 (DESIRED)
+ [1, 2, 1, 2]: 3239210956 (ACTUAL), 3239210964 (DESIRED)
+ [1, 8, 0, 2]: 1040477776 (ACTUAL), 1040477648 (DESIRED)
+ [1, 8, 1, 2]: 1116026579 (ACTUAL), 1116026578 (DESIRED)
+ [1, 9, 0, 2]: 1102001972 (ACTUAL), 1102001970 (DESIRED)
+Max absolute difference among violations: 8192
+Max relative difference among violations: 2.60610428e-06
+ ACTUAL: array([[[[3240254547, 1099687012, 3249370045, 1069143000],
+         [3250026058, 1110953511, 1112395190, 1110760049],
+         [3263027467, 1082980384, 1095113240, 3238954186],...
+ DESIRED: array([[[[3240254547, 1099687012, 3249370045, 1069143000],
+         [3250026058, 1110953511, 1112395190, 1110760049],
+         [3263027467, 1082980384, 1095113240, 3238954186],...

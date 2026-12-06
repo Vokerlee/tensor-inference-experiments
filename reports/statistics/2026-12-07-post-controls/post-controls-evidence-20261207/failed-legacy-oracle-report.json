@@ -1,0 +1,1508 @@
+{
+  "status": "running",
+  "experiments": {
+    "commit": "8cd4b689e843a89737ce890cb921ba98cb6d8df3",
+    "dirty": false
+  },
+  "source_sha256": {
+    "probe_producer_batch_receiver.py": "d3118013af733af86415292ba567e9cdde39e65476c5040b2a6ec18fa6ded52d",
+    "producer_batch_receiver.py": "6234d37d222c56b3bc3db0822c675e3bcffd15c01954f3884eae300eb87b5bdc",
+    "producer_batch_dots.py": "25473671d03037c56abebbbd05336a970c32a4139c1f16776e279775e0351eed",
+    "producer_grid.py": "2471bd5db01b3698c7e2df6c918a7b528ab7d62e9d306f6d50c87eae9607aa16",
+    "producer_zero_headers.py": "70f55e6c86b0acaa4fd2aabbd2b84ba95c7b79d896791c5a616dfbe11248d5d2",
+    "producer_grid_stripes.py": "5875cd89ba41119ff09690ddc7fb67d1acc1e5cbdcff7c2c7ce09b38b706c989",
+    "producer_exact_winograd.py": "81a5b48c1ff945fe94f7086aecc1a3b82fbfddcb9ee62302af511f70c6d860ca",
+    "producer_grid_winograd.py": "142c4e439799a705c33ae87e0160df43be8df4ccfafd72c6595fc736c2641ad2",
+    "producer_coordinate_stream.py": "9c6fc7bcd07a899ab33625bc33e880a3a302bf947c3b24a2af5a67a09ee6f5bb",
+    "raw_winograd_column_cache.py": "2cb0689d848bab1cbeeb70e3e4f65d307132b689ae8a1e138e68520c8fea0e4b",
+    "one_sided_post_precision.py": "c7dfd62f90a455fea6e095adb7b636251ae33769a592086a3326a34c38e70a71",
+    "exact_dyadic_packing.py": "97f2f74de9a5df15b860b089df9b97d919d085dddaa533cd24ec6eebf5315e20",
+    "winograd_error_observer.py": "548f2178f8cb6f815b0f07d00124547dfa9705f180625c221574136b2808dbb3",
+    "winograd_precision_control.py": "c275c31e851d81b5a972d4bcaf288038f2b8d8076f565f314c225456ed9efef6",
+    "winograd_rounding.py": "8f41d22a53e0743f2b615a25b4ceb87a6f989451313459e7f15ffff18eecf36a",
+    "winograd_input_encoding.py": "cdafb5db80612ee226c8c02dacfc47d9ee1cb3169b40e73f6c399ab73956c27b",
+    "winograd_column_scatter.py": "30ed8554f29958fa3301222a286c8d3eeb6087b41d0374c5034c4d3687e48f65",
+    "winograd_reference.py": "c4f0c51e5610240536c1409df6acf758d656164073c01057975761f1d1958f27",
+    "frozen_spatial_inputs.py": "d398c3820c60c6ad4710befea3686fe61a5b2b976dd668a59b05ed1a1ccd0502",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "array_evidence_audit.py": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41",
+    "probe_lowbit_extension_vision.py": "285f345668ce365dbc94cc53e48039c2724bc7717443af7d3c2c2469b0d88854",
+    "probe_cpu_sana_quantization.py": "2cae549b20057540aa041eb48d914a3c3554f37a24c858a1d1e7d2915af3d4d7",
+    "cpu_sana_quantization.py": "7caf779f936ebc5681597b7d76edbd1f5e480e07a5c5a22082c18f170df93ca2",
+    "cpu_sana_decoder.py": "ed1568ce625c594ca305d9fb8dbeca09c70e14eb0ebf49f5720d55fddd521969",
+    "raw_batch_receiver.py": "2adc0dd525357c751319c3d20f84840a12e0508c4788da389aaa192c8f7fc0a6",
+    "raw_winograd_frontends.py": "d36475f673a0ddff39ed41c6e1bb8a4debe85e94e29d9cacde94d708dcdeb6b4",
+    "supported_operator_contracts.py": "d8dd7d437718dc371e99ecdbe7ab753da01b5dfda09c3b0a9cc85d5e2574e722",
+    "archive_selective_reference_evidence.py": "3b6dbd7431e595629e75a99d034ff060d48737e61b0ef447cc53d44d4adde2f2",
+    "archive_statistics.py": "166cfd7ea51bdc1f1547fce0ebaab5bf9db2b8e1a9800483a11ff1721efcadc3",
+    "modern_models.py": "32049bfabf6646fe12a2b28a79de06792aa0758f37eede368d9f0dc18bb84814",
+    "producer_fixed_headroom.py": "f48236904ce0e8dae752ab41d92d9160e9dfdb992a15ca269de049fdcf6dd953",
+    "producer_dynamic_headroom.py": "9e6d7b03f64ba31e1069e2d6ced179b876265ce4f326b97284d0170e90557dca",
+    "l1_alignment_headers.py": "7da0beca4715661d4a3eb485a287dd57f32c43e7a8439933bd9712bb1402548f",
+    "producer_owned_activation.py": "46cee2505c834aaa3d1192035dfb92bade467e2f8c22aedae2362e5a2141045b",
+    "source_consumer_graph.py": "7471fe4b9672c2666a9be1a4ada551edf306187f5be3d3d79e81943e6249b566",
+    "headroom_window_probe.py": "b0cd7d3f8bf3249cf6f9b34cae94d1f9ce76434889df7cf4f5cbf1cfd6b768ce",
+    "winograd_headroom_policy.py": "3899ad2b6219ac9a0961e91eb6ac07d01f3b7fda3a42841afff655b7ccb78f68",
+    "producer_headroom_headers.py": "efcf902e94443a57dfb58bff0afb0b9875f83224b1cf386edb81129bd2bd49b3",
+    "probe_cpu_sana_post_controls.py": "3d6529947700dff3bd6ea1af40b9e861bb8cbc4d2f91afcfb57f3014f1cc5162",
+    "post_control_batch_dots.py": "08a04b484e59da1ee0a7b0102f86c1f3f0245d8328cd4d7b6617a7ed3773c4b5",
+    "post_control_batch_receiver.py": "dc8a21c6150d20110ac511dab85eab44e01f25f63c042ea3953d615b08dac90c",
+    "post_affine_control.py": "8850f02cad8ed3cc38b21744dea427192a97b93db5764078510538aa6919d055",
+    "producer_affine_quant.py": "0b5e7a7ec27edd3266e0dc9cd7799bb79f1ead84598ef3d8fed5bfdb1f01ed03",
+    "opportunistic_precision.py": "5813edfbf0c28b2a418db6785813c789705c23546892e8f0692f872c2fb641da",
+    "spatial_affine_winograd.py": "17de4d87a9c0b06207e0eb68450a534aeeb3dd31b5afa755c3dcfcf04fc9ae1e",
+    "spatial_digit_execution.py": "468d9de703d24a4252dd2274df29affb8a9a16ce5b66a0d93da431c06fe42bb2",
+    "probe_post_control_batch_receiver.py": "2937ebfeb3735e1d689bba33e75d40b05681e41d7a16663b0c81711968f55b83",
+    "activation_high_correction.py": "439c62a672501f5474c4c34d7bf280ca6e4c15589f2d57ff9399d23ca74f7474"
+  },
+  "source_report": "results/producer-batch-source-stats-full48-20261206/report.json",
+  "source_report_sha256": "e413f433a97cee71ab0cff64104939766ba1f12115b2b56d966e47c601a96cf1",
+  "work_report": "results/spatial-winograd-digits-20261205/report.json",
+  "work_report_sha256": "bb812cfad27b4bb65b34ceb442a620afaed23deda2ec312513736eb2eb4bc150",
+  "operators": [
+    {
+      "capture": 0,
+      "layer": "conv_in",
+      "source_arrays": "results/sana-discovery-common-winograd-observer-20261202/operator000.npz",
+      "source_arrays_sha256": "496a41d7e079350c6b90c83e5fae4650f231f812fdf6ba6ee0ae04a3ad3b2103",
+      "weight_fp32_sha256": "6e784e3218a263dd07a6884cc9a8ce54f7429c46fd82fcc5371c2e9240d1a268",
+      "bias_fp32_sha256": "42e1ad75db9345582a57454817ceda18b191ceb6e1f254bf52053ab51af376c5",
+      "cases": [
+        {
+          "mode": "zero-point8",
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              16,
+              1024,
+              4,
+              4
+            ],
+            "sha256": "5a0facd5e3498f3b44fd779fa114e824adcc6a55dabc20e1ecb345d5f61f2ffb"
+          },
+          "output_values_checked": 262144,
+          "work": {
+            "scalar_inverse_additions": 1572864,
+            "peak_prepared_weight_sum_bytes": 32768,
+            "peak_prepared_weight_sum_padded_bytes": 32768,
+            "current_range_values": 32768,
+            "actual_encoding_values": 32768,
+            "source_header_logical_bytes": 5120,
+            "source_header_reference_bytes": 6144,
+            "source_sparse_count_and_entry_bytes": 0,
+            "low_vectors": 8192,
+            "high_vectors": 0,
+            "issued_vectors": 8192,
+            "paired_merge_scalar_additions": 0,
+            "merged_coordinate_vectors": 8192,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "software_integer_matmul_calls": 128,
+            "correction_vectors": 8024,
+            "padded_correction_components": 1027072,
+            "uncached_weight_sum_read_bytes": 2054144,
+            "once_per_context_weight_sum_read_bytes": 32768
+          },
+          "source_statistics": [
+            {
+              "channel_start": 0,
+              "channels": 32,
+              "mode": "zero-point8",
+              "codes": {
+                "dtype": "|i1",
+                "shape": [
+                  16,
+                  64,
+                  32
+                ],
+                "sha256": "47fa4bb4b2a38577de9387b3eb0b753bc3bed071060b4297b075845eae5f3961"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "15867b58d32f64d90425aa8731c3eed36cd35ca809216a5b88313885ec68ae26"
+              },
+              "current_range_values": 32768,
+              "centers": {
+                "dtype": "<i2",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "9a6e85e675f74cb89cce5112c951897e20adb531e84a80b90ecfd00773faab67"
+              },
+              "actual_encoding_values": 32768,
+              "source_header_logical_bytes": 5120,
+              "source_header_reference_bytes": 6144
+            }
+          ]
+        },
+        {
+          "mode": "adaptive9-s8",
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              16,
+              1024,
+              4,
+              4
+            ],
+            "sha256": "e2ef21bf22a83fab62ceb90396a37ae7964f54e790c5a049f1dc1690bf62b07b"
+          },
+          "output_values_checked": 262144,
+          "work": {
+            "scalar_inverse_additions": 1572864,
+            "peak_prepared_weight_sum_bytes": 0,
+            "peak_prepared_weight_sum_padded_bytes": 0,
+            "current_range_values": 32768,
+            "actual_encoding_values": 65536,
+            "source_header_logical_bytes": 4096,
+            "source_header_reference_bytes": 4096,
+            "source_sparse_count_and_entry_bytes": 8458,
+            "low_vectors": 8192,
+            "high_vectors": 0,
+            "issued_vectors": 8192,
+            "paired_merge_scalar_additions": 0,
+            "merged_coordinate_vectors": 8192,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "software_integer_matmul_calls": 128,
+            "sparse_correction_vectors": 5528,
+            "padded_vector_correction_steps": 28304,
+            "rhs_row_read_bytes": 3622912
+          },
+          "source_statistics": [
+            {
+              "channel_start": 0,
+              "channels": 32,
+              "mode": "adaptive9-s8",
+              "codes": {
+                "dtype": "<i4",
+                "shape": [
+                  16,
+                  64,
+                  32
+                ],
+                "sha256": "2e803f8c8f29f6a4fe5ea6314198add3c4785f6489c01b561921803ef6920fd9"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "63279963c0d5d4b7b9a5ab21d8c3e213200bfe64af2c27e83310e86b3e242b34"
+              },
+              "current_range_values": 32768,
+              "precision": {
+                "dtype": "|u1",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "0744b94920824873dfaab7eea967eb46fc5144f0f22c5d8ad0281af8b59f402d"
+              },
+              "selection": {
+                "threshold": 8,
+                "refined_rows": 691,
+                "total_rows": 1024,
+                "sparse_high_entries": 3538,
+                "offline_encoding_values": 65536,
+                "proposed_lazy_fallback_encoding_values": 10656,
+                "proposed_lazy_fine_encoding_values": 32768
+              },
+              "actual_encoding_values": 65536,
+              "source_header_logical_bytes": 4096,
+              "source_header_reference_bytes": 4096,
+              "source_sparse_count_and_entry_bytes": 8458
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.4.0.conv",
+      "source_arrays": "results/sana-discovery-common-winograd-observer-20261202/operator001.npz",
+      "source_arrays_sha256": "a89011362a331370d985d3dd6a7d24c137056d97d411eedbfcfa9378c11de98e",
+      "weight_fp32_sha256": "4df4b85109f816a2ee88e5c57e72ca91502a529e4a975162c32777c444074210",
+      "bias_fp32_sha256": "b0b264271af9719584afbd56ffc1e035ab07fc5a4e8695a95cbddd2bead8edb0",
+      "cases": [
+        {
+          "mode": "zero-point8",
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              16,
+              1024,
+              4,
+              4
+            ],
+            "sha256": "4c60d6064e238c3eb189f96c8f170292114a9bed66686bb1bbf9c982f2639e9b"
+          },
+          "output_values_checked": 262144,
+          "work": {
+            "scalar_inverse_additions": 7077888,
+            "peak_prepared_weight_sum_bytes": 131072,
+            "peak_prepared_weight_sum_padded_bytes": 131072,
+            "current_range_values": 1048576,
+            "actual_encoding_values": 1048576,
+            "source_header_logical_bytes": 20480,
+            "source_header_reference_bytes": 24576,
+            "source_sparse_count_and_entry_bytes": 0,
+            "low_vectors": 18432,
+            "high_vectors": 0,
+            "issued_vectors": 18432,
+            "paired_merge_scalar_additions": 0,
+            "merged_coordinate_vectors": 32768,
+            "zero_coordinate_rows": 14336,
+            "zero_weight_coordinate_rows": 0,
+            "software_integer_matmul_calls": 288,
+            "correction_vectors": 18256,
+            "padded_correction_components": 2336768,
+            "uncached_weight_sum_read_bytes": 4673536,
+            "once_per_context_weight_sum_read_bytes": 73728
+          },
+          "source_statistics": [
+            {
+              "channel_start": 0,
+              "channels": 256,
+              "mode": "zero-point8",
+              "codes": {
+                "dtype": "|i1",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "35846939513046d7418168f5410e2179ac9f4f6cd4faa38e8dbf2827060639a6"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "4f9aa9982a57cb00e8d16c83c0883db85a58b58d9d90308f64ad2b6e0f4b31e7"
+              },
+              "current_range_values": 262144,
+              "centers": {
+                "dtype": "<i2",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "28a2a79dade992c6f1cb0cfa2df8c0346b4ea0959a695c614f87f51e11534f4a"
+              },
+              "actual_encoding_values": 262144,
+              "source_header_logical_bytes": 5120,
+              "source_header_reference_bytes": 6144
+            },
+            {
+              "channel_start": 256,
+              "channels": 256,
+              "mode": "zero-point8",
+              "codes": {
+                "dtype": "|i1",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "738bda7cffa0248189481a28c45730a17dacd8ad3512cad3892366d603971a14"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "4aefaf7f5924e1fa08f6c934f0e2a215f4dd94c7d51986d1cc6877338e4c247e"
+              },
+              "current_range_values": 262144,
+              "centers": {
+                "dtype": "<i2",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "8807fa9d5192bc9959a185cd406c10208104ccb283b3b2cd9fef7c0a475ebbb1"
+              },
+              "actual_encoding_values": 262144,
+              "source_header_logical_bytes": 5120,
+              "source_header_reference_bytes": 6144
+            },
+            {
+              "channel_start": 512,
+              "channels": 256,
+              "mode": "zero-point8",
+              "codes": {
+                "dtype": "|i1",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "94490b98d643fb87be13d5a2c9f31e0d0ea19ad0f6c2897023c7fc1bb8c8f25e"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "82f21e7a5b8915c3360f19c340288f32a318d9ceea549ea1c9c14607791508d7"
+              },
+              "current_range_values": 262144,
+              "centers": {
+                "dtype": "<i2",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "34f3236bcf2398c9de281d5493adce1b46ed67e0913fbc7855e72ffdccc211d5"
+              },
+              "actual_encoding_values": 262144,
+              "source_header_logical_bytes": 5120,
+              "source_header_reference_bytes": 6144
+            },
+            {
+              "channel_start": 768,
+              "channels": 256,
+              "mode": "zero-point8",
+              "codes": {
+                "dtype": "|i1",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "5869bce444eb9e4bd962b464f4a1908087e1f0bfc92b3540dcd3e1c3bc98024d"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "808259c4d8a29ddcff3d85fcc8138943662c70a1ead7e58cd744ca376f83daf4"
+              },
+              "current_range_values": 262144,
+              "centers": {
+                "dtype": "<i2",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "7c6e8caeabb9e1cc7d0f6b352b64b7c4586625e2ff691803cb30b0aa2a44b172"
+              },
+              "actual_encoding_values": 262144,
+              "source_header_logical_bytes": 5120,
+              "source_header_reference_bytes": 6144
+            }
+          ]
+        },
+        {
+          "mode": "adaptive9-s8",
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              16,
+              1024,
+              4,
+              4
+            ],
+            "sha256": "014fd1561d0006d0adfa2affa403c87f409eeaddeb08e88601fdb437d5373a4b"
+          },
+          "output_values_checked": 262144,
+          "work": {
+            "scalar_inverse_additions": 7077888,
+            "peak_prepared_weight_sum_bytes": 0,
+            "peak_prepared_weight_sum_padded_bytes": 0,
+            "current_range_values": 1048576,
+            "actual_encoding_values": 2097152,
+            "source_header_logical_bytes": 16384,
+            "source_header_reference_bytes": 16384,
+            "source_sparse_count_and_entry_bytes": 23184,
+            "low_vectors": 18432,
+            "high_vectors": 0,
+            "issued_vectors": 18432,
+            "paired_merge_scalar_additions": 0,
+            "merged_coordinate_vectors": 32768,
+            "zero_coordinate_rows": 14336,
+            "zero_weight_coordinate_rows": 0,
+            "software_integer_matmul_calls": 288,
+            "sparse_correction_vectors": 16664,
+            "padded_vector_correction_steps": 76072,
+            "rhs_row_read_bytes": 9737216
+          },
+          "source_statistics": [
+            {
+              "channel_start": 0,
+              "channels": 256,
+              "mode": "adaptive9-s8",
+              "codes": {
+                "dtype": "<i4",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "24f83fa4827c047dd88320bf6fed85accb4b4867c30d13a921c6bd1b8c1b8a34"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "8f61c71d208c776b499b32189e1409f27c4aeb5f48f9d92d5c8fc471b6f42669"
+              },
+              "current_range_values": 262144,
+              "precision": {
+                "dtype": "|u1",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "e0e276adca071071c216c531f29bc394c398f82ff0c5fb975fd7ad2290cd1175"
+              },
+              "selection": {
+                "threshold": 8,
+                "refined_rows": 485,
+                "total_rows": 1024,
+                "sparse_high_entries": 2381,
+                "offline_encoding_values": 524288,
+                "proposed_lazy_fallback_encoding_values": 137984,
+                "proposed_lazy_fine_encoding_values": 262144
+              },
+              "actual_encoding_values": 524288,
+              "source_header_logical_bytes": 4096,
+              "source_header_reference_bytes": 4096,
+              "source_sparse_count_and_entry_bytes": 5732
+            },
+            {
+              "channel_start": 256,
+              "channels": 256,
+              "mode": "adaptive9-s8",
+              "codes": {
+                "dtype": "<i4",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "2e8d381cdc7e9d7d95b8fa08c969f05bcfbf44d49b0a57cb70b532c070d1376c"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "179ec9c032fd13b767d71f94ae02eabc6e7c2ceccb8765233adcc85da35195b2"
+              },
+              "current_range_values": 262144,
+              "precision": {
+                "dtype": "|u1",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "ab1d012e998d7135c444820661ee222d726fef1e68453d9e0e0877727e8304f0"
+              },
+              "selection": {
+                "threshold": 8,
+                "refined_rows": 536,
+                "total_rows": 1024,
+                "sparse_high_entries": 2230,
+                "offline_encoding_values": 524288,
+                "proposed_lazy_fallback_encoding_values": 124928,
+                "proposed_lazy_fine_encoding_values": 262144
+              },
+              "actual_encoding_values": 524288,
+              "source_header_logical_bytes": 4096,
+              "source_header_reference_bytes": 4096,
+              "source_sparse_count_and_entry_bytes": 5532
+            },
+            {
+              "channel_start": 512,
+              "channels": 256,
+              "mode": "adaptive9-s8",
+              "codes": {
+                "dtype": "<i4",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "2cfe6ef56ec0c722686970907b8b69dfb7627b6d9806f2af3731a9546197ed69"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "f35b437fba6fd8e838d88a8a8272b1cb44fa1cc01c802b7679faf05d9562bba1"
+              },
+              "current_range_values": 262144,
+              "precision": {
+                "dtype": "|u1",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "b13e1493fdf5be65eae8201c37fe1e519c43e8f3bf2263b0e6d6310b3e30c5eb"
+              },
+              "selection": {
+                "threshold": 8,
+                "refined_rows": 537,
+                "total_rows": 1024,
+                "sparse_high_entries": 2429,
+                "offline_encoding_values": 524288,
+                "proposed_lazy_fallback_encoding_values": 124672,
+                "proposed_lazy_fine_encoding_values": 262144
+              },
+              "actual_encoding_values": 524288,
+              "source_header_logical_bytes": 4096,
+              "source_header_reference_bytes": 4096,
+              "source_sparse_count_and_entry_bytes": 5932
+            },
+            {
+              "channel_start": 768,
+              "channels": 256,
+              "mode": "adaptive9-s8",
+              "codes": {
+                "dtype": "<i4",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "2f83dc1985720c62c1a332c37b0c3e99b1dfb069ab846eb5eac9a96437ea763a"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "df73b04422dc249787c058eca1745de5d00eeb960f8dc9ee3fb9ddc689a85942"
+              },
+              "current_range_values": 262144,
+              "precision": {
+                "dtype": "|u1",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "5dd4fb8d17e1086faf08cec71132669878d298c84796ca5978f69ab48e0d6916"
+              },
+              "selection": {
+                "threshold": 8,
+                "refined_rows": 525,
+                "total_rows": 1024,
+                "sparse_high_entries": 2469,
+                "offline_encoding_values": 524288,
+                "proposed_lazy_fallback_encoding_values": 127744,
+                "proposed_lazy_fine_encoding_values": 262144
+              },
+              "actual_encoding_values": 524288,
+              "source_header_logical_bytes": 4096,
+              "source_header_reference_bytes": 4096,
+              "source_sparse_count_and_entry_bytes": 5988
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.3.0.conv",
+      "source_arrays": "results/sana-discovery-common-winograd-observer-20261202/operator002.npz",
+      "source_arrays_sha256": "b19add0072d945feac8de4eb5ad56612f969b03ce2fce324b45ce258c07bc935",
+      "weight_fp32_sha256": "79aa84bd652153cfd4cebb7a13a88b267afa726c8dd668b62ed66229ee34e0df",
+      "bias_fp32_sha256": "a54f8d690b2aefe8e97d4e7458c7fef8400785ea84e06598f7be5d59ff91fb67",
+      "cases": [
+        {
+          "mode": "zero-point8",
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              16,
+              512,
+              4,
+              4
+            ],
+            "sha256": "e9bb7a72eafc45e6b48121a6b270c352341e4424469b5d37554f05835fbc237a"
+          },
+          "output_values_checked": 131072,
+          "work": {
+            "scalar_inverse_additions": 3538944,
+            "peak_prepared_weight_sum_bytes": 65536,
+            "peak_prepared_weight_sum_padded_bytes": 65536,
+            "current_range_values": 1048576,
+            "actual_encoding_values": 1048576,
+            "source_header_logical_bytes": 20480,
+            "source_header_reference_bytes": 24576,
+            "source_sparse_count_and_entry_bytes": 0,
+            "low_vectors": 9216,
+            "high_vectors": 0,
+            "issued_vectors": 9216,
+            "paired_merge_scalar_additions": 0,
+            "merged_coordinate_vectors": 16384,
+            "zero_coordinate_rows": 7168,
+            "zero_weight_coordinate_rows": 0,
+            "software_integer_matmul_calls": 144,
+            "correction_vectors": 9100,
+            "padded_correction_components": 1164800,
+            "uncached_weight_sum_read_bytes": 2329600,
+            "once_per_context_weight_sum_read_bytes": 36864
+          },
+          "source_statistics": [
+            {
+              "channel_start": 0,
+              "channels": 256,
+              "mode": "zero-point8",
+              "codes": {
+                "dtype": "|i1",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "8e4b2b3ad7b86efb1edbf21fc727447118cd27250dcc0cedae3ffb4e37490a01"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "6a10cbd29f99bca537ade8e2b38535ee12d4f1df67ef61f9bba6a1b906c896db"
+              },
+              "current_range_values": 262144,
+              "centers": {
+                "dtype": "<i2",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "2fa1f0cf398489824694fb6066719fb8a2ea210cf1a30db8aa31f1436904dcbf"
+              },
+              "actual_encoding_values": 262144,
+              "source_header_logical_bytes": 5120,
+              "source_header_reference_bytes": 6144
+            },
+            {
+              "channel_start": 256,
+              "channels": 256,
+              "mode": "zero-point8",
+              "codes": {
+                "dtype": "|i1",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "33182c7567fdb4c6ef4a84c2cd338543f39a56810dc844a656c117beb79a85cc"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "7a27822c660b2b1de58311bb0ce7ccbd6498db257dfcd1e78bce0b9df67bcaa6"
+              },
+              "current_range_values": 262144,
+              "centers": {
+                "dtype": "<i2",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "2191aa92b129e902fad3b96098f979c86970a052ec71460c888afe7fd12493ad"
+              },
+              "actual_encoding_values": 262144,
+              "source_header_logical_bytes": 5120,
+              "source_header_reference_bytes": 6144
+            },
+            {
+              "channel_start": 512,
+              "channels": 256,
+              "mode": "zero-point8",
+              "codes": {
+                "dtype": "|i1",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "47be436a7f7a3b1fb8164be3719301d297319ba8b661ab97a07de8f16bba54fd"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "d5c9110436651f5d17bf658ce7a85f4d3245854ef0ebb2f992fea58eefb5673b"
+              },
+              "current_range_values": 262144,
+              "centers": {
+                "dtype": "<i2",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "69dc299f3e50791c488b31e6033b582005eb0eb603f5d20b8b138e540c1fab04"
+              },
+              "actual_encoding_values": 262144,
+              "source_header_logical_bytes": 5120,
+              "source_header_reference_bytes": 6144
+            },
+            {
+              "channel_start": 768,
+              "channels": 256,
+              "mode": "zero-point8",
+              "codes": {
+                "dtype": "|i1",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "2f3af80826e11db6faf856d848f9d1e8201ec7794ea76566ae8c37ba0ae4aad5"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "d91f89ab051865d27d87cea3a49e6528d63513ccf5d8bf12ac8719693261692d"
+              },
+              "current_range_values": 262144,
+              "centers": {
+                "dtype": "<i2",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "113ecd37600401bd5c72dc32722680cc7db4b1a6cf12ced618a998094ed0962f"
+              },
+              "actual_encoding_values": 262144,
+              "source_header_logical_bytes": 5120,
+              "source_header_reference_bytes": 6144
+            }
+          ]
+        },
+        {
+          "mode": "adaptive9-s8",
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              16,
+              512,
+              4,
+              4
+            ],
+            "sha256": "1666cfbd59c5b49ef600cf13a636ec02c63609f73fd7aea02a85560007fd8bb5"
+          },
+          "output_values_checked": 131072,
+          "work": {
+            "scalar_inverse_additions": 3538944,
+            "peak_prepared_weight_sum_bytes": 0,
+            "peak_prepared_weight_sum_padded_bytes": 0,
+            "current_range_values": 1048576,
+            "actual_encoding_values": 2097152,
+            "source_header_logical_bytes": 16384,
+            "source_header_reference_bytes": 16384,
+            "source_sparse_count_and_entry_bytes": 13260,
+            "low_vectors": 9216,
+            "high_vectors": 0,
+            "issued_vectors": 9216,
+            "paired_merge_scalar_additions": 0,
+            "merged_coordinate_vectors": 16384,
+            "zero_coordinate_rows": 7168,
+            "zero_weight_coordinate_rows": 0,
+            "software_integer_matmul_calls": 144,
+            "sparse_correction_vectors": 5448,
+            "padded_vector_correction_steps": 21072,
+            "rhs_row_read_bytes": 2697216
+          },
+          "source_statistics": [
+            {
+              "channel_start": 0,
+              "channels": 256,
+              "mode": "adaptive9-s8",
+              "codes": {
+                "dtype": "<i4",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "92dedc091c9c286796ca2486fa67bd22233a690626433f5eeacef18f82280253"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "f7e00d039b7c83bb6fc23eb184173006dce134298a5c7333a31d77118c1244bd"
+              },
+              "current_range_values": 262144,
+              "precision": {
+                "dtype": "|u1",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "a7eee4a10a1e6c897e916d6ccdb05602bd045085316fa152710d4d0e9e323a98"
+              },
+              "selection": {
+                "threshold": 8,
+                "refined_rows": 392,
+                "total_rows": 1024,
+                "sparse_high_entries": 1487,
+                "offline_encoding_values": 524288,
+                "proposed_lazy_fallback_encoding_values": 161792,
+                "proposed_lazy_fine_encoding_values": 262144
+              },
+              "actual_encoding_values": 524288,
+              "source_header_logical_bytes": 4096,
+              "source_header_reference_bytes": 4096,
+              "source_sparse_count_and_entry_bytes": 3758
+            },
+            {
+              "channel_start": 256,
+              "channels": 256,
+              "mode": "adaptive9-s8",
+              "codes": {
+                "dtype": "<i4",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "70455f26df9a47dbbaf031b8ef84adbc85371a676681cdc9bbd2a6eac30a7e0a"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "fb6d8a3d75d18ef567d8712b8d4d583a12fb3c2a88713659c736990ec045feb0"
+              },
+              "current_range_values": 262144,
+              "precision": {
+                "dtype": "|u1",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "1ab0d5c963cb2583d5aa81d268abff734358b08b134dba3f5c24662c2f8aa19c"
+              },
+              "selection": {
+                "threshold": 8,
+                "refined_rows": 268,
+                "total_rows": 1024,
+                "sparse_high_entries": 960,
+                "offline_encoding_values": 524288,
+                "proposed_lazy_fallback_encoding_values": 193536,
+                "proposed_lazy_fine_encoding_values": 262144
+              },
+              "actual_encoding_values": 524288,
+              "source_header_logical_bytes": 4096,
+              "source_header_reference_bytes": 4096,
+              "source_sparse_count_and_entry_bytes": 2456
+            },
+            {
+              "channel_start": 512,
+              "channels": 256,
+              "mode": "adaptive9-s8",
+              "codes": {
+                "dtype": "<i4",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "0643fa2fe803bf3c1a19b16e05b01ee502e8410ee898a9fd0ed175ce1f6680da"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "b7edc698853f40b7c658c5d5e0a291e5da5fc9af790ca39bbe6ac8c155d66e76"
+              },
+              "current_range_values": 262144,
+              "precision": {
+                "dtype": "|u1",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "37a8fa8b18d4b72a4029ca823efc20c8e84c63f4b7f36fdbac2993b260895da3"
+              },
+              "selection": {
+                "threshold": 8,
+                "refined_rows": 342,
+                "total_rows": 1024,
+                "sparse_high_entries": 1378,
+                "offline_encoding_values": 524288,
+                "proposed_lazy_fallback_encoding_values": 174592,
+                "proposed_lazy_fine_encoding_values": 262144
+              },
+              "actual_encoding_values": 524288,
+              "source_header_logical_bytes": 4096,
+              "source_header_reference_bytes": 4096,
+              "source_sparse_count_and_entry_bytes": 3440
+            },
+            {
+              "channel_start": 768,
+              "channels": 256,
+              "mode": "adaptive9-s8",
+              "codes": {
+                "dtype": "<i4",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "9a7d65a9b7eceb392c35d43b1c73d4fea63b09441996098469371405cfb7f78f"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "6b341c621164cfd062a5e293f62f8303d1eaddcb0b03e06e243260a1bef3beb8"
+              },
+              "current_range_values": 262144,
+              "precision": {
+                "dtype": "|u1",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "d735a1d6498d1e960aa143ec4e497c509d5a09b78aeea32c601463a6e3e3d998"
+              },
+              "selection": {
+                "threshold": 8,
+                "refined_rows": 360,
+                "total_rows": 1024,
+                "sparse_high_entries": 1443,
+                "offline_encoding_values": 524288,
+                "proposed_lazy_fallback_encoding_values": 169984,
+                "proposed_lazy_fine_encoding_values": 262144
+              },
+              "actual_encoding_values": 524288,
+              "source_header_logical_bytes": 4096,
+              "source_header_reference_bytes": 4096,
+              "source_sparse_count_and_entry_bytes": 3606
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.0.conv",
+      "source_arrays": "results/sana-discovery-common-winograd-observer-20261202/operator003.npz",
+      "source_arrays_sha256": "10ce78de8b85bb28c342399123c260b31bac9ce3735ac3fb64559ec20fa6324d",
+      "weight_fp32_sha256": "d759ffe6cd18332eeb5b0caf33660aeab3e60123ded98c4e2a985ee10ab9ce43",
+      "bias_fp32_sha256": "2bdecaa23a93e39b0777b7edcdbab03a4fbb1788c11d8466a93701cc85658f23",
+      "cases": [
+        {
+          "mode": "zero-point8",
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              16,
+              512,
+              4,
+              4
+            ],
+            "sha256": "d8b122db7904f736549332c468079d90fb6c163083f213cc08356290a1058e42"
+          },
+          "output_values_checked": 131072,
+          "work": {
+            "scalar_inverse_additions": 1703936,
+            "peak_prepared_weight_sum_bytes": 32768,
+            "peak_prepared_weight_sum_padded_bytes": 32768,
+            "current_range_values": 524288,
+            "actual_encoding_values": 524288,
+            "source_header_logical_bytes": 10240,
+            "source_header_reference_bytes": 12288,
+            "source_sparse_count_and_entry_bytes": 0,
+            "low_vectors": 4608,
+            "high_vectors": 0,
+            "issued_vectors": 4608,
+            "paired_merge_scalar_additions": 0,
+            "merged_coordinate_vectors": 8192,
+            "zero_coordinate_rows": 3584,
+            "zero_weight_coordinate_rows": 0,
+            "software_integer_matmul_calls": 72,
+            "correction_vectors": 4524,
+            "padded_correction_components": 579072,
+            "uncached_weight_sum_read_bytes": 1158144,
+            "once_per_context_weight_sum_read_bytes": 18432
+          },
+          "source_statistics": [
+            {
+              "channel_start": 0,
+              "channels": 256,
+              "mode": "zero-point8",
+              "codes": {
+                "dtype": "|i1",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "82c0e05d84125c3c037eaa6219f074906aea7390591058e08bac87be01975fd8"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "b41d3793238ff515952a66bcc11c647f861ddd90b5fec0e197f7deb69625efa1"
+              },
+              "current_range_values": 262144,
+              "centers": {
+                "dtype": "<i2",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "5f85abf7d2b515f1133dd003d9f195158115816b9e390ea855e49a509df59e31"
+              },
+              "actual_encoding_values": 262144,
+              "source_header_logical_bytes": 5120,
+              "source_header_reference_bytes": 6144
+            },
+            {
+              "channel_start": 256,
+              "channels": 256,
+              "mode": "zero-point8",
+              "codes": {
+                "dtype": "|i1",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "c8f26e76864bd42adbd8864bd5511a2ddd090e930e18ce17ef8dc857ae9f5d98"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "2672e344ee83027f44efedc1e9232e65273b27501d43ed9972e95954e9f56e31"
+              },
+              "current_range_values": 262144,
+              "centers": {
+                "dtype": "<i2",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "82925eeb6b50f7971216f11346af02496681ebf46e66ddefe335c55f5cc1a05a"
+              },
+              "actual_encoding_values": 262144,
+              "source_header_logical_bytes": 5120,
+              "source_header_reference_bytes": 6144
+            }
+          ]
+        },
+        {
+          "mode": "adaptive9-s8",
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              16,
+              512,
+              4,
+              4
+            ],
+            "sha256": "c812cd684f8e281a587be5551ab788d932bd79490315c0fca2ec87da9f74908d"
+          },
+          "output_values_checked": 131072,
+          "work": {
+            "scalar_inverse_additions": 1703936,
+            "peak_prepared_weight_sum_bytes": 0,
+            "peak_prepared_weight_sum_padded_bytes": 0,
+            "current_range_values": 524288,
+            "actual_encoding_values": 1048576,
+            "source_header_logical_bytes": 8192,
+            "source_header_reference_bytes": 8192,
+            "source_sparse_count_and_entry_bytes": 1638,
+            "low_vectors": 4608,
+            "high_vectors": 0,
+            "issued_vectors": 4608,
+            "paired_merge_scalar_additions": 0,
+            "merged_coordinate_vectors": 8192,
+            "zero_coordinate_rows": 3584,
+            "zero_weight_coordinate_rows": 0,
+            "software_integer_matmul_calls": 72,
+            "sparse_correction_vectors": 820,
+            "padded_vector_correction_steps": 2456,
+            "rhs_row_read_bytes": 314368
+          },
+          "source_statistics": [
+            {
+              "channel_start": 0,
+              "channels": 256,
+              "mode": "adaptive9-s8",
+              "codes": {
+                "dtype": "<i4",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "01205901b2e443865e0b4410747083188f6113892d60b14d68f27af796f0bbc6"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "58d9d74ffe2af19c114fb46984c7165ad45d16ccf79f7066886706ba9e2e8905"
+              },
+              "current_range_values": 262144,
+              "precision": {
+                "dtype": "|u1",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "a093c3877e5c45dcb61ef0bb52cdaaa7bb0ecfafa01365066872571772d6312a"
+              },
+              "selection": {
+                "threshold": 8,
+                "refined_rows": 95,
+                "total_rows": 1024,
+                "sparse_high_entries": 226,
+                "offline_encoding_values": 524288,
+                "proposed_lazy_fallback_encoding_values": 237824,
+                "proposed_lazy_fine_encoding_values": 262144
+              },
+              "actual_encoding_values": 524288,
+              "source_header_logical_bytes": 4096,
+              "source_header_reference_bytes": 4096,
+              "source_sparse_count_and_entry_bytes": 642
+            },
+            {
+              "channel_start": 256,
+              "channels": 256,
+              "mode": "adaptive9-s8",
+              "codes": {
+                "dtype": "<i4",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "82227af87712562a70243ad0c66f9632261fb88260df8e79fe3eee9e8d2142e7"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "31efd4a6098f7079b447d768fbe3af3869b2a2312d7f69a236e89604e1514797"
+              },
+              "current_range_values": 262144,
+              "precision": {
+                "dtype": "|u1",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "3da16bbfb7e68c4d0c1d752691dbf496f9b77ef13401321ed0512bb4ac7bca67"
+              },
+              "selection": {
+                "threshold": 8,
+                "refined_rows": 110,
+                "total_rows": 1024,
+                "sparse_high_entries": 388,
+                "offline_encoding_values": 524288,
+                "proposed_lazy_fallback_encoding_values": 233984,
+                "proposed_lazy_fine_encoding_values": 262144
+              },
+              "actual_encoding_values": 524288,
+              "source_header_logical_bytes": 4096,
+              "source_header_reference_bytes": 4096,
+              "source_sparse_count_and_entry_bytes": 996
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.1.conv1",
+      "source_arrays": "results/sana-discovery-common-winograd-observer-20261202/operator004.npz",
+      "source_arrays_sha256": "57de166556b1e9beea423cbdbe01cbfbf91217f10fda194156376bc72344cfce",
+      "weight_fp32_sha256": "953f02327391885ecc1695e49e973cbb79c2b61030e72faccbc9666c9f4e59e9",
+      "bias_fp32_sha256": "b1e6640e27edb4a7bc86703fba0bd8a522cb0d5797b60adf2b5ec604c819ee83",
+      "cases": [
+        {
+          "mode": "zero-point8",
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              16,
+              512,
+              4,
+              4
+            ],
+            "sha256": "b49a10d3564d340a98ac32dc7820a5615bdfc4037df6494959360dc31e874f21"
+          },
+          "output_values_checked": 131072,
+          "work": {
+            "scalar_inverse_additions": 1703936,
+            "peak_prepared_weight_sum_bytes": 32768,
+            "peak_prepared_weight_sum_padded_bytes": 32768,
+            "current_range_values": 524288,
+            "actual_encoding_values": 524288,
+            "source_header_logical_bytes": 10240,
+            "source_header_reference_bytes": 12288,
+            "source_sparse_count_and_entry_bytes": 0,
+            "low_vectors": 8192,
+            "high_vectors": 0,
+            "issued_vectors": 8192,
+            "paired_merge_scalar_additions": 0,
+            "merged_coordinate_vectors": 8192,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "software_integer_matmul_calls": 128,
+            "correction_vectors": 7960,
+            "padded_correction_components": 1018880,
+            "uncached_weight_sum_read_bytes": 2037760,
+            "once_per_context_weight_sum_read_bytes": 32768
+          },
+          "source_statistics": [
+            {
+              "channel_start": 0,
+              "channels": 256,
+              "mode": "zero-point8",
+              "codes": {
+                "dtype": "|i1",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "52a0e050da7d81c9cc63439b7f3bd297b534fbc6735755e043e57115faa7081b"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "987d876cd19967e24c35989441e0c18ccf94d468a539c1a3809abcfad07f3c9d"
+              },
+              "current_range_values": 262144,
+              "centers": {
+                "dtype": "<i2",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "3b8ccfb2446f0acfa3f8d445eb6bcc8809fd4c5a69a346b3e809d0abf32d7694"
+              },
+              "actual_encoding_values": 262144,
+              "source_header_logical_bytes": 5120,
+              "source_header_reference_bytes": 6144
+            },
+            {
+              "channel_start": 256,
+              "channels": 256,
+              "mode": "zero-point8",
+              "codes": {
+                "dtype": "|i1",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "e39b2f7e9ca41af9dbabebb27e863b2f86764c71f2d85fcc70cdc6e6e4a617c1"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "6b117a5d0ee2ef0a687594e0d5e39b64acb075c8fa4e46204575b786ec4d3f7d"
+              },
+              "current_range_values": 262144,
+              "centers": {
+                "dtype": "<i2",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "e2da769b4827ab35191a928f7d0d85e622262f402c9a0e8004722cbe7757938d"
+              },
+              "actual_encoding_values": 262144,
+              "source_header_logical_bytes": 5120,
+              "source_header_reference_bytes": 6144
+            }
+          ]
+        },
+        {
+          "mode": "adaptive9-s8",
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              16,
+              512,
+              4,
+              4
+            ],
+            "sha256": "ee187f3c60242cdfe5076c5ab3fdbfd83f2463a4479a0844f65519bf82b5b120"
+          },
+          "output_values_checked": 131072,
+          "work": {
+            "scalar_inverse_additions": 1703936,
+            "peak_prepared_weight_sum_bytes": 0,
+            "peak_prepared_weight_sum_padded_bytes": 0,
+            "current_range_values": 524288,
+            "actual_encoding_values": 1048576,
+            "source_header_logical_bytes": 8192,
+            "source_header_reference_bytes": 8192,
+            "source_sparse_count_and_entry_bytes": 2946,
+            "low_vectors": 8192,
+            "high_vectors": 0,
+            "issued_vectors": 8192,
+            "paired_merge_scalar_additions": 0,
+            "merged_coordinate_vectors": 8192,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "software_integer_matmul_calls": 128,
+            "sparse_correction_vectors": 1232,
+            "padded_vector_correction_steps": 4660,
+            "rhs_row_read_bytes": 596480
+          },
+          "source_statistics": [
+            {
+              "channel_start": 0,
+              "channels": 256,
+              "mode": "adaptive9-s8",
+              "codes": {
+                "dtype": "<i4",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "3ee2641d0074a87be46d225855adb2e6c4dce3e9fd5a66499c560fdbcab310f8"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "04134896ecec752cf3c754d47daba015636ceb4c116474e7710dbdf0f7bf3e91"
+              },
+              "current_range_values": 262144,
+              "precision": {
+                "dtype": "|u1",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "5c345cff3673a8830c0ddabe93cbc710326b03201f9e7fc618b465f488965033"
+              },
+              "selection": {
+                "threshold": 8,
+                "refined_rows": 138,
+                "total_rows": 1024,
+                "sparse_high_entries": 486,
+                "offline_encoding_values": 524288,
+                "proposed_lazy_fallback_encoding_values": 226816,
+                "proposed_lazy_fine_encoding_values": 262144
+              },
+              "actual_encoding_values": 524288,
+              "source_header_logical_bytes": 4096,
+              "source_header_reference_bytes": 4096,
+              "source_sparse_count_and_entry_bytes": 1248
+            },
+            {
+              "channel_start": 256,
+              "channels": 256,
+              "mode": "adaptive9-s8",
+              "codes": {
+                "dtype": "<i4",
+                "shape": [
+                  16,
+                  64,
+                  256
+                ],
+                "sha256": "eab384ab29e3341981aebdec640ee520717c0674b78d329c56b81863611a5565"
+              },
+              "steps": {
+                "dtype": "<f4",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "917ff7d9a98a32a6e9513922b97621698c53fb667da598c6b47586d563de9848"
+              },
+              "current_range_values": 262144,
+              "precision": {
+                "dtype": "|u1",
+                "shape": [
+                  16,
+                  64
+                ],
+                "sha256": "6dd3ac0b8745f6ce75f1a635adf3c67593b53a8db3c42a56cfd33586a7aa6263"
+              },
+              "selection": {
+                "threshold": 8,
+                "refined_rows": 170,
+                "total_rows": 1024,
+                "sparse_high_entries": 679,
+                "offline_encoding_values": 524288,
+                "proposed_lazy_fallback_encoding_values": 218624,
+                "proposed_lazy_fine_encoding_values": 262144
+              },
+              "actual_encoding_values": 524288,
+              "source_header_logical_bytes": 4096,
+              "source_header_reference_bytes": 4096,
+              "source_sparse_count_and_entry_bytes": 1698
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Reused 48 operators from two development inputs, not new conditions or full-network inference.",
+    "Old source/correction executors plus an explicit early inverse, not independent source-quantizer or hardware implementation.",
+    "Extra reference products are offline verification only and do not select runtime precision or establish physical latency/energy."
+  ]
+}
