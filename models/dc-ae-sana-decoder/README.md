@@ -912,3 +912,12 @@ after conv2, but that structure alone does not establish a causal explanation.
 Resolution also changes frequencies. No whole-coordinate zero skipping occurs
 in these six layers. Preserve this unfavorable work overhead alongside fidelity;
 a fixed frozen-patch ratio does not describe the propagated workload.
+
+The [source diagnostic repeat](../../reports/2026-12-06-source-statistics.md)
+preserves all previous bits and work while recording current ranges/spreads.
+At256px, producer inputs to conv2 have observed minimum−0.279296875, positive
+maxima170–360 and71.9–78.6% negative values; conv1 inputs are more symmetric.
+All six h6 source reconciliations use exact shifts with no changed encoded
+values. Maximum cell-exponent spreads are3–5. Role, spatial statistics and
+normalization must be distinguished before attributing HIGH rates to SiLU;
+these correlated small crops do not define a universal layer precision rule.
