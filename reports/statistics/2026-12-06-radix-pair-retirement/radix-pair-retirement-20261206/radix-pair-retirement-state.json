@@ -1,0 +1,32 @@
+{
+  "status": "complete",
+  "source_commit": "cf3090bb1082f04eee895ab16ae32aa20a1a9208",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "--unit=phd-radix-pair-retirement-20261206",
+    "-p",
+    "MemoryMax=1800M",
+    "-p",
+    "MemoryHigh=1500M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/probe_radix_pair_retirement.py",
+    "--output",
+    "results/radix-pair-retirement-20261206"
+  ],
+  "started_at": "2026-12-06T02:36:01.374846+00:00",
+  "log": "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/radix-pair-retirement.log",
+  "output": "results/radix-pair-retirement-20261206",
+  "pid": 807911,
+  "returncode": 0,
+  "finished_at": "2026-12-06T02:36:01.952969+00:00"
+}

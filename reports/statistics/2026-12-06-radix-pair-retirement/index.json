@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "radix-pair-retirement-20261206/report.json",
+      "archive": "radix-pair-retirement-20261206/report.json.gz",
+      "source_sha256": "af328f41635b833910f8c68f02e600157e5d45383ad84a42cea870b9723b190b",
+      "payload_sha256": "af328f41635b833910f8c68f02e600157e5d45383ad84a42cea870b9723b190b",
+      "archive_sha256": "76580b9a93142131aee43aae8f6e97b28acf90ed7bf3962b09b51723060558f8",
+      "source_bytes": 5874,
+      "payload_bytes": 5874,
+      "archive_bytes": 1841,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "cf3090bb1082f04eee895ab16ae32aa20a1a9208",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

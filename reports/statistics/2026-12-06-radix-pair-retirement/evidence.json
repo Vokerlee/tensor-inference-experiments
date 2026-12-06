@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "radix-pair-retirement-20261206/radix-pair-retirement-state.json",
+      "archive": "radix-pair-retirement-20261206/radix-pair-retirement-state.json",
+      "bytes": 884,
+      "kind": "supplement",
+      "sha256": "9baccb53376b396e7ae56b5207234788af19a0dc3b7eb707f8d80495844843ab"
+    },
+    {
+      "source": "radix-pair-retirement-20261206/radix-pair-retirement.log",
+      "archive": "radix-pair-retirement-20261206/radix-pair-retirement.log",
+      "bytes": 71,
+      "kind": "supplement",
+      "sha256": "95cdcb1bdd1589fbe8b9ce34be2bd8ce5a1ad0d009ccb56d8f85c9323c87c520"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
