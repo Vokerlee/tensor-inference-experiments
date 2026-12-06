@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "quarter-lattice-source-replay-20261206/report.json",
+      "archive": "quarter-lattice-source-replay-20261206/report.json.gz",
+      "source_sha256": "9ec5ac888be2566f6b7cd7e76fed3754be7b80969546b686e59294d87ab59db8",
+      "payload_sha256": "9ec5ac888be2566f6b7cd7e76fed3754be7b80969546b686e59294d87ab59db8",
+      "archive_sha256": "6e4088476173cd8439ace87425afad7257d024054988b4e7b6b53043a016d610",
+      "source_bytes": 1405591,
+      "payload_bytes": 1405591,
+      "archive_bytes": 178692,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "d569fa7393f4f95468c16e32f2d412ce23fdca14",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
