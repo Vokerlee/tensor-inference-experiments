@@ -25,6 +25,7 @@ from range_carry_batch_receiver import POLICIES as RANGE_MODES, ROW_FIELDS
 from probe_cpu_sana_quantization import SOURCES as PIPELINE_SOURCES, score
 from probe_lowbit_extension_vision import disk_guard
 from supported_operator_contracts import bind
+from refinement_admission import POLICIES as SERVICE_MODES
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = tuple(
@@ -37,6 +38,8 @@ SOURCES = tuple(
             "post_control_rows.py",
             "range_carry_batch_receiver.py",
             "range_carry_batch_dots.py",
+            "refinement_admission.py",
+            "service_refinement_receiver.py",
             "range_carry_precision.py",
             "activation_high_correction.py",
             "post_affine_control.py",
@@ -61,6 +64,9 @@ def main():
     )
     parser.add_argument("--record-rows", action="store_true")
     parser.add_argument("--range-carry", action="store_true")
+    parser.add_argument(
+        "--service-policies", nargs="+", choices=tuple(SERVICE_MODES), default=[]
+    )
     parser.add_argument("--previous-controls", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -72,9 +78,15 @@ def main():
         parser.error(
             "--range-carry requires --record-rows for independent policy auditing"
         )
+    if args.service_policies and (
+        not args.record_rows
+        or len(set(args.service_policies)) != len(args.service_policies)
+    ):
+        parser.error("unique service policies require --record-rows")
     modes = (MODES[0], *(f"adaptive9-s{d}" for d in args.degree_limits))
     if args.range_carry:
         modes = (*modes, *RANGE_MODES)
+    modes = (*modes, *args.service_policies)
     disk_guard()
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
@@ -160,6 +172,7 @@ def main():
             degree_limits=args.degree_limits,
             record_rows=args.record_rows,
             range_carry=args.range_carry,
+            service_policies=args.service_policies,
             K=256,
             N=128,
             inverse="same early column/K sequential FP32 graph; source scale before W scale",
@@ -170,6 +183,8 @@ def main():
             "Only six ordinary C512 convolutions change; other decoder operations retain the original BF16 implementation.",
             "Current-row min/max or absmax/degree choose established quantizers; no activation calibration or extra receiving GEMM selects a policy.",
             "Affine correction uses prepared I16 W sums; adaptive correction reads individual W rows. Their work, headers, preparation and buffering are additional.",
+            "Service policies assume a dedicated repair lane and paid full N-panel drains; selected codes are actual, target timing is unmeasured.",
+            "Service flags are shared across all N panels; header counts include F32 scale and U8 HIGH degree before aligned physical words.",
             "Both A8/A9 encodings are materialized by the adaptive reference; lazy fallback is only a separate ledger, not the executed encoder.",
             "Numerical batching, NCHW storage and CPU timing do not establish physical source caching, array throughput, energy or novelty.",
             "Zero/one/two product rows count array work only; zero array rows may still need a center or sparse vector correction.",
@@ -191,7 +206,11 @@ def main():
         recorder = (
             Recorder(fields=ROW_FIELDS if mode in RANGE_MODES else None)
             if args.record_rows
-            and (mode.startswith("adaptive9-") or mode in RANGE_MODES)
+            and (
+                mode.startswith("adaptive9-")
+                or mode in RANGE_MODES
+                or mode in SERVICE_MODES
+            )
             else None
         )
         report["cases"].append(record)
