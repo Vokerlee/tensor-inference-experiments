@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "source_commit": "7c9f78103de62abc16a2ad3dc591063f448d1dcb",
+  "working_directory": "tensor-inference-experiments",
+  "commands": [
+    ".venv/bin/python scripts/probe_prefix_refinement.py --source results/range-carry-precision-20261206/report.json --audit results/range-carry-precision-audit-20261206/report.json --output results/prefix-refinement-20261206",
+    ".venv/bin/python scripts/audit_prefix_refinement.py --source results/prefix-refinement-20261206/report.json --output results/prefix-refinement-audit-20261206"
+  ],
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2"
+  },
+  "resource_limits": {
+    "MemoryMax": "1800M",
+    "MemoryHigh": "1500M",
+    "MemorySwapMax": "0",
+    "CPUQuota": "200%"
+  },
+  "inputs": "Existing frozen SANA captures/checkpoint and restored bound parent statistics. No checkpoint, operand or full output copies archived.",
+  "limits": "Actual encoder actions/packets and frozen numerical receiver outputs; not measured target cycles, energy, hardware queue service or full-network quality."
+}
