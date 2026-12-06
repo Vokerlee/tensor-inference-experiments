@@ -20,7 +20,7 @@ from experiment_evidence import save_report, source_provenance
 from frozen_spatial_inputs import operators
 from opportunistic_precision import select_refinement
 from post_affine_control import encode as affine_encode, multiply as affine_reference
-from post_control_batch_receiver import MODES, prepare_control, replay
+from post_control_batch_receiver import DEFAULT_MODES as MODES, prepare_control, replay
 from probe_cpu_sana_post_controls import SOURCES as PIPELINE_SOURCES
 from probe_lowbit_extension_vision import disk_guard
 from producer_batch_receiver import prepare

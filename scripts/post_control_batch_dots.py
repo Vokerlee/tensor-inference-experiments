@@ -103,12 +103,13 @@ def affine(codes, centers, steps, weights, weight_steps, sums):
 
 @torch.inference_mode()
 def sparse_refinement(codes, steps, weights, weight_steps, *, threshold=8):
-    """One LOW array dot and at most eight paid W-row vector corrections."""
+    """One LOW array dot and a declared bound on W-row vector corrections."""
     if (
         codes.dtype != np.int32
         or codes.ndim != 2
         or np.any(np.abs(codes.astype(np.int64)) > 255)
-        or threshold != 8
+        or type(threshold) is not int
+        or threshold not in (1, 2, 4, 8)
         or steps.dtype != np.float32
         or steps.shape != codes.shape[:-1]
         or weight_steps.dtype != np.float32
@@ -120,7 +121,7 @@ def sparse_refinement(codes, steps, weights, weight_steps, *, threshold=8):
         or np.any(weight_steps <= 0)
     ):
         raise ValueError(
-            "bounded adaptive A9/S8 codes and normal positive scales required"
+            "bounded adaptive A9 codes, degree limit and positive scales required"
         )
     low, high = split256(codes)
     degree = np.count_nonzero(high, axis=-1)

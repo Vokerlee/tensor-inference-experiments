@@ -19,7 +19,7 @@ from cpu_sana_decoder import load_decoder
 from cpu_sana_quantization import modified
 from experiment_evidence import local_checkpoint, save_report, source_provenance
 from modern_models import SANA
-from post_control_batch_receiver import MODES
+from post_control_batch_receiver import DEFAULT_MODES as MODES
 from probe_cpu_sana_quantization import SOURCES as PIPELINE_SOURCES, score
 from probe_lowbit_extension_vision import disk_guard
 from supported_operator_contracts import bind
