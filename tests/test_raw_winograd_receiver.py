@@ -28,7 +28,16 @@ def test_historical_products_steps_and_outputs_match_with_channel_tail(channels)
     )
     source, kernel = coefficients(patches, weight)
     arrays, groups = historical(source, kernel, None, activation_bits=8, weight_bits=8)
-    outputs, actual, work = evaluate(source, kernel)
+    seen = []
+
+    def retire(group, products):
+        assert group == len(seen) and not products.flags.writeable
+        with pytest.raises(ValueError):
+            products[0, 0, 0] = 0
+        seen.append(group)
+
+    outputs, actual, work = evaluate(source, kernel, retire=retire)
+    assert seen == list(range((channels + 255) // 256))
     np.testing.assert_array_equal(
         outputs["late"].view(np.uint32), arrays["output"].view(np.uint32)
     )

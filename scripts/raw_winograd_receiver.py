@@ -17,7 +17,12 @@ from winograd_error_observer import restore_products
 from winograd_precision_control import digit_product, encode
 
 
-def evaluate(source, weights, bias=None, *, reciprocal=False):
+def evaluate(source, weights, bias=None, *, reciprocal=False, retire=None):
+    """Optionally expose read-only scaled group products to an offline checker.
+
+    The tap performs no extra product and cannot select or alter execution.
+    Default historical and scatter outputs retain their existing contract.
+    """
     if (
         source.dtype != np.float32
         or weights.dtype != np.float32
@@ -43,6 +48,10 @@ def evaluate(source, weights, bias=None, *, reciprocal=False):
         integer, work = digit_product(left.codes, right.codes.transpose(0, 2, 1))
         partial = integer.astype(np.float32) * left.steps[:, :, None]
         partial = partial * right.steps[:, None, :]
+        if retire is not None:
+            readonly = partial.view()
+            readonly.flags.writeable = False
+            retire(k, readonly)
         accumulated = partial if accumulated is None else accumulated + partial
         for column in range(4):
             collector.push(
