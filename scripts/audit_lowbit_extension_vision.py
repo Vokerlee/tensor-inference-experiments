@@ -153,6 +153,44 @@ def check_inventory(case, report):
             assert row["logical_shared_carrier_payload_bytes"] == sum(
                 m * ((10 * min(256, k - 256 * g) + 7) // 8) for g in range(groups)
             )
+        if case["name"] == "range-fp4-pot5":
+            microgroups = m * ((k + 31) // 32)
+            assert (
+                row["range_format_bit_decodes"] == row["total_encoder_values"] == m * k
+            )
+            assert row["reference_padded_range_format_bit_decodes"] == m * groups * 256
+            assert row["microgroup_range_values"] == m * k
+            assert row["microgroup_range_comparisons"] == 2 * microgroups
+            assert row["source_threshold_comparisons"] == 3 * row["fine_encoder_values"]
+            assert row["integer_pot5_roundings"] == row["coarse_encoder_values"]
+            assert (
+                row["selected_fp4_microgroups"] + row["selected_pot5_microgroups"]
+                == microgroups
+            )
+            assert (
+                0
+                <= row["selected_pot5_wide_microgroups"]
+                <= row["selected_pot5_microgroups"]
+            )
+            assert (
+                row["reference_padded_fp4_threshold_comparisons"] // 3
+                + row["reference_padded_pot5_roundings"]
+                == m * groups * 256
+            )
+            assert row["source_pot_bases"] == m * groups
+            mode_bytes = sum(
+                m * ((2 * ((min(256, k - 256 * g) + 31) // 32) + 7) // 8)
+                for g in range(groups)
+            )
+            assert row["microgroup_mode_bytes"] == mode_bytes
+            headers = 2 * m * groups + mode_bytes
+            lower = headers + sum(
+                m * ((4 * min(32, k - start) + 7) // 8) for start in range(0, k, 32)
+            )
+            upper = headers + sum(
+                m * ((5 * min(32, k - start) + 7) // 8) for start in range(0, k, 32)
+            )
+            assert lower <= row["proposed_source_layout_bytes"] <= upper
         assert (
             0
             <= row["diagnostic_nonzero_weight_repair_products"]
