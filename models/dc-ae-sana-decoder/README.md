@@ -564,3 +564,14 @@ two sources. This supersedes any general no-diversity inference from unpacked
 taps, but still does not justify a complex live policy. Quality is unchanged;
 trailing-zero normalization, physical banks, mixed weight setup and full-model
 quality remain missing strong-control/cost checks.
+
+## Exact fixed-scale weight distortion bound —6 December
+
+The [spatial lattice gate](../../reports/2026-12-06-spatial-lattice-weights.md)
+reuses the same24576 filters/steps. Known coset decoding reduces compatible
+impulse-operator L2 from0.01940732 to0.01929257; the exact unbounded fixed-scale
+lower bound is0.01929256. Independent rational arithmetic certifies24575 kernels
+attain that lower bound while satisfying the INT8 transformed box. Thus this
+sample offers negligible further coefficient-search headroom at those scales.
+Different scales/formats and activation-sensitive quality remain open; the static
+coefficient result does not improve or predict final neural-network quality.

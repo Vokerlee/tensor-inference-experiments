@@ -107,3 +107,14 @@ of F2 vectors, almost all obtainable by the fixed per-layer choice for conv_in.
 Per-group refinement adds below0.04% of F2 vectors. Thus the corrected result is
 limited selection headroom on these two inputs, not absence of diversity or a
 universal mode ranking. All original numerical outputs remain word-identical.
+
+## Compatible weight coefficient search is nearly exhausted at fixed scales
+
+The [exact rational lattice check](2026-12-06-spatial-lattice-weights.md) certifies
+24575/24576 sampled kernels attain an unbounded minimum while remaining feasible
+inside the transformed INT8 box. New compatible L2 is0.0192925714 against the
+lower bound0.0192925603. More nearest-point machinery cannot materially improve
+this sample at the same steps. Revisit representation/scales/grouping or actual
+activation objectives rather than presenting a tiny rounding change as a leading
+runtime optimization. This bound does not establish a lower bound on inference
+error or rule out a different network, scale choice or source/weight pairing.
