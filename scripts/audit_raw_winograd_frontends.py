@@ -21,6 +21,7 @@ from stripe_replay_statistics import measure
 
 
 ROOT = Path(__file__).resolve().parents[1]
+B = np.array([[1, 0, -1, 0], [0, 1, 1, 0], [0, -1, 1, 0], [0, 1, 0, -1]], np.float32)
 G = np.array([[1, 0, 0], [0.5, 0.5, 0.5], [0.5, -0.5, 0.5], [0, 0, 1]], np.float32)
 A = np.array([[1, 1, 1, 0], [0, 1, -1, -1]], np.float32)
 
@@ -34,6 +35,11 @@ def frontend(patches, mode):
     windows = np.concatenate(
         [patches[:, :, y : y + 4, x : x + 4] for y in (0, 2) for x in (0, 2)]
     )
+    if mode == "legacy":
+        # Dense zero terms affect the sign of exact zero. A sparse add graph
+        # is numerically equal here but is not a word-identical oracle.
+        last = B @ windows @ B.T
+        return last.transpose(2, 3, 0, 1).reshape(16, len(windows), patches.shape[1])
     horizontal = mode in ("fp32-horizontal", "fp32-direct", "bf16-horizontal")
     first = axis(windows if horizontal else windows.swapaxes(-1, -2))
     if mode.startswith("bf16"):
