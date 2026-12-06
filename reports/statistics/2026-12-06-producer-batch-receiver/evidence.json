@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "producer-batch-full48-20261206/command-state.json",
+      "archive": "producer-batch-full48-20261206/command-state.json",
+      "bytes": 769,
+      "sha256": "22cd10bc6441963d959fc11cbc6569421f9ae4a242eca4d23671f3066ef8660a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-batch-full48-20261206/run.log",
+      "archive": "producer-batch-full48-20261206/run.log",
+      "bytes": 5177,
+      "sha256": "f097aff5b3ede7431715680b99119da1ae012d2fea2d4f8cc78ba5acf7d727d7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-batch-pilot-20261206/command-state.json",
+      "archive": "producer-batch-pilot-20261206/command-state.json",
+      "bytes": 801,
+      "sha256": "a98aa7fb4c98d226a61b73554ee000d8fe124ce44030c7f79078c9eae0385fe5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-batch-pilot-20261206/run.log",
+      "archive": "producer-batch-pilot-20261206/run.log",
+      "bytes": 96,
+      "sha256": "f90b0b0afd8b5ead1fe8aa0f4106c5f263397bd69b163f69ff544a419cee4065",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
