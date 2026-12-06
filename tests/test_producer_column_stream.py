@@ -7,7 +7,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from producer_column_stream import ColumnRows
 from producer_coordinate_stream import coordinate_rows, prepare_headers
-from producer_exact_audit import integer_planes
+from producer_exact_audit import B, integer_planes
 
 
 @pytest.mark.parametrize(
@@ -50,6 +50,20 @@ def test_exact_columns_match_stream_and_independent_integer_transform(channels, 
                 np.testing.assert_array_equal(represented, expected)
                 assert row.transform_scratch_bytes == 2 * channels
                 assert not row.low.flags.writeable and not row.high.flags.writeable
+    import hashlib
+
+    horizontal = aligned @ B.T
+    assert len(provider.records) == 4
+    for column, record in enumerate(provider.records):
+        expected = (
+            horizontal[:, :channels, :, column].transpose(0, 2, 1).astype(np.int16)
+        )
+        assert record["values"] == dict(
+            dtype=expected.dtype.str,
+            shape=list(expected.shape),
+            sha256=hashlib.sha256(expected.tobytes()).hexdigest(),
+        )
+        assert record["maximum_absolute_value"] == int(np.abs(expected).max())
     assert provider.retained_bytes == 8 * 3 * channels
     assert provider.finish() == dict(
         transform_scalar_additions=32 * 3 * channels,

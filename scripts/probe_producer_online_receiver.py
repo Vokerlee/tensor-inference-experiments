@@ -68,6 +68,7 @@ def main():
     parser.add_argument("--stream-proof", type=Path, required=True)
     parser.add_argument("--limit-operators", type=int, default=48)
     parser.add_argument("--zero-aware-headers", action="store_true")
+    parser.add_argument("--column-cache", action="store_true")
     parser.add_argument("--reference-composition", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -75,13 +76,15 @@ def main():
         parser.error("a bounded 1..48 operator prefix is required")
     if args.zero_aware_headers != (args.reference_composition is not None):
         parser.error("zero-aware headers require the matched old composition report")
+    if args.column_cache and not args.zero_aware_headers:
+        parser.error("retained columns require zero-aware headers and their old replay")
     disk_guard()
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
-    provenance = source_provenance(
-        ROOT,
-        (*SOURCES, "producer_zero_headers.py") if args.zero_aware_headers else SOURCES,
+    extras = (("producer_zero_headers.py",) if args.zero_aware_headers else ()) + (
+        ("producer_column_stream.py",) if args.column_cache else ()
     )
+    provenance = source_provenance(ROOT, (*SOURCES, *extras))
     reference = None
     if args.reference_composition is not None:
         reference = bound_report(
@@ -90,7 +93,10 @@ def main():
         assert (
             reference["full_48_operator_coverage"] and len(reference["operators"]) == 48
         )
-        assert reference["settings"].get("zero_aware_headers", False) is False
+        assert (
+            reference["settings"].get("zero_aware_headers", False) == args.column_cache
+        )
+        assert reference["settings"].get("column_cache", False) is False
     source = bound_report(args.source, digest(args.source))
     stream = bound_report(args.stream_proof, digest(args.stream_proof))
     producer = bound_report(
@@ -147,6 +153,13 @@ def main():
                 "Metadata-only acquisition removes the empty-cell code scan, not source reads used by the transform or offline domain/provenance validation. Physical writer/packing/header delivery and queue costs remain separate; no energy gain is established.",
             ]
         )
+    if args.column_cache:
+        from producer_column_stream import ColumnRows
+
+        report["settings"]["column_cache"] = True
+        report["limitations"].append(
+            "Retained separable columns allocate4*M*K INT16 values per current K group, reused across four vertical contexts. Source alignment uses and transform additions decrease; new I16 reads/writes and storage are charged separately. Column fingerprints/range reductions are offline validation, not runtime decisions. Physical packing/ports and joint arena fit remain unproved."
+        )
     for index, (identity, arrays, weight, bias) in enumerate(
         operators(ROOT, work_path)
     ):
@@ -185,7 +198,13 @@ def main():
             grid = quantize(
                 torch.from_numpy(arrays["patches"]), group=128, spatial=1, bits=8
             )
-        result = replay(grid, weight, bias, header_provider=header_provider)
+        result = replay(
+            grid,
+            weight,
+            bias,
+            header_provider=header_provider,
+            row_provider_factory=ColumnRows if args.column_cache else None,
+        )
         baseline = next(c for c in old["cases"] if c["key"] == "column-scatter")
         assert array_identity(result.output) == baseline["output_identity"]
         metrics, _ = error_record(result.output, arrays["reference_fp64"])
@@ -221,13 +240,39 @@ def main():
         if reference is not None:
             matched = reference["operators"][index]
             assert all(matched[key] == identity[key] for key in IDENTITY)
-            assert (
-                result.partials == matched["partials"]
-                and result.panels == matched["panels"]
-            )
+            assert result.partials == matched["partials"]
+            if not args.column_cache:
+                assert result.panels == matched["panels"]
+            else:
+                for panel, previous in zip(
+                    result.panels, matched["panels"], strict=True
+                ):
+                    for key, value in previous.items():
+                        assert panel[key] == (
+                            value // 2 if key == "transform_scratch_bytes" else value
+                        )
+                    assert panel["producer_column_cache_bytes"] == 8 * panel[
+                        "windows"
+                    ] * min(grid.shape[1], 256)
             for key, value in matched["work"].items():
-                assert result.work[key] == (
-                    0 if key == "source_header_values_examined" else value
+                expected_value = 0 if key == "source_header_values_examined" else value
+                if args.column_cache:
+                    if key == "alignment_source_value_reads":
+                        expected_value = value // 2
+                    elif key == "transform_scalar_additions":
+                        expected_value = value // 3 * 2
+                assert result.work[key] == expected_value
+            if args.column_cache:
+                assert (
+                    result.work["column_i16_reads"]
+                    == matched["work"]["alignment_source_value_reads"] // 2
+                )
+                assert (
+                    result.work["column_i16_writes"]
+                    == matched["work"]["alignment_source_value_reads"] // 4
+                )
+                assert result.work["columns_prepared"] == 4 * sum(
+                    p["groups"] for p in result.panels
                 )
             assert (
                 header_record["metadata_payload_bytes"]
