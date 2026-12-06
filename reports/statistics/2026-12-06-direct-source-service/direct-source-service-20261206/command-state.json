@@ -1,0 +1,32 @@
+{
+  "source": "54aa8aa32ea8f123b67aab3e093496c77307539f",
+  "status": "complete",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "-p",
+    "MemoryMax=1000M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "HF_HUB_OFFLINE=1",
+    "HF_DATASETS_OFFLINE=1",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/probe_direct_source_service.py",
+    "--source",
+    "results/context-source-orders-20261206/report.json",
+    "--output",
+    "results/direct-source-service-20261206"
+  ],
+  "started": 1796575900.344241,
+  "log": "direct-source-probe.log",
+  "output": "results/direct-source-service-20261206",
+  "returncode": 0,
+  "finished": 1796575906.3623383
+}
