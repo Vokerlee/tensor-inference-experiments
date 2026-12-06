@@ -9,6 +9,8 @@ from dataclasses import dataclass
 import numpy as np
 import torch
 
+from one_sided_post_precision import split256
+
 
 @dataclass(frozen=True)
 class Dot:
@@ -95,5 +97,54 @@ def affine(codes, centers, steps, weights, weight_steps, sums):
         padded_correction_components=128 * corrected,
         uncached_weight_sum_read_bytes=256 * corrected,
         once_per_context_weight_sum_read_bytes=256 * bool(corrected),
+    )
+    return Dot(integer, partial, work)
+
+
+@torch.inference_mode()
+def sparse_refinement(codes, steps, weights, weight_steps, *, threshold=8):
+    """One LOW array dot and at most eight paid W-row vector corrections."""
+    if (
+        codes.dtype != np.int32
+        or codes.ndim != 2
+        or np.any(np.abs(codes.astype(np.int64)) > 255)
+        or threshold != 8
+        or steps.dtype != np.float32
+        or steps.shape != codes.shape[:-1]
+        or weight_steps.dtype != np.float32
+        or weight_steps.shape != (weights.shape[-1],)
+        or np.any(np.abs(weights.astype(np.int16)) > 127)
+        or not np.isfinite(steps).all()
+        or not np.isfinite(weight_steps).all()
+        or np.any(steps <= 0)
+        or np.any(weight_steps <= 0)
+    ):
+        raise ValueError(
+            "bounded adaptive A9/S8 codes and normal positive scales required"
+        )
+    low, high = split256(codes)
+    degree = np.count_nonzero(high, axis=-1)
+    if np.any(degree > threshold):
+        raise ValueError("adaptive refinement must satisfy its declared degree limit")
+    integer, work = direct(low, weights)
+    high_partial = np.zeros_like(integer)
+    active = bool(np.any(weights))
+    indices = np.flatnonzero(degree) if active else np.empty(0, np.int64)
+    for row in indices:
+        for position in np.flatnonzero(high[row]):
+            high_partial[row] += np.int32(high[row, position]) * weights[
+                position
+            ].astype(np.int32)
+    integer += np.int32(256) * high_partial
+    partial = integer.astype(np.float32)
+    np.multiply(partial, steps[:, None], out=partial)
+    np.multiply(partial, weight_steps[None], out=partial)
+    if not np.isfinite(partial).all():
+        raise ArithmeticError("adaptive retirement exceeded finite FP32")
+    entries = int(degree[indices].sum())
+    work.update(
+        sparse_correction_vectors=len(indices),
+        padded_vector_correction_steps=entries,
+        rhs_row_read_bytes=128 * entries,
     )
     return Dot(integer, partial, work)

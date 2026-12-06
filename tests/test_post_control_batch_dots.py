@@ -85,3 +85,44 @@ def test_zero_weight_panel_has_no_array_or_correction_work():
     )
     assert result.work["issued_vectors"] == result.work["correction_vectors"] == 0
     assert not result.partial.any()
+
+
+def test_sparse_refinement_matches_original_executed_vector_correction():
+    from activation_high_correction import multiply as old_multiply
+    from opportunistic_precision import select_refinement
+    from post_control_batch_dots import sparse_refinement
+    from winograd_precision_control import encode as symmetric
+
+    rng = np.random.default_rng(42)
+    values = rng.normal(size=(1, 37, 256)).astype(np.float32)
+    values[0, :4] = 0
+    values[0, 4:, 0] = 100
+    source = select_refinement(symmetric(values, 8), symmetric(values, 9), threshold=8)
+    assert 0 < source.statistics["refined_rows"] < 37
+    weights = rng.integers(-127, 128, (1, 256, 127), dtype=np.int16).astype(np.int8)
+    expected, work = old_multiply(source.codes, weights, threshold=8)
+    scales = rng.uniform(0.1, 2, 127).astype(np.float32)
+    result = sparse_refinement(source.codes[0], source.steps[0], weights[0], scales)
+    oracle = (expected[0] * source.steps[0, :, None]) * scales[None]
+    np.testing.assert_array_equal(
+        result.partial.view(np.uint32), oracle.view(np.uint32)
+    )
+    for key in (
+        "issued_vectors",
+        "sparse_correction_vectors",
+        "padded_vector_correction_steps",
+        "rhs_row_read_bytes",
+    ):
+        assert result.work[key] == work[key]
+
+
+def test_sparse_refinement_rejects_unselected_dense_high_row():
+    from post_control_batch_dots import sparse_refinement
+
+    with pytest.raises(ValueError, match="degree"):
+        sparse_refinement(
+            np.full((1, 32), 255, np.int32),
+            np.ones(1, np.float32),
+            np.ones((32, 1), np.int8),
+            np.ones(1, np.float32),
+        )

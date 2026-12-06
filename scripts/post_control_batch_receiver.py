@@ -11,34 +11,64 @@ import numpy as np
 import torch
 
 from array_evidence_audit import array_identity
+from opportunistic_precision import select_refinement
 from post_affine_control import encode, weight_sums
-from post_control_batch_dots import affine
+from post_control_batch_dots import affine, sparse_refinement
 from producer_batch_receiver import Replay
 from raw_winograd_frontends import transform
 from winograd_column_scatter import ColumnScatter, assemble_tiles
+from winograd_precision_control import encode as encode_symmetric
 
 
-MODES = ("zero-point8",)
+MODES = ("zero-point8", "adaptive9-s8")
 
 
 @dataclass(frozen=True)
 class PreparedControl:
     base: object
     sums: dict
+    mode: str
 
 
-def prepare_control(prepared):
+def prepare_control(prepared, *, mode="zero-point8"):
+    if mode not in MODES:
+        raise ValueError("a declared post-transform precision control required")
     sums = {}
-    for key, bank in prepared.banks.items():
+    for key, bank in prepared.banks.items() if mode == "zero-point8" else ():
         value = weight_sums(bank.codes.T.astype(np.int8)[None])[0]
         value.flags.writeable = False
         sums[key] = value
-    return PreparedControl(prepared, sums)
+    return PreparedControl(prepared, sums, mode)
+
+
+def encode_source(values, *, mode):
+    if mode == "zero-point8":
+        encoding = encode(values, mode=mode)
+        statistics = dict(
+            centers=array_identity(encoding.centers),
+            actual_encoding_values=values.size,
+            source_header_logical_bytes=encoding.steps.size * 5,
+            source_header_reference_bytes=encoding.steps.size * 6,
+        )
+    else:
+        coarse, fine = (encode_symmetric(values, bits) for bits in (8, 9))
+        encoding = select_refinement(coarse, fine, threshold=8)
+        s = encoding.statistics
+        statistics = dict(
+            precision=array_identity(encoding.precision),
+            selection=s,
+            actual_encoding_values=s["offline_encoding_values"],
+            source_header_logical_bytes=encoding.steps.size * 4,
+            source_header_reference_bytes=encoding.steps.size * 4,
+            source_sparse_count_and_entry_bytes=2 * s["refined_rows"]
+            + 2 * s["sparse_high_entries"],
+        )
+    return encoding, statistics
 
 
 @torch.inference_mode()
 def replay(patches, prepared, *, mode):
-    if mode not in MODES:
+    if mode not in MODES or mode != prepared.mode:
         raise ValueError("a declared post-transform precision control required")
     base = prepared.base
     source = transform(patches, "fp32-direct").values
@@ -46,7 +76,7 @@ def replay(patches, prepared, *, mode):
         raise ValueError("matching byte-aligned source/weight channels required")
     windows = source.shape[1]
     encodings = {
-        first: encode(source[:, :, first : first + 256], mode=mode)
+        first: encode_source(source[:, :, first : first + 256], mode=mode)
         for first in range(0, base.channels, 256)
     }
     records = tuple(
@@ -56,13 +86,10 @@ def replay(patches, prepared, *, mode):
             mode=mode,
             codes=array_identity(encoding.codes),
             steps=array_identity(encoding.steps),
-            centers=array_identity(encoding.centers),
             current_range_values=encoding.codes.size,
-            actual_encoding_values=encoding.codes.size,
-            source_header_logical_bytes=encoding.steps.size * 5,
-            source_header_reference_bytes=encoding.steps.size * 6,
+            **statistics,
         )
-        for first, encoding in encodings.items()
+        for first, (encoding, statistics) in encodings.items()
     )
     work = dict(
         scalar_inverse_additions=0,
@@ -77,26 +104,38 @@ def replay(patches, prepared, *, mode):
             "source_header_reference_bytes",
         ):
             work[key] = work.get(key, 0) + row[key]
+        work["source_sparse_count_and_entry_bytes"] = work.get(
+            "source_sparse_count_and_entry_bytes", 0
+        ) + row.get("source_sparse_count_and_entry_bytes", 0)
     output = np.empty((len(patches), base.outputs, 4, 4), np.float32)
     for panel in range(0, base.outputs, 128):
         outputs = min(128, base.outputs - panel)
         collector = ColumnScatter(
             groups=len(encodings), windows=windows, outputs=outputs
         )
-        for group, (first, encoding) in enumerate(encodings.items()):
+        for group, (first, (encoding, _)) in enumerate(encodings.items()):
             for column in range(4):
                 values = np.empty((4, windows, outputs), np.float32)
                 for coordinate in range(4):
                     plane = 4 * coordinate + column
                     bank = base.banks[panel, first, plane]
-                    result = affine(
-                        encoding.codes[plane],
-                        encoding.centers[plane],
-                        encoding.steps[plane],
-                        bank.codes.T.astype(np.int8),
-                        bank.steps,
-                        prepared.sums[panel, first, plane],
-                    )
+                    weights = bank.codes.T.astype(np.int8)
+                    if mode == "zero-point8":
+                        result = affine(
+                            encoding.codes[plane],
+                            encoding.centers[plane],
+                            encoding.steps[plane],
+                            weights,
+                            bank.steps,
+                            prepared.sums[panel, first, plane],
+                        )
+                    else:
+                        result = sparse_refinement(
+                            encoding.codes[plane],
+                            encoding.steps[plane],
+                            weights,
+                            bank.steps,
+                        )
                     values[coordinate] = result.partial
                     for key, value in result.work.items():
                         work[key] = work.get(key, 0) + value
