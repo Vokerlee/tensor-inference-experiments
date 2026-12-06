@@ -1,0 +1,1162 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206/report.json.gz",
+      "source_sha256": "789d2d7a1ca1875ef6308b210c19a1bd7d82b61c21879d83107be745edc89318",
+      "payload_sha256": "789d2d7a1ca1875ef6308b210c19a1bd7d82b61c21879d83107be745edc89318",
+      "archive_sha256": "a9c21b3d5945e3ad78029d44df9e524ce2317edf8cccf863189726dc8113ec46",
+      "source_bytes": 1071,
+      "payload_bytes": 1071,
+      "archive_bytes": 643,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "88673db3318db8e8d1540eec94f6ea04bd3f9710d2bb57fa1e12a8ec3d7f1271",
+      "payload_sha256": "88673db3318db8e8d1540eec94f6ea04bd3f9710d2bb57fa1e12a8ec3d7f1271",
+      "archive_sha256": "79f2481f36984fd5a50161d57b9ebfcf7383eb22aa46a2adae96abd4b679a872",
+      "source_bytes": 1082,
+      "payload_bytes": 1082,
+      "archive_bytes": 653,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-metadata-exponent-only-p5-all-writer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-metadata-exponent-only-p5-all-writer-256-20261206/report.json.gz",
+      "source_sha256": "8e7f2c78ff9643307ce1cb0000ca9d22c373446e6c5799ed585aed63bb511b5b",
+      "payload_sha256": "8e7f2c78ff9643307ce1cb0000ca9d22c373446e6c5799ed585aed63bb511b5b",
+      "archive_sha256": "f4073caa8a976de7ed5e2fb3a1a90a9cf21c4b463be3ba8ad6ce8cfe4afb20c6",
+      "source_bytes": 1069,
+      "payload_bytes": 1069,
+      "archive_bytes": 644,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-metadata-exponent-only-p5-all-writer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-metadata-exponent-only-p5-all-writer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "6be8f6753030938dfb0fa1b35dc74c9ddc3c1612b5e78efe6615bc8f726d7828",
+      "payload_sha256": "6be8f6753030938dfb0fa1b35dc74c9ddc3c1612b5e78efe6615bc8f726d7828",
+      "archive_sha256": "c69453a94041ef8aea8860049dc49c52eca1bcb015dc00abaa256bbeb6e73e10",
+      "source_bytes": 1080,
+      "payload_bytes": 1080,
+      "archive_bytes": 651,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-metadata-exponent-only-p5-eligible-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-metadata-exponent-only-p5-eligible-consumer-256-20261206/report.json.gz",
+      "source_sha256": "72a10ec8313387e54f3220388c35b551d8e3e08f293901673d6da5a8d9f9a303",
+      "payload_sha256": "72a10ec8313387e54f3220388c35b551d8e3e08f293901673d6da5a8d9f9a303",
+      "archive_sha256": "bd5856db2ac01cad0460aeddc66df55375711ef1270af900c9f997522bdf7bff",
+      "source_bytes": 1075,
+      "payload_bytes": 1075,
+      "archive_bytes": 648,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-metadata-exponent-only-p5-eligible-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-metadata-exponent-only-p5-eligible-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "b18fbd884374b3c6f0dc2b563ff1e80e437ffa6ba3a004f4df460efad2047822",
+      "payload_sha256": "b18fbd884374b3c6f0dc2b563ff1e80e437ffa6ba3a004f4df460efad2047822",
+      "archive_sha256": "d01169e7678de35d2b12fe6485521ca6fdec7536b59b7dc841735541abe15054",
+      "source_bytes": 1086,
+      "payload_bytes": 1086,
+      "archive_bytes": 654,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-metadata-exponent-only-p5-eligible-writer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-metadata-exponent-only-p5-eligible-writer-256-20261206/report.json.gz",
+      "source_sha256": "b9214f1fd6394e9e01c19442fd4a623296370b6099a85bad2b5b6434dcaebfa3",
+      "payload_sha256": "b9214f1fd6394e9e01c19442fd4a623296370b6099a85bad2b5b6434dcaebfa3",
+      "archive_sha256": "b92685bf2cba36b5483160ac6f3b5313f5c8724c38c40355b2028d182135db78",
+      "source_bytes": 1073,
+      "payload_bytes": 1073,
+      "archive_bytes": 647,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-metadata-exponent-only-p5-eligible-writer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-metadata-exponent-only-p5-eligible-writer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "7598fe2382e370f3233f768a722958f8b88aaf3f4cfd6ebe5c4524a8892f2a7f",
+      "payload_sha256": "7598fe2382e370f3233f768a722958f8b88aaf3f4cfd6ebe5c4524a8892f2a7f",
+      "archive_sha256": "68d1765df2c4bb25bed2de0e19ea0e659edef9deb7f1231f7f6ae38352f87093",
+      "source_bytes": 1084,
+      "payload_bytes": 1084,
+      "archive_bytes": 653,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-metadata-exponent-only-p5-shared-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-metadata-exponent-only-p5-shared-consumer-256-20261206/report.json.gz",
+      "source_sha256": "e96e221b13cba1c2ba843f81699473a19edf266095d63bf8ab1adecc2ca0e072",
+      "payload_sha256": "e96e221b13cba1c2ba843f81699473a19edf266095d63bf8ab1adecc2ca0e072",
+      "archive_sha256": "51171884c91177f62fa542156ee2c6f6860c956d61c85a6c92519c0a82f1a1b0",
+      "source_bytes": 1073,
+      "payload_bytes": 1073,
+      "archive_bytes": 644,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-metadata-exponent-only-p5-shared-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-metadata-exponent-only-p5-shared-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "7b1dc8ff812be2c8d6192d85a455abfb530621dbfbb9327eb8ddb28b69d99f7b",
+      "payload_sha256": "7b1dc8ff812be2c8d6192d85a455abfb530621dbfbb9327eb8ddb28b69d99f7b",
+      "archive_sha256": "98e1d5dd3f9287738737fc359a9e0db4d0656e74469361b9e9cc7eade2017b53",
+      "source_bytes": 1084,
+      "payload_bytes": 1084,
+      "archive_bytes": 652,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-exponent-only-p5-all-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-exponent-only-p5-all-consumer-256-20261206/report.json.gz",
+      "source_sha256": "85d38aad984e175fad420c505384335a086696683e76bcc4789226e2e76ccda2",
+      "payload_sha256": "85d38aad984e175fad420c505384335a086696683e76bcc4789226e2e76ccda2",
+      "archive_sha256": "71cad128570ca6e078bfebfafc041b66ba8e3a38971e1941fd69078452fffb75",
+      "source_bytes": 993,
+      "payload_bytes": 993,
+      "archive_bytes": 606,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-exponent-only-p5-all-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-exponent-only-p5-all-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "da15540ed655dd97bac9f0e3442276b3aabb73149be35e23e4b2aa4405ed0613",
+      "payload_sha256": "da15540ed655dd97bac9f0e3442276b3aabb73149be35e23e4b2aa4405ed0613",
+      "archive_sha256": "76b9c3ab71890202da1f940e0d1ce9753bee0dcf8577b6c0fa23f1ef7ab6aa95",
+      "source_bytes": 1004,
+      "payload_bytes": 1004,
+      "archive_bytes": 613,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-exponent-only-p5-all-writer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-exponent-only-p5-all-writer-256-20261206/report.json.gz",
+      "source_sha256": "b339ff0ddbbeebae99dfc3d62db7e6e867184b5c6cd487787d981e0f22945bab",
+      "payload_sha256": "b339ff0ddbbeebae99dfc3d62db7e6e867184b5c6cd487787d981e0f22945bab",
+      "archive_sha256": "de4c245faac73fd4e22692e266e1c430d13670dfac91be962dc949a8b3e2b9bd",
+      "source_bytes": 992,
+      "payload_bytes": 992,
+      "archive_bytes": 607,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-exponent-only-p5-all-writer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-exponent-only-p5-all-writer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "e0e2fbbe14445a3941041a3fafceff687151887faf4d7ea8da5095e0589f29c6",
+      "payload_sha256": "e0e2fbbe14445a3941041a3fafceff687151887faf4d7ea8da5095e0589f29c6",
+      "archive_sha256": "f3b34ecd05a323f3f6ebdc72f7b0c8fb476eccdc235f5a894129feffe8918fa4",
+      "source_bytes": 1003,
+      "payload_bytes": 1003,
+      "archive_bytes": 613,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-exponent-only-p5-eligible-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-exponent-only-p5-eligible-consumer-256-20261206/report.json.gz",
+      "source_sha256": "d3cd0f9c18cace52fd46156d6bee8332c7a247b8c8cb86030192d3a2b8acd941",
+      "payload_sha256": "d3cd0f9c18cace52fd46156d6bee8332c7a247b8c8cb86030192d3a2b8acd941",
+      "archive_sha256": "e838136bd29a211feef9c10c640911fdf495b89582599c3fa548a735f22173bb",
+      "source_bytes": 997,
+      "payload_bytes": 997,
+      "archive_bytes": 607,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-exponent-only-p5-eligible-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-exponent-only-p5-eligible-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "c2ba6d3d0282121436549cc41e5cd33b1e8ef7da9042b27fba652acb94f2dac6",
+      "payload_sha256": "c2ba6d3d0282121436549cc41e5cd33b1e8ef7da9042b27fba652acb94f2dac6",
+      "archive_sha256": "86254dee344a08fb1a4202f3ac85f293130b60bc770c56bfc27955dd6cfcc748",
+      "source_bytes": 1008,
+      "payload_bytes": 1008,
+      "archive_bytes": 614,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-exponent-only-p5-eligible-writer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-exponent-only-p5-eligible-writer-256-20261206/report.json.gz",
+      "source_sha256": "bc2c2cf5d813354d93e9047310eb95c18ecfc7a297b3d6ab5dafd8696e305319",
+      "payload_sha256": "bc2c2cf5d813354d93e9047310eb95c18ecfc7a297b3d6ab5dafd8696e305319",
+      "archive_sha256": "1ac848c3119f224bd31491912fea58c5521ced343db88f3a39ac37079b455aa5",
+      "source_bytes": 996,
+      "payload_bytes": 996,
+      "archive_bytes": 610,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-exponent-only-p5-eligible-writer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-exponent-only-p5-eligible-writer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "b25079084719d82de6a0257fa843b3b394a028d286f3817c402b66509145f04b",
+      "payload_sha256": "b25079084719d82de6a0257fa843b3b394a028d286f3817c402b66509145f04b",
+      "archive_sha256": "f6ea7c18974622d9785fbc90b88587e488d9750e23bdbe1caa6a1b5555b69eee",
+      "source_bytes": 1007,
+      "payload_bytes": 1007,
+      "archive_bytes": 617,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-exponent-only-p5-shared-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-exponent-only-p5-shared-consumer-256-20261206/report.json.gz",
+      "source_sha256": "f1c0b6477332a1ecb6f1479e01fdcd09a334a8d0e2af3b4d04e7da6844e713db",
+      "payload_sha256": "f1c0b6477332a1ecb6f1479e01fdcd09a334a8d0e2af3b4d04e7da6844e713db",
+      "archive_sha256": "a5d4bd3a469f1a5efe25aa47963973660e913055e61f0c28961405e3a84d73e9",
+      "source_bytes": 995,
+      "payload_bytes": 995,
+      "archive_bytes": 604,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-exponent-only-p5-shared-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-exponent-only-p5-shared-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "7193535e097e85865cbc0beeef41e5338f7c8f2c78e80fb5d3d970bbfa2d088a",
+      "payload_sha256": "7193535e097e85865cbc0beeef41e5338f7c8f2c78e80fb5d3d970bbfa2d088a",
+      "archive_sha256": "cffc786627738bd81caf610347dcf4f50a7735f64d9ccf908c661e726e4f514c",
+      "source_bytes": 1006,
+      "payload_bytes": 1006,
+      "archive_bytes": 612,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-fixed-h1-all-consumer-128-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-fixed-h1-all-consumer-128-20261206/report.json.gz",
+      "source_sha256": "3754497240ff9ad902d93112661432712acf0694726cde6df1e58d084dfc971f",
+      "payload_sha256": "3754497240ff9ad902d93112661432712acf0694726cde6df1e58d084dfc971f",
+      "archive_sha256": "ca3630705a3cfabd2b85dcaed4d0974d8f923a84e52477fecae977db4fa60d78",
+      "source_bytes": 985,
+      "payload_bytes": 985,
+      "archive_bytes": 604,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-fixed-h1-all-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-fixed-h1-all-consumer-256-20261206/report.json.gz",
+      "source_sha256": "2ef9eb0dd51132e5a194e69eec61aa1fab7114324418e145a40dfccd77a9ced5",
+      "payload_sha256": "2ef9eb0dd51132e5a194e69eec61aa1fab7114324418e145a40dfccd77a9ced5",
+      "archive_sha256": "1b5ab9f6ea94eca5b240cdc29a890d3d0f9da414d6555476f2e6943a5bc095da",
+      "source_bytes": 985,
+      "payload_bytes": 985,
+      "archive_bytes": 603,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-fixed-h1-all-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-fixed-h1-all-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "bd58dcc158c81561428fed6ab3fa3bfb74eb519133d47685f2eeee01883e8d9c",
+      "payload_sha256": "bd58dcc158c81561428fed6ab3fa3bfb74eb519133d47685f2eeee01883e8d9c",
+      "archive_sha256": "dfdc219aafc377bd728b48ba59ab0de5475cb4954c5f2bcd5232bf39b0c09798",
+      "source_bytes": 996,
+      "payload_bytes": 996,
+      "archive_bytes": 607,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-fixed-h1-all-writer-128-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-fixed-h1-all-writer-128-20261206/report.json.gz",
+      "source_sha256": "2b31404cadf0dbe91de4d26dad047a16fa7a44253ff2087e6d28896aaf4cb6e3",
+      "payload_sha256": "2b31404cadf0dbe91de4d26dad047a16fa7a44253ff2087e6d28896aaf4cb6e3",
+      "archive_sha256": "dfa0166960f63f3fbe620af9d0cdd94b7604c2427e2017a5a0cdd1772d2dda45",
+      "source_bytes": 983,
+      "payload_bytes": 983,
+      "archive_bytes": 603,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-fixed-h1-all-writer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-fixed-h1-all-writer-256-20261206/report.json.gz",
+      "source_sha256": "511b9a37994f1b0a3f3fc0df9616e68e01fce6d7af55a8f1c0a3c7cddd42869b",
+      "payload_sha256": "511b9a37994f1b0a3f3fc0df9616e68e01fce6d7af55a8f1c0a3c7cddd42869b",
+      "archive_sha256": "108f5801477e342c027070b1cc2f7c9b05d75d662533639d03337e756d2b1baa",
+      "source_bytes": 984,
+      "payload_bytes": 984,
+      "archive_bytes": 602,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-fixed-h1-all-writer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-fixed-h1-all-writer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "f006c7c2dbac101c4db5bb195dde57d5b315bb211aaa80f5e6895a9a2085868c",
+      "payload_sha256": "f006c7c2dbac101c4db5bb195dde57d5b315bb211aaa80f5e6895a9a2085868c",
+      "archive_sha256": "de6772318c29ab4988ccce79761cfc4588ac4fc6a01337654256e82f3b05730e",
+      "source_bytes": 995,
+      "payload_bytes": 995,
+      "archive_bytes": 610,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-fixed-h1-eligible-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-fixed-h1-eligible-consumer-256-20261206/report.json.gz",
+      "source_sha256": "d6046ea9054031bc1a777337ab0fddbd720ee6aa841717ce0c39d80d7e43ab89",
+      "payload_sha256": "d6046ea9054031bc1a777337ab0fddbd720ee6aa841717ce0c39d80d7e43ab89",
+      "archive_sha256": "764c085221be9ab85c12441a931ee9452a99d23c4591b85dda3392d4b10ffc49",
+      "source_bytes": 989,
+      "payload_bytes": 989,
+      "archive_bytes": 604,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-fixed-h1-eligible-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-fixed-h1-eligible-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "e6cd0302b2af1fbee0caa27d7905078f75ccb5d8b30cc98abee38320ac54e514",
+      "payload_sha256": "e6cd0302b2af1fbee0caa27d7905078f75ccb5d8b30cc98abee38320ac54e514",
+      "archive_sha256": "0b098418560d79fec6a968c3bf1a58d3e8cdd5bcd502861a853b1648a64fa08f",
+      "source_bytes": 1000,
+      "payload_bytes": 1000,
+      "archive_bytes": 608,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-fixed-h1-eligible-writer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-fixed-h1-eligible-writer-256-20261206/report.json.gz",
+      "source_sha256": "3f5c1cffa43f56d8f589d2f749549fd099f185931859549500b577fb9460570b",
+      "payload_sha256": "3f5c1cffa43f56d8f589d2f749549fd099f185931859549500b577fb9460570b",
+      "archive_sha256": "77ff573d036b440699891425c6f255325da3e5d1a6a4e9d4171b4e642211ce89",
+      "source_bytes": 988,
+      "payload_bytes": 988,
+      "archive_bytes": 606,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-fixed-h1-eligible-writer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-fixed-h1-eligible-writer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "d82c922eb2ca106cc478dbdcedf71a56987c2b7bafc71c116835506fd878acaf",
+      "payload_sha256": "d82c922eb2ca106cc478dbdcedf71a56987c2b7bafc71c116835506fd878acaf",
+      "archive_sha256": "b079ea8bbf9eab261bef9c38c2a9e489ddf31a48f3285145f6299335608ff488",
+      "source_bytes": 999,
+      "payload_bytes": 999,
+      "archive_bytes": 614,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-fixed-h1-shared-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-fixed-h1-shared-consumer-256-20261206/report.json.gz",
+      "source_sha256": "99716e04b7722de22a37e4f000a0ba24dd78625395d4415caed75dff54955635",
+      "payload_sha256": "99716e04b7722de22a37e4f000a0ba24dd78625395d4415caed75dff54955635",
+      "archive_sha256": "4fa83a552837b421e3477a68ab790e07458576d45ee3aee94827fc4fcf5ad005",
+      "source_bytes": 987,
+      "payload_bytes": 987,
+      "archive_bytes": 602,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-ownership-fixed-h1-shared-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-ownership-fixed-h1-shared-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "63ec2eaa3c1ebabe4afeee94e45945276779a4039e7f7de1eafae335e88797c5",
+      "payload_sha256": "63ec2eaa3c1ebabe4afeee94e45945276779a4039e7f7de1eafae335e88797c5",
+      "archive_sha256": "5376e422437f350ab079c1c820f1aab36db49153c60096d170576f8d3de712f0",
+      "source_bytes": 998,
+      "payload_bytes": 998,
+      "archive_bytes": 606,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-exponent-only-p5-all-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-exponent-only-p5-all-consumer-256-20261206/report.json.gz",
+      "source_sha256": "20f63b3b2f998d7966be69258614a92aa52bd7b2fb9f775df04f00c4b0fd82e6",
+      "payload_sha256": "20f63b3b2f998d7966be69258614a92aa52bd7b2fb9f775df04f00c4b0fd82e6",
+      "archive_sha256": "2102543ac139a7ce32d232fa0ed7ac0039f1fdb7f78527a51e07222c7ea512d5",
+      "source_bytes": 944,
+      "payload_bytes": 944,
+      "archive_bytes": 594,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-exponent-only-p5-all-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-exponent-only-p5-all-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "2066303db4b326e56803c2e5d1ee45eaf0ff0ba390d5415a216180db1308fda1",
+      "payload_sha256": "2066303db4b326e56803c2e5d1ee45eaf0ff0ba390d5415a216180db1308fda1",
+      "archive_sha256": "bc0f180a94be6958ca31ba488ac79e56cafc1110e3bd8f445bd8dcfd1e87f7eb",
+      "source_bytes": 955,
+      "payload_bytes": 955,
+      "archive_bytes": 600,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-exponent-only-p5-all-writer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-exponent-only-p5-all-writer-256-20261206/report.json.gz",
+      "source_sha256": "18a87e9b396421e8b3794915230ffaf9286b7f95f789c25cf1f643800540fde5",
+      "payload_sha256": "18a87e9b396421e8b3794915230ffaf9286b7f95f789c25cf1f643800540fde5",
+      "archive_sha256": "32083abffe1a6778f192c0801c6898dea4c21ed6e10664a5c6705b6eedbc37bf",
+      "source_bytes": 942,
+      "payload_bytes": 942,
+      "archive_bytes": 592,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-exponent-only-p5-all-writer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-exponent-only-p5-all-writer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "2b45ff384fb18ec827c860809234b264bf59ebf56ce30b400a5c9df87d4496ae",
+      "payload_sha256": "2b45ff384fb18ec827c860809234b264bf59ebf56ce30b400a5c9df87d4496ae",
+      "archive_sha256": "18354ffaa62360bfcdf66d3d938bd21854f44fecae82b1501ca8d6de9b54e0af",
+      "source_bytes": 953,
+      "payload_bytes": 953,
+      "archive_bytes": 600,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-exponent-only-p5-eligible-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-exponent-only-p5-eligible-consumer-256-20261206/report.json.gz",
+      "source_sha256": "e3876e798fa5b79ed572a39d800b4c4d76858489eacde6c4343aa36fb56d7f51",
+      "payload_sha256": "e3876e798fa5b79ed572a39d800b4c4d76858489eacde6c4343aa36fb56d7f51",
+      "archive_sha256": "3eff98f7592f3bc63207a9620720070305c328d88a4e8fbf0ac2abe019a13382",
+      "source_bytes": 949,
+      "payload_bytes": 949,
+      "archive_bytes": 597,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-exponent-only-p5-eligible-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-exponent-only-p5-eligible-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "0e96b4218be543210e03bfcbb708f1a05d2620a06d2bcbc516a169e3eef54046",
+      "payload_sha256": "0e96b4218be543210e03bfcbb708f1a05d2620a06d2bcbc516a169e3eef54046",
+      "archive_sha256": "6a45b910f2fc28408c0a7563fdaa1af1c2f4af68fa5a7164aba44d29a72786b0",
+      "source_bytes": 960,
+      "payload_bytes": 960,
+      "archive_bytes": 604,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-exponent-only-p5-eligible-writer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-exponent-only-p5-eligible-writer-256-20261206/report.json.gz",
+      "source_sha256": "ea50dbb0d07887bff0a6e37a938d1425bad51b71b3fc784cead431781a1f7c52",
+      "payload_sha256": "ea50dbb0d07887bff0a6e37a938d1425bad51b71b3fc784cead431781a1f7c52",
+      "archive_sha256": "95302c0d61741e816ebbca44bd7f291f026a324faf327b019e95c939d9cc24f4",
+      "source_bytes": 947,
+      "payload_bytes": 947,
+      "archive_bytes": 596,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-exponent-only-p5-eligible-writer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-exponent-only-p5-eligible-writer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "515c9ae13d1a23a0aea0e3e24eb5a9b48a36884401bcf6b3e4dc0f5018085764",
+      "payload_sha256": "515c9ae13d1a23a0aea0e3e24eb5a9b48a36884401bcf6b3e4dc0f5018085764",
+      "archive_sha256": "9db3dbe90b9bd93585aa79d7e30183e1226f0e0992fa85115008e4bd54ce58b0",
+      "source_bytes": 958,
+      "payload_bytes": 958,
+      "archive_bytes": 604,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-exponent-only-p5-shared-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-exponent-only-p5-shared-consumer-256-20261206/report.json.gz",
+      "source_sha256": "402837036c6e9ff402e5e1d1103a6ffbc0c0e128af7ff3d485605c7140d261f3",
+      "payload_sha256": "402837036c6e9ff402e5e1d1103a6ffbc0c0e128af7ff3d485605c7140d261f3",
+      "archive_sha256": "ee2eb18a0afcec94e5f125cac71906e1ddf2186a08a7a6de458468120c50941d",
+      "source_bytes": 947,
+      "payload_bytes": 947,
+      "archive_bytes": 596,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-exponent-only-p5-shared-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-exponent-only-p5-shared-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "41ba1215afbebadabb9f661863705c4ad9d27ba9bde3687fc72bdccad10cf81c",
+      "payload_sha256": "41ba1215afbebadabb9f661863705c4ad9d27ba9bde3687fc72bdccad10cf81c",
+      "archive_sha256": "4b89a082d70bb0f94ddb4ba6fab20f4fe7ec5ba49c52796657ebf4ef274efe48",
+      "source_bytes": 958,
+      "payload_bytes": 958,
+      "archive_bytes": 602,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-fixed-h1-all-consumer-128-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-fixed-h1-all-consumer-128-20261206/report.json.gz",
+      "source_sha256": "6a78f12f789fdf2f63915aa42d1def2a6fa71860fd50ef972617e0291297f14f",
+      "payload_sha256": "6a78f12f789fdf2f63915aa42d1def2a6fa71860fd50ef972617e0291297f14f",
+      "archive_sha256": "b01e4f990d27af318838f253dbb2a19807dbadcf73fca82fd515b8726cc6950b",
+      "source_bytes": 935,
+      "payload_bytes": 935,
+      "archive_bytes": 587,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-fixed-h1-all-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-fixed-h1-all-consumer-256-20261206/report.json.gz",
+      "source_sha256": "1d5611b9e3f4be9104b48f123cf6715b89e4874604dbb7649c7dd67fb9ed3d96",
+      "payload_sha256": "1d5611b9e3f4be9104b48f123cf6715b89e4874604dbb7649c7dd67fb9ed3d96",
+      "archive_sha256": "8a1a28c1c7cdd066efad25e3bc04f77895df5868f26c6b6b92c43b3d814d78bd",
+      "source_bytes": 936,
+      "payload_bytes": 936,
+      "archive_bytes": 590,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-fixed-h1-all-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-fixed-h1-all-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "26cd6293acd4e406c2bc40111def99f058835e3d3e1ac2b956c5b83ef2c9b0e4",
+      "payload_sha256": "26cd6293acd4e406c2bc40111def99f058835e3d3e1ac2b956c5b83ef2c9b0e4",
+      "archive_sha256": "60016159944b34e943fa267033f3393914b41919d2d6355ab30083fec6f38419",
+      "source_bytes": 947,
+      "payload_bytes": 947,
+      "archive_bytes": 596,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-fixed-h1-all-writer-128-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-fixed-h1-all-writer-128-20261206/report.json.gz",
+      "source_sha256": "bf1e494eadc77b6e4f9257820d5e2bf4fa6127c30655b1b265433e16032549b0",
+      "payload_sha256": "bf1e494eadc77b6e4f9257820d5e2bf4fa6127c30655b1b265433e16032549b0",
+      "archive_sha256": "bee1dd9170b5430f7cb8d9a82c15d39a36ce19df3b6dcd8f53d4323cb174c789",
+      "source_bytes": 933,
+      "payload_bytes": 933,
+      "archive_bytes": 587,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-fixed-h1-all-writer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-fixed-h1-all-writer-256-20261206/report.json.gz",
+      "source_sha256": "94ab28f33561a395fe6c20cb7a555ec229cd33cd5ddcc1e3f89031c25b896521",
+      "payload_sha256": "94ab28f33561a395fe6c20cb7a555ec229cd33cd5ddcc1e3f89031c25b896521",
+      "archive_sha256": "1c582753edade299364ee7e924cefe3cf2a04df33c3023ba8411b83cc089b660",
+      "source_bytes": 934,
+      "payload_bytes": 934,
+      "archive_bytes": 589,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-fixed-h1-all-writer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-fixed-h1-all-writer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "56a1ca8e44c6a0dc8e65bcb13324494e7d4edb0b103e2b06d4626ec30e7b453b",
+      "payload_sha256": "56a1ca8e44c6a0dc8e65bcb13324494e7d4edb0b103e2b06d4626ec30e7b453b",
+      "archive_sha256": "108879a14fe1567560b243c058635c2ae4a6f0e199faabf89a782d00b9b0c996",
+      "source_bytes": 945,
+      "payload_bytes": 945,
+      "archive_bytes": 596,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-fixed-h1-eligible-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-fixed-h1-eligible-consumer-256-20261206/report.json.gz",
+      "source_sha256": "686c29ceaf16d4ec22a42537f95f222cc138b9f0de72aa66fa2d7b8f8be08a29",
+      "payload_sha256": "686c29ceaf16d4ec22a42537f95f222cc138b9f0de72aa66fa2d7b8f8be08a29",
+      "archive_sha256": "a6ce08393fb0acff78b5b2e6e50f9933f518d524e3234952cda0276f90778001",
+      "source_bytes": 941,
+      "payload_bytes": 941,
+      "archive_bytes": 593,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-fixed-h1-eligible-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-fixed-h1-eligible-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "1836dca02241770ee8fd143f0d5f0b64791bdc6d9ba3285d18a08c083444a240",
+      "payload_sha256": "1836dca02241770ee8fd143f0d5f0b64791bdc6d9ba3285d18a08c083444a240",
+      "archive_sha256": "cfddf06a34deed64a7a46c97725061af1decfe6044b0723571c3d43030be05a4",
+      "source_bytes": 952,
+      "payload_bytes": 952,
+      "archive_bytes": 599,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-fixed-h1-eligible-writer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-fixed-h1-eligible-writer-256-20261206/report.json.gz",
+      "source_sha256": "6605392263d1b8cbb05347def11b59030c3bc9a3b1a9a6df97d12e0958f03ce9",
+      "payload_sha256": "6605392263d1b8cbb05347def11b59030c3bc9a3b1a9a6df97d12e0958f03ce9",
+      "archive_sha256": "0faea5371d1e31a8c6759db40b6a953ef461f363e7526e9c9735c528d7b81edb",
+      "source_bytes": 939,
+      "payload_bytes": 939,
+      "archive_bytes": 591,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-fixed-h1-eligible-writer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-fixed-h1-eligible-writer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "26f49104c78f7d21269928ce6aaa84c8e52b30d2c2af52358ef97f314857cf77",
+      "payload_sha256": "26f49104c78f7d21269928ce6aaa84c8e52b30d2c2af52358ef97f314857cf77",
+      "archive_sha256": "ce6ed2289c5658a9476a0c2957b2dfc174b6c47a507cc0429d09efcbcd0b4e08",
+      "source_bytes": 950,
+      "payload_bytes": 950,
+      "archive_bytes": 600,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-fixed-h1-shared-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-fixed-h1-shared-consumer-256-20261206/report.json.gz",
+      "source_sha256": "5adbca1c6f1e14fd5a0de718be5a372030401a980b95edbc28fd732628621269",
+      "payload_sha256": "5adbca1c6f1e14fd5a0de718be5a372030401a980b95edbc28fd732628621269",
+      "archive_sha256": "f82e2a3073a5d0e081760f0e44563dea3c8a77506f4dcd291649a606b7252be6",
+      "source_bytes": 939,
+      "payload_bytes": 939,
+      "archive_bytes": 592,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-audit-quality-fixed-h1-shared-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-audit-quality-fixed-h1-shared-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "080a19df648facb548066bcae48dd2c0f0bb3584fd523abd0039d4c149c85dfb",
+      "payload_sha256": "080a19df648facb548066bcae48dd2c0f0bb3584fd523abd0039d4c149c85dfb",
+      "archive_sha256": "33ff6c98ee7293815c16fdd5f156c5a065e3d8116c3cae36ac170b79fa9eb9e3",
+      "source_bytes": 950,
+      "payload_bytes": 950,
+      "archive_bytes": 598,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e977017031c76fc8b092187047ba9956fa22184",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206/report.json.gz",
+      "source_sha256": "3b31523f93b28c6a4013d23242a7c99b02225c72487fcefc7f5324cc9e925db1",
+      "payload_sha256": "3b31523f93b28c6a4013d23242a7c99b02225c72487fcefc7f5324cc9e925db1",
+      "archive_sha256": "83572a6dde60f963719875f5b12729fceb7d32ae33dbab906cba41b576c4d18e",
+      "source_bytes": 11001178,
+      "payload_bytes": 11001178,
+      "archive_bytes": 446353,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "028a7c16e70cdbaabdd09e395e45672b4d33b4ca7b1ab5de72f6b88bfb4aae3f",
+      "payload_sha256": "028a7c16e70cdbaabdd09e395e45672b4d33b4ca7b1ab5de72f6b88bfb4aae3f",
+      "archive_sha256": "8f2a937ff4e90eef2bd0b9f67b2d4c2b272f4e8d226d88936a26c2682b3594d3",
+      "source_bytes": 10993220,
+      "payload_bytes": 10993220,
+      "archive_bytes": 441103,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-all-writer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-writer-256-20261206/report.json.gz",
+      "source_sha256": "f2ebe80467d21f62893f7bdbeb7dfd332b402e9ed66feeb1ea958db20644e1d2",
+      "payload_sha256": "f2ebe80467d21f62893f7bdbeb7dfd332b402e9ed66feeb1ea958db20644e1d2",
+      "archive_sha256": "c0290880c7352e352a6e81e161f41b4bf7b626a01ca95e726cd837b910687dfb",
+      "source_bytes": 11002552,
+      "payload_bytes": 11002552,
+      "archive_bytes": 445053,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-all-writer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-writer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "3c3d237ac94b1fc1994ee1a1c9606acfc2e6e03c44f6326133c07221bbd14ea5",
+      "payload_sha256": "3c3d237ac94b1fc1994ee1a1c9606acfc2e6e03c44f6326133c07221bbd14ea5",
+      "archive_sha256": "890eefe25afaa39045d7ff9431a1d4663a98be17d8c92a7b11e6dff2f324ec65",
+      "source_bytes": 10994595,
+      "payload_bytes": 10994595,
+      "archive_bytes": 439809,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-eligible-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-exponent-only-p5-eligible-consumer-256-20261206/report.json.gz",
+      "source_sha256": "2ce22ce959507dbe6cb876c2b8335bfcd82ad4e4179434f44675e1bd189ead73",
+      "payload_sha256": "2ce22ce959507dbe6cb876c2b8335bfcd82ad4e4179434f44675e1bd189ead73",
+      "archive_sha256": "dc224c3d7424ea1e42ff7e4db06da45c572b5739a2e7b30086e1510b495ac81b",
+      "source_bytes": 5697954,
+      "payload_bytes": 5697954,
+      "archive_bytes": 240621,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-eligible-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-exponent-only-p5-eligible-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "27c27f2763c658126b0434a835c5a3b569d812f2457e66f4e2f918a4a5e0dd19",
+      "payload_sha256": "27c27f2763c658126b0434a835c5a3b569d812f2457e66f4e2f918a4a5e0dd19",
+      "archive_sha256": "b2803fd8c177d3ff2014c6641859c794169892eb24a89f3fd133d2dd9dd8d425",
+      "source_bytes": 5694233,
+      "payload_bytes": 5694233,
+      "archive_bytes": 232509,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-eligible-writer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-exponent-only-p5-eligible-writer-256-20261206/report.json.gz",
+      "source_sha256": "36a91d2ec83d6f781b7b033356cbb9624aa3bc70ee1b6b3d4fee71b18b23317c",
+      "payload_sha256": "36a91d2ec83d6f781b7b033356cbb9624aa3bc70ee1b6b3d4fee71b18b23317c",
+      "archive_sha256": "a74228414be8987449f88824c30fda21d1378cc8de4d8a85975eeb4d255fbc8c",
+      "source_bytes": 5686062,
+      "payload_bytes": 5686062,
+      "archive_bytes": 238991,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-eligible-writer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-exponent-only-p5-eligible-writer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "9f212803d7038794d9b6ec076f8c666a3eb8889f9b8cef7db8d692ee9a5c031a",
+      "payload_sha256": "9f212803d7038794d9b6ec076f8c666a3eb8889f9b8cef7db8d692ee9a5c031a",
+      "archive_sha256": "71a219b34d66e0e250d99d598bbeb80700df73bc59974ae0ee15becf1dfa37a3",
+      "source_bytes": 5682352,
+      "payload_bytes": 5682352,
+      "archive_bytes": 230893,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-shared-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-exponent-only-p5-shared-consumer-256-20261206/report.json.gz",
+      "source_sha256": "8c50e732dc8acedc2a9620fb0e675e7dd043be4344c4f563cf097ea41383b378",
+      "payload_sha256": "8c50e732dc8acedc2a9620fb0e675e7dd043be4344c4f563cf097ea41383b378",
+      "archive_sha256": "8646bde329e9950ba573883a0a5aa4932b7571c4e43760f07b6d19141a02944d",
+      "source_bytes": 5694181,
+      "payload_bytes": 5694181,
+      "archive_bytes": 231581,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-shared-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-exponent-only-p5-shared-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "ddf08f0a8380c9266ac760784f9178e06b4b688f8ab6c68029feb70019ee9b4a",
+      "payload_sha256": "ddf08f0a8380c9266ac760784f9178e06b4b688f8ab6c68029feb70019ee9b4a",
+      "archive_sha256": "a03ec69f65d47d59fcee4d5ce6bc61edc9cf1675b1b5d6c3c916a953c70b029a",
+      "source_bytes": 5689960,
+      "payload_bytes": 5689960,
+      "archive_bytes": 235000,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-all-consumer-128-20261206/report.json",
+      "archive": "cpu-sana-owned-fixed-h1-all-consumer-128-20261206/report.json.gz",
+      "source_sha256": "5ca28b1eaf74e76d2cf8d2d8e841dea9dace9373bc1bf55b63ebb1c7a3c012b3",
+      "payload_sha256": "5ca28b1eaf74e76d2cf8d2d8e841dea9dace9373bc1bf55b63ebb1c7a3c012b3",
+      "archive_sha256": "a4e5e468b4b4655785cadc1ccffa254504e93e79cd3a8b69e18cb5e4777153e7",
+      "source_bytes": 212733,
+      "payload_bytes": 212733,
+      "archive_bytes": 16145,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-all-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-fixed-h1-all-consumer-256-20261206/report.json.gz",
+      "source_sha256": "d96c45b2b9af7ddd3092ad27a7152d68d94edff7f0899c4674f8fbfbd904226d",
+      "payload_sha256": "d96c45b2b9af7ddd3092ad27a7152d68d94edff7f0899c4674f8fbfbd904226d",
+      "archive_sha256": "8941df0a991a17d679559a90b312c084fbf9b588ac9477474a1a8813658a7f76",
+      "source_bytes": 755504,
+      "payload_bytes": 755504,
+      "archive_bytes": 44575,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-all-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-fixed-h1-all-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "f514b4bf401b1533b884602184adc2a05eef8e77fa0686361a0cc4187ddca226",
+      "payload_sha256": "f514b4bf401b1533b884602184adc2a05eef8e77fa0686361a0cc4187ddca226",
+      "archive_sha256": "072cb2d092b74c6e6c8605cb0048a4d6e4556a98bd9afc0e04ae9762231c1b7f",
+      "source_bytes": 754702,
+      "payload_bytes": 754702,
+      "archive_bytes": 44636,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-all-writer-128-20261206/report.json",
+      "archive": "cpu-sana-owned-fixed-h1-all-writer-128-20261206/report.json.gz",
+      "source_sha256": "8d101d856fcbc6ee721572ead24260ba9254b551850f8085c905a4f2c7db362b",
+      "payload_sha256": "8d101d856fcbc6ee721572ead24260ba9254b551850f8085c905a4f2c7db362b",
+      "archive_sha256": "00e32173c146f26996125dc18c1f9d4496d5c225f8e9592ecbe31a36699c8081",
+      "source_bytes": 223898,
+      "payload_bytes": 223898,
+      "archive_bytes": 17036,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-all-writer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-fixed-h1-all-writer-256-20261206/report.json.gz",
+      "source_sha256": "c744fea958b9a362af421f793d2e9207d542ab09d86f64de73f858cc3125d4ab",
+      "payload_sha256": "c744fea958b9a362af421f793d2e9207d542ab09d86f64de73f858cc3125d4ab",
+      "archive_sha256": "5df4dc198497f4742208444c59fd198293ef922e5ea33f516b16d8056e391a24",
+      "source_bytes": 756886,
+      "payload_bytes": 756886,
+      "archive_bytes": 43616,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-all-writer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-fixed-h1-all-writer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "93f7bb36b6b5fb359115b3dfbfdfff3c4fca1bf4a94567d984f7b47207109f07",
+      "payload_sha256": "93f7bb36b6b5fb359115b3dfbfdfff3c4fca1bf4a94567d984f7b47207109f07",
+      "archive_sha256": "b19a60a59e27fcf4066a48c14696748e1925b4d8d72457ac71b95bd08e36700b",
+      "source_bytes": 756084,
+      "payload_bytes": 756084,
+      "archive_bytes": 43667,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-eligible-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-fixed-h1-eligible-consumer-256-20261206/report.json.gz",
+      "source_sha256": "6619aae0d35d4819274f3e5c73e670526273f99cae3282a606b69172a6b76bd4",
+      "payload_sha256": "6619aae0d35d4819274f3e5c73e670526273f99cae3282a606b69172a6b76bd4",
+      "archive_sha256": "09af8b596b917ad2b982bdfa68b9a697b30e3f14def06b39521f044751a4c7c5",
+      "source_bytes": 572749,
+      "payload_bytes": 572749,
+      "archive_bytes": 35493,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-eligible-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-fixed-h1-eligible-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "ecbaf3686b8fd7bd1d0573d6351dcc20267be70b23bd8049e73dc5acc99ce1f5",
+      "payload_sha256": "ecbaf3686b8fd7bd1d0573d6351dcc20267be70b23bd8049e73dc5acc99ce1f5",
+      "archive_sha256": "52eac3ee5c09eb958d53492adb64771bcd3928a72210be8c8cab9c81da0b2e11",
+      "source_bytes": 572279,
+      "payload_bytes": 572279,
+      "archive_bytes": 35437,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-eligible-writer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-fixed-h1-eligible-writer-256-20261206/report.json.gz",
+      "source_sha256": "7d94d7108fd468e4b82528ea1c9c9b3f95f28b3a9da64e6a380eb15a14b595fa",
+      "payload_sha256": "7d94d7108fd468e4b82528ea1c9c9b3f95f28b3a9da64e6a380eb15a14b595fa",
+      "archive_sha256": "3c04943063d5c2d870b9594ff005345b5c89a16abd761ddbf20204b3e05866b0",
+      "source_bytes": 560849,
+      "payload_bytes": 560849,
+      "archive_bytes": 34116,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-eligible-writer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-fixed-h1-eligible-writer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "7e666f078ef221bd0f41d3f8bf42c38ed89d6295535e8ae45f1858b90df1065e",
+      "payload_sha256": "7e666f078ef221bd0f41d3f8bf42c38ed89d6295535e8ae45f1858b90df1065e",
+      "archive_sha256": "57ee0f7ee5e517ad43b65981363654ecb20988348864601c9257623c1ca1a4ad",
+      "source_bytes": 560390,
+      "payload_bytes": 560390,
+      "archive_bytes": 34083,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-shared-consumer-256-20261206/report.json",
+      "archive": "cpu-sana-owned-fixed-h1-shared-consumer-256-20261206/report.json.gz",
+      "source_sha256": "2f52ff894723f0414a162804cede541da786b3c1679100ccac0005eb4763c37b",
+      "payload_sha256": "2f52ff894723f0414a162804cede541da786b3c1679100ccac0005eb4763c37b",
+      "archive_sha256": "8f2b9d24d9da0ae03aa5ee467780b59afc8f54cf0e6e55079521386902594f58",
+      "source_bytes": 573496,
+      "payload_bytes": 573496,
+      "archive_bytes": 36755,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-shared-consumer-256-condition1-20261206/report.json",
+      "archive": "cpu-sana-owned-fixed-h1-shared-consumer-256-condition1-20261206/report.json.gz",
+      "source_sha256": "0457da208e062bfe7553e7a839cd03dc9e69174cce057f5930d2d127b0dd7059",
+      "payload_sha256": "0457da208e062bfe7553e7a839cd03dc9e69174cce057f5930d2d127b0dd7059",
+      "archive_sha256": "db739d06e809d11427942019000f9acdd2c93f1d422343e3592b24b78c86e10b",
+      "source_bytes": 573178,
+      "payload_bytes": 573178,
+      "archive_bytes": 36826,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f2f766545a258443f2a3ce17573070f37f06f33e",
+        "dirty": false
+      }
+    },
+    {
+      "source": "owned-source-execution-20261206/report.json",
+      "archive": "owned-source-execution-20261206/report.json.gz",
+      "source_sha256": "98e040ba77d0cd80e5e6dba476339c68fe5eb389ad02b177ea217d93ce555369",
+      "payload_sha256": "98e040ba77d0cd80e5e6dba476339c68fe5eb389ad02b177ea217d93ce555369",
+      "archive_sha256": "582808411d5169d8ca5aa7f731f12146c01adb0b2cc526a180d18b12557fd036",
+      "source_bytes": 454,
+      "payload_bytes": 454,
+      "archive_bytes": 292,
+      "normalized_fields": []
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

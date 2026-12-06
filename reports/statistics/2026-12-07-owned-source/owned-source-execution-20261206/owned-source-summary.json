@@ -1,0 +1,2438 @@
+{
+  "status": "complete",
+  "rows": [
+    {
+      "report": "results/cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "policy": "exponent-only-p5",
+      "route": "all",
+      "placement": "consumer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "producer-pre8",
+        "up_blocks.2.1.conv2": "producer-pre8",
+        "up_blocks.2.2.conv1": "producer-pre8",
+        "up_blocks.2.2.conv2": "producer-pre8",
+        "up_blocks.2.3.conv1": "producer-pre8",
+        "up_blocks.2.3.conv2": "producer-pre8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.0030661427644592958,
+        "raw_mse": 5.01714446153221e-06,
+        "raw_max_abs": 0.10546875,
+        "image_mse": 1.6370322555303574e-06,
+        "image_psnr_db": 57.85942763312044
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "4f9c46139eb1cdc4bb0d1005120f1e9ec7efe6b84e52a4135124b6b1d1702911"
+      },
+      "issued_vectors": 1144868,
+      "two_product_rows": 358436,
+      "owned_sources": [],
+      "maximum_rss_kib": 1431128,
+      "previous_report": "results/cpu-sana-dynamic-exponent-only-p5-256-20261206/report.json",
+      "previous_sha256": "9ba02cd92f3ee49be0d09612b6dc2b4b7f3334e249146dfe30ef0197af7c9973"
+    },
+    {
+      "report": "results/cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "policy": "exponent-only-p5",
+      "route": "all",
+      "placement": "consumer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "producer-pre8",
+        "up_blocks.2.1.conv2": "producer-pre8",
+        "up_blocks.2.2.conv1": "producer-pre8",
+        "up_blocks.2.2.conv2": "producer-pre8",
+        "up_blocks.2.3.conv1": "producer-pre8",
+        "up_blocks.2.3.conv2": "producer-pre8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.012005910471750269,
+        "raw_mse": 3.063786314407134e-05,
+        "raw_max_abs": 0.095703125,
+        "image_mse": 8.849116663138071e-06,
+        "image_psnr_db": 50.531000792989474
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "cd7967bdb9b4de4c300434b73594c21fde442e5639c74307863cd5865ab8d369"
+      },
+      "issued_vectors": 1171328,
+      "two_product_rows": 384896,
+      "owned_sources": [],
+      "maximum_rss_kib": 1434648,
+      "previous_report": "results/cpu-sana-dynamic-exponent-only-p5-256-condition1-20261206/report.json",
+      "previous_sha256": "651e0043ec11b18f5d6fe599a2f0cfd1d6d491eb1534f3bb357fa4fc1e82962d"
+    },
+    {
+      "report": "results/cpu-sana-owned-exponent-only-p5-all-writer-256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "policy": "exponent-only-p5",
+      "route": "all",
+      "placement": "writer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "producer-pre8",
+        "up_blocks.2.1.conv2": "producer-pre8",
+        "up_blocks.2.2.conv1": "producer-pre8",
+        "up_blocks.2.2.conv2": "producer-pre8",
+        "up_blocks.2.3.conv1": "producer-pre8",
+        "up_blocks.2.3.conv2": "producer-pre8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.0030661427644592958,
+        "raw_mse": 5.01714446153221e-06,
+        "raw_max_abs": 0.10546875,
+        "image_mse": 1.6370322555303574e-06,
+        "image_psnr_db": 57.85942763312044
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "4f9c46139eb1cdc4bb0d1005120f1e9ec7efe6b84e52a4135124b6b1d1702911"
+      },
+      "issued_vectors": 1144868,
+      "two_product_rows": 358436,
+      "owned_sources": [
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        }
+      ],
+      "maximum_rss_kib": 1421996,
+      "previous_report": "results/cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206/report.json",
+      "previous_sha256": "3b31523f93b28c6a4013d23242a7c99b02225c72487fcefc7f5324cc9e925db1"
+    },
+    {
+      "report": "results/cpu-sana-owned-exponent-only-p5-all-writer-256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "policy": "exponent-only-p5",
+      "route": "all",
+      "placement": "writer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "producer-pre8",
+        "up_blocks.2.1.conv2": "producer-pre8",
+        "up_blocks.2.2.conv1": "producer-pre8",
+        "up_blocks.2.2.conv2": "producer-pre8",
+        "up_blocks.2.3.conv1": "producer-pre8",
+        "up_blocks.2.3.conv2": "producer-pre8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.012005910471750269,
+        "raw_mse": 3.063786314407134e-05,
+        "raw_max_abs": 0.095703125,
+        "image_mse": 8.849116663138071e-06,
+        "image_psnr_db": 50.531000792989474
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "cd7967bdb9b4de4c300434b73594c21fde442e5639c74307863cd5865ab8d369"
+      },
+      "issued_vectors": 1171328,
+      "two_product_rows": 384896,
+      "owned_sources": [
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        }
+      ],
+      "maximum_rss_kib": 1460364,
+      "previous_report": "results/cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206/report.json",
+      "previous_sha256": "028a7c16e70cdbaabdd09e395e45672b4d33b4ca7b1ab5de72f6b88bfb4aae3f"
+    },
+    {
+      "report": "results/cpu-sana-owned-exponent-only-p5-eligible-consumer-256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "policy": "exponent-only-p5",
+      "route": "eligible",
+      "placement": "consumer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "raw-post8",
+        "up_blocks.2.1.conv2": "producer-pre8",
+        "up_blocks.2.2.conv1": "raw-post8",
+        "up_blocks.2.2.conv2": "producer-pre8",
+        "up_blocks.2.3.conv1": "raw-post8",
+        "up_blocks.2.3.conv2": "producer-pre8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.00312675851673312,
+        "raw_mse": 5.217477010891833e-06,
+        "raw_max_abs": 0.1328125,
+        "image_mse": 1.689205722262462e-06,
+        "image_psnr_db": 57.72317456052007
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "1bb378a7e1500a2a73187dc934be8b8da700a329117a0917c3c2aef9f2836e14"
+      },
+      "issued_vectors": 1075492,
+      "two_product_rows": 289060,
+      "owned_sources": [],
+      "maximum_rss_kib": 1416032
+    },
+    {
+      "report": "results/cpu-sana-owned-exponent-only-p5-eligible-consumer-256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "policy": "exponent-only-p5",
+      "route": "eligible",
+      "placement": "consumer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "raw-post8",
+        "up_blocks.2.1.conv2": "producer-pre8",
+        "up_blocks.2.2.conv1": "raw-post8",
+        "up_blocks.2.2.conv2": "producer-pre8",
+        "up_blocks.2.3.conv1": "raw-post8",
+        "up_blocks.2.3.conv2": "producer-pre8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.012290423193692912,
+        "raw_mse": 3.210716390892226e-05,
+        "raw_max_abs": 0.1309967041015625,
+        "image_mse": 9.227388848861059e-06,
+        "image_psnr_db": 50.349211775186006
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "b452a1c626011da0ea4f217672766b2c7f6a130cc22d687f1378955bc11f5ed6"
+      },
+      "issued_vectors": 1052048,
+      "two_product_rows": 265616,
+      "owned_sources": [],
+      "maximum_rss_kib": 1404256
+    },
+    {
+      "report": "results/cpu-sana-owned-exponent-only-p5-eligible-writer-256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "policy": "exponent-only-p5",
+      "route": "eligible",
+      "placement": "writer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "raw-post8",
+        "up_blocks.2.1.conv2": "producer-pre8",
+        "up_blocks.2.2.conv1": "raw-post8",
+        "up_blocks.2.2.conv2": "producer-pre8",
+        "up_blocks.2.3.conv1": "raw-post8",
+        "up_blocks.2.3.conv2": "producer-pre8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.00312675851673312,
+        "raw_mse": 5.217477010891833e-06,
+        "raw_max_abs": 0.1328125,
+        "image_mse": 1.689205722262462e-06,
+        "image_psnr_db": 57.72317456052007
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "1bb378a7e1500a2a73187dc934be8b8da700a329117a0917c3c2aef9f2836e14"
+      },
+      "issued_vectors": 1075492,
+      "two_product_rows": 289060,
+      "owned_sources": [
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        }
+      ],
+      "maximum_rss_kib": 1405828,
+      "previous_report": "results/cpu-sana-owned-exponent-only-p5-eligible-consumer-256-20261206/report.json",
+      "previous_sha256": "2ce22ce959507dbe6cb876c2b8335bfcd82ad4e4179434f44675e1bd189ead73"
+    },
+    {
+      "report": "results/cpu-sana-owned-exponent-only-p5-eligible-writer-256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "policy": "exponent-only-p5",
+      "route": "eligible",
+      "placement": "writer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "raw-post8",
+        "up_blocks.2.1.conv2": "producer-pre8",
+        "up_blocks.2.2.conv1": "raw-post8",
+        "up_blocks.2.2.conv2": "producer-pre8",
+        "up_blocks.2.3.conv1": "raw-post8",
+        "up_blocks.2.3.conv2": "producer-pre8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.012290423193692912,
+        "raw_mse": 3.210716390892226e-05,
+        "raw_max_abs": 0.1309967041015625,
+        "image_mse": 9.227388848861059e-06,
+        "image_psnr_db": 50.349211775186006
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "b452a1c626011da0ea4f217672766b2c7f6a130cc22d687f1378955bc11f5ed6"
+      },
+      "issued_vectors": 1052048,
+      "two_product_rows": 265616,
+      "owned_sources": [
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        }
+      ],
+      "maximum_rss_kib": 1407752,
+      "previous_report": "results/cpu-sana-owned-exponent-only-p5-eligible-consumer-256-condition1-20261206/report.json",
+      "previous_sha256": "27c27f2763c658126b0434a835c5a3b569d812f2457e66f4e2f918a4a5e0dd19"
+    },
+    {
+      "report": "results/cpu-sana-owned-exponent-only-p5-shared-consumer-256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "policy": "exponent-only-p5",
+      "route": "shared",
+      "placement": "consumer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "producer-pre8",
+        "up_blocks.2.1.conv2": "raw-post8",
+        "up_blocks.2.2.conv1": "producer-pre8",
+        "up_blocks.2.2.conv2": "raw-post8",
+        "up_blocks.2.3.conv1": "producer-pre8",
+        "up_blocks.2.3.conv2": "raw-post8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.0031707314798213294,
+        "raw_mse": 5.365260215158697e-06,
+        "raw_max_abs": 0.15234375,
+        "image_mse": 1.7167185433208942e-06,
+        "image_psnr_db": 57.653009017536604
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "9be7ecc686f958bf304455706c5fae8faeb7118fc786c35dd1bd4e554ab1bb2c"
+      },
+      "issued_vectors": 855568,
+      "two_product_rows": 69136,
+      "owned_sources": [],
+      "maximum_rss_kib": 1405800
+    },
+    {
+      "report": "results/cpu-sana-owned-exponent-only-p5-shared-consumer-256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "policy": "exponent-only-p5",
+      "route": "shared",
+      "placement": "consumer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "producer-pre8",
+        "up_blocks.2.1.conv2": "raw-post8",
+        "up_blocks.2.2.conv1": "producer-pre8",
+        "up_blocks.2.2.conv2": "raw-post8",
+        "up_blocks.2.3.conv1": "producer-pre8",
+        "up_blocks.2.3.conv2": "raw-post8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.012036479542785368,
+        "raw_mse": 3.079408009251993e-05,
+        "raw_max_abs": 0.1070709228515625,
+        "image_mse": 8.916462926814953e-06,
+        "image_psnr_db": 50.49807391813359
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "e0b37f47b211e895853eae2432f7c4a9970b8cd47ab6b5ae8dd266f9156abc28"
+      },
+      "issued_vectors": 906136,
+      "two_product_rows": 119704,
+      "owned_sources": [],
+      "maximum_rss_kib": 1446136
+    },
+    {
+      "report": "results/cpu-sana-owned-fixed-h1-all-consumer-128-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          14,
+          14
+        ],
+        "latent_size": 4,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            4,
+            4
+          ],
+          "sha256": "1190d826c6a46630d41f5901c9b1cc4c3cff2bd09f23fac67f78b8ce60c02426"
+        }
+      },
+      "policy": "fixed-h1",
+      "route": "all",
+      "placement": "consumer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "producer-pre8",
+        "up_blocks.2.1.conv2": "producer-pre8",
+        "up_blocks.2.2.conv1": "producer-pre8",
+        "up_blocks.2.2.conv2": "producer-pre8",
+        "up_blocks.2.3.conv1": "producer-pre8",
+        "up_blocks.2.3.conv2": "producer-pre8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.0030019245827054637,
+        "raw_mse": 5.613678646555516e-06,
+        "raw_max_abs": 0.03125,
+        "image_mse": 1.7647010584672291e-06,
+        "image_psnr_db": 57.53328853819504
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          128,
+          128
+        ],
+        "sha256": "ae05ccd380e5c92e2277b8c0052f391051c288bf60e56c157836f81c528b30d6"
+      },
+      "issued_vectors": 260932,
+      "two_product_rows": 64324,
+      "owned_sources": [],
+      "maximum_rss_kib": 1179032,
+      "previous_report": "results/cpu-sana-h1-quality128-20261206/report.json",
+      "previous_sha256": "bc64ed56f0a70edfa228a7b420dafe9c1588cdf7bb2c38ff53408ea216acd89d"
+    },
+    {
+      "report": "results/cpu-sana-owned-fixed-h1-all-consumer-256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "policy": "fixed-h1",
+      "route": "all",
+      "placement": "consumer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "producer-pre8",
+        "up_blocks.2.1.conv2": "producer-pre8",
+        "up_blocks.2.2.conv1": "producer-pre8",
+        "up_blocks.2.2.conv2": "producer-pre8",
+        "up_blocks.2.3.conv1": "producer-pre8",
+        "up_blocks.2.3.conv2": "producer-pre8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.0031243801422733645,
+        "raw_mse": 5.2095426632322515e-06,
+        "raw_max_abs": 0.0859375,
+        "image_mse": 1.6782432794570923e-06,
+        "image_psnr_db": 57.751450832763915
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "88b0dc0dd8ca7f468b46b0ead2ada10d863ded0fa6ea636019551805b47f8b66"
+      },
+      "issued_vectors": 1071516,
+      "two_product_rows": 285084,
+      "owned_sources": [],
+      "maximum_rss_kib": 1412556,
+      "previous_report": "results/cpu-sana-h1-quality256-20261206/report.json",
+      "previous_sha256": "e80f4db0fea4efe69bf182ff09d80ed0d78d8c7d9d8bfc4c869c30078c83541b"
+    },
+    {
+      "report": "results/cpu-sana-owned-fixed-h1-all-consumer-256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "policy": "fixed-h1",
+      "route": "all",
+      "placement": "consumer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "producer-pre8",
+        "up_blocks.2.1.conv2": "producer-pre8",
+        "up_blocks.2.2.conv1": "producer-pre8",
+        "up_blocks.2.2.conv2": "producer-pre8",
+        "up_blocks.2.3.conv1": "producer-pre8",
+        "up_blocks.2.3.conv2": "producer-pre8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.012082992721842937,
+        "raw_mse": 3.103253820147329e-05,
+        "raw_max_abs": 0.113037109375,
+        "image_mse": 8.946459274739027e-06,
+        "image_psnr_db": 50.48348810683258
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "e7ca67938bc565b80af622e501a695667acaae92f2f026c4ef618548e0e592cf"
+      },
+      "issued_vectors": 1110060,
+      "two_product_rows": 323628,
+      "owned_sources": [],
+      "maximum_rss_kib": 1423292,
+      "previous_report": "results/cpu-sana-h1-quality256-condition1-20261206/report.json",
+      "previous_sha256": "86121a001d8e5b1e630155de12208989e40d89b27c523a0658e74b51d168a37f"
+    },
+    {
+      "report": "results/cpu-sana-owned-fixed-h1-all-writer-128-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          14,
+          14
+        ],
+        "latent_size": 4,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            4,
+            4
+          ],
+          "sha256": "1190d826c6a46630d41f5901c9b1cc4c3cff2bd09f23fac67f78b8ce60c02426"
+        }
+      },
+      "policy": "fixed-h1",
+      "route": "all",
+      "placement": "writer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "producer-pre8",
+        "up_blocks.2.1.conv2": "producer-pre8",
+        "up_blocks.2.2.conv1": "producer-pre8",
+        "up_blocks.2.2.conv2": "producer-pre8",
+        "up_blocks.2.3.conv1": "producer-pre8",
+        "up_blocks.2.3.conv2": "producer-pre8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.0030019245827054637,
+        "raw_mse": 5.613678646555516e-06,
+        "raw_max_abs": 0.03125,
+        "image_mse": 1.7647010584672291e-06,
+        "image_psnr_db": 57.53328853819504
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          128,
+          128
+        ],
+        "sha256": "ae05ccd380e5c92e2277b8c0052f391051c288bf60e56c157836f81c528b30d6"
+      },
+      "issued_vectors": 260932,
+      "two_product_rows": 64324,
+      "owned_sources": [
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "code_bytes": 524288,
+          "tag_bytes": 8192,
+          "retained_tensor_bytes": 532480,
+          "original_bf16_payload_bytes": 1048576,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": true
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "code_bytes": 524288,
+          "tag_bytes": 8192,
+          "retained_tensor_bytes": 532480,
+          "original_bf16_payload_bytes": 1048576,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": true
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "code_bytes": 524288,
+          "tag_bytes": 8192,
+          "retained_tensor_bytes": 532480,
+          "original_bf16_payload_bytes": 1048576,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": true
+        }
+      ],
+      "maximum_rss_kib": 1285672,
+      "previous_report": "results/cpu-sana-owned-fixed-h1-all-consumer-128-20261206/report.json",
+      "previous_sha256": "5ca28b1eaf74e76d2cf8d2d8e841dea9dace9373bc1bf55b63ebb1c7a3c012b3"
+    },
+    {
+      "report": "results/cpu-sana-owned-fixed-h1-all-writer-256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "policy": "fixed-h1",
+      "route": "all",
+      "placement": "writer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "producer-pre8",
+        "up_blocks.2.1.conv2": "producer-pre8",
+        "up_blocks.2.2.conv1": "producer-pre8",
+        "up_blocks.2.2.conv2": "producer-pre8",
+        "up_blocks.2.3.conv1": "producer-pre8",
+        "up_blocks.2.3.conv2": "producer-pre8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.0031243801422733645,
+        "raw_mse": 5.2095426632322515e-06,
+        "raw_max_abs": 0.0859375,
+        "image_mse": 1.6782432794570923e-06,
+        "image_psnr_db": 57.751450832763915
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "88b0dc0dd8ca7f468b46b0ead2ada10d863ded0fa6ea636019551805b47f8b66"
+      },
+      "issued_vectors": 1071516,
+      "two_product_rows": 285084,
+      "owned_sources": [
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        }
+      ],
+      "maximum_rss_kib": 1386780,
+      "previous_report": "results/cpu-sana-owned-fixed-h1-all-consumer-256-20261206/report.json",
+      "previous_sha256": "d96c45b2b9af7ddd3092ad27a7152d68d94edff7f0899c4674f8fbfbd904226d"
+    },
+    {
+      "report": "results/cpu-sana-owned-fixed-h1-all-writer-256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "policy": "fixed-h1",
+      "route": "all",
+      "placement": "writer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "producer-pre8",
+        "up_blocks.2.1.conv2": "producer-pre8",
+        "up_blocks.2.2.conv1": "producer-pre8",
+        "up_blocks.2.2.conv2": "producer-pre8",
+        "up_blocks.2.3.conv1": "producer-pre8",
+        "up_blocks.2.3.conv2": "producer-pre8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.012082992721842937,
+        "raw_mse": 3.103253820147329e-05,
+        "raw_max_abs": 0.113037109375,
+        "image_mse": 8.946459274739027e-06,
+        "image_psnr_db": 50.48348810683258
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "e7ca67938bc565b80af622e501a695667acaae92f2f026c4ef618548e0e592cf"
+      },
+      "issued_vectors": 1110060,
+      "two_product_rows": 323628,
+      "owned_sources": [
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        }
+      ],
+      "maximum_rss_kib": 1404000,
+      "previous_report": "results/cpu-sana-owned-fixed-h1-all-consumer-256-condition1-20261206/report.json",
+      "previous_sha256": "f514b4bf401b1533b884602184adc2a05eef8e77fa0686361a0cc4187ddca226"
+    },
+    {
+      "report": "results/cpu-sana-owned-fixed-h1-eligible-consumer-256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "policy": "fixed-h1",
+      "route": "eligible",
+      "placement": "consumer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "raw-post8",
+        "up_blocks.2.1.conv2": "producer-pre8",
+        "up_blocks.2.2.conv1": "raw-post8",
+        "up_blocks.2.2.conv2": "producer-pre8",
+        "up_blocks.2.3.conv1": "raw-post8",
+        "up_blocks.2.3.conv2": "producer-pre8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.00319997653749866,
+        "raw_mse": 5.464688979996879e-06,
+        "raw_max_abs": 0.16015625,
+        "image_mse": 1.7580847876767318e-06,
+        "image_psnr_db": 57.54960183908327
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "b20c0ff846e673ebf9549de31ceb9cc7f18641ab766b23f732417eadc1c2f838"
+      },
+      "issued_vectors": 1017804,
+      "two_product_rows": 231372,
+      "owned_sources": [],
+      "maximum_rss_kib": 1403008
+    },
+    {
+      "report": "results/cpu-sana-owned-fixed-h1-eligible-consumer-256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "policy": "fixed-h1",
+      "route": "eligible",
+      "placement": "consumer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "raw-post8",
+        "up_blocks.2.1.conv2": "producer-pre8",
+        "up_blocks.2.2.conv1": "raw-post8",
+        "up_blocks.2.2.conv2": "producer-pre8",
+        "up_blocks.2.3.conv1": "raw-post8",
+        "up_blocks.2.3.conv2": "producer-pre8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.012253603358353501,
+        "raw_mse": 3.1915077815113675e-05,
+        "raw_max_abs": 0.1427154541015625,
+        "image_mse": 9.20767585436503e-06,
+        "image_psnr_db": 50.35849977946735
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "0079cfdd5cdbccd0728d0f1dcb504e7114050fec3c2ac096e096b8d1a56df144"
+      },
+      "issued_vectors": 1027332,
+      "two_product_rows": 240900,
+      "owned_sources": [],
+      "maximum_rss_kib": 1387636
+    },
+    {
+      "report": "results/cpu-sana-owned-fixed-h1-eligible-writer-256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "policy": "fixed-h1",
+      "route": "eligible",
+      "placement": "writer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "raw-post8",
+        "up_blocks.2.1.conv2": "producer-pre8",
+        "up_blocks.2.2.conv1": "raw-post8",
+        "up_blocks.2.2.conv2": "producer-pre8",
+        "up_blocks.2.3.conv1": "raw-post8",
+        "up_blocks.2.3.conv2": "producer-pre8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.00319997653749866,
+        "raw_mse": 5.464688979996879e-06,
+        "raw_max_abs": 0.16015625,
+        "image_mse": 1.7580847876767318e-06,
+        "image_psnr_db": 57.54960183908327
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "b20c0ff846e673ebf9549de31ceb9cc7f18641ab766b23f732417eadc1c2f838"
+      },
+      "issued_vectors": 1017804,
+      "two_product_rows": 231372,
+      "owned_sources": [
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        }
+      ],
+      "maximum_rss_kib": 1401404,
+      "previous_report": "results/cpu-sana-owned-fixed-h1-eligible-consumer-256-20261206/report.json",
+      "previous_sha256": "6619aae0d35d4819274f3e5c73e670526273f99cae3282a606b69172a6b76bd4"
+    },
+    {
+      "report": "results/cpu-sana-owned-fixed-h1-eligible-writer-256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "policy": "fixed-h1",
+      "route": "eligible",
+      "placement": "writer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "raw-post8",
+        "up_blocks.2.1.conv2": "producer-pre8",
+        "up_blocks.2.2.conv1": "raw-post8",
+        "up_blocks.2.2.conv2": "producer-pre8",
+        "up_blocks.2.3.conv1": "raw-post8",
+        "up_blocks.2.3.conv2": "producer-pre8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.012253603358353501,
+        "raw_mse": 3.1915077815113675e-05,
+        "raw_max_abs": 0.1427154541015625,
+        "image_mse": 9.20767585436503e-06,
+        "image_psnr_db": 50.35849977946735
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "0079cfdd5cdbccd0728d0f1dcb504e7114050fec3c2ac096e096b8d1a56df144"
+      },
+      "issued_vectors": 1027332,
+      "two_product_rows": 240900,
+      "owned_sources": [
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "code_bytes": 2097152,
+          "tag_bytes": 32768,
+          "retained_tensor_bytes": 2129920,
+          "original_bf16_payload_bytes": 4194304,
+          "stored_full_input_bf16_values": 0,
+          "stored_global_i32_exponent_values": 0,
+          "scope": "retained source payload after writer returns; excludes encoder scratch, residual input, weights, results, reader patches and physical packing/ports",
+          "source_payload_ratio": 0.5078125,
+          "source_alone_fits_declared_2mib_argument": false
+        }
+      ],
+      "maximum_rss_kib": 1388208,
+      "previous_report": "results/cpu-sana-owned-fixed-h1-eligible-consumer-256-condition1-20261206/report.json",
+      "previous_sha256": "ecbaf3686b8fd7bd1d0573d6351dcc20267be70b23bd8049e73dc5acc99ce1f5"
+    },
+    {
+      "report": "results/cpu-sana-owned-fixed-h1-shared-consumer-256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "policy": "fixed-h1",
+      "route": "shared",
+      "placement": "consumer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "producer-pre8",
+        "up_blocks.2.1.conv2": "raw-post8",
+        "up_blocks.2.2.conv1": "producer-pre8",
+        "up_blocks.2.2.conv2": "raw-post8",
+        "up_blocks.2.3.conv1": "producer-pre8",
+        "up_blocks.2.3.conv2": "raw-post8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.0032909760697029736,
+        "raw_mse": 5.779913113226587e-06,
+        "raw_max_abs": 0.18359375,
+        "image_mse": 1.820463997622331e-06,
+        "image_psnr_db": 57.398179054631136
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "595f0ea5e5c2d1992c9353957d7fa6ea41b94402436838ef42a85a3c66789999"
+      },
+      "issued_vectors": 840528,
+      "two_product_rows": 54096,
+      "owned_sources": [],
+      "maximum_rss_kib": 1432608
+    },
+    {
+      "report": "results/cpu-sana-owned-fixed-h1-shared-consumer-256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "policy": "fixed-h1",
+      "route": "shared",
+      "placement": "consumer",
+      "source_modes": {
+        "up_blocks.2.1.conv1": "producer-pre8",
+        "up_blocks.2.1.conv2": "raw-post8",
+        "up_blocks.2.2.conv1": "producer-pre8",
+        "up_blocks.2.2.conv2": "raw-post8",
+        "up_blocks.2.3.conv1": "producer-pre8",
+        "up_blocks.2.3.conv2": "raw-post8"
+      },
+      "quality": {
+        "raw_relative_l2": 0.012727463465972515,
+        "raw_mse": 3.44311865229016e-05,
+        "raw_max_abs": 0.15234375,
+        "image_mse": 9.830420215924581e-06,
+        "image_psnr_db": 50.07427917207881
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "1a9d181ef961fffa4160d45e3b347fc49860322d43307a2d4e5606c526eb25e2"
+      },
+      "issued_vectors": 869064,
+      "two_product_rows": 82632,
+      "owned_sources": [],
+      "maximum_rss_kib": 1404408
+    }
+  ],
+  "placement_pairs_checked": 9,
+  "graph_example": {
+    "blocks": {
+      "up_blocks.2.1": {
+        "block_type": "diffusers.models.autoencoders.autoencoder_dc.ResBlock",
+        "library_source_sha256": "11bd5907d670c44cfda40f200a9c55ddf32b8b55cec03faf2cc52c3c52f72aff",
+        "nodes": [
+          {
+            "name": "hidden_states",
+            "operation": "placeholder",
+            "target": "hidden_states",
+            "users": [
+              "conv1",
+              "add"
+            ]
+          },
+          {
+            "name": "conv1",
+            "operation": "call_module",
+            "target": "conv1",
+            "users": [
+              "nonlinearity"
+            ]
+          },
+          {
+            "name": "nonlinearity",
+            "operation": "call_module",
+            "target": "nonlinearity",
+            "users": [
+              "conv2"
+            ]
+          },
+          {
+            "name": "conv2",
+            "operation": "call_module",
+            "target": "conv2",
+            "users": [
+              "movedim"
+            ]
+          },
+          {
+            "name": "movedim",
+            "operation": "call_method",
+            "target": "movedim",
+            "users": [
+              "norm"
+            ]
+          },
+          {
+            "name": "norm",
+            "operation": "call_module",
+            "target": "norm",
+            "users": [
+              "movedim_1"
+            ]
+          },
+          {
+            "name": "movedim_1",
+            "operation": "call_method",
+            "target": "movedim",
+            "users": [
+              "add"
+            ]
+          },
+          {
+            "name": "add",
+            "operation": "call_function",
+            "target": "_operator.add",
+            "users": [
+              "output"
+            ]
+          },
+          {
+            "name": "output",
+            "operation": "output",
+            "target": "output",
+            "users": []
+          }
+        ],
+        "convolutions": [
+          {
+            "target": "conv1",
+            "source_node": "hidden_states",
+            "source_operation": "placeholder",
+            "source_target": "hidden_states",
+            "source_users": [
+              "conv1",
+              "add"
+            ],
+            "other_consumers": [
+              "add"
+            ],
+            "writer_target": null,
+            "writer_eligible": false
+          },
+          {
+            "target": "conv2",
+            "source_node": "nonlinearity",
+            "source_operation": "call_module",
+            "source_target": "nonlinearity",
+            "source_users": [
+              "conv2"
+            ],
+            "other_consumers": [],
+            "writer_target": "nonlinearity",
+            "writer_eligible": true
+          }
+        ],
+        "scope": "FX-visible direct uses; non-inplace pointwise writers and supported dense3x3 consumers only; no general alias/side-effect proof"
+      },
+      "up_blocks.2.2": {
+        "block_type": "diffusers.models.autoencoders.autoencoder_dc.ResBlock",
+        "library_source_sha256": "11bd5907d670c44cfda40f200a9c55ddf32b8b55cec03faf2cc52c3c52f72aff",
+        "nodes": [
+          {
+            "name": "hidden_states",
+            "operation": "placeholder",
+            "target": "hidden_states",
+            "users": [
+              "conv1",
+              "add"
+            ]
+          },
+          {
+            "name": "conv1",
+            "operation": "call_module",
+            "target": "conv1",
+            "users": [
+              "nonlinearity"
+            ]
+          },
+          {
+            "name": "nonlinearity",
+            "operation": "call_module",
+            "target": "nonlinearity",
+            "users": [
+              "conv2"
+            ]
+          },
+          {
+            "name": "conv2",
+            "operation": "call_module",
+            "target": "conv2",
+            "users": [
+              "movedim"
+            ]
+          },
+          {
+            "name": "movedim",
+            "operation": "call_method",
+            "target": "movedim",
+            "users": [
+              "norm"
+            ]
+          },
+          {
+            "name": "norm",
+            "operation": "call_module",
+            "target": "norm",
+            "users": [
+              "movedim_1"
+            ]
+          },
+          {
+            "name": "movedim_1",
+            "operation": "call_method",
+            "target": "movedim",
+            "users": [
+              "add"
+            ]
+          },
+          {
+            "name": "add",
+            "operation": "call_function",
+            "target": "_operator.add",
+            "users": [
+              "output"
+            ]
+          },
+          {
+            "name": "output",
+            "operation": "output",
+            "target": "output",
+            "users": []
+          }
+        ],
+        "convolutions": [
+          {
+            "target": "conv1",
+            "source_node": "hidden_states",
+            "source_operation": "placeholder",
+            "source_target": "hidden_states",
+            "source_users": [
+              "conv1",
+              "add"
+            ],
+            "other_consumers": [
+              "add"
+            ],
+            "writer_target": null,
+            "writer_eligible": false
+          },
+          {
+            "target": "conv2",
+            "source_node": "nonlinearity",
+            "source_operation": "call_module",
+            "source_target": "nonlinearity",
+            "source_users": [
+              "conv2"
+            ],
+            "other_consumers": [],
+            "writer_target": "nonlinearity",
+            "writer_eligible": true
+          }
+        ],
+        "scope": "FX-visible direct uses; non-inplace pointwise writers and supported dense3x3 consumers only; no general alias/side-effect proof"
+      },
+      "up_blocks.2.3": {
+        "block_type": "diffusers.models.autoencoders.autoencoder_dc.ResBlock",
+        "library_source_sha256": "11bd5907d670c44cfda40f200a9c55ddf32b8b55cec03faf2cc52c3c52f72aff",
+        "nodes": [
+          {
+            "name": "hidden_states",
+            "operation": "placeholder",
+            "target": "hidden_states",
+            "users": [
+              "conv1",
+              "add"
+            ]
+          },
+          {
+            "name": "conv1",
+            "operation": "call_module",
+            "target": "conv1",
+            "users": [
+              "nonlinearity"
+            ]
+          },
+          {
+            "name": "nonlinearity",
+            "operation": "call_module",
+            "target": "nonlinearity",
+            "users": [
+              "conv2"
+            ]
+          },
+          {
+            "name": "conv2",
+            "operation": "call_module",
+            "target": "conv2",
+            "users": [
+              "movedim"
+            ]
+          },
+          {
+            "name": "movedim",
+            "operation": "call_method",
+            "target": "movedim",
+            "users": [
+              "norm"
+            ]
+          },
+          {
+            "name": "norm",
+            "operation": "call_module",
+            "target": "norm",
+            "users": [
+              "movedim_1"
+            ]
+          },
+          {
+            "name": "movedim_1",
+            "operation": "call_method",
+            "target": "movedim",
+            "users": [
+              "add"
+            ]
+          },
+          {
+            "name": "add",
+            "operation": "call_function",
+            "target": "_operator.add",
+            "users": [
+              "output"
+            ]
+          },
+          {
+            "name": "output",
+            "operation": "output",
+            "target": "output",
+            "users": []
+          }
+        ],
+        "convolutions": [
+          {
+            "target": "conv1",
+            "source_node": "hidden_states",
+            "source_operation": "placeholder",
+            "source_target": "hidden_states",
+            "source_users": [
+              "conv1",
+              "add"
+            ],
+            "other_consumers": [
+              "add"
+            ],
+            "writer_target": null,
+            "writer_eligible": false
+          },
+          {
+            "target": "conv2",
+            "source_node": "nonlinearity",
+            "source_operation": "call_module",
+            "source_target": "nonlinearity",
+            "source_users": [
+              "conv2"
+            ],
+            "other_consumers": [],
+            "writer_target": "nonlinearity",
+            "writer_eligible": true
+          }
+        ],
+        "scope": "FX-visible direct uses; non-inplace pointwise writers and supported dense3x3 consumers only; no general alias/side-effect proof"
+      }
+    },
+    "layers": {
+      "up_blocks.2.1.conv1": {
+        "target": "conv1",
+        "source_node": "hidden_states",
+        "source_operation": "placeholder",
+        "source_target": "hidden_states",
+        "source_users": [
+          "conv1",
+          "add"
+        ],
+        "other_consumers": [
+          "add"
+        ],
+        "writer_target": null,
+        "writer_eligible": false
+      },
+      "up_blocks.2.1.conv2": {
+        "target": "conv2",
+        "source_node": "nonlinearity",
+        "source_operation": "call_module",
+        "source_target": "nonlinearity",
+        "source_users": [
+          "conv2"
+        ],
+        "other_consumers": [],
+        "writer_target": "up_blocks.2.1.nonlinearity",
+        "writer_eligible": true
+      },
+      "up_blocks.2.2.conv1": {
+        "target": "conv1",
+        "source_node": "hidden_states",
+        "source_operation": "placeholder",
+        "source_target": "hidden_states",
+        "source_users": [
+          "conv1",
+          "add"
+        ],
+        "other_consumers": [
+          "add"
+        ],
+        "writer_target": null,
+        "writer_eligible": false
+      },
+      "up_blocks.2.2.conv2": {
+        "target": "conv2",
+        "source_node": "nonlinearity",
+        "source_operation": "call_module",
+        "source_target": "nonlinearity",
+        "source_users": [
+          "conv2"
+        ],
+        "other_consumers": [],
+        "writer_target": "up_blocks.2.2.nonlinearity",
+        "writer_eligible": true
+      },
+      "up_blocks.2.3.conv1": {
+        "target": "conv1",
+        "source_node": "hidden_states",
+        "source_operation": "placeholder",
+        "source_target": "hidden_states",
+        "source_users": [
+          "conv1",
+          "add"
+        ],
+        "other_consumers": [
+          "add"
+        ],
+        "writer_target": null,
+        "writer_eligible": false
+      },
+      "up_blocks.2.3.conv2": {
+        "target": "conv2",
+        "source_node": "nonlinearity",
+        "source_operation": "call_module",
+        "source_target": "nonlinearity",
+        "source_users": [
+          "conv2"
+        ],
+        "other_consumers": [],
+        "writer_target": "up_blocks.2.3.nonlinearity",
+        "writer_eligible": true
+      }
+    }
+  },
+  "partial_frontiers": [
+    {
+      "condition": 0,
+      "latent_size": 8,
+      "rows": [
+        {
+          "policy": "raw-post8",
+          "route": "all",
+          "quality": {
+            "raw_relative_l2": 0.002983152423140687,
+            "raw_mse": 4.749225044663858e-06,
+            "raw_max_abs": 0.04296875,
+            "image_mse": 1.572809802989165e-06,
+            "image_psnr_db": 58.03323792638317
+          },
+          "issued_vectors": 786432,
+          "dominated_on_vectors_and_image_mse": false
+        },
+        {
+          "policy": "exponent-only-p5",
+          "route": "all",
+          "quality": {
+            "raw_relative_l2": 0.0030661427644592958,
+            "raw_mse": 5.01714446153221e-06,
+            "raw_max_abs": 0.10546875,
+            "image_mse": 1.6370322555303574e-06,
+            "image_psnr_db": 57.85942763312044
+          },
+          "issued_vectors": 1144868,
+          "dominated_on_vectors_and_image_mse": true
+        },
+        {
+          "policy": "exponent-only-p5",
+          "route": "eligible",
+          "quality": {
+            "raw_relative_l2": 0.00312675851673312,
+            "raw_mse": 5.217477010891833e-06,
+            "raw_max_abs": 0.1328125,
+            "image_mse": 1.689205722262462e-06,
+            "image_psnr_db": 57.72317456052007
+          },
+          "issued_vectors": 1075492,
+          "dominated_on_vectors_and_image_mse": true
+        },
+        {
+          "policy": "exponent-only-p5",
+          "route": "shared",
+          "quality": {
+            "raw_relative_l2": 0.0031707314798213294,
+            "raw_mse": 5.365260215158697e-06,
+            "raw_max_abs": 0.15234375,
+            "image_mse": 1.7167185433208942e-06,
+            "image_psnr_db": 57.653009017536604
+          },
+          "issued_vectors": 855568,
+          "dominated_on_vectors_and_image_mse": true
+        },
+        {
+          "policy": "fixed-h1",
+          "route": "all",
+          "quality": {
+            "raw_relative_l2": 0.0031243801422733645,
+            "raw_mse": 5.2095426632322515e-06,
+            "raw_max_abs": 0.0859375,
+            "image_mse": 1.6782432794570923e-06,
+            "image_psnr_db": 57.751450832763915
+          },
+          "issued_vectors": 1071516,
+          "dominated_on_vectors_and_image_mse": true
+        },
+        {
+          "policy": "fixed-h1",
+          "route": "eligible",
+          "quality": {
+            "raw_relative_l2": 0.00319997653749866,
+            "raw_mse": 5.464688979996879e-06,
+            "raw_max_abs": 0.16015625,
+            "image_mse": 1.7580847876767318e-06,
+            "image_psnr_db": 57.54960183908327
+          },
+          "issued_vectors": 1017804,
+          "dominated_on_vectors_and_image_mse": true
+        },
+        {
+          "policy": "fixed-h1",
+          "route": "shared",
+          "quality": {
+            "raw_relative_l2": 0.0032909760697029736,
+            "raw_mse": 5.779913113226587e-06,
+            "raw_max_abs": 0.18359375,
+            "image_mse": 1.820463997622331e-06,
+            "image_psnr_db": 57.398179054631136
+          },
+          "issued_vectors": 840528,
+          "dominated_on_vectors_and_image_mse": true
+        }
+      ]
+    },
+    {
+      "condition": 1,
+      "latent_size": 8,
+      "rows": [
+        {
+          "policy": "raw-post8",
+          "route": "all",
+          "quality": {
+            "raw_relative_l2": 0.012487227248984588,
+            "raw_mse": 3.3143647511351216e-05,
+            "raw_max_abs": 0.201171875,
+            "image_mse": 9.494464999685684e-06,
+            "image_psnr_db": 50.225295021465996
+          },
+          "issued_vectors": 786432,
+          "dominated_on_vectors_and_image_mse": false
+        },
+        {
+          "policy": "exponent-only-p5",
+          "route": "all",
+          "quality": {
+            "raw_relative_l2": 0.012005910471750269,
+            "raw_mse": 3.063786314407134e-05,
+            "raw_max_abs": 0.095703125,
+            "image_mse": 8.849116663138071e-06,
+            "image_psnr_db": 50.531000792989474
+          },
+          "issued_vectors": 1171328,
+          "dominated_on_vectors_and_image_mse": false
+        },
+        {
+          "policy": "exponent-only-p5",
+          "route": "eligible",
+          "quality": {
+            "raw_relative_l2": 0.012290423193692912,
+            "raw_mse": 3.210716390892226e-05,
+            "raw_max_abs": 0.1309967041015625,
+            "image_mse": 9.227388848861059e-06,
+            "image_psnr_db": 50.349211775186006
+          },
+          "issued_vectors": 1052048,
+          "dominated_on_vectors_and_image_mse": true
+        },
+        {
+          "policy": "exponent-only-p5",
+          "route": "shared",
+          "quality": {
+            "raw_relative_l2": 0.012036479542785368,
+            "raw_mse": 3.079408009251993e-05,
+            "raw_max_abs": 0.1070709228515625,
+            "image_mse": 8.916462926814953e-06,
+            "image_psnr_db": 50.49807391813359
+          },
+          "issued_vectors": 906136,
+          "dominated_on_vectors_and_image_mse": false
+        },
+        {
+          "policy": "fixed-h1",
+          "route": "all",
+          "quality": {
+            "raw_relative_l2": 0.012082992721842937,
+            "raw_mse": 3.103253820147329e-05,
+            "raw_max_abs": 0.113037109375,
+            "image_mse": 8.946459274739027e-06,
+            "image_psnr_db": 50.48348810683258
+          },
+          "issued_vectors": 1110060,
+          "dominated_on_vectors_and_image_mse": true
+        },
+        {
+          "policy": "fixed-h1",
+          "route": "eligible",
+          "quality": {
+            "raw_relative_l2": 0.012253603358353501,
+            "raw_mse": 3.1915077815113675e-05,
+            "raw_max_abs": 0.1427154541015625,
+            "image_mse": 9.20767585436503e-06,
+            "image_psnr_db": 50.35849977946735
+          },
+          "issued_vectors": 1027332,
+          "dominated_on_vectors_and_image_mse": true
+        },
+        {
+          "policy": "fixed-h1",
+          "route": "shared",
+          "quality": {
+            "raw_relative_l2": 0.012727463465972515,
+            "raw_mse": 3.44311865229016e-05,
+            "raw_max_abs": 0.15234375,
+            "image_mse": 9.830420215924581e-06,
+            "image_psnr_db": 50.07427917207881
+          },
+          "issued_vectors": 869064,
+          "dominated_on_vectors_and_image_mse": true
+        }
+      ]
+    },
+    {
+      "condition": 0,
+      "latent_size": 4,
+      "rows": [
+        {
+          "policy": "raw-post8",
+          "route": "all",
+          "quality": {
+            "raw_relative_l2": 0.002918577968164578,
+            "raw_mse": 5.306285252727591e-06,
+            "raw_max_abs": 0.02734375,
+            "image_mse": 1.6750612606604893e-06,
+            "image_psnr_db": 57.75969305235914
+          },
+          "issued_vectors": 196608,
+          "dominated_on_vectors_and_image_mse": false
+        },
+        {
+          "policy": "fixed-h1",
+          "route": "all",
+          "quality": {
+            "raw_relative_l2": 0.0030019245827054637,
+            "raw_mse": 5.613678646555516e-06,
+            "raw_max_abs": 0.03125,
+            "image_mse": 1.7647010584672291e-06,
+            "image_psnr_db": 57.53328853819504
+          },
+          "issued_vectors": 260932,
+          "dominated_on_vectors_and_image_mse": true
+        }
+      ]
+    }
+  ],
+  "original_profile_geometry": {
+    "original_profile_shape": {
+      "height": 256,
+      "width": 256,
+      "channels": 512,
+      "outputs": 512
+    },
+    "original_one_source_bf16_bytes": 67108864,
+    "one_owned_source_code_tag_bytes": 34078720,
+    "residual_bf16_plus_owned_source_bytes": 101187584,
+    "fits_declared_64mib_general_without_other_data": false,
+    "scope": "shape-only activation inventory, not measured original-resolution quality or a complete execution/tiling schedule"
+  },
+  "limitations": [
+    "Exact placement pairs change storage representation only; graph-route controls change numerical operators and require independent quality evaluation.",
+    "Retained payload after writer returns is not allocator peak, total graph memory, physical transfers, target cycles or energy.",
+    "The source with residual consumers remains BF16; graph routes are derived from supported FX-visible uses, not arbitrary alias analysis.",
+    "Small-resolution decoder/two reused conditions only; ordinary source geometry at original profile size is not a full-resolution quality result."
+  ]
+}
