@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "coupled-decoder-evidence-20261207/coupled-decoder-audit-state.json",
+      "archive": "coupled-decoder-evidence-20261207/coupled-decoder-audit-state.json",
+      "bytes": 2476,
+      "sha256": "160da2e8e3dc6425bad39546cd1fb2fb84fc1420ed27804ea90f4a15e9b98920",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "coupled-decoder-evidence-20261207/coupled-decoder-final-tests-pass.log",
+      "archive": "coupled-decoder-evidence-20261207/coupled-decoder-final-tests-pass.log",
+      "bytes": 99,
+      "sha256": "b05de7b5fe933f548e3d3557e5c52fc4f746d6900f00544d93b5b3e60606ef9b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "coupled-decoder-evidence-20261207/coupled-decoder-queue-state.json",
+      "archive": "coupled-decoder-evidence-20261207/coupled-decoder-queue-state.json",
+      "bytes": 3414,
+      "sha256": "826eb8f81a43f1347ee3f4048845bfae9cd61371dc9a100e0764d99dee71735a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "coupled-decoder-evidence-20261207/coupled-decoder-summary.json",
+      "archive": "coupled-decoder-evidence-20261207/coupled-decoder-summary.json",
+      "bytes": 35746,
+      "sha256": "b73712612c332e66f6feb3b43cd5b7ffa380aac2d8aa5a75d257f813603454b0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "coupled-decoder-evidence-20261207/cpu-sana-coupled-128-20261207.log",
+      "archive": "coupled-decoder-evidence-20261207/cpu-sana-coupled-128-20261207.log",
+      "bytes": 4566,
+      "sha256": "e39f32c831cc29e1ca76ebee192da027b0645c49b41e4a20fcb8bf48bf8fcc60",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "coupled-decoder-evidence-20261207/cpu-sana-coupled-256-20261207.log",
+      "archive": "coupled-decoder-evidence-20261207/cpu-sana-coupled-256-20261207.log",
+      "bytes": 4557,
+      "sha256": "c50e2180ebdd4fd0ec3fedf379d435e00094dd34978783d13fdc2fe5ed12c102",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "coupled-decoder-evidence-20261207/cpu-sana-coupled-256-condition1-20261207.log",
+      "archive": "coupled-decoder-evidence-20261207/cpu-sana-coupled-256-condition1-20261207.log",
+      "bytes": 4562,
+      "sha256": "20af04279939673fbd2f7a936319250733e5d46227a5b6da7b8feb0f42872372",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "coupled-decoder-evidence-20261207/cpu-sana-coupled-audit-128-20261207.log",
+      "archive": "coupled-decoder-evidence-20261207/cpu-sana-coupled-audit-128-20261207.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "coupled-decoder-evidence-20261207/cpu-sana-coupled-audit-256-20261207.log",
+      "archive": "coupled-decoder-evidence-20261207/cpu-sana-coupled-audit-128-20261207.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "coupled-decoder-evidence-20261207/cpu-sana-coupled-audit-256-condition1-20261207.log",
+      "archive": "coupled-decoder-evidence-20261207/cpu-sana-coupled-audit-128-20261207.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "coupled-decoder-evidence-20261207/run_coupled_decoder_audits.py",
+      "archive": "coupled-decoder-evidence-20261207/run_coupled_decoder_audits.py",
+      "bytes": 1382,
+      "sha256": "e6a06b15ea609be5229cb4d4a38e5b29125e52998005e6f7e73c9f9ea961f3ef",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "coupled-decoder-evidence-20261207/run_coupled_decoder_queue.py",
+      "archive": "coupled-decoder-evidence-20261207/run_coupled_decoder_queue.py",
+      "bytes": 2155,
+      "sha256": "767397dbf5d1fdc33a7938f989423592b7956e8c45fd8dccdfbd5bf0bf3c9255",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "coupled-decoder-evidence-20261207/summarize_coupled_decoder.py",
+      "archive": "coupled-decoder-evidence-20261207/summarize_coupled_decoder.py",
+      "bytes": 3951,
+      "sha256": "79ba8be36c1379c9e9840c5a96ed571733654e8eeb51fa11f0a14406fdab8d05",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-128-20261207/adaptive9-s8-rows.npz",
+      "archive": "cpu-sana-coupled-128-20261207/adaptive9-s8-rows.npz",
+      "bytes": 66719,
+      "sha256": "aa73158b1085ed816538977170f03942a02f9789faec01ac9516d52101d89697",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-128-20261207/adaptive9-s8.npz",
+      "archive": "cpu-sana-coupled-128-20261207/adaptive9-s8.npz",
+      "bytes": 61123,
+      "sha256": "4d29a819c507e905b434682d0899f4ad7d4d8dea3933ee402915bf76a3a8de12",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-128-20261207/range-carry-s4-g1-rows.npz",
+      "archive": "cpu-sana-coupled-128-20261207/range-carry-s4-g1-rows.npz",
+      "bytes": 480230,
+      "sha256": "9b32140e7d62ac16d97fa64786d3684010934aad2ab1e28f1a868b62454ce0c9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-128-20261207/range-carry-s4-g1.npz",
+      "archive": "cpu-sana-coupled-128-20261207/range-carry-s4-g1.npz",
+      "bytes": 61145,
+      "sha256": "d220196b1aae931afea1a74c62ac12e76d535e4863556533752a2816f209271e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-128-20261207/range-carry-s8-g1-rows.npz",
+      "archive": "cpu-sana-coupled-128-20261207/range-carry-s8-g1-rows.npz",
+      "bytes": 476899,
+      "sha256": "23e6a9b407f8d58fc35e89d34e96faa2e05e7dfb16a0ebf7f88f9a603570bc0e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-128-20261207/range-carry-s8-g1.5-rows.npz",
+      "archive": "cpu-sana-coupled-128-20261207/range-carry-s8-g1.5-rows.npz",
+      "bytes": 481992,
+      "sha256": "d1f26664d845b6829e9787b89e081842765a1163b0cf33ad37b141bfbfb2d215",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-128-20261207/range-carry-s8-g1.5.npz",
+      "archive": "cpu-sana-coupled-128-20261207/range-carry-s8-g1.5.npz",
+      "bytes": 61135,
+      "sha256": "971e5e2a774b5dccb78d381e75d427b745114dc1451556b4ea5eb004cf76beb3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-128-20261207/range-carry-s8-g1.npz",
+      "archive": "cpu-sana-coupled-128-20261207/range-carry-s8-g1.npz",
+      "bytes": 61169,
+      "sha256": "263c8a09a294d357d86a50c7afa1170ee022931306b3f9cb3e76cd8ffe6035e4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-128-20261207/raw-post8.npz",
+      "archive": "cpu-sana-coupled-128-20261207/raw-post8.npz",
+      "bytes": 61083,
+      "sha256": "38f7ea43a18b233b1dd0f8a009992adac437ff07c95618fd87aece068df8ecd8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-128-20261207/zero-point8.npz",
+      "archive": "cpu-sana-coupled-128-20261207/zero-point8.npz",
+      "bytes": 61088,
+      "sha256": "6fbc6b04a17288958824d3b1326d169551b3dda900d25966224338448b5c91ed",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-20261207/adaptive9-s8-rows.npz",
+      "archive": "cpu-sana-coupled-256-20261207/adaptive9-s8-rows.npz",
+      "bytes": 230442,
+      "sha256": "5b67d27181ed60a2dcd32ece00dd2a35b06024b5ce381b6b0df87bbee67350e4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-20261207/adaptive9-s8.npz",
+      "archive": "cpu-sana-coupled-256-20261207/adaptive9-s8.npz",
+      "bytes": 255693,
+      "sha256": "5d730f348784309892efcbf54b7f511aa4bc32de8de712e9536b7538f7dbbfde",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-20261207/range-carry-s4-g1-rows.npz",
+      "archive": "cpu-sana-coupled-256-20261207/range-carry-s4-g1-rows.npz",
+      "bytes": 1766441,
+      "sha256": "217b3967f257225840034d571a2d9908afd822ad22c41caa8e65081e5f5e17c7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-20261207/range-carry-s4-g1.npz",
+      "archive": "cpu-sana-coupled-256-20261207/range-carry-s4-g1.npz",
+      "bytes": 255286,
+      "sha256": "cfd36d439e49ac007ab3c0f3885a5bc6794faa060475d940e68b4caea883d5e7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-20261207/range-carry-s8-g1-rows.npz",
+      "archive": "cpu-sana-coupled-256-20261207/range-carry-s8-g1-rows.npz",
+      "bytes": 1753225,
+      "sha256": "90e90d602e178d6cae62905c84c6c12bbcf9c1ad2de20dcc538f230e1ad2ed67",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-20261207/range-carry-s8-g1.5-rows.npz",
+      "archive": "cpu-sana-coupled-256-20261207/range-carry-s8-g1.5-rows.npz",
+      "bytes": 1775192,
+      "sha256": "bab582395b911a0ad33099370023ec2c9531ddeb8228792e93a543e237a60a6b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-20261207/range-carry-s8-g1.5.npz",
+      "archive": "cpu-sana-coupled-256-20261207/range-carry-s8-g1.5.npz",
+      "bytes": 255619,
+      "sha256": "3bbf3bc0f95686b4af5cc7ce9d365eb57e23faf80c24d999880d72f3e41ea38f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-20261207/range-carry-s8-g1.npz",
+      "archive": "cpu-sana-coupled-256-20261207/range-carry-s8-g1.npz",
+      "bytes": 255261,
+      "sha256": "eb2e45e53e9ddee91dec5cf3e4822b9a3bb7c3d68d96635be5aa826c5cd03823",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-20261207/raw-post8.npz",
+      "archive": "cpu-sana-coupled-256-20261207/raw-post8.npz",
+      "bytes": 255350,
+      "sha256": "bfa871bded56176d8bf34d8062c4cfa944a7c75b75967c2e9f5da420ceee515c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-20261207/zero-point8.npz",
+      "archive": "cpu-sana-coupled-256-20261207/zero-point8.npz",
+      "bytes": 255506,
+      "sha256": "8e907a9f97aa2a0ac8d330737ac50ed1bbcaec403c892e584d60788352078167",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-condition1-20261207/adaptive9-s8-rows.npz",
+      "archive": "cpu-sana-coupled-256-condition1-20261207/adaptive9-s8-rows.npz",
+      "bytes": 232450,
+      "sha256": "f98e9b9928db5a8717a839f3d7ced078b62e5ce371ac9d5a89663649141898f8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-condition1-20261207/adaptive9-s8.npz",
+      "archive": "cpu-sana-coupled-256-condition1-20261207/adaptive9-s8.npz",
+      "bytes": 327529,
+      "sha256": "e76c5a5d740e189b5745dfc121955b2821c1e8da6556d17ecbebe7c320b0a946",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-condition1-20261207/range-carry-s4-g1-rows.npz",
+      "archive": "cpu-sana-coupled-256-condition1-20261207/range-carry-s4-g1-rows.npz",
+      "bytes": 1789545,
+      "sha256": "778104dd69a7deface49a78c7be89737ab2db27a13ce404d753f918050693a67",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-condition1-20261207/range-carry-s4-g1.npz",
+      "archive": "cpu-sana-coupled-256-condition1-20261207/range-carry-s4-g1.npz",
+      "bytes": 327208,
+      "sha256": "0a5af61483143ff851a8b14179f30442a1a2fb6c5c50a56625e93d7cfdb77c12",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-condition1-20261207/range-carry-s8-g1-rows.npz",
+      "archive": "cpu-sana-coupled-256-condition1-20261207/range-carry-s8-g1-rows.npz",
+      "bytes": 1786803,
+      "sha256": "3b631ef27467a665cd9a21d608d4eff228a3d87bb6977427e9c0a7babe5cd28f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-condition1-20261207/range-carry-s8-g1.5-rows.npz",
+      "archive": "cpu-sana-coupled-256-condition1-20261207/range-carry-s8-g1.5-rows.npz",
+      "bytes": 1796728,
+      "sha256": "a4e3748273981a387362c60e74f6be7f5e56cbbf55d3635c8d0500451bb34195",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-condition1-20261207/range-carry-s8-g1.5.npz",
+      "archive": "cpu-sana-coupled-256-condition1-20261207/range-carry-s8-g1.5.npz",
+      "bytes": 327390,
+      "sha256": "56de96226373e5a0594319101d134d51a838887c6f9905daa99a4fef9b15c1af",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-condition1-20261207/range-carry-s8-g1.npz",
+      "archive": "cpu-sana-coupled-256-condition1-20261207/range-carry-s8-g1.npz",
+      "bytes": 327376,
+      "sha256": "5f08463a17d8681f571cf1a0a6edf69ac3ba021b2affcb4fc7e74a6e82254026",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-condition1-20261207/raw-post8.npz",
+      "archive": "cpu-sana-coupled-256-condition1-20261207/raw-post8.npz",
+      "bytes": 327217,
+      "sha256": "7de8e6120e817fe4eab89a339972d9eeda63adbbdfc6937d128a25df7b44a445",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-coupled-256-condition1-20261207/zero-point8.npz",
+      "archive": "cpu-sana-coupled-256-condition1-20261207/zero-point8.npz",
+      "bytes": 327469,
+      "sha256": "9787e003290a25e2e69fdd688fff19a8f9137dd6fef6da03a4f12c9d51c770bd",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
