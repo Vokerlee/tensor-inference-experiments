@@ -1,0 +1,32 @@
+{
+  "source": "4d64c5f7b5b2f3e4a0db527e3c4a4b2ce84c5c7b",
+  "status": "complete",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "-p",
+    "MemoryMax=1000M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "HF_HUB_OFFLINE=1",
+    "HF_DATASETS_OFFLINE=1",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/audit_virtual_nearest_schedules.py",
+    "--source",
+    "results/virtual-nearest-schedules-20261206/report.json",
+    "--output",
+    "results/virtual-nearest-schedules-audit-20261206"
+  ],
+  "started": 1796581647.5749657,
+  "log": "virtual-nearest-audit.log",
+  "output": "results/virtual-nearest-schedules-audit-20261206",
+  "returncode": 0,
+  "finished": 1796581656.903976
+}

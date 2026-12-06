@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "virtual-nearest-schedules-20261206/command-state.json",
+      "archive": "virtual-nearest-schedules-20261206/command-state.json",
+      "bytes": 870,
+      "sha256": "22c86ba53aab1414301d3df2a23f63f7fd9625dd80659230618e60117028f8a8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "virtual-nearest-schedules-20261206/run.log",
+      "archive": "virtual-nearest-schedules-20261206/run.log",
+      "bytes": 313,
+      "sha256": "ea46a9db50a827fca75d4bf1264cc3084229e9d4ec31c3117a9f629d3fbba36f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "virtual-nearest-schedules-20261206/selected-comparisons.json",
+      "archive": "virtual-nearest-schedules-20261206/selected-comparisons.json",
+      "bytes": 85906,
+      "sha256": "f608005f9dba5007131a793849fc0162f6303d062bc8c54510bd70222508f978",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "virtual-nearest-schedules-20261206/selected-comparisons.py",
+      "archive": "virtual-nearest-schedules-20261206/selected-comparisons.py",
+      "bytes": 4657,
+      "sha256": "0e3fa09c6af60d401abcfb3bb159d11755f26f422f5e13cf7331896d7572bb9a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "virtual-nearest-schedules-audit-20261206/command-state.json",
+      "archive": "virtual-nearest-schedules-audit-20261206/command-state.json",
+      "bytes": 792,
+      "sha256": "4753235bf3906f1d283d8eed1a79a40a3d2715df816488026567c56bdc205559",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "virtual-nearest-schedules-audit-20261206/run.log",
+      "archive": "virtual-nearest-schedules-audit-20261206/run.log",
+      "bytes": 311,
+      "sha256": "644c0c6962d2e01e7d8cdc87bb5601f52d4e4cc9178c2c68c8f063d86221f015",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
