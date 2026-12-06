@@ -11,16 +11,18 @@ from lowbit_extension import encode
 
 
 @torch.inference_mode()
-def linear(values, weights, bias, policy, *, encoder=encode):
+def linear(values, weights, bias, policy, *, encoder=encode, observer=None):
     if values.device.type != "cpu" or values.dtype != torch.float32 or values.ndim < 2:
         raise ValueError("CPU FP32 Linear operands required")
     shape = values.shape
     rows = values.detach().numpy().reshape(-1, shape[-1])
     encoded = encoder(rows, outputs=weights.outputs, policy=policy)
     output = (
-        integer_linear(encoded.codes, encoded.exponents, weights)
+        integer_linear(encoded.codes, encoded.exponents, weights, observer=observer)
         if encoded.steps is None
-        else integer_linear_steps(encoded.codes, encoded.steps, weights)
+        else integer_linear_steps(
+            encoded.codes, encoded.steps, weights, observer=observer
+        )
     )
     if bias is not None:
         output = output + bias
@@ -44,15 +46,22 @@ def linear(values, weights, bias, policy, *, encoder=encode):
 
 
 @contextmanager
-def changed_linears(layers, bank, policy, records, *, encoder=encode):
+def changed_linears(layers, bank, policy, records, *, encoder=encode, observers=None):
     if set(layers) != set(bank):
         raise ValueError("integer bank must exactly cover selected layers")
+    if observers is not None and set(observers) != set(layers):
+        raise ValueError("observers must exactly cover selected layers")
     originals = {name: layer.forward for name, layer in layers.items()}
 
     def replace(name, layer):
         def forward(values):
             output, counts = linear(
-                values, bank[name], layer.bias, policy, encoder=encoder
+                values,
+                bank[name],
+                layer.bias,
+                policy,
+                encoder=encoder,
+                observer=None if observers is None else observers[name],
             )
             row = records.setdefault(name, dict(calls=0))
             row["calls"] += 1

@@ -55,7 +55,9 @@ def check_normal(values):
 
 
 @torch.inference_mode()
-def linear(codes, exponents, weights, *, row_decrement=None, require_normal=True):
+def linear(
+    codes, exponents, weights, *, row_decrement=None, require_normal=True, observer=None
+):
     q, exponent = torch.as_tensor(codes), torch.as_tensor(exponents)
     if (
         q.device.type != "cpu"
@@ -83,6 +85,9 @@ def linear(codes, exponents, weights, *, row_decrement=None, require_normal=True
         return result[:, : weights.outputs]
     for group, matrix in enumerate(weights.matrices):
         dot = torch._int_mm(q[:, group, :].contiguous(), matrix)
+        if observer is not None:
+            # Passive experiment callback; never issue another product for it.
+            observer(q[:, group, :], dot, weights.outputs)
         # 256 signed8 products have absolute sum <=2**22, so FP32 conversion
         # of every possible partial integer sum is exact.
         weighted = dot.to(torch.float32) * weights.steps[group]
@@ -100,7 +105,7 @@ def linear(codes, exponents, weights, *, row_decrement=None, require_normal=True
 
 
 @torch.inference_mode()
-def linear_steps(codes, steps, weights, *, require_normal=True):
+def linear_steps(codes, steps, weights, *, require_normal=True, observer=None):
     """The same integer products with an explicit positive FP32 source step.
 
     Reuses the existing one-group product and W-step retirement. Source-step
@@ -126,7 +131,13 @@ def linear_steps(codes, steps, weights, *, require_normal=True):
     zero = torch.zeros((len(q), 1), dtype=torch.int16)
     for g, matrix in enumerate(weights.matrices):
         group = IntegerWeights((matrix,), weights.steps[g : g + 1], weights.outputs)
-        weighted = linear(q[:, g : g + 1], zero, group, require_normal=require_normal)
+        weighted = linear(
+            q[:, g : g + 1],
+            zero,
+            group,
+            require_normal=require_normal,
+            observer=observer,
+        )
         partial = weighted * scale[:, g, None]
         if require_normal:
             check_normal(partial)
