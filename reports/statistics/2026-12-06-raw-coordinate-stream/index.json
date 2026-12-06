@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "raw-coordinate-stream-20261206/report.json",
+      "archive": "raw-coordinate-stream-20261206/report.json.gz",
+      "source_sha256": "6c7fc39e5400cca74d6e89a1aa92550351919e669e90d786b37260f608a183dd",
+      "payload_sha256": "6c7fc39e5400cca74d6e89a1aa92550351919e669e90d786b37260f608a183dd",
+      "archive_sha256": "a835360cfc6417a5cc43d6abdda05c8c168ed0a13e41d77801c509d9bd7709a2",
+      "source_bytes": 1269062,
+      "payload_bytes": 1269062,
+      "archive_bytes": 104726,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fc36c1328d8e1c145a3a510f5cd03afa8e22d02e",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
