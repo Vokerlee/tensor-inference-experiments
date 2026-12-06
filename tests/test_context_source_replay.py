@@ -74,3 +74,22 @@ def test_alternative_order_preserves_requests_and_pays_weight_switches():
 def test_unsupported_geometry_is_rejected(change):
     with pytest.raises(ValueError):
         replace(Plan(6, 6, 128, packing=2, output_panels=1), **change)
+
+
+@pytest.mark.parametrize(
+    "packing,order",
+    [(1, "weight-context"), (2, "weight-context"), (1, "window"), (2, "window")],
+)
+def test_independent_timestamp_oracle_covers_tails_reloads_and_rejects_bad_counts(
+    packing, order
+):
+    from dataclasses import asdict
+    from context_source_replay_audit import audit
+
+    plan = Plan(5, 6, 384, packing=packing, output_panels=2, order=order)
+    result = replay(plan, 1000)
+    checked = audit(asdict(plan), 1000, result)
+    assert checked["word_deliveries_checked"] == result["delivery_words"]
+    changed = dict(result, source_read_words=result["source_read_words"] - 1)
+    with pytest.raises(AssertionError):
+        audit(asdict(plan), 1000, changed)
