@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "cpu-sana-reference128-20261206/command-state.json",
+      "archive": "cpu-sana-reference128-20261206/command-state.json",
+      "bytes": 780,
+      "sha256": "15c8de6327a70fc1bcf7a606e7e13830e15a70f8e0e45b7781dc24e3527c5d6a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-reference128-20261206/reference.npz",
+      "archive": "cpu-sana-reference128-20261206/reference.npz",
+      "bytes": 62362,
+      "sha256": "23cf44a8d7fc1c0233fdbb0ad06334fff94e3201813903fb22292267e58da205",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-reference128-20261206/run.log",
+      "archive": "cpu-sana-reference128-20261206/run.log",
+      "bytes": 192,
+      "sha256": "ab1cdc54ac3703420d49a9187aa72b7a5f88ce648b38952297d0f7d3be2a3d1e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-reference256-20261206/command-state.json",
+      "archive": "cpu-sana-reference256-20261206/command-state.json",
+      "bytes": 784,
+      "sha256": "0015534e4b34fcbf327ff6bf21001221fa034ee814c2aa667827cf6c352a23fd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-reference256-20261206/reference.npz",
+      "archive": "cpu-sana-reference256-20261206/reference.npz",
+      "bytes": 259799,
+      "sha256": "d6dcace59c60ea0e4ed66f7235c59f86111b5b468aadae42609b2fe8635a75a0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-reference256-20261206/run.log",
+      "archive": "cpu-sana-reference256-20261206/run.log",
+      "bytes": 192,
+      "sha256": "0e8b8f85b28a3f84f6a3f5108dab6939d5421f93f3e67040fc8a01f7157904bf",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
