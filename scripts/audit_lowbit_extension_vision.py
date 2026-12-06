@@ -143,6 +143,16 @@ def check_inventory(case, report):
             assert (
                 row["selected_fp4_groups"] + row["selected_pot5_groups"] == m * groups
             )
+        if "shared_source_bit_decodes" in row:
+            assert row["shared_source_bit_decodes"] == m * k
+            assert row["reference_padded_shared_source_bit_decodes"] == m * groups * 256
+            assert row["shared_integer_candidate_values"] == 2 * m * k
+            assert row["shared_integer_reference_values"] == m * k
+            assert row["shared_integer_microgroup_range_values"] == m * k
+            assert row["reference_carrier_container_bytes"] == 2 * m * groups * 256
+            assert row["logical_shared_carrier_payload_bytes"] == sum(
+                m * ((10 * min(256, k - 256 * g) + 7) // 8) for g in range(groups)
+            )
         assert (
             0
             <= row["diagnostic_nonzero_weight_repair_products"]
