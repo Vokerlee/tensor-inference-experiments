@@ -47,11 +47,21 @@ def ceil_sqrt(value):
 
 def scaled(value, exponent, *, upper):
     """Directed rounding of value * 2**(exponent+32), with no FP operation."""
+    if not 0 <= value < 1 << 64:
+        raise ValueError("a nonnegative UINT64 coefficient is required")
+    if value == 0:
+        return 0
     shift = exponent + FRACTION_BITS
     if shift >= 0:
+        if shift >= 64 or value > ((1 << 64) - 1) >> shift:
+            raise ValueError("scaled coefficient exceeds UINT64")
         return value << shift
-    divisor = 1 << -shift
-    return (value + divisor - 1) // divisor if upper else value // divisor
+    # Very quiet BF16 cells may be hundreds of exponent bits below the anchor.
+    # Sticky-zero handling avoids an unbounded-width denominator in that case.
+    if -shift >= 64:
+        return int(upper)
+    quotient, remainder = divmod(value, 1 << -shift)
+    return quotient + bool(upper and remainder)
 
 
 def certificate(packets, headroom, *, mode="compact", taps=None):
