@@ -6,13 +6,16 @@ import numpy as np
 import torch
 import torch.nn.functional as functional
 
+from array_evidence_audit import array_identity
 from producer_batch_receiver import prepare, replay as producer_replay
 from producer_zero_headers import quantize
 from raw_batch_receiver import replay as raw_replay
 
 
 @torch.inference_mode()
-def convolution(values, weight, bias=None, *, mode, regions_per_batch=4):
+def convolution(
+    values, weight, bias=None, *, mode, regions_per_batch=4, source_records=None
+):
     if (
         mode not in ("raw-post8", "producer-pre8")
         or values.device.type != "cpu"
@@ -37,11 +40,22 @@ def convolution(values, weight, bias=None, *, mode, regions_per_batch=4):
             [padded[0, :, y : y + 6, x : x + 6] for y, x in locations]
         ).float()
         if mode == "producer-pre8":
-            result = producer_replay(
-                quantize(patches).grid, prepared, record_partials=False
-            )
+            tagged = quantize(patches)
+            result = producer_replay(tagged.grid, prepared, record_partials=False)
         else:
             result = raw_replay(patches.numpy(), prepared)
+        if source_records is not None:
+            observed = dict(
+                locations_yx=[list(p) for p in locations],
+                raw_patch_identity=array_identity(patches.numpy()),
+                stripes=list(result.source_statistics),
+            )
+            if mode == "producer-pre8":
+                observed.update(
+                    grid_statistics=tagged.grid.statistics(),
+                    tagged_headers=array_identity(tagged.headers.numpy()),
+                )
+            source_records.append(observed)
         for key, value in result.work.items():
             if key.startswith("peak_") or key == "prepared_bank_payload_bytes":
                 work[key] = max(work.get(key, 0), value)
@@ -83,10 +97,28 @@ def modified(decoder, names, records, *, mode, regions_per_batch=4, progress=Non
 
     def replacement(name, layer):
         def forward(values):
+            x = values.detach().float()
+            input_statistics = dict(
+                values=x.numel(),
+                minimum=float(x.amin()),
+                maximum=float(x.amax()),
+                sum_abs=float(x.abs().sum(dtype=torch.float64)),
+                sum_squared=float(x.double().square().sum()),
+                negative_values=int((x < 0).sum()),
+                zero_values=int((x == 0).sum()),
+                numerical_input=array_identity(x.numpy()),
+            )
+            del x
             weight = layer.weight.detach().float().numpy()
             bias = None if layer.bias is None else layer.bias.detach().float().numpy()
+            source_records = []
             result, work = convolution(
-                values, weight, bias, mode=mode, regions_per_batch=regions_per_batch
+                values,
+                weight,
+                bias,
+                mode=mode,
+                regions_per_batch=regions_per_batch,
+                source_records=source_records,
             )
             records.append(
                 dict(
@@ -94,6 +126,8 @@ def modified(decoder, names, records, *, mode, regions_per_batch=4, progress=Non
                     input_shape=list(values.shape),
                     output_shape=list(result.shape),
                     work=work,
+                    input_statistics=input_statistics,
+                    source_batches=source_records,
                 )
             )
             if progress is not None:

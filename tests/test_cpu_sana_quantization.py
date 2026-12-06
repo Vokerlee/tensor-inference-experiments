@@ -48,3 +48,28 @@ def test_policy_patch_restores_original_forward_after_exception():
     with torch.inference_mode():
         actual = model.conv(values)
     assert torch.equal(actual, expected) and len(records) == 1
+    observed = records[0]
+    assert observed["input_statistics"]["values"] == values.numel()
+    assert len(observed["source_batches"]) == 1
+
+
+def test_source_diagnostics_preserve_outputs_and_cover_patch_groups():
+    rng = np.random.default_rng(80)
+    values = torch.from_numpy(
+        rng.normal(size=(1, 32, 8, 12)).astype(np.float32)
+    ).bfloat16()
+    weights = rng.normal(size=(128, 32, 3, 3)).astype(np.float32)
+    a, aw = convolution(values, weights, mode="producer-pre8", regions_per_batch=3)
+    records = []
+    b, bw = convolution(
+        values,
+        weights,
+        mode="producer-pre8",
+        regions_per_batch=3,
+        source_records=records,
+    )
+    assert torch.equal(a.view(torch.int16), b.view(torch.int16)) and aw == bw
+    assert len(records) == 2
+    locations = [tuple(p) for batch in records for p in batch["locations_yx"]]
+    assert locations == [(y, x) for y in range(0, 8, 4) for x in range(0, 12, 4)]
+    assert all(len(batch["stripes"]) == 1 for batch in records)
