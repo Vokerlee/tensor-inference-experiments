@@ -993,3 +993,28 @@ declared direct source graph and early inverse. A failed initial reference using
 a different FP32 source association is retained with its diagnostic; 19 operators
 show 233189 changed legacy-source words. Three independent saved quality/count
 audits and 53 affected tests pass. No checkpoints or models were downloaded.
+
+## Degree limits, correction bursts and W-bank lifetime — 2026-12-07
+
+[Complete S1/S2/S4/S8 controls](../../reports/2026-12-07-refinement-service.md)
+retain all weak variants and compact ordered row streams. At 256 px, S4 has
+PSNR 58.914/51.377 dB and 436544/278544 correction steps, versus
+59.244/52.137 dB and 1385364/1232504 steps for S8. S4 exceeds zero-point8 on
+condition 0 but trails it on condition 1. S1 slightly degrades condition 0 relative
+to symmetric8 despite using very few corrections. None of these fixed limits
+is a new selector or a guaranteed task-quality policy.
+
+Conditional service projections preserve the actual selected codes and ordered
+retirement. With 32 records and one correction-vector step per array period,
+S4 completion ratios are 1.052/1.007 and S8 ratios are 2.017/1.772, relative to
+their same-profile ideal arrivals. These are isolated subsystem projections,
+not NPU timings. Source-early correction and matrix pipeline latency remain
+necessary unimplemented controls. Unfinished corrections either pin old W
+banks or require draining before replacement; zero-correction results can also
+wait behind them. Queue bytes alone do not prove complete ARG/RESULT fit.
+
+Three independent saved-evidence audits cover 1769472 source decisions,
+3096576 output words and 10616832 logical rows. All 84 affected tests pass;
+the event simulator matches independent tick stepping on 216 random synthetic
+configurations. Data, all 84 conditional profiles and resource logs are retained
+in the linked capsule; no new model/checkpoint copies are added.
