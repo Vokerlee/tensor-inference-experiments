@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "refinement-admission-128-20261207/report.json",
+      "archive": "refinement-admission-128-20261207/report.json.gz",
+      "source_sha256": "6fe97c3aa05a7cbe7dfaac8a3b748d3f9b44c7f0c216b6c8512d52cb22c88668",
+      "payload_sha256": "6fe97c3aa05a7cbe7dfaac8a3b748d3f9b44c7f0c216b6c8512d52cb22c88668",
+      "archive_sha256": "938cea83f8a39fff4b6bfc68288a2114dabede104f274cede5066d5b7e2232a7",
+      "source_bytes": 1517600,
+      "payload_bytes": 1517600,
+      "archive_bytes": 66908,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "8e254541c2aed6a1c12093dc6966e36299cd1ab9",
+        "dirty": false
+      }
+    },
+    {
+      "source": "refinement-admission-256-20261207/report.json",
+      "archive": "refinement-admission-256-20261207/report.json.gz",
+      "source_sha256": "5c0a1fd1541096882afaa57a54bd803a55868217efcbb0628eb37d63755efa4e",
+      "payload_sha256": "5c0a1fd1541096882afaa57a54bd803a55868217efcbb0628eb37d63755efa4e",
+      "archive_sha256": "55f14c5102b7e5fc19454f5f15a95e8c58461ebb8a1df30edb0c9adad206697c",
+      "source_bytes": 5938221,
+      "payload_bytes": 5938221,
+      "archive_bytes": 252986,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "8e254541c2aed6a1c12093dc6966e36299cd1ab9",
+        "dirty": false
+      }
+    },
+    {
+      "source": "refinement-admission-256-condition1-20261207/report.json",
+      "archive": "refinement-admission-256-condition1-20261207/report.json.gz",
+      "source_sha256": "30e1306b158ae85e351560f15849a464216598c32ed258bdbbb34425210dcb90",
+      "payload_sha256": "30e1306b158ae85e351560f15849a464216598c32ed258bdbbb34425210dcb90",
+      "archive_sha256": "5b0fb8d4f0ec43316e56212b92cfccc385f74c7a45350bcb2a0667acdbe8cfdc",
+      "source_bytes": 5929755,
+      "payload_bytes": 5929755,
+      "archive_bytes": 245975,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "8e254541c2aed6a1c12093dc6966e36299cd1ab9",
+        "dirty": false
+      }
+    },
+    {
+      "source": "refinement-admission-evidence-20261207/report.json",
+      "archive": "refinement-admission-evidence-20261207/report.json.gz",
+      "source_sha256": "c9960efe7fb26f7348f4377e19b0c0ef1c8fee7ad31443945863a6ce8a3e3e0e",
+      "payload_sha256": "c9960efe7fb26f7348f4377e19b0c0ef1c8fee7ad31443945863a6ce8a3e3e0e",
+      "archive_sha256": "c591d6dd9fe8b126873a31fac38d31c51a062201c5811636da9a8d5e0c1d12c9",
+      "source_bytes": 220,
+      "payload_bytes": 220,
+      "archive_bytes": 190,
+      "normalized_fields": []
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

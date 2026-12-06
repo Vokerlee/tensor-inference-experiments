@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "refinement-admission-128-20261207/decisions.npz",
+      "archive": "refinement-admission-128-20261207/decisions.npz",
+      "bytes": 301932,
+      "sha256": "aa43e51d888c0c8d0060c5c1b355be3fdb0c9a508deb11479c0470648cf47a06",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-admission-256-20261207/decisions.npz",
+      "archive": "refinement-admission-256-20261207/decisions.npz",
+      "bytes": 1214579,
+      "sha256": "efcd4d30aebcf10ec93340e1dc430e1112281f319aa1b7164df6aca001f6eebd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-admission-256-condition1-20261207/decisions.npz",
+      "archive": "refinement-admission-256-condition1-20261207/decisions.npz",
+      "bytes": 1160468,
+      "sha256": "59712f37a63d95194e5a04827b8f869a76787fdc86ef4b6dba2599be0a6b383f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-admission-evidence-20261207/refinement-admission-128-20261207.log",
+      "archive": "refinement-admission-evidence-20261207/refinement-admission-128-20261207.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-admission-evidence-20261207/refinement-admission-256-20261207.log",
+      "archive": "refinement-admission-evidence-20261207/refinement-admission-128-20261207.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-admission-evidence-20261207/refinement-admission-256-condition1-20261207.log",
+      "archive": "refinement-admission-evidence-20261207/refinement-admission-128-20261207.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-admission-evidence-20261207/refinement-admission-queue-state.json",
+      "archive": "refinement-admission-evidence-20261207/refinement-admission-queue-state.json",
+      "bytes": 2510,
+      "sha256": "2dd2dd63749bc7a070ec9eab837d85cba1b0a35a6fe25b3cc5c6bb4af16e70f9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-admission-evidence-20261207/refinement-admission-tests.log",
+      "archive": "refinement-admission-evidence-20261207/refinement-admission-tests.log",
+      "bytes": 99,
+      "sha256": "b9a76fcd2bde5686a753cbd55e635e9f9837a40067d8a7e6bac433e1d5a36fa1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-admission-evidence-20261207/run_refinement_admission_queue.py",
+      "archive": "refinement-admission-evidence-20261207/run_refinement_admission_queue.py",
+      "bytes": 1873,
+      "sha256": "cbabc92ce10fa1c8fa8d73286dc0823d69da4657b596fc8761e068058e1bd810",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}

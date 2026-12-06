@@ -1,0 +1,93 @@
+{
+  "status": "complete",
+  "source": "8e254541c2aed6a1c12093dc6966e36299cd1ab9",
+  "jobs": [
+    {
+      "status": "complete",
+      "command": [
+        "systemd-run",
+        "--user",
+        "--quiet",
+        "--scope",
+        "-p",
+        "MemoryMax=1000M",
+        "-p",
+        "MemorySwapMax=0",
+        "-p",
+        "CPUQuota=200%",
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        "OMP_NUM_THREADS=2",
+        ".venv/bin/python",
+        "scripts/probe_refinement_admission.py",
+        "--source",
+        "results/cpu-sana-coupled-128-20261207/report.json",
+        "--output",
+        "results/refinement-admission-128-20261207"
+      ],
+      "started": 1796600025.8259761,
+      "log": "refinement-admission-128-20261207.log",
+      "output": "results/refinement-admission-128-20261207",
+      "returncode": 0,
+      "finished": 1796600026.9656708
+    },
+    {
+      "status": "complete",
+      "command": [
+        "systemd-run",
+        "--user",
+        "--quiet",
+        "--scope",
+        "-p",
+        "MemoryMax=1000M",
+        "-p",
+        "MemorySwapMax=0",
+        "-p",
+        "CPUQuota=200%",
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        "OMP_NUM_THREADS=2",
+        ".venv/bin/python",
+        "scripts/probe_refinement_admission.py",
+        "--source",
+        "results/cpu-sana-coupled-256-20261207/report.json",
+        "--output",
+        "results/refinement-admission-256-20261207"
+      ],
+      "started": 1796600027.0006342,
+      "log": "refinement-admission-256-20261207.log",
+      "output": "results/refinement-admission-256-20261207",
+      "returncode": 0,
+      "finished": 1796600031.2102833
+    },
+    {
+      "status": "complete",
+      "command": [
+        "systemd-run",
+        "--user",
+        "--quiet",
+        "--scope",
+        "-p",
+        "MemoryMax=1000M",
+        "-p",
+        "MemorySwapMax=0",
+        "-p",
+        "CPUQuota=200%",
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        "OMP_NUM_THREADS=2",
+        ".venv/bin/python",
+        "scripts/probe_refinement_admission.py",
+        "--source",
+        "results/cpu-sana-coupled-256-condition1-20261207/report.json",
+        "--output",
+        "results/refinement-admission-256-condition1-20261207"
+      ],
+      "started": 1796600031.2496405,
+      "log": "refinement-admission-256-condition1-20261207.log",
+      "output": "results/refinement-admission-256-condition1-20261207",
+      "returncode": 0,
+      "finished": 1796600035.2349553
+    }
+  ]
+}
