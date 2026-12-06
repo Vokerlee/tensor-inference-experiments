@@ -14,6 +14,38 @@ from audit_lowbit_extension_vision import (
 )
 
 
+@pytest.mark.parametrize(
+    "field", ["shared_source_bit_decodes", "logical_shared_carrier_payload_bytes"]
+)
+def test_shared_front_inventory_rejects_forged_source_work_and_carrier_bytes(field):
+    import torch
+    from cpu_int8_matrix import prepare_weights
+    from lowbit_extension_torch import linear
+    from shared_lattice_selection import encode
+
+    source = torch.arange(780, dtype=torch.float32).reshape(2, 390) / 17
+    codes = np.ones((5, 2, 256), np.int8)
+    codes[:, 1, 134:] = 0
+    bank = prepare_weights(codes, np.ones((5, 2), np.float32))
+    _, counts = linear(source, bank, None, "lattice-proxy", encoder=encode)
+    row = dict(calls=1, **counts)
+    case = dict(name="lattice-proxy", layers={"layer": row}, totals=dict(row))
+    report = dict(
+        dataset=dict(manifest=[{}]),
+        settings=dict(selected_layers=["layer"]),
+        geometry=dict(
+            events=[
+                dict(layer="layer", input_shape=[1, 2, 390], output_shape=[1, 2, 5])
+            ]
+        ),
+    )
+    assert check_inventory(case, report) == 1
+    row[field] += 1
+    case["totals"] = dict(row)
+    with pytest.raises(AssertionError):
+        check_inventory(case, report)
+
+
 def test_historical_source_verification_survives_a_later_checkout_edit(tmp_path):
     subprocess.run(["git", "init", "--quiet", str(tmp_path)], check=True)
     scripts = tmp_path / "scripts"
