@@ -1,0 +1,907 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206/producer-pre8.npz",
+      "bytes": 255200,
+      "sha256": "2a821928d763d4201e4ee8d0c024d518b4d372fbb4a4b5b7e34d2121a4125d50",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206/raw-post8.npz",
+      "bytes": 255350,
+      "sha256": "bfa871bded56176d8bf34d8062c4cfa944a7c75b75967c2e9f5da420ceee515c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206/producer-pre8.npz",
+      "bytes": 327189,
+      "sha256": "4c4f1db926ff1aa400b9414c1256cfeb6be36ecb4b52cb8fedd59fe7f303006d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206/raw-post8.npz",
+      "bytes": 327217,
+      "sha256": "7de8e6120e817fe4eab89a339972d9eeda63adbbdfc6937d128a25df7b44a445",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-all-writer-256-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206/producer-pre8.npz",
+      "bytes": 255200,
+      "sha256": "2a821928d763d4201e4ee8d0c024d518b4d372fbb4a4b5b7e34d2121a4125d50",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-all-writer-256-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206/raw-post8.npz",
+      "bytes": 255350,
+      "sha256": "bfa871bded56176d8bf34d8062c4cfa944a7c75b75967c2e9f5da420ceee515c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-all-writer-256-condition1-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206/producer-pre8.npz",
+      "bytes": 327189,
+      "sha256": "4c4f1db926ff1aa400b9414c1256cfeb6be36ecb4b52cb8fedd59fe7f303006d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-all-writer-256-condition1-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206/raw-post8.npz",
+      "bytes": 327217,
+      "sha256": "7de8e6120e817fe4eab89a339972d9eeda63adbbdfc6937d128a25df7b44a445",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-eligible-consumer-256-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-eligible-consumer-256-20261206/producer-pre8.npz",
+      "bytes": 255383,
+      "sha256": "ad8fad78168458852ef02ff01815dc56db920aab2f33bc8d1b696dcf49732eb9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-eligible-consumer-256-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206/raw-post8.npz",
+      "bytes": 255350,
+      "sha256": "bfa871bded56176d8bf34d8062c4cfa944a7c75b75967c2e9f5da420ceee515c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-eligible-consumer-256-condition1-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-eligible-consumer-256-condition1-20261206/producer-pre8.npz",
+      "bytes": 327445,
+      "sha256": "7fee5b81435ed78696a93aa717fe1680e86be78193a53332085ac8c9d9a788b1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-eligible-consumer-256-condition1-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206/raw-post8.npz",
+      "bytes": 327217,
+      "sha256": "7de8e6120e817fe4eab89a339972d9eeda63adbbdfc6937d128a25df7b44a445",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-eligible-writer-256-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-eligible-consumer-256-20261206/producer-pre8.npz",
+      "bytes": 255383,
+      "sha256": "ad8fad78168458852ef02ff01815dc56db920aab2f33bc8d1b696dcf49732eb9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-eligible-writer-256-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206/raw-post8.npz",
+      "bytes": 255350,
+      "sha256": "bfa871bded56176d8bf34d8062c4cfa944a7c75b75967c2e9f5da420ceee515c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-eligible-writer-256-condition1-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-eligible-consumer-256-condition1-20261206/producer-pre8.npz",
+      "bytes": 327445,
+      "sha256": "7fee5b81435ed78696a93aa717fe1680e86be78193a53332085ac8c9d9a788b1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-eligible-writer-256-condition1-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206/raw-post8.npz",
+      "bytes": 327217,
+      "sha256": "7de8e6120e817fe4eab89a339972d9eeda63adbbdfc6937d128a25df7b44a445",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-shared-consumer-256-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-shared-consumer-256-20261206/producer-pre8.npz",
+      "bytes": 255246,
+      "sha256": "86d5c9c79dfb7b1d50196de8c3bed6686184f8567ec6f3207967847f42097167",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-shared-consumer-256-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206/raw-post8.npz",
+      "bytes": 255350,
+      "sha256": "bfa871bded56176d8bf34d8062c4cfa944a7c75b75967c2e9f5da420ceee515c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-shared-consumer-256-condition1-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-shared-consumer-256-condition1-20261206/producer-pre8.npz",
+      "bytes": 327321,
+      "sha256": "c889f7161ff9427c5eab0d4e7255293cc8af506cac6d3fb23ce583e80cc93abf",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-exponent-only-p5-shared-consumer-256-condition1-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206/raw-post8.npz",
+      "bytes": 327217,
+      "sha256": "7de8e6120e817fe4eab89a339972d9eeda63adbbdfc6937d128a25df7b44a445",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-all-consumer-128-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-fixed-h1-all-consumer-128-20261206/producer-pre8.npz",
+      "bytes": 61189,
+      "sha256": "e8b711712b8a67586478b5470b3f91d8b0a44588b8dbeb8547ed0192faf74345",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-all-consumer-128-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-fixed-h1-all-consumer-128-20261206/raw-post8.npz",
+      "bytes": 61083,
+      "sha256": "38f7ea43a18b233b1dd0f8a009992adac437ff07c95618fd87aece068df8ecd8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-all-consumer-256-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-fixed-h1-all-consumer-256-20261206/producer-pre8.npz",
+      "bytes": 255340,
+      "sha256": "0fcc51663631b595d559af578f6d3b662f5e5f2484ffdecd6eead72b19e98ccd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-all-consumer-256-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206/raw-post8.npz",
+      "bytes": 255350,
+      "sha256": "bfa871bded56176d8bf34d8062c4cfa944a7c75b75967c2e9f5da420ceee515c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-all-consumer-256-condition1-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-fixed-h1-all-consumer-256-condition1-20261206/producer-pre8.npz",
+      "bytes": 327332,
+      "sha256": "c0d04095cdfdab897bfc710f3f766d9d31e7705ccc20e233f6c3af1af18c39b6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-all-consumer-256-condition1-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206/raw-post8.npz",
+      "bytes": 327217,
+      "sha256": "7de8e6120e817fe4eab89a339972d9eeda63adbbdfc6937d128a25df7b44a445",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-all-writer-128-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-fixed-h1-all-consumer-128-20261206/producer-pre8.npz",
+      "bytes": 61189,
+      "sha256": "e8b711712b8a67586478b5470b3f91d8b0a44588b8dbeb8547ed0192faf74345",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-all-writer-128-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-fixed-h1-all-consumer-128-20261206/raw-post8.npz",
+      "bytes": 61083,
+      "sha256": "38f7ea43a18b233b1dd0f8a009992adac437ff07c95618fd87aece068df8ecd8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-all-writer-256-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-fixed-h1-all-consumer-256-20261206/producer-pre8.npz",
+      "bytes": 255340,
+      "sha256": "0fcc51663631b595d559af578f6d3b662f5e5f2484ffdecd6eead72b19e98ccd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-all-writer-256-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206/raw-post8.npz",
+      "bytes": 255350,
+      "sha256": "bfa871bded56176d8bf34d8062c4cfa944a7c75b75967c2e9f5da420ceee515c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-all-writer-256-condition1-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-fixed-h1-all-consumer-256-condition1-20261206/producer-pre8.npz",
+      "bytes": 327332,
+      "sha256": "c0d04095cdfdab897bfc710f3f766d9d31e7705ccc20e233f6c3af1af18c39b6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-all-writer-256-condition1-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206/raw-post8.npz",
+      "bytes": 327217,
+      "sha256": "7de8e6120e817fe4eab89a339972d9eeda63adbbdfc6937d128a25df7b44a445",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-eligible-consumer-256-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-fixed-h1-eligible-consumer-256-20261206/producer-pre8.npz",
+      "bytes": 255478,
+      "sha256": "861f11087fe61f254b151c7e99a9c5a33db2e862b5608f7d6d90cb978179e61b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-eligible-consumer-256-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206/raw-post8.npz",
+      "bytes": 255350,
+      "sha256": "bfa871bded56176d8bf34d8062c4cfa944a7c75b75967c2e9f5da420ceee515c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-eligible-consumer-256-condition1-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-fixed-h1-eligible-consumer-256-condition1-20261206/producer-pre8.npz",
+      "bytes": 327318,
+      "sha256": "9c6a3ed21514177d45797dc90fee41d24e47155b178dfb3f7058222cbd476734",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-eligible-consumer-256-condition1-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206/raw-post8.npz",
+      "bytes": 327217,
+      "sha256": "7de8e6120e817fe4eab89a339972d9eeda63adbbdfc6937d128a25df7b44a445",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-eligible-writer-256-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-fixed-h1-eligible-consumer-256-20261206/producer-pre8.npz",
+      "bytes": 255478,
+      "sha256": "861f11087fe61f254b151c7e99a9c5a33db2e862b5608f7d6d90cb978179e61b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-eligible-writer-256-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206/raw-post8.npz",
+      "bytes": 255350,
+      "sha256": "bfa871bded56176d8bf34d8062c4cfa944a7c75b75967c2e9f5da420ceee515c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-eligible-writer-256-condition1-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-fixed-h1-eligible-consumer-256-condition1-20261206/producer-pre8.npz",
+      "bytes": 327318,
+      "sha256": "9c6a3ed21514177d45797dc90fee41d24e47155b178dfb3f7058222cbd476734",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-eligible-writer-256-condition1-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206/raw-post8.npz",
+      "bytes": 327217,
+      "sha256": "7de8e6120e817fe4eab89a339972d9eeda63adbbdfc6937d128a25df7b44a445",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-shared-consumer-256-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-fixed-h1-shared-consumer-256-20261206/producer-pre8.npz",
+      "bytes": 255308,
+      "sha256": "ce1d4b142768dc9d8ba36edb0b5dd98490f468640162552c6db063bc84162212",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-shared-consumer-256-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206/raw-post8.npz",
+      "bytes": 255350,
+      "sha256": "bfa871bded56176d8bf34d8062c4cfa944a7c75b75967c2e9f5da420ceee515c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-shared-consumer-256-condition1-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-owned-fixed-h1-shared-consumer-256-condition1-20261206/producer-pre8.npz",
+      "bytes": 327474,
+      "sha256": "1364e72ad60b0d07d306eae94901db074c7a76af862e04afba801e403f806678",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-owned-fixed-h1-shared-consumer-256-condition1-20261206/raw-post8.npz",
+      "archive": "cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206/raw-post8.npz",
+      "bytes": 327217,
+      "sha256": "7de8e6120e817fe4eab89a339972d9eeda63adbbdfc6937d128a25df7b44a445",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-writer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-writer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-eligible-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-eligible-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-eligible-writer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-eligible-writer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-shared-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-shared-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-exponent-only-p5-all-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-exponent-only-p5-all-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-exponent-only-p5-all-writer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-exponent-only-p5-all-writer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-exponent-only-p5-eligible-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-exponent-only-p5-eligible-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-exponent-only-p5-eligible-writer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-exponent-only-p5-eligible-writer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-exponent-only-p5-shared-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-exponent-only-p5-shared-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-fixed-h1-all-consumer-128-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-fixed-h1-all-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-fixed-h1-all-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-fixed-h1-all-writer-128-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-fixed-h1-all-writer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-fixed-h1-all-writer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-fixed-h1-eligible-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-fixed-h1-eligible-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-fixed-h1-eligible-writer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-fixed-h1-eligible-writer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-fixed-h1-shared-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-ownership-fixed-h1-shared-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-exponent-only-p5-all-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-exponent-only-p5-all-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-exponent-only-p5-all-writer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-exponent-only-p5-all-writer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-exponent-only-p5-eligible-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-exponent-only-p5-eligible-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-exponent-only-p5-eligible-writer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-exponent-only-p5-eligible-writer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-exponent-only-p5-shared-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-exponent-only-p5-shared-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-fixed-h1-all-consumer-128-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-fixed-h1-all-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-fixed-h1-all-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-fixed-h1-all-writer-128-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-fixed-h1-all-writer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-fixed-h1-all-writer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-fixed-h1-eligible-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-fixed-h1-eligible-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-fixed-h1-eligible-writer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-fixed-h1-eligible-writer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-fixed-h1-shared-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-audit-quality-fixed-h1-shared-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-audit-metadata-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 1580,
+      "sha256": "a55b5ebdf50c9da0e8942a15cc71e7fd2f4af67aaf9d428b3f2289560fcbc062",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206.log",
+      "bytes": 1584,
+      "sha256": "ea9f4bdc97068a11342aca83c34ac21c33989eaaec023219a8737e078f66c3ba",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-all-writer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-all-consumer-256-20261206.log",
+      "bytes": 1580,
+      "sha256": "a55b5ebdf50c9da0e8942a15cc71e7fd2f4af67aaf9d428b3f2289560fcbc062",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-all-writer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-all-consumer-256-condition1-20261206.log",
+      "bytes": 1584,
+      "sha256": "ea9f4bdc97068a11342aca83c34ac21c33989eaaec023219a8737e078f66c3ba",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-eligible-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-eligible-consumer-256-20261206.log",
+      "bytes": 1577,
+      "sha256": "f6ab6faa13f7716eae51bfe74efb3ec95ca8c4eece3192044fc4b7cc3d5932f5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-eligible-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-eligible-consumer-256-condition1-20261206.log",
+      "bytes": 1591,
+      "sha256": "8cb19b690130dc9727672dbf13978000264ca217487297b70d3f57580cdd18ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-eligible-writer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-eligible-consumer-256-20261206.log",
+      "bytes": 1577,
+      "sha256": "f6ab6faa13f7716eae51bfe74efb3ec95ca8c4eece3192044fc4b7cc3d5932f5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-eligible-writer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-eligible-consumer-256-condition1-20261206.log",
+      "bytes": 1591,
+      "sha256": "8cb19b690130dc9727672dbf13978000264ca217487297b70d3f57580cdd18ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-shared-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-shared-consumer-256-20261206.log",
+      "bytes": 1581,
+      "sha256": "597680e8440e035e2e35ba17b54a93da2909f692d9110e4cbbdaed1938704808",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-shared-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-exponent-only-p5-shared-consumer-256-condition1-20261206.log",
+      "bytes": 1589,
+      "sha256": "3dbe3862a98a6dba1ea60efbee3a008bd3aee0946ac4da16d19a861c65a8272d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-all-consumer-128-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-all-consumer-128-20261206.log",
+      "bytes": 1578,
+      "sha256": "895b82b9788aaf930036c4ceb9298b251d317d34bc6fff0677976e97fd4d5e4f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-all-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-all-consumer-256-20261206.log",
+      "bytes": 1582,
+      "sha256": "0aebb6e9787eda4f2f8190b6e753930abba869b6193bb863cba71891882c1571",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-all-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-all-consumer-256-condition1-20261206.log",
+      "bytes": 1586,
+      "sha256": "e4dc50e5d89229c67b3da9fb99355979d9ea0bb93ba3a91a2d7535c1f7257f1d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-all-writer-128-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-all-consumer-128-20261206.log",
+      "bytes": 1578,
+      "sha256": "895b82b9788aaf930036c4ceb9298b251d317d34bc6fff0677976e97fd4d5e4f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-all-writer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-all-consumer-256-20261206.log",
+      "bytes": 1582,
+      "sha256": "0aebb6e9787eda4f2f8190b6e753930abba869b6193bb863cba71891882c1571",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-all-writer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-all-consumer-256-condition1-20261206.log",
+      "bytes": 1586,
+      "sha256": "e4dc50e5d89229c67b3da9fb99355979d9ea0bb93ba3a91a2d7535c1f7257f1d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-eligible-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-eligible-consumer-256-20261206.log",
+      "bytes": 1579,
+      "sha256": "63ed179046a0a6fcfc551c27dffb7ad19ee3e230d7781412a99967630075470c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-eligible-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-eligible-consumer-256-condition1-20261206.log",
+      "bytes": 1590,
+      "sha256": "62df62b00fe9dbda4c5097697bd4010fc4640a3b5784d78fc6ab4699fd982d40",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-eligible-writer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-eligible-consumer-256-20261206.log",
+      "bytes": 1579,
+      "sha256": "63ed179046a0a6fcfc551c27dffb7ad19ee3e230d7781412a99967630075470c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-eligible-writer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-eligible-consumer-256-condition1-20261206.log",
+      "bytes": 1590,
+      "sha256": "62df62b00fe9dbda4c5097697bd4010fc4640a3b5784d78fc6ab4699fd982d40",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-shared-consumer-256-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-shared-consumer-256-20261206.log",
+      "bytes": 1580,
+      "sha256": "6ce5b798b3efc393adcb3b51a0948aea09d597a3a1af6e12740d61b018a5a6c7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-shared-consumer-256-condition1-20261206.log",
+      "archive": "owned-source-execution-20261206/cpu-sana-owned-fixed-h1-shared-consumer-256-condition1-20261206.log",
+      "bytes": 1580,
+      "sha256": "596f103c0a76b742656c14688d2b0bb9ddc635e18cbed6225c991022417c3286",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/owned-source-audit-queue.log",
+      "archive": "owned-source-execution-20261206/owned-source-audit-queue.log",
+      "bytes": 39465,
+      "sha256": "8a18b45f0b4fe115f56054ecd521655f0da876189a59ec94fc21f9415990aa07",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/owned-source-audit-state.json",
+      "archive": "owned-source-execution-20261206/owned-source-audit-state.json",
+      "bytes": 51010,
+      "sha256": "2560160b09da2626ff36f8c606fe68cc2aebe87d6c5921b6631503f540929b1e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/owned-source-queue-state.json",
+      "archive": "owned-source-execution-20261206/owned-source-queue-state.json",
+      "bytes": 30949,
+      "sha256": "4de796969845a918dd57a51da30dda5c251cfcfac3cb8098534f71e5e516d2f5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/owned-source-queue.log",
+      "archive": "owned-source-execution-20261206/owned-source-queue.log",
+      "bytes": 23135,
+      "sha256": "24f890b2df8c197927b14eb7991ce8ea53c164b552eda4f5bf6796b7fe3c961f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/owned-source-summary.json",
+      "archive": "owned-source-execution-20261206/owned-source-summary.json",
+      "bytes": 75484,
+      "sha256": "5bcc5057314ffadb80730df288c1e8193bbf416d33c43721374eaf40c6ed7794",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/run_owned_source_audits.py",
+      "archive": "owned-source-execution-20261206/run_owned_source_audits.py",
+      "bytes": 1969,
+      "sha256": "67568ffd24799bb70bb9d31444da8a611cb9b5dcc5bee49e3fd5e6867daff0ac",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/run_owned_source_queue.py",
+      "archive": "owned-source-execution-20261206/run_owned_source_queue.py",
+      "bytes": 3623,
+      "sha256": "d5fdd18af5b541a0bfe322a12263396a5dfc09ca2e79289ab09ed936c61da7f1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "owned-source-execution-20261206/summarize_owned_source.py",
+      "archive": "owned-source-execution-20261206/summarize_owned_source.py",
+      "bytes": 4677,
+      "sha256": "b80d8fa4d339f21820356a0327894889f64eba7efb201a1426e99d08fe6f6d5f",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
