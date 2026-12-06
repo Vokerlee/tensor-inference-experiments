@@ -23,6 +23,13 @@ def prepare(grid, first, *, headroom):
         raise ValueError("fixed headroom in0..6 required")
     if headroom == 6:
         return prepare_stripe(grid, first)
+    stripe, code, e = window_cells(grid, first)
+    aligned, reference = reconcile(code, e, headroom)
+    return finish(stripe, first, code, e, aligned, reference, headroom=headroom)
+
+
+def window_cells(grid, first):
+    """Gather one authoritative stripe's four windows; no requantization."""
     stripe = grid_stripe(grid, first)
     windows = stripe.windows(0, 4 * stripe.shape[0], tile=2, padding=0)
     code = cells(windows.codes.numpy())
@@ -30,7 +37,11 @@ def prepare(grid, first, *, headroom):
     e = np.pad(e, ((0, 0), (0, (-e.shape[1]) % 2), (0, 0), (0, 0))).reshape(
         len(e), 1, 32
     )
-    aligned, reference = reconcile(code, e, headroom)
+    return stripe, code, e
+
+
+def finish(stripe, first, code, e, aligned, reference, *, headroom):
+    """One F2 transform after alignment, with offline error diagnostics."""
     image = (
         aligned.reshape(len(aligned), 2, 4, 4, 128)
         .transpose(0, 1, 4, 2, 3)
