@@ -42,6 +42,8 @@ def encode(values, *, outputs, policy):
         micro_maximum <= 48, 1, np.where(micro_maximum <= 96, 2, 0)
     ).astype(np.int8)
     selected = factors != 0
+    valid_microgroups = np.arange(groups * 8).reshape(1, groups, 8) * 32 < width
+    fine_mask = active & (selected & valid_microgroups).any(axis=-1)
     codes = np.empty(carrier.shape, np.int8)
     if selected.any():
         codes[selected] = fp4_codes(carrier[selected], factors[selected])
@@ -59,7 +61,7 @@ def encode(values, *, outputs, policy):
         range_values=x.size,
         source_groups=active.size,
         active_groups=int(active.sum()),
-        fine_groups=int((active & selected.any(axis=-1)).sum()),
+        fine_groups=int(fine_mask.sum()),
         fine_encoder_values=0,
         coarse_encoder_values=0,
         total_encoder_values=x.size,
@@ -106,6 +108,6 @@ def encode(values, *, outputs, policy):
     return Encoding(
         codes.reshape(rows, groups, 256),
         exponent,
-        active & selected.any(axis=-1),
+        fine_mask,
         counts,
     )
