@@ -608,3 +608,16 @@ separate2*M common-exponent table and a charged zero-detection/header scan.
 All350313 old digit vectors remain; streaming changes state lifetime, not sampled
 matrix work or quality. Downstream masks/exponent FIFO, paired output state,
 source layout and whole-graph residency still need joint cost accounting.
+
+## Source capacity is not universally the active bottleneck —6 December
+
+The [three-way representation inventory](../../reports/2026-12-06-representation-costs.md)
+retains1,712 conditional profiles and6,804 independently checked new points.
+On1024px C128/C256 with128 outputs, raw streaming already reaches399 cohorts
+and keeps all16 weight contexts; local source recoding adds no capacity-derived
+context/fetch benefit. Higher-channel cases instead trade source rereads against
+weight retention. On512px C256->256, a properly chosen raw cohort already fetches
+weights only32 times; source recoding reduces programming events rather than
+eliminating those same reloads. Additional digit ports, quantizer implementation,
+output-panel blocking and direct filling remain decisive controls. No energy or
+new complete-model quality result is inferred from these counts.
