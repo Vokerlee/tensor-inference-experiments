@@ -103,6 +103,15 @@ remain additional. Removed array traffic is on different edges:256-byte LHS and
 energy. The VPU already performs inverse/scaling/accumulation work; spare service
 and memory access cannot be assumed. No end-to-end speedup is inferred.
 
+A zero-aware array is also a necessary control: sparse HIGH rows may already
+disable most multipliers. A removed matrix vector must not be priced as32768
+fully active MACs. Internal partial-sum forwarding and register activity can
+still matter, depending on the physical topology and nonzero positions. Another
+strong control merges LOW/HIGH inside the output block before the FP32 port,
+avoiding a separate HIGH result transfer. Sparse descriptor injection near the
+array is a further alternative to the VPU's additional W8 row read. These
+unimplemented controls may materially reduce or eliminate the apparent benefit.
+
 Even h1/degree2 still uses more matrix vectors than the strong single-Q8 control.
 Its potential benefit must include frontend arithmetic, source representation,
 weight retention and actual VPU service, all under the same accuracy requirement.
