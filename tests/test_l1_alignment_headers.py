@@ -91,3 +91,34 @@ def test_reserved_bits_invalid_codes_and_tolerance():
         packets(codes, np.zeros(1, np.int32))
     with pytest.raises(ValueError):
         select(header, 0)
+
+
+def test_known_peak_floor_and_dense_l1_bound_are_complementary():
+    codes = np.zeros((1, 128), np.int8)
+    codes[0, 0] = 64
+    e = np.zeros(1, np.int32)
+    assert certificate(packets(codes, e), 0).energy_lower_q32 == 64**2 * 2**32
+    codes[:] = 127
+    assert certificate(packets(codes, e), 0).energy_lower_q32 == 2**19 * 2**32
+
+
+def test_combined_bounds_dominate_the_same_exponent_only_control():
+    from producer_headroom_headers import pack
+    from winograd_headroom_policy import certificate as energy_certificate
+
+    rng = np.random.default_rng(413)
+    for _ in range(12):
+        q = rng.integers(-127, 128, (8, 128), dtype=np.int16).astype(np.int8)
+        q[rng.random(q.shape) < 0.8] = 0
+        q[:, 0] = 64
+        e = rng.integers(-12, 12, 8, dtype=np.int32)
+        l1 = packets(q, e)
+        energy_log = np.array(
+            [int(sum(int(x) ** 2 for x in row)).bit_length() - 1 for row in q], np.int32
+        )
+        old = pack(e, energy_log, np.zeros(8, np.int32))
+        for h in range(7):
+            bound = certificate(l1, h)
+            baseline = energy_certificate(old, h, mode="exponent-only")
+            assert bound.energy_lower_q32 >= baseline.energy_lower_q32
+            assert bound.alignment_upper_q32 <= baseline.alignment_error_upper_q32
