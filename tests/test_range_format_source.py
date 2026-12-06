@@ -66,6 +66,11 @@ def test_complete_source_sse_counters_and_valid_tails(width):
         "selected_pot5_microgroups"
     ] == 31 * ((width + 31) // 32)
     assert counts["microgroup_range_comparisons"] == 62 * ((width + 31) // 32)
+    assert counts["fine_groups"] <= counts["selected_fp4_microgroups"]
+    assert actual.fine.shape == actual.exponents.shape
+    assert int(actual.fine.sum()) == counts["fine_groups"]
+    if width == 1:
+        assert not actual.fine.any() and counts["fine_groups"] == 0
 
 
 def test_only_selected_query_runs_without_an_error_score(monkeypatch):
