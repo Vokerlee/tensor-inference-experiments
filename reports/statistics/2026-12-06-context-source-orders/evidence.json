@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "context-source-orders-20261206/command-state.json",
+      "archive": "context-source-orders-20261206/command-state.json",
+      "bytes": 775,
+      "sha256": "4224bf3eb5278c2d1f94cc4e3c81053502837dbb8f4866907e1f9dc3cd8bdf27",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "context-source-orders-20261206/run.log",
+      "archive": "context-source-orders-20261206/run.log",
+      "bytes": 11408,
+      "sha256": "d7c16df05875b221a4caa21937f1120c24a71e93db685b943e16ef6cdf017f0e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "context-source-orders-20261206/selected-comparisons.json",
+      "archive": "context-source-orders-20261206/selected-comparisons.json",
+      "bytes": 5955,
+      "sha256": "84075537e9df61436db894bcdf6606e4d43c805ab49730e7fa718b0b141486a9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "context-source-orders-20261206/selected-comparisons.py",
+      "archive": "context-source-orders-20261206/selected-comparisons.py",
+      "bytes": 518,
+      "sha256": "d05a911e73284258d9dfd14dad9fbe81c0d3a34f21e8ecda037d2fd95e797441",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "context-source-orders-audit-20261206/command-state.json",
+      "archive": "context-source-orders-audit-20261206/command-state.json",
+      "bytes": 776,
+      "sha256": "738d6331c7969981fe97c0d97d6b845be45254c33f3f3782ae9b77874b31e774",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "context-source-orders-audit-20261206/run.log",
+      "archive": "context-source-orders-audit-20261206/run.log",
+      "bytes": 11522,
+      "sha256": "65273adb19224ebdf5894846d2835a102ad8dff8a60fd186964d7834dc22bea1",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
