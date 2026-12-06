@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "raw-retention-geometry-state.json",
+      "archive": "raw-retention-geometry-state.json",
+      "bytes": 964,
+      "kind": "supplement",
+      "sha256": "878852f6b5364692be4d4eb9c662a0c4e770aefd7fd286198b900bafa9b6167c"
+    },
+    {
+      "source": "raw-retention-geometry.log",
+      "archive": "raw-retention-geometry.log",
+      "bytes": 1606,
+      "kind": "supplement",
+      "sha256": "3bf036b9d5a0b83c377444295004cf24577f9647133d6d68090bba8651fb8de1"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "raw-retention-geometry-20261206/report.json",
+      "archive": "raw-retention-geometry-20261206/report.json.gz",
+      "source_sha256": "dcf1702081f75e734ff9d86779139b410861e5ebd6fadc01463791d617f0847e",
+      "payload_sha256": "dcf1702081f75e734ff9d86779139b410861e5ebd6fadc01463791d617f0847e",
+      "archive_sha256": "a8139a9809973feaa44f620890a91756a76a46b8e88e2e7c3eeb28cfa366839b",
+      "source_bytes": 207355,
+      "payload_bytes": 207355,
+      "archive_bytes": 5157,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "8f77d1960f322ee8b207dd8aa2a457267da3c20d",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
