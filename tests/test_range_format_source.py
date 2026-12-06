@@ -129,3 +129,28 @@ def test_source_observer_preserves_old_controls_and_adds_range_rule():
     assert np.all(
         arrays[module.POLICY + "_error_squared"] <= arrays["uniform5_error_squared"]
     )
+
+
+@pytest.mark.parametrize("width", [1, 37, 256])
+@pytest.mark.parametrize("exponent", [-10, 0, 10])
+def test_independent_float_source_oracle_matches_codes_errors_and_valid_counts(
+    width, exponent
+):
+    from audit_range_format_sources import reference
+
+    rng = np.random.default_rng(width)
+    x = np.ldexp(rng.normal(size=(2, 3, width)).astype(np.float32), exponent)
+    x[0, 0] = 0
+    x[1, 0, -1] = 120 * 2.0**exponent
+    codes, exponents, errors, counts = reference(x)
+    actual = module.encode(x.reshape(-1, width), outputs=1, policy=module.POLICY)
+    np.testing.assert_array_equal(codes, actual.codes)
+    np.testing.assert_array_equal(exponents, actual.exponents)
+    for key, value in counts.items():
+        assert actual.counts[key] == value, key
+    decoded = np.ldexp(codes.astype(np.float64), exponents[..., None]).reshape(6, -1)[
+        :, :width
+    ]
+    np.testing.assert_array_equal(
+        errors.ravel(), np.square(decoded - x.reshape(6, width)).sum(-1)
+    )
