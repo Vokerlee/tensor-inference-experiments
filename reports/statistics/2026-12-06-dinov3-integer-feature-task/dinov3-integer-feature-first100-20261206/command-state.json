@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "-p",
+    "MemoryMax=1800M",
+    "-p",
+    "MemoryHigh=1500M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "HF_HUB_OFFLINE=1",
+    "HF_DATASETS_OFFLINE=1",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/probe_integer_feature_task.py",
+    "--output",
+    "results/dinov3-integer-feature-first100-20261206"
+  ],
+  "started": 1796569979.3476083,
+  "source": "623b7e32f63f984e3e2afef1741fede2b65b9737",
+  "log": "dinov3-integer-feature-first100.log",
+  "returncode": 0,
+  "finished": 1796570276.6252048
+}

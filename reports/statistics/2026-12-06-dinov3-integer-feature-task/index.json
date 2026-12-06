@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "dinov3-integer-feature-first100-20261206/report.json",
+      "archive": "dinov3-integer-feature-first100-20261206/report.json.gz",
+      "source_sha256": "abc34b724deea250b9664368d8beef68cab6138c068a69b2fe7fdaee9bcd1c41",
+      "payload_sha256": "abc34b724deea250b9664368d8beef68cab6138c068a69b2fe7fdaee9bcd1c41",
+      "archive_sha256": "0cb439408fa52c2f128dc3abeaf8d8a6482b67bb3fb1f3afb3001c607f982028",
+      "source_bytes": 1406910,
+      "payload_bytes": 1406910,
+      "archive_bytes": 82898,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "623b7e32f63f984e3e2afef1741fede2b65b9737",
+        "dirty": false
+      }
+    },
+    {
+      "source": "dinov3-integer-feature-pilot-20261206/report.json",
+      "archive": "dinov3-integer-feature-pilot-20261206/report.json.gz",
+      "source_sha256": "c40bdbd0c45eedd27825279cd73fcd331a9216af4f0dfb3b92e0c86a231c6ded",
+      "payload_sha256": "c40bdbd0c45eedd27825279cd73fcd331a9216af4f0dfb3b92e0c86a231c6ded",
+      "archive_sha256": "a43c49f1b88bb2df0395630e7753c13af858043e6725a558954a5d67d0f825aa",
+      "source_bytes": 1370943,
+      "payload_bytes": 1370943,
+      "archive_bytes": 73968,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "623b7e32f63f984e3e2afef1741fede2b65b9737",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

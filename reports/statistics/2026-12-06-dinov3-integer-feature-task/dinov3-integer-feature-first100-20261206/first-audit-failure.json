@@ -1,0 +1,25 @@
+{
+  "status": "failed",
+  "scope": "over-strict cross-batch evaluator similarity equality; task/geometry/count checks passed before this assertion",
+  "reason": "~1e-15 FP64 cosine differences across evaluator batch size; descriptor/model outputs remain exact",
+  "returncode": 1,
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "-p",
+    "MemoryMax=1000M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/audit_dinov3_integer_feature.py",
+    "results/dinov3-integer-feature-pilot-20261206",
+    "results/dinov3-integer-feature-first100-20261206"
+  ]
+}

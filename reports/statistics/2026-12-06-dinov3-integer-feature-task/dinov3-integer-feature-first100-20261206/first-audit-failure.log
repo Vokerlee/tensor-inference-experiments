@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/audit_dinov3_integer_feature.py", line 124, in <module>
+    main()
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/audit_dinov3_integer_feature.py", line 119, in main
+    np.testing.assert_array_equal(values, second[1][key][:n])
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 9 / 50 (18%)
+First 5 mismatches are at indices:
+ [8, 0]: 0.8727304761281827 (ACTUAL), 0.8727304761281818 (DESIRED)
+ [8, 1]: 0.8563103338468059 (ACTUAL), 0.8563103338468065 (DESIRED)
+ [8, 2]: 0.8496117634883014 (ACTUAL), 0.8496117634883009 (DESIRED)
+ [8, 3]: 0.8448120665681853 (ACTUAL), 0.8448120665681859 (DESIRED)
+ [9, 0]: 0.8449605017364585 (ACTUAL), 0.8449605017364594 (DESIRED)
+Max absolute difference among violations: 9.99200722e-16
+Max relative difference among violations: 1.18436359e-15
+ ACTUAL: array([[0.976991, 0.791022, 0.771954, 0.767663, 0.741867],
+       [0.811732, 0.781069, 0.768128, 0.766789, 0.759663],
+       [0.795009, 0.784545, 0.78261 , 0.770683, 0.769684],...
+ DESIRED: array([[0.976991, 0.791022, 0.771954, 0.767663, 0.741867],
+       [0.811732, 0.781069, 0.768128, 0.766789, 0.759663],
+       [0.795009, 0.784545, 0.78261 , 0.770683, 0.769684],...
