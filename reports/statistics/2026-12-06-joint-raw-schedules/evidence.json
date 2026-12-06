@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "joint-raw-audit-20261206/joint-raw-audit-state.json",
+      "archive": "joint-raw-audit-20261206/joint-raw-audit-state.json",
+      "bytes": 929,
+      "kind": "supplement",
+      "sha256": "7cf85defe775f1d0ed50c15a552f4ba96c68270799973bd1fae8f7fe99353e5d"
+    },
+    {
+      "source": "joint-raw-audit-20261206/joint-raw-audit.log",
+      "archive": "joint-raw-audit-20261206/joint-raw-audit.log",
+      "bytes": 45,
+      "kind": "supplement",
+      "sha256": "0f4bb2a161006bfc53fa4c94a52f6e06932f2527adf6006a6da147297efdcc54"
+    },
+    {
+      "source": "joint-raw-schedules-20261206/joint-raw-schedules-state.json",
+      "archive": "joint-raw-schedules-20261206/joint-raw-schedules-state.json",
+      "bytes": 1114,
+      "kind": "supplement",
+      "sha256": "effe705a9ea1814819d9065058cd2d8ab83cdb7b2639d9f1b20d66de473472fe"
+    },
+    {
+      "source": "joint-raw-schedules-20261206/joint-raw-schedules.log",
+      "archive": "joint-raw-schedules-20261206/joint-raw-schedules.log",
+      "bytes": 387,
+      "kind": "supplement",
+      "sha256": "776836a01c6984704f57ee91692d8ca51c765b0e37461ae54a90a89b0f17daf0"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
