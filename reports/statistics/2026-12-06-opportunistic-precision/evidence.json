@@ -1,0 +1,725 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "opportunistic-evidence-20261206/carry-cache-audit.log",
+      "archive": "opportunistic-evidence-20261206/carry-cache-audit.log",
+      "bytes": 49,
+      "kind": "supplement",
+      "sha256": "20c40bc72dfd74a30c7a100b325198b116158305f8fd8828cf570719bf1ad3b0"
+    },
+    {
+      "source": "opportunistic-evidence-20261206/carry-cache.log",
+      "archive": "opportunistic-evidence-20261206/carry-cache.log",
+      "bytes": 1670,
+      "kind": "supplement",
+      "sha256": "be5681f39c3fcd24a4cb592ce17e93207746b01b8b5ddf1e7ad4e87c26a5f7a3"
+    },
+    {
+      "source": "opportunistic-evidence-20261206/opportunistic-audit.log",
+      "archive": "opportunistic-evidence-20261206/opportunistic-audit.log",
+      "bytes": 1574,
+      "kind": "supplement",
+      "sha256": "6c5e0330c322852a51a1476a4799cc2f3ac9fce482f5d319d065f102ea28215e"
+    },
+    {
+      "source": "opportunistic-evidence-20261206/opportunistic-precision.log",
+      "archive": "opportunistic-evidence-20261206/opportunistic-precision.log",
+      "bytes": 4145,
+      "kind": "supplement",
+      "sha256": "02b69f1f301e6189f1d64fd755f17ce1fc6561f215c4124e09bbb9193fb73c60"
+    },
+    {
+      "source": "opportunistic-evidence-20261206/post-precision-coverage.log",
+      "archive": "opportunistic-evidence-20261206/post-precision-coverage.log",
+      "bytes": 4149,
+      "kind": "supplement",
+      "sha256": "4c6008082cc3249a8555f368dd4e1bca0bfd2bdfa5db4fabb35aa61f68e118f2"
+    },
+    {
+      "source": "opportunistic-evidence-20261206/reproduction.json",
+      "archive": "opportunistic-evidence-20261206/reproduction.json",
+      "bytes": 4884,
+      "kind": "supplement",
+      "sha256": "c7acb0e61aa713381d3c2f9e873a7e81e92268ca8ecbc7aa6790d378149b2470"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator000.npz",
+      "archive": "opportunistic-precision-20261206/operator000.npz",
+      "bytes": 4224,
+      "kind": "referenced-array",
+      "sha256": "ff31570645f708384248a8b77de03c8ec8188b8b83908d47e054cac018f775e6"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator001.npz",
+      "archive": "opportunistic-precision-20261206/operator001.npz",
+      "bytes": 9184,
+      "kind": "referenced-array",
+      "sha256": "0041aef5d37c8d2b3a062f93b173e12e457b530c554cecb658a71bac813cf119"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator002.npz",
+      "archive": "opportunistic-precision-20261206/operator002.npz",
+      "bytes": 9347,
+      "kind": "referenced-array",
+      "sha256": "80dc579a7fa3e4c90779b0978e550523a6516bbce51ceb75c8c594b41091347c"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator003.npz",
+      "archive": "opportunistic-precision-20261206/operator003.npz",
+      "bytes": 5389,
+      "kind": "referenced-array",
+      "sha256": "bee99b7cf69c79946a1a32521d9e02a775ad508d39f7734f6e17366cece9d11e"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator004.npz",
+      "archive": "opportunistic-precision-20261206/operator004.npz",
+      "bytes": 5557,
+      "kind": "referenced-array",
+      "sha256": "a1218685d9025d4d763fa043026efedee9e23d2614d09582be61599e681f5864"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator005.npz",
+      "archive": "opportunistic-precision-20261206/operator005.npz",
+      "bytes": 6363,
+      "kind": "referenced-array",
+      "sha256": "af44ebef7f5924ba5c6cf510d18fe865aeff9980bbf29069676ba9d449fa422d"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator006.npz",
+      "archive": "opportunistic-precision-20261206/operator006.npz",
+      "bytes": 5495,
+      "kind": "referenced-array",
+      "sha256": "2346759e89dbc3b929e04046aa29e5cf655e6da51aff361a24dc048adfff2721"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator007.npz",
+      "archive": "opportunistic-precision-20261206/operator007.npz",
+      "bytes": 6350,
+      "kind": "referenced-array",
+      "sha256": "638e1745a5c14cd46869dfc15984ba75b0499ff5d820377cb5dbd24943b07d21"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator008.npz",
+      "archive": "opportunistic-precision-20261206/operator008.npz",
+      "bytes": 5414,
+      "kind": "referenced-array",
+      "sha256": "5cf11cec7363da55f2e135a6ba3c67af3a2e778987be979170aa9a94f0cde797"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator009.npz",
+      "archive": "opportunistic-precision-20261206/operator009.npz",
+      "bytes": 6238,
+      "kind": "referenced-array",
+      "sha256": "98e2dec413a2b5272be2f39668d4a233c609ff02b98c0b9b31c18f6b85798224"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator010.npz",
+      "archive": "opportunistic-precision-20261206/operator010.npz",
+      "bytes": 5283,
+      "kind": "referenced-array",
+      "sha256": "42f08d807a96d676152412f41904acac61bb53d1bd2f9c3c5f6d7693a4a63608"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator011.npz",
+      "archive": "opportunistic-precision-20261206/operator011.npz",
+      "bytes": 3874,
+      "kind": "referenced-array",
+      "sha256": "731fd024957a981ec8af64ef0c197361548923c80906f9c6829410884e4a02c1"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator012.npz",
+      "archive": "opportunistic-precision-20261206/operator012.npz",
+      "bytes": 4301,
+      "kind": "referenced-array",
+      "sha256": "7d7a642b93344b43dbf110e86081a2d7dcb2e8fa1b96b98baa88e374dcb90d6d"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator013.npz",
+      "archive": "opportunistic-precision-20261206/operator013.npz",
+      "bytes": 3860,
+      "kind": "referenced-array",
+      "sha256": "44c6baa3931369b194d5e5ac179a81b2d2a1b2eb6fa6d81fb57598b5f2b270f6"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator014.npz",
+      "archive": "opportunistic-precision-20261206/operator014.npz",
+      "bytes": 4165,
+      "kind": "referenced-array",
+      "sha256": "364adb1307169beaae3f094fde54d8747e24374aa83146b365f3492168038538"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator015.npz",
+      "archive": "opportunistic-precision-20261206/operator015.npz",
+      "bytes": 3879,
+      "kind": "referenced-array",
+      "sha256": "efee2a6508a875115399b8b4873aacd3146032394ff54d34922a01db46148c9b"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator016.npz",
+      "archive": "opportunistic-precision-20261206/operator016.npz",
+      "bytes": 4238,
+      "kind": "referenced-array",
+      "sha256": "c48bb46366710ba05b853a1533d97fa66409c9853a6c30dd389f1f4b17c55aca"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator017.npz",
+      "archive": "opportunistic-precision-20261206/operator017.npz",
+      "bytes": 3872,
+      "kind": "referenced-array",
+      "sha256": "a492d896dc9beaf227e4f7499715adcebeafb8bbecf4df3456173154d657b318"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator018.npz",
+      "archive": "opportunistic-precision-20261206/operator018.npz",
+      "bytes": 4058,
+      "kind": "referenced-array",
+      "sha256": "7b403ff8ec95c5ab30ba5b7f43a66d8ad3dd3935256fec6e90d3d8ace6eed6ed"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator019.npz",
+      "archive": "opportunistic-precision-20261206/operator019.npz",
+      "bytes": 4177,
+      "kind": "referenced-array",
+      "sha256": "6f603d25dc12ad79320abe35f6b9dc30b87349b508f1e337f0c144c085aa1965"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator020.npz",
+      "archive": "opportunistic-precision-20261206/operator020.npz",
+      "bytes": 4055,
+      "kind": "referenced-array",
+      "sha256": "e5bc14650d5921ec326ff665d4684115351f133f0da6d5a8f1069f0802d712c7"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator021.npz",
+      "archive": "opportunistic-precision-20261206/operator021.npz",
+      "bytes": 4262,
+      "kind": "referenced-array",
+      "sha256": "46ede8fdef184022efa2b8a3b8960915ac8518eb1fabeddf45fe7fdfa26fc9f1"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator022.npz",
+      "archive": "opportunistic-precision-20261206/operator022.npz",
+      "bytes": 4051,
+      "kind": "referenced-array",
+      "sha256": "5a7ea3666a20965cf25559701faf215a3e0efd9545fd84a158e430a085289311"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator023.npz",
+      "archive": "opportunistic-precision-20261206/operator023.npz",
+      "bytes": 4263,
+      "kind": "referenced-array",
+      "sha256": "d3637317da2e03aa45af8c35b8e6a394dee1892f82225716c48cf93447fd553c"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator024.npz",
+      "archive": "opportunistic-precision-20261206/operator024.npz",
+      "bytes": 4205,
+      "kind": "referenced-array",
+      "sha256": "ac9daedce1056b1b85db903d2621f0fa561e6b7f3355e536b118b6426bc93f7a"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator025.npz",
+      "archive": "opportunistic-precision-20261206/operator025.npz",
+      "bytes": 9138,
+      "kind": "referenced-array",
+      "sha256": "f5a5ea86dc588bfcee91dde06701648971885cc9ee3badbb9ec4b2e464cb1283"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator026.npz",
+      "archive": "opportunistic-precision-20261206/operator026.npz",
+      "bytes": 9438,
+      "kind": "referenced-array",
+      "sha256": "c690049ad69be4acd42e5cfc4c0963f94aa4013b4a74f26a5929b7a7bfa65f30"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator027.npz",
+      "archive": "opportunistic-precision-20261206/operator027.npz",
+      "bytes": 5471,
+      "kind": "referenced-array",
+      "sha256": "0b2b40d824ba1469107d089c97a51d1b03e7f11d8673767fb46ddb8902ef5ae5"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator028.npz",
+      "archive": "opportunistic-precision-20261206/operator028.npz",
+      "bytes": 5678,
+      "kind": "referenced-array",
+      "sha256": "90b1226139ba4d80e832ec7adf574adccc6a71511618154644a56c214c18af5c"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator029.npz",
+      "archive": "opportunistic-precision-20261206/operator029.npz",
+      "bytes": 6391,
+      "kind": "referenced-array",
+      "sha256": "4ff8d8257aad8d8d11d18210a985cab36bbf9ed3a4238fc15841a160068f4e93"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator030.npz",
+      "archive": "opportunistic-precision-20261206/operator030.npz",
+      "bytes": 5614,
+      "kind": "referenced-array",
+      "sha256": "90c14d8fe53ff095f4a5ef6af634c634047c23f75ea36986a9dbb63f7899fa72"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator031.npz",
+      "archive": "opportunistic-precision-20261206/operator031.npz",
+      "bytes": 6396,
+      "kind": "referenced-array",
+      "sha256": "e4cd95836a18681965e3ae47c2239a18ef94248e58e7e0a7836481f91ed9a373"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator032.npz",
+      "archive": "opportunistic-precision-20261206/operator032.npz",
+      "bytes": 5535,
+      "kind": "referenced-array",
+      "sha256": "26ac672846a876c38104ad6c2227709eb3535f69f9011854c903ba750e2cf3c1"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator033.npz",
+      "archive": "opportunistic-precision-20261206/operator033.npz",
+      "bytes": 6255,
+      "kind": "referenced-array",
+      "sha256": "a37e78e9b5161dbbf59d031e57b88da243cb558620750685b2bdf134bc17d965"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator034.npz",
+      "archive": "opportunistic-precision-20261206/operator034.npz",
+      "bytes": 5317,
+      "kind": "referenced-array",
+      "sha256": "649bdfaa4d776e9044349f91b044c37e260198979075e43544109ccdeaf327a2"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator035.npz",
+      "archive": "opportunistic-precision-20261206/operator035.npz",
+      "bytes": 3993,
+      "kind": "referenced-array",
+      "sha256": "4dac455dcc61a7610e3060d8aa32ddc07c71d11f9637bcc2f1ac602a4994e60c"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator036.npz",
+      "archive": "opportunistic-precision-20261206/operator036.npz",
+      "bytes": 4308,
+      "kind": "referenced-array",
+      "sha256": "22f74c2d62d087409f0e0234cf202b6bc7f3664c310f7dd8a7cca95de782786c"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator037.npz",
+      "archive": "opportunistic-precision-20261206/operator037.npz",
+      "bytes": 3978,
+      "kind": "referenced-array",
+      "sha256": "1a0da96aef07a11ec490c861766a71d2cb108fad104effebabeb944ae6bd7eb7"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator038.npz",
+      "archive": "opportunistic-precision-20261206/operator038.npz",
+      "bytes": 4185,
+      "kind": "referenced-array",
+      "sha256": "abeb575d5b0e545f45f244dc3400e435bec8d62012658b07a88dd894749432a6"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator039.npz",
+      "archive": "opportunistic-precision-20261206/operator039.npz",
+      "bytes": 3973,
+      "kind": "referenced-array",
+      "sha256": "f9a298021656cccb2db5c85f5e895bfc9892fa53ddaf9b243940c711941ba0c4"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator040.npz",
+      "archive": "opportunistic-precision-20261206/operator040.npz",
+      "bytes": 4254,
+      "kind": "referenced-array",
+      "sha256": "bbf1c20931e3331fa0c8340383ede2b27497fd06349d4d0da07ad3d6c52010a4"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator041.npz",
+      "archive": "opportunistic-precision-20261206/operator041.npz",
+      "bytes": 3898,
+      "kind": "referenced-array",
+      "sha256": "d4a5596f7c528d03fe1cef7ad6a384de6d60f3efa9b8b72c5da15ac97388e755"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator042.npz",
+      "archive": "opportunistic-precision-20261206/operator042.npz",
+      "bytes": 4098,
+      "kind": "referenced-array",
+      "sha256": "c3079ac16bee0f760d832349f9ecfe27e015dbb614c95604c072da19cc9fec05"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator043.npz",
+      "archive": "opportunistic-precision-20261206/operator043.npz",
+      "bytes": 4223,
+      "kind": "referenced-array",
+      "sha256": "cc942b0ea4d642e9024d6005dae0e1b4efcd1ade310298a7af7a51827c05bea6"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator044.npz",
+      "archive": "opportunistic-precision-20261206/operator044.npz",
+      "bytes": 4070,
+      "kind": "referenced-array",
+      "sha256": "6ea1e6a07cbb17db6d1d6d08d033952922c9deabdd6e07254c730a86c046f5a6"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator045.npz",
+      "archive": "opportunistic-precision-20261206/operator045.npz",
+      "bytes": 4231,
+      "kind": "referenced-array",
+      "sha256": "c5efa505324275104dada52e2149513e13710318d4804c7766d7d417c54b4983"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator046.npz",
+      "archive": "opportunistic-precision-20261206/operator046.npz",
+      "bytes": 4081,
+      "kind": "referenced-array",
+      "sha256": "9c81cd85b01c14ae77e6fd70e5241f0327f545653f62b56b7fcb8ac22ebef4d1"
+    },
+    {
+      "source": "opportunistic-precision-20261206/operator047.npz",
+      "archive": "opportunistic-precision-20261206/operator047.npz",
+      "bytes": 4272,
+      "kind": "referenced-array",
+      "sha256": "cbe6b51e5a8202073c5545cc189853d3cbf0c3c5fe697b816a4d34a10250fc3d"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator000.npz",
+      "archive": "post-precision-coverage-20261206/operator000.npz",
+      "bytes": 104271,
+      "kind": "referenced-array",
+      "sha256": "5b64d3b555baff38cfa9c1cf5c3dffcccd39d656b500c0a8006650081d60532b"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator001.npz",
+      "archive": "post-precision-coverage-20261206/operator001.npz",
+      "bytes": 201111,
+      "kind": "referenced-array",
+      "sha256": "b4c9a80ece0b7280d4a8a2b9f0d7f1c9cd01cce2f23f08231707fe7fdc04c532"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator002.npz",
+      "archive": "post-precision-coverage-20261206/operator002.npz",
+      "bytes": 200037,
+      "kind": "referenced-array",
+      "sha256": "87d96a78e6f352f2d4e51a955ec408f5ea94589bd1395fc0b974397f9b015784"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator003.npz",
+      "archive": "post-precision-coverage-20261206/operator003.npz",
+      "bytes": 96721,
+      "kind": "referenced-array",
+      "sha256": "810a1e9b7f9e5ae9294cc8ff77bd1a36b8e9c257fb9608c9be2165823f23ab91"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator004.npz",
+      "archive": "post-precision-coverage-20261206/operator004.npz",
+      "bytes": 202205,
+      "kind": "referenced-array",
+      "sha256": "99603862d48a661f58e55bfcaf4f2e6b42026c7c11ad06f8a7ef5ea3b1556950"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator005.npz",
+      "archive": "post-precision-coverage-20261206/operator005.npz",
+      "bytes": 236867,
+      "kind": "referenced-array",
+      "sha256": "4e147044fd3acdec46cfd74abf02e98a688848ec76e40634406f10e16c47bd47"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator006.npz",
+      "archive": "post-precision-coverage-20261206/operator006.npz",
+      "bytes": 202291,
+      "kind": "referenced-array",
+      "sha256": "2bceef33d2e368cb06e9473cccf7808dbe87f51f24447bd2fbfba4f76c7596a7"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator007.npz",
+      "archive": "post-precision-coverage-20261206/operator007.npz",
+      "bytes": 235347,
+      "kind": "referenced-array",
+      "sha256": "a48d9247d9a291f4067101f8093a0d98c26b9c6ca8ad47591dfdff709ab305b6"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator008.npz",
+      "archive": "post-precision-coverage-20261206/operator008.npz",
+      "bytes": 202070,
+      "kind": "referenced-array",
+      "sha256": "7a580f7d1a27805fbd912e308ef87adee5e7dbf52f060c18688d1ec44f953c02"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator009.npz",
+      "archive": "post-precision-coverage-20261206/operator009.npz",
+      "bytes": 233141,
+      "kind": "referenced-array",
+      "sha256": "4d2b2bd5809b5bf19c0023020f54614c7091b5d526d2074398e7a72e1b23cfd7"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator010.npz",
+      "archive": "post-precision-coverage-20261206/operator010.npz",
+      "bytes": 96775,
+      "kind": "referenced-array",
+      "sha256": "74ae208f6199c13bdcdbaf26fc16043fa83f16e6ed8360aa52095ac65eeed5ed"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator011.npz",
+      "archive": "post-precision-coverage-20261206/operator011.npz",
+      "bytes": 101898,
+      "kind": "referenced-array",
+      "sha256": "ccff9594df43c5e7ec6107516b70a4aa3706ddac0999268b575ebc14cff1c447"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator012.npz",
+      "archive": "post-precision-coverage-20261206/operator012.npz",
+      "bytes": 116459,
+      "kind": "referenced-array",
+      "sha256": "cf56a78ac3ae33a1e431600a612c2c7b274607867890b838d4b18a52e39facb7"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator013.npz",
+      "archive": "post-precision-coverage-20261206/operator013.npz",
+      "bytes": 102271,
+      "kind": "referenced-array",
+      "sha256": "4e88f1979003911c7128b884cb8eb31012152ca29421b67b66b13a853597bc6f"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator014.npz",
+      "archive": "post-precision-coverage-20261206/operator014.npz",
+      "bytes": 115773,
+      "kind": "referenced-array",
+      "sha256": "2833a31d80fbe70e520942cb90deb8f69829d1a3b1835dd781294069944228e1"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator015.npz",
+      "archive": "post-precision-coverage-20261206/operator015.npz",
+      "bytes": 102317,
+      "kind": "referenced-array",
+      "sha256": "b714d589167681e8d57041470c950a5ef6a31e635e7f93677dd8b08fc8f942ff"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator016.npz",
+      "archive": "post-precision-coverage-20261206/operator016.npz",
+      "bytes": 116327,
+      "kind": "referenced-array",
+      "sha256": "7e5b315814ea2e5b504773a5d05a49c6954b13d331fe70023a13b17d0455bff5"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator017.npz",
+      "archive": "post-precision-coverage-20261206/operator017.npz",
+      "bytes": 49025,
+      "kind": "referenced-array",
+      "sha256": "c90e4d4c78f962a42c6b0b961de09b41bfb8860f409b6f3c8bc8fdce7132113f"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator018.npz",
+      "archive": "post-precision-coverage-20261206/operator018.npz",
+      "bytes": 101876,
+      "kind": "referenced-array",
+      "sha256": "7ca6890e81911cea04bc89bc6ab43465bc2000d80253431ce857ca15573272fb"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator019.npz",
+      "archive": "post-precision-coverage-20261206/operator019.npz",
+      "bytes": 116529,
+      "kind": "referenced-array",
+      "sha256": "b647b61ff098434891721ee70147e5956d0ade1465371f28e703fbb0c39a7a44"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator020.npz",
+      "archive": "post-precision-coverage-20261206/operator020.npz",
+      "bytes": 103137,
+      "kind": "referenced-array",
+      "sha256": "870ff37a839a8cfb5c38f6a33ec2f83c62d2e477b81d36fa9f42266144de7a03"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator021.npz",
+      "archive": "post-precision-coverage-20261206/operator021.npz",
+      "bytes": 116668,
+      "kind": "referenced-array",
+      "sha256": "fe56d7a8265faff6e7bc7f388632b32a77a89f2054d1b4b466691eac5e0be952"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator022.npz",
+      "archive": "post-precision-coverage-20261206/operator022.npz",
+      "bytes": 103115,
+      "kind": "referenced-array",
+      "sha256": "7f56d6df3cbe8b8ecbb5dd4729122d4e2a72b659d44d902fa78691caf88c85b9"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator023.npz",
+      "archive": "post-precision-coverage-20261206/operator023.npz",
+      "bytes": 117100,
+      "kind": "referenced-array",
+      "sha256": "f1e39aa6ba4c6a69962b7f29fc97e93b864499a4a3883d9ff5a228ef2ad09b46"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator024.npz",
+      "archive": "post-precision-coverage-20261206/operator024.npz",
+      "bytes": 104445,
+      "kind": "referenced-array",
+      "sha256": "2af92b02f35b8da27824de781baa2c0ea0858b16ccb7f9ccf1c308ca50dd42f9"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator025.npz",
+      "archive": "post-precision-coverage-20261206/operator025.npz",
+      "bytes": 201011,
+      "kind": "referenced-array",
+      "sha256": "d2d471634d41de1f8877f3278c2a6db82b7f35d6441cda245f06674b913eeaa5"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator026.npz",
+      "archive": "post-precision-coverage-20261206/operator026.npz",
+      "bytes": 201996,
+      "kind": "referenced-array",
+      "sha256": "be1ee1c34e7321b19fa15574f20999b8c78ced903b0e5eb6b864ff565ce0df6d"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator027.npz",
+      "archive": "post-precision-coverage-20261206/operator027.npz",
+      "bytes": 97162,
+      "kind": "referenced-array",
+      "sha256": "0e68ae3843853c92c0f0cf9275bae0d4e07c216729db0466620ebb856c61dbed"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator028.npz",
+      "archive": "post-precision-coverage-20261206/operator028.npz",
+      "bytes": 203660,
+      "kind": "referenced-array",
+      "sha256": "37fe233f48ccc2b265d12b61e15a726ecd23d6c48d8535f15837672aec947518"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator029.npz",
+      "archive": "post-precision-coverage-20261206/operator029.npz",
+      "bytes": 236621,
+      "kind": "referenced-array",
+      "sha256": "7548361a00c4f02ff1a04d43a761c7b9e283a5ebeabe58b202b81df4144745f5"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator030.npz",
+      "archive": "post-precision-coverage-20261206/operator030.npz",
+      "bytes": 203372,
+      "kind": "referenced-array",
+      "sha256": "db4ca5077f3abe35b0d01028f18ca01f4313ed60024343834534d1c10c8e2d7a"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator031.npz",
+      "archive": "post-precision-coverage-20261206/operator031.npz",
+      "bytes": 235085,
+      "kind": "referenced-array",
+      "sha256": "a9e08c89d53fd9d2e70b0091656b424dac2daf1be4d6d3108c1a461ff7539e75"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator032.npz",
+      "archive": "post-precision-coverage-20261206/operator032.npz",
+      "bytes": 202898,
+      "kind": "referenced-array",
+      "sha256": "7c821a1bbfdd7e55ca2159e7d443803d8de4914e52483350c7612a372350d12a"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator033.npz",
+      "archive": "post-precision-coverage-20261206/operator033.npz",
+      "bytes": 233366,
+      "kind": "referenced-array",
+      "sha256": "0b762dc28fb6267e0de5d46fbda3415320b843756649d8e5ef54cc791fca8e4c"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator034.npz",
+      "archive": "post-precision-coverage-20261206/operator034.npz",
+      "bytes": 96543,
+      "kind": "referenced-array",
+      "sha256": "4380b1f18ef815c165cd937f1fcb43d046cf1b3774c1f147297599378ae38155"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator035.npz",
+      "archive": "post-precision-coverage-20261206/operator035.npz",
+      "bytes": 102186,
+      "kind": "referenced-array",
+      "sha256": "55693ecd74f5f104062488673da47a2c14e509ef6dcf3901e3bdb485f8d57dd3"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator036.npz",
+      "archive": "post-precision-coverage-20261206/operator036.npz",
+      "bytes": 117025,
+      "kind": "referenced-array",
+      "sha256": "28a78f3be31674f2c55e1f693385b4bc28417be464a2f7a56557f7049ae6d6e0"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator037.npz",
+      "archive": "post-precision-coverage-20261206/operator037.npz",
+      "bytes": 102347,
+      "kind": "referenced-array",
+      "sha256": "7d92e2f3aae3a3ff1affcb378f058e195deca37e5866f0d015ef014d0f1e3767"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator038.npz",
+      "archive": "post-precision-coverage-20261206/operator038.npz",
+      "bytes": 116071,
+      "kind": "referenced-array",
+      "sha256": "b18bf59d4689f99e4b3bfcf25dcb0e555097d1c71e9b9f9364eeaf3a81768fe0"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator039.npz",
+      "archive": "post-precision-coverage-20261206/operator039.npz",
+      "bytes": 102215,
+      "kind": "referenced-array",
+      "sha256": "9285a0599103fc12fddc0452ea6c7221d092415d030c2e8d4f7b213eba2c02e3"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator040.npz",
+      "archive": "post-precision-coverage-20261206/operator040.npz",
+      "bytes": 116131,
+      "kind": "referenced-array",
+      "sha256": "5173cf18c211782de8131ca3e7f8633697dc8af9ce47baec8eaa1f06e4d6596e"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator041.npz",
+      "archive": "post-precision-coverage-20261206/operator041.npz",
+      "bytes": 49100,
+      "kind": "referenced-array",
+      "sha256": "df9517106d3f361930bceb38b5e9c884af3fc0f5237818d8338935a289f223cc"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator042.npz",
+      "archive": "post-precision-coverage-20261206/operator042.npz",
+      "bytes": 102054,
+      "kind": "referenced-array",
+      "sha256": "f4849a306eddb7b494cb3d13b5390c6d4d36b9e626e22fe380d0835d705441df"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator043.npz",
+      "archive": "post-precision-coverage-20261206/operator043.npz",
+      "bytes": 117131,
+      "kind": "referenced-array",
+      "sha256": "9ce4ea0d94b57c2cedc19c6e46372ca73c63c267fa5e9cbf998a09f01a6ba90a"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator044.npz",
+      "archive": "post-precision-coverage-20261206/operator044.npz",
+      "bytes": 104027,
+      "kind": "referenced-array",
+      "sha256": "34274fad6dcc9cd32bb185b18c814a42eb324bfcefa08b75316e036f55e12ee5"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator045.npz",
+      "archive": "post-precision-coverage-20261206/operator045.npz",
+      "bytes": 117206,
+      "kind": "referenced-array",
+      "sha256": "55ce082aa53839b591a0b3b7005b723f37ab1485d319d0bfe94593afd3062375"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator046.npz",
+      "archive": "post-precision-coverage-20261206/operator046.npz",
+      "bytes": 103237,
+      "kind": "referenced-array",
+      "sha256": "fad4fecc73d3247ec92cc05bbbdc6475bc83f2ca65d7641b425d1b11b7f8f0bc"
+    },
+    {
+      "source": "post-precision-coverage-20261206/operator047.npz",
+      "archive": "post-precision-coverage-20261206/operator047.npz",
+      "bytes": 117235,
+      "kind": "referenced-array",
+      "sha256": "afee5b945acfc4f0d50adb9e150c16218e4985e2bd6ff5d4bb2d424645883753"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
