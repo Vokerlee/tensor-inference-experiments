@@ -1,0 +1,966 @@
+{
+  "status": "complete",
+  "conditions": [
+    {
+      "source": {
+        "path": "results/cpu-sana-coupled-128-20261207/report.json",
+        "sha256": "486d2ad4207afa118b87ac20400598ef12423ca40b6a288d5f4bc0a7bbb52b1a"
+      },
+      "audit": {
+        "path": "results/cpu-sana-coupled-audit-128-20261207/report.json",
+        "sha256": "d51e0c3d4b444828ea22f94d585a99f621ca5e245151518427feed06c01ff6d9"
+      },
+      "maximum_rss_kib": 1180948,
+      "audited": {
+        "output_words_checked": 344064,
+        "logical_rows_checked": 1179648,
+        "source_trace_rows_checked": 196608
+      },
+      "cases": [
+        {
+          "mode": "raw-post8",
+          "quality": {
+            "raw_relative_l2": 0.002918577968164578,
+            "raw_mse": 5.306285252727591e-06,
+            "raw_max_abs": 0.02734375,
+            "image_mse": 1.6750612606604893e-06,
+            "image_psnr_db": 57.75969305235914
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              128,
+              128
+            ],
+            "sha256": "a351bac0f52e516e0672feaa78eaf4742b4b5989c13aea5c23dd6483cecdf48a"
+          },
+          "work": {
+            "issued_vectors": 196608,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "offset_correction_vectors": 0,
+            "offset_padded_components": 0,
+            "offset_once_per_context_sum_read_bytes": 0,
+            "offset_uncached_sum_read_bytes": 0,
+            "correction_vectors": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "actual_encoding_values": 0,
+            "current_range_values": 0,
+            "source_header_logical_bytes": 0,
+            "source_sparse_count_and_entry_bytes": 0
+          },
+          "peak_prepared_weight_sum_padded_bytes": 0,
+          "proposed_lazy_encoding_values": {
+            "fine": 0,
+            "coarse": 0,
+            "extra": 0
+          },
+          "source_selection": {
+            "active_rows": 0,
+            "gain_eligible_rows": 0,
+            "refined_rows": 0,
+            "sparse_high_entries": 0
+          }
+        },
+        {
+          "mode": "zero-point8",
+          "quality": {
+            "raw_relative_l2": 0.002710811537804029,
+            "raw_mse": 4.577692795617991e-06,
+            "raw_max_abs": 0.02734375,
+            "image_mse": 1.4731970926125844e-06,
+            "image_psnr_db": 58.31739146906153
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              128,
+              128
+            ],
+            "sha256": "d0d014247b4098dca406b003f41196e4dbe01513f6baa7139dc952f88866b61a"
+          },
+          "work": {
+            "issued_vectors": 196608,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "offset_correction_vectors": 0,
+            "offset_padded_components": 0,
+            "offset_once_per_context_sum_read_bytes": 0,
+            "offset_uncached_sum_read_bytes": 0,
+            "correction_vectors": 192872,
+            "once_per_context_weight_sum_read_bytes": 786432,
+            "actual_encoding_values": 12582912,
+            "current_range_values": 12582912,
+            "source_header_logical_bytes": 245760,
+            "source_sparse_count_and_entry_bytes": 0
+          },
+          "peak_prepared_weight_sum_padded_bytes": 32768,
+          "proposed_lazy_encoding_values": {
+            "fine": 0,
+            "coarse": 0,
+            "extra": 0
+          },
+          "source_selection": {
+            "active_rows": 0,
+            "gain_eligible_rows": 0,
+            "refined_rows": 0,
+            "sparse_high_entries": 0
+          }
+        },
+        {
+          "mode": "adaptive9-s8",
+          "quality": {
+            "raw_relative_l2": 0.0025080649925371895,
+            "raw_mse": 3.918551565089196e-06,
+            "raw_max_abs": 0.0234375,
+            "image_mse": 1.292908564209938e-06,
+            "image_psnr_db": 58.88432187774832
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              128,
+              128
+            ],
+            "sha256": "2e04dbfd44743d18dbf89f6f4cd8f9356ed890e18f2a8ed9e105740571024aac"
+          },
+          "work": {
+            "issued_vectors": 196608,
+            "padded_vector_correction_steps": 348628,
+            "rhs_row_read_bytes": 44624384,
+            "offset_correction_vectors": 0,
+            "offset_padded_components": 0,
+            "offset_once_per_context_sum_read_bytes": 0,
+            "offset_uncached_sum_read_bytes": 0,
+            "correction_vectors": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "actual_encoding_values": 25165824,
+            "current_range_values": 12582912,
+            "source_header_logical_bytes": 196608,
+            "source_sparse_count_and_entry_bytes": 212874
+          },
+          "peak_prepared_weight_sum_padded_bytes": 0,
+          "proposed_lazy_encoding_values": {
+            "fine": 0,
+            "coarse": 0,
+            "extra": 0
+          },
+          "source_selection": {
+            "active_rows": 0,
+            "gain_eligible_rows": 0,
+            "refined_rows": 0,
+            "sparse_high_entries": 0
+          }
+        },
+        {
+          "mode": "range-carry-s4-g1",
+          "quality": {
+            "raw_relative_l2": 0.002449610042944092,
+            "raw_mse": 3.7380224139472233e-06,
+            "raw_max_abs": 0.021484375,
+            "image_mse": 1.210719347000122e-06,
+            "image_psnr_db": 59.169565176125985
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              128,
+              128
+            ],
+            "sha256": "4a3e08db4c50fe68d69ccdf70830394c121c7ddc2777364659946d832d2c571a"
+          },
+          "work": {
+            "issued_vectors": 196608,
+            "padded_vector_correction_steps": 106604,
+            "rhs_row_read_bytes": 13645312,
+            "offset_correction_vectors": 153288,
+            "offset_padded_components": 19620864,
+            "offset_once_per_context_sum_read_bytes": 782336,
+            "offset_uncached_sum_read_bytes": 39241728,
+            "correction_vectors": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "actual_encoding_values": 25165824,
+            "current_range_values": 12582912,
+            "source_header_logical_bytes": 294912,
+            "source_sparse_count_and_entry_bytes": 53302
+          },
+          "peak_prepared_weight_sum_padded_bytes": 32768,
+          "proposed_lazy_encoding_values": {
+            "fine": 12582912,
+            "coarse": 10047744,
+            "extra": 10047744
+          },
+          "source_selection": {
+            "active_rows": 49152,
+            "gain_eligible_rows": 49152,
+            "refined_rows": 9903,
+            "sparse_high_entries": 26651
+          }
+        },
+        {
+          "mode": "range-carry-s8-g1",
+          "quality": {
+            "raw_relative_l2": 0.0024348203624705205,
+            "raw_mse": 3.69302156459885e-06,
+            "raw_max_abs": 0.03515625,
+            "image_mse": 1.2296562393506367e-06,
+            "image_psnr_db": 59.102162822348056
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              128,
+              128
+            ],
+            "sha256": "beabeb350c51e27752362ba793e0edcda06ada0c5da9420b7bf8920bbed4c2c9"
+          },
+          "work": {
+            "issued_vectors": 196608,
+            "padded_vector_correction_steps": 347380,
+            "rhs_row_read_bytes": 44464640,
+            "offset_correction_vectors": 116232,
+            "offset_padded_components": 14877696,
+            "offset_once_per_context_sum_read_bytes": 770048,
+            "offset_uncached_sum_read_bytes": 29755392,
+            "correction_vectors": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "actual_encoding_values": 25165824,
+            "current_range_values": 12582912,
+            "source_header_logical_bytes": 294912,
+            "source_sparse_count_and_entry_bytes": 173690
+          },
+          "peak_prepared_weight_sum_padded_bytes": 32768,
+          "proposed_lazy_encoding_values": {
+            "fine": 12582912,
+            "coarse": 7657728,
+            "extra": 7657728
+          },
+          "source_selection": {
+            "active_rows": 49152,
+            "gain_eligible_rows": 49152,
+            "refined_rows": 19239,
+            "sparse_high_entries": 86845
+          }
+        },
+        {
+          "mode": "range-carry-s8-g1.5",
+          "quality": {
+            "raw_relative_l2": 0.0024302213651829717,
+            "raw_mse": 3.679083652655602e-06,
+            "raw_max_abs": 0.017578125,
+            "image_mse": 1.2201877931753795e-06,
+            "image_psnr_db": 59.135733240273645
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              128,
+              128
+            ],
+            "sha256": "9bee1802dbe43ae4d8d290149f537a1338e590596c5be0fb57d6432aa7615d44"
+          },
+          "work": {
+            "issued_vectors": 196608,
+            "padded_vector_correction_steps": 277176,
+            "rhs_row_read_bytes": 35478528,
+            "offset_correction_vectors": 140448,
+            "offset_padded_components": 17977344,
+            "offset_once_per_context_sum_read_bytes": 786432,
+            "offset_uncached_sum_read_bytes": 35954688,
+            "correction_vectors": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "actual_encoding_values": 25165824,
+            "current_range_values": 12582912,
+            "source_header_logical_bytes": 294912,
+            "source_sparse_count_and_entry_bytes": 138588
+          },
+          "peak_prepared_weight_sum_padded_bytes": 32768,
+          "proposed_lazy_encoding_values": {
+            "fine": 10834688,
+            "coarse": 9205760,
+            "extra": 7457536
+          },
+          "source_selection": {
+            "active_rows": 49152,
+            "gain_eligible_rows": 42323,
+            "refined_rows": 13192,
+            "sparse_high_entries": 69294
+          }
+        }
+      ],
+      "conditional_comparisons": [
+        {
+          "mode": "range-carry-s4-g1",
+          "sparse_step_reduction_fraction_vs_s8": 0.6942184792959831,
+          "offset_energy_to_sparse_step_energy_break_even": 1.5788841918480245,
+          "qualifier": "Only variable sparse/offset correction work; frontend, sums, state, ports and physical energy are not included. Negative ratio means no nonnegative offset unit cost wins this partial comparison."
+        },
+        {
+          "mode": "range-carry-s8-g1",
+          "sparse_step_reduction_fraction_vs_s8": 0.0035797468935369506,
+          "offset_energy_to_sparse_step_energy_break_even": 0.01073714639686145,
+          "qualifier": "Only variable sparse/offset correction work; frontend, sums, state, ports and physical energy are not included. Negative ratio means no nonnegative offset unit cost wins this partial comparison."
+        },
+        {
+          "mode": "range-carry-s8-g1.5",
+          "sparse_step_reduction_fraction_vs_s8": 0.20495198320272612,
+          "offset_energy_to_sparse_step_energy_break_even": 0.5087434495329232,
+          "qualifier": "Only variable sparse/offset correction work; frontend, sums, state, ports and physical energy are not included. Negative ratio means no nonnegative offset unit cost wins this partial comparison."
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "results/cpu-sana-coupled-256-20261207/report.json",
+        "sha256": "46ce91b2195a9e7fb13b14a104c308a575b8d15c179916423461e27981b73a68"
+      },
+      "audit": {
+        "path": "results/cpu-sana-coupled-audit-256-20261207/report.json",
+        "sha256": "31d111c42bb9925d0df80c068bca98f218e2a83b8711286075bf9554e20f98ea"
+      },
+      "maximum_rss_kib": 1448172,
+      "audited": {
+        "output_words_checked": 1376256,
+        "logical_rows_checked": 4718592,
+        "source_trace_rows_checked": 786432
+      },
+      "cases": [
+        {
+          "mode": "raw-post8",
+          "quality": {
+            "raw_relative_l2": 0.002983152423140687,
+            "raw_mse": 4.749225044663858e-06,
+            "raw_max_abs": 0.04296875,
+            "image_mse": 1.572809802989165e-06,
+            "image_psnr_db": 58.03323792638317
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "3e176fb7ed6a43067c719abf194715bfc4affc0e3544bbcc47c1b8bd19e21c44"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "offset_correction_vectors": 0,
+            "offset_padded_components": 0,
+            "offset_once_per_context_sum_read_bytes": 0,
+            "offset_uncached_sum_read_bytes": 0,
+            "correction_vectors": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "actual_encoding_values": 0,
+            "current_range_values": 0,
+            "source_header_logical_bytes": 0,
+            "source_sparse_count_and_entry_bytes": 0
+          },
+          "peak_prepared_weight_sum_padded_bytes": 0,
+          "proposed_lazy_encoding_values": {
+            "fine": 0,
+            "coarse": 0,
+            "extra": 0
+          },
+          "source_selection": {
+            "active_rows": 0,
+            "gain_eligible_rows": 0,
+            "refined_rows": 0,
+            "sparse_high_entries": 0
+          }
+        },
+        {
+          "mode": "zero-point8",
+          "quality": {
+            "raw_relative_l2": 0.002713622177631794,
+            "raw_mse": 3.929801563927768e-06,
+            "raw_max_abs": 0.04296875,
+            "image_mse": 1.322090004881223e-06,
+            "image_psnr_db": 58.78738978063165
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "5432c92c0e33f12059893e415403738b453c39c9c31a966fc94a546d2644ee76"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "offset_correction_vectors": 0,
+            "offset_padded_components": 0,
+            "offset_once_per_context_sum_read_bytes": 0,
+            "offset_uncached_sum_read_bytes": 0,
+            "correction_vectors": 772060,
+            "once_per_context_weight_sum_read_bytes": 3145728,
+            "actual_encoding_values": 50331648,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 983040,
+            "source_sparse_count_and_entry_bytes": 0
+          },
+          "peak_prepared_weight_sum_padded_bytes": 32768,
+          "proposed_lazy_encoding_values": {
+            "fine": 0,
+            "coarse": 0,
+            "extra": 0
+          },
+          "source_selection": {
+            "active_rows": 0,
+            "gain_eligible_rows": 0,
+            "refined_rows": 0,
+            "sparse_high_entries": 0
+          }
+        },
+        {
+          "mode": "adaptive9-s8",
+          "quality": {
+            "raw_relative_l2": 0.0025481068671913327,
+            "raw_mse": 3.465031107091737e-06,
+            "raw_max_abs": 0.03125,
+            "image_mse": 1.1900168222685654e-06,
+            "image_psnr_db": 59.2444689930766
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "30b65ffa09bec959173b833fc9b8d9ced2e1cadf3151265eca1659862c12d0f9"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 1385364,
+            "rhs_row_read_bytes": 177326592,
+            "offset_correction_vectors": 0,
+            "offset_padded_components": 0,
+            "offset_once_per_context_sum_read_bytes": 0,
+            "offset_uncached_sum_read_bytes": 0,
+            "correction_vectors": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 786432,
+            "source_sparse_count_and_entry_bytes": 849118
+          },
+          "peak_prepared_weight_sum_padded_bytes": 0,
+          "proposed_lazy_encoding_values": {
+            "fine": 0,
+            "coarse": 0,
+            "extra": 0
+          },
+          "source_selection": {
+            "active_rows": 0,
+            "gain_eligible_rows": 0,
+            "refined_rows": 0,
+            "sparse_high_entries": 0
+          }
+        },
+        {
+          "mode": "range-carry-s4-g1",
+          "quality": {
+            "raw_relative_l2": 0.0025919491676252176,
+            "raw_mse": 3.585294388242508e-06,
+            "raw_max_abs": 0.037109375,
+            "image_mse": 1.2275025558968384e-06,
+            "image_psnr_db": 59.1097759491926
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "a60e082eb7710bab7008fad38678f6d8e1c7d09c2768f0ceca53f062ef3d1313"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 436652,
+            "rhs_row_read_bytes": 55891456,
+            "offset_correction_vectors": 607216,
+            "offset_padded_components": 77723648,
+            "offset_once_per_context_sum_read_bytes": 3138560,
+            "offset_uncached_sum_read_bytes": 155447296,
+            "correction_vectors": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 1179648,
+            "source_sparse_count_and_entry_bytes": 218326
+          },
+          "peak_prepared_weight_sum_padded_bytes": 32768,
+          "proposed_lazy_encoding_values": {
+            "fine": 50331648,
+            "coarse": 39765504,
+            "extra": 39765504
+          },
+          "source_selection": {
+            "active_rows": 196608,
+            "gain_eligible_rows": 196608,
+            "refined_rows": 41274,
+            "sparse_high_entries": 109163
+          }
+        },
+        {
+          "mode": "range-carry-s8-g1",
+          "quality": {
+            "raw_relative_l2": 0.002498337044606318,
+            "raw_mse": 3.330994506582402e-06,
+            "raw_max_abs": 0.0234375,
+            "image_mse": 1.156857858101527e-06,
+            "image_psnr_db": 59.36719999072829
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "e1b565b0f0792fcdb93661b729971156c65d6f8b1dbbce75776b4f7505130fa0"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 1385948,
+            "rhs_row_read_bytes": 177401344,
+            "offset_correction_vectors": 460632,
+            "offset_padded_components": 58960896,
+            "offset_once_per_context_sum_read_bytes": 3087360,
+            "offset_uncached_sum_read_bytes": 117921792,
+            "correction_vectors": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 1179648,
+            "source_sparse_count_and_entry_bytes": 692974
+          },
+          "peak_prepared_weight_sum_padded_bytes": 32768,
+          "proposed_lazy_encoding_values": {
+            "fine": 50331648,
+            "coarse": 30307840,
+            "extra": 30307840
+          },
+          "source_selection": {
+            "active_rows": 196608,
+            "gain_eligible_rows": 196608,
+            "refined_rows": 78218,
+            "sparse_high_entries": 346487
+          }
+        },
+        {
+          "mode": "range-carry-s8-g1.5",
+          "quality": {
+            "raw_relative_l2": 0.0025836834723338246,
+            "raw_mse": 3.5624639264738925e-06,
+            "raw_max_abs": 0.08203125,
+            "image_mse": 1.2168117488423984e-06,
+            "image_psnr_db": 59.14776605634225
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "4e37f2cf5667bfa2ec7d657c75c2e3dda0889ca35e48fa97cb8becac99b65489"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 1099940,
+            "rhs_row_read_bytes": 140792320,
+            "offset_correction_vectors": 562388,
+            "offset_padded_components": 71985664,
+            "offset_once_per_context_sum_read_bytes": 3139584,
+            "offset_uncached_sum_read_bytes": 143971328,
+            "correction_vectors": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 1179648,
+            "source_sparse_count_and_entry_bytes": 549970
+          },
+          "peak_prepared_weight_sum_padded_bytes": 32768,
+          "proposed_lazy_encoding_values": {
+            "fine": 43167744,
+            "coarse": 36824320,
+            "extra": 29660416
+          },
+          "source_selection": {
+            "active_rows": 196608,
+            "gain_eligible_rows": 168624,
+            "refined_rows": 52763,
+            "sparse_high_entries": 274985
+          }
+        }
+      ],
+      "conditional_comparisons": [
+        {
+          "mode": "range-carry-s4-g1",
+          "sparse_step_reduction_fraction_vs_s8": 0.6848106346057787,
+          "offset_energy_to_sparse_step_energy_break_even": 1.562396247793207,
+          "qualifier": "Only variable sparse/offset correction work; frontend, sums, state, ports and physical energy are not included. Negative ratio means no nonnegative offset unit cost wins this partial comparison."
+        },
+        {
+          "mode": "range-carry-s8-g1",
+          "sparse_step_reduction_fraction_vs_s8": -0.000421549859820235,
+          "offset_energy_to_sparse_step_energy_break_even": -0.0012678233383698917,
+          "qualifier": "Only variable sparse/offset correction work; frontend, sums, state, ports and physical energy are not included. Negative ratio means no nonnegative offset unit cost wins this partial comparison."
+        },
+        {
+          "mode": "range-carry-s8-g1.5",
+          "sparse_step_reduction_fraction_vs_s8": 0.20602816299542936,
+          "offset_energy_to_sparse_step_energy_break_even": 0.5075214976137471,
+          "qualifier": "Only variable sparse/offset correction work; frontend, sums, state, ports and physical energy are not included. Negative ratio means no nonnegative offset unit cost wins this partial comparison."
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "results/cpu-sana-coupled-256-condition1-20261207/report.json",
+        "sha256": "8b1f186f22548aa2541b93f582ba7dbf459c9356058298d523c6127d3a67391d"
+      },
+      "audit": {
+        "path": "results/cpu-sana-coupled-audit-256-condition1-20261207/report.json",
+        "sha256": "c82af92ef15df3baa418286aa8e9200da87fa7d5879f616dd10ca707282adf62"
+      },
+      "maximum_rss_kib": 1434472,
+      "audited": {
+        "output_words_checked": 1376256,
+        "logical_rows_checked": 4718592,
+        "source_trace_rows_checked": 786432
+      },
+      "cases": [
+        {
+          "mode": "raw-post8",
+          "quality": {
+            "raw_relative_l2": 0.012487227248984588,
+            "raw_mse": 3.3143647511351216e-05,
+            "raw_max_abs": 0.201171875,
+            "image_mse": 9.494464999685684e-06,
+            "image_psnr_db": 50.225295021465996
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "dd46bdc06cb7c7d1da8c5a6e8f75f74dc49b6d6d04e15ce80bb7fe99eb190d2d"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "offset_correction_vectors": 0,
+            "offset_padded_components": 0,
+            "offset_once_per_context_sum_read_bytes": 0,
+            "offset_uncached_sum_read_bytes": 0,
+            "correction_vectors": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "actual_encoding_values": 0,
+            "current_range_values": 0,
+            "source_header_logical_bytes": 0,
+            "source_sparse_count_and_entry_bytes": 0
+          },
+          "peak_prepared_weight_sum_padded_bytes": 0,
+          "proposed_lazy_encoding_values": {
+            "fine": 0,
+            "coarse": 0,
+            "extra": 0
+          },
+          "source_selection": {
+            "active_rows": 0,
+            "gain_eligible_rows": 0,
+            "refined_rows": 0,
+            "sparse_high_entries": 0
+          }
+        },
+        {
+          "mode": "zero-point8",
+          "quality": {
+            "raw_relative_l2": 0.010385449522073183,
+            "raw_mse": 2.2925502798473556e-05,
+            "raw_max_abs": 0.07421875,
+            "image_mse": 6.8838708102703094e-06,
+            "image_psnr_db": 51.621672886805015
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "aa9d458cd8fd39ecebb079b5f9b8cf71aa8b6fac5b4ed701fffad0db55709acb"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "offset_correction_vectors": 0,
+            "offset_padded_components": 0,
+            "offset_once_per_context_sum_read_bytes": 0,
+            "offset_uncached_sum_read_bytes": 0,
+            "correction_vectors": 770868,
+            "once_per_context_weight_sum_read_bytes": 3145728,
+            "actual_encoding_values": 50331648,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 983040,
+            "source_sparse_count_and_entry_bytes": 0
+          },
+          "peak_prepared_weight_sum_padded_bytes": 32768,
+          "proposed_lazy_encoding_values": {
+            "fine": 0,
+            "coarse": 0,
+            "extra": 0
+          },
+          "source_selection": {
+            "active_rows": 0,
+            "gain_eligible_rows": 0,
+            "refined_rows": 0,
+            "sparse_high_entries": 0
+          }
+        },
+        {
+          "mode": "adaptive9-s8",
+          "quality": {
+            "raw_relative_l2": 0.009741442888968041,
+            "raw_mse": 2.0170415678283507e-05,
+            "raw_max_abs": 0.091796875,
+            "image_mse": 6.113822261492412e-06,
+            "image_psnr_db": 52.13687191055642
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "dd330bdab2d180c37cad659c56346b73c511c5c82d7b6c9374e62df06231621a"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 1232504,
+            "rhs_row_read_bytes": 157760512,
+            "offset_correction_vectors": 0,
+            "offset_padded_components": 0,
+            "offset_once_per_context_sum_read_bytes": 0,
+            "offset_uncached_sum_read_bytes": 0,
+            "correction_vectors": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 786432,
+            "source_sparse_count_and_entry_bytes": 739028
+          },
+          "peak_prepared_weight_sum_padded_bytes": 0,
+          "proposed_lazy_encoding_values": {
+            "fine": 0,
+            "coarse": 0,
+            "extra": 0
+          },
+          "source_selection": {
+            "active_rows": 0,
+            "gain_eligible_rows": 0,
+            "refined_rows": 0,
+            "sparse_high_entries": 0
+          }
+        },
+        {
+          "mode": "range-carry-s4-g1",
+          "quality": {
+            "raw_relative_l2": 0.009475099673791393,
+            "raw_mse": 1.9082525236327184e-05,
+            "raw_max_abs": 0.08203125,
+            "image_mse": 5.853304173797369e-06,
+            "image_psnr_db": 52.325989066786974
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "8c7a5902c7bce9627b6620569b849d9320353cffc1b6281965a3689a700bf18f"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 278424,
+            "rhs_row_read_bytes": 35638272,
+            "offset_correction_vectors": 671420,
+            "offset_padded_components": 85941760,
+            "offset_once_per_context_sum_read_bytes": 3145728,
+            "offset_uncached_sum_read_bytes": 171883520,
+            "correction_vectors": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 1179648,
+            "source_sparse_count_and_entry_bytes": 139212
+          },
+          "peak_prepared_weight_sum_padded_bytes": 32768,
+          "proposed_lazy_encoding_values": {
+            "fine": 50331648,
+            "coarse": 43968256,
+            "extra": 43968256
+          },
+          "source_selection": {
+            "active_rows": 196608,
+            "gain_eligible_rows": 196608,
+            "refined_rows": 24857,
+            "sparse_high_entries": 69606
+          }
+        },
+        {
+          "mode": "range-carry-s8-g1",
+          "quality": {
+            "raw_relative_l2": 0.009105547338532638,
+            "raw_mse": 1.76230220254664e-05,
+            "raw_max_abs": 0.11328125,
+            "image_mse": 5.4798632239302e-06,
+            "image_psnr_db": 52.61230281266303
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "b9ff421e066fde162f048962c46fa2802e3d37b0b4d7c7a20d66ed1e5befd8a0"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 1232192,
+            "rhs_row_read_bytes": 157720576,
+            "offset_correction_vectors": 526452,
+            "offset_padded_components": 67385856,
+            "offset_once_per_context_sum_read_bytes": 3103744,
+            "offset_uncached_sum_read_bytes": 134771712,
+            "correction_vectors": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 1179648,
+            "source_sparse_count_and_entry_bytes": 616096
+          },
+          "peak_prepared_weight_sum_padded_bytes": 32768,
+          "proposed_lazy_encoding_values": {
+            "fine": 50331648,
+            "coarse": 34618368,
+            "extra": 34618368
+          },
+          "source_selection": {
+            "active_rows": 196608,
+            "gain_eligible_rows": 196608,
+            "refined_rows": 61380,
+            "sparse_high_entries": 308048
+          }
+        },
+        {
+          "mode": "range-carry-s8-g1.5",
+          "quality": {
+            "raw_relative_l2": 0.009309268665381867,
+            "raw_mse": 1.842041453343544e-05,
+            "raw_max_abs": 0.08203125,
+            "image_mse": 5.723947348694007e-06,
+            "image_psnr_db": 52.42304369719533
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "78fff1e2b4495037f30ed475b8a7bdf65292cb4d5a63840f27b7049ea500229a"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 1009512,
+            "rhs_row_read_bytes": 129217536,
+            "offset_correction_vectors": 592088,
+            "offset_padded_components": 75787264,
+            "offset_once_per_context_sum_read_bytes": 3145728,
+            "offset_uncached_sum_read_bytes": 151574528,
+            "correction_vectors": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 1179648,
+            "source_sparse_count_and_entry_bytes": 504756
+          },
+          "peak_prepared_weight_sum_padded_bytes": 32768,
+          "proposed_lazy_encoding_values": {
+            "fine": 45244672,
+            "coarse": 38819072,
+            "extra": 33732096
+          },
+          "source_selection": {
+            "active_rows": 196608,
+            "gain_eligible_rows": 176737,
+            "refined_rows": 44971,
+            "sparse_high_entries": 252378
+          }
+        }
+      ],
+      "conditional_comparisons": [
+        {
+          "mode": "range-carry-s4-g1",
+          "sparse_step_reduction_fraction_vs_s8": 0.7740989075897522,
+          "offset_energy_to_sparse_step_energy_break_even": 1.420988353042805,
+          "qualifier": "Only variable sparse/offset correction work; frontend, sums, state, ports and physical energy are not included. Negative ratio means no nonnegative offset unit cost wins this partial comparison."
+        },
+        {
+          "mode": "range-carry-s8-g1",
+          "sparse_step_reduction_fraction_vs_s8": 0.0002531431946671167,
+          "offset_energy_to_sparse_step_energy_break_even": 0.0005926466230539536,
+          "qualifier": "Only variable sparse/offset correction work; frontend, sums, state, ports and physical energy are not included. Negative ratio means no nonnegative offset unit cost wins this partial comparison."
+        },
+        {
+          "mode": "range-carry-s8-g1.5",
+          "sparse_step_reduction_fraction_vs_s8": 0.18092598482439,
+          "offset_energy_to_sparse_step_energy_break_even": 0.37661969166745485,
+          "qualifier": "Only variable sparse/offset correction work; frontend, sums, state, ports and physical energy are not included. Negative ratio means no nonnegative offset unit cost wins this partial comparison."
+        }
+      ]
+    }
+  ],
+  "scope": "Three complete cropped decoder forwards per proposed policy; six ordinary C512 convolutions modified; prior original/raw/ZP8/S8 controls replayed and bound. Not a new generated prompt, FID or chip energy measurement."
+}
