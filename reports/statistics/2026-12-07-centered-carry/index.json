@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "centered-carry-codes-20261207/report.json",
+      "archive": "centered-carry-codes-20261207/report.json.gz",
+      "source_sha256": "904d82eba87ea83a7cf69f73eb784c83067df6d4e16a736cb5bfeffa9ae9a365",
+      "payload_sha256": "904d82eba87ea83a7cf69f73eb784c83067df6d4e16a736cb5bfeffa9ae9a365",
+      "archive_sha256": "e0371028de1e915e3d34c5e82f321f7fa30ecaa657ec10fe2f12dde20fb16860",
+      "source_bytes": 736689,
+      "payload_bytes": 736689,
+      "archive_bytes": 40435,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "4f90738d83a0723b4d648c0c917b333feff22412",
+        "dirty": false
+      }
+    },
+    {
+      "source": "centered-carry-codes-audit-20261207/report.json",
+      "archive": "centered-carry-codes-audit-20261207/report.json.gz",
+      "source_sha256": "35a4c499e49896dd61b141858abcf61494d2182b52a9694ad1a4cc7e28d4c893",
+      "payload_sha256": "35a4c499e49896dd61b141858abcf61494d2182b52a9694ad1a4cc7e28d4c893",
+      "archive_sha256": "a0372a8a7e523a1e3c22cb7882d3f606bc4710af19edf9b9f9795d531191b5fe",
+      "source_bytes": 1365,
+      "payload_bytes": 1365,
+      "archive_bytes": 811,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "4f90738d83a0723b4d648c0c917b333feff22412",
+        "dirty": false
+      }
+    },
+    {
+      "source": "centered-carry-evidence-20261207/report.json",
+      "archive": "centered-carry-evidence-20261207/report.json.gz",
+      "source_sha256": "69a4913e43bd28e2426cd0986b0b6e44ed0e02223b0a49e3b7ae1c1ce0fceb7d",
+      "payload_sha256": "69a4913e43bd28e2426cd0986b0b6e44ed0e02223b0a49e3b7ae1c1ce0fceb7d",
+      "archive_sha256": "dfcc280219d57ef91f3187674855f0a3eb0bcd11e4b4344877cc2edb56232892",
+      "source_bytes": 363,
+      "payload_bytes": 363,
+      "archive_bytes": 253,
+      "normalized_fields": []
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
