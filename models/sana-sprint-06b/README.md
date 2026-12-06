@@ -109,3 +109,15 @@ The independent NumPy/stdlib audit and fresh-restoration replay check28 weights,
 codes, source/checkpoint hashes, weaker controls and exact local weight-restoration
 instructions accompany the capsule. The carried residual and all future modified
 states must be recomputed in a later complete-model intervention.
+
+
+## Raw BF16 frontend controls before memory claims
+
+The [matched frontend study](../../reports/2026-12-06-raw-winograd-frontends.md)
+checks the same 48 frozen decoder operator cases. BF16 intermediate transforms
+retain pooled local L2 norms near the FP32 post-A8/W8 control, with measured
+per-layer variation. Direct rematerialization trades state for additions;
+reciprocal encoding has explicit halfway-code differences. Independent arithmetic
+checks all product/output fingerprints and compact statistics. Include these
+strong raw-source controls in finite-memory comparisons; local operator errors
+and logical widths do not establish complete-network quality or hardware energy.
