@@ -20,9 +20,11 @@ SANA = ("Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers",
         "aa76e7f4f4928f378716b6716a2130fba3caf5b1")
 
 
-def snapshot(repository: str, revision: str, *, config_only: bool = False) -> Path:
+def snapshot(repository: str, revision: str, *, config_only: bool = False,
+             local_files_only: bool = False) -> Path:
     patterns = ["*.json"] if config_only else ["*.json", "*.safetensors", "*.model", "*.txt"]
-    return Path(snapshot_download(repository, revision=revision, allow_patterns=patterns))
+    return Path(snapshot_download(repository, revision=revision, allow_patterns=patterns,
+                                  local_files_only=local_files_only))
 
 
 def provenance(repository: str, revision: str, directory: Path) -> dict:
@@ -47,14 +49,15 @@ class VisionData:
 
 
 def vision(name: str, *, device="cuda", pretrained: bool = True,
-           dtype=torch.bfloat16):
+           dtype=torch.bfloat16, local_files_only: bool = False):
     import timm
     from safetensors.torch import load_file
 
     if torch.device(device).type == "meta" and pretrained:
         raise ValueError("meta inventory must explicitly disable pretrained loading")
     repository, revision = VISION[name]
-    directory = snapshot(repository, revision, config_only=not pretrained)
+    directory = snapshot(repository, revision, config_only=not pretrained,
+                         local_files_only=local_files_only)
     configuration = json.loads((directory / "config.json").read_text())
     options = {"num_classes": configuration["num_classes"],
                "pretrained_cfg": configuration["pretrained_cfg"]}
