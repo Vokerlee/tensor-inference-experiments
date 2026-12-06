@@ -1,0 +1,32 @@
+{
+  "source": "2859bd6d89b8e689ea2dfbdf2bd81875ee7c853c",
+  "status": "complete",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "-p",
+    "MemoryMax=1000M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "HF_HUB_OFFLINE=1",
+    "HF_DATASETS_OFFLINE=1",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/audit_padded_source_service.py",
+    "--source",
+    "results/padded-source-service-20261206/report.json",
+    "--output",
+    "results/padded-source-service-audit-20261206"
+  ],
+  "started": 1796576642.113535,
+  "log": "raw-padding-audit.log",
+  "output": "results/padded-source-service-audit-20261206",
+  "returncode": 0,
+  "finished": 1796576683.0425794
+}
