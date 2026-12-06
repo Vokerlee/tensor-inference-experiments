@@ -491,3 +491,26 @@ repair opportunities; fc2 carries80% of source values. Thus source byte cost
 and receiving correction work favor different projections. Both compact raw
 reports/logits, pilot, audits, prespecification and logs are retained; no full
 activation or duplicate weight copy is saved. Original outputs restore exactly.
+
+
+## Live microgroup folding and nonbinary-scale control — 6 December 2026
+
+The [format follow-up](../../reports/2026-12-06-microscale-source-controls.md)
+reuses all36MLPs, fixedW8 and actual grouped integer products. Containing-POT
+E2M1/G32 folds93.77% of current K256 groups exactly into INT8, with direct8
+from held original inputs for the rest. It gives79 correct/94 native agreement
+on the existing100 images, versus78/93 for POT5 and80/96 for standard direct
+linear5 with current FP32 scales. Mean logit errors are0.234833/0.314042/0.213081.
+This is not a new holdout or population accuracy claim.
+
+FP4G32 uses603.223MB proposed source layout versus594.176MB for linear5, and
+adds7.94% encoding visits due to fallback. Linear5 instead requires an explicit
+source-step multiplication at each valid receiving output; no equal hardware
+scale cost is assumed. All modes preserve one integer product per K256 group.
+Layout/CPU counts do not measure array timing, energy or physical traffic.
+
+Folding failures are strongly asymmetric:13 of1572900 fc1 groups,335986 of
+3822000 fc2 groups. These capture characteristics are saved as observations,
+not used as calibrated layer rules. Codebook/scale type, source-byte cost and
+receiving fanout remain different axes. All reports/logits/counters/audits/logs
+are retained compactly; no source or checkpoint duplicate is stored.
