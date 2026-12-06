@@ -86,8 +86,11 @@ def certificate(headers, headroom):
     lower = upper = 0
     for exponent, logarithm in zip(exponents[live], logarithms[live], strict=True):
         exponent, logarithm = int(exponent), int(logarithm)
-        # L1 >=2**logL1; ||q||2² >= L1²/128. Nonzero logL1>=6.
-        lower += scaled(1 << (2 * logarithm - 7), 2 * (exponent - anchor), upper=False)
+        # L1 >=2**logL1; ||q||2² >= L1²/128. Also peak>=64.
+        # Combining both known bounds needs no additional observer field.
+        lower += scaled(
+            max(64**2, 1 << (2 * logarithm - 7)), 2 * (exponent - anchor), upper=False
+        )
         if exponent < reference:
             # ||q||2² <=127*L1 and L1 <=2**(logL1+1)-1.
             code_energy_upper = min(128 * 127**2, 127 * ((1 << (logarithm + 1)) - 1))
