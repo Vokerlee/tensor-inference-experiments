@@ -45,3 +45,26 @@ def test_source_capacity_and_direct_cache_geometry_are_enforced():
         replay(
             Plan(6, 6, 1024, packing=1, output_panels=1), Cache(4096, source_rows=128)
         )
+
+
+@pytest.mark.parametrize(
+    "packing,order", [(1, "weight-context"), (2, "weight-context"), (2, "window")]
+)
+def test_independent_port_token_audit_and_corruption_rejection(packing, order):
+    from dataclasses import asdict
+    from direct_source_service_audit import audit
+
+    plan = Plan(5, 6, 384, packing=packing, output_panels=2, order=order)
+    cache = Cache(4096)
+    result = replay(plan, cache)
+    checked = audit(asdict(plan), asdict(cache), result)
+    assert checked["word_deliveries_checked"] == result["delivered_words"]
+    for key in (
+        "serial_delivery_service_phases",
+        "cache_tag_valid_bytes",
+        "source_read_words",
+    ):
+        changed = dict(result)
+        changed[key] -= 1
+        with pytest.raises(AssertionError):
+            audit(asdict(plan), asdict(cache), changed)
