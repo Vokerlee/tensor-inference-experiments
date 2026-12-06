@@ -53,3 +53,15 @@ def test_inplace_pointwise_writer_is_not_treated_as_an_owned_value():
         block = Branched()
     block.activation.inplace = True
     assert not any(r["writer_eligible"] for r in analyze(block)["convolutions"])
+
+
+def test_runtime_module_writer_rejects_repeated_call_sites():
+    class Reused(Branched):
+        def forward(self, x):
+            return self.left(self.activation(x)) + self.right(self.activation(x))
+
+    with torch.device("meta"):
+        model = torch.nn.Module()
+        model.branch = Reused()
+    plan = selected_plan(model, ["branch.left", "branch.right"])
+    assert not any(row["writer_eligible"] for row in plan["layers"].values())
