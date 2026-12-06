@@ -65,3 +65,20 @@ separate backing fetches, internal weight programming and accumulator accesses.
 All 384 cases and 91 deduplicated traces are retained, including stronger MIN
 reuse bounds and unfavorable small-tile programming costs. This shape study
 does not execute a quantized complete network or measure target energy.
+
+## Separate compact source-format sample
+
+The [source-format comparison](../../reports/2026-12-06-microscale-generative-sources.md)
+uses another native capture:9 frames,256×256,50 steps, guidance3.0, seed247019.
+All48 blocks contribute self-attention-output and FFN-output samples at three
+steps, for288 calls. Four sampled rows per call remain a sparse sample, not
+a full working-set or independent-prompt evaluation. Its source-only format
+results must not be substituted for complete modified-generator task quality.
+
+[Exact selector-activity replay](../../reports/2026-12-06-coincident-lattice-scores.md)
+finds coincident candidates at34.56% of self-attention scalar positions and51.52%
+of FFN positions, including nonzero values. Nevertheless, every128-lane score
+packet is active in both cohorts. Inactivity in32-lane packets is only0.076%
+and1.986%. These logical packets are not hardware transaction traces. The
+observation supports separate scalar and block gating accounts; it does not
+establish an energy saving or a new generator-quality measurement.
