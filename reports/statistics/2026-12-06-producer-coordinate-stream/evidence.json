@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "producer-coordinate-stream-20261206/producer-coordinate-preflight.json",
+      "archive": "producer-coordinate-stream-20261206/producer-coordinate-preflight.json",
+      "bytes": 339,
+      "kind": "supplement",
+      "sha256": "84c710fe6bd97dac106cf6aac08bdf00a8215e28bb57f43eb33f190637a9776c"
+    },
+    {
+      "source": "producer-coordinate-stream-20261206/producer-coordinate-stream-state.json",
+      "archive": "producer-coordinate-stream-20261206/producer-coordinate-stream-state.json",
+      "bytes": 988,
+      "kind": "supplement",
+      "sha256": "0b251656f1479f34ee36d01df5867cb422199faca750b2515eab7c016738d0fb"
+    },
+    {
+      "source": "producer-coordinate-stream-20261206/producer-coordinate-stream.log",
+      "archive": "producer-coordinate-stream-20261206/producer-coordinate-stream.log",
+      "bytes": 2487,
+      "kind": "supplement",
+      "sha256": "a9de60f46d819aba0b5feaa83816584e18232f2945710331109322b19a9bd833"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
