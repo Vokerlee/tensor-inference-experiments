@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "representation-audit-20261206/report.json",
+      "archive": "representation-audit-20261206/report.json.gz",
+      "source_sha256": "c50a91f0e37f0161d2c587991c02f03d0da589a54b26c8a45d1ed66d30e6259c",
+      "payload_sha256": "c50a91f0e37f0161d2c587991c02f03d0da589a54b26c8a45d1ed66d30e6259c",
+      "archive_sha256": "70f4cd3a0f73d457c2997c737112e45edcadef32341da000feb55f3351cc854c",
+      "source_bytes": 1169,
+      "payload_bytes": 1169,
+      "archive_bytes": 702,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a3c4c4c0a7ded96d9691adc43c6175a4a3487c83",
+        "dirty": false
+      }
+    },
+    {
+      "source": "representation-costs-20261206/report.json",
+      "archive": "representation-costs-20261206/report.json.gz",
+      "source_sha256": "8b9845af46538f7548d4303dd1aa84e3ebce7b197bbbd99c5e0c7fdd88af9c81",
+      "payload_sha256": "8b9845af46538f7548d4303dd1aa84e3ebce7b197bbbd99c5e0c7fdd88af9c81",
+      "archive_sha256": "5ba53c93417e5756cb654e393849607ceec8c6470e9ad114b85883f48b5722ee",
+      "source_bytes": 68644161,
+      "payload_bytes": 68644161,
+      "archive_bytes": 2686399,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "8344781ba3dd0a6e4727c8ad1ee0200d3055aa2f",
+        "dirty": false
+      }
+    },
+    {
+      "source": "representation-summary-20261206/report.json",
+      "archive": "representation-summary-20261206/report.json.gz",
+      "source_sha256": "84cb96d1586a678b7ad592981303d261324049ead7f67565169cdc3e887601f0",
+      "payload_sha256": "84cb96d1586a678b7ad592981303d261324049ead7f67565169cdc3e887601f0",
+      "archive_sha256": "754c896fd47449ec7a7f6e0d2c9988a4811d589ee212937a554cc44a9b501489",
+      "source_bytes": 324613,
+      "payload_bytes": 324613,
+      "archive_bytes": 8914,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "1104e472480693c681cfa536275d9b3846e41052",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
