@@ -657,3 +657,31 @@ Exact h6/degree1 replaces13633/12097 matrix vectors with the same number of
 padded vector corrections; its sampled coefficients remain within magnitude2.
 VPU/bank service, post-transform wider-precision sparse controls and full-decoder
 quality are still required. No energy or complete-network quality gain is shown.
+
+
+## Opportunistic post-transform A9 and cache counterexamples —6 December
+
+The [new frozen-operator replay](../../reports/2026-12-06-opportunistic-precision.md)
+selects A9 only for current K256 rows whose radix256 HIGH has at most a global
+number of nonzeros; other rows use A8. For threshold8, pooled relative output
+error is0.014165/0.013876 versus fixed A8 0.018390/0.017366 and full A9
+0.014059/0.013450. All48 individual operators improve over A8. Matrix vectors
+remain110912 per input versus221824 for full A9, but258338/265343 additional
+padded vector corrections and their weight reads are required. No offline
+per-layer activation fitting is used; these two inputs are still a screened
+sample rather than an unseen whole-network quality test.
+
+All original-source precision controls, sparse packets, precision maps and
+per-region errors are saved. Independent reconstruction checks107.35M coverage
+codes,212.34M group results and27.13M final values. Wider A14/32639 HIGH parts
+have no S<=8 rows; exact A8 nibble splitting also has negligible low-degree
+coverage. Keep these negative observations alongside the useful A9 result.
+
+A cold8KiB exact-result cache removes only5.29%/4.34% of correction steps in
+one declared order/cohort configuration while adding about30MB local traffic.
+An approximately equal-capacity weight-row cache instead removes76.71%/76.00%
+of RHS bank reads but none of the vector work, and adds local accesses.
+All5376 conditional cache cases are independently replayed and preserved.
+Neither result establishes target energy, physical bank service or a general
+full-image hit rate. Zero-gated arrays, coalesced outputs and sparse injection
+remain necessary hardware controls before claiming an efficient implementation.
