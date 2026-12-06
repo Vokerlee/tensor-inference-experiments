@@ -1,0 +1,39 @@
+layer 1: conv_in, L2=0.01680843
+layer 2: up_blocks.4.0.conv, L2=0.01880623
+layer 3: up_blocks.3.0.conv, L2=0.01519388
+layer 4: up_blocks.2.0.conv, L2=0.02329439
+layer 5: up_blocks.2.1.conv1, L2=0.01461487
+layer 6: up_blocks.2.1.conv2, L2=0.01490590
+layer 7: up_blocks.2.2.conv1, L2=0.01332915
+layer 8: up_blocks.2.2.conv2, L2=0.01551873
+layer 9: up_blocks.2.3.conv1, L2=0.01384196
+layer 10: up_blocks.2.3.conv2, L2=0.01464958
+layer 11: up_blocks.1.0.conv, L2=0.01692751
+layer 12: up_blocks.1.1.conv1, L2=0.01450356
+layer 13: up_blocks.1.1.conv2, L2=0.01524409
+layer 14: up_blocks.1.2.conv1, L2=0.01501208
+layer 15: up_blocks.1.2.conv2, L2=0.01612792
+layer 16: up_blocks.1.3.conv1, L2=0.01549307
+layer 17: up_blocks.1.3.conv2, L2=0.01855103
+layer 18: up_blocks.0.0.conv, L2=0.01996867
+layer 19: up_blocks.0.1.conv1, L2=0.02380044
+layer 20: up_blocks.0.1.conv2, L2=0.01790731
+layer 21: up_blocks.0.2.conv1, L2=0.02651568
+layer 22: up_blocks.0.2.conv2, L2=0.01931076
+layer 23: up_blocks.0.3.conv1, L2=0.02575899
+layer 24: up_blocks.0.3.conv2, L2=0.02180862
+{
+  "pooled": {
+    "sum_squared_error": 0.7743660262149403,
+    "reference_squared_energy": 2080.4920388332284,
+    "operator_relative_l2": 0.01929257140480639
+  },
+  "preparation": {
+    "filters": 24576,
+    "strictly_improved_filters": 1890,
+    "kept_fallback_filters": 22686,
+    "no_valid_bounded_family": 0,
+    "unbounded_selected_outside_box": 1,
+    "matches_unbounded_sse": 24575
+  }
+}

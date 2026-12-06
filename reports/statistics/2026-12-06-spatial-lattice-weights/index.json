@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "spatial-lattice-audit-20261206/report.json",
+      "archive": "spatial-lattice-audit-20261206/report.json.gz",
+      "source_sha256": "d3b7a24a33f15d63f0d19d56c26e73b25a6a0b2669428c4f2205c0d9817034a4",
+      "payload_sha256": "d3b7a24a33f15d63f0d19d56c26e73b25a6a0b2669428c4f2205c0d9817034a4",
+      "archive_sha256": "5bcf64c7c9b20c58453998b77d256526bc627a15a87baa47c63948638b1d7ebe",
+      "source_bytes": 11838,
+      "payload_bytes": 11838,
+      "archive_bytes": 1861,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "cecdc182437867c0debdce48b3806fcecc176417",
+        "dirty": false
+      }
+    },
+    {
+      "source": "spatial-lattice-screen-20261206/report.json",
+      "archive": "spatial-lattice-screen-20261206/report.json.gz",
+      "source_sha256": "33ccfd0e06d47267647baae5905b8850cf92278fae11cb42aac778fa7aaf776b",
+      "payload_sha256": "33ccfd0e06d47267647baae5905b8850cf92278fae11cb42aac778fa7aaf776b",
+      "archive_sha256": "45ee68808d8a8b729dd9ffe72a10d64f5f008c98e6747f8c386ca6abe921e4a8",
+      "source_bytes": 156257,
+      "payload_bytes": 156257,
+      "archive_bytes": 24791,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "53320c4449a38acc53358a2ac5068573c30420b1",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
