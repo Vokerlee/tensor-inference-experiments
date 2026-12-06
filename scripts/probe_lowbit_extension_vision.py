@@ -65,6 +65,9 @@ class ExperimentFamily:
     source_contract: str = (
         "current-source containing symmetric POT4/5/6/8; trial128; fixed8 or min(K,16*K/fullN)"
     )
+    arithmetic: str = (
+        "CPU INT8 dot/INT32 -> FP32 W-step multiply -> POT activation rescale -> ordered K256 FP32 sum -> bias"
+    )
     sources: tuple[str, ...] = ()
     limitations: tuple[str, ...] = (
         "Proposed LOW4+index/bitmap layout counts are not emitted packets, physical traffic, target cycles or energy. INT4/INT5 are proposed storage/compute options, not confirmed target modes.",
@@ -158,7 +161,7 @@ def main(family=ExperimentFamily()):
             selected_layers=list(layers),
             weight_contract="per-output-channel-k256-symmetric-int8-upward-fp32-scale-v1",
             source_contract=family.source_contract,
-            arithmetic="CPU INT8 dot/INT32 -> FP32 W-step multiply -> POT activation rescale -> ordered K256 FP32 sum -> bias",
+            arithmetic=family.arithmetic,
             weight_bank=weights_record,
         ),
         cases=[],
