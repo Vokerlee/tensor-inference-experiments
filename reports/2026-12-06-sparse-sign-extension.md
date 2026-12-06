@@ -91,6 +91,16 @@ needs its own finite service and storage analysis. Decoding also expands flags
 to as many as 256 additional bits at a parallel array boundary; short stored
 metadata does not eliminate internal wiring/fanout costs.
 
+This two-transaction example applies to a full K256 row. For a logical K tail,
+metadata can instead occupy known padded positions when `K + header_bytes <=
+256`, provided a frontend extracts it and preserves padding semantics. Compact
+native9 can also fit when `ceil(9*K/8) + 4 <= 256`. These stronger tail controls
+need explicit framing and decoding; the padded transfer ledger above must not
+be interpreted as a proof that every short row needs a second transaction.
+Scale delivery must also be charged for an ordinary dynamically scaled A8
+baseline; an in-band scale can cross the same boundary. Existing scale/control
+ports and extra overflow metadata should therefore be modeled separately.
+
 A separate upper-byte adder in every PE can increase area and critical path.
 Integrating a gated extra partial-product row can be ordinary native9 arithmetic,
 rather than a distinct accelerator invention. Existing
