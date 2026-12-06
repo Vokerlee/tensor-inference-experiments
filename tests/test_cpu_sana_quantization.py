@@ -1,0 +1,50 @@
+from pathlib import Path
+import sys
+import numpy as np
+import pytest
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from cpu_sana_quantization import convolution, modified
+
+
+@pytest.mark.parametrize("mode", ("raw-post8", "producer-pre8"))
+def test_chunking_preserves_complete_convolution_bits_and_logical_work(mode):
+    rng = np.random.default_rng(78)
+    values = torch.from_numpy(
+        rng.normal(size=(1, 32, 8, 12)).astype(np.float32)
+    ).bfloat16()
+    weights = rng.normal(size=(128, 32, 3, 3)).astype(np.float32)
+    a, aw = convolution(values, weights, mode=mode, regions_per_batch=1)
+    b, bw = convolution(values, weights, mode=mode, regions_per_batch=3)
+    assert torch.equal(a.view(torch.int16), b.view(torch.int16))
+    for key in (
+        "low_vectors",
+        "high_vectors",
+        "issued_vectors",
+        "merged_coordinate_vectors",
+        "actual_zero_product_rows",
+        "actual_one_product_rows",
+        "actual_two_product_rows",
+    ):
+        assert aw[key] == bw[key]
+    assert (
+        aw["issued_vectors"]
+        == aw["actual_one_product_rows"] + 2 * aw["actual_two_product_rows"]
+    )
+
+
+def test_policy_patch_restores_original_forward_after_exception():
+    model = torch.nn.Module()
+    model.conv = torch.nn.Conv2d(32, 128, 3, padding=1).bfloat16().eval()
+    values = torch.randn(1, 32, 8, 8).bfloat16()
+    with torch.inference_mode():
+        expected = model.conv(values).clone()
+    records = []
+    with pytest.raises(RuntimeError, match="interrupt"):
+        with modified(model, ["conv"], records, mode="raw-post8"):
+            assert model.conv(values).shape == expected.shape
+            raise RuntimeError("interrupt")
+    with torch.inference_mode():
+        actual = model.conv(values)
+    assert torch.equal(actual, expected) and len(records) == 1
