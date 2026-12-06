@@ -1,0 +1,354 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "cpu-sana-refinement-service-128-20261207/adaptive9-s1-rows.npz",
+      "archive": "cpu-sana-refinement-service-128-20261207/adaptive9-s1-rows.npz",
+      "bytes": 53622,
+      "sha256": "6daa28ec83b3fe765e9dcc2495c7f5ab08970567eb28ea5e2d5982342f29d7e1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-128-20261207/adaptive9-s1.npz",
+      "archive": "cpu-sana-refinement-service-128-20261207/adaptive9-s1.npz",
+      "bytes": 61184,
+      "sha256": "e6a9928774ae3f8588cfe97d10fb80761af72908bc0dc53a8b313afc1fd4953b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-128-20261207/adaptive9-s2-rows.npz",
+      "archive": "cpu-sana-refinement-service-128-20261207/adaptive9-s2-rows.npz",
+      "bytes": 56139,
+      "sha256": "42b6399cdd52b840ced631ff86bb4a42149bc865410d8d0d04251f8bd155d1b4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-128-20261207/adaptive9-s2.npz",
+      "archive": "cpu-sana-refinement-service-128-20261207/adaptive9-s2.npz",
+      "bytes": 61153,
+      "sha256": "332a14795f79996f49797212d2f16580343c757522cc21d3d08650cea409151b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-128-20261207/adaptive9-s4-rows.npz",
+      "archive": "cpu-sana-refinement-service-128-20261207/adaptive9-s4-rows.npz",
+      "bytes": 60322,
+      "sha256": "f8982134192c80104dac92d0011e30585c9fd6d3e028f09053f0950be3043624",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-128-20261207/adaptive9-s4.npz",
+      "archive": "cpu-sana-refinement-service-128-20261207/adaptive9-s4.npz",
+      "bytes": 61098,
+      "sha256": "f7811022def5dbfbe0a133cd004030d0ce2367305d9cc625e27f7e12fcbe3c89",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-128-20261207/adaptive9-s8-rows.npz",
+      "archive": "cpu-sana-refinement-service-128-20261207/adaptive9-s8-rows.npz",
+      "bytes": 66719,
+      "sha256": "aa73158b1085ed816538977170f03942a02f9789faec01ac9516d52101d89697",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-128-20261207/adaptive9-s8.npz",
+      "archive": "cpu-sana-refinement-service-128-20261207/adaptive9-s8.npz",
+      "bytes": 61123,
+      "sha256": "4d29a819c507e905b434682d0899f4ad7d4d8dea3933ee402915bf76a3a8de12",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-128-20261207/raw-post8.npz",
+      "archive": "cpu-sana-refinement-service-128-20261207/raw-post8.npz",
+      "bytes": 61083,
+      "sha256": "38f7ea43a18b233b1dd0f8a009992adac437ff07c95618fd87aece068df8ecd8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-128-20261207/zero-point8.npz",
+      "archive": "cpu-sana-refinement-service-128-20261207/zero-point8.npz",
+      "bytes": 61088,
+      "sha256": "6fbc6b04a17288958824d3b1326d169551b3dda900d25966224338448b5c91ed",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-20261207/adaptive9-s1-rows.npz",
+      "archive": "cpu-sana-refinement-service-256-20261207/adaptive9-s1-rows.npz",
+      "bytes": 180246,
+      "sha256": "7dd52bbe19290a37c410ea97a387189ffbb03ceaf2f8278833b9478c2b37db3f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-20261207/adaptive9-s1.npz",
+      "archive": "cpu-sana-refinement-service-256-20261207/adaptive9-s1.npz",
+      "bytes": 255400,
+      "sha256": "48a761f4b1deb622dcb2b3839e1c28c56180f33474c9e750c5c0d5f341b8a105",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-20261207/adaptive9-s2-rows.npz",
+      "archive": "cpu-sana-refinement-service-256-20261207/adaptive9-s2-rows.npz",
+      "bytes": 189302,
+      "sha256": "227b5e38fe571f9ef96ed410989d5f21a1b9ebd218ec4b7ce7c26e274c0b8314",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-20261207/adaptive9-s2.npz",
+      "archive": "cpu-sana-refinement-service-256-20261207/adaptive9-s2.npz",
+      "bytes": 255581,
+      "sha256": "fc8f0419a3d55fc7ca4dc86df92ebe8b75dba478a10f2a5cc30d48556a95e88e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-20261207/adaptive9-s4-rows.npz",
+      "archive": "cpu-sana-refinement-service-256-20261207/adaptive9-s4-rows.npz",
+      "bytes": 205960,
+      "sha256": "e9b9c9c862d9a056066a958b0950c0aa5ef7ccb910a3f98675cdfa1158b1be7a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-20261207/adaptive9-s4.npz",
+      "archive": "cpu-sana-refinement-service-256-20261207/adaptive9-s4.npz",
+      "bytes": 255270,
+      "sha256": "eab7dd4ed59bfe60ffb14098354a305961c052793dca2bf122f3d79b45703fa4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-20261207/adaptive9-s8-rows.npz",
+      "archive": "cpu-sana-refinement-service-256-20261207/adaptive9-s8-rows.npz",
+      "bytes": 230442,
+      "sha256": "5b67d27181ed60a2dcd32ece00dd2a35b06024b5ce381b6b0df87bbee67350e4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-20261207/adaptive9-s8.npz",
+      "archive": "cpu-sana-refinement-service-256-20261207/adaptive9-s8.npz",
+      "bytes": 255693,
+      "sha256": "5d730f348784309892efcbf54b7f511aa4bc32de8de712e9536b7538f7dbbfde",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-20261207/raw-post8.npz",
+      "archive": "cpu-sana-refinement-service-256-20261207/raw-post8.npz",
+      "bytes": 255350,
+      "sha256": "bfa871bded56176d8bf34d8062c4cfa944a7c75b75967c2e9f5da420ceee515c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-20261207/zero-point8.npz",
+      "archive": "cpu-sana-refinement-service-256-20261207/zero-point8.npz",
+      "bytes": 255506,
+      "sha256": "8e907a9f97aa2a0ac8d330737ac50ed1bbcaec403c892e584d60788352078167",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-condition1-20261207/adaptive9-s1-rows.npz",
+      "archive": "cpu-sana-refinement-service-256-condition1-20261207/adaptive9-s1-rows.npz",
+      "bytes": 183518,
+      "sha256": "3315124c324a6681817c26cf913b0246673ff6eaf5856b904f4a060f6b3cceba",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-condition1-20261207/adaptive9-s1.npz",
+      "archive": "cpu-sana-refinement-service-256-condition1-20261207/adaptive9-s1.npz",
+      "bytes": 327408,
+      "sha256": "0ec2d47bfc2a0fd972730023a38033fa3e21b13eeff3ad219461d63dff189368",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-condition1-20261207/adaptive9-s2-rows.npz",
+      "archive": "cpu-sana-refinement-service-256-condition1-20261207/adaptive9-s2-rows.npz",
+      "bytes": 189768,
+      "sha256": "488416b9fbf55487515e72b8ba69ddaa44208072d63608bd27515567e6d33d11",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-condition1-20261207/adaptive9-s2.npz",
+      "archive": "cpu-sana-refinement-service-256-condition1-20261207/adaptive9-s2.npz",
+      "bytes": 327615,
+      "sha256": "5148f9854f91245c37608a6566633757dd31d597030058227d5f7d8e663ea891",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-condition1-20261207/adaptive9-s4-rows.npz",
+      "archive": "cpu-sana-refinement-service-256-condition1-20261207/adaptive9-s4-rows.npz",
+      "bytes": 204456,
+      "sha256": "0cc7a1922ea95009822c2abf2273bcbae38373a7884e9140e693124450ce289b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-condition1-20261207/adaptive9-s4.npz",
+      "archive": "cpu-sana-refinement-service-256-condition1-20261207/adaptive9-s4.npz",
+      "bytes": 327336,
+      "sha256": "d7be1d4a5cddc0acb2b8c5ec15a3296f82608b5472ea0a94dd1963f1e25f4298",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-condition1-20261207/adaptive9-s8-rows.npz",
+      "archive": "cpu-sana-refinement-service-256-condition1-20261207/adaptive9-s8-rows.npz",
+      "bytes": 232450,
+      "sha256": "f98e9b9928db5a8717a839f3d7ced078b62e5ce371ac9d5a89663649141898f8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-condition1-20261207/adaptive9-s8.npz",
+      "archive": "cpu-sana-refinement-service-256-condition1-20261207/adaptive9-s8.npz",
+      "bytes": 327529,
+      "sha256": "e76c5a5d740e189b5745dfc121955b2821c1e8da6556d17ecbebe7c320b0a946",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-condition1-20261207/raw-post8.npz",
+      "archive": "cpu-sana-refinement-service-256-condition1-20261207/raw-post8.npz",
+      "bytes": 327217,
+      "sha256": "7de8e6120e817fe4eab89a339972d9eeda63adbbdfc6937d128a25df7b44a445",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-refinement-service-256-condition1-20261207/zero-point8.npz",
+      "archive": "cpu-sana-refinement-service-256-condition1-20261207/zero-point8.npz",
+      "bytes": 327469,
+      "sha256": "9787e003290a25e2e69fdd688fff19a8f9137dd6fef6da03a4f12c9d51c770bd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/cpu-sana-refinement-service-128-20261207.log",
+      "archive": "refinement-service-evidence-20261207/cpu-sana-refinement-service-128-20261207.log",
+      "bytes": 4443,
+      "sha256": "664def4208a6d1ce3c10dd9cf63f670336295e3b2c51c963eb3849d7b61c461c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/cpu-sana-refinement-service-256-20261207.log",
+      "archive": "refinement-service-evidence-20261207/cpu-sana-refinement-service-256-20261207.log",
+      "bytes": 4442,
+      "sha256": "3f0af3b1751e292180ecdc8c31da014317d8f6bb40610ed6f2b5ef1f87f4dd15",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/cpu-sana-refinement-service-256-condition1-20261207.log",
+      "archive": "refinement-service-evidence-20261207/cpu-sana-refinement-service-256-condition1-20261207.log",
+      "bytes": 4441,
+      "sha256": "a8449beaa125ae46c76c8285cb1b7928c16ead5b5f4fa4fdc5e221e333ae0ea6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/cpu-sana-refinement-service-audit-128-20261207.log",
+      "archive": "refinement-service-evidence-20261207/cpu-sana-refinement-service-audit-128-20261207.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/cpu-sana-refinement-service-audit-256-20261207.log",
+      "archive": "refinement-service-evidence-20261207/cpu-sana-refinement-service-audit-128-20261207.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/cpu-sana-refinement-service-audit-256-condition1-20261207.log",
+      "archive": "refinement-service-evidence-20261207/cpu-sana-refinement-service-audit-128-20261207.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/refinement-service-final-tests.log",
+      "archive": "refinement-service-evidence-20261207/refinement-service-final-tests.log",
+      "bytes": 680,
+      "sha256": "44a6a0d18d4027cfe54da2730fdb7b28b4e1e9e51e6343461548776ec6c30bee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/refinement-service-projection-128-20261207.log",
+      "archive": "refinement-service-evidence-20261207/refinement-service-projection-128-20261207.log",
+      "bytes": 1120,
+      "sha256": "973cf43244a95d39fc80731ae43aa9cd7bb09a93696aecb9f0d767ee48dd1408",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/refinement-service-projection-256-20261207.log",
+      "archive": "refinement-service-evidence-20261207/refinement-service-projection-128-20261207.log",
+      "bytes": 1120,
+      "sha256": "973cf43244a95d39fc80731ae43aa9cd7bb09a93696aecb9f0d767ee48dd1408",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/refinement-service-projection-256-condition1-20261207.log",
+      "archive": "refinement-service-evidence-20261207/refinement-service-projection-128-20261207.log",
+      "bytes": 1120,
+      "sha256": "973cf43244a95d39fc80731ae43aa9cd7bb09a93696aecb9f0d767ee48dd1408",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/refinement-service-projection-queue.log",
+      "archive": "refinement-service-evidence-20261207/refinement-service-projection-queue.log",
+      "bytes": 4077,
+      "sha256": "07319736431a0056d5f9d753de43b33f2778aff2b18dcc38ffb28afef9fc1ed6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/refinement-service-projection-state.json",
+      "archive": "refinement-service-evidence-20261207/refinement-service-projection-state.json",
+      "bytes": 5550,
+      "sha256": "dde504d1d84d5b6b838dd80c4be33c8202c0ba7cbeeca304bfdba6da805c4b86",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/refinement-service-queue-state.json",
+      "archive": "refinement-service-evidence-20261207/refinement-service-queue-state.json",
+      "bytes": 3472,
+      "sha256": "dbbbcb2bcd5b6184676d1470fbbbdd78ebfb8420a1f5f1aa36f126a8a9acd390",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/refinement-service-queue.log",
+      "archive": "refinement-service-evidence-20261207/refinement-service-queue.log",
+      "bytes": 2413,
+      "sha256": "6343019efb69bb2f4f88454cb0c100ddf17010585b7c504678dfaf385856d175",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/refinement-service-source-tests.log",
+      "archive": "refinement-service-evidence-20261207/refinement-service-source-tests.log",
+      "bytes": 600,
+      "sha256": "6ea143bc1e6d40a97df8f27d6eaecc5980caf1dd0dc052541b23111ac02ad7b0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/refinement-service-summary.json",
+      "archive": "refinement-service-evidence-20261207/refinement-service-summary.json",
+      "bytes": 107775,
+      "sha256": "7d53570db5a03e415ba5cd5a1e8b9388d4c92febf78b838239f1eec4b6e19c94",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/run_refinement_service_projections.py",
+      "archive": "refinement-service-evidence-20261207/run_refinement_service_projections.py",
+      "bytes": 2078,
+      "sha256": "29fd746d399310a091f24d96e3b97b6d062cdd3cdf69d637c19980756f7b4b11",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/run_refinement_service_queue.py",
+      "archive": "refinement-service-evidence-20261207/run_refinement_service_queue.py",
+      "bytes": 2087,
+      "sha256": "3e56e6b855704f3149d21bab2a61f73254bc149aae280c7b210499b101264ede",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "refinement-service-evidence-20261207/summarize_refinement_service.py",
+      "archive": "refinement-service-evidence-20261207/summarize_refinement_service.py",
+      "bytes": 2468,
+      "sha256": "f95546b998544551cfd80bc147624fe84f72d5a1af0214f7c63d94ef5da844ed",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
