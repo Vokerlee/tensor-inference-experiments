@@ -2,7 +2,7 @@
 
 [Index](index.json) preserves the completed 72-case service sweep and independent
 port/token audit. [Evidence](evidence.json) binds six attachments: both commands/
-logs and the presentation-selection script/data. The approximately 41 KB capsule
+logs and the presentation-selection script/data. The approximately 51 KB capsule
 has no copied tensors, models or full event traces.
 
 The independent state machines check 34,729,344 delivered source-word identities
