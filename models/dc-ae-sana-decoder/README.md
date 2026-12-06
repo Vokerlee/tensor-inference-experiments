@@ -585,3 +585,16 @@ preserves these sampled inputs; a four-byte-only storage comparison is weaker.
 The patch totals include overlap and do not estimate unique source traffic.
 FP32 transform/result workspaces, headers and finite-memory schedules still
 need separate accounting. No additional inference quality result is claimed.
+
+## Joint raw-source scheduling controls —6 December
+
+The [joint raw schedule study](../../reports/2026-12-06-joint-raw-schedules.md)
+retains1,152 conditional inventories and5,367 independently audited frontier
+points for the8 unique geometries among24 old layers. On1024px C256->128,
+coordinate streaming can retain all16 weight contexts in arguments while still
+programming the array6384 times. On512px C256->256, smaller cohorts eliminate
+most backing reloads but increase context programming. Early high-channel
+shapes trade source rereads against fewer context actions under panel-first
+striping. Streaming's extra transformations/source reads remain charged.
+These are stronger raw controls for source-format research, not measured energy,
+physical bank throughput or new complete-network quality results.
