@@ -35,7 +35,7 @@ def old_products_with_declared_early_inverse(patches, prepared, mode="zero-point
                 left = select_refinement(
                     symmetric(source_values, 8),
                     symmetric(source_values, 9),
-                    threshold=8,
+                    threshold=int(mode[-1]),
                 )
             weights = np.stack(
                 [prepared.banks[panel, first, plane].codes.T for plane in range(16)]
@@ -45,7 +45,9 @@ def old_products_with_declared_early_inverse(patches, prepared, mode="zero-point
             else:
                 from activation_high_correction import multiply as old_refinement
 
-                integer, _ = old_refinement(left.codes, weights, threshold=8)
+                integer, _ = old_refinement(
+                    left.codes, weights, threshold=int(mode[-1])
+                )
                 part = integer * left.steps[:, :, None]
             scales = np.stack(
                 [prepared.banks[panel, first, plane].steps for plane in range(16)]
@@ -61,7 +63,10 @@ def old_products_with_declared_early_inverse(patches, prepared, mode="zero-point
 
 
 @pytest.mark.parametrize("channels,outputs", ((32, 128), (256, 129), (512, 128)))
-@pytest.mark.parametrize("mode", ("zero-point8", "adaptive9-s8"))
+@pytest.mark.parametrize(
+    "mode",
+    ("zero-point8", "adaptive9-s1", "adaptive9-s2", "adaptive9-s4", "adaptive9-s8"),
+)
 def test_affine_receiver_preserves_legacy_source_products_and_stated_inverse(
     channels, outputs, mode
 ):

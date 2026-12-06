@@ -20,7 +20,8 @@ from winograd_column_scatter import ColumnScatter, assemble_tiles
 from winograd_precision_control import encode as encode_symmetric
 
 
-MODES = ("zero-point8", "adaptive9-s8")
+MODES = ("zero-point8", *(f"adaptive9-s{degree}" for degree in (1, 2, 4, 8)))
+DEFAULT_MODES = ("zero-point8", "adaptive9-s8")
 
 
 @dataclass(frozen=True)
@@ -42,6 +43,8 @@ def prepare_control(prepared, *, mode="zero-point8"):
 
 
 def encode_source(values, *, mode):
+    if mode not in MODES:
+        raise ValueError("a declared post-transform precision control required")
     if mode == "zero-point8":
         encoding = encode(values, mode=mode)
         statistics = dict(
@@ -52,7 +55,7 @@ def encode_source(values, *, mode):
         )
     else:
         coarse, fine = (encode_symmetric(values, bits) for bits in (8, 9))
-        encoding = select_refinement(coarse, fine, threshold=8)
+        encoding = select_refinement(coarse, fine, threshold=int(mode[-1]))
         s = encoding.statistics
         statistics = dict(
             precision=array_identity(encoding.precision),
@@ -135,6 +138,7 @@ def replay(patches, prepared, *, mode):
                             encoding.steps[plane],
                             weights,
                             bank.steps,
+                            threshold=int(mode[-1]),
                         )
                     values[coordinate] = result.partial
                     for key, value in result.work.items():
