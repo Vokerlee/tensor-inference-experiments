@@ -1018,3 +1018,27 @@ Three independent saved-evidence audits cover 1769472 source decisions,
 the event simulator matches independent tick stepping on 216 random synthetic
 configurations. Data, all 84 conditional profiles and resource logs are retained
 in the linked capsule; no new model/checkpoint copies are added.
+
+## Source-early corrections and causal joins — 2026-12-07
+
+[Early-join projections](../../reports/2026-12-07-early-join.md) now separate
+source correction launch from LOW matrix latency and drain each selected
+materialized layer before its successor source is available. The original
+preavailable-source stream remains a diagnostic, with a regression showing why
+later work must not hide an unfinished earlier layer. No new NN execution is
+needed: codes and retirement order remain unchanged.
+
+At one correction step per array period, zero context gaps and 64 periods of
+LOW latency, S4 needs 3220992/22528 B peak held-vector payload on the two inputs.
+Its summed selected-operator ratios are 1.00804/1.00000, so the aggregate ratio
+does not establish local memory fit. Ready HIGH results replace some LOW
+waiting; they still require storage. Copying required W rows can reduce bank
+pinning, but adds scratch writes/reads and does not resolve every result-buffer
+overflow. Actual bank ports, scale/inverse work, shared arenas and native
+matrix timing still require separate implementation evidence.
+
+All 144 causal profiles, 864 per-layer projections, the 144 unpartitioned
+diagnostics and complete transform-plane statistics are retained. The model
+matches independent tick stepping on 216 random configurations; all 55 affected
+tests pass. These are conditional state requirements, not measured NPU timing,
+energy or a new precision algorithm.
