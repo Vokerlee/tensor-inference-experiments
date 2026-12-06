@@ -1,0 +1,364 @@
+{
+  "status": "complete",
+  "decoder_runs": [
+    {
+      "report": "results/cpu-sana-post-controls-128-20261207/report.json",
+      "maximum_rss_kib": 1182912,
+      "cases": [
+        {
+          "mode": "original",
+          "quality": {
+            "raw_relative_l2": 0.0,
+            "raw_mse": 0.0,
+            "raw_max_abs": 0.0,
+            "image_mse": 0.0,
+            "image_psnr_db": null
+          },
+          "issued_vectors": 0,
+          "work": {
+            "correction_vectors": 0,
+            "padded_correction_components": 0,
+            "uncached_weight_sum_read_bytes": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "sparse_correction_vectors": 0,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "current_range_values": 0,
+            "actual_encoding_values": 0,
+            "source_header_logical_bytes": 0,
+            "source_sparse_count_and_entry_bytes": 0,
+            "peak_prepared_weight_sum_bytes": 0
+          },
+          "nominal_array_output_interface_bytes": 0,
+          "conditional_single_vector_lane_service_per_issued": null
+        },
+        {
+          "mode": "raw-post8",
+          "quality": {
+            "raw_relative_l2": 0.002918577968164578,
+            "raw_mse": 5.306285252727591e-06,
+            "raw_max_abs": 0.02734375,
+            "image_mse": 1.6750612606604893e-06,
+            "image_psnr_db": 57.75969305235914
+          },
+          "issued_vectors": 196608,
+          "work": {
+            "correction_vectors": 0,
+            "padded_correction_components": 0,
+            "uncached_weight_sum_read_bytes": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "sparse_correction_vectors": 0,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "current_range_values": 0,
+            "actual_encoding_values": 0,
+            "source_header_logical_bytes": 0,
+            "source_sparse_count_and_entry_bytes": 0,
+            "peak_prepared_weight_sum_bytes": 0
+          },
+          "nominal_array_output_interface_bytes": 100663296,
+          "conditional_single_vector_lane_service_per_issued": 0.0
+        },
+        {
+          "mode": "zero-point8",
+          "quality": {
+            "raw_relative_l2": 0.002710811537804029,
+            "raw_mse": 4.577692795617991e-06,
+            "raw_max_abs": 0.02734375,
+            "image_mse": 1.4731970926125844e-06,
+            "image_psnr_db": 58.31739146906153
+          },
+          "issued_vectors": 196608,
+          "work": {
+            "correction_vectors": 192872,
+            "padded_correction_components": 24687616,
+            "uncached_weight_sum_read_bytes": 49375232,
+            "once_per_context_weight_sum_read_bytes": 786432,
+            "sparse_correction_vectors": 0,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "current_range_values": 12582912,
+            "actual_encoding_values": 12582912,
+            "source_header_logical_bytes": 245760,
+            "source_sparse_count_and_entry_bytes": 0,
+            "peak_prepared_weight_sum_bytes": 196608
+          },
+          "nominal_array_output_interface_bytes": 100663296,
+          "conditional_single_vector_lane_service_per_issued": 0.0
+        },
+        {
+          "mode": "adaptive9-s8",
+          "quality": {
+            "raw_relative_l2": 0.0025080649925371895,
+            "raw_mse": 3.918551565089196e-06,
+            "raw_max_abs": 0.0234375,
+            "image_mse": 1.292908564209938e-06,
+            "image_psnr_db": 58.88432187774832
+          },
+          "issued_vectors": 196608,
+          "work": {
+            "correction_vectors": 0,
+            "padded_correction_components": 0,
+            "uncached_weight_sum_read_bytes": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "sparse_correction_vectors": 77120,
+            "padded_vector_correction_steps": 348628,
+            "rhs_row_read_bytes": 44624384,
+            "current_range_values": 12582912,
+            "actual_encoding_values": 25165824,
+            "source_header_logical_bytes": 196608,
+            "source_sparse_count_and_entry_bytes": 212874,
+            "peak_prepared_weight_sum_bytes": 0
+          },
+          "nominal_array_output_interface_bytes": 100663296,
+          "conditional_single_vector_lane_service_per_issued": 1.7732137044270833
+        }
+      ]
+    },
+    {
+      "report": "results/cpu-sana-post-controls-256-20261207/report.json",
+      "maximum_rss_kib": 1398436,
+      "cases": [
+        {
+          "mode": "original",
+          "quality": {
+            "raw_relative_l2": 0.0,
+            "raw_mse": 0.0,
+            "raw_max_abs": 0.0,
+            "image_mse": 0.0,
+            "image_psnr_db": null
+          },
+          "issued_vectors": 0,
+          "work": {
+            "correction_vectors": 0,
+            "padded_correction_components": 0,
+            "uncached_weight_sum_read_bytes": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "sparse_correction_vectors": 0,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "current_range_values": 0,
+            "actual_encoding_values": 0,
+            "source_header_logical_bytes": 0,
+            "source_sparse_count_and_entry_bytes": 0,
+            "peak_prepared_weight_sum_bytes": 0
+          },
+          "nominal_array_output_interface_bytes": 0,
+          "conditional_single_vector_lane_service_per_issued": null
+        },
+        {
+          "mode": "raw-post8",
+          "quality": {
+            "raw_relative_l2": 0.002983152423140687,
+            "raw_mse": 4.749225044663858e-06,
+            "raw_max_abs": 0.04296875,
+            "image_mse": 1.572809802989165e-06,
+            "image_psnr_db": 58.03323792638317
+          },
+          "issued_vectors": 786432,
+          "work": {
+            "correction_vectors": 0,
+            "padded_correction_components": 0,
+            "uncached_weight_sum_read_bytes": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "sparse_correction_vectors": 0,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "current_range_values": 0,
+            "actual_encoding_values": 0,
+            "source_header_logical_bytes": 0,
+            "source_sparse_count_and_entry_bytes": 0,
+            "peak_prepared_weight_sum_bytes": 0
+          },
+          "nominal_array_output_interface_bytes": 402653184,
+          "conditional_single_vector_lane_service_per_issued": 0.0
+        },
+        {
+          "mode": "zero-point8",
+          "quality": {
+            "raw_relative_l2": 0.002713622177631794,
+            "raw_mse": 3.929801563927768e-06,
+            "raw_max_abs": 0.04296875,
+            "image_mse": 1.322090004881223e-06,
+            "image_psnr_db": 58.78738978063165
+          },
+          "issued_vectors": 786432,
+          "work": {
+            "correction_vectors": 772060,
+            "padded_correction_components": 98823680,
+            "uncached_weight_sum_read_bytes": 197647360,
+            "once_per_context_weight_sum_read_bytes": 3145728,
+            "sparse_correction_vectors": 0,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "current_range_values": 50331648,
+            "actual_encoding_values": 50331648,
+            "source_header_logical_bytes": 983040,
+            "source_sparse_count_and_entry_bytes": 0,
+            "peak_prepared_weight_sum_bytes": 196608
+          },
+          "nominal_array_output_interface_bytes": 402653184,
+          "conditional_single_vector_lane_service_per_issued": 0.0
+        },
+        {
+          "mode": "adaptive9-s8",
+          "quality": {
+            "raw_relative_l2": 0.0025481068671913327,
+            "raw_mse": 3.465031107091737e-06,
+            "raw_max_abs": 0.03125,
+            "image_mse": 1.1900168222685654e-06,
+            "image_psnr_db": 59.2444689930766
+          },
+          "issued_vectors": 786432,
+          "work": {
+            "correction_vectors": 0,
+            "padded_correction_components": 0,
+            "uncached_weight_sum_read_bytes": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "sparse_correction_vectors": 312872,
+            "padded_vector_correction_steps": 1385364,
+            "rhs_row_read_bytes": 177326592,
+            "current_range_values": 50331648,
+            "actual_encoding_values": 100663296,
+            "source_header_logical_bytes": 786432,
+            "source_sparse_count_and_entry_bytes": 849118,
+            "peak_prepared_weight_sum_bytes": 0
+          },
+          "nominal_array_output_interface_bytes": 402653184,
+          "conditional_single_vector_lane_service_per_issued": 1.7615814208984375
+        }
+      ]
+    },
+    {
+      "report": "results/cpu-sana-post-controls-256-condition1-20261207/report.json",
+      "maximum_rss_kib": 1400344,
+      "cases": [
+        {
+          "mode": "original",
+          "quality": {
+            "raw_relative_l2": 0.0,
+            "raw_mse": 0.0,
+            "raw_max_abs": 0.0,
+            "image_mse": 0.0,
+            "image_psnr_db": null
+          },
+          "issued_vectors": 0,
+          "work": {
+            "correction_vectors": 0,
+            "padded_correction_components": 0,
+            "uncached_weight_sum_read_bytes": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "sparse_correction_vectors": 0,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "current_range_values": 0,
+            "actual_encoding_values": 0,
+            "source_header_logical_bytes": 0,
+            "source_sparse_count_and_entry_bytes": 0,
+            "peak_prepared_weight_sum_bytes": 0
+          },
+          "nominal_array_output_interface_bytes": 0,
+          "conditional_single_vector_lane_service_per_issued": null
+        },
+        {
+          "mode": "raw-post8",
+          "quality": {
+            "raw_relative_l2": 0.012487227248984588,
+            "raw_mse": 3.3143647511351216e-05,
+            "raw_max_abs": 0.201171875,
+            "image_mse": 9.494464999685684e-06,
+            "image_psnr_db": 50.225295021465996
+          },
+          "issued_vectors": 786432,
+          "work": {
+            "correction_vectors": 0,
+            "padded_correction_components": 0,
+            "uncached_weight_sum_read_bytes": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "sparse_correction_vectors": 0,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "current_range_values": 0,
+            "actual_encoding_values": 0,
+            "source_header_logical_bytes": 0,
+            "source_sparse_count_and_entry_bytes": 0,
+            "peak_prepared_weight_sum_bytes": 0
+          },
+          "nominal_array_output_interface_bytes": 402653184,
+          "conditional_single_vector_lane_service_per_issued": 0.0
+        },
+        {
+          "mode": "zero-point8",
+          "quality": {
+            "raw_relative_l2": 0.010385449522073183,
+            "raw_mse": 2.2925502798473556e-05,
+            "raw_max_abs": 0.07421875,
+            "image_mse": 6.8838708102703094e-06,
+            "image_psnr_db": 51.621672886805015
+          },
+          "issued_vectors": 786432,
+          "work": {
+            "correction_vectors": 770868,
+            "padded_correction_components": 98671104,
+            "uncached_weight_sum_read_bytes": 197342208,
+            "once_per_context_weight_sum_read_bytes": 3145728,
+            "sparse_correction_vectors": 0,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "current_range_values": 50331648,
+            "actual_encoding_values": 50331648,
+            "source_header_logical_bytes": 983040,
+            "source_sparse_count_and_entry_bytes": 0,
+            "peak_prepared_weight_sum_bytes": 196608
+          },
+          "nominal_array_output_interface_bytes": 402653184,
+          "conditional_single_vector_lane_service_per_issued": 0.0
+        },
+        {
+          "mode": "adaptive9-s8",
+          "quality": {
+            "raw_relative_l2": 0.009741442888968041,
+            "raw_mse": 2.0170415678283507e-05,
+            "raw_max_abs": 0.091796875,
+            "image_mse": 6.113822261492412e-06,
+            "image_psnr_db": 52.13687191055642
+          },
+          "issued_vectors": 786432,
+          "work": {
+            "correction_vectors": 0,
+            "padded_correction_components": 0,
+            "uncached_weight_sum_read_bytes": 0,
+            "once_per_context_weight_sum_read_bytes": 0,
+            "sparse_correction_vectors": 245552,
+            "padded_vector_correction_steps": 1232504,
+            "rhs_row_read_bytes": 157760512,
+            "current_range_values": 50331648,
+            "actual_encoding_values": 100663296,
+            "source_header_logical_bytes": 786432,
+            "source_sparse_count_and_entry_bytes": 739028,
+            "peak_prepared_weight_sum_bytes": 0
+          },
+          "nominal_array_output_interface_bytes": 402653184,
+          "conditional_single_vector_lane_service_per_issued": 1.5672098795572917
+        }
+      ]
+    }
+  ],
+  "matched_proof": {
+    "source": "results/post-controls-batch-matched48-20261207/report.json",
+    "output_words_checked": 9043968,
+    "legacy_transform_changed_words": 233189,
+    "operators_with_legacy_source_changes": 19,
+    "maximum_rss_kib": 990476
+  },
+  "quality_audits": {
+    "output_words_checked": 1769472,
+    "logical_rows_checked": 5308416
+  },
+  "limitations": [
+    "Nominal512B output per issuedN128 vector is the stated interface contract, not measured RESULT SRAM writes; inverse placement still matters.",
+    "A one-step-per-cycle correction-lane bound is hypothetical capacity analysis, not a measured hardware clock; final scaling, merges, ports and queue bursts add work.",
+    "Peak prepared weight-sum fields are added over serial layers as static inventory only, not simultaneous peak residency.",
+    "These are reused cropped development conditions, not original-resolution quality or task/FID validation."
+  ]
+}
