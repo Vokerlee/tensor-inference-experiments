@@ -1,0 +1,43 @@
+{"mode": "original", "quality": {"raw_relative_l2": 0.0, "raw_mse": 0.0, "raw_max_abs": 0.0, "image_mse": 0.0, "image_psnr_db": null}, "issued_vectors": 0}
+{"mode": "raw-post8", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "raw-post8", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "raw-post8", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "raw-post8", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "raw-post8", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "raw-post8", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "raw-post8", "quality": {"raw_relative_l2": 0.002918577968164578, "raw_mse": 5.306285252727591e-06, "raw_max_abs": 0.02734375, "image_mse": 1.6750612606604893e-06, "image_psnr_db": 57.75969305235914}, "issued_vectors": 196608}
+{"mode": "zero-point8", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "zero-point8", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "zero-point8", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "zero-point8", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "zero-point8", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "zero-point8", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "zero-point8", "quality": {"raw_relative_l2": 0.002710811537804029, "raw_mse": 4.577692795617991e-06, "raw_max_abs": 0.02734375, "image_mse": 1.4731970926125844e-06, "image_psnr_db": 58.31739146906153}, "issued_vectors": 196608}
+{"mode": "adaptive9-s1", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "adaptive9-s1", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "adaptive9-s1", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "adaptive9-s1", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "adaptive9-s1", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "adaptive9-s1", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "adaptive9-s1", "quality": {"raw_relative_l2": 0.0029641656049383767, "raw_mse": 5.473346219669436e-06, "raw_max_abs": 0.03515625, "image_mse": 1.7188334216674168e-06, "image_psnr_db": 57.64766210314747}, "issued_vectors": 196608}
+{"mode": "adaptive9-s2", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "adaptive9-s2", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "adaptive9-s2", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "adaptive9-s2", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "adaptive9-s2", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "adaptive9-s2", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "adaptive9-s2", "quality": {"raw_relative_l2": 0.0027407880519554353, "raw_mse": 4.679494036712044e-06, "raw_max_abs": 0.02734375, "image_mse": 1.5000502268473308e-06, "image_psnr_db": 58.23894199026022}, "issued_vectors": 196608}
+{"mode": "adaptive9-s4", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "adaptive9-s4", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "adaptive9-s4", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "adaptive9-s4", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "adaptive9-s4", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "adaptive9-s4", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "adaptive9-s4", "quality": {"raw_relative_l2": 0.002570068261828038, "raw_mse": 4.114691793082815e-06, "raw_max_abs": 0.02734375, "image_mse": 1.3537549724181492e-06, "image_psnr_db": 58.68459935175637}, "issued_vectors": 196608}
+{"mode": "adaptive9-s8", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "adaptive9-s8", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "adaptive9-s8", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "adaptive9-s8", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "adaptive9-s8", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "adaptive9-s8", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "adaptive9-s8", "quality": {"raw_relative_l2": 0.0025080649925371895, "raw_mse": 3.918551565089196e-06, "raw_max_abs": 0.0234375, "image_mse": 1.292908564209938e-06, "image_psnr_db": 58.88432187774832}, "issued_vectors": 196608}
