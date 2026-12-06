@@ -575,3 +575,13 @@ attain that lower bound while satisfying the INT8 transformed box. Thus this
 sample offers negligible further coefficient-search headroom at those scales.
 Different scales/formats and activation-sensitive quality remain open; the static
 coefficient result does not improve or predict final neural-network quality.
+
+## Raw activation storage control —6 December
+
+The [source-only preflight](../../reports/2026-12-06-frozen-source-storage.md)
+checks all48 old arrays without loading weights. All10063872 saved values and
+79488 producer128 cells are BF16 bit-exact. Thus a two-byte raw-source control
+preserves these sampled inputs; a four-byte-only storage comparison is weaker.
+The patch totals include overlap and do not estimate unique source traffic.
+FP32 transform/result workspaces, headers and finite-memory schedules still
+need separate accounting. No additional inference quality result is claimed.
