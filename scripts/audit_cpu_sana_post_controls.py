@@ -18,12 +18,17 @@ from audit_range_carry_rows import (
     check_case as check_range_case,
 )
 from audit_cpu_sana_quantization import check_quality
+from audit_service_refinement_rows import (
+    POLICIES as SERVICE_MODES,
+    check_case as check_service_case,
+)
 from experiment_evidence import save_report, source_provenance
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def check_layer(row, mode, batch_size):
+    service = mode in SERVICE_MODES
     b, channels, height, width = row["input_shape"]
     assert b == 1 and channels == 512 and height % 4 == width % 4 == 0
     assert row["output_shape"] == [1, 512, height, width]
@@ -70,10 +75,12 @@ def check_layer(row, mode, batch_size):
             factor = 1 if mode == "zero-point8" else 2
             assert stripe["actual_encoding_values"] == factor * size
             actual_values += factor * size
-            header_bytes = 16 * 4 * count * (5 if mode == "zero-point8" else 4)
+            header_bytes = (
+                16 * 4 * count * (5 if mode == "zero-point8" or service else 4)
+            )
             assert stripe["source_header_logical_bytes"] == header_bytes
             assert stripe["source_header_reference_bytes"] == 16 * 4 * count * (
-                6 if mode == "zero-point8" else 4
+                6 if mode == "zero-point8" else 5 if service else 4
             )
             headers += header_bytes
             if mode == "zero-point8":
@@ -86,14 +93,14 @@ def check_layer(row, mode, batch_size):
                 ).str and stripe["precision"]["shape"] == [16, 4 * count]
                 s = stripe["selection"]
                 assert (
-                    s["threshold"] == int(mode[-1])
+                    s["threshold"] == (8 if service else int(mode[-1]))
                     and s["total_rows"] == 16 * 4 * count
                 )
                 assert 0 <= s["refined_rows"] <= s["total_rows"]
                 assert (
                     s["refined_rows"]
                     <= s["sparse_high_entries"]
-                    <= int(mode[-1]) * s["refined_rows"]
+                    <= (8 if service else int(mode[-1])) * s["refined_rows"]
                 )
                 assert s["offline_encoding_values"] == 2 * size
                 assert s["proposed_lazy_fine_encoding_values"] == size
@@ -102,7 +109,7 @@ def check_layer(row, mode, batch_size):
                     == (s["total_rows"] - s["refined_rows"]) * 256
                 )
                 assert stripe["source_sparse_count_and_entry_bytes"] == 2 * (
-                    s["refined_rows"] + s["sparse_high_entries"]
+                    (0 if service else s["refined_rows"]) + s["sparse_high_entries"]
                 )
                 refined += s["refined_rows"]
                 entries += s["sparse_high_entries"]
@@ -136,7 +143,9 @@ def check_layer(row, mode, batch_size):
         assert work["sparse_correction_vectors"] == refined * panels
         assert work["padded_vector_correction_steps"] == entries * panels
         assert work["rhs_row_read_bytes"] == 128 * entries * panels
-        assert work["source_sparse_count_and_entry_bytes"] == 2 * (refined + entries)
+        assert work["source_sparse_count_and_entry_bytes"] == 2 * (
+            (0 if service else refined) + entries
+        )
     return contexts
 
 
@@ -243,6 +252,11 @@ def audit(path, root=ROOT):
     ]
     if source["settings"].get("range_carry"):
         expected_modes.extend(RANGE_MODES)
+    service_policies = source["settings"].get("service_policies", [])
+    assert len(set(service_policies)) == len(service_policies) and all(
+        m in SERVICE_MODES for m in service_policies
+    )
+    expected_modes.extend(service_policies)
     assert [c["mode"] for c in source["cases"]] == expected_modes
     assert len(set(source["selected_layers"])) == 6
     words = rows = trace_rows = 0
@@ -272,6 +286,8 @@ def audit(path, root=ROOT):
                     rows += check_layer(
                         layer, case["mode"], source["settings"]["regions_per_batch"]
                     )
+            if case["mode"] in SERVICE_MODES:
+                trace_rows += check_service_case(path, case)
             if source["settings"].get("record_rows") and case["mode"].startswith(
                 "adaptive9-"
             ):
@@ -301,6 +317,7 @@ def main():
         (
             "audit_cpu_sana_post_controls.py",
             "audit_range_carry_rows.py",
+            "audit_service_refinement_rows.py",
             "audit_cpu_sana_quantization.py",
             "array_evidence_audit.py",
             "experiment_evidence.py",
