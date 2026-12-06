@@ -1,0 +1,909 @@
+{
+  "status": "complete",
+  "conditions": [
+    {
+      "source": {
+        "path": "results/cpu-sana-service-128-20261207/report.json",
+        "sha256": "16a90b5b49e8340cd61452ed3212fa6ea10b9e4ab8f29934f67d59ca3b8ed607"
+      },
+      "audit": {
+        "path": "results/cpu-sana-service-audit-128-20261207/report.json",
+        "sha256": "d428cc0be02f1f4ae55050665fbab90bba2c26ad0deb835a19243487e830bec8"
+      },
+      "maximum_rss_kib": 1300716,
+      "audited": {
+        "output_words_checked": 442368,
+        "logical_rows_checked": 1572864,
+        "source_trace_rows_checked": 294912
+      },
+      "cases": [
+        {
+          "mode": "raw-post8",
+          "quality": {
+            "raw_relative_l2": 0.002918577968164578,
+            "raw_mse": 5.306285252727591e-06,
+            "raw_max_abs": 0.02734375,
+            "image_mse": 1.6750612606604893e-06,
+            "image_psnr_db": 57.75969305235914
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              128,
+              128
+            ],
+            "sha256": "a351bac0f52e516e0672feaa78eaf4742b4b5989c13aea5c23dd6483cecdf48a"
+          },
+          "work": {
+            "issued_vectors": 196608,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "sparse_correction_vectors": 0,
+            "actual_encoding_values": 0,
+            "current_range_values": 0,
+            "source_header_logical_bytes": 0,
+            "source_sparse_count_and_entry_bytes": 0
+          },
+          "peak_admitted_work_ticks": 0
+        },
+        {
+          "mode": "zero-point8",
+          "quality": {
+            "raw_relative_l2": 0.002710811537804029,
+            "raw_mse": 4.577692795617991e-06,
+            "raw_max_abs": 0.02734375,
+            "image_mse": 1.4731970926125844e-06,
+            "image_psnr_db": 58.31739146906153
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              128,
+              128
+            ],
+            "sha256": "d0d014247b4098dca406b003f41196e4dbe01513f6baa7139dc952f88866b61a"
+          },
+          "work": {
+            "issued_vectors": 196608,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "sparse_correction_vectors": 0,
+            "actual_encoding_values": 12582912,
+            "current_range_values": 12582912,
+            "source_header_logical_bytes": 245760,
+            "source_sparse_count_and_entry_bytes": 0
+          },
+          "peak_admitted_work_ticks": 0
+        },
+        {
+          "mode": "adaptive9-s4",
+          "quality": {
+            "raw_relative_l2": 0.002570068261828038,
+            "raw_mse": 4.114691793082815e-06,
+            "raw_max_abs": 0.02734375,
+            "image_mse": 1.3537549724181492e-06,
+            "image_psnr_db": 58.68459935175637
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              128,
+              128
+            ],
+            "sha256": "a10c71428e46863bcebdd748b585eb48b1719ca5988a1d4b8460c41ebaa298db"
+          },
+          "work": {
+            "issued_vectors": 196608,
+            "padded_vector_correction_steps": 106324,
+            "rhs_row_read_bytes": 13609472,
+            "sparse_correction_vectors": 39536,
+            "actual_encoding_values": 25165824,
+            "current_range_values": 12582912,
+            "source_header_logical_bytes": 196608,
+            "source_sparse_count_and_entry_bytes": 72930
+          },
+          "peak_admitted_work_ticks": 0
+        },
+        {
+          "mode": "adaptive9-s8",
+          "quality": {
+            "raw_relative_l2": 0.0025080649925371895,
+            "raw_mse": 3.918551565089196e-06,
+            "raw_max_abs": 0.0234375,
+            "image_mse": 1.292908564209938e-06,
+            "image_psnr_db": 58.88432187774832
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              128,
+              128
+            ],
+            "sha256": "2e04dbfd44743d18dbf89f6f4cd8f9356ed890e18f2a8ed9e105740571024aac"
+          },
+          "work": {
+            "issued_vectors": 196608,
+            "padded_vector_correction_steps": 348628,
+            "rhs_row_read_bytes": 44624384,
+            "sparse_correction_vectors": 77120,
+            "actual_encoding_values": 25165824,
+            "current_range_values": 12582912,
+            "source_header_logical_bytes": 196608,
+            "source_sparse_count_and_entry_bytes": 212874
+          },
+          "peak_admitted_work_ticks": 0
+        },
+        {
+          "mode": "service-s8-half-b8",
+          "quality": {
+            "raw_relative_l2": 0.0027579164458433067,
+            "raw_mse": 4.738165242816324e-06,
+            "raw_max_abs": 0.0234375,
+            "image_mse": 1.5286883960167568e-06,
+            "image_psnr_db": 58.156810310572496
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              128,
+              128
+            ],
+            "sha256": "17fba6f312dbb6c6e6e51cfc3c6beca5dcd96e6c4a97b7fe838e67dc2b00ee4d"
+          },
+          "work": {
+            "issued_vectors": 196608,
+            "padded_vector_correction_steps": 73824,
+            "rhs_row_read_bytes": 9449472,
+            "sparse_correction_vectors": 25172,
+            "actual_encoding_values": 25165824,
+            "current_range_values": 12582912,
+            "source_header_logical_bytes": 245760,
+            "source_sparse_count_and_entry_bytes": 36912
+          },
+          "peak_admitted_work_ticks": 64
+        },
+        {
+          "mode": "service-s8-half-b32",
+          "quality": {
+            "raw_relative_l2": 0.0028097658194719756,
+            "raw_mse": 4.9179968189846625e-06,
+            "raw_max_abs": 0.01953125,
+            "image_mse": 1.5673382828632991e-06,
+            "image_psnr_db": 58.04837258461053
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              128,
+              128
+            ],
+            "sha256": "f03e7252d9363e38f598e5803e0f3e3a7b82f9dc823cbce106566042091dee26"
+          },
+          "work": {
+            "issued_vectors": 196608,
+            "padded_vector_correction_steps": 82892,
+            "rhs_row_read_bytes": 10610176,
+            "sparse_correction_vectors": 26984,
+            "actual_encoding_values": 25165824,
+            "current_range_values": 12582912,
+            "source_header_logical_bytes": 245760,
+            "source_sparse_count_and_entry_bytes": 41446
+          },
+          "peak_admitted_work_ticks": 256
+        },
+        {
+          "mode": "service-s8-one-b8",
+          "quality": {
+            "raw_relative_l2": 0.0027171026011218666,
+            "raw_mse": 4.598964633714517e-06,
+            "raw_max_abs": 0.0234375,
+            "image_mse": 1.4761462807655334e-06,
+            "image_psnr_db": 58.30870603365666
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              128,
+              128
+            ],
+            "sha256": "a653f6ffb593e7d430938051267c2f820cdfa7d8cbf1940b4167c1ef40a15d52"
+          },
+          "work": {
+            "issued_vectors": 196608,
+            "padded_vector_correction_steps": 130276,
+            "rhs_row_read_bytes": 16675328,
+            "sparse_correction_vectors": 38548,
+            "actual_encoding_values": 25165824,
+            "current_range_values": 12582912,
+            "source_header_logical_bytes": 245760,
+            "source_sparse_count_and_entry_bytes": 65138
+          },
+          "peak_admitted_work_ticks": 32
+        },
+        {
+          "mode": "service-s8-one-b32",
+          "quality": {
+            "raw_relative_l2": 0.002730298700228228,
+            "raw_mse": 4.643744514411275e-06,
+            "raw_max_abs": 0.03125,
+            "image_mse": 1.4742836356163025e-06,
+            "image_psnr_db": 58.3141895505708
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              128,
+              128
+            ],
+            "sha256": "9f07d6e9293cc34056f9a2ea8f22c482bdce432ca365f138c27c922a2e472e74"
+          },
+          "work": {
+            "issued_vectors": 196608,
+            "padded_vector_correction_steps": 145564,
+            "rhs_row_read_bytes": 18632192,
+            "sparse_correction_vectors": 41340,
+            "actual_encoding_values": 25165824,
+            "current_range_values": 12582912,
+            "source_header_logical_bytes": 245760,
+            "source_sparse_count_and_entry_bytes": 72782
+          },
+          "peak_admitted_work_ticks": 128
+        }
+      ],
+      "frozen_allocation": {
+        "source": "results/refinement-admission-128-20261207/report.json",
+        "source_sha256": "6fe97c3aa05a7cbe7dfaac8a3b748d3f9b44c7f0c216b6c8512d52cb22c88668",
+        "units": "Source rows/steps before four-panel repetition; frozen S8 trajectory only, not a causal explanation of fresh-network quality.",
+        "policies": {
+          "service-s8-half-b8": {
+            "cheap_rows": 9868,
+            "rejected_cheap_rows": 4654,
+            "selected_expensive_rows": 1102,
+            "selected_expensive_steps": 6503,
+            "selected_steps": 18444
+          },
+          "service-s8-half-b32": {
+            "cheap_rows": 9868,
+            "rejected_cheap_rows": 4479,
+            "selected_expensive_rows": 1355,
+            "selected_expensive_steps": 8166,
+            "selected_steps": 20701
+          },
+          "service-s8-one-b8": {
+            "cheap_rows": 9868,
+            "rejected_cheap_rows": 2680,
+            "selected_expensive_rows": 2473,
+            "selected_expensive_steps": 14943,
+            "selected_steps": 32597
+          },
+          "service-s8-one-b32": {
+            "cheap_rows": 9868,
+            "rejected_cheap_rows": 2404,
+            "selected_expensive_rows": 2921,
+            "selected_expensive_steps": 17895,
+            "selected_steps": 36439
+          }
+        }
+      }
+    },
+    {
+      "source": {
+        "path": "results/cpu-sana-service-256-20261207/report.json",
+        "sha256": "09e643bff1dba42f70dcffbab5f98d31bac35504992518adf4de83ad77745ee1"
+      },
+      "audit": {
+        "path": "results/cpu-sana-service-audit-256-20261207/report.json",
+        "sha256": "021144ff3c0b307bfaaaec1b7babcc85659442ef09f97c51036d232c243dcbe7"
+      },
+      "maximum_rss_kib": 1425632,
+      "audited": {
+        "output_words_checked": 1769472,
+        "logical_rows_checked": 6291456,
+        "source_trace_rows_checked": 1179648
+      },
+      "cases": [
+        {
+          "mode": "raw-post8",
+          "quality": {
+            "raw_relative_l2": 0.002983152423140687,
+            "raw_mse": 4.749225044663858e-06,
+            "raw_max_abs": 0.04296875,
+            "image_mse": 1.572809802989165e-06,
+            "image_psnr_db": 58.03323792638317
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "3e176fb7ed6a43067c719abf194715bfc4affc0e3544bbcc47c1b8bd19e21c44"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "sparse_correction_vectors": 0,
+            "actual_encoding_values": 0,
+            "current_range_values": 0,
+            "source_header_logical_bytes": 0,
+            "source_sparse_count_and_entry_bytes": 0
+          },
+          "peak_admitted_work_ticks": 0
+        },
+        {
+          "mode": "zero-point8",
+          "quality": {
+            "raw_relative_l2": 0.002713622177631794,
+            "raw_mse": 3.929801563927768e-06,
+            "raw_max_abs": 0.04296875,
+            "image_mse": 1.322090004881223e-06,
+            "image_psnr_db": 58.78738978063165
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "5432c92c0e33f12059893e415403738b453c39c9c31a966fc94a546d2644ee76"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "sparse_correction_vectors": 0,
+            "actual_encoding_values": 50331648,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 983040,
+            "source_sparse_count_and_entry_bytes": 0
+          },
+          "peak_admitted_work_ticks": 0
+        },
+        {
+          "mode": "adaptive9-s4",
+          "quality": {
+            "raw_relative_l2": 0.0026665709597388267,
+            "raw_mse": 3.7947061529619128e-06,
+            "raw_max_abs": 0.03125,
+            "image_mse": 1.2839833895365398e-06,
+            "image_psnr_db": 58.914405945532124
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "e162093fe451fc0cc69bd60d346f1f643e86fcd508f3726b6e8d43a0d3b24d6e"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 436544,
+            "rhs_row_read_bytes": 55877632,
+            "sparse_correction_vectors": 165068,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 786432,
+            "source_sparse_count_and_entry_bytes": 300806
+          },
+          "peak_admitted_work_ticks": 0
+        },
+        {
+          "mode": "adaptive9-s8",
+          "quality": {
+            "raw_relative_l2": 0.0025481068671913327,
+            "raw_mse": 3.465031107091737e-06,
+            "raw_max_abs": 0.03125,
+            "image_mse": 1.1900168222685654e-06,
+            "image_psnr_db": 59.2444689930766
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "30b65ffa09bec959173b833fc9b8d9ced2e1cadf3151265eca1659862c12d0f9"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 1385364,
+            "rhs_row_read_bytes": 177326592,
+            "sparse_correction_vectors": 312872,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 786432,
+            "source_sparse_count_and_entry_bytes": 849118
+          },
+          "peak_admitted_work_ticks": 0
+        },
+        {
+          "mode": "service-s8-half-b8",
+          "quality": {
+            "raw_relative_l2": 0.0028308927366316548,
+            "raw_mse": 4.276797519277594e-06,
+            "raw_max_abs": 0.03125,
+            "image_mse": 1.4272518455982208e-06,
+            "image_psnr_db": 58.45499386728983
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "c834b8d842d4a6b2448a940d128556771c9de4644709024f000e2155f41d8961"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 297988,
+            "rhs_row_read_bytes": 38142464,
+            "sparse_correction_vectors": 104756,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 983040,
+            "source_sparse_count_and_entry_bytes": 148994
+          },
+          "peak_admitted_work_ticks": 64
+        },
+        {
+          "mode": "service-s8-half-b32",
+          "quality": {
+            "raw_relative_l2": 0.0028234797426944145,
+            "raw_mse": 4.2544283466931605e-06,
+            "raw_max_abs": 0.0341796875,
+            "image_mse": 1.4272518455982208e-06,
+            "image_psnr_db": 58.45499386728983
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "9cbb9c639aec0b1e7e4e639d23ee1f4ac84fde90c6b0a94b9dfcab3864545ff1"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 342072,
+            "rhs_row_read_bytes": 43785216,
+            "sparse_correction_vectors": 112912,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 983040,
+            "source_sparse_count_and_entry_bytes": 171036
+          },
+          "peak_admitted_work_ticks": 256
+        },
+        {
+          "mode": "service-s8-one-b8",
+          "quality": {
+            "raw_relative_l2": 0.0027650105591109165,
+            "raw_mse": 4.080049663987696e-06,
+            "raw_max_abs": 0.0390625,
+            "image_mse": 1.3733709541459878e-06,
+            "image_psnr_db": 58.62212141875199
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "8f9d27d659cda6814ad2ccf336b50f26333c5ed2806ab5e55c772a974c5d674c"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 523748,
+            "rhs_row_read_bytes": 67039744,
+            "sparse_correction_vectors": 159588,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 983040,
+            "source_sparse_count_and_entry_bytes": 261874
+          },
+          "peak_admitted_work_ticks": 32
+        },
+        {
+          "mode": "service-s8-one-b32",
+          "quality": {
+            "raw_relative_l2": 0.002855301480939581,
+            "raw_mse": 4.35086694689709e-06,
+            "raw_max_abs": 0.11328125,
+            "image_mse": 1.4369531224171321e-06,
+            "image_psnr_db": 58.425573995815995
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "2b814f7c28a39faccdc9114d9502962c76d0ae5e9e3325f7e718b5b19fc85022"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 589364,
+            "rhs_row_read_bytes": 75438592,
+            "sparse_correction_vectors": 171492,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 983040,
+            "source_sparse_count_and_entry_bytes": 294682
+          },
+          "peak_admitted_work_ticks": 128
+        }
+      ],
+      "frozen_allocation": {
+        "source": "results/refinement-admission-256-20261207/report.json",
+        "source_sha256": "5c0a1fd1541096882afaa57a54bd803a55868217efcbb0628eb37d63755efa4e",
+        "units": "Source rows/steps before four-panel repetition; frozen S8 trajectory only, not a causal explanation of fresh-network quality.",
+        "policies": {
+          "service-s8-half-b8": {
+            "cheap_rows": 41272,
+            "rejected_cheap_rows": 19316,
+            "selected_expensive_rows": 4262,
+            "selected_expensive_steps": 25338,
+            "selected_steps": 74470
+          },
+          "service-s8-half-b32": {
+            "cheap_rows": 41272,
+            "rejected_cheap_rows": 18560,
+            "selected_expensive_rows": 5578,
+            "selected_expensive_steps": 33999,
+            "selected_steps": 85473
+          },
+          "service-s8-one-b8": {
+            "cheap_rows": 41272,
+            "rejected_cheap_rows": 10971,
+            "selected_expensive_rows": 9628,
+            "selected_expensive_steps": 58187,
+            "selected_steps": 130973
+          },
+          "service-s8-one-b32": {
+            "cheap_rows": 41272,
+            "rejected_cheap_rows": 10019,
+            "selected_expensive_rows": 11656,
+            "selected_expensive_steps": 71480,
+            "selected_steps": 147339
+          }
+        }
+      }
+    },
+    {
+      "source": {
+        "path": "results/cpu-sana-service-256-condition1-20261207/report.json",
+        "sha256": "5733c9b634a32491c1245c49a33ce65f6e27579794c7cf90f57bdd648589a771"
+      },
+      "audit": {
+        "path": "results/cpu-sana-service-audit-256-condition1-20261207/report.json",
+        "sha256": "82c8e0ff0c1ceeebba122039c8ddeefe3c1354510d832501508bbe883cab9c4c"
+      },
+      "maximum_rss_kib": 1435332,
+      "audited": {
+        "output_words_checked": 1769472,
+        "logical_rows_checked": 6291456,
+        "source_trace_rows_checked": 1179648
+      },
+      "cases": [
+        {
+          "mode": "raw-post8",
+          "quality": {
+            "raw_relative_l2": 0.012487227248984588,
+            "raw_mse": 3.3143647511351216e-05,
+            "raw_max_abs": 0.201171875,
+            "image_mse": 9.494464999685684e-06,
+            "image_psnr_db": 50.225295021465996
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "dd46bdc06cb7c7d1da8c5a6e8f75f74dc49b6d6d04e15ce80bb7fe99eb190d2d"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "sparse_correction_vectors": 0,
+            "actual_encoding_values": 0,
+            "current_range_values": 0,
+            "source_header_logical_bytes": 0,
+            "source_sparse_count_and_entry_bytes": 0
+          },
+          "peak_admitted_work_ticks": 0
+        },
+        {
+          "mode": "zero-point8",
+          "quality": {
+            "raw_relative_l2": 0.010385449522073183,
+            "raw_mse": 2.2925502798473556e-05,
+            "raw_max_abs": 0.07421875,
+            "image_mse": 6.8838708102703094e-06,
+            "image_psnr_db": 51.621672886805015
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "aa9d458cd8fd39ecebb079b5f9b8cf71aa8b6fac5b4ed701fffad0db55709acb"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 0,
+            "rhs_row_read_bytes": 0,
+            "sparse_correction_vectors": 0,
+            "actual_encoding_values": 50331648,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 983040,
+            "source_sparse_count_and_entry_bytes": 0
+          },
+          "peak_admitted_work_ticks": 0
+        },
+        {
+          "mode": "adaptive9-s4",
+          "quality": {
+            "raw_relative_l2": 0.0107827392806264,
+            "raw_mse": 2.471305750201899e-05,
+            "raw_max_abs": 0.1015625,
+            "image_mse": 7.282612690081199e-06,
+            "image_psnr_db": 51.37712786439152
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "7f494fb44ec223607b09ed20a121338af89b111042c47b0f8b91a0234076f531"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 278544,
+            "rhs_row_read_bytes": 35653632,
+            "sparse_correction_vectors": 99440,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 786432,
+            "source_sparse_count_and_entry_bytes": 188992
+          },
+          "peak_admitted_work_ticks": 0
+        },
+        {
+          "mode": "adaptive9-s8",
+          "quality": {
+            "raw_relative_l2": 0.009741442888968041,
+            "raw_mse": 2.0170415678283507e-05,
+            "raw_max_abs": 0.091796875,
+            "image_mse": 6.113822261492412e-06,
+            "image_psnr_db": 52.13687191055642
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "dd330bdab2d180c37cad659c56346b73c511c5c82d7b6c9374e62df06231621a"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 1232504,
+            "rhs_row_read_bytes": 157760512,
+            "sparse_correction_vectors": 245552,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 786432,
+            "source_sparse_count_and_entry_bytes": 739028
+          },
+          "peak_admitted_work_ticks": 0
+        },
+        {
+          "mode": "service-s8-half-b8",
+          "quality": {
+            "raw_relative_l2": 0.011496396774310054,
+            "raw_mse": 2.809258859899489e-05,
+            "raw_max_abs": 0.1083984375,
+            "image_mse": 8.193853621681532e-06,
+            "image_psnr_db": 50.865117987260305
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "407d42c9451e112ca7811e9d65d5f5f40ef6a1eedf432a7fbc34269ace126446"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 310644,
+            "rhs_row_read_bytes": 39762432,
+            "sparse_correction_vectors": 87288,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 983040,
+            "source_sparse_count_and_entry_bytes": 155322
+          },
+          "peak_admitted_work_ticks": 64
+        },
+        {
+          "mode": "service-s8-half-b32",
+          "quality": {
+            "raw_relative_l2": 0.011365794690846129,
+            "raw_mse": 2.7457935750480914e-05,
+            "raw_max_abs": 0.1015625,
+            "image_mse": 8.034131800134977e-06,
+            "image_psnr_db": 50.95061047933969
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "ad862a92f1b8380729106f5920de805bdd2b119e506634002a249c521457d272"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 360348,
+            "rhs_row_read_bytes": 46124544,
+            "sparse_correction_vectors": 95980,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 983040,
+            "source_sparse_count_and_entry_bytes": 180174
+          },
+          "peak_admitted_work_ticks": 256
+        },
+        {
+          "mode": "service-s8-one-b8",
+          "quality": {
+            "raw_relative_l2": 0.010849355409433643,
+            "raw_mse": 2.5019356966564844e-05,
+            "raw_max_abs": 0.107421875,
+            "image_mse": 7.360242307186127e-06,
+            "image_psnr_db": 51.33107887980211
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "c313c02c445b20d25d2a8763361ea3d31aec2df73abb43794c025391ba3adf4a"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 528880,
+            "rhs_row_read_bytes": 67696640,
+            "sparse_correction_vectors": 130872,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 983040,
+            "source_sparse_count_and_entry_bytes": 264440
+          },
+          "peak_admitted_work_ticks": 32
+        },
+        {
+          "mode": "service-s8-one-b32",
+          "quality": {
+            "raw_relative_l2": 0.01063189085630979,
+            "raw_mse": 2.4026432478500996e-05,
+            "raw_max_abs": 0.095703125,
+            "image_mse": 7.131350381920735e-06,
+            "image_psnr_db": 51.46828225002663
+          },
+          "output_identity": {
+            "dtype": "<f4",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "sha256": "81d123c106f62efdf20207f08ea50053b72bbbb66bb7e353f4fcf56b632ca8d7"
+          },
+          "work": {
+            "issued_vectors": 786432,
+            "padded_vector_correction_steps": 628492,
+            "rhs_row_read_bytes": 80446976,
+            "sparse_correction_vectors": 147528,
+            "actual_encoding_values": 100663296,
+            "current_range_values": 50331648,
+            "source_header_logical_bytes": 983040,
+            "source_sparse_count_and_entry_bytes": 314246
+          },
+          "peak_admitted_work_ticks": 128
+        }
+      ],
+      "frozen_allocation": {
+        "source": "results/refinement-admission-256-condition1-20261207/report.json",
+        "source_sha256": "30e1306b158ae85e351560f15849a464216598c32ed258bdbbb34425210dcb90",
+        "units": "Source rows/steps before four-panel repetition; frozen S8 trajectory only, not a causal explanation of fresh-network quality.",
+        "policies": {
+          "service-s8-half-b8": {
+            "cheap_rows": 24815,
+            "rejected_cheap_rows": 9448,
+            "selected_expensive_rows": 6429,
+            "selected_expensive_steps": 38388,
+            "selected_steps": 77478
+          },
+          "service-s8-half-b32": {
+            "cheap_rows": 24815,
+            "rejected_cheap_rows": 8804,
+            "selected_expensive_rows": 7992,
+            "selected_expensive_steps": 48866,
+            "selected_steps": 89988
+          },
+          "service-s8-one-b8": {
+            "cheap_rows": 24815,
+            "rejected_cheap_rows": 5132,
+            "selected_expensive_rows": 12976,
+            "selected_expensive_steps": 80060,
+            "selected_steps": 131900
+          },
+          "service-s8-one-b32": {
+            "cheap_rows": 24815,
+            "rejected_cheap_rows": 4262,
+            "selected_expensive_rows": 16295,
+            "selected_expensive_steps": 102241,
+            "selected_steps": 157040
+          }
+        }
+      }
+    }
+  ],
+  "interpretation": "All four fresh admitted variants trail zero-point8 image PSNR on both256 conditions. Frozen allocation diagnoses rejected cheap rows but does not establish causal final-quality attribution."
+}
