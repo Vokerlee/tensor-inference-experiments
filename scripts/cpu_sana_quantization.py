@@ -7,6 +7,11 @@ import torch
 import torch.nn.functional as functional
 
 from array_evidence_audit import array_identity
+from post_control_batch_receiver import (
+    MODES as POST_MODES,
+    prepare_control,
+    replay as post_replay,
+)
 from producer_batch_receiver import prepare, replay as producer_replay
 from producer_dynamic_headroom import MODES, Provider
 from producer_fixed_headroom import provider
@@ -46,7 +51,7 @@ def convolution(
     )
     if (
         not tensor_valid
-        or mode not in ("raw-post8", "producer-pre8")
+        or mode not in ("raw-post8", "producer-pre8", *POST_MODES)
         or values.shape[0] != 1
         or any(d % 4 for d in values.shape[-2:])
         or regions_per_batch < 1
@@ -59,6 +64,7 @@ def convolution(
             "one CPU BF16 image, four-aligned dimensions and explicit policy required"
         )
     prepared = prepare(weight, bias)
+    control = prepare_control(prepared, mode=mode) if mode in POST_MODES else None
     source_prepare = provider(headroom) if observer == "fixed" else None
     height, width = values.shape[-2:]
     padded = None if owned else functional.pad(values, (1, 1, 1, 1))
@@ -86,6 +92,8 @@ def convolution(
                 record_partials=False,
                 source_prepare=source_prepare,
             )
+        elif mode in POST_MODES:
+            result = post_replay(patches.numpy(), control, mode=mode)
         else:
             result = raw_replay(patches.numpy(), prepared)
         if source_records is not None:

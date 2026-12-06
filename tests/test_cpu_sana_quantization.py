@@ -8,7 +8,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from cpu_sana_quantization import convolution, modified
 
 
-@pytest.mark.parametrize("mode", ("raw-post8", "producer-pre8"))
+@pytest.mark.parametrize(
+    "mode", ("raw-post8", "producer-pre8", "zero-point8", "adaptive9-s8")
+)
 def test_chunking_preserves_complete_convolution_bits_and_logical_work(mode):
     rng = np.random.default_rng(78)
     values = torch.from_numpy(
