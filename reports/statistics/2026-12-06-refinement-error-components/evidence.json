@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "refinement-error-components-20261206/operator000.npz",
+      "archive": "refinement-error-components-20261206/operator000.npz",
+      "bytes": 22902,
+      "kind": "referenced-array",
+      "sha256": "948df25b37c2b13d4465fad3c1acb3c5a79b06797e9d8b59833dbf07b0312635"
+    },
+    {
+      "source": "refinement-error-components-20261206/operator001.npz",
+      "archive": "refinement-error-components-20261206/operator001.npz",
+      "bytes": 32886,
+      "kind": "referenced-array",
+      "sha256": "e2986f403d003a16372e2170e8f99a5a7f4c7a12e450c17b720e17071544affd"
+    },
+    {
+      "source": "refinement-error-components-20261206/operator024.npz",
+      "archive": "refinement-error-components-20261206/operator024.npz",
+      "bytes": 22934,
+      "kind": "referenced-array",
+      "sha256": "727d4b63c3ad31297f9d8ed0c654737f82d3164d740290617a7c7141d40b2c66"
+    },
+    {
+      "source": "refinement-error-components-20261206/operator025.npz",
+      "archive": "refinement-error-components-20261206/operator025.npz",
+      "bytes": 32860,
+      "kind": "referenced-array",
+      "sha256": "843cd967fceebc2431aa05c167f14923e706ee088a445961f5e4e732464cea3f"
+    },
+    {
+      "source": "refinement-error-components-20261206/run.log",
+      "archive": "refinement-error-components-20261206/run.log",
+      "bytes": 1123,
+      "kind": "supplement",
+      "sha256": "b11930098652313244b2ec8a644129d6e1f0fd71dcc8cc6bd628a664a47ad414"
+    },
+    {
+      "source": "refinement-error-components-audit-20261206/run.log",
+      "archive": "refinement-error-components-audit-20261206/run.log",
+      "bytes": 1676,
+      "kind": "supplement",
+      "sha256": "4e7655a7f5da2773d5e421c0a70d577e9f9fc901ddfe5342c34cf09520836e53"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
