@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "frozen-source-storage-20261206/report.json",
+      "archive": "frozen-source-storage-20261206/report.json.gz",
+      "source_sha256": "72167e059f788bcd47d9e159ca890dd6106cd60b5c1400cdb4ca307c0b23592d",
+      "payload_sha256": "72167e059f788bcd47d9e159ca890dd6106cd60b5c1400cdb4ca307c0b23592d",
+      "archive_sha256": "86d73452cc8d0f4d69ac72b0e49da07e9aa7640243e4d02818caa7b7badf5619",
+      "source_bytes": 101559,
+      "payload_bytes": 101559,
+      "archive_bytes": 16371,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "b493af9041f600ce5ef96031d70908e53fff362c",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
