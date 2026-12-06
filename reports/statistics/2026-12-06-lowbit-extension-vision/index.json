@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "lowbit-extension-vision-final-audit-20261206/report.json",
+      "archive": "lowbit-extension-vision-final-audit-20261206/report.json.gz",
+      "source_sha256": "ac96bd0841822e9d5c2b94ab0c9d184fdd4a910d30869823a5eb96ac2bf19824",
+      "payload_sha256": "ac96bd0841822e9d5c2b94ab0c9d184fdd4a910d30869823a5eb96ac2bf19824",
+      "archive_sha256": "885c0d71126da78c62339e9713095bc8502401b376b37b662f05989f64f72f15",
+      "source_bytes": 1804,
+      "payload_bytes": 1804,
+      "archive_bytes": 887,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "79a837d6e7f7c2f1c624609287274f4e66819a9a",
+        "dirty": false
+      }
+    },
+    {
+      "source": "lowbit-extension-vision-followup100-20261206/report.json",
+      "archive": "lowbit-extension-vision-followup100-20261206/report.json.gz",
+      "source_sha256": "bf1c5533092ea77d7c0ad0c33eefb9dfba4863126a760cea354fe344b55f9dff",
+      "payload_sha256": "bf1c5533092ea77d7c0ad0c33eefb9dfba4863126a760cea354fe344b55f9dff",
+      "archive_sha256": "89630c81ede526516701001d817731596c878591891fbea3b8c01961622e8d9a",
+      "source_bytes": 306782,
+      "payload_bytes": 306782,
+      "archive_bytes": 30472,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "79a837d6e7f7c2f1c624609287274f4e66819a9a",
+        "dirty": false
+      }
+    },
+    {
+      "source": "lowbit-extension-vision-initial-audit-20261206/report.json",
+      "archive": "lowbit-extension-vision-initial-audit-20261206/report.json.gz",
+      "source_sha256": "44411af4331c5c3c37014534168b52e1b7f9b4f165ed0377b25b9e1baea023e5",
+      "payload_sha256": "44411af4331c5c3c37014534168b52e1b7f9b4f165ed0377b25b9e1baea023e5",
+      "archive_sha256": "8a1fe68f0e0ed4182f9e361f85355db82bdf0d5f57f0a3e57946a152836ddfc8",
+      "source_bytes": 1795,
+      "payload_bytes": 1795,
+      "archive_bytes": 890,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "79a837d6e7f7c2f1c624609287274f4e66819a9a",
+        "dirty": false
+      }
+    },
+    {
+      "source": "lowbit-extension-vision-pilot-20261206/report.json",
+      "archive": "lowbit-extension-vision-pilot-20261206/report.json.gz",
+      "source_sha256": "7d14702ccb12499fceb052b77ba9978687f5481b34a861bacf562ed5981968cd",
+      "payload_sha256": "7d14702ccb12499fceb052b77ba9978687f5481b34a861bacf562ed5981968cd",
+      "archive_sha256": "e22500e9f43d9140565fb627249c7b27fc0efb5683039c68fa8218f32b090b67",
+      "source_bytes": 253701,
+      "payload_bytes": 253701,
+      "archive_bytes": 19681,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "09cd65ec0a3e71e7488ac2e546a939c06481d2ad",
+        "dirty": false
+      }
+    },
+    {
+      "source": "lowbit-extension-vision100-20261206/report.json",
+      "archive": "lowbit-extension-vision100-20261206/report.json.gz",
+      "source_sha256": "f8686fffd671befcd2dbf8ae434fac1d06c9ea733c3a2b99caa5b474581dc516",
+      "payload_sha256": "f8686fffd671befcd2dbf8ae434fac1d06c9ea733c3a2b99caa5b474581dc516",
+      "archive_sha256": "1e729f7621e6167388c4f02aa77e3245260bcd6e82b25a7a11f2110bec604e92",
+      "source_bytes": 306773,
+      "payload_bytes": 306773,
+      "archive_bytes": 30528,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "09cd65ec0a3e71e7488ac2e546a939c06481d2ad",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
