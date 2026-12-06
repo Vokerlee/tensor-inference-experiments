@@ -8,6 +8,7 @@ import torch.nn.functional as functional
 
 from array_evidence_audit import array_identity
 from producer_batch_receiver import prepare, replay as producer_replay
+from producer_dynamic_headroom import MODES, Provider
 from producer_fixed_headroom import provider
 from producer_zero_headers import quantize
 from raw_batch_receiver import replay as raw_replay
@@ -22,7 +23,9 @@ def convolution(
     mode,
     regions_per_batch=4,
     source_records=None,
-    headroom=6
+    headroom=6,
+    observer="fixed",
+    tolerance_bits=5
 ):
     if (
         mode not in ("raw-post8", "producer-pre8")
@@ -32,12 +35,16 @@ def convolution(
         or values.shape[0] != 1
         or any(d % 4 for d in values.shape[-2:])
         or regions_per_batch < 1
+        or observer not in ("fixed", *MODES)
+        or type(tolerance_bits) is not int
+        or tolerance_bits not in range(1, 16)
+        or (observer != "fixed" and headroom != 6)
     ):
         raise ValueError(
             "one CPU BF16 image, four-aligned dimensions and explicit policy required"
         )
     prepared = prepare(weight, bias)
-    source_prepare = provider(headroom)
+    source_prepare = provider(headroom) if observer == "fixed" else None
     height, width = values.shape[-2:]
     padded = functional.pad(values, (1, 1, 1, 1))
     output = torch.empty((1, prepared.outputs, height, width), dtype=values.dtype)
@@ -50,6 +57,10 @@ def convolution(
         ).float()
         if mode == "producer-pre8":
             tagged = quantize(patches)
+            if observer != "fixed":
+                source_prepare = Provider(
+                    tagged, observer=observer, tolerance_bits=tolerance_bits
+                )
             result = producer_replay(
                 tagged.grid,
                 prepared,
@@ -95,7 +106,16 @@ def convolution(
 
 @contextmanager
 def modified(
-    decoder, names, records, *, mode, regions_per_batch=4, progress=None, headroom=6
+    decoder,
+    names,
+    records,
+    *,
+    mode,
+    regions_per_batch=4,
+    progress=None,
+    headroom=6,
+    observer="fixed",
+    tolerance_bits=5
 ):
     layers = {name: decoder.get_submodule(name) for name in names}
     for layer in layers.values():
@@ -136,6 +156,8 @@ def modified(
                 regions_per_batch=regions_per_batch,
                 source_records=source_records,
                 headroom=headroom,
+                observer=observer,
+                tolerance_bits=tolerance_bits,
             )
             records.append(
                 dict(
