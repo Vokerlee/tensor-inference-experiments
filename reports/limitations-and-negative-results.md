@@ -128,3 +128,14 @@ Free-offset HIGH-count reduction is therefore a weak profitability argument.
 These are source counts, not panel-replicated steps or chip energy. Revisit as
 a small component if existing affine sum/correction hardware reduces the
 incremental cost, with actual integer retirement and port service validated.
+
+## Current-degree work admission — 2026-12-07
+
+[Complete decoder comparison](2026-12-07-service-decoder.md): all four greedy
+bounded-work rules trail zero-point8 on both256 px conditions in image PSNR
+and raw MSE. The finite repair-work bound holds; it is insufficient to identify
+useful precision work. Paid panel draining is itself a strong state control.
+Revisit with a better-supported quality/work criterion, broader operators and
+charged source/offset/service paths. More repairs or a smaller modeled queue
+alone is not evidence of a better inference algorithm. Zero-point8 has separate
+offset costs, so this quality rejection is not an energy-dominance result.
