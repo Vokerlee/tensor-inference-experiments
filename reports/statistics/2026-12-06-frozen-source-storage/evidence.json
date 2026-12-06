@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "frozen-source-storage-process-20261206/frozen-source-storage-state.json",
+      "archive": "frozen-source-storage-process-20261206/frozen-source-storage-state.json",
+      "bytes": 958,
+      "sha256": "d2a80d6b0669535b47f0db8985cea822dcc89aee0e295b7729600ea9c9084ea8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "frozen-source-storage-process-20261206/frozen-source-storage.log",
+      "archive": "frozen-source-storage-process-20261206/frozen-source-storage.log",
+      "bytes": 246,
+      "sha256": "752d4316704a6a58fd4c8433e5954ea0046e43850ab4bfc9f7995e58c0bd1a8c",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
