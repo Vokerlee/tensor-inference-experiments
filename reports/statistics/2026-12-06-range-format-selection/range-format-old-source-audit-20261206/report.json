@@ -1,0 +1,1820 @@
+{
+  "status": "failed",
+  "experiments": {
+    "commit": "e53922549bf99c670a055d626c74fd7068bba0ee",
+    "dirty": false
+  },
+  "source_sha256": {
+    "audit_range_format_sources.py": "6fc7392ec61ac646602afb774007e0e0c5c30ad00c6c095216d7132033d97ea2",
+    "probe_microscale_sources.py": "93ee9b1c7a3ea4b11e8147b95c32ecbf33adf30531f8778ba3c0963bc308fc09",
+    "microscale_source_observer.py": "b514e82781c9fc2d54e4d3ca7cc66bca09958c3354eb7518900c2df07a530ec9",
+    "audit_lowbit_extension_vision.py": "d6293e3a8357a83e65c71518a407f3ba9d3d51b23c605bf962f87f01ad76a230",
+    "winograd_error_observer.py": "548f2178f8cb6f815b0f07d00124547dfa9705f180625c221574136b2808dbb3",
+    "winograd_reference.py": "c4f0c51e5610240536c1409df6acf758d656164073c01057975761f1d1958f27",
+    "probe_lowbit_extension_vision.py": "285f345668ce365dbc94cc53e48039c2724bc7717443af7d3c2c2469b0d88854",
+    "lowbit_extension.py": "7be0b9664a89659366b9f01adf56a1beab49706cdf581028c35935817be9048f",
+    "lowbit_extension_torch.py": "cb9b84fc5fd62a0cefe5a1e940e4b51666e96e1fd3e76ffe9a9f88101549de08",
+    "cpu_int8_matrix.py": "3cca7288f15235d29ea2d975d4fa1423f64eb533f498c917d7937ca7f056e04a",
+    "code_budget_weights.py": "424b02b03b7982355c8b7af78a228e5fd81df2d3a9117aff87ebdd404137b4f3",
+    "linear_pair_storage.py": "0c882593ff39433977e23cc4a42301b431871e617f3e0745e09e48e220835dca",
+    "probe_cpu_code_budget_vision.py": "f54184114a739cb5456f9c98d40ac0dbdd703955477e7a945ef7d033ac2f6c67",
+    "probe_spatial_precision_vision.py": "dc05c7df3ec5c06953f2d1122a2c850bb61a056d0a1b011eb23b6f553cd7b1d5",
+    "vision_sample_indices.py": "a21b5b0d0081e1686ff8346a9aa48ec9eda40390d5d360fc43e0f492eb7733e6",
+    "array_evidence_audit.py": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "probe_microscale_vision.py": "f177989e3ce20b95e1c6748c615e4e563ea23f50b6e2555829cd7933c0e79b3f",
+    "microscale_source.py": "f2470b61693708cb6d63a42c84fac8fcd310d230b5394c82b4f16edb81ec7b71",
+    "activation_policies.py": "8df47cb6ffadeabea0d454596d7f7355512cd0dff84597bc2d33742c5928f11a",
+    "linear_source5.py": "95eef113215455c7440e0bdc6b1c12008c33611dd56078ccdc7fff2137aa3fed",
+    "probe_integer_microscale_vision.py": "3fd788bce3f2793f9065c6d65c446689029f446f0bcb082d023eda16df7da8da",
+    "integer_microscale_source.py": "50faffb609f9663719791c0d56d03ab2da13273aaf5ae85de89b5dd9c5acaeee"
+  },
+  "campaign_report_sha256": "4efe6867a0230682976664eb413e34c2c9b0e8235296b254d38c3dbd3c02ada3",
+  "parent_report_sha256": "a160b56783d39b4e14b285f03a9d4c8a372f177297c61f872e9da304d47ea7ab",
+  "entries": [
+    {
+      "entry": 0,
+      "source_values": 32768,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 1,
+      "source_values": 1048576,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 2,
+      "source_values": 1048576,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 3,
+      "source_values": 524288,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 4,
+      "source_values": 524288,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 5,
+      "source_values": 524288,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 6,
+      "source_values": 524288,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 7,
+      "source_values": 524288,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 8,
+      "source_values": 524288,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 9,
+      "source_values": 524288,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 10,
+      "source_values": 524288,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 11,
+      "source_values": 262144,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 12,
+      "source_values": 262144,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 13,
+      "source_values": 262144,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 14,
+      "source_values": 262144,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 15,
+      "source_values": 262144,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 16,
+      "source_values": 262144,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 17,
+      "source_values": 262144,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 18,
+      "source_values": 131072,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 19,
+      "source_values": 131072,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 20,
+      "source_values": 131072,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 21,
+      "source_values": 131072,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 22,
+      "source_values": 131072,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 23,
+      "source_values": 131072,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 24,
+      "source_values": 32768,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 25,
+      "source_values": 1048576,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 26,
+      "source_values": 1048576,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 27,
+      "source_values": 524288,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 28,
+      "source_values": 524288,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 29,
+      "source_values": 524288,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 30,
+      "source_values": 524288,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 31,
+      "source_values": 524288,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 32,
+      "source_values": 524288,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 33,
+      "source_values": 524288,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 34,
+      "source_values": 524288,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 35,
+      "source_values": 262144,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 36,
+      "source_values": 262144,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 37,
+      "source_values": 262144,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 38,
+      "source_values": 262144,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 39,
+      "source_values": 262144,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 40,
+      "source_values": 262144,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 41,
+      "source_values": 262144,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 42,
+      "source_values": 131072,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 43,
+      "source_values": 131072,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 44,
+      "source_values": 131072,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 45,
+      "source_values": 131072,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 46,
+      "source_values": 131072,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 47,
+      "source_values": 131072,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 48,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 49,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 50,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 51,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 52,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 53,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 54,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 55,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 56,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 57,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 58,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 59,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 60,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 61,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 62,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 63,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 64,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 65,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 66,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 67,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 68,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 69,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 70,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 71,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 72,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 73,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 74,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 75,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 76,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 77,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 78,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 79,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 80,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 81,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 82,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 83,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 84,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 85,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 86,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 87,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 88,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 89,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 90,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 91,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 92,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 93,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 94,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 95,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 96,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 97,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 98,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 99,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 100,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 101,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 102,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 103,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 104,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 105,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 106,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 107,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 108,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 109,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 110,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 111,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 112,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 113,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 114,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 115,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 116,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 117,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 118,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 119,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 120,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 121,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 122,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 123,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 124,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 125,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 126,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 127,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 128,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 129,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 130,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 131,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 132,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 133,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 134,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 135,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 136,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 137,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 138,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 139,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 140,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 141,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 142,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 143,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 144,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 145,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 146,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 147,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 148,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 149,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 150,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 151,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 152,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 153,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 154,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 155,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 156,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 157,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 158,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 159,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 160,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 161,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 162,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 163,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 164,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 165,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 166,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 167,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 168,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 169,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 170,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 171,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 172,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 173,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 174,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 175,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 176,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 177,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 178,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 179,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 180,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 181,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 182,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 183,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 184,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 185,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 186,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 187,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 188,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 189,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 190,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 191,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 192,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 193,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 194,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 195,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 196,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 197,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 198,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 199,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 200,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 201,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 202,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 203,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 204,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 205,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 206,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 207,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 208,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 209,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 210,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 211,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 212,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 213,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 214,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 215,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 216,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 217,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 218,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 219,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 220,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 221,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 222,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 223,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 224,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 225,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 226,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 227,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 228,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 229,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 230,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 231,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 232,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 233,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 234,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 235,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 236,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 237,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 238,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 239,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 240,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 241,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 242,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 243,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 244,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 245,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 246,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 247,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 248,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 249,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 250,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 251,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 252,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 253,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 254,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 255,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 256,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 257,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 258,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 259,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 260,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 261,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 262,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 263,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 264,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 265,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 266,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 267,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 268,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 269,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 270,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 271,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 272,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 273,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 274,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 275,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 276,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 277,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 278,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 279,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 280,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 281,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 282,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 283,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 284,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 285,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 286,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 287,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 288,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 289,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 290,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 291,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 292,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 293,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 294,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 295,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 296,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 297,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 298,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 299,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 300,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 301,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 302,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 303,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 304,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 305,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 306,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 307,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 308,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 309,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 310,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 311,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 312,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 313,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 314,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 315,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 316,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 317,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 318,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 319,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 320,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 321,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 322,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 323,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 324,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 325,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 326,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 327,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 328,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 329,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 330,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 331,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 332,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 333,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 334,
+      "source_values": 16384,
+      "codes_exponents_errors_and_source_bound_pass": true
+    },
+    {
+      "entry": 335,
+      "source_values": 65536,
+      "codes_exponents_errors_and_source_bound_pass": true
+    }
+  ],
+  "mismatches": [
+    {
+      "entry": 0,
+      "group": 0,
+      "field": "fine_groups",
+      "expected": 0,
+      "recorded": 1024
+    },
+    {
+      "entry": 18,
+      "group": 0,
+      "field": "fine_groups",
+      "expected": 80,
+      "recorded": 1024
+    },
+    {
+      "entry": 19,
+      "group": 0,
+      "field": "fine_groups",
+      "expected": 126,
+      "recorded": 1024
+    },
+    {
+      "entry": 20,
+      "group": 0,
+      "field": "fine_groups",
+      "expected": 77,
+      "recorded": 1024
+    },
+    {
+      "entry": 21,
+      "group": 0,
+      "field": "fine_groups",
+      "expected": 116,
+      "recorded": 1024
+    },
+    {
+      "entry": 22,
+      "group": 0,
+      "field": "fine_groups",
+      "expected": 70,
+      "recorded": 1024
+    },
+    {
+      "entry": 23,
+      "group": 0,
+      "field": "fine_groups",
+      "expected": 146,
+      "recorded": 1024
+    },
+    {
+      "entry": 24,
+      "group": 0,
+      "field": "fine_groups",
+      "expected": 0,
+      "recorded": 1024
+    },
+    {
+      "entry": 42,
+      "group": 0,
+      "field": "fine_groups",
+      "expected": 112,
+      "recorded": 1024
+    },
+    {
+      "entry": 43,
+      "group": 0,
+      "field": "fine_groups",
+      "expected": 173,
+      "recorded": 1024
+    },
+    {
+      "entry": 44,
+      "group": 0,
+      "field": "fine_groups",
+      "expected": 108,
+      "recorded": 1024
+    },
+    {
+      "entry": 45,
+      "group": 0,
+      "field": "fine_groups",
+      "expected": 146,
+      "recorded": 1024
+    },
+    {
+      "entry": 46,
+      "group": 0,
+      "field": "fine_groups",
+      "expected": 104,
+      "recorded": 1024
+    },
+    {
+      "entry": 47,
+      "group": 0,
+      "field": "fine_groups",
+      "expected": 182,
+      "recorded": 1024
+    }
+  ],
+  "limitations": [
+    "Independent source codes, valid-only counters and saved error arrays; no hidden-model replay, physical packing or hardware energy."
+  ],
+  "elapsed_seconds": 1.5916149909899104
+}

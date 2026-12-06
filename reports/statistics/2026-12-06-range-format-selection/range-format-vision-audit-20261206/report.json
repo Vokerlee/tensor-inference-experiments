@@ -1,0 +1,16 @@
+{
+  "status": "failed",
+  "experiments": {
+    "commit": "fe185ef6be94519700f6f1ffb64fe82f0aa4eb0a",
+    "dirty": false
+  },
+  "scope": "Artifact audit request for two campaigns with different case sets; not a new-policy numerical failure.",
+  "campaigns": [
+    "results/range-format-vision-pilot-20261206",
+    "results/range-format-vision-first100-20261206"
+  ],
+  "exception_type": "AssertionError",
+  "stage": "cross-campaign exact settings equality",
+  "reason": "Pilot has six cases; first100 has native and the new range rule only. Run each artifact audit separately and match shared input/case outputs explicitly.",
+  "record_kind": "manual record of the failed invocation; not a completed producer report"
+}

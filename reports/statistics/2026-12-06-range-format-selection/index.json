@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "range-format-generative-source-20261206/report.json",
+      "archive": "range-format-generative-source-20261206/report.json.gz",
+      "source_sha256": "4efe6867a0230682976664eb413e34c2c9b0e8235296b254d38c3dbd3c02ada3",
+      "payload_sha256": "4efe6867a0230682976664eb413e34c2c9b0e8235296b254d38c3dbd3c02ada3",
+      "archive_sha256": "1ea776d521f20d11677a9a6c5fa907c8e70d0a95e9acc08090988b8e5a32f275",
+      "source_bytes": 1071601,
+      "payload_bytes": 1071601,
+      "archive_bytes": 116025,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fe185ef6be94519700f6f1ffb64fe82f0aa4eb0a",
+        "dirty": false
+      }
+    },
+    {
+      "source": "range-format-generative-source-v2-20261206/report.json",
+      "archive": "range-format-generative-source-v2-20261206/report.json.gz",
+      "source_sha256": "edd3dcc47937f30c7f3033e2ce2852b14920ddd8e82273624b21078338bb770f",
+      "payload_sha256": "edd3dcc47937f30c7f3033e2ce2852b14920ddd8e82273624b21078338bb770f",
+      "archive_sha256": "729513d71823cc1f070a000da80f21c39c5b6ab363732e3d86e898d324837efd",
+      "source_bytes": 1072586,
+      "payload_bytes": 1072586,
+      "archive_bytes": 116050,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "e53922549bf99c670a055d626c74fd7068bba0ee",
+        "dirty": false
+      }
+    },
+    {
+      "source": "range-format-source-v2-audit-20261206/report.json",
+      "archive": "range-format-source-v2-audit-20261206/report.json.gz",
+      "source_sha256": "072813de67ab7c085c7cab117a9a58149c22a0410e005a9989cf97cfd4679dcb",
+      "payload_sha256": "072813de67ab7c085c7cab117a9a58149c22a0410e005a9989cf97cfd4679dcb",
+      "archive_sha256": "f81c8d4b5ebc02b1eedadc3529341f946db6f2f23b924f53bd61b7e5972d0a6a",
+      "source_bytes": 43846,
+      "payload_bytes": 43846,
+      "archive_bytes": 2757,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "e53922549bf99c670a055d626c74fd7068bba0ee",
+        "dirty": false
+      }
+    },
+    {
+      "source": "range-format-vision-first100-20261206/report.json",
+      "archive": "range-format-vision-first100-20261206/report.json.gz",
+      "source_sha256": "72ac23b622467b2382a98ba40e15bf7bcc2b79b5662291d06736b89bfebeb3e1",
+      "payload_sha256": "72ac23b622467b2382a98ba40e15bf7bcc2b79b5662291d06736b89bfebeb3e1",
+      "archive_sha256": "2959898b810321015b8c0f8fd6537e37a2d3073a61f3fc55d4b3eaf559a997ab",
+      "source_bytes": 154741,
+      "payload_bytes": 154741,
+      "archive_bytes": 24006,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "c002b1bb819a908a3e4b5bf412412e24a2ac06a5",
+        "dirty": false
+      }
+    },
+    {
+      "source": "range-format-vision-first100-audit-20261206/report.json",
+      "archive": "range-format-vision-first100-audit-20261206/report.json.gz",
+      "source_sha256": "ffc247c96ed7f005d9bb38f3bb97d0c9a3c1d3ff8127db44ba54f5d8d67cfbf5",
+      "payload_sha256": "ffc247c96ed7f005d9bb38f3bb97d0c9a3c1d3ff8127db44ba54f5d8d67cfbf5",
+      "archive_sha256": "4ccfe9720de122beaebf09bd8a3b27aee0235c3581e81d8e4e9c8e3e80bba639",
+      "source_bytes": 1319,
+      "payload_bytes": 1319,
+      "archive_bytes": 791,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fe185ef6be94519700f6f1ffb64fe82f0aa4eb0a",
+        "dirty": false
+      }
+    },
+    {
+      "source": "range-format-vision-first100-v2-20261206/report.json",
+      "archive": "range-format-vision-first100-v2-20261206/report.json.gz",
+      "source_sha256": "28d2a8677ca7fcbb8eaf11d45efe1048203972858bee88f5a654d8517cbf5965",
+      "payload_sha256": "28d2a8677ca7fcbb8eaf11d45efe1048203972858bee88f5a654d8517cbf5965",
+      "archive_sha256": "5c0caa5e92acc9169596d990448b032c3e088bd052bfea9252a71ef125336227",
+      "source_bytes": 154727,
+      "payload_bytes": 154727,
+      "archive_bytes": 24027,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "e53922549bf99c670a055d626c74fd7068bba0ee",
+        "dirty": false
+      }
+    },
+    {
+      "source": "range-format-vision-pilot-20261206/report.json",
+      "archive": "range-format-vision-pilot-20261206/report.json.gz",
+      "source_sha256": "7ef22bfb41c84f9960b74c5719625503d5d7fcdf6bc9e18a5c648a16a0b85626",
+      "payload_sha256": "7ef22bfb41c84f9960b74c5719625503d5d7fcdf6bc9e18a5c648a16a0b85626",
+      "archive_sha256": "5c2ed4c4e69af221c08f2b128b3073d6daee23d84af10c1179492e64d039bad5",
+      "source_bytes": 334870,
+      "payload_bytes": 334870,
+      "archive_bytes": 28456,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "c002b1bb819a908a3e4b5bf412412e24a2ac06a5",
+        "dirty": false
+      }
+    },
+    {
+      "source": "range-format-vision-pilot-audit-20261206/report.json",
+      "archive": "range-format-vision-pilot-audit-20261206/report.json.gz",
+      "source_sha256": "4ac75165607f0c3eb483a6780ea4f76369ffa4079ed81883676d8903fcd5f868",
+      "payload_sha256": "4ac75165607f0c3eb483a6780ea4f76369ffa4079ed81883676d8903fcd5f868",
+      "archive_sha256": "4deeef9f726f7202d8dac79885691e02be5292296f58f99037834765d1333ebd",
+      "source_bytes": 1316,
+      "payload_bytes": 1316,
+      "archive_bytes": 790,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fe185ef6be94519700f6f1ffb64fe82f0aa4eb0a",
+        "dirty": false
+      }
+    },
+    {
+      "source": "range-format-vision-pilot-v2-20261206/report.json",
+      "archive": "range-format-vision-pilot-v2-20261206/report.json.gz",
+      "source_sha256": "248f166fff7df8db6940eeb42ec6e2a8740d591faa82b4caf3a488dc2d529a73",
+      "payload_sha256": "248f166fff7df8db6940eeb42ec6e2a8740d591faa82b4caf3a488dc2d529a73",
+      "archive_sha256": "ea075b306aca1086a180df48429dd243d7500b56c6add6e8ff21c8e9c7debfa1",
+      "source_bytes": 112147,
+      "payload_bytes": 112147,
+      "archive_bytes": 15685,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "e53922549bf99c670a055d626c74fd7068bba0ee",
+        "dirty": false
+      }
+    },
+    {
+      "source": "range-format-vision-v2-audit-20261206/report.json",
+      "archive": "range-format-vision-v2-audit-20261206/report.json.gz",
+      "source_sha256": "1cc09431a3507cf0a7eec3b17910585bd867992ee5583a07374a3deb6d4763a0",
+      "payload_sha256": "1cc09431a3507cf0a7eec3b17910585bd867992ee5583a07374a3deb6d4763a0",
+      "archive_sha256": "84187200e59f28ada9cd7f0d2d660ad940bcac628e0f12002744a82885b9cae3",
+      "source_bytes": 1802,
+      "payload_bytes": 1802,
+      "archive_bytes": 898,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "e53922549bf99c670a055d626c74fd7068bba0ee",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
