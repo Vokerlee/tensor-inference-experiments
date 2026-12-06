@@ -1,10 +1,13 @@
 from pathlib import Path
+from itertools import product
+import random
 import sys
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from carry_pattern_cache import row_order, simulate
+from audit_carry_pattern_cache import replay
 
 
 def run(patterns, *, lines=1, cohort=64, replacement="lru", kind="result"):
@@ -56,3 +59,24 @@ def test_bypass_and_two_legal_sample_orders():
 def test_rejects_illegal_pattern(pattern):
     with pytest.raises(ValueError):
         run([pattern])
+
+
+def test_randomized_independent_timestamp_replay():
+    generator = random.Random(137)
+    comparisons = 0
+    for _ in range(100):
+        stream = [
+            generator.choice((None, ((0, 1),), ((0, -1),), ((1, 1), (255, -1))))
+            for _ in range(67)
+        ]
+        for lines, cohort, replacement, kind in product(
+            (0, 1, 4), (1, 16, 64), ("fifo", "lru"), ("result", "weight-row")
+        ):
+            settings = dict(
+                lines=lines, cohort=cohort, replacement=replacement, kind=kind
+            )
+            assert simulate(stream, **settings) == replay(
+                stream, dict(threshold=8, **settings)
+            )
+            comparisons += 1
+    assert comparisons == 3600
