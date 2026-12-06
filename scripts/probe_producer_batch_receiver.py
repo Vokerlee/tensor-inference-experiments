@@ -137,6 +137,7 @@ def main():
                 **identity,
                 output_identity=array_identity(result.output),
                 partials=result.partials,
+                source_statistics=list(result.source_statistics),
                 work=result.work,
                 output_values_checked=result.output.size,
             )
