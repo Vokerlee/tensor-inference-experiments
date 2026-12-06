@@ -37,6 +37,8 @@ SOURCES = tuple(
             "producer_fixed_headroom.py",
             "producer_dynamic_headroom.py",
             "l1_alignment_headers.py",
+            "producer_owned_activation.py",
+            "source_consumer_graph.py",
             "headroom_window_probe.py",
             "winograd_headroom_policy.py",
             "producer_headroom_headers.py",
@@ -75,6 +77,13 @@ def main():
     parser.add_argument("--scope", type=Path, required=True)
     parser.add_argument("--regions-per-batch", type=int, default=4)
     parser.add_argument("--previous", type=Path)
+    parser.add_argument("--equivalent-to", type=Path)
+    parser.add_argument(
+        "--route-policy", choices=("all", "eligible", "shared"), default="all"
+    )
+    parser.add_argument(
+        "--source-placement", choices=("consumer", "writer"), default="consumer"
+    )
     parser.add_argument("--headroom", type=int, choices=range(7), default=6)
     parser.add_argument("--observer", choices=("fixed", *MODES), default="fixed")
     parser.add_argument("--tolerance-bits", type=int, choices=range(1, 16), default=5)
@@ -86,6 +95,17 @@ def main():
         parser.error("--headroom applies only to the fixed observer")
     if args.previous is not None and (args.headroom != 6 or args.observer != "fixed"):
         parser.error("observational --previous repeats require unchanged h6")
+    if args.previous is not None and (
+        args.equivalent_to is not None
+        or args.route_policy != "all"
+        or args.source_placement != "consumer"
+    ):
+        parser.error(
+            "--previous is the unchanged consumer/all repeat; use --equivalent-to for placement proofs"
+        )
+    if args.source_placement == "writer" and args.route_policy == "shared":
+        parser.error("shared-consumer controls have no eligible writer")
+    comparison_path = args.equivalent_to or args.previous
     disk_guard()
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
@@ -115,11 +135,23 @@ def main():
         for name in c["layers"]
     ]
     assert len(names) == len(set(names)) == 6
-    previous = None if args.previous is None else json.loads(args.previous.read_text())
+    previous = (
+        None if comparison_path is None else json.loads(comparison_path.read_text())
+    )
     if previous is not None:
         assert previous["status"] == "complete" and previous["selected_layers"] == names
         assert previous["crop"] == reference["crop"]
         assert previous["settings"]["regions_per_batch"] == args.regions_per_batch
+        if args.equivalent_to is not None:
+            settings = previous["settings"]
+            assert settings.get("observer", "fixed") == args.observer
+            assert settings.get("headroom", 6) == (
+                args.headroom if args.observer == "fixed" else None
+            )
+            assert settings.get("tolerance_bits") == (
+                args.tolerance_bits if args.observer != "fixed" else None
+            )
+            assert settings.get("route_policy", "all") == args.route_policy
     path = args.reference.parent / reference["arrays"]
     assert digest(path) == reference["arrays_sha256"]
     with np.load(path, allow_pickle=False) as arrays:
@@ -159,6 +191,8 @@ def main():
             regions_per_batch=args.regions_per_batch,
             K=256,
             N=128,
+            route_policy=args.route_policy,
+            source_placement=args.source_placement,
             headroom=args.headroom if args.observer == "fixed" else None,
             observer=args.observer,
             tolerance_bits=args.tolerance_bits if args.observer != "fixed" else None,
@@ -174,12 +208,18 @@ def main():
             "Current-metadata decisions certify additional alignment only, excluding initial producer quantization, weights and network quality; no novelty or target energy is claimed.",
             "Source reconciliation/normalization statistics and full-layer input moments are offline numerical diagnostics. Their software arithmetic, hashes and retention are not free deployed observer work.",
             "An unavailable current-window certificate aborts explicitly; no unpriced BF16 fallback or unchecked h6 substitution is implemented.",
+            "Graph routing uses FX-visible consumers of non-inplace pointwise writers. Owned activation payload is measured after the writer returns, excluding encoder scratch, skip tensors, weights and reader workspace; it is not complete graph peak or target energy.",
         ]
     )
     if previous is not None:
         report.update(
-            previous_report=str(args.previous.resolve().relative_to(ROOT)),
-            previous_sha256=digest(args.previous),
+            previous_report=str(comparison_path.resolve().relative_to(ROOT)),
+            previous_sha256=digest(comparison_path),
+            comparison_kind=(
+                "placement equivalence"
+                if args.equivalent_to is not None
+                else "observational repeat"
+            ),
         )
     save_report(output / "report.json", report)
     started = time.monotonic()
@@ -187,7 +227,7 @@ def main():
     report["decoder_load"] = information
     values = torch.from_numpy(inputs[None]).bfloat16()
     for mode in ("original", "raw-post8", "producer-pre8"):
-        record = dict(mode=mode, status="running", layers=[])
+        record = dict(mode=mode, status="running", layers=[], source_graphs=[])
         report["cases"].append(record)
         report["phase"] = mode
         save_report(output / "report.json", report)
@@ -214,6 +254,9 @@ def main():
                 headroom=args.headroom,
                 observer=args.observer,
                 tolerance_bits=args.tolerance_bits,
+                route_policy=args.route_policy,
+                source_placement=args.source_placement,
+                graph_records=record["source_graphs"],
             ):
                 result = decoder(values).float().numpy()
         assert result.shape == expected.shape and np.isfinite(result).all()
@@ -227,7 +270,7 @@ def main():
             else:
                 old = previous["cases"][len(report["cases"]) - 1]
                 assert array_identity(result) == old["output_identity"]
-                old_path = args.previous.parent / old["arrays"]
+                old_path = comparison_path.parent / old["arrays"]
                 assert digest(old_path) == old["arrays_sha256"]
                 os.link(old_path, target)
             record.update(arrays=target.name, arrays_sha256=digest(target))
@@ -255,6 +298,19 @@ def main():
                     current["layer"] == original["layer"]
                     and current["work"] == original["work"]
                 )
+                assert current["input_statistics"] == original["input_statistics"]
+                for new_batch, old_batch in zip(
+                    current["source_batches"], original["source_batches"], strict=True
+                ):
+                    for field in (
+                        "locations_yx",
+                        "grid_statistics",
+                        "tagged_headers",
+                        "tagged_codes",
+                        "stripes",
+                    ):
+                        if field in old_batch:
+                            assert new_batch[field] == old_batch[field], field
         save_report(output / "report.json", report)
         print(
             json.dumps(
