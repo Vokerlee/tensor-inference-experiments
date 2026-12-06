@@ -121,3 +121,19 @@ reciprocal encoding has explicit halfway-code differences. Independent arithmeti
 checks all product/output fingerprints and compact statistics. Include these
 strong raw-source controls in finite-memory comparisons; local operator errors
 and logical widths do not establish complete-network quality or hardware energy.
+
+
+## Coupled frontend and result-retention controls
+
+The [six-versus-twelve-plane geometry study](../../reports/2026-12-06-six-vs-twelve-retention.md)
+uses the verified receiver to strengthen raw-source schedules. On1024px C128
+shapes, the declared minimum-context uniform grid uses399 rather than798 cohorts;
+this changes context actions, not matrix work or proven energy. Im2col placement
+changes several other frontiers. Full-input/output/weight residency remains a
+separate streaming/spill problem.
+
+The [direct coordinate-row control](../../reports/2026-12-06-raw-coordinate-stream.md)
+checks17.89M codes/steps on the same48 frozen cases with no M-sized producer
+code cache. It trades more source transformations for bounded row state. Downstream
+scale retention, input backpressure, weights and result arenas remain charged.
+These are controls for joint scheduling, not new complete-model quality results.
