@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "raw-coordinate-stream-state.json",
+      "archive": "raw-coordinate-stream-state.json",
+      "bytes": 1009,
+      "kind": "supplement",
+      "sha256": "d2f0fcd9436abe2ea502b398a1c1bd476d9b0bfd9ee43e76311db473e1b2994e"
+    },
+    {
+      "source": "raw-coordinate-stream.log",
+      "archive": "raw-coordinate-stream.log",
+      "bytes": 2055,
+      "kind": "supplement",
+      "sha256": "fedc513009a74a38172123f94fe62281c8ea1f83a256903df620558041425880"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
