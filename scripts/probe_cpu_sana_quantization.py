@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 import resource
 import time
@@ -66,6 +67,7 @@ def main():
     parser.add_argument("--batch-proof", type=Path, required=True)
     parser.add_argument("--scope", type=Path, required=True)
     parser.add_argument("--regions-per-batch", type=int, default=4)
+    parser.add_argument("--previous", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.regions_per_batch < 1:
@@ -99,6 +101,11 @@ def main():
         for name in c["layers"]
     ]
     assert len(names) == len(set(names)) == 6
+    previous = None if args.previous is None else json.loads(args.previous.read_text())
+    if previous is not None:
+        assert previous["status"] == "complete" and previous["selected_layers"] == names
+        assert previous["crop"] == reference["crop"]
+        assert previous["settings"]["regions_per_batch"] == args.regions_per_batch
     path = args.reference.parent / reference["arrays"]
     assert digest(path) == reference["arrays_sha256"]
     with np.load(path, allow_pickle=False) as arrays:
@@ -148,8 +155,14 @@ def main():
             "Patch batching repeats some numerical source preparation; software workspace/calls do not establish target SRAM, bank rate, latency or energy.",
             "Only the six supported ordinaryC512 operators are modified. Their crop-dependent geometry differs from the original1024px scope. Propagated product frequencies must not be extrapolated to all models or resolutions.",
             "Forced numerical policies are controls for future adaptation, not a new complete dynamic controller or novelty claim.",
+            "Source reconciliation/normalization statistics and full-layer input moments are offline numerical diagnostics. Their software arithmetic, hashes and retention are not free deployed observer work.",
         ]
     )
+    if previous is not None:
+        report.update(
+            previous_report=str(args.previous.resolve().relative_to(ROOT)),
+            previous_sha256=digest(args.previous),
+        )
     save_report(output / "report.json", report)
     started = time.monotonic()
     decoder, information = load_decoder(folder)
@@ -188,7 +201,14 @@ def main():
         else:
             assert {r["layer"] for r in record["layers"]} == set(names)
             target = output / (mode + ".npz")
-            np.savez_compressed(target, raw=result)
+            if previous is None:
+                np.savez_compressed(target, raw=result)
+            else:
+                old = previous["cases"][len(report["cases"]) - 1]
+                assert array_identity(result) == old["output_identity"]
+                old_path = args.previous.parent / old["arrays"]
+                assert digest(old_path) == old["arrays_sha256"]
+                os.link(old_path, target)
             record.update(arrays=target.name, arrays_sha256=digest(target))
         record.update(
             status="complete",
@@ -199,6 +219,21 @@ def main():
                 r["work"]["actual_two_product_rows"] for r in record["layers"]
             ),
         )
+        if previous is not None:
+            old = previous["cases"][len(report["cases"]) - 1]
+            for key in (
+                "mode",
+                "output_identity",
+                "quality",
+                "issued_vectors",
+                "two_product_rows",
+            ):
+                assert record[key] == old[key], key
+            for current, original in zip(record["layers"], old["layers"], strict=True):
+                assert (
+                    current["layer"] == original["layer"]
+                    and current["work"] == original["work"]
+                )
         save_report(output / "report.json", report)
         print(
             json.dumps(
