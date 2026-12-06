@@ -1,0 +1,71 @@
+{
+  "runs": [
+    {
+      "source_commit": "80b14383df06b595f7ba62d64fda95b93c334843",
+      "command": [
+        "systemd-run",
+        "--user",
+        "--quiet",
+        "--scope",
+        "-p",
+        "MemoryMax=1800M",
+        "-p",
+        "MemoryHigh=1500M",
+        "-p",
+        "MemorySwapMax=0",
+        "-p",
+        "CPUQuota=200%",
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        "OMP_NUM_THREADS=2",
+        ".venv/bin/python",
+        "scripts/probe_post_affine_control.py",
+        "--adaptive",
+        "results/opportunistic-precision-20261206/report.json",
+        "--audit",
+        "results/opportunistic-precision-audit-20261206/report.json",
+        "--output",
+        "results/post-affine-control-20261206"
+      ],
+      "started_at": "2026-12-06T07:58:03.375500+00:00",
+      "finished_at": "2026-12-06T07:58:15.992621+00:00",
+      "returncode": 0
+    },
+    {
+      "source_commit": "f810cf86ba0b68c9ec5a8b0cc1fd3198b4e41e60",
+      "command": [
+        "systemd-run",
+        "--user",
+        "--quiet",
+        "--scope",
+        "-p",
+        "MemoryMax=1800M",
+        "-p",
+        "MemoryHigh=1500M",
+        "-p",
+        "MemorySwapMax=0",
+        "-p",
+        "CPUQuota=200%",
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        "OMP_NUM_THREADS=2",
+        ".venv/bin/python",
+        "scripts/audit_post_affine_control.py",
+        "--source",
+        "results/post-affine-control-20261206/report.json",
+        "--output",
+        "results/post-affine-control-audit-20261206"
+      ],
+      "started_at": "2026-12-06T08:04:54.969418+00:00",
+      "finished_at": "2026-12-06T08:05:04.629831+00:00",
+      "returncode": 0
+    }
+  ],
+  "resource_limits": {
+    "memory_max": "1800M",
+    "memory_high": "1500M",
+    "swap_max": 0,
+    "cpu_quota": "200%",
+    "blas_threads": 2
+  }
+}
