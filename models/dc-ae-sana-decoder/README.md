@@ -1042,3 +1042,28 @@ diagnostics and complete transform-plane statistics are retained. The model
 matches independent tick stepping on 216 random configurations; all 55 affected
 tests pass. These are conditional state requirements, not measured NPU timing,
 energy or a new precision algorithm.
+
+## Coupled current-range / carry policy — 2026-12-07
+
+The [complete cropped-decoder comparison](../../reports/2026-12-07-coupled-decoder.md)
+executes the existing zero-point8/symmetric9 hybrid on six ordinary C512
+convolutions. Its S4/gain1 variant reaches59.110/52.326 dB on the two256 px
+development conditions, versus58.787/51.622 for zero-point8 and59.244/52.137
+for symmetric9/S8. S4 uses436652/278424 sparse vector steps,68.48%/77.41% fewer
+than old S8, but adds607216/671420 offset-correction vectors. S8/gain1 has
+slightly improved quality with essentially unchanged sparse work plus offsets.
+All weak gain1.5 comparisons and the128 px pilot remain saved.
+
+An offset multiplies a center by prepared column sums; a sparse repair
+shift/sign-adds a weight row. Their costs cannot be equated. Each layer needs
+32768 B of prepared sums, with separate cached/uncached read controls. Both
+source encodings are actually executed. Prior S4 queue results omit this offset
+service and therefore cannot be reused as timings for the hybrid. All source
+rows pass the gain1 range gate here: degree and the coarse fallback do the work.
+
+All seven cases per probe and three independent saved-evidence audits are in
+the linked capsule, with compact typed range/degree observations and final
+arrays. Seventy affected tests pass; no weights or full source tensors are
+copied. Quality concerns these two prior cropped inputs, not new generation
+trajectories, FID or measured chip energy. The hybrid remains a candidate for
+paid frontend/offset/sparse comparison rather than established PhD novelty.
