@@ -165,3 +165,17 @@ def test_interval_release_precedes_same_tick_allocation_with_weights():
     weights = np.array([9, 4, 7, 100])
     assert interval_peak(starts, ends, weights) == 11
     assert interval_peak(starts, ends) == 2
+
+
+def test_future_layer_work_cannot_hide_unfinished_current_layer():
+    from refinement_early_join import project_layers
+
+    context = np.concatenate((np.zeros(20, np.int32), np.full(80, 128, np.int32)))
+    degree = np.concatenate((np.full(20, 4, np.uint8), np.zeros(80, np.uint8)))
+    cfg = Configuration(array_period_ticks=1, correction_step_ticks=1, degree_limit=4)
+    unpartitioned = project(context, degree, cfg)
+    causal = project_layers(context, degree, cfg)
+    assert unpartitioned["completion_ticks"] == 100
+    assert causal["result"]["completion_ticks"] == 160
+    assert causal["result"]["ideal_pipeline_ticks"] == 100
+    assert [r["layer_index"] for r in causal["layers"]] == [0, 1]

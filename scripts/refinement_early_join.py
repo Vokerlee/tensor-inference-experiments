@@ -158,3 +158,58 @@ def project(contexts, degrees, configuration):
         combined_vector_payload_exceeds_result_2mib=512 * combined_peak > 2 * 1024**2,
         pinned_bank_payload_exceeds_shared_arg_2mib=(32768 + 512) * banks > 2 * 1024**2,
     )
+
+
+def project_layers(contexts, degrees, configuration, *, contexts_per_layer=128):
+    """Drain each materialized selected layer before the next source is available.
+
+    The saved six-layer receiver assigns128 distinct weight contexts per layer.
+    Streaming/fused inter-layer schedules require separate dependency/halo proof.
+    """
+    if type(contexts_per_layer) is not int or contexts_per_layer < 1:
+        raise ValueError("positive explicit weight-context partition required")
+    if not len(contexts):
+        raise ValueError("nonempty selected layer stream required")
+    partitions = contexts // contexts_per_layer
+    if np.any(partitions[1:] < partitions[:-1]):
+        raise ValueError("selected layers must occur in causal contiguous order")
+    boundaries = np.concatenate(
+        ([0], np.flatnonzero(partitions[1:] != partitions[:-1]) + 1, [len(contexts)])
+    )
+    layers = []
+    for start, end in zip(boundaries[:-1], boundaries[1:], strict=True):
+        layers.append(
+            dict(
+                layer_index=int(partitions[start]),
+                result=project(contexts[start:end], degrees[start:end], configuration),
+            )
+        )
+    results = [layer["result"] for layer in layers]
+    total = {}
+    for field in results[0]:
+        values = [result[field] for result in results]
+        if field == "conditional_completion_ratio":
+            continue
+        if (
+            field.startswith("peak_")
+            or field.startswith("alternative_peak_")
+            or field.startswith("maximum_")
+        ):
+            total[field] = max(values)
+        elif field.endswith("_exceeds_result_2mib") or field.endswith(
+            "_exceeds_shared_arg_2mib"
+        ):
+            total[field] = any(values)
+        elif field == "declared_packet_bytes":
+            assert len(set(values)) == 1
+            total[field] = values[0]
+        else:
+            total[field] = sum(values)
+    total["conditional_completion_ratio"] = (
+        total["completion_ticks"] / total["ideal_pipeline_ticks"]
+    )
+    return dict(
+        composition="sum of selected materialized layers, fully drained between sources",
+        result=total,
+        layers=layers,
+    )
