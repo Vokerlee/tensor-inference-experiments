@@ -1,0 +1,102 @@
+[
+  {
+    "source_rows": 38912,
+    "source_values": 8945664,
+    "active_rows": 33088,
+    "selected_fine_rows": 16082,
+    "full9_overflow_values": 469070,
+    "full9_header_bytes": 621019,
+    "s8_header_bytes": 266533,
+    "source_low_payload_bytes": 8945664,
+    "logical_uniform_native9_payload_and_scale_bytes": 10219520,
+    "logical_mixed_native8_9_payload_scale_mode_bytes": 10072064,
+    "logical_symmetric8_payload_and_scale_bytes": 9101312,
+    "logical_zero_point8_payload_and_scale_z_bytes": 9140224,
+    "logical_fp8_payload_and_fp32_scale_bytes": 9101312,
+    "projected_full9_active_encoding_visits": 7454720,
+    "projected_s8_active_encoding_visits": 11427872,
+    "relative_source_l2": {
+      "symmetric8": 0.010867787420909474,
+      "symmetric9": 0.005384023033430941,
+      "adaptive9-s8": 0.005721542299999764,
+      "zero-point8": 0.008400755760743913,
+      "fp8-e4m3-pot": 0.02461907306493023
+    },
+    "cohort": "sana-dc-ae-post-f2/input0"
+  },
+  {
+    "source_rows": 38912,
+    "source_values": 8945664,
+    "active_rows": 33088,
+    "selected_fine_rows": 16546,
+    "full9_overflow_values": 455842,
+    "full9_header_bytes": 609039,
+    "s8_header_bytes": 268412,
+    "source_low_payload_bytes": 8945664,
+    "logical_uniform_native9_payload_and_scale_bytes": 10219520,
+    "logical_mixed_native8_9_payload_scale_mode_bytes": 10072064,
+    "logical_symmetric8_payload_and_scale_bytes": 9101312,
+    "logical_zero_point8_payload_and_scale_z_bytes": 9140224,
+    "logical_fp8_payload_and_fp32_scale_bytes": 9101312,
+    "projected_full9_active_encoding_visits": 7454720,
+    "projected_s8_active_encoding_visits": 11316096,
+    "relative_source_l2": {
+      "symmetric8": 0.010824271537125585,
+      "symmetric9": 0.0054327826831531,
+      "adaptive9-s8": 0.006080560360769666,
+      "zero-point8": 0.008681179860477992,
+      "fp8-e4m3-pot": 0.02659005256107571
+    },
+    "cohort": "sana-dc-ae-post-f2/input1"
+  },
+  {
+    "source_rows": 9216,
+    "source_values": 2359296,
+    "active_rows": 9216,
+    "selected_fine_rows": 717,
+    "full9_overflow_values": 241352,
+    "full9_header_bytes": 261157,
+    "s8_header_bytes": 49474,
+    "source_low_payload_bytes": 2359296,
+    "logical_uniform_native9_payload_and_scale_bytes": 2691072,
+    "logical_mixed_native8_9_payload_scale_mode_bytes": 2700288,
+    "logical_symmetric8_payload_and_scale_bytes": 2396160,
+    "logical_zero_point8_payload_and_scale_z_bytes": 2405376,
+    "logical_fp8_payload_and_fp32_scale_bytes": 2396160,
+    "projected_full9_active_encoding_visits": 2359296,
+    "projected_s8_active_encoding_visits": 4535040,
+    "relative_source_l2": {
+      "symmetric8": 0.00838394285871159,
+      "symmetric9": 0.00417735675820052,
+      "adaptive9-s8": 0.007614020267906118,
+      "zero-point8": 0.007468709094631933,
+      "fp8-e4m3-pot": 0.026684698970107983
+    },
+    "cohort": "ltx-denoiser-projection/self_attention_out"
+  },
+  {
+    "source_rows": 36864,
+    "source_values": 9437184,
+    "active_rows": 36864,
+    "selected_fine_rows": 33091,
+    "full9_overflow_values": 165122,
+    "full9_header_bytes": 347498,
+    "s8_header_bytes": 299225,
+    "source_low_payload_bytes": 9437184,
+    "logical_uniform_native9_payload_and_scale_bytes": 10764288,
+    "logical_mixed_native8_9_payload_scale_mode_bytes": 10801152,
+    "logical_symmetric8_payload_and_scale_bytes": 9584640,
+    "logical_zero_point8_payload_and_scale_z_bytes": 9621504,
+    "logical_fp8_payload_and_fp32_scale_bytes": 9584640,
+    "projected_full9_active_encoding_visits": 9437184,
+    "projected_s8_active_encoding_visits": 10403072,
+    "relative_source_l2": {
+      "symmetric8": 0.017187222532359495,
+      "symmetric9": 0.008848781517974122,
+      "adaptive9-s8": 0.009257282124762999,
+      "zero-point8": 0.00963906770160451,
+      "fp8-e4m3-pot": 0.0268938735847339
+    },
+    "cohort": "ltx-denoiser-projection/ffn_last"
+  }
+]
