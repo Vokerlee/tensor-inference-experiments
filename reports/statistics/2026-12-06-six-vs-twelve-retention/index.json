@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "raw-retention-six-vs-twelve-20261206/report.json",
+      "archive": "raw-retention-six-vs-twelve-20261206/report.json.gz",
+      "source_sha256": "4f21a60d34e855077f082e993b409d9a86da13e2b31fb8ecce7b5a8ffd2b39d2",
+      "payload_sha256": "4f21a60d34e855077f082e993b409d9a86da13e2b31fb8ecce7b5a8ffd2b39d2",
+      "archive_sha256": "e52b86c3a6b9f8ca1295a046f6210f9b5d15307592aec88cd7b38a20c095053e",
+      "source_bytes": 351405,
+      "payload_bytes": 351405,
+      "archive_bytes": 8099,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "ebe5250fa4c976a60f6fc4195bec7f01f0a6d0b9",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
