@@ -11,7 +11,9 @@ import struct
 from context_source_replay_audit import expected_requests
 
 
-def audit(plan, config, result):
+def audit(plan, config, result, *, source_cell_padding=0):
+    assert type(source_cell_padding) is int and source_cell_padding in (0, 1)
+    assert not source_cell_padding or plan["packing"] == 1
     banks, depth = config["banks"], config["source_rows"]
     capacity = config["words"]
     rows = capacity // banks
@@ -23,19 +25,24 @@ def audit(plan, config, result):
         * (plan["channels"] // 128)
         * (128 // plan["packing"] + int(plan["packing"] == 2))
     )
-    assert source_words <= banks * depth
+    storage_words = source_words + (source_words // 128) * source_cell_padding
+    assert storage_words <= banks * depth
     tags = {}
     request_hash, witness = hashlib.sha256(), hashlib.sha256()
     count = headers = probes = reads = fills = hits = deliveries = service = maximum = (
         largest
     ) = 0
+    no_cache_steps = 0
     for descriptor, words in expected_requests(plan):
         request_hash.update(struct.pack("<5i", *descriptor, len(words)))
         request_hash.update(struct.pack("<" + "I" * len(words), *words))
         queues = defaultdict(deque)
         for word in words:
-            queues[word % banks].append(word)
+            cell, lane = divmod(word, 128)
+            physical = cell * (128 + source_cell_padding) + lane
+            queues[physical % banks].append(word)
         original_lengths = {bank: len(q) for bank, q in queues.items()}
+        no_cache_steps += max(original_lengths.values())
         states = {bank: "probe" for bank in queues}
         fetched = {}
         outcomes = {bank: bytearray() for bank in queues}
@@ -50,7 +57,9 @@ def audit(plan, config, result):
             used_delivery = set()
             for bank in list(states):
                 word = queues[bank][0]
-                source_row = word // banks
+                cell, lane = divmod(word, 128)
+                physical = cell * (128 + source_cell_padding) + lane
+                source_row = physical // banks
                 slot = source_row % rows
                 tag = source_row // rows
                 key = bank, slot
@@ -71,7 +80,12 @@ def audit(plan, config, result):
                         states[bank] = "fetch"
                 elif state == "fetch":
                     assert bank not in used_source and bank not in fetched
-                    assert source_row < depth and source_row * banks + bank == word
+                    assert source_row < depth and source_row * banks + bank == physical
+                    stored_cell, stored_lane = divmod(
+                        physical, 128 + source_cell_padding
+                    )
+                    assert stored_lane < 128
+                    assert stored_cell * 128 + stored_lane == word
                     used_source.add(bank)
                     fetched[bank] = word
                     reads += 1
@@ -133,6 +147,12 @@ def audit(plan, config, result):
         source_payload_bytes=2 * source_words,
         contains_target_cycles_or_energy=False,
     )
+    if source_cell_padding:
+        expected.update(
+            source_cell_padding_words=source_cell_padding,
+            source_storage_bytes=2 * storage_words,
+            no_cache_source_service_phases=no_cache_steps,
+        )
     assert result == expected, {
         k: (result.get(k), v) for k, v in expected.items() if result.get(k) != v
     }
