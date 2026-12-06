@@ -1,0 +1,29 @@
+{
+  "status": "complete",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "-p",
+    "MemoryMax=1000M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/audit_joint_producer_winograd.py",
+    "--source",
+    "results/joint-producer-schedules-20261206/report.json",
+    "--output",
+    "results/joint-producer-schedules-audit-20261206"
+  ],
+  "started": 1796572283.817337,
+  "source": "c96b194b13906b6e3b3792d0b3583e0181734897",
+  "log": "joint-producer-schedules-audit.log",
+  "returncode": 0,
+  "finished": 1796572284.474938
+}
