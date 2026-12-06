@@ -67,14 +67,30 @@ def main():
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--stream-proof", type=Path, required=True)
     parser.add_argument("--limit-operators", type=int, default=48)
+    parser.add_argument("--zero-aware-headers", action="store_true")
+    parser.add_argument("--reference-composition", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if not 1 <= args.limit_operators <= 48:
         parser.error("a bounded 1..48 operator prefix is required")
+    if args.zero_aware_headers != (args.reference_composition is not None):
+        parser.error("zero-aware headers require the matched old composition report")
     disk_guard()
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
-    provenance = source_provenance(ROOT, SOURCES)
+    provenance = source_provenance(
+        ROOT,
+        (*SOURCES, "producer_zero_headers.py") if args.zero_aware_headers else SOURCES,
+    )
+    reference = None
+    if args.reference_composition is not None:
+        reference = bound_report(
+            args.reference_composition, digest(args.reference_composition)
+        )
+        assert (
+            reference["full_48_operator_coverage"] and len(reference["operators"]) == 48
+        )
+        assert reference["settings"].get("zero_aware_headers", False) is False
     source = bound_report(args.source, digest(args.source))
     stream = bound_report(args.stream_proof, digest(args.stream_proof))
     producer = bound_report(
@@ -106,6 +122,7 @@ def main():
             device="cpu",
             dtype="actual INT8/INT32 dots -> row-paired FP32 -> source POT scale -> prepared W8 scale -> online inverse",
             threads=2,
+            zero_aware_headers=args.zero_aware_headers,
         ),
         operators=[],
         limitations=[
@@ -117,6 +134,19 @@ def main():
             "INT8 K256/N128 is a proposed numerical receiver geometry, not a confirmed native target datatype. No port change, native low-bit throughput or physical energy is measured; CPU execution duration is not hardware time.",
         ],
     )
+    if reference is not None:
+        report.update(
+            reference_composition=str(
+                args.reference_composition.resolve().relative_to(ROOT)
+            ),
+            reference_composition_sha256=digest(args.reference_composition),
+        )
+        report["limitations"].extend(
+            [
+                "ZERO=-32768 is a new reserved I16 header symbol, not a feature silently assumed in the old format. It is emitted from the already computed current-cell maximum, without a second source-code reduction. Old semantic I32 grid metadata remains only for numerical comparison.",
+                "Metadata-only acquisition removes the empty-cell code scan, not source reads used by the transform or offline domain/provenance validation. Physical writer/packing/header delivery and queue costs remain separate; no energy gain is established.",
+            ]
+        )
     for index, (identity, arrays, weight, bias) in enumerate(
         operators(ROOT, work_path)
     ):
@@ -124,10 +154,38 @@ def main():
             break
         old, old_stream = source["operators"][index], stream["operators"][index]
         assert all(old[key] == old_stream[key] == identity[key] for key in IDENTITY)
-        grid = quantize(
-            torch.from_numpy(arrays["patches"]), group=128, spatial=1, bits=8
-        )
-        result = replay(grid, weight, bias)
+        header_provider, header_record = None, None
+        if args.zero_aware_headers:
+            from producer_zero_headers import (
+                MetadataHeaders,
+                ZERO,
+                quantize as tagged_quantize,
+            )
+
+            tagged = tagged_quantize(torch.from_numpy(arrays["patches"]))
+            grid = tagged.grid
+            original_grid = producer["operators"][index]["producer"]
+            assert array_identity(grid.codes.numpy()) == original_grid["producer_codes"]
+            assert (
+                array_identity(grid.exponents.numpy())
+                == original_grid["producer_exponents"]
+            )
+            header_provider = MetadataHeaders(tagged.headers.numpy(), grid.shape[1])
+            header_record = dict(
+                format="signed-I16 bounded-POT-exponent-or-ZERO-minus32768",
+                tagged_metadata=array_identity(tagged.headers.numpy()),
+                metadata_payload_bytes=tagged.headers.numel() * 2,
+                old_declared_i16_payload_bytes=grid.exponents.numel() * 2,
+                empty_source_cells=int((tagged.headers == ZERO).sum()),
+                total_source_cells=tagged.headers.numel(),
+                codes=array_identity(grid.codes.numpy()),
+                semantic_exponents=array_identity(grid.exponents.numpy()),
+            )
+        else:
+            grid = quantize(
+                torch.from_numpy(arrays["patches"]), group=128, spatial=1, bits=8
+            )
+        result = replay(grid, weight, bias, header_provider=header_provider)
         baseline = next(c for c in old["cases"] if c["key"] == "column-scatter")
         assert array_identity(result.output) == baseline["output_identity"]
         metrics, _ = error_record(result.output, arrays["reference_fp64"])
@@ -160,6 +218,21 @@ def main():
             assert row["issued_vectors"] == original["issued_vectors"]
         assert not expected
         assert result.work["issued_vectors"] == old["work"]["issued_vectors"]
+        if reference is not None:
+            matched = reference["operators"][index]
+            assert all(matched[key] == identity[key] for key in IDENTITY)
+            assert (
+                result.partials == matched["partials"]
+                and result.panels == matched["panels"]
+            )
+            for key, value in matched["work"].items():
+                assert result.work[key] == (
+                    0 if key == "source_header_values_examined" else value
+                )
+            assert (
+                header_record["metadata_payload_bytes"]
+                == header_record["old_declared_i16_payload_bytes"]
+            )
         report["operators"].append(
             dict(
                 **identity,
@@ -169,6 +242,7 @@ def main():
                 panels=result.panels,
                 work=result.work,
                 output_values_checked=result.output.size,
+                zero_header_source=header_record,
             )
         )
         save_report(output / "report.json", report)
