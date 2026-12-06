@@ -1,0 +1,32 @@
+{
+  "source": "285874f97250c3d7fa6cae19a942038d261c3f16",
+  "status": "complete",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "-p",
+    "MemoryMax=1000M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "HF_HUB_OFFLINE=1",
+    "HF_DATASETS_OFFLINE=1",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/audit_producer_column_receiver.py",
+    "--source",
+    "results/producer-column-full48-20261206/report.json",
+    "--output",
+    "results/producer-column-audit-20261206"
+  ],
+  "started": 1796577632.1842558,
+  "log": "producer-column-audit.log",
+  "output": "results/producer-column-audit-20261206",
+  "returncode": 0,
+  "finished": 1796577633.4907267
+}

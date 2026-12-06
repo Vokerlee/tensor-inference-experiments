@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "producer-column-audit-20261206/command-state.json",
+      "archive": "producer-column-audit-20261206/command-state.json",
+      "bytes": 769,
+      "sha256": "58112e32b86e364e610ec520fdae1fa7410a86c025be0cd2125069143b06ba3b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-column-audit-20261206/run.log",
+      "archive": "producer-column-audit-20261206/run.log",
+      "bytes": 3514,
+      "sha256": "0c9274478383a5075fa641c2a6ebe65a82aba7627a4fbeea81c3928d214f38aa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-column-full48-20261206/command-state.json",
+      "archive": "producer-column-full48-20261206/command-state.json",
+      "bytes": 1037,
+      "sha256": "d31bb0e033036b70d0912fec0081223b2efe30dc5b3c738d60fed1cda48bd260",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-column-full48-20261206/run.log",
+      "archive": "producer-column-full48-20261206/run.log",
+      "bytes": 2823,
+      "sha256": "3c321bbe459922c6427f716c73ed1127c2cda9a4ec1fb29275c2ec88abea68c2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-column-full48-20261206/summary.json",
+      "archive": "producer-column-full48-20261206/summary.json",
+      "bytes": 6477,
+      "sha256": "31439a923d7b0bbd2933fcf71d0b317517659cca170301fe30f03a7744e74b53",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-column-full48-20261206/summary.py",
+      "archive": "producer-column-full48-20261206/summary.py",
+      "bytes": 1708,
+      "sha256": "f654e86bcb634899fc9da227ff7734c2157d9c783856d136cd01d3aaa523c7f0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-column-pilot-20261206/command-state.json",
+      "archive": "producer-column-pilot-20261206/command-state.json",
+      "bytes": 1069,
+      "sha256": "2335a3e0b88661836306d9e71943891aa7bb080437fd58c1a466eac9a30d5cd7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-column-pilot-20261206/run.log",
+      "archive": "producer-column-pilot-20261206/run.log",
+      "bytes": 57,
+      "sha256": "1c9bcb9b4af6a1638bb4773802e6f11f7309e9a2944d18aa1b219d50cdfac4c6",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
