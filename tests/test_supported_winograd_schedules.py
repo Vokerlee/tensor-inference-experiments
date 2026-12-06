@@ -102,3 +102,63 @@ def test_declared_zero_elision_has_explicit_conservative_and_pruned_work(mode):
     if mode == "producer-column":
         assert row["frontend_retained_values_written"] == 12 * 16 * 128
         assert row["frontend_retained_values_read"] == 18 * 16 * 128
+
+
+@pytest.mark.parametrize(
+    "mode", ["raw-column", "raw-stream", "producer-stream", "producer-column"]
+)
+@pytest.mark.parametrize("pruned", [False, True])
+def test_independent_lifted_audit_rejects_unpaid_state_and_inactive_work(mode, pruned):
+    from copy import deepcopy
+    from supported_winograd_audit import audit_row
+
+    p = Policy(frontend="column" if mode == "raw-column" else "stream", cache="mru")
+    profile = frontier(
+        Shape(7, 9, 512, 256),
+        p,
+        mode,
+        active_planes=NEAREST,
+        elide_inactive_frontend=pruned,
+    )
+    for row in profile["frontier"]:
+        row["weight_replay"] = audit_weight_trace(
+            row, p, weight_contract(Shape(7, 9, 512, 256), p)
+        )
+        audit_row(profile, row)
+        for key in (
+            "synthetic_zero_retirement_fp32_bytes",
+            "frontend_retained_write_bytes",
+            "array_program_code_bytes",
+        ):
+            changed = deepcopy(row)
+            changed[key] += 1
+            with pytest.raises(AssertionError):
+                audit_row(profile, changed)
+        if mode == "producer-column":
+            changed = deepcopy(row)
+            changed["arguments"].pop("producer_column_cache")
+            with pytest.raises(AssertionError):
+                audit_row(profile, changed)
+
+
+@pytest.mark.parametrize(
+    "mode", ["raw-column", "raw-stream", "producer-stream", "producer-column"]
+)
+def test_audit_covers_real_capacity_pressure_and_repeated_weight_fetches(mode):
+    from supported_winograd_audit import audit_row
+
+    p = Policy(frontend="column" if mode == "raw-column" else "stream", cache="mru")
+    shape = Shape(9, 11, 512, 256)
+    profile = frontier(
+        shape,
+        p,
+        mode,
+        active_planes=NEAREST,
+        argument_budget=98304,
+        elide_inactive_frontend=True,
+    )
+    assert profile["frontier"]
+    for row in profile["frontier"]:
+        row["weight_replay"] = audit_weight_trace(row, p, weight_contract(shape, p))
+        audit_row(profile, row)
+        assert row["cache_slots"] < row["distinct_contexts_per_phase"]
