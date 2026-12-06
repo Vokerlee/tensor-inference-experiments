@@ -107,3 +107,20 @@ def test_clipped_small_codebook_would_break_the_guarantee():
     x = np.array([[16]], np.float32)
     codes = fp4_codes(carrier_encode(x, np.zeros(1, np.int16)), np.ones(1, np.int8))
     assert codes.item() == 12 and np.rint(x.item() / 8) * 8 == 16
+
+
+def test_source_observer_preserves_old_controls_and_adds_range_rule():
+    from microscale_source_observer import observe
+
+    x = np.arange(2 * 3 * 37, dtype=np.float32).reshape(2, 3, 37) / 19
+    cases = ("uniform5", "linear5", "integer-fp4-m10")
+    old, old_arrays = observe(x, policies=cases)
+    new, arrays = observe(x, policies=(*cases, module.POLICY), encoder=module.encode)
+    for name in cases:
+        assert old["cases"][name] == new["cases"][name]
+        np.testing.assert_array_equal(
+            old_arrays[name + "_error_squared"], arrays[name + "_error_squared"]
+        )
+    assert np.all(
+        arrays[module.POLICY + "_error_squared"] <= arrays["uniform5_error_squared"]
+    )
