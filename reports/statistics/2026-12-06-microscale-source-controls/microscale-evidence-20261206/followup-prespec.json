@@ -1,0 +1,15 @@
+{
+  "pilot_status": "complete",
+  "pilot_source": "8ec4b8b6120911b6e0f0a514a2115693a20a5652",
+  "followup": "same seven cases, same parameters,100 existing images at offset30",
+  "reason": "G32 lowers pilot mean logit error but worsens prediction agreement and source layout bytes; actual100task gate needed before further variants",
+  "pilot_shared_legacy_logit_values": 50000,
+  "legacy_cases": [
+    "native",
+    "weights8",
+    "uniform8",
+    "uniform6",
+    "uniform5"
+  ],
+  "limitations": "Not a new untouched dataset; no label-guided policy tuning or claimed energy."
+}

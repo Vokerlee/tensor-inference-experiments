@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "linear-five-paired-audit-20261206/run.log",
+      "archive": "linear-five-paired-audit-20261206/run.log",
+      "bytes": 1565,
+      "kind": "supplement",
+      "sha256": "fc441b49b13ddc7ed9332d9461e395828e2dd6fc21ae28cdf96729ee9a19ca12"
+    },
+    {
+      "source": "linear-five-pilot-20261206/logits.npz",
+      "archive": "linear-five-pilot-20261206/logits.npz",
+      "bytes": 75066,
+      "kind": "referenced-array",
+      "sha256": "ec0a6bf19f636ce63f8766e80b920995f2ad947e5875e772bd4100cca1b57d58"
+    },
+    {
+      "source": "linear-five-pilot-20261206/run.log",
+      "archive": "linear-five-pilot-20261206/run.log",
+      "bytes": 547,
+      "kind": "supplement",
+      "sha256": "ff16a7ddd717cc6ae7e8c6e301fc1d13ac64ac7a9915a987319b9e3e582ce803"
+    },
+    {
+      "source": "linear-five100-20261206/logits.npz",
+      "archive": "linear-five100-20261206/logits.npz",
+      "bytes": 744594,
+      "kind": "referenced-array",
+      "sha256": "094f483d1c62c84885e75a1971d518cdd364c7aea0f0ef21aadbd7d6db1728ab"
+    },
+    {
+      "source": "linear-five100-20261206/run.log",
+      "archive": "linear-five100-20261206/run.log",
+      "bytes": 2329,
+      "kind": "supplement",
+      "sha256": "7e84e777a18e12e46357628da52783647ba4a643ed73d5186f1d4bfc6a6af990"
+    },
+    {
+      "source": "microscale-evidence-20261206/combined-summary.json",
+      "archive": "microscale-evidence-20261206/combined-summary.json",
+      "bytes": 31780,
+      "kind": "supplement",
+      "sha256": "2b7ead670a544a05d1616d14b7f31fb18caacd381ff8bceba3341c3f82dd7195"
+    },
+    {
+      "source": "microscale-evidence-20261206/followup-prespec.json",
+      "archive": "microscale-evidence-20261206/followup-prespec.json",
+      "bytes": 580,
+      "kind": "supplement",
+      "sha256": "7c113033715d051c56886ce4094351304b6766d8989be5c4710de2c190571a7f"
+    },
+    {
+      "source": "microscale-evidence-20261206/matched-parent-controls.json",
+      "archive": "microscale-evidence-20261206/matched-parent-controls.json",
+      "bytes": 1386,
+      "kind": "supplement",
+      "sha256": "a72cf2603dfcd5ce6db4a37efd940e525887efa743bfbaa730f5041cf7f7d41d"
+    },
+    {
+      "source": "microscale-paired-audit-20261206/run.log",
+      "archive": "microscale-paired-audit-20261206/run.log",
+      "bytes": 1591,
+      "kind": "supplement",
+      "sha256": "0f2298c6aff2e5c7d2fb2e97f63f088b9c8fde28cdf9f028f0ef64a3dd02d287"
+    },
+    {
+      "source": "microscale-vision-pilot-20261206/logits.npz",
+      "archive": "microscale-vision-pilot-20261206/logits.npz",
+      "bytes": 262208,
+      "kind": "referenced-array",
+      "sha256": "993fea4d56db2e48efab6db4a4ba79e97c0f140b84fa13e4f882839d7ab11e63"
+    },
+    {
+      "source": "microscale-vision-pilot-20261206/run.log",
+      "archive": "microscale-vision-pilot-20261206/run.log",
+      "bytes": 2019,
+      "kind": "supplement",
+      "sha256": "2ccbc4a174f924357bfffe4614d266ff10f089286b66a886fea65c5343b55833"
+    },
+    {
+      "source": "microscale-vision-pilot-audit-20261206/run.log",
+      "archive": "microscale-vision-pilot-audit-20261206/run.log",
+      "bytes": 1211,
+      "kind": "supplement",
+      "sha256": "8555823b510f015b12373db592a667626020659ab0f3948320e5f730ab217335"
+    },
+    {
+      "source": "microscale-vision100-20261206/logits.npz",
+      "archive": "microscale-vision100-20261206/logits.npz",
+      "bytes": 2605482,
+      "kind": "referenced-array",
+      "sha256": "ad2a5f8b34d1e85b3c5fbe774eb9db51b18efab1babd0754ff873a3ac0bba4ea"
+    },
+    {
+      "source": "microscale-vision100-20261206/run.log",
+      "archive": "microscale-vision100-20261206/run.log",
+      "bytes": 8377,
+      "kind": "supplement",
+      "sha256": "51fe2419abdda4ea2c7bf1b03c9daa37aeb6ab42b4d4496498b533ec0b76f224"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
