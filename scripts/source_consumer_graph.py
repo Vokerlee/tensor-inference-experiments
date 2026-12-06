@@ -116,6 +116,15 @@ def selected_plan(decoder, names):
         )
         # All consumers of a patched writer must themselves be selected.
         if row["writer_eligible"]:
+            calls = [
+                node
+                for node in plans[parent]["nodes"]
+                if node["operation"] == "call_module"
+                and node["target"] == row["source_target"]
+            ]
+            if len(calls) != 1:
+                row.update(writer_eligible=False, writer_target=None)
+        if row["writer_eligible"]:
             source = row["source_node"]
             consumers = [
                 parent + "." + r["target"]

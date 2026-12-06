@@ -10,9 +10,14 @@ from array_evidence_audit import array_identity
 from producer_batch_receiver import prepare, replay as producer_replay
 from producer_dynamic_headroom import MODES, Provider
 from producer_fixed_headroom import provider
-from producer_owned_activation import OwnedActivation, input_statistics as observe_input
+from producer_owned_activation import (
+    OwnedActivation,
+    input_statistics as observe_input,
+    own,
+)
 from producer_zero_headers import quantize
 from raw_batch_receiver import replay as raw_replay
+from source_consumer_graph import selected_plan
 
 
 @torch.inference_mode()
@@ -131,8 +136,16 @@ def modified(
     progress=None,
     headroom=6,
     observer="fixed",
-    tolerance_bits=5
+    tolerance_bits=5,
+    route_policy="all",
+    source_placement="consumer",
+    graph_records=None
 ):
+    if route_policy not in ("all", "eligible", "shared") or source_placement not in (
+        "consumer",
+        "writer",
+    ):
+        raise ValueError("explicit graph route and source placement required")
     layers = {name: decoder.get_submodule(name) for name in names}
     for layer in layers.values():
         if (
@@ -146,6 +159,37 @@ def modified(
                 "selected layers must be dense stride-one padded3x3 convolutions"
             )
     originals = {name: layer.forward for name, layer in layers.items()}
+    modes = {name: mode for name in names}
+    plan = None
+    if mode == "producer-pre8" and (
+        route_policy != "all" or source_placement == "writer"
+    ):
+        plan = selected_plan(decoder, names)
+        for name, row in plan["layers"].items():
+            selected = route_policy == "all" or (
+                row["writer_eligible"]
+                if route_policy == "eligible"
+                else not row["writer_eligible"]
+            )
+            modes[name] = "producer-pre8" if selected else "raw-post8"
+        if graph_records is not None:
+            graph_records.append(plan)
+    writers = {}
+    if mode == "producer-pre8" and source_placement == "writer":
+        for name, row in plan["layers"].items():
+            if row["writer_eligible"] and modes[name] == "producer-pre8":
+                writers[row["writer_target"]] = decoder.get_submodule(
+                    row["writer_target"]
+                )
+        if not writers:
+            raise ValueError("no graph-compatible producer writer selected")
+    writer_originals = {name: module.forward for name, module in writers.items()}
+
+    def writer_forward(original):
+        def forward(*args, **kwargs):
+            return own(original(*args, **kwargs))
+
+        return forward
 
     def replacement(name, layer):
         def forward(values):
@@ -161,7 +205,7 @@ def modified(
                 values,
                 weight,
                 bias,
-                mode=mode,
+                mode=modes[name],
                 regions_per_batch=regions_per_batch,
                 source_records=source_records,
                 headroom=headroom,
@@ -171,6 +215,15 @@ def modified(
             records.append(
                 dict(
                     layer=name,
+                    source_mode=modes[name],
+                    source_storage=(
+                        values.storage()
+                        if isinstance(values, OwnedActivation)
+                        else dict(
+                            retained_input_bf16_bytes=2 * values.numel(),
+                            scope="ordinary BF16 input; local feeder temporaries excluded",
+                        )
+                    ),
                     input_shape=list(values.shape),
                     output_shape=list(result.shape),
                     work=work,
@@ -185,9 +238,13 @@ def modified(
         return forward
 
     try:
+        for name, module in writers.items():
+            module.forward = writer_forward(writer_originals[name])
         for name, layer in layers.items():
             layer.forward = replacement(name, layer)
         yield
     finally:
+        for name, module in writers.items():
+            module.forward = writer_originals[name]
         for name, layer in layers.items():
             layer.forward = originals[name]

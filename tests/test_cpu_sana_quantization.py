@@ -189,3 +189,76 @@ def test_owned_source_preserves_convolution_bits_work_and_gathered_codes(
         assert a["raw_patch_identity"] is None
     with pytest.raises(ValueError, match="no hidden BF16"):
         convolution(encoded, weights, mode="raw-post8")
+
+
+@pytest.mark.parametrize("observer", ("fixed", "exponent-only"))
+def test_owned_writer_preserves_complete_residual_block_and_restores_forwards(observer):
+    from diffusers.models.autoencoders.autoencoder_dc import ResBlock
+
+    model = torch.nn.Module()
+    model.block = (
+        ResBlock(128, 128, norm_type="rms_norm", act_fn="silu").bfloat16().eval()
+    )
+    values = torch.randn(1, 128, 8, 8).bfloat16()
+    names = ["block.conv1", "block.conv2"]
+    reference_records = []
+    with torch.inference_mode(), modified(
+        model,
+        names,
+        reference_records,
+        mode="producer-pre8",
+        observer=observer,
+        tolerance_bits=4,
+    ):
+        expected = model.block(values)
+    original = model.block.nonlinearity.forward
+    records = []
+    graphs = []
+    with torch.inference_mode(), modified(
+        model,
+        names,
+        records,
+        mode="producer-pre8",
+        observer=observer,
+        tolerance_bits=4,
+        source_placement="writer",
+        graph_records=graphs,
+    ):
+        actual = model.block(values)
+    assert torch.equal(actual.view(torch.int16), expected.view(torch.int16))
+    for a, b in zip(records, reference_records, strict=True):
+        assert a["work"] == b["work"] and a["input_statistics"] == b["input_statistics"]
+    assert records[1]["source_storage"]["stored_full_input_bf16_values"] == 0
+    assert records[1]["source_storage"]["stored_global_i32_exponent_values"] == 0
+    assert model.block.nonlinearity.forward == original
+    assert graphs[0]["layers"]["block.conv2"]["writer_eligible"]
+    with pytest.raises(RuntimeError, match="stop"):
+        with modified(
+            model, names, [], mode="producer-pre8", source_placement="writer"
+        ):
+            raise RuntimeError("stop")
+    assert model.block.nonlinearity.forward == original
+
+
+def test_graph_routes_select_the_visible_matrix_only_source_and_opposite_control():
+    from diffusers.models.autoencoders.autoencoder_dc import ResBlock
+
+    model = torch.nn.Module()
+    model.block = (
+        ResBlock(128, 128, norm_type="rms_norm", act_fn="silu").bfloat16().eval()
+    )
+    values = torch.randn(1, 128, 4, 4).bfloat16()
+    for policy, modes in [
+        ("eligible", ["raw-post8", "producer-pre8"]),
+        ("shared", ["producer-pre8", "raw-post8"]),
+    ]:
+        records = []
+        with torch.inference_mode(), modified(
+            model,
+            ["block.conv1", "block.conv2"],
+            records,
+            mode="producer-pre8",
+            route_policy=policy,
+        ):
+            model.block(values)
+        assert [r["source_mode"] for r in records] == modes
