@@ -1,0 +1,26 @@
+[
+  {
+    "campaign": "lattice-format-pilot-v2-20261206",
+    "parent": "integer-micro-pilot-20261206",
+    "parent_sha256": "f6cf20833698a5e21b315f277b0b3286af96bb47a1f7c9d5563020780ad48abd",
+    "linear_parent": "linear-five-pilot-20261206",
+    "linear_parent_sha256": "d8c81ec5e3b0e2cfe85e9aaaac10a98af533ea4e7729885b3b1bb2fcd5d7c7b1",
+    "same_inputs_weights_checkpoint_native": true
+  },
+  {
+    "campaign": "lattice-format100-20261206",
+    "parent": "integer-micro100-20261206",
+    "parent_sha256": "944984662d4dfdcbf289b9a2a6a3ac55a98dd7260d463fa305f4da5d15c80929",
+    "linear_parent": "linear-five100-20261206",
+    "linear_parent_sha256": "dc426f861a4598a56a14e10e5751ba054fc5187948ce1ee1e481694e0219c008",
+    "same_inputs_weights_checkpoint_native": true
+  },
+  {
+    "campaign": "lattice-format-followup100-20261206",
+    "parent": "integer-micro-followup100-20261206",
+    "parent_sha256": "e0159410070097d1582c5fb8f065382fce0e57b99e9c76f54580204fbd8ac1ac",
+    "linear_parent": "integer-micro-followup100-20261206",
+    "linear_parent_sha256": "e0159410070097d1582c5fb8f065382fce0e57b99e9c76f54580204fbd8ac1ac",
+    "same_inputs_weights_checkpoint_native": true
+  }
+]

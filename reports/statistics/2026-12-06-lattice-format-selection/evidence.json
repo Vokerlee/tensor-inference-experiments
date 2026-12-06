@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "lattice-format-evidence-20261206/failed-harness-state.json",
+      "archive": "lattice-format-evidence-20261206/failed-harness-state.json",
+      "bytes": 875,
+      "kind": "supplement",
+      "sha256": "77b6e7c870b33bed3ba210547b814d985457bbe8d12531b8668ec44156d433d7"
+    },
+    {
+      "source": "lattice-format-evidence-20261206/matched-controls.json",
+      "archive": "lattice-format-evidence-20261206/matched-controls.json",
+      "bytes": 1187,
+      "kind": "supplement",
+      "sha256": "536cc216815938f78d62828d349cbf92250e0a28ae33ab7a8dfd58596b4d82b3"
+    },
+    {
+      "source": "lattice-format-evidence-20261206/queue.json",
+      "archive": "lattice-format-evidence-20261206/queue.json",
+      "bytes": 2434,
+      "kind": "supplement",
+      "sha256": "5374cbe3085ca2aa4179cc371a2da742a3784266282a7b9ab33f783437996f7d"
+    },
+    {
+      "source": "lattice-format-evidence-20261206/summary.json",
+      "archive": "lattice-format-evidence-20261206/summary.json",
+      "bytes": 44586,
+      "kind": "supplement",
+      "sha256": "771f1afb2837edd9946446f946a27c8e1020b9efa6b45cf60e32caa91e8fcf57"
+    },
+    {
+      "source": "lattice-format-followup100-20261206/logits.npz",
+      "archive": "lattice-format-followup100-20261206/logits.npz",
+      "bytes": 1116788,
+      "kind": "referenced-array",
+      "sha256": "09840d3fbe000e9a128ca7c217fc48330686f378573cf4a46a4eb1f23416a150"
+    },
+    {
+      "source": "lattice-format-followup100-20261206/run.log",
+      "archive": "lattice-format-followup100-20261206/run.log",
+      "bytes": 3693,
+      "kind": "supplement",
+      "sha256": "70aebf0341ea26c1a9a45cb9c0ab339f8c753cbc2240b68c327cb5eb3f86512a"
+    },
+    {
+      "source": "lattice-format-full-audit-20261206/run.log",
+      "archive": "lattice-format-full-audit-20261206/run.log",
+      "bytes": 1585,
+      "kind": "supplement",
+      "sha256": "773aab850387aef9be79d6759f6cc185e3528037868e9d1ee4e61d1c201125c0"
+    },
+    {
+      "source": "lattice-format-pilot-20261206/run.log",
+      "archive": "lattice-format-pilot-20261206/run.log",
+      "bytes": 8599,
+      "kind": "supplement",
+      "sha256": "85f2d5309db71a4fcaace7eec7745c68eae433a55f369e7fd60d76350fee0d05"
+    },
+    {
+      "source": "lattice-format-pilot-audit-20261206/run.log",
+      "archive": "lattice-format-pilot-audit-20261206/run.log",
+      "bytes": 1212,
+      "kind": "supplement",
+      "sha256": "72a4378f1d59d5b47d6508ac5330ed711cf02d7783926cd85587677ff393ee72"
+    },
+    {
+      "source": "lattice-format-pilot-v2-20261206/logits.npz",
+      "archive": "lattice-format-pilot-v2-20261206/logits.npz",
+      "bytes": 224824,
+      "kind": "referenced-array",
+      "sha256": "65f1f27773117d3ad3647cbdb3b29432eeb9bd82d003e1e7fcf96368ca6e6f09"
+    },
+    {
+      "source": "lattice-format-pilot-v2-20261206/run.log",
+      "archive": "lattice-format-pilot-v2-20261206/run.log",
+      "bytes": 1755,
+      "kind": "supplement",
+      "sha256": "2424624f5604ef318e0b6b73e474c00c8eb584736f4bd584e719998fe5db1156"
+    },
+    {
+      "source": "lattice-format100-20261206/logits.npz",
+      "archive": "lattice-format100-20261206/logits.npz",
+      "bytes": 1116755,
+      "kind": "referenced-array",
+      "sha256": "cd74d370f4400a403ae709fad0d6475dfc50fa3e3790852cca270c95a21cd0b7"
+    },
+    {
+      "source": "lattice-format100-20261206/run.log",
+      "archive": "lattice-format100-20261206/run.log",
+      "bytes": 3691,
+      "kind": "supplement",
+      "sha256": "10ba1b1fe20eafd5b889c6d37dae18799c4443e67eb89f1bb5428f82c71c5841"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
