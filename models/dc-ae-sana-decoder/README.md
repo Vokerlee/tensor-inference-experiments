@@ -935,3 +935,22 @@ physical-width saving. The non-monotone final error motivates matched local and
 propagated error measurements, without identifying cancellation from these
 outputs alone. Fixed settings, two conditions and small-resolution decoder-only
 results do not establish a general adaptive policy, task quality or energy gain.
+
+## Current-window source selection and consumer ownership — 2026-12-06
+
+[Fifteen complete comparisons](../../reports/2026-12-06-dynamic-headroom.md)
+now include current exponent-only, L1 and code-energy observers with globally
+fixed1/16 and1/32 additional-alignment tolerances. Exponent-only/1/32 uses
+1144868/1171328 vectors and PSNR57.859/50.531dB on the two256px conditions;
+fixed h6 uses1234728/1237660 and57.601/50.453dB. Raw A8 remains cheaper in matrix
+passes and dominates every producer variant on condition0's vector/image-MSE
+comparison. This is neither an energy frontier nor a task-quality guarantee.
+Thirteen saved-metadata audits independently replay150528 choices; fifteen
+saved-output audits separately verify quality and product multiplicities.
+
+The pinned Diffusers0.35.2 residual block retains its input for the final skip
+addition, while its SiLU output feeds conv2. Current experiments preserve BF16
+for that skip path. Compact feeder codes therefore do not establish removal of
+the original block input; global representation/release claims need explicit
+consumer and lifetime accounting. The observation follows the hash-bound library
+source retained in the CPU reference, not a measured alternative graph rewrite.
