@@ -954,3 +954,21 @@ for that skip path. Compact feeder codes therefore do not establish removal of
 the original block input; global representation/release claims need explicit
 consumer and lifetime accounting. The observation follows the hash-bound library
 source retained in the CPU reference, not a measured alternative graph rewrite.
+
+## Writer-owned source placement and mixed routes — 2026-12-07
+
+[Twenty-two complete comparisons](../../reports/2026-12-07-owned-source.md)
+include nine exact writer/consumer placement pairs: outputs, input diagnostics,
+gathered code/tag evidence and logical work remain identical. An eligible SiLU
+writer can return only I8 codes/I16 tags to conv2; the residual block input remains
+BF16 for its skip consumer. At512x64x64 the owned source retains2.03125MiB rather
+than4MiB, excluding encoder scratch and other graph state. It still cannot fit
+alone in2MiB arguments; original-size skip plus coded SiLU would require96.5MiB
+before weights. Neither byte reduction establishes whole-graph peak savings.
+
+On the second256px condition, exponent-only1/32 with producer input only for the
+shared-source convolution uses906136 vectors/50.498dB versus1171328/50.531dB for
+all-producer. That shared-only route has no writer-owned source; its work result
+cannot be combined with another route's storage reduction. Raw A8 remains better
+on both partial axes for condition0. Complete graphs, opposite routes, payloads
+and all54 saved-evidence audits are retained in the linked campaign.
