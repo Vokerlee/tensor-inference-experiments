@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "quarter-lattice-source-replay-20261206/run.log",
+      "archive": "quarter-lattice-source-replay-20261206/run.log",
+      "bytes": 262,
+      "kind": "supplement",
+      "sha256": "09e162d36de48032502740e2d879e675fe8bb90f55349ab27005bbed86f44f3c"
+    },
+    {
+      "source": "quarter-lattice-source-replay-20261206/summary.json",
+      "archive": "quarter-lattice-source-replay-20261206/summary.json",
+      "bytes": 349,
+      "kind": "supplement",
+      "sha256": "86f5e2b4997901bac21b7aac8bd50f5cfdb8ac086dc9c92371448f298f53069a"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
