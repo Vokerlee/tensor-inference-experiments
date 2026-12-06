@@ -60,7 +60,7 @@ def source_groups(root, entry):
     return groups
 
 
-def main():
+def main(*, observer=observe, cases=CASES, extra_sources=()):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--parent", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
@@ -72,7 +72,9 @@ def main():
     if parent["status"] != "complete" or len(parent["entries"]) != 336:
         raise ValueError("complete fixed48 SANA/288 LTX source parent required")
     historical_sources(ROOT, parent)
-    provenance = source_provenance(ROOT, SOURCES)
+    provenance = source_provenance(
+        ROOT, tuple(dict.fromkeys((*SOURCES, *extra_sources)))
+    )
     output = args.output.resolve()
     output.relative_to(ROOT)
     output.mkdir(parents=True, exist_ok=False)
@@ -82,19 +84,19 @@ def main():
         **provenance,
         parent_report=str(args.parent.resolve().relative_to(ROOT)),
         parent_report_sha256=digest(args.parent),
-        cases=list(CASES),
+        cases=list(cases),
         entries=[],
         limitations=[
             "Source-only matched-input errors and proposed layouts; no receiving products, complete changed-model task quality, hardware timing or energy.",
             "SANA uses existing post-F2 coefficients on two exploratory inputs; LTX uses four sampled BF16-exact rows per call at three steps of one old video trajectory. Their observation locations and distributions differ.",
-            "Seven fixed source controls, no fitted thresholds or activation calibration. Free FP32-scale G32 E2M1 is an explicit stronger format-quality control but does not generally fold into one INT8 K256 product. Its reconstruction uses the engine FP32 graph; other cases use ideal binary64 code*step decoding for error evaluation.",
+            "Fixed declared source controls, no fitted thresholds or activation calibration. Free FP32-scale G32 E2M1 is an explicit stronger format-quality control but does not generally fold into one INT8 K256 product. Its reconstruction uses the engine FP32 graph; other cases use ideal binary64 code*step decoding for error evaluation.",
             "Only source counters are retained; receiving fanout is not assumed. Byte inventories include declared code/scale headers but not physical transactions, retained-source ports, decoder bandwidth or N-panel multiplicity.",
         ],
     )
     for index, old in enumerate(parent["entries"]):
         summaries, saved = [], {}
         for g, source in enumerate(source_groups(ROOT, old)):
-            summary, arrays = observe(source)
+            summary, arrays = observer(source)
             summaries.append(summary)
             saved.update({f"g{g}_{name}": array for name, array in arrays.items()})
         path = output / f"source{index:04d}.npz"

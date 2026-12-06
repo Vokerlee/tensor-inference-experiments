@@ -19,7 +19,7 @@ RECEIVER_COUNTS = frozenset(
 )
 
 
-def observe(values):
+def observe(values, *, policies=CASES, encoder=encode):
     """Retain per-row ideal reconstruction SSE, identities and source inventories.
 
     All policies see identical FP32 [plane,row,K] values, K<=256. Floating-scale
@@ -41,7 +41,7 @@ def observe(values):
     energy = np.square(source).sum(axis=-1).reshape(shape)
     saved = {"reference_squared_energy": energy}
     cases = {}
-    for policy in CASES:
+    for policy in policies:
         if policy == FREE_FP4:
             padded = np.pad(rows, ((0, 0), (0, (-rows.shape[-1]) % 32)))
             decoded = selection.quantize_e2m1(torch.from_numpy(padded), 32).numpy()
@@ -58,7 +58,7 @@ def observe(values):
         else:
             # outputs=1 only satisfies the source encoder interface. No receiving
             # fanout is assumed; all resulting output-work counters are omitted.
-            result = encode(rows, outputs=1, policy=policy)
+            result = encoder(rows, outputs=1, policy=policy)
             if result.steps is None:
                 decoded = np.ldexp(
                     result.codes.astype(np.float64), result.exponents[..., None]
