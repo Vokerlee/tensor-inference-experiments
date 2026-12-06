@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from audit_adaptive_winograd_headroom import (
     accepts,
     bound_oracle,
+    check_summary,
     header_oracle,
     transform_and_count,
 )
@@ -71,3 +72,30 @@ def test_independent_transform_and_repeated_divisibility_count_match():
             ),
         ):
             np.testing.assert_array_equal(x, y)
+
+
+def test_summary_preserves_full_masked_reduction_order():
+    choice = np.array([[0, -1, 0, 0, -1, -1, -1, -1]], np.int8)
+    terms = np.array([[2.0**53, 1, 1, 1, 1, 1, 1, 1]], np.float64)
+    mask = choice >= 0
+    error = float(np.where(mask, terms, 0).sum())
+    assert error != float(terms[mask].sum())
+    norm = np.ones(choice.shape, np.float64)
+    saved = dict(
+        source_sse=np.broadcast_to(terms, (7, *terms.shape)),
+        digit_vectors=np.ones((7, *terms.shape), np.int32),
+    )
+    record = dict(
+        eligible_windows=3,
+        total_windows=8,
+        fallback_windows=5,
+        eligible_source_sse=error,
+        eligible_source_energy=3.0,
+        eligible_source_relative_l2=float(np.sqrt(error / 3)),
+        eligible_digit_vectors=3,
+        same_eligible_h6_vectors=3,
+        headroom_histogram={
+            str(h): 5 if h == -1 else 3 if h == 0 else 0 for h in range(-1, 7)
+        },
+    )
+    check_summary(record, choice, saved, norm)
