@@ -1,0 +1,64 @@
+from pathlib import Path
+import sys
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from audit_lowbit_extension_vision import check_inventory, check_metrics
+
+
+def test_changed_predictions_cannot_be_hidden_by_a_forged_agreement_count():
+    reference = np.array([[3, 1], [1, 3]], np.float32)
+    values = reference[:, ::-1].copy()
+    recorded = dict(
+        samples=2,
+        predictions=[1, 0],
+        top1_correct=0,
+        top1_reference_agreement=0,
+        logit_rmse=2,
+        logit_relative_l2=np.sqrt(0.8),
+    )
+    check_metrics(values, np.array([0, 1]), reference, recorded)
+    with pytest.raises(AssertionError):
+        check_metrics(
+            values,
+            np.array([0, 1]),
+            reference,
+            dict(recorded, top1_reference_agreement=2),
+        )
+
+
+def test_inventory_rejects_an_uncharged_padded_integer_output_width():
+    row = dict(
+        calls=3,
+        source_values=6 * 256,
+        range_values=6 * 256,
+        source_groups=6,
+        active_groups=6,
+        fine_groups=2,
+        mathematical_macs=6 * 256 * 5,
+        integer_group_products=6,
+        padded_integer_macs=6 * 256 * 128,
+        total_encoder_values=2560,
+        fine_encoder_values=1536,
+        coarse_encoder_values=1024,
+        virtual_sign_positions=2,
+        virtual_sign_product_opportunities=10,
+        diagnostic_nonzero_weight_repair_products=8,
+        proposed_source_layout_bytes=788,
+    )
+    case = dict(name="fixed8", layers={"layer": row}, totals=dict(row))
+    report = dict(
+        dataset=dict(manifest=[{}, {}, {}]),
+        settings=dict(selected_layers=["layer"]),
+        geometry=dict(
+            events=[
+                dict(layer="layer", input_shape=[1, 2, 256], output_shape=[1, 2, 5])
+            ]
+        ),
+    )
+    assert check_inventory(case, report) == 3
+    case["layers"]["layer"]["padded_integer_macs"] = 6 * 256 * 5
+    with pytest.raises(AssertionError):
+        check_inventory(case, report)
