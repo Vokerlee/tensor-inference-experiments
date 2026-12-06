@@ -756,3 +756,23 @@ variants are retained without copying checkpoints or full outputs. The two
 inputs remain development observations; neither target energy nor changed
 complete-network quality has been measured. Sparse additions, coarse offsets,
 failed fine-encoding trials and metadata traffic remain distinct obligations.
+
+## Single-pass sparse extension and its stronger controls — 6 December
+
+The [signless packet/product replay](../../reports/2026-12-06-sparse-sign-extension.md)
+preserves the earlier A9/S8 integer and final outputs on all 48 operators.
+Its restricted [-255, 255] codes need only overflow positions: correction
+polarity follows LOW. An actually serialized header uses 5–13 bytes per row,
+including the FP32 step. Every I8 product is repaired in its upper byte, and a
+separate byte parser/native-wide dot audit verifies all cases.
+
+Repeated padded data plus headers total 29.206/29.213 MB per input, about
+5.25%/5.36% below an explicitly packed mixed-native8/9 control with scale/mode
+headers. A native9 core consuming the same sparse packets has identical input
+traffic; a gated extra partial-product row can also implement the same arithmetic.
+Thus this is a stronger single-pass comparator, not evidence of a novel PE.
+
+Isolated transactions on a shared 256-byte interface require a second transfer
+for any nonempty header. Side-channel service or packing across rows, flag
+fanout, correction area/timing and fixed-source quality remain separate issues.
+No target energy, throughput gain or new quantization-quality result is claimed.
