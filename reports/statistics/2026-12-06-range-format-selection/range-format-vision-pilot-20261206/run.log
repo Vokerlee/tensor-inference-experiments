@@ -1,0 +1,12 @@
+{"case": "native", "completed": 10, "total": 10}
+{"case": "native", "metrics": {"samples": 10, "top1_correct": 7, "predictions": [210, 571, 482, 574, 569, 912, 701, 566, 442, 0], "top1_reference_agreement": 10, "logit_rmse": 0.0, "logit_relative_l2": 0.0}}
+{"case": "uniform5", "completed": 10, "total": 10}
+{"case": "uniform5", "metrics": {"samples": 10, "top1_correct": 7, "predictions": [210, 571, 482, 574, 569, 912, 701, 566, 442, 0], "top1_reference_agreement": 10, "logit_rmse": 0.2561427157404228, "logit_relative_l2": 0.2986359426345911}}
+{"case": "linear5", "completed": 10, "total": 10}
+{"case": "linear5", "metrics": {"samples": 10, "top1_correct": 7, "predictions": [210, 571, 482, 574, 569, 912, 701, 566, 442, 0], "top1_reference_agreement": 10, "logit_rmse": 0.16539372243442044, "logit_relative_l2": 0.1928319923612501}}
+{"case": "integer-fp4-m10", "completed": 10, "total": 10}
+{"case": "integer-fp4-m10", "metrics": {"samples": 10, "top1_correct": 7, "predictions": [210, 571, 482, 574, 569, 646, 701, 566, 442, 0], "top1_reference_agreement": 9, "logit_rmse": 0.14916288755181478, "logit_relative_l2": 0.1739085158106796}}
+{"case": "lattice-proxy", "completed": 10, "total": 10}
+{"case": "lattice-proxy", "metrics": {"samples": 10, "top1_correct": 7, "predictions": [210, 571, 482, 574, 569, 912, 701, 566, 442, 0], "top1_reference_agreement": 10, "logit_rmse": 0.1477481198989072, "logit_relative_l2": 0.17225904289705926}}
+{"case": "range-fp4-pot5", "completed": 10, "total": 10}
+{"case": "range-fp4-pot5", "metrics": {"samples": 10, "top1_correct": 7, "predictions": [210, 571, 482, 574, 569, 912, 701, 566, 442, 0], "top1_reference_agreement": 10, "logit_rmse": 0.18372335706611134, "logit_relative_l2": 0.21420245257738185}}
