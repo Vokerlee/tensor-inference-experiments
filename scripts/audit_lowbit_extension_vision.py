@@ -123,7 +123,26 @@ def check_inventory(case, report):
             row["total_encoder_values"]
             == row["fine_encoder_values"] + row["coarse_encoder_values"]
         )
-        assert 0 <= row["total_encoder_values"] <= 2 * m * k
+        lattice = case["name"] in ("lattice-proxy", "lattice-certified")
+        assert 0 <= row["total_encoder_values"] <= (3 if lattice else 2) * m * k
+        if lattice:
+            assert row["total_encoder_values"] == 3 * m * k
+            assert row["extra_fine_reference_values"] == m * k
+            assert row["direct_pot5_encoder_values"] == m * k
+            assert row["selector_integer_residual_subtractions"] == 2 * m * k
+            assert row["selector_small_square_lookups"] == 2 * m * k
+            assert row["selector_integer_absolute_differences"] == m * k
+            assert row["selector_integer_reduction_additions"] == 3 * m * (k - groups)
+            assert (
+                row["selector_group_comparisons"]
+                == row["source_mode_bytes"]
+                == m * groups
+            )
+            assert row["reference_padded_score_values"] == m * groups * 256
+            assert row["selected_fp4_groups"] == row["fine_groups"]
+            assert (
+                row["selected_fp4_groups"] + row["selected_pot5_groups"] == m * groups
+            )
         assert (
             0
             <= row["diagnostic_nonzero_weight_repair_products"]
