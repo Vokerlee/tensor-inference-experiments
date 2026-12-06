@@ -73,3 +73,22 @@ def test_source_diagnostics_preserve_outputs_and_cover_patch_groups():
     locations = [tuple(p) for batch in records for p in batch["locations_yx"]]
     assert locations == [(y, x) for y in range(0, 8, 4) for x in range(0, 12, 4)]
     assert all(len(batch["stripes"]) == 1 for batch in records)
+
+
+def test_fixed_headroom_is_chunk_invariant_and_does_not_change_raw_control():
+    rng = np.random.default_rng(81)
+    values = torch.from_numpy(
+        rng.normal(size=(1, 32, 8, 8)).astype(np.float32)
+    ).bfloat16()
+    weights = rng.normal(size=(128, 32, 3, 3)).astype(np.float32)
+    a, aw = convolution(
+        values, weights, mode="producer-pre8", headroom=0, regions_per_batch=1
+    )
+    b, bw = convolution(
+        values, weights, mode="producer-pre8", headroom=0, regions_per_batch=4
+    )
+    assert torch.equal(a.view(torch.int16), b.view(torch.int16))
+    assert aw["issued_vectors"] == bw["issued_vectors"]
+    a, aw = convolution(values, weights, mode="raw-post8", headroom=0)
+    b, bw = convolution(values, weights, mode="raw-post8", headroom=6)
+    assert torch.equal(a.view(torch.int16), b.view(torch.int16)) and aw == bw

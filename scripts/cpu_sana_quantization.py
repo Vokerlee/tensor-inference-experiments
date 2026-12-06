@@ -8,13 +8,21 @@ import torch.nn.functional as functional
 
 from array_evidence_audit import array_identity
 from producer_batch_receiver import prepare, replay as producer_replay
+from producer_fixed_headroom import provider
 from producer_zero_headers import quantize
 from raw_batch_receiver import replay as raw_replay
 
 
 @torch.inference_mode()
 def convolution(
-    values, weight, bias=None, *, mode, regions_per_batch=4, source_records=None
+    values,
+    weight,
+    bias=None,
+    *,
+    mode,
+    regions_per_batch=4,
+    source_records=None,
+    headroom=6
 ):
     if (
         mode not in ("raw-post8", "producer-pre8")
@@ -29,6 +37,7 @@ def convolution(
             "one CPU BF16 image, four-aligned dimensions and explicit policy required"
         )
     prepared = prepare(weight, bias)
+    source_prepare = provider(headroom)
     height, width = values.shape[-2:]
     padded = functional.pad(values, (1, 1, 1, 1))
     output = torch.empty((1, prepared.outputs, height, width), dtype=values.dtype)
@@ -41,7 +50,12 @@ def convolution(
         ).float()
         if mode == "producer-pre8":
             tagged = quantize(patches)
-            result = producer_replay(tagged.grid, prepared, record_partials=False)
+            result = producer_replay(
+                tagged.grid,
+                prepared,
+                record_partials=False,
+                source_prepare=source_prepare,
+            )
         else:
             result = raw_replay(patches.numpy(), prepared)
         if source_records is not None:
@@ -80,7 +94,9 @@ def convolution(
 
 
 @contextmanager
-def modified(decoder, names, records, *, mode, regions_per_batch=4, progress=None):
+def modified(
+    decoder, names, records, *, mode, regions_per_batch=4, progress=None, headroom=6
+):
     layers = {name: decoder.get_submodule(name) for name in names}
     for layer in layers.values():
         if (
@@ -119,6 +135,7 @@ def modified(decoder, names, records, *, mode, regions_per_batch=4, progress=Non
                 mode=mode,
                 regions_per_batch=regions_per_batch,
                 source_records=source_records,
+                headroom=headroom,
             )
             records.append(
                 dict(

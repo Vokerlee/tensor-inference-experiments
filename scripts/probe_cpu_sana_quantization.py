@@ -33,6 +33,10 @@ SOURCES = tuple(
             "archive_selective_reference_evidence.py",
             "archive_statistics.py",
             "modern_models.py",
+            "producer_fixed_headroom.py",
+            "headroom_window_probe.py",
+            "winograd_headroom_policy.py",
+            "producer_headroom_headers.py",
         )
     )
 )
@@ -68,10 +72,13 @@ def main():
     parser.add_argument("--scope", type=Path, required=True)
     parser.add_argument("--regions-per-batch", type=int, default=4)
     parser.add_argument("--previous", type=Path)
+    parser.add_argument("--headroom", type=int, choices=range(7), default=6)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.regions_per_batch < 1:
         parser.error("positive patch batch size required")
+    if args.previous is not None and args.headroom != 6:
+        parser.error("observational --previous repeats require unchanged h6")
     disk_guard()
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
@@ -145,13 +152,14 @@ def main():
             regions_per_batch=args.regions_per_batch,
             K=256,
             N=128,
+            headroom=args.headroom,
             weights="same prepared post-transform containing linear W8 per K256/output channel",
             scope="six ordinary C512->512 residual convolutions only; remaining network unchanged",
         ),
         limitations=[
             "Complete small-resolution decoder on one reused cropped latent, not independent prompts, original1024px generation, FID or task quality.",
             "Raw-post8 and producer-pre8 use identical prepared W8 banks and early FP32 inverse. Original uses BF16 weights; its difference includes weight as well as activation approximation.",
-            "Producer source uses pixel128 POT8 plus six-bit common-grid headroom and exact normalized radix256 products. Raw source uses containing linear post-transformA8; neither uses activation calibration or extra receiving GEMMs for control.",
+            "Producer source uses pixel128 POT8 plus the declared fixed common-grid headroom and exact normalized radix256 products. Raw source uses containing linear post-transformA8; neither uses activation calibration or extra receiving GEMMs for control.",
             "Patch batching repeats some numerical source preparation; software workspace/calls do not establish target SRAM, bank rate, latency or energy.",
             "Only the six supported ordinaryC512 operators are modified. Their crop-dependent geometry differs from the original1024px scope. Propagated product frequencies must not be extrapolated to all models or resolutions.",
             "Forced numerical policies are controls for future adaptation, not a new complete dynamic controller or novelty claim.",
@@ -193,6 +201,7 @@ def main():
                 mode=mode,
                 regions_per_batch=args.regions_per_batch,
                 progress=progress,
+                headroom=args.headroom,
             ):
                 result = decoder(values).float().numpy()
         assert result.shape == expected.shape and np.isfinite(result).all()
