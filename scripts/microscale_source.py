@@ -11,6 +11,7 @@ import torch
 
 from activation_policies import selection
 from lowbit_extension import Encoding, encode as direct_encode, exponents
+from linear_source5 import encode as linear_encode
 
 
 POLICIES = ("f4g256", "f4g32-fallback8")
@@ -82,6 +83,8 @@ def fold(codes, exponents):
 
 
 def encode(values, *, outputs, policy):
+    if policy == "linear5":
+        return linear_encode(values, outputs=outputs, policy=policy)
     if policy.startswith("uniform"):
         return direct_encode(values, outputs=outputs, policy=policy)
     x = np.asarray(values)

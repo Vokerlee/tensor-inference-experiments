@@ -142,9 +142,20 @@ def check_inventory(case, report):
             assert row["coarse_encoder_values"] == 0
             if bits != 5:
                 assert row["proposed_source_layout_bytes"] == direct
-        if case["name"] in ("uniform5", "fixed8", "width16"):
+        if case["name"] == "linear5":
+            assert row["source_fp32_steps"] == m * groups
+            assert row["source_step_output_multiplies"] == m * groups * n
+            assert row["declared_padded_source_step_multiplies"] == m * groups * (
+                (n + 127) // 128 * 128
+            )
+            assert row["uniform_direct_source_layout_bytes"] == sum(
+                m * ((5 * min(256, k - 256 * g) + 7) // 8 + 4) for g in range(groups)
+            )
+        if case["name"] in ("uniform5", "fixed8", "width16", "linear5"):
+            header_bytes = 5 if case["name"] == "linear5" else 3
             base = sum(
-                m * ((4 * min(256, k - 256 * g) + 7) // 8 + 3) for g in range(groups)
+                m * ((4 * min(256, k - 256 * g) + 7) // 8 + header_bytes)
+                for g in range(groups)
             )
             upper = base + sum(
                 m * ((min(256, k - 256 * g) + 7) // 8) for g in range(groups)
