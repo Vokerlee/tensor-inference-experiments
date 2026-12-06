@@ -1,0 +1,32 @@
+operator 1: all transforms/products/output words and statistics PASS
+operator 2: all transforms/products/output words and statistics PASS
+operator 3: all transforms/products/output words and statistics PASS
+operator 4: all transforms/products/output words and statistics PASS
+operator 5: all transforms/products/output words and statistics PASS
+Traceback (most recent call last):
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/audit_raw_winograd_frontends.py", line 268, in <module>
+    main()
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/audit_raw_winograd_frontends.py", line 238, in main
+    np.testing.assert_array_equal(value, archive[key])
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 7 / 16 (43.8%)
+First 5 mismatches are at indices:
+ [7]: 25.77700435275108 (ACTUAL), 25.77700435275109 (DESIRED)
+ [8]: 31.156258222907145 (ACTUAL), 31.156258222907148 (DESIRED)
+ [9]: 14.444795242261712 (ACTUAL), 14.444795242261714 (DESIRED)
+ [11]: 33.548126037010675 (ACTUAL), 33.54812603701067 (DESIRED)
+ [12]: 33.95262282026396 (ACTUAL), 33.95262282026394 (DESIRED)
+Max absolute difference among violations: 2.13162821e-14
+Max relative difference among violations: 6.27824312e-16
+ ACTUAL: array([21.67446 , 19.076487, 25.031752, 29.637702, 25.065781, 22.885103,
+       18.924446, 25.777004, 31.156258, 14.444795, 21.634927, 33.548126,
+       33.952623, 20.157385, 29.900267, 25.883874])
+ DESIRED: array([21.67446 , 19.076487, 25.031752, 29.637702, 25.065781, 22.885103,
+       18.924446, 25.777004, 31.156258, 14.444795, 21.634927, 33.548126,
+       33.952623, 20.157385, 29.900267, 25.883874])

@@ -1,0 +1,12 @@
+operator 1: all transforms/products/output words and statistics PASS
+operator 2: all transforms/products/output words and statistics PASS
+operator 3: all transforms/products/output words and statistics PASS
+operator 4: all transforms/products/output words and statistics PASS
+operator 5: all transforms/products/output words and statistics PASS
+Traceback (most recent call last):
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/audit_raw_winograd_frontends.py", line 262, in <module>
+    main()
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/audit_raw_winograd_frontends.py", line 205, in main
+    assert array_identity(value) == front["source_transform_identity"], key
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: legacy
