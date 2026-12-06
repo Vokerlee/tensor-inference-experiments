@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "l1-alignment-20261206/report.json",
+      "archive": "l1-alignment-20261206/report.json.gz",
+      "source_sha256": "eff29a6063e2170e893fa49e84ab9f9711ad2ff6542148d5ee48672eb5456eee",
+      "payload_sha256": "eff29a6063e2170e893fa49e84ab9f9711ad2ff6542148d5ee48672eb5456eee",
+      "archive_sha256": "92c23460505ccacf16f0c3b99a7d2a5926cdac6c5a0c723ea946bf3d106a2a08",
+      "source_bytes": 672267,
+      "payload_bytes": 672267,
+      "archive_bytes": 27659,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "5b2aabdc8a43304782a727af963ba8dfdb7c90d7",
+        "dirty": false
+      }
+    },
+    {
+      "source": "l1-alignment-audit-v1-20261206/report.json",
+      "archive": "l1-alignment-audit-v1-20261206/report.json.gz",
+      "source_sha256": "b6a49079a6f451446b69a5805a52b4e10fe2d54338063f2c570339b08893cfa0",
+      "payload_sha256": "b6a49079a6f451446b69a5805a52b4e10fe2d54338063f2c570339b08893cfa0",
+      "archive_sha256": "9cf3fd637c70e8b5ab0b5ac7cd1d26bd2a1a9b36fe795a5efb6c479fdf49ad4e",
+      "source_bytes": 939,
+      "payload_bytes": 939,
+      "archive_bytes": 572,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "3f81d795e1b00bddb8d5e34189d1510b72b871f0",
+        "dirty": false
+      }
+    },
+    {
+      "source": "l1-alignment-audit-v2-20261206/report.json",
+      "archive": "l1-alignment-audit-v2-20261206/report.json.gz",
+      "source_sha256": "73b472a5721f447e363760615484bd317723f5f77b5f8bd6c322e59500dd7443",
+      "payload_sha256": "73b472a5721f447e363760615484bd317723f5f77b5f8bd6c322e59500dd7443",
+      "archive_sha256": "2a8c7099987287b975225babe02e2086e54679197551b9b3f60ede58ee9a1c2d",
+      "source_bytes": 942,
+      "payload_bytes": 942,
+      "archive_bytes": 576,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "3f81d795e1b00bddb8d5e34189d1510b72b871f0",
+        "dirty": false
+      }
+    },
+    {
+      "source": "l1-alignment-execution-20261206/report.json",
+      "archive": "l1-alignment-execution-20261206/report.json.gz",
+      "source_sha256": "b82ae5e9747ab59cda623ce3d26a951173cae1d6e25c1d5c20a272311fc625a5",
+      "payload_sha256": "b82ae5e9747ab59cda623ce3d26a951173cae1d6e25c1d5c20a272311fc625a5",
+      "archive_sha256": "9e2172efd9b3f4a1362020423a19fa006c5f351239abda2ee6e5cf80a160d1ee",
+      "source_bytes": 237,
+      "payload_bytes": 237,
+      "archive_bytes": 183,
+      "normalized_fields": []
+    },
+    {
+      "source": "l1-alignment-v2-20261206/report.json",
+      "archive": "l1-alignment-v2-20261206/report.json.gz",
+      "source_sha256": "270cb6d15f97e1c8ac0e93720952fe358d01dcd8ed35dacc556f4fc3ea85b69a",
+      "payload_sha256": "270cb6d15f97e1c8ac0e93720952fe358d01dcd8ed35dacc556f4fc3ea85b69a",
+      "archive_sha256": "5f0c673d1f4e3e3584d7bd98b9e2517d46a61e2f944e6611a07771b2768acdb7",
+      "source_bytes": 672530,
+      "payload_bytes": 672530,
+      "archive_bytes": 27496,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "3f81d795e1b00bddb8d5e34189d1510b72b871f0",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

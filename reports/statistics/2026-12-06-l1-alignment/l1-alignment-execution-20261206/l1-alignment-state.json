@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "source": "5b2aabdc8a43304782a727af963ba8dfdb7c90d7",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "-p",
+    "MemoryMax=1000M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "HF_HUB_OFFLINE=1",
+    "HF_DATASETS_OFFLINE=1",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/probe_l1_alignment.py",
+    "--source",
+    "results/adaptive-headroom-20261206/report.json",
+    "--output",
+    "results/l1-alignment-20261206"
+  ],
+  "started": 1796587145.0003867,
+  "log": "l1-alignment-run.log",
+  "returncode": 0,
+  "finished": 1796587153.9671254
+}
