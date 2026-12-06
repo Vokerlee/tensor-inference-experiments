@@ -1,0 +1,229 @@
+"""Complete cropped decoder controls: dynamic affine8 and sparse A9/S8.
+
+Reuses the six-layer scope and historical input, with fresh original and raw8
+forwards. CPU time is execution bookkeeping, never target hardware latency.
+"""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import resource
+import time
+
+import numpy as np
+import torch
+
+from array_evidence_audit import array_identity, digest
+from cpu_sana_decoder import load_decoder
+from cpu_sana_quantization import modified
+from experiment_evidence import local_checkpoint, save_report, source_provenance
+from modern_models import SANA
+from post_control_batch_receiver import MODES
+from probe_cpu_sana_quantization import SOURCES as PIPELINE_SOURCES, score
+from probe_lowbit_extension_vision import disk_guard
+from supported_operator_contracts import bind
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCES = tuple(
+    dict.fromkeys(
+        (
+            *PIPELINE_SOURCES,
+            "probe_cpu_sana_post_controls.py",
+            "post_control_batch_dots.py",
+            "post_control_batch_receiver.py",
+            "post_affine_control.py",
+            "producer_affine_quant.py",
+            "opportunistic_precision.py",
+            "winograd_precision_control.py",
+            "winograd_error_observer.py",
+            "spatial_affine_winograd.py",
+            "spatial_digit_execution.py",
+        )
+    )
+)
+
+
+@torch.inference_mode()
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--baseline", type=Path, required=True)
+    parser.add_argument("--regions-per-batch", type=int, default=16)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    if args.regions_per_batch < 1:
+        parser.error("positive patch batch size required")
+    disk_guard()
+    torch.set_num_threads(2)
+    torch.set_num_interop_threads(1)
+    provenance = source_provenance(ROOT, SOURCES)
+    baseline = json.loads(args.baseline.read_text())
+    assert baseline["status"] == "complete" and not baseline["experiments"]["dirty"]
+    for field in ("reference_report", "batch_proof", "scope_report"):
+        assert (
+            digest(ROOT / baseline[field])
+            == baseline[
+                "reference_sha256" if field == "reference_report" else field + "_sha256"
+            ]
+        )
+    reference_path = ROOT / baseline["reference_report"]
+    reference = json.loads(reference_path.read_text())
+    proof = json.loads((ROOT / baseline["batch_proof"]).read_text())
+    assert proof["status"] == "complete" and proof["partial_records_checked"] == 4320
+    for name, value in proof["source_sha256"].items():
+        assert digest(ROOT / "scripts" / name) == value
+    scope = json.loads((ROOT / baseline["scope_report"]).read_text())
+    evidence = scope["evidence"]
+    linked = bind(
+        ROOT,
+        ROOT / evidence["raw_report"],
+        ROOT / evidence["support_report"],
+        ROOT / evidence["column_report"],
+    )
+    assert all(scope[k] == v for k, v in linked.items())
+    names = [
+        name
+        for c in linked["contracts"].values()
+        if sum(c["active_planes"]) == 16
+        and c["shape"]["channels"] == c["shape"]["outputs"] == 512
+        for name in c["layers"]
+    ]
+    assert names == baseline["selected_layers"] and len(set(names)) == 6
+    arrays_path = reference_path.parent / reference["arrays"]
+    assert digest(arrays_path) == reference["arrays_sha256"]
+    with np.load(arrays_path, allow_pickle=False) as arrays:
+        inputs, expected = arrays["input"].copy(), arrays["raw"].copy()
+    folder = local_checkpoint(*SANA) / "vae"
+    assert (
+        reference["checkpoint"]["repository"],
+        reference["checkpoint"]["revision"],
+    ) == SANA
+    for filename in ("config.json", "diffusion_pytorch_model.safetensors"):
+        assert (
+            digest(folder / filename)
+            == reference["checkpoint"]["files_sha256"]["vae/" + filename]
+        )
+    output = args.output.resolve()
+    output.relative_to(ROOT / "results")
+    output.mkdir(parents=True, exist_ok=False)
+    report = dict(
+        status="running",
+        phase="load",
+        **provenance,
+        baseline_report=str(args.baseline.resolve().relative_to(ROOT)),
+        baseline_sha256=digest(args.baseline),
+        reference_report=baseline["reference_report"],
+        reference_sha256=baseline["reference_sha256"],
+        batch_proof=baseline["batch_proof"],
+        batch_proof_sha256=baseline["batch_proof_sha256"],
+        scope_report=baseline["scope_report"],
+        scope_report_sha256=baseline["scope_report_sha256"],
+        crop=reference["crop"],
+        checkpoint=reference["checkpoint"],
+        selected_layers=names,
+        settings=dict(
+            device="cpu",
+            threads=2,
+            regions_per_batch=args.regions_per_batch,
+            K=256,
+            N=128,
+            inverse="same early column/K sequential FP32 graph; source scale before W scale",
+        ),
+        cases=[],
+        limitations=[
+            "Two reused development conditions/crops, not original-resolution generation, new prompts, FID or unseen task validation.",
+            "Only six ordinary C512 convolutions change; other decoder operations retain the original BF16 implementation.",
+            "Current-row min/max or absmax/degree choose established quantizers; no activation calibration or extra receiving GEMM selects a policy.",
+            "Affine correction uses prepared I16 W sums; adaptive correction reads individual W rows. Their work, headers, preparation and buffering are additional.",
+            "Both A8/A9 encodings are materialized by the adaptive reference; lazy fallback is only a separate ledger, not the executed encoder.",
+            "Numerical batching, NCHW storage and CPU timing do not establish physical source caching, array throughput, energy or novelty.",
+            "Zero/one/two product rows count array work only; zero array rows may still need a center or sparse vector correction.",
+            "Early inverse has a different FP32 association from historical plane-sum-before-inverse controls; those final bits are not an equivalence target.",
+        ],
+    )
+    save_report(output / "report.json", report)
+    started = time.monotonic()
+    decoder, information = load_decoder(folder)
+    report["decoder_load"] = information
+    values = torch.from_numpy(inputs[None]).bfloat16()
+    for mode in ("original", "raw-post8", *MODES):
+        record = dict(mode=mode, status="running", layers=[])
+        report["cases"].append(record)
+        report["phase"] = mode
+        save_report(output / "report.json", report)
+
+        def progress(name):
+            save_report(output / "report.json", report)
+            print(
+                json.dumps(
+                    dict(mode=mode, layer=name, completed_layers=len(record["layers"]))
+                ),
+                flush=True,
+            )
+
+        if mode == "original":
+            result = decoder(values).float().numpy()
+            assert array_identity(result) == reference["repeats"][0]["output_identity"]
+        else:
+            with modified(
+                decoder,
+                names,
+                record["layers"],
+                mode=mode,
+                regions_per_batch=args.regions_per_batch,
+                progress=progress,
+            ):
+                result = decoder(values).float().numpy()
+            assert {r["layer"] for r in record["layers"]} == set(names)
+        assert result.shape == expected.shape and np.isfinite(result).all()
+        record.update(
+            status="complete",
+            output_identity=array_identity(result),
+            quality=score(result, expected),
+            issued_vectors=sum(r["work"]["issued_vectors"] for r in record["layers"]),
+        )
+        if mode == "raw-post8":
+            old = next(c for c in baseline["cases"] if c["mode"] == mode)
+            assert (
+                record["output_identity"] == old["output_identity"]
+                and record["quality"] == old["quality"]
+                and record["issued_vectors"] == old["issued_vectors"]
+            )
+            for new_layer, old_layer in zip(
+                record["layers"], old["layers"], strict=True
+            ):
+                assert (
+                    new_layer["layer"] == old_layer["layer"]
+                    and new_layer["work"] == old_layer["work"]
+                )
+        if mode != "original":
+            target = output / (mode + ".npz")
+            if mode == "raw-post8":
+                old_path = args.baseline.parent / old["arrays"]
+                assert digest(old_path) == old["arrays_sha256"]
+                os.link(old_path, target)
+            else:
+                np.savez_compressed(target, raw=result)
+            record.update(arrays=target.name, arrays_sha256=digest(target))
+        save_report(output / "report.json", report)
+        print(
+            json.dumps(
+                dict(
+                    mode=mode,
+                    quality=record["quality"],
+                    issued_vectors=record["issued_vectors"],
+                )
+            ),
+            flush=True,
+        )
+    report.update(
+        status="complete",
+        phase="complete",
+        maximum_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+        elapsed_seconds=time.monotonic() - started,
+    )
+    save_report(output / "report.json", report)
+
+
+if __name__ == "__main__":
+    main()
