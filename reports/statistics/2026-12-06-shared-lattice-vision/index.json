@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "shared-lattice-vision-pilot-20261206/report.json",
+      "archive": "shared-lattice-vision-pilot-20261206/report.json.gz",
+      "source_sha256": "04458e560e046509fa5cd41bb71125e5250715b6cb43239e92c5621aa0e47e8c",
+      "payload_sha256": "04458e560e046509fa5cd41bb71125e5250715b6cb43239e92c5621aa0e47e8c",
+      "archive_sha256": "4e17d4cb0ea9fa0227febb9755758597d5356a0041c763b1fd53463de2c16780",
+      "source_bytes": 379845,
+      "payload_bytes": 379845,
+      "archive_bytes": 30861,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "2fa583998997e8f5b79e054d327baffdddebe8bc",
+        "dirty": false
+      }
+    },
+    {
+      "source": "shared-lattice-vision-pilot-audit-20261206/report.json",
+      "archive": "shared-lattice-vision-pilot-audit-20261206/report.json.gz",
+      "source_sha256": "9e90afc3068bf04100509220934223ad516ca4e1e15792c950cb0f56cf4a8bee",
+      "payload_sha256": "9e90afc3068bf04100509220934223ad516ca4e1e15792c950cb0f56cf4a8bee",
+      "archive_sha256": "471ea3159d36865e12d7291a3b768a2be12a015076074c0c5dfaaebef77535a9",
+      "source_bytes": 1319,
+      "payload_bytes": 1319,
+      "archive_bytes": 790,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a5c0d3dbabf9403b946c1f67e84fcf74904d32f6",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

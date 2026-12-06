@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "shared-lattice-vision-pilot-20261206/logits.npz",
+      "archive": "shared-lattice-vision-pilot-20261206/logits.npz",
+      "bytes": 224824,
+      "sha256": "65f1f27773117d3ad3647cbdb3b29432eeb9bd82d003e1e7fcf96368ca6e6f09",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "shared-lattice-vision-pilot-20261206/matched-parent.json",
+      "archive": "shared-lattice-vision-pilot-20261206/matched-parent.json",
+      "bytes": 421,
+      "sha256": "2569c24e7523a919b930a545ebd592ea3f0cdc04b77a0a67a8161ad113597b50",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "shared-lattice-vision-pilot-20261206/run.log",
+      "archive": "shared-lattice-vision-pilot-20261206/run.log",
+      "bytes": 1755,
+      "sha256": "2424624f5604ef318e0b6b73e474c00c8eb584736f4bd584e719998fe5db1156",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
