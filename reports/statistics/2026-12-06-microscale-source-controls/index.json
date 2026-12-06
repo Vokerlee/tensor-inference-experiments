@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "linear-five-paired-audit-20261206/report.json",
+      "archive": "linear-five-paired-audit-20261206/report.json.gz",
+      "source_sha256": "a9608faa788753b7e292c509c8353a9e52da17c092a685e7e33516248e2c6b2c",
+      "payload_sha256": "a9608faa788753b7e292c509c8353a9e52da17c092a685e7e33516248e2c6b2c",
+      "archive_sha256": "1068814cdc01c0566a2579a5f42e8afbbec52bdeefb5d07e48c0deb01021a5df",
+      "source_bytes": 1745,
+      "payload_bytes": 1745,
+      "archive_bytes": 890,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "68dff1d4523253a990ad3be3f1fea1d73d80a608",
+        "dirty": false
+      }
+    },
+    {
+      "source": "linear-five-pilot-20261206/report.json",
+      "archive": "linear-five-pilot-20261206/report.json.gz",
+      "source_sha256": "d8c81ec5e3b0e2cfe85e9aaaac10a98af533ea4e7729885b3b1bb2fcd5d7c7b1",
+      "payload_sha256": "d8c81ec5e3b0e2cfe85e9aaaac10a98af533ea4e7729885b3b1bb2fcd5d7c7b1",
+      "archive_sha256": "75164c7b9aa33593c73207dfc238fe5e07a12cb9e5f29b4c4a8f933cb5adee32",
+      "source_bytes": 100539,
+      "payload_bytes": 100539,
+      "archive_bytes": 14415,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "68dff1d4523253a990ad3be3f1fea1d73d80a608",
+        "dirty": false
+      }
+    },
+    {
+      "source": "linear-five100-20261206/report.json",
+      "archive": "linear-five100-20261206/report.json.gz",
+      "source_sha256": "dc426f861a4598a56a14e10e5751ba054fc5187948ce1ee1e481694e0219c008",
+      "payload_sha256": "dc426f861a4598a56a14e10e5751ba054fc5187948ce1ee1e481694e0219c008",
+      "archive_sha256": "3aa2f9bb62ee058c489a1652ba35e34e88da10747407cfde3342939498961dc5",
+      "source_bytes": 142924,
+      "payload_bytes": 142924,
+      "archive_bytes": 22762,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "68dff1d4523253a990ad3be3f1fea1d73d80a608",
+        "dirty": false
+      }
+    },
+    {
+      "source": "microscale-paired-audit-20261206/report.json",
+      "archive": "microscale-paired-audit-20261206/report.json.gz",
+      "source_sha256": "8b66e8996e4ef299d1cb9effc9f360568ee6442b937683fcebff138c7a5ec865",
+      "payload_sha256": "8b66e8996e4ef299d1cb9effc9f360568ee6442b937683fcebff138c7a5ec865",
+      "archive_sha256": "f95b25f01637b7d539b281117d8b6ec3385883e4d6d0d1f4ab5f9c2b601710c7",
+      "source_bytes": 1771,
+      "payload_bytes": 1771,
+      "archive_bytes": 892,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "68dff1d4523253a990ad3be3f1fea1d73d80a608",
+        "dirty": false
+      }
+    },
+    {
+      "source": "microscale-vision-pilot-20261206/report.json",
+      "archive": "microscale-vision-pilot-20261206/report.json.gz",
+      "source_sha256": "bc2ba35e59495cc67b3cb3fe2d1627c79acd312ce275b03817aed18a1a8193b6",
+      "payload_sha256": "bc2ba35e59495cc67b3cb3fe2d1627c79acd312ce275b03817aed18a1a8193b6",
+      "archive_sha256": "9084e3aa934f530408e240fbd27caa0f234b996f4178f8006fc332788f33949a",
+      "source_bytes": 228208,
+      "payload_bytes": 228208,
+      "archive_bytes": 17740,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "8ec4b8b6120911b6e0f0a514a2115693a20a5652",
+        "dirty": false
+      }
+    },
+    {
+      "source": "microscale-vision-pilot-audit-20261206/report.json",
+      "archive": "microscale-vision-pilot-audit-20261206/report.json.gz",
+      "source_sha256": "7a82b72ac8b519696d8074831fc25132c47af570a1b65a2e142b446a22898e25",
+      "payload_sha256": "7a82b72ac8b519696d8074831fc25132c47af570a1b65a2e142b446a22898e25",
+      "archive_sha256": "6172dd91648abeb1bc82eea263fde44d825d8e2887d5cffaa83ef3ae80e34aa5",
+      "source_bytes": 1313,
+      "payload_bytes": 1313,
+      "archive_bytes": 788,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "8ec4b8b6120911b6e0f0a514a2115693a20a5652",
+        "dirty": false
+      }
+    },
+    {
+      "source": "microscale-vision100-20261206/report.json",
+      "archive": "microscale-vision100-20261206/report.json.gz",
+      "source_sha256": "e7c2d630805bf1f381889e21f5911ff6b18f71bafe618bbb1a2db2246233fa56",
+      "payload_sha256": "e7c2d630805bf1f381889e21f5911ff6b18f71bafe618bbb1a2db2246233fa56",
+      "archive_sha256": "1d7512a7ac45ed058fbbff99c6ff793a87c12f6bf82d2eb40779a66d2f81ce01",
+      "source_bytes": 279279,
+      "payload_bytes": 279279,
+      "archive_bytes": 27426,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "8ec4b8b6120911b6e0f0a514a2115693a20a5652",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

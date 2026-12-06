@@ -1,0 +1,4 @@
+{"case": "native", "completed": 10, "total": 10}
+{"case": "native", "metrics": {"samples": 10, "top1_correct": 7, "predictions": [210, 571, 482, 574, 569, 912, 701, 566, 442, 0], "top1_reference_agreement": 10, "logit_rmse": 0.0, "logit_relative_l2": 0.0}}
+{"case": "linear5", "completed": 10, "total": 10}
+{"case": "linear5", "metrics": {"samples": 10, "top1_correct": 7, "predictions": [210, 571, 482, 574, 569, 912, 701, 566, 442, 0], "top1_reference_agreement": 10, "logit_rmse": 0.16539372243442044, "logit_relative_l2": 0.1928319923612501}}

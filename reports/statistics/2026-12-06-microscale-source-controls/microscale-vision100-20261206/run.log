@@ -1,0 +1,77 @@
+{"case": "native", "completed": 10, "total": 100}
+{"case": "native", "completed": 20, "total": 100}
+{"case": "native", "completed": 30, "total": 100}
+{"case": "native", "completed": 40, "total": 100}
+{"case": "native", "completed": 50, "total": 100}
+{"case": "native", "completed": 60, "total": 100}
+{"case": "native", "completed": 70, "total": 100}
+{"case": "native", "completed": 80, "total": 100}
+{"case": "native", "completed": 90, "total": 100}
+{"case": "native", "completed": 100, "total": 100}
+{"case": "native", "metrics": {"samples": 100, "top1_correct": 79, "predictions": [491, 0, 482, 491, 196, 497, 867, 566, 406, 217, 745, 663, 217, 569, 574, 566, 491, 569, 481, 701, 675, 571, 701, 482, 217, 217, 497, 571, 491, 569, 232, 701, 497, 482, 571, 571, 218, 571, 574, 442, 566, 0, 701, 701, 701, 0, 442, 701, 566, 482, 912, 875, 663, 491, 569, 482, 663, 701, 574, 566, 217, 977, 574, 210, 569, 574, 481, 875, 574, 566, 574, 569, 574, 217, 0, 571, 574, 574, 571, 571, 481, 491, 491, 491, 482, 566, 0, 0, 571, 571, 0, 569, 569, 0, 566, 0, 663, 491, 0, 701], "top1_reference_agreement": 100, "logit_rmse": 0.0, "logit_relative_l2": 0.0}}
+{"case": "weights8", "completed": 10, "total": 100}
+{"case": "weights8", "completed": 20, "total": 100}
+{"case": "weights8", "completed": 30, "total": 100}
+{"case": "weights8", "completed": 40, "total": 100}
+{"case": "weights8", "completed": 50, "total": 100}
+{"case": "weights8", "completed": 60, "total": 100}
+{"case": "weights8", "completed": 70, "total": 100}
+{"case": "weights8", "completed": 80, "total": 100}
+{"case": "weights8", "completed": 90, "total": 100}
+{"case": "weights8", "completed": 100, "total": 100}
+{"case": "weights8", "metrics": {"samples": 100, "top1_correct": 80, "predictions": [491, 0, 482, 491, 196, 497, 867, 566, 406, 217, 745, 663, 217, 569, 574, 566, 491, 569, 481, 701, 569, 571, 701, 482, 217, 217, 497, 571, 491, 569, 232, 701, 497, 482, 571, 571, 218, 571, 574, 442, 566, 0, 701, 701, 701, 0, 442, 701, 566, 482, 912, 875, 663, 491, 569, 482, 663, 701, 574, 566, 217, 977, 574, 210, 569, 574, 481, 875, 574, 566, 574, 569, 574, 217, 0, 571, 574, 574, 571, 571, 481, 491, 491, 491, 482, 566, 0, 0, 571, 571, 0, 569, 569, 0, 566, 0, 663, 491, 0, 701], "top1_reference_agreement": 99, "logit_rmse": 0.014240788016495295, "logit_relative_l2": 0.0172530632680452}}
+{"case": "uniform8", "completed": 10, "total": 100}
+{"case": "uniform8", "completed": 20, "total": 100}
+{"case": "uniform8", "completed": 30, "total": 100}
+{"case": "uniform8", "completed": 40, "total": 100}
+{"case": "uniform8", "completed": 50, "total": 100}
+{"case": "uniform8", "completed": 60, "total": 100}
+{"case": "uniform8", "completed": 70, "total": 100}
+{"case": "uniform8", "completed": 80, "total": 100}
+{"case": "uniform8", "completed": 90, "total": 100}
+{"case": "uniform8", "completed": 100, "total": 100}
+{"case": "uniform8", "metrics": {"samples": 100, "top1_correct": 81, "predictions": [491, 0, 482, 491, 196, 497, 867, 566, 406, 217, 745, 663, 217, 569, 574, 566, 491, 569, 481, 701, 569, 571, 701, 482, 217, 217, 497, 571, 491, 569, 232, 701, 497, 482, 571, 571, 218, 571, 574, 442, 566, 0, 701, 701, 701, 0, 442, 701, 566, 482, 912, 566, 663, 491, 569, 482, 663, 701, 574, 566, 217, 977, 574, 210, 569, 574, 481, 875, 574, 566, 574, 569, 574, 217, 0, 571, 574, 574, 571, 571, 481, 491, 491, 491, 482, 566, 0, 0, 571, 571, 0, 569, 569, 0, 566, 0, 663, 491, 0, 701], "top1_reference_agreement": 98, "logit_rmse": 0.02761628877080851, "logit_relative_l2": 0.03345780983745203}}
+{"case": "uniform6", "completed": 10, "total": 100}
+{"case": "uniform6", "completed": 20, "total": 100}
+{"case": "uniform6", "completed": 30, "total": 100}
+{"case": "uniform6", "completed": 40, "total": 100}
+{"case": "uniform6", "completed": 50, "total": 100}
+{"case": "uniform6", "completed": 60, "total": 100}
+{"case": "uniform6", "completed": 70, "total": 100}
+{"case": "uniform6", "completed": 80, "total": 100}
+{"case": "uniform6", "completed": 90, "total": 100}
+{"case": "uniform6", "completed": 100, "total": 100}
+{"case": "uniform6", "metrics": {"samples": 100, "top1_correct": 80, "predictions": [491, 0, 482, 491, 200, 497, 867, 566, 406, 217, 482, 663, 217, 569, 574, 566, 491, 569, 481, 701, 569, 571, 701, 482, 217, 217, 497, 571, 491, 569, 232, 701, 497, 482, 571, 571, 215, 571, 574, 442, 566, 0, 701, 701, 701, 0, 442, 701, 566, 482, 912, 875, 663, 491, 569, 482, 663, 701, 574, 566, 217, 977, 574, 210, 569, 574, 481, 875, 574, 566, 574, 569, 574, 217, 0, 571, 574, 574, 571, 571, 481, 634, 491, 491, 482, 566, 0, 0, 571, 571, 0, 569, 569, 0, 566, 0, 406, 491, 0, 701], "top1_reference_agreement": 94, "logit_rmse": 0.1200099807190879, "logit_relative_l2": 0.14539502924592163}}
+{"case": "uniform5", "completed": 10, "total": 100}
+{"case": "uniform5", "completed": 20, "total": 100}
+{"case": "uniform5", "completed": 30, "total": 100}
+{"case": "uniform5", "completed": 40, "total": 100}
+{"case": "uniform5", "completed": 50, "total": 100}
+{"case": "uniform5", "completed": 60, "total": 100}
+{"case": "uniform5", "completed": 70, "total": 100}
+{"case": "uniform5", "completed": 80, "total": 100}
+{"case": "uniform5", "completed": 90, "total": 100}
+{"case": "uniform5", "completed": 100, "total": 100}
+{"case": "uniform5", "metrics": {"samples": 100, "top1_correct": 78, "predictions": [491, 0, 482, 491, 200, 497, 867, 566, 406, 217, 482, 663, 217, 569, 644, 566, 491, 569, 481, 701, 569, 571, 701, 632, 217, 217, 497, 571, 491, 569, 232, 701, 497, 482, 571, 571, 218, 571, 574, 442, 566, 0, 701, 701, 701, 0, 442, 701, 566, 482, 912, 875, 663, 491, 569, 482, 663, 701, 574, 566, 217, 977, 574, 210, 569, 574, 481, 875, 574, 566, 574, 569, 574, 212, 0, 571, 574, 574, 571, 571, 481, 491, 491, 491, 482, 566, 0, 0, 571, 571, 0, 569, 569, 0, 566, 0, 406, 491, 0, 701], "top1_reference_agreement": 93, "logit_rmse": 0.259212233592277, "logit_relative_l2": 0.31404196599504497}}
+{"case": "f4g256", "completed": 10, "total": 100}
+{"case": "f4g256", "completed": 20, "total": 100}
+{"case": "f4g256", "completed": 30, "total": 100}
+{"case": "f4g256", "completed": 40, "total": 100}
+{"case": "f4g256", "completed": 50, "total": 100}
+{"case": "f4g256", "completed": 60, "total": 100}
+{"case": "f4g256", "completed": 70, "total": 100}
+{"case": "f4g256", "completed": 80, "total": 100}
+{"case": "f4g256", "completed": 90, "total": 100}
+{"case": "f4g256", "completed": 100, "total": 100}
+{"case": "f4g256", "metrics": {"samples": 100, "top1_correct": 74, "predictions": [491, 0, 482, 491, 196, 497, 867, 566, 406, 217, 485, 663, 217, 569, 994, 566, 491, 569, 481, 701, 569, 571, 701, 848, 217, 217, 497, 571, 491, 569, 232, 701, 497, 485, 571, 571, 215, 571, 574, 442, 566, 0, 701, 701, 701, 0, 782, 701, 566, 482, 912, 875, 664, 491, 569, 482, 663, 701, 574, 566, 217, 977, 574, 210, 569, 405, 481, 875, 574, 566, 574, 569, 574, 212, 0, 571, 574, 574, 571, 571, 481, 491, 491, 491, 482, 566, 0, 0, 571, 571, 0, 569, 569, 0, 566, 0, 406, 491, 0, 557], "top1_reference_agreement": 88, "logit_rmse": 0.3726099066782418, "logit_relative_l2": 0.45142602268734766}}
+{"case": "f4g32-fallback8", "completed": 10, "total": 100}
+{"case": "f4g32-fallback8", "completed": 20, "total": 100}
+{"case": "f4g32-fallback8", "completed": 30, "total": 100}
+{"case": "f4g32-fallback8", "completed": 40, "total": 100}
+{"case": "f4g32-fallback8", "completed": 50, "total": 100}
+{"case": "f4g32-fallback8", "completed": 60, "total": 100}
+{"case": "f4g32-fallback8", "completed": 70, "total": 100}
+{"case": "f4g32-fallback8", "completed": 80, "total": 100}
+{"case": "f4g32-fallback8", "completed": 90, "total": 100}
+{"case": "f4g32-fallback8", "completed": 100, "total": 100}
+{"case": "f4g32-fallback8", "metrics": {"samples": 100, "top1_correct": 79, "predictions": [491, 0, 482, 491, 196, 497, 867, 566, 406, 217, 745, 663, 217, 569, 574, 566, 491, 569, 481, 701, 569, 571, 701, 632, 217, 217, 497, 571, 491, 569, 232, 701, 497, 482, 571, 571, 218, 571, 574, 442, 566, 0, 701, 701, 701, 0, 782, 701, 566, 482, 646, 875, 851, 491, 569, 482, 663, 701, 574, 566, 217, 977, 574, 210, 569, 574, 481, 875, 574, 566, 574, 569, 574, 217, 0, 571, 574, 574, 571, 571, 481, 491, 491, 491, 482, 566, 0, 0, 571, 571, 0, 569, 569, 0, 566, 0, 406, 491, 0, 701], "top1_reference_agreement": 94, "logit_rmse": 0.19383248201577635, "logit_relative_l2": 0.23483279659431605}}

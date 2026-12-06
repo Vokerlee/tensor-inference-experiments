@@ -1,0 +1,40 @@
+[
+  {
+    "reports": [
+      {
+        "path": "results/lowbit-extension-vision-pilot-20261206/report.json",
+        "sha256": "7d14702ccb12499fceb052b77ba9978687f5481b34a861bacf562ed5981968cd"
+      },
+      {
+        "path": "results/microscale-vision-pilot-20261206/report.json",
+        "sha256": "bc2ba35e59495cc67b3cb3fe2d1627c79acd312ce275b03817aed18a1a8193b6"
+      },
+      {
+        "path": "results/linear-five-pilot-20261206/report.json",
+        "sha256": "d8c81ec5e3b0e2cfe85e9aaaac10a98af533ea4e7729885b3b1bb2fcd5d7c7b1"
+      }
+    ],
+    "old_five_baselines_identical_values": 50000,
+    "linear_native_identical_values": 10000,
+    "checkpoint_manifest_weights_equal": true
+  },
+  {
+    "reports": [
+      {
+        "path": "results/lowbit-extension-vision100-20261206/report.json",
+        "sha256": "f8686fffd671befcd2dbf8ae434fac1d06c9ea733c3a2b99caa5b474581dc516"
+      },
+      {
+        "path": "results/microscale-vision100-20261206/report.json",
+        "sha256": "e7c2d630805bf1f381889e21f5911ff6b18f71bafe618bbb1a2db2246233fa56"
+      },
+      {
+        "path": "results/linear-five100-20261206/report.json",
+        "sha256": "dc426f861a4598a56a14e10e5751ba054fc5187948ce1ee1e481694e0219c008"
+      }
+    ],
+    "old_five_baselines_identical_values": 500000,
+    "linear_native_identical_values": 100000,
+    "checkpoint_manifest_weights_equal": true
+  }
+]
