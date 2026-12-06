@@ -598,3 +598,13 @@ shapes trade source rereads against fewer context actions under panel-first
 striping. Streaming's extra transformations/source reads remain charged.
 These are stronger raw controls for source-format research, not measured energy,
 physical bank throughput or new complete-network quality results.
+
+## Bounded producer-coordinate preparation —6 December
+
+The [producer stream replay](../../reports/2026-12-06-producer-coordinate-stream.md)
+checks17.89M codes/exponents across48 old cases without weights or new products.
+A K256 coordinate row uses1024B INT16 scratch and512B digit storage, with a
+separate2*M common-exponent table and a charged zero-detection/header scan.
+All350313 old digit vectors remain; streaming changes state lifetime, not sampled
+matrix work or quality. Downstream masks/exponent FIFO, paired output state,
+source layout and whole-graph residency still need joint cost accounting.
