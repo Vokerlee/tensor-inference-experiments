@@ -311,3 +311,39 @@ def test_degree_trace_is_observational_for_complete_convolution(mode):
         sum(int(row["selected_degree"].sum()) for _, rows in batches for row in rows)
         == work["padded_vector_correction_steps"]
     )
+
+
+@pytest.mark.parametrize(
+    "mode",
+    (
+        "service-s8-half-b8",
+        "service-s8-half-b32",
+        "service-s8-one-b8",
+        "service-s8-one-b32",
+    ),
+)
+def test_service_trace_is_observational_with_fixed_batch_contract(mode):
+    rng = np.random.default_rng(945)
+    values = torch.from_numpy(
+        rng.normal(size=(1, 32, 8, 12)).astype(np.float32)
+    ).bfloat16()
+    weights = rng.normal(size=(256, 32, 3, 3)).astype(np.float32)
+    expected, ew = convolution(values, weights, mode=mode, regions_per_batch=4)
+    batches = []
+    actual, work = convolution(
+        values,
+        weights,
+        mode=mode,
+        regions_per_batch=4,
+        post_trace=lambda locations, rows: batches.append((locations, rows)),
+    )
+    assert (
+        torch.equal(actual.view(torch.int16), expected.view(torch.int16)) and ew == work
+    )
+    source_steps = sum(
+        int(r["selected_degree"].sum()) for _, rows in batches for r in rows
+    )
+    assert 2 * source_steps == work["padded_vector_correction_steps"]
+    assert work["high_vectors"] == work["actual_two_product_rows"] == 0
+    assert work["peak_prepared_weight_sum_bytes"] == 0
+    # Batch size is part of this adaptive protocol: no unsupported chunk-invariance claim.
