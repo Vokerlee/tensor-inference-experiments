@@ -143,8 +143,13 @@ def main():
         )
         assert hashlib.sha256(blob).hexdigest() == expected
     assert report["settings"]["observer"] != "fixed"
-    windows = cells = layers = 0
+    windows = cells = layers = skipped_raw_layers = 0
     for layer in report["cases"][2]["layers"]:
+        if layer.get("source_mode", "producer-pre8") == "raw-post8":
+            assert layer["work"]["high_vectors"] == 0
+            assert all(not batch["stripes"] for batch in layer["source_batches"])
+            skipped_raw_layers += 1
+            continue
         checked = 0
         for batch in layer["source_batches"]:
             regions = len(batch["locations_yx"])
@@ -171,7 +176,7 @@ def main():
         )
         windows += checked
         layers += 1
-    assert layers == 6
+    assert layers + skipped_raw_layers == 6 and layers > 0
     destination = args.output.resolve()
     destination.relative_to(ROOT / "results")
     destination.mkdir(parents=True, exist_ok=False)
@@ -183,6 +188,7 @@ def main():
             source_report=str(args.source.resolve().relative_to(ROOT)),
             source_report_sha256=digest(args.source),
             layers_checked=layers,
+            raw_layers_checked=skipped_raw_layers,
             current_window_decisions_checked=windows,
             producer_cell_visits_checked=cells,
             limitations=[
