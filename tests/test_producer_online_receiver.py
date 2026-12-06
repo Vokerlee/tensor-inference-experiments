@@ -78,3 +78,40 @@ def test_zero_rows_or_zero_weight_context_do_not_execute_products(
     result = replay(quantize(source, group=128, spatial=1, bits=8), weight)
     assert result.work["issued_vectors"] == 0
     np.testing.assert_array_equal(result.output, 0)
+
+
+@pytest.mark.parametrize("channels,outputs", [(1, 1), (32, 7), (257, 129)])
+def test_retained_columns_preserve_all_products_and_outputs_with_charged_cache(
+    channels, outputs
+):
+    from producer_column_stream import ColumnRows
+
+    rng = np.random.default_rng(channels)
+    source = torch.from_numpy(rng.normal(size=(1, channels, 6, 6)).astype(np.float32))
+    weight = rng.normal(size=(outputs, channels, 3, 3)).astype(np.float32)
+    grid = quantize(source, group=128, spatial=1, bits=8)
+    plain = replay(grid, weight)
+    column = replay(grid, weight, row_provider_factory=ColumnRows)
+    np.testing.assert_array_equal(
+        column.output.view(np.uint32), plain.output.view(np.uint32)
+    )
+    assert column.partials == plain.partials
+    for key, value in plain.work.items():
+        expected = (
+            value // 2
+            if key == "alignment_source_value_reads"
+            else (value // 3 * 2 if key == "transform_scalar_additions" else value)
+        )
+        assert column.work[key] == expected
+    assert (
+        column.work["column_i16_reads"]
+        == plain.work["alignment_source_value_reads"] // 2
+    )
+    for panel, old in zip(column.panels, plain.panels, strict=True):
+        assert panel["producer_column_cache_bytes"] == 8 * panel["windows"] * min(
+            channels, 256
+        )
+        for key, value in old.items():
+            assert panel[key] == (
+                value // 2 if key == "transform_scratch_bytes" else value
+            )

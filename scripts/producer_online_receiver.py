@@ -36,7 +36,7 @@ def streamed_identity(hasher, shape, dtype):
 
 
 @torch.inference_mode()
-def replay(grid, weight, bias=None, *, header_provider=None):
+def replay(grid, weight, bias=None, *, header_provider=None, row_provider_factory=None):
     """Consume an authoritative pixel128 grid, without requantizing its source.
 
     The extra I32 merge is an offline fingerprint check of already computed
@@ -83,6 +83,8 @@ def replay(grid, weight, bias=None, *, header_provider=None):
         scatter = OnlineColumnScatter(groups=groups, windows=windows, outputs=outputs)
         pair = RadixPairRetirement(outputs)
         maximum_common_header = maximum_scratch = maximum_digits = 0
+        maximum_column_cache = 0
+        column_records = []
         for group, first_channel in enumerate(range(0, channels, 256)):
             stripe = grid_stripe(grid, first_channel)
             gathered = stripe.windows(0, windows, tile=2, padding=0)
@@ -101,8 +103,18 @@ def replay(grid, weight, bias=None, *, header_provider=None):
             work[
                 "source_header_scale_cells_examined"
             ] += headers.source_scale_cells_examined
-            work["transform_scalar_additions"] += 48 * windows * k
-            work["alignment_source_value_reads"] += 64 * windows * k
+            row_provider = (
+                None
+                if row_provider_factory is None
+                else row_provider_factory(codes, exponents, headers)
+            )
+            if row_provider is None:
+                work["transform_scalar_additions"] += 48 * windows * k
+                work["alignment_source_value_reads"] += 64 * windows * k
+            else:
+                maximum_column_cache = max(
+                    maximum_column_cache, row_provider.retained_bytes
+                )
             for column in range(4):
                 for coordinate in range(4):
                     plane = 4 * coordinate + column
@@ -123,9 +135,12 @@ def replay(grid, weight, bias=None, *, header_provider=None):
                     code_hash, exponent_hash = hashlib.sha256(), hashlib.sha256()
                     presence_histogram = [0, 0, 0, 0]
                     issued = 0
-                    for row in coordinate_rows(
-                        codes, exponents, headers, coordinate, column
-                    ):
+                    rows = (
+                        coordinate_rows(codes, exponents, headers, coordinate, column)
+                        if row_provider is None
+                        else row_provider.rows(coordinate, column)
+                    )
+                    for row in rows:
                         presence_histogram[row.presence] += 1
                         # Offline provenance only, using the existing digit rows.
                         code_hash.update(
@@ -197,6 +212,12 @@ def replay(grid, weight, bias=None, *, header_provider=None):
                             issued_vectors=issued,
                         )
                     )
+            if row_provider is not None:
+                for key, value in row_provider.finish().items():
+                    work[key] = work.get(key, 0) + value
+                column_records.append(
+                    dict(channel_start=first_channel, columns=row_provider.records)
+                )
         panel = assemble_tiles(scatter.finish())
         if bias is not None:
             panel += bias[None, first_output : first_output + outputs, None, None]
@@ -220,6 +241,9 @@ def replay(grid, weight, bias=None, *, header_provider=None):
                 coordinate_retirements=scatter.calls,
             )
         )
+        if row_provider_factory is not None:
+            panels[-1]["producer_column_cache_bytes"] = maximum_column_cache
+            panels[-1]["producer_columns"] = column_records
     if not np.isfinite(output).all():
         raise ArithmeticError("nonfinite producer/online receiver output")
     return Replay(output, records, panels, work)
