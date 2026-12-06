@@ -63,3 +63,30 @@ def test_trace_tampering_and_all_resident_bounds():
         audit_slots(references, 4, trace)
     with pytest.raises(ValueError):
         replacement_trace(references, 3, policy="pinned", protected=(0, 1, 2))
+
+
+def test_mru_matches_optimal_on_cold_cyclic_scans():
+    for distinct in range(1, 13):
+        for passes in range(1, 8):
+            refs = np.tile(np.arange(distinct, dtype=np.int32), passes)
+            for slots in range(1, distinct + 1):
+                mru = audit_slots(
+                    refs, slots, replacement_trace(refs, slots, policy="mru")
+                )
+                best = audit_slots(
+                    refs, slots, replacement_trace(refs, slots, policy="min")
+                )
+                assert mru == best
+
+
+def test_mru_is_history_based_and_not_optimal_for_arbitrary_traces():
+    prefix = [0, 1, 0, 2, 0]
+    left = np.array(prefix + [1, 2, 1], np.int32)
+    right = np.array(prefix + [0, 0, 0], np.int32)
+    np.testing.assert_array_equal(
+        replacement_trace(left, 2, policy="mru")[: len(prefix)],
+        replacement_trace(right, 2, policy="mru")[: len(prefix)],
+    )
+    refs = np.array([0, 1, 2, 1], np.int32)
+    assert audit_slots(refs, 2, replacement_trace(refs, 2, policy="mru")) == 4
+    assert optimum(tuple(refs), 2) == 3

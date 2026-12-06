@@ -21,7 +21,7 @@ def replacement_trace(references, capacity, *, policy, protected=()):
         or np.any(references >= 1 << 31)
         or type(capacity) is not int
         or not 0 <= capacity <= 4096
-        or policy not in ("min", "lru", "pinned", "cold")
+        or policy not in ("min", "lru", "mru", "pinned", "cold")
     ):
         raise ValueError(
             "bounded integer references, capacity and known policy required"
@@ -61,6 +61,8 @@ def replacement_trace(references, capacity, *, policy, protected=()):
                     victim = max(contents, key=lambda value: (future[value], value))
                 elif policy == "pinned":
                     victim = next(value for value in contents if value not in protected)
+                elif policy == "mru":
+                    victim = next(reversed(contents))
                 else:
                     victim = next(iter(contents))
                 slot = contents.pop(victim)
