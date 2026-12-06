@@ -466,3 +466,28 @@ but their implementation costs were not measured. The 4-bit quantizer has no
 new whole-network quality validation. Finite captured bounds do not certify
 arbitrary GELU hardware approximations or tensors after later graph operations.
 This is a limited storage component, not evidence for a new energy optimization.
+
+
+## Both-MLP low-bit extension controls — 6 December 2026
+
+The [whole-model follow-up](../../reports/2026-12-06-lowbit-extension-vision.md)
+changes all36 MLP linears (93.40745% of mathematical matrix/conv MACs), with
+identical W8 and real CPU INT8/INT32 K256 products across activation cases.
+Two disjoint existing100-input sets give79/83 native correct,78/80 uniform5,
+80/82 fixed overflow-budget8 and78/82 width-based budget16. Parameters were
+unchanged between sets; images were used in older research, not globally unseen.
+Budget8 gains two and loses no correct answers versus uniform5 on each set,
+while its mean logit error is larger. This is not a population accuracy claim.
+
+The strong uniform5 LOW4/extension inventory already saves16.64% over dense5.
+Adaptivity adds only0.47–0.48% byte reduction for budget8, with36.5–37.1% fewer
+diagnostic repair products and3.80–3.83% extra encoding visits. No packets,
+physical traffic, target throughput or energy were measured. A fused native5
+multiplier with equivalent gating is a necessary comparator. These are useful
+components and limits, not an established thesis-level optimization.
+
+In the first100 trace, fc1 carries20% of source values but approximately74% of
+repair opportunities; fc2 carries80% of source values. Thus source byte cost
+and receiving correction work favor different projections. Both compact raw
+reports/logits, pilot, audits, prespecification and logs are retained; no full
+activation or duplicate weight copy is saved. Original outputs restore exactly.
