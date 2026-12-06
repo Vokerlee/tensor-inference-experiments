@@ -88,3 +88,23 @@ def test_padding_capacity_and_supported_source_contract_are_not_implicit():
         replay(plan, Cache(4096, source_rows=256), source_cell_padding=1)
     with pytest.raises(ValueError):
         replay(replace(plan, packing=2), Cache(4096), source_cell_padding=1)
+
+
+def test_padded_source_port_oracle_reconstructs_values_without_padding_holes():
+    from dataclasses import asdict
+    from direct_source_service_audit import audit
+
+    plan = Plan(5, 6, 384, packing=1, output_panels=2)
+    cache = Cache(4096)
+    result = replay(plan, cache, source_cell_padding=1)
+    checked = audit(asdict(plan), asdict(cache), result, source_cell_padding=1)
+    assert checked["word_deliveries_checked"] == result["delivered_words"]
+    assert (
+        result["serial_delivery_service_phases"]
+        >= result["no_cache_source_service_phases"]
+    )
+    for key in ("source_storage_bytes", "no_cache_source_service_phases"):
+        changed = dict(result)
+        changed[key] -= 1
+        with pytest.raises(AssertionError):
+            audit(asdict(plan), asdict(cache), changed, source_cell_padding=1)
