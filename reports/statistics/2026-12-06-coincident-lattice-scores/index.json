@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "coincident-lattice-scores-20261206/report.json",
+      "archive": "coincident-lattice-scores-20261206/report.json.gz",
+      "source_sha256": "27126608fd22297373fd51e974979b8e0ddced90a9770724c1ae8145021fc134",
+      "payload_sha256": "27126608fd22297373fd51e974979b8e0ddced90a9770724c1ae8145021fc134",
+      "archive_sha256": "e2b4137affa970e9ad0ab2d5b8a23b43d0b58843385141b98e046f80263595e8",
+      "source_bytes": 2555691,
+      "payload_bytes": 2555691,
+      "archive_bytes": 154111,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "bdc739e70aaec4cadcd631fee12124e8acfe4270",
+        "dirty": false
+      }
+    },
+    {
+      "source": "coincident-lattice-scores-v2-20261206/report.json",
+      "archive": "coincident-lattice-scores-v2-20261206/report.json.gz",
+      "source_sha256": "a66e7b2d83b2828538aff119cad67175a56606e9f70aeec9a793b52ac5ca2ff3",
+      "payload_sha256": "a66e7b2d83b2828538aff119cad67175a56606e9f70aeec9a793b52ac5ca2ff3",
+      "archive_sha256": "e964e9fde56efe4183289a06b32e3f43eb094f96064d01799437fcefc2be9218",
+      "source_bytes": 2584955,
+      "payload_bytes": 2584955,
+      "archive_bytes": 154498,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "ba2d8253cd2f0a4ea24c1def4408b1e8b172b013",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
