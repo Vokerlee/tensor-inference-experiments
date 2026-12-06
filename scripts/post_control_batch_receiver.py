@@ -12,6 +12,7 @@ import torch
 
 from array_evidence_audit import array_identity
 from opportunistic_precision import select_refinement
+from one_sided_post_precision import split256
 from post_affine_control import encode, weight_sums
 from post_control_batch_dots import affine, sparse_refinement
 from producer_batch_receiver import Replay
@@ -31,6 +32,11 @@ class PreparedControl:
     mode: str
 
 
+@dataclass(frozen=True)
+class PostReplay(Replay):
+    source_rows: tuple = ()
+
+
 def prepare_control(prepared, *, mode="zero-point8"):
     if mode not in MODES:
         raise ValueError("a declared post-transform precision control required")
@@ -42,9 +48,10 @@ def prepare_control(prepared, *, mode="zero-point8"):
     return PreparedControl(prepared, sums, mode)
 
 
-def encode_source(values, *, mode):
+def encode_source(values, *, mode, record_rows=False):
     if mode not in MODES:
         raise ValueError("a declared post-transform precision control required")
+    rows = None
     if mode == "zero-point8":
         encoding = encode(values, mode=mode)
         statistics = dict(
@@ -66,12 +73,29 @@ def encode_source(values, *, mode):
             source_sparse_count_and_entry_bytes=2 * s["refined_rows"]
             + 2 * s["sparse_high_entries"],
         )
-    return encoding, statistics
+        if record_rows:
+            low, high = split256(encoding.codes)
+            _, fine_high = split256(fine.codes)
+            rows = dict(
+                selected_degree=np.count_nonzero(high, axis=-1).astype(np.uint8),
+                candidate_degree=np.count_nonzero(fine_high, axis=-1).astype(np.uint16),
+                live=np.any(low != 0, axis=-1).astype(np.uint8),
+            )
+            statistics["row_identities"] = {
+                key: array_identity(value) for key, value in rows.items()
+            }
+            statistics["selected_degree_histogram"] = np.bincount(
+                rows["selected_degree"].ravel(), minlength=9
+            ).tolist()
+            statistics["candidate_degree_histogram"] = np.bincount(
+                rows["candidate_degree"].ravel(), minlength=257
+            ).tolist()
+    return encoding, statistics, rows
 
 
 @torch.inference_mode()
-def replay(patches, prepared, *, mode):
-    if mode not in MODES or mode != prepared.mode:
+def replay(patches, prepared, *, mode, record_rows=False):
+    if mode not in MODES or mode != prepared.mode or type(record_rows) is not bool:
         raise ValueError("a declared post-transform precision control required")
     base = prepared.base
     source = transform(patches, "fp32-direct").values
@@ -79,7 +103,9 @@ def replay(patches, prepared, *, mode):
         raise ValueError("matching byte-aligned source/weight channels required")
     windows = source.shape[1]
     encodings = {
-        first: encode_source(source[:, :, first : first + 256], mode=mode)
+        first: encode_source(
+            source[:, :, first : first + 256], mode=mode, record_rows=record_rows
+        )
         for first in range(0, base.channels, 256)
     }
     records = tuple(
@@ -92,7 +118,7 @@ def replay(patches, prepared, *, mode):
             current_range_values=encoding.codes.size,
             **statistics,
         )
-        for first, (encoding, statistics) in encodings.items()
+        for first, (encoding, statistics, _) in encodings.items()
     )
     work = dict(
         scalar_inverse_additions=0,
@@ -116,7 +142,7 @@ def replay(patches, prepared, *, mode):
         collector = ColumnScatter(
             groups=len(encodings), windows=windows, outputs=outputs
         )
-        for group, (first, (encoding, _)) in enumerate(encodings.items()):
+        for group, (first, (encoding, _, _)) in enumerate(encodings.items()):
             for column in range(4):
                 values = np.empty((4, windows, outputs), np.float32)
                 for coordinate in range(4):
@@ -149,4 +175,9 @@ def replay(patches, prepared, *, mode):
             result += base.bias[None, panel : panel + outputs, None, None]
         output[:, panel : panel + outputs] = result
         work["scalar_inverse_additions"] += collector.scalar_additions
-    return Replay(output, [], work, records)
+    rows = tuple(
+        dict(channel_start=first, **value)
+        for first, (_, _, value) in encodings.items()
+        if value is not None
+    )
+    return PostReplay(output, [], work, records, rows)
