@@ -34,6 +34,7 @@ def convolution(
     mode,
     regions_per_batch=4,
     source_records=None,
+    post_trace=None,
     headroom=6,
     observer="fixed",
     tolerance_bits=5
@@ -93,7 +94,11 @@ def convolution(
                 source_prepare=source_prepare,
             )
         elif mode in POST_MODES:
-            result = post_replay(patches.numpy(), control, mode=mode)
+            result = post_replay(
+                patches.numpy(), control, mode=mode, record_rows=post_trace is not None
+            )
+            if post_trace is not None:
+                post_trace(locations, result.source_rows)
         else:
             result = raw_replay(patches.numpy(), prepared)
         if source_records is not None:
@@ -147,7 +152,8 @@ def modified(
     tolerance_bits=5,
     route_policy="all",
     source_placement="consumer",
-    graph_records=None
+    graph_records=None,
+    post_trace=None
 ):
     if route_policy not in ("all", "eligible", "shared") or source_placement not in (
         "consumer",
@@ -216,6 +222,11 @@ def modified(
                 mode=modes[name],
                 regions_per_batch=regions_per_batch,
                 source_records=source_records,
+                post_trace=(
+                    None
+                    if post_trace is None
+                    else lambda locations, rows: post_trace(name, locations, rows)
+                ),
                 headroom=headroom,
                 observer=observer,
                 tolerance_bits=tolerance_bits,
