@@ -890,3 +890,25 @@ At512px C512, raw and encoded virtual streams both fetch36 weight banks under
 the selected policy; encoded columns fetch2886. The ordinary convolutions of
 similar geometry cannot use this projection. Preserve their surviving source/
 weight-residency opportunities and test numerical quality there separately.
+
+## Complete small CPU forwards and propagated digit cost — 6 December 2026
+
+The [new comparison](../../reports/2026-12-06-cpu-sana-quantization.md) executes
+complete128px/256px decodes from crops of one existing latent, modifying only
+six ordinaryC512 residual convolutions. They account for25.236% of observed
+dense3x3 MACs, not measured energy. CPU references repeat bit-exactly; the loader
+allocates only318,446,342B of BF16 decoder state, with no encoder or downloads.
+
+At256px, matched raw-postA8/W8 and producer-prePOT8/W8 yield58.033/57.601dB
+against original BF16, while issuing786,432/1,234,728 vectors. At128px the
+corresponding values are57.760/57.512dB and196,608/288,684 vectors. Both use the
+same prepared weight banks. This closes a limited propagated numerical gate,
+not population-level generation quality or a hardware-energy comparison.
+
+Second-product frequency depends strongly on position in the residual block:
+conv1 spans24.64–43.86% versus conv2 at78.18–82.80% in the256px run. The pinned
+implementation has SiLU between those operations and RMS normalization/residual
+after conv2, but that structure alone does not establish a causal explanation.
+Resolution also changes frequencies. No whole-coordinate zero skipping occurs
+in these six layers. Preserve this unfavorable work overhead alongside fidelity;
+a fixed frozen-patch ratio does not describe the propagated workload.
