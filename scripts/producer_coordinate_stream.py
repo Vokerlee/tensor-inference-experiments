@@ -104,6 +104,27 @@ def align(value, exponent, common):
     return -rounded if value < 0 else rounded
 
 
+def normalize_digits(values, common, digits):
+    """Reuse exact common trailing zeros and balanced signed radix256 digits.
+
+    Caller owns bounded I16 values and reusable two-row I8 storage. The OR,
+    CTZ and split are the same deployed work for streaming or retained columns.
+    """
+    bits = 0
+    for value in values:
+        bits |= abs(int(value))
+    shift = (bits & -bits).bit_length() - 1 if bits else 0
+    presence = 0
+    for k, original in enumerate(values):
+        value = int(original) >> shift
+        high = (value + 128) // 256
+        low = value - 256 * high
+        assert -128 <= low <= 127 and -128 <= high <= 127
+        digits[:, k] = low, high
+        presence |= int(low != 0) | (int(high != 0) << 1)
+    return np.int16(common + shift if bits else 0), presence
+
+
 def coordinate_rows(codes, exponents, headers, coordinate, column):
     """Emit borrowed low/high I8 rows under one fixed prepared weight context.
 
@@ -134,7 +155,6 @@ def coordinate_rows(codes, exponents, headers, coordinate, column):
     r0, r1, add = VERTICAL[coordinate]
     for row in range(len(codes)):
         common = int(headers.common_exponents[row])
-        bits = 0
         for k in range(channels):
             for target, r in enumerate((r0, r1)):
                 left = align(
@@ -149,21 +169,12 @@ def coordinate_rows(codes, exponents, headers, coordinate, column):
             )
             assert abs(value) <= 32512
             scratch[0, k] = value
-            bits |= abs(value)
-        shift = (bits & -bits).bit_length() - 1 if bits else 0
-        presence = 0
-        for k in range(channels):
-            value = int(scratch[0, k]) >> shift
-            high = (value + 128) // 256
-            low = value - 256 * high
-            assert -128 <= low <= 127 and -128 <= high <= 127
-            digits[:, k] = low, high
-            presence |= int(low != 0) | (int(high != 0) << 1)
+        exponent, presence = normalize_digits(scratch[0], common, digits)
         yield CoordinateRow(
             row,
             borrowed[0],
             borrowed[1],
-            np.int16(common + shift if bits else 0),
+            exponent,
             presence,
             scratch.nbytes,
             digits.nbytes,
