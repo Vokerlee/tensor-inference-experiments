@@ -1,0 +1,403 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "raw-frontend-audit-state.json",
+      "archive": "raw-frontend-audit-state.json",
+      "bytes": 946,
+      "kind": "supplement",
+      "sha256": "7ce02b7968a066676f0532038365452afae8b7622e72d7a8d814800ce3345399"
+    },
+    {
+      "source": "raw-frontend-audit-v2-state.json",
+      "archive": "raw-frontend-audit-v2-state.json",
+      "bytes": 958,
+      "kind": "supplement",
+      "sha256": "442c97d4bdbd38020df7df363028dcf88852f17dfa3f1ba800a8d651054c2e01"
+    },
+    {
+      "source": "raw-frontend-audit-v2.log",
+      "archive": "raw-frontend-audit-v2.log",
+      "bytes": 2265,
+      "kind": "supplement",
+      "sha256": "664796e4679fe5da8fcaeffb86d34ec1fbaebb0cb1a7880ea824f16ba49a7d95"
+    },
+    {
+      "source": "raw-frontend-audit-v3-state.json",
+      "archive": "raw-frontend-audit-v3-state.json",
+      "bytes": 960,
+      "kind": "supplement",
+      "sha256": "fff318a0d6a2203a64c9bb5ad4a2945d473ca589c8a015a23b27953a500ff8b0"
+    },
+    {
+      "source": "raw-frontend-audit-v3.log",
+      "archive": "raw-frontend-audit-v3.log",
+      "bytes": 3351,
+      "kind": "supplement",
+      "sha256": "298808558a86eb21a799636f68d461ca0f0233d3effce43fbece85e193c46db9"
+    },
+    {
+      "source": "raw-frontend-audit.log",
+      "archive": "raw-frontend-audit.log",
+      "bytes": 899,
+      "kind": "supplement",
+      "sha256": "6f67bfe5ad11a45f0aca2681e405153780efb1754dfd005ab20a068c00d9621b"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator000.npz",
+      "archive": "raw-winograd-frontends-20261206/operator000.npz",
+      "bytes": 17929,
+      "kind": "referenced-array",
+      "sha256": "9b0bc47995b28ce523346816fc862bd9affbd88bcfd9f033fd2bab848bf731ee"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator001.npz",
+      "archive": "raw-winograd-frontends-20261206/operator001.npz",
+      "bytes": 19103,
+      "kind": "referenced-array",
+      "sha256": "bac3bfd0721922beb782262c545d3aec0966a8b0493777261f291587848ac75f"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator002.npz",
+      "archive": "raw-winograd-frontends-20261206/operator002.npz",
+      "bytes": 19235,
+      "kind": "referenced-array",
+      "sha256": "5586ba293a03db99a2cf396d11917c85572b19b425ca8aeb4c189f9a7249ba98"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator003.npz",
+      "archive": "raw-winograd-frontends-20261206/operator003.npz",
+      "bytes": 19236,
+      "kind": "referenced-array",
+      "sha256": "d258fb23044e0c67a991c8b734a1c2fb4db3a66b316dd96612f2a85ce4d86802"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator004.npz",
+      "archive": "raw-winograd-frontends-20261206/operator004.npz",
+      "bytes": 19227,
+      "kind": "referenced-array",
+      "sha256": "41fc06ee13462e6430a893db634896352bb5d41cc1ee790e0a16a16d34e16b81"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator005.npz",
+      "archive": "raw-winograd-frontends-20261206/operator005.npz",
+      "bytes": 19673,
+      "kind": "referenced-array",
+      "sha256": "ca958dbaa5474e3855db96d019be256252feb3b2715dbcdbda01dc32a787d55f"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator006.npz",
+      "archive": "raw-winograd-frontends-20261206/operator006.npz",
+      "bytes": 19257,
+      "kind": "referenced-array",
+      "sha256": "bc895b61ccb996b1ae10cf46ecf4b0d006d5909b406a6cba1cdb38531283987b"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator007.npz",
+      "archive": "raw-winograd-frontends-20261206/operator007.npz",
+      "bytes": 19880,
+      "kind": "referenced-array",
+      "sha256": "620129f20476eb7a730ed3c9e97481cc1a310e90a978260584b1941f50062d6d"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator008.npz",
+      "archive": "raw-winograd-frontends-20261206/operator008.npz",
+      "bytes": 19199,
+      "kind": "referenced-array",
+      "sha256": "e6c14cb8a6ab18ab19f8606fdfbc849ad663e0118b4f8089d6e0e3b2ff783e97"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator009.npz",
+      "archive": "raw-winograd-frontends-20261206/operator009.npz",
+      "bytes": 19820,
+      "kind": "referenced-array",
+      "sha256": "2c3b27986c0af6a03eb1e16c18a8d0f5372b4e3df0443c290e47f2846adcd263"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator010.npz",
+      "archive": "raw-winograd-frontends-20261206/operator010.npz",
+      "bytes": 19221,
+      "kind": "referenced-array",
+      "sha256": "5a1b9fe76fe919790019c9b917313e147e7822f3b77b563e3732f60e7af621a5"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator011.npz",
+      "archive": "raw-winograd-frontends-20261206/operator011.npz",
+      "bytes": 18201,
+      "kind": "referenced-array",
+      "sha256": "2b4110d85ec7a8871c255fd6d4e208a2ac762e1f269a294e7b4672be243d8096"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator012.npz",
+      "archive": "raw-winograd-frontends-20261206/operator012.npz",
+      "bytes": 18745,
+      "kind": "referenced-array",
+      "sha256": "0005971f2c706c670d24b56ec56d58e9c69d6adf1e5578d73218a00b695546c3"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator013.npz",
+      "archive": "raw-winograd-frontends-20261206/operator013.npz",
+      "bytes": 18202,
+      "kind": "referenced-array",
+      "sha256": "6a96daee869218cf1a0d4d82aa3cdbf979f127a56efa4213e6fc5e424cde843d"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator014.npz",
+      "archive": "raw-winograd-frontends-20261206/operator014.npz",
+      "bytes": 18988,
+      "kind": "referenced-array",
+      "sha256": "aa95ce05ab6709d78edb0c706f7ca79362695bd254b131941b448cbc6c0f9032"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator015.npz",
+      "archive": "raw-winograd-frontends-20261206/operator015.npz",
+      "bytes": 18130,
+      "kind": "referenced-array",
+      "sha256": "f3bfc19f73d952a402c300beb73675c33b502a8bb94fd8a19b15ddfb3d05490b"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator016.npz",
+      "archive": "raw-winograd-frontends-20261206/operator016.npz",
+      "bytes": 18872,
+      "kind": "referenced-array",
+      "sha256": "c44c3f49818d8509a78b4a12957b50a0c7a9784746ba67b09fa480aff007b384"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator017.npz",
+      "archive": "raw-winograd-frontends-20261206/operator017.npz",
+      "bytes": 17981,
+      "kind": "referenced-array",
+      "sha256": "cef46421f06d6fb6469190a8e9ec2abaee22787c75e1d83696486a9180a15de5"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator018.npz",
+      "archive": "raw-winograd-frontends-20261206/operator018.npz",
+      "bytes": 18267,
+      "kind": "referenced-array",
+      "sha256": "f1aa7899ede49ee886faa84896a89170beb605475b24d39875e63b290647cf94"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator019.npz",
+      "archive": "raw-winograd-frontends-20261206/operator019.npz",
+      "bytes": 18802,
+      "kind": "referenced-array",
+      "sha256": "e678c5cd44e4f7a2da05052a8d4a873a964194f5518f0a390c680d40df5fffd2"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator020.npz",
+      "archive": "raw-winograd-frontends-20261206/operator020.npz",
+      "bytes": 18210,
+      "kind": "referenced-array",
+      "sha256": "c0d9eaefd39345c3f336e06e8f8c90f4694a7f978a31653d71da2cc4ad42d78e"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator021.npz",
+      "archive": "raw-winograd-frontends-20261206/operator021.npz",
+      "bytes": 18805,
+      "kind": "referenced-array",
+      "sha256": "0f4a41fc8014ed7f5cfd0116dc4b4339e8754ba0e30a4d8cff838bc13dd56fd8"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator022.npz",
+      "archive": "raw-winograd-frontends-20261206/operator022.npz",
+      "bytes": 18367,
+      "kind": "referenced-array",
+      "sha256": "8a7b25d90d0c1d7a45e1ce3d33a0469b07674a5cae5b43a9a0b93dae419614d9"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator023.npz",
+      "archive": "raw-winograd-frontends-20261206/operator023.npz",
+      "bytes": 18651,
+      "kind": "referenced-array",
+      "sha256": "74f367f1dbc132833c1af7f2121a0c7163f781cd593ab80effe84cc921c65be9"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator024.npz",
+      "archive": "raw-winograd-frontends-20261206/operator024.npz",
+      "bytes": 18068,
+      "kind": "referenced-array",
+      "sha256": "495a28a6f59989791d4f43b37b0bfd2c546faa6460c10d325c56a88b54afcba8"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator025.npz",
+      "archive": "raw-winograd-frontends-20261206/operator025.npz",
+      "bytes": 19152,
+      "kind": "referenced-array",
+      "sha256": "c15e5ab36b9fb40bffbe92eb6b1fe404734ce6315eb4be4c4d764a55b5ec270c"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator026.npz",
+      "archive": "raw-winograd-frontends-20261206/operator026.npz",
+      "bytes": 19173,
+      "kind": "referenced-array",
+      "sha256": "9361c7b16b8da532f123864f763193fb8d31074c47388230c788a00dfa63a80f"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator027.npz",
+      "archive": "raw-winograd-frontends-20261206/operator027.npz",
+      "bytes": 19194,
+      "kind": "referenced-array",
+      "sha256": "4ace9c4fd1b1ad915f40f66018ae87bb00fb055d3e7c43ae2f988e510f22a754"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator028.npz",
+      "archive": "raw-winograd-frontends-20261206/operator028.npz",
+      "bytes": 19293,
+      "kind": "referenced-array",
+      "sha256": "5eff0a925e41e1ca1f48684a151e47405ea8add4b6bac50a5aa9c0cb64b1e3ab"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator029.npz",
+      "archive": "raw-winograd-frontends-20261206/operator029.npz",
+      "bytes": 19803,
+      "kind": "referenced-array",
+      "sha256": "63b7faea8b39d797534c2f8c7a29b09fc224a10d61ccfcbd03f840c3418ba8cb"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator030.npz",
+      "archive": "raw-winograd-frontends-20261206/operator030.npz",
+      "bytes": 19254,
+      "kind": "referenced-array",
+      "sha256": "56f79a507369fc66c2f0265368f68fdd0c2639e750f66f3a373808715aca34f7"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator031.npz",
+      "archive": "raw-winograd-frontends-20261206/operator031.npz",
+      "bytes": 19735,
+      "kind": "referenced-array",
+      "sha256": "2e1fff5808f79a3a747a1ab026b22bc439174b2cb752bf0acb81a256cabce789"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator032.npz",
+      "archive": "raw-winograd-frontends-20261206/operator032.npz",
+      "bytes": 19289,
+      "kind": "referenced-array",
+      "sha256": "ce72f73d3b9639accd218a0d49ae619a37dead8a1805856fe3da6a6e1b7e0a8a"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator033.npz",
+      "archive": "raw-winograd-frontends-20261206/operator033.npz",
+      "bytes": 19841,
+      "kind": "referenced-array",
+      "sha256": "670c32ee73815feaa13e04396272200b67194f895a3db76c791b4d188feae49a"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator034.npz",
+      "archive": "raw-winograd-frontends-20261206/operator034.npz",
+      "bytes": 19182,
+      "kind": "referenced-array",
+      "sha256": "a6f07fde5cdbbe50cd8a035dd8455385d4c6f93d59c7f4c91f026b991cc8c4da"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator035.npz",
+      "archive": "raw-winograd-frontends-20261206/operator035.npz",
+      "bytes": 18243,
+      "kind": "referenced-array",
+      "sha256": "096259eef5503a0b1652dc74a9fbc57ef874e5089c38b64e5f4b92ed220cb240"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator036.npz",
+      "archive": "raw-winograd-frontends-20261206/operator036.npz",
+      "bytes": 18787,
+      "kind": "referenced-array",
+      "sha256": "052c500a95c6c857d039edf1a526398912e18457b8b5e5ef86a9afe0044d0f6b"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator037.npz",
+      "archive": "raw-winograd-frontends-20261206/operator037.npz",
+      "bytes": 18155,
+      "kind": "referenced-array",
+      "sha256": "b54bc1799b674c8106eba090ddecad2d47d9dcd894f47ee4cd81ba3d8b6bb2fc"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator038.npz",
+      "archive": "raw-winograd-frontends-20261206/operator038.npz",
+      "bytes": 18948,
+      "kind": "referenced-array",
+      "sha256": "6c39a2f0ca71b38ff0f9c0a772ffebd7472c6c088270e07b464cb16c7fadd085"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator039.npz",
+      "archive": "raw-winograd-frontends-20261206/operator039.npz",
+      "bytes": 18153,
+      "kind": "referenced-array",
+      "sha256": "65ee599ace68d86b45df52177c5112d11ed3c664d80f5c5ab70f3557e2885fc9"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator040.npz",
+      "archive": "raw-winograd-frontends-20261206/operator040.npz",
+      "bytes": 18928,
+      "kind": "referenced-array",
+      "sha256": "1e3bec2d0e5dedb3ff663e4d7487c8e3266d94ac56ddc51fd717384641a135e0"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator041.npz",
+      "archive": "raw-winograd-frontends-20261206/operator041.npz",
+      "bytes": 18079,
+      "kind": "referenced-array",
+      "sha256": "5920966824f3bc6b287811046e2081e31fd3b12d508937cf316286992292937f"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator042.npz",
+      "archive": "raw-winograd-frontends-20261206/operator042.npz",
+      "bytes": 18400,
+      "kind": "referenced-array",
+      "sha256": "42e5b8f81a7d3d656456aa5c8d3f60f1c744e728c644ca32aa7f2b5253dd4a55"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator043.npz",
+      "archive": "raw-winograd-frontends-20261206/operator043.npz",
+      "bytes": 18698,
+      "kind": "referenced-array",
+      "sha256": "f66faff2e2934e6371e12ceeab7db1aae44d156957e0993b40fdfb82001d6b4e"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator044.npz",
+      "archive": "raw-winograd-frontends-20261206/operator044.npz",
+      "bytes": 18289,
+      "kind": "referenced-array",
+      "sha256": "5ed741f127c0752bbf3966270ba3918724ca8e0892e7eb31bc0bbfad47bbe22b"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator045.npz",
+      "archive": "raw-winograd-frontends-20261206/operator045.npz",
+      "bytes": 18586,
+      "kind": "referenced-array",
+      "sha256": "733021d10adadd6d03e3e1c67280463ed6d7a11b3cbb74998ec2fe3f7576b397"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator046.npz",
+      "archive": "raw-winograd-frontends-20261206/operator046.npz",
+      "bytes": 18395,
+      "kind": "referenced-array",
+      "sha256": "5ab1144a10b40192895cc882c94d139dcb51236c9fed1569bcf52298c9ded9c2"
+    },
+    {
+      "source": "raw-winograd-frontends-20261206/operator047.npz",
+      "archive": "raw-winograd-frontends-20261206/operator047.npz",
+      "bytes": 18853,
+      "kind": "referenced-array",
+      "sha256": "a5cff8e5fe2cd02af44c23c82f70fe5130bb3baebefa48650e97425432d5c0db"
+    },
+    {
+      "source": "raw-winograd-frontends-state.json",
+      "archive": "raw-winograd-frontends-state.json",
+      "bytes": 968,
+      "kind": "supplement",
+      "sha256": "c03327f13453e9dcc00ac5dd31ed786c72ad2fd2105eaf94a5ce559bdad011d5"
+    },
+    {
+      "source": "raw-winograd-frontends.log",
+      "archive": "raw-winograd-frontends.log",
+      "bytes": 16613,
+      "kind": "supplement",
+      "sha256": "2b6195a50a9c47e6ad8e42f00715780cd3ab99b4f10be36cfd7c0e76a919d75f"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}

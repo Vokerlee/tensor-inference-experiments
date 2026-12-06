@@ -1,0 +1,434 @@
+operator 1: conv_in, all8 frontends/16 outputs checked
+operator 2: up_blocks.4.0.conv, all8 frontends/16 outputs checked
+operator 3: up_blocks.3.0.conv, all8 frontends/16 outputs checked
+operator 4: up_blocks.2.0.conv, all8 frontends/16 outputs checked
+operator 5: up_blocks.2.1.conv1, all8 frontends/16 outputs checked
+operator 6: up_blocks.2.1.conv2, all8 frontends/16 outputs checked
+operator 7: up_blocks.2.2.conv1, all8 frontends/16 outputs checked
+operator 8: up_blocks.2.2.conv2, all8 frontends/16 outputs checked
+operator 9: up_blocks.2.3.conv1, all8 frontends/16 outputs checked
+operator 10: up_blocks.2.3.conv2, all8 frontends/16 outputs checked
+operator 11: up_blocks.1.0.conv, all8 frontends/16 outputs checked
+operator 12: up_blocks.1.1.conv1, all8 frontends/16 outputs checked
+operator 13: up_blocks.1.1.conv2, all8 frontends/16 outputs checked
+operator 14: up_blocks.1.2.conv1, all8 frontends/16 outputs checked
+operator 15: up_blocks.1.2.conv2, all8 frontends/16 outputs checked
+operator 16: up_blocks.1.3.conv1, all8 frontends/16 outputs checked
+operator 17: up_blocks.1.3.conv2, all8 frontends/16 outputs checked
+operator 18: up_blocks.0.0.conv, all8 frontends/16 outputs checked
+operator 19: up_blocks.0.1.conv1, all8 frontends/16 outputs checked
+operator 20: up_blocks.0.1.conv2, all8 frontends/16 outputs checked
+operator 21: up_blocks.0.2.conv1, all8 frontends/16 outputs checked
+operator 22: up_blocks.0.2.conv2, all8 frontends/16 outputs checked
+operator 23: up_blocks.0.3.conv1, all8 frontends/16 outputs checked
+operator 24: up_blocks.0.3.conv2, all8 frontends/16 outputs checked
+operator 25: conv_in, all8 frontends/16 outputs checked
+operator 26: up_blocks.4.0.conv, all8 frontends/16 outputs checked
+operator 27: up_blocks.3.0.conv, all8 frontends/16 outputs checked
+operator 28: up_blocks.2.0.conv, all8 frontends/16 outputs checked
+operator 29: up_blocks.2.1.conv1, all8 frontends/16 outputs checked
+operator 30: up_blocks.2.1.conv2, all8 frontends/16 outputs checked
+operator 31: up_blocks.2.2.conv1, all8 frontends/16 outputs checked
+operator 32: up_blocks.2.2.conv2, all8 frontends/16 outputs checked
+operator 33: up_blocks.2.3.conv1, all8 frontends/16 outputs checked
+operator 34: up_blocks.2.3.conv2, all8 frontends/16 outputs checked
+operator 35: up_blocks.1.0.conv, all8 frontends/16 outputs checked
+operator 36: up_blocks.1.1.conv1, all8 frontends/16 outputs checked
+operator 37: up_blocks.1.1.conv2, all8 frontends/16 outputs checked
+operator 38: up_blocks.1.2.conv1, all8 frontends/16 outputs checked
+operator 39: up_blocks.1.2.conv2, all8 frontends/16 outputs checked
+operator 40: up_blocks.1.3.conv1, all8 frontends/16 outputs checked
+operator 41: up_blocks.1.3.conv2, all8 frontends/16 outputs checked
+operator 42: up_blocks.0.0.conv, all8 frontends/16 outputs checked
+operator 43: up_blocks.0.1.conv1, all8 frontends/16 outputs checked
+operator 44: up_blocks.0.1.conv2, all8 frontends/16 outputs checked
+operator 45: up_blocks.0.2.conv1, all8 frontends/16 outputs checked
+operator 46: up_blocks.0.2.conv2, all8 frontends/16 outputs checked
+operator 47: up_blocks.0.3.conv1, all8 frontends/16 outputs checked
+operator 48: up_blocks.0.3.conv2, all8 frontends/16 outputs checked
+[
+  {
+    "capture": 0,
+    "key": "legacy/late",
+    "relative_l2": 0.01839031790337569,
+    "sum_squared_error": 25515381.85037518,
+    "reference_squared_energy": 75443807578.8134,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 0.0
+  },
+  {
+    "capture": 0,
+    "key": "legacy/scatter",
+    "relative_l2": 0.01839031790184674,
+    "sum_squared_error": 25515381.84613253,
+    "reference_squared_energy": 75443807578.8134,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1.3394285472192937e-05
+  },
+  {
+    "capture": 0,
+    "key": "fp32-vertical/late",
+    "relative_l2": 0.01839031790337569,
+    "sum_squared_error": 25515381.85037518,
+    "reference_squared_energy": 75443807578.8134,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 0.0
+  },
+  {
+    "capture": 0,
+    "key": "fp32-vertical/scatter",
+    "relative_l2": 0.01839031790184674,
+    "sum_squared_error": 25515381.84613253,
+    "reference_squared_energy": 75443807578.8134,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1.3394285472192937e-05
+  },
+  {
+    "capture": 0,
+    "key": "fp32-horizontal/late",
+    "relative_l2": 0.018390317444759795,
+    "sum_squared_error": 25515380.57777515,
+    "reference_squared_energy": 75443807578.8134,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1.2412312189368109
+  },
+  {
+    "capture": 0,
+    "key": "fp32-horizontal/scatter",
+    "relative_l2": 0.01839031744323662,
+    "sum_squared_error": 25515380.57354854,
+    "reference_squared_energy": 75443807578.8134,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1.2412456549656394
+  },
+  {
+    "capture": 0,
+    "key": "bf16-vertical/late",
+    "relative_l2": 0.018398718204597007,
+    "sum_squared_error": 25538696.92809001,
+    "reference_squared_energy": 75443807578.8134,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1720463.535874461
+  },
+  {
+    "capture": 0,
+    "key": "bf16-vertical/scatter",
+    "relative_l2": 0.01839871820554601,
+    "sum_squared_error": 25538696.930724572,
+    "reference_squared_energy": 75443807578.8134,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1720463.5356586967
+  },
+  {
+    "capture": 0,
+    "key": "bf16-horizontal/late",
+    "relative_l2": 0.01835937220109169,
+    "sum_squared_error": 25429583.759763807,
+    "reference_squared_energy": 75443807578.8134,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1633439.554573473
+  },
+  {
+    "capture": 0,
+    "key": "bf16-horizontal/scatter",
+    "relative_l2": 0.018359372201588117,
+    "sum_squared_error": 25429583.761139013,
+    "reference_squared_energy": 75443807578.8134,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1633439.5565947285
+  },
+  {
+    "capture": 0,
+    "key": "bf16-both/late",
+    "relative_l2": 0.01852044229094599,
+    "sum_squared_error": 25877737.70864504,
+    "reference_squared_energy": 75443807578.8134,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 2733985.207314595
+  },
+  {
+    "capture": 0,
+    "key": "bf16-both/scatter",
+    "relative_l2": 0.01852044229190419,
+    "sum_squared_error": 25877737.71132273,
+    "reference_squared_energy": 75443807578.8134,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 2733985.2086178595
+  },
+  {
+    "capture": 0,
+    "key": "fp32-direct/late",
+    "relative_l2": 0.018390317444759795,
+    "sum_squared_error": 25515380.57777515,
+    "reference_squared_energy": 75443807578.8134,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1.2412312189368109
+  },
+  {
+    "capture": 0,
+    "key": "fp32-direct/scatter",
+    "relative_l2": 0.01839031744323662,
+    "sum_squared_error": 25515380.57354854,
+    "reference_squared_energy": 75443807578.8134,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1.2412456549656394
+  },
+  {
+    "capture": 0,
+    "key": "legacy-reciprocal/late",
+    "relative_l2": 0.018390272226420142,
+    "sum_squared_error": 25515255.102863647,
+    "reference_squared_energy": 75443807578.8134,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 426,
+    "changed_codes_division_matches_exact_ratio": 260,
+    "changed_codes_reciprocal_matches_exact_ratio": 166,
+    "output_delta_squared": 89.95833605170874
+  },
+  {
+    "capture": 0,
+    "key": "legacy-reciprocal/scatter",
+    "relative_l2": 0.01839027222531813,
+    "sum_squared_error": 25515255.099805724,
+    "reference_squared_energy": 75443807578.8134,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 426,
+    "changed_codes_division_matches_exact_ratio": 260,
+    "changed_codes_reciprocal_matches_exact_ratio": 166,
+    "output_delta_squared": 89.95837705398728
+  },
+  {
+    "capture": 1,
+    "key": "legacy/late",
+    "relative_l2": 0.017366422406335687,
+    "sum_squared_error": 19182802.63009348,
+    "reference_squared_energy": 63605011861.48961,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 0.0
+  },
+  {
+    "capture": 1,
+    "key": "legacy/scatter",
+    "relative_l2": 0.017366422406480963,
+    "sum_squared_error": 19182802.630414423,
+    "reference_squared_energy": 63605011861.48961,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1.342459833834496e-05
+  },
+  {
+    "capture": 1,
+    "key": "fp32-vertical/late",
+    "relative_l2": 0.017366422406335687,
+    "sum_squared_error": 19182802.63009348,
+    "reference_squared_energy": 63605011861.48961,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 0.0
+  },
+  {
+    "capture": 1,
+    "key": "fp32-vertical/scatter",
+    "relative_l2": 0.017366422406480963,
+    "sum_squared_error": 19182802.630414423,
+    "reference_squared_energy": 63605011861.48961,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1.342459833834496e-05
+  },
+  {
+    "capture": 1,
+    "key": "fp32-horizontal/late",
+    "relative_l2": 0.017366422640638653,
+    "sum_squared_error": 19182803.147711612,
+    "reference_squared_energy": 63605011861.48961,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1.4802353396106724
+  },
+  {
+    "capture": 1,
+    "key": "fp32-horizontal/scatter",
+    "relative_l2": 0.01736642264071422,
+    "sum_squared_error": 19182803.14787856,
+    "reference_squared_energy": 63605011861.48961,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1.480248556932127
+  },
+  {
+    "capture": 1,
+    "key": "bf16-vertical/late",
+    "relative_l2": 0.017242439136726254,
+    "sum_squared_error": 18909878.624581933,
+    "reference_squared_energy": 63605011861.48961,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1450253.6276015283
+  },
+  {
+    "capture": 1,
+    "key": "bf16-vertical/scatter",
+    "relative_l2": 0.01724243913683292,
+    "sum_squared_error": 18909878.624815896,
+    "reference_squared_energy": 63605011861.48961,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1450253.6292538275
+  },
+  {
+    "capture": 1,
+    "key": "bf16-horizontal/late",
+    "relative_l2": 0.017347742021646902,
+    "sum_squared_error": 19141556.43708763,
+    "reference_squared_energy": 63605011861.48961,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1423980.212168109
+  },
+  {
+    "capture": 1,
+    "key": "bf16-horizontal/scatter",
+    "relative_l2": 0.017347742018791325,
+    "sum_squared_error": 19141556.430785924,
+    "reference_squared_energy": 63605011861.48961,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1423980.2124849511
+  },
+  {
+    "capture": 1,
+    "key": "bf16-both/late",
+    "relative_l2": 0.017278208662548616,
+    "sum_squared_error": 18988417.279266313,
+    "reference_squared_energy": 63605011861.48961,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 2393345.1738935504
+  },
+  {
+    "capture": 1,
+    "key": "bf16-both/scatter",
+    "relative_l2": 0.01727820865770473,
+    "sum_squared_error": 18988417.268619645,
+    "reference_squared_energy": 63605011861.48961,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 2393345.1693762727
+  },
+  {
+    "capture": 1,
+    "key": "fp32-direct/late",
+    "relative_l2": 0.017366422640638653,
+    "sum_squared_error": 19182803.147711612,
+    "reference_squared_energy": 63605011861.48961,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1.4802353396106724
+  },
+  {
+    "capture": 1,
+    "key": "fp32-direct/scatter",
+    "relative_l2": 0.01736642264071422,
+    "sum_squared_error": 19182803.14787856,
+    "reference_squared_energy": 63605011861.48961,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 0,
+    "changed_codes_division_matches_exact_ratio": 0,
+    "changed_codes_reciprocal_matches_exact_ratio": 0,
+    "output_delta_squared": 1.480248556932127
+  },
+  {
+    "capture": 1,
+    "key": "legacy-reciprocal/late",
+    "relative_l2": 0.01736640061657068,
+    "sum_squared_error": 19182754.492545124,
+    "reference_squared_energy": 63605011861.48961,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 476,
+    "changed_codes_division_matches_exact_ratio": 298,
+    "changed_codes_reciprocal_matches_exact_ratio": 178,
+    "output_delta_squared": 115.69073630817633
+  },
+  {
+    "capture": 1,
+    "key": "legacy-reciprocal/scatter",
+    "relative_l2": 0.017366400616692205,
+    "sum_squared_error": 19182754.49281359,
+    "reference_squared_energy": 63605011861.48961,
+    "issued_vectors": 110912,
+    "changed_codes_from_division": 476,
+    "changed_codes_division_matches_exact_ratio": 298,
+    "changed_codes_reciprocal_matches_exact_ratio": 178,
+    "output_delta_squared": 115.69084960581303
+  }
+]
