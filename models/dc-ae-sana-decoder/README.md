@@ -636,5 +636,24 @@ At unchanged h6, one-nonzero HIGH activation rows account for13633/12097 matrix
 vectors. Their actual HIGH magnitudes never exceed two in these samples. This
 permits a hypothetical sign/shift/add vector correction using cached W8 rows,
 unlike the earlier sparse HIGH-weight ELL path. All per-window degrees and
-maxima are saved. Correction execution, VPU/bank service, operator output and
-changed-network quality remain unverified; these counts do not measure energy.
+maxima are saved. That source-only screen did not execute correction; the replay
+below closes the numerical gate. VPU/bank service and changed-network quality
+remain unverified, and these counts do not measure energy.
+
+## Executed sparse correction and layer counterexamples —6 December
+
+The [operator replay](../../reports/2026-12-06-activation-high-correction.md)
+executes all five sparse-degree routes at h0/h1/h2/h6 on the same48 operators.
+All routes preserve each control's final output; every h6 output matches history.
+Independent coarse-code/dot reconstruction verifies707.79M FP32 group values.
+
+The h1 pooled output error changes only about0.2% relative to h6, but its worst
+layer grows15.09%/14.84%. The h0 pooled error remains below the original-source
+post8 control while improving only3/24 individual layers in each input. Pooled
+error therefore does not select a reliable model policy. Per-layer ratios and
+per-region errors are saved, including every weak case.
+
+Exact h6/degree1 replaces13633/12097 matrix vectors with the same number of
+padded vector corrections; its sampled coefficients remain within magnitude2.
+VPU/bank service, post-transform wider-precision sparse controls and full-decoder
+quality are still required. No energy or complete-network quality gain is shown.
