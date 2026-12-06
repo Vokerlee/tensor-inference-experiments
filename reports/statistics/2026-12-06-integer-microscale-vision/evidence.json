@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "integer-micro-evidence-20261206/matched-controls.json",
+      "archive": "integer-micro-evidence-20261206/matched-controls.json",
+      "bytes": 750,
+      "kind": "supplement",
+      "sha256": "87b331966187ce65e11d1c227139a7ab8b2d7d09da985b5a36d663e66e50e7aa"
+    },
+    {
+      "source": "integer-micro-evidence-20261206/queue.json",
+      "archive": "integer-micro-evidence-20261206/queue.json",
+      "bytes": 2446,
+      "kind": "supplement",
+      "sha256": "87d8c7aa3c0e84047be46604818438e376897268d6fe8afe122be6877edddaff"
+    },
+    {
+      "source": "integer-micro-evidence-20261206/summary.json",
+      "archive": "integer-micro-evidence-20261206/summary.json",
+      "bytes": 33039,
+      "kind": "supplement",
+      "sha256": "f23ee0f0e07f8473d06a2b6dfa3b5f94ef5c2e6c1425fb5aee82328fccb7f757"
+    },
+    {
+      "source": "integer-micro-followup-audit-20261206/run.log",
+      "archive": "integer-micro-followup-audit-20261206/run.log",
+      "bytes": 1213,
+      "kind": "supplement",
+      "sha256": "4fe0918e39b47e3ce869fc61d50343d40a60e2d9423be8b228c088fe4fbf5c45"
+    },
+    {
+      "source": "integer-micro-followup100-20261206/logits.npz",
+      "archive": "integer-micro-followup100-20261206/logits.npz",
+      "bytes": 1488929,
+      "kind": "referenced-array",
+      "sha256": "2af90374e15ad3ccc00b72c54f1ccb4189127dde470c57bbd870e596e5d35e44"
+    },
+    {
+      "source": "integer-micro-followup100-20261206/run.log",
+      "archive": "integer-micro-followup100-20261206/run.log",
+      "bytes": 4930,
+      "kind": "supplement",
+      "sha256": "85fbe812f9c5af03b5fe7cb0857f888b944a2a69093936f3ccc8c2ace02a6673"
+    },
+    {
+      "source": "integer-micro-paired-audit-20261206/run.log",
+      "archive": "integer-micro-paired-audit-20261206/run.log",
+      "bytes": 1573,
+      "kind": "supplement",
+      "sha256": "234c2485a730b90b605fa506d0464cb8edeb0c3c9b2353219965c92781e34cd4"
+    },
+    {
+      "source": "integer-micro-pilot-20261206/logits.npz",
+      "archive": "integer-micro-pilot-20261206/logits.npz",
+      "bytes": 112517,
+      "kind": "referenced-array",
+      "sha256": "95adb5031cc6f2a7e3ae5c464ccc181f96a12f38d51d4e090da915d9fac2cd4f"
+    },
+    {
+      "source": "integer-micro-pilot-20261206/run.log",
+      "archive": "integer-micro-pilot-20261206/run.log",
+      "bytes": 878,
+      "kind": "supplement",
+      "sha256": "6a5d6ff74c947c967e9c03fad3fa0d3a4d553afb04af152da3e2951532701766"
+    },
+    {
+      "source": "integer-micro100-20261206/logits.npz",
+      "archive": "integer-micro100-20261206/logits.npz",
+      "bytes": 1116691,
+      "kind": "referenced-array",
+      "sha256": "ba62b30fe31e17d7eee652c3db45ab97b487e8d02f1f93c16336e21837dc462c"
+    },
+    {
+      "source": "integer-micro100-20261206/run.log",
+      "archive": "integer-micro100-20261206/run.log",
+      "bytes": 3746,
+      "kind": "supplement",
+      "sha256": "996538de28c04f011b363c438243bd36cdc4d74accb6d7fb280c7493de3cae79"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
