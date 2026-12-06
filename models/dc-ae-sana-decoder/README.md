@@ -776,3 +776,18 @@ Isolated transactions on a shared 256-byte interface require a second transfer
 for any nonempty header. Side-channel service or packing across rows, flag
 fanout, correction area/timing and fixed-source quality remain separate issues.
 No target energy, throughput gain or new quantization-quality result is claimed.
+
+## Full-A9 source format and portability controls — 6 December
+
+The [source-only image/video comparison](../../reports/2026-12-06-cross-model-extension-statistics.md)
+actually serializes full-A9 index/bitmap headers on the same 48 post-F2 sources.
+The global S8 rule refines 48.60%/50.01% of active source groups. Full A9 needs
+621019/609039 header bytes versus 266533/268412 for S8, over the same 8945664
+LOW bytes per input. It avoids projected failed coarse-encoding trials but
+increases overflow entries from 71973/73852 to 469070/455842.
+
+This is a source-format/encoder tradeoff, not a new output-quality experiment.
+The historical integer identities match, and a separate parser/statistics
+audit verifies the new packets. Dynamic zero-point8 and POT-E4M3 source controls
+are retained. LTX projection roles have sharply different fine-selection
+coverage, limiting transfer of a favorable decoder result to other sources.
