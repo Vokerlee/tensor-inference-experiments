@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "online-winograd-scatter-state.json",
+      "archive": "online-winograd-scatter-state.json",
+      "bytes": 969,
+      "kind": "supplement",
+      "sha256": "13e5c170c3f464322d9db6cba7117c4059c9589bdbcdbf7b8c35d07fa05b352a"
+    },
+    {
+      "source": "online-winograd-scatter.log",
+      "archive": "online-winograd-scatter.log",
+      "bytes": 2535,
+      "kind": "supplement",
+      "sha256": "c5cdb17380997280c27d631157db16de2cba9de65ea1a9cb36b4b71f59e831e8"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
