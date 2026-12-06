@@ -264,3 +264,31 @@ def test_graph_routes_select_the_visible_matrix_only_source_and_opposite_control
         ):
             model.block(values)
         assert [r["source_mode"] for r in records] == modes
+
+
+@pytest.mark.parametrize("mode", ("adaptive9-s1", "adaptive9-s4", "adaptive9-s8"))
+def test_degree_trace_is_observational_for_complete_convolution(mode):
+    rng = np.random.default_rng(945)
+    values = torch.from_numpy(
+        rng.normal(size=(1, 32, 8, 12)).astype(np.float32)
+    ).bfloat16()
+    weights = rng.normal(size=(128, 32, 3, 3)).astype(np.float32)
+    expected, ew = convolution(values, weights, mode=mode, regions_per_batch=4)
+    batches = []
+    actual, work = convolution(
+        values,
+        weights,
+        mode=mode,
+        regions_per_batch=4,
+        post_trace=lambda locations, rows: batches.append((locations, rows)),
+    )
+    assert (
+        torch.equal(actual.view(torch.int16), expected.view(torch.int16)) and ew == work
+    )
+    assert [p for locations, _ in batches for p in locations] == [
+        (y, x) for y in range(0, 8, 4) for x in range(0, 12, 4)
+    ]
+    assert (
+        sum(int(row["selected_degree"].sum()) for _, rows in batches for row in rows)
+        == work["padded_vector_correction_steps"]
+    )
