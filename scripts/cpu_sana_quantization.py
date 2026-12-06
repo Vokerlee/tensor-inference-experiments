@@ -10,6 +10,7 @@ from array_evidence_audit import array_identity
 from producer_batch_receiver import prepare, replay as producer_replay
 from producer_dynamic_headroom import MODES, Provider
 from producer_fixed_headroom import provider
+from producer_owned_activation import OwnedActivation, input_statistics as observe_input
 from producer_zero_headers import quantize
 from raw_batch_receiver import replay as raw_replay
 
@@ -27,11 +28,20 @@ def convolution(
     observer="fixed",
     tolerance_bits=5
 ):
+    owned = isinstance(values, OwnedActivation)
+    if owned and mode != "producer-pre8":
+        raise ValueError(
+            "writer-owned codes require a producer consumer; no hidden BF16 reconstruction"
+        )
+    tensor_valid = owned or (
+        isinstance(values, torch.Tensor)
+        and values.device.type == "cpu"
+        and values.dtype == torch.bfloat16
+        and values.ndim == 4
+    )
     if (
-        mode not in ("raw-post8", "producer-pre8")
-        or values.device.type != "cpu"
-        or values.dtype != torch.bfloat16
-        or values.ndim != 4
+        not tensor_valid
+        or mode not in ("raw-post8", "producer-pre8")
         or values.shape[0] != 1
         or any(d % 4 for d in values.shape[-2:])
         or regions_per_batch < 1
@@ -46,17 +56,21 @@ def convolution(
     prepared = prepare(weight, bias)
     source_prepare = provider(headroom) if observer == "fixed" else None
     height, width = values.shape[-2:]
-    padded = functional.pad(values, (1, 1, 1, 1))
-    output = torch.empty((1, prepared.outputs, height, width), dtype=values.dtype)
+    padded = None if owned else functional.pad(values, (1, 1, 1, 1))
+    output = torch.empty((1, prepared.outputs, height, width), dtype=torch.bfloat16)
     coordinates = [(y, x) for y in range(0, height, 4) for x in range(0, width, 4)]
     work = {}
     for start in range(0, len(coordinates), regions_per_batch):
         locations = coordinates[start : start + regions_per_batch]
-        patches = torch.stack(
-            [padded[0, :, y : y + 6, x : x + 6] for y, x in locations]
-        ).float()
+        patches = (
+            None
+            if owned
+            else torch.stack(
+                [padded[0, :, y : y + 6, x : x + 6] for y, x in locations]
+            ).float()
+        )
         if mode == "producer-pre8":
-            tagged = quantize(patches)
+            tagged = values.gather(locations) if owned else quantize(patches)
             if observer != "fixed":
                 source_prepare = Provider(
                     tagged, observer=observer, tolerance_bits=tolerance_bits
@@ -72,13 +86,15 @@ def convolution(
         if source_records is not None:
             observed = dict(
                 locations_yx=[list(p) for p in locations],
-                raw_patch_identity=array_identity(patches.numpy()),
+                raw_patch_identity=None if owned else array_identity(patches.numpy()),
+                source_placement="writer" if owned else "consumer",
                 stripes=list(result.source_statistics),
             )
             if mode == "producer-pre8":
                 observed.update(
                     grid_statistics=tagged.grid.statistics(),
                     tagged_headers=array_identity(tagged.headers.numpy()),
+                    tagged_codes=array_identity(tagged.grid.codes.numpy()),
                 )
             source_records.append(observed)
         for key, value in result.work.items():
@@ -88,7 +104,7 @@ def convolution(
                 work[key] = work.get(key, 0) + value
         for i, (y, x) in enumerate(locations):
             output[0, :, y : y + 4, x : x + 4] = torch.from_numpy(result.output[i]).to(
-                values.dtype
+                output.dtype
             )
     if prepared.outputs % 128:
         raise ValueError(
@@ -133,18 +149,11 @@ def modified(
 
     def replacement(name, layer):
         def forward(values):
-            x = values.detach().float()
-            input_statistics = dict(
-                values=x.numel(),
-                minimum=float(x.amin()),
-                maximum=float(x.amax()),
-                sum_abs=float(x.abs().sum(dtype=torch.float64)),
-                sum_squared=float(x.double().square().sum()),
-                negative_values=int((x < 0).sum()),
-                zero_values=int((x == 0).sum()),
-                numerical_input=array_identity(x.numpy()),
+            input_statistics = (
+                values.original_statistics
+                if isinstance(values, OwnedActivation)
+                else observe_input(values)
             )
-            del x
             weight = layer.weight.detach().float().numpy()
             bias = None if layer.bias is None else layer.bias.detach().float().numpy()
             source_records = []
