@@ -733,3 +733,26 @@ replay verifies35.78M source values,70.78M dot values and9.04M final values;
 headers, clipping, source errors and per-region errors are all preserved.
 Zero-point8 is an established baseline, not a new algorithm. Range-aware
 selection between it and sparse A9 is the next coupled variant to execute.
+
+## Range-gain selection hides layer regressions — 6 December
+
+The [coupled-controller experiment](../../reports/2026-12-06-range-carry-precision.md)
+executes all sixteen global range-gain/carry-budget combinations on the same
+48 operators. Coarse rows use current-range zero-point8; selected fine rows
+use sparse A9. No future output or fitted layer parameter selects a mode.
+All four historical controls replay exactly, and an independent direct-dot
+audit verifies every new decision, arithmetic result and conditional ledger.
+
+With degree limit 8, gain 1.5 removes 19.3%/20.6% of sparse correction steps
+relative to the ungated coupled policy. Pooled error remains close to earlier
+A9/S8 at 0.014230/0.013877, but the worst layer ratios to that policy are
+1.12350/1.19684, and offset work grows. Gain 1.25 already has worst layer
+regressions of 5.48%/7.27%; gain 1.75 loses most of the quality benefit over
+zero-point8. A scalar resolution proxy and pooled error are insufficient
+controls for this decoder sample. This does not reject all adaptive policies.
+
+Source grids, carry degrees, selection masks, per-region errors and all weak
+variants are retained without copying checkpoints or full outputs. The two
+inputs remain development observations; neither target energy nor changed
+complete-network quality has been measured. Sparse additions, coarse offsets,
+failed fine-encoding trials and metadata traffic remain distinct obligations.
