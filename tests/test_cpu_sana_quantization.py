@@ -133,3 +133,59 @@ def test_dynamic_observer_is_chunk_invariant_and_preserves_raw_control(observer)
     raw, rw = convolution(values, weights, mode="raw-post8", observer=observer)
     fixed, fw = convolution(values, weights, mode="raw-post8")
     assert torch.equal(raw.view(torch.int16), fixed.view(torch.int16)) and rw == fw
+
+
+@pytest.mark.parametrize("observer", ("fixed", "exponent-only", "l1-log"))
+def test_owned_source_preserves_convolution_bits_work_and_gathered_codes(
+    observer, monkeypatch
+):
+    from producer_owned_activation import own
+    import cpu_sana_quantization
+
+    rng = np.random.default_rng(814)
+    values = torch.from_numpy(
+        rng.normal(size=(1, 257, 8, 8)).astype(np.float32)
+    ).bfloat16()
+    weights = rng.normal(size=(128, 257, 3, 3)).astype(np.float32)
+    expected_records = []
+    expected, expected_work = convolution(
+        values,
+        weights,
+        mode="producer-pre8",
+        observer=observer,
+        tolerance_bits=4,
+        source_records=expected_records,
+        regions_per_batch=3,
+    )
+    encoded = own(values)
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("owned reader must not requantize")
+
+    monkeypatch.setattr(cpu_sana_quantization, "quantize", forbidden)
+    records = []
+    actual, work = convolution(
+        encoded,
+        weights,
+        mode="producer-pre8",
+        observer=observer,
+        tolerance_bits=4,
+        source_records=records,
+        regions_per_batch=3,
+    )
+    assert (
+        torch.equal(actual.view(torch.int16), expected.view(torch.int16))
+        and work == expected_work
+    )
+    for a, b in zip(records, expected_records, strict=True):
+        assert (
+            a["tagged_codes"] == b["tagged_codes"]
+            and a["tagged_headers"] == b["tagged_headers"]
+        )
+        assert (
+            a["grid_statistics"] == b["grid_statistics"]
+            and a["stripes"] == b["stripes"]
+        )
+        assert a["raw_patch_identity"] is None
+    with pytest.raises(ValueError, match="no hidden BF16"):
+        convolution(encoded, weights, mode="raw-post8")
