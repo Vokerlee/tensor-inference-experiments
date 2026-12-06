@@ -30,8 +30,23 @@ from winograd_precision_control import encode as symmetric
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def direct_frontend(patches):
+    """Independent NumPy replay of the declared three-add coordinate graph."""
+    terms = (((0, 1), (2, -1)), ((1, 1), (2, 1)), ((2, 1), (1, -1)), ((1, 1), (3, -1)))
+    selected = np.concatenate(
+        [patches[:, :, y : y + 4, x : x + 4] for y in (0, 2) for x in (0, 2)]
+    )
+    result = np.empty((16, len(selected), patches.shape[1]), np.float32)
+    for i, ((r0, a0), (r1, a1)) in enumerate(terms):
+        for j, ((c0, b0), (c1, b1)) in enumerate(terms):
+            left = b0 * selected[:, :, r0, c0] + b1 * selected[:, :, r0, c1]
+            right = b0 * selected[:, :, r1, c0] + b1 * selected[:, :, r1, c1]
+            result[4 * i + j] = a0 * left + a1 * right
+    return result
+
+
 def reference(patches, prepared, *, mode):
-    source = subtile_inputs(torch.from_numpy(patches), 2).numpy()
+    source = direct_frontend(patches)
     groups = (prepared.channels + 255) // 256
     output = np.empty((len(patches), prepared.outputs, 4, 4), np.float32)
     for panel in range(0, prepared.outputs, 128):
@@ -121,7 +136,8 @@ def main():
         operators=[],
         limitations=[
             "Reused 48 operators from two development inputs, not new conditions or full-network inference.",
-            "Old source/correction executors plus an explicit early inverse, not independent source-quantizer or hardware implementation.",
+            "Old source/correction executors plus an independent replay of the declared direct FP32 input graph and explicit early inverse, not independent source-quantizer or hardware implementation.",
+            "Historical matrix-based source transforms have different FP32 association; changed-word counts are retained rather than requiring their codes/final outputs to match this graph.",
             "Extra reference products are offline verification only and do not select runtime precision or establish physical latency/energy.",
         ]
     )
@@ -134,6 +150,11 @@ def main():
             assert all(identity[k] == parent["operators"][index][k] for k in identity)
             prepared = prepare(weight, bias)
             cases = []
+            direct = direct_frontend(arrays["patches"])
+            legacy = subtile_inputs(torch.from_numpy(arrays["patches"]), 2).numpy()
+            legacy_changes = int(
+                np.count_nonzero(direct.view(np.uint32) != legacy.view(np.uint32))
+            )
             for mode in MODES:
                 actual = replay(
                     arrays["patches"], prepare_control(prepared, mode=mode), mode=mode
@@ -152,7 +173,13 @@ def main():
                         source_statistics=list(actual.source_statistics),
                     )
                 )
-            report["operators"].append(dict(**identity, cases=cases))
+            report["operators"].append(
+                dict(
+                    **identity,
+                    legacy_transform_changed_words=legacy_changes,
+                    cases=cases
+                )
+            )
             save_report(output / "report.json", report)
             print(
                 json.dumps(dict(operator=index + 1, values_checked=checked)), flush=True
