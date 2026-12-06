@@ -3,7 +3,8 @@
 Logical reservations and byte/context counts only. Assume compact BF16 channel
 storage, stride-one 3x3 convolution with unit padding, and caller-supplied raw
 source. Bank packing, DMA overlap and general-memory graph lifetime are not
-proved. Result storage reuses the conservative twelve-plane stripe witness.
+proved. The conservative twelve-plane witness and verified six-plane online
+collector are separate controls; the latter also reserves one retired vector.
 """
 
 from dataclasses import dataclass
@@ -45,7 +46,27 @@ def arena(sizes):
     return result, (offset + 63) // 64 * 64
 
 
-def reservation(shape, windows, source_pixels, *, im2col_argument_bytes=0):
+RESULT_MODELS = ("conservative12", "online6")
+
+
+def result_bytes(windows, result_model):
+    if result_model not in RESULT_MODELS:
+        raise ValueError("a supported result model is required")
+    return (
+        (12 if result_model == "conservative12" else 6) * windows * 128 * 4
+        + 4096
+        + (512 if result_model == "online6" else 0)
+    )
+
+
+def reservation(
+    shape,
+    windows,
+    source_pixels,
+    *,
+    im2col_argument_bytes=0,
+    result_model="conservative12",
+):
     if windows < 1 or source_pixels < 1 or im2col_argument_bytes < 0:
         raise ValueError(
             "positive cohort and nonnegative line-buffer reservation required"
@@ -63,7 +84,9 @@ def reservation(shape, windows, source_pixels, *, im2col_argument_bytes=0):
             im2col_argument_reserve=im2col_argument_bytes,
         )
     )
-    results, result_bytes = arena(
+    if result_model not in RESULT_MODELS:
+        raise ValueError("a supported result model is required")
+    result_sizes = (
         dict(
             current_column=4 * windows * 128 * 4,
             retirement=2 * windows * 128 * 4,
@@ -71,12 +94,21 @@ def reservation(shape, windows, source_pixels, *, im2col_argument_bytes=0):
             vertical_scratch=2 * windows * 128 * 4,
             result_control_reserve=4096,
         )
+        if result_model == "conservative12"
+        else dict(
+            spatial=4 * windows * 128 * 4,
+            vertical_scratch=2 * windows * 128 * 4,
+            retired_vector=512,
+            result_control_reserve=4096,
+        )
     )
+    results, reserved_result_bytes = arena(result_sizes)
+    assert reserved_result_bytes == result_bytes(windows, result_model)
     return dict(
         arguments=arguments,
         results=results,
         argument_reserved_bytes=argument_bytes,
-        result_reserved_bytes=result_bytes,
+        result_reserved_bytes=reserved_result_bytes,
     )
 
 
@@ -85,10 +117,13 @@ def frontier(
     *,
     argument_budget=2 * 1024**2,
     result_budget=2 * 1024**2,
-    im2col_argument_bytes=0
+    im2col_argument_bytes=0,
+    result_model="conservative12",
 ):
     if min(argument_budget, result_budget) < 1 or im2col_argument_bytes < 0:
         raise ValueError("positive budgets and nonnegative im2col reservation required")
+    if result_model not in RESULT_MODELS:
+        raise ValueError("a supported result model is required")
     axes = []
     for pixels in (shape.height, shape.width):
         rows = []
@@ -110,13 +145,14 @@ def frontier(
         for x in axes[1]:
             windows = y["tile"] * x["tile"]
             # Cheap result bound avoids constructing impossible large arenas.
-            if 12 * windows * 128 * 4 + 4096 > result_budget:
+            if result_bytes(windows, result_model) > result_budget:
                 continue
             live = reservation(
                 shape,
                 windows,
                 y["max_source"] * x["max_source"],
                 im2col_argument_bytes=im2col_argument_bytes,
+                result_model=result_model,
             )
             if live["argument_reserved_bytes"] > argument_budget:
                 continue
@@ -164,6 +200,7 @@ def frontier(
         argument_budget=argument_budget,
         result_budget=result_budget,
         im2col_argument_bytes=im2col_argument_bytes,
+        result_model=result_model,
         full_general_source_bytes=2 * shape.height * shape.width * shape.channels,
         full_fp32_output_bytes=4 * shape.height * shape.width * shape.outputs,
         prepared_padded_weight_bytes=16 * groups * panels * (32768 + 512),

@@ -5,7 +5,13 @@ import sys
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from raw_winograd_retention import Shape, axis_parts, frontier, reservation
+from raw_winograd_retention import (
+    Shape,
+    axis_parts,
+    frontier,
+    reservation,
+    result_bytes,
+)
 
 
 def test_boundary_crops_cover_each_output_and_source_union_without_virtual_loads():
@@ -75,3 +81,33 @@ def test_capacity_and_source_context_tradeoffs_are_conditional_not_target_time()
     assert separate["full_general_source_bytes"] > 64 * 1024**2
     with pytest.raises(ValueError):
         Shape(0, 1, 1, 1)
+
+
+def test_online_reservation_matches_collector_state_and_charges_retired_vector():
+    from winograd_online_scatter import OnlineColumnScatter
+
+    shape = Shape(32, 32, 128, 128)
+    for m in (1, 64, 256):
+        collector = OnlineColumnScatter(groups=1, windows=m, outputs=128)
+        live = reservation(shape, m, 1024, result_model="online6")
+        assert live["result_reserved_bytes"] == collector.retained_bytes + 512 + 4096
+        assert live["result_reserved_bytes"] == result_bytes(m, "online6")
+        assert live["results"]["retired_vector"]["bytes"] == 512
+        assert "current_column" not in live["results"]
+    with pytest.raises(ValueError):
+        frontier(shape, result_model="unproved")
+
+
+def test_six_plane_frontier_enlarges_capacity_without_changing_dense_arithmetic():
+    shape = Shape(1024, 1024, 128, 128)
+    old = frontier(shape)["frontier"][0]
+    new = frontier(shape, result_model="online6")["frontier"][0]
+    assert new["cohorts"] < old["cohorts"]
+    assert new["result_reserved_bytes"] <= 2 * 1024**2
+    assert new["argument_reserved_bytes"] <= 2 * 1024**2
+    for field in (
+        "dense_input_vectors",
+        "encoded_values",
+        "transform_scalar_additions",
+    ):
+        assert new[field] == old[field]
