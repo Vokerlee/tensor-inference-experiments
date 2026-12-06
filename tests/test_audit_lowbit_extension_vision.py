@@ -105,3 +105,61 @@ def test_inventory_rejects_an_uncharged_padded_integer_output_width():
     case["layers"]["layer"]["padded_integer_macs"] = 6 * 256 * 5
     with pytest.raises(AssertionError):
         check_inventory(case, report)
+
+
+@pytest.mark.parametrize("corruption", ["factor_histogram", "tail_padding", "clipping"])
+def test_microfactor_inventory_rejects_forged_histograms_padding_and_containment(
+    corruption,
+):
+    # Two source rows, K=390: 26 valid G32 blocks, 32 padded blocks.
+    row = dict(
+        calls=1,
+        source_values=780,
+        range_values=780,
+        source_groups=4,
+        active_groups=4,
+        fine_groups=4,
+        mathematical_macs=3900,
+        integer_group_products=4,
+        padded_integer_macs=4 * 256 * 128,
+        fine_encoder_values=780,
+        coarse_encoder_values=0,
+        total_encoder_values=780,
+        virtual_sign_positions=0,
+        virtual_sign_product_opportunities=0,
+        diagnostic_nonzero_weight_repair_products=0,
+        valid_microgroups=26,
+        source_pot_bases=4,
+        decoder_lookups=780,
+        source_threshold_comparisons=2340,
+        reference_padded_threshold_comparisons=3072,
+        microfactor_comparisons=104,
+        reference_padded_microfactor_comparisons=128,
+        zero_microgroups=1,
+        diagnostic_microgroups_with_clipped_extrema=0,
+        proposed_source_layout_bytes=2 * (128 + 4 + 2 + 67 + 3 + 2),
+        **{
+            f"microfactor_{factor}_groups": 26 if factor == 1 else 0
+            for factor in range(1, 11)
+        },
+    )
+    case = dict(name="integer-fp4-m10-ceil", layers={"layer": row}, totals=dict(row))
+    report = dict(
+        dataset=dict(manifest=[{}]),
+        settings=dict(selected_layers=["layer"]),
+        geometry=dict(
+            events=[
+                dict(layer="layer", input_shape=[1, 2, 390], output_shape=[1, 2, 5])
+            ]
+        ),
+    )
+    assert check_inventory(case, report) == 1
+    key, value = {
+        "factor_histogram": ("microfactor_1_groups", 25),
+        "tail_padding": ("valid_microgroups", 32),
+        "clipping": ("diagnostic_microgroups_with_clipped_extrema", 1),
+    }[corruption]
+    row[key] = value
+    case["totals"] = dict(row)
+    with pytest.raises(AssertionError):
+        check_inventory(case, report)
