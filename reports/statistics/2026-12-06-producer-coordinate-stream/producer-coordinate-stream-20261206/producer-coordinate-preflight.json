@@ -1,0 +1,5 @@
+{
+  "status": "preflight-rejected-before-native-run",
+  "reason": "whole producer_exact_winograd.py helper file changed since historical producer report; later prepare_grid extraction is source-provenance change",
+  "next": "record old/current helper hashes, gate stable dependencies and require all historical code/exponent identities"
+}
