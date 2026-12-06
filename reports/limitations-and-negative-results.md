@@ -118,3 +118,13 @@ this sample at the same steps. Revisit representation/scales/grouping or actual
 activation objectives rather than presenting a tiny rounding change as a leading
 runtime optimization. This bound does not establish a lower bound on inference
 error or rule out a different network, scale choice or source/weight pairing.
+
+## Exact centered-carry representation — 2026-12-07
+
+[Fixed-code source screen](2026-12-07-centered-carry.md): cheap midpoint
+recentering lowers the declared price2 score by only2.08%/2.26% on unchanged
+S8-selected rows; exhaustive selection gives3.61%/3.89% before search overhead.
+Free-offset HIGH-count reduction is therefore a weak profitability argument.
+These are source counts, not panel-replicated steps or chip energy. Revisit as
+a small component if existing affine sum/correction hardware reduces the
+incremental cost, with actual integer retirement and port service validated.

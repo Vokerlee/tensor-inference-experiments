@@ -1067,3 +1067,19 @@ arrays. Seventy affected tests pass; no weights or full source tensors are
 copied. Quality concerns these two prior cropped inputs, not new generation
 trajectories, FID or measured chip energy. The hybrid remains a candidate for
 paid frontend/offset/sparse comparison rather than established PhD novelty.
+
+## Exact carry recoding screen — 2026-12-07
+
+The [fixed-code screen](../../reports/2026-12-07-centered-carry.md) retains the
+old S8 source mask on48 frozen operators. Integer midrange recentering removes
+3.62%/4.09% of source HIGH positions; charging two comparison units per offset
+reduces the score advantage to2.08%/2.26%. Even exhaustive/2 gives only3.61%/
+3.89% before search cost. Exhaustive/0 improves sparse counts more by treating
+offsets as free, a weak control. These are source-row statistics before
+output-width replication, not receiver-energy shares.
+
+All original codes reconstruct exactly, with no changed precision choices or
+new NN forward. The campaign cannot inherit quality/traffic from the separate
+full-decoder hybrid. All12 variants,48 decision containers and the independent
+histogram audit are retained;17891328 source values/933888 decisions checked,
+28 tests pass. Keep as a small conditional component, not the leading topic.
