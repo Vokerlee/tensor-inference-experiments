@@ -514,3 +514,22 @@ Folding failures are strongly asymmetric:13 of1572900 fc1 groups,335986 of
 not used as calibrated layer rules. Codebook/scale type, source-byte cost and
 receiving fanout remain different axes. All reports/logits/counters/audits/logs
 are retained compactly; no source or checkpoint duplicate is stored.
+
+### Live integer microfactors, 6 December 2026
+
+A current K256 binary anchor and integer factors per G32 enable a compact
+E2M1 source representation with one ordinary INT8 receiving product. On two
+disjoint but reused exploratory100-image sets, nearest factors reduce complete
+model logit relative L2 from 0.2131/0.2042 for direct FP32-scale linear5 to
+0.1822/0.1787, with about 5% smaller proposed source inventories. Correct counts
+are 79/84 versus 80/82 for linear5, so aggregate error does not guarantee every
+prediction. Both MLP projections change in 36 layers (93.4% of mathematical MACs).
+
+Clipped extrema occur in about 48.35% of microgroups; this is not rare-outlier
+repair. Fully zero groups are only about 0.01%, weakening whole-group zero-gating
+here. Factors, comparison costs, valid/padded counters and both factor rules
+are retained in the [report](../../reports/2026-12-06-integer-microscale-vision.md)
+and [evidence](../../reports/statistics/2026-12-06-integer-microscale-vision/README.md).
+The family is established; no target energy or narrow-core implementation is
+claimed. Later hidden sources differ between policies, so their group-count
+differences alone do not identify a causal quantizer effect.
