@@ -1090,3 +1090,22 @@ SANA-Sprint modeled denoiser-plus-decoder MAC count are15.4340% at256 px and
 17.4849% at1024 px; [shape calculation](../../reports/statistics/2026-12-07-coupled-scope.json).
 These are scope checks, not energy shares or1024 quality results. A reduction
 in their HIGH repairs is a component improvement within that limited scope.
+
+## Repair-service admission: full decoder negative result — 2026-12-07
+
+[Fresh complete cropped forwards](../../reports/2026-12-07-service-decoder.md)
+do not support the first service-only rule as a leading quality/work optimization.
+All four half/one-rate capacities8/32 trail zero-point8 on both256 px inputs
+in both raw MSE and image PSNR. One-rate/capacity8 gives58.622/51.331 dB with
+523748/528880 repairs, versus fixed S4 at58.914/51.377 with436544/278544 repairs.
+The queue cap protects service but does not establish improved precision selection.
+Zero-point8 pays offset work; lower quality alone does not prove energy dominance.
+
+One source decision is shared across four output panels with every repair and
+full panel drain paid in the declared schedule. Both encodings are actually
+retained in the oracle; no packed hardware codec/whole-memory/energy result
+is established. The frozen same-source diagnostic shows rejection of many
+cheap rows while accepting expensive rows, without proving final-quality cause.
+All nine cases per probe, three independent audits and83-test log are saved;
+no model/source tensor copies. Next broaden operator scope and quality/work
+criteria rather than tune another capacity on the same conditions.
