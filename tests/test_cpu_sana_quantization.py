@@ -9,7 +9,16 @@ from cpu_sana_quantization import convolution, modified
 
 
 @pytest.mark.parametrize(
-    "mode", ("raw-post8", "producer-pre8", "zero-point8", "adaptive9-s8")
+    "mode",
+    (
+        "raw-post8",
+        "producer-pre8",
+        "zero-point8",
+        "adaptive9-s8",
+        "range-carry-s4-g1",
+        "range-carry-s8-g1",
+        "range-carry-s8-g1.5",
+    ),
 )
 def test_chunking_preserves_complete_convolution_bits_and_logical_work(mode):
     rng = np.random.default_rng(78)
@@ -266,7 +275,17 @@ def test_graph_routes_select_the_visible_matrix_only_source_and_opposite_control
         assert [r["source_mode"] for r in records] == modes
 
 
-@pytest.mark.parametrize("mode", ("adaptive9-s1", "adaptive9-s4", "adaptive9-s8"))
+@pytest.mark.parametrize(
+    "mode",
+    (
+        "adaptive9-s1",
+        "adaptive9-s4",
+        "adaptive9-s8",
+        "range-carry-s4-g1",
+        "range-carry-s8-g1",
+        "range-carry-s8-g1.5",
+    ),
+)
 def test_degree_trace_is_observational_for_complete_convolution(mode):
     rng = np.random.default_rng(945)
     values = torch.from_numpy(

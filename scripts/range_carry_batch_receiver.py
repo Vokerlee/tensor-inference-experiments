@@ -91,6 +91,13 @@ def replay(patches, prepared, *, mode, record_rows=False):
             mode=mode,
             codes=array_identity(s.codes),
             steps=array_identity(s.steps),
+            weight_sum_active_panels=[
+                [
+                    bool(np.any(prepared.sums[panel, first, plane]))
+                    for plane in range(16)
+                ]
+                for panel in range(0, base.outputs, 128)
+            ],
             **stats
         )
         for first, (s, stats, _) in encodings.items()
