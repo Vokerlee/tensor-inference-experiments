@@ -8,12 +8,14 @@ No activation calibration, packed engine execution or target energy is claimed.
 
 import argparse
 from contextlib import nullcontext
+from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
 import platform
 import resource
 import time
+from collections.abc import Callable
 
 import numpy as np
 import timm
@@ -24,6 +26,7 @@ from code_budget_weights import encode_weight, fixed_weights
 from cpu_int8_matrix import prepare_weights
 from experiment_evidence import save_report, source_provenance
 from lowbit_extension_torch import changed_linears
+from lowbit_extension import encode
 from probe_cpu_code_budget_vision import load_images, load_model, metrics
 from probe_spatial_precision_vision import inventory
 
@@ -54,6 +57,21 @@ SOURCES = (
 )
 
 
+@dataclass(frozen=True)
+class ExperimentFamily:
+    cases: tuple[str, ...] = CASES
+    encoder: Callable = encode
+    scope: str = __doc__
+    source_contract: str = (
+        "current-source containing symmetric POT4/5/6/8; trial128; fixed8 or min(K,16*K/fullN)"
+    )
+    sources: tuple[str, ...] = ()
+    limitations: tuple[str, ...] = (
+        "Proposed LOW4+index/bitmap layout counts are not emitted packets, physical traffic, target cycles or energy. INT4/INT5 are proposed storage/compute options, not confirmed target modes.",
+        "Diagnostic nonzero-weight repair counts do not select a mode. Actual numerical receiving products use expanded INT8 codes, not a synthesized LOW4/repair circuit.",
+    )
+
+
 def disk_guard():
     available = os.statvfs("/mnt/c")
     if available.f_bavail * available.f_frsize < 4 * 1024**3:
@@ -61,11 +79,13 @@ def disk_guard():
 
 
 @torch.inference_mode()
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(family=ExperimentFamily()):
+    parser = argparse.ArgumentParser(description=family.scope)
     parser.add_argument("--per-class", type=int, default=1)
     parser.add_argument("--sample-offset-per-class", type=int, default=30)
-    parser.add_argument("--cases", nargs="+", choices=CASES, default=list(CASES))
+    parser.add_argument(
+        "--cases", nargs="+", choices=family.cases, default=list(family.cases)
+    )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if (
@@ -82,7 +102,9 @@ def main():
     os.environ["HF_DATASETS_OFFLINE"] = "1"
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
-    provenance = source_provenance(ROOT, SOURCES)
+    provenance = source_provenance(
+        ROOT, tuple(dict.fromkeys((*SOURCES, *family.sources)))
+    )
     output = args.output.resolve()
     output.relative_to(ROOT)
     output.mkdir(parents=True, exist_ok=False)
@@ -112,7 +134,7 @@ def main():
     events, handles = inventory(model)
     report = dict(
         status="running",
-        scope=__doc__,
+        scope=family.scope,
         **provenance,
         checkpoint=checkpoint,
         environment=dict(
@@ -135,7 +157,7 @@ def main():
             cases=args.cases,
             selected_layers=list(layers),
             weight_contract="per-output-channel-k256-symmetric-int8-upward-fp32-scale-v1",
-            source_contract="current-source containing symmetric POT4/5/6/8; trial128; fixed8 or min(K,16*K/fullN)",
+            source_contract=family.source_contract,
             arithmetic="CPU INT8 dot/INT32 -> FP32 W-step multiply -> POT activation rescale -> ordered K256 FP32 sum -> bias",
             weight_bank=weights_record,
         ),
@@ -143,11 +165,10 @@ def main():
         limitations=[
             "All 36 MLP linears change; convolutions, classifier and remaining operations retain native FP32. Old 18-output-projection controls are different scope.",
             "Fixed prepared W8 is identical across activation cases. weights8-only uses reconstructed FP32 weights and native FP32 Linear, a distinct declared arithmetic control.",
-            "Proposed LOW4+index/bitmap layout counts are not emitted packets, physical traffic, target cycles or energy. INT4/INT5 are proposed storage/compute options, not confirmed target modes.",
             "Complete source range is observed before the fine trial. Original source is retained until mode resolves; headers, conversion, buffers, ports, queues and observer costs remain necessary.",
-            "Diagnostic nonzero-weight repair counts do not select a mode. Actual numerical receiving products use expanded INT8 codes, not a synthesized LOW4/repair circuit.",
             "These existing exploratory inputs are not an untouched holdout or full ImageNet population. No model or dataset is downloaded and no extra source/weight tensor copy is retained on disk.",
-        ],
+        ]
+        + list(family.limitations),
     )
     arrays = dict(labels=targets)
     for case in args.cases:
@@ -158,7 +179,9 @@ def main():
         elif case == "weights8":
             context = fixed_weights(layers, restored_bank)
         else:
-            context = changed_linears(layers, integer_bank, case, records)
+            context = changed_linears(
+                layers, integer_bank, case, records, encoder=family.encoder
+            )
         with context:
             for index, image in enumerate(images):
                 logits.append(model(image[None]).numpy().copy())
