@@ -1,0 +1,15 @@
+{"mode": "original", "quality": {"raw_relative_l2": 0.0, "raw_mse": 0.0, "raw_max_abs": 0.0, "image_mse": 0.0, "image_psnr_db": null}, "issued_vectors": 0}
+{"mode": "raw-post8", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "raw-post8", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "raw-post8", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "raw-post8", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "raw-post8", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "raw-post8", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "raw-post8", "quality": {"raw_relative_l2": 0.002918577968164578, "raw_mse": 5.306285252727591e-06, "raw_max_abs": 0.02734375, "image_mse": 1.6750612606604893e-06, "image_psnr_db": 57.75969305235914}, "issued_vectors": 196608}
+{"mode": "producer-pre8", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "producer-pre8", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "producer-pre8", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "producer-pre8", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "producer-pre8", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "producer-pre8", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "producer-pre8", "quality": {"raw_relative_l2": 0.0030226468601852762, "raw_mse": 5.691448563841671e-06, "raw_max_abs": 0.03125, "image_mse": 1.773471012711525e-06, "image_psnr_db": 57.51175905654014}, "issued_vectors": 288684}

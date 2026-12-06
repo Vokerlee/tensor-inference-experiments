@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "cpu-sana-source-stats-audit128-20261206/report.json",
+      "archive": "cpu-sana-source-stats-audit128-20261206/report.json.gz",
+      "source_sha256": "0af6035ab7ff1f0ac287bc6e6b7e760a1edba882c58a955f4afcb124295162cb",
+      "payload_sha256": "0af6035ab7ff1f0ac287bc6e6b7e760a1edba882c58a955f4afcb124295162cb",
+      "archive_sha256": "09e0aeababca81b05fba29b63d6d5bf2ee4c50d06a1e9c7d1c15513328aee1e5",
+      "source_bytes": 919,
+      "payload_bytes": 919,
+      "archive_bytes": 572,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "941bb1c6387acefdeed370dbfada8def0fc92643",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-source-stats-audit256-20261206/report.json",
+      "archive": "cpu-sana-source-stats-audit256-20261206/report.json.gz",
+      "source_sha256": "c79f3f8565a5123390615f18cbebaf9ea5e423c82c85991623f205eb84829d81",
+      "payload_sha256": "c79f3f8565a5123390615f18cbebaf9ea5e423c82c85991623f205eb84829d81",
+      "archive_sha256": "93199984921581042d7509a372a6d9fb72e609dcdd8444c0d66910d3dd29d32b",
+      "source_bytes": 920,
+      "payload_bytes": 920,
+      "archive_bytes": 573,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "941bb1c6387acefdeed370dbfada8def0fc92643",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-source-stats128-20261206/report.json",
+      "archive": "cpu-sana-source-stats128-20261206/report.json.gz",
+      "source_sha256": "c70b863568ca0082afc0e45fc100263138333ff1ce596963ee988a6df9768cdd",
+      "payload_sha256": "c70b863568ca0082afc0e45fc100263138333ff1ce596963ee988a6df9768cdd",
+      "archive_sha256": "0652ef34f0b74fb9b42f9f82152cbdefdfecbd5462dd21225ff0f61b7244edc3",
+      "source_bytes": 303234,
+      "payload_bytes": 303234,
+      "archive_bytes": 25003,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "941bb1c6387acefdeed370dbfada8def0fc92643",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-source-stats256-20261206/report.json",
+      "archive": "cpu-sana-source-stats256-20261206/report.json.gz",
+      "source_sha256": "8ac6ee5cd90abfa9ce579af33e041ca2cd60523ea44ccec4b7ebb42a263b5cb7",
+      "payload_sha256": "8ac6ee5cd90abfa9ce579af33e041ca2cd60523ea44ccec4b7ebb42a263b5cb7",
+      "archive_sha256": "281fa2d086023c1514a2d21224299b255e68db531b1a5928fb1202edfebf157f",
+      "source_bytes": 1129890,
+      "payload_bytes": 1129890,
+      "archive_bytes": 70736,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "941bb1c6387acefdeed370dbfada8def0fc92643",
+        "dirty": false
+      }
+    },
+    {
+      "source": "producer-batch-source-stats-full48-20261206/report.json",
+      "archive": "producer-batch-source-stats-full48-20261206/report.json.gz",
+      "source_sha256": "e413f433a97cee71ab0cff64104939766ba1f12115b2b56d966e47c601a96cf1",
+      "payload_sha256": "e413f433a97cee71ab0cff64104939766ba1f12115b2b56d966e47c601a96cf1",
+      "archive_sha256": "3a6fcacbeb59b112683511664679a6ddcb3b4a1fc9f7498147c371fb83ed3cff",
+      "source_bytes": 7234061,
+      "payload_bytes": 7234061,
+      "archive_bytes": 974853,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "941bb1c6387acefdeed370dbfada8def0fc92643",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

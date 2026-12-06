@@ -1,0 +1,604 @@
+{
+  "runs": [
+    {
+      "source": "results/cpu-sana-source-stats128-20261206/report.json",
+      "rows": [
+        {
+          "mode": "raw-post8",
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "minimum": -69.5,
+          "maximum": 90.0,
+          "rms": 6.274013524566394,
+          "negative_fraction": 0.5202102661132812,
+          "zero_fraction": 0.0010509490966796875,
+          "scale_spread_histogram": {},
+          "common_removed_bit_histogram": {},
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 0,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "raw-post8",
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "minimum": -0.279296875,
+          "maximum": 214.0,
+          "rms": 9.945503729700413,
+          "negative_fraction": 0.7242889404296875,
+          "zero_fraction": 0.12034034729003906,
+          "scale_spread_histogram": {},
+          "common_removed_bit_histogram": {},
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 0,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "raw-post8",
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "minimum": -68.5,
+          "maximum": 89.5,
+          "rms": 6.317582023800732,
+          "negative_fraction": 0.5167903900146484,
+          "zero_fraction": 0.0008029937744140625,
+          "scale_spread_histogram": {},
+          "common_removed_bit_histogram": {},
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 0,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "raw-post8",
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "minimum": -0.279296875,
+          "maximum": 244.0,
+          "rms": 8.543977969685862,
+          "negative_fraction": 0.7880477905273438,
+          "zero_fraction": 0.05299949645996094,
+          "scale_spread_histogram": {},
+          "common_removed_bit_histogram": {},
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 0,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "raw-post8",
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "minimum": -69.0,
+          "maximum": 89.5,
+          "rms": 6.4041126870005645,
+          "negative_fraction": 0.5030136108398438,
+          "zero_fraction": 0.0008544921875,
+          "scale_spread_histogram": {},
+          "common_removed_bit_histogram": {},
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 0,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "raw-post8",
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "minimum": -0.279296875,
+          "maximum": 155.0,
+          "rms": 10.383760119088292,
+          "negative_fraction": 0.7456703186035156,
+          "zero_fraction": 0.03155517578125,
+          "scale_spread_histogram": {},
+          "common_removed_bit_histogram": {},
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 0,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "producer-pre8",
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "minimum": -69.5,
+          "maximum": 90.0,
+          "rms": 6.274013524566394,
+          "negative_fraction": 0.5202102661132812,
+          "zero_fraction": 0.0010509490966796875,
+          "scale_spread_histogram": {
+            "0": 19,
+            "1": 182,
+            "2": 266,
+            "3": 45
+          },
+          "common_removed_bit_histogram": {
+            "0": 6844,
+            "1": 1348
+          },
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 15376,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "producer-pre8",
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "minimum": -0.279296875,
+          "maximum": 213.0,
+          "rms": 9.948588236267947,
+          "negative_fraction": 0.7241802215576172,
+          "zero_fraction": 0.1202239990234375,
+          "scale_spread_histogram": {
+            "0": 2,
+            "1": 177,
+            "2": 240,
+            "3": 93
+          },
+          "common_removed_bit_histogram": {
+            "0": 5268,
+            "1": 2914,
+            "2": 10
+          },
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 15376,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "producer-pre8",
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "minimum": -68.5,
+          "maximum": 89.5,
+          "rms": 6.31771039074793,
+          "negative_fraction": 0.516815185546875,
+          "zero_fraction": 0.000942230224609375,
+          "scale_spread_histogram": {
+            "0": 14,
+            "1": 165,
+            "2": 280,
+            "3": 53
+          },
+          "common_removed_bit_histogram": {
+            "0": 6540,
+            "1": 1652
+          },
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 15376,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "producer-pre8",
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "minimum": -0.279296875,
+          "maximum": 245.0,
+          "rms": 8.541795716105339,
+          "negative_fraction": 0.7881565093994141,
+          "zero_fraction": 0.05300712585449219,
+          "scale_spread_histogram": {
+            "0": 2,
+            "1": 142,
+            "2": 303,
+            "3": 65
+          },
+          "common_removed_bit_histogram": {
+            "0": 5114,
+            "1": 3057,
+            "2": 21
+          },
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 15376,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "producer-pre8",
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "minimum": -69.0,
+          "maximum": 89.5,
+          "rms": 6.404209601774032,
+          "negative_fraction": 0.5030307769775391,
+          "zero_fraction": 0.0008869171142578125,
+          "scale_spread_histogram": {
+            "0": 7,
+            "1": 148,
+            "2": 250,
+            "3": 107
+          },
+          "common_removed_bit_histogram": {
+            "0": 6396,
+            "1": 1796
+          },
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 15376,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "producer-pre8",
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "minimum": -0.279296875,
+          "maximum": 155.0,
+          "rms": 10.377838352422016,
+          "negative_fraction": 0.7456150054931641,
+          "zero_fraction": 0.031585693359375,
+          "scale_spread_histogram": {
+            "0": 1,
+            "1": 280,
+            "2": 222,
+            "3": 9
+          },
+          "common_removed_bit_histogram": {
+            "0": 5923,
+            "1": 2265,
+            "2": 4
+          },
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 15376,
+          "source_values_changed_by_alignment": 0
+        }
+      ]
+    },
+    {
+      "source": "results/cpu-sana-source-stats256-20261206/report.json",
+      "rows": [
+        {
+          "mode": "raw-post8",
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "minimum": -99.5,
+          "maximum": 106.0,
+          "rms": 6.352424183308179,
+          "negative_fraction": 0.5185465812683105,
+          "zero_fraction": 0.0011248588562011719,
+          "scale_spread_histogram": {},
+          "common_removed_bit_histogram": {},
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 0,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "raw-post8",
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "minimum": -0.279296875,
+          "maximum": 256.0,
+          "rms": 10.312527076148116,
+          "negative_fraction": 0.7190723419189453,
+          "zero_fraction": 0.1277294158935547,
+          "scale_spread_histogram": {},
+          "common_removed_bit_histogram": {},
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 0,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "raw-post8",
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "minimum": -99.0,
+          "maximum": 105.5,
+          "rms": 6.341656497411914,
+          "negative_fraction": 0.5146903991699219,
+          "zero_fraction": 0.0008807182312011719,
+          "scale_spread_histogram": {},
+          "common_removed_bit_histogram": {},
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 0,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "raw-post8",
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "minimum": -0.279296875,
+          "maximum": 358.0,
+          "rms": 8.50412024210451,
+          "negative_fraction": 0.7855768203735352,
+          "zero_fraction": 0.058333396911621094,
+          "scale_spread_histogram": {},
+          "common_removed_bit_histogram": {},
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 0,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "raw-post8",
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "minimum": -99.5,
+          "maximum": 106.0,
+          "rms": 6.468188634988296,
+          "negative_fraction": 0.503636360168457,
+          "zero_fraction": 0.0008602142333984375,
+          "scale_spread_histogram": {},
+          "common_removed_bit_histogram": {},
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 0,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "raw-post8",
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "minimum": -0.279296875,
+          "maximum": 168.0,
+          "rms": 10.137314268549675,
+          "negative_fraction": 0.7572307586669922,
+          "zero_fraction": 0.03115081787109375,
+          "scale_spread_histogram": {},
+          "common_removed_bit_histogram": {},
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 0,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "producer-pre8",
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "minimum": -99.5,
+          "maximum": 106.0,
+          "rms": 6.352424183308179,
+          "negative_fraction": 0.5185465812683105,
+          "zero_fraction": 0.0011248588562011719,
+          "scale_spread_histogram": {
+            "0": 53,
+            "1": 703,
+            "2": 805,
+            "3": 487
+          },
+          "common_removed_bit_histogram": {
+            "0": 26247,
+            "1": 6513,
+            "2": 8
+          },
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 63504,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "producer-pre8",
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "minimum": -0.279296875,
+          "maximum": 258.0,
+          "rms": 10.308238595456375,
+          "negative_fraction": 0.7191195487976074,
+          "zero_fraction": 0.12770605087280273,
+          "scale_spread_histogram": {
+            "1": 606,
+            "2": 817,
+            "3": 613,
+            "4": 12
+          },
+          "common_removed_bit_histogram": {
+            "0": 22442,
+            "1": 10250,
+            "2": 76
+          },
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 63504,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "producer-pre8",
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "minimum": -99.0,
+          "maximum": 105.5,
+          "rms": 6.341353004529721,
+          "negative_fraction": 0.514643669128418,
+          "zero_fraction": 0.0009140968322753906,
+          "scale_spread_histogram": {
+            "0": 42,
+            "1": 678,
+            "2": 803,
+            "3": 525
+          },
+          "common_removed_bit_histogram": {
+            "0": 26102,
+            "1": 6660,
+            "2": 6
+          },
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 63504,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "producer-pre8",
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "minimum": -0.279296875,
+          "maximum": 360.0,
+          "rms": 8.501402944361548,
+          "negative_fraction": 0.7857437133789062,
+          "zero_fraction": 0.058270931243896484,
+          "scale_spread_histogram": {
+            "0": 1,
+            "1": 365,
+            "2": 1181,
+            "3": 428,
+            "4": 69,
+            "5": 4
+          },
+          "common_removed_bit_histogram": {
+            "0": 21975,
+            "1": 10713,
+            "2": 80
+          },
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 63504,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "producer-pre8",
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "minimum": -99.5,
+          "maximum": 106.0,
+          "rms": 6.46786315442952,
+          "negative_fraction": 0.5035486221313477,
+          "zero_fraction": 0.0008182525634765625,
+          "scale_spread_histogram": {
+            "0": 23,
+            "1": 607,
+            "2": 759,
+            "3": 659
+          },
+          "common_removed_bit_histogram": {
+            "0": 26673,
+            "1": 6089,
+            "2": 6
+          },
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 63504,
+          "source_values_changed_by_alignment": 0
+        },
+        {
+          "mode": "producer-pre8",
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "minimum": -0.279296875,
+          "maximum": 170.0,
+          "rms": 10.134513344077831,
+          "negative_fraction": 0.7572870254516602,
+          "zero_fraction": 0.031100749969482422,
+          "scale_spread_histogram": {
+            "0": 3,
+            "1": 807,
+            "2": 1117,
+            "3": 121
+          },
+          "common_removed_bit_histogram": {
+            "0": 21871,
+            "1": 10869,
+            "2": 28
+          },
+          "source_cells_requiring_right_shift": 0,
+          "active_source_cells": 63504,
+          "source_values_changed_by_alignment": 0
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Structural coverage checks, not independent activation reconstruction. Source histograms are recorded once per K-group/batch, excluding repeated output-panel visits; this is not free hardware reuse. Moments and FP64 reconciliation diagnostics are offline observations."
+  ]
+}
