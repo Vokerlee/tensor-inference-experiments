@@ -161,6 +161,28 @@ def check_inventory(case, report):
                 m * ((min(256, k - 256 * g) + 7) // 8) for g in range(groups)
             )
             assert base <= row["proposed_source_layout_bytes"] <= upper
+        if case["name"] in ("integer-fp4-m10", "integer-fp4-m10-ceil"):
+            microgroups = m * ((k + 31) // 32)
+            assert row["valid_microgroups"] == microgroups
+            assert row["source_pot_bases"] == m * groups
+            assert row["total_encoder_values"] == row["decoder_lookups"] == m * k
+            assert row["source_threshold_comparisons"] == 3 * m * k
+            assert row["reference_padded_threshold_comparisons"] == 3 * m * groups * 256
+            assert row["microfactor_comparisons"] == 4 * microgroups
+            assert row["reference_padded_microfactor_comparisons"] == 32 * m * groups
+            histogram = [row[f"microfactor_{factor}_groups"] for factor in range(1, 11)]
+            assert all(value >= 0 for value in histogram)
+            assert sum(histogram) == microgroups
+            assert 0 <= row["zero_microgroups"] <= microgroups
+            assert (
+                0 <= row["diagnostic_microgroups_with_clipped_extrema"] <= microgroups
+            )
+            if case["name"].endswith("-ceil"):
+                assert row["diagnostic_microgroups_with_clipped_extrema"] == 0
+            assert row["proposed_source_layout_bytes"] == sum(
+                m * ((4 * length + 7) // 8 + (4 * ((length + 31) // 32) + 7) // 8 + 2)
+                for length in (min(256, k - 256 * g) for g in range(groups))
+            )
         for key, value in row.items():
             totals[key] = totals.get(key, 0) + value
     assert totals == case["totals"]
