@@ -97,3 +97,42 @@ def linear(codes, exponents, weights, *, row_decrement=None, require_normal=True
         if require_normal:
             check_normal(result)
     return result[:, : weights.outputs]
+
+
+@torch.inference_mode()
+def linear_steps(codes, steps, weights, *, require_normal=True):
+    """The same integer products with an explicit positive FP32 source step.
+
+    Reuses the existing one-group product and W-step retirement. Source-step
+    multiplication precedes the ordered K sum; it cannot move after that sum.
+    Function-call overhead here is not a target timing or energy estimate.
+    """
+    q, scale = torch.as_tensor(codes), torch.as_tensor(steps)
+    if (
+        q.device.type != "cpu"
+        or q.dtype != torch.int8
+        or q.ndim != 3
+        or q.shape[1:] != (len(weights.matrices), 256)
+        or scale.device.type != "cpu"
+        or scale.dtype != torch.float32
+        or scale.shape != q.shape[:2]
+        or not torch.isfinite(scale).all()
+        or not (scale > 0).all()
+    ):
+        raise ValueError(
+            "CPU signed8 M/G/256 codes and finite positive FP32 M/G steps required"
+        )
+    result = torch.zeros((len(q), weights.outputs), dtype=torch.float32)
+    zero = torch.zeros((len(q), 1), dtype=torch.int16)
+    for g, matrix in enumerate(weights.matrices):
+        group = IntegerWeights((matrix,), weights.steps[g : g + 1], weights.outputs)
+        weighted = linear(q[:, g : g + 1], zero, group, require_normal=require_normal)
+        partial = weighted * scale[:, g, None]
+        if require_normal:
+            check_normal(partial)
+            if torch.any((weighted != 0) & (partial == 0)):
+                raise ValueError("underflow to zero during source-step multiplication")
+        result.add_(partial)
+        if require_normal:
+            check_normal(result)
+    return result

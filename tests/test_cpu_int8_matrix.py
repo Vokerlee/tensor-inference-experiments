@@ -8,7 +8,27 @@ import pytest
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from cpu_int8_matrix import linear, prepare_weights
+from cpu_int8_matrix import linear, linear_steps, prepare_weights
+
+
+def test_nonbinary_source_steps_match_independent_int64_products_and_scale_order():
+    torch.set_num_threads(2)
+    rng = np.random.default_rng(59)
+    a = rng.integers(-15, 16, (3, 2, 256), dtype=np.int16).astype(np.int8)
+    b = rng.integers(-127, 128, (5, 2, 256), dtype=np.int16).astype(np.int8)
+    ws = rng.uniform(0.001, 0.01, (5, 2)).astype(np.float32)
+    source = rng.uniform(0.003, 0.03, (3, 2)).astype(np.float32)
+    weights = prepare_weights(b, ws)
+    expected = np.zeros((3, 5), np.float32)
+    for g in range(2):
+        dot = a[:, g].astype(np.int64) @ b[:, g].astype(np.int64).T
+        expected += (dot.astype(np.float32) * ws[:, g]) * source[:, g, None]
+    np.testing.assert_array_equal(linear_steps(a, source, weights).numpy(), expected)
+    powers = np.array([[-8, -7], [-6, -5], [-4, -3]], np.int16)
+    np.testing.assert_array_equal(
+        linear_steps(a, np.ldexp(np.ones((3, 2), np.float32), powers), weights).numpy(),
+        linear(a, powers, weights).numpy(),
+    )
 
 
 def test_cpu_signed_extremes_and_ordered_group_reference():

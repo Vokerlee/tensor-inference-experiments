@@ -6,6 +6,7 @@ import numpy as np
 import torch
 
 from cpu_int8_matrix import linear as integer_linear
+from cpu_int8_matrix import linear_steps as integer_linear_steps
 from lowbit_extension import encode
 
 
@@ -16,12 +17,16 @@ def linear(values, weights, bias, policy, *, encoder=encode):
     shape = values.shape
     rows = values.detach().numpy().reshape(-1, shape[-1])
     encoded = encoder(rows, outputs=weights.outputs, policy=policy)
-    output = integer_linear(encoded.codes, encoded.exponents, weights)
+    output = (
+        integer_linear(encoded.codes, encoded.exponents, weights)
+        if encoded.steps is None
+        else integer_linear_steps(encoded.codes, encoded.steps, weights)
+    )
     if bias is not None:
         output = output + bias
     counts = dict(encoded.counts)
     repairs = 0
-    if policy in ("uniform5", "fixed8", "width16"):
+    if policy in ("uniform5", "fixed8", "width16", "linear5"):
         for g, matrix in enumerate(weights.matrices):
             flags = (encoded.codes[:, g] < -8) | (encoded.codes[:, g] > 7)
             nonzero = torch.count_nonzero(matrix[:, : weights.outputs], dim=1).numpy()

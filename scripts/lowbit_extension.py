@@ -17,6 +17,7 @@ class Encoding:
     exponents: np.ndarray
     fine: np.ndarray
     counts: dict
+    steps: np.ndarray | None = None
 
 
 def exponents(maximum, bits):
