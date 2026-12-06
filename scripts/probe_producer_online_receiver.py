@@ -82,7 +82,9 @@ def main():
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
     extras = (("producer_zero_headers.py",) if args.zero_aware_headers else ()) + (
-        ("producer_column_stream.py",) if args.column_cache else ()
+        ("producer_column_stream.py", "raw_winograd_column_cache.py")
+        if args.column_cache
+        else ()
     )
     provenance = source_provenance(ROOT, (*SOURCES, *extras))
     reference = None
