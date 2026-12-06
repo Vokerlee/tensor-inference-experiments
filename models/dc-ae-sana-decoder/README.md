@@ -972,3 +972,24 @@ all-producer. That shared-only route has no writer-owned source; its work result
 cannot be combined with another route's storage reduction. Raw A8 remains better
 on both partial axes for condition0. Complete graphs, opposite routes, payloads
 and all54 saved-evidence audits are retained in the linked campaign.
+
+## Stronger complete decoder controls — 2026-12-07
+
+[Current-range zero-point8 and sparse A9/S8](../../reports/2026-12-07-post-controls.md)
+both improve final fidelity with the same 786432 array vectors on the two reused
+256 px conditions. PSNR is 58.787/51.622 dB for zero-point8 and59.244/52.137 dB for
+A9/S8, versus58.033/50.225 dB for symmetric A8. These controls improve both
+image fidelity and matrix count over the preceding fixed-h1/exponent-only
+graph-route assignments in these development cases; this is not an energy or unseen task-quality ordering.
+
+Zero-point8 requires prepared weight sums and center correction. A9/S8 executes
+two encodings and adds 177326592/157760512 B of logical W-row reads. Its sparse
+corrections require 1.7616/1.5672 vector steps per array vector: even an ideal
+one-step-per-cycle correction lane can become limiting. Physical ports, state,
+burst handling and complete graph traffic must be paid before ranking energy.
+
+All 48 frozen operators/two policies match 9043968 final FP32 words under the
+declared direct source graph and early inverse. A failed initial reference using
+a different FP32 source association is retained with its diagnostic; 19 operators
+show 233189 changed legacy-source words. Three independent saved quality/count
+audits and 53 affected tests pass. No checkpoints or models were downloaded.

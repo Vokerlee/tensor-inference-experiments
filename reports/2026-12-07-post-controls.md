@@ -2,8 +2,8 @@
 
 Current-range zero-point8 and the existing sparse A9/S8 policy improve final
 decoder fidelity over symmetric A8 on both reused 256 px conditions, with the same
-786432 array vectors. Both also exceed every previously tested producer route
-in image PSNR while issuing fewer array vectors. Their extra work differs:
+786432 array vectors. Both also exceed all producer assignments in the preceding graph-route
+comparison in image PSNR while issuing fewer array vectors. Their extra work differs:
 affine8 compensates a center using prepared weight sums; A9/S8 performs sparse
 weight-row corrections and executes two candidate encodings. This comparison
 does not establish an energy ordering or a new quantization algorithm.
