@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "representation-audit-20261206/representation-audit-state.json",
+      "archive": "representation-audit-20261206/representation-audit-state.json",
+      "bytes": 961,
+      "kind": "supplement",
+      "sha256": "8d66da4d0473f08e0f106f393499f45e8db56d07a88a55175bc52b9b7042925c"
+    },
+    {
+      "source": "representation-audit-20261206/representation-audit.log",
+      "archive": "representation-audit-20261206/representation-audit.log",
+      "bytes": 48,
+      "kind": "supplement",
+      "sha256": "a3999d40622664c654e95b5198b438ccd652985550634d2ece3bcbd2ec620193"
+    },
+    {
+      "source": "representation-costs-20261206/representation-costs-state.json",
+      "archive": "representation-costs-20261206/representation-costs-state.json",
+      "bytes": 1243,
+      "kind": "supplement",
+      "sha256": "2bb1f5722a8250f86150e2f8dbc173f9a324433d4a0b71e751ba806f965c3fe9"
+    },
+    {
+      "source": "representation-costs-20261206/representation-costs.log",
+      "archive": "representation-costs-20261206/representation-costs.log",
+      "bytes": 479,
+      "kind": "supplement",
+      "sha256": "a602f78fedc841a6fd1d28bf37f5be133fb770684fc7b1df0aab2157a36a6b43"
+    },
+    {
+      "source": "representation-summary-20261206/representation-summary-state.json",
+      "archive": "representation-summary-20261206/representation-summary-state.json",
+      "bytes": 1036,
+      "kind": "supplement",
+      "sha256": "fc5b39923bd636113e5f5284b62760eb1f1052fe7680f7bcc84876f77829008a"
+    },
+    {
+      "source": "representation-summary-20261206/representation-summary.log",
+      "archive": "representation-summary-20261206/representation-summary.log",
+      "bytes": 39,
+      "kind": "supplement",
+      "sha256": "84a164b5d35473eae50deb1c2a43535fe3435c6c17ed6c18d90c38f476fa626c"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
