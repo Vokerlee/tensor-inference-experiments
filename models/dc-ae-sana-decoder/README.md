@@ -921,3 +921,17 @@ All six h6 source reconciliations use exact shifts with no changed encoded
 values. Maximum cell-exponent spreads are3–5. Role, spatial statistics and
 normalization must be distinguished before attributing HIGH rates to SiLU;
 these correlated small crops do not define a universal layer precision rule.
+
+## Fixed headroom in complete small decoder forwards — 2026-12-06
+
+[Fourteen complete controls](../../reports/2026-12-06-propagated-headroom.md)
+cover two reused latent conditions, with fresh CPU references and independent
+saved-array/count audits. At256px, h1 reduces producer h6 issued vectors by
+13.22%/10.31%, with image PSNR57.751/50.483dB against57.601/50.453dB. Raw
+post-transform A8 uses fewer vectors in both cases; its PSNR58.033/50.225dB shows
+that the fidelity ordering also depends on the condition. h0 loses substantial
+fidelity. On condition0, h5/h6 preserve final bits; unused headroom is not a
+physical-width saving. The non-monotone final error motivates matched local and
+propagated error measurements, without identifying cancellation from these
+outputs alone. Fixed settings, two conditions and small-resolution decoder-only
+results do not establish a general adaptive policy, task quality or energy gain.
