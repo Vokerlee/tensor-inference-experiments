@@ -23,6 +23,8 @@ from producer_owned_activation import (
 from producer_zero_headers import quantize
 from range_carry_batch_receiver import POLICIES as RANGE_MODES, replay as range_replay
 from raw_batch_receiver import replay as raw_replay
+from service_refinement_receiver import replay as service_replay
+from refinement_admission import POLICIES as SERVICE_MODES
 from source_consumer_graph import selected_plan
 
 
@@ -53,7 +55,8 @@ def convolution(
     )
     if (
         not tensor_valid
-        or mode not in ("raw-post8", "producer-pre8", *POST_MODES, *RANGE_MODES)
+        or mode
+        not in ("raw-post8", "producer-pre8", *POST_MODES, *RANGE_MODES, *SERVICE_MODES)
         or values.shape[0] != 1
         or any(d % 4 for d in values.shape[-2:])
         or regions_per_batch < 1
@@ -67,8 +70,15 @@ def convolution(
         )
     prepared = prepare(weight, bias)
     control = (
-        prepare_control(prepared, mode="zero-point8" if mode in RANGE_MODES else mode)
-        if mode in (*POST_MODES, *RANGE_MODES)
+        prepare_control(
+            prepared,
+            mode=(
+                "zero-point8"
+                if mode in RANGE_MODES
+                else "adaptive9-s8" if mode in SERVICE_MODES else mode
+            ),
+        )
+        if mode in (*POST_MODES, *RANGE_MODES, *SERVICE_MODES)
         else None
     )
     source_prepare = provider(headroom) if observer == "fixed" else None
@@ -100,6 +110,12 @@ def convolution(
             )
         elif mode in POST_MODES:
             result = post_replay(
+                patches.numpy(), control, mode=mode, record_rows=post_trace is not None
+            )
+            if post_trace is not None:
+                post_trace(locations, result.source_rows)
+        elif mode in SERVICE_MODES:
+            result = service_replay(
                 patches.numpy(), control, mode=mode, record_rows=post_trace is not None
             )
             if post_trace is not None:
