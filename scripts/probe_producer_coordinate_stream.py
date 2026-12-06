@@ -22,6 +22,12 @@ from producer_grid_stripes import grid_stripe, prepare_stripe
 
 
 ROOT = Path(__file__).resolve().parents[1]
+STABLE_SOURCES = (
+    "producer_grid.py",
+    "producer_grid_winograd.py",
+    "winograd_input_encoding.py",
+    "exact_dyadic_packing.py",
+)
 SOURCES = (
     "producer_coordinate_stream.py",
     "raw_winograd_column_cache.py",
@@ -40,6 +46,22 @@ SOURCES = (
 )
 
 
+def verify_parent_helpers(source, root):
+    for name in STABLE_SOURCES:
+        assert source["source_sha256"][name] == digest(root / "scripts" / name)
+    name = "producer_exact_winograd.py"
+    # prepare_grid was extracted after the historical report. Its wrapper
+    # file hash changes; every generated code/exponent still has to match
+    # that report's immutable identities below, without a new baseline.
+    previous, current = source["source_sha256"][name], digest(root / "scripts" / name)
+    return dict(
+        name=name,
+        parent_sha256=previous,
+        current_sha256=current,
+        unchanged=previous == current,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
@@ -48,14 +70,7 @@ def main():
     provenance = source_provenance(ROOT, (Path(__file__).name, *SOURCES))
     source = json.loads(args.source.read_text())
     assert source["status"] == "complete" and len(source["operators"]) == 48
-    for name in (
-        "producer_exact_winograd.py",
-        "producer_grid.py",
-        "producer_grid_winograd.py",
-        "winograd_input_encoding.py",
-        "exact_dyadic_packing.py",
-    ):
-        assert source["source_sha256"][name] == digest(ROOT / "scripts" / name)
+    helper_revision = verify_parent_helpers(source, ROOT)
     output = args.output.resolve()
     output.relative_to(ROOT)
     output.mkdir(parents=True, exist_ok=False)
@@ -64,6 +79,7 @@ def main():
         **provenance,
         source_report=str(args.source.resolve().relative_to(ROOT)),
         source_report_sha256=digest(args.source),
+        parent_helper_source=helper_revision,
         operators=[],
         limitations=[
             "Same old activation patches and producer encoding, not new inputs or full-network inference.",
