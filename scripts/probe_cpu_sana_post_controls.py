@@ -21,6 +21,7 @@ from experiment_evidence import local_checkpoint, save_report, source_provenance
 from modern_models import SANA
 from post_control_batch_receiver import DEFAULT_MODES as MODES
 from post_control_rows import Recorder
+from range_carry_batch_receiver import POLICIES as RANGE_MODES, ROW_FIELDS
 from probe_cpu_sana_quantization import SOURCES as PIPELINE_SOURCES, score
 from probe_lowbit_extension_vision import disk_guard
 from supported_operator_contracts import bind
@@ -34,6 +35,10 @@ SOURCES = tuple(
             "post_control_batch_dots.py",
             "post_control_batch_receiver.py",
             "post_control_rows.py",
+            "range_carry_batch_receiver.py",
+            "range_carry_batch_dots.py",
+            "range_carry_precision.py",
+            "activation_high_correction.py",
             "post_affine_control.py",
             "producer_affine_quant.py",
             "opportunistic_precision.py",
@@ -55,6 +60,7 @@ def main():
         "--degree-limits", type=int, nargs="+", choices=(1, 2, 4, 8), default=[8]
     )
     parser.add_argument("--record-rows", action="store_true")
+    parser.add_argument("--range-carry", action="store_true")
     parser.add_argument("--previous-controls", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -62,7 +68,13 @@ def main():
         parser.error("positive patch batch size required")
     if len(set(args.degree_limits)) != len(args.degree_limits):
         parser.error("unique declared degree limits required")
+    if args.range_carry and not args.record_rows:
+        parser.error(
+            "--range-carry requires --record-rows for independent policy auditing"
+        )
     modes = (MODES[0], *(f"adaptive9-s{d}" for d in args.degree_limits))
+    if args.range_carry:
+        modes = (*modes, *RANGE_MODES)
     disk_guard()
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
@@ -147,6 +159,7 @@ def main():
             regions_per_batch=args.regions_per_batch,
             degree_limits=args.degree_limits,
             record_rows=args.record_rows,
+            range_carry=args.range_carry,
             K=256,
             N=128,
             inverse="same early column/K sequential FP32 graph; source scale before W scale",
@@ -176,7 +189,10 @@ def main():
     for mode in ("original", "raw-post8", *modes):
         record = dict(mode=mode, status="running", layers=[])
         recorder = (
-            Recorder() if args.record_rows and mode.startswith("adaptive9-") else None
+            Recorder(fields=ROW_FIELDS if mode in RANGE_MODES else None)
+            if args.record_rows
+            and (mode.startswith("adaptive9-") or mode in RANGE_MODES)
+            else None
         )
         report["cases"].append(record)
         report["phase"] = mode
