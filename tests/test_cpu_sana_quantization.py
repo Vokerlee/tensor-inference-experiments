@@ -92,3 +92,44 @@ def test_fixed_headroom_is_chunk_invariant_and_does_not_change_raw_control():
     a, aw = convolution(values, weights, mode="raw-post8", headroom=0)
     b, bw = convolution(values, weights, mode="raw-post8", headroom=6)
     assert torch.equal(a.view(torch.int16), b.view(torch.int16)) and aw == bw
+
+
+@pytest.mark.parametrize("observer", ("l1-log", "exponent-only", "energy-log"))
+def test_dynamic_observer_is_chunk_invariant_and_preserves_raw_control(observer):
+    rng = np.random.default_rng(815)
+    values = torch.from_numpy(
+        rng.normal(size=(1, 32, 8, 8)).astype(np.float32)
+    ).bfloat16()
+    weights = rng.normal(size=(128, 32, 3, 3)).astype(np.float32)
+    records = []
+    a, aw = convolution(
+        values,
+        weights,
+        mode="producer-pre8",
+        observer=observer,
+        tolerance_bits=4,
+        regions_per_batch=1,
+    )
+    b, bw = convolution(
+        values,
+        weights,
+        mode="producer-pre8",
+        observer=observer,
+        tolerance_bits=4,
+        regions_per_batch=4,
+        source_records=records,
+    )
+    assert torch.equal(a.view(torch.int16), b.view(torch.int16))
+    assert aw["issued_vectors"] == bw["issued_vectors"]
+    decisions = [
+        stripe["statistics"]["selection"]
+        for batch in records
+        for stripe in batch["stripes"]
+    ]
+    assert sum(d["source_windows"] for d in decisions) == 16
+    assert all(
+        d["observer"] == observer and d["unavailable_windows"] == 0 for d in decisions
+    )
+    raw, rw = convolution(values, weights, mode="raw-post8", observer=observer)
+    fixed, fw = convolution(values, weights, mode="raw-post8")
+    assert torch.equal(raw.view(torch.int16), fixed.view(torch.int16)) and rw == fw
