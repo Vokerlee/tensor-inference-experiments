@@ -8,6 +8,7 @@ precision. Source gathering/physical cache ports remain implementation duties.
 
 import numpy as np
 
+from array_evidence_audit import array_identity
 from producer_coordinate_stream import CoordinateRow, align, normalize_digits, validate
 from raw_winograd_column_cache import HORIZONTAL, VERTICAL
 
@@ -30,6 +31,7 @@ class ColumnRows:
         self.position = 0
         self.busy = False
         self.failed = False
+        self.records = []
         self.work = dict(
             transform_scalar_additions=0,
             alignment_source_value_reads=0,
@@ -66,6 +68,14 @@ class ColumnRows:
         self.work["alignment_source_value_reads"] += 8 * m * k
         self.work["column_i16_writes"] += 4 * m * k
         self.work["columns_prepared"] += 1
+        # Offline fingerprint/range evidence, never used to choose runtime work.
+        self.records.append(
+            dict(
+                column=column,
+                values=array_identity(self.column),
+                maximum_absolute_value=int(np.abs(self.column).max()),
+            )
+        )
 
     def rows(self, coordinate, column):
         """Borrow one digit row; finish both views before advancing.
