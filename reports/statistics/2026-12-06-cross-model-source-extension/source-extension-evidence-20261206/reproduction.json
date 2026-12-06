@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "source_commit": "6a55422246475efbc3df62eea8dd48edc09376de",
+  "working_directory": "tensor-inference-experiments",
+  "commands": [
+    ".venv/bin/python scripts/probe_source_extension_statistics.py --sana results/range-carry-precision-20261206/report.json --ltx-capture results/ltx-portable-native-projections-v2-20261202 --output results/source-extension-cross-model-20261206",
+    ".venv/bin/python scripts/audit_source_extension_statistics.py --source results/source-extension-cross-model-20261206/report.json --output results/source-extension-cross-model-audit-20261206"
+  ],
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2"
+  },
+  "resource_limits": {
+    "MemoryMax": "1800M",
+    "MemoryHigh": "1500M",
+    "MemorySwapMax": "0",
+    "CPUQuota": "200%"
+  },
+  "inputs": "Existing frozen SANA patch and native LTX projection captures; no model or receiving weights are loaded. Bound source arrays are regenerable parents, not copied into this capsule.",
+  "limits": "Source-format bytes, ideal source errors and prospective encoding visits only, not receiving/task quality or hardware energy/timing."
+}
