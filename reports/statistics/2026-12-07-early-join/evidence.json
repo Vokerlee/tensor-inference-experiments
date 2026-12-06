@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "early-join-evidence-20261207/causal-early-join-queue-state.json",
+      "archive": "early-join-evidence-20261207/causal-early-join-queue-state.json",
+      "bytes": 2828,
+      "sha256": "eb05ad2f1042caffff2326a04418ae4794404016187604751e829c2eaca23dab",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "early-join-evidence-20261207/causal-early-join-queue.log",
+      "archive": "early-join-evidence-20261207/causal-early-join-queue.log",
+      "bytes": 2013,
+      "sha256": "f09138d8ed42d8029421d14771c89ec4c98f8c2536278a71b0756dcc399d66e3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "early-join-evidence-20261207/causal-early-join-summary.json",
+      "archive": "early-join-evidence-20261207/causal-early-join-summary.json",
+      "bytes": 523821,
+      "sha256": "d328464830a75ed9f96910d8967fbd00845aaca2bc07ec2edd5fb894b62ef4a3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "early-join-evidence-20261207/causal-early-join-tests-final.log",
+      "archive": "early-join-evidence-20261207/causal-early-join-tests-final.log",
+      "bytes": 99,
+      "sha256": "0e329e2a0b63a159fb5c3261f7f97ec3d5a6d3f30e46f96b86dc7948bdd11e42",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "early-join-evidence-20261207/causal-early-join-tests.log",
+      "archive": "early-join-evidence-20261207/causal-early-join-tests.log",
+      "bytes": 99,
+      "sha256": "8bd96afd805aff6235aabc1dbae7147356708c954b557582847e46fb5a468ba3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "early-join-evidence-20261207/early-join-queue-state.json",
+      "archive": "early-join-evidence-20261207/early-join-queue-state.json",
+      "bytes": 2766,
+      "sha256": "6ff98b9e78f4222787f14e1c4ed3b4004ab8734c048d2ae05b47ef266c26c9a7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "early-join-evidence-20261207/early-join-queue.log",
+      "archive": "early-join-evidence-20261207/early-join-queue.log",
+      "bytes": 1951,
+      "sha256": "d6be7bc73035cb62ce37cfa8593990b11a61e167ae2d2ac39ada0a32d2cef359",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "early-join-evidence-20261207/early-join-tests.log",
+      "archive": "early-join-evidence-20261207/early-join-tests.log",
+      "bytes": 99,
+      "sha256": "e3d405fdaba9c698c7c4c08f0d919963477bba90564049fc54658a367000c004",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "early-join-evidence-20261207/refinement-causal-early-join-128-20261207.log",
+      "archive": "early-join-evidence-20261207/refinement-causal-early-join-128-20261207.log",
+      "bytes": 1932,
+      "sha256": "eb23bca883a24211868212651108654f8486356da1661c03382ec9d8bfe86e7c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "early-join-evidence-20261207/refinement-causal-early-join-256-20261207.log",
+      "archive": "early-join-evidence-20261207/refinement-causal-early-join-128-20261207.log",
+      "bytes": 1932,
+      "sha256": "eb23bca883a24211868212651108654f8486356da1661c03382ec9d8bfe86e7c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "early-join-evidence-20261207/refinement-causal-early-join-256-condition1-20261207.log",
+      "archive": "early-join-evidence-20261207/refinement-causal-early-join-128-20261207.log",
+      "bytes": 1932,
+      "sha256": "eb23bca883a24211868212651108654f8486356da1661c03382ec9d8bfe86e7c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "early-join-evidence-20261207/refinement-early-join-128-20261207.log",
+      "archive": "early-join-evidence-20261207/refinement-causal-early-join-128-20261207.log",
+      "bytes": 1932,
+      "sha256": "eb23bca883a24211868212651108654f8486356da1661c03382ec9d8bfe86e7c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "early-join-evidence-20261207/refinement-early-join-256-20261207.log",
+      "archive": "early-join-evidence-20261207/refinement-causal-early-join-128-20261207.log",
+      "bytes": 1932,
+      "sha256": "eb23bca883a24211868212651108654f8486356da1661c03382ec9d8bfe86e7c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "early-join-evidence-20261207/refinement-early-join-256-condition1-20261207.log",
+      "archive": "early-join-evidence-20261207/refinement-causal-early-join-128-20261207.log",
+      "bytes": 1932,
+      "sha256": "eb23bca883a24211868212651108654f8486356da1661c03382ec9d8bfe86e7c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "early-join-evidence-20261207/run_causal_early_join_queue.py",
+      "archive": "early-join-evidence-20261207/run_causal_early_join_queue.py",
+      "bytes": 1872,
+      "sha256": "1f044d3df4580c30f3e6737ff17edc340628bc6b3b62ccc72003348a10408b02",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "early-join-evidence-20261207/run_early_join_queue.py",
+      "archive": "early-join-evidence-20261207/run_early_join_queue.py",
+      "bytes": 1858,
+      "sha256": "5ea8238992a3cd4e5a7fc117c7f528ec38dc51383106c19dd37c254dc17e2da0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "early-join-evidence-20261207/summarize_causal_early_join.py",
+      "archive": "early-join-evidence-20261207/summarize_causal_early_join.py",
+      "bytes": 2891,
+      "sha256": "ac9d6b65e4797dbeabbb98099d185699d3e954ec552c2b06ab41c586f78b3089",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
