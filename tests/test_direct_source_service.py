@@ -1,0 +1,47 @@
+from dataclasses import replace
+from pathlib import Path
+import sys
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from context_source_replay import Plan, replay as associative
+from direct_source_service import Cache, replay
+
+
+def test_fully_resident_source_pays_compulsory_fill_and_every_cache_delivery():
+    plan = Plan(6, 6, 128, packing=2, output_panels=1)
+    cache = Cache(4096)
+    a = replay(plan, cache)
+    b = replay(replace(plan, output_panels=3), cache)
+    assert a["source_read_words"] == b["source_read_words"] == 2340
+    assert b["cache_probe_reads"] == 3 * a["cache_probe_reads"]
+    assert b["delivered_words"] == b["cache_probe_reads"]
+    assert b["cache_fill_writes"] == b["source_read_words"]
+    assert b["serial_delivery_service_phases"] > a["serial_delivery_service_phases"]
+    assert (
+        a["serial_delivery_service_phases"]
+        >= associative(plan, 4096)["serial_source_bank_steps_lower_bound"]
+    )
+
+
+def test_fixed_hardware_tags_are_charged_even_when_source_addresses_are_small():
+    cache = Cache(16384)
+    result = replay(Plan(6, 6, 128, packing=2, output_panels=1), cache)
+    assert result["cache_data_bytes"] == 32768
+    assert result["cache_tag_bits_per_entry"] == 3
+    assert result["cache_tag_valid_bits"] == 65536
+    assert result["cache_tag_valid_bytes"] == 8192
+    assert result["source_fetch_register_bytes"] == 256
+    assert result["gather_staging_bytes"] == 520
+
+
+def test_source_capacity_and_direct_cache_geometry_are_enforced():
+    with pytest.raises(ValueError):
+        Cache(4000)
+    with pytest.raises(ValueError):
+        Cache(128 * 2048)
+    with pytest.raises(ValueError):
+        replay(
+            Plan(6, 6, 1024, packing=1, output_panels=1), Cache(4096, source_rows=128)
+        )
