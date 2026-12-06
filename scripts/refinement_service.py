@@ -4,6 +4,10 @@ Ticks are declared abstract time units. The saturated array arrival stream,
 vector service rate, context gap and bank-lifetime rule are parameters, not
 measured hardware cycles. Common transform/scale/inverse and bank-port service
 remain outside this subsystem model.
+
+LOW availability and correction dispatch coincide in this model. Source-side
+early correction and actual matrix-pipeline latency require a separate join/
+buffering control before interpreting these numbers as hardware requirements.
 """
 
 from collections import Counter, deque

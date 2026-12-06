@@ -69,6 +69,7 @@ def main():
             "Pinning retains old correction weight banks/scales; drain waits at context changes. Peak bank inventory may overlap an existing ARG cache; never add a duplicate cache or assume free replacement.",
             "Correction-result records include512B LOW I32,4B source scale,16B position tags,1B count and2B per maximum sparse entry, aligned to16B. This is a declared representation, not a laid-out circuit.",
             "Common FP32 transforms, dual encodings, vector merges/scales/inverse, dependent ports, bank conflicts and result writes still cost service; this is not full end-to-end NPU latency.",
+        "LOW availability and correction launch are synchronized here. Dispatching correction from source ahead of the actual matrix-output latency may change join buffers and stalls; that stronger pipeline control is separate and unimplemented.",
             "General64MiB,sharedARG2MiB,RESULT2MiB and source/weight/result coexistence are not proved by an isolated queue or bank-byte count. Native INT8 remains a proposed backend.",
         ]
     )
