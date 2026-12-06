@@ -1,0 +1,66 @@
+{
+  "status": "complete",
+  "source": "4f90738d83a0723b4d648c0c917b333feff22412",
+  "jobs": [
+    {
+      "status": "complete",
+      "command": [
+        "systemd-run",
+        "--user",
+        "--quiet",
+        "--scope",
+        "-p",
+        "MemoryMax=1200M",
+        "-p",
+        "MemorySwapMax=0",
+        "-p",
+        "CPUQuota=200%",
+        "env",
+        "HF_HUB_OFFLINE=1",
+        "OPENBLAS_NUM_THREADS=2",
+        "OMP_NUM_THREADS=2",
+        ".venv/bin/python",
+        "scripts/probe_centered_carry_codes.py",
+        "--source",
+        "results/range-carry-precision-20261206/report.json",
+        "--output",
+        "results/centered-carry-codes-20261207"
+      ],
+      "started": 1796598998.9295816,
+      "log": "centered-carry-codes-20261207.log",
+      "output": "results/centered-carry-codes-20261207",
+      "returncode": 0,
+      "finished": 1796599014.5070903
+    },
+    {
+      "status": "complete",
+      "command": [
+        "systemd-run",
+        "--user",
+        "--quiet",
+        "--scope",
+        "-p",
+        "MemoryMax=1200M",
+        "-p",
+        "MemorySwapMax=0",
+        "-p",
+        "CPUQuota=200%",
+        "env",
+        "HF_HUB_OFFLINE=1",
+        "OPENBLAS_NUM_THREADS=2",
+        "OMP_NUM_THREADS=2",
+        ".venv/bin/python",
+        "scripts/audit_centered_carry_codes.py",
+        "--source",
+        "results/centered-carry-codes-20261207/report.json",
+        "--output",
+        "results/centered-carry-codes-audit-20261207"
+      ],
+      "started": 1796599014.5438178,
+      "log": "centered-carry-codes-audit-20261207.log",
+      "output": "results/centered-carry-codes-audit-20261207",
+      "returncode": 0,
+      "finished": 1796599026.7576842
+    }
+  ]
+}
