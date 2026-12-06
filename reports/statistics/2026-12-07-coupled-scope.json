@@ -1,0 +1,498 @@
+{
+  "status": "complete",
+  "rows": [
+    {
+      "size": 256,
+      "source": "results/sana-sprint-256-denoiser-decoder-scope-20261201/report.json",
+      "source_sha256": "90197a68fa8a360a99d9ae8a823bea243b9c5f6c3e38037d02724b6e2931377c",
+      "selected_macs": 57982058496,
+      "decoder_macs": 261519114240,
+      "fraction_decoder_macs": 0.2217125071890118,
+      "fraction_two_step_model_macs": 0.15434035137299232,
+      "calls": [
+        {
+          "name": "decoder.up_blocks.2.1.conv1",
+          "kind": "Conv2d",
+          "dimensions": 2,
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "output_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "channels": 512,
+          "outputs": 512,
+          "groups": 1,
+          "kernel": [
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1
+          ],
+          "module_padding": [
+            1,
+            1
+          ],
+          "macs": 9663676416,
+          "spatial_winograd_shape_candidate": true,
+          "full_3d_winograd_shape_candidate": false
+        },
+        {
+          "name": "decoder.up_blocks.2.1.conv2",
+          "kind": "Conv2d",
+          "dimensions": 2,
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "output_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "channels": 512,
+          "outputs": 512,
+          "groups": 1,
+          "kernel": [
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1
+          ],
+          "module_padding": [
+            1,
+            1
+          ],
+          "macs": 9663676416,
+          "spatial_winograd_shape_candidate": true,
+          "full_3d_winograd_shape_candidate": false
+        },
+        {
+          "name": "decoder.up_blocks.2.2.conv1",
+          "kind": "Conv2d",
+          "dimensions": 2,
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "output_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "channels": 512,
+          "outputs": 512,
+          "groups": 1,
+          "kernel": [
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1
+          ],
+          "module_padding": [
+            1,
+            1
+          ],
+          "macs": 9663676416,
+          "spatial_winograd_shape_candidate": true,
+          "full_3d_winograd_shape_candidate": false
+        },
+        {
+          "name": "decoder.up_blocks.2.2.conv2",
+          "kind": "Conv2d",
+          "dimensions": 2,
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "output_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "channels": 512,
+          "outputs": 512,
+          "groups": 1,
+          "kernel": [
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1
+          ],
+          "module_padding": [
+            1,
+            1
+          ],
+          "macs": 9663676416,
+          "spatial_winograd_shape_candidate": true,
+          "full_3d_winograd_shape_candidate": false
+        },
+        {
+          "name": "decoder.up_blocks.2.3.conv1",
+          "kind": "Conv2d",
+          "dimensions": 2,
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "output_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "channels": 512,
+          "outputs": 512,
+          "groups": 1,
+          "kernel": [
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1
+          ],
+          "module_padding": [
+            1,
+            1
+          ],
+          "macs": 9663676416,
+          "spatial_winograd_shape_candidate": true,
+          "full_3d_winograd_shape_candidate": false
+        },
+        {
+          "name": "decoder.up_blocks.2.3.conv2",
+          "kind": "Conv2d",
+          "dimensions": 2,
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "output_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "channels": 512,
+          "outputs": 512,
+          "groups": 1,
+          "kernel": [
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1
+          ],
+          "module_padding": [
+            1,
+            1
+          ],
+          "macs": 9663676416,
+          "spatial_winograd_shape_candidate": true,
+          "full_3d_winograd_shape_candidate": false
+        }
+      ]
+    },
+    {
+      "size": 1024,
+      "source": "results/sana-sprint-1024-denoiser-decoder-scope-20261201/report.json",
+      "source_sha256": "ecc7178412cdea2e2432eecdfd4ec31b093fe81b81287961e4c86374e456bf88",
+      "selected_macs": 927712935936,
+      "decoder_macs": 4184305827840,
+      "fraction_decoder_macs": 0.2217125071890118,
+      "fraction_two_step_model_macs": 0.17484892546989847,
+      "calls": [
+        {
+          "name": "decoder.up_blocks.2.1.conv1",
+          "kind": "Conv2d",
+          "dimensions": 2,
+          "input_shape": [
+            1,
+            512,
+            256,
+            256
+          ],
+          "output_shape": [
+            1,
+            512,
+            256,
+            256
+          ],
+          "channels": 512,
+          "outputs": 512,
+          "groups": 1,
+          "kernel": [
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1
+          ],
+          "module_padding": [
+            1,
+            1
+          ],
+          "macs": 154618822656,
+          "spatial_winograd_shape_candidate": true,
+          "full_3d_winograd_shape_candidate": false
+        },
+        {
+          "name": "decoder.up_blocks.2.1.conv2",
+          "kind": "Conv2d",
+          "dimensions": 2,
+          "input_shape": [
+            1,
+            512,
+            256,
+            256
+          ],
+          "output_shape": [
+            1,
+            512,
+            256,
+            256
+          ],
+          "channels": 512,
+          "outputs": 512,
+          "groups": 1,
+          "kernel": [
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1
+          ],
+          "module_padding": [
+            1,
+            1
+          ],
+          "macs": 154618822656,
+          "spatial_winograd_shape_candidate": true,
+          "full_3d_winograd_shape_candidate": false
+        },
+        {
+          "name": "decoder.up_blocks.2.2.conv1",
+          "kind": "Conv2d",
+          "dimensions": 2,
+          "input_shape": [
+            1,
+            512,
+            256,
+            256
+          ],
+          "output_shape": [
+            1,
+            512,
+            256,
+            256
+          ],
+          "channels": 512,
+          "outputs": 512,
+          "groups": 1,
+          "kernel": [
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1
+          ],
+          "module_padding": [
+            1,
+            1
+          ],
+          "macs": 154618822656,
+          "spatial_winograd_shape_candidate": true,
+          "full_3d_winograd_shape_candidate": false
+        },
+        {
+          "name": "decoder.up_blocks.2.2.conv2",
+          "kind": "Conv2d",
+          "dimensions": 2,
+          "input_shape": [
+            1,
+            512,
+            256,
+            256
+          ],
+          "output_shape": [
+            1,
+            512,
+            256,
+            256
+          ],
+          "channels": 512,
+          "outputs": 512,
+          "groups": 1,
+          "kernel": [
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1
+          ],
+          "module_padding": [
+            1,
+            1
+          ],
+          "macs": 154618822656,
+          "spatial_winograd_shape_candidate": true,
+          "full_3d_winograd_shape_candidate": false
+        },
+        {
+          "name": "decoder.up_blocks.2.3.conv1",
+          "kind": "Conv2d",
+          "dimensions": 2,
+          "input_shape": [
+            1,
+            512,
+            256,
+            256
+          ],
+          "output_shape": [
+            1,
+            512,
+            256,
+            256
+          ],
+          "channels": 512,
+          "outputs": 512,
+          "groups": 1,
+          "kernel": [
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1
+          ],
+          "module_padding": [
+            1,
+            1
+          ],
+          "macs": 154618822656,
+          "spatial_winograd_shape_candidate": true,
+          "full_3d_winograd_shape_candidate": false
+        },
+        {
+          "name": "decoder.up_blocks.2.3.conv2",
+          "kind": "Conv2d",
+          "dimensions": 2,
+          "input_shape": [
+            1,
+            512,
+            256,
+            256
+          ],
+          "output_shape": [
+            1,
+            512,
+            256,
+            256
+          ],
+          "channels": 512,
+          "outputs": 512,
+          "groups": 1,
+          "kernel": [
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1
+          ],
+          "module_padding": [
+            1,
+            1
+          ],
+          "macs": 154618822656,
+          "spatial_winograd_shape_candidate": true,
+          "full_3d_winograd_shape_candidate": false
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Derived direct dense MAC counts only; no energy fraction, whole-model gain or1024 quality measured. Denominator excludes encoder/scheduler/vector costs."
+  ]
+}
