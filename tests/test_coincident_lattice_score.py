@@ -49,9 +49,27 @@ def test_scalar_sparsity_does_not_imply_coarse_packet_gating():
     b[0, ::32] = 1
     b[1] = 1
     *_, stats = gated_decision(r, a, b, certified=False)
-    assert stats["score_packets"]["32"] == dict(packets=10, active_packets=10)
-    assert stats["score_packets"]["128"] == dict(packets=4, active_packets=4)
+    assert stats["score_packets"]["32"] == dict(
+        packets=10, active_packets=10, zero_only_packets=0
+    )
+    assert stats["score_packets"]["128"] == dict(
+        packets=4, active_packets=4, zero_only_packets=0
+    )
     assert stats["active_score_values"] < stats["valid_values"]
+
+
+def test_zero_gating_is_a_subset_of_coincidence_gating():
+    a = np.zeros((3, 37), dtype=np.int16)
+    a[1] = 8
+    b = a.copy()
+    b[2, -1] = 1
+    *_, stats = gated_decision(a, a, b, certified=False)
+    assert stats["score_packets"]["32"] == dict(
+        packets=6, active_packets=1, zero_only_packets=3
+    )
+    assert stats["score_packets"]["128"] == dict(
+        packets=3, active_packets=1, zero_only_packets=1
+    )
 
 
 @pytest.mark.parametrize(

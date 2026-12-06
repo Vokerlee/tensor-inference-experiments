@@ -35,6 +35,7 @@ def gated_decision(reference, first, second, *, certified):
     margin_terms[active] = np.abs(a[active] - b[active])
     delta, margin = delta_terms.sum(axis=-1), margin_terms.sum(axis=-1)
     flat = active.reshape(-1, active.shape[-1])
+    zero = ((a == 0) & (b == 0)).reshape(flat.shape)
     row_histogram = np.bincount(flat.sum(axis=-1), minlength=257)
     packet_counts = {}
     for lanes in (32, 128):
@@ -46,6 +47,10 @@ def gated_decision(reference, first, second, *, certified):
         packet_counts[str(lanes)] = dict(
             packets=packets,
             active_packets=active_packets,
+            zero_only_packets=sum(
+                int(zero[:, start : start + lanes].all(axis=-1).sum())
+                for start in range(0, flat.shape[-1], lanes)
+            ),
         )
     statistics = dict(
         valid_values=a.size,
