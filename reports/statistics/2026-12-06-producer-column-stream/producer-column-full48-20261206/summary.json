@@ -1,0 +1,340 @@
+{
+  "work": {
+    "integer_product_calls": 350313,
+    "issued_vectors": 350313,
+    "low_vectors": 221824,
+    "high_vectors": 128489,
+    "zero_coordinate_rows": 54656,
+    "zero_weight_coordinate_rows": 0,
+    "merged_coordinate_vectors": 276480,
+    "paired_merge_scalar_additions": 16446592,
+    "source_header_values_examined": 0,
+    "source_header_scale_cells_examined": 524288,
+    "transform_scalar_additions": 131072000,
+    "alignment_source_value_reads": 131072000,
+    "column_i16_writes": 65536000,
+    "column_i16_reads": 131072000,
+    "columns_prepared": 1080
+  },
+  "output_words": 4521984,
+  "partials": 4320,
+  "column_values_checked": 65536000,
+  "peak_column_bytes": 131072,
+  "metadata_widths": {
+    "9": 709,
+    "10": 4432,
+    "11": 7118,
+    "12": 3837,
+    "13": 1132,
+    "14": 52
+  },
+  "observed_widths": {
+    "0": 7808,
+    "3": 95,
+    "4": 668,
+    "5": 239,
+    "6": 921,
+    "7": 5044,
+    "8": 9708,
+    "9": 15508,
+    "10": 16514,
+    "11": 8350,
+    "12": 3449,
+    "13": 788,
+    "14": 28
+  },
+  "fixed_i16_bits_over_group_panel_visits": 262144000,
+  "hypothetical_payload_bits_over_group_panel_visits": 181969920,
+  "hypothetical_width_meta_bits_over_group_panel_visits": 51840,
+  "hypothetical_ratio": 0.69435791015625,
+  "zero_column_contexts": [
+    {
+      "capture": 0,
+      "layer": "conv_in",
+      "empty": 0,
+      "columns": 32
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.4.0.conv",
+      "empty": 32,
+      "columns": 128
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.3.0.conv",
+      "empty": 16,
+      "columns": 64
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.0.conv",
+      "empty": 8,
+      "columns": 32
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.1.conv1",
+      "empty": 0,
+      "columns": 32
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.1.conv2",
+      "empty": 0,
+      "columns": 32
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.2.conv1",
+      "empty": 0,
+      "columns": 32
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.2.conv2",
+      "empty": 0,
+      "columns": 32
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.3.conv1",
+      "empty": 0,
+      "columns": 32
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.3.conv2",
+      "empty": 0,
+      "columns": 32
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.1.0.conv",
+      "empty": 4,
+      "columns": 16
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.1.1.conv1",
+      "empty": 0,
+      "columns": 8
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.1.1.conv2",
+      "empty": 0,
+      "columns": 8
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.1.2.conv1",
+      "empty": 0,
+      "columns": 8
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.1.2.conv2",
+      "empty": 0,
+      "columns": 8
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.1.3.conv1",
+      "empty": 0,
+      "columns": 8
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.1.3.conv2",
+      "empty": 0,
+      "columns": 8
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.0.0.conv",
+      "empty": 1,
+      "columns": 4
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.0.1.conv1",
+      "empty": 0,
+      "columns": 4
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.0.1.conv2",
+      "empty": 0,
+      "columns": 4
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.0.2.conv1",
+      "empty": 0,
+      "columns": 4
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.0.2.conv2",
+      "empty": 0,
+      "columns": 4
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.0.3.conv1",
+      "empty": 0,
+      "columns": 4
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.0.3.conv2",
+      "empty": 0,
+      "columns": 4
+    },
+    {
+      "capture": 1,
+      "layer": "conv_in",
+      "empty": 0,
+      "columns": 32
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.4.0.conv",
+      "empty": 32,
+      "columns": 128
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.3.0.conv",
+      "empty": 16,
+      "columns": 64
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.0.conv",
+      "empty": 8,
+      "columns": 32
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.1.conv1",
+      "empty": 0,
+      "columns": 32
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.1.conv2",
+      "empty": 0,
+      "columns": 32
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.2.conv1",
+      "empty": 0,
+      "columns": 32
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.2.conv2",
+      "empty": 0,
+      "columns": 32
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.3.conv1",
+      "empty": 0,
+      "columns": 32
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.3.conv2",
+      "empty": 0,
+      "columns": 32
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.1.0.conv",
+      "empty": 4,
+      "columns": 16
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.1.1.conv1",
+      "empty": 0,
+      "columns": 8
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.1.1.conv2",
+      "empty": 0,
+      "columns": 8
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.1.2.conv1",
+      "empty": 0,
+      "columns": 8
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.1.2.conv2",
+      "empty": 0,
+      "columns": 8
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.1.3.conv1",
+      "empty": 0,
+      "columns": 8
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.1.3.conv2",
+      "empty": 0,
+      "columns": 8
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.0.0.conv",
+      "empty": 1,
+      "columns": 4
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.0.1.conv1",
+      "empty": 0,
+      "columns": 4
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.0.1.conv2",
+      "empty": 0,
+      "columns": 4
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.0.2.conv1",
+      "empty": 0,
+      "columns": 4
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.0.2.conv2",
+      "empty": 0,
+      "columns": 4
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.0.3.conv1",
+      "empty": 0,
+      "columns": 4
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.0.3.conv2",
+      "empty": 0,
+      "columns": 4
+    }
+  ]
+}
