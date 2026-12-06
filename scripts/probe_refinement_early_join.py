@@ -17,7 +17,7 @@ import numpy as np
 from array_evidence_audit import digest
 from audit_cpu_sana_post_controls import audit
 from experiment_evidence import save_report, source_provenance
-from refinement_early_join import Configuration, project
+from refinement_early_join import Configuration, project_layers
 from refinement_service import events
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -62,6 +62,7 @@ def main():
         source_audit=checked,
         cases=[],
         limitations=[
+            "Each selected materialized layer drains before the next layer source becomes available. Completion totals cover only selected operators; intervening network work and true inter-layer fusion are outside this model.",
             "Same audited decoder source decisions and numerical quality; no new model execution, prompts or original-resolution validation.",
             "Fixed source issue period4, correction-step2/4, LOW latency0/256/1024 and context-gap0/256 ticks are abstract ratios, not measured NPU timing or native INT8 capability.",
             "Source-early dispatch uses the existing software-batch context order. Matrix pipeline latency and programming constraints of a concrete array remain unspecified.",
@@ -71,7 +72,7 @@ def main():
             "Pinned full-bank inventory includes32768B codes+512B scales per live context/current bank. It can overlap existing ARG cache; source and other live data still share2MiB.",
             "Copying required W rows is an alternative protocol, not an additional cache credited for free. Entire copied packets are held until correction completion; writes and later reads are paid separately.",
             "The copy alternative excludes common W-scale lifetime and port/bank/transfer scheduling. Copying, computation and joining may add service beyond this model; this is not energy.",
-        ]
+        ],
     )
     start = time.monotonic()
     save_report(output / "report.json", report)
@@ -96,12 +97,13 @@ def main():
                 context_gap_ticks=gap,
                 degree_limit=int(case["mode"][-1]),
             )
-            row["profiles"].append(
-                dict(
-                    configuration=asdict(config),
-                    result=project(contexts, degrees, config),
-                )
-            )
+            projection = project_layers(contexts, degrees, config)
+            assert projection["result"]["array_vectors"] == case["issued_vectors"]
+            for measured, layer in zip(
+                projection["layers"], case["layers"], strict=True
+            ):
+                measured["layer"] = layer["layer"]
+            row["profiles"].append(dict(configuration=asdict(config), **projection))
             save_report(output / "report.json", report)
             print(
                 json.dumps(dict(mode=case["mode"], profiles=len(row["profiles"]))),
