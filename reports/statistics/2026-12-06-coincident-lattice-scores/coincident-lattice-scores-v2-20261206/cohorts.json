@@ -1,0 +1,70 @@
+{
+  "status": "complete",
+  "v1_v2_all_source_scores_and_modes_match": true,
+  "cohorts": {
+    "sana-dc-ae-post-f2/input0": {
+      "valid_values": 8945664,
+      "equality_comparisons": 8945664,
+      "active_score_values": 3693695,
+      "coincident_zero_values": 3978379,
+      "coincident_nonzero_values": 1273590,
+      "divergent_zero_delta_values": 588775,
+      "groups": 38912,
+      "packet32_packets": 279552,
+      "packet32_active_packets": 231310,
+      "packet32_zero_only_packets": 46596,
+      "packet128_packets": 70656,
+      "packet128_active_packets": 59007,
+      "packet128_zero_only_packets": 11648,
+      "all_coincident_groups": 5825
+    },
+    "sana-dc-ae-post-f2/input1": {
+      "valid_values": 8945664,
+      "equality_comparisons": 8945664,
+      "active_score_values": 3701800,
+      "coincident_zero_values": 3980527,
+      "coincident_nonzero_values": 1263337,
+      "divergent_zero_delta_values": 589794,
+      "groups": 38912,
+      "packet32_packets": 279552,
+      "packet32_active_packets": 231362,
+      "packet32_zero_only_packets": 46594,
+      "packet128_packets": 70656,
+      "packet128_active_packets": 59003,
+      "packet128_zero_only_packets": 11648,
+      "all_coincident_groups": 5829
+    },
+    "ltx-denoiser-projection/self_attention_out": {
+      "valid_values": 2359296,
+      "equality_comparisons": 2359296,
+      "active_score_values": 1543858,
+      "coincident_zero_values": 196545,
+      "coincident_nonzero_values": 618893,
+      "divergent_zero_delta_values": 267989,
+      "groups": 9216,
+      "packet32_packets": 73728,
+      "packet32_active_packets": 73672,
+      "packet32_zero_only_packets": 0,
+      "packet128_packets": 18432,
+      "packet128_active_packets": 18432,
+      "packet128_zero_only_packets": 0,
+      "all_coincident_groups": 0
+    },
+    "ltx-denoiser-projection/ffn_last": {
+      "valid_values": 9437184,
+      "equality_comparisons": 9437184,
+      "active_score_values": 4575085,
+      "coincident_zero_values": 3525600,
+      "coincident_nonzero_values": 1336499,
+      "divergent_zero_delta_values": 713864,
+      "groups": 36864,
+      "packet32_packets": 294912,
+      "packet32_active_packets": 289054,
+      "packet32_zero_only_packets": 406,
+      "packet128_packets": 73728,
+      "packet128_active_packets": 73728,
+      "packet128_zero_only_packets": 0,
+      "all_coincident_groups": 0
+    }
+  }
+}
