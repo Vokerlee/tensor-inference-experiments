@@ -101,3 +101,20 @@ than promoting all hybrid variants or another range-threshold sweep. The
 broader research still needs a useful executable controller with bounded
 frontend/state service, stronger model/input coverage and a defensible novelty
 boundary against existing dynamic outlier and affine quantization hardware.
+
+## Selected-layer scope against the existing full request
+
+The [bound shape calculation](statistics/2026-12-07-coupled-scope.json) selects
+these same six layers from the existing independently dispatch-checked complete
+[denoiser/decoder profiles](2026-12-01-diffusion-decoder-scope.md). Their direct
+convolution MAC count is57982058496 at256 px and927712935936 at1024 px, exactly
+sum(B * N * H * W * C *9) over the six layers. Both represent22.1713% of decoder
+matrix/convolution MACs. In the two-step, one-branch arithmetic scenario this
+is15.4340%/17.4849% of the modeled denoiser-plus-decoder MAC denominator.
+
+These are scope bounds from existing shapes, not measured energy fractions.
+The denominator excludes encoder, scheduler and vector work. The1024 profile
+does not validate1024 numerical quality. A percentage reduction in HIGH
+corrections is a fraction of a component inside these six operators, so it
+cannot be reported as a comparable percentage of total request energy. Broader
+operator/model coverage and component costs remain necessary research gates.

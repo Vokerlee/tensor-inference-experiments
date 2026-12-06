@@ -1083,3 +1083,10 @@ new NN forward. The campaign cannot inherit quality/traffic from the separate
 full-decoder hybrid. All12 variants,48 decision containers and the independent
 histogram audit are retained;17891328 source values/933888 decisions checked,
 28 tests pass. Keep as a small conditional component, not the leading topic.
+
+The six modified ordinary C512 convolutions account for22.1713% of the existing
+decoder dense MAC denominator. Their shares of the two-step one-branch
+SANA-Sprint modeled denoiser-plus-decoder MAC count are15.4340% at256 px and
+17.4849% at1024 px; [shape calculation](../../reports/statistics/2026-12-07-coupled-scope.json).
+These are scope checks, not energy shares or1024 quality results. A reduction
+in their HIGH repairs is a component improvement within that limited scope.
