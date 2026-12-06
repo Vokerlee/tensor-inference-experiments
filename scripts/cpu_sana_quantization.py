@@ -1,0 +1,111 @@
+"""Model-side CPU patch adapter for matched raw/producer Winograd policies."""
+
+from contextlib import contextmanager
+
+import numpy as np
+import torch
+import torch.nn.functional as functional
+
+from producer_batch_receiver import prepare, replay as producer_replay
+from producer_zero_headers import quantize
+from raw_batch_receiver import replay as raw_replay
+
+
+@torch.inference_mode()
+def convolution(values, weight, bias=None, *, mode, regions_per_batch=4):
+    if (
+        mode not in ("raw-post8", "producer-pre8")
+        or values.device.type != "cpu"
+        or values.dtype != torch.bfloat16
+        or values.ndim != 4
+        or values.shape[0] != 1
+        or any(d % 4 for d in values.shape[-2:])
+        or regions_per_batch < 1
+    ):
+        raise ValueError(
+            "one CPU BF16 image, four-aligned dimensions and explicit policy required"
+        )
+    prepared = prepare(weight, bias)
+    height, width = values.shape[-2:]
+    padded = functional.pad(values, (1, 1, 1, 1))
+    output = torch.empty((1, prepared.outputs, height, width), dtype=values.dtype)
+    coordinates = [(y, x) for y in range(0, height, 4) for x in range(0, width, 4)]
+    work = {}
+    for start in range(0, len(coordinates), regions_per_batch):
+        locations = coordinates[start : start + regions_per_batch]
+        patches = torch.stack(
+            [padded[0, :, y : y + 6, x : x + 6] for y, x in locations]
+        ).float()
+        if mode == "producer-pre8":
+            result = producer_replay(
+                quantize(patches).grid, prepared, record_partials=False
+            )
+        else:
+            result = raw_replay(patches.numpy(), prepared)
+        for key, value in result.work.items():
+            if key.startswith("peak_") or key == "prepared_bank_payload_bytes":
+                work[key] = max(work.get(key, 0), value)
+            else:
+                work[key] = work.get(key, 0) + value
+        for i, (y, x) in enumerate(locations):
+            output[0, :, y : y + 4, x : x + 4] = torch.from_numpy(result.output[i]).to(
+                values.dtype
+            )
+    if prepared.outputs % 128:
+        raise ValueError(
+            "multiplicity accounting currently requires complete N128 panels"
+        )
+    both = work["paired_merge_scalar_additions"] // 128
+    one = work["issued_vectors"] - 2 * both
+    zero = work["merged_coordinate_vectors"] - one - both
+    assert min(zero, one, both) >= 0
+    work["actual_zero_product_rows"] = zero
+    work["actual_one_product_rows"] = one
+    work["actual_two_product_rows"] = both
+    return output, work
+
+
+@contextmanager
+def modified(decoder, names, records, *, mode, regions_per_batch=4, progress=None):
+    layers = {name: decoder.get_submodule(name) for name in names}
+    for layer in layers.values():
+        if (
+            not isinstance(layer, torch.nn.Conv2d)
+            or layer.kernel_size != (3, 3)
+            or layer.stride != (1, 1)
+            or layer.padding != (1, 1)
+            or layer.groups != 1
+        ):
+            raise ValueError(
+                "selected layers must be dense stride-one padded3x3 convolutions"
+            )
+    originals = {name: layer.forward for name, layer in layers.items()}
+
+    def replacement(name, layer):
+        def forward(values):
+            weight = layer.weight.detach().float().numpy()
+            bias = None if layer.bias is None else layer.bias.detach().float().numpy()
+            result, work = convolution(
+                values, weight, bias, mode=mode, regions_per_batch=regions_per_batch
+            )
+            records.append(
+                dict(
+                    layer=name,
+                    input_shape=list(values.shape),
+                    output_shape=list(result.shape),
+                    work=work,
+                )
+            )
+            if progress is not None:
+                progress(name)
+            return result
+
+        return forward
+
+    try:
+        for name, layer in layers.items():
+            layer.forward = replacement(name, layer)
+        yield
+    finally:
+        for name, layer in layers.items():
+            layer.forward = originals[name]
