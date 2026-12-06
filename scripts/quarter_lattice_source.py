@@ -82,6 +82,38 @@ class Queries:
     factors: np.ndarray
 
 
+def fp4_codes(carrier, factors):
+    """Classify one declared integer-microfactor codebook per source row.
+
+    This performs only the FP4 query, without a factor search, POT5 query or
+    fine-reference query. Callers must account for the three comparisons.
+    """
+    cells, factors = np.asarray(carrier), np.asarray(factors)
+    if (
+        cells.dtype != np.int16
+        or cells.ndim < 1
+        or not cells.size
+        or factors.shape != cells.shape[:-1]
+        or factors.dtype.kind not in "iu"
+        or np.any((factors < 1) | (factors > 10))
+        or np.any(np.abs(cells.astype(np.int32)) > 480)
+    ):
+        raise ValueError(
+            "bounded quarter rows and matching integer factors1..10 required"
+        )
+    magnitude = np.abs(cells)
+    lower = np.zeros(cells.shape, np.int8)
+    upper = np.full(cells.shape, 7, np.int8)
+    for _ in range(3):
+        middle = (lower + upper) // 2
+        boundary = factors[..., None] * FOUR_CUTS[middle]
+        right = (magnitude > boundary) | ((magnitude == boundary) & ((middle & 1) != 0))
+        lower = np.where(right, middle + 1, lower).astype(np.int8)
+        upper = np.where(right, upper, middle).astype(np.int8)
+    raw = lower + (cells < 0).astype(np.int8) * 8
+    return DECODE[factors[..., None] - 1, raw]
+
+
 def queries(carrier):
     """Recover both original-source candidates and reference using only integers.
 
@@ -110,14 +142,5 @@ def queries(carrier):
         lower = np.where(right, middle + 1, lower).astype(np.int8)
         upper = np.where(right, upper, middle).astype(np.int8)
     factors = lower
-    lower = np.zeros(cells.shape, np.int8)
-    upper = np.full(cells.shape, 7, np.int8)
-    for _ in range(3):
-        middle = (lower + upper) // 2
-        boundary = factors[..., None] * FOUR_CUTS[middle]
-        right = (magnitude > boundary) | ((magnitude == boundary) & ((middle & 1) != 0))
-        lower = np.where(right, middle + 1, lower).astype(np.int8)
-        upper = np.where(right, upper, middle).astype(np.int8)
-    raw = lower + (cells < 0).astype(np.int8) * 8
-    fp4 = DECODE[factors[..., None] - 1, raw].reshape(*j.shape[:-1], -1)[..., :width]
+    fp4 = fp4_codes(cells, factors).reshape(*j.shape[:-1], -1)[..., :width]
     return Queries(fp4, round_shift(j, 5).astype(np.int8), round_shift(j, 2), factors)
