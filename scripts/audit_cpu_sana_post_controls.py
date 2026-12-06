@@ -13,6 +13,10 @@ import resource
 import numpy as np
 
 from array_evidence_audit import array_identity, digest
+from audit_range_carry_rows import (
+    POLICIES as RANGE_MODES,
+    check_case as check_range_case,
+)
 from audit_cpu_sana_quantization import check_quality
 from experiment_evidence import save_report, source_provenance
 
@@ -231,12 +235,15 @@ def audit(path, root=ROOT):
         expected = arrays["raw"]
     limits = source["settings"].get("degree_limits", [8])
     assert len(set(limits)) == len(limits) and all(d in (1, 2, 4, 8) for d in limits)
-    assert [c["mode"] for c in source["cases"]] == [
+    expected_modes = [
         "original",
         "raw-post8",
         "zero-point8",
         *(f"adaptive9-s{d}" for d in limits),
     ]
+    if source["settings"].get("range_carry"):
+        expected_modes.extend(RANGE_MODES)
+    assert [c["mode"] for c in source["cases"]] == expected_modes
     assert len(set(source["selected_layers"])) == 6
     words = rows = trace_rows = 0
     for case in source["cases"]:
@@ -254,10 +261,17 @@ def audit(path, root=ROOT):
                 sum(r["work"]["issued_vectors"] for r in case["layers"])
                 == case["issued_vectors"]
             )
-            for layer in case["layers"]:
-                rows += check_layer(
-                    layer, case["mode"], source["settings"]["regions_per_batch"]
+            if case["mode"] in RANGE_MODES:
+                verified = check_range_case(
+                    path, case, source["settings"]["regions_per_batch"]
                 )
+                rows += verified["logical_rows_checked"]
+                trace_rows += verified["source_trace_rows_checked"]
+            else:
+                for layer in case["layers"]:
+                    rows += check_layer(
+                        layer, case["mode"], source["settings"]["regions_per_batch"]
+                    )
             if source["settings"].get("record_rows") and case["mode"].startswith(
                 "adaptive9-"
             ):
@@ -286,6 +300,7 @@ def main():
         ROOT,
         (
             "audit_cpu_sana_post_controls.py",
+            "audit_range_carry_rows.py",
             "audit_cpu_sana_quantization.py",
             "array_evidence_audit.py",
             "experiment_evidence.py",
