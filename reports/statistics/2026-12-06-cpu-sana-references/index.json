@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "cpu-sana-reference128-20261206/report.json",
+      "archive": "cpu-sana-reference128-20261206/report.json.gz",
+      "source_sha256": "88795f5f713d1592595449be2c9fdb39599cf950890430a9f0d2047c0f765749",
+      "payload_sha256": "88795f5f713d1592595449be2c9fdb39599cf950890430a9f0d2047c0f765749",
+      "archive_sha256": "5cd89afadcff226da6d457d09aee14db997dab1fab4918d50057a6ca9a1eaad8",
+      "source_bytes": 23518,
+      "payload_bytes": 23518,
+      "archive_bytes": 3065,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "842a5858ac99468c2dc677715393546d408ee10a",
+        "dirty": false
+      }
+    },
+    {
+      "source": "cpu-sana-reference256-20261206/report.json",
+      "archive": "cpu-sana-reference256-20261206/report.json.gz",
+      "source_sha256": "76ea2c6904eb2f0fbf719c26107646414c187d0a685d99873b209c12d27dac36",
+      "payload_sha256": "76ea2c6904eb2f0fbf719c26107646414c187d0a685d99873b209c12d27dac36",
+      "archive_sha256": "5e7b4fdcc6365be25f353f29374dff95eff592d8bdc44fbc87b351587e6d3fc1",
+      "source_bytes": 23591,
+      "payload_bytes": 23591,
+      "archive_bytes": 3063,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "842a5858ac99468c2dc677715393546d408ee10a",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
