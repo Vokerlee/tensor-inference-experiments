@@ -1,0 +1,44 @@
+{"case": "native", "completed": 10, "total": 100}
+{"case": "native", "completed": 20, "total": 100}
+{"case": "native", "completed": 30, "total": 100}
+{"case": "native", "completed": 40, "total": 100}
+{"case": "native", "completed": 50, "total": 100}
+{"case": "native", "completed": 60, "total": 100}
+{"case": "native", "completed": 70, "total": 100}
+{"case": "native", "completed": 80, "total": 100}
+{"case": "native", "completed": 90, "total": 100}
+{"case": "native", "completed": 100, "total": 100}
+{"case": "native", "metrics": {"samples": 100, "top1_correct": 83, "predictions": [491, 0, 761, 491, 217, 497, 569, 566, 406, 217, 848, 406, 216, 569, 574, 566, 491, 569, 482, 701, 569, 571, 701, 482, 220, 217, 884, 571, 491, 569, 232, 701, 620, 482, 571, 571, 220, 571, 574, 406, 566, 0, 701, 978, 701, 0, 497, 701, 875, 482, 880, 566, 497, 491, 569, 482, 497, 701, 574, 566, 217, 701, 574, 217, 569, 574, 481, 566, 574, 566, 574, 569, 574, 217, 0, 571, 574, 574, 865, 571, 482, 491, 491, 491, 482, 566, 0, 0, 571, 571, 0, 569, 569, 0, 566, 0, 663, 491, 0, 701], "top1_reference_agreement": 100, "logit_rmse": 0.0, "logit_relative_l2": 0.0}}
+{"case": "linear5", "completed": 10, "total": 100}
+{"case": "linear5", "completed": 20, "total": 100}
+{"case": "linear5", "completed": 30, "total": 100}
+{"case": "linear5", "completed": 40, "total": 100}
+{"case": "linear5", "completed": 50, "total": 100}
+{"case": "linear5", "completed": 60, "total": 100}
+{"case": "linear5", "completed": 70, "total": 100}
+{"case": "linear5", "completed": 80, "total": 100}
+{"case": "linear5", "completed": 90, "total": 100}
+{"case": "linear5", "completed": 100, "total": 100}
+{"case": "linear5", "metrics": {"samples": 100, "top1_correct": 82, "predictions": [491, 0, 482, 491, 217, 497, 569, 566, 406, 217, 848, 406, 216, 569, 574, 566, 491, 569, 482, 701, 569, 571, 701, 651, 220, 217, 884, 571, 491, 569, 232, 701, 620, 482, 571, 571, 220, 571, 574, 406, 566, 0, 701, 701, 701, 0, 497, 701, 875, 482, 880, 566, 497, 491, 569, 482, 497, 701, 574, 566, 212, 701, 574, 217, 569, 574, 481, 566, 574, 566, 574, 569, 574, 217, 0, 571, 574, 574, 865, 571, 848, 491, 491, 491, 482, 566, 0, 0, 571, 571, 0, 569, 569, 0, 566, 0, 663, 491, 0, 701], "top1_reference_agreement": 95, "logit_rmse": 0.1646313654525538, "logit_relative_l2": 0.20415279348046855}}
+{"case": "integer-fp4-m10", "completed": 10, "total": 100}
+{"case": "integer-fp4-m10", "completed": 20, "total": 100}
+{"case": "integer-fp4-m10", "completed": 30, "total": 100}
+{"case": "integer-fp4-m10", "completed": 40, "total": 100}
+{"case": "integer-fp4-m10", "completed": 50, "total": 100}
+{"case": "integer-fp4-m10", "completed": 60, "total": 100}
+{"case": "integer-fp4-m10", "completed": 70, "total": 100}
+{"case": "integer-fp4-m10", "completed": 80, "total": 100}
+{"case": "integer-fp4-m10", "completed": 90, "total": 100}
+{"case": "integer-fp4-m10", "completed": 100, "total": 100}
+{"case": "integer-fp4-m10", "metrics": {"samples": 100, "top1_correct": 84, "predictions": [491, 0, 761, 491, 217, 497, 569, 566, 406, 217, 848, 406, 216, 569, 574, 566, 491, 569, 482, 701, 569, 571, 701, 482, 217, 217, 884, 571, 491, 569, 232, 701, 620, 482, 571, 571, 220, 571, 574, 406, 566, 0, 701, 701, 701, 0, 497, 701, 875, 482, 880, 566, 497, 491, 569, 482, 497, 701, 574, 566, 217, 701, 574, 217, 569, 574, 481, 566, 574, 566, 574, 569, 574, 217, 0, 571, 574, 574, 865, 571, 848, 491, 491, 491, 482, 566, 0, 0, 571, 571, 0, 569, 569, 0, 566, 0, 663, 491, 0, 701], "top1_reference_agreement": 97, "logit_rmse": 0.1440706982536026, "logit_relative_l2": 0.1786563297115532}}
+{"case": "integer-fp4-m10-ceil", "completed": 10, "total": 100}
+{"case": "integer-fp4-m10-ceil", "completed": 20, "total": 100}
+{"case": "integer-fp4-m10-ceil", "completed": 30, "total": 100}
+{"case": "integer-fp4-m10-ceil", "completed": 40, "total": 100}
+{"case": "integer-fp4-m10-ceil", "completed": 50, "total": 100}
+{"case": "integer-fp4-m10-ceil", "completed": 60, "total": 100}
+{"case": "integer-fp4-m10-ceil", "completed": 70, "total": 100}
+{"case": "integer-fp4-m10-ceil", "completed": 80, "total": 100}
+{"case": "integer-fp4-m10-ceil", "completed": 90, "total": 100}
+{"case": "integer-fp4-m10-ceil", "completed": 100, "total": 100}
+{"case": "integer-fp4-m10-ceil", "metrics": {"samples": 100, "top1_correct": 83, "predictions": [491, 0, 662, 491, 217, 497, 569, 566, 406, 217, 848, 406, 216, 569, 574, 566, 491, 569, 482, 701, 569, 571, 701, 482, 217, 217, 884, 571, 491, 569, 232, 701, 620, 482, 571, 571, 220, 571, 574, 406, 566, 0, 701, 978, 701, 0, 497, 701, 875, 482, 880, 566, 497, 491, 569, 482, 497, 701, 574, 566, 217, 701, 574, 217, 569, 574, 481, 566, 574, 566, 574, 569, 574, 217, 0, 571, 574, 574, 865, 571, 848, 491, 491, 491, 482, 566, 0, 0, 571, 571, 0, 569, 569, 0, 566, 0, 663, 491, 0, 701], "top1_reference_agreement": 97, "logit_rmse": 0.16217341823138934, "logit_relative_l2": 0.20110479111440122}}

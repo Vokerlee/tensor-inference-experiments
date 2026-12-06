@@ -1,0 +1,20 @@
+[
+  {
+    "new": "integer-micro-pilot-20261206",
+    "parent": "linear-five-pilot-20261206",
+    "parent_report_sha256": "d8c81ec5e3b0e2cfe85e9aaaac10a98af533ea4e7729885b3b1bb2fcd5d7c7b1",
+    "same_dataset_checkpoint_weights_native": true
+  },
+  {
+    "new": "integer-micro100-20261206",
+    "parent": "linear-five100-20261206",
+    "parent_report_sha256": "dc426f861a4598a56a14e10e5751ba054fc5187948ce1ee1e481694e0219c008",
+    "same_dataset_checkpoint_weights_native": true
+  },
+  {
+    "new": "integer-micro-followup100-20261206",
+    "parent": "lowbit-extension-vision-followup100-20261206",
+    "parent_report_sha256": "bf1c5533092ea77d7c0ad0c33eefb9dfba4863126a760cea354fe344b55f9dff",
+    "same_dataset_checkpoint_weights_native": true
+  }
+]

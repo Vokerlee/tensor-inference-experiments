@@ -1,0 +1,6 @@
+{"case": "native", "completed": 10, "total": 10}
+{"case": "native", "metrics": {"samples": 10, "top1_correct": 7, "predictions": [210, 571, 482, 574, 569, 912, 701, 566, 442, 0], "top1_reference_agreement": 10, "logit_rmse": 0.0, "logit_relative_l2": 0.0}}
+{"case": "integer-fp4-m10", "completed": 10, "total": 10}
+{"case": "integer-fp4-m10", "metrics": {"samples": 10, "top1_correct": 7, "predictions": [210, 571, 482, 574, 569, 646, 701, 566, 442, 0], "top1_reference_agreement": 9, "logit_rmse": 0.14916288755181478, "logit_relative_l2": 0.1739085158106796}}
+{"case": "integer-fp4-m10-ceil", "completed": 10, "total": 10}
+{"case": "integer-fp4-m10-ceil", "metrics": {"samples": 10, "top1_correct": 7, "predictions": [210, 571, 482, 574, 569, 912, 701, 566, 442, 0], "top1_reference_agreement": 10, "logit_rmse": 0.1789521854645788, "logit_relative_l2": 0.20863975943353702}}
