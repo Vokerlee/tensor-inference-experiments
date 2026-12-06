@@ -75,3 +75,31 @@ def test_recorder_preserves_batch_order_and_candidate_width(tmp_path):
 def test_recorder_rejects_missing_selected_layer(tmp_path):
     with pytest.raises(ValueError, match="every selected layer"):
         Recorder().save(tmp_path / "rows.npz", ["missing"])
+
+
+def test_typed_extra_range_observations_preserve_fp32_bits(tmp_path):
+    fields = (
+        ("selected_degree", np.uint8),
+        ("candidate_degree", np.uint16),
+        ("live", np.uint8),
+        ("coarse_step", np.float32),
+    )
+    recorder = Recorder(fields=fields)
+    step = np.full((16, 4), np.nextafter(np.float32(1), np.float32(np.inf)), np.float32)
+    recorder.add(
+        "conv",
+        [(0, 0)],
+        [
+            dict(
+                channel_start=0,
+                selected_degree=np.zeros((16, 4), np.uint8),
+                candidate_degree=np.ones((16, 4), np.uint16),
+                live=np.ones((16, 4), np.uint8),
+                coarse_step=step,
+            )
+        ],
+    )
+    meta = recorder.save(tmp_path / "range.npz", ["conv"])
+    with np.load(tmp_path / "range.npz", allow_pickle=False) as arrays:
+        key = meta["layers"][0]["groups"][0]["arrays"]["coarse_step"]["key"]
+        np.testing.assert_array_equal(arrays[key].view(np.uint32), step.view(np.uint32))

@@ -12,8 +12,21 @@ from array_evidence_audit import array_identity, digest
 
 
 class Recorder:
-    def __init__(self):
+    def __init__(self, *, fields=None):
         self.batches = defaultdict(list)
+        self.fields = fields or (
+            ("selected_degree", np.uint8),
+            ("candidate_degree", np.uint16),
+            ("live", np.uint8),
+        )
+        if len({name for name, _ in self.fields}) != len(self.fields) or not {
+            "selected_degree",
+            "candidate_degree",
+            "live",
+        } <= {name for name, _ in self.fields}:
+            raise ValueError(
+                "unique row fields including degrees and occupancy required"
+            )
 
     def add(self, layer, locations, rows):
         if not rows:
@@ -21,11 +34,7 @@ class Recorder:
         copied = []
         for row in rows:
             saved = dict(channel_start=row["channel_start"])
-            for name, dtype in (
-                ("selected_degree", np.uint8),
-                ("candidate_degree", np.uint16),
-                ("live", np.uint8),
-            ):
+            for name, dtype in self.fields:
                 value = row[name]
                 if value.dtype != dtype or value.shape != (16, 4 * len(locations)):
                     raise ValueError(
@@ -67,7 +76,7 @@ class Recorder:
             )
             for j, first in enumerate(starts):
                 group = dict(channel_start=first, arrays={})
-                for field in ("selected_degree", "candidate_degree", "live"):
+                for field, _ in self.fields:
                     value = np.concatenate(
                         [b["groups"][j][field] for b in batches], axis=1
                     )
