@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "range-carry-precision-20261206/report.json",
+      "archive": "range-carry-precision-20261206/report.json.gz",
+      "source_sha256": "b4f6535a5f28269ab5dab6744abe9d7d5c2cbaab60bcd1b1b681faa7074352a5",
+      "payload_sha256": "b4f6535a5f28269ab5dab6744abe9d7d5c2cbaab60bcd1b1b681faa7074352a5",
+      "archive_sha256": "16be8aa1643e648bf0656efee7f42882f2447c086a89935b129e43c6d2168712",
+      "source_bytes": 5823576,
+      "payload_bytes": 5823576,
+      "archive_bytes": 584374,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "3293b1290c433c8cb4dd9e69e5908949aea9e2d1",
+        "dirty": false
+      }
+    },
+    {
+      "source": "range-carry-precision-audit-20261206/report.json",
+      "archive": "range-carry-precision-audit-20261206/report.json.gz",
+      "source_sha256": "4ad2f8dde8ca40cf83547aa0e4ab6293b03a7d9f46f14220e71e34a4581a64f9",
+      "payload_sha256": "4ad2f8dde8ca40cf83547aa0e4ab6293b03a7d9f46f14220e71e34a4581a64f9",
+      "archive_sha256": "854e9958d0f7e7ed1bbf6a5d5831a9c8f38b917ad0d3228145a402ba5ff3e6ac",
+      "source_bytes": 173264,
+      "payload_bytes": 173264,
+      "archive_bytes": 3222,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a3613fc60f80cec01ab32c163ad7fa109ca104e7",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
