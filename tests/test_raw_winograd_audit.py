@@ -17,6 +17,7 @@ def test_independent_bf16_frontends_cover_both_axis_orders_and_rematerialization
     )
     for mode in MODES:
         expected = transform(values, mode).values
+        assert frontend(values, mode).flags.c_contiguous
         np.testing.assert_array_equal(
             frontend(values, mode).view(np.uint32), expected.view(np.uint32)
         )

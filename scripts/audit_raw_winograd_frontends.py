@@ -39,7 +39,9 @@ def frontend(patches, mode):
         # Dense zero terms affect the sign of exact zero. A sparse add graph
         # is numerically equal here but is not a word-identical oracle.
         last = B @ windows @ B.T
-        return last.transpose(2, 3, 0, 1).reshape(16, len(windows), patches.shape[1])
+        return np.ascontiguousarray(
+            last.transpose(2, 3, 0, 1).reshape(16, len(windows), patches.shape[1])
+        )
     horizontal = mode in ("fp32-horizontal", "fp32-direct", "bf16-horizontal")
     first = axis(windows if horizontal else windows.swapaxes(-1, -2))
     if mode.startswith("bf16"):
@@ -49,7 +51,9 @@ def frontend(patches, mode):
         last = last.swapaxes(-1, -2)
     if mode == "bf16-both":
         last = round_bf16(last)
-    return last.transpose(2, 3, 0, 1).reshape(16, len(windows), patches.shape[1])
+    return np.ascontiguousarray(
+        last.transpose(2, 3, 0, 1).reshape(16, len(windows), patches.shape[1])
+    )
 
 
 def encode8(values, reciprocal=False):
@@ -235,7 +239,7 @@ def main():
         with np.load(path, allow_pickle=False) as archive:
             assert set(archive.files) == set(arrays)
             for key, value in arrays.items():
-                np.testing.assert_array_equal(value, archive[key])
+                np.testing.assert_array_equal(value, archive[key], err_msg=key)
         report["operators"].append(
             dict(
                 capture=identity["capture"],
