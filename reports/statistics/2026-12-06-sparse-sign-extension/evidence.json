@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "signless-product-evidence-20261206/reproduction.json",
+      "archive": "signless-product-evidence-20261206/reproduction.json",
+      "bytes": 1079,
+      "kind": "supplement",
+      "sha256": "718dbe72746fae4d6c6864736939a9e90047f2b8cd0137f7517c501bf215bfdf"
+    },
+    {
+      "source": "signless-product-evidence-20261206/signless-product-audit.log",
+      "archive": "signless-product-evidence-20261206/signless-product-audit.log",
+      "bytes": 1574,
+      "kind": "supplement",
+      "sha256": "6c5e0330c322852a51a1476a4799cc2f3ac9fce482f5d319d065f102ea28215e"
+    },
+    {
+      "source": "signless-product-evidence-20261206/signless-product.log",
+      "archive": "signless-product-evidence-20261206/signless-product.log",
+      "bytes": 1574,
+      "kind": "supplement",
+      "sha256": "6c5e0330c322852a51a1476a4799cc2f3ac9fce482f5d319d065f102ea28215e"
+    },
+    {
+      "source": "signless-product-evidence-20261206/summary.json",
+      "archive": "signless-product-evidence-20261206/summary.json",
+      "bytes": 2361,
+      "kind": "supplement",
+      "sha256": "a02170188a8cd058b71eaa334a21232c0112edbc273edee29b21cc83ba42b38c"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator000.npz",
+      "archive": "sparse-sign-extension-20261206/operator000.npz",
+      "bytes": 8146,
+      "kind": "referenced-array",
+      "sha256": "a7c99d48908826e49ae0fc6e94a0a4983c77c68fe788dfea61ca529716a6a9d2"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator001.npz",
+      "archive": "sparse-sign-extension-20261206/operator001.npz",
+      "bytes": 13697,
+      "kind": "referenced-array",
+      "sha256": "2419903a942254b7022240af9d46a661b0089a11a12c5c8e6b9d83dc120a6f92"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator002.npz",
+      "archive": "sparse-sign-extension-20261206/operator002.npz",
+      "bytes": 12543,
+      "kind": "referenced-array",
+      "sha256": "33eae36204d344e01fa96c8ebcdb4daaf8cb687928c388ab78ceb1ace071b0fc"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator003.npz",
+      "archive": "sparse-sign-extension-20261206/operator003.npz",
+      "bytes": 4835,
+      "kind": "referenced-array",
+      "sha256": "03576385eb45d7b593c42ebfcb04caaf32dd83c5cfe50a61f4618735f0dd5b1d"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator004.npz",
+      "archive": "sparse-sign-extension-20261206/operator004.npz",
+      "bytes": 9551,
+      "kind": "referenced-array",
+      "sha256": "703c9f465945c4b68e43d9c0ad8025bee869621b5e07f45923c76355be621d18"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator005.npz",
+      "archive": "sparse-sign-extension-20261206/operator005.npz",
+      "bytes": 15428,
+      "kind": "referenced-array",
+      "sha256": "37d3a3a932e1d76ae2205e5bb4ba2e6ad40dfe91dc58136fa813d890c63bd3e5"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator006.npz",
+      "archive": "sparse-sign-extension-20261206/operator006.npz",
+      "bytes": 9266,
+      "kind": "referenced-array",
+      "sha256": "ea73213279f2c5c9bddb9490d2a96c257733de2e62e97932891e613c772da5b4"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator007.npz",
+      "archive": "sparse-sign-extension-20261206/operator007.npz",
+      "bytes": 15664,
+      "kind": "referenced-array",
+      "sha256": "75fd615d510d518ad9bf5ce52d7876e2c0622d4058ac5a5a89e2aede4ab237bc"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator008.npz",
+      "archive": "sparse-sign-extension-20261206/operator008.npz",
+      "bytes": 8871,
+      "kind": "referenced-array",
+      "sha256": "4aca8cd858dc4530e20cd84e0a3274d64f6bf0d0dfe438e68d39af176d15ee90"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator009.npz",
+      "archive": "sparse-sign-extension-20261206/operator009.npz",
+      "bytes": 15837,
+      "kind": "referenced-array",
+      "sha256": "60c4e8691a9efc33bfb387fa8bfa7e3f6ee892b19cbff63cc4cebbcb330646f6"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator010.npz",
+      "archive": "sparse-sign-extension-20261206/operator010.npz",
+      "bytes": 4814,
+      "kind": "referenced-array",
+      "sha256": "e6ff6748221f359d2fe022b27859855e2acb94b75aedbf4300e8d9bb16eaf570"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator011.npz",
+      "archive": "sparse-sign-extension-20261206/operator011.npz",
+      "bytes": 4897,
+      "kind": "referenced-array",
+      "sha256": "55311a877778cf2e55c551771b2b7359ae6c409a6b4a1b61e88067916e4d391e"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator012.npz",
+      "archive": "sparse-sign-extension-20261206/operator012.npz",
+      "bytes": 7995,
+      "kind": "referenced-array",
+      "sha256": "fbcbf6db5dcd9bb1378cb969f82e297a95918edda5b72340218e0f0250762608"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator013.npz",
+      "archive": "sparse-sign-extension-20261206/operator013.npz",
+      "bytes": 4919,
+      "kind": "referenced-array",
+      "sha256": "dbb629d6cee49f3b64fb49c2ed5ef198f8819ddc938795d130c1f063b7f7a4b4"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator014.npz",
+      "archive": "sparse-sign-extension-20261206/operator014.npz",
+      "bytes": 8110,
+      "kind": "referenced-array",
+      "sha256": "1d31d4106b26b1c069937944cbc1860e879e4a26246b4f17dae965e9bb933b35"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator015.npz",
+      "archive": "sparse-sign-extension-20261206/operator015.npz",
+      "bytes": 4859,
+      "kind": "referenced-array",
+      "sha256": "cec5a897f2f8e4e6b044b9d352766504dc4e5f9e9bbe8860519b1824c9428e90"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator016.npz",
+      "archive": "sparse-sign-extension-20261206/operator016.npz",
+      "bytes": 8171,
+      "kind": "referenced-array",
+      "sha256": "96dd24251f3b65c21b6884d7bc06867a6f7b18c97a236d60d039c3549dedaf29"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator017.npz",
+      "archive": "sparse-sign-extension-20261206/operator017.npz",
+      "bytes": 2877,
+      "kind": "referenced-array",
+      "sha256": "1f31278d2120673f5d3db1701d792cae1279a647708195f16cf1062c22e5b821"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator018.npz",
+      "archive": "sparse-sign-extension-20261206/operator018.npz",
+      "bytes": 7211,
+      "kind": "referenced-array",
+      "sha256": "bfde732ebec2e94ab6e421e0923cb69961bf30b465235319b0ffbf3fce1a68e0"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator019.npz",
+      "archive": "sparse-sign-extension-20261206/operator019.npz",
+      "bytes": 8552,
+      "kind": "referenced-array",
+      "sha256": "e3d124eed87b475bf48fb3251a306770cc24ea8d095398a9f5cafbbe2e1ad2f2"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator020.npz",
+      "archive": "sparse-sign-extension-20261206/operator020.npz",
+      "bytes": 7099,
+      "kind": "referenced-array",
+      "sha256": "4aff72a294824c49fa28579e43a1ecbe50c45c23d4af107d0e5ca650d00aabc0"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator021.npz",
+      "archive": "sparse-sign-extension-20261206/operator021.npz",
+      "bytes": 8291,
+      "kind": "referenced-array",
+      "sha256": "b869ea645ba6045662e2ff902243b9ecab2d4174e1869a3c800ab15e2b474ad8"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator022.npz",
+      "archive": "sparse-sign-extension-20261206/operator022.npz",
+      "bytes": 7172,
+      "kind": "referenced-array",
+      "sha256": "7889951fefc4b99f125f40c51f824a3b6ab06f5bf4345bbe3365a13c8897ecb2"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator023.npz",
+      "archive": "sparse-sign-extension-20261206/operator023.npz",
+      "bytes": 8447,
+      "kind": "referenced-array",
+      "sha256": "0c645d9a5ec8a2714ad75d8ca882dc21ca08ac5b223c13acea2197456f3e8a5f"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator024.npz",
+      "archive": "sparse-sign-extension-20261206/operator024.npz",
+      "bytes": 8074,
+      "kind": "referenced-array",
+      "sha256": "76c9c07bb9e217b748039aca80a4091dfeff902bd34f357dcfb5bc269db26ed7"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator025.npz",
+      "archive": "sparse-sign-extension-20261206/operator025.npz",
+      "bytes": 13708,
+      "kind": "referenced-array",
+      "sha256": "e51db34b54a3d78d7478854657a1f12eea220edadf98d8588352bebd93f9d56c"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator026.npz",
+      "archive": "sparse-sign-extension-20261206/operator026.npz",
+      "bytes": 12944,
+      "kind": "referenced-array",
+      "sha256": "74c4559a8bc3c91f4e7b7898eee90a13526a9078ffe4635d29b98e67a6135c38"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator027.npz",
+      "archive": "sparse-sign-extension-20261206/operator027.npz",
+      "bytes": 5140,
+      "kind": "referenced-array",
+      "sha256": "2e9004d4d841412d08dd6f6d9d82c44b13c3814d6df16b24c8143cf8ba2bec18"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator028.npz",
+      "archive": "sparse-sign-extension-20261206/operator028.npz",
+      "bytes": 10011,
+      "kind": "referenced-array",
+      "sha256": "951a6ecc4d940b2ae44d347c920115c6c9eab84b9aa76d8aff48a237338df502"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator029.npz",
+      "archive": "sparse-sign-extension-20261206/operator029.npz",
+      "bytes": 15744,
+      "kind": "referenced-array",
+      "sha256": "c604084664f315a97897ebf97bc5b785dd0285a0035d54a5f28cd41089cd90b7"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator030.npz",
+      "archive": "sparse-sign-extension-20261206/operator030.npz",
+      "bytes": 9714,
+      "kind": "referenced-array",
+      "sha256": "53e63387ec4702a35fb56a07253cf1539a9afcf6d32e0c9483083faf619626a0"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator031.npz",
+      "archive": "sparse-sign-extension-20261206/operator031.npz",
+      "bytes": 15412,
+      "kind": "referenced-array",
+      "sha256": "52408d46f90792683221e61239b1c2ca49e87f178aaec8c672cb500fd7b764dc"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator032.npz",
+      "archive": "sparse-sign-extension-20261206/operator032.npz",
+      "bytes": 9158,
+      "kind": "referenced-array",
+      "sha256": "4e35a8ba8fc0c5f95a072201852592f9d8463893dbf3b56a2e9f7b4d7ce2e464"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator033.npz",
+      "archive": "sparse-sign-extension-20261206/operator033.npz",
+      "bytes": 15540,
+      "kind": "referenced-array",
+      "sha256": "06721ac67dcb4628e8bcc36d52c54e93b4a15a691bc95232813d9ef31ae40a0a"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator034.npz",
+      "archive": "sparse-sign-extension-20261206/operator034.npz",
+      "bytes": 4720,
+      "kind": "referenced-array",
+      "sha256": "41137556b89bfc60ddb2c7ecfb22578dabc2f495748034295eab1334e0d2d8f3"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator035.npz",
+      "archive": "sparse-sign-extension-20261206/operator035.npz",
+      "bytes": 4978,
+      "kind": "referenced-array",
+      "sha256": "a8a6c275fb666387ebe5aca57f3de25226692f2cde08fc81383f7c52815af756"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator036.npz",
+      "archive": "sparse-sign-extension-20261206/operator036.npz",
+      "bytes": 8143,
+      "kind": "referenced-array",
+      "sha256": "b6a58818cc43c30d78a8215c871a5bd0aed4eb3d75dedb5a7b4662de063e5546"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator037.npz",
+      "archive": "sparse-sign-extension-20261206/operator037.npz",
+      "bytes": 4994,
+      "kind": "referenced-array",
+      "sha256": "552d2c3a234bb2a11f9845bfc1858d1c813eb7ea5476e78cac0e69ee52ad3320"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator038.npz",
+      "archive": "sparse-sign-extension-20261206/operator038.npz",
+      "bytes": 8281,
+      "kind": "referenced-array",
+      "sha256": "de59bd6c7334bbf5387ada95cea1ef3f5e7e97333b5a96c3bd3c27b6c53c4464"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator039.npz",
+      "archive": "sparse-sign-extension-20261206/operator039.npz",
+      "bytes": 4937,
+      "kind": "referenced-array",
+      "sha256": "daacc690353cf55e0e462ac2d620cad21504c08700628b53bd32ee4d6b99dc1f"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator040.npz",
+      "archive": "sparse-sign-extension-20261206/operator040.npz",
+      "bytes": 7990,
+      "kind": "referenced-array",
+      "sha256": "622b52708466b2d2d86b7cc9d32f0aa8d9f9304d976154b889f1b1f278e16a70"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator041.npz",
+      "archive": "sparse-sign-extension-20261206/operator041.npz",
+      "bytes": 2880,
+      "kind": "referenced-array",
+      "sha256": "e22f0de2a998b3133a3bb25dd31114aac8dcde8088b954c67b5e7a4d99ce5558"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator042.npz",
+      "archive": "sparse-sign-extension-20261206/operator042.npz",
+      "bytes": 6990,
+      "kind": "referenced-array",
+      "sha256": "862799e96bd97080c36c78f3320291e19e2bf20dc28808cf1bbd7ddf138db2a1"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator043.npz",
+      "archive": "sparse-sign-extension-20261206/operator043.npz",
+      "bytes": 8555,
+      "kind": "referenced-array",
+      "sha256": "0b6667babeaf9357c5ac78e7def4f790fa67493a9053145a301f03119209017b"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator044.npz",
+      "archive": "sparse-sign-extension-20261206/operator044.npz",
+      "bytes": 6942,
+      "kind": "referenced-array",
+      "sha256": "30e87b0fb832bb11015a2d21baa11f3039ac9b61f306b661284ddda4d93a242c"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator045.npz",
+      "archive": "sparse-sign-extension-20261206/operator045.npz",
+      "bytes": 8603,
+      "kind": "referenced-array",
+      "sha256": "d3e9cbde6e278f1158578252b232b9e0f0f9adb88337355984770aa4fa97464a"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator046.npz",
+      "archive": "sparse-sign-extension-20261206/operator046.npz",
+      "bytes": 6970,
+      "kind": "referenced-array",
+      "sha256": "54771d6fcd043c567fe537c1591ce244a01aa4d9c7aa01f80ec72f43434d3b2b"
+    },
+    {
+      "source": "sparse-sign-extension-20261206/operator047.npz",
+      "archive": "sparse-sign-extension-20261206/operator047.npz",
+      "bytes": 8470,
+      "kind": "referenced-array",
+      "sha256": "4be6c2de6c51717e0ecd495ee240fe34b69da8e16a9e93baaae59a2027f7ad99"
+    }
+  ],
+  "content_deduplicated": false,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}

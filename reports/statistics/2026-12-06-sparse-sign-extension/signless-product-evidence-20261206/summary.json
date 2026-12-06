@@ -1,0 +1,58 @@
+{
+  "inputs": [
+    {
+      "source_rows": 38912,
+      "source_values": 8945664,
+      "source_low_payload_bytes": 8945664,
+      "source_scale_bytes": 155648,
+      "source_count_bytes": 38912,
+      "source_index_bytes": 71973,
+      "source_serialized_header_bytes": 266533,
+      "low_matrix_vectors": 110912,
+      "source_metadata_bytes_per_n_panel": 812898,
+      "padded_low_input_bytes_per_n_panel": 28393472,
+      "overflow_flag_bits_per_n_panel": 28393472,
+      "correction_opportunities_padded": 33067264,
+      "correction_opportunities_actual": 33067264,
+      "correction_nonzero_weight_products": 32603602,
+      "native9_same_code_packed_input_bytes_per_n_panel": 31942656,
+      "native_mixed8_9_same_code_packed_input_bytes_per_n_panel": 30269696,
+      "capture": 0,
+      "packet_padded_input_and_header_bytes": 29206370,
+      "native9_with_common_scale_bytes": 32386304,
+      "native_mixed8_9_with_scale_and_mode_bytes": 30824256,
+      "packet_byte_reduction_vs_native9": 0.09818761659249542,
+      "packet_byte_reduction_vs_native_mixed": 0.052487430677970015
+    },
+    {
+      "source_rows": 38912,
+      "source_values": 8945664,
+      "source_low_payload_bytes": 8945664,
+      "source_scale_bytes": 155648,
+      "source_count_bytes": 38912,
+      "source_index_bytes": 73852,
+      "source_serialized_header_bytes": 268412,
+      "low_matrix_vectors": 110912,
+      "source_metadata_bytes_per_n_panel": 819903,
+      "padded_low_input_bytes_per_n_panel": 28393472,
+      "overflow_flag_bits_per_n_panel": 28393472,
+      "correction_opportunities_padded": 33963904,
+      "correction_opportunities_actual": 33963904,
+      "correction_nonzero_weight_products": 33488479,
+      "native9_same_code_packed_input_bytes_per_n_panel": 31942656,
+      "native_mixed8_9_same_code_packed_input_bytes_per_n_panel": 30314656,
+      "capture": 1,
+      "packet_padded_input_and_header_bytes": 29213375,
+      "native9_with_common_scale_bytes": 32386304,
+      "native_mixed8_9_with_scale_and_mode_bytes": 30869216,
+      "packet_byte_reduction_vs_native9": 0.09797132145736664,
+      "packet_byte_reduction_vs_native_mixed": 0.0536405265362101
+    }
+  ],
+  "independent_checks": {
+    "source_values_checked": 17891328,
+    "integer_values_checked": 35389440,
+    "header_bytes_checked": 534945,
+    "final_values_checked": 4521984
+  }
+}
