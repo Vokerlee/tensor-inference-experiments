@@ -6,6 +6,10 @@ benefit by displacing weights or shrinking spatial cohorts. Neither an encoded
 source nor a retained transform is uniformly preferable. These are conditional
 memory/action results, not measured physical energy or a new numerical policy.
 
+The subsequent [virtual-source control](2026-12-06-virtual-nearest-source.md)
+removes the programming-count advantage for the five nearest2 operators.
+The table here retains its explicit expanded-source ownership assumption.
+
 ## Comparable contracts and validation
 
 The earlier [raw](2026-12-06-joint-raw-schedules.md) and
