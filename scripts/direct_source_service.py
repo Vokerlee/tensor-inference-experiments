@@ -42,25 +42,33 @@ class Cache:
         return (self.source_rows // self.rows).bit_length() - 1
 
 
-def replay(plan, cache):
+def replay(plan, cache, *, source_cell_padding=0):
     layout = plan.layout()
-    if layout.words > cache.banks * cache.source_rows:
+    if type(source_cell_padding) is not int or source_cell_padding not in (0, 1):
+        raise ValueError("explicit zero/one source-cell padding required")
+    if source_cell_padding and plan.packing != 1:
+        raise ValueError("this padding control applies to raw BF16 cells only")
+    storage_words = layout.cells * (layout.cell_words + source_cell_padding)
+    if storage_words > cache.banks * cache.source_rows:
         raise ValueError("source cohort exceeds the declared backing SRAM")
     contents = [None] * cache.words
     identity, witness = hashlib.sha256(), hashlib.sha256()
     hits = misses = phases = largest = tasks = header_tasks = 0
     peak_bank_steps = 0
+    no_cache_steps = 0
     for request in requests(plan):
         update_identity(identity, request)
         grouped = defaultdict(list)
         for word in request.words:
-            grouped[word % cache.banks].append(word)
+            address = word + (word // 128) * source_cell_padding
+            grouped[address % cache.banks].append((word, address))
+        no_cache_steps += max(map(len, grouped.values()))
         task_steps = 0
         for bank, words in sorted(grouped.items()):
             outcomes = bytearray()
-            for word in words:
-                slot = word % cache.words
-                tag = word // cache.words
+            for word, address in words:
+                slot = address % cache.words
+                tag = address // cache.words
                 hit = contents[slot] == tag
                 outcomes.append(int(not hit))
                 if hit:
@@ -78,7 +86,7 @@ def replay(plan, cache):
         phases += task_steps
         peak_bank_steps = max(peak_bank_steps, task_steps)
         largest = max(largest, len(request.words))
-    return dict(
+    result = dict(
         request_sha256=identity.hexdigest(),
         service_witness_sha256=witness.hexdigest(),
         requests=tasks,
@@ -100,3 +108,11 @@ def replay(plan, cache):
         source_payload_bytes=2 * layout.words,
         contains_target_cycles_or_energy=False,
     )
+    # Preserve the recorded unpadded result schema and identities exactly.
+    if source_cell_padding:
+        result.update(
+            source_cell_padding_words=source_cell_padding,
+            source_storage_bytes=2 * storage_words,
+            no_cache_source_service_phases=no_cache_steps,
+        )
+    return result

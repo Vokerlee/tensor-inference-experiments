@@ -68,3 +68,23 @@ def test_independent_port_token_audit_and_corruption_rejection(packing, order):
         changed[key] -= 1
         with pytest.raises(AssertionError):
             audit(asdict(plan), asdict(cache), changed)
+
+
+def test_padded_raw_cells_preserve_operands_and_charge_unused_storage():
+    plan = Plan(6, 6, 512, packing=1, output_panels=2)
+    plain = replay(plan, Cache(4096))
+    padded = replay(plan, Cache(4096), source_cell_padding=1)
+    assert padded["request_sha256"] == plain["request_sha256"]
+    assert padded["delivered_words"] == plain["delivered_words"]
+    assert padded["source_storage_bytes"] == 36 * 4 * 129 * 2
+    assert padded["source_payload_bytes"] == 36 * 4 * 128 * 2
+    assert padded["source_read_words"] != plain["source_read_words"]
+    assert padded["cache_tag_valid_bytes"] == plain["cache_tag_valid_bytes"]
+
+
+def test_padding_capacity_and_supported_source_contract_are_not_implicit():
+    plan = Plan(8, 8, 512, packing=1, output_panels=1)
+    with pytest.raises(ValueError):
+        replay(plan, Cache(4096, source_rows=256), source_cell_padding=1)
+    with pytest.raises(ValueError):
+        replay(replace(plan, packing=2), Cache(4096), source_cell_padding=1)
