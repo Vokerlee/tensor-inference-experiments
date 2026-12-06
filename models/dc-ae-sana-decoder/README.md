@@ -824,3 +824,11 @@ component terms and a direct finite-reference affine decomposition. All outputs
 match the prior experiment; no policy is changed. These four selected cases
 are not unseen task validation, runtime-observer work or a new energy result.
 Both reports, all compact component statistics and logs are preserved.
+
+[Composed producer/online receiver and charged schedules](../../reports/2026-12-06-joint-producer-winograd.md)
+verify all 48 historical operator outputs and price 384 schedules under shared
+argument/result budgets. Encoded source can free weight-cache/cohort capacity,
+but extra digit products and source preparation remain costs. A separate
+encoding prepass or padded C32 source can lose the traffic comparison. This is
+frozen-operator and conditional geometry evidence, not new full-network quality
+or physical energy measurements.
