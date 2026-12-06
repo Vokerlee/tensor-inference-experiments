@@ -1,0 +1,32 @@
+{
+  "source": "941bb1c6387acefdeed370dbfada8def0fc92643",
+  "status": "complete",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "-p",
+    "MemoryMax=1800M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "HF_HUB_OFFLINE=1",
+    "HF_DATASETS_OFFLINE=1",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/probe_producer_batch_receiver.py",
+    "--reference",
+    "results/producer-column-full48-20261206/report.json",
+    "--output",
+    "results/producer-batch-source-stats-full48-20261206"
+  ],
+  "started": 1796585317.8671613,
+  "log": "source-statistics-full48.log",
+  "output": "results/producer-batch-source-stats-full48-20261206",
+  "returncode": 0,
+  "finished": 1796585331.4490798
+}

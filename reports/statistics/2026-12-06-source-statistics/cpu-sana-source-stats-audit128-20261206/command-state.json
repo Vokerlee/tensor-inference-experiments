@@ -1,0 +1,32 @@
+{
+  "source": "941bb1c6387acefdeed370dbfada8def0fc92643",
+  "status": "complete",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "-p",
+    "MemoryMax=1000M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "HF_HUB_OFFLINE=1",
+    "HF_DATASETS_OFFLINE=1",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/audit_cpu_sana_quantization.py",
+    "--source",
+    "results/cpu-sana-source-stats128-20261206/report.json",
+    "--output",
+    "results/cpu-sana-source-stats-audit128-20261206"
+  ],
+  "started": 1796585512.2093594,
+  "log": "source-statistics-audit-audit128.log",
+  "output": "results/cpu-sana-source-stats-audit128-20261206",
+  "returncode": 0,
+  "finished": 1796585512.5196998
+}
