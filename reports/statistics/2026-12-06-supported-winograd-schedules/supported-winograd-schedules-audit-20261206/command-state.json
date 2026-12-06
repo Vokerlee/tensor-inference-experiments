@@ -1,0 +1,32 @@
+{
+  "source": "bc271db0f068b4d51ca9f2ad6a927d8195da4b9f",
+  "status": "complete",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "-p",
+    "MemoryMax=1000M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "HF_HUB_OFFLINE=1",
+    "HF_DATASETS_OFFLINE=1",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/audit_supported_winograd_schedules.py",
+    "--source",
+    "results/supported-winograd-schedules-20261206/report.json",
+    "--output",
+    "results/supported-winograd-schedules-audit-20261206"
+  ],
+  "started": 1796580736.1082988,
+  "log": "supported-schedule-audit.log",
+  "output": "results/supported-winograd-schedules-audit-20261206",
+  "returncode": 0,
+  "finished": 1796580763.6779292
+}

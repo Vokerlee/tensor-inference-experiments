@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "supported-winograd-schedules-20261206/command-state.json",
+      "archive": "supported-winograd-schedules-20261206/command-state.json",
+      "bytes": 1017,
+      "sha256": "665edabb91b7bc8edff2ae4242f7b549396663ba7be3b83bfff097cccdd5653b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "supported-winograd-schedules-20261206/run.log",
+      "archive": "supported-winograd-schedules-20261206/run.log",
+      "bytes": 814,
+      "sha256": "2a9a10035b3679659fa3faef7583b6849ca387d335dbf2eb13a1de369bead692",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "supported-winograd-schedules-20261206/selected-comparisons.json",
+      "archive": "supported-winograd-schedules-20261206/selected-comparisons.json",
+      "bytes": 609959,
+      "sha256": "155f6a411e8896de0ed841f16db7c0f29d752e33ad2a7f1c7af9a72fd9d146e2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "supported-winograd-schedules-20261206/selected-comparisons.py",
+      "archive": "supported-winograd-schedules-20261206/selected-comparisons.py",
+      "bytes": 1917,
+      "sha256": "0701838a360010bfdefe5baa110c340dbccfb8c8028ac7056d730e1a0b3f9d57",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "supported-winograd-schedules-audit-20261206/command-state.json",
+      "archive": "supported-winograd-schedules-audit-20261206/command-state.json",
+      "bytes": 808,
+      "sha256": "3dd3e157df5c47a793bdee7e69b4826e3351db37c49d154b865f7567a8e44da9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "supported-winograd-schedules-audit-20261206/run.log",
+      "archive": "supported-winograd-schedules-audit-20261206/run.log",
+      "bytes": 564,
+      "sha256": "106094b67e0b85f083837df11d37a3dffc172c2a61b6f9f506c088de668582e3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "supported-winograd-schedules-20261206/select-frontiers.py",
+      "archive": "supported-winograd-schedules-20261206/select-frontiers.py",
+      "bytes": 2012,
+      "sha256": "15380b4e1fcb8fdbbcfa6d25e13276bc9f9009f0c5eb97923891b35a564a0f36",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
