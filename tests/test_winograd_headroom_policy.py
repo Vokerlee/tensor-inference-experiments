@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from producer_exact_winograd import reconcile_k
 from producer_grid import GridWindows, quantize
 from producer_headroom_headers import pack, statistics
-from winograd_headroom_policy import certificate, reconcile, select
+from winograd_headroom_policy import certificate, reconcile, scaled, select
 
 
 def encoded(values):
@@ -139,3 +139,22 @@ def test_ceil_roots_and_rational_acceptance_agree_with_exact_inequality():
         select(np.zeros(33, np.uint16), 1, 100)
     with pytest.raises(ValueError):
         select(np.zeros(32, np.uint16), 1.0, 100)
+
+
+def test_directed_rescaling_needs_no_denominator_wider_than_uint64():
+    for exponent in range(-600, 33):
+        for value in (0, 1, 128, 2064512, (1 << 21)):
+            exact = Fraction(value) * Fraction(2) ** (exponent + 32)
+            if exact >= 1 << 64:
+                with pytest.raises(ValueError):
+                    scaled(value, exponent, upper=True)
+                continue
+            assert (
+                scaled(value, exponent, upper=False)
+                == exact.numerator // exact.denominator
+            )
+            assert scaled(value, exponent, upper=True) == -(
+                (-exact.numerator) // exact.denominator
+            )
+    with pytest.raises(ValueError):
+        scaled(1 << 64, 0, upper=False)
