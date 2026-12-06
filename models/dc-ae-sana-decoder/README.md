@@ -832,3 +832,27 @@ but extra digit products and source preparation remain costs. A separate
 encoding prepass or padded C32 source can lose the traffic comparison. This is
 frozen-operator and conditional geometry evidence, not new full-network quality
 or physical energy measurements.
+
+## Source service and exact column retention — 6 December 2026
+
+The [context-order inventory](../../reports/2026-12-06-context-source-orders.md)
+separates stored source packing from receiving K256 and counts repeated cache
+deliveries. Its hypothetical6×6 cohorts use recorded channel counts rather than
+complete decoder execution. [Same-precision BF16 padding](../../reports/2026-12-06-padded-source-service.md)
+improves cache placement in some cases without reducing direct full-cell bank
+service; coded/raw comparisons must include that stronger layout control.
+
+[Exact retained integer columns](../../reports/2026-12-06-producer-column-stream.md)
+preserve all4,521,984 saved FP32 words and350,313 actual receiving products.
+Alignment uses halve and additions fall by one third, but the INT16 cache adds
+65,536,000 writes and131,072,000 reads. The simple source/intermediate logical
+byte inventory doubles. Cache payload reaches128 KiB in these patches; neither
+smaller operation counts nor hypothetical narrower widths establish lower energy.
+
+Known nearest-upsample support remains a comparator, not a new sparsity finding.
+The earlier [whole-model support scope](../../reports/2026-11-24-winograd.md)
+records8.4514% potential zero-vector opportunities across its24-layer scope.
+Equal-sized frozen patches per layer have a different weighting; their zero-row
+fraction must not replace the complete-model denominator. Operator semantics
+also distinguish an upsample convolution from an ordinary convolution of the
+same shape when counting useful weight contexts.
