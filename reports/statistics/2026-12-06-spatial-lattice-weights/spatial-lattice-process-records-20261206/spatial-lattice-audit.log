@@ -1,0 +1,32 @@
+exact layer 1: conv_in, optimum attained 1024/1024
+exact layer 2: up_blocks.4.0.conv, optimum attained 1024/1024
+exact layer 3: up_blocks.3.0.conv, optimum attained 1024/1024
+exact layer 4: up_blocks.2.0.conv, optimum attained 1024/1024
+exact layer 5: up_blocks.2.1.conv1, optimum attained 1024/1024
+exact layer 6: up_blocks.2.1.conv2, optimum attained 1024/1024
+exact layer 7: up_blocks.2.2.conv1, optimum attained 1024/1024
+exact layer 8: up_blocks.2.2.conv2, optimum attained 1024/1024
+exact layer 9: up_blocks.2.3.conv1, optimum attained 1024/1024
+exact layer 10: up_blocks.2.3.conv2, optimum attained 1024/1024
+exact layer 11: up_blocks.1.0.conv, optimum attained 1024/1024
+exact layer 12: up_blocks.1.1.conv1, optimum attained 1024/1024
+exact layer 13: up_blocks.1.1.conv2, optimum attained 1024/1024
+exact layer 14: up_blocks.1.2.conv1, optimum attained 1023/1024
+exact layer 15: up_blocks.1.2.conv2, optimum attained 1024/1024
+exact layer 16: up_blocks.1.3.conv1, optimum attained 1024/1024
+exact layer 17: up_blocks.1.3.conv2, optimum attained 1024/1024
+exact layer 18: up_blocks.0.0.conv, optimum attained 1024/1024
+exact layer 19: up_blocks.0.1.conv1, optimum attained 1024/1024
+exact layer 20: up_blocks.0.1.conv2, optimum attained 1024/1024
+exact layer 21: up_blocks.0.2.conv1, optimum attained 1024/1024
+exact layer 22: up_blocks.0.2.conv2, optimum attained 1024/1024
+exact layer 23: up_blocks.0.3.conv1, optimum attained 1024/1024
+exact layer 24: up_blocks.0.3.conv2, optimum attained 1024/1024
+{
+  "impulse_lower_bound_sse": 0.774365130914633,
+  "impulse_actual_sse": 0.7743660262149403,
+  "impulse_old_sse": 0.7836047243103986,
+  "reference_squared_energy": 2080.4920388332284,
+  "lower_bound_relative_l2": 0.019292560252037856,
+  "actual_relative_l2": 0.01929257140480639
+}
