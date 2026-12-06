@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "microscale-generative-source-20261206/artifact-check.json",
+      "archive": "microscale-generative-source-20261206/artifact-check.json.gz",
+      "source_sha256": "c6191addcc9f9202e6bf1a6166979059868678b5a7288cec3d2abd6b8ac404c1",
+      "payload_sha256": "c6191addcc9f9202e6bf1a6166979059868678b5a7288cec3d2abd6b8ac404c1",
+      "archive_sha256": "3996e65553ec6cff985bb323c3402c370ce38cd986e502b2777e62e8115aeab5",
+      "source_bytes": 426,
+      "payload_bytes": 426,
+      "archive_bytes": 303,
+      "normalized_fields": []
+    },
+    {
+      "source": "microscale-generative-source-20261206/report.json",
+      "archive": "microscale-generative-source-20261206/report.json.gz",
+      "source_sha256": "a160b56783d39b4e14b285f03a9d4c8a372f177297c61f872e9da304d47ea7ab",
+      "payload_sha256": "a160b56783d39b4e14b285f03a9d4c8a372f177297c61f872e9da304d47ea7ab",
+      "archive_sha256": "7259a97ff42697eb2d65556467a82b154e7328254f06df7f2f6b9df0c368d8e8",
+      "source_bytes": 4273990,
+      "payload_bytes": 4273990,
+      "archive_bytes": 360135,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "75b37c39d8c394aab54a17bdf2718b13addf1543",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

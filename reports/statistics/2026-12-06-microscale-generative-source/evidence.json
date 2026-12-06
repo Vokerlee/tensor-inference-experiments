@@ -1,0 +1,2377 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "microscale-generative-source-20261206/cohorts.json",
+      "archive": "microscale-generative-source-20261206/cohorts.json",
+      "bytes": 24509,
+      "kind": "supplement",
+      "sha256": "d4bb5b16fbc9d3f5743baa944daebf325554fd77242c6e680cfb9528c41c9da3"
+    },
+    {
+      "source": "microscale-generative-source-20261206/run.log",
+      "archive": "microscale-generative-source-20261206/run.log",
+      "bytes": 262,
+      "kind": "supplement",
+      "sha256": "09e162d36de48032502740e2d879e675fe8bb90f55349ab27005bbed86f44f3c"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0000.npz",
+      "archive": "microscale-generative-source-20261206/source0000.npz",
+      "bytes": 48672,
+      "kind": "referenced-array",
+      "sha256": "ce4f7b91c99a96794d339baf05adb34ae96c5649658e46035e4d3ede738e881c"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0001.npz",
+      "archive": "microscale-generative-source-20261206/source0001.npz",
+      "bytes": 80161,
+      "kind": "referenced-array",
+      "sha256": "3d060be8968c2082a19f87671f63af7425ac5c1ec31632557c2fee6347b5e86e"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0002.npz",
+      "archive": "microscale-generative-source-20261206/source0002.npz",
+      "bytes": 80639,
+      "kind": "referenced-array",
+      "sha256": "f81b55929c88962cf09463e7b9c16c4471c436d279a651ac6a55f13ce18ca9a6"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0003.npz",
+      "archive": "microscale-generative-source-20261206/source0003.npz",
+      "bytes": 39630,
+      "kind": "referenced-array",
+      "sha256": "7ddad6c70e3a9e062bdb6e92d70b7ffce0a6ecd0f860eb5c5db75115b2c51c5b"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0004.npz",
+      "archive": "microscale-generative-source-20261206/source0004.npz",
+      "bytes": 93317,
+      "kind": "referenced-array",
+      "sha256": "b963422305b87988e86a067a2fb8a835080089615322b78e2a31abd2b25cf1b4"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0005.npz",
+      "archive": "microscale-generative-source-20261206/source0005.npz",
+      "bytes": 128035,
+      "kind": "referenced-array",
+      "sha256": "49180dc1f8101f706d529e0d81afc397c1a330ed745004afdd511fbc5ae332d5"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0006.npz",
+      "archive": "microscale-generative-source-20261206/source0006.npz",
+      "bytes": 93999,
+      "kind": "referenced-array",
+      "sha256": "56a142718d8fa5b3f135aa719824e93398b19e65d38176f3e48f6beb31a576d0"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0007.npz",
+      "archive": "microscale-generative-source-20261206/source0007.npz",
+      "bytes": 127906,
+      "kind": "referenced-array",
+      "sha256": "1ac5ff209bcf56bdcba4be3946fc5712fb6834472737c9387b53e4d30a5eebf3"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0008.npz",
+      "archive": "microscale-generative-source-20261206/source0008.npz",
+      "bytes": 94062,
+      "kind": "referenced-array",
+      "sha256": "9bbee3466ceb8f6bd2a01edb17444639f29f551692540512f68ed68f3ed7eabc"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0009.npz",
+      "archive": "microscale-generative-source-20261206/source0009.npz",
+      "bytes": 127676,
+      "kind": "referenced-array",
+      "sha256": "fd24d8b96019752f9a2851aa9d2df665384adc0c98dae7c955825ac9e1978a12"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0010.npz",
+      "archive": "microscale-generative-source-20261206/source0010.npz",
+      "bytes": 39814,
+      "kind": "referenced-array",
+      "sha256": "8f79e93f591dbfb424fb148a0384431d3e6697e405f3e21f03ad33322d0f128c"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0011.npz",
+      "archive": "microscale-generative-source-20261206/source0011.npz",
+      "bytes": 47214,
+      "kind": "referenced-array",
+      "sha256": "90084767f12c24c5111e1258af878554f5b76af309c7b731e1f83719c8497ac5"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0012.npz",
+      "archive": "microscale-generative-source-20261206/source0012.npz",
+      "bytes": 64004,
+      "kind": "referenced-array",
+      "sha256": "abfd6a984dce49358d3c9f44b65dc486aa5a0731148ce27c2a321ea19fe8b874"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0013.npz",
+      "archive": "microscale-generative-source-20261206/source0013.npz",
+      "bytes": 47577,
+      "kind": "referenced-array",
+      "sha256": "2bc55f8156e0e6693ba8cc1f3f5c039f099353d6ea0f4b10d550addbaa4577de"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0014.npz",
+      "archive": "microscale-generative-source-20261206/source0014.npz",
+      "bytes": 63900,
+      "kind": "referenced-array",
+      "sha256": "82076efb5c89e921317350e5961bfa82118f7c076e98d81ff3af60cca7823fa1"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0015.npz",
+      "archive": "microscale-generative-source-20261206/source0015.npz",
+      "bytes": 47649,
+      "kind": "referenced-array",
+      "sha256": "dbd17ca66115d42ff96d90a3862711744a00b00cba93975b87244cd95b6ab5b3"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0016.npz",
+      "archive": "microscale-generative-source-20261206/source0016.npz",
+      "bytes": 63903,
+      "kind": "referenced-array",
+      "sha256": "00488923b0cca64e411eb292196a4ce21b97dfa27ad061e0a46bc5b5411d62ba"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0017.npz",
+      "archive": "microscale-generative-source-20261206/source0017.npz",
+      "bytes": 20101,
+      "kind": "referenced-array",
+      "sha256": "a0d41cb77d95374a38eed4aacd3c9e3d60b99215fa1b823a1ba9fcf08148f6b9"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0018.npz",
+      "archive": "microscale-generative-source-20261206/source0018.npz",
+      "bytes": 45677,
+      "kind": "referenced-array",
+      "sha256": "45d0ff642f3de2f63ea5a0c5a1f51f890194d60046974c3d0611224f8a3bad00"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0019.npz",
+      "archive": "microscale-generative-source-20261206/source0019.npz",
+      "bytes": 64046,
+      "kind": "referenced-array",
+      "sha256": "be4328a36e7d7a7d7993c45a4cabfb92f03ecf4bfaabcebf490ff3962fb245c7"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0020.npz",
+      "archive": "microscale-generative-source-20261206/source0020.npz",
+      "bytes": 47350,
+      "kind": "referenced-array",
+      "sha256": "b668dd3a9be8c08f93952b355953c8c0b7fe9fede9440a4d271d942d62a01598"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0021.npz",
+      "archive": "microscale-generative-source-20261206/source0021.npz",
+      "bytes": 64076,
+      "kind": "referenced-array",
+      "sha256": "826d17bdd1f90fdd89a6cee1667a3074d4e134eb0fead1dccf2bcbcb4094ea1d"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0022.npz",
+      "archive": "microscale-generative-source-20261206/source0022.npz",
+      "bytes": 47311,
+      "kind": "referenced-array",
+      "sha256": "5e99d8c3a4998c21ed843be0ba95fbe89ee939a6d06c9c54fc395b744887e876"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0023.npz",
+      "archive": "microscale-generative-source-20261206/source0023.npz",
+      "bytes": 64047,
+      "kind": "referenced-array",
+      "sha256": "3747455a225e7fae600ee5249bd67b6383f431904c9b76af753fd4f5a40d04ce"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0024.npz",
+      "archive": "microscale-generative-source-20261206/source0024.npz",
+      "bytes": 49050,
+      "kind": "referenced-array",
+      "sha256": "7a675bf44b10113427128f4d5f208c7bcaaae21cbddaba756eaf6f91d0c8950e"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0025.npz",
+      "archive": "microscale-generative-source-20261206/source0025.npz",
+      "bytes": 80518,
+      "kind": "referenced-array",
+      "sha256": "c0d6526a8f159e1e61abc0d25eb0cc051e95c1b5627008a71268c6eb7648c72e"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0026.npz",
+      "archive": "microscale-generative-source-20261206/source0026.npz",
+      "bytes": 81442,
+      "kind": "referenced-array",
+      "sha256": "dfc0e1b2026880662b4629a3a74bde692397f1f210d3f0a91b2d42181fc2eb75"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0027.npz",
+      "archive": "microscale-generative-source-20261206/source0027.npz",
+      "bytes": 39790,
+      "kind": "referenced-array",
+      "sha256": "cdab3d2554fc84e1658e0cbc4f538e3585911ebdc74c5f7dc4c6eb5f91d2d3dd"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0028.npz",
+      "archive": "microscale-generative-source-20261206/source0028.npz",
+      "bytes": 94052,
+      "kind": "referenced-array",
+      "sha256": "333650a323be325669efa1be30104ca801006c992439ff799bd2d73f668464ab"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0029.npz",
+      "archive": "microscale-generative-source-20261206/source0029.npz",
+      "bytes": 128118,
+      "kind": "referenced-array",
+      "sha256": "e856625d0c68fed6c163c9540b0ffc55b2c55f7f4400275498f62ce8168da199"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0030.npz",
+      "archive": "microscale-generative-source-20261206/source0030.npz",
+      "bytes": 94306,
+      "kind": "referenced-array",
+      "sha256": "348928fcd642363b37541eab11a315ceb0321d63000a2a932c8c7906c16650c1"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0031.npz",
+      "archive": "microscale-generative-source-20261206/source0031.npz",
+      "bytes": 128007,
+      "kind": "referenced-array",
+      "sha256": "09d40ef796ec5f4aedef67c0ca066658a553169d5501a64b388d3594c16e5d88"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0032.npz",
+      "archive": "microscale-generative-source-20261206/source0032.npz",
+      "bytes": 94604,
+      "kind": "referenced-array",
+      "sha256": "44d181e0e4ee57efa7328e30e414ff3f107b43bf3e23174299c21b07dbc07f80"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0033.npz",
+      "archive": "microscale-generative-source-20261206/source0033.npz",
+      "bytes": 127727,
+      "kind": "referenced-array",
+      "sha256": "9196bb929220106e6871e9cb2c6787e013bd6b55e7e378761ad92fa940d47bfa"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0034.npz",
+      "archive": "microscale-generative-source-20261206/source0034.npz",
+      "bytes": 39834,
+      "kind": "referenced-array",
+      "sha256": "1825a53f7c852e9f09e9c490f07a344e69d5ac012f7f3269e7e17f0a2427dbc7"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0035.npz",
+      "archive": "microscale-generative-source-20261206/source0035.npz",
+      "bytes": 47439,
+      "kind": "referenced-array",
+      "sha256": "8017f4d216cca65bfb318eb5fedcfa108ac654aa8422ea7d84d1d49d4bf73cd1"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0036.npz",
+      "archive": "microscale-generative-source-20261206/source0036.npz",
+      "bytes": 64044,
+      "kind": "referenced-array",
+      "sha256": "47536745379cf9a8e8f654ab3ddd52d059d5ba4486d74e4d0aa4c25de7413487"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0037.npz",
+      "archive": "microscale-generative-source-20261206/source0037.npz",
+      "bytes": 47568,
+      "kind": "referenced-array",
+      "sha256": "50822279cf874bcf4c1fc4231c15b30d026116c49e0be0be236521cc6c17c6b5"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0038.npz",
+      "archive": "microscale-generative-source-20261206/source0038.npz",
+      "bytes": 63914,
+      "kind": "referenced-array",
+      "sha256": "8d73d8bb58d3d6401735a45cb0549cb73cc5faf18e628f3da85ac4e19038f01b"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0039.npz",
+      "archive": "microscale-generative-source-20261206/source0039.npz",
+      "bytes": 47589,
+      "kind": "referenced-array",
+      "sha256": "7dd7061988965536651cd1b0fb629e038a6e7beedf68206903a718fe27b2fc8a"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0040.npz",
+      "archive": "microscale-generative-source-20261206/source0040.npz",
+      "bytes": 63894,
+      "kind": "referenced-array",
+      "sha256": "d59b061d09d762e9f7642dae3387921b27e3fed508dae5c159c178e5956d97fc"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0041.npz",
+      "archive": "microscale-generative-source-20261206/source0041.npz",
+      "bytes": 20043,
+      "kind": "referenced-array",
+      "sha256": "6d3c723945a98807236fbef0814b7ff3054a686c8c67693ae36d47c111e78ba1"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0042.npz",
+      "archive": "microscale-generative-source-20261206/source0042.npz",
+      "bytes": 46083,
+      "kind": "referenced-array",
+      "sha256": "dfd14613d1603e69d8771cdf03ccbd42e0b1ff87eebc0b9724284fea0fa77864"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0043.npz",
+      "archive": "microscale-generative-source-20261206/source0043.npz",
+      "bytes": 64071,
+      "kind": "referenced-array",
+      "sha256": "73a8432ff85b25eb9952d31fbf12a00f01d3ab0c61531c4954d2482b8ca86c68"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0044.npz",
+      "archive": "microscale-generative-source-20261206/source0044.npz",
+      "bytes": 48008,
+      "kind": "referenced-array",
+      "sha256": "1ee31fbbd013a3b06cb8b6dcbd2db0dc3259f48e4e6c9c32fc432e62015e6ef2"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0045.npz",
+      "archive": "microscale-generative-source-20261206/source0045.npz",
+      "bytes": 64069,
+      "kind": "referenced-array",
+      "sha256": "9c717639aaec80c9fbd49ec1e626b434b3d7f300c60b49b60a253c728de32d5d"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0046.npz",
+      "archive": "microscale-generative-source-20261206/source0046.npz",
+      "bytes": 47366,
+      "kind": "referenced-array",
+      "sha256": "446dd40bbec7055a846bb0ab624508c7fdd7bf60e72581f3b5b6ecbbb19802bf"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0047.npz",
+      "archive": "microscale-generative-source-20261206/source0047.npz",
+      "bytes": 64058,
+      "kind": "referenced-array",
+      "sha256": "23fceb4159dfd2ec0c473d375ccc7a127e960d5f8f883b490f800d56d95d844b"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0048.npz",
+      "archive": "microscale-generative-source-20261206/source0048.npz",
+      "bytes": 5493,
+      "kind": "referenced-array",
+      "sha256": "cbbc0a2614cf543ff7fc1d6bf18213bf9d8ed2ac324c318b22609296b64727f9"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0049.npz",
+      "archive": "microscale-generative-source-20261206/source0049.npz",
+      "bytes": 17754,
+      "kind": "referenced-array",
+      "sha256": "f14484d111139aa507dce9a054630324e058767ec45688f9ef9b58f7227136a9"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0050.npz",
+      "archive": "microscale-generative-source-20261206/source0050.npz",
+      "bytes": 5587,
+      "kind": "referenced-array",
+      "sha256": "808fc84c5f95c428982e9e2dac1c592c3e02b710c600fbf9ff45a791f4cf46cc"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0051.npz",
+      "archive": "microscale-generative-source-20261206/source0051.npz",
+      "bytes": 14876,
+      "kind": "referenced-array",
+      "sha256": "c4c5bcc025bc975b55d1380813240d66c2ba015c6a60e63944ea6541c3785d23"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0052.npz",
+      "archive": "microscale-generative-source-20261206/source0052.npz",
+      "bytes": 5424,
+      "kind": "referenced-array",
+      "sha256": "3effb053a76cb76a9e30c519a5dc8261cf20bbd9625e6f23226cde80321ba3d4"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0053.npz",
+      "archive": "microscale-generative-source-20261206/source0053.npz",
+      "bytes": 17414,
+      "kind": "referenced-array",
+      "sha256": "fcff8238080e8d48e0b6742ac75d423e7d00b488f2243b67434926ec73c8b3e9"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0054.npz",
+      "archive": "microscale-generative-source-20261206/source0054.npz",
+      "bytes": 5350,
+      "kind": "referenced-array",
+      "sha256": "d899776752671e7b4f35d3ad3c637cd956932cc99c1d248c19b0fadecd8b86b8"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0055.npz",
+      "archive": "microscale-generative-source-20261206/source0055.npz",
+      "bytes": 17679,
+      "kind": "referenced-array",
+      "sha256": "e506b61d6db067a0d185227b452ece0762e3e83c6af33d2b4dcaedb37c10ccb4"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0056.npz",
+      "archive": "microscale-generative-source-20261206/source0056.npz",
+      "bytes": 5413,
+      "kind": "referenced-array",
+      "sha256": "7d37f2e2b6a3f75158f09de1ae1f1f760760ebbd4e6bf6eab5efb97ddfd8dd77"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0057.npz",
+      "archive": "microscale-generative-source-20261206/source0057.npz",
+      "bytes": 17696,
+      "kind": "referenced-array",
+      "sha256": "651b8d243e0d935753d324c13507c137f6ee8b5f3e4d6c6401287fea5a3198ee"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0058.npz",
+      "archive": "microscale-generative-source-20261206/source0058.npz",
+      "bytes": 5455,
+      "kind": "referenced-array",
+      "sha256": "4ede94bfa82201b72486066d6f033d05c924c04600568f6345872f789b7acd9f"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0059.npz",
+      "archive": "microscale-generative-source-20261206/source0059.npz",
+      "bytes": 17732,
+      "kind": "referenced-array",
+      "sha256": "a6ff6f7519d611248adc33c9c7239364863c199c19fc718af609b1a8a70a333b"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0060.npz",
+      "archive": "microscale-generative-source-20261206/source0060.npz",
+      "bytes": 5346,
+      "kind": "referenced-array",
+      "sha256": "14b42a5e69c3c25fa219964ae7d2d0cace09ad16c5624dca754be15fcd37de69"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0061.npz",
+      "archive": "microscale-generative-source-20261206/source0061.npz",
+      "bytes": 17739,
+      "kind": "referenced-array",
+      "sha256": "07bb1aadb0f65da978490ac41bbd0fa2c74eeccd2103ce37b50fccc8bb8c33f5"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0062.npz",
+      "archive": "microscale-generative-source-20261206/source0062.npz",
+      "bytes": 5362,
+      "kind": "referenced-array",
+      "sha256": "39f82585dec01523a46e5f0ff954457b1bb575df626cb701c52a8c44819997ee"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0063.npz",
+      "archive": "microscale-generative-source-20261206/source0063.npz",
+      "bytes": 17749,
+      "kind": "referenced-array",
+      "sha256": "27e234585cc04d71cba9316551cbe06729e36e6bdf8ea8c52740538bf78f9c77"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0064.npz",
+      "archive": "microscale-generative-source-20261206/source0064.npz",
+      "bytes": 5360,
+      "kind": "referenced-array",
+      "sha256": "e70e9cb427d44c56939215d9336b440eaba6e344e2522b7728c0d06c5d796dba"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0065.npz",
+      "archive": "microscale-generative-source-20261206/source0065.npz",
+      "bytes": 17746,
+      "kind": "referenced-array",
+      "sha256": "80f46e7a6ebce0f6c9725a8a8d219884802efd3aaa2dc91e41cb16e173c05de7"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0066.npz",
+      "archive": "microscale-generative-source-20261206/source0066.npz",
+      "bytes": 5357,
+      "kind": "referenced-array",
+      "sha256": "1f4f54a9271fd81bdba25ff0dcda34c5ee871ded9a230cc039703c846faad64f"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0067.npz",
+      "archive": "microscale-generative-source-20261206/source0067.npz",
+      "bytes": 17776,
+      "kind": "referenced-array",
+      "sha256": "7b55d18073dacf92e74849de6cbdf95d53fd6ce2fb591e888b9c07df71437a55"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0068.npz",
+      "archive": "microscale-generative-source-20261206/source0068.npz",
+      "bytes": 5404,
+      "kind": "referenced-array",
+      "sha256": "d252f9bf91e4b2bd2136b42e817579e0f6320dc09de3cbff364a3ab4be9bbf96"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0069.npz",
+      "archive": "microscale-generative-source-20261206/source0069.npz",
+      "bytes": 17760,
+      "kind": "referenced-array",
+      "sha256": "fe56ed729d19b4735a04e231c394059b3bbac354f4dd3c215f553fd4bc03c478"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0070.npz",
+      "archive": "microscale-generative-source-20261206/source0070.npz",
+      "bytes": 5362,
+      "kind": "referenced-array",
+      "sha256": "8b2c0e04ff9a3840d80aeea696105e8b698bddecb94ca2bd2974e3bccfc3c265"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0071.npz",
+      "archive": "microscale-generative-source-20261206/source0071.npz",
+      "bytes": 17736,
+      "kind": "referenced-array",
+      "sha256": "4d4eea788b16b88a315c5fea49906373809bae08bc2aaf76a18edc78a145cc77"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0072.npz",
+      "archive": "microscale-generative-source-20261206/source0072.npz",
+      "bytes": 5311,
+      "kind": "referenced-array",
+      "sha256": "cbaff2ebd3be68a5e8c048dc61e09c7d6d7c8d201d5e573aa587e39415b60e96"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0073.npz",
+      "archive": "microscale-generative-source-20261206/source0073.npz",
+      "bytes": 17767,
+      "kind": "referenced-array",
+      "sha256": "5b0f95cbd2cee695d4374d092a02933ea5ce3837bc6269d83493720f417b6b4a"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0074.npz",
+      "archive": "microscale-generative-source-20261206/source0074.npz",
+      "bytes": 5337,
+      "kind": "referenced-array",
+      "sha256": "d338f501aee693dcb8675c5e18881140010a40162e8639f3fff8745cf91c3eef"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0075.npz",
+      "archive": "microscale-generative-source-20261206/source0075.npz",
+      "bytes": 17726,
+      "kind": "referenced-array",
+      "sha256": "d1b7df34b1c71dd40e55cae13c77795ba62be687f9f3968a8af680430f36359d"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0076.npz",
+      "archive": "microscale-generative-source-20261206/source0076.npz",
+      "bytes": 5352,
+      "kind": "referenced-array",
+      "sha256": "e4fdfe3ff1f69bf2f0c314c60f9a80aa2942bf0c81f25c59627b711bd9eb267c"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0077.npz",
+      "archive": "microscale-generative-source-20261206/source0077.npz",
+      "bytes": 17734,
+      "kind": "referenced-array",
+      "sha256": "7f1dc2e1446b2304ed97df1a8a5c8052ca6d2433ff3efbcffcfc47c774c4e7af"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0078.npz",
+      "archive": "microscale-generative-source-20261206/source0078.npz",
+      "bytes": 5341,
+      "kind": "referenced-array",
+      "sha256": "511f0619af8e42e0d97799e27186441c9007ce189bee704c9ba2af58164c40ca"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0079.npz",
+      "archive": "microscale-generative-source-20261206/source0079.npz",
+      "bytes": 17702,
+      "kind": "referenced-array",
+      "sha256": "92c5411ad38640f344477753b33ddfcebe6ae2081683506d4e3202a4ba1d88d2"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0080.npz",
+      "archive": "microscale-generative-source-20261206/source0080.npz",
+      "bytes": 5423,
+      "kind": "referenced-array",
+      "sha256": "8195a480d421b2498a7d08dd7f29faf2825b34e42f8d56167afd0d39fc127323"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0081.npz",
+      "archive": "microscale-generative-source-20261206/source0081.npz",
+      "bytes": 17723,
+      "kind": "referenced-array",
+      "sha256": "d8f8e63e3e713fbf54212ff45262687cd3fb478a33bedbba2f4294334cd1698d"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0082.npz",
+      "archive": "microscale-generative-source-20261206/source0082.npz",
+      "bytes": 5349,
+      "kind": "referenced-array",
+      "sha256": "5188f29437acbe356c8d6a1ea05c49b8829e7d793c701bf5f845ff9ca99e8047"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0083.npz",
+      "archive": "microscale-generative-source-20261206/source0083.npz",
+      "bytes": 17686,
+      "kind": "referenced-array",
+      "sha256": "dc6c078adf814307ae69eb2c1c44a6ff7846e91cbdaa6037d48db49847a4cd4e"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0084.npz",
+      "archive": "microscale-generative-source-20261206/source0084.npz",
+      "bytes": 5420,
+      "kind": "referenced-array",
+      "sha256": "103d250efc37a9f1420cf26218f15fefa9aeed8343217600988b3f305891bf25"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0085.npz",
+      "archive": "microscale-generative-source-20261206/source0085.npz",
+      "bytes": 17725,
+      "kind": "referenced-array",
+      "sha256": "b431834987e2be736823b508b0c237816c0ef482990bb685820ba8e803c1490e"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0086.npz",
+      "archive": "microscale-generative-source-20261206/source0086.npz",
+      "bytes": 5377,
+      "kind": "referenced-array",
+      "sha256": "709f690cd5cde53384525258fd0535b1e098a3e65c04675d6d0a838bfd58425f"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0087.npz",
+      "archive": "microscale-generative-source-20261206/source0087.npz",
+      "bytes": 17712,
+      "kind": "referenced-array",
+      "sha256": "be4930a28cc03f0dde740896ac6bdef0eae0ee8bb3ab1fe7756fc12fb03ee156"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0088.npz",
+      "archive": "microscale-generative-source-20261206/source0088.npz",
+      "bytes": 5367,
+      "kind": "referenced-array",
+      "sha256": "5b9d9d20ac55d3fd9c5e1a8dd35ab3a307b83d6fe5bfa2ab5a322e54704c0fdb"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0089.npz",
+      "archive": "microscale-generative-source-20261206/source0089.npz",
+      "bytes": 17711,
+      "kind": "referenced-array",
+      "sha256": "a4ebb35ccd04d9e6fbf41894e404a5be1fdea6e246e47e51abb29a55446a4552"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0090.npz",
+      "archive": "microscale-generative-source-20261206/source0090.npz",
+      "bytes": 5403,
+      "kind": "referenced-array",
+      "sha256": "9e23d13d7c488e28825797188e02224d59001a81467b8d2b568d7c9c9f81676a"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0091.npz",
+      "archive": "microscale-generative-source-20261206/source0091.npz",
+      "bytes": 17691,
+      "kind": "referenced-array",
+      "sha256": "5108e1e96273215c52e993ea1ce4e818054abe9c16787c3c0524ae2d645af05f"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0092.npz",
+      "archive": "microscale-generative-source-20261206/source0092.npz",
+      "bytes": 5382,
+      "kind": "referenced-array",
+      "sha256": "1657de917592de374cae671d5cb24c922a7d66596302cd74f1564091bf714ea3"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0093.npz",
+      "archive": "microscale-generative-source-20261206/source0093.npz",
+      "bytes": 17637,
+      "kind": "referenced-array",
+      "sha256": "08096df2ceec9ffc9205c3436af14484a3071728d855bf737ee703dfd6dc646b"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0094.npz",
+      "archive": "microscale-generative-source-20261206/source0094.npz",
+      "bytes": 5356,
+      "kind": "referenced-array",
+      "sha256": "35a7e00ec7533435041d11815b8cd64d0e49b8b850476cc33f07ad8105082685"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0095.npz",
+      "archive": "microscale-generative-source-20261206/source0095.npz",
+      "bytes": 17678,
+      "kind": "referenced-array",
+      "sha256": "3f82a7820f6313714e112f00d4fee4cc2b3dacf404fec78d69256b5987b073b5"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0096.npz",
+      "archive": "microscale-generative-source-20261206/source0096.npz",
+      "bytes": 5383,
+      "kind": "referenced-array",
+      "sha256": "1131bbac1e264cc44b27a727afdad153f8d9db0533633b3a1a2b985f8d0b84aa"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0097.npz",
+      "archive": "microscale-generative-source-20261206/source0097.npz",
+      "bytes": 17546,
+      "kind": "referenced-array",
+      "sha256": "10052419458dd3f2388de9023668246344440a3309d9e9ad6e83766698380608"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0098.npz",
+      "archive": "microscale-generative-source-20261206/source0098.npz",
+      "bytes": 5408,
+      "kind": "referenced-array",
+      "sha256": "f368d8bca88c8ca73310dc49d3df16babf8bb9d772f87c173e9b6eb08dceb6cb"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0099.npz",
+      "archive": "microscale-generative-source-20261206/source0099.npz",
+      "bytes": 17635,
+      "kind": "referenced-array",
+      "sha256": "eb4243fd991266fc42e6ecd586fa5cb9328d7bb207d8ddc6ce4a4805daaf0e51"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0100.npz",
+      "archive": "microscale-generative-source-20261206/source0100.npz",
+      "bytes": 5421,
+      "kind": "referenced-array",
+      "sha256": "6726cb0766215b60b1390f22d368f89628f5f4f45d3a625f7195e5bb642e867e"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0101.npz",
+      "archive": "microscale-generative-source-20261206/source0101.npz",
+      "bytes": 17547,
+      "kind": "referenced-array",
+      "sha256": "be302fcb516291a977e94f55a33532d61f5b47811725a0ab851ae40eb1503b1b"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0102.npz",
+      "archive": "microscale-generative-source-20261206/source0102.npz",
+      "bytes": 5409,
+      "kind": "referenced-array",
+      "sha256": "9993e10e78e7aa9824973a1eda760e1ce3db525d296b7fb28c6a9a18d5a6dc51"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0103.npz",
+      "archive": "microscale-generative-source-20261206/source0103.npz",
+      "bytes": 17505,
+      "kind": "referenced-array",
+      "sha256": "884c4e3c1cd5b613f6848c7299f64d7bf3aeb9f480dc2f234c0e7f05f6a3a77f"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0104.npz",
+      "archive": "microscale-generative-source-20261206/source0104.npz",
+      "bytes": 5413,
+      "kind": "referenced-array",
+      "sha256": "b67db21e8f435723cf74494521c140312d5a2b11cd575b95fc04d370e99ae4e3"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0105.npz",
+      "archive": "microscale-generative-source-20261206/source0105.npz",
+      "bytes": 17516,
+      "kind": "referenced-array",
+      "sha256": "aecc173e1c199b99f77b6fddafd801898a663605f591042c74c0fdecb84c025c"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0106.npz",
+      "archive": "microscale-generative-source-20261206/source0106.npz",
+      "bytes": 5434,
+      "kind": "referenced-array",
+      "sha256": "fe6b780bb58756f8065d67a6ea08556cc042bf99c1146b819c715a6245e5df09"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0107.npz",
+      "archive": "microscale-generative-source-20261206/source0107.npz",
+      "bytes": 17392,
+      "kind": "referenced-array",
+      "sha256": "7b094dba7aaabe27ca2617e78f5a800f3e6c0ec59edf0c3d7a8c715ce0f3e555"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0108.npz",
+      "archive": "microscale-generative-source-20261206/source0108.npz",
+      "bytes": 5452,
+      "kind": "referenced-array",
+      "sha256": "8371e75cd0369e58596ae0d10866a227e4abe98fcec6a2ecd6717b6bea8d152e"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0109.npz",
+      "archive": "microscale-generative-source-20261206/source0109.npz",
+      "bytes": 17301,
+      "kind": "referenced-array",
+      "sha256": "a6fcc58a563fe37d92341d15a8d4427c93bb522ee78d27e88cf9c88676b635f3"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0110.npz",
+      "archive": "microscale-generative-source-20261206/source0110.npz",
+      "bytes": 5442,
+      "kind": "referenced-array",
+      "sha256": "cfca3c6460ac5f7b9e553f8f5a34f44df8efa69e11d6768530fa5dc6cec3e39e"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0111.npz",
+      "archive": "microscale-generative-source-20261206/source0111.npz",
+      "bytes": 17460,
+      "kind": "referenced-array",
+      "sha256": "3194408c00cd208020601294bb3900a3cefab0fe569f669c93237311eef2b5ed"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0112.npz",
+      "archive": "microscale-generative-source-20261206/source0112.npz",
+      "bytes": 5455,
+      "kind": "referenced-array",
+      "sha256": "07804e2654a6845f2e1fcc01273a832da8522dd1a8662c5cef242e4a9f21a912"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0113.npz",
+      "archive": "microscale-generative-source-20261206/source0113.npz",
+      "bytes": 16763,
+      "kind": "referenced-array",
+      "sha256": "c214f38630d2cd884044dd8f17e2d393ffbf5024ddd307a352a3f8ad70bba417"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0114.npz",
+      "archive": "microscale-generative-source-20261206/source0114.npz",
+      "bytes": 5456,
+      "kind": "referenced-array",
+      "sha256": "97926efd7da411de726a854af6b30880157bb412456c8d3181392088f5fa6f69"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0115.npz",
+      "archive": "microscale-generative-source-20261206/source0115.npz",
+      "bytes": 16900,
+      "kind": "referenced-array",
+      "sha256": "009716de3e86826152f74032020bf7311144307ab6620d93db8181c366ed07ee"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0116.npz",
+      "archive": "microscale-generative-source-20261206/source0116.npz",
+      "bytes": 5407,
+      "kind": "referenced-array",
+      "sha256": "7f3e81d8c3d72355ff7d45db8b50cec903d071a74bb96b09d3fb3cdcb54d9ad0"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0117.npz",
+      "archive": "microscale-generative-source-20261206/source0117.npz",
+      "bytes": 16968,
+      "kind": "referenced-array",
+      "sha256": "89082e587b9620027486d8414b78e6550a99e7c8645ff0c36a8a7ff78efc40de"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0118.npz",
+      "archive": "microscale-generative-source-20261206/source0118.npz",
+      "bytes": 5367,
+      "kind": "referenced-array",
+      "sha256": "7d6feeb3385cfdcedffb9a8721e5e613d0bba33819e66a8f4602f140c45e54e8"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0119.npz",
+      "archive": "microscale-generative-source-20261206/source0119.npz",
+      "bytes": 17147,
+      "kind": "referenced-array",
+      "sha256": "53de2ce03368e918991f07ca55867f316d399ccd5b551941489d06108c6107db"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0120.npz",
+      "archive": "microscale-generative-source-20261206/source0120.npz",
+      "bytes": 5454,
+      "kind": "referenced-array",
+      "sha256": "2dc5d68edfba9816a4b0b629e0b154602c175a2dbb8fa3350b415c0f38966f19"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0121.npz",
+      "archive": "microscale-generative-source-20261206/source0121.npz",
+      "bytes": 17251,
+      "kind": "referenced-array",
+      "sha256": "caa3100c0341925fbf728607ce61b927dd61ea7c8e67d8c14fbb2fbffa3b29ac"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0122.npz",
+      "archive": "microscale-generative-source-20261206/source0122.npz",
+      "bytes": 5392,
+      "kind": "referenced-array",
+      "sha256": "30e1da4cb1bdd90c37406548c50333af69d4c93c423275877ab609a9382e7e3d"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0123.npz",
+      "archive": "microscale-generative-source-20261206/source0123.npz",
+      "bytes": 17351,
+      "kind": "referenced-array",
+      "sha256": "7733aac15082b6781a732b91d070ad10e2a11e9790cff5bb427e15db8df2b857"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0124.npz",
+      "archive": "microscale-generative-source-20261206/source0124.npz",
+      "bytes": 5400,
+      "kind": "referenced-array",
+      "sha256": "dedc267b1caecb093fca33c70a70e7a38cb0de130c2dd4d8102645a5fa0f03d2"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0125.npz",
+      "archive": "microscale-generative-source-20261206/source0125.npz",
+      "bytes": 16367,
+      "kind": "referenced-array",
+      "sha256": "320da54ce8f5b1d5d7d2ac574a24f69f64846f459c79b8f09e16f6668f872209"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0126.npz",
+      "archive": "microscale-generative-source-20261206/source0126.npz",
+      "bytes": 5450,
+      "kind": "referenced-array",
+      "sha256": "ec08d3163cb5845e752c6c6378a54526f61d9bd2d14a0756790c079fc3e052c4"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0127.npz",
+      "archive": "microscale-generative-source-20261206/source0127.npz",
+      "bytes": 15813,
+      "kind": "referenced-array",
+      "sha256": "744ef584432a2f25c4820ec13f2e8f310762e5b2fc2b0e5b8ea5a4b18cbdaf3b"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0128.npz",
+      "archive": "microscale-generative-source-20261206/source0128.npz",
+      "bytes": 5456,
+      "kind": "referenced-array",
+      "sha256": "2aeea430707e8e25409d29f57423f62d5126a2cee965453ea6cb5e44929a9ae9"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0129.npz",
+      "archive": "microscale-generative-source-20261206/source0129.npz",
+      "bytes": 15748,
+      "kind": "referenced-array",
+      "sha256": "5a034c57bb3ba59288f1db6e7f6e7fc26d3f3ec3650c78314688e050a4f0ca1f"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0130.npz",
+      "archive": "microscale-generative-source-20261206/source0130.npz",
+      "bytes": 5472,
+      "kind": "referenced-array",
+      "sha256": "10ca14a3f25d383f2e0a93316f36655ca9bd460083f5f0bc4e81c728647f0d79"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0131.npz",
+      "archive": "microscale-generative-source-20261206/source0131.npz",
+      "bytes": 16395,
+      "kind": "referenced-array",
+      "sha256": "478831f53c6e4f373fbbed87595d6942df9bd643ba3cbda4ae11fc233d3ccbd1"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0132.npz",
+      "archive": "microscale-generative-source-20261206/source0132.npz",
+      "bytes": 5396,
+      "kind": "referenced-array",
+      "sha256": "38dddbbd8d81b6a1cb7ad8d11d191e046eabfc79944166f6168dee0e5a856cce"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0133.npz",
+      "archive": "microscale-generative-source-20261206/source0133.npz",
+      "bytes": 15793,
+      "kind": "referenced-array",
+      "sha256": "557fc37d83d2ccb3be33b16a6a14b3863fdecc3f72c0fa3b3c852047c68db694"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0134.npz",
+      "archive": "microscale-generative-source-20261206/source0134.npz",
+      "bytes": 5436,
+      "kind": "referenced-array",
+      "sha256": "16fe078ade4450c62996febbba4896ab318ffb879aa44a49f3c96ee5d394c335"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0135.npz",
+      "archive": "microscale-generative-source-20261206/source0135.npz",
+      "bytes": 15419,
+      "kind": "referenced-array",
+      "sha256": "134b650651751f8fbd00a3d47cc4a51e93f13b7f6502d8b42ee58f1fc7ada234"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0136.npz",
+      "archive": "microscale-generative-source-20261206/source0136.npz",
+      "bytes": 5469,
+      "kind": "referenced-array",
+      "sha256": "fa9c1f9c3aa483c31e6437b2321105137aa6d007b3b5f0f302a831f7eac18a8c"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0137.npz",
+      "archive": "microscale-generative-source-20261206/source0137.npz",
+      "bytes": 15353,
+      "kind": "referenced-array",
+      "sha256": "265b92c875df689147597c2429ade1349143389df74456d42894152581a0f40b"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0138.npz",
+      "archive": "microscale-generative-source-20261206/source0138.npz",
+      "bytes": 5502,
+      "kind": "referenced-array",
+      "sha256": "bc8ea0adde9dbee024eb4b7f1268e7f9cc1ae2d91cff5b58d6176b6e2caeb7b0"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0139.npz",
+      "archive": "microscale-generative-source-20261206/source0139.npz",
+      "bytes": 14845,
+      "kind": "referenced-array",
+      "sha256": "b6a37801da9ef68dcf03a0e00372ba5d5d031a4a83d13fb4840b798d5e3c4d86"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0140.npz",
+      "archive": "microscale-generative-source-20261206/source0140.npz",
+      "bytes": 5452,
+      "kind": "referenced-array",
+      "sha256": "14acc1e8b5263a37a3d603110409492e999f908487e6daa98c17f882e3dd77f1"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0141.npz",
+      "archive": "microscale-generative-source-20261206/source0141.npz",
+      "bytes": 15169,
+      "kind": "referenced-array",
+      "sha256": "559fa3236a834aa68b950c18049df659ce2c126905dfd604e4a217e36448f303"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0142.npz",
+      "archive": "microscale-generative-source-20261206/source0142.npz",
+      "bytes": 5501,
+      "kind": "referenced-array",
+      "sha256": "599753352eb21d7877999bc8b796f15d21adaa9943a810b9cf4931f0c2fc820e"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0143.npz",
+      "archive": "microscale-generative-source-20261206/source0143.npz",
+      "bytes": 15254,
+      "kind": "referenced-array",
+      "sha256": "584860c87289958f435162c2a29626452d8c3d113aa75cc2a5a99f64a46b9f2b"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0144.npz",
+      "archive": "microscale-generative-source-20261206/source0144.npz",
+      "bytes": 5555,
+      "kind": "referenced-array",
+      "sha256": "69f59484c0aba459da9ac2c7409f4f02c1d55aa645e2198da4160522e7d73d30"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0145.npz",
+      "archive": "microscale-generative-source-20261206/source0145.npz",
+      "bytes": 17067,
+      "kind": "referenced-array",
+      "sha256": "94705f4b81d4dcb187a90c3a4883c11f7191595dd301fee7eebc451c4f80beb6"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0146.npz",
+      "archive": "microscale-generative-source-20261206/source0146.npz",
+      "bytes": 5519,
+      "kind": "referenced-array",
+      "sha256": "ea2eec11e61e53e236619d4d39cd1a1566ab7bedebf727bf31423383ee0ad3d8"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0147.npz",
+      "archive": "microscale-generative-source-20261206/source0147.npz",
+      "bytes": 14667,
+      "kind": "referenced-array",
+      "sha256": "ad9a70d45bad16e486bc400ceff09446449efba593f761787d484b3c191c868b"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0148.npz",
+      "archive": "microscale-generative-source-20261206/source0148.npz",
+      "bytes": 5392,
+      "kind": "referenced-array",
+      "sha256": "48a2c4621d90644c88b4b5bbcaa06948e86ca94a4bafe26e6c0324bf5e9c93aa"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0149.npz",
+      "archive": "microscale-generative-source-20261206/source0149.npz",
+      "bytes": 16522,
+      "kind": "referenced-array",
+      "sha256": "4f9ca25cc94a8a0cb37fbaf1a196c0c49abe6ed37bc927d16b8f585189f595fe"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0150.npz",
+      "archive": "microscale-generative-source-20261206/source0150.npz",
+      "bytes": 5427,
+      "kind": "referenced-array",
+      "sha256": "267bdd76ed932ae77247fa54069e6cb957537124b1a94f9f2a176fdd2ed5cec9"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0151.npz",
+      "archive": "microscale-generative-source-20261206/source0151.npz",
+      "bytes": 17467,
+      "kind": "referenced-array",
+      "sha256": "d632fb7c48f7455ea01722f0dc3f0e6565afaceead46727c7922c85a8303530a"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0152.npz",
+      "archive": "microscale-generative-source-20261206/source0152.npz",
+      "bytes": 5423,
+      "kind": "referenced-array",
+      "sha256": "05f2ef5bb19778811dc4dae4386f5cb4f3f617da922db502e453aa3521077f9b"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0153.npz",
+      "archive": "microscale-generative-source-20261206/source0153.npz",
+      "bytes": 17530,
+      "kind": "referenced-array",
+      "sha256": "7bccb6fd9bb1290f67633f2f604ce483345d34964cf2840ede6de24347727c39"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0154.npz",
+      "archive": "microscale-generative-source-20261206/source0154.npz",
+      "bytes": 5429,
+      "kind": "referenced-array",
+      "sha256": "6411102c94ccb5950c7d3114b05700b97e39dcdfa82bb2077dfff62e84c26262"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0155.npz",
+      "archive": "microscale-generative-source-20261206/source0155.npz",
+      "bytes": 17655,
+      "kind": "referenced-array",
+      "sha256": "2b265207c6cbecf10a5fe39fec96afe172652d2221f157a90b9e25c6a52161a4"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0156.npz",
+      "archive": "microscale-generative-source-20261206/source0156.npz",
+      "bytes": 5420,
+      "kind": "referenced-array",
+      "sha256": "bae7a8f91bab79b45462e8301e7c1fe08e5b4b9d540a9e0d88a48a4b1a0d88e7"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0157.npz",
+      "archive": "microscale-generative-source-20261206/source0157.npz",
+      "bytes": 17593,
+      "kind": "referenced-array",
+      "sha256": "065d3bc681f2faeda06e61b269bb7c6fe61f41569d6a8542c091d076b7373727"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0158.npz",
+      "archive": "microscale-generative-source-20261206/source0158.npz",
+      "bytes": 5465,
+      "kind": "referenced-array",
+      "sha256": "07a6a67a3f29e3ee8339bfb45663f66741eb654246c73f24a08f19a06d34b707"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0159.npz",
+      "archive": "microscale-generative-source-20261206/source0159.npz",
+      "bytes": 17631,
+      "kind": "referenced-array",
+      "sha256": "ddc2126204a37b7ca05c7506fd29f6fc298c4a8209ef10c7643f5e03868d3554"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0160.npz",
+      "archive": "microscale-generative-source-20261206/source0160.npz",
+      "bytes": 5415,
+      "kind": "referenced-array",
+      "sha256": "0735680ea377609e491a85d04c81aa661f31e881831add9c7669b0f2e358a84d"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0161.npz",
+      "archive": "microscale-generative-source-20261206/source0161.npz",
+      "bytes": 17667,
+      "kind": "referenced-array",
+      "sha256": "b029ae4937b0d5057b837d27daaf693bf6f581abe06cf16c5b0f388c3b1d564a"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0162.npz",
+      "archive": "microscale-generative-source-20261206/source0162.npz",
+      "bytes": 5420,
+      "kind": "referenced-array",
+      "sha256": "517f761e0e12b6336fce9a4c222d7b8d285774eb09357e32d6a1f7b15e0a03bf"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0163.npz",
+      "archive": "microscale-generative-source-20261206/source0163.npz",
+      "bytes": 17606,
+      "kind": "referenced-array",
+      "sha256": "678ecf0a378d7b192e661755c076710b36cfe6ba685cccff2149ae26191d42e4"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0164.npz",
+      "archive": "microscale-generative-source-20261206/source0164.npz",
+      "bytes": 5386,
+      "kind": "referenced-array",
+      "sha256": "5e30b717c9d8eeb8931c7a15762641f73937ae4810254eaa7f3456879342cb2a"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0165.npz",
+      "archive": "microscale-generative-source-20261206/source0165.npz",
+      "bytes": 17679,
+      "kind": "referenced-array",
+      "sha256": "396b7064a3b50d2fc9d2bef8e561925ade1deefe2d9df2319c59b517ed601ad4"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0166.npz",
+      "archive": "microscale-generative-source-20261206/source0166.npz",
+      "bytes": 5416,
+      "kind": "referenced-array",
+      "sha256": "66b26e08c5bacfa52986db0903cb86e02050851e8cc4f5f0e8c40b61c8c6c1ec"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0167.npz",
+      "archive": "microscale-generative-source-20261206/source0167.npz",
+      "bytes": 17713,
+      "kind": "referenced-array",
+      "sha256": "dd52e6edcdc66438cc90a625511f4b6aa7f32b70bf3690902cd161f5727807a6"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0168.npz",
+      "archive": "microscale-generative-source-20261206/source0168.npz",
+      "bytes": 5381,
+      "kind": "referenced-array",
+      "sha256": "c0dfad21c7de1d029f051af8abab025d9450c353a7933d7a47ca65271270b020"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0169.npz",
+      "archive": "microscale-generative-source-20261206/source0169.npz",
+      "bytes": 17745,
+      "kind": "referenced-array",
+      "sha256": "61122842c1618d2bcb64bb6a339eba8f7fc9e72ab84a55befbf02d01fbd23ef4"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0170.npz",
+      "archive": "microscale-generative-source-20261206/source0170.npz",
+      "bytes": 5418,
+      "kind": "referenced-array",
+      "sha256": "c1452bd2b64378e366c705ce6f2689784d79147f2e9df0d8c908ca7283c31603"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0171.npz",
+      "archive": "microscale-generative-source-20261206/source0171.npz",
+      "bytes": 17678,
+      "kind": "referenced-array",
+      "sha256": "ca009f2d5efe2931771ecc96810767ec6634482188c6abd122f676d7e6724306"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0172.npz",
+      "archive": "microscale-generative-source-20261206/source0172.npz",
+      "bytes": 5437,
+      "kind": "referenced-array",
+      "sha256": "4dfaeeea9158c559325de0a86375ccf7dcbcfe1a13d41e058bf36c5554455513"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0173.npz",
+      "archive": "microscale-generative-source-20261206/source0173.npz",
+      "bytes": 17656,
+      "kind": "referenced-array",
+      "sha256": "0e14ec14dc48b9612e1dc8d504f231f7ef11339dfa1d298d473c7d51c69f5b36"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0174.npz",
+      "archive": "microscale-generative-source-20261206/source0174.npz",
+      "bytes": 5380,
+      "kind": "referenced-array",
+      "sha256": "31ba94f4379589e7d10fb76d0fcf29a3bae3a5a92be26a9bbab261a8a34b99da"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0175.npz",
+      "archive": "microscale-generative-source-20261206/source0175.npz",
+      "bytes": 17722,
+      "kind": "referenced-array",
+      "sha256": "838a432d165a85087b6284363ad82258959e25a57892b395e9b281d9ae24b0a2"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0176.npz",
+      "archive": "microscale-generative-source-20261206/source0176.npz",
+      "bytes": 5435,
+      "kind": "referenced-array",
+      "sha256": "da255e14429a1b358c2a84b573fc8bf88c1d4795d0393ddb77e5db3b88948dc0"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0177.npz",
+      "archive": "microscale-generative-source-20261206/source0177.npz",
+      "bytes": 17688,
+      "kind": "referenced-array",
+      "sha256": "7def59691100482b494f327e3801d844789ecad399ad1134d842be737c12fe32"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0178.npz",
+      "archive": "microscale-generative-source-20261206/source0178.npz",
+      "bytes": 5394,
+      "kind": "referenced-array",
+      "sha256": "7314d25b78602c9e3305ecdbf96ae08409e19932878b3b02e3dbae6d583dac9d"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0179.npz",
+      "archive": "microscale-generative-source-20261206/source0179.npz",
+      "bytes": 17617,
+      "kind": "referenced-array",
+      "sha256": "f5f54cb0f05fe4d5d6d72878f09626ab54c52c841739c690d9ff36ad72ba17ae"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0180.npz",
+      "archive": "microscale-generative-source-20261206/source0180.npz",
+      "bytes": 5398,
+      "kind": "referenced-array",
+      "sha256": "2983ea0ee42c62039a84365b1a27e191b83202ce1996ea38df8da13acf028b64"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0181.npz",
+      "archive": "microscale-generative-source-20261206/source0181.npz",
+      "bytes": 17646,
+      "kind": "referenced-array",
+      "sha256": "495b7b38fa03474e94f154eca3723b1749590e13fa8c29aef6f865fc87c56784"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0182.npz",
+      "archive": "microscale-generative-source-20261206/source0182.npz",
+      "bytes": 5418,
+      "kind": "referenced-array",
+      "sha256": "5f744a965346f564974a826462c426010ed25807265264a57924a2d80983726e"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0183.npz",
+      "archive": "microscale-generative-source-20261206/source0183.npz",
+      "bytes": 17511,
+      "kind": "referenced-array",
+      "sha256": "1628501ba2318a102cf9a8b6e238a5e3d9aa35f3684a7b75a5c2f663b9cdf3d7"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0184.npz",
+      "archive": "microscale-generative-source-20261206/source0184.npz",
+      "bytes": 5345,
+      "kind": "referenced-array",
+      "sha256": "a65647578a2174d118bd00189b08e176f6431c13cf51fe6d3fbaff107b5999b3"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0185.npz",
+      "archive": "microscale-generative-source-20261206/source0185.npz",
+      "bytes": 17514,
+      "kind": "referenced-array",
+      "sha256": "23a119074ab0694de169337737c05042c0b7a3c4eb1bc41985b2b0269a162e07"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0186.npz",
+      "archive": "microscale-generative-source-20261206/source0186.npz",
+      "bytes": 5428,
+      "kind": "referenced-array",
+      "sha256": "7384676a6487fb3ad492d5d71c680edf0e6050e028ac4d2f5180fd7ac3cecd1e"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0187.npz",
+      "archive": "microscale-generative-source-20261206/source0187.npz",
+      "bytes": 17550,
+      "kind": "referenced-array",
+      "sha256": "2b5520fb7b3ac491c384d4c4d50380ecd9f4effb45f1717de2ec0f3e214a4d08"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0188.npz",
+      "archive": "microscale-generative-source-20261206/source0188.npz",
+      "bytes": 5439,
+      "kind": "referenced-array",
+      "sha256": "78f1d4fdd022cbc02c15a80d7b0ca8d9fa9d7bf79607202aac8dfea829babf87"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0189.npz",
+      "archive": "microscale-generative-source-20261206/source0189.npz",
+      "bytes": 17403,
+      "kind": "referenced-array",
+      "sha256": "c1cb72b6be50cfd44632a6d4418f6ed34495faf90550425f37216e9792c30716"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0190.npz",
+      "archive": "microscale-generative-source-20261206/source0190.npz",
+      "bytes": 5420,
+      "kind": "referenced-array",
+      "sha256": "a14fc6276b4191a02304ab85d43c6c58bf5ad38f7fb9d6f918eaf54bdefd7e1f"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0191.npz",
+      "archive": "microscale-generative-source-20261206/source0191.npz",
+      "bytes": 17326,
+      "kind": "referenced-array",
+      "sha256": "640816622d7ccf2d260e47d7b41e613ce3ab7dac06269da263b28b04b2341e24"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0192.npz",
+      "archive": "microscale-generative-source-20261206/source0192.npz",
+      "bytes": 5453,
+      "kind": "referenced-array",
+      "sha256": "ce73cde1aca012243b989ac847f9549ff2e92091a8c7193a2a1446abc2ef8360"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0193.npz",
+      "archive": "microscale-generative-source-20261206/source0193.npz",
+      "bytes": 17000,
+      "kind": "referenced-array",
+      "sha256": "02f16c4f328626bb59cf907ffaf522332d1528f0c04f389b2e6d45a3b6570fbf"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0194.npz",
+      "archive": "microscale-generative-source-20261206/source0194.npz",
+      "bytes": 5427,
+      "kind": "referenced-array",
+      "sha256": "efbbe4e2cd181fd6f3983d2f00910ab474dd97dc228614cd3d97fbd7a8a96537"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0195.npz",
+      "archive": "microscale-generative-source-20261206/source0195.npz",
+      "bytes": 16690,
+      "kind": "referenced-array",
+      "sha256": "c3fe7f4a742ada082b1847b4da7c655798a6d37f7779d5bc779e377e6fd381f2"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0196.npz",
+      "archive": "microscale-generative-source-20261206/source0196.npz",
+      "bytes": 5420,
+      "kind": "referenced-array",
+      "sha256": "c46f75c601e3b918109218d894100efa401923181b02b10fb5452e83fec59f29"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0197.npz",
+      "archive": "microscale-generative-source-20261206/source0197.npz",
+      "bytes": 16694,
+      "kind": "referenced-array",
+      "sha256": "02bb8f0a0e8ae76ce2bd7a3f9cd9e2103be845b17f278fd2c4787e8d153bd218"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0198.npz",
+      "archive": "microscale-generative-source-20261206/source0198.npz",
+      "bytes": 5427,
+      "kind": "referenced-array",
+      "sha256": "f1ffcfc4e04227ba352f177b45880f00d0a33d6a52ef2572c197030c01c06f46"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0199.npz",
+      "archive": "microscale-generative-source-20261206/source0199.npz",
+      "bytes": 16287,
+      "kind": "referenced-array",
+      "sha256": "d1669ea554409587040af502e0e60e4919c83ef5df86a066c516a26607358659"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0200.npz",
+      "archive": "microscale-generative-source-20261206/source0200.npz",
+      "bytes": 5438,
+      "kind": "referenced-array",
+      "sha256": "06c704c8edecfc873902574854c228d9244b1be6a11bf775d267546429d5a1e5"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0201.npz",
+      "archive": "microscale-generative-source-20261206/source0201.npz",
+      "bytes": 16091,
+      "kind": "referenced-array",
+      "sha256": "791d79fb042f5f7845faed77ebde89ac504e7669877fb3faa906aa44eeb2f305"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0202.npz",
+      "archive": "microscale-generative-source-20261206/source0202.npz",
+      "bytes": 5446,
+      "kind": "referenced-array",
+      "sha256": "9d53beec540b7e17e47b0b549205a3ef699f6b3ff20b9e1376762048a0761bea"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0203.npz",
+      "archive": "microscale-generative-source-20261206/source0203.npz",
+      "bytes": 15122,
+      "kind": "referenced-array",
+      "sha256": "cbd1c7561bd95035107ba1cdd35945a90bec8f07f056342950ad1586b4483ad0"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0204.npz",
+      "archive": "microscale-generative-source-20261206/source0204.npz",
+      "bytes": 5478,
+      "kind": "referenced-array",
+      "sha256": "f365ef9503438996ef845318830375e1dcddc7e36fde21d70548c39085ae97ef"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0205.npz",
+      "archive": "microscale-generative-source-20261206/source0205.npz",
+      "bytes": 15034,
+      "kind": "referenced-array",
+      "sha256": "e1f24f83ca717a4066c3b180f794fd0a7355f8cbcafa7042508c9cb0cbd248e7"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0206.npz",
+      "archive": "microscale-generative-source-20261206/source0206.npz",
+      "bytes": 5445,
+      "kind": "referenced-array",
+      "sha256": "57b4de601b7deca6f27617751740a7c00ee836988ca10b22898352e7594b8e87"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0207.npz",
+      "archive": "microscale-generative-source-20261206/source0207.npz",
+      "bytes": 15166,
+      "kind": "referenced-array",
+      "sha256": "b8f01005cb7d7f5758c1f9c3a804d41729025ab396648cb62cb2d9f857f78036"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0208.npz",
+      "archive": "microscale-generative-source-20261206/source0208.npz",
+      "bytes": 5434,
+      "kind": "referenced-array",
+      "sha256": "010196a51f20c2a86e9139eedbbc04683187d4176fb713d0ed92b3bc8ee71735"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0209.npz",
+      "archive": "microscale-generative-source-20261206/source0209.npz",
+      "bytes": 15185,
+      "kind": "referenced-array",
+      "sha256": "e1052c03ee80896279dd231fc423a565e60dea02ae63406268c192c1947385f2"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0210.npz",
+      "archive": "microscale-generative-source-20261206/source0210.npz",
+      "bytes": 5415,
+      "kind": "referenced-array",
+      "sha256": "a6d7fc063717f9b0be204d0cd890faecdee770350106bdec076ecceca363b5d2"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0211.npz",
+      "archive": "microscale-generative-source-20261206/source0211.npz",
+      "bytes": 15418,
+      "kind": "referenced-array",
+      "sha256": "a53fedfe441488bded2fea1d4758484a61334a63ab51bea33292d34f7343e21c"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0212.npz",
+      "archive": "microscale-generative-source-20261206/source0212.npz",
+      "bytes": 5441,
+      "kind": "referenced-array",
+      "sha256": "a7fff12407c469d272489e4d9e3095058d5cc93ab158ed35d8c77fbfcba92d3c"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0213.npz",
+      "archive": "microscale-generative-source-20261206/source0213.npz",
+      "bytes": 15010,
+      "kind": "referenced-array",
+      "sha256": "c5d36bcf9e310c231a8c8ded7c7a7e647bcf22a30c49076c34027d26f53fbdec"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0214.npz",
+      "archive": "microscale-generative-source-20261206/source0214.npz",
+      "bytes": 5428,
+      "kind": "referenced-array",
+      "sha256": "b16440668bdac9dfea373cf893a93406766d226a5f88c184a146d5ba04c23f2b"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0215.npz",
+      "archive": "microscale-generative-source-20261206/source0215.npz",
+      "bytes": 15397,
+      "kind": "referenced-array",
+      "sha256": "2990598aec0ebeff7fe8e842d1a9db5b373eec82743eb58812345d4a36575993"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0216.npz",
+      "archive": "microscale-generative-source-20261206/source0216.npz",
+      "bytes": 5384,
+      "kind": "referenced-array",
+      "sha256": "fe2b53da81b65bcf4ded295b2eeb8c1080cc1033cebf8ff5426ab47c6f61878f"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0217.npz",
+      "archive": "microscale-generative-source-20261206/source0217.npz",
+      "bytes": 15266,
+      "kind": "referenced-array",
+      "sha256": "64cb39e2f798c29114935aadc67627c02d6e8511a5cec69eff140b32de758b93"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0218.npz",
+      "archive": "microscale-generative-source-20261206/source0218.npz",
+      "bytes": 5435,
+      "kind": "referenced-array",
+      "sha256": "d13d2b14aeee53567fa59e7e5ba85c2e7af139e6bf8de79ffa9eba2cd4d5776c"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0219.npz",
+      "archive": "microscale-generative-source-20261206/source0219.npz",
+      "bytes": 15576,
+      "kind": "referenced-array",
+      "sha256": "3935afaa1f6b4003e1058b57b30ad5a1a3d019c09942a2a23fad4a9577fb0533"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0220.npz",
+      "archive": "microscale-generative-source-20261206/source0220.npz",
+      "bytes": 5416,
+      "kind": "referenced-array",
+      "sha256": "b87d2f20f3ace7d8fff2aae350eda530e83a0ebcc0484f6bdac71ae2c291701a"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0221.npz",
+      "archive": "microscale-generative-source-20261206/source0221.npz",
+      "bytes": 15341,
+      "kind": "referenced-array",
+      "sha256": "f8e337c4d4f8c7971da2afb9e3e445dec29374a68269cf91813a59f2c7d75715"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0222.npz",
+      "archive": "microscale-generative-source-20261206/source0222.npz",
+      "bytes": 5464,
+      "kind": "referenced-array",
+      "sha256": "bbcbcb28cbd8e5a8d9b68a5e1715bb92947f98e32cf882900b3010dc960a0375"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0223.npz",
+      "archive": "microscale-generative-source-20261206/source0223.npz",
+      "bytes": 15337,
+      "kind": "referenced-array",
+      "sha256": "e3bfc12106d827ed0f20f1d4428b4c8cd96d75be2cb578fe101f199cfcf35d2d"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0224.npz",
+      "archive": "microscale-generative-source-20261206/source0224.npz",
+      "bytes": 5468,
+      "kind": "referenced-array",
+      "sha256": "4a39ffe0f98b5844fe39c47e68bf4ec4d72a4f66eda07e9cdd59b5f2360815f2"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0225.npz",
+      "archive": "microscale-generative-source-20261206/source0225.npz",
+      "bytes": 14908,
+      "kind": "referenced-array",
+      "sha256": "b6701bd6a97f98204bb03d6f7756ca713fbc6655cab4f8c4d201e70e29bd7472"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0226.npz",
+      "archive": "microscale-generative-source-20261206/source0226.npz",
+      "bytes": 5429,
+      "kind": "referenced-array",
+      "sha256": "57bb48763f8bc252766cd23837cc9f7c0ae3355a4266d1928c488411f5711069"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0227.npz",
+      "archive": "microscale-generative-source-20261206/source0227.npz",
+      "bytes": 15175,
+      "kind": "referenced-array",
+      "sha256": "d2ab3688c315adddd8a9b030debc1bf34676d8837329631dd6d6923e255133d8"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0228.npz",
+      "archive": "microscale-generative-source-20261206/source0228.npz",
+      "bytes": 5421,
+      "kind": "referenced-array",
+      "sha256": "92cb37f635705790130f538a20174d701dece6a2230f6be1751178db3200a9fe"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0229.npz",
+      "archive": "microscale-generative-source-20261206/source0229.npz",
+      "bytes": 15357,
+      "kind": "referenced-array",
+      "sha256": "5f3976883d4df695322f71f2c1caeac45136e3feb439f7d06792b0d3ba362e3c"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0230.npz",
+      "archive": "microscale-generative-source-20261206/source0230.npz",
+      "bytes": 5496,
+      "kind": "referenced-array",
+      "sha256": "6283d9202913c359f8a5be4c7d52072cb1b020bf30cadf0722132592eb4a49ea"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0231.npz",
+      "archive": "microscale-generative-source-20261206/source0231.npz",
+      "bytes": 15224,
+      "kind": "referenced-array",
+      "sha256": "34f747fa160863db51d26ef215e2266fc495f75ca0c3d73c1b0cf60a71595ad3"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0232.npz",
+      "archive": "microscale-generative-source-20261206/source0232.npz",
+      "bytes": 5424,
+      "kind": "referenced-array",
+      "sha256": "6bb4842cacb5f02444d96d4aad7387ace69d8a6270b7518005be6e21cceac570"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0233.npz",
+      "archive": "microscale-generative-source-20261206/source0233.npz",
+      "bytes": 15234,
+      "kind": "referenced-array",
+      "sha256": "e2032ff7d73dcadfe363c6b88fa26b89924566038616920638282f339fb41eec"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0234.npz",
+      "archive": "microscale-generative-source-20261206/source0234.npz",
+      "bytes": 5393,
+      "kind": "referenced-array",
+      "sha256": "48bf981e9af80262b596c2e496db932a80b13570342ab607de7a887c05d0f789"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0235.npz",
+      "archive": "microscale-generative-source-20261206/source0235.npz",
+      "bytes": 15099,
+      "kind": "referenced-array",
+      "sha256": "ce66a2c84397d27b5f880a6b31c1eefe4ba8d37d86585405c0cf7cd1c5989d3c"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0236.npz",
+      "archive": "microscale-generative-source-20261206/source0236.npz",
+      "bytes": 5479,
+      "kind": "referenced-array",
+      "sha256": "e25193711727accf82f4861c15a4203105cca4dc5a5316c095a47ed7cd6b4ed1"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0237.npz",
+      "archive": "microscale-generative-source-20261206/source0237.npz",
+      "bytes": 15237,
+      "kind": "referenced-array",
+      "sha256": "3b03c83020c7ad0351c4d5cbcae54f24a19decd850147cee756bf89dcd528aed"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0238.npz",
+      "archive": "microscale-generative-source-20261206/source0238.npz",
+      "bytes": 5376,
+      "kind": "referenced-array",
+      "sha256": "37a5b5145d945f160e73fc980a3fcc2c45a3cbee39575101c932ed76bf8b6a58"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0239.npz",
+      "archive": "microscale-generative-source-20261206/source0239.npz",
+      "bytes": 15001,
+      "kind": "referenced-array",
+      "sha256": "20bd428daeece36456574bf0f4acc297440328e984b307e48702b235f9601c8c"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0240.npz",
+      "archive": "microscale-generative-source-20261206/source0240.npz",
+      "bytes": 5508,
+      "kind": "referenced-array",
+      "sha256": "7676cf1cc6431db7813d62fb433cfab81ae0c3895949ff8f3c75e4817fa60b23"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0241.npz",
+      "archive": "microscale-generative-source-20261206/source0241.npz",
+      "bytes": 17355,
+      "kind": "referenced-array",
+      "sha256": "ce4025e85863008b23c30549d4ecd7d76d568d46e3ac25012baa2bf5fd59ebcf"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0242.npz",
+      "archive": "microscale-generative-source-20261206/source0242.npz",
+      "bytes": 5511,
+      "kind": "referenced-array",
+      "sha256": "1275243aec5c64384bb0f197902f9a72e7200050e67d362691852994f2f68aa1"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0243.npz",
+      "archive": "microscale-generative-source-20261206/source0243.npz",
+      "bytes": 15266,
+      "kind": "referenced-array",
+      "sha256": "3891c67575e919c253c6be364074458563714ec44b0725051498828f35032510"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0244.npz",
+      "archive": "microscale-generative-source-20261206/source0244.npz",
+      "bytes": 5454,
+      "kind": "referenced-array",
+      "sha256": "02d67fa8f5d4b4f53d110d006185241d7f7aef7d193e6773b4c699b9321caad5"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0245.npz",
+      "archive": "microscale-generative-source-20261206/source0245.npz",
+      "bytes": 17035,
+      "kind": "referenced-array",
+      "sha256": "fd51b569e162f3da8b1773ad772089989e76aae61a875a1ac0da7431bf14ce38"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0246.npz",
+      "archive": "microscale-generative-source-20261206/source0246.npz",
+      "bytes": 5417,
+      "kind": "referenced-array",
+      "sha256": "2e9143d0a39b5b7d240ab6b25062509fc26bf4123f5da4045e96a93bd981d951"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0247.npz",
+      "archive": "microscale-generative-source-20261206/source0247.npz",
+      "bytes": 17545,
+      "kind": "referenced-array",
+      "sha256": "d6bf2abef6a6d4aec3053642b14ecf717922afe48c74cd2eddab97c7108deea4"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0248.npz",
+      "archive": "microscale-generative-source-20261206/source0248.npz",
+      "bytes": 5462,
+      "kind": "referenced-array",
+      "sha256": "b52964d79ad771c293be0f6759b3f35dfee148c345a7aed388874f399c2bcd7f"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0249.npz",
+      "archive": "microscale-generative-source-20261206/source0249.npz",
+      "bytes": 17585,
+      "kind": "referenced-array",
+      "sha256": "0fcf021caa8a91a60d47ac89d682cc2240146cb59226cde591e8a366c9416381"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0250.npz",
+      "archive": "microscale-generative-source-20261206/source0250.npz",
+      "bytes": 5398,
+      "kind": "referenced-array",
+      "sha256": "22278e5ac20d00c7cab21bca9aef78ddd79589bf4d52fab72077dc49b0dcad68"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0251.npz",
+      "archive": "microscale-generative-source-20261206/source0251.npz",
+      "bytes": 17683,
+      "kind": "referenced-array",
+      "sha256": "5a0525d000720b28ec44de08c9034dfd1d7461227e0abfd13d772f60bbd0eb5f"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0252.npz",
+      "archive": "microscale-generative-source-20261206/source0252.npz",
+      "bytes": 5431,
+      "kind": "referenced-array",
+      "sha256": "89ecd03a437d264e071aafd557f5503824946e4de1104605c6db019f4e574e84"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0253.npz",
+      "archive": "microscale-generative-source-20261206/source0253.npz",
+      "bytes": 17688,
+      "kind": "referenced-array",
+      "sha256": "2cb5e67278302e09dfe8ca6fa8d10dca568b771578e36d49fd060e3f48ef1b74"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0254.npz",
+      "archive": "microscale-generative-source-20261206/source0254.npz",
+      "bytes": 5416,
+      "kind": "referenced-array",
+      "sha256": "71d85ca436090a62a0f535856828906c6068f6522342f0f87991a60ce5a87456"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0255.npz",
+      "archive": "microscale-generative-source-20261206/source0255.npz",
+      "bytes": 17704,
+      "kind": "referenced-array",
+      "sha256": "905d8a23304bc5a30ce0075b33722c5696a6cd6f29340620f915dbc3a57d2eb6"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0256.npz",
+      "archive": "microscale-generative-source-20261206/source0256.npz",
+      "bytes": 5435,
+      "kind": "referenced-array",
+      "sha256": "28852d489cd47daaa5ec1ccc3e0362cbfeeeb890fd1c892c90dce031ea8a9bff"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0257.npz",
+      "archive": "microscale-generative-source-20261206/source0257.npz",
+      "bytes": 17719,
+      "kind": "referenced-array",
+      "sha256": "aa33e679a32fe779c64f8d37929c78d913cc40c730dc24e68216b253ec38a2dd"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0258.npz",
+      "archive": "microscale-generative-source-20261206/source0258.npz",
+      "bytes": 5466,
+      "kind": "referenced-array",
+      "sha256": "b0855ae5e2e1456a9d880dcbd9dd498f26b481b7ea123c60ce7ab353b5937f45"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0259.npz",
+      "archive": "microscale-generative-source-20261206/source0259.npz",
+      "bytes": 17617,
+      "kind": "referenced-array",
+      "sha256": "fdfc09b47110fe7a28f4a0cea8655ba912a3e282d19404e962e8916f799013f1"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0260.npz",
+      "archive": "microscale-generative-source-20261206/source0260.npz",
+      "bytes": 5339,
+      "kind": "referenced-array",
+      "sha256": "f6b9b38b8f1bc3fdbb4fbb70cd1d128a6ad914c4a5978db5cf4a02db054ac3b4"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0261.npz",
+      "archive": "microscale-generative-source-20261206/source0261.npz",
+      "bytes": 17717,
+      "kind": "referenced-array",
+      "sha256": "a0ad7b9c6dfe90c075be10ff021be563a20e4b9bb05a4c29065f53d4e77d30be"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0262.npz",
+      "archive": "microscale-generative-source-20261206/source0262.npz",
+      "bytes": 5294,
+      "kind": "referenced-array",
+      "sha256": "e08c56aa95945765ad25df85ace91049ffe579ad631c9df9c4e4e5ff4f9752ff"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0263.npz",
+      "archive": "microscale-generative-source-20261206/source0263.npz",
+      "bytes": 17742,
+      "kind": "referenced-array",
+      "sha256": "7b3c00d492be5fe576f36b91e8e2cb73d4d6f0670cb7acabab428e866da5224b"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0264.npz",
+      "archive": "microscale-generative-source-20261206/source0264.npz",
+      "bytes": 5379,
+      "kind": "referenced-array",
+      "sha256": "603e08f5c54f6f0b349515ba172a79fbda80cb86356d47ee55f5433cf74d7ded"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0265.npz",
+      "archive": "microscale-generative-source-20261206/source0265.npz",
+      "bytes": 17718,
+      "kind": "referenced-array",
+      "sha256": "156deb1f5270abf273c260130bc906f93cacd955d2ed3cfc6ad4ba970a4da530"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0266.npz",
+      "archive": "microscale-generative-source-20261206/source0266.npz",
+      "bytes": 5416,
+      "kind": "referenced-array",
+      "sha256": "b1acb5e0d2f28b216d316ba413342be8e16dd54d4b86661b4e343b2adc15609a"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0267.npz",
+      "archive": "microscale-generative-source-20261206/source0267.npz",
+      "bytes": 17714,
+      "kind": "referenced-array",
+      "sha256": "f830132494fe9980c3b73cd6a95f5fd36dc7cb216dca49fc493a321310b75915"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0268.npz",
+      "archive": "microscale-generative-source-20261206/source0268.npz",
+      "bytes": 5443,
+      "kind": "referenced-array",
+      "sha256": "d9ee65a32a4aea68568e2d505f9c1ae7e61e375b446b8346833a4898233f629c"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0269.npz",
+      "archive": "microscale-generative-source-20261206/source0269.npz",
+      "bytes": 17221,
+      "kind": "referenced-array",
+      "sha256": "40bd15edb4a79db96d160bf35a62aee1e581f12a0176cf6c17f1eade9ce5df87"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0270.npz",
+      "archive": "microscale-generative-source-20261206/source0270.npz",
+      "bytes": 5395,
+      "kind": "referenced-array",
+      "sha256": "5209896bde178372a368e9e49d306e480fc2796ab4d17f251ad835c91736b4a2"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0271.npz",
+      "archive": "microscale-generative-source-20261206/source0271.npz",
+      "bytes": 17645,
+      "kind": "referenced-array",
+      "sha256": "cfbc3755c800f6bb705858bf0c1c8b1e773333914f201902b96407e3d0c22d2d"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0272.npz",
+      "archive": "microscale-generative-source-20261206/source0272.npz",
+      "bytes": 5326,
+      "kind": "referenced-array",
+      "sha256": "3ea9edbd85cb4379f6e93abcb09a073b10f00a81bc1758be39427b32c2773b76"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0273.npz",
+      "archive": "microscale-generative-source-20261206/source0273.npz",
+      "bytes": 17451,
+      "kind": "referenced-array",
+      "sha256": "d550878f19fe9ce8092bc23f0a7b5f5532fdedb2f36e32966910435d4fdaec08"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0274.npz",
+      "archive": "microscale-generative-source-20261206/source0274.npz",
+      "bytes": 5360,
+      "kind": "referenced-array",
+      "sha256": "f475aec8cf1d3f981e4211586a05d40bfe7ee0ce671935f787a0a65ea47e0dac"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0275.npz",
+      "archive": "microscale-generative-source-20261206/source0275.npz",
+      "bytes": 17332,
+      "kind": "referenced-array",
+      "sha256": "3a0d7c4edd1596d580ab41cb9274c0ed4db45d1dc414e221e93fc23f48568002"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0276.npz",
+      "archive": "microscale-generative-source-20261206/source0276.npz",
+      "bytes": 5388,
+      "kind": "referenced-array",
+      "sha256": "ca971514104fa2f0a1bdba610a377756c274f6b27ae1498a5de9761aa4505591"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0277.npz",
+      "archive": "microscale-generative-source-20261206/source0277.npz",
+      "bytes": 17264,
+      "kind": "referenced-array",
+      "sha256": "be4289f7e489e6a56aae722737fb952659c400910dac4495e13010edb7fcc9e3"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0278.npz",
+      "archive": "microscale-generative-source-20261206/source0278.npz",
+      "bytes": 5418,
+      "kind": "referenced-array",
+      "sha256": "6a1dd3f7d549eb3e97387c498e529abcfbee8e7383ab49bc3305a4c784602e19"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0279.npz",
+      "archive": "microscale-generative-source-20261206/source0279.npz",
+      "bytes": 17230,
+      "kind": "referenced-array",
+      "sha256": "bca7199cbbebbf608ad06011e8603b9477cfb39082c74bf91c5821c10692787b"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0280.npz",
+      "archive": "microscale-generative-source-20261206/source0280.npz",
+      "bytes": 5355,
+      "kind": "referenced-array",
+      "sha256": "aca4c4c81a5dc31f202587fa7b367da022ae5c6df13a82f11da6fac1271d5022"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0281.npz",
+      "archive": "microscale-generative-source-20261206/source0281.npz",
+      "bytes": 17326,
+      "kind": "referenced-array",
+      "sha256": "822567929ad3204feb13070c80c492d60c7beba598b5163036ddbbbbb430388b"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0282.npz",
+      "archive": "microscale-generative-source-20261206/source0282.npz",
+      "bytes": 5363,
+      "kind": "referenced-array",
+      "sha256": "bb8079934cdffdb2f4db8957233168c076f86f2cf8b4165df65210af891631ca"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0283.npz",
+      "archive": "microscale-generative-source-20261206/source0283.npz",
+      "bytes": 17280,
+      "kind": "referenced-array",
+      "sha256": "2a0e57ace89381c6f270686aa7e50fe41eee5b00deaf740c8211a274172c5b74"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0284.npz",
+      "archive": "microscale-generative-source-20261206/source0284.npz",
+      "bytes": 5385,
+      "kind": "referenced-array",
+      "sha256": "ce37b6f470f2be59155e8528e2f76b7a10613dd78a20b6132830373fbae4cae8"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0285.npz",
+      "archive": "microscale-generative-source-20261206/source0285.npz",
+      "bytes": 16562,
+      "kind": "referenced-array",
+      "sha256": "1b85377b1d73476d8616da12d49d94336d6d86f5f9301b3701952db2aebeeaf5"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0286.npz",
+      "archive": "microscale-generative-source-20261206/source0286.npz",
+      "bytes": 5351,
+      "kind": "referenced-array",
+      "sha256": "7fa2be3bb76cffbcfd3e81db876193d5330e83de955e763eda09bff43767c709"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0287.npz",
+      "archive": "microscale-generative-source-20261206/source0287.npz",
+      "bytes": 16423,
+      "kind": "referenced-array",
+      "sha256": "5c37fd275ecb756acc180192df91d1ff5d4b693fa78bc94921ea1cb5c0a15a68"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0288.npz",
+      "archive": "microscale-generative-source-20261206/source0288.npz",
+      "bytes": 5397,
+      "kind": "referenced-array",
+      "sha256": "e34bb10d2251957977a26978d0833febe9211a48d61797febce3c5fd14d3337e"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0289.npz",
+      "archive": "microscale-generative-source-20261206/source0289.npz",
+      "bytes": 15812,
+      "kind": "referenced-array",
+      "sha256": "60d12f741fc9e7315eb3f9cf3e320ba820537e2ca9d86631e9c745f8160b4f73"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0290.npz",
+      "archive": "microscale-generative-source-20261206/source0290.npz",
+      "bytes": 5344,
+      "kind": "referenced-array",
+      "sha256": "96c1cb2a03b8df0c00ca682428093b1e5faee8761a296125dd77cf7593276461"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0291.npz",
+      "archive": "microscale-generative-source-20261206/source0291.npz",
+      "bytes": 15052,
+      "kind": "referenced-array",
+      "sha256": "8d58dac3cd0a78184e01dbe6a3646bb93ea7417e1b2df4281c2013bd357b2288"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0292.npz",
+      "archive": "microscale-generative-source-20261206/source0292.npz",
+      "bytes": 5389,
+      "kind": "referenced-array",
+      "sha256": "fe83d3bf860a8f6a0062b91003d8aba59ba1350674d63e50b7cb0737f0b4a659"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0293.npz",
+      "archive": "microscale-generative-source-20261206/source0293.npz",
+      "bytes": 14695,
+      "kind": "referenced-array",
+      "sha256": "796f68df33449f7669b61b6cd8057bbf713f526d10a2948219d4b2fd46954f08"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0294.npz",
+      "archive": "microscale-generative-source-20261206/source0294.npz",
+      "bytes": 5402,
+      "kind": "referenced-array",
+      "sha256": "96c27001abb4bc3ec95f682298d6bd4873daeb3aa830eda69ae6ccddfb0c3cd2"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0295.npz",
+      "archive": "microscale-generative-source-20261206/source0295.npz",
+      "bytes": 14839,
+      "kind": "referenced-array",
+      "sha256": "d696c5dcb8fccf2970fc7a14dba29b8a871eea002c5d611daed0b55ea2abe99a"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0296.npz",
+      "archive": "microscale-generative-source-20261206/source0296.npz",
+      "bytes": 5343,
+      "kind": "referenced-array",
+      "sha256": "045f90471c9e6aaebda226622a605a0a259096adb870d79091ea66524afef058"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0297.npz",
+      "archive": "microscale-generative-source-20261206/source0297.npz",
+      "bytes": 15235,
+      "kind": "referenced-array",
+      "sha256": "be00352cffe2034c205d58110ef216823cd6c2294eb600a6c6cd2309dfe82bc7"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0298.npz",
+      "archive": "microscale-generative-source-20261206/source0298.npz",
+      "bytes": 5394,
+      "kind": "referenced-array",
+      "sha256": "b43474e21cd2297d975e351990765b19e922206db118c2bc32d6a0e3c217b5d1"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0299.npz",
+      "archive": "microscale-generative-source-20261206/source0299.npz",
+      "bytes": 14493,
+      "kind": "referenced-array",
+      "sha256": "1868fde6c726c3b22e5400733e1e1dc6c72ebfbb001e27ef97efaf98af4b239b"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0300.npz",
+      "archive": "microscale-generative-source-20261206/source0300.npz",
+      "bytes": 5382,
+      "kind": "referenced-array",
+      "sha256": "00e26bbe3478d09caa26073194d4f16c6e40efe240327ae0c26a1a5696a834d8"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0301.npz",
+      "archive": "microscale-generative-source-20261206/source0301.npz",
+      "bytes": 14296,
+      "kind": "referenced-array",
+      "sha256": "15c3ac77e6af3c2a9b4bd65ef1a5e9886804f60ef5f81888b8db2d051ba84db2"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0302.npz",
+      "archive": "microscale-generative-source-20261206/source0302.npz",
+      "bytes": 5371,
+      "kind": "referenced-array",
+      "sha256": "bfded40532670d853f07013683202bf2ce90af184f5c3531083b85ff5551f1fb"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0303.npz",
+      "archive": "microscale-generative-source-20261206/source0303.npz",
+      "bytes": 14412,
+      "kind": "referenced-array",
+      "sha256": "4bddd84a8137670cbcd6e0d4633bf61da33b22c5ef6357ae7016d754362aef50"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0304.npz",
+      "archive": "microscale-generative-source-20261206/source0304.npz",
+      "bytes": 5409,
+      "kind": "referenced-array",
+      "sha256": "19275bdd07c063655e61a0bcd8915b6bc725219763d36c84108a238e3bb944c0"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0305.npz",
+      "archive": "microscale-generative-source-20261206/source0305.npz",
+      "bytes": 14212,
+      "kind": "referenced-array",
+      "sha256": "d568b7ea0494b41c9eaeab20290eb6769641adc8f5383409546187f3ec65c681"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0306.npz",
+      "archive": "microscale-generative-source-20261206/source0306.npz",
+      "bytes": 5419,
+      "kind": "referenced-array",
+      "sha256": "5f4a646fe72b1caae7743f402c65469bb07934e75693ba4da97366d68d3fabaf"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0307.npz",
+      "archive": "microscale-generative-source-20261206/source0307.npz",
+      "bytes": 14646,
+      "kind": "referenced-array",
+      "sha256": "16ff43bcf86ad4e99f2a79b9dff4321f282dee5457c7061703d42d1ab3e72138"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0308.npz",
+      "archive": "microscale-generative-source-20261206/source0308.npz",
+      "bytes": 5430,
+      "kind": "referenced-array",
+      "sha256": "8428428170f21d340b5b45cd0a3c511b9566f1b3dbf4d6a018b88462fbea7a11"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0309.npz",
+      "archive": "microscale-generative-source-20261206/source0309.npz",
+      "bytes": 14423,
+      "kind": "referenced-array",
+      "sha256": "303fb09b2ae0813a37114ddd62a6d4e6655743ec9ad3b3330d8436eadace773f"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0310.npz",
+      "archive": "microscale-generative-source-20261206/source0310.npz",
+      "bytes": 5419,
+      "kind": "referenced-array",
+      "sha256": "63fc5e858d4aa90e81ca08855ff673476febc46bdefd273e6af4b0f6db08a183"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0311.npz",
+      "archive": "microscale-generative-source-20261206/source0311.npz",
+      "bytes": 14686,
+      "kind": "referenced-array",
+      "sha256": "49ea8eb6716bcb6e2c1f74c141be172f8540780785eadd1406160b1aeb65a3cc"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0312.npz",
+      "archive": "microscale-generative-source-20261206/source0312.npz",
+      "bytes": 5397,
+      "kind": "referenced-array",
+      "sha256": "587e5957c519f973cc6002419f7b4c35061031ffea62928585b0b4a5d812b8fa"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0313.npz",
+      "archive": "microscale-generative-source-20261206/source0313.npz",
+      "bytes": 14832,
+      "kind": "referenced-array",
+      "sha256": "ed6f7a12449ff5843527ac99395bcc98c9dce4e753f521160021a507e8169911"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0314.npz",
+      "archive": "microscale-generative-source-20261206/source0314.npz",
+      "bytes": 5420,
+      "kind": "referenced-array",
+      "sha256": "df9aef0f159f893aa5232736d401d427eba96601256fdd35572c7bd2297a6dfc"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0315.npz",
+      "archive": "microscale-generative-source-20261206/source0315.npz",
+      "bytes": 14633,
+      "kind": "referenced-array",
+      "sha256": "75593807f98c6e90c3ca85afc8160f8207bd9d500ada31767b3af49d81d59fe5"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0316.npz",
+      "archive": "microscale-generative-source-20261206/source0316.npz",
+      "bytes": 5370,
+      "kind": "referenced-array",
+      "sha256": "d6372e378f499d92b9a9a7667d09d30b6cac91a39cbba879fa09b80cc216fe04"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0317.npz",
+      "archive": "microscale-generative-source-20261206/source0317.npz",
+      "bytes": 15053,
+      "kind": "referenced-array",
+      "sha256": "ba24dcd8e700738ec5afc883b2559e5d3e488c012bdb8eb2161ba830cbf177a5"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0318.npz",
+      "archive": "microscale-generative-source-20261206/source0318.npz",
+      "bytes": 5365,
+      "kind": "referenced-array",
+      "sha256": "24e1efdd60d2a0c36534c986fbafae9929de80e45d1b0898538ba03da4d21bff"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0319.npz",
+      "archive": "microscale-generative-source-20261206/source0319.npz",
+      "bytes": 14838,
+      "kind": "referenced-array",
+      "sha256": "d967c1af88693cf20bf72e63371a14ef7a9e8fee1bde3b60c1d38779618c0f4f"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0320.npz",
+      "archive": "microscale-generative-source-20261206/source0320.npz",
+      "bytes": 5399,
+      "kind": "referenced-array",
+      "sha256": "6fe066fdeec0b2bdc54df6a671aefeb9c675b0c8b0c0383acbc69a14a08cd765"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0321.npz",
+      "archive": "microscale-generative-source-20261206/source0321.npz",
+      "bytes": 14389,
+      "kind": "referenced-array",
+      "sha256": "1710a5a469ee065e66659f2f683be12293416e7aa3bb80ffc9dbfc9a4f1bae92"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0322.npz",
+      "archive": "microscale-generative-source-20261206/source0322.npz",
+      "bytes": 5391,
+      "kind": "referenced-array",
+      "sha256": "183835ad07aba07e743dc929a47ee109bdbd083b1ae3519ede243ba3fbbeec0f"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0323.npz",
+      "archive": "microscale-generative-source-20261206/source0323.npz",
+      "bytes": 14653,
+      "kind": "referenced-array",
+      "sha256": "f95bfd037df0f485a1d4f927af2b99c176e061583d66c546f70e998e0bcf6596"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0324.npz",
+      "archive": "microscale-generative-source-20261206/source0324.npz",
+      "bytes": 5366,
+      "kind": "referenced-array",
+      "sha256": "f044837be7f5e32976e959b6db7e285c1fd5ddf7edbc90613637ae5c6f2e667c"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0325.npz",
+      "archive": "microscale-generative-source-20261206/source0325.npz",
+      "bytes": 14810,
+      "kind": "referenced-array",
+      "sha256": "25d776e8580f5dc9a45ad27c67ba761eab04bca48a8bd60fb95d087f0973b68f"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0326.npz",
+      "archive": "microscale-generative-source-20261206/source0326.npz",
+      "bytes": 5369,
+      "kind": "referenced-array",
+      "sha256": "49e1a389b43d9e4243177d0b4a396913c984e49f55118c0060bcee19b82d14d6"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0327.npz",
+      "archive": "microscale-generative-source-20261206/source0327.npz",
+      "bytes": 14896,
+      "kind": "referenced-array",
+      "sha256": "724a740bfd35baf6bdcf5f509e94ce496e3e3da34a77df5e6997b1255c797c10"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0328.npz",
+      "archive": "microscale-generative-source-20261206/source0328.npz",
+      "bytes": 5375,
+      "kind": "referenced-array",
+      "sha256": "7b20b538d248740df4591d13e6cb775a3dbe033acf444754c3aace079e632b68"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0329.npz",
+      "archive": "microscale-generative-source-20261206/source0329.npz",
+      "bytes": 14871,
+      "kind": "referenced-array",
+      "sha256": "b89520dcfb798d764242d06b74c7492eff50b81e56bc08b250f8909031bfa729"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0330.npz",
+      "archive": "microscale-generative-source-20261206/source0330.npz",
+      "bytes": 5409,
+      "kind": "referenced-array",
+      "sha256": "4625d50e90a14430fc6fe1ba9b337a4d0f983ffa9ce0cb662d1ca45fcbf9460c"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0331.npz",
+      "archive": "microscale-generative-source-20261206/source0331.npz",
+      "bytes": 14745,
+      "kind": "referenced-array",
+      "sha256": "f72d70bf026ff2e422e556ebaba1ed72e074703683d0ed2684a0c52780150d83"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0332.npz",
+      "archive": "microscale-generative-source-20261206/source0332.npz",
+      "bytes": 5427,
+      "kind": "referenced-array",
+      "sha256": "69289a35a4950eb73db72700fbb4311e8b2526625ae4368ac0624bff2b786e14"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0333.npz",
+      "archive": "microscale-generative-source-20261206/source0333.npz",
+      "bytes": 15494,
+      "kind": "referenced-array",
+      "sha256": "5a4f965fe0ee0066eb824f93d455b6f1688a52364cb7ec2c98a1b0eea8ad52ff"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0334.npz",
+      "archive": "microscale-generative-source-20261206/source0334.npz",
+      "bytes": 5416,
+      "kind": "referenced-array",
+      "sha256": "6e134210a90c3adefcbc5a1536b023bfaa9b505fb8d08a203e27ddfdeada8b8b"
+    },
+    {
+      "source": "microscale-generative-source-20261206/source0335.npz",
+      "archive": "microscale-generative-source-20261206/source0335.npz",
+      "bytes": 14619,
+      "kind": "referenced-array",
+      "sha256": "b8a4c0c3b25d205bdc7d7e844461bf190ce4d662122805827e206edd8cc1dc4e"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
