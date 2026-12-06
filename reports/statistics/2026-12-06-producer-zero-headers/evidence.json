@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "producer-zero-header-audit-20261206/command-state.json",
+      "archive": "producer-zero-header-audit-20261206/command-state.json",
+      "bytes": 726,
+      "sha256": "dff7783d9d3a88edc58fde73b67473d796c9463e7a51bb43ae6f4fa26a4a396e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-zero-header-audit-20261206/initial-readiness-screen.json",
+      "archive": "producer-zero-header-audit-20261206/initial-readiness-screen.json",
+      "bytes": 27052,
+      "sha256": "859dabeabf43e628526e85bc4363ea865a62eb2c762c529c50d66a841bcd8cb2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-zero-header-audit-20261206/initial-readiness-screen.py",
+      "archive": "producer-zero-header-audit-20261206/initial-readiness-screen.py",
+      "bytes": 2500,
+      "sha256": "91a8aa4e5bada46353720f280758754b1d5fd729a227a02ccc8a5889883f60d9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-zero-header-audit-20261206/run.log",
+      "archive": "producer-zero-header-audit-20261206/run.log",
+      "bytes": 194,
+      "sha256": "247cf8706baedc2cbb43562a9a90151c5c9134c667c0b0dcd9e651f01ef94dbb",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-zero-header-full48-20261206/command-state.json",
+      "archive": "producer-zero-header-full48-20261206/command-state.json",
+      "bytes": 974,
+      "sha256": "afedfdd9c4cac58aca302f2de25e8bdf008dbbeab986eb4bee63abec2054a038",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-zero-header-full48-20261206/run.log",
+      "archive": "producer-zero-header-full48-20261206/run.log",
+      "bytes": 2823,
+      "sha256": "3c321bbe459922c6427f716c73ed1127c2cda9a4ec1fb29275c2ec88abea68c2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-zero-header-pilot-20261206/command-state.json",
+      "archive": "producer-zero-header-pilot-20261206/command-state.json",
+      "bytes": 1007,
+      "sha256": "d12e393107b19d8c5c96f92acd9b6c6bfa4607b783649f578e08dea4f6d84c1a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "producer-zero-header-pilot-20261206/run.log",
+      "archive": "producer-zero-header-pilot-20261206/run.log",
+      "bytes": 57,
+      "sha256": "1c9bcb9b4af6a1638bb4773802e6f11f7309e9a2944d18aa1b219d50cdfac4c6",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}

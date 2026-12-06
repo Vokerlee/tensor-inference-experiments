@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "-p",
+    "MemoryMax=1000M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "HF_HUB_OFFLINE=1",
+    "HF_DATASETS_OFFLINE=1",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/audit_producer_zero_headers.py",
+    "--source",
+    "results/producer-zero-header-full48-20261206/report.json",
+    "--output",
+    "results/producer-zero-header-audit-20261206"
+  ],
+  "started": 1796574341.679277,
+  "source": "766849b8edb64c25aea6b6c82e10bd059a0a7497",
+  "log": "producer-zero-header-audit.log",
+  "returncode": 0,
+  "finished": 1796574343.1936054
+}
