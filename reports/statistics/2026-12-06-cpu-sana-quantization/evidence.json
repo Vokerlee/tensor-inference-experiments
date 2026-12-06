@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "cpu-sana-quantization-audit128-20261206/command-state.json",
+      "archive": "cpu-sana-quantization-audit128-20261206/command-state.json",
+      "bytes": 795,
+      "sha256": "e4b211db4d34f33a8ea152b81dfc4881404dd2cf87548928120bcf72e3f0060a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-quantization-audit128-20261206/run.log",
+      "archive": "cpu-sana-quantization-audit128-20261206/run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-quantization-audit256-20261206/command-state.json",
+      "archive": "cpu-sana-quantization-audit256-20261206/command-state.json",
+      "bytes": 796,
+      "sha256": "320372debef03a6d0c3fddb2eabf474a4a342bd3be64d5f83a820847709739de",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-quantization-audit256-20261206/run.log",
+      "archive": "cpu-sana-quantization-audit128-20261206/run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-quantization128-20261206/command-state.json",
+      "archive": "cpu-sana-quantization128-20261206/command-state.json",
+      "bytes": 973,
+      "sha256": "c2618edac9885169af9578dc870405050a17b100daf6dd7d0b76d5ae2ab5af53",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-quantization128-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-quantization128-20261206/producer-pre8.npz",
+      "bytes": 61171,
+      "sha256": "c8f1247356843530a6a1f44142c7710ce84e667862bae695da796967fb25ea67",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-quantization128-20261206/raw-post8.npz",
+      "archive": "cpu-sana-quantization128-20261206/raw-post8.npz",
+      "bytes": 61083,
+      "sha256": "38f7ea43a18b233b1dd0f8a009992adac437ff07c95618fd87aece068df8ecd8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-quantization128-20261206/run.log",
+      "archive": "cpu-sana-quantization128-20261206/run.log",
+      "bytes": 1577,
+      "sha256": "6d61a0c5e221e38fa1ee8297ffefedc2c2ba8bf5f62db3b165715b1d60db3cc2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-quantization256-20261206/command-state.json",
+      "archive": "cpu-sana-quantization256-20261206/command-state.json",
+      "bytes": 976,
+      "sha256": "65152a0afb5c24d791a87917acea28910281861740095ba9842c6ecdbcf866b8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-quantization256-20261206/producer-pre8.npz",
+      "archive": "cpu-sana-quantization256-20261206/producer-pre8.npz",
+      "bytes": 255352,
+      "sha256": "1807b7d3e514e97e15d871c2311a26d955a88cd209ff584174ede3073bec84ee",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-quantization256-20261206/raw-post8.npz",
+      "archive": "cpu-sana-quantization256-20261206/raw-post8.npz",
+      "bytes": 255350,
+      "sha256": "bfa871bded56176d8bf34d8062c4cfa944a7c75b75967c2e9f5da420ceee515c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-quantization256-20261206/run.log",
+      "archive": "cpu-sana-quantization256-20261206/run.log",
+      "bytes": 1578,
+      "sha256": "d4f57c6c5fb9bc440fef2bec143fea5464431e6bce03741b4e3e2c1204575b04",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-quantization256-20261206/summary.json",
+      "archive": "cpu-sana-quantization256-20261206/summary.json",
+      "bytes": 4276,
+      "sha256": "84ab8ab1dd5815ebfa59519e41828221a89347dd7cfd6a26bc190022fedc2cc3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "cpu-sana-quantization256-20261206/summary.py",
+      "archive": "cpu-sana-quantization256-20261206/summary.py",
+      "bytes": 3024,
+      "sha256": "0616c22bf0f7297b22f818c9060a87523aef1d97e3464757ef720ff943c34f44",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
