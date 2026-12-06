@@ -28,9 +28,10 @@ def balanced_indices(targets: list[int], per_class: int, offset: int = 0) -> lis
     return indices
 
 
-def dataset(data, *, train: bool, per_class: int, offset: int = 0, batch_size: int = 1):
+def dataset(data, *, train: bool, per_class: int, offset: int = 0, batch_size: int = 1,
+            download: bool = True, workers: int = 2, pin_memory: bool = True):
     cache = Path.home() / ".cache/tensor-inference-experiments/datasets"
-    source = CIFAR100(cache, train=train, download=True, transform=data.transforms())
+    source = CIFAR100(cache, train=train, download=download, transform=data.transforms())
     indices = balanced_indices(source.targets, per_class, offset)
     selection = source.data[indices].copy()
     labels = torch.tensor([source.targets[index] for index in indices], dtype=torch.int64)
@@ -41,7 +42,7 @@ def dataset(data, *, train: bool, per_class: int, offset: int = 0, batch_size: i
               "archive_url": source.url, "archive_md5": source.tgz_md5,
               "class_names": source.classes}
     loader = DataLoader(Subset(source, indices), batch_size=batch_size,
-                        num_workers=2, pin_memory=True, shuffle=False)
+                        num_workers=workers, pin_memory=pin_memory, shuffle=False)
     return loader, record
 
 
