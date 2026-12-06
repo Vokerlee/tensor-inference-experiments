@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "lowbit-extension-evidence-20261206/followup-prespec.json",
+      "archive": "lowbit-extension-evidence-20261206/followup-prespec.json",
+      "bytes": 432,
+      "kind": "supplement",
+      "sha256": "290d73ed07e46b07f19fe698cf06a6d06c64c00badc888d225bdf847e3293c5a"
+    },
+    {
+      "source": "lowbit-extension-evidence-20261206/summary.json",
+      "archive": "lowbit-extension-evidence-20261206/summary.json",
+      "bytes": 35711,
+      "kind": "supplement",
+      "sha256": "03bfedc16e1ea876049b759e947c791be37713b2e7cf15321ff6fdd19088a827"
+    },
+    {
+      "source": "lowbit-extension-vision-final-audit-20261206/run.log",
+      "archive": "lowbit-extension-vision-final-audit-20261206/run.log",
+      "bytes": 1624,
+      "kind": "supplement",
+      "sha256": "af57021306fcbad107f2d9598855f4eaa709548b45c22de90e67f4197bf6aa3b"
+    },
+    {
+      "source": "lowbit-extension-vision-followup100-20261206/logits.npz",
+      "archive": "lowbit-extension-vision-followup100-20261206/logits.npz",
+      "bytes": 2977544,
+      "kind": "referenced-array",
+      "sha256": "b00e402d89149efa0b8cf231355be5e99bbe4fc55c7968366148d022ffaa0d94"
+    },
+    {
+      "source": "lowbit-extension-vision-followup100-20261206/run.log",
+      "archive": "lowbit-extension-vision-followup100-20261206/run.log",
+      "bytes": 9485,
+      "kind": "supplement",
+      "sha256": "33d448792fd9c15319baef127c2cf56f7fe83f7dfd8b6005c90b990ed1c53c0d"
+    },
+    {
+      "source": "lowbit-extension-vision-initial-audit-20261206/run.log",
+      "archive": "lowbit-extension-vision-initial-audit-20261206/run.log",
+      "bytes": 1615,
+      "kind": "supplement",
+      "sha256": "58331f1f9c61c0449a22d522b10c187cb6ac24f9a8376eb51820691b39e3caf2"
+    },
+    {
+      "source": "lowbit-extension-vision-pilot-20261206/logits.npz",
+      "archive": "lowbit-extension-vision-pilot-20261206/logits.npz",
+      "bytes": 299596,
+      "kind": "referenced-array",
+      "sha256": "3c138789fc0a8e8f9a79b89b99607ff9bbf0508bb3e0e6d5412ad42fef650010"
+    },
+    {
+      "source": "lowbit-extension-vision-pilot-20261206/run.log",
+      "archive": "lowbit-extension-vision-pilot-20261206/run.log",
+      "bytes": 2290,
+      "kind": "supplement",
+      "sha256": "427d90ca67fcb879f58782ba99c04c555eaedf56456217f97ceddcd44467f6b1"
+    },
+    {
+      "source": "lowbit-extension-vision100-20261206/logits.npz",
+      "archive": "lowbit-extension-vision100-20261206/logits.npz",
+      "bytes": 2977678,
+      "kind": "referenced-array",
+      "sha256": "1ce67ac55be9a54e27dbbf3e6542e0ea2cde9fa8b91147d9c788c743988e7e8f"
+    },
+    {
+      "source": "lowbit-extension-vision100-20261206/run.log",
+      "archive": "lowbit-extension-vision100-20261206/run.log",
+      "bytes": 9483,
+      "kind": "supplement",
+      "sha256": "122e29be7a5d138e447d453dab4132bae5d7cffe811990137d4ef362ebcf6275"
+    }
+  ],
+  "content_deduplicated": true,
+  "limitations": [
+    "Array containers and explicit supplements are preserved byte for byte",
+    "Archiving does not establish scientific validity or recover missing historical source versions",
+    "Weight checkpoints and captured operand tensors remain regenerable inputs, not archived statistics"
+  ]
+}
