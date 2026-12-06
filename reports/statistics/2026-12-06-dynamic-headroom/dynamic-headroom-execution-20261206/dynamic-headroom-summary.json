@@ -1,0 +1,5577 @@
+{
+  "status": "complete",
+  "rows": [
+    {
+      "report": "results/cpu-sana-dynamic-energy-log-p4-256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "variant": "energy-log-p4",
+      "observer": "energy-log",
+      "tolerance_bits": 4,
+      "quality": {
+        "raw_relative_l2": 0.0038323694674554662,
+        "raw_mse": 7.838024275155862e-06,
+        "raw_max_abs": 0.09375,
+        "image_mse": 2.3806545262535415e-06,
+        "image_psnr_db": 56.23303623590373
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "6afd1750b057752cf3dcf10ec29c8ec5cbb95f98a1bafd704e4ee30fcaebafc9"
+      },
+      "issued_vectors": 940400,
+      "two_product_rows": 153968,
+      "logical_lhs_bytes": 240742400,
+      "logical_result_bytes": 481484800,
+      "selected_headroom_histogram": {
+        "0": 8402,
+        "1": 3498,
+        "2": 383,
+        "3": 5,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "source_windows": 12288,
+      "producer_cells_in_patch_grid": 221184,
+      "selected_candidate_checks": 16567,
+      "layers": [
+        {
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 10652,
+            "issued_vectors": 141724,
+            "software_integer_matmul_calls": 2660,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 1363456,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 120420,
+            "actual_two_product_rows": 10652
+          },
+          "selected_headroom_histogram": {
+            "0": 1638,
+            "1": 410,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 42152,
+            "issued_vectors": 173224,
+            "software_integer_matmul_calls": 4028,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 5395456,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 88920,
+            "actual_two_product_rows": 42152
+          },
+          "selected_headroom_histogram": {
+            "0": 1073,
+            "1": 822,
+            "2": 153,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 10576,
+            "issued_vectors": 141648,
+            "software_integer_matmul_calls": 2640,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 1353728,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 120496,
+            "actual_two_product_rows": 10576
+          },
+          "selected_headroom_histogram": {
+            "0": 1652,
+            "1": 396,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 54060,
+            "issued_vectors": 185132,
+            "software_integer_matmul_calls": 4092,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 6919680,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 77012,
+            "actual_two_product_rows": 54060
+          },
+          "selected_headroom_histogram": {
+            "0": 743,
+            "1": 1087,
+            "2": 213,
+            "3": 5,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 10576,
+            "issued_vectors": 141648,
+            "software_integer_matmul_calls": 2636,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 1353728,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 120496,
+            "actual_two_product_rows": 10576
+          },
+          "selected_headroom_histogram": {
+            "0": 1647,
+            "1": 401,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 25952,
+            "issued_vectors": 157024,
+            "software_integer_matmul_calls": 3948,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 3321856,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 105120,
+            "actual_two_product_rows": 25952
+          },
+          "selected_headroom_histogram": {
+            "0": 1649,
+            "1": 382,
+            "2": 17,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        }
+      ],
+      "maximum_rss_kib": 1404808,
+      "vector_reduction_from_h6": 0.23837476756014275,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-dynamic-energy-log-p4-256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "variant": "energy-log-p4",
+      "observer": "energy-log",
+      "tolerance_bits": 4,
+      "quality": {
+        "raw_relative_l2": 0.016037690488803692,
+        "raw_mse": 5.4670359089329035e-05,
+        "raw_max_abs": 0.1318359375,
+        "image_mse": 1.4930168011536201e-05,
+        "image_psnr_db": 48.25935305063152
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "476af42dc6f86dff8d9014318764afd84cada367293ba36f6f006639385b5183"
+      },
+      "issued_vectors": 925348,
+      "two_product_rows": 138916,
+      "logical_lhs_bytes": 236889088,
+      "logical_result_bytes": 473778176,
+      "selected_headroom_histogram": {
+        "0": 9766,
+        "1": 2510,
+        "2": 12,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "source_windows": 12288,
+      "producer_cells_in_patch_grid": 221184,
+      "selected_candidate_checks": 14822,
+      "layers": [
+        {
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 13276,
+            "issued_vectors": 144348,
+            "software_integer_matmul_calls": 2768,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 1699328,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 117796,
+            "actual_two_product_rows": 13276
+          },
+          "selected_headroom_histogram": {
+            "0": 1738,
+            "1": 310,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 33056,
+            "issued_vectors": 164128,
+            "software_integer_matmul_calls": 4008,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 4231168,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 98016,
+            "actual_two_product_rows": 33056
+          },
+          "selected_headroom_histogram": {
+            "0": 1538,
+            "1": 499,
+            "2": 11,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 12616,
+            "issued_vectors": 143688,
+            "software_integer_matmul_calls": 2772,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 1614848,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 118456,
+            "actual_two_product_rows": 12616
+          },
+          "selected_headroom_histogram": {
+            "0": 1788,
+            "1": 260,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 43764,
+            "issued_vectors": 174836,
+            "software_integer_matmul_calls": 4088,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 5601792,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 87308,
+            "actual_two_product_rows": 43764
+          },
+          "selected_headroom_histogram": {
+            "0": 1091,
+            "1": 957,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 12208,
+            "issued_vectors": 143280,
+            "software_integer_matmul_calls": 2756,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 1562624,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 118864,
+            "actual_two_product_rows": 12208
+          },
+          "selected_headroom_histogram": {
+            "0": 1889,
+            "1": 159,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 23996,
+            "issued_vectors": 155068,
+            "software_integer_matmul_calls": 3948,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 3071488,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 107076,
+            "actual_two_product_rows": 23996
+          },
+          "selected_headroom_histogram": {
+            "0": 1722,
+            "1": 325,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        }
+      ],
+      "maximum_rss_kib": 1420284,
+      "vector_reduction_from_h6": 0.25234070746408543,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-dynamic-energy-log-p5-256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "variant": "energy-log-p5",
+      "observer": "energy-log",
+      "tolerance_bits": 5,
+      "quality": {
+        "raw_relative_l2": 0.003106084722702075,
+        "raw_mse": 5.148710300306943e-06,
+        "raw_max_abs": 0.12109375,
+        "image_mse": 1.6636719616750877e-06,
+        "image_psnr_db": 57.789323026119376
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "cf39ffb2d521e1c36ebede06375ba04bd93a7cd0721c48ec0e7a3905bc8d28ec"
+      },
+      "issued_vectors": 1101316,
+      "two_product_rows": 314884,
+      "logical_lhs_bytes": 281936896,
+      "logical_result_bytes": 563873792,
+      "selected_headroom_histogram": {
+        "0": 1155,
+        "1": 9359,
+        "2": 1721,
+        "3": 53,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "source_windows": 12288,
+      "producer_cells_in_patch_grid": 221184,
+      "selected_candidate_checks": 25248,
+      "layers": [
+        {
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 16780,
+            "issued_vectors": 147852,
+            "software_integer_matmul_calls": 3044,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 2147840,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 114292,
+            "actual_two_product_rows": 16780
+          },
+          "selected_headroom_histogram": {
+            "0": 262,
+            "1": 1666,
+            "2": 120,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 90456,
+            "issued_vectors": 221528,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 11578368,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 40616,
+            "actual_two_product_rows": 90456
+          },
+          "selected_headroom_histogram": {
+            "0": 185,
+            "1": 1100,
+            "2": 758,
+            "3": 5,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 16812,
+            "issued_vectors": 147884,
+            "software_integer_matmul_calls": 3068,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 2151936,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 114260,
+            "actual_two_product_rows": 16812
+          },
+          "selected_headroom_histogram": {
+            "0": 261,
+            "1": 1670,
+            "2": 117,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 84144,
+            "issued_vectors": 215216,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 10770432,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 46928,
+            "actual_two_product_rows": 84144
+          },
+          "selected_headroom_histogram": {
+            "0": 108,
+            "1": 1450,
+            "2": 442,
+            "3": 48,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 16912,
+            "issued_vectors": 147984,
+            "software_integer_matmul_calls": 3112,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 2164736,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 114160,
+            "actual_two_product_rows": 16912
+          },
+          "selected_headroom_histogram": {
+            "0": 266,
+            "1": 1667,
+            "2": 115,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 89780,
+            "issued_vectors": 220852,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 11491840,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 41292,
+            "actual_two_product_rows": 89780
+          },
+          "selected_headroom_histogram": {
+            "0": 73,
+            "1": 1806,
+            "2": 169,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        }
+      ],
+      "maximum_rss_kib": 1425300,
+      "vector_reduction_from_h6": 0.10804970811385184,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-dynamic-energy-log-p5-256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "variant": "energy-log-p5",
+      "observer": "energy-log",
+      "tolerance_bits": 5,
+      "quality": {
+        "raw_relative_l2": 0.012632650931571617,
+        "raw_mse": 3.392011081966323e-05,
+        "raw_max_abs": 0.12353515625,
+        "image_mse": 9.65711660683155e-06,
+        "image_psnr_db": 50.1515252458543
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "eecd9d06aaee02948d2b5a3da28da11882a55f4e63927e001e15a7e276f88b80"
+      },
+      "issued_vectors": 1077324,
+      "two_product_rows": 290892,
+      "logical_lhs_bytes": 275794944,
+      "logical_result_bytes": 551589888,
+      "selected_headroom_histogram": {
+        "0": 1871,
+        "1": 10083,
+        "2": 334,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "source_windows": 12288,
+      "producer_cells_in_patch_grid": 221184,
+      "selected_candidate_checks": 23039,
+      "layers": [
+        {
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 22188,
+            "issued_vectors": 153260,
+            "software_integer_matmul_calls": 3120,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 2840064,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 108884,
+            "actual_two_product_rows": 22188
+          },
+          "selected_headroom_histogram": {
+            "0": 405,
+            "1": 1567,
+            "2": 76,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 83080,
+            "issued_vectors": 214152,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 10634240,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 47992,
+            "actual_two_product_rows": 83080
+          },
+          "selected_headroom_histogram": {
+            "0": 159,
+            "1": 1790,
+            "2": 99,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 21904,
+            "issued_vectors": 152976,
+            "software_integer_matmul_calls": 3164,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 2803712,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 109168,
+            "actual_two_product_rows": 21904
+          },
+          "selected_headroom_histogram": {
+            "0": 355,
+            "1": 1631,
+            "2": 62,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 67176,
+            "issued_vectors": 198248,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 8598528,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 63896,
+            "actual_two_product_rows": 67176
+          },
+          "selected_headroom_histogram": {
+            "0": 371,
+            "1": 1664,
+            "2": 13,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 22336,
+            "issued_vectors": 153408,
+            "software_integer_matmul_calls": 3264,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 2859008,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 108736,
+            "actual_two_product_rows": 22336
+          },
+          "selected_headroom_histogram": {
+            "0": 351,
+            "1": 1637,
+            "2": 60,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 74208,
+            "issued_vectors": 205280,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 9498624,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 56864,
+            "actual_two_product_rows": 74208
+          },
+          "selected_headroom_histogram": {
+            "0": 230,
+            "1": 1794,
+            "2": 24,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        }
+      ],
+      "maximum_rss_kib": 1422288,
+      "vector_reduction_from_h6": 0.12954769484349493,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-dynamic-exponent-only-p4-256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "variant": "exponent-only-p4",
+      "observer": "exponent-only",
+      "tolerance_bits": 4,
+      "quality": {
+        "raw_relative_l2": 0.0031471537833572916,
+        "raw_mse": 5.285764271653922e-06,
+        "raw_max_abs": 0.12890625,
+        "image_mse": 1.7033501838644345e-06,
+        "image_psnr_db": 57.686960582699925
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "f5009c94f7dca6cfef53b212de204a62f1947d5121208e0a59474c632a245d61"
+      },
+      "issued_vectors": 1102616,
+      "two_product_rows": 316184,
+      "logical_lhs_bytes": 282269696,
+      "logical_result_bytes": 564539392,
+      "selected_headroom_histogram": {
+        "0": 833,
+        "1": 9691,
+        "2": 1717,
+        "3": 47,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "source_windows": 12288,
+      "producer_cells_in_patch_grid": 221184,
+      "selected_candidate_checks": 25554,
+      "layers": [
+        {
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 17212,
+            "issued_vectors": 148284,
+            "software_integer_matmul_calls": 3084,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 2203136,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 113860,
+            "actual_two_product_rows": 17212
+          },
+          "selected_headroom_histogram": {
+            "0": 180,
+            "1": 1738,
+            "2": 130,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 88740,
+            "issued_vectors": 219812,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 11358720,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 42332,
+            "actual_two_product_rows": 88740
+          },
+          "selected_headroom_histogram": {
+            "0": 163,
+            "1": 1191,
+            "2": 694,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 17204,
+            "issued_vectors": 148276,
+            "software_integer_matmul_calls": 3092,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 2202112,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 113868,
+            "actual_two_product_rows": 17204
+          },
+          "selected_headroom_histogram": {
+            "0": 178,
+            "1": 1736,
+            "2": 134,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 84368,
+            "issued_vectors": 215440,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 10799104,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 46704,
+            "actual_two_product_rows": 84368
+          },
+          "selected_headroom_histogram": {
+            "0": 104,
+            "1": 1455,
+            "2": 442,
+            "3": 47,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 17668,
+            "issued_vectors": 148740,
+            "software_integer_matmul_calls": 3196,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 2261504,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 113404,
+            "actual_two_product_rows": 17668
+          },
+          "selected_headroom_histogram": {
+            "0": 164,
+            "1": 1738,
+            "2": 146,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 90992,
+            "issued_vectors": 222064,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 11646976,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 40080,
+            "actual_two_product_rows": 90992
+          },
+          "selected_headroom_histogram": {
+            "0": 44,
+            "1": 1833,
+            "2": 171,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        }
+      ],
+      "maximum_rss_kib": 1421040,
+      "vector_reduction_from_h6": 0.10699684464918591,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "energy-log-p5",
+        "l1-log-p4",
+        "fixed-h1",
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-dynamic-exponent-only-p4-256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "variant": "exponent-only-p4",
+      "observer": "exponent-only",
+      "tolerance_bits": 4,
+      "quality": {
+        "raw_relative_l2": 0.012729236760666271,
+        "raw_mse": 3.444078166241706e-05,
+        "raw_max_abs": 0.142578125,
+        "image_mse": 9.769651417930921e-06,
+        "image_psnr_db": 50.101209316722006
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "3422f896602130ffad964305ca802a78a5e063ec2cfb9e0b768afa083c605f5d"
+      },
+      "issued_vectors": 1092832,
+      "two_product_rows": 306400,
+      "logical_lhs_bytes": 279764992,
+      "logical_result_bytes": 559529984,
+      "selected_headroom_histogram": {
+        "0": 1419,
+        "1": 10455,
+        "2": 414,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "source_windows": 12288,
+      "producer_cells_in_patch_grid": 221184,
+      "selected_candidate_checks": 23571,
+      "layers": [
+        {
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 24772,
+            "issued_vectors": 155844,
+            "software_integer_matmul_calls": 3368,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 3170816,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 106300,
+            "actual_two_product_rows": 24772
+          },
+          "selected_headroom_histogram": {
+            "0": 295,
+            "1": 1668,
+            "2": 85,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 84248,
+            "issued_vectors": 215320,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 10783744,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 46824,
+            "actual_two_product_rows": 84248
+          },
+          "selected_headroom_histogram": {
+            "0": 129,
+            "1": 1812,
+            "2": 107,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 25136,
+            "issued_vectors": 156208,
+            "software_integer_matmul_calls": 3388,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 3217408,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 105936,
+            "actual_two_product_rows": 25136
+          },
+          "selected_headroom_histogram": {
+            "0": 241,
+            "1": 1722,
+            "2": 85,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 69180,
+            "issued_vectors": 200252,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 8855040,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 61892,
+            "actual_two_product_rows": 69180
+          },
+          "selected_headroom_histogram": {
+            "0": 340,
+            "1": 1687,
+            "2": 21,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 27808,
+            "issued_vectors": 158880,
+            "software_integer_matmul_calls": 3616,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 3559424,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 103264,
+            "actual_two_product_rows": 27808
+          },
+          "selected_headroom_histogram": {
+            "0": 213,
+            "1": 1743,
+            "2": 92,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 75256,
+            "issued_vectors": 206328,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 9632768,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 55816,
+            "actual_two_product_rows": 75256
+          },
+          "selected_headroom_histogram": {
+            "0": 201,
+            "1": 1823,
+            "2": 24,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        }
+      ],
+      "maximum_rss_kib": 1412888,
+      "vector_reduction_from_h6": 0.11701759772473863,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "energy-log-p5",
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-dynamic-exponent-only-p5-256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "variant": "exponent-only-p5",
+      "observer": "exponent-only",
+      "tolerance_bits": 5,
+      "quality": {
+        "raw_relative_l2": 0.0030661427644592958,
+        "raw_mse": 5.01714446153221e-06,
+        "raw_max_abs": 0.10546875,
+        "image_mse": 1.6370322555303574e-06,
+        "image_psnr_db": 57.85942763312044
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "4f9c46139eb1cdc4bb0d1005120f1e9ec7efe6b84e52a4135124b6b1d1702911"
+      },
+      "issued_vectors": 1144868,
+      "two_product_rows": 358436,
+      "logical_lhs_bytes": 293086208,
+      "logical_result_bytes": 586172416,
+      "selected_headroom_histogram": {
+        "0": 282,
+        "1": 7303,
+        "2": 4547,
+        "3": 156,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "source_windows": 12288,
+      "producer_cells_in_patch_grid": 221184,
+      "selected_candidate_checks": 29153,
+      "layers": [
+        {
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 21120,
+            "issued_vectors": 152192,
+            "software_integer_matmul_calls": 3296,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 2703360,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 109952,
+            "actual_two_product_rows": 21120
+          },
+          "selected_headroom_histogram": {
+            "0": 86,
+            "1": 1083,
+            "2": 874,
+            "3": 5,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 100368,
+            "issued_vectors": 231440,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 12847104,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 30704,
+            "actual_two_product_rows": 100368
+          },
+          "selected_headroom_histogram": {
+            "0": 8,
+            "1": 1144,
+            "2": 861,
+            "3": 35,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 21952,
+            "issued_vectors": 153024,
+            "software_integer_matmul_calls": 3404,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 2809856,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 109120,
+            "actual_two_product_rows": 21952
+          },
+          "selected_headroom_histogram": {
+            "0": 82,
+            "1": 1083,
+            "2": 880,
+            "3": 3,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 95828,
+            "issued_vectors": 226900,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 12265984,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 35244,
+            "actual_two_product_rows": 95828
+          },
+          "selected_headroom_histogram": {
+            "0": 26,
+            "1": 1181,
+            "2": 740,
+            "3": 101,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 26012,
+            "issued_vectors": 157084,
+            "software_integer_matmul_calls": 3744,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 3329536,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 105060,
+            "actual_two_product_rows": 26012
+          },
+          "selected_headroom_histogram": {
+            "0": 59,
+            "1": 1016,
+            "2": 961,
+            "3": 12,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 93156,
+            "issued_vectors": 224228,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 11923968,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 37916,
+            "actual_two_product_rows": 93156
+          },
+          "selected_headroom_histogram": {
+            "0": 21,
+            "1": 1796,
+            "2": 231,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        }
+      ],
+      "maximum_rss_kib": 1405536,
+      "vector_reduction_from_h6": 0.07277716225759845,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-dynamic-exponent-only-p5-256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "variant": "exponent-only-p5",
+      "observer": "exponent-only",
+      "tolerance_bits": 5,
+      "quality": {
+        "raw_relative_l2": 0.012005910471750269,
+        "raw_mse": 3.063786314407134e-05,
+        "raw_max_abs": 0.095703125,
+        "image_mse": 8.849116663138071e-06,
+        "image_psnr_db": 50.531000792989474
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "cd7967bdb9b4de4c300434b73594c21fde442e5639c74307863cd5865ab8d369"
+      },
+      "issued_vectors": 1171328,
+      "two_product_rows": 384896,
+      "logical_lhs_bytes": 299859968,
+      "logical_result_bytes": 599719936,
+      "selected_headroom_histogram": {
+        "0": 378,
+        "1": 9139,
+        "2": 2748,
+        "3": 23,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "source_windows": 12288,
+      "producer_cells_in_patch_grid": 221184,
+      "selected_candidate_checks": 26992,
+      "layers": [
+        {
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 35468,
+            "issued_vectors": 166540,
+            "software_integer_matmul_calls": 3656,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 4539904,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 95604,
+            "actual_two_product_rows": 35468
+          },
+          "selected_headroom_histogram": {
+            "0": 84,
+            "1": 1402,
+            "2": 553,
+            "3": 9,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 89400,
+            "issued_vectors": 220472,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 11443200,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 41672,
+            "actual_two_product_rows": 89400
+          },
+          "selected_headroom_histogram": {
+            "0": 29,
+            "1": 1799,
+            "2": 217,
+            "3": 3,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 37532,
+            "issued_vectors": 168604,
+            "software_integer_matmul_calls": 3776,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 4804096,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 93540,
+            "actual_two_product_rows": 37532
+          },
+          "selected_headroom_histogram": {
+            "0": 61,
+            "1": 1389,
+            "2": 593,
+            "3": 5,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 92344,
+            "issued_vectors": 223416,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 11820032,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 38728,
+            "actual_two_product_rows": 92344
+          },
+          "selected_headroom_histogram": {
+            "0": 86,
+            "1": 1425,
+            "2": 537,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 46664,
+            "issued_vectors": 177736,
+            "software_integer_matmul_calls": 4024,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 5972992,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 84408,
+            "actual_two_product_rows": 46664
+          },
+          "selected_headroom_histogram": {
+            "0": 49,
+            "1": 1320,
+            "2": 673,
+            "3": 6,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 83488,
+            "issued_vectors": 214560,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 10686464,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 47584,
+            "actual_two_product_rows": 83488
+          },
+          "selected_headroom_histogram": {
+            "0": 69,
+            "1": 1804,
+            "2": 175,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        }
+      ],
+      "maximum_rss_kib": 1406460,
+      "vector_reduction_from_h6": 0.05359468674757206,
+      "dominated_on_vectors_and_image_mse": false,
+      "dominating_variants": []
+    },
+    {
+      "report": "results/cpu-sana-dynamic-fixed-p5-256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "variant": "fixed-h6",
+      "observer": "fixed",
+      "tolerance_bits": null,
+      "quality": {
+        "raw_relative_l2": 0.00319867089767822,
+        "raw_mse": 5.460230534831939e-06,
+        "raw_max_abs": 0.1796875,
+        "image_mse": 1.7372270425160725e-06,
+        "image_psnr_db": 57.60143418819308
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "9583c1b61c41c7988975e2aea13c4dcba60b260897b8fa77929e5543a7198563"
+      },
+      "issued_vectors": 1234728,
+      "two_product_rows": 448296,
+      "logical_lhs_bytes": 316090368,
+      "logical_result_bytes": 632180736,
+      "selected_headroom_histogram": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "source_windows": 0,
+      "producer_cells_in_patch_grid": 0,
+      "selected_candidate_checks": 0,
+      "layers": [
+        {
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 32292,
+            "issued_vectors": 163364,
+            "software_integer_matmul_calls": 3684,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 4133376,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 98780,
+            "actual_two_product_rows": 32292
+          },
+          "selected_headroom_histogram": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 0,
+          "producer_cells_in_patch_grid": 0,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 108044,
+            "issued_vectors": 239116,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 13829632,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 23028,
+            "actual_two_product_rows": 108044
+          },
+          "selected_headroom_histogram": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 0,
+          "producer_cells_in_patch_grid": 0,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 39472,
+            "issued_vectors": 170544,
+            "software_integer_matmul_calls": 3852,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 5052416,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 91600,
+            "actual_two_product_rows": 39472
+          },
+          "selected_headroom_histogram": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 0,
+          "producer_cells_in_patch_grid": 0,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 108524,
+            "issued_vectors": 239596,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 13891072,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 22548,
+            "actual_two_product_rows": 108524
+          },
+          "selected_headroom_histogram": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 0,
+          "producer_cells_in_patch_grid": 0,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 57492,
+            "issued_vectors": 188564,
+            "software_integer_matmul_calls": 4044,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 7358976,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 73580,
+            "actual_two_product_rows": 57492
+          },
+          "selected_headroom_histogram": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 0,
+          "producer_cells_in_patch_grid": 0,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 102472,
+            "issued_vectors": 233544,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 13116416,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 28600,
+            "actual_two_product_rows": 102472
+          },
+          "selected_headroom_histogram": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 0,
+          "producer_cells_in_patch_grid": 0,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        }
+      ],
+      "maximum_rss_kib": 1439776,
+      "vector_reduction_from_h6": 0.0,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "energy-log-p5",
+        "exponent-only-p4",
+        "exponent-only-p5",
+        "l1-log-p4",
+        "fixed-h1",
+        "fixed-h2",
+        "fixed-h4",
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-dynamic-fixed-p5-256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "variant": "fixed-h6",
+      "observer": "fixed",
+      "tolerance_bits": null,
+      "quality": {
+        "raw_relative_l2": 0.012140085181701404,
+        "raw_mse": 3.132649015587299e-05,
+        "raw_max_abs": 0.1075592041015625,
+        "image_mse": 9.00916832809647e-06,
+        "image_psnr_db": 50.45315298609107
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "2557194f5183feb4a1e4fff8990141c8cf6174352c5b270a0e49dbd7e8a411ef"
+      },
+      "issued_vectors": 1237660,
+      "two_product_rows": 451228,
+      "logical_lhs_bytes": 316840960,
+      "logical_result_bytes": 633681920,
+      "selected_headroom_histogram": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "source_windows": 0,
+      "producer_cells_in_patch_grid": 0,
+      "selected_candidate_checks": 0,
+      "layers": [
+        {
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 43400,
+            "issued_vectors": 174472,
+            "software_integer_matmul_calls": 3808,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 5555200,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 87672,
+            "actual_two_product_rows": 43400
+          },
+          "selected_headroom_histogram": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 0,
+          "producer_cells_in_patch_grid": 0,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 98348,
+            "issued_vectors": 229420,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 12588544,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 32724,
+            "actual_two_product_rows": 98348
+          },
+          "selected_headroom_histogram": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 0,
+          "producer_cells_in_patch_grid": 0,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 47244,
+            "issued_vectors": 178316,
+            "software_integer_matmul_calls": 3944,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 6047232,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 83828,
+            "actual_two_product_rows": 47244
+          },
+          "selected_headroom_histogram": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 0,
+          "producer_cells_in_patch_grid": 0,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 104892,
+            "issued_vectors": 235964,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 13426176,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 26180,
+            "actual_two_product_rows": 104892
+          },
+          "selected_headroom_histogram": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 0,
+          "producer_cells_in_patch_grid": 0,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 60608,
+            "issued_vectors": 191680,
+            "software_integer_matmul_calls": 4080,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 7757824,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 70464,
+            "actual_two_product_rows": 60608
+          },
+          "selected_headroom_histogram": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 0,
+          "producer_cells_in_patch_grid": 0,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 96736,
+            "issued_vectors": 227808,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 12382208,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 34336,
+            "actual_two_product_rows": 96736
+          },
+          "selected_headroom_histogram": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 0,
+          "producer_cells_in_patch_grid": 0,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        }
+      ],
+      "maximum_rss_kib": 1401436,
+      "vector_reduction_from_h6": 0.0,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "exponent-only-p5",
+        "l1-log-p5",
+        "fixed-h1"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-dynamic-l1-log-p4-128-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          14,
+          14
+        ],
+        "latent_size": 4,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            4,
+            4
+          ],
+          "sha256": "1190d826c6a46630d41f5901c9b1cc4c3cff2bd09f23fac67f78b8ce60c02426"
+        }
+      },
+      "variant": "l1-log-p4",
+      "observer": "l1-log",
+      "tolerance_bits": 4,
+      "quality": {
+        "raw_relative_l2": 0.003057578666016626,
+        "raw_mse": 5.823757360380774e-06,
+        "raw_max_abs": 0.03125,
+        "image_mse": 1.8245385338862736e-06,
+        "image_psnr_db": 57.38846959990507
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          128,
+          128
+        ],
+        "sha256": "179630f264747e3cf304c104357a0b8410fe0c6f4503ef7df19a957a8c6a7b7f"
+      },
+      "issued_vectors": 263412,
+      "two_product_rows": 66804,
+      "logical_lhs_bytes": 67433472,
+      "logical_result_bytes": 134866944,
+      "selected_headroom_histogram": {
+        "0": 554,
+        "1": 2312,
+        "2": 206,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "source_windows": 3072,
+      "producer_cells_in_patch_grid": 55296,
+      "selected_candidate_checks": 5796,
+      "layers": [
+        {
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "work": {
+            "low_vectors": 32768,
+            "high_vectors": 4128,
+            "issued_vectors": 36896,
+            "software_integer_matmul_calls": 724,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 32768,
+            "paired_merge_scalar_additions": 528384,
+            "scalar_inverse_additions": 6815744,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 28640,
+            "actual_two_product_rows": 4128
+          },
+          "selected_headroom_histogram": {
+            "0": 121,
+            "1": 385,
+            "2": 6,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 512,
+          "producer_cells_in_patch_grid": 9216,
+          "distinct_input_pixel128_cells": 4096,
+          "distinct_input_values": 524288
+        },
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "work": {
+            "low_vectors": 32768,
+            "high_vectors": 20116,
+            "issued_vectors": 52884,
+            "software_integer_matmul_calls": 1024,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 32768,
+            "paired_merge_scalar_additions": 2574848,
+            "scalar_inverse_additions": 6815744,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 12652,
+            "actual_two_product_rows": 20116
+          },
+          "selected_headroom_histogram": {
+            "0": 27,
+            "1": 377,
+            "2": 108,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 512,
+          "producer_cells_in_patch_grid": 9216,
+          "distinct_input_pixel128_cells": 4096,
+          "distinct_input_values": 524288
+        },
+        {
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "work": {
+            "low_vectors": 32768,
+            "high_vectors": 3960,
+            "issued_vectors": 36728,
+            "software_integer_matmul_calls": 716,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 32768,
+            "paired_merge_scalar_additions": 506880,
+            "scalar_inverse_additions": 6815744,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 28808,
+            "actual_two_product_rows": 3960
+          },
+          "selected_headroom_histogram": {
+            "0": 148,
+            "1": 361,
+            "2": 3,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 512,
+          "producer_cells_in_patch_grid": 9216,
+          "distinct_input_pixel128_cells": 4096,
+          "distinct_input_values": 524288
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "work": {
+            "low_vectors": 32768,
+            "high_vectors": 16204,
+            "issued_vectors": 48972,
+            "software_integer_matmul_calls": 1024,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 32768,
+            "paired_merge_scalar_additions": 2074112,
+            "scalar_inverse_additions": 6815744,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 16564,
+            "actual_two_product_rows": 16204
+          },
+          "selected_headroom_histogram": {
+            "0": 35,
+            "1": 409,
+            "2": 68,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 512,
+          "producer_cells_in_patch_grid": 9216,
+          "distinct_input_pixel128_cells": 4096,
+          "distinct_input_values": 524288
+        },
+        {
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "work": {
+            "low_vectors": 32768,
+            "high_vectors": 3704,
+            "issued_vectors": 36472,
+            "software_integer_matmul_calls": 704,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 32768,
+            "paired_merge_scalar_additions": 474112,
+            "scalar_inverse_additions": 6815744,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 29064,
+            "actual_two_product_rows": 3704
+          },
+          "selected_headroom_histogram": {
+            "0": 215,
+            "1": 296,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 512,
+          "producer_cells_in_patch_grid": 9216,
+          "distinct_input_pixel128_cells": 4096,
+          "distinct_input_values": 524288
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            32,
+            32
+          ],
+          "work": {
+            "low_vectors": 32768,
+            "high_vectors": 18692,
+            "issued_vectors": 51460,
+            "software_integer_matmul_calls": 1024,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 32768,
+            "paired_merge_scalar_additions": 2392576,
+            "scalar_inverse_additions": 6815744,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 14076,
+            "actual_two_product_rows": 18692
+          },
+          "selected_headroom_histogram": {
+            "0": 8,
+            "1": 484,
+            "2": 20,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 512,
+          "producer_cells_in_patch_grid": 9216,
+          "distinct_input_pixel128_cells": 4096,
+          "distinct_input_values": 524288
+        }
+      ],
+      "maximum_rss_kib": 1182748,
+      "vector_reduction_from_h6": 0.08754208754208759,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "fixed-h1",
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-dynamic-l1-log-p4-256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "variant": "l1-log-p4",
+      "observer": "l1-log",
+      "tolerance_bits": 4,
+      "quality": {
+        "raw_relative_l2": 0.0031466049194391384,
+        "raw_mse": 5.283920756842435e-06,
+        "raw_max_abs": 0.10546875,
+        "image_mse": 1.7030785481135051e-06,
+        "image_psnr_db": 57.68765321370588
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "b2f910958c67b6228d4e5b9eb1b5aad6323d34fdae9dffe5d3f31df95ac8a977"
+      },
+      "issued_vectors": 1095368,
+      "two_product_rows": 308936,
+      "logical_lhs_bytes": 280414208,
+      "logical_result_bytes": 560828416,
+      "selected_headroom_histogram": {
+        "0": 1632,
+        "1": 9234,
+        "2": 1375,
+        "3": 47,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "source_windows": 12288,
+      "producer_cells_in_patch_grid": 221184,
+      "selected_candidate_checks": 24413,
+      "layers": [
+        {
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 15568,
+            "issued_vectors": 146640,
+            "software_integer_matmul_calls": 2976,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 1992704,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 115504,
+            "actual_two_product_rows": 15568
+          },
+          "selected_headroom_histogram": {
+            "0": 366,
+            "1": 1645,
+            "2": 37,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 88652,
+            "issued_vectors": 219724,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 11347456,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 42420,
+            "actual_two_product_rows": 88652
+          },
+          "selected_headroom_histogram": {
+            "0": 164,
+            "1": 1199,
+            "2": 685,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 15368,
+            "issued_vectors": 146440,
+            "software_integer_matmul_calls": 2980,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 1967104,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 115704,
+            "actual_two_product_rows": 15368
+          },
+          "selected_headroom_histogram": {
+            "0": 383,
+            "1": 1635,
+            "2": 30,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 84208,
+            "issued_vectors": 215280,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 10778624,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 46864,
+            "actual_two_product_rows": 84208
+          },
+          "selected_headroom_histogram": {
+            "0": 106,
+            "1": 1459,
+            "2": 436,
+            "3": 47,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 14448,
+            "issued_vectors": 145520,
+            "software_integer_matmul_calls": 2980,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 1849344,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 116624,
+            "actual_two_product_rows": 14448
+          },
+          "selected_headroom_histogram": {
+            "0": 559,
+            "1": 1477,
+            "2": 12,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 90692,
+            "issued_vectors": 221764,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 11608576,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 40380,
+            "actual_two_product_rows": 90692
+          },
+          "selected_headroom_histogram": {
+            "0": 54,
+            "1": 1819,
+            "2": 175,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        }
+      ],
+      "maximum_rss_kib": 1410008,
+      "vector_reduction_from_h6": 0.11286696341218472,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "fixed-h1",
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-dynamic-l1-log-p4-256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "variant": "l1-log-p4",
+      "observer": "l1-log",
+      "tolerance_bits": 4,
+      "quality": {
+        "raw_relative_l2": 0.012728433034830912,
+        "raw_mse": 3.4436432607930436e-05,
+        "raw_max_abs": 0.1280670166015625,
+        "image_mse": 9.803450666368008e-06,
+        "image_psnr_db": 50.08621032308693
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "32f9a89e78a396b674475ece63c491605e086ed5a05761c841557b8934396cfd"
+      },
+      "issued_vectors": 1074868,
+      "two_product_rows": 288436,
+      "logical_lhs_bytes": 275166208,
+      "logical_result_bytes": 550332416,
+      "selected_headroom_histogram": {
+        "0": 2291,
+        "1": 9771,
+        "2": 226,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "source_windows": 12288,
+      "producer_cells_in_patch_grid": 221184,
+      "selected_candidate_checks": 22511,
+      "layers": [
+        {
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 20988,
+            "issued_vectors": 152060,
+            "software_integer_matmul_calls": 3040,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 2686464,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 110084,
+            "actual_two_product_rows": 20988
+          },
+          "selected_headroom_histogram": {
+            "0": 512,
+            "1": 1498,
+            "2": 38,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 84140,
+            "issued_vectors": 215212,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 10769920,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 46932,
+            "actual_two_product_rows": 84140
+          },
+          "selected_headroom_histogram": {
+            "0": 131,
+            "1": 1812,
+            "2": 105,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 20160,
+            "issued_vectors": 151232,
+            "software_integer_matmul_calls": 3032,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 2580480,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 110912,
+            "actual_two_product_rows": 20160
+          },
+          "selected_headroom_histogram": {
+            "0": 507,
+            "1": 1518,
+            "2": 23,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 68604,
+            "issued_vectors": 199676,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 8781312,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 62468,
+            "actual_two_product_rows": 68604
+          },
+          "selected_headroom_histogram": {
+            "0": 348,
+            "1": 1681,
+            "2": 19,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 19608,
+            "issued_vectors": 150680,
+            "software_integer_matmul_calls": 3088,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 2509824,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 111464,
+            "actual_two_product_rows": 19608
+          },
+          "selected_headroom_histogram": {
+            "0": 584,
+            "1": 1447,
+            "2": 17,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 74936,
+            "issued_vectors": 206008,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 9591808,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 56136,
+            "actual_two_product_rows": 74936
+          },
+          "selected_headroom_histogram": {
+            "0": 209,
+            "1": 1815,
+            "2": 24,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        }
+      ],
+      "maximum_rss_kib": 1409372,
+      "vector_reduction_from_h6": 0.13153208474055877,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-dynamic-l1-log-p5-256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "variant": "l1-log-p5",
+      "observer": "l1-log",
+      "tolerance_bits": 5,
+      "quality": {
+        "raw_relative_l2": 0.0032030144286754824,
+        "raw_mse": 5.475069687709191e-06,
+        "raw_max_abs": 0.1640625,
+        "image_mse": 1.7479178495705128e-06,
+        "image_psnr_db": 57.574789826378876
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "f4c90a1d4291ebd156c59bc2bb7da05796113f41ea5f8a572cba6b4c2c9d9b72"
+      },
+      "issued_vectors": 1136520,
+      "two_product_rows": 350088,
+      "logical_lhs_bytes": 290949120,
+      "logical_result_bytes": 581898240,
+      "selected_headroom_histogram": {
+        "0": 385,
+        "1": 7488,
+        "2": 4278,
+        "3": 137,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "source_windows": 12288,
+      "producer_cells_in_patch_grid": 221184,
+      "selected_candidate_checks": 28743,
+      "layers": [
+        {
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 19800,
+            "issued_vectors": 150872,
+            "software_integer_matmul_calls": 3180,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 2534400,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 111272,
+            "actual_two_product_rows": 19800
+          },
+          "selected_headroom_histogram": {
+            "0": 113,
+            "1": 1124,
+            "2": 810,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 100312,
+            "issued_vectors": 231384,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 12839936,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 30760,
+            "actual_two_product_rows": 100312
+          },
+          "selected_headroom_histogram": {
+            "0": 9,
+            "1": 1144,
+            "2": 860,
+            "3": 35,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 20172,
+            "issued_vectors": 151244,
+            "software_integer_matmul_calls": 3284,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 2582016,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 110900,
+            "actual_two_product_rows": 20172
+          },
+          "selected_headroom_histogram": {
+            "0": 117,
+            "1": 1118,
+            "2": 812,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 95936,
+            "issued_vectors": 227008,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 12279808,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 35136,
+            "actual_two_product_rows": 95936
+          },
+          "selected_headroom_histogram": {
+            "0": 26,
+            "1": 1181,
+            "2": 741,
+            "3": 100,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 20752,
+            "issued_vectors": 151824,
+            "software_integer_matmul_calls": 3332,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 2656256,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 110320,
+            "actual_two_product_rows": 20752
+          },
+          "selected_headroom_histogram": {
+            "0": 99,
+            "1": 1121,
+            "2": 828,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 93116,
+            "issued_vectors": 224188,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 11918848,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 37956,
+            "actual_two_product_rows": 93116
+          },
+          "selected_headroom_histogram": {
+            "0": 21,
+            "1": 1800,
+            "2": 227,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        }
+      ],
+      "maximum_rss_kib": 1414344,
+      "vector_reduction_from_h6": 0.07953816549069914,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "energy-log-p5",
+        "exponent-only-p4",
+        "l1-log-p4",
+        "fixed-h1",
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-dynamic-l1-log-p5-256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "variant": "l1-log-p5",
+      "observer": "l1-log",
+      "tolerance_bits": 5,
+      "quality": {
+        "raw_relative_l2": 0.012086992784946167,
+        "raw_mse": 3.1053088186203934e-05,
+        "raw_max_abs": 0.1087646484375,
+        "image_mse": 8.928996976464987e-06,
+        "image_psnr_db": 50.4919732409602
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "4c72941745a97bf55ad0f245d055ffd1faeb70d18ed06b510b5a61c2758e04ba"
+      },
+      "issued_vectors": 1146472,
+      "two_product_rows": 360040,
+      "logical_lhs_bytes": 293496832,
+      "logical_result_bytes": 586993664,
+      "selected_headroom_histogram": {
+        "0": 668,
+        "1": 9675,
+        "2": 1935,
+        "3": 10,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "source_windows": 12288,
+      "producer_cells_in_patch_grid": 221184,
+      "selected_candidate_checks": 25863,
+      "layers": [
+        {
+          "layer": "up_blocks.2.1.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 29928,
+            "issued_vectors": 161000,
+            "software_integer_matmul_calls": 3572,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 3830784,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 101144,
+            "actual_two_product_rows": 29928
+          },
+          "selected_headroom_histogram": {
+            "0": 172,
+            "1": 1546,
+            "2": 325,
+            "3": 5,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.1.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 89372,
+            "issued_vectors": 220444,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 11439616,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 41700,
+            "actual_two_product_rows": 89372
+          },
+          "selected_headroom_histogram": {
+            "0": 29,
+            "1": 1799,
+            "2": 217,
+            "3": 3,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 30968,
+            "issued_vectors": 162040,
+            "software_integer_matmul_calls": 3612,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 3963904,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 100104,
+            "actual_two_product_rows": 30968
+          },
+          "selected_headroom_histogram": {
+            "0": 135,
+            "1": 1564,
+            "2": 348,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.2.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 91084,
+            "issued_vectors": 222156,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 11658752,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 39988,
+            "actual_two_product_rows": 91084
+          },
+          "selected_headroom_histogram": {
+            "0": 107,
+            "1": 1434,
+            "2": 507,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv1",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 36364,
+            "issued_vectors": 167436,
+            "software_integer_matmul_calls": 3896,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 4654592,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 94708,
+            "actual_two_product_rows": 36364
+          },
+          "selected_headroom_histogram": {
+            "0": 129,
+            "1": 1530,
+            "2": 388,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        },
+        {
+          "layer": "up_blocks.2.3.conv2",
+          "input_shape": [
+            1,
+            512,
+            64,
+            64
+          ],
+          "work": {
+            "low_vectors": 131072,
+            "high_vectors": 82324,
+            "issued_vectors": 213396,
+            "software_integer_matmul_calls": 4096,
+            "zero_coordinate_rows": 0,
+            "zero_weight_coordinate_rows": 0,
+            "merged_coordinate_vectors": 131072,
+            "paired_merge_scalar_additions": 10537472,
+            "scalar_inverse_additions": 27262976,
+            "peak_oracle_lhs_bytes": 16384,
+            "peak_oracle_rhs_bytes": 32768,
+            "peak_oracle_column_product_bytes": 131072,
+            "peak_oracle_six_plane_bytes": 196608,
+            "prepared_bank_payload_bytes": 16842752,
+            "actual_zero_product_rows": 0,
+            "actual_one_product_rows": 48748,
+            "actual_two_product_rows": 82324
+          },
+          "selected_headroom_histogram": {
+            "0": 96,
+            "1": 1802,
+            "2": 150,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "source_windows": 2048,
+          "producer_cells_in_patch_grid": 36864,
+          "distinct_input_pixel128_cells": 16384,
+          "distinct_input_values": 2097152
+        }
+      ],
+      "maximum_rss_kib": 1417280,
+      "vector_reduction_from_h6": 0.07367774671557614,
+      "dominated_on_vectors_and_image_mse": false,
+      "dominating_variants": []
+    },
+    {
+      "report": "results/cpu-sana-h0-quality128-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          14,
+          14
+        ],
+        "latent_size": 4,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            4,
+            4
+          ],
+          "sha256": "1190d826c6a46630d41f5901c9b1cc4c3cff2bd09f23fac67f78b8ce60c02426"
+        }
+      },
+      "variant": "fixed-h0",
+      "observer": "fixed",
+      "quality": {
+        "raw_relative_l2": 0.003886958051031227,
+        "raw_mse": 9.411691877709737e-06,
+        "raw_max_abs": 0.0390625,
+        "image_mse": 2.758422245581945e-06,
+        "image_psnr_db": 55.5933925342842
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          128,
+          128
+        ],
+        "sha256": "2031ee2e149b14fe691ed1e4ebe97c62eff96dd86d70f30db855824d39374705"
+      },
+      "issued_vectors": 215060,
+      "two_product_rows": 18452,
+      "vector_reduction_from_h6": 0.25503318507433737,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-h0-quality256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "variant": "fixed-h0",
+      "observer": "fixed",
+      "quality": {
+        "raw_relative_l2": 0.004241709827761505,
+        "raw_mse": 9.601824684374389e-06,
+        "raw_max_abs": 0.21875,
+        "image_mse": 2.840495047469934e-06,
+        "image_psnr_db": 55.466059635979015
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "a5cf6b8312316ee82a52fad2ad593423d2de319f38681e73e8dfbd62bf69116a"
+      },
+      "issued_vectors": 857360,
+      "two_product_rows": 70928,
+      "vector_reduction_from_h6": 0.30562844610310935,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-h0-quality256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "variant": "fixed-h0",
+      "observer": "fixed",
+      "quality": {
+        "raw_relative_l2": 0.018404552701910597,
+        "raw_mse": 7.199773015887399e-05,
+        "raw_max_abs": 0.2060546875,
+        "image_mse": 1.927298338462909e-05,
+        "image_psnr_db": 47.1505105300441
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "62882536a5b3118ab60451653444b751dd6718c63dc758814cd21842df148b69"
+      },
+      "issued_vectors": 875612,
+      "two_product_rows": 89180,
+      "vector_reduction_from_h6": 0.29252621883231256,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-h1-quality128-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          14,
+          14
+        ],
+        "latent_size": 4,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            4,
+            4
+          ],
+          "sha256": "1190d826c6a46630d41f5901c9b1cc4c3cff2bd09f23fac67f78b8ce60c02426"
+        }
+      },
+      "variant": "fixed-h1",
+      "observer": "fixed",
+      "quality": {
+        "raw_relative_l2": 0.0030019245827054637,
+        "raw_mse": 5.613678646555516e-06,
+        "raw_max_abs": 0.03125,
+        "image_mse": 1.7647010584672291e-06,
+        "image_psnr_db": 57.53328853819504
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          128,
+          128
+        ],
+        "sha256": "ae05ccd380e5c92e2277b8c0052f391051c288bf60e56c157836f81c528b30d6"
+      },
+      "issued_vectors": 260932,
+      "two_product_rows": 64324,
+      "vector_reduction_from_h6": 0.09613279572127309,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-h1-quality256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "variant": "fixed-h1",
+      "observer": "fixed",
+      "quality": {
+        "raw_relative_l2": 0.0031243801422733645,
+        "raw_mse": 5.2095426632322515e-06,
+        "raw_max_abs": 0.0859375,
+        "image_mse": 1.6782432794570923e-06,
+        "image_psnr_db": 57.751450832763915
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "88b0dc0dd8ca7f468b46b0ead2ada10d863ded0fa6ea636019551805b47f8b66"
+      },
+      "issued_vectors": 1071516,
+      "two_product_rows": 285084,
+      "vector_reduction_from_h6": 0.13218457830388552,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-h1-quality256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "variant": "fixed-h1",
+      "observer": "fixed",
+      "quality": {
+        "raw_relative_l2": 0.012082992721842937,
+        "raw_mse": 3.103253820147329e-05,
+        "raw_max_abs": 0.113037109375,
+        "image_mse": 8.946459274739027e-06,
+        "image_psnr_db": 50.48348810683258
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "e7ca67938bc565b80af622e501a695667acaae92f2f026c4ef618548e0e592cf"
+      },
+      "issued_vectors": 1110060,
+      "two_product_rows": 323628,
+      "vector_reduction_from_h6": 0.10309778129696368,
+      "dominated_on_vectors_and_image_mse": false,
+      "dominating_variants": []
+    },
+    {
+      "report": "results/cpu-sana-h2-quality128-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          14,
+          14
+        ],
+        "latent_size": 4,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            4,
+            4
+          ],
+          "sha256": "1190d826c6a46630d41f5901c9b1cc4c3cff2bd09f23fac67f78b8ce60c02426"
+        }
+      },
+      "variant": "fixed-h2",
+      "observer": "fixed",
+      "quality": {
+        "raw_relative_l2": 0.0029971316203779605,
+        "raw_mse": 5.595767023561716e-06,
+        "raw_max_abs": 0.03125,
+        "image_mse": 1.7504207789897919e-06,
+        "image_psnr_db": 57.56857539869604
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          128,
+          128
+        ],
+        "sha256": "86dc794a7e82a8729bbd4889fe9d9eb4ea2e2e338a6e8e98d3a6ef3d790eaffc"
+      },
+      "issued_vectors": 284376,
+      "two_product_rows": 87768,
+      "vector_reduction_from_h6": 0.014922891466101373,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-h2-quality256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "variant": "fixed-h2",
+      "observer": "fixed",
+      "quality": {
+        "raw_relative_l2": 0.003117105628978031,
+        "raw_mse": 5.185312084451253e-06,
+        "raw_max_abs": 0.1484375,
+        "image_mse": 1.6699583890537422e-06,
+        "image_psnr_db": 57.77294350187441
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "00b225c6e4661ca0f61ed88e676e26876ebbcae5b26d7db5fe15b41d909a49f9"
+      },
+      "issued_vectors": 1182212,
+      "two_product_rows": 395780,
+      "vector_reduction_from_h6": 0.04253244439261117,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "energy-log-p5",
+        "exponent-only-p5",
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-h2-quality256-condition1-20261206/report.json",
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "variant": "fixed-h2",
+      "observer": "fixed",
+      "quality": {
+        "raw_relative_l2": 0.012188758102177321,
+        "raw_mse": 3.1578186633223356e-05,
+        "raw_max_abs": 0.107421875,
+        "image_mse": 9.068443129460016e-06,
+        "image_psnr_db": 50.4246726622779
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "86d5c3b1af3a895e2b09e08f85d93f7021ecc54707edca93b4d502bddf669217"
+      },
+      "issued_vectors": 1232968,
+      "two_product_rows": 446536,
+      "vector_reduction_from_h6": 0.0037910249987880285,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "exponent-only-p5",
+        "l1-log-p5",
+        "fixed-h1"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-h3-quality256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "variant": "fixed-h3",
+      "observer": "fixed",
+      "quality": {
+        "raw_relative_l2": 0.0032007581458821143,
+        "raw_mse": 5.467358854794462e-06,
+        "raw_max_abs": 0.18359375,
+        "image_mse": 1.7389538697898388e-06,
+        "image_psnr_db": 57.597119386191665
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "a75ff5bcaa844b66882309124490da15e370dfef8db267ff8e210170ad71e658"
+      },
+      "issued_vectors": 1234620,
+      "two_product_rows": 448188,
+      "vector_reduction_from_h6": 8.746865706454887e-05,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "energy-log-p5",
+        "exponent-only-p4",
+        "exponent-only-p5",
+        "l1-log-p4",
+        "fixed-h1",
+        "fixed-h2",
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-h4-quality256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "variant": "fixed-h4",
+      "observer": "fixed",
+      "quality": {
+        "raw_relative_l2": 0.0031987204200184566,
+        "raw_mse": 5.460399608485454e-06,
+        "raw_max_abs": 0.1796875,
+        "image_mse": 1.7368971991042297e-06,
+        "image_psnr_db": 57.602258851700334
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "86e382532d95010b6601b08840bf83ad82ba4095544762edcc6d499a5f6ee55d"
+      },
+      "issued_vectors": 1234728,
+      "two_product_rows": 448296,
+      "vector_reduction_from_h6": 0.0,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "energy-log-p5",
+        "exponent-only-p4",
+        "exponent-only-p5",
+        "l1-log-p4",
+        "fixed-h1",
+        "fixed-h2",
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-h5-quality256-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "variant": "fixed-h5",
+      "observer": "fixed",
+      "quality": {
+        "raw_relative_l2": 0.00319867089767822,
+        "raw_mse": 5.460230534831939e-06,
+        "raw_max_abs": 0.1796875,
+        "image_mse": 1.7372270425160725e-06,
+        "image_psnr_db": 57.60143418819308
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "9583c1b61c41c7988975e2aea13c4dcba60b260897b8fa77929e5543a7198563"
+      },
+      "issued_vectors": 1234728,
+      "two_product_rows": 448296,
+      "vector_reduction_from_h6": 0.0,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "energy-log-p5",
+        "exponent-only-p4",
+        "exponent-only-p5",
+        "l1-log-p4",
+        "fixed-h1",
+        "fixed-h2",
+        "fixed-h4",
+        "raw-post8"
+      ]
+    },
+    {
+      "report": "results/cpu-sana-source-stats128-20261206/report.json",
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          14,
+          14
+        ],
+        "latent_size": 4,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            4,
+            4
+          ],
+          "sha256": "1190d826c6a46630d41f5901c9b1cc4c3cff2bd09f23fac67f78b8ce60c02426"
+        }
+      },
+      "variant": "fixed-h6",
+      "observer": "fixed",
+      "quality": {
+        "raw_relative_l2": 0.0030226468601852762,
+        "raw_mse": 5.691448563841671e-06,
+        "raw_max_abs": 0.03125,
+        "image_mse": 1.773471012711525e-06,
+        "image_psnr_db": 57.51175905654014
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          128,
+          128
+        ],
+        "sha256": "fe035c11d73db1ea41fd032f286c3a3137d2eda32d28b5849af3083fe2fa7454"
+      },
+      "issued_vectors": 288684,
+      "two_product_rows": 92076,
+      "vector_reduction_from_h6": 0.0,
+      "dominated_on_vectors_and_image_mse": true,
+      "dominating_variants": [
+        "fixed-h1",
+        "fixed-h2",
+        "raw-post8"
+      ]
+    },
+    {
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "570a6f6b09403d444820f9f7eefdebf46393d60170824d145bc4f53da03c0a8f"
+        }
+      },
+      "variant": "raw-post8",
+      "observer": "raw",
+      "quality": {
+        "raw_relative_l2": 0.002983152423140687,
+        "raw_mse": 4.749225044663858e-06,
+        "raw_max_abs": 0.04296875,
+        "image_mse": 1.572809802989165e-06,
+        "image_psnr_db": 58.03323792638317
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "3e176fb7ed6a43067c719abf194715bfc4affc0e3544bbcc47c1b8bd19e21c44"
+      },
+      "issued_vectors": 786432,
+      "vector_reduction_from_h6": 0.363072676735281,
+      "dominated_on_vectors_and_image_mse": false,
+      "dominating_variants": []
+    },
+    {
+      "crop": {
+        "index": 1,
+        "origin_yx": [
+          12,
+          12
+        ],
+        "latent_size": 8,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            8,
+            8
+          ],
+          "sha256": "52c9ce248645a49b8be08890def15af278991742dd6e3656fb208262670490e1"
+        }
+      },
+      "variant": "raw-post8",
+      "observer": "raw",
+      "quality": {
+        "raw_relative_l2": 0.012487227248984588,
+        "raw_mse": 3.3143647511351216e-05,
+        "raw_max_abs": 0.201171875,
+        "image_mse": 9.494464999685684e-06,
+        "image_psnr_db": 50.225295021465996
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "sha256": "dd46bdc06cb7c7d1da8c5a6e8f75f74dc49b6d6d04e15ce80bb7fe99eb190d2d"
+      },
+      "issued_vectors": 786432,
+      "vector_reduction_from_h6": 0.3645815490522437,
+      "dominated_on_vectors_and_image_mse": false,
+      "dominating_variants": []
+    },
+    {
+      "crop": {
+        "index": 0,
+        "origin_yx": [
+          14,
+          14
+        ],
+        "latent_size": 4,
+        "original_input_shape": [
+          32,
+          32,
+          32
+        ],
+        "input_identity": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            4,
+            4
+          ],
+          "sha256": "1190d826c6a46630d41f5901c9b1cc4c3cff2bd09f23fac67f78b8ce60c02426"
+        }
+      },
+      "variant": "raw-post8",
+      "observer": "raw",
+      "quality": {
+        "raw_relative_l2": 0.002918577968164578,
+        "raw_mse": 5.306285252727591e-06,
+        "raw_max_abs": 0.02734375,
+        "image_mse": 1.6750612606604893e-06,
+        "image_psnr_db": 57.75969305235914
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          1,
+          3,
+          128,
+          128
+        ],
+        "sha256": "a351bac0f52e516e0672feaa78eaf4742b4b5989c13aea5c23dd6483cecdf48a"
+      },
+      "issued_vectors": 196608,
+      "vector_reduction_from_h6": 0.3189508251236647,
+      "dominated_on_vectors_and_image_mse": false,
+      "dominating_variants": []
+    }
+  ],
+  "limitations": [
+    "Observed vector/image-MSE frontier only; frontend/observer/memory/physical transaction costs omitted, so this is not an energy frontier.",
+    "Two reused latent conditions and two cropped resolutions; decoder only, six modified convolutions, not full-generation quality or FID.",
+    "Producer metadata counts include repeated overlapping patch-grid visits; distinct input-cell counts are geometric inventory, not physical access counts."
+  ]
+}
