@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "source_commit": "a126a13d4380cd9400569918a9ac3633025b450c",
+  "working_directory": "tensor-inference-experiments",
+  "commands": [
+    ".venv/bin/python scripts/probe_sparse_sign_extension.py --source results/opportunistic-precision-20261206/report.json --audit results/opportunistic-precision-audit-20261206/report.json --output results/sparse-sign-extension-20261206",
+    ".venv/bin/python scripts/audit_sparse_sign_extension.py --source results/sparse-sign-extension-20261206/report.json --output results/sparse-sign-extension-audit-20261206"
+  ],
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2"
+  },
+  "resource_limits": {
+    "MemoryMax": "1800M",
+    "MemoryHigh": "1500M",
+    "MemorySwapMax": "0",
+    "CPUQuota": "200%"
+  },
+  "inputs": "Existing frozen capture/W8 inputs and restored parent statistics; no checkpoint or operand copies archived.",
+  "limits": "Bounded integer correctness, actual packet bytes and conditional work/transport counts; not measured target cycles, energy, area or full-network quality."
+}
