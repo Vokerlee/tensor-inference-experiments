@@ -1,5 +1,14 @@
 # DINOv3 ViT-S
 
+[Integer projection task and result-width observations](../../reports/2026-12-06-dinov3-integer-feature-task.md)
+test all 48 linears on 100 existing CIFAR100 queries with the fixed BF16 gallery
+and a current CPU FP32 query reference. Integer-microfactor FP4 gives 70 correct
+versus 71 native, but changes 23 native predictions. Its source layout is close
+to strong POT5 while raw integer partials are wider. Full-layer result payloads
+fit 2 MiB at this resolution; compression must face a legal local-retention
+baseline. Complete outputs, per-layer histograms and independent audits remain
+available; no physical energy or native INT4 speedup is measured.
+
 2025 vision feature backbone; axial position handling and transformer projection/MLP products. The pinned checkpoint returns384-dimensional global descriptors, with no classifier head.
 
 - Source: [paper](https://arxiv.org/abs/2508.10104v1).
