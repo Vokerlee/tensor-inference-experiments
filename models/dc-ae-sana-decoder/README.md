@@ -621,3 +621,20 @@ weights only32 times; source recoding reduces programming events rather than
 eliminating those same reloads. Additional digit ports, quantizer implementation,
 output-panel blocking and direct filling remain decisive controls. No energy or
 new complete-model quality result is inferred from these counts.
+
+## Headroom and sparse HIGH activations —6 December
+
+The [source-headroom screen](../../reports/2026-12-06-adaptive-headroom.md)
+retains all4,864 window/K256 decisions over the same48 captures. Reducing h6 to
+h0 changes actual panel-weighted matrix vectors from172771/177542 to
+118952/119043, but source errors are layer-dependent: input0's early
+`up_blocks.4.0.conv` rises from0.0244 to0.0486. Pooled source errors hide this.
+The compact two-byte certificate has only2.22%/3.08% eligible-work reduction at
+4% tolerance, with361/300 original-BF16 fallback windows still unpriced.
+
+At unchanged h6, one-nonzero HIGH activation rows account for13633/12097 matrix
+vectors. Their actual HIGH magnitudes never exceed two in these samples. This
+permits a hypothetical sign/shift/add vector correction using cached W8 rows,
+unlike the earlier sparse HIGH-weight ELL path. All per-window degrees and
+maxima are saved. Correction execution, VPU/bank service, operator output and
+changed-network quality remain unverified; these counts do not measure energy.
