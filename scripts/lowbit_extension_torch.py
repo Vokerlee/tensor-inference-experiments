@@ -10,12 +10,12 @@ from lowbit_extension import encode
 
 
 @torch.inference_mode()
-def linear(values, weights, bias, policy):
+def linear(values, weights, bias, policy, *, encoder=encode):
     if values.device.type != "cpu" or values.dtype != torch.float32 or values.ndim < 2:
         raise ValueError("CPU FP32 Linear operands required")
     shape = values.shape
     rows = values.detach().numpy().reshape(-1, shape[-1])
-    encoded = encode(rows, outputs=weights.outputs, policy=policy)
+    encoded = encoder(rows, outputs=weights.outputs, policy=policy)
     output = integer_linear(encoded.codes, encoded.exponents, weights)
     if bias is not None:
         output = output + bias
@@ -39,14 +39,16 @@ def linear(values, weights, bias, policy):
 
 
 @contextmanager
-def changed_linears(layers, bank, policy, records):
+def changed_linears(layers, bank, policy, records, *, encoder=encode):
     if set(layers) != set(bank):
         raise ValueError("integer bank must exactly cover selected layers")
     originals = {name: layer.forward for name, layer in layers.items()}
 
     def replace(name, layer):
         def forward(values):
-            output, counts = linear(values, bank[name], layer.bias, policy)
+            output, counts = linear(
+                values, bank[name], layer.bias, policy, encoder=encoder
+            )
             row = records.setdefault(name, dict(calls=0))
             row["calls"] += 1
             for key, value in counts.items():

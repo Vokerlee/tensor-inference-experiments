@@ -1,4 +1,5 @@
 from pathlib import Path
+from dataclasses import replace
 import sys
 
 import numpy as np
@@ -9,6 +10,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from cpu_int8_matrix import prepare_weights
 from lowbit_extension import encode
 from lowbit_extension_torch import changed_linears, linear
+
+
+def test_injected_encoder_changes_the_actual_receiving_product():
+    weights = prepare_weights(
+        np.ones((5, 1, 256), np.int8), np.ones((5, 1), np.float32)
+    )
+
+    def opposite(values, **kwargs):
+        encoded = encode(values, **kwargs)
+        return replace(encoded, codes=-encoded.codes)
+
+    values = torch.ones((1, 256))
+    actual, _ = linear(values, weights, None, "uniform5", encoder=opposite)
+    np.testing.assert_array_equal(actual.numpy(), -256)
 
 
 @pytest.mark.parametrize(
