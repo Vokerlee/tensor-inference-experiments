@@ -1,0 +1,3013 @@
+{
+  "expanded_sha256": "2c7e9927877151af8cbde98a0371112ac3cda7b12f00617ce9691bb2ad2c52c9",
+  "virtual_sha256": "1411883ec40a1bf4751fb6eead48864a38d2b5dba17c6f5895fc0d1c61a34755",
+  "selection": "contexts, then source reads, then backing weight bytes, argument bytes, tile dimensions; not energy",
+  "scope": "five nearest2 contracts, all source/loop/weight/im2col policies, MRU, producer pixel128",
+  "verdicts": {
+    "equal": 120
+  },
+  "comparisons": [
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "retained",
+        "cohort",
+        "padded",
+        0
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "retained",
+        "cohort",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "retained",
+        "cohort",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "retained",
+        "cohort",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "retained",
+        "cohort",
+        "live",
+        0
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "retained",
+        "cohort",
+        "live",
+        131072
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "retained",
+        "panel",
+        "padded",
+        0
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "retained",
+        "panel",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "retained",
+        "panel",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "retained",
+        "panel",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "retained",
+        "panel",
+        "live",
+        0
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "retained",
+        "panel",
+        "live",
+        131072
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "stripe",
+        "cohort",
+        "padded",
+        0
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "stripe",
+        "cohort",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "stripe",
+        "cohort",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "stripe",
+        "cohort",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "stripe",
+        "cohort",
+        "live",
+        0
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "stripe",
+        "cohort",
+        "live",
+        131072
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "stripe",
+        "panel",
+        "padded",
+        0
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "stripe",
+        "panel",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "stripe",
+        "panel",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "stripe",
+        "panel",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "stripe",
+        "panel",
+        "live",
+        0
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h64-w64-c1024-n1024-maskb0bb",
+        "stripe",
+        "panel",
+        "live",
+        131072
+      ],
+      "raw_contexts": 576,
+      "producer_contexts": 576,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "retained",
+        "cohort",
+        "padded",
+        0
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "retained",
+        "cohort",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "retained",
+        "cohort",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "retained",
+        "cohort",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "retained",
+        "cohort",
+        "live",
+        0
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "retained",
+        "cohort",
+        "live",
+        131072
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "retained",
+        "panel",
+        "padded",
+        0
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "retained",
+        "panel",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "retained",
+        "panel",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "retained",
+        "panel",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "retained",
+        "panel",
+        "live",
+        0
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "retained",
+        "panel",
+        "live",
+        131072
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "stripe",
+        "cohort",
+        "padded",
+        0
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "stripe",
+        "cohort",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "stripe",
+        "cohort",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "stripe",
+        "cohort",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "stripe",
+        "cohort",
+        "live",
+        0
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "stripe",
+        "cohort",
+        "live",
+        131072
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "stripe",
+        "panel",
+        "padded",
+        0
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "stripe",
+        "panel",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "stripe",
+        "panel",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "stripe",
+        "panel",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "stripe",
+        "panel",
+        "live",
+        0
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h128-w128-c1024-n512-maskb0bb",
+        "stripe",
+        "panel",
+        "live",
+        131072
+      ],
+      "raw_contexts": 1008,
+      "producer_contexts": 1008,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "retained",
+        "cohort",
+        "padded",
+        0
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "retained",
+        "cohort",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "retained",
+        "cohort",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "retained",
+        "cohort",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "retained",
+        "cohort",
+        "live",
+        0
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "retained",
+        "cohort",
+        "live",
+        131072
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "retained",
+        "panel",
+        "padded",
+        0
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "retained",
+        "panel",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "retained",
+        "panel",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "retained",
+        "panel",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "retained",
+        "panel",
+        "live",
+        0
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "retained",
+        "panel",
+        "live",
+        131072
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "stripe",
+        "cohort",
+        "padded",
+        0
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "stripe",
+        "cohort",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "stripe",
+        "cohort",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "stripe",
+        "cohort",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "stripe",
+        "cohort",
+        "live",
+        0
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "stripe",
+        "cohort",
+        "live",
+        131072
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "stripe",
+        "panel",
+        "padded",
+        0
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "stripe",
+        "panel",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "stripe",
+        "panel",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "stripe",
+        "panel",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "stripe",
+        "panel",
+        "live",
+        0
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h256-w256-c512-n512-maskb0bb",
+        "stripe",
+        "panel",
+        "live",
+        131072
+      ],
+      "raw_contexts": 1800,
+      "producer_contexts": 1800,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "retained",
+        "cohort",
+        "padded",
+        0
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "retained",
+        "cohort",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "retained",
+        "cohort",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "retained",
+        "cohort",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "retained",
+        "cohort",
+        "live",
+        0
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "retained",
+        "cohort",
+        "live",
+        131072
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "retained",
+        "panel",
+        "padded",
+        0
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "retained",
+        "panel",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "retained",
+        "panel",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "retained",
+        "panel",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "retained",
+        "panel",
+        "live",
+        0
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "retained",
+        "panel",
+        "live",
+        131072
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "stripe",
+        "cohort",
+        "padded",
+        0
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "stripe",
+        "cohort",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "stripe",
+        "cohort",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "stripe",
+        "cohort",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "stripe",
+        "cohort",
+        "live",
+        0
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "stripe",
+        "cohort",
+        "live",
+        131072
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "stripe",
+        "panel",
+        "padded",
+        0
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "stripe",
+        "panel",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "stripe",
+        "panel",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "stripe",
+        "panel",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "stripe",
+        "panel",
+        "live",
+        0
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h512-w512-c512-n256-maskb0bb",
+        "stripe",
+        "panel",
+        "live",
+        131072
+      ],
+      "raw_contexts": 3600,
+      "producer_contexts": 3600,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "retained",
+        "cohort",
+        "padded",
+        0
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "retained",
+        "cohort",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "retained",
+        "cohort",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "retained",
+        "cohort",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "retained",
+        "cohort",
+        "live",
+        0
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "retained",
+        "cohort",
+        "live",
+        131072
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "retained",
+        "panel",
+        "padded",
+        0
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "retained",
+        "panel",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "retained",
+        "panel",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "retained",
+        "panel",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "retained",
+        "panel",
+        "live",
+        0
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "retained",
+        "panel",
+        "live",
+        131072
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "stripe",
+        "cohort",
+        "padded",
+        0
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "stripe",
+        "cohort",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "stripe",
+        "cohort",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "stripe",
+        "cohort",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "stripe",
+        "cohort",
+        "live",
+        0
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "stripe",
+        "cohort",
+        "live",
+        131072
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "stripe",
+        "panel",
+        "padded",
+        0
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "stripe",
+        "panel",
+        "padded",
+        131072
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "stripe",
+        "panel",
+        "compact-expanded",
+        0
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "stripe",
+        "panel",
+        "compact-expanded",
+        131072
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "stripe",
+        "panel",
+        "live",
+        0
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    },
+    {
+      "policy_key": [
+        "h1024-w1024-c256-n128-maskb0bb",
+        "stripe",
+        "panel",
+        "live",
+        131072
+      ],
+      "raw_contexts": 3591,
+      "producer_contexts": 3591,
+      "verdict": "equal"
+    }
+  ],
+  "selected": [
+    {
+      "ownership": "expanded",
+      "contract": "h64-w64-c1024-n1024-maskb0bb",
+      "mode": "raw-column",
+      "selected": {
+        "cohorts": 6,
+        "windows": 176,
+        "cache_slots": 8,
+        "weight_fetches": 1688,
+        "array_context_activations": 1728,
+        "array_program_code_bytes": 56623104,
+        "general_source_bytes": 9191424,
+        "general_weight_code_bytes": 55312384,
+        "general_weight_scale_bytes": 864256,
+        "argument_reserved_bytes": 2079552,
+        "result_reserved_bytes": 545280,
+        "frontend_scalar_additions": 176160768,
+        "frontend_source_code_value_bytes": 402653184,
+        "frontend_retained_write_bytes": 75497472,
+        "frontend_retained_read_bytes": 75497472
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 6,
+        "windows": 176,
+        "cache_slots": 8,
+        "weight_fetches": 1688,
+        "array_context_activations": 1728,
+        "array_program_code_bytes": 56623104,
+        "general_source_bytes": 9191424,
+        "general_weight_code_bytes": 55312384,
+        "general_weight_scale_bytes": 864256,
+        "argument_reserved_bytes": 2079552,
+        "result_reserved_bytes": 545280,
+        "frontend_scalar_additions": 176160768,
+        "frontend_source_code_value_bytes": 402653184,
+        "frontend_retained_write_bytes": 75497472,
+        "frontend_retained_read_bytes": 75497472
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h64-w64-c1024-n1024-maskb0bb",
+      "mode": "raw-stream",
+      "selected": {
+        "cohorts": 6,
+        "windows": 176,
+        "cache_slots": 14,
+        "weight_fetches": 1658,
+        "array_context_activations": 1728,
+        "array_program_code_bytes": 56623104,
+        "general_source_bytes": 9191424,
+        "general_weight_code_bytes": 54329344,
+        "general_weight_scale_bytes": 848896,
+        "argument_reserved_bytes": 2095168,
+        "result_reserved_bytes": 545280,
+        "frontend_scalar_additions": 226492416,
+        "frontend_source_code_value_bytes": 603979776,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 6,
+        "windows": 176,
+        "cache_slots": 14,
+        "weight_fetches": 1658,
+        "array_context_activations": 1728,
+        "array_program_code_bytes": 56623104,
+        "general_source_bytes": 9191424,
+        "general_weight_code_bytes": 54329344,
+        "general_weight_scale_bytes": 848896,
+        "argument_reserved_bytes": 2095168,
+        "result_reserved_bytes": 545280,
+        "frontend_scalar_additions": 226492416,
+        "frontend_source_code_value_bytes": 603979776,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h64-w64-c1024-n1024-maskb0bb",
+      "mode": "producer-stream",
+      "selected": {
+        "cohorts": 3,
+        "windows": 352,
+        "cache_slots": 14,
+        "weight_fetches": 836,
+        "array_context_activations": 864,
+        "array_program_code_bytes": 28311552,
+        "general_source_bytes": 4526080,
+        "general_weight_code_bytes": 27394048,
+        "general_weight_scale_bytes": 428032,
+        "argument_reserved_bytes": 2070912,
+        "result_reserved_bytes": 1086464,
+        "frontend_scalar_additions": 226492416,
+        "frontend_source_code_value_bytes": 301989888,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 3,
+        "windows": 352,
+        "cache_slots": 14,
+        "weight_fetches": 836,
+        "array_context_activations": 864,
+        "array_program_code_bytes": 28311552,
+        "general_source_bytes": 4526080,
+        "general_weight_code_bytes": 27394048,
+        "general_weight_scale_bytes": 428032,
+        "argument_reserved_bytes": 2070912,
+        "result_reserved_bytes": 1086464,
+        "frontend_scalar_additions": 226492416,
+        "frontend_source_code_value_bytes": 301989888,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h64-w64-c1024-n1024-maskb0bb",
+      "mode": "producer-column",
+      "selected": {
+        "cohorts": 4,
+        "windows": 256,
+        "cache_slots": 13,
+        "weight_fetches": 1113,
+        "array_context_activations": 1152,
+        "array_program_code_bytes": 37748736,
+        "general_source_bytes": 4530240,
+        "general_weight_code_bytes": 36470784,
+        "general_weight_scale_bytes": 569856,
+        "argument_reserved_bytes": 2096128,
+        "result_reserved_bytes": 791552,
+        "frontend_scalar_additions": 176160768,
+        "frontend_source_code_value_bytes": 201326592,
+        "frontend_retained_write_bytes": 201326592,
+        "frontend_retained_read_bytes": 301989888
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 4,
+        "windows": 256,
+        "cache_slots": 13,
+        "weight_fetches": 1113,
+        "array_context_activations": 1152,
+        "array_program_code_bytes": 37748736,
+        "general_source_bytes": 4530240,
+        "general_weight_code_bytes": 36470784,
+        "general_weight_scale_bytes": 569856,
+        "argument_reserved_bytes": 2096128,
+        "result_reserved_bytes": 791552,
+        "frontend_scalar_additions": 176160768,
+        "frontend_source_code_value_bytes": 201326592,
+        "frontend_retained_write_bytes": 201326592,
+        "frontend_retained_read_bytes": 301989888
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h128-w128-c1024-n512-maskb0bb",
+      "mode": "raw-column",
+      "selected": {
+        "cohorts": 24,
+        "windows": 176,
+        "cache_slots": 7,
+        "weight_fetches": 3312,
+        "array_context_activations": 3456,
+        "array_program_code_bytes": 113246208,
+        "general_source_bytes": 37871616,
+        "general_weight_code_bytes": 108527616,
+        "general_weight_scale_bytes": 1695744,
+        "argument_reserved_bytes": 2095424,
+        "result_reserved_bytes": 545280,
+        "frontend_scalar_additions": 352321536,
+        "frontend_source_code_value_bytes": 805306368,
+        "frontend_retained_write_bytes": 150994944,
+        "frontend_retained_read_bytes": 150994944
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 24,
+        "windows": 176,
+        "cache_slots": 7,
+        "weight_fetches": 3312,
+        "array_context_activations": 3456,
+        "array_program_code_bytes": 113246208,
+        "general_source_bytes": 37871616,
+        "general_weight_code_bytes": 108527616,
+        "general_weight_scale_bytes": 1695744,
+        "argument_reserved_bytes": 2095424,
+        "result_reserved_bytes": 545280,
+        "frontend_scalar_additions": 352321536,
+        "frontend_source_code_value_bytes": 805306368,
+        "frontend_retained_write_bytes": 150994944,
+        "frontend_retained_read_bytes": 150994944
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h128-w128-c1024-n512-maskb0bb",
+      "mode": "raw-stream",
+      "selected": {
+        "cohorts": 20,
+        "windows": 208,
+        "cache_slots": 4,
+        "weight_fetches": 2820,
+        "array_context_activations": 2880,
+        "array_program_code_bytes": 94371840,
+        "general_source_bytes": 37322752,
+        "general_weight_code_bytes": 92405760,
+        "general_weight_scale_bytes": 1443840,
+        "argument_reserved_bytes": 2090112,
+        "result_reserved_bytes": 643584,
+        "frontend_scalar_additions": 452984832,
+        "frontend_source_code_value_bytes": 1207959552,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 20,
+        "windows": 208,
+        "cache_slots": 4,
+        "weight_fetches": 2820,
+        "array_context_activations": 2880,
+        "array_program_code_bytes": 94371840,
+        "general_source_bytes": 37322752,
+        "general_weight_code_bytes": 92405760,
+        "general_weight_scale_bytes": 1443840,
+        "argument_reserved_bytes": 2090112,
+        "result_reserved_bytes": 643584,
+        "frontend_scalar_additions": 452984832,
+        "frontend_source_code_value_bytes": 1207959552,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h128-w128-c1024-n512-maskb0bb",
+      "mode": "producer-stream",
+      "selected": {
+        "cohorts": 10,
+        "windows": 416,
+        "cache_slots": 5,
+        "weight_fetches": 1400,
+        "array_context_activations": 1440,
+        "array_program_code_bytes": 47185920,
+        "general_source_bytes": 18387200,
+        "general_weight_code_bytes": 45875200,
+        "general_weight_scale_bytes": 716800,
+        "argument_reserved_bytes": 2066944,
+        "result_reserved_bytes": 1283072,
+        "frontend_scalar_additions": 452984832,
+        "frontend_source_code_value_bytes": 603979776,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 10,
+        "windows": 416,
+        "cache_slots": 5,
+        "weight_fetches": 1400,
+        "array_context_activations": 1440,
+        "array_program_code_bytes": 47185920,
+        "general_source_bytes": 18387200,
+        "general_weight_code_bytes": 45875200,
+        "general_weight_scale_bytes": 716800,
+        "argument_reserved_bytes": 2066944,
+        "result_reserved_bytes": 1283072,
+        "frontend_scalar_additions": 452984832,
+        "frontend_source_code_value_bytes": 603979776,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h128-w128-c1024-n512-maskb0bb",
+      "mode": "producer-column",
+      "selected": {
+        "cohorts": 15,
+        "windows": 286,
+        "cache_slots": 4,
+        "weight_fetches": 2115,
+        "array_context_activations": 2160,
+        "array_program_code_bytes": 70778880,
+        "general_source_bytes": 18670080,
+        "general_weight_code_bytes": 69304320,
+        "general_weight_scale_bytes": 1082880,
+        "argument_reserved_bytes": 2065088,
+        "result_reserved_bytes": 883712,
+        "frontend_scalar_additions": 352321536,
+        "frontend_source_code_value_bytes": 402653184,
+        "frontend_retained_write_bytes": 402653184,
+        "frontend_retained_read_bytes": 603979776
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 15,
+        "windows": 286,
+        "cache_slots": 4,
+        "weight_fetches": 2115,
+        "array_context_activations": 2160,
+        "array_program_code_bytes": 70778880,
+        "general_source_bytes": 18670080,
+        "general_weight_code_bytes": 69304320,
+        "general_weight_scale_bytes": 1082880,
+        "argument_reserved_bytes": 2065088,
+        "result_reserved_bytes": 883712,
+        "frontend_scalar_additions": 352321536,
+        "frontend_source_code_value_bytes": 402653184,
+        "frontend_retained_write_bytes": 402653184,
+        "frontend_retained_read_bytes": 603979776
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h256-w256-c512-n512-maskb0bb",
+      "mode": "raw-column",
+      "selected": {
+        "cohorts": 48,
+        "windows": 352,
+        "cache_slots": 3,
+        "weight_fetches": 3360,
+        "array_context_activations": 3456,
+        "array_program_code_bytes": 113246208,
+        "general_source_bytes": 73543680,
+        "general_weight_code_bytes": 110100480,
+        "general_weight_scale_bytes": 1720320,
+        "argument_reserved_bytes": 2075712,
+        "result_reserved_bytes": 1085952,
+        "frontend_scalar_additions": 704643072,
+        "frontend_source_code_value_bytes": 1610612736,
+        "frontend_retained_write_bytes": 301989888,
+        "frontend_retained_read_bytes": 301989888
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 48,
+        "windows": 352,
+        "cache_slots": 3,
+        "weight_fetches": 3360,
+        "array_context_activations": 3456,
+        "array_program_code_bytes": 113246208,
+        "general_source_bytes": 73543680,
+        "general_weight_code_bytes": 110100480,
+        "general_weight_scale_bytes": 1720320,
+        "argument_reserved_bytes": 2075712,
+        "result_reserved_bytes": 1085952,
+        "frontend_scalar_additions": 704643072,
+        "frontend_source_code_value_bytes": 1610612736,
+        "frontend_retained_write_bytes": 301989888,
+        "frontend_retained_read_bytes": 301989888
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h256-w256-c512-n512-maskb0bb",
+      "mode": "raw-stream",
+      "selected": {
+        "cohorts": 39,
+        "windows": 430,
+        "cache_slots": 3,
+        "weight_fetches": 2730,
+        "array_context_activations": 2808,
+        "array_program_code_bytes": 92012544,
+        "general_source_bytes": 74547200,
+        "general_weight_code_bytes": 89456640,
+        "general_weight_scale_bytes": 1397760,
+        "argument_reserved_bytes": 2090496,
+        "result_reserved_bytes": 1325568,
+        "frontend_scalar_additions": 905969664,
+        "frontend_source_code_value_bytes": 2415919104,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 40,
+        "windows": 416,
+        "cache_slots": 6,
+        "weight_fetches": 2680,
+        "array_context_activations": 2880,
+        "array_program_code_bytes": 94371840,
+        "general_source_bytes": 72990720,
+        "general_weight_code_bytes": 87818240,
+        "general_weight_scale_bytes": 1372160,
+        "argument_reserved_bytes": 2087872,
+        "result_reserved_bytes": 1282560,
+        "frontend_scalar_additions": 905969664,
+        "frontend_source_code_value_bytes": 2415919104,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h256-w256-c512-n512-maskb0bb",
+      "mode": "producer-stream",
+      "selected": {
+        "cohorts": 25,
+        "windows": 676,
+        "cache_slots": 17,
+        "weight_fetches": 1400,
+        "array_context_activations": 1800,
+        "array_program_code_bytes": 58982400,
+        "general_source_bytes": 36241920,
+        "general_weight_code_bytes": 45875200,
+        "general_weight_scale_bytes": 716800,
+        "argument_reserved_bytes": 2091200,
+        "result_reserved_bytes": 2081792,
+        "frontend_scalar_additions": 905969664,
+        "frontend_source_code_value_bytes": 1207959552,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 25,
+        "windows": 676,
+        "cache_slots": 17,
+        "weight_fetches": 1400,
+        "array_context_activations": 1800,
+        "array_program_code_bytes": 58982400,
+        "general_source_bytes": 36241920,
+        "general_weight_code_bytes": 45875200,
+        "general_weight_scale_bytes": 716800,
+        "argument_reserved_bytes": 2091200,
+        "result_reserved_bytes": 2081792,
+        "frontend_scalar_additions": 905969664,
+        "frontend_source_code_value_bytes": 1207959552,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h256-w256-c512-n512-maskb0bb",
+      "mode": "producer-column",
+      "selected": {
+        "cohorts": 38,
+        "windows": 448,
+        "cache_slots": 2,
+        "weight_fetches": 2698,
+        "array_context_activations": 2736,
+        "array_program_code_bytes": 89653248,
+        "general_source_bytes": 39174720,
+        "general_weight_code_bytes": 88408064,
+        "general_weight_scale_bytes": 1381376,
+        "argument_reserved_bytes": 2064704,
+        "result_reserved_bytes": 1381376,
+        "frontend_scalar_additions": 704643072,
+        "frontend_source_code_value_bytes": 805306368,
+        "frontend_retained_write_bytes": 805306368,
+        "frontend_retained_read_bytes": 1207959552
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 40,
+        "windows": 416,
+        "cache_slots": 8,
+        "weight_fetches": 2600,
+        "array_context_activations": 2880,
+        "array_program_code_bytes": 94371840,
+        "general_source_bytes": 37065600,
+        "general_weight_code_bytes": 85196800,
+        "general_weight_scale_bytes": 1331200,
+        "argument_reserved_bytes": 2080192,
+        "result_reserved_bytes": 1283072,
+        "frontend_scalar_additions": 704643072,
+        "frontend_source_code_value_bytes": 805306368,
+        "frontend_retained_write_bytes": 805306368,
+        "frontend_retained_read_bytes": 1207959552
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h512-w512-c512-n256-maskb0bb",
+      "mode": "raw-column",
+      "selected": {
+        "cohorts": 190,
+        "windows": 364,
+        "cache_slots": 1,
+        "weight_fetches": 6840,
+        "array_context_activations": 6840,
+        "array_program_code_bytes": 224133120,
+        "general_source_bytes": 297410560,
+        "general_weight_code_bytes": 224133120,
+        "general_weight_scale_bytes": 3502080,
+        "argument_reserved_bytes": 2078976,
+        "result_reserved_bytes": 1122816,
+        "frontend_scalar_additions": 1409286144,
+        "frontend_source_code_value_bytes": 3221225472,
+        "frontend_retained_write_bytes": 603979776,
+        "frontend_retained_read_bytes": 603979776
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 464,
+        "windows": 144,
+        "cache_slots": 36,
+        "weight_fetches": 36,
+        "array_context_activations": 16704,
+        "array_program_code_bytes": 547356672,
+        "general_source_bytes": 315244544,
+        "general_weight_code_bytes": 1179648,
+        "general_weight_scale_bytes": 18432,
+        "argument_reserved_bytes": 2052672,
+        "result_reserved_bytes": 446976,
+        "frontend_scalar_additions": 1409286144,
+        "frontend_source_code_value_bytes": 3221225472,
+        "frontend_retained_write_bytes": 603979776,
+        "frontend_retained_read_bytes": 603979776
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h512-w512-c512-n256-maskb0bb",
+      "mode": "raw-stream",
+      "selected": {
+        "cohorts": 152,
+        "windows": 448,
+        "cache_slots": 1,
+        "weight_fetches": 5472,
+        "array_context_activations": 5472,
+        "array_program_code_bytes": 179306496,
+        "general_source_bytes": 295165952,
+        "general_weight_code_bytes": 179306496,
+        "general_weight_scale_bytes": 2801664,
+        "argument_reserved_bytes": 2069056,
+        "result_reserved_bytes": 1380864,
+        "frontend_scalar_additions": 1811939328,
+        "frontend_source_code_value_bytes": 4831838208,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 370,
+        "windows": 182,
+        "cache_slots": 36,
+        "weight_fetches": 36,
+        "array_context_activations": 13320,
+        "array_program_code_bytes": 436469760,
+        "general_source_bytes": 316948480,
+        "general_weight_code_bytes": 1179648,
+        "general_weight_scale_bytes": 18432,
+        "argument_reserved_bytes": 2090304,
+        "result_reserved_bytes": 563712,
+        "frontend_scalar_additions": 1811939328,
+        "frontend_source_code_value_bytes": 4831838208,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h512-w512-c512-n256-maskb0bb",
+      "mode": "producer-stream",
+      "selected": {
+        "cohorts": 100,
+        "windows": 676,
+        "cache_slots": 17,
+        "weight_fetches": 1968,
+        "array_context_activations": 3600,
+        "array_program_code_bytes": 117964800,
+        "general_source_bytes": 146068000,
+        "general_weight_code_bytes": 64487424,
+        "general_weight_scale_bytes": 1007616,
+        "argument_reserved_bytes": 2091200,
+        "result_reserved_bytes": 2081792,
+        "frontend_scalar_additions": 1811939328,
+        "frontend_source_code_value_bytes": 2415919104,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 176,
+        "windows": 384,
+        "cache_slots": 36,
+        "weight_fetches": 36,
+        "array_context_activations": 6336,
+        "array_program_code_bytes": 207618048,
+        "general_source_bytes": 149938880,
+        "general_weight_code_bytes": 1179648,
+        "general_weight_scale_bytes": 18432,
+        "argument_reserved_bytes": 2089984,
+        "result_reserved_bytes": 1184768,
+        "frontend_scalar_additions": 1811939328,
+        "frontend_source_code_value_bytes": 2415919104,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h512-w512-c512-n256-maskb0bb",
+      "mode": "producer-column",
+      "selected": {
+        "cohorts": 144,
+        "windows": 464,
+        "cache_slots": 2,
+        "weight_fetches": 5036,
+        "array_context_activations": 5184,
+        "array_program_code_bytes": 169869312,
+        "general_source_bytes": 148811520,
+        "general_weight_code_bytes": 165019648,
+        "general_weight_scale_bytes": 2578432,
+        "argument_reserved_bytes": 2085120,
+        "result_reserved_bytes": 1430528,
+        "frontend_scalar_additions": 1409286144,
+        "frontend_source_code_value_bytes": 1610612736,
+        "frontend_retained_write_bytes": 1610612736,
+        "frontend_retained_read_bytes": 2415919104
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 338,
+        "windows": 200,
+        "cache_slots": 36,
+        "weight_fetches": 36,
+        "array_context_activations": 12168,
+        "array_program_code_bytes": 398721024,
+        "general_source_bytes": 156640640,
+        "general_weight_code_bytes": 1179648,
+        "general_weight_scale_bytes": 18432,
+        "argument_reserved_bytes": 2094848,
+        "result_reserved_bytes": 619520,
+        "frontend_scalar_additions": 1409286144,
+        "frontend_source_code_value_bytes": 1610612736,
+        "frontend_retained_write_bytes": 1610612736,
+        "frontend_retained_read_bytes": 2415919104
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h1024-w1024-c256-n128-maskb0bb",
+      "mode": "raw-column",
+      "selected": {
+        "cohorts": 432,
+        "windows": 608,
+        "cache_slots": 3,
+        "weight_fetches": 2918,
+        "array_context_activations": 3888,
+        "array_program_code_bytes": 127401984,
+        "general_source_bytes": 580661248,
+        "general_weight_code_bytes": 95617024,
+        "general_weight_scale_bytes": 1494016,
+        "argument_reserved_bytes": 2092096,
+        "result_reserved_bytes": 1872384,
+        "frontend_scalar_additions": 1409286144,
+        "frontend_source_code_value_bytes": 3221225472,
+        "frontend_retained_write_bytes": 603979776,
+        "frontend_retained_read_bytes": 603979776
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 494,
+        "windows": 540,
+        "cache_slots": 9,
+        "weight_fetches": 9,
+        "array_context_activations": 4446,
+        "array_program_code_bytes": 145686528,
+        "general_source_bytes": 582881280,
+        "general_weight_code_bytes": 294912,
+        "general_weight_scale_bytes": 4608,
+        "argument_reserved_bytes": 2073664,
+        "result_reserved_bytes": 1663488,
+        "frontend_scalar_additions": 1409286144,
+        "frontend_source_code_value_bytes": 3221225472,
+        "frontend_retained_write_bytes": 603979776,
+        "frontend_retained_read_bytes": 603979776
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h1024-w1024-c256-n128-maskb0bb",
+      "mode": "raw-stream",
+      "selected": {
+        "cohorts": 399,
+        "windows": 675,
+        "cache_slots": 9,
+        "weight_fetches": 9,
+        "array_context_activations": 3591,
+        "array_program_code_bytes": 117669888,
+        "general_source_bytes": 577454080,
+        "general_weight_code_bytes": 294912,
+        "general_weight_scale_bytes": 4608,
+        "argument_reserved_bytes": 1799744,
+        "result_reserved_bytes": 2078208,
+        "frontend_scalar_additions": 1811939328,
+        "frontend_source_code_value_bytes": 4831838208,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 399,
+        "windows": 675,
+        "cache_slots": 9,
+        "weight_fetches": 9,
+        "array_context_activations": 3591,
+        "array_program_code_bytes": 117669888,
+        "general_source_bytes": 577454080,
+        "general_weight_code_bytes": 294912,
+        "general_weight_scale_bytes": 4608,
+        "argument_reserved_bytes": 1799744,
+        "result_reserved_bytes": 2078208,
+        "frontend_scalar_additions": 1811939328,
+        "frontend_source_code_value_bytes": 4831838208,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h1024-w1024-c256-n128-maskb0bb",
+      "mode": "producer-stream",
+      "selected": {
+        "cohorts": 399,
+        "windows": 675,
+        "cache_slots": 9,
+        "weight_fetches": 9,
+        "array_context_activations": 3591,
+        "array_program_code_bytes": 117669888,
+        "general_source_bytes": 293238400,
+        "general_weight_code_bytes": 294912,
+        "general_weight_scale_bytes": 4608,
+        "argument_reserved_bytes": 1065664,
+        "result_reserved_bytes": 2078720,
+        "frontend_scalar_additions": 1811939328,
+        "frontend_source_code_value_bytes": 2415919104,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 399,
+        "windows": 675,
+        "cache_slots": 9,
+        "weight_fetches": 9,
+        "array_context_activations": 3591,
+        "array_program_code_bytes": 117669888,
+        "general_source_bytes": 293238400,
+        "general_weight_code_bytes": 294912,
+        "general_weight_scale_bytes": 4608,
+        "argument_reserved_bytes": 1065664,
+        "result_reserved_bytes": 2078720,
+        "frontend_scalar_additions": 1811939328,
+        "frontend_source_code_value_bytes": 2415919104,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "expanded",
+      "contract": "h1024-w1024-c256-n128-maskb0bb",
+      "mode": "producer-column",
+      "selected": {
+        "cohorts": 416,
+        "windows": 640,
+        "cache_slots": 1,
+        "weight_fetches": 3744,
+        "array_context_activations": 3744,
+        "array_program_code_bytes": 122683392,
+        "general_source_bytes": 294318960,
+        "general_weight_code_bytes": 122683392,
+        "general_weight_scale_bytes": 1916928,
+        "argument_reserved_bytes": 2072960,
+        "result_reserved_bytes": 1971200,
+        "frontend_scalar_additions": 1409286144,
+        "frontend_source_code_value_bytes": 1610612736,
+        "frontend_retained_write_bytes": 1610612736,
+        "frontend_retained_read_bytes": 2415919104
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 480,
+        "windows": 560,
+        "cache_slots": 9,
+        "weight_fetches": 9,
+        "array_context_activations": 4320,
+        "array_program_code_bytes": 141557760,
+        "general_source_bytes": 297042720,
+        "general_weight_code_bytes": 294912,
+        "general_weight_scale_bytes": 4608,
+        "argument_reserved_bytes": 2090880,
+        "result_reserved_bytes": 1725440,
+        "frontend_scalar_additions": 1409286144,
+        "frontend_source_code_value_bytes": 1610612736,
+        "frontend_retained_write_bytes": 1610612736,
+        "frontend_retained_read_bytes": 2415919104
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h64-w64-c1024-n1024-maskb0bb",
+      "mode": "raw-column",
+      "selected": {
+        "cohorts": 2,
+        "windows": 512,
+        "cache_slots": 13,
+        "weight_fetches": 563,
+        "array_context_activations": 576,
+        "array_program_code_bytes": 18874368,
+        "general_source_bytes": 2228224,
+        "general_weight_code_bytes": 18448384,
+        "general_weight_scale_bytes": 288256,
+        "argument_reserved_bytes": 2087552,
+        "result_reserved_bytes": 1577472,
+        "frontend_scalar_additions": 176160768,
+        "frontend_source_code_value_bytes": 402653184,
+        "frontend_retained_write_bytes": 75497472,
+        "frontend_retained_read_bytes": 75497472
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 2,
+        "windows": 512,
+        "cache_slots": 13,
+        "weight_fetches": 563,
+        "array_context_activations": 576,
+        "array_program_code_bytes": 18874368,
+        "general_source_bytes": 2228224,
+        "general_weight_code_bytes": 18448384,
+        "general_weight_scale_bytes": 288256,
+        "argument_reserved_bytes": 2087552,
+        "result_reserved_bytes": 1577472,
+        "frontend_scalar_additions": 176160768,
+        "frontend_source_code_value_bytes": 402653184,
+        "frontend_retained_write_bytes": 75497472,
+        "frontend_retained_read_bytes": 75497472
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h64-w64-c1024-n1024-maskb0bb",
+      "mode": "raw-stream",
+      "selected": {
+        "cohorts": 2,
+        "windows": 512,
+        "cache_slots": 29,
+        "weight_fetches": 547,
+        "array_context_activations": 576,
+        "array_program_code_bytes": 18874368,
+        "general_source_bytes": 2228224,
+        "general_weight_code_bytes": 17924096,
+        "general_weight_scale_bytes": 280064,
+        "argument_reserved_bytes": 2087936,
+        "result_reserved_bytes": 1577472,
+        "frontend_scalar_additions": 226492416,
+        "frontend_source_code_value_bytes": 603979776,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 2,
+        "windows": 512,
+        "cache_slots": 29,
+        "weight_fetches": 547,
+        "array_context_activations": 576,
+        "array_program_code_bytes": 18874368,
+        "general_source_bytes": 2228224,
+        "general_weight_code_bytes": 17924096,
+        "general_weight_scale_bytes": 280064,
+        "argument_reserved_bytes": 2087936,
+        "result_reserved_bytes": 1577472,
+        "frontend_scalar_additions": 226492416,
+        "frontend_source_code_value_bytes": 603979776,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h64-w64-c1024-n1024-maskb0bb",
+      "mode": "producer-stream",
+      "selected": {
+        "cohorts": 2,
+        "windows": 512,
+        "cache_slots": 45,
+        "weight_fetches": 531,
+        "array_context_activations": 576,
+        "array_program_code_bytes": 18874368,
+        "general_source_bytes": 1131520,
+        "general_weight_code_bytes": 17399808,
+        "general_weight_scale_bytes": 271872,
+        "argument_reserved_bytes": 2071808,
+        "result_reserved_bytes": 1577984,
+        "frontend_scalar_additions": 226492416,
+        "frontend_source_code_value_bytes": 301989888,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 2,
+        "windows": 512,
+        "cache_slots": 45,
+        "weight_fetches": 531,
+        "array_context_activations": 576,
+        "array_program_code_bytes": 18874368,
+        "general_source_bytes": 1131520,
+        "general_weight_code_bytes": 17399808,
+        "general_weight_scale_bytes": 271872,
+        "argument_reserved_bytes": 2071808,
+        "result_reserved_bytes": 1577984,
+        "frontend_scalar_additions": 226492416,
+        "frontend_source_code_value_bytes": 301989888,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h64-w64-c1024-n1024-maskb0bb",
+      "mode": "producer-column",
+      "selected": {
+        "cohorts": 2,
+        "windows": 512,
+        "cache_slots": 14,
+        "weight_fetches": 562,
+        "array_context_activations": 576,
+        "array_program_code_bytes": 18874368,
+        "general_source_bytes": 1131520,
+        "general_weight_code_bytes": 18415616,
+        "general_weight_scale_bytes": 287744,
+        "argument_reserved_bytes": 2087936,
+        "result_reserved_bytes": 1577984,
+        "frontend_scalar_additions": 176160768,
+        "frontend_source_code_value_bytes": 201326592,
+        "frontend_retained_write_bytes": 201326592,
+        "frontend_retained_read_bytes": 301989888
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 2,
+        "windows": 512,
+        "cache_slots": 14,
+        "weight_fetches": 562,
+        "array_context_activations": 576,
+        "array_program_code_bytes": 18874368,
+        "general_source_bytes": 1131520,
+        "general_weight_code_bytes": 18415616,
+        "general_weight_scale_bytes": 287744,
+        "argument_reserved_bytes": 2087936,
+        "result_reserved_bytes": 1577984,
+        "frontend_scalar_additions": 176160768,
+        "frontend_source_code_value_bytes": 201326592,
+        "frontend_retained_write_bytes": 201326592,
+        "frontend_retained_read_bytes": 301989888
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h128-w128-c1024-n512-maskb0bb",
+      "mode": "raw-column",
+      "selected": {
+        "cohorts": 8,
+        "windows": 512,
+        "cache_slots": 10,
+        "weight_fetches": 1082,
+        "array_context_activations": 1152,
+        "array_program_code_bytes": 37748736,
+        "general_source_bytes": 9461760,
+        "general_weight_code_bytes": 35454976,
+        "general_weight_scale_bytes": 553984,
+        "argument_reserved_bytes": 2090112,
+        "result_reserved_bytes": 1577472,
+        "frontend_scalar_additions": 352321536,
+        "frontend_source_code_value_bytes": 805306368,
+        "frontend_retained_write_bytes": 150994944,
+        "frontend_retained_read_bytes": 150994944
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 8,
+        "windows": 512,
+        "cache_slots": 10,
+        "weight_fetches": 1082,
+        "array_context_activations": 1152,
+        "array_program_code_bytes": 37748736,
+        "general_source_bytes": 9461760,
+        "general_weight_code_bytes": 35454976,
+        "general_weight_scale_bytes": 553984,
+        "argument_reserved_bytes": 2090112,
+        "result_reserved_bytes": 1577472,
+        "frontend_scalar_additions": 352321536,
+        "frontend_source_code_value_bytes": 805306368,
+        "frontend_retained_write_bytes": 150994944,
+        "frontend_retained_read_bytes": 150994944
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h128-w128-c1024-n512-maskb0bb",
+      "mode": "raw-stream",
+      "selected": {
+        "cohorts": 7,
+        "windows": 640,
+        "cache_slots": 15,
+        "weight_fetches": 918,
+        "array_context_activations": 1008,
+        "array_program_code_bytes": 33030144,
+        "general_source_bytes": 9961472,
+        "general_weight_code_bytes": 30081024,
+        "general_weight_scale_bytes": 470016,
+        "argument_reserved_bytes": 2081152,
+        "result_reserved_bytes": 1970688,
+        "frontend_scalar_additions": 452984832,
+        "frontend_source_code_value_bytes": 1207959552,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 7,
+        "windows": 640,
+        "cache_slots": 15,
+        "weight_fetches": 918,
+        "array_context_activations": 1008,
+        "array_program_code_bytes": 33030144,
+        "general_source_bytes": 9961472,
+        "general_weight_code_bytes": 30081024,
+        "general_weight_scale_bytes": 470016,
+        "argument_reserved_bytes": 2081152,
+        "result_reserved_bytes": 1970688,
+        "frontend_scalar_additions": 452984832,
+        "frontend_source_code_value_bytes": 1207959552,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h128-w128-c1024-n512-maskb0bb",
+      "mode": "producer-stream",
+      "selected": {
+        "cohorts": 7,
+        "windows": 640,
+        "cache_slots": 38,
+        "weight_fetches": 780,
+        "array_context_activations": 1008,
+        "array_program_code_bytes": 33030144,
+        "general_source_bytes": 5058560,
+        "general_weight_code_bytes": 25559040,
+        "general_weight_scale_bytes": 399360,
+        "argument_reserved_bytes": 2072320,
+        "result_reserved_bytes": 1971200,
+        "frontend_scalar_additions": 452984832,
+        "frontend_source_code_value_bytes": 603979776,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 7,
+        "windows": 640,
+        "cache_slots": 38,
+        "weight_fetches": 780,
+        "array_context_activations": 1008,
+        "array_program_code_bytes": 33030144,
+        "general_source_bytes": 5058560,
+        "general_weight_code_bytes": 25559040,
+        "general_weight_scale_bytes": 399360,
+        "argument_reserved_bytes": 2072320,
+        "result_reserved_bytes": 1971200,
+        "frontend_scalar_additions": 452984832,
+        "frontend_source_code_value_bytes": 603979776,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h128-w128-c1024-n512-maskb0bb",
+      "mode": "producer-column",
+      "selected": {
+        "cohorts": 8,
+        "windows": 512,
+        "cache_slots": 12,
+        "weight_fetches": 1068,
+        "array_context_activations": 1152,
+        "array_program_code_bytes": 37748736,
+        "general_source_bytes": 4804800,
+        "general_weight_code_bytes": 34996224,
+        "general_weight_scale_bytes": 546816,
+        "argument_reserved_bytes": 2073408,
+        "result_reserved_bytes": 1577984,
+        "frontend_scalar_additions": 352321536,
+        "frontend_source_code_value_bytes": 402653184,
+        "frontend_retained_write_bytes": 402653184,
+        "frontend_retained_read_bytes": 603979776
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 8,
+        "windows": 512,
+        "cache_slots": 12,
+        "weight_fetches": 1068,
+        "array_context_activations": 1152,
+        "array_program_code_bytes": 37748736,
+        "general_source_bytes": 4804800,
+        "general_weight_code_bytes": 34996224,
+        "general_weight_scale_bytes": 546816,
+        "argument_reserved_bytes": 2073408,
+        "result_reserved_bytes": 1577984,
+        "frontend_scalar_additions": 352321536,
+        "frontend_source_code_value_bytes": 402653184,
+        "frontend_retained_write_bytes": 402653184,
+        "frontend_retained_read_bytes": 603979776
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h256-w256-c512-n512-maskb0bb",
+      "mode": "raw-column",
+      "selected": {
+        "cohorts": 25,
+        "windows": 676,
+        "cache_slots": 17,
+        "weight_fetches": 1400,
+        "array_context_activations": 1800,
+        "array_program_code_bytes": 58982400,
+        "general_source_bytes": 18939904,
+        "general_weight_code_bytes": 45875200,
+        "general_weight_scale_bytes": 716800,
+        "argument_reserved_bytes": 2080000,
+        "result_reserved_bytes": 2081280,
+        "frontend_scalar_additions": 704643072,
+        "frontend_source_code_value_bytes": 1610612736,
+        "frontend_retained_write_bytes": 301989888,
+        "frontend_retained_read_bytes": 301989888
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 25,
+        "windows": 676,
+        "cache_slots": 17,
+        "weight_fetches": 1400,
+        "array_context_activations": 1800,
+        "array_program_code_bytes": 58982400,
+        "general_source_bytes": 18939904,
+        "general_weight_code_bytes": 45875200,
+        "general_weight_scale_bytes": 716800,
+        "argument_reserved_bytes": 2080000,
+        "result_reserved_bytes": 2081280,
+        "frontend_scalar_additions": 704643072,
+        "frontend_source_code_value_bytes": 1610612736,
+        "frontend_retained_write_bytes": 301989888,
+        "frontend_retained_read_bytes": 301989888
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h256-w256-c512-n512-maskb0bb",
+      "mode": "raw-stream",
+      "selected": {
+        "cohorts": 25,
+        "windows": 676,
+        "cache_slots": 38,
+        "weight_fetches": 888,
+        "array_context_activations": 1800,
+        "array_program_code_bytes": 58982400,
+        "general_source_bytes": 18939904,
+        "general_weight_code_bytes": 29097984,
+        "general_weight_scale_bytes": 454656,
+        "argument_reserved_bytes": 2076928,
+        "result_reserved_bytes": 2081280,
+        "frontend_scalar_additions": 905969664,
+        "frontend_source_code_value_bytes": 2415919104,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 25,
+        "windows": 676,
+        "cache_slots": 38,
+        "weight_fetches": 888,
+        "array_context_activations": 1800,
+        "array_program_code_bytes": 58982400,
+        "general_source_bytes": 18939904,
+        "general_weight_code_bytes": 29097984,
+        "general_weight_scale_bytes": 454656,
+        "argument_reserved_bytes": 2076928,
+        "result_reserved_bytes": 2081280,
+        "frontend_scalar_additions": 905969664,
+        "frontend_source_code_value_bytes": 2415919104,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h256-w256-c512-n512-maskb0bb",
+      "mode": "producer-stream",
+      "selected": {
+        "cohorts": 25,
+        "windows": 676,
+        "cache_slots": 50,
+        "weight_fetches": 600,
+        "array_context_activations": 1800,
+        "array_program_code_bytes": 58982400,
+        "general_source_bytes": 9617920,
+        "general_weight_code_bytes": 19660800,
+        "general_weight_scale_bytes": 307200,
+        "argument_reserved_bytes": 2081024,
+        "result_reserved_bytes": 2081792,
+        "frontend_scalar_additions": 905969664,
+        "frontend_source_code_value_bytes": 1207959552,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 25,
+        "windows": 676,
+        "cache_slots": 50,
+        "weight_fetches": 600,
+        "array_context_activations": 1800,
+        "array_program_code_bytes": 58982400,
+        "general_source_bytes": 9617920,
+        "general_weight_code_bytes": 19660800,
+        "general_weight_scale_bytes": 307200,
+        "argument_reserved_bytes": 2081024,
+        "result_reserved_bytes": 2081792,
+        "frontend_scalar_additions": 905969664,
+        "frontend_source_code_value_bytes": 1207959552,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h256-w256-c512-n512-maskb0bb",
+      "mode": "producer-column",
+      "selected": {
+        "cohorts": 25,
+        "windows": 676,
+        "cache_slots": 8,
+        "weight_fetches": 1625,
+        "array_context_activations": 1800,
+        "array_program_code_bytes": 58982400,
+        "general_source_bytes": 9617920,
+        "general_weight_code_bytes": 53248000,
+        "general_weight_scale_bytes": 832000,
+        "argument_reserved_bytes": 2066816,
+        "result_reserved_bytes": 2081792,
+        "frontend_scalar_additions": 704643072,
+        "frontend_source_code_value_bytes": 805306368,
+        "frontend_retained_write_bytes": 805306368,
+        "frontend_retained_read_bytes": 1207959552
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 26,
+        "windows": 640,
+        "cache_slots": 11,
+        "weight_fetches": 1612,
+        "array_context_activations": 1872,
+        "array_program_code_bytes": 61341696,
+        "general_source_bytes": 10275200,
+        "general_weight_code_bytes": 52822016,
+        "general_weight_scale_bytes": 825344,
+        "argument_reserved_bytes": 2090688,
+        "result_reserved_bytes": 1971200,
+        "frontend_scalar_additions": 704643072,
+        "frontend_source_code_value_bytes": 805306368,
+        "frontend_retained_write_bytes": 805306368,
+        "frontend_retained_read_bytes": 1207959552
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h512-w512-c512-n256-maskb0bb",
+      "mode": "raw-column",
+      "selected": {
+        "cohorts": 100,
+        "windows": 676,
+        "cache_slots": 17,
+        "weight_fetches": 1968,
+        "array_context_activations": 3600,
+        "array_program_code_bytes": 117964800,
+        "general_source_bytes": 76877824,
+        "general_weight_code_bytes": 64487424,
+        "general_weight_scale_bytes": 1007616,
+        "argument_reserved_bytes": 2080000,
+        "result_reserved_bytes": 2081280,
+        "frontend_scalar_additions": 1409286144,
+        "frontend_source_code_value_bytes": 3221225472,
+        "frontend_retained_write_bytes": 603979776,
+        "frontend_retained_read_bytes": 603979776
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 176,
+        "windows": 384,
+        "cache_slots": 36,
+        "weight_fetches": 36,
+        "array_context_activations": 6336,
+        "array_program_code_bytes": 207618048,
+        "general_source_bytes": 80830464,
+        "general_weight_code_bytes": 1179648,
+        "general_weight_scale_bytes": 18432,
+        "argument_reserved_bytes": 2085184,
+        "result_reserved_bytes": 1184256,
+        "frontend_scalar_additions": 1409286144,
+        "frontend_source_code_value_bytes": 3221225472,
+        "frontend_retained_write_bytes": 603979776,
+        "frontend_retained_read_bytes": 603979776
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h512-w512-c512-n256-maskb0bb",
+      "mode": "raw-stream",
+      "selected": {
+        "cohorts": 100,
+        "windows": 676,
+        "cache_slots": 36,
+        "weight_fetches": 36,
+        "array_context_activations": 3600,
+        "array_program_code_bytes": 117964800,
+        "general_source_bytes": 76877824,
+        "general_weight_code_bytes": 1179648,
+        "general_weight_scale_bytes": 18432,
+        "argument_reserved_bytes": 2010368,
+        "result_reserved_bytes": 2081280,
+        "frontend_scalar_additions": 1811939328,
+        "frontend_source_code_value_bytes": 4831838208,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 100,
+        "windows": 676,
+        "cache_slots": 36,
+        "weight_fetches": 36,
+        "array_context_activations": 3600,
+        "array_program_code_bytes": 117964800,
+        "general_source_bytes": 76877824,
+        "general_weight_code_bytes": 1179648,
+        "general_weight_scale_bytes": 18432,
+        "argument_reserved_bytes": 2010368,
+        "result_reserved_bytes": 2081280,
+        "frontend_scalar_additions": 1811939328,
+        "frontend_source_code_value_bytes": 4831838208,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h512-w512-c512-n256-maskb0bb",
+      "mode": "producer-stream",
+      "selected": {
+        "cohorts": 100,
+        "windows": 676,
+        "cache_slots": 36,
+        "weight_fetches": 36,
+        "array_context_activations": 3600,
+        "array_program_code_bytes": 117964800,
+        "general_source_bytes": 39039520,
+        "general_weight_code_bytes": 1179648,
+        "general_weight_scale_bytes": 18432,
+        "argument_reserved_bytes": 1614976,
+        "result_reserved_bytes": 2081792,
+        "frontend_scalar_additions": 1811939328,
+        "frontend_source_code_value_bytes": 2415919104,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 100,
+        "windows": 676,
+        "cache_slots": 36,
+        "weight_fetches": 36,
+        "array_context_activations": 3600,
+        "array_program_code_bytes": 117964800,
+        "general_source_bytes": 39039520,
+        "general_weight_code_bytes": 1179648,
+        "general_weight_scale_bytes": 18432,
+        "argument_reserved_bytes": 1614976,
+        "result_reserved_bytes": 2081792,
+        "frontend_scalar_additions": 1811939328,
+        "frontend_source_code_value_bytes": 2415919104,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h512-w512-c512-n256-maskb0bb",
+      "mode": "producer-column",
+      "selected": {
+        "cohorts": 100,
+        "windows": 676,
+        "cache_slots": 8,
+        "weight_fetches": 2886,
+        "array_context_activations": 3600,
+        "array_program_code_bytes": 117964800,
+        "general_source_bytes": 39039520,
+        "general_weight_code_bytes": 94568448,
+        "general_weight_scale_bytes": 1477632,
+        "argument_reserved_bytes": 2066816,
+        "result_reserved_bytes": 2081792,
+        "frontend_scalar_additions": 1409286144,
+        "frontend_source_code_value_bytes": 1610612736,
+        "frontend_retained_write_bytes": 1610612736,
+        "frontend_retained_read_bytes": 2415919104
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 208,
+        "windows": 320,
+        "cache_slots": 36,
+        "weight_fetches": 36,
+        "array_context_activations": 7488,
+        "array_program_code_bytes": 245366784,
+        "general_source_bytes": 41641600,
+        "general_weight_code_bytes": 1179648,
+        "general_weight_scale_bytes": 18432,
+        "argument_reserved_bytes": 2066496,
+        "result_reserved_bytes": 988160,
+        "frontend_scalar_additions": 1409286144,
+        "frontend_source_code_value_bytes": 1610612736,
+        "frontend_retained_write_bytes": 1610612736,
+        "frontend_retained_read_bytes": 2415919104
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h1024-w1024-c256-n128-maskb0bb",
+      "mode": "raw-column",
+      "selected": {
+        "cohorts": 399,
+        "windows": 675,
+        "cache_slots": 9,
+        "weight_fetches": 9,
+        "array_context_activations": 3591,
+        "array_program_code_bytes": 117669888,
+        "general_source_bytes": 154877952,
+        "general_weight_code_bytes": 294912,
+        "general_weight_scale_bytes": 4608,
+        "argument_reserved_bytes": 1410752,
+        "result_reserved_bytes": 2078208,
+        "frontend_scalar_additions": 1409286144,
+        "frontend_source_code_value_bytes": 3221225472,
+        "frontend_retained_write_bytes": 603979776,
+        "frontend_retained_read_bytes": 603979776
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 399,
+        "windows": 675,
+        "cache_slots": 9,
+        "weight_fetches": 9,
+        "array_context_activations": 3591,
+        "array_program_code_bytes": 117669888,
+        "general_source_bytes": 154877952,
+        "general_weight_code_bytes": 294912,
+        "general_weight_scale_bytes": 4608,
+        "argument_reserved_bytes": 1410752,
+        "result_reserved_bytes": 2078208,
+        "frontend_scalar_additions": 1409286144,
+        "frontend_source_code_value_bytes": 3221225472,
+        "frontend_retained_write_bytes": 603979776,
+        "frontend_retained_read_bytes": 603979776
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h1024-w1024-c256-n128-maskb0bb",
+      "mode": "raw-stream",
+      "selected": {
+        "cohorts": 399,
+        "windows": 675,
+        "cache_slots": 9,
+        "weight_fetches": 9,
+        "array_context_activations": 3591,
+        "array_program_code_bytes": 117669888,
+        "general_source_bytes": 154877952,
+        "general_weight_code_bytes": 294912,
+        "general_weight_scale_bytes": 4608,
+        "argument_reserved_bytes": 709696,
+        "result_reserved_bytes": 2078208,
+        "frontend_scalar_additions": 1811939328,
+        "frontend_source_code_value_bytes": 4831838208,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 399,
+        "windows": 675,
+        "cache_slots": 9,
+        "weight_fetches": 9,
+        "array_context_activations": 3591,
+        "array_program_code_bytes": 117669888,
+        "general_source_bytes": 154877952,
+        "general_weight_code_bytes": 294912,
+        "general_weight_scale_bytes": 4608,
+        "argument_reserved_bytes": 709696,
+        "result_reserved_bytes": 2078208,
+        "frontend_scalar_additions": 1811939328,
+        "frontend_source_code_value_bytes": 4831838208,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h1024-w1024-c256-n128-maskb0bb",
+      "mode": "producer-stream",
+      "selected": {
+        "cohorts": 399,
+        "windows": 675,
+        "cache_slots": 9,
+        "weight_fetches": 9,
+        "array_context_activations": 3591,
+        "array_program_code_bytes": 117669888,
+        "general_source_bytes": 78648960,
+        "general_weight_code_bytes": 294912,
+        "general_weight_scale_bytes": 4608,
+        "argument_reserved_bytes": 512128,
+        "result_reserved_bytes": 2078720,
+        "frontend_scalar_additions": 1811939328,
+        "frontend_source_code_value_bytes": 2415919104,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 399,
+        "windows": 675,
+        "cache_slots": 9,
+        "weight_fetches": 9,
+        "array_context_activations": 3591,
+        "array_program_code_bytes": 117669888,
+        "general_source_bytes": 78648960,
+        "general_weight_code_bytes": 294912,
+        "general_weight_scale_bytes": 4608,
+        "argument_reserved_bytes": 512128,
+        "result_reserved_bytes": 2078720,
+        "frontend_scalar_additions": 1811939328,
+        "frontend_source_code_value_bytes": 2415919104,
+        "frontend_retained_write_bytes": 0,
+        "frontend_retained_read_bytes": 0
+      }
+    },
+    {
+      "ownership": "virtual",
+      "contract": "h1024-w1024-c256-n128-maskb0bb",
+      "mode": "producer-column",
+      "selected": {
+        "cohorts": 399,
+        "windows": 675,
+        "cache_slots": 9,
+        "weight_fetches": 9,
+        "array_context_activations": 3591,
+        "array_program_code_bytes": 117669888,
+        "general_source_bytes": 78648960,
+        "general_weight_code_bytes": 294912,
+        "general_weight_scale_bytes": 4608,
+        "argument_reserved_bytes": 1894016,
+        "result_reserved_bytes": 2078720,
+        "frontend_scalar_additions": 1409286144,
+        "frontend_source_code_value_bytes": 1610612736,
+        "frontend_retained_write_bytes": 1610612736,
+        "frontend_retained_read_bytes": 2415919104
+      },
+      "minimum_fetch_plan": {
+        "cohorts": 399,
+        "windows": 675,
+        "cache_slots": 9,
+        "weight_fetches": 9,
+        "array_context_activations": 3591,
+        "array_program_code_bytes": 117669888,
+        "general_source_bytes": 78648960,
+        "general_weight_code_bytes": 294912,
+        "general_weight_scale_bytes": 4608,
+        "argument_reserved_bytes": 1894016,
+        "result_reserved_bytes": 2078720,
+        "frontend_scalar_additions": 1409286144,
+        "frontend_source_code_value_bytes": 1610612736,
+        "frontend_retained_write_bytes": 1610612736,
+        "frontend_retained_read_bytes": 2415919104
+      }
+    }
+  ]
+}
