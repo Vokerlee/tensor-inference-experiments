@@ -118,3 +118,52 @@ def test_missing_source_group_is_rejected():
     bad["source_batches"][0]["stripes"].pop()
     with pytest.raises(AssertionError):
         check_layer(bad, "adaptive9-s8", 16)
+
+
+def recorded_case(tmp_path):
+    import numpy as np
+    from post_control_batch_receiver import encode_source
+    from post_control_rows import Recorder
+
+    values = np.ones((16, 4, 256), np.float32)
+    values[:, ::2, 0] = 100
+    groups, stripes = [], []
+    for first in (0, 256):
+        _, statistics, rows = encode_source(
+            values, mode="adaptive9-s2", record_rows=True
+        )
+        groups.append(dict(channel_start=first, **rows))
+        stripes.append(statistics)
+    recorder = Recorder()
+    recorder.add("conv", [(0, 0)], groups)
+    trace = recorder.save(tmp_path / "rows.npz", ["conv"])
+    return dict(
+        mode="adaptive9-s2",
+        row_trace=trace,
+        layers=[
+            dict(
+                layer="conv",
+                source_batches=[dict(locations_yx=[[0, 0]], stripes=stripes)],
+                work=dict(
+                    issued_vectors=4 * sum(int(g["live"].sum()) for g in groups),
+                    padded_vector_correction_steps=4
+                    * sum(int(g["selected_degree"].sum()) for g in groups),
+                ),
+            )
+        ],
+    )
+
+
+def test_saved_row_audit_replays_current_degree_rule_and_binds_batches(tmp_path):
+    from audit_cpu_sana_post_controls import check_row_trace
+
+    assert check_row_trace(tmp_path / "report.json", recorded_case(tmp_path)) == 128
+
+
+def test_saved_row_audit_rejects_relabelled_batch_locations(tmp_path):
+    from audit_cpu_sana_post_controls import check_row_trace
+
+    case = recorded_case(tmp_path)
+    case["row_trace"]["layers"][0]["batches"][0]["locations_yx"] = [[4, 0]]
+    with pytest.raises(AssertionError):
+        check_row_trace(tmp_path / "report.json", case)

@@ -81,12 +81,15 @@ def check_layer(row, mode, batch_size):
                     np.uint8
                 ).str and stripe["precision"]["shape"] == [16, 4 * count]
                 s = stripe["selection"]
-                assert s["threshold"] == 8 and s["total_rows"] == 16 * 4 * count
+                assert (
+                    s["threshold"] == int(mode[-1])
+                    and s["total_rows"] == 16 * 4 * count
+                )
                 assert 0 <= s["refined_rows"] <= s["total_rows"]
                 assert (
                     s["refined_rows"]
                     <= s["sparse_high_entries"]
-                    <= 8 * s["refined_rows"]
+                    <= int(mode[-1]) * s["refined_rows"]
                 )
                 assert s["offline_encoding_values"] == 2 * size
                 assert s["proposed_lazy_fine_encoding_values"] == size
@@ -133,6 +136,81 @@ def check_layer(row, mode, batch_size):
     return contexts
 
 
+def check_row_trace(path, case):
+    trace = case["row_trace"]
+    arrays_path = path.parent / trace["arrays"]
+    assert digest(arrays_path) == trace["arrays_sha256"]
+    assert [r["layer"] for r in trace["layers"]] == [r["layer"] for r in case["layers"]]
+    checked = 0
+    keys = set()
+    with np.load(arrays_path, allow_pickle=False) as arrays:
+        for indexed, layer in zip(trace["layers"], case["layers"], strict=True):
+            assert [b["locations_yx"] for b in indexed["batches"]] == [
+                b["locations_yx"] for b in layer["source_batches"]
+            ]
+            assert [g["channel_start"] for g in indexed["groups"]] == [0, 256]
+            total_windows = sum(b["windows"] for b in indexed["batches"])
+            live_count = entries = 0
+            for group_index, group in enumerate(indexed["groups"]):
+                values = {}
+                for field, dtype in (
+                    ("selected_degree", np.uint8),
+                    ("candidate_degree", np.uint16),
+                    ("live", np.uint8),
+                ):
+                    meta = group["arrays"][field]
+                    value = arrays[meta["key"]]
+                    assert meta["key"] not in keys
+                    keys.add(meta["key"])
+                    assert array_identity(value) == meta["identity"]
+                    assert value.dtype == dtype and value.shape == (16, total_windows)
+                    values[field] = value
+                selected, candidate, live = (
+                    values[k] for k in ("selected_degree", "candidate_degree", "live")
+                )
+                assert np.all(candidate <= 256) and np.all(live <= 1)
+                expected = np.where(
+                    (candidate > 0) & (candidate <= int(case["mode"][-1])), candidate, 0
+                )
+                np.testing.assert_array_equal(selected, expected)
+                assert np.all((selected > 0) <= live)
+                start = 0
+                for batch, source in zip(
+                    indexed["batches"], layer["source_batches"], strict=True
+                ):
+                    assert batch["windows"] == 4 * len(batch["locations_yx"])
+                    end = start + batch["windows"]
+                    stripe = source["stripes"][group_index]
+                    for field, value in values.items():
+                        assert (
+                            array_identity(value[:, start:end])
+                            == stripe["row_identities"][field]
+                        )
+                    s = selected[:, start:end]
+                    c = candidate[:, start:end]
+                    assert (
+                        np.bincount(s.ravel(), minlength=9).tolist()
+                        == stripe["selected_degree_histogram"]
+                    )
+                    assert (
+                        np.bincount(c.ravel(), minlength=257).tolist()
+                        == stripe["candidate_degree_histogram"]
+                    )
+                    assert np.count_nonzero(s) == stripe["selection"]["refined_rows"]
+                    assert int(s.sum()) == stripe["selection"]["sparse_high_entries"]
+                    precision = np.where(s > 0, 9, 8).astype(np.uint8)
+                    assert array_identity(precision) == stripe["precision"]
+                    start = end
+                assert start == total_windows
+                live_count += int(live.sum())
+                entries += int(selected.sum())
+                checked += selected.size
+            assert 4 * live_count == layer["work"]["issued_vectors"]
+            assert 4 * entries == layer["work"]["padded_vector_correction_steps"]
+        assert keys == set(arrays.files)
+    return checked
+
+
 def audit(path, root=ROOT):
     source = json.loads(path.read_text())
     assert source["status"] == "complete" and not source["experiments"]["dirty"]
@@ -151,14 +229,16 @@ def audit(path, root=ROOT):
     assert digest(ap) == reference["arrays_sha256"]
     with np.load(ap, allow_pickle=False) as arrays:
         expected = arrays["raw"]
+    limits = source["settings"].get("degree_limits", [8])
+    assert len(set(limits)) == len(limits) and all(d in (1, 2, 4, 8) for d in limits)
     assert [c["mode"] for c in source["cases"]] == [
         "original",
         "raw-post8",
         "zero-point8",
-        "adaptive9-s8",
+        *(f"adaptive9-s{d}" for d in limits),
     ]
     assert len(set(source["selected_layers"])) == 6
-    words = rows = 0
+    words = rows = trace_rows = 0
     for case in source["cases"]:
         assert case["status"] == "complete"
         if case["mode"] == "original":
@@ -178,6 +258,10 @@ def audit(path, root=ROOT):
                 rows += check_layer(
                     layer, case["mode"], source["settings"]["regions_per_batch"]
                 )
+            if source["settings"].get("record_rows") and case["mode"].startswith(
+                "adaptive9-"
+            ):
+                trace_rows += check_row_trace(path, case)
         assert (
             actual.dtype == np.float32
             and actual.shape == expected.shape
@@ -186,7 +270,11 @@ def audit(path, root=ROOT):
         assert array_identity(actual) == case["output_identity"]
         check_quality(actual, expected, case["quality"])
         words += actual.size
-    return dict(output_words_checked=words, logical_rows_checked=rows)
+    return dict(
+        output_words_checked=words,
+        logical_rows_checked=rows,
+        source_trace_rows_checked=trace_rows,
+    )
 
 
 def main():
@@ -218,7 +306,7 @@ def main():
             maximum_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
             limitations=[
                 "Saved quality/count consistency only; not an independent neural forward, source encoder, physical memory/energy model or novelty proof."
-            ]
+            ],
         ),
     )
 
