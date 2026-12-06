@@ -856,3 +856,21 @@ Equal-sized frozen patches per layer have a different weighting; their zero-row
 fraction must not replace the complete-model denominator. Operator semantics
 also distinguish an upsample convolution from an ordinary convolution of the
 same shape when counting useful weight contexts.
+
+## Equal-support memory comparison — 6 December 2026
+
+The [supported schedule study](../../reports/2026-12-06-supported-winograd-schedules.md)
+binds24 operators to nine contracts rather than eight geometries. The256px
+C512→512 upsample convolution has nine active planes; six ordinary convolutions
+of that same geometry have sixteen. Their weight-context inventories differ.
+Both raw and encoded controls receive the known masks; all16 inverse retirements
+remain. The2016 profiles/13,932 points pass an independent capacity/work/replay
+audit, without new model execution or physical-energy measurements.
+
+Compact source still reduces selected programming actions in high-channel cases.
+At1024px C256, raw streaming already retains all nine weight banks; no context
+saving remains. At512px C256, retaining producer INT16 columns reduces cache slots
+from32 to1 in the minimum-context selection, increasing backing fetches32→3328.
+A32-fetch column alternative exists with215 rather than100 spatial cohorts.
+Frontend arithmetic reduction alone is therefore insufficient to select retention.
+The encoded numerical policy still needs its separate complete-network gate.
