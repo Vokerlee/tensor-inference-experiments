@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "supported-winograd-schedules-20261206/report.json",
+      "archive": "supported-winograd-schedules-20261206/report.json.gz",
+      "source_sha256": "2c7e9927877151af8cbde98a0371112ac3cda7b12f00617ce9691bb2ad2c52c9",
+      "payload_sha256": "2c7e9927877151af8cbde98a0371112ac3cda7b12f00617ce9691bb2ad2c52c9",
+      "archive_sha256": "16c5562accfb5393de97ecd8249b6b544191039c1c566c2719bcbf0afde61261",
+      "source_bytes": 85706757,
+      "payload_bytes": 85706757,
+      "archive_bytes": 4657654,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "bc271db0f068b4d51ca9f2ad6a927d8195da4b9f",
+        "dirty": false
+      }
+    },
+    {
+      "source": "supported-winograd-schedules-audit-20261206/report.json",
+      "archive": "supported-winograd-schedules-audit-20261206/report.json.gz",
+      "source_sha256": "2a531fbfec67e48a983b06b3d4d1ee6f92e07eef7916ec1953ae37b18c2b8734",
+      "payload_sha256": "2a531fbfec67e48a983b06b3d4d1ee6f92e07eef7916ec1953ae37b18c2b8734",
+      "archive_sha256": "cf89d724e02db0a9f2b4242a4ee334c12ab285be29c6f1e4b1a87344bec1ef69",
+      "source_bytes": 2212,
+      "payload_bytes": 2212,
+      "archive_bytes": 1158,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "bc271db0f068b4d51ca9f2ad6a927d8195da4b9f",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
