@@ -36,7 +36,7 @@ def streamed_identity(hasher, shape, dtype):
 
 
 @torch.inference_mode()
-def replay(grid, weight, bias=None):
+def replay(grid, weight, bias=None, *, header_provider=None):
     """Consume an authoritative pixel128 grid, without requantizing its source.
 
     The extra I32 merge is an offline fingerprint check of already computed
@@ -89,7 +89,11 @@ def replay(grid, weight, bias=None):
             codes = tile_major(gathered.codes.numpy(), regions)
             exponents = tile_major(gathered.exponents.numpy(), regions)
             k = stripe.shape[1]
-            headers = prepare_headers(codes, exponents, channels=k)
+            headers = (
+                prepare_headers(codes, exponents, channels=k)
+                if header_provider is None
+                else header_provider(first_channel)
+            )
             maximum_common_header = max(
                 maximum_common_header, headers.common_exponents.nbytes
             )
