@@ -10,7 +10,6 @@ import numpy as np
 
 from integer_microscale_source import POLICY as FP4_POLICY, encode as fp4_encode
 from lowbit_extension import Encoding
-from microscale_source import encode as baseline_encode
 
 
 PROXY = "lattice-proxy"
@@ -29,7 +28,7 @@ def decision(reference, first, second, *, certified):
 
 def encode(values, *, outputs, policy):
     if policy not in (PROXY, CERTIFIED):
-        return baseline_encode(values, outputs=outputs, policy=policy)
+        return fp4_encode(values, outputs=outputs, policy=policy)
     x = np.asarray(values)
     candidate = fp4_encode(x, outputs=outputs, policy=FP4_POLICY)
     rows, width = x.shape

@@ -7,6 +7,19 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from lattice_format_selection import CERTIFIED, PROXY, decision, encode
 from lowbit_extension import encode as ordinary_encode
+from integer_microscale_source import encode as family_encode
+
+
+@pytest.mark.parametrize(
+    "policy", ["uniform5", "linear5", "integer-fp4-m10", "integer-fp4-m10-ceil"]
+)
+def test_family_adapter_preserves_strong_and_integer_microfactor_controls(policy):
+    x = np.arange(390, dtype=np.float32)[None, :] / 13
+    result = encode(x, outputs=128, policy=policy)
+    expected = family_encode(x, outputs=128, policy=policy)
+    np.testing.assert_array_equal(result.codes, expected.codes)
+    np.testing.assert_array_equal(result.exponents, expected.exponents)
+    assert result.counts == expected.counts
 
 
 def test_certificate_handles_a_proxy_that_selects_the_wrong_source_candidate():
