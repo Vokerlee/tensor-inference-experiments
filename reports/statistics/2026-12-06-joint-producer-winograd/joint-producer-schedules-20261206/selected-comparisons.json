@@ -1,0 +1,193 @@
+{
+  "selection": "minimum array contexts, then source bytes, then backing weight bytes; fixedretained/cohort/paddedweights/MRU/im2coloutsideARG; NOTenergyoptimum",
+  "profiles": 384,
+  "points": 732,
+  "rows": [
+    {
+      "shape": "h32-w32-c32-n1024",
+      "raw_column_cohorts": 1,
+      "raw_stream_cohorts": 1,
+      "producer_padded_cohorts": 1,
+      "producer_compact_cohorts": 1,
+      "raw_contexts": 128,
+      "producer_contexts": 128,
+      "raw_weight_fetches": 128,
+      "producer_weight_fetches": 128,
+      "raw_source_bytes": 65536,
+      "producer_source_bytes": 133120,
+      "producer_prepass_source_io": 397312,
+      "producer_fused_source_io": 266240,
+      "raw_store_and_reads": 131072,
+      "producer_max_digit_vectors": 65536,
+      "raw_dense_vectors": 32768,
+      "producer_tile": [
+        16,
+        16
+      ],
+      "producer_slots": 58
+    },
+    {
+      "shape": "h64-w64-c1024-n1024",
+      "raw_column_cohorts": 6,
+      "raw_stream_cohorts": 6,
+      "producer_padded_cohorts": 3,
+      "producer_compact_cohorts": 3,
+      "raw_contexts": 3072,
+      "producer_contexts": 1536,
+      "raw_weight_fetches": 3002,
+      "producer_weight_fetches": 1508,
+      "raw_source_bytes": 9191424,
+      "producer_source_bytes": 4526080,
+      "producer_prepass_source_io": 25563136,
+      "producer_fused_source_io": 8785920,
+      "raw_store_and_reads": 17580032,
+      "producer_max_digit_vectors": 1048576,
+      "raw_dense_vectors": 524288,
+      "producer_tile": [
+        11,
+        32
+      ],
+      "producer_slots": 14
+    },
+    {
+      "shape": "h128-w128-c1024-n512",
+      "raw_column_cohorts": 24,
+      "raw_stream_cohorts": 20,
+      "producer_padded_cohorts": 10,
+      "producer_compact_cohorts": 10,
+      "raw_contexts": 5120,
+      "producer_contexts": 2560,
+      "raw_weight_fetches": 5060,
+      "producer_weight_fetches": 2520,
+      "raw_source_bytes": 37322752,
+      "producer_source_bytes": 18387200,
+      "producer_prepass_source_io": 102535424,
+      "producer_fused_source_io": 35426560,
+      "raw_store_and_reads": 70877184,
+      "producer_max_digit_vectors": 2097152,
+      "raw_dense_vectors": 1048576,
+      "producer_tile": [
+        13,
+        32
+      ],
+      "producer_slots": 5
+    },
+    {
+      "shape": "h256-w256-c512-n512",
+      "raw_column_cohorts": 48,
+      "raw_stream_cohorts": 39,
+      "producer_padded_cohorts": 25,
+      "producer_compact_cohorts": 25,
+      "raw_contexts": 4992,
+      "producer_contexts": 3200,
+      "raw_weight_fetches": 4914,
+      "producer_weight_fetches": 2800,
+      "raw_source_bytes": 74547200,
+      "producer_source_bytes": 36241920,
+      "producer_prepass_source_io": 204538368,
+      "producer_fused_source_io": 70320640,
+      "raw_store_and_reads": 141656064,
+      "producer_max_digit_vectors": 4194304,
+      "raw_dense_vectors": 2097152,
+      "producer_tile": [
+        26,
+        26
+      ],
+      "producer_slots": 17
+    },
+    {
+      "shape": "h512-w512-c512-n256",
+      "raw_column_cohorts": 190,
+      "raw_stream_cohorts": 152,
+      "producer_padded_cohorts": 100,
+      "producer_compact_cohorts": 100,
+      "raw_contexts": 9728,
+      "producer_contexts": 6400,
+      "raw_weight_fetches": 9728,
+      "producer_weight_fetches": 4784,
+      "raw_source_bytes": 295165952,
+      "producer_source_bytes": 146068000,
+      "producer_prepass_source_io": 819253792,
+      "producer_fused_source_io": 282382880,
+      "raw_store_and_reads": 563601408,
+      "producer_max_digit_vectors": 8388608,
+      "raw_dense_vectors": 4194304,
+      "producer_tile": [
+        26,
+        26
+      ],
+      "producer_slots": 17
+    },
+    {
+      "shape": "h512-w512-c256-n256",
+      "raw_column_cohorts": 110,
+      "raw_stream_cohorts": 100,
+      "producer_padded_cohorts": 100,
+      "producer_compact_cohorts": 100,
+      "raw_contexts": 3200,
+      "producer_contexts": 3200,
+      "raw_weight_fetches": 1562,
+      "producer_weight_fetches": 32,
+      "raw_source_bytes": 143820800,
+      "producer_source_bytes": 73034000,
+      "producer_prepass_source_io": 409626896,
+      "producer_fused_source_io": 141191440,
+      "raw_store_and_reads": 278038528,
+      "producer_max_digit_vectors": 4194304,
+      "raw_dense_vectors": 2097152,
+      "producer_tile": [
+        26,
+        26
+      ],
+      "producer_slots": 32
+    },
+    {
+      "shape": "h1024-w1024-c256-n128",
+      "raw_column_cohorts": 432,
+      "raw_stream_cohorts": 399,
+      "producer_padded_cohorts": 399,
+      "producer_compact_cohorts": 399,
+      "raw_contexts": 6384,
+      "producer_contexts": 6384,
+      "raw_weight_fetches": 16,
+      "producer_weight_fetches": 16,
+      "raw_source_bytes": 577454080,
+      "producer_source_bytes": 293238400,
+      "producer_prepass_source_io": 1639609984,
+      "producer_fused_source_io": 565868160,
+      "raw_store_and_reads": 1114324992,
+      "producer_max_digit_vectors": 8388608,
+      "raw_dense_vectors": 4194304,
+      "producer_tile": [
+        25,
+        27
+      ],
+      "producer_slots": 16
+    },
+    {
+      "shape": "h1024-w1024-c128-n128",
+      "raw_column_cohorts": 399,
+      "raw_stream_cohorts": 399,
+      "producer_padded_cohorts": 399,
+      "producer_compact_cohorts": 399,
+      "raw_contexts": 6384,
+      "producer_contexts": 6384,
+      "raw_weight_fetches": 16,
+      "producer_weight_fetches": 16,
+      "raw_source_bytes": 288727040,
+      "producer_source_bytes": 146619200,
+      "producer_prepass_source_io": 819804992,
+      "producer_fused_source_io": 282934080,
+      "raw_store_and_reads": 557162496,
+      "producer_max_digit_vectors": 8388608,
+      "raw_dense_vectors": 4194304,
+      "producer_tile": [
+        25,
+        27
+      ],
+      "producer_slots": 16
+    }
+  ],
+  "source_report": "results/joint-producer-schedules-20261206/report.json",
+  "raw_report": "results/joint-raw-schedules-20261206/report.json"
+}
