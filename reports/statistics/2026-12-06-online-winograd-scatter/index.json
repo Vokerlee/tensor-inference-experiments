@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "online-winograd-scatter-20261206/report.json",
+      "archive": "online-winograd-scatter-20261206/report.json.gz",
+      "source_sha256": "aca3312f134e0adfffcbac7d60582b4e698ad8c30d134c3c5d5ee80b8a9824bc",
+      "payload_sha256": "aca3312f134e0adfffcbac7d60582b4e698ad8c30d134c3c5d5ee80b8a9824bc",
+      "archive_sha256": "ee06b1705abef216f75c7ed96560c72c01ec384c8f5973596c66b4ebc01931eb",
+      "source_bytes": 45540,
+      "payload_bytes": 45540,
+      "archive_bytes": 7932,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "8bbc27398cd9b43a97e84cb9601d6fc2f1c7a24c",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
