@@ -808,3 +808,19 @@ improve and eight are unchanged.
 This is retained for a whole-model test rather than treated as uniform
 dominance or rejected from local norms alone. All six ratios, compact-tail
 packet costs, per-region errors and independent reconstruction are preserved.
+
+
+## Width-budget regression components — 6 December 2026
+
+The [four-case diagnostic](../../reports/2026-12-06-refinement-error-components.md)
+replays both width-ratio16 regression layers on the two existing development
+inputs. Activation-error energy grows in all four cases and accounts for
+97.6–101.7% of increased observed squared error. The fixed-preparation cross
+term is small and partly compensating in the two up_blocks.4.0.conv cases.
+Loss of cancellation with persistent error is not the main explanation here.
+
+An independent replay checks source grids, integer/final identities, per-region
+component terms and a direct finite-reference affine decomposition. All outputs
+match the prior experiment; no policy is changed. These four selected cases
+are not unseen task validation, runtime-observer work or a new energy result.
+Both reports, all compact component statistics and logs are preserved.
