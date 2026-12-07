@@ -3,32 +3,35 @@ from pathlib import Path
 import sys
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from bounded_projection_refinement import POLICIES, prepare_source
+from bounded_projection_refinement import POLICIES, EXTRA_POLICIES, prepare_source
 from probe_bounded_ltx_refinement import evaluate_panel
 
 
-def test_two_group_panel_keeps_dense_reference_and_unsigned_baseline_exact():
+@pytest.mark.parametrize("affine9", [False, True])
+def test_two_group_panel_keeps_dense_reference_and_unsigned_baseline_exact(affine9):
     rng = np.random.default_rng(42)
     source = rng.integers(-32, 33, (4, 512)).astype(np.float32) / 8
     weight = rng.integers(-16, 17, (128, 512)).astype(np.float32) / 8
     bias = rng.integers(-8, 9, 128).astype(np.float32) / 8
+    modes = (*POLICIES, *EXTRA_POLICIES) if affine9 else POLICIES
     state = dict(
         source=source,
-        groups=prepare_source(source),
+        groups=prepare_source(source, affine9=affine9),
         reference=np.empty((4, 128), np.float64),
         raw=np.empty((4, 128), np.float32),
-        outputs={n: np.empty((4, 128), np.float32) for n in POLICIES},
-        work={n: {} for n in POLICIES},
+        outputs={n: np.empty((4, 128), np.float32) for n in modes},
+        work={n: {} for n in modes},
         hashes={
             n: {
                 k: hashlib.sha256()
                 for k in ("integer", "source_scaled", "weight_scaled")
             }
-            for n in POLICIES
+            for n in modes
         },
-        checked_integer_words={n: 0 for n in POLICIES},
+        checked_integer_words={n: 0 for n in modes},
     )
     evaluate_panel(state, weight, bias, 0, None)
     expected = np.stack(

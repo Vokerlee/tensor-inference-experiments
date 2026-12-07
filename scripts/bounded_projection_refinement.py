@@ -16,6 +16,7 @@ from post_affine_control import AffineEncoding, multiply as affine_dot
 from producer_affine_quant import containing_steps
 from range_carry_precision import Selection, multiply as hybrid_dot, select
 from winograd_precision_control import Encoding, encode
+import unsigned_affine9
 
 POLICIES = (
     "zero-point8",
@@ -25,6 +26,8 @@ POLICIES = (
     "uniform-symmetric9",
 )
 
+EXTRA_POLICIES = ("uniform-affine9-unsigned",)
+
 
 @dataclass(frozen=True)
 class Source:
@@ -33,11 +36,13 @@ class Source:
     shared: Selection
     uniform: Encoding
     statistics: dict
+    affine9: AffineEncoding | None = None
 
 
-def prepare_source(values):
+def prepare_source(values, *, affine9=False):
     if (
-        values.dtype != np.float32
+        type(affine9) is not bool
+        or values.dtype != np.float32
         or values.ndim != 2
         or not 1 <= values.shape[0] <= 128
         or values.shape[1] % 256
@@ -51,7 +56,14 @@ def prepare_source(values):
         fine = encode(x, 9)
         old = select(x, current.coarse, fine, threshold=4, gain=1.0)
         groups.append(
-            Source(current.coarse, old, current.selection, fine, current.statistics)
+            Source(
+                current.coarse,
+                old,
+                current.selection,
+                fine,
+                current.statistics,
+                unsigned_affine9.encode(x) if affine9 else None,
+            )
         )
     return groups
 
@@ -71,7 +83,7 @@ def weight_bank(values):
 
 def product(source, weights, weight_steps, *, policy):
     if (
-        policy not in POLICIES
+        policy not in (*POLICIES, *EXTRA_POLICIES)
         or weights.shape != (1, 256, 128)
         or weight_steps.dtype != np.float32
         or weight_steps.shape != (128,)
@@ -104,6 +116,10 @@ def product(source, weights, weight_steps, *, policy):
             once_per_context_weight_sum_read_bytes=256 * bool(offsets),
             source_unsigned=True,
         )
+    elif policy == "uniform-affine9-unsigned":
+        if source.affine9 is None:
+            raise ValueError("explicit affine9 preparation required")
+        part, integer, work = unsigned_affine9.multiply(source.affine9, weights)
     elif policy == "uniform-symmetric9":
         part, work = corrected_dot(source.uniform.codes, weights, threshold=4)
         integer = part.astype(np.int32)
@@ -124,6 +140,10 @@ def identities(groups, policy):
     for group in groups:
         if policy in ("zero-point8", "zero-point8-unsigned"):
             s = group.coarse
+        elif policy == "uniform-affine9-unsigned":
+            if group.affine9 is None:
+                raise ValueError("explicit affine9 preparation required")
+            s = group.affine9
         elif policy == "uniform-symmetric9":
             s = group.uniform
         else:
