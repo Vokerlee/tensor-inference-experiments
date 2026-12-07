@@ -9,7 +9,9 @@ from probe_compact_shared_queries import prefix_work
 
 
 def test_fourth_candidate_must_prevent_premature_coarse_lock():
-    values = np.array([0] + [251] * 127 + [260] * 127 + [510], np.float32).reshape(1, 1, 256)
+    values = np.array([0] + [251] * 127 + [260] * 127 + [510], np.float32).reshape(
+        1, 1, 256
+    )
     source = prepare(values)
     assert not source.selection.refined.any()
     assert prefix_work(source, 64)["fully_rejected_rows"] == 0

@@ -81,16 +81,14 @@ def pack(coarse, fine, coarse_centers):
     full_coarse = coarse.astype(np.int32) + coarse_centers[..., None]
     residual = fine - 2 * full_coarse
     if np.any(np.abs(residual) > 1):
-        raise ValueError(
-            "queries do not satisfy the divided-source ternary invariant"
-        )
+        raise ValueError("queries do not satisfy the divided-source ternary invariant")
     lanes = (coarse.astype(np.int16) + 128).astype(np.uint64)
-    lanes |= ((residual + 1).astype(np.uint64) << 8)
+    lanes |= (residual + 1).astype(np.uint64) << 8
     groups = lanes.reshape(*coarse.shape[:-1], -1, 4)
     words = np.bitwise_or.reduce(
         groups << np.arange(0, 40, 10, dtype=np.uint64), axis=-1
     )
-    packed = ((words[..., None] >> np.arange(0, 40, 8, dtype=np.uint64)) & 255)
+    packed = (words[..., None] >> np.arange(0, 40, 8, dtype=np.uint64)) & 255
     return Carrier(
         packed.reshape(*coarse.shape[:-1], -1).astype(np.uint8),
         (128 - coarse_centers).astype(np.uint8),
