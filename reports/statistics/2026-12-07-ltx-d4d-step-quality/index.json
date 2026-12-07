@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/ltx-step21-d4d-quality-20261207/report.json",
+      "archive": "results/ltx-step21-d4d-quality-20261207/report.json.gz",
+      "source_sha256": "5f71c579513ef9e929139d20d2be1867f54ddd0d526ac55ba524b4268d3354f4",
+      "payload_sha256": "5f71c579513ef9e929139d20d2be1867f54ddd0d526ac55ba524b4268d3354f4",
+      "archive_sha256": "a4d13fb60970a7b26860ade253495d36bdd2cfaf692a79844b7a796fce9daf5b",
+      "source_bytes": 618947,
+      "payload_bytes": 618947,
+      "archive_bytes": 118899,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "e58a4775afbddb3797459891a9ce3d19f5bad845",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
