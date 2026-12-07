@@ -15,6 +15,7 @@ import torch
 
 from array_evidence_audit import array_identity, digest
 from compatible_integer_modes import execute, pack_basis, unpack_basis
+from compatible_receiver_width import certify
 from constrained_winograd_weights import G, containing_steps, round_filters
 from experiment_evidence import save_report, source_provenance
 from frozen_spatial_inputs import operators
@@ -27,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODES = ("direct", "one-axis", "winograd")
 SOURCES = (
     "compatible_integer_modes.py",
+    "compatible_receiver_width.py",
     "constrained_winograd_weights.py",
     "one_sided_post_precision.py",
     "producer_exact_winograd.py",
@@ -77,7 +79,7 @@ def assemble(values, regions):
     )
 
 
-def replay(patches, weight, bias):
+def replay(patches, weight, bias, *, accumulator_bits=64):
     grid = quantize(torch.from_numpy(patches), spatial=1, group=128, bits=8)
     aligned = reconcile_k(grid.windows(0, 4 * len(patches), tile=2, padding=0))
     codes = aligned.codes.numpy()
@@ -87,18 +89,25 @@ def replay(patches, weight, bias):
         for key in MODES
     }
     records = []
+    certificates = {}
     for start in range(0, len(weight), 128):
         stop = min(start + 128, len(weight))
         for k, channel in enumerate(range(0, weight.shape[1], 256)):
             channels = min(256, weight.shape[1] - channel)
             source = codes[:, channel : channel + channels]
+            if accumulator_bits == 32 and k not in certificates:
+                certificates[k] = certify(source)
+                if any(not all(c["safe32"]) for c in certificates[k]["modes"].values()):
+                    raise ValueError(
+                        "source-only certificate requires a wider receiver"
+                    )
             u, q, steps, preparation = prepare_weights(
                 weight[start:stop, channel : channel + channels]
             )
             reference = oracle(source, q)
             work = {}
             for mode in MODES:
-                result = execute(source, u, mode)
+                result = execute(source, u, mode, accumulator_bits=accumulator_bits)
                 np.testing.assert_array_equal(result.output, reference)
                 work[mode] = result.statistics
                 scaled = np.ldexp(
