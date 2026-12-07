@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/fp32-affine-range-receiver-20261207/execution.json",
+      "archive": "results/fp32-affine-range-receiver-20261207/execution.json.gz",
+      "source_sha256": "5122577b64e3d382d5464757ae53d31ae4485471a86feb6a12f707946d3ccf1d",
+      "payload_sha256": "5122577b64e3d382d5464757ae53d31ae4485471a86feb6a12f707946d3ccf1d",
+      "archive_sha256": "cb26566a1a8d0084a12602c3881b950d93e77586f8d9e17832b52e8a5aebb86d",
+      "source_bytes": 857,
+      "payload_bytes": 857,
+      "archive_bytes": 405,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/fp32-affine-range-receiver-20261207/report.json",
+      "archive": "results/fp32-affine-range-receiver-20261207/report.json.gz",
+      "source_sha256": "1f3376b1b9fb5eaebb489fedb55dcccdcb896f2b7fba38c39e9f6240dbfe5462",
+      "payload_sha256": "1f3376b1b9fb5eaebb489fedb55dcccdcb896f2b7fba38c39e9f6240dbfe5462",
+      "archive_sha256": "9dfe49e30521e207ac04080fef2aa0ded86b0c840809a717c2fdb54d8138d695",
+      "source_bytes": 2147090,
+      "payload_bytes": 2147090,
+      "archive_bytes": 460550,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "6bca4d42c244246a8ff2b3b4e4ae1c9af0f60f1c",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
