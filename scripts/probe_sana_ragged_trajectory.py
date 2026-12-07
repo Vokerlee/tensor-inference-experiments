@@ -23,6 +23,7 @@ from probe_sana_ragged_mean import MODES, SOURCES as RECEIVER_SOURCES
 from ragged_affine_projection import prepare_weights, project
 from sana_component_pipeline import generate, load_pipeline
 from sana_projection_capture import PINNED_FILES
+from sparse_high_receiver import Receiver
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = tuple(
@@ -32,6 +33,7 @@ SOURCES = tuple(
             "sana_component_pipeline.py",
             "sana_projection_capture.py",
             "modern_models.py",
+            "sparse_high_receiver.py",
             *RECEIVER_SOURCES,
         )
     )
@@ -85,7 +87,7 @@ def native_sample_gate(blocks, capture, parent, records):
 
 
 @contextmanager
-def replacement_projections(blocks, weights, mode, records):
+def replacement_projections(blocks, weights, mode, records, *, sparse_limit=None):
     originals = []
     bits, arithmetic, mean = MODES[mode]
 
@@ -94,7 +96,14 @@ def replacement_projections(blocks, weights, mode, records):
             assert value.shape == (1, 2880, 32, 32)
             matrix = value.permute(0, 2, 3, 1).reshape(-1, 2880)
             output, work = project(
-                matrix, weights[number], bits=bits, arithmetic=arithmetic, mean=mean
+                matrix,
+                weights[number],
+                bits=bits,
+                arithmetic=arithmetic,
+                mean=mean,
+                receiver=Receiver(limit=sparse_limit)
+                if sparse_limit is not None
+                else None,
             )
             output = output.to(value.dtype)
             records.append(
@@ -147,7 +156,20 @@ def main():
     parser.add_argument("--capture", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--modes", nargs="*", choices=tuple(MODES), default=list(MODES))
+    parser.add_argument("--sparse-limit", type=int, choices=(0, 1, 2, 4))
+    parser.add_argument("--dense-evidence", type=Path)
     args = parser.parse_args()
+    if args.sparse_limit is not None and (
+        args.dense_evidence is None or any(MODES[m][0] != 9 for m in args.modes)
+    ):
+        parser.error(
+            "sparse execution requires affine9 modes and a complete dense evidence report"
+        )
+    dense = json.loads(args.dense_evidence.read_text()) if args.dense_evidence else None
+    if dense is not None:
+        assert (
+            dense["status"] == "complete" and dense["native_matches_historical_bytes"]
+        )
     provenance = source_provenance(ROOT, SOURCES)
     parent = json.loads((args.capture / "report.json").read_text())
     assert (
@@ -185,6 +207,10 @@ def main():
         settings=parent["settings"],
         checkpoint_files_sha256=hashes,
         modes=args.modes,
+        sparse_limit=args.sparse_limit,
+        dense_evidence_sha256=digest(args.dense_evidence)
+        if args.dense_evidence
+        else None,
         native_sample_gates=[],
         variants=[],
         limitations=[
@@ -248,7 +274,9 @@ def main():
             weights.append(prepare_weights(original))
         for mode in args.modes:
             records = []
-            with replacement_projections(blocks, weights, mode, records):
+            with replacement_projections(
+                blocks, weights, mode, records, sparse_limit=args.sparse_limit
+            ):
                 final, predictions, steps = trajectory(
                     pipe, prompt, mask, parent["settings"]
                 )
@@ -268,6 +296,27 @@ def main():
                     ],
                 )
             )
+            if dense is not None:
+                previous = next(v for v in dense["variants"] if v["mode"] == mode)
+                current = report["variants"][-1]
+                for field in (
+                    "final_identity",
+                    "final_vs_native",
+                    "predictions_vs_native",
+                    "steps_vs_native",
+                ):
+                    assert current[field] == previous[field]
+                for actual, old in zip(records, previous["calls"], strict=True):
+                    for field in (
+                        "block",
+                        "source",
+                        "output",
+                        "source_grid_sha256",
+                        "weight_grid_sha256",
+                        "offset_metadata_sha256",
+                    ):
+                        assert actual[field] == old[field]
+                current["dense_trajectory_all_identities_and_metrics_exact"] = True
             save()
             print(
                 "SANA_TRAJECTORY",
