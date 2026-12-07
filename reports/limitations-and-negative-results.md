@@ -400,3 +400,16 @@ are checked. Full-K16384 integer merging would violate the proof domain.
 All previous quality/work limitations remain; capacity-saving feedback-state
 controls require separate lossy-recurrence measurements and strong prior-art
 comparison, rather than inheriting this lossless guarantee.
+
+## BF16 recurrent storage loses at the same width — 2026-12-07
+
+The [stored-state ablation](2026-12-07-partial-state-storage.md) gives FFN SSE
+231.080552 for BF16 versus 32.272457 for FP16, despite identical 16-bit payload
+width. Plain/scaled FP16 are close, without a claim of bit identity. Improved
+input plus FP16 state beats older shared-input/FP32 state before store but
+loses about 1.06% on final BF16/native SSE. Thus it is not an established
+equal-quality Pareto gain. Capacity benefits are conditional on paid queues,
+alignment and loop order; N-outer/source-rematerialization is a strong control.
+Existing partial-sum compression already links narrower states and larger
+tiles. Revisit only with concrete early-header service, task quality and
+physical traffic/energy evidence.
