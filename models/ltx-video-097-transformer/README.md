@@ -317,3 +317,13 @@ repeats among983,040 source rows,3.85%, versus24.42% in the earlier limited nati
 sample. Timestep, depth and modified state differ, so no single cause is inferred.
 All weak cases and per-projection statistics remain preserved. A source statistic
 or local packet gain cannot be promoted to a model-wide energy/quality result.
+
+### Unequal coordinate precision
+
+The [unequal-coordinate follow-up](../../reports/2026-12-07-ltx-unequal-coordinate-quality.md)
+retains a bitwise uniform9 control and both mixed8/9 allocations on the same
+complete step. Mean9/delta8 gives2.94% guided error versus3.04% for uniform9,
+with23.96% fewer logical array vectors and30.66% fewer sparse updates at direct
+degree limit4. All four limits and optional exact reuse remain in the archive.
+Mean8/delta9 gives4.30%, an unfavorable result. This is one-step evidence;
+physical transfers, target energy and generated-video quality are unverified.
