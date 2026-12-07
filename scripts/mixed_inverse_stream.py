@@ -8,21 +8,25 @@ its checked integer arithmetic and group protocol, not its ten-plane allocation.
 import numpy as np
 
 from compatible_integer_stream import CompatibleIntegerStream
+from vertical_integer_store import Dense
 from winograd_online_scatter import accumulate_horizontal
 
 
 class MixedInverseStream(CompatibleIntegerStream):
-    def __init__(self, *, groups, windows, outputs, observer=None):
+    def __init__(
+        self, *, groups, windows, outputs, observer=None, storage_factory=Dense
+    ):
         if (
             any(type(x) is not int or x < 1 for x in (groups, windows, outputs))
             or outputs > 128
             or (observer is not None and not callable(observer))
+            or not callable(storage_factory)
         ):
             raise ValueError(
                 "positive groups/windows, N<=128 and optional observer required"
             )
         self.groups, self.windows, self.outputs = groups, windows, outputs
-        self.vertical = np.empty((2, windows, outputs), np.int32)
+        self.storage = storage_factory(windows, outputs)
         self.output = np.empty((windows, outputs, 2, 2), np.float32)
         self.exponents = np.empty(windows, np.int16)
         self.steps = np.empty(outputs, np.float32)
@@ -32,9 +36,14 @@ class MixedInverseStream(CompatibleIntegerStream):
         self.observer = observer
 
     @property
+    def vertical(self):
+        """Dense compatibility view; packed storage has no full INT32 plane."""
+        return self.storage.values
+
+    @property
     def state(self):
         return dict(
-            integer_partial_bytes=self.vertical.nbytes,
+            integer_partial_bytes=self.storage.retained_bytes,
             fp32_ordered_sum_bytes=self.output.nbytes,
             current_scale_bytes=self.exponents.nbytes + self.steps.nbytes,
             retired_vector_bytes=4 * self.outputs,
@@ -60,10 +69,8 @@ class MixedInverseStream(CompatibleIntegerStream):
             or group >= self.groups
             or value.dtype != np.int32
             or value.shape != (self.outputs,)
-            or any(
-                np.shares_memory(value, retained)
-                for retained in (self.vertical, self.output)
-            )
+            or self.storage.overlaps(value)
+            or np.shares_memory(value, self.output)
         ):
             raise ValueError(
                 "independent INT32 vectors in K/column/coordinate/window order required"
@@ -71,19 +78,25 @@ class MixedInverseStream(CompatibleIntegerStream):
         self.maximum_prefix = max(
             self.maximum_prefix, int(np.max(np.abs(value.astype(np.int64))))
         )
-        a, b = self.vertical[:, window]
         if coordinate == 0:
-            a[:] = value
-            self._observe(a)
+            self.storage.write(0, window, value)
+            self._observe(value)
         elif coordinate == 1:
+            a = self.storage.read(0, window)
             self._combine(a, value)
-            b[:] = value
-            self._observe(b)
+            self.storage.write(0, window, a)
+            self.storage.write(1, window, value)
+            self._observe(value)
         elif coordinate == 2:
+            a, b = (self.storage.read(p, window) for p in (0, 1))
             self._combine(a, value)
             self._combine(b, value, subtract=True)
+            self.storage.write(0, window, a)
+            self.storage.write(1, window, b)
         else:
+            a, b = (self.storage.read(p, window) for p in (0, 1))
             self._combine(b, value, subtract=True)
+            self.storage.write(1, window, b)
             for row, integer in enumerate((a, b)):
                 scaled = integer.astype(np.float32)
                 np.ldexp(scaled, self.exponents[window], out=scaled)
