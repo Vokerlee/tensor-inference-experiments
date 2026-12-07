@@ -19,20 +19,43 @@ def row_order(rows, order):
     raise ValueError("unknown sampled-window order")
 
 
-def simulate(patterns, *, cohort, lines, replacement, kind):
+def simulate(
+    patterns,
+    *,
+    cohort,
+    lines,
+    replacement,
+    kind,
+    result_bits=32,
+    minimum_result_degree=1,
+    maximum_coefficient=1
+):
     """One fixed plane/K/N bank; flush after each cohort including rejected rows.
 
     None means a row using ordinary A8, with no HIGH correction. Result entries
     hold 128 FP32 integers (512B); row entries hold 128 I8 weights (128B). Both
     caches are fully associative and use write allocation on every miss. The
     tags reserve 16B/result or 2B/weight row, with full equality comparisons.
+    Optional INT16 results are exact under the bounded degree/coefficient rule.
+    A minimum result degree bypasses unprofitable patterns without allocation;
+    it does not omit their direct computation, weight reads or final merging.
     Bypass is the strong no-cache control and incurs no local traffic.
     """
     if cohort < 1 or lines < 0 or replacement not in ("lru", "fifo"):
         raise ValueError("positive cohort and supported replacement required")
     if kind not in ("result", "weight-row"):
         raise ValueError("unknown cache kind")
-    line_bytes, tag_bytes = (512, 16) if kind == "result" else (128, 2)
+    if result_bits not in (16, 32) or not 1 <= minimum_result_degree <= 8:
+        raise ValueError("16/32-bit result and minimum degree1..8 required")
+    if maximum_coefficient not in (1, 2):
+        raise ValueError("bounded signed-unit or magnitude-two coefficients required")
+    if kind != "result" and (result_bits != 32 or minimum_result_degree != 1):
+        raise ValueError("result width/admission options apply only to result caches")
+    # At most eight coefficients of magnitude two times signed W8 values:
+    # |sum| <= 8*2*128 = 2048, exactly representable in signed INT16.
+    line_bytes, tag_bytes = (
+        (128 * result_bits // 8, 16) if kind == "result" else (128, 2)
+    )
     ledger = dict(
         rows=len(patterns),
         correction_rows=0,
@@ -81,12 +104,14 @@ def simulate(patterns, *, cohort, lines, replacement, kind):
             raise ValueError("one to eight signed carry entries required")
         positions = [pair[0] for pair in pattern]
         if positions != sorted(set(positions)) or any(
-            not 0 <= k < 256 or value not in (-1, 1) for k, value in pattern
+            not 0 <= k < 256
+            or value not in (-maximum_coefficient, -1, 1, maximum_coefficient)
+            for k, value in pattern
         ):
             raise ValueError("canonical K256 signed-unit carry pattern required")
         ledger["correction_rows"] += 1
         ledger["baseline_vector_steps"] += len(pattern)
-        if lines == 0:
+        if lines == 0 or (kind == "result" and len(pattern) < minimum_result_degree):
             ledger["remaining_vector_steps"] += len(pattern)
             ledger["rhs_read_bytes"] += 128 * len(pattern)
         elif kind == "result":
