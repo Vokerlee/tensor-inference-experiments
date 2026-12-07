@@ -1315,3 +1315,15 @@ Column header writes fall but encoder reads rise: total logical column-cache
 read/write bytes are unchanged. This corrects the interpretation of repeated
 range work as unavoidable; it does not prove a system energy gain. Headers
 apply only to the same immutable source, with fresh state for a new cohort.
+
+## Compact hybrid receiver composition — 2026-12-07
+
+The [packet composition](../../reports/2026-12-07-compact-hybrid-composition.md)
+reuses the established current-range affine8/symmetric9 selector on the same
+twelve frozen ordinary C512 cases. All source and integer/source-scaled
+boundaries match; late inversion matches all twelve previous final outputs,
+while early inversion follows a different declared FP32 graph. Cache555,008B
+and aligned ARG1,772,288B fit the scenario capacity. The source still pays two
+encodings, and HIGH corrections, affine centers and scaling remain substantial.
+No new full-network trajectory or hardware energy is measured. Failed runs,
+all intermediate complete statistics and independent audits remain archived.

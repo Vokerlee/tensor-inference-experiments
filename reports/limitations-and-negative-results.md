@@ -297,3 +297,17 @@ Consequently total logical column-cache read/write bytes are unchanged in
 this implementation. Direct mode adds metadata traffic. Transformations and
 DIV encoding still repeat across output panels. Neither the old fourfold
 range work nor a free header lookup is a sound universal comparison baseline.
+
+## Compact hybrid arithmetic and overhead — 2026-12-07
+
+The [composed packet receiver](2026-12-07-compact-hybrid-composition.md) fits its
+declared ARG capacity and preserves the old late-inverse outputs. That does not
+make the hybrid energy efficient: it still pays two division encodings,
+61,828 sparse128-lane steps,72,128 affine corrections and fixed array egress.
+A capacity proof alone cannot price ports or simultaneous vector services.
+Early inversion changes final FP32 bits even with identical intermediate
+integer products. Transform-axis and metric-reduction order failures are
+retained with corrected campaigns; the actual axis change altered one code
+but no mode mask, unlike the separate constructed decision-change fixture.
+Revisit energy with characterized shared services and a useful measured
+quality/cost frontier; do not infer it from cache size or fewer dense products.
