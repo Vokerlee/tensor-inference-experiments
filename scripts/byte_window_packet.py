@@ -146,6 +146,9 @@ def encode(codes, zero_point, steps, *, limit, family, offset=None, row_alignmen
         sparse_weight_rows=0,
         signed_sparse_weight_rows=0,
         sparse_bitmap_source_lanes=0,
+        sparse_integer_vector_adds=0,
+        nonzero_integer_center_rows=0,
+        floating_offset_rows=0,
     )
     for row, (mode, degree) in enumerate(zip(modes, degrees, strict=True)):
         mode, degree = int(mode), int(degree)
@@ -189,6 +192,11 @@ def encode(codes, zero_point, steps, *, limit, family, offset=None, row_alignmen
         stats["signed_sparse_weight_rows"] += (
             int(np.count_nonzero(high[row] < 0)) if not dense else 0
         )
+        stats["sparse_integer_vector_adds"] += max(0, degree - 1) if not dense else 0
+        stats["nonzero_integer_center_rows"] += int(
+            anchor[row] != (128 if offset is not None else zero_point[row])
+        )
+        stats["floating_offset_rows"] += int(offset is not None)
     packet = assemble(
         records,
         codes.shape,

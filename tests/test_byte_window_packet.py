@@ -83,6 +83,9 @@ def test_packet_roundtrip_preserves_grid_words_and_independent_service_counts(
                 ("dense_high_rows", "high_vectors"),
                 ("sparse_weight_rows", "sparse_weight_rows"),
                 ("signed_sparse_weight_rows", "negative_sparse_weight_rows"),
+                ("sparse_integer_vector_adds", "sparse_vector_adds"),
+                ("nonzero_integer_center_rows", "nonzero_integer_center_vectors"),
+                ("floating_offset_rows", "floating_offset_vectors"),
             ):
                 assert packet.statistics[actual] == independent[expected]
             assert len(packet.payload) == CONTEXT.size + sum(packet.row_bytes)

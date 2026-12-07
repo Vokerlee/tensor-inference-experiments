@@ -60,3 +60,38 @@ def test_decoded_packets_feed_exact_ragged_projections_and_charge_repeated_reads
             for layout in ("stream", "row_aligned"):
                 for width, count in storage[layout + "_beats"].items():
                     assert storage[layout + "_arg_read_beats"][width] == 2 * count
+
+
+def test_full_sweep_emits_layout_statistics_once_per_source_not_per_n_panel():
+    rng = np.random.default_rng(413)
+    values = torch.from_numpy(rng.standard_normal((5, 320), dtype=np.float32))
+    weights = prepare_weights(rng.standard_normal((137, 320), dtype=np.float32))
+    captured = []
+    expected, _ = project(values, weights, bits=9)
+    actual, record = project(
+        values,
+        weights,
+        bits=9,
+        receiver=Receiver(full_sweep=True, on_context=captured.append),
+    )
+    np.testing.assert_array_equal(
+        actual.numpy().view(np.uint32), expected.numpy().view(np.uint32)
+    )
+    assert len(captured) == 2
+    assert [r["valid_k"] for r in captured] == [256, 64]
+    assert all(len(r["controls"]) == 17 for r in captured)
+    assert (
+        record["receiver_work"]["packet_evidence"][
+            "compact_reference_code_words_verified"
+        ]
+        == 17 * 5 * 320
+    )
+    assert (
+        record["receiver_work"]["packet_evidence"][
+            "aligned_reference_code_words_verified"
+        ]
+        == 6 * 5 * 320
+    )
+    for r in captured:
+        for control in r["controls"].values():
+            assert len(control["compact_row_bytes"]) == 5

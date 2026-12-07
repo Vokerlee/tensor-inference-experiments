@@ -13,18 +13,27 @@ import numpy as np
 from byte_window_packet import encode, encode_uniform, decode
 from byte_window_packet_evidence import packet_record, accumulate
 from byte_window_receiver import Receiver as WindowReceiver
+from byte_window_selection import LIMITS
 from cuda_affine_group import prepare
 from floating_mean_bypass import FloatingSource
 from post_affine_control import AffineEncoding
 
 
 class Receiver:
-    def __init__(self):
+    def __init__(self, *, full_sweep=False, on_context=None):
+        if type(full_sweep) is not bool or (
+            on_context is not None and not callable(on_context)
+        ):
+            raise ValueError(
+                "explicit sweep mode and optional context callback required"
+            )
+        self.full_sweep, self.on_context = full_sweep, on_context
         self.inner = WindowReceiver(limit=8, family="header")
         self.current = self.decoded = None
         self.storage = {}
         self.digests = {}
         self.contexts = self.words = 0
+        self.aligned_controls = 0
 
     def __call__(self, prepared, weights, scales, *, valid_k, valid_rows):
         if self.current is not prepared:
@@ -40,24 +49,43 @@ class Receiver:
             offset = prepared.offset.reshape(-1)[:valid_rows] if floating else None
             packets = {
                 "uniform": encode_uniform(codes, z, steps, offset=offset),
-                "binary16": encode(
-                    codes, z, steps, limit=16, family="binary", offset=offset
-                ),
-                "header8": encode(
-                    codes, z, steps, limit=8, family="header", offset=offset
-                ),
             }
+            if self.full_sweep:
+                for family in ("binary", "header"):
+                    for limit in LIMITS:
+                        packets[f"{family}/limit{limit}"] = encode(
+                            codes, z, steps, limit=limit, family=family, offset=offset
+                        )
+            else:
+                packets["binary16"] = encode(
+                    codes, z, steps, limit=16, family="binary", offset=offset
+                )
+                packets["header8"] = encode(
+                    codes, z, steps, limit=8, family="header", offset=offset
+                )
             self.latest = {}
+            forwarded = "header/limit8" if self.full_sweep else "header8"
             for name, packet in packets.items():
+                aligned = not self.full_sweep or name in ("uniform", forwarded)
                 record = packet_record(
-                    packet, codes, z, steps, offset, full_alignment_check=True
+                    packet, codes, z, steps, offset, full_alignment_check=aligned
                 )
                 self.latest[name] = record
                 accumulate(self.storage.setdefault(name, {}), record, panels=0)
                 checksum = self.digests.setdefault(name, hashlib.sha256())
                 checksum.update(len(packet.payload).to_bytes(8, "little"))
                 checksum.update(packet.payload)
-            decoded = decode(packets["header8"].payload)
+            if self.on_context is not None:
+                self.on_context(
+                    dict(
+                        context=self.contexts,
+                        valid_m=valid_rows,
+                        valid_k=valid_k,
+                        controls=self.latest,
+                    )
+                )
+            self.aligned_controls = 2 if self.full_sweep else 3
+            decoded = decode(packets[forwarded].payload)
             # Invalid K lanes represent source zero and have exact zero weights.
             # Preserve their original affine codes rather than quantizing again.
             padded = np.broadcast_to(
@@ -95,12 +123,16 @@ class Receiver:
         work["packet_evidence"] = dict(
             contexts=self.contexts,
             source_code_words=self.words,
-            compact_reference_code_words_verified=3 * self.words,
-            aligned_reference_code_words_verified=9 * self.words,
+            compact_reference_code_words_verified=(17 if self.full_sweep else 3)
+            * self.words,
+            aligned_reference_code_words_verified=3
+            * self.aligned_controls
+            * self.words,
             forwarded_decoded_code_words=self.words,
             length_prefixed_packet_sha256={
                 name: value.hexdigest() for name, value in self.digests.items()
             },
-            scope="Three offline packet controls, one actually forwarded decoded operand; statistics only persist. Read beats repeat per N panel without a free decoded tile cache. Fixed physical ports and original BF16 preservation remain separate contracts.",
+            full_threshold_sweep=self.full_sweep,
+            scope="Offline packet controls, one actually forwarded decoded operand; statistics only persist. Read beats repeat per N panel without a free decoded tile cache. Fixed physical ports and original BF16 preservation remain separate contracts.",
         )
         return work
