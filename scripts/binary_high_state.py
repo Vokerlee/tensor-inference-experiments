@@ -22,7 +22,7 @@ class Schedule:
     statistics: dict
 
 
-def prepare(high, *, tail_complement=False, live=True, degree_limit=4):
+def prepare(high, *, tail_complement=False, live=True, degree_limit=4, delta_limit=None):
     if (
         high.dtype != np.uint8
         or high.ndim != 2
@@ -37,6 +37,9 @@ def prepare(high, *, tail_complement=False, live=True, degree_limit=4):
         raise ValueError("boolean representation/reuse controls required")
     if type(degree_limit) is not int or degree_limit not in (0, 1, 2, 4):
         raise ValueError("declared update limit0/1/2/4 required")
+    delta_limit = degree_limit if delta_limit is None else delta_limit
+    if type(delta_limit) is not int or delta_limit not in (0, 1, 2, 4):
+        raise ValueError("declared delta limit0/1/2/4 required")
     degree = high.sum(axis=-1)
     complements = (
         ((high.shape[-1] - degree <= 4) & (degree > 4)).astype(np.uint8)
@@ -106,7 +109,7 @@ def prepare(high, *, tail_complement=False, live=True, degree_limit=4):
                 else "source_signed_transition_tests"
             )
             stats[field] += high.shape[-1]
-            if len(changed) <= degree_limit and len(changed) < degree:
+            if len(changed) <= delta_limit and len(changed) < degree:
                 route = DELTA
                 selected = tuple((int(k), int(difference[k])) for k in changed)
         if route == DELTA:
