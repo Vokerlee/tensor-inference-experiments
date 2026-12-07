@@ -1271,3 +1271,19 @@ capacity checks do not prove ports, actual scratch allocation, graph residency,
 target cycles or energy. A larger all-coordinate cache can shrink cohorts or
 displace weights, and an inverse with fewer adds can introduce more copies.
 Keep the existing six-plane/current-column-cache schedules as strong controls.
+
+## Matched row schedules and RESULT events — 2026-12-07
+
+The [row-streamed comparison](../../reports/2026-12-07-row-streamed-inverse-traffic.md)
+executes six-plane early and seven-plane K-first inverses with identical compact
+sources, two collector vector registers and one weight bank per context. Every
+schedule matches its prior output/work/metric identities on all twelve cases.
+Logical RESULT read/write byte-actions fall226.49MB→163.58MB (-27.78%), while
+the declared RESULT reservation grows201,728→234,496 bytes per panel cohort.
+
+Weights remain1,536 contexts across the cases, and fixed FP32 array egress is
+unchanged. An independent symbolic audit checks per-plane counts and ordered
+trace hashes; deliberate trace/count corruptions fail. Thirty-seven tests pass.
+These are serialized logical stage events, not physical bank activity or chip
+energy. G1 has no access reduction; the real receiving cases here have G2.
+Provider/correction work and source/cohort/weight-retention tradeoffs remain paid.

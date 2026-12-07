@@ -257,3 +257,17 @@ and increase weight programming. An eight-plane collector also copies products;
 its smaller arithmetic count alone does not establish lower SRAM traffic.
 Actual banking/ports, streaming last-K consumption, source/weight retention and
 provider/commit costs remain required before energy or utilization claims.
+
+## Row fusion saves logical RESULT events, not every data-path cost — 2026-12-07
+
+The [matched early/late row proof](2026-12-07-row-streamed-inverse-traffic.md)
+reduces declared RESULT byte-actions27.78% with unchanged sources and context
+counts. Both use the same two collector registers, and both reproduce their
+own previous FP32 graph; early and late outputs need not equal each other.
+The late schedule adds one resident plane, and G1 has no access reduction.
+
+Do not treat this stage count as whole-network energy or inherit the small
+captured operator error difference as final-image fidelity. Provider scratch,
+bias/consumer work, physical banks/ports, stronger fusion/accumulation choices
+and source/weight retention can change the complete comparison. The fixed
+512B-per-array-vector egress is unchanged; traffic gains are on the RESULT path.
