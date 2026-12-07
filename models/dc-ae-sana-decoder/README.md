@@ -1386,3 +1386,21 @@ Its degree3 result cache saves 1,942 of 27,887 sparse vector steps, but total
 payload transfers rise from 3,569,536B to 5,011,840B after fills/readbacks.
 This distinguishes arithmetic reuse from a demonstrated memory-energy gain;
 complete image-raster order and physical memory-action prices remain separate.
+
+
+## Cross-domain digit screen and certified narrow reconstruction
+
+The [spatial-residual comparison](../../reports/2026-12-07-cross-domain-winograd-digits.md)
+uses48 old operators/two captures and76 common source groups. LOW6 saves about20%
+of array vectors against the strong transformed-digit control, but raises
+weight-row uses from158,792 to24,856,606 even with optimistic one-byte spatial
+weights. LOW8 saves almost no array work. All integer contribution checks pass;
+the current variant is deprioritized on data-service grounds, not discarded.
+
+The [INT32 receiver study](../../reports/2026-12-07-compatible-int32-receiver.md)
+certifies all4,864 source windows per mode using source-only positive sums.
+Actual direct/one-axis/Winograd replay over270 groups preserves every historical
+integer group and final FP32 output while retaining INT32 partial arrays. This
+removes an INT64 reference-storage penalty; it does not halve an existing
+four-byte memory model or prove physical energy savings. No complete decoder
+trajectory/image-quality acceptance or new model/tensor copies are introduced.
