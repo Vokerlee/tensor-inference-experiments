@@ -70,9 +70,9 @@ def verify_direct(values, selected):
     return direct
 
 
-def observe(values, previous):
+def observe(values, previous, *, endpoint_provider="reduced"):
     assert array_identity(values) == previous["source_identity"]
-    selected = prepare(values)
+    selected = prepare(values, endpoint_provider=endpoint_provider)
     direct = verify_direct(values, selected)
     shared = direct["shared-affine-half-step-s4"]
     expected = previous["policies"]["shared-affine-half-step-s4"]
