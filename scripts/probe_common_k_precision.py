@@ -48,6 +48,12 @@ class CachedParameters:
         self.offset = 8 + length
 
     def read_bf16(self, name, shape, expected_hash):
+        if expected_hash is None:
+            if name in self.header:
+                raise ValueError(
+                    "capture declares an absent parameter present in checkpoint"
+                )
+            return None
         metadata = self.header[name]
         first, last = metadata["data_offsets"]
         if (
