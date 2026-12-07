@@ -88,13 +88,25 @@ def replay_step(args):
         )
         for name in (
             "cuda_affine_group.py",
-            "current_mean_correction.py",
             "bounded_projection_refinement.py",
             "unsigned_affine9.py",
             "post_affine_control.py",
             "producer_affine_quant.py",
         ):
             assert gate["source_sha256"][name] == digest(ROOT / "scripts" / name)
+    if any(mode.endswith("-source-mean") for mode in args.projection_modes):
+        if args.mean_receiver is None:
+            raise ValueError("a successful current-mean receiver gate is required")
+        mean_gate = json.loads(args.mean_receiver.read_text())
+        assert mean_gate["status"] == "complete" and len(mean_gate["calls"]) == 12
+        assert mean_gate["native_parent_sha256"] == digest(args.parent / "report.json")
+        assert mean_gate["receiver_sha256"] == gate["receiver_sha256"]
+        assert all(
+            row["baseline_a8_a9_bitwise_match_existing_cuda_receiver"]
+            for row in mean_gate["calls"]
+        )
+        for name in ("current_mean_correction.py", "cuda_affine_group.py"):
+            assert mean_gate["source_sha256"][name] == digest(ROOT / "scripts" / name)
     checkpoint = local_checkpoint(REPOSITORY, REVISION, args.checkpoint)
     installed = {}
     for label, cls in (
@@ -123,6 +135,7 @@ def replay_step(args):
         completed_blocks=[],
         interventions=[],
         cuda_receiver_sha256=digest(args.cuda_receiver) if args.cuda_receiver else None,
+        mean_receiver_sha256=digest(args.mean_receiver) if args.mean_receiver else None,
         projection_reference_sha256=digest(args.projection_reference)
         if args.projection_reference
         else None,
@@ -381,6 +394,7 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--cuda-receiver", type=Path)
     parser.add_argument("--projection-reference", type=Path)
+    parser.add_argument("--mean-receiver", type=Path)
     parser.add_argument(
         "--projection-modes",
         nargs="+",
