@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from binary_high_state import prepare
+from binary_high_state import DELTA, SPARSE, ZERO, prepare
 from live_high_service import Configuration, Job, dispatch, simulate
 
 
@@ -72,3 +72,75 @@ def test_cycles_and_invalid_configurations_are_rejected():
         Configuration(source_period=0)
     with pytest.raises(ValueError, match="cyclic"):
         dispatch([Job("a", "array", 1, 1, 0, ("b",), (0,)), Job("b", "array", 1, 1, 0, ("a",), (0,))])
+
+
+def test_snapshot_state_updates_before_previous_join_with_paid_immutable_copies():
+    high = np.zeros((8, 256), np.uint8)
+    high[:, :30] = 1
+    high[1:, 100] = 1
+    schedule = prepare(high)
+    stats, jobs, timing = simulate(
+        schedule,
+        Configuration(snapshot_state=True, join_period=4, shared_join_unit=False),
+        live=True,
+    )
+    assert timing["term:1:0"][0] < timing["join:0"][1]
+    assert stats["live_snapshot_copies"] == 1
+    assert stats["snapshot_reference_reservation_bytes"] == 16
+    # One retained dense seed and one changed snapshot serve all eight rows.
+    assert stats["unelided_fifo_write_vectors"] == 8 + 2
+    check_calendar(jobs, timing)
+
+
+def test_timed_register_and_snapshot_replay_preserves_every_high_product():
+    from live_high_service import build
+
+    rng = np.random.default_rng(128)
+    high = rng.integers(0, 2, (32, 256), dtype=np.uint8)
+    high[1::4] = high[::4]
+    high[2::4] = high[::4]
+    high[2::4, 100] ^= 1
+    high[3::4] = 0
+    high[7::8, :3] = 1
+    weights = rng.integers(-128, 128, (256, 8), dtype=np.int16).astype(np.int32)
+    for snapshot in (False, True):
+        schedule = prepare(high, tail_complement=True)
+        config = Configuration(snapshot_state=snapshot)
+        stats, jobs, timing = simulate(schedule, config, live=True)
+        _, buffers = build(schedule, config, live=True)
+        reference = {}
+        for kind in ("dense_high", "snapshots"):
+            for producer, consumers in buffers[kind]:
+                for consumer in (consumers if isinstance(consumers, tuple) else (consumers,)):
+                    if consumer.startswith("join:"):
+                        reference[consumer] = producer
+        events = []
+        for job in jobs:
+            start, finish = timing[job.name]
+            events.extend(((start, 1, job.name), (finish, 0, job.name)))
+        retained = np.zeros(8, np.int32)
+        values = {}
+        inflight = {}
+        for _, phase, name in sorted(events):
+            row = int(name.split(":")[1])
+            if phase == 0:
+                if name in inflight:
+                    values[name] = inflight.pop(name)
+                    if name.startswith(("commit:", "term:")):
+                        retained = values[name].copy()
+                continue
+            if name.startswith("high:"):
+                inflight[name] = schedule.high[row].astype(np.int32) @ weights
+            elif name.startswith("commit:"):
+                inflight[name] = values[f"high:{row}"].copy()
+            elif name.startswith("term:"):
+                term = int(name.split(":")[2])
+                k, sign = schedule.updates[row][term]
+                old = np.zeros_like(retained) if schedule.routes[row] == SPARSE and term == 0 else retained
+                inflight[name] = old + sign * weights[k]
+            elif name.startswith("snapshot:"):
+                inflight[name] = retained.copy()
+            elif name.startswith("join:"):
+                actual = np.zeros_like(retained) if schedule.routes[row] == ZERO else values[reference[name]] if snapshot else retained
+                np.testing.assert_array_equal(actual, schedule.high[row].astype(np.int32) @ weights)
+        check_calendar(jobs, timing)
