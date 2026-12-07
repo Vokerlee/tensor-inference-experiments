@@ -42,6 +42,7 @@ def evaluate(values, weights, bias, parent):
         for bits in (8, 9)
     }
     integer_words = {bits: 0 for bits in outputs}
+    affine8_cpu_output = np.zeros((256, 128), np.float32)
     for group in range(values.shape[-1] // 256):
         bank, scales = weight_bank(weights[:, group * 256 : (group + 1) * 256])
         bank = bank[0]
@@ -87,12 +88,16 @@ def evaluate(values, weights, bias, parent):
                     scaled_host.reshape(256, 128).view(np.uint32),
                     expected.view(np.uint32),
                 )
+                np.add(affine8_cpu_output, expected, out=affine8_cpu_output)
             outputs[bits].add_(scaled)
             integer_words[bits] += integers.size
     final = []
     for bits, output in outputs.items():
         output.add_(torch.from_numpy(bias.copy()).to("cuda")[None])
         identity = array_identity(output.cpu().numpy().reshape(2, 128, 128))
+        if bits == 8:
+            np.add(affine8_cpu_output, bias[None], out=affine8_cpu_output)
+            assert identity == array_identity(affine8_cpu_output.reshape(2, 128, 128))
         if bits == 9:
             reference = next(
                 row
@@ -111,6 +116,7 @@ def evaluate(values, weights, bias, parent):
         outputs=final,
         all_integer_and_scaled_words_exact=True,
         affine9_final_fp32_matches_parent=True,
+        affine8_final_fp32_matches_independent_accumulation=True,
     )
 
 
