@@ -8,6 +8,7 @@ claim follows from latent differences. All runtime variants are fixed controls.
 
 import argparse
 from contextlib import contextmanager
+from functools import partial
 import json
 from pathlib import Path
 import resource
@@ -88,7 +89,14 @@ def native_sample_gate(blocks, capture, parent, records):
 
 @contextmanager
 def replacement_projections(
-    blocks, weights, mode, records, *, sparse_limit=None, fuse_integer_center=False
+    blocks,
+    weights,
+    mode,
+    records,
+    *,
+    sparse_limit=None,
+    fuse_integer_center=False,
+    receiver_factory=None,
 ):
     originals = []
     bits, arithmetic, mean = MODES[mode]
@@ -97,17 +105,20 @@ def replacement_projections(
         def forward(value):
             assert value.shape == (1, 2880, 32, 32)
             matrix = value.permute(0, 2, 3, 1).reshape(-1, 2880)
+            receiver = None
+            if receiver_factory is not None:
+                receiver = receiver_factory()
+            elif sparse_limit is not None:
+                receiver = Receiver(
+                    limit=sparse_limit, fuse_integer_center=fuse_integer_center
+                )
             output, work = project(
                 matrix,
                 weights[number],
                 bits=bits,
                 arithmetic=arithmetic,
                 mean=mean,
-                receiver=Receiver(
-                    limit=sparse_limit, fuse_integer_center=fuse_integer_center
-                )
-                if sparse_limit is not None
-                else None,
+                receiver=receiver,
             )
             output = output.to(value.dtype)
             records.append(
@@ -160,10 +171,19 @@ def main():
     parser.add_argument("--capture", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--modes", nargs="*", choices=tuple(MODES), default=list(MODES))
-    parser.add_argument("--sparse-limit", type=int, choices=(0, 1, 2, 4))
+    parser.add_argument("--sparse-limit", type=int, choices=(0, 1, 2, 4, 8, 16, 32, 64))
+    parser.add_argument("--byte-window-family", choices=("binary", "middle", "header"))
     parser.add_argument("--dense-evidence", type=Path)
     parser.add_argument("--fuse-integer-center", action="store_true")
     args = parser.parse_args()
+    if args.byte_window_family is not None and (
+        args.sparse_limit is None or args.fuse_integer_center
+    ):
+        parser.error(
+            "byte windows require their own sparse limit and integrated center restoration"
+        )
+    if args.byte_window_family is None and args.sparse_limit not in (None, 0, 1, 2, 4):
+        parser.error("extended thresholds require an explicit byte-window receiver")
     if args.fuse_integer_center and args.sparse_limit is None:
         parser.error("integer center fusion requires a sparse receiver")
     if args.sparse_limit is not None and (
@@ -177,7 +197,16 @@ def main():
         assert (
             dense["status"] == "complete" and dense["native_matches_historical_bytes"]
         )
-    provenance = source_provenance(ROOT, SOURCES)
+    receiver_factory = None
+    sources = SOURCES
+    if args.byte_window_family is not None:
+        from byte_window_receiver import Receiver as WindowReceiver
+
+        receiver_factory = partial(
+            WindowReceiver, limit=args.sparse_limit, family=args.byte_window_family
+        )
+        sources = (*SOURCES, "byte_window_receiver.py")
+    provenance = source_provenance(ROOT, sources)
     parent = json.loads((args.capture / "report.json").read_text())
     assert (
         parent["status"] == "complete"
@@ -229,6 +258,8 @@ def main():
     )
     if args.fuse_integer_center:
         report["integer_center_fusion_requested"] = True
+    if args.byte_window_family is not None:
+        report["byte_window_family"] = args.byte_window_family
 
     def save():
         save_report(args.output / "report.json", report)
@@ -290,6 +321,7 @@ def main():
                 records,
                 sparse_limit=args.sparse_limit,
                 fuse_integer_center=args.fuse_integer_center,
+                receiver_factory=receiver_factory,
             ):
                 final, predictions, steps = trajectory(
                     pipe, prompt, mask, parent["settings"]
