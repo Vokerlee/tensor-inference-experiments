@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "results/endpoint-refinement-verification-20261207/bounded-research-profile.py",
+      "archive": "results/endpoint-refinement-verification-20261207/bounded-research-profile.py",
+      "bytes": 645,
+      "sha256": "191fe3120d2ec455af34fff02bda68890452d40ac8dc1af2e7b1f14a164afd56",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/endpoint-refinement-cohorts-20261207-state.json",
+      "archive": "results/endpoint-refinement-verification-20261207/endpoint-refinement-cohorts-20261207-state.json",
+      "bytes": 919,
+      "sha256": "e4351a1f523fd5669767c47de8f2c93b14c3671c4dfade514eeba9c098be3caa",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/endpoint-refinement-cohorts-20261207.log",
+      "archive": "results/endpoint-refinement-verification-20261207/endpoint-refinement-cohorts-20261207.log",
+      "bytes": 711,
+      "sha256": "d6b77aee2926f3f2d0f106c1a92fc773022312d5b27c2346d0b9455acc3c601d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/focused-tests.log",
+      "archive": "results/endpoint-refinement-verification-20261207/focused-tests.log",
+      "bytes": 98,
+      "sha256": "775b7aa27d0c17f48b3feff20c836f14b6ed8ebcb90ec7e0b76d2a13c579268a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/run-bounded-research.py",
+      "archive": "results/endpoint-refinement-verification-20261207/run-bounded-research.py",
+      "bytes": 1436,
+      "sha256": "bad5054bf92f1e921d4d0ff1a48b6dec651f332a3b18d21ee1609115c7a06351",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/activation_high_correction.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/activation_high_correction.py",
+      "bytes": 4148,
+      "sha256": "439c62a672501f5474c4c34d7bf280ca6e4c15589f2d57ff9399d23ca74f7474",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/affine_f2_header_cache.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/affine_f2_header_cache.py",
+      "bytes": 4058,
+      "sha256": "0e3cd374f0e81930b4fa596a00a0c301dbb4e2073757a25cb95bd44938ddb825",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/affine_f2_source_provider.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/affine_f2_source_provider.py",
+      "bytes": 12003,
+      "sha256": "18586bc4a5b2b093fb2eac9571be16e5f23378b480f71a09b1c8f80d9a44ca3d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/affine_shared_refinement.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/affine_shared_refinement.py",
+      "bytes": 4536,
+      "sha256": "50ae05e80d98e3243194ebc2eaf1248dd6e1e2047f924e678d982af55f6b6110",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/array_evidence_audit.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/array_evidence_audit.py",
+      "bytes": 5651,
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/audit_bounded_ltx_refinement.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/audit_bounded_ltx_refinement.py",
+      "bytes": 17125,
+      "sha256": "2afb7dd3784640f68ab841b54b05aaabb94be9ad05af6838bedeb08dc26cd80e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/bounded_bf16_parameters.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/bounded_bf16_parameters.py",
+      "bytes": 5460,
+      "sha256": "a045639291a77cc631e5b8a97c8fef5bedce751e521996ddc006ac0b65f756f6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/common_k_precision.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/common_k_precision.py",
+      "bytes": 13499,
+      "sha256": "fba1e7136a3870a11a15d0bdaf7526d76989cd62b262019bddc239447cfccfbd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/compact_f2_source_cache.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/compact_f2_source_cache.py",
+      "bytes": 4806,
+      "sha256": "a95621ad04e23272212931bd0a79c8153b18bef528b71d86f355751bfb92787a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/compact_range_carry_source.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/compact_range_carry_source.py",
+      "bytes": 10781,
+      "sha256": "4fff941c3843d629c9b549f409467f0c175103d966e029b48bae66febdf861a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/endpoint_affine_refinement.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/endpoint_affine_refinement.py",
+      "bytes": 4627,
+      "sha256": "8f992c77bfe54e6f943c5eb3979378151d261e329618eee35336b4376556db54",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/experiment_evidence.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/experiment_evidence.py",
+      "bytes": 2200,
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/integer_microscale_source.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/integer_microscale_source.py",
+      "bytes": 5750,
+      "sha256": "cb7d5b4c3461269acd1464774d368903f3a50a579d1519a7d5f8a60fb6a0c4cd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/integer_partial_inventory.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/integer_partial_inventory.py",
+      "bytes": 5263,
+      "sha256": "f13d120f81a5e55c0f908238463029eb61cc617a09eb0bf3f43e1e7f1a1a40b5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/lowbit_extension.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/lowbit_extension.py",
+      "bytes": 6399,
+      "sha256": "7be0b9664a89659366b9f01adf56a1beab49706cdf581028c35935817be9048f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/one_sided_post_precision.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/one_sided_post_precision.py",
+      "bytes": 6332,
+      "sha256": "9544a4cf62f2644a0c2c65f786081728c668e85d49d87653c02fa81c047c47af",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/post_affine_control.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/post_affine_control.py",
+      "bytes": 6703,
+      "sha256": "8850f02cad8ed3cc38b21744dea427192a97b93db5764078510538aa6919d055",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/probe_affine_shared_refinement.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/probe_affine_shared_refinement.py",
+      "bytes": 10413,
+      "sha256": "9a6ea37c437fc81938f0992835279b7683d99fc1ff44cbecdc7df29c540d03c5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/probe_common_k_precision.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/probe_common_k_precision.py",
+      "bytes": 17145,
+      "sha256": "6fcdd875e846bfbd9cb74612a6564b1337c46e3c78ced8ba1f844986b9dbe0b1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/probe_compact_hybrid_receiver.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/probe_compact_hybrid_receiver.py",
+      "bytes": 11789,
+      "sha256": "19d96467676850b0788203031fd26a75fc01f115e5a76a8d00202ce0cb28072b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/probe_endpoint_affine_refinement.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/probe_endpoint_affine_refinement.py",
+      "bytes": 7114,
+      "sha256": "cb31d6ce4b48ad82bb484d12156d5e15490ef6c307e37b07cd7b2e0241191bae",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/probe_shared_affine_portability.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/probe_shared_affine_portability.py",
+      "bytes": 6685,
+      "sha256": "34419f7823ad6ead872cf3ffa9ff3ca55b62ba1679716eee4966323251aefb51",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/probe_spatial_affine_winograd.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/probe_spatial_affine_winograd.py",
+      "bytes": 14368,
+      "sha256": "a89b325416078663b9c01b8bce1a161ec3789317ca75b2c8332153754e11c748",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/probe_spatial_digit_quality.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/probe_spatial_digit_quality.py",
+      "bytes": 19209,
+      "sha256": "561172f3d57087cc3ca5c7b19c8ba657eed5a2b4894ed9c59f741abeeb9176f8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/probe_streaming_f2_receiver.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/probe_streaming_f2_receiver.py",
+      "bytes": 19797,
+      "sha256": "3d1e0c1b1d3efe82cd00161b74a482a1129a8838de0dadc6741fd1ee5ee48325",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/producer_affine_quant.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/producer_affine_quant.py",
+      "bytes": 6206,
+      "sha256": "0b5e7a7ec27edd3266e0dc9cd7799bb79f1ead84598ef3d8fed5bfdb1f01ed03",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/quarter_lattice_source.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/quarter_lattice_source.py",
+      "bytes": 6194,
+      "sha256": "a5f849bc4a69b052ce6339cbdbad2b488473e4d1c680854971c78d333a4b0bb2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/range_carry_precision.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/range_carry_precision.py",
+      "bytes": 5970,
+      "sha256": "8397dfa511adbd84828eb82cc1f03e0a74fe289c68f40470295d698facaf2f4b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/raw_winograd_retention.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/raw_winograd_retention.py",
+      "bytes": 7207,
+      "sha256": "0b3137eec900857c4798bd42119e17220ac6520c7cc0cd2a6eb4cb6f82add2b9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/regional_int8_quantization.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/regional_int8_quantization.py",
+      "bytes": 2169,
+      "sha256": "f43d5660712e6f9c9ffbd88d8c205ba1c959441ffeeefbf90f764a9dafc6ffb7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/row_streamed_f2_inverse.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/row_streamed_f2_inverse.py",
+      "bytes": 8754,
+      "sha256": "4fd055df02f9610832c1f184848de4e11d9c47f74ca767d738fdf1261153cd70",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/spatial_affine_winograd.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/spatial_affine_winograd.py",
+      "bytes": 6336,
+      "sha256": "17de4d87a9c0b06207e0eb68450a534aeeb3dd31b5afa755c3dcfcf04fc9ae1e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/spatial_digit_execution.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/spatial_digit_execution.py",
+      "bytes": 8192,
+      "sha256": "468d9de703d24a4252dd2274df29affb8a9a16ce5b66a0d93da431c06fe42bb2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/streaming_late_inverse.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/streaming_late_inverse.py",
+      "bytes": 5457,
+      "sha256": "ae99bd1d06d9aefdfafa3edd49e5800b1dc2c1e04f34ef9202e684c91a473dc9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/test_endpoint_affine_refinement.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/test_endpoint_affine_refinement.py",
+      "bytes": 2827,
+      "sha256": "ad946bb2448d17b4b83e7210d5a3cbcce2cbb3a6b0bf799428a27ebf29d7978c",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/winograd_column_scatter.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/winograd_column_scatter.py",
+      "bytes": 2923,
+      "sha256": "30ed8554f29958fa3301222a286c8d3eeb6087b41d0374c5034c4d3687e48f65",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/source/winograd_precision_control.py",
+      "archive": "results/endpoint-refinement-verification-20261207/source/winograd_precision_control.py",
+      "bytes": 7096,
+      "sha256": "01cfbd176b1caf47d86c9148dae3702d41c604e4333a6c9e5d4eae0fa84aeed6",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
