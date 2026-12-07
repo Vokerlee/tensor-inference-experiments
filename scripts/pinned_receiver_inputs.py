@@ -6,7 +6,6 @@ No network download or persistent tensor copy is performed.
 """
 
 import json
-from pathlib import Path
 
 import numpy as np
 
