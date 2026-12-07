@@ -1,0 +1,22 @@
+[
+  {
+    "mutation": "unpaid-encoder-header-read",
+    "rejected": true,
+    "detail": ""
+  },
+  {
+    "mutation": "unpaid-receiver-header-read",
+    "rejected": true,
+    "detail": ""
+  },
+  {
+    "mutation": "repeated-range-hidden",
+    "rejected": true,
+    "detail": "('column', 'late', 'source_range_values')"
+  },
+  {
+    "mutation": "header-capacity-halved",
+    "rejected": true,
+    "detail": ""
+  }
+]
