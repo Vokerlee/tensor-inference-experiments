@@ -158,3 +158,14 @@ a lower pooled error. Keep source sharing as a frontend component and compare
 the S4 opportunity on fresh network trajectories before claims. Carrier packing,
 range buffering, integer-query costs and sparse/offset service remain explicit.
 No new format principle, native target support or energy benefit is established.
+
+## Full decoder rejects the first shared binary quality/work combination — 2026-12-07
+
+The [fresh binary decoder gate](2026-12-07-binary-decoder.md) confirms the
+zero-HIGH-admitting S4 variant remains below zero-point8 in raw MSE and image
+PSNR on both256 px inputs, with substantial W-row repair traffic. Encoder and
+offset costs differ, so this is not universal energy dominance. Keep the shared
+frontend; separate its benefit from the coarser binary grids. Local nested-grid
+refinement without extra HIGH work can worsen final quality or increase total
+repair work through changed downstream activations; the pilot/two-input data
+retain both outcomes. No new-prompt or population quality is established.
