@@ -19,6 +19,7 @@ from bounded_projection_refinement import weight_bank
 from cuda_affine_group import prepare, product
 from current_mean_correction import correct, source_means, weight_means
 from experiment_evidence import save_report, source_provenance
+from floating_mean_bypass import encode as encode_floating, product as floating_product
 from pinned_receiver_inputs import ReceiverInputs
 from post_affine_control import encode as encode8
 from probe_bounded_ltx_refinement import metrics
@@ -29,6 +30,7 @@ MODES = ("baseline", "source", "weight", "joint")
 SOURCES = (
     Path(__file__).name,
     "current_mean_correction.py",
+    "floating_mean_bypass.py",
     "pinned_receiver_inputs.py",
     "cuda_affine_group.py",
     "unsigned_affine9.py",
@@ -45,21 +47,26 @@ SOURCES = (
 def work_counts(rows, groups, bits, mode):
     """Logical operations, not target cycles; no zero-elision credit."""
     weight_correction = mode in ("weight", "joint")
-    source_correction = mode in ("source", "joint")
-    terms = int(weight_correction) + int(source_correction)
+    source_correction = mode in ("source", "joint", "folded-source")
+    folded = mode == "folded-source"
+    observed = int(weight_correction) + int(source_correction)
+    terms = 0 if folded else observed
     cells = rows * groups
     return dict(
         matrix_row_vectors=cells * (2 if bits == 9 else 1),
         additional_matrix_products=0,
-        original_mean_reduction_adds=cells * 255 if terms else 0,
-        original_mean_reciprocal_multiplies=cells if terms else 0,
+        original_mean_reduction_adds=cells * 255 if observed else 0,
+        original_mean_reciprocal_multiplies=cells if observed else 0,
         quantized_mean_integer_reduction_adds=cells * 255 if source_correction else 0,
         quantized_mean_scalar_operations=cells * 5 if source_correction else 0,
         correction_scalar_vector_multiplies=cells * terms,
         correction_vector_adds=cells * terms,
+        floating_offset_replaces_integer_center=folded,
+        floating_offset_vector_multiplies=cells if folded else 0,
+        floating_offset_vector_adds=cells if folded else 0,
         vector_lanes=128,
         extra_weight_difference_metadata_bytes=groups * 512 if weight_correction else 0,
-        source_mean_logical_metadata_bytes=cells * 4 if terms else 0,
+        source_mean_logical_metadata_bytes=cells * 4 if observed else 0,
         possible_quantized_weight_sum_fp32_cache_bytes=groups * 512
         if source_correction
         else 0,
@@ -68,13 +75,14 @@ def work_counts(rows, groups, bits, mode):
 
 
 @torch.inference_mode()
-def evaluate(values, weights, bias, previous):
+def evaluate(values, weights, bias, previous, *, folded=False):
+    modes = (*MODES, "folded-source") if folded else MODES
     rows = int(np.prod(values.shape[:-1]))
     groups = values.shape[-1] // 256
     outputs = {
         (bits, mode): torch.zeros((rows, 128), device="cuda", dtype=torch.float32)
         for bits in (8, 9)
-        for mode in MODES
+        for mode in modes
     }
     diagnostics = {bits: {"source_mean_error_sse": 0.0} for bits in (8, 9)}
     for group in range(groups):
@@ -91,6 +99,11 @@ def evaluate(values, weights, bias, previous):
             outputs[bits, "baseline"].add_(base)
             for mode in MODES[1:]:
                 outputs[bits, mode].add_(correct(base, moments, metadata, mode=mode))
+            if folded:
+                _, fused = floating_product(
+                    encode_floating(chunk, source, device="cuda"), bank[0], scales
+                )
+                outputs[bits, "folded-source"].add_(fused)
     reference = (
         values.reshape(rows, -1).astype(np.float64) @ weights.astype(np.float64).T
     )
@@ -118,6 +131,13 @@ def evaluate(values, weights, bias, previous):
                     stored.reshape(rows, 128), reference_store
                 ),
                 work=work_counts(rows, groups, bits, mode),
+                folded_epilogue_extra_scalar_vector_operations=0
+                if mode == "folded-source"
+                else None,
+                folded_source_header_logical_extra_bytes=rows * groups * 2
+                if mode == "folded-source"
+                else None,
+                folded_rounding_differs_from_unfolded=mode == "folded-source",
             )
         )
     return dict(
@@ -138,6 +158,7 @@ def main():
     parser.add_argument("--native-parent", type=Path, required=True)
     parser.add_argument("--cuda-reference", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--folded", action="store_true")
     args = parser.parse_args()
     provenance = source_provenance(ROOT, SOURCES)
     previous = json.loads(args.cuda_reference.read_text())
@@ -163,6 +184,7 @@ def main():
         cuda_version=torch.version.cuda,
         device=torch.cuda.get_device_name(),
         calls=[],
+        folded_mean_bypass=args.folded,
         limitations=[
             "First N128, twelve predeclared inputs, not full-network/video quality.",
             "Fixed centering-related baselines, not a novel selector or CentriQ reproduction.",
@@ -178,7 +200,7 @@ def main():
             for call in previous["calls"]
             if (call["step"], call["block"], call["operation"]) == key
         )
-        result = evaluate(values, weights, bias, prior)
+        result = evaluate(values, weights, bias, prior, folded=args.folded)
         report["calls"].append(
             dict(step=key[0], block=key[1], operation=key[2], **result)
         )
