@@ -1,0 +1,32 @@
+{
+  "status": "complete",
+  "source": "782defb5b97dcfad28b3d8fa48658bee3e6d32eb",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "-p",
+    "MemoryMax=1000M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "HF_HUB_OFFLINE=1",
+    "HF_DATASETS_OFFLINE=1",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/audit_shared_normalization.py",
+    "--source",
+    "results/shared-normalization-frozen-20261207/report.json",
+    "--output",
+    "results/shared-normalization-audit-20261207"
+  ],
+  "started": 1796607037.56905,
+  "log": "shared-normalization-audit.log",
+  "output": "results/shared-normalization-audit-20261207",
+  "returncode": 0,
+  "finished": 1796607047.1911414
+}
