@@ -1,0 +1,24 @@
+[
+  {
+    "name": "compact-hybrid-early-full12-v3-20261207",
+    "windows_free_before_bytes": 3407773696,
+    "status": "complete",
+    "peak_rss_kib": 108020,
+    "old_final_matches": 0,
+    "source": {
+      "commit": "25f49eebf9a5351f031fcd8d9a187e0f36250069",
+      "dirty": false
+    }
+  },
+  {
+    "name": "compact-hybrid-late-full12-v3-20261207",
+    "windows_free_before_bytes": 3407790080,
+    "status": "complete",
+    "peak_rss_kib": 107952,
+    "old_final_matches": 12,
+    "source": {
+      "commit": "25f49eebf9a5351f031fcd8d9a187e0f36250069",
+      "dirty": false
+    }
+  }
+]

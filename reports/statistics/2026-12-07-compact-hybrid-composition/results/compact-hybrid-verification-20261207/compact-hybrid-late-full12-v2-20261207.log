@@ -1,0 +1,10 @@
+{"capture": 0, "layer": "up_blocks.2.1.conv1", "old_final_match": true, "cache_bytes": 555008, "sparse_entries": 432, "output_hash": "c24f6648c1933d8fa6a54852ee58d9eeaadf4402423125097ab6b0a664880213"}
+{"capture": 0, "layer": "up_blocks.2.1.conv2", "old_final_match": true, "cache_bytes": 555008, "sparse_entries": 2595, "output_hash": "68c55604d20d5f795f0a690f8b74402671fef807ca4045b65c76c0432072e34f"}
+{"capture": 0, "layer": "up_blocks.2.2.conv1", "old_final_match": true, "cache_bytes": 555008, "sparse_entries": 379, "output_hash": "0a8ea7d7dd899c97a34e0f3f2ccec39aa411b83920ae85ffc5b7d4a9c7d83575"}
+Traceback (most recent call last):
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/probe_compact_hybrid_receiver.py", line 284, in <module>
+    main()
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/probe_compact_hybrid_receiver.py", line 218, in main
+    assert measured[key] == control["metrics"][key]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
