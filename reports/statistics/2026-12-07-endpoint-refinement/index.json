@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/endpoint-refinement-cohorts-20261207/report.json",
+      "archive": "results/endpoint-refinement-cohorts-20261207/report.json.gz",
+      "source_sha256": "a76bb56afc42f819864d9d608b578c92c1f519cf0238d57e21e519d4cbc77177",
+      "payload_sha256": "a76bb56afc42f819864d9d608b578c92c1f519cf0238d57e21e519d4cbc77177",
+      "archive_sha256": "6f5767ebe61a39f303ff58d8fe93d6d967c1406a025b0e7fe1770736be861bcb",
+      "source_bytes": 6879438,
+      "payload_bytes": 6879438,
+      "archive_bytes": 1476864,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f784271039bd064e06f21bf1ec0df86f28e7ad41",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/endpoint-refinement-verification-20261207/report.json",
+      "archive": "results/endpoint-refinement-verification-20261207/report.json.gz",
+      "source_sha256": "addd7bb05ccc766239cb5f91703d80860839aea92bcacfb6b9cb21e03e1d916e",
+      "payload_sha256": "addd7bb05ccc766239cb5f91703d80860839aea92bcacfb6b9cb21e03e1d916e",
+      "archive_sha256": "cdd67d7c8df79cf1825aadc4ba73f31b3267778377462b93f4085b1f5aa0db79",
+      "source_bytes": 4660,
+      "payload_bytes": 4660,
+      "archive_bytes": 1220,
+      "normalized_fields": []
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
