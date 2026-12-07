@@ -27,6 +27,9 @@ class HighPlan:
     raw_degrees: tuple[int, ...]
     active_degrees: tuple[int, ...]
     fused_centers: torch.Tensor | None = None
+    sparse_coefficients: tuple[tuple[int, ...], ...] | None = None
+    integer_restore_centers: torch.Tensor | None = None
+    gate_integer_centers: bool = False
 
 
 def plan(source, *, valid_k=256, limit=4, complement=True, fuse_integer_center=False):
@@ -121,6 +124,34 @@ def product(source, weights, weight_steps, routing, *, offset=None):
             "matching source plan, zero-padded W8 K256/N128 bank and positive scales required"
         )
     rows = len(source.low)
+    if routing.sparse_coefficients is not None:
+        if (
+            len(routing.sparse_coefficients) != len(routing.sparse)
+            or routing.complement
+            or any(
+                len(signs) != len(indices) or any(sign not in (-1, 1) for sign in signs)
+                for (_, indices), signs in zip(
+                    routing.sparse, routing.sparse_coefficients, strict=True
+                )
+            )
+        ):
+            raise ValueError(
+                "one matching signed coefficient per sparse index required"
+            )
+    if routing.integer_restore_centers is not None:
+        centers = routing.integer_restore_centers
+        if (
+            offset is None
+            or centers.dtype != torch.float32
+            or centers.shape != (rows,)
+            or centers.device != source.low.device
+            or not torch.isfinite(centers).all()
+            or torch.any(centers != centers.round())
+            or torch.any((centers < 0) | (centers > 256))
+        ):
+            raise ValueError(
+                "FP32 integer restoration0..256 before floating offset required"
+            )
     if offset is not None and (
         offset.dtype != np.float32
         or offset.size != rows
@@ -146,6 +177,16 @@ def product(source, weights, weight_steps, routing, *, offset=None):
     # Batch equal-degree gathers. Integer reduction is exact in either order;
     # Python does not launch a separate gather/reduction for every source row.
     sparse_batches = 0
+    coefficients = (
+        {
+            row: signs
+            for (row, _), signs in zip(
+                routing.sparse, routing.sparse_coefficients, strict=True
+            )
+        }
+        if routing.sparse_coefficients is not None
+        else None
+    )
     for degree in range(1, routing.limit + 1):
         bucket = [
             (row, indices) for row, indices in routing.sparse if len(indices) == degree
@@ -158,12 +199,22 @@ def product(source, weights, weight_steps, routing, *, offset=None):
         selected = torch.tensor(
             [indices for _, indices in bucket], device=device, dtype=torch.long
         )
-        values = (
-            bank.index_select(0, selected.reshape(-1))
-            .reshape(len(bucket), degree, 128)
-            .sum(1, dtype=torch.int32)
-            .float()
+        gathered = bank.index_select(0, selected.reshape(-1)).reshape(
+            len(bucket), degree, 128
         )
+        if coefficients is None:
+            values = gathered.sum(1, dtype=torch.int32).float()
+        else:
+            signs = torch.tensor(
+                [coefficients[row] for row, _ in bucket],
+                device=device,
+                dtype=torch.int32,
+            )
+            values = (
+                (gathered.to(torch.int32) * signs[:, :, None])
+                .sum(1, dtype=torch.int32)
+                .float()
+            )
         signs = torch.tensor(
             [-1 if row in complement_set else 1 for row, _ in bucket],
             device=device,
@@ -179,11 +230,27 @@ def product(source, weights, weight_steps, routing, *, offset=None):
         # by256 and before either source/weight scale. Do not move into offset.
         high.index_copy_(0, selected, high.index_select(0, selected) + sums[None])
     merged.add_(high * 256)
+    centers = None
     if offset is None:
         centers = (
             source.centers if routing.fused_centers is None else routing.fused_centers
         )
-        merged.add_(centers[:, None] * sums[None])
+    elif routing.integer_restore_centers is not None:
+        centers = routing.integer_restore_centers
+    active_centers = rows if centers is not None else 0
+    if centers is not None:
+        if routing.gate_integer_centers:
+            selected = torch.nonzero(centers != 0, as_tuple=False).reshape(-1)
+            active_centers = len(selected)
+            if active_centers:
+                merged.index_copy_(
+                    0,
+                    selected,
+                    merged.index_select(0, selected)
+                    + centers[selected, None] * sums[None],
+                )
+        else:
+            merged.add_(centers[:, None] * sums[None])
     scaled = merged * source.steps[:, None]
     scales = torch.from_numpy(np.ascontiguousarray(weight_steps)).to(device)
     scaled.mul_(scales[None])
@@ -230,6 +297,15 @@ def product(source, weights, weight_steps, routing, *, offset=None):
             fused_integer_center_products=1,
             fused_complement_rows=len(routing.complement),
             existing_affine_center_vector_uses=rows,
+        )
+    if coefficients is not None:
+        work.update(
+            signed_sparse_weight_rows=sum(
+                sum(value < 0 for value in signs)
+                for signs in routing.sparse_coefficients
+            ),
+            integer_center_vector_uses=active_centers,
+            floating_offset_vector_uses=rows if offset is not None else 0,
         )
     return merged, scaled, work
 
