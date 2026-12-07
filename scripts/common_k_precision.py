@@ -57,13 +57,12 @@ def encode(values, *, mode):
     if (
         values.dtype != np.float32
         or values.ndim != 3
-        or values.shape[0] != 16
         or min(values.shape) < 1
         or values.shape[-1] not in (256, 512)
         or not np.isfinite(values).all()
         or mode not in ("zero-point8", "symmetric8", "nested-s4")
     ):
-        raise ValueError("finite sixteen-plane FP32 K256/K512 source required")
+        raise ValueError("finite plane/row FP32 K256/K512 source required")
     if mode == "zero-point8":
         lower = np.minimum(values.min(-1), np.float32(0))
         upper = np.maximum(values.max(-1), np.float32(0))
