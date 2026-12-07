@@ -139,3 +139,12 @@ Revisit with a better-supported quality/work criterion, broader operators and
 charged source/offset/service paths. More repairs or a smaller modeled queue
 alone is not evidence of a better inference algorithm. Zero-point8 has separate
 offset costs, so this quality rejection is not an energy-dominance result.
+# Broader decoder coverage does not remove frontend costs — 2026-12-07
+
+The [12-layer current-range comparison](2026-12-07-ordinary12-decoder.md)
+improves over simpler8-bit quality controls on both prior256 px inputs.
+Sparse repairs fall72.41%/78.29% versus S8, but1.27M/1.35M offset vectors and
+two source encodings remain. Doubling LOW vectors triples encoding source
+values because the added C256 stage has larger maps and fewer output panels.
+Keep this broadened numerical candidate; do not infer whole-model energy,
+hardware speed, new-input quality or novelty from its smaller repair count.
