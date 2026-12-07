@@ -296,3 +296,24 @@ activation/output archive is saved. This extends the earlier sparse-anchor
 checks to a complete-step numerical reference on the same short clip/prompt.
 It enables a later quantized intervention but does not yet measure quantized
 network or generated-video quality.
+
+### Complete-step precision and branch-coordinate controls
+
+The [complete-step intervention study](../../reports/2026-12-07-ltx-affine-step-quality.md)
+compares six paths on the same saved step21 input,9-frame256×256 clip and CFG3.
+All48 blocks execute;96 attention-output/FFN-last projections change while other
+operations remain native BF16. Native prediction/guidance/latent identities and
+all weight-grid hashes agree between campaigns. General FP32 range scales are
+used, rather than POT or offline-fitted activation scales.
+
+A8/W8 and A9/W8 guided relative errors are3.66% and3.09%. The fixed established
+mean–delta transform worsens A8 to4.47%, while slightly improving A9 to3.04%.
+Latent errors remain only0.10–0.15%; they hide materially larger update errors.
+The unquantized-source W8 control is2.93%, but is not a mathematical error floor.
+This is one-step evidence, without decoded-video quality or hardware energy.
+
+Independent-branch A9's full-depth modified execution has37,863 exact HIGH
+repeats among983,040 source rows,3.85%, versus24.42% in the earlier limited native
+sample. Timestep, depth and modified state differ, so no single cause is inferred.
+All weak cases and per-projection statistics remain preserved. A source statistic
+or local packet gain cannot be promoted to a model-wide energy/quality result.
