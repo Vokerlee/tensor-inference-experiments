@@ -1377,3 +1377,12 @@ recorded directory/mode/zero bytes; independently aligned row transfers do
 not change. A more expensive complete center oracle admits2,645 additional
 rows but changes pooled source SSE by only about0.60%. This is a source-only
 bound on the frozen operators, not a full-decoder quality or energy result.
+
+## Exact correction reuse — 2026-12-07
+
+The [INT16 cache screen](../../reports/2026-12-07-narrow-carry-cache.md)
+retains separate transform-plane/channel-group contexts over sampled windows.
+Its degree3 result cache saves 1,942 of 27,887 sparse vector steps, but total
+payload transfers rise from 3,569,536B to 5,011,840B after fills/readbacks.
+This distinguishes arithmetic reuse from a demonstrated memory-energy gain;
+complete image-raster order and physical memory-action prices remain separate.
