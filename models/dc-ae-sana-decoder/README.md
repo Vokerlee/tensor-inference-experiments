@@ -1327,3 +1327,15 @@ and aligned ARG1,772,288B fit the scenario capacity. The source still pays two
 encodings, and HIGH corrections, affine centers and scaling remain substantial.
 No new full-network trajectory or hardware energy is measured. Failed runs,
 all intermediate complete statistics and independent audits remain archived.
+
+## Shared affine half-step refinement — 2026-12-07
+
+The [new frozen comparison](../../reports/2026-12-07-shared-affine-refinement.md)
+retains exact existing affine8 coarse codes while obtaining a bounded half-step
+fine query from one normalization. On the same twelve operators, pooled output
+SSE falls22.29% versus affine8 and8.79% versus the old two-DIV hybrid; three cases
+worsen slightly against that hybrid. Source divisions halve and sparse steps
+fall40.47%, but affine correction vectors rise16.73%. Coefficients up to±2 are
+new to this fine policy; old packet/arena and network-quality results do not
+automatically transfer. All statistics and an independent24-group query/work
+audit are archived. This is a promising local candidate, not energy proof.

@@ -311,3 +311,15 @@ retained with corrected campaigns; the actual axis change altered one code
 but no mode mask, unlike the separate constructed decision-change fixture.
 Revisit energy with characterized shared services and a useful measured
 quality/cost frontier; do not infer it from cache size or fewer dense products.
+
+## Shared affine refinement portability remains open — 2026-12-07
+
+The [one-normalization candidate](2026-12-07-shared-affine-refinement.md) improves
+pooled local error and sparse work on twelve frozen receivers. It still loses
+three individual comparisons against the previous adaptive hybrid, pays more
+affine corrections and admits HIGH magnitude2. Its normal-half-step domain,
+new packet semantics, full-network trajectories and shared vector-service
+costs require validation. Fewer refined rows or lower pooled source error are
+not independently sufficient. Revisit after portability and full-policy quality
+checks with the original strong affine/hybrid baselines and paid holding,
+observer, correction and physical data-path costs.
