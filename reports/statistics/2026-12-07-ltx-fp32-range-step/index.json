@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/ltx-step21-fp32-range-quality-20261207/analysis.json",
+      "archive": "results/ltx-step21-fp32-range-quality-20261207/analysis.json.gz",
+      "source_sha256": "5d9b8f705f786693325aa67482f01cfc6966000beaecfd038141217acf88e72d",
+      "payload_sha256": "5d9b8f705f786693325aa67482f01cfc6966000beaecfd038141217acf88e72d",
+      "archive_sha256": "19e430b1668954b4d1a70d5e1ede07a575222df110ac776baac9d37850fdb8c7",
+      "source_bytes": 35186,
+      "payload_bytes": 35186,
+      "archive_bytes": 1637,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/ltx-step21-fp32-range-quality-20261207/execution.json",
+      "archive": "results/ltx-step21-fp32-range-quality-20261207/execution.json.gz",
+      "source_sha256": "1ca1058964c48d5a397719b64aa61f9144d0faf8be4101d61811f479416768a2",
+      "payload_sha256": "1ca1058964c48d5a397719b64aa61f9144d0faf8be4101d61811f479416768a2",
+      "archive_sha256": "bf2e7b80fcd3a84a4405f16a30305bc29fa61e88c5242ad21b306bc96d1bc81c",
+      "source_bytes": 864,
+      "payload_bytes": 864,
+      "archive_bytes": 407,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/ltx-step21-fp32-range-quality-20261207/report.json",
+      "archive": "results/ltx-step21-fp32-range-quality-20261207/report.json.gz",
+      "source_sha256": "a34f5a28710f753636813f880c1cfeb3cf6d7ff3e0e22d54d99200e04c1acb50",
+      "payload_sha256": "a34f5a28710f753636813f880c1cfeb3cf6d7ff3e0e22d54d99200e04c1acb50",
+      "archive_sha256": "68bd02bfe0ee5017ee4de5334e05b8f3810e5c411bfaa4d41242a510aaf7bbb0",
+      "source_bytes": 19026983,
+      "payload_bytes": 19026983,
+      "archive_bytes": 863813,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a81ea7f263df544cbc285964d2d86c23d5865413",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/ltx-step21-fp32-range-quality-20261207/validation.json",
+      "archive": "results/ltx-step21-fp32-range-quality-20261207/validation.json.gz",
+      "source_sha256": "be41847dec343db1b4ef5a2b1593445d871477d21f2964813f6a28524224621b",
+      "payload_sha256": "be41847dec343db1b4ef5a2b1593445d871477d21f2964813f6a28524224621b",
+      "archive_sha256": "42b51166cfdcc73f401a1359334fbc6dfc1d6c85cb61a3ff144c5639b0685aba",
+      "source_bytes": 765,
+      "payload_bytes": 765,
+      "archive_bytes": 335,
+      "normalized_fields": [],
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
