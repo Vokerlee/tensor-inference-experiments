@@ -101,3 +101,21 @@ def test_placement_grid_fits_declared_arenas_with_charged_queues():
                     assert r["result_reservation_bytes"] <= r["result_budget_bytes"]
                     if width and place == "result" and alignment == 64:
                         assert r["maximum_m_rows"] == 192
+
+
+def test_early_bound_metadata_is_paid_beyond_existing_descriptors():
+    p = scenario(
+        256,
+        4096,
+        16384,
+        state_bytes=2,
+        header_bytes=4,
+        queue_rows=0,
+        row_alignment=1,
+        header_memory="arg",
+        weight_bound_bytes=8,
+    )
+    assert p["arg_reservation_bytes"] == 1407296
+    assert p["weight_bound_metadata_bytes_per_context"] == 8
+    assert p["maximum_m_rows"] == 256
+    assert p["named_schedule_weight_context_promotion_bytes"] == 64 * 32 * 33608

@@ -26,6 +26,7 @@ def scenario(
     queue_rows,
     row_alignment,
     header_memory="arg",
+    weight_bound_bytes=0,
     arg_budget=2 * 1024**2,
     result_budget=2 * 1024**2
 ):
@@ -36,6 +37,7 @@ def scenario(
         state_bytes not in (2, 4)
         or header_bytes not in (0, 2, 4)
         or header_memory not in ("arg", "result")
+        or weight_bound_bytes not in (0, 8)
         or type(queue_rows) is not int
         or queue_rows < 0
     ):
@@ -45,7 +47,7 @@ def scenario(
     # 16B scale/center/mode/degree/four-index-coefficient source packet per row.
     source_row = 256 * 2 + 256 * 12 // 8 + 256 + 16
     # Each W bank: I8 codes, F32 scales, I16 SUMW, declared64B descriptor/tags.
-    weight_context = 256 * 128 + 128 * 4 + 128 * 2 + 64
+    weight_context = 256 * 128 + 128 * 4 + 128 * 2 + 64 + weight_bound_bytes
     fixed_arg = panels * weight_context + 64
     row_arg = source_row + (panels * header_bytes if header_memory == "arg" else 0)
     row_result = n * state_bytes + (
@@ -66,6 +68,7 @@ def scenario(
         requires_result_to_arg_header_path=bool(
             header_bytes and header_memory == "arg"
         ),
+        weight_bound_metadata_bytes_per_context=weight_bound_bytes,
         queue_rows=queue_rows,
         queue_record_bytes=544,
         row_alignment=row_alignment,
@@ -132,6 +135,11 @@ def main():
                                 queue_rows=queue,
                                 row_alignment=alignment,
                                 header_memory=placement,
+                                weight_bound_bytes=(
+                                    8
+                                    if args.compare_header_placement and header_bytes
+                                    else 0
+                                ),
                             )
                         )
     output = args.output.resolve()
@@ -149,6 +157,7 @@ def main():
             "Capacity-only proposed reservations, not implemented addresses, physical banks, ports, vector service, clocks or energy.",
             "Zero queue requires a separately verified streaming/join design; alignment1/64 are alternatives, not assertions about native ISA constraints.",
             "Header placement is explicit. ARG placement requires a proposed result-to-ARG path or separately priced GENERAL staging; no existing direct path or free bank port is assumed. RESULT placement consumes the same result arena as payload and queues.",
+            "The placement comparison charges eight additional weight-bound bytes per context to scaled early-header variants, beyond the existing64-byte descriptors. Observer-free FP16/FP32 controls do not need that bound metadata.",
             "All N128 weight banks for ONE K group are reserved; no full weight matrix residency in ARG is assumed.",
             "Weight promotions belong only to the named M-outer/K-inner/N-inner schedule and are not DRAM loads or a global minimum. N-outer schedules/source rematerialization or other caches are separate strong alternatives.",
             "Raw BF16 source is retained; no removal of vector/skip consumers or automatic global source compression is credited.",
