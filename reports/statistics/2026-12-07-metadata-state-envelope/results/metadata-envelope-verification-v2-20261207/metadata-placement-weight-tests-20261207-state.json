@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "started": 1796636403.0635693,
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "--unit=phd-metadata-placement-weight-tests-20261207",
+    "-p",
+    "MemoryMax=200M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=100%",
+    "env",
+    "OPENBLAS_NUM_THREADS=1",
+    "OMP_NUM_THREADS=1",
+    "HF_HUB_OFFLINE=1",
+    "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/bin/python",
+    "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/bounded-research-profile.py",
+    "../../.research-local/autonomous-20261205/run-metadata-audit-tests.py"
+  ],
+  "host_minimum": 2711085056,
+  "exit_code": 0,
+  "finished": 1796636404.4983473
+}

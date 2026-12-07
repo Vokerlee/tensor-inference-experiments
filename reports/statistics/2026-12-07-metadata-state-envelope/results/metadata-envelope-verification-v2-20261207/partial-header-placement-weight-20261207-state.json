@@ -1,0 +1,32 @@
+{
+  "status": "complete",
+  "started": 1796636478.1334875,
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "--unit=phd-partial-header-placement-weight-20261207",
+    "-p",
+    "MemoryMax=200M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=100%",
+    "env",
+    "OPENBLAS_NUM_THREADS=1",
+    "OMP_NUM_THREADS=1",
+    "HF_HUB_OFFLINE=1",
+    "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/bin/python",
+    "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/bounded-research-profile.py",
+    "scripts/partial_capacity_ledger.py",
+    "--source",
+    "results/bounded-ltx-affine9-full12-20261207/report.json",
+    "--compare-header-placement",
+    "--output",
+    "results/partial-header-placement-weight-20261207"
+  ],
+  "host_minimum": 2711646208,
+  "exit_code": 0,
+  "finished": 1796636478.3393757
+}
