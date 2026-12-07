@@ -6,7 +6,7 @@ the old FP32 range observation from the controller, replacing it with a narrow
 post-encoding reduction and a larger stored header. Header placement can erase
 the full-M256 capacity advantage. Ordinary FP16 remains a successful simpler
 control, so this scale-only branch is parked unless a real range/service need
-is demonstrated; it is not selected as the PhD contribution.
+is demonstrated; it is not selected as a practically useful optimization.
 
 ## Causal algorithm and numerical domain
 
