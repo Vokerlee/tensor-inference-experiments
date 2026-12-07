@@ -287,3 +287,12 @@ the corresponding reduction is8.076%; a shared port largely erases it.
 These are conditional schedule properties of this capture, not chip timing,
 model-wide energy or generator quality. Both controls avoid intermediate
 product FIFOs and have identical final-partial RESULT transaction counts.
+
+A [complete native step reentry](../../reports/statistics/2026-12-07-ltx-native-step-reentry/README.md)
+now reproduces the saved after-step21 latent bit for bit from after-step20,
+with all48 blocks, final projection, original CFG and full native Euler
+schedule. Only one block plus common parameters remains resident; no new
+activation/output archive is saved. This extends the earlier sparse-anchor
+checks to a complete-step numerical reference on the same short clip/prompt.
+It enables a later quantized intervention but does not yet measure quantized
+network or generated-video quality.
