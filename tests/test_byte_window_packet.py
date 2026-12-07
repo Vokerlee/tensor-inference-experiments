@@ -7,7 +7,15 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from byte_window_histogram import histogram, choose
-from byte_window_packet import encode, encode_uniform, decode, CONTEXT, ROW, BITMAP
+from byte_window_packet import (
+    encode,
+    encode_uniform,
+    decode,
+    reframe,
+    CONTEXT,
+    ROW,
+    BITMAP,
+)
 
 
 @pytest.mark.parametrize("k", [1, 7, 64, 256])
@@ -156,3 +164,46 @@ def test_dense_bitmap_rejects_noncanonical_unused_bits():
     malformed[-1] |= 128
     with pytest.raises(ValueError, match="trailing bits"):
         decode(malformed)
+
+
+@pytest.mark.parametrize("alignment", [1, 64, 128, 256])
+@pytest.mark.parametrize("k", [7, 64, 256])
+def test_external_row_alignment_is_materialized_and_recoverable(alignment, k):
+    codes = np.full((5, k), 256, np.int32)
+    z = np.full(5, 256, np.int32)
+    steps = np.ones(5, np.float32)
+    for floating in (False, True):
+        offset = np.full(5, -0.01, np.float32) if floating else None
+        for encoder, kwargs in (
+            (encode, dict(limit=8, family="header")),
+            (encode_uniform, {}),
+        ):
+            packet = encoder(
+                codes, z, steps, offset=offset, row_alignment=alignment, **kwargs
+            )
+            decoded = decode(packet.payload, row_alignment=alignment)
+            np.testing.assert_array_equal(decoded.codes, codes)
+            assert len(packet.payload) % alignment == 0
+            assert all(length % alignment == 0 for length in packet.row_bytes)
+            plain = encoder(codes, z, steps, offset=offset, **kwargs)
+            assert reframe(plain, alignment).payload == packet.payload
+            assert packet.statistics["padding_bytes"] == len(packet.payload) - len(
+                plain.payload
+            )
+            if alignment > 8:
+                malformed = bytearray(packet.payload)
+                malformed[8] = 1
+                with pytest.raises(ValueError, match="alignment padding"):
+                    decode(malformed, row_alignment=alignment)
+
+
+def test_more_compressed_bytes_need_the_same_row_aligned_transactions():
+    codes = np.full((128, 256), 256, np.int32)
+    z, steps = np.full(128, 256, np.int32), np.ones(128, np.float32)
+    baseline = encode_uniform(codes, z, steps)
+    selected = encode(codes, z, steps, limit=8, family="header")
+    assert len(selected.payload) < len(baseline.payload)
+    assert (len(selected.payload) + 255) // 256 < (len(baseline.payload) + 255) // 256
+    base_aligned = encode_uniform(codes, z, steps, row_alignment=256)
+    new_aligned = encode(codes, z, steps, limit=8, family="header", row_alignment=256)
+    assert len(base_aligned.payload) == len(new_aligned.payload) == 257 * 256
