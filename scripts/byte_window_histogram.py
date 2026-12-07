@@ -102,8 +102,9 @@ def choose(prefix, zero_point, *, limit, family, floating=False):
         signed_index_bits=8 * entries + signed_entries,
         byte_aligned_index_bytes=entries + signed_entries,
         additional_source_counter_bits=(
-            dict(binary=0, middle=3, header=6, oracle=0)[family]
+            dict(binary=0, middle=1, header=2, oracle=0)[family]
         )
+        * (limit + 1).bit_length()
         * m,
         selected_alternative_rows=int(selected.sum()),
     )
