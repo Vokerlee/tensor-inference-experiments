@@ -120,3 +120,29 @@ def test_early_and_late_agree_for_exact_integer_grids_with_bias():
     np.testing.assert_array_equal(early, late)
     assert early_work["inverse_fp32_additions"] == 52 * 4 * 128
     assert late_work["source_scale_products"] * 2 == early_work["source_scale_products"]
+
+
+@pytest.mark.parametrize("reduction", ["source-scaled", "fully-scaled"])
+def test_fp32_reduction_keeps_local_activation_grids(reduction):
+    sources, w, steps = problem()
+    sources = [
+        replace(s, steps=s.steps * factor) for s, factor in zip(sources, (0.25, 0.5))
+    ]
+    if reduction == "fully-scaled":
+        steps[1] *= 0.5
+    products = sum(
+        (
+            source.codes.astype(np.float64)
+            @ w[:, group * 256 : (group + 1) * 256].astype(np.float64)
+        )
+        * source.steps[..., None]
+        * steps[group, :, None]
+        for group, source in enumerate(sources)
+    )
+    actual, work = receive(sources, w, steps, deferred=True, reduction=reduction)
+    np.testing.assert_array_equal(actual, independent_inverse(products))
+    assert work["k_fp32_additions"] == 16 * 4 * 128
+    assert work["k_integer_additions"] == 0
+    assert work["source_scale_products"] == 2 * 16 * 4 * 128
+    expected_weight_products = (2 if reduction == "fully-scaled" else 1) * 16 * 4 * 128
+    assert work["weight_scale_products"] == expected_weight_products

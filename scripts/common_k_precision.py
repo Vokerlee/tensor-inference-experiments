@@ -116,13 +116,17 @@ def _dot(codes, weights, work):
     return result
 
 
-def receive(sources, weight_codes, weight_steps, *, deferred, bias=None):
+def receive(
+    sources, weight_codes, weight_steps, *, deferred, bias=None, reduction="integer"
+):
     """Legal K256/N128 panels, early inverse or common-grid K accumulation.
 
     Deferred mode needs identical source scales/centers and weight scales
     across groups. Nested grids align coarse groups by two in INT32. The
     K512 absolute-product bound is <2**24; K1024 is explicitly unsupported.
     Affine full-K SUMW uses INT32, unlike the old K256 INT16 table.
+    Source-scaled FP32 reduction allows local activation grids and common W
+    steps. Fully-scaled FP32 reduction preserves both local quantizers.
     """
     w, s = weight_codes, weight_steps
     if (
@@ -138,6 +142,8 @@ def receive(sources, weight_codes, weight_steps, *, deferred, bias=None):
         or not np.isfinite(s).all()
         or np.any(s <= 0)
         or type(deferred) is not bool
+        or reduction not in ("integer", "source-scaled", "fully-scaled")
+        or (not deferred and reduction != "integer")
     ):
         raise ValueError(
             "symmetric W8 K256/K512 and positive per-group FP32 steps required"
@@ -191,9 +197,9 @@ def receive(sources, weight_codes, weight_steps, *, deferred, bias=None):
             raise ValueError("coarse rows must fit symmetric signed8")
     if deferred:
         for group in range(1, groups):
-            if not np.array_equal(s[group], s[0]):
+            if reduction != "fully-scaled" and not np.array_equal(s[group], s[0]):
                 raise ValueError("deferred reduction needs common weight scales")
-            for name in ("steps", "centers"):
+            for name in ("steps", "centers") if reduction == "integer" else ():
                 if not np.array_equal(
                     getattr(sources[group], name), getattr(sources[0], name)
                 ):
@@ -205,6 +211,7 @@ def receive(sources, weight_codes, weight_steps, *, deferred, bias=None):
         sparse_128_lane_steps=0,
         independent_dot_words_checked=0,
         k_integer_additions=0,
+        k_fp32_additions=0,
         inverse_fp32_additions=0,
         source_scale_products=0,
         weight_scale_products=0,
@@ -225,7 +232,9 @@ def receive(sources, weight_codes, weight_steps, *, deferred, bias=None):
                     integer *= np.where(source.coarse[plane, :, None], 2, 1).astype(
                         np.int32
                     )
-                if source.centers is not None and not deferred:
+                if source.centers is not None and (
+                    not deferred or reduction != "integer"
+                ):
                     sums = weights.sum(axis=0, dtype=np.int32)
                     integer += source.centers[plane, :, None].astype(np.int32) * sums
                     work["affine_correction_vectors"] += int(
@@ -234,12 +243,13 @@ def receive(sources, weight_codes, weight_steps, *, deferred, bias=None):
                     work["sumw_context_bytes"] += 128 * 2
                 assert np.abs(integer).max() < 2**24
                 columns[group, plane] = integer
-                if not deferred:
+                if not deferred or reduction != "integer":
                     columns[group, plane] *= source.steps[plane, :, None]
-                    columns[group, plane] *= s[group, plane, panel : panel + 128]
                     work["source_scale_products"] += integer.size
-                    work["weight_scale_products"] += integer.size
-        if deferred:
+                    if not deferred or reduction == "fully-scaled":
+                        columns[group, plane] *= s[group, plane, panel : panel + 128]
+                        work["weight_scale_products"] += integer.size
+        if deferred and reduction == "integer":
             merged = columns[0].astype(np.int32)
             for group in range(1, groups):
                 merged += columns[group].astype(np.int32)
@@ -258,6 +268,15 @@ def receive(sources, weight_codes, weight_steps, *, deferred, bias=None):
             work["source_scale_products"] += merged.size
             work["weight_scale_products"] += merged.size
             columns = products[None]
+        elif deferred:
+            merged = columns[0].copy()
+            for group in range(1, groups):
+                np.add(merged, columns[group], out=merged)
+                work["k_fp32_additions"] += merged.size
+            if reduction == "source-scaled":
+                merged *= s[0, :, None, panel : panel + 128]
+                work["weight_scale_products"] += merged.size
+            columns = merged[None]
         for group in range(len(columns)):
             for column in range(4):
                 scatter.push(group, column, columns[group, np.arange(4) * 4 + column])
