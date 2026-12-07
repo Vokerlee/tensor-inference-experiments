@@ -26,13 +26,16 @@ class HighPlan:
     zero: int
     raw_degrees: tuple[int, ...]
     active_degrees: tuple[int, ...]
+    fused_centers: torch.Tensor | None = None
 
 
-def plan(source, *, valid_k=256, limit=4, complement=True):
+def plan(source, *, valid_k=256, limit=4, complement=True, fuse_integer_center=False):
     if type(valid_k) is not int or not 1 <= valid_k <= 256 or limit not in (0, 1, 2, 4):
         raise ValueError("valid K prefix1..256 and sparse limit0/1/2/4 required")
     if source.high is None:
         raise ValueError("affine9 source with a required binary HIGH plane expected")
+    if type(fuse_integer_center) is not bool:
+        raise ValueError("integer center fusion requires an explicit Boolean mode")
     high = source.high.detach().cpu().numpy()
     if (
         high.shape != tuple(source.low.shape)
@@ -59,6 +62,25 @@ def plan(source, *, valid_k=256, limit=4, complement=True):
                 zero += 1
         else:
             dense.append(row)
+    fused_centers = None
+    if fuse_integer_center and complements:
+        centers = source.centers
+        if (
+            centers.dtype != torch.float32
+            or centers.shape != (len(high),)
+            or not torch.isfinite(centers).all()
+            or torch.any(centers != centers.round())
+            or torch.any(centers < -383)
+            or torch.any(centers > 128)
+        ):
+            raise ValueError(
+                "affine9 integer centers in [-383,128] required for fusion"
+            )
+        # Source-only adjustment once per K/M context, reused across N panels.
+        # The reference retains this separate F32 vector; a packed in-place
+        # center header is a distinct implementation, not assumed free here.
+        fused_centers = centers.clone()
+        fused_centers[complements] += 256
     return HighPlan(
         source,
         valid_k,
@@ -69,6 +91,7 @@ def plan(source, *, valid_k=256, limit=4, complement=True):
         zero,
         tuple(int(x) for x in raw_degrees),
         tuple(int(x) for x in degrees),
+        fused_centers,
     )
 
 
@@ -104,6 +127,10 @@ def product(source, weights, weight_steps, routing, *, offset=None):
         or not np.isfinite(offset).all()
     ):
         raise ValueError("one finite FP32 floating offset per source row required")
+    if offset is not None and routing.fused_centers is not None:
+        raise ValueError(
+            "integer center fusion cannot replace a floating-offset epilogue"
+        )
     device = source.low.device
     bank = torch.from_numpy(np.ascontiguousarray(weights.T)).to(device).T
     merged, host_low_rows = _padded_dot(source.low, bank)
@@ -145,14 +172,18 @@ def product(source, weights, weight_steps, routing, *, offset=None):
         high.index_copy_(0, rows_index, values * signs[:, None])
         sparse_batches += 1
     sums = torch.from_numpy(weights.sum(0, dtype=np.int32)).to(device).float()
-    if routing.complement:
+    separate_restore = routing.complement if routing.fused_centers is None else ()
+    if separate_restore:
         selected = torch.tensor(routing.complement, device=device, dtype=torch.long)
         # Restore HIGH while all values are exact integers, before multiplying
         # by256 and before either source/weight scale. Do not move into offset.
         high.index_copy_(0, selected, high.index_select(0, selected) + sums[None])
     merged.add_(high * 256)
     if offset is None:
-        merged.add_(source.centers[:, None] * sums[None])
+        centers = (
+            source.centers if routing.fused_centers is None else routing.fused_centers
+        )
+        merged.add_(centers[:, None] * sums[None])
     scaled = merged * source.steps[:, None]
     scales = torch.from_numpy(np.ascontiguousarray(weight_steps)).to(device)
     scaled.mul_(scales[None])
@@ -176,8 +207,8 @@ def product(source, weights, weight_steps, routing, *, offset=None):
         sparse_integer_vector_adds=sum(
             max(0, len(indices) - 1) for _, indices in routing.sparse
         ),
-        complement_restore_vector_adds=len(routing.complement),
-        complement_sumw_vector_uses=len(routing.complement),
+        complement_restore_vector_adds=len(separate_restore),
+        complement_sumw_vector_uses=len(separate_restore),
         sparse_negation_vectors=sum(row in complement_set for row, _ in routing.sparse),
         prepared_sumw_payload_bytes=128 * 4,
         route_header_bits=rows * 3,
@@ -194,6 +225,12 @@ def product(source, weights, weight_steps, routing, *, offset=None):
         raw_high_degree=list(routing.raw_degrees),
         active_high_degree=list(routing.active_degrees),
     )
+    if routing.fused_centers is not None:
+        work.update(
+            fused_integer_center_products=1,
+            fused_complement_rows=len(routing.complement),
+            existing_affine_center_vector_uses=rows,
+        )
     return merged, scaled, work
 
 
@@ -205,8 +242,11 @@ class Receiver:
     repeat over N. Host gather/scatter uses Torch buffers, not a target layout.
     """
 
-    def __init__(self, *, limit, complement=True):
+    def __init__(self, *, limit, complement=True, fuse_integer_center=False):
+        if type(fuse_integer_center) is not bool:
+            raise ValueError("integer center fusion requires an explicit Boolean mode")
         self.limit, self.complement = limit, complement
+        self.fuse_integer_center = fuse_integer_center
         self.current = self.routing = None
         self.products = {}
         self.sources = dict(
@@ -239,10 +279,17 @@ class Receiver:
                 valid_k=valid_k,
                 limit=self.limit,
                 complement=self.complement,
+                fuse_integer_center=self.fuse_integer_center and not folded,
             )
             self.sources["contexts"] += 1
             self.sources["rows"] += valid_rows
             self.sources["active_high_bits_inspected"] += valid_rows * valid_k
+            if self.routing.fused_centers is not None:
+                for name, count in (
+                    ("integer_center_scalar_updates", len(self.routing.complement)),
+                    ("fused_center_reference_payload_bytes", 4 * valid_rows),
+                ):
+                    self.sources[name] = self.sources.get(name, 0) + count
             for name, degrees in [
                 ("raw_degree_histogram", self.routing.raw_degrees),
                 ("active_degree_histogram", self.routing.active_degrees),
@@ -269,10 +316,13 @@ class Receiver:
         return raw, value
 
     def report(self):
-        return dict(
+        result = dict(
             limit=self.limit,
             complement=self.complement,
             sources=self.sources,
             products=self.products,
             scope="Source routing once per current K/M group; product service repeated across N. Payloads, vector operations and host calls are separate resources, not cycles or energy. Prepared SUMW residency and descriptor encoding/banking remain explicit implementation costs.",
         )
+        if self.fuse_integer_center:
+            result["integer_center_fusion_requested"] = True
+        return result
