@@ -36,6 +36,7 @@ SOURCES = tuple(
             "partial_storage_probe.py",
             "early_partial_probe.py",
             "early_partial_header.py",
+            "partial_exponent_envelope.py",
             "partial_state_storage.py",
             "projection_error_factors.py",
             *HEADER_SOURCES,
@@ -182,6 +183,9 @@ def main():
     parser.add_argument("--compare", type=Path)
     parser.add_argument("--partial-storage", action="store_true")
     parser.add_argument("--early-partial-storage", action="store_true")
+    parser.add_argument(
+        "--state-bound-source", choices=("decoded", "metadata"), default="decoded"
+    )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     provenance = source_provenance(ROOT, SOURCES)
@@ -248,7 +252,13 @@ def main():
             for c in cases
         ]
         early_observers = [
-            EarlyPartialProbe(c["output"].shape) if args.early_partial_storage else None
+            (
+                EarlyPartialProbe(
+                    c["output"].shape, bound_source=args.state_bound_source
+                )
+                if args.early_partial_storage
+                else None
+            )
             for c in cases
         ]
         full_hash = hashlib.sha256()
@@ -360,6 +370,7 @@ def main():
         ),
         early_partial_storage=dict(
             enabled=args.early_partial_storage,
+            bound_source=args.state_bound_source,
             calls=early_calls,
             header_record_columns=[
                 "output_panel_first",
