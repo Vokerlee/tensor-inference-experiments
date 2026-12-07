@@ -46,7 +46,7 @@ SOURCES = tuple(
 )
 
 
-def prepare_case(observed, source_entry):
+def prepare_case(observed, source_entry, *, extra_coarse_center=False):
     call = observed["call"]
     assert (
         digest(ROOT / source_entry["source_arrays"])
@@ -64,6 +64,8 @@ def prepare_case(observed, source_entry):
         ), field
     assert array_identity(selected.full_codes()) == previous["full_codes_identity"]
     assert selected.statistics == previous["statistics"]
+    if extra_coarse_center:
+        selected = prepare(values, endpoint_provider="header", extra_coarse_center=True)
     groups = [
         replace(
             selected,
@@ -76,6 +78,7 @@ def prepare_case(observed, source_entry):
     ]
     return dict(
         observed=observed,
+        policy_name=("header-coarse-center-s4" if extra_coarse_center else "header-endpoint-s4"),
         groups=groups,
         source_identities={
             field: array_identity(getattr(selected, field))
@@ -138,7 +141,7 @@ def finish_case(case):
     assert np.isfinite(value).all()
     work = case["work"]
     new = dict(
-        name="header-endpoint-s4",
+        name=case["policy_name"],
         output_identity=array_identity(value),
         product_chain={k: h.hexdigest() for k, h in case["hashes"].items()},
         pre_store=metrics(value, reference, observed["gate"]),
@@ -182,6 +185,7 @@ def main():
     parser.add_argument("--retirement", choices=("int32", "fp32"), default="int32")
     parser.add_argument("--compare", type=Path)
     parser.add_argument("--partial-storage", action="store_true")
+    parser.add_argument("--extra-coarse-center", action="store_true")
     parser.add_argument("--baseline-partial-storage", choices=BASELINE_MODES)
     parser.add_argument("--early-partial-storage", action="store_true")
     parser.add_argument(
@@ -244,6 +248,7 @@ def main():
             prepare_case(
                 state(c, capture_path.parent),
                 lookup[c["block"], c["operation"], c["step"]],
+                extra_coarse_center=args.extra_coarse_center,
             )
             for c in parent["calls"]
             if c["checkpoint_key"] == key
@@ -380,6 +385,7 @@ def main():
         source_report=str(args.sources),
         source_report_sha256=digest(args.sources),
         retirement=args.retirement,
+        extra_coarse_center=args.extra_coarse_center,
         comparison_report=str(args.compare) if args.compare else None,
         comparison_report_sha256=digest(args.compare) if args.compare else None,
         entire_compared_calls_match=compared is not None,
