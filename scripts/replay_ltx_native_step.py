@@ -42,6 +42,7 @@ SOURCES = (
     "affine_coordinate_sources.py",
     "affine_projection_work.py",
     "cuda_affine_group.py",
+    "current_mean_correction.py",
     "bounded_projection_refinement.py",
     "high_fifo_reference.py",
     "binary_high_state.py",
@@ -87,6 +88,7 @@ def replay_step(args):
         )
         for name in (
             "cuda_affine_group.py",
+            "current_mean_correction.py",
             "bounded_projection_refinement.py",
             "unsigned_affine9.py",
             "post_affine_control.py",
@@ -386,6 +388,8 @@ def main():
             "w8",
             "a8w8",
             "a9w8",
+            "a8w8-source-mean",
+            "a9w8-source-mean",
             "d4d-w8",
             "d4d-a8w8",
             "d4d-a9w8",

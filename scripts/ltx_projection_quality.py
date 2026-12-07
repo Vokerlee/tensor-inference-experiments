@@ -19,11 +19,14 @@ from array_evidence_audit import array_identity
 from bounded_projection_refinement import weight_bank
 from affine_coordinate_sources import encode as encode_coordinates
 from affine_projection_work import WorkLedger
+from current_mean_correction import SourceMeans, correct, source_means, weight_means
 
 MODE_BITS = {
     "w8": None,
     "a8w8": (8, 8),
     "a9w8": (9, 9),
+    "a8w8-source-mean": (8, 8),
+    "a9w8-source-mean": (9, 9),
     "d4d-w8": None,
     "d4d-a8w8": (8, 8),
     "d4d-a9w8": (9, 9),
@@ -68,6 +71,7 @@ def projection(values, weights, bias, *, mode, guidance_scale=3.0):
     ):
         raise ValueError("native BF16 CFG2/M128/K256/N128-aligned projection required")
     native_inputs = values.detach().float().cpu().numpy()
+    mean_bypass = mode.endswith("-source-mean")
     transformed = mode.startswith("d4d-")
     quantizer = mode.removeprefix("d4d-")
     if transformed:
@@ -120,6 +124,15 @@ def projection(values, weights, bias, *, mode, guidance_scale=3.0):
             )
             for coordinate, source in enumerate(prepared.encodings):
                 work.observe(source, coordinate)
+            if mean_bypass:
+                coordinate_moments = [
+                    source_means(chunk[index : index + 1], source)
+                    for index, source in enumerate(prepared.encodings)
+                ]
+                moments = SourceMeans(
+                    np.concatenate([item.original for item in coordinate_moments]),
+                    np.concatenate([item.reconstructed for item in coordinate_moments]),
+                )
         branch_reconstructed = (
             np.stack(
                 (
@@ -159,6 +172,15 @@ def projection(values, weights, bias, *, mode, guidance_scale=3.0):
                 high_calls += prepared.high_calls
                 low_row_vectors += prepared.low_row_vectors
                 high_row_vectors += prepared.high_row_vectors
+            if mean_bypass:
+                metadata = weight_means(
+                    native_weights[
+                        first : first + 128, group * 256 : (group + 1) * 256
+                    ],
+                    bank,
+                    scales,
+                )
+                contribution = correct(contribution, moments, metadata, mode="source")
             output[:, first : first + 128].add_(contribution)
     if transformed:
         # Restore [unconditional, conditional] before adding the original bias.
@@ -198,6 +220,21 @@ def projection(values, weights, bias, *, mode, guidance_scale=3.0):
             else "separate-coordinate-v1"
         ),
         affine_work=work_report,
+        source_mean_bypass=mean_bypass,
+        source_error_metrics_exclude_mean_bypass=mean_bypass,
+        mean_bypass_work=dict(
+            source_rows=256 * (values.shape[-1] // 256),
+            original_mean_reduction_adds=255 * values.shape[-1],
+            quantized_mean_integer_reduction_adds=255 * values.shape[-1],
+            correction_vectors=values.shape[-1] * (weights.shape[0] // 128),
+            lanes_per_vector=128,
+            additional_matrix_products=0,
+            extra_weight_difference_metadata_bytes=0,
+            fp32_sum_cache_bytes_per_current_bank=512,
+            target_pipeline_and_ports_not_implemented=True,
+        )
+        if mean_bypass
+        else None,
         branch_transform_scalar_operations=3
         * 128
         * (values.shape[-1] + weights.shape[0])
