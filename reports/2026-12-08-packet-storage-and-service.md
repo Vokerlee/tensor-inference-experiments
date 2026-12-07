@@ -11,7 +11,9 @@ The main finding is conditional: fewer encoded bytes or array vectors need not
 reduce physical transactions or the limiting service demand. Current packet
 lengths can also cross buffer-capacity thresholds and remove repeated weight
 loads, but metadata placement and stronger fixed controls can erase that gain.
-Neither experiment measures accelerator energy or chip time.
+A stronger weight-stationary schedule removes the batch-reload advantage for
+these complete SANA shapes. Neither experiment measures accelerator energy
+or chip time.
 
 ## Executed codec and numerical scope
 
@@ -127,6 +129,31 @@ banking, observer and codec circuitry. It does not establish a realizable
 joint improvement. The complete curve is preserved rather than selecting one
 capacity as representative hardware.
 
+### Stronger loop order rejects the apparent batch advantage
+
+All M=1,024 FP32 partials for one N128 panel occupy 524,288 bytes; with the
+same two scratch planes, 655,360 bytes fit the declared 4-MiB RESULT budget.
+A K/N/M weight-stationary traversal can therefore retain one K256/N128 weight
+bank and process **all** M128 source blocks before replacing it. The same
+source format is replayed over nine N panels, exactly as in the all-K batch
+schedule. Each weight bank loads once, irrespective of the activation-batch
+capacity. A conservative common bound needs only 99,584 ARG bytes and 2,056
+side bytes; both fit every screened budget.
+
+The [independent comparison](statistics/2026-12-08-packet-batch-dominance/README.md)
+checks all 56 shapes and 9,792 fully comparable format/configuration aggregates.
+All are weakly dominated in source replay and weight-reload payload; 8,961
+have strictly more weight-load payload. Thus the 40 apparent capacity wins
+and the 26.39% selected ingress reduction above are **not advantages over a
+strong memory-schedule baseline**. They compare two implementations of a
+weaker traversal. Preserve the measurements, but reject this batch-reload
+mechanism as an incremental gain for the current SANA case.
+
+The counterexample depends on all M partials fitting RESULT. Larger-M cases
+or smaller result storage need a new blocked comparison. Banks, ports, array
+weight programming and different result-retirement placements remain separate
+hardware questions; this is a schedule/count counterexample, not a chip result.
+
 Generic byte packing, compression-aware buffering and output-stationary reuse
 are established, including [ZFPe](https://www.mdpi.com/2079-9292/11/6/858).
 Shifted bit slices and compensation also have direct precedent in
@@ -140,6 +167,7 @@ comparators under a complete cost and quality contract.
 - [Complete packet/code/trajectory statistics](statistics/2026-12-08-byte-window-packets/README.md).
 - [All service screens and independent audit](statistics/2026-12-08-packet-service-floors/README.md).
 - [All batch reservations, capacity curves and resource/test records](statistics/2026-12-08-packet-batch-admission/README.md).
+- [Stronger weight-stationary counterexample](statistics/2026-12-08-packet-batch-dominance/README.md).
 
 Executed clean source commits and their ancestry are retained by the immutable
 `snapshot/packet-service-source-2026-12-08` tag. The service/batch screens read
@@ -161,7 +189,8 @@ rounding, all full context shapes, storage totals, historical identities,
 service totals and threshold selection. It is not independent reconstruction
 of every full-model quantization decision or a proof of hardware feasibility.
 
-The combined regression suite passes 487 tests. Corruption tests reject altered
+The combined regression suite passes 487 tests; the additional weight-stationary
+footprint test and four admission tests also pass. Corruption tests reject altered
 lengths, component totals, transfers, resource floors and capacities. Ordered
 admission is also checked against exhaustive partitions on small independent
 cases. Large JSONL archives now stream validation and hashing, avoiding whole-
