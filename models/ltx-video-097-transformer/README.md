@@ -186,3 +186,12 @@ with FFN pre-store SSE 32.272457 versus 28.654060 for FP32 state; BF16 reaches
 1.06% worse. All metrics and cross terms are preserved, not only the favorable
 comparison. Full-shape capacity can change M tiling under declared queues,
 but four sampled rows do not validate native M256 service or full-task quality.
+
+## Early state-header experiment — 2026-12-07
+
+The [pre-product exponent study](../../reports/2026-12-07-early-partial-header.md)
+reproduces all twelve actual-max scaled-FP16 final output hashes with zero
+observed underflow. It uses current input headers, weight-only bounds and an
+old-state maximum. Independent checks cover every new output and header/prefix
+record. This is numerical feasibility, not latency/energy or full-task proof.
+Ordinary FP16 needs no observer and remains a simpler successful control here.

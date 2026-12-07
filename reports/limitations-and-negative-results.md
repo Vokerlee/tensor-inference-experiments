@@ -413,3 +413,15 @@ alignment and loop order; N-outer/source-rematerialization is a strong control.
 Existing partial-sum compression already links narrower states and larger
 tiles. Revisit only with concrete early-header service, task quality and
 physical traffic/energy evidence.
+
+## Early scaling has no demonstrated advantage over plain FP16 — 2026-12-07
+
+The [early-header candidate](2026-12-07-early-partial-header.md) exactly matches
+actual-max scaled-FP16 outputs on twelve frozen calls, despite conservative
+bounds up to 435.925 times the actual maximum. No underflow occurs there, but
+a synthetic counterexample shows that this is not universal. Plain FP16 also
+supports all sampled ranges without the candidate's old-state reduction or
+headers. Thus numerical success is not a demonstrated service/energy win.
+Old-state prefetch may move rather than remove holding storage. Any metadata-
+feedback successor must pay its own header bytes, commit latency and reductions,
+retain strong controls and avoid conservative-bound growth.
