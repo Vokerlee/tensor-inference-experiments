@@ -23,6 +23,7 @@ from cpu_sana_decoder import load_decoder
 from cpu_sana_quantization import modified
 from experiment_evidence import local_checkpoint, save_report, source_provenance
 from modern_models import SANA
+from layer_progress_journal import LayerJournal
 from normalized_control_source import POLICIES as NORMALIZED_MODES
 from post_control_batch_receiver import DEFAULT_MODES as MODES
 from post_control_rows import Recorder
@@ -42,6 +43,7 @@ SOURCES = tuple(
             "post_control_batch_dots.py",
             "post_control_batch_receiver.py",
             "post_control_rows.py",
+            "layer_progress_journal.py",
             "normalized_control_source.py",
             "shared_normalization_source.py",
             "binary_precision_selection.py",
@@ -221,6 +223,7 @@ def main():
             service_policies=args.service_policies,
             binary_policies=args.binary_policies,
             normalized_policies=args.normalized_policies,
+            progress_checkpoint="case-boundary full report plus completed-layer journal",
             K=256,
             N=128,
             inverse="same early column/K sequential FP32 graph; source scale before W scale",
@@ -275,9 +278,20 @@ def main():
         report["cases"].append(record)
         report["phase"] = mode
         save_report(output / "report.json", report)
+        journal = (
+            None
+            if mode == "original"
+            else LayerJournal(
+                output / "in-progress-layers.log",
+                output / "report.json",
+                mode=mode,
+                layers=names,
+            )
+        )
 
         def progress(name):
-            save_report(output / "report.json", report)
+            assert journal is not None and record["layers"][-1]["layer"] == name
+            journal.append(record["layers"][-1])
             print(
                 json.dumps(
                     dict(mode=mode, layer=name, completed_layers=len(record["layers"]))
@@ -349,7 +363,11 @@ def main():
                 record["row_trace"] = recorder.save(
                     output / (mode + "-rows.npz"), names
                 )
+        if journal is not None:
+            record["software_journal"] = journal.statistics
         save_report(output / "report.json", report)
+        if journal is not None:
+            journal.retire()
         print(
             json.dumps(
                 dict(
