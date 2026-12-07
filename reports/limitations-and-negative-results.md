@@ -211,3 +211,19 @@ existing calibrated FSQ is prior art, not proof for arbitrary current ranges.
 The report-journal change reduces estimated logical write demand, not measured
 VHD allocation or current host-space exhaustion. Heavy neural validation remains
 gated, and saved-record replay must not be presented as a fresh model experiment.
+
+## Coarser K scales do not preserve frozen convolution quality — 2026-12-07
+
+The [common-K factor controls](2026-12-07-common-k-factor-controls.md) raise
+pooled output SSE43.0% with common affine8 scales and49.5% with nested8/9-S4;
+both lose on all twelve captured operators. Stop another threshold sweep on
+these same inputs. A known late-inverse control keeps the local quantizers
+and essentially the same error with10.3% fewer restricted output-stage scalar
+operations. Common weights/local activation scales trade24.1% fewer such
+operations for9.8% higher SSE. Neither is whole-network energy or quality proof.
+
+Moving scales/inverse changes FP32 association; coarser quantization is a
+separate effect. Baseline hashes and independent integer dots pass, while a
+first missing-bias attempt remains explicitly archived as failed. The reference
+materializes planes and does not establish a realizable ARG/RESULT schedule.
+Fixed512B-per-LOW-vector egress and INT32 full-K SUMW bytes remain paid.
