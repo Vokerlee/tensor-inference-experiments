@@ -185,6 +185,7 @@ def main():
             (
                 Path(__file__).name,
                 "byte_window_receiver.py",
+                "byte_window_selection.py",
                 "frozen_affine9_sources.py",
                 *ORIGINAL_SOURCES,
             )
