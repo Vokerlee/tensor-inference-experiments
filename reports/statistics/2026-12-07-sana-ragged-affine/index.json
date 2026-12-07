@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/sana-ragged-audit-20261207/resources.json",
+      "archive": "results/sana-ragged-audit-20261207/resources.json.gz",
+      "source_sha256": "0f639644790eb1f038fd8f7f5b31dc1f99fbe28217d901b5d4851535467f09d8",
+      "payload_sha256": "0f639644790eb1f038fd8f7f5b31dc1f99fbe28217d901b5d4851535467f09d8",
+      "archive_sha256": "9aae46ff242f57547834856a222582fb69447adbf01269c4690f499442109640",
+      "source_bytes": 6427,
+      "payload_bytes": 6427,
+      "archive_bytes": 1058,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/sana-ragged-audit-20261207/summary.json",
+      "archive": "results/sana-ragged-audit-20261207/summary.json.gz",
+      "source_sha256": "2548b127d6d9fcd674b82747f0924b07ca8c85b0b36d41fe53a140937c0c5401",
+      "payload_sha256": "2548b127d6d9fcd674b82747f0924b07ca8c85b0b36d41fe53a140937c0c5401",
+      "archive_sha256": "515816bac3d3a091cb713e16f5985876d66bbd5609b23cd189e55afa5bd77d3f",
+      "source_bytes": 5529,
+      "payload_bytes": 5529,
+      "archive_bytes": 1541,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/sana-ragged-mean-receivers-v2-20261207/report.json",
+      "archive": "results/sana-ragged-mean-receivers-v2-20261207/report.json.gz",
+      "source_sha256": "fa2d73ad2f6052842a72f48794cbeba2c1fe52c97008ded2d077c5050caf93f5",
+      "payload_sha256": "fa2d73ad2f6052842a72f48794cbeba2c1fe52c97008ded2d077c5050caf93f5",
+      "archive_sha256": "36c697e0681a85a3252ac6b5b16edb26676242ee425e090a9f920fcc73886852",
+      "source_bytes": 2477623,
+      "payload_bytes": 2477623,
+      "archive_bytes": 410095,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "44c6ac3f68ba8354609d89ac8aa9378e764dc693",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/sana-ragged-repeat-20261207/report.json",
+      "archive": "results/sana-ragged-repeat-20261207/report.json.gz",
+      "source_sha256": "ac9dda1fb901aa00ba0187da107d9398a1895c92894bb325cad78d5c985f3dd0",
+      "payload_sha256": "ac9dda1fb901aa00ba0187da107d9398a1895c92894bb325cad78d5c985f3dd0",
+      "archive_sha256": "9d438d47a91b2e55873b550a4d3fe5c931e23a9b6d372457b8fdcd83823a1f83",
+      "source_bytes": 642655,
+      "payload_bytes": 642655,
+      "archive_bytes": 135292,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "08f116c46766b5b286039f260f440e259cea8b44",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/sana-ragged-trajectories-20261207/report.json",
+      "archive": "results/sana-ragged-trajectories-20261207/report.json.gz",
+      "source_sha256": "2b8d9dd57125453426874f53565607edaf330b409bcd3bb0228ea3fc00a43695",
+      "payload_sha256": "2b8d9dd57125453426874f53565607edaf330b409bcd3bb0228ea3fc00a43695",
+      "archive_sha256": "742a366951222eddec2bbeabc8506bbac73cddc929044b57d985a4cd353faa44",
+      "source_bytes": 2852875,
+      "payload_bytes": 2852875,
+      "archive_bytes": 585955,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "edc22bd4047e11f79176e233e8e4c999e494639a",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
