@@ -78,7 +78,9 @@ def prepare_case(observed, source_entry, *, extra_coarse_center=False):
     ]
     return dict(
         observed=observed,
-        policy_name=("header-coarse-center-s4" if extra_coarse_center else "header-endpoint-s4"),
+        policy_name=(
+            "header-coarse-center-s4" if extra_coarse_center else "header-endpoint-s4"
+        ),
         groups=groups,
         source_identities={
             field: array_identity(getattr(selected, field))
