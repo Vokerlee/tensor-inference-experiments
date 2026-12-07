@@ -24,6 +24,7 @@ from audit_bounded_ltx_refinement import (
 from bounded_bf16_parameters import Parameters
 from experiment_evidence import local_checkpoint, save_report, source_provenance
 from partial_storage_audit import Audit as PartialStorageAudit
+from early_partial_audit import Audit as EarlyPartialAudit
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = (
@@ -33,6 +34,7 @@ SOURCES = (
     "bounded_bf16_parameters.py",
     "experiment_evidence.py",
     "partial_storage_audit.py",
+    "early_partial_audit.py",
 )
 
 
@@ -143,6 +145,15 @@ def main():
         if storage.get("enabled")
         else {}
     )
+    early = source.get("early_partial_storage", {})
+    early_cases = (
+        {
+            (c["block"], c["operation"], c["step"]): c["case"]
+            for c in early.get("calls", [])
+        }
+        if early.get("enabled")
+        else {}
+    )
     reader = Parameters(
         local_checkpoint(parent["repository"], parent["revision"]) / "transformer",
         index_sha256=capture["checkpoint_files_sha256"][
@@ -189,6 +200,14 @@ def main():
                     },
                     work={},
                     integer_words=0,
+                    early_audit=(
+                        EarlyPartialAudit(
+                            early_cases[call["block"], call["operation"], call["step"]],
+                            native.shape,
+                        )
+                        if early_cases
+                        else None
+                    ),
                     storage_audit=(
                         PartialStorageAudit(
                             storage_cases[
@@ -227,6 +246,15 @@ def main():
                             np.ascontiguousarray(qweight).tobytes()
                         )
                         bank_hashes["steps"].update(step.tobytes())
+                    if case["early_audit"] is not None:
+                        case["early_audit"].before_product(
+                            first,
+                            g,
+                            case["codes"]["steps"].shape[1],
+                            case["codes"],
+                            qweight,
+                            step,
+                        )
                     exact = case["codes"]["full"][:, g].astype(
                         np.float64
                     ) @ qweight.astype(np.float64)
@@ -242,6 +270,14 @@ def main():
                         np.add(accumulated, weighted, out=accumulated)
                     if case["storage_audit"] is not None:
                         case["storage_audit"].consume(
+                            first,
+                            g,
+                            case["codes"]["steps"].shape[1],
+                            weighted,
+                            accumulated,
+                        )
+                    if case["early_audit"] is not None:
+                        case["early_audit"].consume(
                             first,
                             g,
                             case["codes"]["steps"].shape[1],
@@ -266,6 +302,8 @@ def main():
                 case["output"][:, first : first + 128] = accumulated + bias[None]
                 if case["storage_audit"] is not None:
                     case["storage_audit"].finish_panel(first, bias)
+                if case["early_audit"] is not None:
+                    case["early_audit"].finish_panel(first, bias)
         assert full_hash.hexdigest() == record["native_weight_identity"]["sha256"]
         assert {k: h.hexdigest() for k, h in bank_hashes.items()} == record[
             "prepared_bank_chain"
@@ -296,6 +334,18 @@ def main():
             checked.append(
                 dict(
                     **{k: case["call"][k] for k in ("step", "block", "operation")},
+                    **(
+                        {
+                            "early_partial_storage": case["early_audit"].finish(
+                                case["output"],
+                                case["reference"],
+                                case["native"],
+                                case["gate"],
+                            )
+                        }
+                        if case["early_audit"] is not None
+                        else {}
+                    ),
                     all_source_queries_outputs_chains_metrics_work_match=True,
                     output_words_checked=case["output"].size,
                     integer_words_checked=case["integer_words"],
