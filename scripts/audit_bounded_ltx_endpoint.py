@@ -38,7 +38,7 @@ SOURCES = (
 )
 
 
-def direct_codes(values):
+def direct_codes(values, *, extra_coarse_center=False):
     coarse, step, coarse_center = direct_sources(values)["zero-point8"]
     q = np.rint((values / step[..., None]) * np.float32(2)).astype(np.int32)
     lo, hi = np.minimum(q.min(-1), 0), np.maximum(q.max(-1), 0)
@@ -62,6 +62,13 @@ def direct_codes(values):
     centers = np.where(
         lower, lo + 128, np.where(upper, hi - 127, np.where(keep, 0, coarse_center))
     ).astype(np.int16)
+    if extra_coarse_center:
+        candidate = 2 * coarse_center
+        outside = (q < candidate[..., None] - 128) | (q > candidate[..., None] + 127)
+        added = active & ~refined & (outside.sum(axis=-1) <= 4)
+        formats[added] = 4
+        centers = np.where(added, candidate, centers).astype(np.int16)
+        refined |= added
     full = np.where(
         refined[..., None], q, coarse.astype(np.int32) + coarse_center[..., None]
     )
@@ -179,7 +186,10 @@ def main():
                     data["gate_rows"],
                 )
             assert array_identity(x) == call["source_identity"]
-            codes = direct_codes(x.reshape(4, -1, 256))
+            codes = direct_codes(
+                x.reshape(4, -1, 256),
+                extra_coarse_center=source.get("extra_coarse_center", False),
+            )
             for name in ("low", "high", "centers", "steps", "formats"):
                 assert (
                     array_identity(codes[name])
