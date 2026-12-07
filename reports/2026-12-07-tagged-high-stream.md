@@ -89,16 +89,15 @@ throughput is unchanged. They do not prove a proportional energy reduction:
 HIGH operands, weight/data reuse, operand gating, wire activity and idle/static
 cost differ from LOW. There is no physical power or total-energy estimate here.
 
-## Research decision
+## Interpretation limits
 
-Exact HIGH reuse survives value and tag replay, so retain it as a valid
-component. The near-zero source/shared-port completion benefit is equally
-important evidence: do not promote the unrestricted packet reduction into a
-standalone throughput result. Prioritize a realizable prepared-source/whole
-path comparison and native neural-output validation before another local
-threshold sweep. Broader Winograd/im2col and memory/ISA alternatives remain
-open; generic operand reuse and pipeline tags are established techniques, not
-a demonstrated new PhD contribution.
+Exact HIGH reuse survives value and tag replay on these receiver panels.
+The near-zero source/shared-port completion benefit prevents interpreting
+the packet reduction as a standalone throughput result. The period1 case
+requires a realizable prepared-source/whole-path contract; local equivalence
+also leaves quantized neural-output quality unmeasured. Generic operand reuse
+and pipeline tags are established techniques. These experiments establish the
+specified numerical and scheduling results, without a novelty claim.
 
 The combined suite passes205 tests. Both numerical/schedule campaigns complete
 inside200MiB without cap/OOM events; the Torch-importing combined suite passes
