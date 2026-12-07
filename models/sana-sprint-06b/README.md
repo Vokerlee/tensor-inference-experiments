@@ -192,3 +192,13 @@ the extreme tail but worsens the 99th percentile against A9. One prompt/seed
 does not establish semantic quality, population robustness or target energy.
 This adds decoded-output evidence to the earlier latent-only studies. Models
 load sequentially; only statistics persist, with no new downloads or images.
+
+## Stronger ordinary integer-center control — 8 December
+
+The [fused-center receiver](../../reports/2026-12-08-fused-integer-center.md)
+preserves ordinary A9's complete trajectory while removing 588,204 additional
+complement additions/SUMW vector uses. It pays 65,356 source-center scalar
+updates reused across output panels. All matrix vectors, sparse weight-row reads
+and the original affine-center correction remain. The FP32/mean trajectory also
+repeats exactly, using its unchanged floating-offset path and gaining zero from
+this integer fusion. These are service counts, not measured energy savings.

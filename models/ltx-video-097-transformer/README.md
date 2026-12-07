@@ -1,5 +1,11 @@
 # LTX-Video 0.9.7 transformer: sampled receiver arithmetic
 
+The [ordinary integer-center fusion](../../reports/2026-12-08-fused-integer-center.md)
+preserves every existing frozen receiver identity and eliminates 226 additional
+complement additions/SUMW uses for the twelve-call A9/limit4 subset. Sparse W-row
+reads remain 136,992 and matrix work is unchanged. This small LTX count contrasts
+with the larger SANA opportunity; it is not a full-video or energy result.
+
 Checkpoint: `Lightricks/LTX-Video-0.9.7-dev`, revision
 `2101082f5eb5540770a2df43747feadb6f69b889`; 48 transformer blocks.
 The original byte-repeated native capture used 161 frames at 512×704,
