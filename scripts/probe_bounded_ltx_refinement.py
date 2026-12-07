@@ -20,6 +20,7 @@ from array_evidence_audit import array_identity, digest, round_bf16
 from bounded_bf16_parameters import Parameters
 from bounded_projection_refinement import (
     POLICIES,
+    EXTRA_POLICIES,
     identities,
     prepare_source,
     product,
@@ -35,6 +36,7 @@ SOURCES = tuple(
             Path(__file__).name,
             "bounded_bf16_parameters.py",
             "bounded_projection_refinement.py",
+            "unsigned_affine9.py",
             *OLD_SOURCES,
         )
     )
@@ -124,7 +126,7 @@ def source_join(groups, previous):
     return result
 
 
-def case_state(call, capture_root, previous):
+def case_state(call, capture_root, previous, *, affine9=False):
     path = capture_root / call["arrays"]
     assert digest(path) == call["arrays_sha256"]
     assert str(path.relative_to(ROOT)) == previous["source_arrays"]
@@ -139,7 +141,8 @@ def case_state(call, capture_root, previous):
         and native.shape == gate.shape == (4, 4096)
     )
     assert np.isfinite(source).all() and np.all((source.view(np.uint32) & 65535) == 0)
-    groups = prepare_source(source)
+    groups = prepare_source(source, affine9=affine9)
+    modes = (*POLICIES, *EXTRA_POLICIES) if affine9 else POLICIES
     joined = source_join(groups, previous)
     return dict(
         call=call,
@@ -150,16 +153,16 @@ def case_state(call, capture_root, previous):
         source_identities=joined,
         reference=np.empty(native.shape, np.float64),
         raw=np.empty_like(native),
-        outputs={name: np.empty_like(native) for name in POLICIES},
-        work={name: {} for name in POLICIES},
+        outputs={name: np.empty_like(native) for name in modes},
+        work={name: {} for name in modes},
         hashes={
             name: {
                 kind: hashlib.sha256()
                 for kind in ("integer", "source_scaled", "weight_scaled")
             }
-            for name in POLICIES
+            for name in modes
         },
-        checked_integer_words={name: 0 for name in POLICIES},
+        checked_integer_words={name: 0 for name in modes},
     )
 
 
@@ -174,14 +177,14 @@ def evaluate_panel(state, block, bias, first, weight_hashes):
     np.add(raw, bias[None], out=raw)
     state["reference"][:, first : first + width] = ref
     state["raw"][:, first : first + width] = raw
-    partials = {name: np.zeros((4, width), np.float32) for name in POLICIES}
+    partials = {name: np.zeros((4, width), np.float32) for name in state["outputs"]}
     for g, group in enumerate(state["groups"]):
         weights, steps = weight_bank(block[:, g * 256 : (g + 1) * 256])
         if weight_hashes is not None:
             weight_hashes["codes"].update(np.ascontiguousarray(weights).tobytes())
             weight_hashes["steps"].update(steps.tobytes())
         result = {}
-        for name in POLICIES:
+        for name in state["outputs"]:
             scaled, integer, source_scaled, work = product(
                 group, weights, steps, policy=name
             )
@@ -264,7 +267,7 @@ def finish_case(state):
         source_identities=state["source_identities"],
         source_group_statistics=[g.statistics for g in state["groups"]],
         source_policy_identities={
-            name: identities(state["groups"], name) for name in POLICIES
+            name: identities(state["groups"], name) for name in state["outputs"]
         },
         reference_identity=array_identity(reference),
         raw_fp32_identity=array_identity(raw),
@@ -285,6 +288,8 @@ def main():
     parser.add_argument("--weight-provenance", type=Path, required=True)
     parser.add_argument("--weight-capture", type=Path, required=True)
     parser.add_argument("--source-provenance", type=Path, required=True)
+    parser.add_argument("--affine9", action="store_true")
+    parser.add_argument("--compare", type=Path)
     parser.add_argument("--blocks", nargs="+", type=int, default=[0, 23, 47])
     parser.add_argument(
         "--operations",
@@ -311,6 +316,14 @@ def main():
     )
     capture_identity = verify_weight_capture(args.weight_capture, capture, prior)
     oldweights = {w["checkpoint_key"]: w for w in prior["weights"]}
+    compared = None
+    if args.compare:
+        compared = json.loads(args.compare.read_text())
+        assert compared["status"] == "complete"
+        assert compared["capture_report_sha256"] == digest(capture_path)
+        compared = {
+            (c["step"], c["block"], c["operation"]): c for c in compared["calls"]
+        }
     source_lookup = {
         (e["step"], e["block"], e["operation"]): e
         for e in sources["entries"]
@@ -335,6 +348,9 @@ def main():
         weight_provenance_sha256=digest(args.weight_provenance),
         source_provenance=str(args.source_provenance),
         source_provenance_sha256=digest(args.source_provenance),
+        extra_policies=list(EXTRA_POLICIES) if args.affine9 else [],
+        comparison_report=str(args.compare) if args.compare else None,
+        comparison_report_sha256=digest(args.compare) if args.compare else None,
         selection=dict(
             blocks=args.blocks,
             operations=args.operations,
@@ -384,7 +400,12 @@ def main():
                 for step in (0, 49)
             ]
             states = [
-                case_state(c, capture_root, source_lookup[c["step"], block, operation])
+                case_state(
+                    c,
+                    capture_root,
+                    source_lookup[c["step"], block, operation],
+                    affine9=args.affine9,
+                )
                 for c in calls
             ]
             native_hash = hashlib.sha256()
@@ -433,6 +454,22 @@ def main():
             )
             for state in states:
                 row = finish_case(state)
+                if compared is not None:
+                    original = compared[row["step"], block, operation]
+                    for field in (
+                        "source_identity",
+                        "source_identities",
+                        "reference_identity",
+                        "raw_fp32_identity",
+                        "reference_bf16_native_word_matches",
+                    ):
+                        assert row[field] == original[field], field
+                    current_cases = {c["name"]: c for c in row["cases"]}
+                    for old_case in original["cases"]:
+                        assert current_cases[old_case["name"]] == old_case, old_case[
+                            "name"
+                        ]
+                    row["previous_cases_exactly_reproduced"] = True
                 report["calls"].append(row)
                 print(
                     json.dumps(
