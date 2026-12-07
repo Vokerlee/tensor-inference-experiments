@@ -173,9 +173,14 @@ def main():
     parser.add_argument("--modes", nargs="*", choices=tuple(MODES), default=list(MODES))
     parser.add_argument("--sparse-limit", type=int, choices=(0, 1, 2, 4, 8, 16, 32, 64))
     parser.add_argument("--byte-window-family", choices=("binary", "middle", "header"))
+    parser.add_argument("--packet-accounting", action="store_true")
     parser.add_argument("--dense-evidence", type=Path)
     parser.add_argument("--fuse-integer-center", action="store_true")
     args = parser.parse_args()
+    if args.packet_accounting and (
+        args.byte_window_family != "header" or args.sparse_limit != 8
+    ):
+        parser.error("decoded packet accounting uses the explicit header8 receiver")
     if args.byte_window_family is not None and (
         args.sparse_limit is None or args.fuse_integer_center
     ):
@@ -206,6 +211,17 @@ def main():
             WindowReceiver, limit=args.sparse_limit, family=args.byte_window_family
         )
         sources = (*SOURCES, "byte_window_receiver.py", "byte_window_selection.py")
+    if args.packet_accounting:
+        from packet_byte_receiver import Receiver as PacketReceiver
+
+        receiver_factory = PacketReceiver
+        sources = (
+            *sources,
+            "packet_byte_receiver.py",
+            "byte_window_packet.py",
+            "byte_window_packet_evidence.py",
+            "integer_bitstream.py",
+        )
     provenance = source_provenance(ROOT, sources)
     parent = json.loads((args.capture / "report.json").read_text())
     assert (
@@ -260,6 +276,8 @@ def main():
         report["integer_center_fusion_requested"] = True
     if args.byte_window_family is not None:
         report["byte_window_family"] = args.byte_window_family
+    if args.packet_accounting:
+        report["packet_accounting"] = True
 
     def save():
         save_report(args.output / "report.json", report)
