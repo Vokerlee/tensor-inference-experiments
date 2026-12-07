@@ -57,3 +57,27 @@ def test_declared_profile_path_normalization_preserves_numerical_values():
     assert value["profile"] == "<local-path>/geometry.json"
     assert value["macs"] == 123456 and value["profile_sha256"] == "fixed-profile-identity"
     assert changed == ["/profile"]
+
+
+def test_compressed_attachment_keeps_referenced_bytes_and_is_verified(tmp_path):
+    source = tmp_path / "details.json.gz"
+    original = gzip.compress(b'{"histogram": [0, 3, 5]}', mtime=123)
+    source.write_bytes(original)
+    destination = tmp_path / "archive"
+    manifest = archive(tmp_path, destination, [source])
+    assert (destination / "details.json.gz").read_bytes() == original
+    entry = manifest["files"][0]
+    assert entry["archive"] == "details.json.gz"
+    assert entry["archive_sha256"] == entry["source_sha256"]
+    verify(destination)
+
+
+def test_plain_and_compressed_attachment_collision_rejected_before_writing(tmp_path):
+    plain = tmp_path / "details.json"
+    compressed = tmp_path / "details.json.gz"
+    plain.write_bytes(b'{"counter": 3}')
+    compressed.write_bytes(gzip.compress(plain.read_bytes()))
+    destination = tmp_path / "archive"
+    with pytest.raises(ValueError, match="same archive"):
+        archive(tmp_path, destination, [plain, compressed])
+    assert not destination.exists()

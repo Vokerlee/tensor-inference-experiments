@@ -49,15 +49,23 @@ def archive(root: Path, destination: Path, inputs: list[Path]) -> dict:
         raise ValueError("duplicate inputs")
     # Validate the complete batch before creating an immutable destination.
     prepared = []
+    targets = set()
     for path in paths:
         relative = path.relative_to(root)
         raw = path.read_bytes()
-        payload, normalized = portable_payload(raw)
+        already_compressed = path.suffix == ".gz"
+        decoded = gzip.decompress(raw) if already_compressed else raw
+        payload, normalized = portable_payload(decoded)
         report = json.loads(payload)
         identity = {key: report[key] for key in ("model", "experiments", "engine")
                     if isinstance(report, dict) and key in report}
-        compressed = gzip.compress(payload, compresslevel=9, mtime=0)
-        prepared.append((relative, raw, payload, compressed, normalized, identity))
+        # Preserve referenced attachment hashes when no normalization is needed.
+        compressed = raw if already_compressed and not normalized else gzip.compress(payload, compresslevel=9, mtime=0)
+        target = relative if already_compressed else Path(str(relative) + ".gz")
+        if target in targets:
+            raise ValueError("inputs resolve to the same archive attachment")
+        targets.add(target)
+        prepared.append((relative, target, raw, payload, compressed, normalized, identity))
     destination.mkdir(parents=True, exist_ok=False)
     manifest = {"schema": 1, "files": [], "limitations": [
         "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
@@ -65,8 +73,7 @@ def archive(root: Path, destination: Path, inputs: list[Path]) -> dict:
         "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
         "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics",
     ]}
-    for relative, raw, payload, compressed, normalized, identity in prepared:
-        target = Path(str(relative) + ".gz")
+    for relative, target, raw, payload, compressed, normalized, identity in prepared:
         output = destination / target
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes(compressed)
