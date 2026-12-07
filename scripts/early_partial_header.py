@@ -45,7 +45,9 @@ class Header:
     exponents: np.ndarray
 
 
-def predict(*, source_steps, centers, refined, weight, previous=None):
+def predict(
+    *, source_steps, centers, refined, weight, previous=None, previous_bound=None
+):
     rows = len(source_steps)
     if (
         source_steps.dtype != np.float32
@@ -64,7 +66,19 @@ def predict(*, source_steps, centers, refined, weight, previous=None):
         or weight.maximum_scale <= 0
     ):
         raise ValueError("bounded source headers and weight-only metadata required")
-    if previous is None:
+    if previous_bound is not None:
+        if (
+            previous is not None
+            or previous_bound.dtype != np.float32
+            or previous_bound.shape != (rows,)
+            or not np.isfinite(previous_bound).all()
+            or np.any(previous_bound < 0)
+        ):
+            raise ValueError(
+                "a finite nonnegative old bound without decoded state required"
+            )
+        old_maximum = previous_bound
+    elif previous is None:
         old_maximum = np.zeros(rows, np.float32)
     else:
         if (
