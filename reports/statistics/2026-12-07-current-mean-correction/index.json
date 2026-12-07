@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/current-mean-correction-receiver-20261207/execution.json",
+      "archive": "results/current-mean-correction-receiver-20261207/execution.json.gz",
+      "source_sha256": "62595ac111ca131840a8d3b9e1399b04fc65969965df10a1152dc6f2d3e20f8d",
+      "payload_sha256": "62595ac111ca131840a8d3b9e1399b04fc65969965df10a1152dc6f2d3e20f8d",
+      "archive_sha256": "690635a90bd314bf7137a0435adda839f0470aa927c8420539619603a934dd72",
+      "source_bytes": 858,
+      "payload_bytes": 858,
+      "archive_bytes": 405,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/current-mean-correction-receiver-20261207/report.json",
+      "archive": "results/current-mean-correction-receiver-20261207/report.json.gz",
+      "source_sha256": "a81f04af4bef7f7e191c0fc7a2984d1a2a54810d0da087622138f398b8a9c6de",
+      "payload_sha256": "a81f04af4bef7f7e191c0fc7a2984d1a2a54810d0da087622138f398b8a9c6de",
+      "archive_sha256": "22224b50f7ad86f557eb8c5452a778aac6358da5033112eaedd32c7305f205d8",
+      "source_bytes": 1916458,
+      "payload_bytes": 1916458,
+      "archive_bytes": 457829,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "8aefc4c465046df7791422935b33d3764f31006b",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
