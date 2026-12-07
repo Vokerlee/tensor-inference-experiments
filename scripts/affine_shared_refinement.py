@@ -20,12 +20,19 @@ from winograd_precision_control import Encoding
 
 
 @dataclass(frozen=True)
+class RangeHeader:
+    upper: np.ndarray
+    negative_lower_normalized: np.ndarray
+
+
+@dataclass(frozen=True)
 class Prepared:
     coarse: AffineEncoding
     fine: Encoding
     selection: Selection
     carrier: np.ndarray
     statistics: dict
+    header: RangeHeader
 
 
 def prepare(values, *, threshold=4):
@@ -47,7 +54,8 @@ def prepare(values, *, threshold=4):
     _, steps = containing_steps(span, 255, False)
     if np.any(steps < 2 * np.finfo(np.float32).tiny):
         raise ValueError("normal half-step required; retain the coarse fallback")
-    zero = np.clip(np.rint(-lower / steps), 0, 255).astype(np.int16)
+    negative_lower_normalized = -lower / steps
+    zero = np.clip(np.rint(negative_lower_normalized), 0, 255).astype(np.int16)
     zero = np.where(span == 0, 128, zero).astype(np.int16)
     normalized = np.divide(values, steps[..., None])
     if np.abs(normalized).max() > 255:
@@ -101,4 +109,11 @@ def prepare(values, *, threshold=4):
         degree.astype(np.uint16),
         statistics,
     )
-    return Prepared(coarse, fine, selection, carrier, statistics)
+    return Prepared(
+        coarse,
+        fine,
+        selection,
+        carrier,
+        statistics,
+        RangeHeader(upper, negative_lower_normalized),
+    )
