@@ -23,6 +23,7 @@ from endpoint_projection_product import multiply
 from experiment_evidence import local_checkpoint, save_report, source_provenance
 from probe_bounded_ltx_refinement import SOURCES as RECEIVER_SOURCES, add_work, metrics
 from probe_header_endpoint_refinement import SOURCES as HEADER_SOURCES
+from partial_storage_probe import Probe as PartialStorageProbe
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = tuple(
@@ -31,6 +32,9 @@ SOURCES = tuple(
             Path(__file__).name,
             "endpoint_projection_product.py",
             "fp32_integer_retirement.py",
+            "partial_storage_probe.py",
+            "partial_state_storage.py",
+            "projection_error_factors.py",
             *HEADER_SOURCES,
             *RECEIVER_SOURCES,
         )
@@ -83,7 +87,7 @@ def prepare_case(observed, source_entry):
     )
 
 
-def receive(case, weight, bias, first, *, retirement="int32"):
+def receive(case, weight, bias, first, *, retirement="int32", observer=None):
     accumulated = np.zeros((4, 128), np.float32)
     for g, source in enumerate(case["groups"]):
         bank, steps = weight_bank(weight[:, g * 256 : (g + 1) * 256])
@@ -94,6 +98,12 @@ def receive(case, weight, bias, first, *, retirement="int32"):
             accumulated[:] = weighted
         else:
             np.add(accumulated, weighted, out=accumulated)
+        if observer is not None:
+            product_view, reference_view = weighted.view(), accumulated.view()
+            product_view.flags.writeable = reference_view.flags.writeable = False
+            observer.consume(
+                first, g, len(case["groups"]), product_view, reference_view
+            )
         for key, value in (
             ("integer", integer[0]),
             ("source_scaled", source_scaled),
@@ -103,6 +113,8 @@ def receive(case, weight, bias, first, *, retirement="int32"):
         add_work(case["work"], work)
         case["integer_words"] += integer.size
     case["output"][:, first : first + 128] = accumulated + bias[None]
+    if observer is not None:
+        observer.finish_panel(first, bias)
 
 
 def finish_case(case):
@@ -155,6 +167,7 @@ def main():
     parser.add_argument("--sources", type=Path, required=True)
     parser.add_argument("--retirement", choices=("int32", "fp32"), default="int32")
     parser.add_argument("--compare", type=Path)
+    parser.add_argument("--partial-storage", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     provenance = source_provenance(ROOT, SOURCES)
@@ -200,6 +213,7 @@ def main():
         ],
     )
     calls = []
+    storage_calls = []
     for record in parent["weights"]:
         key = record["checkpoint_key"]
         metadata = next(w for w in capture["weights"] if w["checkpoint_key"] == key)
@@ -214,6 +228,10 @@ def main():
             if c["checkpoint_key"] == key
         ]
         assert len(cases) == 2
+        observers = [
+            PartialStorageProbe(c["output"].shape) if args.partial_storage else None
+            for c in cases
+        ]
         full_hash = hashlib.sha256()
         bank_hashes = {k: hashlib.sha256() for k in ("codes", "steps")}
         for i, first in enumerate(range(0, 4096, 128)):
@@ -231,12 +249,37 @@ def main():
                     first,
                     bank_hashes if j == 0 else None,
                 )
-                receive(case, weight, bias, first, retirement=args.retirement)
+                receive(
+                    case,
+                    weight,
+                    bias,
+                    first,
+                    retirement=args.retirement,
+                    observer=observers[j],
+                )
         assert full_hash.hexdigest() == record["native_weight_identity"]["sha256"]
         assert {k: h.hexdigest() for k, h in bank_hashes.items()} == record[
             "prepared_bank_chain"
         ]
         calls.extend(finish_case(c) for c in cases)
+        if args.partial_storage:
+            for case, observer in zip(cases, observers, strict=True):
+                observed = case["observed"]
+                storage_calls.append(
+                    dict(
+                        **{
+                            k: observed["call"][k]
+                            for k in ("block", "step", "operation")
+                        },
+                        cases=observer.finish(
+                            case["output"],
+                            observed["reference"],
+                            observed["native"],
+                            observed["gate"],
+                            metrics,
+                        ),
+                    )
+                )
     assert "torch" not in sys.modules
     if compared is not None:
         # Entire call dictionaries include all source fields, all six old
@@ -257,6 +300,24 @@ def main():
         comparison_report=str(args.compare) if args.compare else None,
         comparison_report_sha256=digest(args.compare) if args.compare else None,
         entire_compared_calls_match=compared is not None,
+        partial_storage=dict(
+            enabled=args.partial_storage,
+            calls=storage_calls,
+            prefix_record_columns=[
+                "output_panel_first",
+                "k_group",
+                "transferred_sse",
+                "local_storage_sse",
+                "twice_inner_product",
+                "stored_total_sse",
+            ],
+            limitations=[
+                "Storage controls are established baselines, not a new adaptive method or reproduction of HBQ/APSQ.",
+                "Only nonterminal feedback states are encoded; every matrix product and original FP32 result remain unchanged.",
+                "Logical payload/metadata bytes exclude physical transaction, packing, raw-delay and bank/queue costs.",
+                "All four-row local prefix/error diagnostics are offline; no per-network calibration, controller GEMM or full-neural-quality claim.",
+            ],
+        ),
         calls=calls,
         whole_weight_hashes_verified=6,
         payload_bytes_read=reader.payload_bytes_read,
