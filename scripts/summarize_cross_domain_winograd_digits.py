@@ -1,7 +1,7 @@
-"""Two-resource necessary-cost screen, explicitly not a chip energy model.
+"""Two-resource conditional cost screen, explicitly not a chip energy model.
 
-Ignore all added scalar/vector, setup, metadata and buffering costs to favor
-the spatial residual. Compute the core/read cost ratio needed to beat every
+Omit scalar/vector, setup, metadata and buffering costs on both sides. Compute
+the core/read cost ratio needed within this declared model to beat every
 fixed baseline under optimistic Q8 and unpacked Q16 row-payload alternatives.
 """
 
@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 from array_evidence_audit import digest
-from experiment_evidence import save_report
+from experiment_evidence import save_report, source_provenance
 
 
 def interval(candidate, others):
@@ -120,7 +120,7 @@ def summarize(screen):
         scenarios=scenarios,
         cost_definition="C = R * array_vectors + transformed_W8_row_uses + (spatial_row_bytes/128) * spatial_row_uses; R is an assumed array-vector cost in128B row-read-equivalent units, NOT a measured energy ratio.",
         limitations=[
-            "Only two resources; all additional vector arithmetic, integer width, storage, routing, classifier, CTZ, setup and port contention are excluded.",
+            "Only two resources; vector arithmetic, integer width, storage, routing, classifier, CTZ, setup and port contention are excluded on both sides. These are conditional model thresholds, not necessary physical-energy bounds.",
             "128B spatial rows optimistically assume Q8 although recovered filters can require more bits.256B is an unpacked I16 alternative, not a physical-bank measurement.",
             "Thresholds cannot establish a speedup, energy gain or physical impossibility. They identify what hardware characterization would need to justify.",
             "Exact integer contribution checks do not establish complete-network quality.",
@@ -133,7 +133,12 @@ def main():
     p.add_argument("--screen", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
+    provenance = source_provenance(
+        Path(__file__).resolve().parents[1],
+        (Path(__file__).name, "array_evidence_audit.py", "experiment_evidence.py"),
+    )
     r = summarize(a.screen)
+    r.update(provenance)
     a.output.parent.mkdir(parents=True, exist_ok=True)
     save_report(a.output, r)
     print(
