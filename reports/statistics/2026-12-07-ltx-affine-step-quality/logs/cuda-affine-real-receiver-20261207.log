@@ -1,0 +1,14 @@
+{"phase": "before", "status": ["VmHWM:\t   11776 kB", "VmRSS:\t   11776 kB"], "memory_max": "3221225472", "memory_peak": "6029312", "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"}
+CUDA_RECEIVER 0 0 self_attention_out
+CUDA_RECEIVER 49 0 self_attention_out
+CUDA_RECEIVER 0 0 ffn_last
+CUDA_RECEIVER 49 0 ffn_last
+CUDA_RECEIVER 0 23 self_attention_out
+CUDA_RECEIVER 49 23 self_attention_out
+CUDA_RECEIVER 0 23 ffn_last
+CUDA_RECEIVER 49 23 ffn_last
+CUDA_RECEIVER 0 47 self_attention_out
+CUDA_RECEIVER 49 47 self_attention_out
+CUDA_RECEIVER 0 47 ffn_last
+CUDA_RECEIVER 49 47 ffn_last
+{"phase": "after", "status": ["VmHWM:\t  850308 kB", "VmRSS:\t  777912 kB"], "memory_max": "3221225472", "memory_peak": "698634240", "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"}
