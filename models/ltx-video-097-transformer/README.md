@@ -82,3 +82,14 @@ packet is active in both cohorts. Inactivity in32-lane packets is only0.076%
 and1.986%. These logical packets are not hardware transaction traces. The
 observation supports separate scalar and block gating accounts; it does not
 establish an energy saving or a new generator-quality measurement.
+
+## Shared affine half-step sources — 7 December
+
+The [paired source comparison](../../reports/2026-12-07-shared-affine-portability.md)
+reuses288 native projection captures with one globally fixed degree4 rule.
+For last-FFN inputs, pooled source SSE falls19.57% against the previous two-DIV
+hybrid; self-attention-output source SSE rises1.56%. HIGH entries decrease
+in both roles, but FFN affine-offset rows increase13,397 to27,119 before
+4096-output fanout. Original source and affine8 identities/errors reproduce;
+independent direct queries audit every group. No receiving products, changed
+trajectory, causal range prediction, task quality or energy are tested.
