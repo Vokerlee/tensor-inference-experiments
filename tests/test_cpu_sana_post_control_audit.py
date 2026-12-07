@@ -143,6 +143,8 @@ def recorded_case(tmp_path):
         layers=[
             dict(
                 layer="conv",
+                input_shape=[1, 512, 4, 4],
+                output_shape=[1, 512, 4, 4],
                 source_batches=[dict(locations_yx=[[0, 0]], stripes=stripes)],
                 work=dict(
                     issued_vectors=4 * sum(int(g["live"].sum()) for g in groups),
