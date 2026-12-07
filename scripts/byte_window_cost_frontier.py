@@ -135,3 +135,59 @@ def sensitivity(controls):
             )
         )
     return result
+
+
+def main():
+    import argparse
+    from pathlib import Path
+
+    from array_evidence_audit import digest
+    from experiment_evidence import complete_report, save_report, source_provenance
+
+    root = Path(__file__).resolve().parents[1]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--audit", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    provenance = source_provenance(
+        root, (Path(__file__).name, "experiment_evidence.py", "array_evidence_audit.py")
+    )
+    parent = complete_report(args.audit.parent)
+    args.output.resolve().relative_to(root / "results")
+    args.output.parent.mkdir(parents=True, exist_ok=False)
+    groups = {}
+    for key, group in parent["groups"].items():
+        # The complete histogram oracle is a ceiling, not an available cheap
+        # candidate. Its unpriced search must never win the deployed frontier.
+        controls = {
+            name: work
+            for name, work in group["controls"].items()
+            if not name.startswith("oracle/")
+        }
+        groups[key] = dict(
+            source_rows=group["rows"],
+            panels=group["panels"],
+            controls=controls,
+            fronts=sensitivity(controls),
+        )
+    save_report(
+        args.output,
+        dict(
+            status="complete",
+            **provenance,
+            scope=__doc__,
+            parent_sha256=digest(args.audit),
+            groups=groups,
+            limitations=[
+                "A dimensionless conditional work envelope, not chip energy or execution time.",
+                "Best FIXED threshold/family per complete sampled group; not a free per-context oracle or runtime selector.",
+                "Unpriced source retention, observer passes, index formats, center updates and bank conflicts consume the stated overhead margin.",
+                "Original floating offsets and scale operations remain common to each matched comparison; no floating correction is removed.",
+                "No population or whole-model extrapolation from these frozen projection samples.",
+            ],
+        ),
+    )
+
+
+if __name__ == "__main__":
+    main()
