@@ -154,22 +154,20 @@ def main():
                 threshold=4,
                 gain=1.0,
             )
+            group_weights = weights[:, group * 256 : (group + 1) * 256]
+            assert group_weights.shape == (16, 256, 512)
             policies = {}
             for name in report["cases"]:
                 if name == "zero-point8":
                     selected = original_coarse
-                    part, _, integer, _, work = coarse_multiply(
-                        selected, weights[group]
-                    )
+                    part, _, integer, _, work = coarse_multiply(selected, group_weights)
                 else:
                     selected = (
                         old_selection
                         if name == "old-two-div-hybrid"
                         else prepared.selection
                     )
-                    part, integer, work = multiply(
-                        selected, weights[group], threshold=4
-                    )
+                    part, integer, work = multiply(selected, group_weights, threshold=4)
                 identities = dict(
                     source_codes=array_identity(selected.codes.astype(np.int32)),
                     source_steps=array_identity(selected.steps),
