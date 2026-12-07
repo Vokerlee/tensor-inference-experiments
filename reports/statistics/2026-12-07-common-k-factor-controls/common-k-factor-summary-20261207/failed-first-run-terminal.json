@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "exit_code": 1,
+  "completed_operators": 1,
+  "error": "KeyError: 'decoder.up_blocks.2.1.conv2.bias'",
+  "resolution": "Absence of optional bias is now verified against checkpoint metadata; corrected fresh runs completed all12 operators. Original partial report is unchanged and remains marked running, paired with this terminal receipt."
+}
