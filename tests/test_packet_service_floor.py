@@ -31,7 +31,7 @@ def inputs(m=128, k=512, n=128):
 
 def test_result_materialization_pays_all_raw_low_and_high_reads_and_writes():
     packet, work = inputs()
-    c = Contract(1 << 20, 1 << 20)
+    c = Contract(1 << 20, 1 << 20, result_beat_bytes=256)
     material = demand((128, 512, 128), packet, work, c, header_window=True)
     fused = demand(
         (128, 512, 128),
@@ -97,3 +97,21 @@ def test_capacity_failure_is_reported_instead_of_granting_free_storage():
     assert result["feasible"] is False
     with pytest.raises(ValueError):
         Contract(1024, 1024, argument_port="unlimited")
+
+
+def test_result_width_is_independent_of_argument_packet_width():
+    packet, work = inputs()
+    contract = Contract(1 << 20, 1 << 20, beat_bytes=256, result_beat_bytes=256)
+    slow = demand((128, 512, 128), packet, work, contract, header_window=True)
+    wide = demand(
+        (128, 512, 128),
+        packet,
+        work,
+        replace(contract, result_beat_bytes=512),
+        header_window=True,
+    )
+    assert slow["resources"]["result"] == 2 * wide["resources"]["result"]
+    assert slow["resources"]["argument"] == wide["resources"]["argument"]
+    assert (
+        slow["resources"]["array_fp32_return"] == wide["resources"]["array_fp32_return"]
+    )
