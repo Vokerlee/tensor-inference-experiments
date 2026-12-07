@@ -43,10 +43,21 @@ def commit_windows(output, panel, windows):
             )
 
 
-def receive(cache, codes, steps, bias, *, row_mode=None, current_source=None):
+def receive(
+    cache,
+    codes,
+    steps,
+    bias,
+    *,
+    row_mode=None,
+    current_source=None,
+    observe_partial=None
+):
     windows = cache.codes.shape[1]
     groups = cache.codes.shape[2] // 256
     outputs = codes.shape[-1]
+    if observe_partial is not None and row_mode is None:
+        raise ValueError("offline partial observation requires a row receiver")
     if current_source is not None and (
         row_mode != current_source.inverse
         or windows != current_source.windows
@@ -134,6 +145,14 @@ def receive(cache, codes, steps, bias, *, row_mode=None, current_source=None):
                         out=destination,
                         dtype=np.float32,
                     )
+                    if observe_partial is not None:
+                        integer_view, scaled_view = integer.view(), destination.view()
+                        integer_view.flags.writeable = scaled_view.flags.writeable = (
+                            False
+                        )
+                        observe_partial(
+                            plane, group, window, panel, integer_view, scaled_view
+                        )
                     np.multiply(destination, weight_step, out=destination)
                     work["affine_correction_vectors"] += int(center != 0)
                     work["source_scale_products"] += integer.size

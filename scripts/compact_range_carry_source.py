@@ -188,3 +188,82 @@ def prepare(patches, *, im2col_reserve_bytes, argument_budget_bytes=2 * 1024**2)
     for x in (low, steps, centers, counts, indices, signs):
         x.flags.writeable = False
     return cache
+
+
+class PacketRows:
+    """One borrowed I32 decode scratch; complete per-panel context coverage.
+
+    This is an offline reference adapter. A hardware consumer can issue LOW
+    directly and route sparse HIGH entries without constructing a wide row.
+    """
+
+    def __init__(self, cache, *, inverse, panels):
+        if inverse not in ("early", "late") or type(panels) is not int or panels < 1:
+            raise ValueError("inverse schedule and positive panel count required")
+        self.cache, self.inverse, self.panels = cache, inverse, panels
+        self.windows, self.groups = cache.windows, cache.groups
+        self.scratch = np.empty(256, np.int32)
+        self.seen = set()
+        self.completed_panels = self.contexts = self.rows = self.packet_read_bytes = 0
+        self.active = self.closed = False
+        self.work = {
+            k: cache.reservation[k]
+            for k in ("source_range_values", "source_division_values")
+        }
+        self.work["range_rows"] = 16 * self.windows * self.groups
+
+    def context(self, row, column, group):
+        key = (row, column, group)
+        if (
+            self.active
+            or self.closed
+            or self.completed_panels == self.panels
+            or any(type(x) is not int for x in key)
+            or row not in range(4)
+            or column not in range(4)
+            or group not in range(self.groups)
+            or key in self.seen
+        ):
+            raise ValueError("unique complete packet contexts must drain before reuse")
+        self.active = True
+        self.contexts += 1
+        cursor = 0
+
+        def get(window):
+            nonlocal cursor
+            if not self.active or key in self.seen or window != cursor:
+                raise ValueError("packet rows must drain in source order")
+            plane = 4 * row + column
+            step, center = self.cache.decode(plane, window, group, self.scratch)
+            count = int(self.cache.counts[group, plane, window])
+            self.packet_read_bytes += 256 + 4 + 2 + 1 + 2 * count
+            self.rows += 1
+            cursor += 1
+            view = self.scratch.view()
+            view.flags.writeable = False
+            if cursor == self.windows:
+                self.active = False
+                self.seen.add(key)
+                if len(self.seen) == 16 * self.groups:
+                    self.completed_panels += 1
+                    self.seen.clear()
+            return view, step, center
+
+        return get
+
+    def finish(self):
+        if (
+            self.closed
+            or self.active
+            or self.completed_panels != self.panels
+            or self.seen
+        ):
+            raise ValueError("all packet rows and panels must complete")
+        self.closed = True
+        return dict(
+            contexts=self.contexts,
+            rows=self.rows,
+            packet_read_bytes=self.packet_read_bytes,
+            decoded_i32_scratch_bytes=self.scratch.nbytes,
+            sparse_entries_read=int(self.cache.counts.sum()) * self.panels,
+        )
