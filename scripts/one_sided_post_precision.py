@@ -6,10 +6,8 @@ SGEMM reference dots are exact integer oracles here, not target timing models.
 """
 
 import numpy as np
-import torch
 
 from array_evidence_audit import array_identity
-from winograd_error_observer import restore_products
 from winograd_precision_control import Encoding
 
 
@@ -129,6 +127,9 @@ def digit_product(lhs, rhs, limits):
 
 
 def evaluate(source, weights, bias, case):
+    import torch
+    from winograd_error_observer import restore_products
+
     if case not in CASES:
         raise ValueError("supported one-sided post-transform case required")
     limits = CASES[case]

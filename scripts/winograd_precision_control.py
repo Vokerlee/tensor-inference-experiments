@@ -8,13 +8,8 @@ Validation dots are offline checks; no receiving product selects runtime work.
 from dataclasses import dataclass
 
 import numpy as np
-import torch
 
 from array_evidence_audit import array_identity
-from spatial_affine_winograd import split_codes
-from spatial_digit_execution import dot_i8
-from winograd_error_observer import restore_products, subtile_inputs
-from winograd_reference import transform_weights, transforms
 
 
 @dataclass(frozen=True)
@@ -61,6 +56,10 @@ def encode(values: np.ndarray, bits: int) -> Encoding:
 
 def coefficients(patches: np.ndarray, weights: np.ndarray):
     """Reuse the historical FP32 transforms and four-subtile ordering."""
+    import torch
+    from winograd_error_observer import subtile_inputs
+    from winograd_reference import transform_weights, transforms
+
     scheme = transforms(2, dtype=torch.float32)
     source = subtile_inputs(torch.from_numpy(patches), 2).numpy()
     weight = transform_weights(torch.from_numpy(weights), scheme).numpy()
@@ -74,6 +73,9 @@ def digit_product(lhs: np.ndarray, rhs: np.ndarray):
     511**2*256 < 2**31. Low/high reconstruction is INT32, before FP32 scaling.
     Source row and prepared weight-part zero skipping are both included.
     """
+    from spatial_affine_winograd import split_codes
+    from spatial_digit_execution import dot_i8
+
     if (
         lhs.dtype != np.int32
         or rhs.dtype != np.int32
@@ -134,6 +136,9 @@ def digit_product(lhs: np.ndarray, rhs: np.ndarray):
 
 def evaluate(source, weights, bias, *, activation_bits, weight_bits):
     """Scale each integer plane/group, sum groups, then perform the FP32 inverse."""
+    import torch
+    from winograd_error_observer import restore_products
+
     if (
         source.ndim != 3
         or weights.ndim != 3
