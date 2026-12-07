@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "source_report": "results/row-streamed-f2-full12-early-20261207/report.json",
+  "mutation_controls": [
+    {
+      "field": "result_access_trace_sha256",
+      "rejected": true,
+      "reason": "(('early', 'up_blocks.2.1.conv1', 'result_access_trace_sha256'),)"
+    },
+    {
+      "field": "result_vector_reads",
+      "rejected": true,
+      "reason": "(('early', 'up_blocks.2.1.conv1', 'result_vector_reads'),)"
+    }
+  ],
+  "limitations": "Temporary JSON-only corruptions; original reports and archived attachments are never modified."
+}

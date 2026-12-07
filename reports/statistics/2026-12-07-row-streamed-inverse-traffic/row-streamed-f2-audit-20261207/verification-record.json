@@ -1,0 +1,20 @@
+{
+  "kind": "transcribed tool results, not raw test stdout",
+  "tests": {
+    "result": "37 passed in0.38s",
+    "exit_code": 0,
+    "memory_max": "150M",
+    "swap_max": 0
+  },
+  "numerical_probes": {
+    "early_exit_code": 0,
+    "late_exit_code": 0,
+    "memory_max_each": "200M",
+    "swap_max": 0,
+    "cpu_quota_each": "100%",
+    "threads_each": 1,
+    "torch_imported": false
+  },
+  "source_commit": "3b3f6026abfb9da1553b10529767ecbd103d5de4",
+  "audit_source_sha256": "b698755655eb42afdafb604b9865ca67b652786df3acfad1054a90c801df30a7"
+}
