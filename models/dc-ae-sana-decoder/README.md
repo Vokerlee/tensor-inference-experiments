@@ -1255,3 +1255,19 @@ narrow LOW products while substantially worsening receiving error; keep that
 quality change separate from lossless storage. Widths are measured before HIGH,
 affine offsets, scales and inverse/K retirement. No fixed512B array-port saving,
 new network trajectory, or universal transformer/convolution distinction follows.
+
+## Executed compact source and late inverse — 2026-12-07
+
+The [compact-cache streaming proof](../../reports/2026-12-07-compact-source-streaming-inverse.md)
+matches all source/header identities and receiving outputs/work/metrics on the
+same twelve C512/O512 frozen cases. It prepares536,576 bytes of signed8 source
+codes/headers once and reuses them across four N128 panels. Window-local retained
+horizontal transforms preserve the current quantizer contract.
+
+The declared ARG reservation is1,753,856 bytes including disjoint BF16 sources,
+weights, scratch and an explicit512KiB extra scenario reservation. Eight inverse
+planes plus declared provider scratch require331,776 RESULT bytes. These local
+capacity checks do not prove ports, actual scratch allocation, graph residency,
+target cycles or energy. A larger all-coordinate cache can shrink cohorts or
+displace weights, and an inverse with fewer adds can introduce more copies.
+Keep the existing six-plane/current-column-cache schedules as strong controls.

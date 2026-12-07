@@ -243,3 +243,17 @@ need a receiving metadata contract. All sampled frames fit20bits, but fixed20
 has no all-input guarantee. Revisit only with a justified storage lifetime/
 layout, paid overflow handling and net benefit against fixed24 or accumulation
 that avoids partial storage. The existing fixed512B output interface is unchanged.
+
+## Compact source and inverse capacity do not settle the energy comparison — 2026-12-07
+
+The [executed compact-source late inverse](2026-12-07-compact-source-streaming-inverse.md)
+preserves prior source codes/headers and every frozen receiving output/work/metric.
+Its explicit ARG/RESULT reservations fit the declared local budgets, including
+provider scratch and an extra512KiB scenario reserve. Source caching and late
+inverse are established controls, not new quantization mechanisms.
+
+Full-coordinate caching reduces repeated preparation but may shrink cohorts
+and increase weight programming. An eight-plane collector also copies products;
+its smaller arithmetic count alone does not establish lower SRAM traffic.
+Actual banking/ports, streaming last-K consumption, source/weight retention and
+provider/commit costs remain required before energy or utilization claims.
