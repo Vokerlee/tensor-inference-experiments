@@ -26,12 +26,28 @@ ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers"
 REVISION = "aa76e7f4f4928f378716b6716a2130fba3caf5b1"
 CASES = (
-    ("local-zp8-local-w8-early", False, "zero-point8", False, False),
-    ("local-zp8-common-w8-early", False, "zero-point8", True, False),
-    ("common-zp8-common-w8-early", True, "zero-point8", True, False),
-    ("common-zp8-common-w8-deferred", True, "zero-point8", True, True),
-    ("common-sym8-common-w8-deferred", True, "symmetric8", True, True),
-    ("common-nested-s4-common-w8-deferred", True, "nested-s4", True, True),
+    ("local-zp8-local-w8-early", False, "zero-point8", False, False, "integer"),
+    ("local-zp8-common-w8-early", False, "zero-point8", True, False, "integer"),
+    ("common-zp8-common-w8-early", True, "zero-point8", True, False, "integer"),
+    ("common-zp8-common-w8-deferred", True, "zero-point8", True, True, "integer"),
+    ("common-sym8-common-w8-deferred", True, "symmetric8", True, True, "integer"),
+    ("common-nested-s4-common-w8-deferred", True, "nested-s4", True, True, "integer"),
+    (
+        "local-zp8-local-w8-late-inverse",
+        False,
+        "zero-point8",
+        False,
+        True,
+        "fully-scaled",
+    ),
+    (
+        "local-zp8-common-w8-late-weight",
+        False,
+        "zero-point8",
+        True,
+        True,
+        "source-scaled",
+    ),
 )
 
 
@@ -264,7 +280,7 @@ def main():
         del patches
         cases = []
         baseline = early_common = None
-        for name, common, mode, common_weight, deferred in CASES:
+        for name, common, mode, common_weight, deferred, reduction in CASES:
             sources = group_sources(values, common=common, mode=mode)
             output, work = receive(
                 sources,
@@ -272,6 +288,7 @@ def main():
                 steps[common_weight],
                 deferred=deferred,
                 bias=bias,
+                reduction=reduction,
             )
             identity = array_identity(output)
             if baseline is None:
