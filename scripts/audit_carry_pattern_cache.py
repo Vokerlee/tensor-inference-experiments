@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def replay(stream, config):
     lines, cohort = config["lines"], config["cohort"]
     result = config["kind"] == "result"
-    size, tag = (512, 16) if result else (128, 2)
+    size, tag = (128 * config.get("result_bits", 32) // 8, 16) if result else (128, 2)
     counts = dict(
         rows=len(stream),
         correction_rows=0,
@@ -46,7 +46,9 @@ def replay(stream, config):
             continue
         counts["correction_rows"] += 1
         counts["baseline_vector_steps"] += len(pattern)
-        if not lines:
+        if not lines or (
+            result and len(pattern) < config.get("minimum_result_degree", 1)
+        ):
             counts["remaining_vector_steps"] += len(pattern)
             counts["rhs_read_bytes"] += 128 * len(pattern)
             continue
