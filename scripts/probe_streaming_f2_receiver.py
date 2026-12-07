@@ -1,4 +1,4 @@
-"""Frozen INT8 source-cache plus late-inverse receiving verification.
+"""Frozen INT8 source-cache and streamed F2 inverse receiving verification.
 
 Numerical execution and declared ARG/RESULT capacity are separate evidence.
 Provider dots retain independent offline checks. No target cycles, energy,
@@ -26,6 +26,7 @@ from probe_common_k_precision import (
     metrics,
 )
 from streaming_late_inverse import Geometry, LateInverse
+from row_streamed_f2_inverse import Geometry as RowGeometry, RowInverse
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -41,7 +42,7 @@ def commit_windows(output, panel, windows):
             )
 
 
-def receive(cache, codes, steps, bias):
+def receive(cache, codes, steps, bias, *, row_mode=None):
     windows = cache.codes.shape[1]
     groups = cache.codes.shape[2] // 256
     outputs = codes.shape[-1]
@@ -73,6 +74,71 @@ def receive(cache, codes, steps, bias):
     result = np.empty((windows // 4, outputs, 4, 4), np.float32)
     panels = []
     for panel in range(0, outputs, 128):
+        if row_mode is not None:
+            collector = RowInverse(RowGeometry(groups, windows, 4096, mode=row_mode))
+            contexts = 0
+
+            def factory(row, column, group):
+                nonlocal contexts
+                contexts += 1
+                plane, first = 4 * row + column, 256 * group
+                bank = np.ascontiguousarray(
+                    codes[plane, first : first + 256, panel : panel + 128]
+                )
+                weight_step = steps[group, plane, panel : panel + 128].copy()
+                weight_sum = sums[group, plane, panel : panel + 128].copy()
+                work["sumw_context_bytes"] += weight_sum.nbytes
+
+                def writer(window, destination):
+                    integer = _dot(
+                        cache.codes[
+                            plane, window : window + 1, first : first + 256
+                        ].astype(np.int32),
+                        bank,
+                        work,
+                    )[0]
+                    center = np.int32(cache.centers[group, plane, window])
+                    integer += center * weight_sum.astype(np.int32)
+                    assert np.abs(integer).max() < 2**24
+                    np.multiply(
+                        integer,
+                        cache.steps[group, plane, window],
+                        out=destination,
+                        dtype=np.float32,
+                    )
+                    np.multiply(destination, weight_step, out=destination)
+                    work["affine_correction_vectors"] += int(center != 0)
+                    work["source_scale_products"] += integer.size
+                    work["weight_scale_products"] += integer.size
+
+                return writer
+
+            collector.consume(factory)
+            regions = windows // 4
+
+            def sink(y, x, window, value):
+                subtile, region = divmod(window, regions)
+                result[
+                    region,
+                    panel : panel + 128,
+                    2 * (subtile // 2) + y,
+                    2 * (subtile % 2) + x,
+                ] = value
+
+            collector.commit(sink)
+            record = collector.summary()
+            assert contexts == record["provider_contexts"] == 16 * groups
+            work["k_fp32_additions"] += record["k_fp32_additions"]
+            work["inverse_fp32_additions"] += record["inverse_fp32_additions"]
+            record.update(
+                panel=panel,
+                weight_contexts=contexts,
+                logical_weight_code_load_bytes=contexts * 256 * 128,
+                logical_weight_scale_load_bytes=contexts * 128 * 4,
+                logical_weight_sum_load_bytes=contexts * 128 * 2,
+            )
+            panels.append(record)
+            continue
         collector = LateInverse(Geometry(groups, windows, 2 * windows * 128 * 4 + 4096))
 
         def provider(row, column, group, destination):
@@ -135,6 +201,11 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--operator-limit", type=int, default=12)
     p.add_argument(
+        "--row-mode",
+        choices=("early", "late"),
+        help="Use matched two-register row schedules instead of the matrix provider",
+    )
+    p.add_argument(
         "--im2col-reserve-bytes",
         type=int,
         required=True,
@@ -171,6 +242,7 @@ def main():
             "integer_partial_inventory.py",
             "array_evidence_audit.py",
             "experiment_evidence.py",
+            "row_streamed_f2_inverse.py",
         ),
     )
     parameters = CachedParameters(
@@ -188,11 +260,12 @@ def main():
         weight_report=str(args.weights.resolve().relative_to(ROOT)),
         weight_report_sha256=digest(args.weights),
         im2col_reserve_bytes=args.im2col_reserve_bytes,
+        row_mode=args.row_mode,
         operators=[],
         limitations=[
             "Same frozen twelve operators, not a new input or whole-network inference. Local affine8/local-W8 quantizers are unchanged.",
             "Capacity reservations include disjoint BF16 sources, compact source codes/headers, one W bank/headers, declared scratch and explicit im2col scenario. They do not prove physical banking, ports, DMA or graph-wide residency.",
-            "Provider declares two result planes plus4KiB scratch beyond the eight-plane collector. Python/BLAS and independent FP64 oracle allocations are not a physical hardware allocation proof.",
+            "Matrix providers declare two result planes plus4KiB scratch beyond eight collector planes. Row providers declare4KiB scratch beyond six/ seven planes and two N128 registers. Python/BLAS and independent FP64 oracle allocations are not a physical hardware allocation proof.",
             "Target native INT8 mode is proposed; fixed512B array output remains paid. No GPU/CPU timing is treated as accelerator cycles or energy.",
             "Compact source caching, horizontal transform retention and late inverse are established strong controls, not new quantization principles.",
         ]
@@ -233,10 +306,15 @@ def main():
             )
             assert fields == baseline["source"][group]
             cached.append(fields)
-        output, work, panels = receive(cache, codes, steps, bias)
-        expected = next(
-            c for c in op["cases"] if c["case"] == "local-zp8-local-w8-late-inverse"
+        output, work, panels = receive(
+            cache, codes, steps, bias, row_mode=args.row_mode
         )
+        expected_case = (
+            "local-zp8-local-w8-early"
+            if args.row_mode == "early"
+            else "local-zp8-local-w8-late-inverse"
+        )
+        expected = next(c for c in op["cases"] if c["case"] == expected_case)
         assert array_identity(output) == expected["output_identity"]
         assert work == expected["work"]
         measured = metrics(output, reference)
