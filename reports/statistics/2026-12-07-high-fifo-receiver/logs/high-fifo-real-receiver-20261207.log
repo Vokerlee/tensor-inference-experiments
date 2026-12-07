@@ -1,0 +1,14 @@
+{"phase": "before", "status": ["VmHWM:\t   11776 kB", "VmRSS:\t   11776 kB"], "memory_max": "209715200", "memory_peak": "6070272", "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"}
+RECEIVER 0 0 self_attention_out
+RECEIVER 49 0 self_attention_out
+RECEIVER 0 0 ffn_last
+RECEIVER 49 0 ffn_last
+RECEIVER 0 23 self_attention_out
+RECEIVER 49 23 self_attention_out
+RECEIVER 0 23 ffn_last
+RECEIVER 49 23 ffn_last
+RECEIVER 0 47 self_attention_out
+RECEIVER 49 47 self_attention_out
+RECEIVER 0 47 ffn_last
+RECEIVER 49 47 ffn_last
+{"phase": "after", "status": ["VmHWM:\t  183664 kB", "VmRSS:\t   80440 kB"], "memory_max": "209715200", "memory_peak": "209715200", "events": "low 0\nhigh 0\nmax 2713\noom 0\noom_kill 0\noom_group_kill 0\n"}
