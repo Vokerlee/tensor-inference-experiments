@@ -43,6 +43,8 @@ SOURCES = (
     "affine_projection_work.py",
     "cuda_affine_group.py",
     "current_mean_correction.py",
+    "floating_mean_bypass.py",
+    "folded_coordinate_sources.py",
     "bounded_projection_refinement.py",
     "high_fifo_reference.py",
     "binary_high_state.py",
@@ -107,6 +109,24 @@ def replay_step(args):
         )
         for name in ("current_mean_correction.py", "cuda_affine_group.py"):
             assert mean_gate["source_sha256"][name] == digest(ROOT / "scripts" / name)
+    if any(mode.endswith("-floating-mean") for mode in args.projection_modes):
+        if args.folded_receiver is None:
+            raise ValueError("a successful folded-mean receiver gate is required")
+        folded_gate = json.loads(args.folded_receiver.read_text())
+        assert folded_gate["status"] == "complete" and len(folded_gate["calls"]) == 12
+        assert folded_gate["folded_mean_bypass"]
+        assert folded_gate["native_parent_sha256"] == digest(
+            args.parent / "report.json"
+        )
+        assert folded_gate["receiver_sha256"] == gate["receiver_sha256"]
+        for row in folded_gate["calls"]:
+            assert row["baseline_a8_a9_bitwise_match_existing_cuda_receiver"]
+            assert {(item["bits"], item["mode"]) for item in row["outputs"]} >= {
+                (8, "folded-source"),
+                (9, "folded-source"),
+            }
+        for name in ("floating_mean_bypass.py", "cuda_affine_group.py"):
+            assert folded_gate["source_sha256"][name] == digest(ROOT / "scripts" / name)
     checkpoint = local_checkpoint(REPOSITORY, REVISION, args.checkpoint)
     installed = {}
     for label, cls in (
@@ -136,6 +156,9 @@ def replay_step(args):
         interventions=[],
         cuda_receiver_sha256=digest(args.cuda_receiver) if args.cuda_receiver else None,
         mean_receiver_sha256=digest(args.mean_receiver) if args.mean_receiver else None,
+        folded_receiver_sha256=digest(args.folded_receiver)
+        if args.folded_receiver
+        else None,
         projection_reference_sha256=digest(args.projection_reference)
         if args.projection_reference
         else None,
@@ -395,6 +418,7 @@ def main():
     parser.add_argument("--cuda-receiver", type=Path)
     parser.add_argument("--projection-reference", type=Path)
     parser.add_argument("--mean-receiver", type=Path)
+    parser.add_argument("--folded-receiver", type=Path)
     parser.add_argument(
         "--projection-modes",
         nargs="+",
@@ -404,6 +428,9 @@ def main():
             "a9w8",
             "a8w8-source-mean",
             "a9w8-source-mean",
+            "a8w8-floating-mean",
+            "a9w8-floating-mean",
+            "d4d-m9d8w8-floating-mean",
             "d4d-w8",
             "d4d-a8w8",
             "d4d-a9w8",

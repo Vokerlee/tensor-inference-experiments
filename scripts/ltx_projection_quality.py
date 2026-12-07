@@ -20,6 +20,7 @@ from bounded_projection_refinement import weight_bank
 from affine_coordinate_sources import encode as encode_coordinates
 from affine_projection_work import WorkLedger
 from current_mean_correction import SourceMeans, correct, source_means, weight_means
+from folded_coordinate_sources import encode as encode_folded_coordinates
 
 MODE_BITS = {
     "w8": None,
@@ -27,6 +28,9 @@ MODE_BITS = {
     "a9w8": (9, 9),
     "a8w8-source-mean": (8, 8),
     "a9w8-source-mean": (9, 9),
+    "a8w8-floating-mean": (8, 8),
+    "a9w8-floating-mean": (9, 9),
+    "d4d-m9d8w8-floating-mean": (9, 8),
     "d4d-w8": None,
     "d4d-a8w8": (8, 8),
     "d4d-a9w8": (9, 9),
@@ -72,6 +76,7 @@ def projection(values, weights, bias, *, mode, guidance_scale=3.0):
         raise ValueError("native BF16 CFG2/M128/K256/N128-aligned projection required")
     native_inputs = values.detach().float().cpu().numpy()
     mean_bypass = mode.endswith("-source-mean")
+    folded_bypass = mode.endswith("-floating-mean")
     transformed = mode.startswith("d4d-")
     quantizer = mode.removeprefix("d4d-")
     if transformed:
@@ -93,6 +98,7 @@ def projection(values, weights, bias, *, mode, guidance_scale=3.0):
         (256, weights.shape[0]), device=values.device, dtype=torch.float32
     )
     source_hash, weight_hash = hashlib.sha256(), hashlib.sha256()
+    offset_hash = hashlib.sha256()
     source_error = source_energy = 0.0
     native_source_error = native_source_energy = guided_source_error = (
         guided_source_energy
@@ -124,6 +130,10 @@ def projection(values, weights, bias, *, mode, guidance_scale=3.0):
             )
             for coordinate, source in enumerate(prepared.encodings):
                 work.observe(source, coordinate)
+            if folded_bypass:
+                folded = encode_folded_coordinates(chunk, prepared)
+                offset_hash.update(struct.pack("<I", group))
+                folded.update_metadata_hash(offset_hash)
             if mean_bypass:
                 coordinate_moments = [
                     source_means(chunk[index : index + 1], source)
@@ -167,7 +177,11 @@ def projection(values, weights, bias, *, mode, guidance_scale=3.0):
                 low_calls += 1
                 low_row_vectors += 256
             else:
-                contribution = prepared.contribution(bank, scales)
+                contribution = (
+                    folded.contribution(bank, scales)
+                    if folded_bypass
+                    else prepared.contribution(bank, scales)
+                )
                 low_calls += prepared.low_calls
                 high_calls += prepared.high_calls
                 low_row_vectors += prepared.low_row_vectors
@@ -221,19 +235,32 @@ def projection(values, weights, bias, *, mode, guidance_scale=3.0):
         ),
         affine_work=work_report,
         source_mean_bypass=mean_bypass,
-        source_error_metrics_exclude_mean_bypass=mean_bypass,
+        source_error_metrics_exclude_mean_bypass=mean_bypass or folded_bypass,
+        floating_mean_bypass=folded_bypass,
+        floating_offset_metadata_sha256=offset_hash.hexdigest()
+        if folded_bypass
+        else None,
+        source_payload_hash_covers_original_integer_grid_only=folded_bypass,
+        floating_offset_format="fp32-row-k256-v1" if folded_bypass else None,
+        affine_work_offset_counts_cover_original_integer_center=folded_bypass,
         mean_bypass_work=dict(
             source_rows=256 * (values.shape[-1] // 256),
             original_mean_reduction_adds=255 * values.shape[-1],
             quantized_mean_integer_reduction_adds=255 * values.shape[-1],
-            correction_vectors=values.shape[-1] * (weights.shape[0] // 128),
+            correction_vectors=values.shape[-1] * (weights.shape[0] // 128)
+            if mean_bypass
+            else 0,
+            replacing_affine_offset_vectors=values.shape[-1] * (weights.shape[0] // 128)
+            if folded_bypass
+            else 0,
+            extra_logical_header_bytes=2 * values.shape[-1] if folded_bypass else 0,
             lanes_per_vector=128,
             additional_matrix_products=0,
             extra_weight_difference_metadata_bytes=0,
             fp32_sum_cache_bytes_per_current_bank=512,
             target_pipeline_and_ports_not_implemented=True,
         )
-        if mean_bypass
+        if mean_bypass or folded_bypass
         else None,
         branch_transform_scalar_operations=3
         * 128
