@@ -1151,3 +1151,22 @@ supports a small fresh-network discriminator, not a practical-benefit claim.
 The oracle still materializes full arrays; proposed352 B/K256 carrier plus
 headers, source retention, integer queries, packing and service all need costs.
 This changes post-transform coding and does not reduce GENERAL traffic by itself.
+
+## Shared binary full-decoder gate — 2026-12-07
+
+The [complete nine-case comparison](../../reports/2026-12-07-binary-decoder.md)
+executes binary8, legacy S4 and zero-HIGH-admitting S4 through all12 selected
+ordinary convolutions. On the two256 px inputs, Z0 gives57.261/49.978 dB,
+below zero-point8 at57.479/50.199 and the hybrid at57.729/50.912. Raw MSE also
+trails zero-point8. Z0 needs1877640/1780402 sparse steps and240/228 MB of W-row
+reads. Different encoder/offset costs prevent an energy-dominance inference.
+
+Zero-HIGH fine choices affect about1% of source rows. They improve both256 px
+outputs but degrade the128 px pilot, and downstream repairs rise318/1466 steps
+on the256 px inputs. A locally repair-free nested-grid improvement therefore
+does not freeze global work or guarantee final quality. All old controls replay
+exactly; three saved-evidence audits and130 affected tests pass.
+
+Retain the source-sharing component and selected-grid metadata, but do not
+promote this binary policy as the leading quality/work combination. Test source
+sharing independently of binary-scale coarsening before more format sweeps.
