@@ -234,3 +234,22 @@ one fixed weight group. K groups cannot be flattened into a reuse stream.
 On these samples, the degree3 cache has 106 FFN hits versus 12,365 allocated
 misses; narrower results do not repay fill traffic. This is a sample-local
 limitation, not a prediction for a complete contiguous M128 token cohort.
+
+## Consecutive tokens and sampling limits — 2026-12-07
+
+The [complete-row study](../../reports/2026-12-07-contiguous-high-state.md)
+captures native `[2,128,4096]` attention and `[2,128,16384]` FFN operands at
+blocks0/23/47 and steps0/49. All48 previous sampled rows match bit for bit.
+Keeping one block resident avoids loading the entire transformer; no new
+checkpoint or model copy is needed.
+
+At fixed affine9 precision, M128 live correction reuse removes5.23% of the
+selected inputs' LOW+HIGH array vectors against the compensated direct
+control. Individual attention cases range from0.07% to31.71%; FFN cases range
+from1.14% to6.94%. These differences are properties of the measured block/step
+and quantized representation, not a model-wide energy or quality result.
+Four distant tokens substantially understate some local reuse opportunities.
+State must reset at CFG, K-group and tile boundaries; retained registers,
+observer traffic and seed latency still require hardware validation. The
+longest observed dependency chain is127rows, relevant to approximate-backend
+error validation. All contexts and weak cases remain in the evidence capsule.
