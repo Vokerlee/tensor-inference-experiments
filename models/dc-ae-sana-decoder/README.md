@@ -1223,3 +1223,20 @@ match horizontal retention and rematerialization on all48 frozen operators;
 no new neural trajectory or universal arithmetic claim follows. Do not rank
 policies by correction count while leaving transforms, scales, encoders or
 shared vector service unpriced.
+
+## Common-K granularity and output placement — 2026-12-07
+
+The [eight-control frozen study](../../reports/2026-12-07-common-k-factor-controls.md)
+checks six C512/O512 sites on two saved captures. All original affine8 outputs
+match the older receiver proof bitwise. Common activation/weight scales raise
+pooled output SSE43.0%; common nested8/9-S4 raises it49.5%. Both lose on all
+twelve operators. These are operator results, not final image-quality estimates.
+
+Keeping both local quantizers and moving inverse after K accumulation preserves
+error essentially unchanged while lowering restricted output-stage scalar
+counts10.3%. Common weights alone with local activation scales lower that count
+24.1%, paying9.8% higher pooled SSE. Scale sharing and late inverses are known
+controls; do not present either as the dissertation contribution by itself.
+All modes retain the fixed LOW-array output traffic. Full-K affine SUMW needs
+INT32, so halving its context count does not halve bytes. Encoders, sparse/
+offset work, physical buffers, memory ports and total energy remain separate.
