@@ -22,7 +22,7 @@ class Schedule:
     statistics: dict
 
 
-def prepare(high, *, tail_complement=False, live=True):
+def prepare(high, *, tail_complement=False, live=True, degree_limit=4):
     if (
         high.dtype != np.uint8
         or high.ndim != 2
@@ -35,6 +35,8 @@ def prepare(high, *, tail_complement=False, live=True):
         raise ValueError("aligned binary HIGH rows, M<=128/K<=256 required")
     if type(tail_complement) is not bool or type(live) is not bool:
         raise ValueError("boolean representation/reuse controls required")
+    if type(degree_limit) is not int or degree_limit not in (0, 1, 2, 4):
+        raise ValueError("declared update limit0/1/2/4 required")
     degree = high.sum(axis=-1)
     complements = (
         ((high.shape[-1] - degree <= 4) & (degree > 4)).astype(np.uint8)
@@ -75,7 +77,7 @@ def prepare(high, *, tail_complement=False, live=True):
     for row, current in enumerate(effective):
         indices = np.flatnonzero(current)
         degree = len(indices)
-        baseline = ZERO if degree == 0 else SPARSE if degree <= 4 else DENSE
+        baseline = ZERO if degree == 0 else SPARSE if degree <= degree_limit else DENSE
         stats["baseline_dense_vectors"] += baseline == DENSE
         stats["baseline_sparse_steps"] += degree if baseline == SPARSE else 0
         baseline_bytes = (
@@ -104,7 +106,7 @@ def prepare(high, *, tail_complement=False, live=True):
                 else "source_signed_transition_tests"
             )
             stats[field] += high.shape[-1]
-            if len(changed) <= 4 and len(changed) < degree:
+            if len(changed) <= degree_limit and len(changed) < degree:
                 route = DELTA
                 selected = tuple((int(k), int(difference[k])) for k in changed)
         if route == DELTA:

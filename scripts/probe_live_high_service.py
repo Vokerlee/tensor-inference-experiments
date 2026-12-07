@@ -87,6 +87,9 @@ def main():
     parser.add_argument("--audit", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--snapshot-state", action="store_true")
+    parser.add_argument("--degree-limit", type=int, choices=(0, 1, 2, 4), default=4)
+    parser.add_argument("--core-scenarios", action="store_true")
+    parser.add_argument("--tiles", type=int, nargs="+", choices=(64, 128), default=[64, 128])
     args = parser.parse_args()
     provenance = source_provenance(ROOT, SOURCES)
     screen = json.loads(args.screen.read_text())
@@ -99,7 +102,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     report = dict(
         status="running", scope=__doc__, **provenance,
-        snapshot_state=args.snapshot_state,
+        snapshot_state=args.snapshot_state, degree_limit=args.degree_limit,
         screen_report_sha256=digest(args.screen),
         audit_report_sha256=digest(args.audit), captures=[], entries=[],
         limitations=[
@@ -137,18 +140,20 @@ def main():
             filename = f"entry{len(report['entries']):02d}-contexts.jsonl.gz"
             summaries = {}
             with gzip.open(args.output / filename, "wt", encoding="utf-8") as stream:
-                for tile in (64, 128):
+                for tile in args.tiles:
                     previous = next(c for c in verified[key]["controls"] if c["tile"] == tile and not c["sampled"])
                     counts = [dict(array_vectors=0, sparse_steps=0) for _ in range(2)]
                     for b in range(batch):
                         for k in range(width // 256):
                             for start in range(0, tokens, tile):
                                 masks = high[b, k, start:start + tile]
-                                plans = [prepare(masks, tail_complement=True, live=live) for live in (False, True)]
+                                plans = [prepare(masks, tail_complement=True, live=live, degree_limit=args.degree_limit) for live in (False, True)]
                                 for index, plan in enumerate(plans):
                                     counts[index]["array_vectors"] += len(masks) + plan.statistics["dense_vectors"]
                                     counts[index]["sparse_steps"] += plan.statistics["direct_sparse_steps"] + plan.statistics["delta_steps"]
                                 for index, (configuration, live_source) in enumerate(scenarios()):
+                                    if args.core_scenarios and (configuration.array_latency != 128 or live_source != 1):
+                                        continue
                                     configuration = replace(configuration, snapshot_state=args.snapshot_state)
                                     direct, _, _ = simulate(plans[0], configuration, live=False)
                                     live, _, _ = simulate(plans[1], replace(configuration, source_period=live_source), live=True)
@@ -160,8 +165,9 @@ def main():
                                     stream.write("\n")
                     for index, old_index in ((0, 2), (1, 3)):
                         old = previous["cases"][old_index]["statistics"]
-                        assert counts[index]["array_vectors"] == old["array_vectors"]
-                        assert counts[index]["sparse_steps"] == old["direct_sparse_steps"] + old["delta_steps"]
+                        if args.degree_limit == 4:
+                            assert counts[index]["array_vectors"] == old["array_vectors"]
+                            assert counts[index]["sparse_steps"] == old["direct_sparse_steps"] + old["delta_steps"]
             for summary in summaries.values():
                 summary["capacity"] = {
                     label: capacity(summary["tile"], 4096, summary["totals"][label]["peak_temporary_payload_bytes"], live=label == "live")
