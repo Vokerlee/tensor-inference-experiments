@@ -61,7 +61,7 @@ def add(summary, direct, live):
             output[name] = max(output.get(name, 0), value) if name.startswith(("peak_", "receiver_")) else output.get(name, 0) + value
 
 
-def capacity(tile, width, pending, *, live):
+def capacity(tile, width, pending, *, live, receiver_state_bytes=None):
     """Explicit alternative queue placements; no proposed path is presumed real."""
     output = tile * width * 4
     weights = (256 * 128 + 128 * 6 + 64) * (width // 128)
@@ -75,7 +75,7 @@ def capacity(tile, width, pending, *, live):
         result_2mib_fit=output + pending <= 2 * 1024**2,
         proposed_arg_fifo_bytes=fixed_arg + pending,
         proposed_arg_fifo_2mib_fit=fixed_arg + pending <= 2 * 1024**2,
-        register_bytes=512 if live else 0,
+        register_bytes=(512 if live else 0) if receiver_state_bytes is None else receiver_state_bytes,
         arg_fifo_requires_separate_proposed_write_and_read_path=True,
     )
 
@@ -87,6 +87,7 @@ def main():
     parser.add_argument("--audit", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--snapshot-state", action="store_true")
+    parser.add_argument("--reference-only", action="store_true")
     parser.add_argument("--degree-limit", type=int, choices=(0, 1, 2, 4), default=4)
     parser.add_argument("--core-scenarios", action="store_true")
     parser.add_argument("--tiles", type=int, nargs="+", choices=(64, 128), default=[64, 128])
@@ -102,7 +103,8 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     report = dict(
         status="running", scope=__doc__, **provenance,
-        snapshot_state=args.snapshot_state, degree_limit=args.degree_limit,
+        snapshot_state=args.snapshot_state, reference_only=args.reference_only,
+        degree_limit=args.degree_limit,
         screen_report_sha256=digest(args.screen),
         audit_report_sha256=digest(args.audit), captures=[], entries=[],
         limitations=[
@@ -114,6 +116,7 @@ def main():
             "Capacity scenarios reserve FP32 full-width output partials and separate pending integer products. Aliasing changes arithmetic ordering and requires independent numerical proof.",
             "ARG queue placement is a proposed additional route, not an asserted existing hardware capability. No free new memory or port is credited.",
             "Snapshot mode pays a separate 512B copy per changed sparse/delta outcome, state-commit service and two-byte row references. Exact repeats share an immutable retained HIGH result; all consumer lifetimes are charged.",
+            "Reference-only mode uses exact mask matches and existing direct HIGH FIFO products, without a HIGH arithmetic register, commits or copies. It pays two-byte row references and retains each previous product until its next source comparison as well as all output consumers.",
         ],
     )
     target = args.output / "report.json"
@@ -147,14 +150,14 @@ def main():
                         for k in range(width // 256):
                             for start in range(0, tokens, tile):
                                 masks = high[b, k, start:start + tile]
-                                plans = [prepare(masks, tail_complement=True, live=live, degree_limit=args.degree_limit) for live in (False, True)]
+                                plans = [prepare(masks, tail_complement=True, live=live, degree_limit=args.degree_limit, delta_limit=0 if args.reference_only else None) for live in (False, True)]
                                 for index, plan in enumerate(plans):
                                     counts[index]["array_vectors"] += len(masks) + plan.statistics["dense_vectors"]
                                     counts[index]["sparse_steps"] += plan.statistics["direct_sparse_steps"] + plan.statistics["delta_steps"]
                                 for index, (configuration, live_source) in enumerate(scenarios()):
                                     if args.core_scenarios and (configuration.array_latency != 128 or live_source != 1):
                                         continue
-                                    configuration = replace(configuration, snapshot_state=args.snapshot_state)
+                                    configuration = replace(configuration, snapshot_state=args.snapshot_state, reference_only=args.reference_only)
                                     direct, _, _ = simulate(plans[0], configuration, live=False)
                                     live, _, _ = simulate(plans[1], replace(configuration, source_period=live_source), live=True)
                                     label = f"m{tile}-case{index:02d}"
@@ -165,12 +168,12 @@ def main():
                                     stream.write("\n")
                     for index, old_index in ((0, 2), (1, 3)):
                         old = previous["cases"][old_index]["statistics"]
-                        if args.degree_limit == 4:
+                        if args.degree_limit == 4 and not args.reference_only:
                             assert counts[index]["array_vectors"] == old["array_vectors"]
                             assert counts[index]["sparse_steps"] == old["direct_sparse_steps"] + old["delta_steps"]
             for summary in summaries.values():
                 summary["capacity"] = {
-                    label: capacity(summary["tile"], 4096, summary["totals"][label]["peak_temporary_payload_bytes"], live=label == "live")
+                    label: capacity(summary["tile"], 4096, summary["totals"][label]["peak_temporary_payload_bytes"], live=label == "live", receiver_state_bytes=summary["totals"][label]["receiver_state_reservation_bytes"])
                     for label in ("direct", "live")
                 }
             report["entries"].append(dict(
