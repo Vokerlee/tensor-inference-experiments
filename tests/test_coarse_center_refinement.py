@@ -22,7 +22,9 @@ def test_cheap_center_admits_missed_bf16_cluster_without_new_offset_row():
     assert source.coarse.centers.item() != 0
     assert np.count_nonzero(selected.high) == 2
     np.testing.assert_array_equal(selected.full_codes(), source.fine.codes)
-    np.testing.assert_array_equal(selected.full_codes() * selected.steps[..., None], values)
+    np.testing.assert_array_equal(
+        selected.full_codes() * selected.steps[..., None], values
+    )
     assert selected.statistics["coarse_center_extra_header_divisions"] == 0
     assert selected.statistics["maximum_coarse_center_counter"] == 2
 
@@ -54,14 +56,18 @@ def test_existing_decisions_and_receiving_products_remain_exact():
     selected = prepare(values, endpoint_provider="header", extra_coarse_center=True)
     retained = original.refined
     for field in ("low", "high", "centers", "steps", "formats", "refined"):
-        np.testing.assert_array_equal(getattr(selected, field)[retained], getattr(original, field)[retained])
+        np.testing.assert_array_equal(
+            getattr(selected, field)[retained], getattr(original, field)[retained]
+        )
     new = selected.refined & ~retained
     assert new.any()
     assert np.all(source.coarse.centers[new] != 0)
     np.testing.assert_array_equal(selected.full_codes()[new], source.fine.codes[new])
     weights = rng.integers(-128, 128, (1, 256, 128), dtype=np.int16).astype(np.int8)
     _, result, _ = multiply(selected, weights, retirement="fp32")
-    np.testing.assert_array_equal(result, selected.full_codes().astype(np.int64) @ weights.astype(np.int64))
+    np.testing.assert_array_equal(
+        result, selected.full_codes().astype(np.int64) @ weights.astype(np.int64)
+    )
 
 
 def test_nonboolean_mode_rejected():

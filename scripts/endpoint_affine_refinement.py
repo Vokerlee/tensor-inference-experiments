@@ -103,9 +103,7 @@ def prepare(values, *, endpoint_provider="reduced", extra_coarse_center=False):
         extra_high = np.where(
             (coarse < -64) | ((coarse == -64) & (residual == -1)),
             -1,
-            np.where(
-                (coarse > 64) | ((coarse == 64) & (residual >= 0)), 1, 0
-            ),
+            np.where((coarse > 64) | ((coarse == 64) & (residual >= 0)), 1, 0),
         ).astype(np.int8)
         extra_degree = np.minimum(np.count_nonzero(extra_high, axis=-1), 5)
         use_extra = active & ~refined & (extra_degree <= 4)
