@@ -63,6 +63,22 @@ def test_nonbinary_or_misaligned_inputs_rejected():
         prepare(np.zeros((4, 255), np.uint8))
 
 
+def test_backend_limits_change_execution_without_changing_high_products():
+    rng = np.random.default_rng(16)
+    high = rng.integers(0, 2, (32, 256), dtype=np.uint8)
+    high[::4] = 0
+    high[::4, :2] = 1
+    high[1::4] = high[::4]
+    weights = rng.integers(-128, 128, (256, 8), dtype=np.int16).astype(np.int8)
+    for limit in (0, 1, 2, 4):
+        schedule = prepare(high, degree_limit=limit)
+        assert all(len(terms) <= limit for terms in schedule.updates)
+        np.testing.assert_array_equal(execute(schedule, weights), high.astype(np.int64) @ weights.astype(np.int64))
+    assert prepare(high, degree_limit=0).statistics["direct_sparse_steps"] == 0
+    with pytest.raises(ValueError, match="limit"):
+        prepare(high, degree_limit=True)
+
+
 def test_tail_complement_recovers_raw_product_and_pays_new_offset():
     high = np.ones((4, 256), np.uint8)
     high[0, 0] = 0
