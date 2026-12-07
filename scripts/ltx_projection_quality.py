@@ -17,12 +17,20 @@ import torch
 
 from array_evidence_audit import array_identity
 from bounded_projection_refinement import weight_bank
-from cuda_affine_group import prepare, product
-from high_fifo_reference import plan
-from post_affine_control import encode as encode8
-from unsigned_affine9 import encode as encode9
+from affine_coordinate_sources import encode as encode_coordinates
+from affine_projection_work import WorkLedger
 
-MODES = ("w8", "a8w8", "a9w8", "d4d-w8", "d4d-a8w8", "d4d-a9w8")
+MODE_BITS = {
+    "w8": None,
+    "a8w8": (8, 8),
+    "a9w8": (9, 9),
+    "d4d-w8": None,
+    "d4d-a8w8": (8, 8),
+    "d4d-a9w8": (9, 9),
+    "d4d-m9d8w8": (9, 8),
+    "d4d-m8d9w8": (8, 9),
+}
+MODES = tuple(MODE_BITS)
 
 
 def metrics(value, reference):
@@ -85,8 +93,9 @@ def projection(values, weights, bias, *, mode, guidance_scale=3.0):
     native_source_error = native_source_energy = guided_source_error = (
         guided_source_energy
     ) = 0.0
-    low_calls = high_calls = 0
-    source_rows = high_seed_rows = high_repeat_rows = high_zero_rows = 0
+    low_calls = high_calls = low_row_vectors = high_row_vectors = 0
+    bitwidths = MODE_BITS[mode]
+    work = WorkLedger(weights.shape[0]) if bitwidths is not None else None
     for group in range(values.shape[-1] // 256):
         chunk = inputs[:, :, group * 256 : (group + 1) * 256]
         source_energy += float(np.square(chunk.astype(np.float64)).sum())
@@ -103,30 +112,14 @@ def projection(values, weights, bias, *, mode, guidance_scale=3.0):
             source_hash.update(np.ascontiguousarray(chunk).tobytes())
             reconstructed = chunk.astype(np.float64)
         else:
-            encoded = (
-                encode9(chunk)
-                if quantizer == "a9w8"
-                else encode8(chunk, mode="zero-point8")
-            )
-            prepared = prepare(encoded, device=values.device)
-            for array in (encoded.codes, encoded.steps, encoded.centers):
-                source_hash.update(np.ascontiguousarray(array).tobytes())
-            reconstructed = encoded.reconstructed()
+            prepared = encode_coordinates(chunk, bitwidths, device=values.device)
+            prepared.update_hash(source_hash)
+            reconstructed = prepared.reconstruction
             source_error += float(
                 np.square(reconstructed - chunk.astype(np.float64)).sum()
             )
-            if quantizer == "a9w8":
-                for batch in range(2):
-                    refs = plan(
-                        (encoded.codes[batch] >> 8).astype(np.uint8), degree_limit=0
-                    )
-                    raw = refs.references
-                    source_rows += len(raw)
-                    high_zero_rows += int(np.count_nonzero(raw == 65535))
-                    high_seed_rows += int(np.count_nonzero(raw == np.arange(len(raw))))
-                    high_repeat_rows += int(
-                        np.count_nonzero((raw != 65535) & (raw != np.arange(len(raw))))
-                    )
+            for coordinate, source in enumerate(prepared.encodings):
+                work.observe(source, coordinate)
         branch_reconstructed = (
             np.stack(
                 (
@@ -146,6 +139,7 @@ def projection(values, weights, bias, *, mode, guidance_scale=3.0):
                 native_weights[first : first + 128, group * 256 : (group + 1) * 256]
             )
             bank = bank[0]
+            assert np.any(bank), "work ledger requires an active weight bank"
             weight_hash.update(struct.pack("<II", group, first))
             weight_hash.update(np.ascontiguousarray(bank).tobytes())
             weight_hash.update(scales.tobytes())
@@ -157,11 +151,15 @@ def projection(values, weights, bias, *, mode, guidance_scale=3.0):
                 )
                 contribution = prepared @ columns
                 contribution.mul_(torch.from_numpy(scales).to(values.device)[None])
+                low_calls += 1
+                low_row_vectors += 256
             else:
-                _, contribution = product(prepared, bank, scales)
-                high_calls += int(quantizer == "a9w8")
+                contribution = prepared.contribution(bank, scales)
+                low_calls += prepared.low_calls
+                high_calls += prepared.high_calls
+                low_row_vectors += prepared.low_row_vectors
+                high_row_vectors += prepared.high_row_vectors
             output[:, first : first + 128].add_(contribution)
-            low_calls += 1
     if transformed:
         # Restore [unconditional, conditional] before adding the original bias.
         mean = output[:128]
@@ -169,9 +167,37 @@ def projection(values, weights, bias, *, mode, guidance_scale=3.0):
         output = torch.cat((mean - half_delta, mean + half_delta))
     output.add_(bias.float()[None])
     result = output.reshape(2, 128, -1).to(torch.bfloat16)
+    work_report = work.report() if work is not None else None
+    legacy = (
+        next(
+            item["source_counts"]
+            for item in work_report["alternatives"]
+            if item["limit"] == 0 and item["reuse"] and item["low_format"] == "unsigned"
+        )
+        if work_report
+        else {}
+    )
+    source_rows = (
+        sum(
+            item["rows"]
+            for item in work_report["coordinates"].values()
+            if item["bits"] == 9
+        )
+        if work_report
+        else 0
+    )
     return result, dict(
         mode=mode,
         source_coordinates="mean-full-delta" if transformed else "native-branches",
+        coordinate_activation_bits=list(bitwidths) if bitwidths else None,
+        source_payload_schema="raw-fp32-v1"
+        if bitwidths is None
+        else (
+            "uniform-batched-v1"
+            if bitwidths[0] == bitwidths[1]
+            else "separate-coordinate-v1"
+        ),
+        affine_work=work_report,
         branch_transform_scalar_operations=3
         * 128
         * (values.shape[-1] + weights.shape[0])
@@ -193,10 +219,12 @@ def projection(values, weights, bias, *, mode, guidance_scale=3.0):
         else None,
         executed_host_low_dot_calls=low_calls,
         executed_host_high_dot_calls=high_calls,
+        executed_host_low_dot_row_vectors=low_row_vectors,
+        executed_host_high_dot_row_vectors=high_row_vectors,
         equivalent_a9_context_source_rows=source_rows,
-        equivalent_a9_high_seed_rows=high_seed_rows,
-        equivalent_a9_exact_high_repeat_rows=high_repeat_rows,
-        equivalent_a9_zero_high_rows=high_zero_rows,
+        equivalent_a9_high_seed_rows=legacy.get("high_seed_products", 0),
+        equivalent_a9_exact_high_repeat_rows=legacy.get("exact_high_repeat_rows", 0),
+        equivalent_a9_zero_high_rows=legacy.get("zero_high_rows", 0),
         output_bf16_bits_identity=array_identity(
             result.contiguous().view(torch.uint16).cpu().numpy()
         ),
