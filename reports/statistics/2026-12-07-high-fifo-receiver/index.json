@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/high-fifo-real-receiver-20261207/report.json",
+      "archive": "results/high-fifo-real-receiver-20261207/report.json.gz",
+      "source_sha256": "465c7bce1c97c8107cb12f57e82b9462c834b92e105e406858a87e88d4ab2084",
+      "payload_sha256": "465c7bce1c97c8107cb12f57e82b9462c834b92e105e406858a87e88d4ab2084",
+      "archive_sha256": "a3ef550cf52095bae86c8f016c5a997e5f20a5ed64d8a54967dc564857915aef",
+      "source_bytes": 18070420,
+      "payload_bytes": 18070420,
+      "archive_bytes": 523923,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "82e8e3250be2872332c282e3bd4ffdbe2f8a578f",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/high-fifo-return-demand-20261207/report.json",
+      "archive": "results/high-fifo-return-demand-20261207/report.json.gz",
+      "source_sha256": "12213558d24a6242d518ae630f8b8f1c07a3a0535b9ce94f98f95511a2798b98",
+      "payload_sha256": "12213558d24a6242d518ae630f8b8f1c07a3a0535b9ce94f98f95511a2798b98",
+      "archive_sha256": "41f8043dfd06f476e84cd95d3de2fe9a43a1474840183be9e64ffb0e7bf01710",
+      "source_bytes": 1262252,
+      "payload_bytes": 1262252,
+      "archive_bytes": 24377,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "c592e9d2d4dfb3595d519936379d8961c23e1559",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
