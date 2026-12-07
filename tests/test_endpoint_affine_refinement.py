@@ -1,11 +1,14 @@
 from pathlib import Path
+from dataclasses import replace
 import sys
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from affine_shared_refinement import prepare as shared_prepare
 from endpoint_affine_refinement import prepare
+from probe_endpoint_affine_refinement import verify_direct
 
 
 def test_positive_and_negative_tails_admit_without_changing_fine_values():
@@ -48,3 +51,20 @@ def test_all_formats_preserve_selected_integer_product_before_fp32_scale():
     np.testing.assert_array_equal(rebuilt, direct)
     assert np.abs(direct).max() < 2**24
     assert new.statistics["proposed_additional_carrier_read_bytes"] > 0
+
+
+@pytest.mark.parametrize("field", ["low", "high", "centers", "steps", "formats"])
+def test_direct_query_oracle_rejects_changed_representations(field):
+    values = np.full((1, 2, 256), 200, np.float32)
+    values[0, 0, :2] = 510
+    values[0, 1] = -values[0, 0]
+    selected = prepare(values)
+    verify_direct(values, selected)
+    changed = getattr(selected, field).copy()
+    index = (0, 0, 0) if changed.ndim == 3 else (0, 0)
+    if field == "steps":
+        changed[index] = np.nextafter(changed[index], np.float32(np.inf))
+    else:
+        changed[index] += 1
+    with pytest.raises(AssertionError):
+        verify_direct(values, replace(selected, **{field: changed}))
