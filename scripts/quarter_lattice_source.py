@@ -3,7 +3,8 @@
 For u=x/2**E in [-120,120], signed j=RTO(4u) fits ten bits. Every half-integer
 decision threshold maps to an even integer; exact comparisons are preserved.
 This is a fixed query contract, not original-value recovery or a new rounding
-mode. NumPy INT16 containers are not physically packed ten-bit transfers.
+mode. A separately declared magnitude254 domain needs eleven bits. NumPy
+INT16 containers are not physically packed ten/eleven-bit transfers.
 """
 
 from dataclasses import dataclass
@@ -16,15 +17,18 @@ from integer_microscale_source import DECODE
 FOUR_CUTS = np.array([2, 6, 10, 14, 20, 28, 40], np.int16)
 
 
-def encode(values, exponents):
+def encode(values, exponents, *, maximum=120):
     """One FP32 bit decode with truncation/sticky; no per-value FP arithmetic.
 
     The last source axis is a K group; each group has one explicit binary E.
-    The domain restriction matches the current integer-microfactor reference.
+    The default domain matches the integer-microfactor reference. The explicit
+    magnitude254 extension supports nested binary8/9-bit queries.
     """
     x, e = np.asarray(values), np.asarray(exponents)
     if (
-        x.dtype != np.float32
+        type(maximum) is not int
+        or maximum not in (120, 254)
+        or x.dtype != np.float32
         or x.ndim < 1
         or min(x.shape) < 1
         or e.shape != x.shape[:-1]
@@ -48,18 +52,20 @@ def encode(values, exponents):
     truncated = mantissa >> bounded
     sticky = (mantissa & ((np.uint32(1) << bounded) - 1)) != 0
     magnitude = truncated | sticky.astype(np.uint32)
-    if np.any(magnitude > 480):
-        raise ValueError("source magnitude exceeds120 times its binary base")
+    if np.any(magnitude > 4 * maximum):
+        raise ValueError("source magnitude exceeds the declared binary-base domain")
     signed = magnitude.astype(np.int16)
     return np.where((bits >> 31) != 0, -signed, signed).astype(np.int16)
 
 
-def round_shift(carrier, shift):
+def round_shift(carrier, shift, *, maximum=120):
     """Signed ties-to-even integer shift from the query-preserving carrier."""
     j = np.asarray(carrier)
     if (
-        j.dtype != np.int16
-        or np.any(np.abs(j.astype(np.int32)) > 480)
+        type(maximum) is not int
+        or maximum not in (120, 254)
+        or j.dtype != np.int16
+        or np.any(np.abs(j.astype(np.int32)) > 4 * maximum)
         or not 1 <= shift <= 15
     ):
         raise ValueError(
