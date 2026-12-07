@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "source": "code/tensor-inference-experiments/results/raw-winograd-frontends-20261206/report.json",
+  "source_sha256": "0daccfb25d9bcdbc4a6640dd3c62ca6eaefe69e1b1257910fafd6a154801bfaf",
+  "operators_checked": 48,
+  "word_identity_matches": 48,
+  "source_values": 17891328,
+  "maximum_rss_kib": 45356,
+  "limitations": [
+    "Saved source fingerprints only, not a new transform/receiving run or an all-input arithmetic proof.",
+    "Retained separable stage reduces known add count but introduces FP32 cache capacity/traffic; no free hardware storage or energy claim."
+  ]
+}
