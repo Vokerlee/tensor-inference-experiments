@@ -214,3 +214,14 @@ also needs18,208/12,032 additional HIGH-array vectors. Both use identical
 feedback bytes; generic state compression is not a unique selective-source
 benefit. Original sparse-kernel and independent state replay verify all
 outputs/prefixes/work. Shared-half-step plus FP16 remains pending.
+
+## Shared-query retention and source-error limits — 2026-12-07
+
+The [compact-query study](../../reports/2026-12-07-compact-query-retention.md)
+retains fine queries for 150/9,216 attention rows versus 19,706/36,864 last-FFN
+rows on these frozen samples. Consequently, the same joint10 codec saves only
+0.39% versus matched selective quarter12 storage for attention, but10.35% for
+FFN, including the recorded directory/mode/zero bytes. Independently aligned
+row transfers are unchanged. These are sample/representation properties,
+not model-wide energy measurements. One extra fine FFN admission reduces
+source SSE but worsens its receiving output; source error alone is insufficient.

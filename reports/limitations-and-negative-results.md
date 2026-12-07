@@ -448,3 +448,6 @@ does not imply dominance: final BF16/native error is higher. Preserve both
 metrics and all source/state costs; adding a known state codec to one source
 policy cannot establish a unique combined contribution. Complete shared-input
 FP16 and full-task/physical comparisons before selecting a runtime controller.
+
+| More fine rows through additional current-row centers | [Compact-query and receiving study](2026-12-07-compact-query-retention.md) | The cheap fourth center has little source headroom, increases sparse work, and worsens one FFN receiving output despite smaller source error. Even the complete bounded center oracle leaves little FFN opportunity. | A different representative workload with sufficient headroom and a quality/service advantage over strong fixed precision. |
+| Fewer carrier bits treated as physical bandwidth savings | [Matched retention study](2026-12-07-compact-query-retention.md) | Joint10 round trips exactly, but matched selective storage savings are0.39–10.35% by source role and independently aligned row transfers stay equal. | A bank/port/allocation schedule with paid headers, staging and final-format costs that improves actual service. |

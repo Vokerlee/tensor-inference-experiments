@@ -1367,3 +1367,13 @@ carrier pass from the proposed schedule. It pays additional header division
 and all-row tail counters. This improves the dependency schedule but does
 not improve SANA's previously weak error tradeoff; no new decoder output or
 physical energy measurement is produced.
+
+## Matched shared-query retention — 2026-12-07
+
+The [compact-query study](../../reports/2026-12-07-compact-query-retention.md)
+selects fine queries for9,301/77,824 post-F2 source rows. An exact joint10
+carrier saves2.79% versus matched selective quarter12 storage including its
+recorded directory/mode/zero bytes; independently aligned row transfers do
+not change. A more expensive complete center oracle admits2,645 additional
+rows but changes pooled source SSE by only about0.60%. This is a source-only
+bound on the frozen operators, not a full-decoder quality or energy result.
