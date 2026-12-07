@@ -1,0 +1,14 @@
+{"phase": "before", "status": ["VmHWM:\t   12032 kB", "VmRSS:\t   12032 kB"], "memory_max": "209715200", "memory_peak": "6086656", "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"}
+AUDIT 0 0 self_attention_out
+AUDIT 0 0 ffn_last
+AUDIT 49 0 self_attention_out
+AUDIT 49 0 ffn_last
+AUDIT 0 23 self_attention_out
+AUDIT 0 23 ffn_last
+AUDIT 0 47 self_attention_out
+AUDIT 0 47 ffn_last
+AUDIT 49 23 self_attention_out
+AUDIT 49 23 ffn_last
+AUDIT 49 47 self_attention_out
+AUDIT 49 47 ffn_last
+{"phase": "after", "status": ["VmHWM:\t  115592 kB", "VmRSS:\t   64564 kB"], "memory_max": "209715200", "memory_peak": "101179392", "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"}
