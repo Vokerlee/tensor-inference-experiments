@@ -1,0 +1,3 @@
+{"phase": "before", "status": ["VmHWM:\t   12032 kB", "VmRSS:\t   12032 kB"], "memory_max": "209715200", "memory_peak": "6078464", "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"}
+{"status": "complete", "source_policy": "uniform-affine9-unsigned", "calls": 12}
+{"phase": "after", "status": ["VmHWM:\t  108936 kB", "VmRSS:\t   56756 kB"], "memory_max": "209715200", "memory_peak": "209715200", "events": "low 0\nhigh 0\nmax 1838\noom 0\noom_kill 0\noom_group_kill 0\n"}
