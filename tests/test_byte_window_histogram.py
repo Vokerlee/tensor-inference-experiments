@@ -46,3 +46,12 @@ def test_extended_limits_keep_their_weight_read_costs():
     assert small["high_vectors"] == 1 and small["sparse_weight_rows"] == 0
     assert large["high_vectors"] == 0 and large["sparse_weight_rows"] == 12
     assert large["sparse_vector_adds"] == 11
+
+
+@pytest.mark.parametrize("limit", [0, 1, 2, 4, 8, 16, 32, 64])
+def test_saturating_candidate_counters_include_overflow_state(limit):
+    prefix, _, _ = histogram(np.full((3, 256), 200, np.int32))
+    result = choose(prefix, np.full(3, 200), limit=limit, family="header")
+    width = result["additional_source_counter_bits"] // 6
+    assert 2**width >= limit + 2  # 0..limit plus the rejected overflow state.
+    assert width == 1 or 2 ** (width - 1) < limit + 2
