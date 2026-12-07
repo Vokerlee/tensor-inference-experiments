@@ -253,3 +253,16 @@ State must reset at CFG, K-group and tile boundaries; retained registers,
 observer traffic and seed latency still require hardware validation. The
 longest observed dependency chain is127rows, relevant to approximate-backend
 error validation. All contexts and weak cases remain in the evidence capsule.
+
+The [service follow-up](../../reports/2026-12-07-high-service-frontier.md)
+shows why fewer HIGH products alone do not establish lower latency. Compare
+direct sparse limits0/1/2/4: a slow vector path can make the original limit4
+control substantially weaker than an all-array route. Exact HIGH-mask matches
+can instead share existing immutable FIFO products without a separate HIGH
+arithmetic register or vector snapshots. LOW codes and row scales remain
+independent; matching one bit plane does not imply matching complete tokens.
+On the selected conditional M128 profiles, this reference path remains below
+even the tested per-context direct-routing oracle, but bank/output ports,
+observer cost and held-out selection remain unverified. Keep these execution
+and representation properties separate from semantic token redundancy or
+whole-network energy claims.
