@@ -195,3 +195,12 @@ observed underflow. It uses current input headers, weight-only bounds and an
 old-state maximum. Independent checks cover every new output and header/prefix
 record. This is numerical feasibility, not latency/energy or full-task proof.
 Ordinary FP16 needs no observer and remains a simpler successful control here.
+
+## Encoded-envelope control — 2026-12-07
+
+The [metadata-feedback study](../../reports/2026-12-07-metadata-state-envelope.md)
+removes old FP32 scale observations while preserving all twelve early-scaled
+output hashes. It pays post-encode narrow reductions and four-byte headers.
+Inline RESULT headers allow252 rather than256 rows at the zero-queue boundary;
+ARG placement requires an explicit path. Plain FP16 is still a simpler successful
+control, so this branch is parked pending a real range/service benefit.
