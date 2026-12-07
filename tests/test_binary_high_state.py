@@ -95,3 +95,21 @@ def test_complemented_and_raw_state_transitions_preserve_exact_dot():
         np.testing.assert_array_equal(
             actual, high.astype(np.int64) @ weights.astype(np.int64)
         )
+
+
+def test_opposite_polarity_rejects_delta_before_scanning_source_bits():
+    high = np.zeros((3, 256), np.uint8)
+    high[0, :3] = 1
+    high[1:] = 1
+    high[1:, :3] = 0
+    high[2, 3] = 0
+    schedule = prepare(high, tail_complement=True, live=True)
+    assert schedule.statistics["source_polarity_reject_rows"] == 1
+    assert schedule.statistics["source_signed_transition_tests"] == 0
+    assert schedule.statistics["source_xor_bits"] == 256
+    weights = np.full((256, 128), -128, np.int8)
+    actual = execute(schedule, weights).astype(np.int64)
+    actual += schedule.complements[:, None] * weights.sum(axis=0, dtype=np.int64)
+    np.testing.assert_array_equal(
+        actual, high.astype(np.int64) @ weights.astype(np.int64)
+    )

@@ -57,6 +57,7 @@ def prepare(high, *, tail_complement=False, live=True):
         zero_rows=0,
         source_xor_bits=0,
         source_signed_transition_tests=0,
+        source_polarity_reject_rows=0,
         tail_complement_rows=int(complements.sum()),
         additional_zero_tail_observations=int(high.size) if tail_complement else 0,
         source_history_write_bytes=0,
@@ -89,7 +90,12 @@ def prepare(high, *, tail_complement=False, live=True):
             else ()
         )
         route = baseline
-        if live and degree and previous is not None:
+        same_polarity = int(complements[row]) == previous_complement
+        if live and degree and previous is not None and not same_polarity:
+            # Opposite uniform signs cannot cancel nonzero positions.
+            # Their delta support is the union, at least the direct degree.
+            stats["source_polarity_reject_rows"] += 1
+        if live and degree and previous is not None and same_polarity:
             difference = current.astype(np.int16) - previous
             changed = np.flatnonzero(difference)
             field = (
@@ -131,8 +137,9 @@ def prepare(high, *, tail_complement=False, live=True):
 def execute(schedule, weights):
     """Fixed W8/N128 numerical replay, with exact INT16 retained state.
 
-    At every update the contributing mask stays binary; consequently each
-    component lies in [-32768,32512] for K<=256, including intermediate states.
+    Raw updates keep a binary mask. Complemented rows have at most four
+    negative terms; same-polarity partial transitions have at most eight.
+    Opposite polarities reseed directly. Thus every intermediate fits INT16.
     Dense seeds model required HIGH work, not additional controller products.
     """
     if (
@@ -163,6 +170,9 @@ def execute(schedule, weights):
             else:
                 raise ValueError("unknown HIGH route")
             for k, sign in schedule.updates[row]:
+                # Offline range check; not additional deployed decision work.
+                wide = state.astype(np.int32) + sign * weights[k].astype(np.int32)
+                assert np.all((wide >= -32768) & (wide <= 32767))
                 np.add(state, np.int16(sign) * weights[k].astype(np.int16), out=state)
         output[row] = state.astype(np.float32)
     return output
