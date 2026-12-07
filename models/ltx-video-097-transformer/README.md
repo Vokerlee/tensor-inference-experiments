@@ -225,3 +225,12 @@ FFN, including the recorded directory/mode/zero bytes. Independently aligned
 row transfers are unchanged. These are sample/representation properties,
 not model-wide energy measurements. One extra fine FFN admission reduces
 source SSE but worsens its receiving output; source error alone is insufficient.
+
+## Correction-pattern context — 2026-12-07
+
+The [INT16 cache screen](../../reports/2026-12-07-narrow-carry-cache.md)
+treats captured `[sampled token, K group, K]` arrays as four-token streams at
+one fixed weight group. K groups cannot be flattened into a reuse stream.
+On these samples, the degree3 cache has 106 FFN hits versus 12,365 allocated
+misses; narrower results do not repay fill traffic. This is a sample-local
+limitation, not a prediction for a complete contiguous M128 token cohort.
