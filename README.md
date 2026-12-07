@@ -120,3 +120,15 @@ oracles, actual interface geometry and unmeasured hardware energy.
 [Current-region observer reproduction](docs/reproduce-paired-observers.md)
 describes matched fixed-filter controls, quantizer-residual reuse, bounded
 integer observer formats and independent full-decoder evidence checks.
+
+## Branches and source snapshots
+
+`master` contains reviewed changes; `dev` retains development source history.
+Each atomic change is published through its own pull request. Merged topic
+branches are deleted automatically.
+
+Historical `snapshot/...` source references are immutable tags, including
+snapshots that were previously stored as branches. Their commit identities
+are preserved. Fetch the required tag explicitly before restoring its source
+revision; the statistical archives record the executed commits and hashes.
+Branch deletion does not delete published reports or these source anchors.
