@@ -30,6 +30,7 @@ SOURCES = tuple(
         (
             Path(__file__).name,
             "endpoint_projection_product.py",
+            "fp32_integer_retirement.py",
             *HEADER_SOURCES,
             *RECEIVER_SOURCES,
         )
@@ -82,11 +83,11 @@ def prepare_case(observed, source_entry):
     )
 
 
-def receive(case, weight, bias, first):
+def receive(case, weight, bias, first, *, retirement="int32"):
     accumulated = np.zeros((4, 128), np.float32)
     for g, source in enumerate(case["groups"]):
         bank, steps = weight_bank(weight[:, g * 256 : (g + 1) * 256])
-        part, integer, work = multiply(source, bank)
+        part, integer, work = multiply(source, bank, retirement=retirement)
         source_scaled = part[0]
         weighted = np.multiply(source_scaled, steps[None], dtype=np.float32)
         if g == 0:
@@ -152,6 +153,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--parent", type=Path, required=True)
     parser.add_argument("--sources", type=Path, required=True)
+    parser.add_argument("--retirement", choices=("int32", "fp32"), default="int32")
+    parser.add_argument("--compare", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     provenance = source_provenance(ROOT, SOURCES)
@@ -167,6 +170,13 @@ def main():
     assert {
         (c["block"], c["operation"], c["step"]) for c in parent["calls"]
     } == expected
+    compared = json.loads(args.compare.read_text()) if args.compare else None
+    if compared is not None:
+        assert (
+            compared["status"] == "complete" and compared["full_predeclared_coverage"]
+        )
+        assert compared["parent_report_sha256"] == digest(args.parent)
+        assert compared["source_report_sha256"] == digest(args.sources)
     sources = json.loads(args.sources.read_text())
     assert (
         sources["status"] == "complete"
@@ -221,13 +231,17 @@ def main():
                     first,
                     bank_hashes if j == 0 else None,
                 )
-                receive(case, weight, bias, first)
+                receive(case, weight, bias, first, retirement=args.retirement)
         assert full_hash.hexdigest() == record["native_weight_identity"]["sha256"]
         assert {k: h.hexdigest() for k, h in bank_hashes.items()} == record[
             "prepared_bank_chain"
         ]
         calls.extend(finish_case(c) for c in cases)
     assert "torch" not in sys.modules
+    if compared is not None:
+        # Entire call dictionaries include all source fields, all six old
+        # policies, the new output/product hashes, metrics and service counts.
+        assert calls == compared["calls"]
     output = args.output.resolve()
     output.relative_to(ROOT / "results")
     output.mkdir(parents=True, exist_ok=False)
@@ -239,6 +253,10 @@ def main():
         parent_report_sha256=digest(args.parent),
         source_report=str(args.sources),
         source_report_sha256=digest(args.sources),
+        retirement=args.retirement,
+        comparison_report=str(args.compare) if args.compare else None,
+        comparison_report_sha256=digest(args.compare) if args.compare else None,
+        entire_compared_calls_match=compared is not None,
         calls=calls,
         whole_weight_hashes_verified=6,
         payload_bytes_read=reader.payload_bytes_read,
@@ -251,6 +269,7 @@ def main():
             "Bounded full-K N128 weight blocks are host preparation, not a2MiB ARG schedule. Native weight hashes and prepared banks reproduce.",
             "SUMW can be prepared offline and register resident; context byte demands are not assumed per-row SRAM reads.",
             "Header/counter stream feasibility, sparse service ports, packing/holding, output/partial-sum traffic and full-task quality remain to be verified.",
+            "FP32 retirement assumes a correct I8 LOW dot encoded as canonical FP32 integers and correctly rounded binary32 correction. Reference input-validation scans and I32 hashes are offline guards/diagnostics, not live port requirements.",
         ],
     )
     save_report(output / "report.json", result)
