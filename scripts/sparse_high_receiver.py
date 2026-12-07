@@ -116,10 +116,34 @@ def product(source, weights, weight_steps, routing, *, offset=None):
         )
         high.index_copy_(0, selected, values)
     complement_set = set(routing.complement)
-    for row, indices in routing.sparse:
-        selected = torch.tensor(indices, device=device, dtype=torch.long)
-        values = bank.index_select(0, selected).sum(0, dtype=torch.int32).float()
-        high[row] = -values if row in complement_set else values
+    # Batch equal-degree gathers. Integer reduction is exact in either order;
+    # Python does not launch a separate gather/reduction for every source row.
+    sparse_batches = 0
+    for degree in range(1, routing.limit + 1):
+        bucket = [
+            (row, indices) for row, indices in routing.sparse if len(indices) == degree
+        ]
+        if not bucket:
+            continue
+        rows_index = torch.tensor(
+            [row for row, _ in bucket], device=device, dtype=torch.long
+        )
+        selected = torch.tensor(
+            [indices for _, indices in bucket], device=device, dtype=torch.long
+        )
+        values = (
+            bank.index_select(0, selected.reshape(-1))
+            .reshape(len(bucket), degree, 128)
+            .sum(1, dtype=torch.int32)
+            .float()
+        )
+        signs = torch.tensor(
+            [-1 if row in complement_set else 1 for row, _ in bucket],
+            device=device,
+            dtype=torch.float32,
+        )
+        high.index_copy_(0, rows_index, values * signs[:, None])
+        sparse_batches += 1
     sums = torch.from_numpy(weights.sum(0, dtype=np.int32)).to(device).float()
     if routing.complement:
         selected = torch.tensor(routing.complement, device=device, dtype=torch.long)
@@ -159,6 +183,7 @@ def product(source, weights, weight_steps, routing, *, offset=None):
         route_header_bits=rows * 3,
         sparse_index_bits=entries * 8,
         sparse_count_bits=len(routing.sparse) * ceil(log2(routing.limit + 1)),
+        host_sparse_gather_batches=sparse_batches,
         host_low_dot_calls=1,
         host_high_dot_calls=int(bool(routing.dense)),
         host_low_dot_rows=host_low_rows,
