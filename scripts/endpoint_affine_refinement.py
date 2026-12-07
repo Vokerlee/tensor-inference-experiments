@@ -44,16 +44,19 @@ def header_endpoints(prepared):
     return lower.astype(np.int32), upper.astype(np.int32)
 
 
-def prepare(values, *, endpoint_provider="reduced"):
+def prepare(values, *, endpoint_provider="reduced", extra_coarse_center=False):
     """Keep old admitted rows; try two anchored formats only on rejected rows.
 
     Formats: 0=coarse affine8, 1=old balanced fine, 2=lower endpoint,
-    3=upper endpoint. Among newly admitted endpoint formats, smaller HIGH
+    3=upper endpoint, 4=optional twice-coarse center on remaining rejects.
+    Among newly admitted endpoint formats, smaller HIGH
     degree wins, with lower endpoint winning ties. This is a fixed rule,
     not a calibrated cost optimum. Selected fine values remain unchanged.
     """
     if endpoint_provider not in ("reduced", "header"):
         raise ValueError("a reduced or current-header endpoint provider is required")
+    if type(extra_coarse_center) is not bool:
+        raise ValueError("extra_coarse_center must be a boolean")
     old = shared_prepare(values)
     fine = old.fine.codes
     # Shared preparation sets gain_eligible to the current nonzero-range mask.
@@ -90,6 +93,26 @@ def prepare(values, *, endpoint_provider="reduced"):
     centers = np.where(old.selection.refined, 0, old.coarse.centers)
     centers = np.where(use_lower, lower_center, centers)
     centers = np.where(use_upper, upper_center, centers).astype(np.int16)
+    if extra_coarse_center:
+        coarse = old.coarse.codes.astype(np.int16)
+        residual = fine - 2 * (coarse + old.coarse.centers[..., None])
+        if np.any(np.abs(residual) > 1):
+            raise ValueError("coarse-center rule requires the divided-source invariant")
+        # qf - 2*C = 2*b + r. These byte-boundary tests avoid a new
+        # center division, extrema reduction, or general integer division.
+        extra_high = np.where(
+            (coarse < -64) | ((coarse == -64) & (residual == -1)),
+            -1,
+            np.where(
+                (coarse > 64) | ((coarse == 64) & (residual >= 0)), 1, 0
+            ),
+        ).astype(np.int8)
+        extra_degree = np.minimum(np.count_nonzero(extra_high, axis=-1), 5)
+        use_extra = active & ~refined & (extra_degree <= 4)
+        refined = refined | use_extra
+        formats[use_extra] = 4
+        high = np.where(use_extra[..., None], extra_high, high)
+        centers = np.where(use_extra, 2 * old.coarse.centers, centers).astype(np.int16)
     full = np.where(
         refined[..., None],
         fine,
@@ -103,7 +126,9 @@ def prepare(values, *, endpoint_provider="reduced"):
     stats = dict(
         shared_preparation=old.statistics,
         additional_endpoint_refined_rows=int(anchor.sum()),
-        endpoint_format_histogram=np.bincount(formats.ravel(), minlength=4).tolist(),
+        endpoint_format_histogram=np.bincount(
+            formats.ravel(), minlength=5 if extra_coarse_center else 4
+        ).tolist(),
         unrepresentable_anchor_rows=int((deferred & ~legal).sum()),
         deferred_rows=int(deferred.sum()),
         # Endpoints must be available before a deferred tail-count pass. Pay
@@ -139,6 +164,15 @@ def prepare(values, *, endpoint_provider="reduced"):
                 max(lower_degree.max(initial=0), upper_degree.max(initial=0))
             ),
             endpoint_header_reference_bytes=int(2 * old.coarse.steps.size * 4),
+        )
+    if extra_coarse_center:
+        stats.update(
+            additional_coarse_center_refined_rows=int(use_extra.sum()),
+            coarse_center_extra_header_divisions=0,
+            coarse_center_extra_value_queries=0,
+            coarse_center_boundary_test_values=int(values.size),
+            coarse_center_extra_saturating_counter_bits_per_live_row=3,
+            maximum_coarse_center_counter=int(extra_degree.max(initial=0)),
         )
     return Selected(
         low.astype(np.int8),
