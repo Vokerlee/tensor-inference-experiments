@@ -20,6 +20,7 @@ class Configuration:
     source_period: int = 1
     shared_argument_port: bool = False
     shared_join_unit: bool = True
+    snapshot_state: bool = False
 
     def __post_init__(self):
         if any(
@@ -31,7 +32,7 @@ class Configuration:
         ):
             raise ValueError("positive integer scenario periods required")
         if any(type(value) is not bool for value in (
-            self.shared_argument_port, self.shared_join_unit,
+            self.shared_argument_port, self.shared_join_unit, self.snapshot_state,
         )):
             raise ValueError("boolean sharing scenarios required")
 
@@ -134,6 +135,10 @@ def build(schedule, configuration, *, live):
     low = []
     dense = []
     sparse = []
+    snapshots = []
+    references = {}
+    previous_safe = None
+    previous_reference = None
     previous_high_join = None
     for row, (route, updates) in enumerate(zip(
         schedule.routes, schedule.updates, strict=True,
@@ -146,6 +151,8 @@ def build(schedule, configuration, *, live):
         ))
         low.append((low_name, f"join:{row}"))
         ready = []
+        state_ready = None
+        reference = None
         if route == DENSE:
             name = f"high:{row}"
             jobs.append(Job(
@@ -156,22 +163,26 @@ def build(schedule, configuration, *, live):
             consumer = f"join:{row}"
             if live:
                 consumer = f"commit:{row}"
+                previous = previous_safe if configuration.snapshot_state else previous_high_join
                 dependencies = (name,) + (
-                    (previous_high_join,) if previous_high_join else ()
+                    (previous,) if previous else ()
                 )
                 jobs.append(Job(
                     consumer, "state_write", 1, 1, release, dependencies,
                     (1, row, 2),
                 ))
-                ready = [consumer]
-            dense.append((name, consumer))
+                state_ready = consumer
+                ready = [name] if configuration.snapshot_state else [consumer]
+            if live and configuration.snapshot_state:
+                reference = name
+                references[name] = [consumer, f"join:{row}"]
+            else:
+                dense.append((name, consumer))
         elif route in (SPARSE, DELTA):
             if route == DELTA and (not live or previous_high_join is None):
                 raise ValueError("delta requires a valid live seed")
-            dependencies = (
-                (previous_high_join,)
-                if live and previous_high_join else ()
-            )
+            previous = previous_safe if configuration.snapshot_state else previous_high_join
+            dependencies = ((previous,) if live and previous else ())
             for term in range(len(updates)):
                 name = f"term:{row}:{term}"
                 jobs.append(Job(
@@ -181,6 +192,22 @@ def build(schedule, configuration, *, live):
                 ))
                 dependencies = (name,)
             ready.extend(dependencies)
+            if live and configuration.snapshot_state:
+                state_ready = dependencies[0] if dependencies else None
+                if route == DELTA and not updates:
+                    reference = previous_reference
+                    assert reference is not None
+                    references[reference].append(f"join:{row}")
+                    ready = [reference]
+                else:
+                    reference = f"snapshot:{row}"
+                    jobs.append(Job(
+                        reference, "state_write", 1, 1, release,
+                        dependencies, (1, row, 4),
+                    ))
+                    references[reference] = [f"join:{row}"]
+                    state_ready = reference
+                    ready = [reference]
             if not live and updates:
                 sparse.append((dependencies[0], f"join:{row}"))
         elif route != ZERO:
@@ -196,7 +223,20 @@ def build(schedule, configuration, *, live):
         ))
         if live and route != ZERO:
             previous_high_join = f"join:{row}"
-    return jobs, dict(low=low, dense_high=dense, sparse_high=sparse)
+            if configuration.snapshot_state:
+                previous_safe = state_ready
+                previous_reference = reference
+    for producer, consumers in references.items():
+        target = dense if producer.startswith("high:") else snapshots
+        target.append((producer, tuple(dict.fromkeys(consumers))))
+    return jobs, dict(
+        low=low, dense_high=dense, sparse_high=sparse, snapshots=snapshots,
+    )
+
+
+def uses(timing, consumer):
+    names = (consumer,) if isinstance(consumer, str) else consumer
+    return sorted({timing[name][0] for name in names})
 
 
 def inventory(timing, lifetimes):
@@ -204,7 +244,7 @@ def inventory(timing, lifetimes):
     held_ticks = 0
     materialized = 0
     for producer, consumer in lifetimes:
-        ready, used = timing[producer][1], timing[consumer][0]
+        ready, used = timing[producer][1], max(uses(timing, consumer))
         if used < ready:
             raise AssertionError("consumer reads an unavailable value")
         held_ticks += used - ready
@@ -235,23 +275,28 @@ def simulate(schedule, configuration, *, live):
         final_writes[finish] += 1
     for values in buffers.values():
         for producer, consumer in values:
-            ready, used = timing[producer][1], timing[consumer][0]
+            ready, used = timing[producer][1], max(uses(timing, consumer))
             if ready < used:
                 final_writes[ready] += 1
-                fifo_reads[used] += 1
+                for tick in uses(timing, consumer):
+                    fifo_reads[tick] += 1
     return dict(
         completion_ticks=max(finish for _, finish in timing.values()),
         first_join_start=joins[0][0], last_join_finish=joins[-1][1],
         array_jobs=sum(job.primary == "array" for job in jobs),
         sparse_update_jobs=sum(job.primary == "vector" and job.name.startswith("term:") for job in jobs),
-        join_jobs=rows, live_dense_state_commits=sum(job.primary == "state_write" for job in jobs),
+        join_jobs=rows,
+        live_dense_state_commits=sum(job.name.startswith("commit:") for job in jobs),
+        live_snapshot_copies=sum(job.name.startswith("snapshot:") for job in jobs),
+        live_snapshot_copy_payload_bytes=512 * sum(job.name.startswith("snapshot:") for job in jobs),
+        snapshot_reference_reservation_bytes=2 * rows if live and configuration.snapshot_state else 0,
         shared_argument_read_slots=sum(job.argument_read for job in jobs),
         unconsumed=fifo, peak_temporary_vectors=all_buffers["peak_vectors"],
         peak_temporary_payload_bytes=512 * all_buffers["peak_vectors"],
         held_vector_ticks=all_buffers["held_vector_ticks"],
         unelided_fifo_write_vectors=sum(len(values) for values in buffers.values()),
         materialized_fifo_write_vectors=all_buffers["materialized_vectors"],
-        materialized_fifo_read_vectors=all_buffers["materialized_vectors"],
+        materialized_fifo_read_vectors=sum(fifo_reads.values()),
         peak_fifo_and_join_writes_per_tick=max(final_writes.values()),
         peak_fifo_reads_per_tick=max(fifo_reads.values(), default=0),
         receiver_state_reservation_bytes=512 if live else 0,
