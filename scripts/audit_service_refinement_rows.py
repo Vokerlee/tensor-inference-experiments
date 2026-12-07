@@ -3,6 +3,7 @@
 import numpy as np
 
 from array_evidence_audit import array_identity, digest
+from post_control_geometry import geometry
 
 POLICIES = {
     f"service-s8-{name}-b{capacity}": (step, capacity)
@@ -37,7 +38,8 @@ def check_case(path, case):
     checked = 0
     with np.load(arrays_path, allow_pickle=False) as arrays:
         for indexed, layer in zip(trace["layers"], case["layers"], strict=True):
-            assert [g["channel_start"] for g in indexed["groups"]] == [0, 256]
+            layout = geometry(layer)
+            assert [g["channel_start"] for g in indexed["groups"]] == layout.starts
             assert [b["locations_yx"] for b in indexed["batches"]] == [
                 b["locations_yx"] for b in layer["source_batches"]
             ]
@@ -138,7 +140,10 @@ def check_case(path, case):
                 assert cursor == len(current)
                 start = end
             assert start == total
-            assert layer["work"]["padded_vector_correction_steps"] == 4 * entries
+            assert (
+                layer["work"]["padded_vector_correction_steps"]
+                == layout.panels * entries
+            )
             assert layer["work"]["peak_admitted_work_ticks"] == peak <= capacity * step
         assert set(arrays.files) == keys
     return checked

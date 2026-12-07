@@ -23,18 +23,18 @@ from audit_service_refinement_rows import (
     check_case as check_service_case,
 )
 from experiment_evidence import save_report, source_provenance
+from post_control_geometry import geometry
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def check_layer(row, mode, batch_size):
     service = mode in SERVICE_MODES
-    b, channels, height, width = row["input_shape"]
-    assert b == 1 and channels == 512 and height % 4 == width % 4 == 0
-    assert row["output_shape"] == [1, 512, height, width]
+    layout = geometry(row)
+    channels, height, width = layout.channels, layout.height, layout.width
     assert row["source_mode"] == mode
     work = row["work"]
-    groups, panels = 2, 4
+    groups, panels = layout.groups, layout.panels
     windows = (height // 2) * (width // 2)
     contexts = 16 * windows * groups * panels
     assert work["merged_coordinate_vectors"] == contexts
@@ -65,7 +65,7 @@ def check_layer(row, mode, batch_size):
         if mode == "raw-post8":
             assert stripes == []
             continue
-        assert [stripe["channel_start"] for stripe in stripes] == [0, 256]
+        assert [stripe["channel_start"] for stripe in stripes] == layout.starts
         for stripe in stripes:
             assert stripe["channels"] == 256 and stripe["mode"] == mode
             assert stripe["codes"]["shape"] == [16, 4 * count, 256]
@@ -161,7 +161,8 @@ def check_row_trace(path, case):
             assert [b["locations_yx"] for b in indexed["batches"]] == [
                 b["locations_yx"] for b in layer["source_batches"]
             ]
-            assert [g["channel_start"] for g in indexed["groups"]] == [0, 256]
+            layout = geometry(layer)
+            assert [g["channel_start"] for g in indexed["groups"]] == layout.starts
             total_windows = sum(b["windows"] for b in indexed["batches"])
             live_count = entries = 0
             for group_index, group in enumerate(indexed["groups"]):
@@ -218,8 +219,11 @@ def check_row_trace(path, case):
                 live_count += int(live.sum())
                 entries += int(selected.sum())
                 checked += selected.size
-            assert 4 * live_count == layer["work"]["issued_vectors"]
-            assert 4 * entries == layer["work"]["padded_vector_correction_steps"]
+            assert layout.panels * live_count == layer["work"]["issued_vectors"]
+            assert (
+                layout.panels * entries
+                == layer["work"]["padded_vector_correction_steps"]
+            )
         assert keys == set(arrays.files)
     return checked
 
@@ -250,15 +254,61 @@ def audit(path, root=ROOT):
         "zero-point8",
         *(f"adaptive9-s{d}" for d in limits),
     ]
+    ranges = source["settings"].get(
+        "range_policies",
+        list(RANGE_MODES) if source["settings"].get("range_carry") else [],
+    )
+    assert len(set(ranges)) == len(ranges) and all(m in RANGE_MODES for m in ranges)
     if source["settings"].get("range_carry"):
-        expected_modes.extend(RANGE_MODES)
+        assert ranges == list(RANGE_MODES)
+    expected_modes.extend(ranges)
     service_policies = source["settings"].get("service_policies", [])
     assert len(set(service_policies)) == len(service_policies) and all(
         m in SERVICE_MODES for m in service_policies
     )
     expected_modes.extend(service_policies)
     assert [c["mode"] for c in source["cases"]] == expected_modes
-    assert len(set(source["selected_layers"])) == 6
+    scope = json.loads((root / source["scope_report"]).read_text())
+    operator_scope = source["settings"].get("operator_scope", "ordinary-c512")
+    assert operator_scope in ("ordinary-c512", "ordinary-full-k")
+    expected_selection = []
+    for key, contract in scope["contracts"].items():
+        c, n = contract["shape"]["channels"], contract["shape"]["outputs"]
+        if len(contract["active_planes"]) != 16 or not all(contract["active_planes"]):
+            continue
+        if operator_scope == "ordinary-c512":
+            if c != 512 or n != 512:
+                continue
+        elif c < 256 or c % 256 or n % 128:
+            continue
+        crop = reference["crop"]
+        latent = crop["latent_size"]
+        oh, ow = crop["original_input_shape"][-2:]
+        height, rh = divmod(contract["shape"]["height"] * latent, oh)
+        width, rw = divmod(contract["shape"]["width"] * latent, ow)
+        assert rh == rw == 0
+        for name in contract["layers"]:
+            expected_selection.append(
+                dict(
+                    layer=name,
+                    contract=key,
+                    input_shape=[1, c, height, width],
+                    output_shape=[1, n, height, width],
+                )
+            )
+    assert source["selected_layers"] == [r["layer"] for r in expected_selection]
+    assert len(set(source["selected_layers"])) == (
+        6 if operator_scope == "ordinary-c512" else 12
+    )
+    if "operator_selection" in source:
+        assert source["operator_selection"]["scope"] == operator_scope
+        assert source["operator_selection"]["layers"] == expected_selection
+    else:
+        assert operator_scope == "ordinary-c512"
+    baseline = json.loads((root / source["baseline_report"]).read_text())
+    same_scope = source["selected_layers"] == baseline["selected_layers"]
+    assert source.get("baseline_scope_matches", same_scope) == same_scope
+
     words = rows = trace_rows = 0
     for case in source["cases"]:
         assert case["status"] == "complete"
@@ -271,6 +321,9 @@ def audit(path, root=ROOT):
             with np.load(cp, allow_pickle=False) as arrays:
                 actual = arrays["raw"]
             assert [r["layer"] for r in case["layers"]] == source["selected_layers"]
+            for row, selected in zip(case["layers"], expected_selection, strict=True):
+                assert row["input_shape"] == selected["input_shape"]
+                assert row["output_shape"] == selected["output_shape"]
             assert (
                 sum(r["work"]["issued_vectors"] for r in case["layers"])
                 == case["issued_vectors"]
@@ -318,6 +371,7 @@ def main():
             "audit_cpu_sana_post_controls.py",
             "audit_range_carry_rows.py",
             "audit_service_refinement_rows.py",
+            "post_control_geometry.py",
             "audit_cpu_sana_quantization.py",
             "array_evidence_audit.py",
             "experiment_evidence.py",

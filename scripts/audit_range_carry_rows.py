@@ -8,6 +8,7 @@ this is not an independent neural forward or weight-sum computation.
 import numpy as np
 
 from array_evidence_audit import array_identity, digest
+from post_control_geometry import geometry
 
 POLICIES = {
     "range-carry-s4-g1": (4, 1.0),
@@ -61,13 +62,10 @@ def check_case(path, case, batch_size):
     keys = set()
     with np.load(ap, allow_pickle=False) as arrays:
         for indexed, layer in zip(trace["layers"], case["layers"], strict=True):
-            b, c, h, w = layer["input_shape"]
-            assert b == 1 and c == 512 and h % 4 == w % 4 == 0
-            assert (
-                layer["output_shape"] == [1, 512, h, w]
-                and layer["source_mode"] == case["mode"]
-            )
-            contexts = 16 * (h // 2) * (w // 2) * 2 * 4
+            layout = geometry(layer)
+            c, h, w = layout.channels, layout.height, layout.width
+            assert layer["source_mode"] == case["mode"]
+            contexts = layout.contexts
             logical += contexts
             work = layer["work"]
             assert (
@@ -99,7 +97,7 @@ def check_case(path, case, batch_size):
             assert [x["locations_yx"] for x in indexed["batches"]] == [
                 x["locations_yx"] for x in layer["source_batches"]
             ]
-            assert [g["channel_start"] for g in indexed["groups"]] == [0, 256]
+            assert [g["channel_start"] for g in indexed["groups"]] == layout.starts
             total_windows = sum(b["windows"] for b in indexed["batches"])
             live_count = entries = refined_count = offsets = once_reads = (
                 source_rows
@@ -137,7 +135,7 @@ def check_case(path, case, batch_size):
                     )
                     assert source["raw_patch_identity"]["shape"] == [
                         len(batch["locations_yx"]),
-                        512,
+                        c,
                         6,
                         6,
                     ]
@@ -208,7 +206,7 @@ def check_case(path, case, batch_size):
                         "source_sparse_count_and_entry_bytes"
                     ] == 2 * int(degree.sum())
                     mask = np.asarray(stripe["weight_sum_active_panels"])
-                    assert mask.shape == (4, 16) and mask.dtype == np.bool_
+                    assert mask.shape == (layout.panels, 16) and mask.dtype == np.bool_
                     if static_mask is None:
                         static_mask = mask
                     else:
@@ -225,12 +223,12 @@ def check_case(path, case, batch_size):
                 entries += int(rows["selected_degree"].sum())
                 refined_count += int(chosen.sum())
                 checked += chosen.size
-            assert work["issued_vectors"] == 4 * live_count
+            assert work["issued_vectors"] == layout.panels * live_count
             assert (
-                work["padded_vector_correction_steps"] == 4 * entries
-                and work["rhs_row_read_bytes"] == 128 * 4 * entries
+                work["padded_vector_correction_steps"] == layout.panels * entries
+                and work["rhs_row_read_bytes"] == 128 * layout.panels * entries
             )
-            assert work["sparse_correction_vectors"] == 4 * refined_count
+            assert work["sparse_correction_vectors"] == layout.panels * refined_count
             assert (
                 work["offset_correction_vectors"] == offsets
                 and work["offset_padded_components"] == 128 * offsets
@@ -242,7 +240,7 @@ def check_case(path, case, batch_size):
             assert (
                 work["peak_prepared_weight_sum_bytes"]
                 == work["peak_prepared_weight_sum_padded_bytes"]
-                == 32768
+                == 256 * 16 * layout.groups * layout.panels
             )
             assert (
                 work["actual_encoding_values"] == 2 * 256 * source_rows
