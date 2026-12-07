@@ -1131,3 +1131,23 @@ Frontend visits and offset/sparse memory costs therefore need joint evaluation.
 Four audits and69 affected tests pass; no native INT8, chip energy, new-prompt
 quality or1024 numerical result is established. C128 short reductions and
 nearest virtual-source controls remain distinct applicability cases.
+
+## Shared binary precision frontend — 2026-12-07
+
+The [48-operator screen](../../reports/2026-12-07-nested-binary-precision.md)
+executes one round-to-odd source decode followed by exact binary8/9-bit queries.
+It reuses the established codec with an explicit11-bit domain, not new rounding
+mathematics. All source codes and binary output operators pass an independent
+direct-rounding/dense-integer audit;47 affected tests pass.
+
+Binary S4 reduces pooled error19.59% versus arbitrary S4 but improves only6/48
+operators and increases repairs74.41%. Binary S8 loses every local quality
+comparison. Retain the negative modes and per-capture/per-operator records;
+pooled error is magnitude-weighted, not population accuracy or robustness.
+
+Binary S4 has pooled error near the inherited affine/hybrid controls, removes
+their offsets and one FP32 normalization encoder, but adds sparse work. This
+supports a small fresh-network discriminator, not a practical-benefit claim.
+The oracle still materializes full arrays; proposed352 B/K256 carrier plus
+headers, source retention, integer queries, packing and service all need costs.
+This changes post-transform coding and does not reduce GENERAL traffic by itself.
