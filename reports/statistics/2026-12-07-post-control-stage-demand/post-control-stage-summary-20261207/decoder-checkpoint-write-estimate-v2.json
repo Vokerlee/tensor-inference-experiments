@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "source": "results/cpu-sana-normalized-128-20261207/report.json",
+  "previous_full_report_writes": 116,
+  "previous_logical_json_bytes": 496244657,
+  "journalled_full_report_writes": 20,
+  "journalled_full_report_bytes": 82657139,
+  "journal_records": 104,
+  "journal_logical_bytes": 2525519,
+  "proposed_total_logical_bytes": 85182658,
+  "reduction_fraction": 0.8283454405031508,
+  "maximum_rss_kib": 71732,
+  "limitations": [
+    "Reconstructed JSON serialization sizes using final saved records and the visible callback order, not a measured syscall/VHD/block allocation trace.",
+    "The current candidate journal header is a size placeholder, not an implemented format or a durability guarantee.",
+    "This can reduce future logical write demand but does not reclaim current Windows VHD allocation or establish the cause of host-space jumps."
+  ]
+}
