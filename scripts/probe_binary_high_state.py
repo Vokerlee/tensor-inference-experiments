@@ -34,17 +34,17 @@ SOURCES = tuple(
 )
 
 
-def verify(schedule):
+def verify(schedule, *, live=True):
     previous = None
     dense = sparse = delta = avoided = 0
     for current, route, updates in zip(
         schedule.high, schedule.routes, schedule.updates, strict=True
     ):
-        count = int(current.sum())
+        count = int(np.count_nonzero(current))
         old = ZERO if count == 0 else SPARSE if count <= 4 else DENSE
         expected = old
         difference = None if previous is None else current.astype(np.int16) - previous
-        if count and difference is not None:
+        if live and count and difference is not None:
             changed = int(np.count_nonzero(difference))
             if changed < count and changed <= 4:
                 expected = DELTA
@@ -81,31 +81,51 @@ def observe(entry, values, previous):
     ):
         np.testing.assert_array_equal(actual, expected)
     high = (source.codes >> 8).astype(np.uint8)
-    total = {}
-    for rows in contexts(high, entry["family"]):
-        schedule = prepare(rows)
-        verify(schedule)
-        for k, v in schedule.statistics.items():
-            total[k] = (
-                max(total.get(k, 0), v)
-                if k.startswith(("maximum", "minimum"))
-                else total.get(k, 0) + v
-            )
     low_vectors = int(np.any((source.codes & 255) != 0, axis=-1).sum())
-    total["unchanged_low_vectors"] = low_vectors
-    total["baseline_array_vectors"] = low_vectors + total["baseline_dense_vectors"]
-    total["array_vectors"] = low_vectors + total["dense_vectors"]
-    total["baseline_fixed_array_egress_word_bytes"] = (
-        512 * total["baseline_array_vectors"]
-    )
-    total["fixed_array_egress_word_bytes"] = 512 * total["array_vectors"]
+    cases = []
+    for complement, live in (
+        (False, False),
+        (False, True),
+        (True, False),
+        (True, True),
+    ):
+        total = {}
+        histories = contexts(high, entry["family"])
+        center_contexts = contexts(source.centers[..., None], entry["family"])
+        for rows, centers in zip(histories, center_contexts, strict=True):
+            schedule = prepare(rows, tail_complement=complement, live=live)
+            verify(schedule, live=live)
+            np.testing.assert_array_equal(
+                schedule.high.astype(np.int16) + schedule.complements[:, None], rows
+            )
+            for k, v in schedule.statistics.items():
+                total[k] = (
+                    max(total.get(k, 0), v)
+                    if k.startswith(("maximum", "minimum"))
+                    else total.get(k, 0) + v
+                )
+            original = centers[:, 0]
+            changed = original.astype(np.int32) + 256 * schedule.complements.astype(
+                np.int32
+            )
+            for key, value in dict(
+                original_offset_rows=np.count_nonzero(original),
+                offset_rows=np.count_nonzero(changed),
+                added_offset_rows=np.count_nonzero((original == 0) & (changed != 0)),
+                removed_offset_rows=np.count_nonzero((original != 0) & (changed == 0)),
+            ).items():
+                total[key] = total.get(key, 0) + int(value)
+        total["unchanged_low_vectors"] = low_vectors
+        total["array_vectors"] = low_vectors + total["dense_vectors"]
+        total["fixed_array_egress_word_bytes"] = 512 * total["array_vectors"]
+        cases.append(dict(tail_complement=complement, live=live, statistics=total))
     return dict(
         source_identity=array_identity(values),
         affine9_identities={
             name: array_identity(a)
             for name, a in zip(("codes", "steps", "centers"), direct, strict=True)
         },
-        statistics=total,
+        cases=cases,
     )
 
 
@@ -151,6 +171,7 @@ def main():
             "Proposed packet byte counts use explicit modes, counts, byte indices, delta signs and dense HIGH bitmaps. These formulas are not a serialized hardware wire format or bank schedule.",
             "A 512B FP32 register reservation is conservative; the exact INT16 result payload is256B but physical packing, conversions, accesses, queues and context replication are not implemented.",
             "Array egress byte counts mean128FP32 words per declared issued vector, not mandatory external/SRAM writes or cost of a possible fused accumulation alternative.",
+            "Tail-complement is an exact frequent-symbol compensation control: when at most four HIGH zeros remain, recode HIGH to HIGH-1 and add256 to the existing center. Codes and represented real values are unchanged; new offset rows and extra zero-tail observations are recorded.",
             "Differential/bit-pattern reuse is established prior; this is a scoped current-source execution experiment, not a novelty claim.",
         ],
     )
