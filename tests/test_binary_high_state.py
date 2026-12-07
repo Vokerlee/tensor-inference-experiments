@@ -61,3 +61,37 @@ def test_nonbinary_or_misaligned_inputs_rejected():
         prepare(np.full((4, 256), 2, np.uint8))
     with pytest.raises(ValueError):
         prepare(np.zeros((4, 255), np.uint8))
+
+
+def test_tail_complement_recovers_raw_product_and_pays_new_offset():
+    high = np.ones((4, 256), np.uint8)
+    high[0, 0] = 0
+    high[1, :2] = 0
+    high[2, :3] = 0
+    weights = np.full((256, 128), -128, np.int8)
+    for live in (False, True):
+        schedule = prepare(high, tail_complement=True, live=live)
+        assert schedule.complements.all()
+        assert not np.any(schedule.routes == DENSE)
+        effective = execute(schedule, weights)
+        rebuilt = effective.astype(np.int64) + schedule.complements[
+            :, None
+        ] * weights.sum(axis=0, dtype=np.int64)
+        np.testing.assert_array_equal(
+            rebuilt, high.astype(np.int64) @ weights.astype(np.int64)
+        )
+
+
+def test_complemented_and_raw_state_transitions_preserve_exact_dot():
+    rng = np.random.default_rng(433)
+    high = rng.integers(0, 2, (32, 256), dtype=np.uint8)
+    high[::3] = 1
+    high[::3, :2] = 0
+    for live in (False, True):
+        schedule = prepare(high, tail_complement=True, live=live)
+        weights = rng.integers(-128, 128, (256, 128), dtype=np.int16).astype(np.int8)
+        actual = execute(schedule, weights).astype(np.int64)
+        actual += schedule.complements[:, None] * weights.sum(axis=0, dtype=np.int64)
+        np.testing.assert_array_equal(
+            actual, high.astype(np.int64) @ weights.astype(np.int64)
+        )

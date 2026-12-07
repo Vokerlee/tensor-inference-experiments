@@ -16,12 +16,13 @@ ZERO, SPARSE, DENSE, DELTA = range(4)
 @dataclass(frozen=True)
 class Schedule:
     high: np.ndarray
+    complements: np.ndarray
     routes: np.ndarray
     updates: tuple
     statistics: dict
 
 
-def prepare(high):
+def prepare(high, *, tail_complement=False, live=True):
     if (
         high.dtype != np.uint8
         or high.ndim != 2
@@ -32,6 +33,15 @@ def prepare(high):
         or np.any(high > 1)
     ):
         raise ValueError("aligned binary HIGH rows, M<=128/K<=256 required")
+    if type(tail_complement) is not bool or type(live) is not bool:
+        raise ValueError("boolean representation/reuse controls required")
+    degree = high.sum(axis=-1)
+    complements = (
+        ((high.shape[-1] - degree <= 4) & (degree > 4)).astype(np.uint8)
+        if tail_complement
+        else np.zeros(len(high), np.uint8)
+    )
+    effective = high.astype(np.int8) - complements[:, None].astype(np.int8)
     routes = np.zeros(len(high), np.uint8)
     updates = []
     previous = None
@@ -46,16 +56,22 @@ def prepare(high):
         exact_reuse_rows=0,
         zero_rows=0,
         source_xor_bits=0,
+        source_signed_transition_tests=0,
+        tail_complement_rows=int(complements.sum()),
+        additional_zero_tail_observations=int(high.size) if tail_complement else 0,
         source_history_write_bytes=0,
         baseline_proposed_packet_bytes=0,
         proposed_packet_bytes=0,
         maximum_delta_chain=0,
-        maximum_source_history_bytes=high.shape[-1] // 8,
-        maximum_receiver_fp32_register_bytes=512,
+        maximum_source_history_bytes=(
+            (high.shape[-1] // 8 + int(tail_complement)) if live else 0
+        ),
+        maximum_receiver_fp32_register_bytes=512 if live else 0,
         minimum_exact_int16_state_payload_bytes=256,
     )
     chain = 0
-    for row, current in enumerate(high):
+    previous_complement = 0
+    for row, current in enumerate(effective):
         indices = np.flatnonzero(current)
         degree = len(indices)
         baseline = ZERO if degree == 0 else SPARSE if degree <= 4 else DENSE
@@ -67,12 +83,21 @@ def prepare(high):
             else 2 + degree if baseline == SPARSE else 1 + high.shape[-1] // 8
         )
         stats["baseline_proposed_packet_bytes"] += baseline_bytes
-        selected = tuple((int(k), 1) for k in indices) if baseline == SPARSE else ()
+        selected = (
+            tuple((int(k), int(current[k])) for k in indices)
+            if baseline == SPARSE
+            else ()
+        )
         route = baseline
-        if degree and previous is not None:
+        if live and degree and previous is not None:
             difference = current.astype(np.int16) - previous
             changed = np.flatnonzero(difference)
-            stats["source_xor_bits"] += high.shape[-1]
+            field = (
+                "source_xor_bits"
+                if int(complements[row]) == previous_complement
+                else "source_signed_transition_tests"
+            )
+            stats[field] += high.shape[-1]
             if len(changed) <= 4 and len(changed) < degree:
                 route = DELTA
                 selected = tuple((int(k), int(difference[k])) for k in changed)
@@ -94,10 +119,13 @@ def prepare(high):
         updates.append(selected)
         stats["maximum_delta_chain"] = max(stats["maximum_delta_chain"], chain)
         stats["proposed_packet_bytes"] += packet_bytes
-        if degree:
+        if degree and live:
             previous = current.astype(np.int16)
-            stats["source_history_write_bytes"] += high.shape[-1] // 8
-    return Schedule(high.copy(), routes, tuple(updates), stats)
+            previous_complement = int(complements[row])
+            stats["source_history_write_bytes"] += high.shape[-1] // 8 + int(
+                tail_complement
+            )
+    return Schedule(effective, complements, routes, tuple(updates), stats)
 
 
 def execute(schedule, weights):
