@@ -81,3 +81,28 @@ def test_plain_and_compressed_attachment_collision_rejected_before_writing(tmp_p
     with pytest.raises(ValueError, match="same archive"):
         archive(tmp_path, destination, [plain, compressed])
     assert not destination.exists()
+
+
+def test_compressed_jsonl_retains_every_record_and_original_container(tmp_path):
+    source = tmp_path / "contexts.jsonl.gz"
+    records = [{"counter": 2**63 + 11, "error": 1e-31}, {"histogram": [0, 3, 5]}]
+    payload = "".join(json.dumps(record) + "\n" for record in records).encode()
+    source.write_bytes(gzip.compress(payload, mtime=10))
+    destination = tmp_path / "archive"
+    manifest = archive(tmp_path, destination, [source])
+    entry = manifest["files"][0]
+    assert entry["source_format"] == "jsonl"
+    assert (destination / entry["archive"]).read_bytes() == source.read_bytes()
+    verify(destination)
+
+
+def test_jsonl_normalizes_only_reviewed_paths_and_stays_one_record_per_line(tmp_path):
+    source = tmp_path / "contexts.jsonl"
+    source.write_text('{"profile": "/home/person/input.json", "counter": 7}\n')
+    destination = tmp_path / "archive"
+    entry = archive(tmp_path, destination, [source])["files"][0]
+    payload = gzip.decompress((destination / entry["archive"]).read_bytes())
+    assert len(payload.splitlines()) == 1
+    assert json.loads(payload) == {"profile": "<local-path>/input.json", "counter": 7}
+    assert entry["normalized_fields"] == ["/records/0/profile"]
+    verify(destination)
