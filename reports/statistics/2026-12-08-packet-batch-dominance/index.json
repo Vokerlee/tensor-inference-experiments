@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/packet-batch-dominance-20261208/report.json",
+      "archive": "results/packet-batch-dominance-20261208/report.json.gz",
+      "archive_sha256": "225c5cbcf9938d646f6c271a45e6e43d179baa1785ee4dacd8a9d5e54d39a032",
+      "archive_bytes": 1163,
+      "source_sha256": "f38e5fa1620c63129ff17c4108ad853d4f2a6cb1b57116ae4a328e9dc626032c",
+      "payload_sha256": "f38e5fa1620c63129ff17c4108ad853d4f2a6cb1b57116ae4a328e9dc626032c",
+      "source_bytes": 2078,
+      "payload_bytes": 2078,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "c26400d62f050b0c3a6cb86b8a533885138e4f13",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
