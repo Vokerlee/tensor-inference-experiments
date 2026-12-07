@@ -1,0 +1,11 @@
+{"capture": 0, "layer": "up_blocks.2.1.conv1", "sse": {"local-zp8-local-w8-early": 40805.23040980073, "local-zp8-common-w8-early": 42332.89331547629, "common-zp8-common-w8-early": 69265.69503746857, "common-zp8-common-w8-deferred": 69265.69598761506, "common-sym8-common-w8-deferred": 117124.12993718745, "common-nested-s4-common-w8-deferred": 63656.720320543514}}
+Traceback (most recent call last):
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/probe_common_k_precision.py", line 353, in <module>
+    main()
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/probe_common_k_precision.py", line 252, in main
+    bias = parameters.read_bf16(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/probe_common_k_precision.py", line 51, in read_bf16
+    metadata = self.header[name]
+               ~~~~~~~~~~~^^^^^^
+KeyError: 'decoder.up_blocks.2.1.conv2.bias'

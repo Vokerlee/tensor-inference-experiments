@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "common-k-factor-summary-20261207/analyze_common_k_factors.py",
+      "archive": "common-k-factor-summary-20261207/analyze_common_k_factors.py",
+      "bytes": 7047,
+      "sha256": "a6abaf90bc274a55f28bd38103fa86ef92fe6ff530a4ab3eca5f4fc4c3ddf15e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "common-k-factor-summary-20261207/common-k-factor-summary.log",
+      "archive": "common-k-factor-summary-20261207/common-k-factor-summary.log",
+      "bytes": 180,
+      "sha256": "a66e54ef543a3e4c332c8475fe313691d77ca75954a96c8c339903f0817abf6b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "common-k-factor-summary-20261207/common-k-full12-v2.log",
+      "archive": "common-k-factor-summary-20261207/common-k-full12-v2.log",
+      "bytes": 4368,
+      "sha256": "0a2d95ee64a689bdf19dd04f51f9cc24e0345f8830094cdd7b4c64b0970cd1e7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "common-k-factor-summary-20261207/common-k-full12-v3.log",
+      "archive": "common-k-factor-summary-20261207/common-k-full12-v3.log",
+      "bytes": 5676,
+      "sha256": "2dbcbe4bb7e22b965af40301aea048c308e83e6a027f89954962ef6613abdd09",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "common-k-factor-summary-20261207/common-k-full12.log",
+      "archive": "common-k-factor-summary-20261207/common-k-full12.log",
+      "bytes": 1085,
+      "sha256": "a9a345c18260236b49be72c704fc9f163978145ceaa66838658f10a8b14bcfd4",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "common-k-factor-summary-20261207/common-k-smoke.log",
+      "archive": "common-k-factor-summary-20261207/common-k-smoke.log",
+      "bytes": 365,
+      "sha256": "454f8bbe3e4c7d7d0e802a9e7ce86a963dcd8632435745fe8804bd1e0bb7c249",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "common-k-factor-summary-20261207/executed-source/array_evidence_audit.py",
+      "archive": "common-k-factor-summary-20261207/executed-source/array_evidence_audit.py",
+      "bytes": 5651,
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "common-k-factor-summary-20261207/executed-source/common_k_precision.py",
+      "archive": "common-k-factor-summary-20261207/executed-source/common_k_precision.py",
+      "bytes": 13070,
+      "sha256": "4b3d6266171a496a5cf4bb1f7da19b2de600f0cb743cfc519ec8425052cf96df",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "common-k-factor-summary-20261207/executed-source/experiment_evidence.py",
+      "archive": "common-k-factor-summary-20261207/executed-source/experiment_evidence.py",
+      "bytes": 2200,
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "common-k-factor-summary-20261207/executed-source/probe_common_k_precision.py",
+      "archive": "common-k-factor-summary-20261207/executed-source/probe_common_k_precision.py",
+      "bytes": 14925,
+      "sha256": "d23240615752680536aa4388f68f439413612235055472fd20aec0f8198301ba",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "common-k-factor-summary-20261207/executed-source/producer_affine_quant.py",
+      "archive": "common-k-factor-summary-20261207/executed-source/producer_affine_quant.py",
+      "bytes": 6206,
+      "sha256": "0b5e7a7ec27edd3266e0dc9cd7799bb79f1ead84598ef3d8fed5bfdb1f01ed03",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "common-k-factor-summary-20261207/executed-source/winograd_column_scatter.py",
+      "archive": "common-k-factor-summary-20261207/executed-source/winograd_column_scatter.py",
+      "bytes": 2923,
+      "sha256": "30ed8554f29958fa3301222a286c8d3eeb6087b41d0374c5034c4d3687e48f65",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "common-k-factor-summary-20261207/failed-first-run-report.json",
+      "archive": "common-k-factor-summary-20261207/failed-first-run-report.json",
+      "bytes": 25286,
+      "sha256": "49ff81537ebc3df2d3dda91be24e22b138d4c536513bb4b164cba5c7edf78da2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "common-k-factor-summary-20261207/failed-first-run-terminal.json",
+      "archive": "common-k-factor-summary-20261207/failed-first-run-terminal.json",
+      "bytes": 367,
+      "sha256": "2e66e5af302d33385b50f677742ebc962ced12e767b0f403ea8063dacf5a5902",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "common-k-factor-summary-20261207/historical-weight-range-screen.json",
+      "archive": "common-k-factor-summary-20261207/historical-weight-range-screen.json",
+      "bytes": 30386,
+      "sha256": "8ec880787c20255134096108f32cd0bf118b12ab6d36312d85ec5d4ff2c7c356",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "common-k-factor-summary-20261207/verification-record.json",
+      "archive": "common-k-factor-summary-20261207/verification-record.json",
+      "bytes": 754,
+      "sha256": "e095c481ee93a9c885a06e76c31abc93c65730afd4d39136a9cbff02ba703bff",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}

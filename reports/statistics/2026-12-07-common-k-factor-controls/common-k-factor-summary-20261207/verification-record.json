@@ -1,0 +1,20 @@
+{
+  "kind": "transcribed tool results, not raw test stdout",
+  "tests": {
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests/test_common_k_precision.py tests/test_probe_common_k_precision.py",
+    "result": "12 passed in 0.17s",
+    "exit_code": 0,
+    "memory_max": "150M",
+    "swap_max": 0
+  },
+  "probe": {
+    "exit_code": 0,
+    "memory_max": "200M",
+    "swap_max": 0,
+    "cpu_quota": "100%",
+    "threads": 1,
+    "torch_imported": false
+  },
+  "source_commit": "7c781b7b0095eadc12d3b4e33958204b6ad06056",
+  "first_collection_stop": "An initial joint selection included an old test module importing Torch; its150M scope was stopped by us with SIGTERM before execution. Pure NumPy test selection then passed."
+}
