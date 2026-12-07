@@ -93,3 +93,22 @@ in both roles, but FFN affine-offset rows increase13,397 to27,119 before
 4096-output fanout. Original source and affine8 identities/errors reproduce;
 independent direct queries audit every group. No receiving products, changed
 trajectory, causal range prediction, task quality or energy are tested.
+
+## Bounded actual-weight precision comparison — 7 December
+
+The [twelve-call receiver study](../../reports/2026-12-07-bounded-ltx-refinement.md)
+streams blocks0/23/47 at steps0/49 for attention/FFN and verifies six complete
+native weight hashes. All original source identities and five-case outputs
+reproduce. The shared one-normalization policy reduces FFN pre-store SSE64.26%
+versus the old hybrid, but attention SSE worsens0.79%; an individual FFN case
+also worsens. U8 affine8 is bit-equivalent and retains nonzero offsets in FFN.
+
+A stronger established uniform affine9 control gives FFN SSE24.8849 versus
+34.6312 shared, but uses18,208 additional HIGH vectors,67,264 versus47,072 sparse
+steps, and49,152 versus29,632 offsets. Fixed array egress rises34.49 versus25.17MB
+for those sampled FFN projections. These are local demands, not full-call traffic
+or hardware energy. All six policies and unfavorable cases remain archived.
+Independent dense oracles verify1.18M output and47.19M integer words. Captured
+gates and BF16/native discrepancies remain separate diagnostics; no generated
+video or full trajectory is changed. Activation/weight error-factor controls
+are still needed before attributing combined-error improvements to activations.
