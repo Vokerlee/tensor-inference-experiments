@@ -1,0 +1,22 @@
+[
+  {
+    "mutation": "cache-write-count",
+    "rejected": true,
+    "detail": "('column', 'late', 'source_cache_write_bytes')"
+  },
+  {
+    "mutation": "retained-K-group-count",
+    "rejected": true,
+    "detail": "('column', 'late', 'retained_cache_bytes')"
+  },
+  {
+    "mutation": "arena-alias",
+    "rejected": true,
+    "detail": ""
+  },
+  {
+    "mutation": "unpaid-source-repeats",
+    "rejected": true,
+    "detail": ""
+  }
+]
