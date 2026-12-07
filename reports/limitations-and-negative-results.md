@@ -333,3 +333,18 @@ against affine8, but the adaptive baseline remains stronger in three cohorts.
 More affine rows and4096-output fanout can offset fewer sparse gathers.
 Revisit with actual bounded receiving-weight comparisons and complete-task
 validation; source MSE alone cannot select a universal hardware policy.
+
+## Stronger affine9 changes the local comparison — 2026-12-07
+
+The [actual LTX receiver study](2026-12-07-bounded-ltx-refinement.md) confirms
+shared-half-step FFN gains against the old hybrid but also finds a stronger
+uniform affine9 baseline. Its better error requires additional HIGH array
+vectors, sparse work, offsets and fixed-width egress. Shared precision is a
+frontier point, not a universal optimum. U8 affine8 preserves all values but
+does not eliminate FFN offset counts; correction coefficient complexity still
+matters. Attention and one FFN comparison remain unfavorable. All controls use
+fixed W8, so activation/weight errors can interact; isolate that factor next.
+Neither four sampled rows nor current local metrics establish whole-network
+quality, physical service feasibility or energy. A repeated instrumented audit
+validates all outputs within the resource bound; its initially anomalous RSS
+record and failed provenance/profile attempts are retained without invented causes.
