@@ -15,6 +15,7 @@ import numpy as np
 
 from affine_shared_refinement import prepare as shared_prepare
 from array_evidence_audit import array_identity, digest
+from audit_bounded_ltx_refinement import direct_sources
 from endpoint_affine_refinement import header_endpoints, prepare
 from experiment_evidence import save_report, source_provenance
 from probe_header_endpoint_refinement import SOURCES as OLD_SOURCES
@@ -81,6 +82,14 @@ def prefix_work(prepared, beat_width):
 def observe(values, previous):
     assert array_identity(values) == previous["source_identity"]
     source = shared_prepare(values)
+    direct_coarse, direct_step, direct_center = direct_sources(values)["zero-point8"]
+    np.testing.assert_array_equal(source.coarse.codes, direct_coarse)
+    np.testing.assert_array_equal(source.coarse.steps, direct_step)
+    np.testing.assert_array_equal(source.coarse.centers, direct_center)
+    direct_fine = np.rint(np.float32(2) * (values / direct_step[..., None])).astype(
+        np.int32
+    )
+    np.testing.assert_array_equal(source.fine.codes, direct_fine)
     stored = pack(source.coarse.codes, source.fine.codes, source.coarse.centers)
     coarse, fine = stored.queries()
     np.testing.assert_array_equal(coarse, source.coarse.codes)

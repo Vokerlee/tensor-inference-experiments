@@ -48,7 +48,9 @@ def test_source_queries_and_pending_coarse_header(kind):
     if kind == "constant":
         assert np.any(selected.centers != source.coarse.centers)
     # Mutating a final selected center cannot alter the independent pending z.
-    np.testing.assert_array_equal(128 - stored.coarse_zero_points.astype(np.int16), source.coarse.centers)
+    np.testing.assert_array_equal(
+        128 - stored.coarse_zero_points.astype(np.int16), source.coarse.centers
+    )
 
 
 def test_reserved_code_and_nonternary_input_are_rejected():
@@ -63,3 +65,21 @@ def test_reserved_code_and_nonternary_input_are_rejected():
     fine[..., 0] = 2
     with pytest.raises(ValueError, match="ternary"):
         pack(coarse, fine, center)
+
+
+@pytest.mark.parametrize("exponent", [-120, -80, -10, 0, 40, 100, 120])
+def test_queries_across_normal_scale_exponents_match_direct_arithmetic(exponent):
+    from audit_bounded_ltx_refinement import direct_sources
+
+    row = np.linspace(-250, 255, 256, dtype=np.float32)
+    values = np.ldexp(row, exponent).reshape(1, 1, 256)
+    prepared = prepare(values)
+    coarse, step, center = direct_sources(values)["zero-point8"]
+    fine = np.rint(np.float32(2) * (values / step[..., None])).astype(np.int32)
+    stored = pack(prepared.coarse.codes, prepared.fine.codes, prepared.coarse.centers)
+    b, q = stored.queries()
+    np.testing.assert_array_equal(b, coarse)
+    np.testing.assert_array_equal(q, fine)
+    np.testing.assert_array_equal(
+        128 - stored.coarse_zero_points.astype(np.int16), center
+    )
