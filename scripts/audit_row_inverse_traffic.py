@@ -18,13 +18,37 @@ from experiment_evidence import save_report
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def current_preparation(op, source_mode, inverse, im2col_reserve):
+def current_preparation(op, source_mode, inverse, im2col_reserve, header_mode="local"):
     """Independent counters/arena for the frozen U64/C512/O512 contract."""
     record = op["current_source_preparation"]
     windows, groups, panels = 64, 2, 4
     retained_groups = groups if inverse == "late" else 1
-    header_rows = 4 * windows * retained_groups if source_mode == "column" else 0
+    code_rows = 4 * windows * retained_groups if source_mode == "column" else 0
+    header_rows = 16 * windows * groups if header_mode == "cohort" else code_rows
     rows = 16 * windows * groups * panels
+    observed_rows = rows // panels if header_mode == "cohort" else rows
+    header_work = None
+    if header_mode == "cohort":
+        header_work = dict(
+            observed_rows=header_rows,
+            observed_values=header_rows * 256,
+            header_write_bytes=6 * header_rows,
+            encoder_header_read_bytes=(panels - 1) * 6 * header_rows,
+            receiver_header_read_bytes=(
+                panels * 6 * header_rows if source_mode == "column" else 0
+            ),
+            retained_header_bytes=6 * header_rows,
+            offline_initialization_bitmap_bytes=header_rows,
+        )
+        assert record["cohort_headers"] == header_work
+    writes = rows * (256 if header_work else 262) if source_mode == "column" else 0
+    reads = writes
+    if header_work:
+        writes += header_work["header_write_bytes"]
+        reads += (
+            header_work["encoder_header_read_bytes"]
+            + header_work["receiver_header_read_bytes"]
+        )
     expected = dict(
         contexts=16 * groups * panels,
         rows=rows,
@@ -41,12 +65,12 @@ def current_preparation(op, source_mode, inverse, im2col_reserve):
         * windows
         * 512
         * panels,
-        source_range_values=rows * 256,
+        source_range_values=observed_rows * 256,
         source_division_values=rows * 256,
-        range_rows=rows,
-        source_cache_write_bytes=rows * 262 if source_mode == "column" else 0,
-        source_cache_read_bytes=rows * 262 if source_mode == "column" else 0,
-        retained_cache_bytes=header_rows * 262,
+        range_rows=observed_rows,
+        source_cache_write_bytes=writes,
+        source_cache_read_bytes=reads,
+        retained_cache_bytes=code_rows * 256 + header_rows * 6,
         direct_code_scratch_bytes=256,
     )
     for key, value in expected.items():
@@ -59,7 +83,7 @@ def current_preparation(op, source_mode, inverse, im2col_reserve):
         declared_transform_encoder_scratch=65536,
         scalar_control=4096,
         im2col_reserve=im2col_reserve,
-        current_column_codes=header_rows * 256,
+        current_column_codes=code_rows * 256,
         source_steps=header_rows * 4,
         source_centers=header_rows * 2,
     )
@@ -75,8 +99,11 @@ def current_preparation(op, source_mode, inverse, im2col_reserve):
         offset += size
     assert reservation["argument_reserved_bytes"] == (offset + 63) // 64 * 64
     assert reservation["mode"] == source_mode and reservation["inverse"] == inverse
-    assert op["actual_compact_cache_bytes"] == header_rows * 262
+    assert reservation.get("header_mode", "local") == header_mode
+    assert op["actual_compact_cache_bytes"] == code_rows * 256 + header_rows * 6
     assert op["offline_oracle_cache_bytes"] == 16 * windows * (512 + 6 * groups)
+    if header_work:
+        expected["cohort_headers"] = header_work
     return expected
 
 
@@ -169,6 +196,8 @@ def audit(root, source, mode):
     assert r["row_mode"] == mode and not r["experiments"]["dirty"]
     source_mode = r.get("source_mode", "all")
     assert source_mode in ("all", "direct", "column")
+    header_mode = r.get("header_mode", "local")
+    assert header_mode in ("local", "cohort")
     commit = r["experiments"]["commit"]
     for name, checksum in r["source_sha256"].items():
         data = subprocess.check_output(
@@ -198,10 +227,15 @@ def audit(root, source, mode):
         preparation = None
         if source_mode != "all":
             preparation = current_preparation(
-                op, source_mode, mode, r["im2col_reserve_bytes"]
+                op, source_mode, mode, r["im2col_reserve_bytes"], header_mode
             )
             for key in ("source_range_values", "source_division_values", "range_rows"):
-                assert preparation[key] == 4 * expected_work[key]
+                visits = (
+                    4
+                    if header_mode == "local" or key == "source_division_values"
+                    else 1
+                )
+                assert preparation[key] == visits * expected_work[key]
                 expected_work[key] = preparation[key]
         assert op["work"] == expected_work
         assert (
@@ -267,6 +301,7 @@ def audit(root, source, mode):
     return dict(
         mode=mode,
         source_mode=source_mode,
+        header_mode=header_mode,
         source_report=str(source.relative_to(root)),
         source_report_sha256=digest(source),
         verified_source_commit=commit,
@@ -287,6 +322,7 @@ def main():
         for mode, path in (("early", args.early), ("late", args.late))
     )
     assert a["source_mode"] == b["source_mode"]
+    assert a["header_mode"] == b["header_mode"]
     for first, last in zip(a["operators"], b["operators"], strict=True):
         assert (first["capture"], first["layer"]) == (last["capture"], last["layer"])
         assert (
@@ -306,6 +342,7 @@ def main():
     report = dict(
         status="complete",
         source_mode=a["source_mode"],
+        header_mode=a["header_mode"],
         early=a,
         late=b,
         logical_result_vector_accesses_early=counts[0],
