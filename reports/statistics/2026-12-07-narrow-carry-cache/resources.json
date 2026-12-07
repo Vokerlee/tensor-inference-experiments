@@ -1,0 +1,83 @@
+{
+  "narrow-carry-stable-cohorts-20261207": {
+    "status": "complete",
+    "exit_code": 0,
+    "minimum_host_free_bytes": 6393004032,
+    "profiles": [
+      {
+        "phase": "before",
+        "status": [
+          "VmHWM:\t   11776 kB",
+          "VmRSS:\t   11776 kB"
+        ],
+        "memory_max": "209715200",
+        "memory_peak": "6156288",
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "phase": "after",
+        "status": [
+          "VmHWM:\t   76124 kB",
+          "VmRSS:\t   61900 kB"
+        ],
+        "memory_max": "209715200",
+        "memory_peak": "152285184",
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      }
+    ]
+  },
+  "narrow-carry-stable-tests-20261207": {
+    "status": "complete",
+    "exit_code": 0,
+    "minimum_host_free_bytes": 6393069568,
+    "profiles": [
+      {
+        "phase": "before",
+        "status": [
+          "VmHWM:\t   11776 kB",
+          "VmRSS:\t   11776 kB"
+        ],
+        "memory_max": "209715200",
+        "memory_peak": "6090752",
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "phase": "after",
+        "status": [
+          "VmHWM:\t   53448 kB",
+          "VmRSS:\t   52736 kB"
+        ],
+        "memory_max": "209715200",
+        "memory_peak": "37060608",
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      }
+    ]
+  },
+  "narrow-carry-combined-tests-20261207": {
+    "status": "complete",
+    "exit_code": 0,
+    "minimum_host_free_bytes": 6392958976,
+    "profiles": [
+      {
+        "phase": "before",
+        "status": [
+          "VmHWM:\t   12032 kB",
+          "VmRSS:\t   12032 kB"
+        ],
+        "memory_max": "209715200",
+        "memory_peak": "6262784",
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "phase": "after",
+        "status": [
+          "VmHWM:\t   65632 kB",
+          "VmRSS:\t   64936 kB"
+        ],
+        "memory_max": "209715200",
+        "memory_peak": "72769536",
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/narrow-carry-stable-cohorts-20261207/report.json",
+      "archive": "results/narrow-carry-stable-cohorts-20261207/report.json.gz",
+      "source_sha256": "bbf40ef9b45c1e4868ea6a0073bccc1856df6374b529419ba119f9956bc196f8",
+      "payload_sha256": "bbf40ef9b45c1e4868ea6a0073bccc1856df6374b529419ba119f9956bc196f8",
+      "archive_sha256": "7c984c04a247904e579d0605180f0c7d31994b37af7c67f505112c30f0c59c84",
+      "source_bytes": 3134179,
+      "payload_bytes": 3134179,
+      "archive_bytes": 93782,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "09a69e966c25604fd34f75da50ed3dc7a634aee4",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
