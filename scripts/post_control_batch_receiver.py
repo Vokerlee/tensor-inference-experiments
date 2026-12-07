@@ -13,6 +13,11 @@ import torch
 from array_evidence_audit import array_identity
 from binary_precision_selection import POLICIES as BINARY_MODES, select as binary_select
 from nested_binary_precision import prepare as prepare_binary
+from normalized_control_source import (
+    POLICIES as NORMALIZED_MODES,
+    FRONTEND_COUNTS as NORMALIZED_COUNTS,
+    encode_source as encode_normalized,
+)
 from opportunistic_precision import select_refinement
 from one_sided_post_precision import split256
 from post_affine_control import encode, weight_sums
@@ -27,6 +32,7 @@ MODES = (
     "zero-point8",
     *(f"adaptive9-s{degree}" for degree in (1, 2, 4, 8)),
     *BINARY_MODES,
+    *NORMALIZED_MODES,
 )
 DEFAULT_MODES = ("zero-point8", "adaptive9-s8")
 
@@ -58,6 +64,8 @@ def encode_source(values, *, mode, record_rows=False):
     if mode not in MODES:
         raise ValueError("a declared post-transform precision control required")
     rows = None
+    if mode in NORMALIZED_MODES:
+        return encode_normalized(values, mode=mode, record_rows=record_rows)
     if mode in BINARY_MODES:
         prepared = prepare_binary(values)
         encoding = binary_select(prepared, mode=mode)
@@ -170,6 +178,9 @@ def replay(patches, prepared, *, mode, record_rows=False):
         work["source_sparse_count_and_entry_bytes"] = work.get(
             "source_sparse_count_and_entry_bytes", 0
         ) + row.get("source_sparse_count_and_entry_bytes", 0)
+        if mode in NORMALIZED_MODES:
+            for key in NORMALIZED_COUNTS:
+                work[key] = work.get(key, 0) + row["frontend"][key]
         if mode in BINARY_MODES:
             for key in (
                 "fp32_bit_decoded_values",
@@ -210,7 +221,11 @@ def replay(patches, prepared, *, mode, record_rows=False):
                             encoding.steps[plane],
                             weights,
                             bank.steps,
-                            threshold=4 if mode in BINARY_MODES else int(mode[-1]),
+                            threshold=(
+                                max(1, NORMALIZED_MODES[mode])
+                                if mode in NORMALIZED_MODES
+                                else 4 if mode in BINARY_MODES else int(mode[-1])
+                            ),
                         )
                     values[coordinate] = result.partial
                     for key, value in result.work.items():
