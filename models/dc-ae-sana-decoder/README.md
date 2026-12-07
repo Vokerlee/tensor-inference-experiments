@@ -1339,3 +1339,14 @@ fall40.47%, but affine correction vectors rise16.73%. Coefficients up to±2 are
 new to this fine policy; old packet/arena and network-quality results do not
 automatically transfer. All statistics and an independent24-group query/work
 audit are archived. This is a promising local candidate, not energy proof.
+
+## Broader shared-affine source portability — 2026-12-07
+
+The [48-operator source study](../../reports/2026-12-07-shared-affine-portability.md)
+retains both development inputs and all original source/affine identities.
+Pooled source error improves2.26/2.41% against affine8 but worsens0.59/1.51%
+against the old two-DIV hybrid. HIGH entries fall and offset rows rise.
+This source-only comparison includes different operators and metrics from the
+favorable twelve-receiver comparison; it is not a contradiction or full-network
+quality result. Positive-zero restoration matches all original transform hashes;
+the18 initial sign-of-zero mismatches and both preflights remain visible.

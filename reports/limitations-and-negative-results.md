@@ -323,3 +323,13 @@ costs require validation. Fewer refined rows or lower pooled source error are
 not independently sufficient. Revisit after portability and full-policy quality
 checks with the original strong affine/hybrid baselines and paid holding,
 observer, correction and physical data-path costs.
+
+## Shared-affine source gains are not universal — 2026-12-07
+
+The [336-entry portability gate](2026-12-07-shared-affine-portability.md) finds
+new/old-hybrid source-SSE ratios1.0059/1.0151 for SANA inputs and1.0156 for
+LTX attention output, versus0.8043 for LTX last FFN. Every cohort improves
+against affine8, but the adaptive baseline remains stronger in three cohorts.
+More affine rows and4096-output fanout can offset fewer sparse gathers.
+Revisit with actual bounded receiving-weight comparisons and complete-task
+validation; source MSE alone cannot select a universal hardware policy.
