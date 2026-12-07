@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "started": 1796628881.7255936,
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "--unit=phd-ltx-error-factors-20261207",
+    "-p",
+    "MemoryMax=200M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=100%",
+    "env",
+    "OPENBLAS_NUM_THREADS=1",
+    "OMP_NUM_THREADS=1",
+    "HF_HUB_OFFLINE=1",
+    "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/bin/python",
+    "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/bounded-research-profile.py",
+    "scripts/probe_ltx_error_factors.py",
+    "--source",
+    "results/bounded-ltx-affine9-full12-20261207/report.json",
+    "--output",
+    "results/ltx-error-factors-20261207"
+  ],
+  "host_minimum": 3185029120,
+  "exit_code": 0,
+  "finished": 1796628890.022542
+}
