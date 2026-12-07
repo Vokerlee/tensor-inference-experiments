@@ -40,7 +40,9 @@ SOURCES = tuple(
 
 
 @torch.inference_mode()
-def evaluate(values, weights, bias, historical=None, ltx_plain=None):
+def evaluate(
+    values, weights, bias, historical=None, ltx_plain=None, *, fuse_integer_center=False
+):
     inputs = torch.from_numpy(values.reshape(-1, values.shape[-1])).to(
         "cuda", torch.bfloat16
     )
@@ -66,7 +68,7 @@ def evaluate(values, weights, bias, historical=None, ltx_plain=None):
                 array_identity(expected.cpu().numpy().reshape(2, 128, 128)) == ltx_plain
             )
         for limit in (0, 1, 2, 4):
-            receiver = Receiver(limit=limit)
+            receiver = Receiver(limit=limit, fuse_integer_center=fuse_integer_center)
             actual, record = project(
                 inputs,
                 prepared,
@@ -140,6 +142,7 @@ def main():
         default=Path("results/cuda-affine-real-receiver-20261207/report.json"),
     )
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--fuse-integer-center", action="store_true")
     args = parser.parse_args()
     provenance = source_provenance(ROOT, SOURCES)
     args.output.resolve().relative_to(ROOT / "results")
@@ -160,6 +163,8 @@ def main():
             "Independent row histograms check unmasked routing counts, not physical storage/ports.",
         ],
     )
+    if args.fuse_integer_center:
+        report["integer_center_fusion_requested"] = True
 
     def save():
         save_report(args.output / "report.json", report)
@@ -199,7 +204,13 @@ def main():
                         block=call["block"],
                         step=number // 28,
                         source_archive_sha256=digest(path),
-                        outputs=evaluate(values, weights, None, historical=historical),
+                        outputs=evaluate(
+                            values,
+                            weights,
+                            None,
+                            historical=historical,
+                            fuse_integer_center=args.fuse_integer_center,
+                        ),
                     )
                 )
                 save()
@@ -231,7 +242,13 @@ def main():
                     block=previous["block"],
                     step=previous["step"],
                     operation=previous["operation"],
-                    outputs=evaluate(values, weights, bias, ltx_plain=plain),
+                    outputs=evaluate(
+                        values,
+                        weights,
+                        bias,
+                        ltx_plain=plain,
+                        fuse_integer_center=args.fuse_integer_center,
+                    ),
                 )
             )
             save()
