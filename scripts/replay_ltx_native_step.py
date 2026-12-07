@@ -39,6 +39,8 @@ SOURCES = (
     "array_evidence_audit.py",
     "ltx_decoder_capture.py",
     "ltx_projection_quality.py",
+    "affine_coordinate_sources.py",
+    "affine_projection_work.py",
     "cuda_affine_group.py",
     "bounded_projection_refinement.py",
     "high_fifo_reference.py",
@@ -119,6 +121,9 @@ def replay_step(args):
         completed_blocks=[],
         interventions=[],
         cuda_receiver_sha256=digest(args.cuda_receiver) if args.cuda_receiver else None,
+        projection_reference_sha256=digest(args.projection_reference)
+        if args.projection_reference
+        else None,
         limitations=[
             "One existing short native clip/prompt and one step. Native whole-step equality is not independent equality of every hidden tensor. Optional interventions measure one-step changes, not full trajectory or generated-video quality.",
             "Interventions replace only self-attention output and FFN last projections in all48 blocks; other operations retain native BF16 execution. W8/A8/A9 use general containing FP32 range scales, not POT or fitted activation calibration. Host quantization/statistics cost is not hardware cost.",
@@ -268,6 +273,25 @@ def replay_step(args):
                 )[0]
                 return prediction, guided_prediction, updated
 
+            reference_controls = {}
+            if args.projection_reference:
+                reference = json.loads(args.projection_reference.read_text())
+                assert (
+                    reference["status"] == "complete" and reference["step"] == args.step
+                )
+                assert (
+                    reference["parent_report_sha256"] == report["parent_report_sha256"]
+                )
+                for name in (
+                    "noise_prediction_identity",
+                    "guided_prediction_identity",
+                    "actual_latent_identity",
+                ):
+                    assert reference[name] == report[name]
+                reference_controls = {
+                    item["mode"]: item for item in reference["interventions"]
+                }
+                report["reference_native_identities_match"] = True
             expected_weight_grids = None
             for mode in args.projection_modes:
                 current_blocks = []
@@ -293,6 +317,31 @@ def replay_step(args):
                     update=metrics(modified_latent - latent, result - latent),
                     latent=metrics(modified_latent, result),
                 )
+                prior = reference_controls.get(mode)
+                entry["existing_control_bitwise_regression"] = None
+                if prior:
+                    for name in (
+                        "full_prediction",
+                        "guided_prediction",
+                        "update",
+                        "latent",
+                    ):
+                        assert entry[name]["identity"] == prior[name]["identity"], (
+                            mode,
+                            name,
+                        )
+                    for actual_projection, previous_projection in zip(
+                        projections, prior["projections"], strict=True
+                    ):
+                        for name in (
+                            "output_bf16_bits_identity",
+                            "source_payload_sha256",
+                            "weight_grid_sha256",
+                        ):
+                            assert (
+                                actual_projection[name] == previous_projection[name]
+                            ), (mode, actual_projection["block"], name)
+                    entry["existing_control_bitwise_regression"] = True
                 report["interventions"].append(entry)
                 save_report(target, report)
                 print(
@@ -329,10 +378,20 @@ def main():
     parser.add_argument("--step", type=int, default=21)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--cuda-receiver", type=Path)
+    parser.add_argument("--projection-reference", type=Path)
     parser.add_argument(
         "--projection-modes",
         nargs="+",
-        choices=("w8", "a8w8", "a9w8", "d4d-w8", "d4d-a8w8", "d4d-a9w8"),
+        choices=(
+            "w8",
+            "a8w8",
+            "a9w8",
+            "d4d-w8",
+            "d4d-a8w8",
+            "d4d-a9w8",
+            "d4d-m9d8w8",
+            "d4d-m8d9w8",
+        ),
         default=[],
     )
     args = parser.parse_args()
