@@ -7,6 +7,7 @@ No complete transformer or Torch is loaded, and no tensor output is copied.
 
 import argparse
 import gc
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -38,6 +39,36 @@ SOURCES = tuple(
         )
     )
 )
+
+
+def verify_weight_capture(path, current, previous):
+    payload = path.read_bytes()
+    if path.suffix == ".gz":
+        payload = gzip.decompress(payload)
+    sha = hashlib.sha256(payload).hexdigest()
+    if sha != previous["capture_report_sha256"]:
+        raise ValueError("historical weight capture identity differs")
+    historical = json.loads(payload)
+    fields = (
+        "repository",
+        "revision",
+        "settings",
+        "checkpoint_files_sha256",
+        "weights",
+        "calls",
+        "final_latent_sha256",
+        "repeat_final_latent_sha256",
+        "native_repeat_matches_bytes",
+    )
+    for key in fields:
+        if historical[key] != current[key]:
+            raise ValueError("historical/current capture data differ: " + key)
+    return dict(
+        path=str(path),
+        file_sha256=digest(path),
+        payload_sha256=sha,
+        identical_data_fields=list(fields),
+    )
 
 
 def metrics(value, reference, gate=None):
@@ -252,6 +283,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--capture", type=Path, required=True)
     parser.add_argument("--weight-provenance", type=Path, required=True)
+    parser.add_argument("--weight-capture", type=Path, required=True)
     parser.add_argument("--source-provenance", type=Path, required=True)
     parser.add_argument("--blocks", nargs="+", type=int, default=[0, 23, 47])
     parser.add_argument(
@@ -277,7 +309,7 @@ def main():
         capture["status"] == prior["status"] == sources["status"] == "complete"
         and capture["native_repeat_matches_bytes"]
     )
-    assert prior["capture_report_sha256"] == digest(capture_path)
+    capture_identity = verify_weight_capture(args.weight_capture, capture, prior)
     oldweights = {w["checkpoint_key"]: w for w in prior["weights"]}
     source_lookup = {
         (e["step"], e["block"], e["operation"]): e
@@ -298,6 +330,7 @@ def main():
         **source_provenance(ROOT, SOURCES),
         capture_report=str(capture_path.relative_to(ROOT)),
         capture_report_sha256=digest(capture_path),
+        weight_capture_identity=capture_identity,
         weight_provenance=str(args.weight_provenance),
         weight_provenance_sha256=digest(args.weight_provenance),
         source_provenance=str(args.source_provenance),
