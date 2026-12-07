@@ -31,6 +31,9 @@ MODE_BITS = {
     "a8w8-floating-mean": (8, 8),
     "a9w8-floating-mean": (9, 9),
     "d4d-m9d8w8-floating-mean": (9, 8),
+    "a8w8-fp32-floating-mean": (8, 8),
+    "a9w8-fp32-floating-mean": (9, 9),
+    "d4d-m9d8w8-fp32-floating-mean": (9, 8),
     "d4d-w8": None,
     "d4d-a8w8": (8, 8),
     "d4d-a9w8": (9, 9),
@@ -77,6 +80,8 @@ def projection(values, weights, bias, *, mode, guidance_scale=3.0):
     native_inputs = values.detach().float().cpu().numpy()
     mean_bypass = mode.endswith("-source-mean")
     folded_bypass = mode.endswith("-floating-mean")
+    range_arithmetic = "fp32" if "-fp32-" in mode else "reference"
+    observer_work = {}
     transformed = mode.startswith("d4d-")
     quantizer = mode.removeprefix("d4d-")
     if transformed:
@@ -122,7 +127,11 @@ def projection(values, weights, bias, *, mode, guidance_scale=3.0):
             source_hash.update(np.ascontiguousarray(chunk).tobytes())
             reconstructed = chunk.astype(np.float64)
         else:
-            prepared = encode_coordinates(chunk, bitwidths, device=values.device)
+            prepared = encode_coordinates(
+                chunk, bitwidths, device=values.device, arithmetic=range_arithmetic
+            )
+            for name, value in (prepared.observer_work or {}).items():
+                observer_work[name] = observer_work.get(name, 0) + value
             prepared.update_hash(source_hash)
             reconstructed = prepared.reconstruction
             source_error += float(
@@ -224,6 +233,8 @@ def projection(values, weights, bias, *, mode, guidance_scale=3.0):
     )
     return result, dict(
         mode=mode,
+        source_range_arithmetic=range_arithmetic,
+        range_observer_work=observer_work or None,
         source_coordinates="mean-full-delta" if transformed else "native-branches",
         coordinate_activation_bits=list(bitwidths) if bitwidths else None,
         source_payload_schema="raw-fp32-v1"
