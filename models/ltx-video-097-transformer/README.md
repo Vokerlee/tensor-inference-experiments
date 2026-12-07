@@ -204,3 +204,13 @@ output hashes. It pays post-encode narrow reductions and four-byte headers.
 Inline RESULT headers allow252 rather than256 rows at the zero-queue boundary;
 ARG placement requires an explicit path. Plain FP16 is still a simpler successful
 control, so this branch is parked pending a real range/service benefit.
+
+## Strong crossed source/state control — 2026-12-07
+
+[Uniform affine9 plus plain FP16](../../reports/2026-12-07-affine9-state-control.md)
+improves matched-state pre-store SSE over endpoint-selective/FP16 by11.78% for
+FFN and36.56% for attention output, with better final BF16/native SSE too. It
+also needs18,208/12,032 additional HIGH-array vectors. Both use identical
+feedback bytes; generic state compression is not a unique selective-source
+benefit. Original sparse-kernel and independent state replay verify all
+outputs/prefixes/work. Shared-half-step plus FP16 remains pending.
