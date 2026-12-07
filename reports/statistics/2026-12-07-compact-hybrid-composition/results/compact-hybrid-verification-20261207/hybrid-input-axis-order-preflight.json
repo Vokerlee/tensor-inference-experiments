@@ -1,0 +1,390 @@
+{
+  "status": "complete",
+  "operators": [
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.1.conv1",
+      "transformed_value_bit_changes": 0,
+      "maximum_transform_abs_difference": 0.0,
+      "groups": [
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": true,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 0,
+          "precision_decision_changes": 0
+        },
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": true,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 0,
+          "precision_decision_changes": 0
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.1.conv2",
+      "transformed_value_bit_changes": 19838,
+      "maximum_transform_abs_difference": 1.52587890625e-05,
+      "groups": [
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": false,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 11,
+          "precision_decision_changes": 0
+        },
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": false,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 8,
+          "precision_decision_changes": 0
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.2.conv1",
+      "transformed_value_bit_changes": 0,
+      "maximum_transform_abs_difference": 0.0,
+      "groups": [
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": true,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 0,
+          "precision_decision_changes": 0
+        },
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": true,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 0,
+          "precision_decision_changes": 0
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.2.conv2",
+      "transformed_value_bit_changes": 24169,
+      "maximum_transform_abs_difference": 1.52587890625e-05,
+      "groups": [
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": false,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 22,
+          "precision_decision_changes": 0
+        },
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": false,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 13,
+          "precision_decision_changes": 0
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.3.conv1",
+      "transformed_value_bit_changes": 0,
+      "maximum_transform_abs_difference": 0.0,
+      "groups": [
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": true,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 0,
+          "precision_decision_changes": 0
+        },
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": true,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 0,
+          "precision_decision_changes": 0
+        }
+      ]
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.3.conv2",
+      "transformed_value_bit_changes": 25476,
+      "maximum_transform_abs_difference": 1.52587890625e-05,
+      "groups": [
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": false,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 9,
+          "precision_decision_changes": 0
+        },
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": false,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 11,
+          "precision_decision_changes": 0
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.1.conv1",
+      "transformed_value_bit_changes": 0,
+      "maximum_transform_abs_difference": 0.0,
+      "groups": [
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": true,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 0,
+          "precision_decision_changes": 0
+        },
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": true,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 0,
+          "precision_decision_changes": 0
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.1.conv2",
+      "transformed_value_bit_changes": 18916,
+      "maximum_transform_abs_difference": 1.52587890625e-05,
+      "groups": [
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": false,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 10,
+          "precision_decision_changes": 0
+        },
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": false,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 20,
+          "precision_decision_changes": 0
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.2.conv1",
+      "transformed_value_bit_changes": 0,
+      "maximum_transform_abs_difference": 0.0,
+      "groups": [
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": true,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 0,
+          "precision_decision_changes": 0
+        },
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": true,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 0,
+          "precision_decision_changes": 0
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.2.conv2",
+      "transformed_value_bit_changes": 23803,
+      "maximum_transform_abs_difference": 1.52587890625e-05,
+      "groups": [
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": false,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 17,
+          "precision_decision_changes": 0
+        },
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": false,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 21,
+          "precision_decision_changes": 0
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.3.conv1",
+      "transformed_value_bit_changes": 0,
+      "maximum_transform_abs_difference": 0.0,
+      "groups": [
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": true,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 0,
+          "precision_decision_changes": 0
+        },
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": true,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 0,
+          "precision_decision_changes": 0
+        }
+      ]
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.3.conv2",
+      "transformed_value_bit_changes": 24654,
+      "maximum_transform_abs_difference": 1.52587890625e-05,
+      "groups": [
+        {
+          "horizontal_matches": {
+            "source_codes": false,
+            "source_steps": false,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 1,
+          "source_step_bit_changes": 15,
+          "precision_decision_changes": 0
+        },
+        {
+          "horizontal_matches": {
+            "source_codes": true,
+            "source_steps": false,
+            "source_centers": true,
+            "refined_identity": true
+          },
+          "vertical_matches_all": true,
+          "source_code_changes": 0,
+          "source_step_bit_changes": 27,
+          "precision_decision_changes": 0
+        }
+      ]
+    }
+  ],
+  "scope": "Same BF16 source; NumPy vertical-first hashes reproduce all historical selected source fields. No new model or receiving product, and no universal association equivalence claim."
+}

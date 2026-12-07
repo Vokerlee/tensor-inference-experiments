@@ -1,0 +1,565 @@
+{
+  "status": "running",
+  "experiments": {
+    "commit": "6ad5fa9c078f515c54fcd4d5a8850257726f30c3",
+    "dirty": false
+  },
+  "source_sha256": {
+    "probe_compact_hybrid_receiver.py": "b0e6c41840a242305e3eddd7142fa0a365211fd199a2cce5240ccb8eb6838c0b",
+    "compact_range_carry_source.py": "e506b60e2b8d938da249e0fa7df507f4c0e69a04afc7bf4687e6a793c03c4345",
+    "probe_streaming_f2_receiver.py": "3d1e0c1b1d3efe82cd00161b74a482a1129a8838de0dadc6741fd1ee5ee48325",
+    "range_carry_precision.py": "8397dfa511adbd84828eb82cc1f03e0a74fe289c68f40470295d698facaf2f4b",
+    "post_affine_control.py": "8850f02cad8ed3cc38b21744dea427192a97b93db5764078510538aa6919d055",
+    "one_sided_post_precision.py": "9544a4cf62f2644a0c2c65f786081728c668e85d49d87653c02fa81c047c47af",
+    "winograd_precision_control.py": "01cfbd176b1caf47d86c9148dae3702d41c604e4333a6c9e5d4eae0fa84aeed6",
+    "activation_high_correction.py": "439c62a672501f5474c4c34d7bf280ca6e4c15589f2d57ff9399d23ca74f7474",
+    "producer_affine_quant.py": "0b5e7a7ec27edd3266e0dc9cd7799bb79f1ead84598ef3d8fed5bfdb1f01ed03",
+    "array_evidence_audit.py": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "probe_common_k_precision.py": "6fcdd875e846bfbd9cb74612a6564b1337c46e3c78ced8ba1f844986b9dbe0b1",
+    "common_k_precision.py": "fba1e7136a3870a11a15d0bdaf7526d76989cd62b262019bddc239447cfccfbd",
+    "row_streamed_f2_inverse.py": "4fd055df02f9610832c1f184848de4e11d9c47f74ca767d738fdf1261153cd70",
+    "streaming_late_inverse.py": "ae99bd1d06d9aefdfafa3edd49e5800b1dc2c1e04f34ef9202e684c91a473dc9",
+    "compact_f2_source_cache.py": "a95621ad04e23272212931bd0a79c8153b18bef528b71d86f355751bfb92787a",
+    "raw_winograd_retention.py": "0b3137eec900857c4798bd42119e17220ac6520c7cc0cd2a6eb4cb6f82add2b9",
+    "integer_partial_inventory.py": "f13d120f81a5e55c0f908238463029eb61cc617a09eb0bf3f43e1e7f1a1a40b5",
+    "affine_f2_source_provider.py": "18586bc4a5b2b093fb2eac9571be16e5f23378b480f71a09b1c8f80d9a44ca3d",
+    "affine_f2_header_cache.py": "0e3cd374f0e81930b4fa596a00a0c301dbb4e2073757a25cb95bd44938ddb825",
+    "winograd_column_scatter.py": "30ed8554f29958fa3301222a286c8d3eeb6087b41d0374c5034c4d3687e48f65"
+  },
+  "row_mode": "early",
+  "im2col_reserve_bytes": 524288,
+  "input_reports": [
+    {
+      "path": "results/common-k-full12-v3-20261207/report.json",
+      "sha256": "acb1174995a945be015d982872b1ad56debb114ee27ec65d69762540f44a89e7"
+    },
+    {
+      "path": "results/winograd-post-precision-v2-20261205/report.json",
+      "sha256": "a71aaf4f2ba315ed0a3464f0a60036aa408058eb53a27cdbad228bf092ea8dde"
+    },
+    {
+      "path": "results/range-carry-precision-20261206/report.json",
+      "sha256": "b4f6535a5f28269ab5dab6744abe9d7d5c2cbaab60bcd1b1b681faa7074352a5"
+    }
+  ],
+  "operators": [
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.1.conv1",
+      "source_arrays": "results/sana-discovery-common-winograd-observer-20261202/operator004.npz",
+      "source_arrays_sha256": "57de166556b1e9beea423cbdbe01cbfbf91217f10fda194156376bc72344cfce",
+      "historical_source_and_retirement_verified": true,
+      "canonical_inverse_bits_verified": true,
+      "original_final_bits_match": false,
+      "original_output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          16,
+          512,
+          4,
+          4
+        ],
+        "sha256": "c24f6648c1933d8fa6a54852ee58d9eeaadf4402423125097ab6b0a664880213"
+      },
+      "original_metrics": {
+        "sum_squared_error": 29119.19144096841,
+        "reference_squared_energy": 511602631.95704806,
+        "relative_l2": 0.0075443750613984105,
+        "rmse": 0.47134042891963573,
+        "maximum_absolute_error": 4.025377631187439,
+        "output_values": 131072
+      },
+      "output_identity": {
+        "dtype": "<f4",
+        "shape": [
+          16,
+          512,
+          4,
+          4
+        ],
+        "sha256": "79b67ba06d82df30a8746b209c846bc9bd96ef0d33911c61f217c19dd3128762"
+      },
+      "metrics": {
+        "sum_squared_error": 29119.193883307467,
+        "reference_squared_energy": 511602631.95704806,
+        "relative_l2": 0.007544375377786341,
+        "maximum_absolute_error": 4.025377631187439,
+        "region_squared_errors": [
+          2593.770437383364,
+          2075.4594595316553,
+          2331.141142248776,
+          2030.2448667738163,
+          2117.631501513436,
+          2147.67459920048,
+          2122.78582971895,
+          1982.6624708366571,
+          1963.5201059905187,
+          1556.6782866038038,
+          1376.8890542602148,
+          1989.8608073198598,
+          1330.562654421342,
+          883.28733586011,
+          1061.8354213269981,
+          1555.1899103174878
+        ]
+      },
+      "source_groups": [
+        {
+          "source_codes": {
+            "dtype": "<i4",
+            "shape": [
+              16,
+              64,
+              256
+            ],
+            "sha256": "653c4a56b5dc961dbfb66cb855d9b24a989ab23e1e79015ad9ee28264c81da3a"
+          },
+          "source_steps": {
+            "dtype": "<f4",
+            "shape": [
+              16,
+              64
+            ],
+            "sha256": "9787fef5f7360014e495980bed42ac8e8da70de88390cc5a7b46c314055a2a92"
+          },
+          "source_centers": {
+            "dtype": "<i2",
+            "shape": [
+              16,
+              64
+            ],
+            "sha256": "3aa36c04aca4b096d92be03dfc6ae250272b50a0c03adbc7b0331a80181e637b"
+          },
+          "refined_identity": {
+            "dtype": "|b1",
+            "shape": [
+              16,
+              64
+            ],
+            "sha256": "58019f5a816da06c3fd631dc70e9106c096ed6bc6cbd0ca168607f59c2bd538e"
+          },
+          "integer_output_identity": {
+            "dtype": "<i4",
+            "shape": [
+              16,
+              64,
+              512
+            ],
+            "sha256": "c5eb60236cbf8e47d1dd6f2c5484e3628f216b440cee44cbf8c03eb9b9538c5b"
+          },
+          "fp32_source_retirement_identity": {
+            "dtype": "<f4",
+            "shape": [
+              16,
+              64,
+              512
+            ],
+            "sha256": "bf0cecc1f6cf5f70bac58edf4e1bbb6c04ff40c8c91c1711b6e5c6286ac7b7b6"
+          }
+        },
+        {
+          "source_codes": {
+            "dtype": "<i4",
+            "shape": [
+              16,
+              64,
+              256
+            ],
+            "sha256": "804a5efc2bfad4962f618caf4acd900ef4081d5872a390f324c736ece1160a60"
+          },
+          "source_steps": {
+            "dtype": "<f4",
+            "shape": [
+              16,
+              64
+            ],
+            "sha256": "6573547d1362cda7eefbccfe1a0384b299ccd161f188ba8ec96e98be07df5e5a"
+          },
+          "source_centers": {
+            "dtype": "<i2",
+            "shape": [
+              16,
+              64
+            ],
+            "sha256": "0549cc6c9bd41d05d50e99e8fc285127c13beab12aae4a0cbcf06a1a87e605b0"
+          },
+          "refined_identity": {
+            "dtype": "|b1",
+            "shape": [
+              16,
+              64
+            ],
+            "sha256": "11eb348df4764afd898db6a4ec53e101207e343b084ea94087d87c0de6331df3"
+          },
+          "integer_output_identity": {
+            "dtype": "<i4",
+            "shape": [
+              16,
+              64,
+              512
+            ],
+            "sha256": "b21726f84534b9ab13e610bb033f2d192f3029d553c0b5134c969d63f22ad60c"
+          },
+          "fp32_source_retirement_identity": {
+            "dtype": "<f4",
+            "shape": [
+              16,
+              64,
+              512
+            ],
+            "sha256": "7c21519ef7eb2b64dc16fa1bea43a6a92334f1abbe54c80a02df03cfb1f3c863"
+          }
+        }
+      ],
+      "selection": [
+        {
+          "threshold": 4,
+          "gain": 1.0,
+          "source_rows": 1024,
+          "active_rows": 1024,
+          "gain_eligible_rows": 1024,
+          "refined_rows": 91,
+          "rejected_after_fine_rows": 933,
+          "sparse_high_entries": 183,
+          "reference_encoding_values": 524288,
+          "range_observation_values": 262144,
+          "proposed_lazy_fine_encoding_values": 262144,
+          "proposed_lazy_coarse_encoding_values": 238848,
+          "proposed_lazy_total_encoding_values": 500992,
+          "proposed_lazy_extra_encoding_values": 238848,
+          "proposed_trial_code_write_bytes": 262144,
+          "proposed_accepted_trial_code_read_bytes": 23296,
+          "logical_header_and_sparse_bytes": 6510,
+          "proposed_single_row_source_trial_and_packet_bytes": 1290
+        },
+        {
+          "threshold": 4,
+          "gain": 1.0,
+          "source_rows": 1024,
+          "active_rows": 1024,
+          "gain_eligible_rows": 1024,
+          "refined_rows": 105,
+          "rejected_after_fine_rows": 919,
+          "sparse_high_entries": 249,
+          "reference_encoding_values": 524288,
+          "range_observation_values": 262144,
+          "proposed_lazy_fine_encoding_values": 262144,
+          "proposed_lazy_coarse_encoding_values": 235264,
+          "proposed_lazy_total_encoding_values": 497408,
+          "proposed_lazy_extra_encoding_values": 235264,
+          "proposed_trial_code_write_bytes": 262144,
+          "proposed_accepted_trial_code_read_bytes": 26880,
+          "logical_header_and_sparse_bytes": 6642,
+          "proposed_single_row_source_trial_and_packet_bytes": 1290
+        }
+      ],
+      "argument_reservation": {
+        "argument_budget_bytes": 2097152,
+        "windows": 64,
+        "channels": 512,
+        "groups": 2,
+        "source_transform_fp32_additions": 1048576,
+        "source_range_values": 524288,
+        "limitations": "Conservative disjoint patches retained during preparation; one encoded source reused across panels. Scratch is declared, physical allocation/ports/DMA and persistent general-memory graph state are unproved.",
+        "argument_components": {
+          "disjoint_bf16_source": {
+            "offset": 0,
+            "bytes": 589824
+          },
+          "all_coordinate_codes": {
+            "offset": 589824,
+            "bytes": 524288
+          },
+          "source_steps": {
+            "offset": 1114112,
+            "bytes": 8192
+          },
+          "source_centers": {
+            "offset": 1122304,
+            "bytes": 4096
+          },
+          "current_w8_bank": {
+            "offset": 1126400,
+            "bytes": 32768
+          },
+          "current_weight_steps": {
+            "offset": 1159168,
+            "bytes": 512
+          },
+          "current_int16_weight_sums": {
+            "offset": 1159680,
+            "bytes": 256
+          },
+          "declared_transform_encoder_scratch": {
+            "offset": 1159936,
+            "bytes": 65536
+          },
+          "scalar_control": {
+            "offset": 1225472,
+            "bytes": 4096
+          },
+          "im2col_reserve": {
+            "offset": 1229568,
+            "bytes": 524288
+          },
+          "high_counts": {
+            "offset": 1753856,
+            "bytes": 2048
+          },
+          "high_indices": {
+            "offset": 1755904,
+            "bytes": 8192
+          },
+          "high_signs": {
+            "offset": 1764096,
+            "bytes": 8192
+          }
+        },
+        "argument_reserved_bytes": 1772288,
+        "capacity_fits": true,
+        "encoded_cache_logical_bytes": 555008,
+        "source_division_values": 1048576,
+        "sparse_capacity_entries": 8192,
+        "source_policy": "range-carry-t4-g1",
+        "frontend_scope": "Both historical DIV encodings are actually evaluated; no free shared normalizer or fused observer implementation."
+      },
+      "actual_cache_bytes": 555008,
+      "reader": {
+        "contexts": 128,
+        "rows": 8192,
+        "packet_read_bytes": 2157952,
+        "decoded_i32_scratch_bytes": 1024,
+        "sparse_entries_read": 1728
+      },
+      "result_panels": [
+        {
+          "state": "complete",
+          "mode": "early",
+          "collector_planes": 6,
+          "collector_arena_bytes": 196608,
+          "register_bytes": 1024,
+          "declared_provider_scratch_bytes": 4096,
+          "result_reserved_bytes": 201728,
+          "result_vector_reads": 4608,
+          "result_vector_writes": 4608,
+          "per_plane_vector_reads": [
+            384,
+            384,
+            384,
+            384,
+            1536,
+            1536
+          ],
+          "per_plane_vector_writes": [
+            384,
+            384,
+            384,
+            384,
+            1536,
+            1536
+          ],
+          "result_access_trace_sha256": "de40007eaf8b670a947afb6709e34c77d52b0c1e622916593e0e60f17bf75cac",
+          "provider_contexts": 32,
+          "provider_rows": 2048,
+          "k_fp32_additions": 0,
+          "inverse_fp32_additions": 425984,
+          "external_output_write_bytes": 131072,
+          "panel": 0,
+          "weight_contexts": 32,
+          "logical_weight_code_load_bytes": 1048576,
+          "logical_weight_scale_load_bytes": 16384,
+          "logical_weight_sum_load_bytes": 8192
+        },
+        {
+          "state": "complete",
+          "mode": "early",
+          "collector_planes": 6,
+          "collector_arena_bytes": 196608,
+          "register_bytes": 1024,
+          "declared_provider_scratch_bytes": 4096,
+          "result_reserved_bytes": 201728,
+          "result_vector_reads": 4608,
+          "result_vector_writes": 4608,
+          "per_plane_vector_reads": [
+            384,
+            384,
+            384,
+            384,
+            1536,
+            1536
+          ],
+          "per_plane_vector_writes": [
+            384,
+            384,
+            384,
+            384,
+            1536,
+            1536
+          ],
+          "result_access_trace_sha256": "de40007eaf8b670a947afb6709e34c77d52b0c1e622916593e0e60f17bf75cac",
+          "provider_contexts": 32,
+          "provider_rows": 2048,
+          "k_fp32_additions": 0,
+          "inverse_fp32_additions": 425984,
+          "external_output_write_bytes": 131072,
+          "panel": 128,
+          "weight_contexts": 32,
+          "logical_weight_code_load_bytes": 1048576,
+          "logical_weight_scale_load_bytes": 16384,
+          "logical_weight_sum_load_bytes": 8192
+        },
+        {
+          "state": "complete",
+          "mode": "early",
+          "collector_planes": 6,
+          "collector_arena_bytes": 196608,
+          "register_bytes": 1024,
+          "declared_provider_scratch_bytes": 4096,
+          "result_reserved_bytes": 201728,
+          "result_vector_reads": 4608,
+          "result_vector_writes": 4608,
+          "per_plane_vector_reads": [
+            384,
+            384,
+            384,
+            384,
+            1536,
+            1536
+          ],
+          "per_plane_vector_writes": [
+            384,
+            384,
+            384,
+            384,
+            1536,
+            1536
+          ],
+          "result_access_trace_sha256": "de40007eaf8b670a947afb6709e34c77d52b0c1e622916593e0e60f17bf75cac",
+          "provider_contexts": 32,
+          "provider_rows": 2048,
+          "k_fp32_additions": 0,
+          "inverse_fp32_additions": 425984,
+          "external_output_write_bytes": 131072,
+          "panel": 256,
+          "weight_contexts": 32,
+          "logical_weight_code_load_bytes": 1048576,
+          "logical_weight_scale_load_bytes": 16384,
+          "logical_weight_sum_load_bytes": 8192
+        },
+        {
+          "state": "complete",
+          "mode": "early",
+          "collector_planes": 6,
+          "collector_arena_bytes": 196608,
+          "register_bytes": 1024,
+          "declared_provider_scratch_bytes": 4096,
+          "result_reserved_bytes": 201728,
+          "result_vector_reads": 4608,
+          "result_vector_writes": 4608,
+          "per_plane_vector_reads": [
+            384,
+            384,
+            384,
+            384,
+            1536,
+            1536
+          ],
+          "per_plane_vector_writes": [
+            384,
+            384,
+            384,
+            384,
+            1536,
+            1536
+          ],
+          "result_access_trace_sha256": "de40007eaf8b670a947afb6709e34c77d52b0c1e622916593e0e60f17bf75cac",
+          "provider_contexts": 32,
+          "provider_rows": 2048,
+          "k_fp32_additions": 0,
+          "inverse_fp32_additions": 425984,
+          "external_output_write_bytes": 131072,
+          "panel": 384,
+          "weight_contexts": 32,
+          "logical_weight_code_load_bytes": 1048576,
+          "logical_weight_scale_load_bytes": 16384,
+          "logical_weight_sum_load_bytes": 8192
+        }
+      ],
+      "work": {
+        "low_array_vectors": 8192,
+        "sparse_high_vectors": 784,
+        "sparse_128_lane_steps": 1728,
+        "independent_dot_words_checked": 1048576,
+        "k_integer_additions": 0,
+        "k_fp32_additions": 0,
+        "inverse_fp32_additions": 1703936,
+        "source_scale_products": 1048576,
+        "weight_scale_products": 1048576,
+        "affine_correction_vectors": 7176,
+        "sumw_context_bytes": 32768,
+        "source_range_values": 524288,
+        "source_division_values": 1048576,
+        "range_rows": 2048,
+        "selected_fine_rows": 196
+      },
+      "weight_preparation": {
+        "local_weight_sse": 0.4683119664893707,
+        "common_weight_sse": 0.5415507499516664,
+        "identities": [
+          {
+            "codes": {
+              "dtype": "|i1",
+              "shape": [
+                16,
+                512,
+                512
+              ],
+              "sha256": "69d1bba6ee920db0089f9404f34fb01460d3a814ffc9d8f603b59c4f7690d2c0"
+            },
+            "steps": {
+              "dtype": "<f4",
+              "shape": [
+                2,
+                16,
+                512
+              ],
+              "sha256": "344d16db8a159dee9dc97de192ad49b17ae9bc8ff49739320e60a0be8d08039e"
+            }
+          },
+          {
+            "codes": {
+              "dtype": "|i1",
+              "shape": [
+                16,
+                512,
+                512
+              ],
+              "sha256": "7b161e578c20e693f9090c2ee612cb7e845615790b9224b4b726cc04e30afc1f"
+            },
+            "steps": {
+              "dtype": "<f4",
+              "shape": [
+                2,
+                16,
+                512
+              ],
+              "sha256": "867e2f3a9856cbf1b9faade865e96b830eea8c1d68e8ccd01ebab2ebaf759976"
+            }
+          }
+        ],
+        "historical_hashes_verified": true
+      },
+      "actual_sparse_entries": 432,
+      "fixed_sparse_capacity_entries": 8192,
+      "logical_rhs_sparse_row_read_bytes": 221184
+    }
+  ],
+  "limitations": [
+    "Same twelve frozen C512/O512 operators, not a new input or complete neural trajectory.",
+    "Original two DIV encodings and range-carry-t4-g1 selector are reused. Sparse slots have fixed worst-case capacity, not a new variable allocator.",
+    "Wide source and intermediate arrays are offline hash/inverse oracles outside modeled ARG/RESULT. They are never used to choose precision.",
+    "Native INT8 mode is proposed. Logical memory/context counts and CPU execution do not establish physical ports, hardware cycles or energy.",
+    "Final equality to the older Torch inverse is recorded separately from matching its source/integer/source-scaled boundaries and the new declared inverse graph."
+  ]
+}

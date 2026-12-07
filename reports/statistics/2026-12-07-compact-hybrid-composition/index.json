@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/compact-hybrid-audit-20261207/report.json",
+      "archive": "results/compact-hybrid-audit-20261207/report.json.gz",
+      "source_sha256": "5876cf8542becb8f14181ce5750c02b4fb0d589c6a8de5400db7b76f14203a14",
+      "payload_sha256": "5876cf8542becb8f14181ce5750c02b4fb0d589c6a8de5400db7b76f14203a14",
+      "archive_sha256": "3cdd458e238e2a1b3204fdd3a224a690e345666c8094a656cad61194173b4029",
+      "source_bytes": 163738,
+      "payload_bytes": 163738,
+      "archive_bytes": 22868,
+      "normalized_fields": []
+    },
+    {
+      "source": "results/compact-hybrid-early-full12-v2-20261207/report.json",
+      "archive": "results/compact-hybrid-early-full12-v2-20261207/report.json.gz",
+      "source_sha256": "95c8fcd29b0ce79a30095a84c732ffcf60d73bbc0292c027cffd3593ffa5dbc9",
+      "payload_sha256": "95c8fcd29b0ce79a30095a84c732ffcf60d73bbc0292c027cffd3593ffa5dbc9",
+      "archive_sha256": "99284a54a94f0eb0f5eda8f481cf6c9abb9ce3738328f4519f1905e50a65b889",
+      "source_bytes": 195759,
+      "payload_bytes": 195759,
+      "archive_bytes": 20279,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "4ad4d52890abe0122be3dc7f7be6986b05f173b9",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/compact-hybrid-early-full12-v3-20261207/report.json",
+      "archive": "results/compact-hybrid-early-full12-v3-20261207/report.json.gz",
+      "source_sha256": "8e68ba5aeca7dc9409889bf0e302ee3b32ae8f117fdb4974a7428db8c497ca7e",
+      "payload_sha256": "8e68ba5aeca7dc9409889bf0e302ee3b32ae8f117fdb4974a7428db8c497ca7e",
+      "archive_sha256": "d5d5ebed51155d6725bc72bc61b7033e557325fc25790314e30ccf9e80a0b773",
+      "source_bytes": 200107,
+      "payload_bytes": 200107,
+      "archive_bytes": 20861,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "25f49eebf9a5351f031fcd8d9a187e0f36250069",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/compact-hybrid-early-smoke-20261207/report.json",
+      "archive": "results/compact-hybrid-early-smoke-20261207/report.json.gz",
+      "source_sha256": "f8f176dc4474218ac9f6d20deddba9a024015c7360d8f9f21b0b77dc6f3befb4",
+      "payload_sha256": "f8f176dc4474218ac9f6d20deddba9a024015c7360d8f9f21b0b77dc6f3befb4",
+      "archive_sha256": "6113e79da6b284d263f91b051637481933e170fcbf68dfd98793a8d7bddc3dad",
+      "source_bytes": 19628,
+      "payload_bytes": 19628,
+      "archive_bytes": 5161,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "47966f41840856418ef6b9ee6035bd6a67c86250",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/compact-hybrid-late-full12-v3-20261207/report.json",
+      "archive": "results/compact-hybrid-late-full12-v3-20261207/report.json.gz",
+      "source_sha256": "fa6623de25803102064b093990608de197b22fcfa590697aad2e45d536d09c1f",
+      "payload_sha256": "fa6623de25803102064b093990608de197b22fcfa590697aad2e45d536d09c1f",
+      "archive_sha256": "0ad11821359d422d91b29192b05370df36db2429531b1e8ce046141e1fb9a69e",
+      "source_bytes": 201869,
+      "payload_bytes": 201869,
+      "archive_bytes": 20094,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "25f49eebf9a5351f031fcd8d9a187e0f36250069",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/compact-hybrid-late-smoke-20261207/report.json",
+      "archive": "results/compact-hybrid-late-smoke-20261207/report.json.gz",
+      "source_sha256": "a7417552b798eb05488eb0e1e65934ae6694f447e3685fdad1fa0dd55cae4bfc",
+      "payload_sha256": "a7417552b798eb05488eb0e1e65934ae6694f447e3685fdad1fa0dd55cae4bfc",
+      "archive_sha256": "354e0484006705ddd0c43275765429e7c6705a05f8b1fee70c601799ba803448",
+      "source_bytes": 19777,
+      "payload_bytes": 19777,
+      "archive_bytes": 5107,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "47966f41840856418ef6b9ee6035bd6a67c86250",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/compact-hybrid-verification-20261207/report.json",
+      "archive": "results/compact-hybrid-verification-20261207/report.json.gz",
+      "source_sha256": "66c901a697bbc9e6b20245f1bcb58e2929ded82f12e15036bf8bc25aca74036b",
+      "payload_sha256": "66c901a697bbc9e6b20245f1bcb58e2929ded82f12e15036bf8bc25aca74036b",
+      "archive_sha256": "9b67592774c16910d09970f1cabaa90fa389e4158b3472303567b5dbfaf74f94",
+      "source_bytes": 3892,
+      "payload_bytes": 3892,
+      "archive_bytes": 1255,
+      "normalized_fields": []
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

@@ -1,0 +1,8 @@
+{"capture": 0, "layer": "up_blocks.2.1.conv1", "old_final_match": false, "cache_bytes": 555008, "sparse_entries": 432, "output_hash": "79b67ba06d82df30a8746b209c846bc9bd96ef0d33911c61f217c19dd3128762"}
+Traceback (most recent call last):
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/probe_compact_hybrid_receiver.py", line 284, in <module>
+    main()
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/probe_compact_hybrid_receiver.py", line 178, in main
+    assert value == control["groups"][g][key], (op["layer"], g, key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('up_blocks.2.1.conv2', 0, 'source_steps')

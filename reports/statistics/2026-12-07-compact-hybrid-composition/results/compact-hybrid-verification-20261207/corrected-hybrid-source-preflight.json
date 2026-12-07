@@ -1,0 +1,78 @@
+{
+  "status": "complete",
+  "operators": [
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.1.conv1",
+      "source_groups_verified": 2,
+      "cache_bytes": 555008
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.1.conv2",
+      "source_groups_verified": 2,
+      "cache_bytes": 555008
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.2.conv1",
+      "source_groups_verified": 2,
+      "cache_bytes": 555008
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.2.conv2",
+      "source_groups_verified": 2,
+      "cache_bytes": 555008
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.3.conv1",
+      "source_groups_verified": 2,
+      "cache_bytes": 555008
+    },
+    {
+      "capture": 0,
+      "layer": "up_blocks.2.3.conv2",
+      "source_groups_verified": 2,
+      "cache_bytes": 555008
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.1.conv1",
+      "source_groups_verified": 2,
+      "cache_bytes": 555008
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.1.conv2",
+      "source_groups_verified": 2,
+      "cache_bytes": 555008
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.2.conv1",
+      "source_groups_verified": 2,
+      "cache_bytes": 555008
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.2.conv2",
+      "source_groups_verified": 2,
+      "cache_bytes": 555008
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.3.conv1",
+      "source_groups_verified": 2,
+      "cache_bytes": 555008
+    },
+    {
+      "capture": 1,
+      "layer": "up_blocks.2.3.conv2",
+      "source_groups_verified": 2,
+      "cache_bytes": 555008
+    }
+  ],
+  "scope": "Actual corrected compact source matches all original selected codes/steps/centers/refinement masks/statistics; no receiving or network run."
+}
