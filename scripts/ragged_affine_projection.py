@@ -121,7 +121,11 @@ def project(values, weights, *, bits, arithmetic="reference", mean="none"):
     observer_work = {}
     for first_m in range(0, rows, 128):
         valid_m = min(128, rows - first_m)
-        host_m = ceil(valid_m / 16) * 16 if values.device.type == "cuda" else valid_m
+        host_m = (
+            max(32, ceil(valid_m / 16) * 16)
+            if values.device.type == "cuda"
+            else valid_m
+        )
         for group, banks in enumerate(weights.groups):
             valid_k = min(256, weights.reduction - group * 256)
             chunk = np.zeros((1, host_m, 256), np.float32)
