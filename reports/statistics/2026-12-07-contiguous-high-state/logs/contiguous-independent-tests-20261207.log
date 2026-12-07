@@ -1,0 +1,4 @@
+{"phase": "before", "status": ["VmHWM:\t   12032 kB", "VmRSS:\t   12032 kB"], "memory_max": "209715200", "memory_peak": "6082560", "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"}
+..........                                                               [100%]
+10 passed in 0.24s
+{"phase": "after", "status": ["VmHWM:\t   55516 kB", "VmRSS:\t   55516 kB"], "memory_max": "209715200", "memory_peak": "36708352", "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"}
