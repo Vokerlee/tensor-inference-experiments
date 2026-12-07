@@ -1,0 +1,18 @@
+{
+  "kind": "transcribed tool results, not raw test stdout",
+  "tests": {
+    "result": "29 passed in0.33s",
+    "exit_code": 0,
+    "memory_max": "150M",
+    "swap_max": 0
+  },
+  "probe": {
+    "exit_code": 0,
+    "memory_max": "200M",
+    "swap_max": 0,
+    "cpu_quota": "100%",
+    "threads": 1,
+    "torch_imported": false
+  },
+  "source_commit": "7fab8c0f73f8850a3d2bc4a8278df7b92ecede90"
+}
