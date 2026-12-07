@@ -10,11 +10,13 @@ from bounded_projection_refinement import weight_bank
 from ltx_projection_quality import MODE_BITS, projection
 from post_affine_control import encode as encode8
 from unsigned_affine9 import encode as encode9
+from fp32_affine_range import encode as encode_fp32
 
 
 @pytest.mark.parametrize("base_mode", ("a8w8", "a9w8", "d4d-m9d8w8"))
+@pytest.mark.parametrize("range_arithmetic", ("reference", "fp32"))
 def test_folded_multi_group_projection_matches_dense_reference_and_actual_dot_calls(
-    base_mode, monkeypatch
+    base_mode, range_arithmetic, monkeypatch
 ):
     if not torch.cuda.is_available():
         pytest.skip("CUDA unavailable")
@@ -24,6 +26,9 @@ def test_folded_multi_group_projection_matches_dense_reference_and_actual_dot_ca
         (rng.standard_normal((2, 128, 512)) + 2).astype(np.float32)
     ).to("cuda", torch.bfloat16)
     values[:, -1] = 0
+    values[0, 0, :256] = (
+        torch.arange(256, device="cuda", dtype=torch.float32) - 127.5
+    ).to(torch.bfloat16)
     weights = torch.from_numpy(rng.standard_normal((256, 512)).astype(np.float32)).to(
         "cuda", torch.bfloat16
     )
@@ -41,7 +46,12 @@ def test_folded_multi_group_projection_matches_dense_reference_and_actual_dot_ca
     with monkeypatch.context() as patch:
         patch.setattr(torch, "_int_mm", recorded)
         actual, record = projection(
-            values, weights, bias, mode=base_mode + "-floating-mean"
+            values,
+            weights,
+            bias,
+            mode=base_mode
+            + ("-fp32" if range_arithmetic == "fp32" else "")
+            + "-floating-mean",
         )
     raw = values.float().cpu().numpy()
     transformed = base_mode.startswith("d4d-")
@@ -53,9 +63,12 @@ def test_folded_multi_group_projection_matches_dense_reference_and_actual_dot_ca
     for group in range(2):
         for coordinate, width in enumerate(bits):
             chunk = raw[coordinate : coordinate + 1, :, group * 256 : (group + 1) * 256]
-            source = (
-                encode9(chunk) if width == 9 else encode8(chunk, mode="zero-point8")
-            )
+            if range_arithmetic == "fp32":
+                source = encode_fp32(chunk, bits=width)[0]
+            elif width == 9:
+                source = encode9(chunk)
+            else:
+                source = encode8(chunk, mode="zero-point8")
             codes = source.codes[0].astype(np.int64) - (128 if width == 9 else 0)
             offset = (
                 chunk.mean(-1, dtype=np.float32)[0]
@@ -85,7 +98,12 @@ def test_folded_multi_group_projection_matches_dense_reference_and_actual_dot_ca
         expected = np.stack((expected[0] - delta, expected[0] + delta))
     expected += bias.float().cpu().numpy()[None, None]
     assert torch.equal(actual.cpu(), torch.from_numpy(expected).to(torch.bfloat16))
-    assert record["source_payload_sha256"] == baseline["source_payload_sha256"]
+    if range_arithmetic == "reference":
+        assert record["source_payload_sha256"] == baseline["source_payload_sha256"]
+    else:
+        assert record["range_observer_work"]["runtime_fp64_operations"] == 0
+        assert record["range_observer_work"]["observed_values"] == values.numel()
+    assert record["source_range_arithmetic"] == range_arithmetic
     assert record["weight_grid_sha256"] == baseline["weight_grid_sha256"]
     expected_low = 4 * (1 if bits[0] == bits[1] else 2)
     expected_high = 4 * (
