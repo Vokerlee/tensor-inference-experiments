@@ -30,10 +30,42 @@ from experiment_evidence import save_report, source_provenance
 from post_control_geometry import geometry
 
 ROOT = Path(__file__).resolve().parents[1]
+NORMALIZED_MODES = {"normalized8": 0, "normalized9-s4": 4, "normalized9-s8": 8}
+
+
+def check_normalized_frontend(stripe, rows):
+    """Independent count/identity schema, without importing the source encoder.
+
+    Hash-only identities do not recover actual scales, reciprocal values or
+    source codes. The separate frozen-source audit checks their arithmetic.
+    """
+    size = rows * 256
+    expected = dict(
+        current_range_values=size,
+        reciprocal_values=rows,
+        fp32_normalization_products=size,
+        normalized_fp32_bit_decoded_values=size,
+        integer_query_values=2 * size,
+        actual_carrier_container_bytes=2 * size,
+        proposed_packed_carrier_bytes=352 * rows,
+        reference_normalized_array_bytes=4 * size,
+        reference_candidate_code_bytes=8 * size,
+        source_rows=rows,
+    )
+    for key, value in expected.items():
+        assert stripe["frontend"][key] == value, key
+    for key in ("coarse_scales", "reciprocals"):
+        assert stripe[key]["dtype"] == np.dtype(np.float32).str
+        assert stripe[key]["shape"] == stripe["steps"]["shape"]
+    return {
+        key: value for key, value in expected.items() if key != "current_range_values"
+    }
 
 
 def check_layer(row, mode, batch_size):
     service = mode in SERVICE_MODES
+    normalized = mode in NORMALIZED_MODES
+    threshold = NORMALIZED_MODES[mode] if normalized else 8 if service else None
     layout = geometry(row)
     channels, height, width = layout.channels, layout.height, layout.width
     assert row["source_mode"] == mode
@@ -61,6 +93,8 @@ def check_layer(row, mode, batch_size):
         tuple(p) for batch in row["source_batches"] for p in batch["locations_yx"]
     ] == locations
     refined = entries = actual_values = headers = 0
+    frontend = {}
+    reference_headers = 0
     for batch in row["source_batches"]:
         count = len(batch["locations_yx"])
         assert 1 <= count <= batch_size and batch["source_placement"] == "consumer"
@@ -76,17 +110,32 @@ def check_layer(row, mode, batch_size):
             assert stripe["steps"]["shape"] == [16, 4 * count]
             size = 16 * 4 * count * 256
             assert stripe["current_range_values"] == size
-            factor = 1 if mode == "zero-point8" else 2
+            factor = 1 if mode == "zero-point8" or normalized else 2
             assert stripe["actual_encoding_values"] == factor * size
             actual_values += factor * size
             header_bytes = (
-                16 * 4 * count * (5 if mode == "zero-point8" or service else 4)
+                16
+                * 4
+                * count
+                * (
+                    5
+                    if mode == "zero-point8"
+                    or service
+                    or (normalized and threshold > 0)
+                    else 4
+                )
             )
             assert stripe["source_header_logical_bytes"] == header_bytes
             assert stripe["source_header_reference_bytes"] == 16 * 4 * count * (
-                6 if mode == "zero-point8" else 5 if service else 4
+                6 if mode == "zero-point8" else 5 if service or normalized else 4
             )
+            reference_headers += stripe["source_header_reference_bytes"]
             headers += header_bytes
+            if normalized:
+                for key, value in check_normalized_frontend(
+                    stripe, 16 * 4 * count
+                ).items():
+                    frontend[key] = frontend.get(key, 0) + value
             if mode == "zero-point8":
                 assert stripe["centers"]["dtype"] == np.dtype(np.int16).str and stripe[
                     "centers"
@@ -97,14 +146,16 @@ def check_layer(row, mode, batch_size):
                 ).str and stripe["precision"]["shape"] == [16, 4 * count]
                 s = stripe["selection"]
                 assert (
-                    s["threshold"] == (8 if service else int(mode[-1]))
+                    s["threshold"]
+                    == (threshold if service or normalized else int(mode[-1]))
                     and s["total_rows"] == 16 * 4 * count
                 )
                 assert 0 <= s["refined_rows"] <= s["total_rows"]
                 assert (
                     s["refined_rows"]
                     <= s["sparse_high_entries"]
-                    <= (8 if service else int(mode[-1])) * s["refined_rows"]
+                    <= (threshold if service or normalized else int(mode[-1]))
+                    * s["refined_rows"]
                 )
                 assert s["offline_encoding_values"] == 2 * size
                 assert s["proposed_lazy_fine_encoding_values"] == size
@@ -113,7 +164,8 @@ def check_layer(row, mode, batch_size):
                     == (s["total_rows"] - s["refined_rows"]) * 256
                 )
                 assert stripe["source_sparse_count_and_entry_bytes"] == 2 * (
-                    (0 if service else s["refined_rows"]) + s["sparse_high_entries"]
+                    (0 if service or normalized else s["refined_rows"])
+                    + s["sparse_high_entries"]
                 )
                 refined += s["refined_rows"]
                 entries += s["sparse_high_entries"]
@@ -122,6 +174,10 @@ def check_layer(row, mode, batch_size):
     assert work["actual_encoding_values"] == actual_values
     assert work["current_range_values"] == 16 * windows * channels
     assert work["source_header_logical_bytes"] == headers
+    if normalized:
+        assert work["source_header_reference_bytes"] == reference_headers
+        for key, value in frontend.items():
+            assert work[key] == value, key
     if mode == "zero-point8":
         assert 0 <= work["correction_vectors"] <= contexts
         assert work["padded_correction_components"] == 128 * work["correction_vectors"]
@@ -148,7 +204,7 @@ def check_layer(row, mode, batch_size):
         assert work["padded_vector_correction_steps"] == entries * panels
         assert work["rhs_row_read_bytes"] == 128 * entries * panels
         assert work["source_sparse_count_and_entry_bytes"] == 2 * (
-            (0 if service else refined) + entries
+            (0 if service or normalized else refined) + entries
         )
     return contexts
 
@@ -159,6 +215,11 @@ def check_row_trace(path, case):
     assert digest(arrays_path) == trace["arrays_sha256"]
     assert [r["layer"] for r in trace["layers"]] == [r["layer"] for r in case["layers"]]
     checked = 0
+    threshold = (
+        NORMALIZED_MODES[case["mode"]]
+        if case["mode"] in NORMALIZED_MODES
+        else int(case["mode"][-1])
+    )
     keys = set()
     with np.load(arrays_path, allow_pickle=False) as arrays:
         for indexed, layer in zip(trace["layers"], case["layers"], strict=True):
@@ -188,7 +249,7 @@ def check_row_trace(path, case):
                 )
                 assert np.all(candidate <= 256) and np.all(live <= 1)
                 expected = np.where(
-                    (candidate > 0) & (candidate <= int(case["mode"][-1])), candidate, 0
+                    (candidate > 0) & (candidate <= threshold), candidate, 0
                 )
                 np.testing.assert_array_equal(selected, expected)
                 assert np.all((selected > 0) <= live)
@@ -276,6 +337,12 @@ def audit(path, root=ROOT):
         mode in BINARY_MODES for mode in binary_policies
     )
     expected_modes.extend(binary_policies)
+    normalized_policies = source["settings"].get("normalized_policies", [])
+    assert len(set(normalized_policies)) == len(normalized_policies) and all(
+        mode in NORMALIZED_MODES for mode in normalized_policies
+    )
+    assert not normalized_policies or source["settings"].get("record_rows") is True
+    expected_modes.extend(normalized_policies)
     assert [c["mode"] for c in source["cases"]] == expected_modes
     scope = json.loads((root / source["scope_report"]).read_text())
     operator_scope = source["settings"].get("operator_scope", "ordinary-c512")
@@ -356,8 +423,9 @@ def audit(path, root=ROOT):
                     )
             if case["mode"] in SERVICE_MODES:
                 trace_rows += check_service_case(path, case)
-            if source["settings"].get("record_rows") and case["mode"].startswith(
-                "adaptive9-"
+            if source["settings"].get("record_rows") and (
+                case["mode"].startswith("adaptive9-")
+                or case["mode"] in NORMALIZED_MODES
             ):
                 trace_rows += check_row_trace(path, case)
         assert (
