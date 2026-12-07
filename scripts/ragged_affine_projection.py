@@ -93,7 +93,9 @@ def valid_mean_source(values, source, valid_k, *, device):
 
 
 @torch.inference_mode()
-def project(values, weights, *, bits, arithmetic="reference", mean="none"):
+def project(
+    values, weights, *, bits, arithmetic="reference", mean="none", receiver=None
+):
     if (
         values.ndim != 2
         or min(values.shape) < 1
@@ -104,6 +106,7 @@ def project(values, weights, *, bits, arithmetic="reference", mean="none"):
         or arithmetic not in ("reference", "fp32")
         or mean not in ("none", "padded", "valid")
         or (bits is None and (arithmetic != "reference" or mean != "none"))
+        or (receiver is not None and bits != 9)
     ):
         raise ValueError(
             "matching M/K FP32/BF16 inputs and declared source path required"
@@ -169,6 +172,10 @@ def project(values, weights, *, bits, arithmetic="reference", mean="none"):
                     )
                     contribution = prepared @ columns
                     contribution.mul_(torch.from_numpy(scales).to(values.device)[None])
+                elif receiver is not None:
+                    contribution = receiver(
+                        prepared, bank, scales, valid_k=valid_k, valid_rows=valid_m
+                    )[1]
                 else:
                     contribution = (affine_product if mean == "none" else mean_product)(
                         prepared, bank, scales
@@ -182,7 +189,7 @@ def project(values, weights, *, bits, arithmetic="reference", mean="none"):
     output = output[:, : weights.columns]
     if weights.bias is not None:
         output.add_(torch.from_numpy(weights.bias).to(values.device)[None])
-    return output, dict(
+    record = dict(
         bits=bits,
         arithmetic=arithmetic,
         mean=mean,
@@ -213,3 +220,15 @@ def project(values, weights, *, bits, arithmetic="reference", mean="none"):
         observer_work=observer_work or None,
         native_output_store_performed=False,
     )
+    if receiver is not None:
+        work = receiver.report()
+        record.update(
+            receiver_work=work,
+            host_low_dot_calls=work["products"]["host_low_dot_calls"],
+            host_high_dot_calls=work["products"]["host_high_dot_calls"],
+            host_low_dot_row_vectors=work["products"]["host_low_dot_rows"],
+            host_high_dot_row_vectors=work["products"]["host_high_dot_rows"],
+            logical_low_dot_row_vectors=work["products"]["logical_low_array_vectors"],
+            logical_high_dot_row_vectors=work["products"]["logical_high_array_vectors"],
+        )
+    return output, record
