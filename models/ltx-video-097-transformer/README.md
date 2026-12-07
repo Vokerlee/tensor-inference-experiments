@@ -163,3 +163,15 @@ Attention outputs are bit-identical to the old shared policy for these calls.
 An independent audit matches every new output/product chain/metric/counter;
 FP32 array-port compatibility, resident/streamed corrections and full-task
 quality remain the next gates.
+
+## Exact FP32 correction retirement — 7 December
+
+The [FP32 port replay](../../reports/2026-12-07-fp32-retirement.md) preserves
+every previous twelve-call record, including all partial/final hashes, six
+old baselines, source fields, BF16/native/gate metrics and service counts.
+The live correction path consumes and scales FP32 directly; I32 hashes are
+offline diagnostics. Under the bounded K256 query contract, integer-valued
+FP32 LOW, sparse HIGH and center*SUMW remain exactly representable. A correct
+I8 LOW dot and canonical zero are explicit assumptions; neither native FP8
+nor photonic arithmetic is certified by this numerical replay. The FFN
+quality/work tradeoff and unpriced buffer/port/physical-energy limits remain.

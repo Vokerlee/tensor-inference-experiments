@@ -388,3 +388,15 @@ local errors, so it is not measured equal-task energy. Independent numerical
 audits cover all new outputs/chains and work, not physical throughput or
 deployment. Revisit after FP32 output-port compatibility, complete correction
 service/arena accounting and full-task quality validation.
+
+## FP32 output compatibility is conditional arithmetic — 2026-12-07
+
+The [FP32 correction replay](2026-12-07-fp32-retirement.md) closes the
+numerical port-type gate for bounded exact I8 LOW products. It does not
+establish that an FP8 or analog core produces those values, that every custom
+device follows RNE binary32 arithmetic, or that FP32 correction is cheaper
+than I32 hardware. Canonical positive LOW zero and K256/full-query bounds
+are checked. Full-K16384 integer merging would violate the proof domain.
+All previous quality/work limitations remain; capacity-saving feedback-state
+controls require separate lossy-recurrence measurements and strong prior-art
+comparison, rather than inheriting this lossless guarantee.
