@@ -14,6 +14,7 @@ import torch
 from cuda_affine_group import prepare, product
 from post_affine_control import encode as encode8
 from unsigned_affine9 import encode as encode9
+from fp32_affine_range import encode as encode_fp32
 
 
 @dataclass(frozen=True)
@@ -23,6 +24,8 @@ class Coordinates:
     devices: tuple
     reconstruction: np.ndarray
     hash_layout: str
+    arithmetic: str = "reference"
+    observer_work: dict | None = None
 
     @property
     def low_calls(self):
@@ -58,9 +61,10 @@ class Coordinates:
         return values[0] if len(values) == 1 else torch.cat(values)
 
 
-def encode(values, bitwidths, *, device):
+def encode(values, bitwidths, *, device, arithmetic="reference"):
     if (
-        values.dtype != np.float32
+        arithmetic not in ("reference", "fp32")
+        or values.dtype != np.float32
         or values.ndim != 3
         or values.shape[0] != 2
         or not 1 <= values.shape[1] <= 128
@@ -73,7 +77,15 @@ def encode(values, bitwidths, *, device):
             "two M1..128/K256 FP32 coordinates and explicit 8/9 bits required"
         )
 
+    observer_work = {}
+
     def quantize(chunk, bits):
+        if arithmetic == "fp32":
+            source, work = encode_fp32(chunk, bits=bits)
+            for name, value in work.items():
+                if type(value) is int:
+                    observer_work[name] = observer_work.get(name, 0) + value
+            return source
         return encode9(chunk) if bits == 9 else encode8(chunk, mode="zero-point8")
 
     if bitwidths[0] == bitwidths[1]:
@@ -97,4 +109,12 @@ def encode(values, bitwidths, *, device):
         devices = tuple(prepare(item, device=device) for item in encodings)
         layout = "separate-coordinate-v1"
     reconstructed = np.concatenate([item.reconstructed() for item in encodings])
-    return Coordinates(bitwidths, encodings, devices, reconstructed, layout)
+    return Coordinates(
+        bitwidths,
+        encodings,
+        devices,
+        reconstructed,
+        layout,
+        arithmetic,
+        observer_work or None,
+    )

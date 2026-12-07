@@ -45,6 +45,7 @@ SOURCES = (
     "current_mean_correction.py",
     "floating_mean_bypass.py",
     "folded_coordinate_sources.py",
+    "fp32_affine_range.py",
     "bounded_projection_refinement.py",
     "high_fifo_reference.py",
     "binary_high_state.py",
@@ -127,6 +128,20 @@ def replay_step(args):
             }
         for name in ("floating_mean_bypass.py", "cuda_affine_group.py"):
             assert folded_gate["source_sha256"][name] == digest(ROOT / "scripts" / name)
+    if any("-fp32-" in mode for mode in args.projection_modes):
+        if args.fp32_range_receiver is None:
+            raise ValueError("a successful FP32-range receiver gate is required")
+        range_gate = json.loads(args.fp32_range_receiver.read_text())
+        assert range_gate["status"] == "complete" and len(range_gate["calls"]) == 12
+        assert range_gate["native_parent_sha256"] == digest(args.parent / "report.json")
+        assert range_gate["receiver_sha256"] == gate["receiver_sha256"]
+        assert all(
+            row["all_four_reference_paths_match_existing_cuda_bytes"]
+            for row in range_gate["calls"]
+        )
+        assert range_gate["source_sha256"]["fp32_affine_range.py"] == digest(
+            ROOT / "scripts/fp32_affine_range.py"
+        )
     checkpoint = local_checkpoint(REPOSITORY, REVISION, args.checkpoint)
     installed = {}
     for label, cls in (
@@ -155,6 +170,9 @@ def replay_step(args):
         completed_blocks=[],
         interventions=[],
         cuda_receiver_sha256=digest(args.cuda_receiver) if args.cuda_receiver else None,
+        fp32_range_receiver_sha256=digest(args.fp32_range_receiver)
+        if args.fp32_range_receiver
+        else None,
         mean_receiver_sha256=digest(args.mean_receiver) if args.mean_receiver else None,
         folded_receiver_sha256=digest(args.folded_receiver)
         if args.folded_receiver
@@ -419,6 +437,7 @@ def main():
     parser.add_argument("--projection-reference", type=Path)
     parser.add_argument("--mean-receiver", type=Path)
     parser.add_argument("--folded-receiver", type=Path)
+    parser.add_argument("--fp32-range-receiver", type=Path)
     parser.add_argument(
         "--projection-modes",
         nargs="+",
@@ -431,6 +450,9 @@ def main():
             "a8w8-floating-mean",
             "a9w8-floating-mean",
             "d4d-m9d8w8-floating-mean",
+            "a8w8-fp32-floating-mean",
+            "a9w8-fp32-floating-mean",
+            "d4d-m9d8w8-fp32-floating-mean",
             "d4d-w8",
             "d4d-a8w8",
             "d4d-a9w8",
