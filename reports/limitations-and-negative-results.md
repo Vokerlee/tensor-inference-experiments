@@ -181,3 +181,17 @@ Do not inherit old network accuracy or assume approximate hardware reciprocals
 are equivalent. A fresh complete trajectory and charged physical source/port/
 correction evaluation remain necessary; binary-grid quality losses do not
 invalidate source sharing itself.
+
+## Shared normalization is a component, not a free precision control — 2026-12-07
+
+The [complete128px pilot](2026-12-07-normalized-decoder-pilot.md) shows a small
+quality loss and slightly more corrections than old divided S4/S8, while paying
+one normalization instead of two independent encodings. It still retains both
+integer query arrays and pays conversion, headers and W-row reads. Matched
+normalized8 intentionally prepares the unused fine query; it is not an optimal
+fixed8 implementation. Raw and image metrics can rank modes differently.
+
+The larger comparison was terminated by the live4GiB Windows-space guard during
+S4. Its incomplete evidence is retained, with no final256px adaptive conclusion.
+Neither the pilot nor source operation counts establish physical pipeline
+packing, SUMW/cache equivalence, accelerator throughput, energy or novelty.
