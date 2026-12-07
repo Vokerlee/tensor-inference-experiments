@@ -1240,3 +1240,18 @@ controls; do not present either as the dissertation contribution by itself.
 All modes retain the fixed LOW-array output traffic. Full-K affine SUMW needs
 INT32, so halving its context count does not halve bytes. Encoders, sparse/
 offset work, physical buffers, memory ports and total energy remain separate.
+
+## Raw LOW partial-vector widths — 2026-12-07
+
+The [streaming width inventory](../../reports/2026-12-07-convolution-low-partial-widths.md)
+observes98,304 N128 LOW-product frames per control across the same twelve frozen
+C512/O512 cases. With local affine8/local-W8, only0.9481% fit INT16; most need
+17–19 signed bits. INT16/INT24 plus1B per-row tags saves only0.0556% versus fixed24
+before physical costs, and independent64B row alignment makes it16.35% larger.
+Source common-power-of-two factors provide no narrowing on these rows.
+
+All prior outputs, work and metrics reproduce. Other quantizers can have more
+narrow LOW products while substantially worsening receiving error; keep that
+quality change separate from lossless storage. Widths are measured before HIGH,
+affine offsets, scales and inverse/K retirement. No fixed512B array-port saving,
+new network trajectory, or universal transformer/convolution distinction follows.

@@ -227,3 +227,19 @@ separate effect. Baseline hashes and independent integer dots pass, while a
 first missing-bias attempt remains explicitly archived as failed. The reference
 materializes planes and does not establish a realizable ARG/RESULT schedule.
 Fixed512B-per-LOW-vector egress and INT32 full-K SUMW bytes remain paid.
+
+## INT16 frame frequency is insufficient for these convolution partials — 2026-12-07
+
+The [raw LOW-product inventory](2026-12-07-convolution-low-partial-widths.md)
+finds0.9481% INT16-fit N128 frames under the strong local affine8 convolution
+control. One-byte-tag INT16/INT24 saves only0.0556% versus fixed24 logically;
+independent64B row alignment instead costs16.35% more. Even the poorer-quality
+commonSym8 control loses to fixed24 under that aligned layout. Narrower codes
+caused by a different quantizer do not establish equal-quality compression.
+
+Do not inherit partial-width benefits from earlier small projection samples.
+Raw LOW dots are not scaled FP32 feedback, and arbitrary per-lane weight scales
+need a receiving metadata contract. All sampled frames fit20bits, but fixed20
+has no all-input guarantee. Revisit only with a justified storage lifetime/
+layout, paid overflow handling and net benefit against fixed24 or accumulation
+that avoids partial storage. The existing fixed512B output interface is unchanged.
