@@ -272,7 +272,9 @@ def replay_step(args):
             for mode in args.projection_modes:
                 current_blocks = []
                 projections = []
-                with override_projections(model, mode, projections):
+                with override_projections(
+                    model, mode, projections, guidance_scale=settings["guidance_scale"]
+                ):
                     modified_noise, modified_guided, modified_latent = predict()
                 assert current_blocks == list(range(config["num_layers"]))
                 assert len(projections) == 2 * config["num_layers"]
@@ -328,7 +330,10 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--cuda-receiver", type=Path)
     parser.add_argument(
-        "--projection-modes", nargs="+", choices=("w8", "a8w8", "a9w8"), default=[]
+        "--projection-modes",
+        nargs="+",
+        choices=("w8", "a8w8", "a9w8", "d4d-w8", "d4d-a8w8", "d4d-a9w8"),
+        default=[],
     )
     args = parser.parse_args()
     if len(args.projection_modes) != len(set(args.projection_modes)):
