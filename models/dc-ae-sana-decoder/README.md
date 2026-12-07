@@ -1170,3 +1170,22 @@ exactly; three saved-evidence audits and130 affected tests pass.
 Retain the source-sharing component and selected-grid metadata, but do not
 promote this binary policy as the leading quality/work combination. Test source
 sharing independently of binary-scale coarsening before more format sweeps.
+
+## Shared arbitrary-scale normalization — 2026-12-07
+
+The [48-operator receiving gate](../../reports/2026-12-07-shared-normalization.md)
+keeps arbitrary current scales and shares one FP32 reciprocal/multiply stage
+through the existing round-to-odd carrier. Both direct matched queries and all
+new receiving outputs reconstruct independently;63 affected tests pass.
+
+Pooled error stays close to old divided S4/S8, with0.93%/0.57% more sparse work.
+Only23/48 S4 and24/48 S8 operator errors improve. Coarse codes differ in3013
+positions; the fine grid/normalization change affects2218237 code positions.
+Similar error does not permit reusing old complete-network quality or bits.
+
+The new source pays one FP32 product per value, a scalar reciprocal per row,
+carrier conversion and two integer queries. It is not the cheaper bit-only
+binary source, nor a physical packed pipeline. The frozen graph sums K groups
+before inverse transformation; a fresh complete early-inverse decoder run with
+strong affine/hybrid controls is still required. Retain the component without
+claiming standalone format/rounding novelty or whole-system energy savings.
