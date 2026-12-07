@@ -202,3 +202,18 @@ updates reused across output panels. All matrix vectors, sparse weight-row reads
 and the original affine-center correction remain. The FP32/mean trajectory also
 repeats exactly, using its unchanged floating-offset path and gaining zero from
 this integer fusion. These are service counts, not measured energy savings.
+
+## Current-source byte windows — 8 December
+
+The [exact-window study](../../reports/2026-12-08-affine9-byte-windows.md)
+executes current-zero-point/middle windows without changing the existing A9
+grid. Both complete ordinary and FP32-range/valid-mean trajectories preserve
+all historical projection/source identities and final latents. No decoder or
+new prompt is run; the earlier decoded-output population remains one example.
+
+Against a separately executed stronger binary16 control, ordinary header8
+reduces total LOW+HIGH vectors by12.87% and sparse W-row reads by4.10%.
+Compared with the older binary4 control, however, sparse W-row reads rise
+from2.73M to19.11M. Counter, sign, retention and port costs remain explicit.
+The conditional gain is not a measured energy reduction, and the final-FFN
+coverage remains16.964% of denoiser MACs/3.2123% of cold-request MACs.
