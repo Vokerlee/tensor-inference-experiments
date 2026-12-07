@@ -7,7 +7,7 @@ claim follows from latent differences. All runtime variants are fixed controls.
 """
 
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from functools import partial
 import json
 from pathlib import Path
@@ -174,9 +174,12 @@ def main():
     parser.add_argument("--sparse-limit", type=int, choices=(0, 1, 2, 4, 8, 16, 32, 64))
     parser.add_argument("--byte-window-family", choices=("binary", "middle", "header"))
     parser.add_argument("--packet-accounting", action="store_true")
+    parser.add_argument("--packet-full-sweep", action="store_true")
     parser.add_argument("--dense-evidence", type=Path)
     parser.add_argument("--fuse-integer-center", action="store_true")
     args = parser.parse_args()
+    if args.packet_full_sweep and not args.packet_accounting:
+        parser.error("full packet threshold/layout capture requires packet accounting")
     if args.packet_accounting and (
         args.byte_window_family != "header" or args.sparse_limit != 8
     ):
@@ -222,6 +225,8 @@ def main():
             "byte_window_packet_evidence.py",
             "integer_bitstream.py",
         )
+    if args.packet_full_sweep:
+        sources = (*sources, "packet_layout_capture.py")
     provenance = source_provenance(ROOT, sources)
     parent = json.loads((args.capture / "report.json").read_text())
     assert (
@@ -332,14 +337,24 @@ def main():
             weights.append(prepare_weights(original))
         for mode in args.modes:
             records = []
-            with replacement_projections(
-                blocks,
-                weights,
-                mode,
-                records,
-                sparse_limit=args.sparse_limit,
-                fuse_integer_center=args.fuse_integer_center,
-                receiver_factory=receiver_factory,
+            layouts = None
+            capture_context = nullcontext(receiver_factory)
+            if args.packet_full_sweep:
+                from packet_layout_capture import capture
+
+                layouts = args.output / f"{mode}-packet-layouts.jsonl.gz"
+                capture_context = capture(layouts)
+            with (
+                capture_context as factory,
+                replacement_projections(
+                    blocks,
+                    weights,
+                    mode,
+                    records,
+                    sparse_limit=args.sparse_limit,
+                    fuse_integer_center=args.fuse_integer_center,
+                    receiver_factory=factory,
+                ),
             ):
                 final, predictions, steps = trajectory(
                     pipe, prompt, mask, parent["settings"]
@@ -360,6 +375,10 @@ def main():
                     ],
                 )
             )
+            if layouts is not None:
+                report["variants"][-1].update(
+                    packet_layouts=layouts.name, packet_layouts_sha256=digest(layouts)
+                )
             if dense is not None:
                 previous = next(v for v in dense["variants"] if v["mode"] == mode)
                 current = report["variants"][-1]
