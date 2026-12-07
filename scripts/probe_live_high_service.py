@@ -86,6 +86,7 @@ def main():
     parser.add_argument("--screen", type=Path, required=True)
     parser.add_argument("--audit", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--snapshot-state", action="store_true")
     args = parser.parse_args()
     provenance = source_provenance(ROOT, SOURCES)
     screen = json.loads(args.screen.read_text())
@@ -98,6 +99,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     report = dict(
         status="running", scope=__doc__, **provenance,
+        snapshot_state=args.snapshot_state,
         screen_report_sha256=digest(args.screen),
         audit_report_sha256=digest(args.audit), captures=[], entries=[],
         limitations=[
@@ -108,6 +110,7 @@ def main():
             "Source periods model an additional live observer throughput cost but do not validate its circuit or switching energy.",
             "Capacity scenarios reserve FP32 full-width output partials and separate pending integer products. Aliasing changes arithmetic ordering and requires independent numerical proof.",
             "ARG queue placement is a proposed additional route, not an asserted existing hardware capability. No free new memory or port is credited.",
+            "Snapshot mode pays a separate 512B copy per changed sparse/delta outcome, state-commit service and two-byte row references. Exact repeats share an immutable retained HIGH result; all consumer lifetimes are charged.",
         ],
     )
     target = args.output / "report.json"
@@ -146,6 +149,7 @@ def main():
                                     counts[index]["array_vectors"] += len(masks) + plan.statistics["dense_vectors"]
                                     counts[index]["sparse_steps"] += plan.statistics["direct_sparse_steps"] + plan.statistics["delta_steps"]
                                 for index, (configuration, live_source) in enumerate(scenarios()):
+                                    configuration = replace(configuration, snapshot_state=args.snapshot_state)
                                     direct, _, _ = simulate(plans[0], configuration, live=False)
                                     live, _, _ = simulate(plans[1], replace(configuration, source_period=live_source), live=True)
                                     label = f"m{tile}-case{index:02d}"
