@@ -138,14 +138,41 @@ def full_matrices(packet_path, binary_path):
             assert call[key] == old[key]
         storage = call["receiver_work"]["packet_storage"]
         controls = {}
-        for label, key, products in (
+        legacy = (
             ("binary/limit16", "binary16", old["receiver_work"]["products"]),
             ("header/limit8", "header8", call["receiver_work"]["products"]),
-        ):
-            controls[label] = dict(
-                packet=storage[key],
-                work={name: products[field] for name, field in PRODUCTS.items()},
-            )
+        )
+        if call["receiver_work"]["packet_evidence"].get("full_threshold_sweep"):
+            panels = (call["output_shape"][1] + 127) // 128
+            for label, packet in storage.items():
+                if label == "uniform":
+                    continue
+                stats = packet["statistics"]
+                rows = call["logical_source_rows"]
+                work = dict(
+                    low_vectors=rows * panels,
+                    high_vectors=stats["dense_high_rows"] * panels,
+                    sparse_weight_rows=stats["sparse_weight_rows"] * panels,
+                    sparse_vector_adds=stats["sparse_integer_vector_adds"] * panels,
+                    nonzero_integer_center_vectors=stats["nonzero_integer_center_rows"]
+                    * panels,
+                    floating_offset_vectors=stats["floating_offset_rows"] * panels,
+                )
+                controls[label] = dict(packet=packet, work=work)
+            assert len(controls) == 16
+            for label, products in (
+                ("header/limit8", call["receiver_work"]["products"]),
+                ("binary/limit16", old["receiver_work"]["products"]),
+            ):
+                assert controls[label]["work"] == {
+                    name: products[field] for name, field in PRODUCTS.items()
+                }
+        else:
+            for label, key, products in legacy:
+                controls[label] = dict(
+                    packet=storage[key],
+                    work={name: products[field] for name, field in PRODUCTS.items()},
+                )
         yield dict(
             group="full/sana/ffn_last/reference",
             shape=[*call["input_shape"], call["output_shape"][1]],
@@ -195,7 +222,7 @@ def main():
             "Producer storage requires compatible exclusive consumers; overwriting BF16 shared with vector units is not permitted by this experiment.",
             "Local weight ports and fused retirement are proposed additional hardware, with explicit reserved payloads. Register/SRAM energy, area, GENERAL capacity and whole-network live sets remain unverified.",
             "Integer FMA and HIGH constant merge retain exact integer bounds; two general scales/floating offset operations remain distinct. Bias/sign-load costs can add work.",
-            "Frozen scopes compare all8 binary/header thresholds. The full SANA scope compares only binary16/header8, not the best possible global threshold.",
+            "Frozen scopes compare all8 binary/header thresholds. Full SANA follows supplied evidence: legacy packets compare two controls; full-sweep packets compare all8 thresholds per family.",
         ],
     )
     details = a.output / "matrix-floors.jsonl.gz"
