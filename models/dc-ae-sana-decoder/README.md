@@ -1189,3 +1189,20 @@ binary source, nor a physical packed pipeline. The frozen graph sums K groups
 before inverse transformation; a fresh complete early-inverse decoder run with
 strong affine/hybrid controls is still required. Retain the component without
 claiming standalone format/rounding novelty or whole-system energy savings.
+
+## Shared normalization complete pilot — 2026-12-07
+
+The [complete128px comparison](../../reports/2026-12-07-normalized-decoder-pilot.md)
+executes normalized8/S4/S8 through all12 selected ordinary convolutions and
+actually reproduces six older controls. New S4/S8 give57.119/57.753dB, versus
+57.171/57.861 for old S4/S8 and57.013 for zero-point8. Sparse work rises1.62/
+0.98% over old S4/S8; one paid FP32 normalization replaces two independent
+encodings, with carrier conversion and two integer queries still counted.
+S4 W-row reads24.23MB differ from the zero-point prepared-sum/cache path.
+
+The pilot passes the independent saved-quality/row ledger audit and105 related
+tests. Normalized8's image PSNR improves slightly while raw MSE worsens versus
+raw8; keep both metrics. A256px run was terminated by the live host-space guard
+during S4; its partial evidence is preserved explicitly, not treated as a final
+adaptive result. The second condition was not started. Keep the frontend as a
+component without inheriting unmeasured256px quality or physical energy gains.
