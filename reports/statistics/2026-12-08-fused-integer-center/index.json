@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/fused-center-audit-v2-20261208/report.json",
+      "archive": "results/fused-center-audit-v2-20261208/report.json.gz",
+      "source_sha256": "f9c0272324ad91ed7aff97c85a0902ef9d574ac515ca3bb296ecd8cae9e1cfcf",
+      "payload_sha256": "f9c0272324ad91ed7aff97c85a0902ef9d574ac515ca3bb296ecd8cae9e1cfcf",
+      "archive_sha256": "7f28435839c25f1cebb9c114de3d225f893ee30472d33c43620517cd6ccf45be",
+      "source_bytes": 16177,
+      "payload_bytes": 16177,
+      "archive_bytes": 1832,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "6e3fa521e9be5dc037767d74a2206779ba7826c1",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/fused-center-ltx-receivers-20261208/report.json",
+      "archive": "results/fused-center-ltx-receivers-20261208/report.json.gz",
+      "source_sha256": "49fd392208c15c01a5026a210ff3ccd71a1c98a248b0044ba8df2f7005204b1e",
+      "payload_sha256": "49fd392208c15c01a5026a210ff3ccd71a1c98a248b0044ba8df2f7005204b1e",
+      "archive_sha256": "3ad583bc3f018b94f96c7de1a48b8ac77eae3945c86147d64589f04e88f282af",
+      "source_bytes": 2100245,
+      "payload_bytes": 2100245,
+      "archive_bytes": 39219,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "68340db0af70273501b7281df25f5f68485517b6",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/fused-center-resources-20261208/report.json",
+      "archive": "results/fused-center-resources-20261208/report.json.gz",
+      "source_sha256": "1696869794001e2e95be9e165d4f94cd8252b24b610940de2973967c652e1822",
+      "payload_sha256": "1696869794001e2e95be9e165d4f94cd8252b24b610940de2973967c652e1822",
+      "archive_sha256": "cfe562ecf0c35a0cd3fa00f6b621cf18fbe8a072ed7e861b5516cfd5f9fded01",
+      "source_bytes": 8099,
+      "payload_bytes": 8099,
+      "archive_bytes": 1331,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/fused-center-sana-receivers-20261208/report.json",
+      "archive": "results/fused-center-sana-receivers-20261208/report.json.gz",
+      "source_sha256": "171e2758e45bc456d149199901be399b82fa1ee7372597791c330655299e8da4",
+      "payload_sha256": "171e2758e45bc456d149199901be399b82fa1ee7372597791c330655299e8da4",
+      "archive_sha256": "1b8df7e36992bd5e9681f2e0c349aabee203ba22cc3340efbc2372c4a838290d",
+      "source_bytes": 9378082,
+      "payload_bytes": 9378082,
+      "archive_bytes": 199117,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "68340db0af70273501b7281df25f5f68485517b6",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/fused-center-sana-trajectory-20261208/report.json",
+      "archive": "results/fused-center-sana-trajectory-20261208/report.json.gz",
+      "source_sha256": "afb2a154ae7e2952c894d6156407a50cd2a060026f5d5374b0a59e0b01c7291c",
+      "payload_sha256": "afb2a154ae7e2952c894d6156407a50cd2a060026f5d5374b0a59e0b01c7291c",
+      "archive_sha256": "6e16f46b56b417acc4aac4792505c08311c7a9c576be6d15252c5cd5fed006b6",
+      "source_bytes": 2062850,
+      "payload_bytes": 2062850,
+      "archive_bytes": 214956,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "68340db0af70273501b7281df25f5f68485517b6",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
