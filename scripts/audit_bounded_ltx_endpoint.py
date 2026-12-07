@@ -23,6 +23,7 @@ from audit_bounded_ltx_refinement import (
 )
 from bounded_bf16_parameters import Parameters
 from experiment_evidence import local_checkpoint, save_report, source_provenance
+from partial_storage_audit import Audit as PartialStorageAudit
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = (
@@ -31,6 +32,7 @@ SOURCES = (
     "audit_bounded_ltx_refinement.py",
     "bounded_bf16_parameters.py",
     "experiment_evidence.py",
+    "partial_storage_audit.py",
 )
 
 
@@ -135,6 +137,12 @@ def main():
     capture_path = ROOT / parent["capture_report"]
     assert digest(capture_path) == parent["capture_report_sha256"]
     capture = json.loads(capture_path.read_text())
+    storage = source.get("partial_storage", {})
+    storage_cases = (
+        {(c["block"], c["operation"], c["step"]): c for c in storage.get("calls", [])}
+        if storage.get("enabled")
+        else {}
+    )
     reader = Parameters(
         local_checkpoint(parent["repository"], parent["revision"]) / "transformer",
         index_sha256=capture["checkpoint_files_sha256"][
@@ -181,6 +189,16 @@ def main():
                     },
                     work={},
                     integer_words=0,
+                    storage_audit=(
+                        PartialStorageAudit(
+                            storage_cases[
+                                call["block"], call["operation"], call["step"]
+                            ]["cases"],
+                            native.shape,
+                        )
+                        if storage_cases
+                        else None
+                    ),
                 )
             )
         assert len(cases) == 2
@@ -222,6 +240,14 @@ def main():
                         accumulated[:] = weighted
                     else:
                         np.add(accumulated, weighted, out=accumulated)
+                    if case["storage_audit"] is not None:
+                        case["storage_audit"].consume(
+                            first,
+                            g,
+                            case["codes"]["steps"].shape[1],
+                            weighted,
+                            accumulated,
+                        )
                     for kind, value in (
                         ("integer", integer),
                         ("source_scaled", scaled),
@@ -238,6 +264,8 @@ def main():
                         )
                     case["integer_words"] += integer.size
                 case["output"][:, first : first + 128] = accumulated + bias[None]
+                if case["storage_audit"] is not None:
+                    case["storage_audit"].finish_panel(first, bias)
         assert full_hash.hexdigest() == record["native_weight_identity"]["sha256"]
         assert {k: h.hexdigest() for k, h in bank_hashes.items()} == record[
             "prepared_bank_chain"
@@ -270,7 +298,19 @@ def main():
                     **{k: case["call"][k] for k in ("step", "block", "operation")},
                     all_source_queries_outputs_chains_metrics_work_match=True,
                     output_words_checked=case["output"].size,
-                    integer_words_checked=case["integer_words"]
+                    integer_words_checked=case["integer_words"],
+                    **(
+                        {
+                            "partial_storage": case["storage_audit"].finish(
+                                case["output"],
+                                case["reference"],
+                                case["native"],
+                                case["gate"],
+                            )
+                        }
+                        if case["storage_audit"] is not None
+                        else {}
+                    ),
                 )
             )
     assert "torch" not in sys.modules
@@ -289,7 +329,7 @@ def main():
         limitations=[
             "Direct source queries/dense integer products, independent of endpoint producer, sparse receiver and producer metrics. Shared bounded reader/older independent arithmetic helpers.",
             "Offline validation only; no new neural trajectory or hardware implementation.",
-        ]
+        ],
     )
     save_report(output / "report.json", result)
     print(
