@@ -1,5 +1,11 @@
 # DC-AE decoder in SANA-Sprint0.6B
 
+Actual [decoder-only loading and full-resolution native replay](../../reports/2026-12-08-sana-decoded-quality.md)
+confirm the 159,223,171-parameter/318,446,342-byte BF16 footprint below. Encoder
+parameters remain meta and the denoiser is released before decoding. This
+follow-up changes upstream projections while keeping the decoder native; it
+does not evaluate a new decoder quantizer or hardware energy.
+
 Neural image-decoder component of the pinned SANA-Sprint pipeline. Its spatial
 convolutions and residual upsampling pathways are distinct from latent denoising.
 The autoencoder's image-encoding path is excluded from this text-to-image scope.
