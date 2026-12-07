@@ -19,3 +19,20 @@ def test_independent_route_oracle_rejects_an_edited_transition():
     verify(schedule)
     with pytest.raises(AssertionError):
         verify(replace(schedule, updates=(schedule.updates[0], ((201, 1),))))
+
+
+def test_group_probe_prices_new_compensation_without_uint8_overflow():
+    from array_evidence_audit import array_identity
+    from probe_binary_high_state import observe
+
+    values = np.full((1, 2, 8), 510, np.float32)
+    values[..., :3] = 201
+    group = observe(
+        {"family": "sana-dc-ae-post-f2"},
+        values,
+        {"source_identity": array_identity(values)},
+    )
+    assert len(group["cases"]) == 4
+    for case in group["cases"]:
+        if case["tail_complement"]:
+            assert case["statistics"]["added_offset_rows"] == 2
