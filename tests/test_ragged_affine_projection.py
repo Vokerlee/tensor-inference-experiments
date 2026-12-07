@@ -139,3 +139,19 @@ def test_unquantized_source_control_has_no_observer_and_adds_bias_once():
     assert record["observer_work"] is None
     assert record["actual_normalization_values"] == 0
     assert record["host_high_dot_calls"] == 0
+
+
+@pytest.mark.parametrize("rows", [1, 16, 129])
+def test_cuda_small_and_trailing_M_tiles_match_cpu(rows):
+    if not torch.cuda.is_available():
+        pytest.skip("CUDA unavailable")
+    torch.cuda.set_per_process_memory_fraction(0.5)
+    rng = np.random.default_rng(9072)
+    x = torch.from_numpy(rng.standard_normal((rows, 64)).astype(np.float32))
+    weights = prepare_weights(rng.standard_normal((8, 64)).astype(np.float32))
+    for bits in (8, 9):
+        expected, _ = project(x, weights, bits=bits, mean="valid")
+        actual, record = project(x.cuda(), weights, bits=bits, mean="valid")
+        np.testing.assert_array_equal(actual.cpu().numpy(), expected.numpy())
+        assert record["executed_prepared_source_rows"] == (160 if rows == 129 else 32)
+        assert record["logical_source_rows"] == rows
