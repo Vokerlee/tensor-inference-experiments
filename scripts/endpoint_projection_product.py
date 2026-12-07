@@ -8,9 +8,12 @@ source-policy decisions. Weight sums may be prepared offline and held locally.
 import numpy as np
 
 from endpoint_affine_refinement import Selected
+from fp32_integer_retirement import merge as fp32_merge
 
 
-def multiply(source, weights):
+def multiply(source, weights, *, retirement="int32"):
+    if retirement not in ("int32", "fp32"):
+        raise ValueError("int32 reference or bounded fp32 retirement required")
     if not isinstance(source, Selected):
         raise ValueError("an endpoint source selection is required")
     low, high, centers, steps = source.low, source.high, source.centers, source.steps
@@ -43,6 +46,7 @@ def multiply(source, weights):
     if np.abs(full).max(initial=0) > 510:
         raise ValueError("the bounded shared-query integer domain was exceeded")
     result = np.empty((*low.shape[:2], weights.shape[-1]), np.int32)
+    retired_fp32 = np.empty(result.shape, np.float32) if retirement == "fp32" else None
     work = dict(
         matrix_low_vectors=0,
         matrix_high_vectors=0,
@@ -59,23 +63,33 @@ def multiply(source, weights):
     )
     for p, w in enumerate(weights):
         active = bool(np.any(w))
-        base = (low[p].astype(np.float32) @ w.astype(np.float32)).astype(np.int32)
+        base_port = low[p].astype(np.float32) @ w.astype(np.float32)
+        base = base_port if retirement == "fp32" else base_port.astype(np.int32)
+        # SUMW is weight-only preparation, not a live I32 output-port demand.
         sums = w.sum(axis=0, dtype=np.int32)
         correction = np.zeros_like(base)
         degree = np.count_nonzero(high[p], axis=-1)
         sparse_rows = np.flatnonzero(degree) if active else []
         for row in sparse_rows:
             positions = np.flatnonzero(high[p, row])
+            dtype = np.float32 if retirement == "fp32" else np.int32
             correction[row] = (
-                high[p, row, positions, None].astype(np.int32)
-                * w[positions].astype(np.int32)
-            ).sum(axis=0, dtype=np.int32)
-        merged = (
-            base + 256 * correction + centers[p, :, None].astype(np.int32) * sums[None]
-        )
+                high[p, row, positions, None].astype(dtype) * w[positions].astype(dtype)
+            ).sum(axis=0, dtype=dtype)
+        if retirement == "fp32":
+            merged = fp32_merge(base, correction, centers[p], sums.astype(np.float32))
+            retired_fp32[p] = merged
+        else:
+            merged = (
+                base
+                + 256 * correction
+                + centers[p, :, None].astype(np.int32) * sums[None]
+            )
         expected = full[p].astype(np.int64) @ w.astype(np.int64)
         np.testing.assert_array_equal(merged, expected)
         assert np.abs(merged).max(initial=0) < 2**24
+        # Integer conversion in the FP32 variant is an OFFLINE hash/oracle
+        # diagnostic. The live source scale consumes retired_fp32 directly.
         result[p] = merged
         offset = (centers[p] != 0) & bool(np.any(sums))
         offsets = int(offset.sum())
@@ -101,4 +115,5 @@ def multiply(source, weights):
             work["maximum_center_magnitude"],
             int(np.abs(centers[p, offset]).max(initial=0)),
         )
-    return result.astype(np.float32) * steps[..., None], result, work
+    retired = retired_fp32 if retirement == "fp32" else result.astype(np.float32)
+    return retired * steps[..., None], result, work
