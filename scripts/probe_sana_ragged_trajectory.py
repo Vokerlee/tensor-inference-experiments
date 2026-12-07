@@ -87,7 +87,9 @@ def native_sample_gate(blocks, capture, parent, records):
 
 
 @contextmanager
-def replacement_projections(blocks, weights, mode, records, *, sparse_limit=None):
+def replacement_projections(
+    blocks, weights, mode, records, *, sparse_limit=None, fuse_integer_center=False
+):
     originals = []
     bits, arithmetic, mean = MODES[mode]
 
@@ -101,7 +103,9 @@ def replacement_projections(blocks, weights, mode, records, *, sparse_limit=None
                 bits=bits,
                 arithmetic=arithmetic,
                 mean=mean,
-                receiver=Receiver(limit=sparse_limit)
+                receiver=Receiver(
+                    limit=sparse_limit, fuse_integer_center=fuse_integer_center
+                )
                 if sparse_limit is not None
                 else None,
             )
@@ -158,7 +162,10 @@ def main():
     parser.add_argument("--modes", nargs="*", choices=tuple(MODES), default=list(MODES))
     parser.add_argument("--sparse-limit", type=int, choices=(0, 1, 2, 4))
     parser.add_argument("--dense-evidence", type=Path)
+    parser.add_argument("--fuse-integer-center", action="store_true")
     args = parser.parse_args()
+    if args.fuse_integer_center and args.sparse_limit is None:
+        parser.error("integer center fusion requires a sparse receiver")
     if args.sparse_limit is not None and (
         args.dense_evidence is None or any(MODES[m][0] != 9 for m in args.modes)
     ):
@@ -220,6 +227,8 @@ def main():
             "CPU/CUDA reference costs do not predict target-chip latency or energy.",
         ],
     )
+    if args.fuse_integer_center:
+        report["integer_center_fusion_requested"] = True
 
     def save():
         save_report(args.output / "report.json", report)
@@ -275,7 +284,12 @@ def main():
         for mode in args.modes:
             records = []
             with replacement_projections(
-                blocks, weights, mode, records, sparse_limit=args.sparse_limit
+                blocks,
+                weights,
+                mode,
+                records,
+                sparse_limit=args.sparse_limit,
+                fuse_integer_center=args.fuse_integer_center,
             ):
                 final, predictions, steps = trajectory(
                     pipe, prompt, mask, parent["settings"]
