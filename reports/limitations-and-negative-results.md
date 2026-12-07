@@ -437,3 +437,14 @@ GENERAL staging. Extra weight-bound metadata is charged beyond descriptors.
 Ordinary FP16 needs no headers and already works here. Park this scale-only
 branch unless real extended-range or physical-service evidence changes the
 comparison; next cross strong source policies with plain FP16 state.
+
+## State compression must also be applied to strong baselines — 2026-12-07
+
+The [crossed affine9 control](2026-12-07-affine9-state-control.md) is more
+accurate locally than endpoint-selective inputs with the same plain-FP16
+feedback. Both have equal feedback bytes, while uniform affine9 pays additional
+HIGH-array calls. Its slightly lower FFN pre-store error than endpoint/FP32
+does not imply dominance: final BF16/native error is higher. Preserve both
+metrics and all source/state costs; adding a known state codec to one source
+policy cannot establish a unique combined contribution. Complete shared-input
+FP16 and full-task/physical comparisons before selecting a runtime controller.
