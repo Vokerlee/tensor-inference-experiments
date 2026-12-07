@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/cuda-affine-final-accumulation-20261207/report.json",
+      "archive": "results/cuda-affine-final-accumulation-20261207/report.json.gz",
+      "source_sha256": "5b6d2231479ca59ba6b3a96aaa13206befba5bfa92c1c645830987a6740beabd",
+      "payload_sha256": "5b6d2231479ca59ba6b3a96aaa13206befba5bfa92c1c645830987a6740beabd",
+      "archive_sha256": "8e37164d7a6bc354878a301e1bb6fe47c94263784134d7b9a059afebcf59cf21",
+      "source_bytes": 15032,
+      "payload_bytes": 15032,
+      "archive_bytes": 3091,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "8dd0362334c1cf8dfab73ec5128bb642fec00c0e",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/cuda-affine-real-receiver-20261207/report.json",
+      "archive": "results/cuda-affine-real-receiver-20261207/report.json.gz",
+      "source_sha256": "26e98966f51b0cd46e8dc539480d6c20f9ca59d887575874007642d2f5e54b17",
+      "payload_sha256": "26e98966f51b0cd46e8dc539480d6c20f9ca59d887575874007642d2f5e54b17",
+      "archive_sha256": "74636790fafcdca217e5bbed6e0346aa7631688af060d6b3e0ff08fbc5fb1d4f",
+      "source_bytes": 14228,
+      "payload_bytes": 14228,
+      "archive_bytes": 3076,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0c22ea30c7029c946c0faa31c5424e1c83e1cfe3",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/ltx-step21-affine-quality-20261207/report.json",
+      "archive": "results/ltx-step21-affine-quality-20261207/report.json.gz",
+      "source_sha256": "1daaf0aeb1953ce4440e2799e3eb61f06b61f95b042321d2d5486ac60d8bdd3a",
+      "payload_sha256": "1daaf0aeb1953ce4440e2799e3eb61f06b61f95b042321d2d5486ac60d8bdd3a",
+      "archive_sha256": "138e15ead9f98cf13aea36a99b1174d00365ba9d4e1efef30270f4ff6d80246a",
+      "source_bytes": 502086,
+      "payload_bytes": 502086,
+      "archive_bytes": 105276,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "2e0c2e77bee0a24b5eb35c74e94848efbb055d59",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
