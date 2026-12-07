@@ -3,7 +3,7 @@
 For u=x/2**E in [-120,120], signed j=RTO(4u) fits ten bits. Every half-integer
 decision threshold maps to an even integer; exact comparisons are preserved.
 This is a fixed query contract, not original-value recovery or a new rounding
-mode. A separately declared magnitude254 domain needs eleven bits. NumPy
+mode. A separately declared magnitude254 domain needs eleven bits; magnitude510 needs twelve. NumPy
 INT16 containers are not physically packed ten/eleven-bit transfers.
 """
 
@@ -22,12 +22,14 @@ def encode(values, exponents, *, maximum=120):
 
     The last source axis is a K group; each group has one explicit binary E.
     The default domain matches the integer-microfactor reference. The explicit
-    magnitude254 extension supports nested binary8/9-bit queries.
+    magnitude254 extension supports nested binary8/9-bit queries. The510
+    extension supports an affine-normalized source with signed twelve-bit
+    carriers; it changes no default arithmetic or query semantics.
     """
     x, e = np.asarray(values), np.asarray(exponents)
     if (
         type(maximum) is not int
-        or maximum not in (120, 254)
+        or maximum not in (120, 254, 510)
         or x.dtype != np.float32
         or x.ndim < 1
         or min(x.shape) < 1
@@ -63,7 +65,7 @@ def round_shift(carrier, shift, *, maximum=120):
     j = np.asarray(carrier)
     if (
         type(maximum) is not int
-        or maximum not in (120, 254)
+        or maximum not in (120, 254, 510)
         or j.dtype != np.int16
         or np.any(np.abs(j.astype(np.int32)) > 4 * maximum)
         or not 1 <= shift <= 15
