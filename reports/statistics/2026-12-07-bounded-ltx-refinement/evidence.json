@@ -1,0 +1,410 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "results/bounded-ltx-verification-20261207/activation_high_correction.py",
+      "archive": "results/bounded-ltx-verification-20261207/activation_high_correction.py",
+      "bytes": 4148,
+      "sha256": "439c62a672501f5474c4c34d7bf280ca6e4c15589f2d57ff9399d23ca74f7474",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/affine_f2_header_cache.py",
+      "archive": "results/bounded-ltx-verification-20261207/affine_f2_header_cache.py",
+      "bytes": 4058,
+      "sha256": "0e3cd374f0e81930b4fa596a00a0c301dbb4e2073757a25cb95bd44938ddb825",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/affine_f2_source_provider.py",
+      "archive": "results/bounded-ltx-verification-20261207/affine_f2_source_provider.py",
+      "bytes": 12003,
+      "sha256": "18586bc4a5b2b093fb2eac9571be16e5f23378b480f71a09b1c8f80d9a44ca3d",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/affine_shared_refinement.py",
+      "archive": "results/bounded-ltx-verification-20261207/affine_shared_refinement.py",
+      "bytes": 4536,
+      "sha256": "50ae05e80d98e3243194ebc2eaf1248dd6e1e2047f924e678d982af55f6b6110",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/array_evidence_audit.py",
+      "archive": "results/bounded-ltx-verification-20261207/array_evidence_audit.py",
+      "bytes": 5651,
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/audit_bounded_ltx_refinement.py",
+      "archive": "results/bounded-ltx-verification-20261207/audit_bounded_ltx_refinement.py",
+      "bytes": 17125,
+      "sha256": "2afb7dd3784640f68ab841b54b05aaabb94be9ad05af6838bedeb08dc26cd80e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/bounded-ltx-affine9-full12-20261207-state.json",
+      "archive": "results/bounded-ltx-verification-20261207/bounded-ltx-affine9-full12-20261207-state.json",
+      "bytes": 1297,
+      "sha256": "f3619e8a685f4f23260f922744d28f051bbb9dc3fcb55aed4fae9e1bcc20dfa9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/bounded-ltx-affine9-full12-20261207.log",
+      "archive": "results/bounded-ltx-verification-20261207/bounded-ltx-affine9-full12-20261207.log",
+      "bytes": 5450,
+      "sha256": "570fe679123021c52fc99e3e0ce406899713ac29c257f6ef7e361d82dd74fe3a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/bounded-ltx-audit-memory-20261207-state.json",
+      "archive": "results/bounded-ltx-verification-20261207/bounded-ltx-audit-memory-20261207-state.json",
+      "bytes": 193,
+      "sha256": "d57aeb682d03408fc9dc63810f7558e3eaa6efe7b1c3f8879c77117ca486702b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/bounded-ltx-audit-memory-20261207.log",
+      "archive": "results/bounded-ltx-verification-20261207/bounded-ltx-audit-memory-20261207.log",
+      "bytes": 474,
+      "sha256": "c6b39710270b83bf270246aca4a93764bc3ea401926c47f91a5e8d9a87d255c0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/bounded-ltx-audit-memory-v2-20261207-state.json",
+      "archive": "results/bounded-ltx-verification-20261207/bounded-ltx-audit-memory-v2-20261207-state.json",
+      "bytes": 178,
+      "sha256": "5281b18addceced529067001691cafe99a3b0bfbd3d29e64d226fdd2407718b1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/bounded-ltx-audit-memory-v2-20261207-wrapper.py",
+      "archive": "results/bounded-ltx-verification-20261207/bounded-ltx-audit-memory-v2-20261207-wrapper.py",
+      "bytes": 907,
+      "sha256": "c457658e3a2de50515a2c8b6785d4c6ae722034bca6038b9b14527878823bf04",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/bounded-ltx-audit-memory-v2-20261207.log",
+      "archive": "results/bounded-ltx-verification-20261207/bounded-ltx-audit-memory-v2-20261207.log",
+      "bytes": 373,
+      "sha256": "cb976cb1edcd8c42c7a9407ccdd840f930ca6a474198c1e9f2055aac0575b9e0",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/bounded-ltx-full12-20261207-state.json",
+      "archive": "results/bounded-ltx-verification-20261207/bounded-ltx-full12-20261207-state.json",
+      "bytes": 1079,
+      "sha256": "628229d4c8b1aa0c46243401d6265208e29aa90ce3de939bb31bb22a3f61ca4a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/bounded-ltx-full12-20261207.log",
+      "archive": "results/bounded-ltx-verification-20261207/bounded-ltx-full12-20261207.log",
+      "bytes": 531,
+      "sha256": "fef0597c44dab6d9fc80a05abbb839e5bb9216197fa3731097e8c0880e8cfb14",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/bounded-ltx-full12-v2-20261207-state.json",
+      "archive": "results/bounded-ltx-verification-20261207/bounded-ltx-full12-v2-20261207-state.json",
+      "bytes": 1196,
+      "sha256": "611046112204df495c51288383df0165d0934e7cb4b4a91c89c986e7fcdb8f11",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/bounded-ltx-full12-v2-20261207.log",
+      "archive": "results/bounded-ltx-verification-20261207/bounded-ltx-full12-v2-20261207.log",
+      "bytes": 4679,
+      "sha256": "f96e2b5d8e98c9e6fcaa081c0132c88cd2a0a2efd32475443b757a686c22742f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/bounded-ltx-negative-controls.json",
+      "archive": "results/bounded-ltx-verification-20261207/bounded-ltx-negative-controls.json",
+      "bytes": 254,
+      "sha256": "b01c23716d3cb9cf77a9c07c9824fced2a22d9fb7adbc787273bb6d40dcd0206",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/bounded-ltx-source-join-preflight.json",
+      "archive": "results/bounded-ltx-verification-20261207/bounded-ltx-source-join-preflight.json",
+      "bytes": 1757,
+      "sha256": "c9863372b211f269465ad6faf4864a06413846ba9509810f3eef194ef44308bd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/bounded_bf16_parameters.py",
+      "archive": "results/bounded-ltx-verification-20261207/bounded_bf16_parameters.py",
+      "bytes": 5460,
+      "sha256": "a045639291a77cc631e5b8a97c8fef5bedce751e521996ddc006ac0b65f756f6",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/bounded_projection_refinement.py",
+      "archive": "results/bounded-ltx-verification-20261207/bounded_projection_refinement.py",
+      "bytes": 6302,
+      "sha256": "736a77774d4e039290b7635b34d411e72f679d0d547c0d9f290208a54742fba9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/common_k_precision.py",
+      "archive": "results/bounded-ltx-verification-20261207/common_k_precision.py",
+      "bytes": 13499,
+      "sha256": "fba1e7136a3870a11a15d0bdaf7526d76989cd62b262019bddc239447cfccfbd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/compact_f2_source_cache.py",
+      "archive": "results/bounded-ltx-verification-20261207/compact_f2_source_cache.py",
+      "bytes": 4806,
+      "sha256": "a95621ad04e23272212931bd0a79c8153b18bef528b71d86f355751bfb92787a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/compact_range_carry_source.py",
+      "archive": "results/bounded-ltx-verification-20261207/compact_range_carry_source.py",
+      "bytes": 10781,
+      "sha256": "4fff941c3843d629c9b549f409467f0c175103d966e029b48bae66febdf861a2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/experiment_evidence.py",
+      "archive": "results/bounded-ltx-verification-20261207/experiment_evidence.py",
+      "bytes": 2200,
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/initial-before-capture-join-probe.py",
+      "archive": "results/bounded-ltx-verification-20261207/initial-before-capture-join-probe.py",
+      "bytes": 17922,
+      "sha256": "a7e03c458c9f5c153c1fd4b1c6fa133c8b27830f185c85f5f6b1beb2c5bc053f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/initial-five-policy-source/bounded_projection_refinement.py",
+      "archive": "results/bounded-ltx-verification-20261207/initial-five-policy-source/bounded_projection_refinement.py",
+      "bytes": 5527,
+      "sha256": "35a5372587ecf1ef16fd0aa7f607f6d495a279ec6f1c928c5db999ede22daccc",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/initial-five-policy-source/probe_bounded_ltx_refinement.py",
+      "archive": "results/bounded-ltx-verification-20261207/initial-five-policy-source/probe_bounded_ltx_refinement.py",
+      "bytes": 18992,
+      "sha256": "c4adca0c873b19995c25973dba826616f0fe5d70584a9d3436de9110f467766a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/integer_microscale_source.py",
+      "archive": "results/bounded-ltx-verification-20261207/integer_microscale_source.py",
+      "bytes": 5750,
+      "sha256": "cb7d5b4c3461269acd1464774d368903f3a50a579d1519a7d5f8a60fb6a0c4cd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/integer_partial_inventory.py",
+      "archive": "results/bounded-ltx-verification-20261207/integer_partial_inventory.py",
+      "bytes": 5263,
+      "sha256": "f13d120f81a5e55c0f908238463029eb61cc617a09eb0bf3f43e1e7f1a1a40b5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/lowbit_extension.py",
+      "archive": "results/bounded-ltx-verification-20261207/lowbit_extension.py",
+      "bytes": 6399,
+      "sha256": "7be0b9664a89659366b9f01adf56a1beab49706cdf581028c35935817be9048f",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/one_sided_post_precision.py",
+      "archive": "results/bounded-ltx-verification-20261207/one_sided_post_precision.py",
+      "bytes": 6332,
+      "sha256": "9544a4cf62f2644a0c2c65f786081728c668e85d49d87653c02fa81c047c47af",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/post_affine_control.py",
+      "archive": "results/bounded-ltx-verification-20261207/post_affine_control.py",
+      "bytes": 6703,
+      "sha256": "8850f02cad8ed3cc38b21744dea427192a97b93db5764078510538aa6919d055",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/probe_affine_shared_refinement.py",
+      "archive": "results/bounded-ltx-verification-20261207/probe_affine_shared_refinement.py",
+      "bytes": 10413,
+      "sha256": "9a6ea37c437fc81938f0992835279b7683d99fc1ff44cbecdc7df29c540d03c5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/probe_bounded_ltx_refinement.py",
+      "archive": "results/bounded-ltx-verification-20261207/probe_bounded_ltx_refinement.py",
+      "bytes": 20761,
+      "sha256": "7378d5772f0bcd8186d53d38fc1a15c7ce2d97560b56714b80226b74d1f3f387",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/probe_common_k_precision.py",
+      "archive": "results/bounded-ltx-verification-20261207/probe_common_k_precision.py",
+      "bytes": 17145,
+      "sha256": "6fcdd875e846bfbd9cb74612a6564b1337c46e3c78ced8ba1f844986b9dbe0b1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/probe_compact_hybrid_receiver.py",
+      "archive": "results/bounded-ltx-verification-20261207/probe_compact_hybrid_receiver.py",
+      "bytes": 11789,
+      "sha256": "19d96467676850b0788203031fd26a75fc01f115e5a76a8d00202ce0cb28072b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/probe_spatial_affine_winograd.py",
+      "archive": "results/bounded-ltx-verification-20261207/probe_spatial_affine_winograd.py",
+      "bytes": 14368,
+      "sha256": "a89b325416078663b9c01b8bce1a161ec3789317ca75b2c8332153754e11c748",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/probe_spatial_digit_quality.py",
+      "archive": "results/bounded-ltx-verification-20261207/probe_spatial_digit_quality.py",
+      "bytes": 19209,
+      "sha256": "561172f3d57087cc3ca5c7b19c8ba657eed5a2b4894ed9c59f741abeeb9176f8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/probe_streaming_f2_receiver.py",
+      "archive": "results/bounded-ltx-verification-20261207/probe_streaming_f2_receiver.py",
+      "bytes": 19797,
+      "sha256": "3d1e0c1b1d3efe82cd00161b74a482a1129a8838de0dadc6741fd1ee5ee48325",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/producer_affine_quant.py",
+      "archive": "results/bounded-ltx-verification-20261207/producer_affine_quant.py",
+      "bytes": 6206,
+      "sha256": "0b5e7a7ec27edd3266e0dc9cd7799bb79f1ead84598ef3d8fed5bfdb1f01ed03",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/quarter_lattice_source.py",
+      "archive": "results/bounded-ltx-verification-20261207/quarter_lattice_source.py",
+      "bytes": 6194,
+      "sha256": "a5f849bc4a69b052ce6339cbdbad2b488473e4d1c680854971c78d333a4b0bb2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/range_carry_precision.py",
+      "archive": "results/bounded-ltx-verification-20261207/range_carry_precision.py",
+      "bytes": 5970,
+      "sha256": "8397dfa511adbd84828eb82cc1f03e0a74fe289c68f40470295d698facaf2f4b",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/raw_winograd_retention.py",
+      "archive": "results/bounded-ltx-verification-20261207/raw_winograd_retention.py",
+      "bytes": 7207,
+      "sha256": "0b3137eec900857c4798bd42119e17220ac6520c7cc0cd2a6eb4cb6f82add2b9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/regional_int8_quantization.py",
+      "archive": "results/bounded-ltx-verification-20261207/regional_int8_quantization.py",
+      "bytes": 2169,
+      "sha256": "f43d5660712e6f9c9ffbd88d8c205ba1c959441ffeeefbf90f764a9dafc6ffb7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/row_streamed_f2_inverse.py",
+      "archive": "results/bounded-ltx-verification-20261207/row_streamed_f2_inverse.py",
+      "bytes": 8754,
+      "sha256": "4fd055df02f9610832c1f184848de4e11d9c47f74ca767d738fdf1261153cd70",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/spatial_affine_winograd.py",
+      "archive": "results/bounded-ltx-verification-20261207/spatial_affine_winograd.py",
+      "bytes": 6336,
+      "sha256": "17de4d87a9c0b06207e0eb68450a534aeeb3dd31b5afa755c3dcfcf04fc9ae1e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/spatial_digit_execution.py",
+      "archive": "results/bounded-ltx-verification-20261207/spatial_digit_execution.py",
+      "bytes": 8192,
+      "sha256": "468d9de703d24a4252dd2274df29affb8a9a16ce5b66a0d93da431c06fe42bb2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/streaming_late_inverse.py",
+      "archive": "results/bounded-ltx-verification-20261207/streaming_late_inverse.py",
+      "bytes": 5457,
+      "sha256": "ae99bd1d06d9aefdfafa3edd49e5800b1dc2c1e04f34ef9202e684c91a473dc9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/test_bounded_bf16_parameters.py",
+      "archive": "results/bounded-ltx-verification-20261207/test_bounded_bf16_parameters.py",
+      "bytes": 2996,
+      "sha256": "82b1aa1f6e38bf016f52003d1fc808426915f1ee51c5f9486622861db15be724",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/test_bounded_ltx_panel_reference.py",
+      "archive": "results/bounded-ltx-verification-20261207/test_bounded_ltx_panel_reference.py",
+      "bytes": 1949,
+      "sha256": "5841bb9d167e608fc84a970ce6308c1764455b7396d97a3f691af29361f766b8",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/test_bounded_projection_refinement.py",
+      "archive": "results/bounded-ltx-verification-20261207/test_bounded_projection_refinement.py",
+      "bytes": 1884,
+      "sha256": "b7eb2ac874752bf5126a263e1fd947056867376d6ede162a521d4a35ef440491",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/test_bounded_weight_capture_identity.py",
+      "archive": "results/bounded-ltx-verification-20261207/test_bounded_weight_capture_identity.py",
+      "bytes": 1451,
+      "sha256": "07b62f842dcd8b507f9c957bd51a5a26e65dba9e678e72c1f03942ecb0b9c4d7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/test_unsigned_affine9.py",
+      "archive": "results/bounded-ltx-verification-20261207/test_unsigned_affine9.py",
+      "bytes": 1452,
+      "sha256": "a5e8b2126de31a92c8fd71ab96b635eb1453c7a27926a4bcd1a318faa6138104",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/unsigned_affine9.py",
+      "archive": "results/bounded-ltx-verification-20261207/unsigned_affine9.py",
+      "bytes": 4611,
+      "sha256": "7f14adc4fd5c469dbcde565bb2a76065c353f683097c1d78f81d7f7c735ea043",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/winograd_column_scatter.py",
+      "archive": "results/bounded-ltx-verification-20261207/winograd_column_scatter.py",
+      "bytes": 2923,
+      "sha256": "30ed8554f29958fa3301222a286c8d3eeb6087b41d0374c5034c4d3687e48f65",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "results/bounded-ltx-verification-20261207/winograd_precision_control.py",
+      "archive": "results/bounded-ltx-verification-20261207/winograd_precision_control.py",
+      "bytes": 7096,
+      "sha256": "01cfbd176b1caf47d86c9148dae3702d41c604e4333a6c9e5d4eae0fa84aeed6",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
