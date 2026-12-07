@@ -23,6 +23,7 @@ from cpu_sana_decoder import load_decoder
 from cpu_sana_quantization import modified
 from experiment_evidence import local_checkpoint, save_report, source_provenance
 from modern_models import SANA
+from normalized_control_source import POLICIES as NORMALIZED_MODES
 from post_control_batch_receiver import DEFAULT_MODES as MODES
 from post_control_rows import Recorder
 from range_carry_batch_receiver import POLICIES as RANGE_MODES, ROW_FIELDS
@@ -41,6 +42,8 @@ SOURCES = tuple(
             "post_control_batch_dots.py",
             "post_control_batch_receiver.py",
             "post_control_rows.py",
+            "normalized_control_source.py",
+            "shared_normalization_source.py",
             "binary_precision_selection.py",
             "nested_binary_precision.py",
             "quarter_lattice_source.py",
@@ -85,6 +88,9 @@ def main():
     parser.add_argument(
         "--binary-policies", nargs="+", choices=BINARY_MODES, default=[]
     )
+    parser.add_argument(
+        "--normalized-policies", nargs="+", choices=tuple(NORMALIZED_MODES), default=[]
+    )
     parser.add_argument("--previous-controls", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -109,10 +115,16 @@ def main():
         or len(set(args.binary_policies)) != len(args.binary_policies)
     ):
         parser.error("unique binary policies require --record-rows")
+    if args.normalized_policies and (
+        not args.record_rows
+        or len(set(args.normalized_policies)) != len(args.normalized_policies)
+    ):
+        parser.error("unique normalized policies require --record-rows")
     modes = (MODES[0], *(f"adaptive9-s{d}" for d in args.degree_limits))
     modes = (*modes, *selected_range)
     modes = (*modes, *args.service_policies)
     modes = (*modes, *args.binary_policies)
+    modes = (*modes, *args.normalized_policies)
     disk_guard()
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
@@ -208,6 +220,7 @@ def main():
             operator_scope=args.operator_scope,
             service_policies=args.service_policies,
             binary_policies=args.binary_policies,
+            normalized_policies=args.normalized_policies,
             K=256,
             N=128,
             inverse="same early column/K sequential FP32 graph; source scale before W scale",
@@ -222,6 +235,8 @@ def main():
             "Service flags are shared across all N panels; header counts include F32 scale and U8 HIGH degree before aligned physical words.",
             "Arbitrary-step adaptive references materialize two FP encodings. Binary modes use one source carrier and two integer queries, still materialized as full candidate arrays.",
             "Binary metadata uses the selected exponent and HIGH count; logical carrier/header counts are not physical SRAM transactions or timing.",
+            "Normalized modes use an explicit reciprocal/multiply contract with arbitrary current scales and one paid FP32 product per value; they do not preserve historical divided codes.",
+            "Normalized modes materialize a carrier and both integer query arrays, including fixed8; count HIGH in adaptive headers and retain FP32 scales. These are not a physical streaming implementation.",
             "Numerical batching, NCHW storage and CPU timing do not establish physical source caching, array throughput, energy or novelty.",
             "Zero/one/two product rows count array work only; zero array rows may still need a center or sparse vector correction.",
             "Early inverse has a different FP32 association from historical plane-sum-before-inverse controls; those final bits are not an equivalence target.",
@@ -253,6 +268,7 @@ def main():
                 or mode in RANGE_MODES
                 or mode in SERVICE_MODES
                 or mode in BINARY_MODES
+                or mode in NORMALIZED_MODES
             )
             else None
         )
