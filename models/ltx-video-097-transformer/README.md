@@ -343,3 +343,18 @@ still differ in23 of24 comparisons. Folded full-step quality, mean-observer
 hardware, metadata traffic and energy remain unverified. These are adaptations
 of established mean/affine ideas, without fitted activation calibration. Retain
 all weak local outcomes and avoid treating the W8 source control as a floor.
+
+### Folded arithmetic and FP32 source preparation
+
+The [folded/range study](../../reports/2026-12-07-folded-mean-fp32-range.md)
+retains two complete-step byte controls and every local/complete-step outcome.
+Folded reference-grid A8/A9 guided errors are3.3561%/2.6959%; changing to declared
+FP32 endpoint/reciprocal preparation gives3.3321%/2.9629%. Thus local receiving
+norm changes below0.11% do not establish preservation of the full-step error.
+
+Combining folded repair with mean9/delta8 gives2.9466% with the reference grid,
+slightly worse than its earlier uncorrected2.9434%; the FP32-source combination
+gives3.1629%. Preserve this non-additive interaction. Cheap source preparation
+and floating-offset handling remain components needing cross-step/network,
+full-trajectory and physical-cost validation. Range choice is live; precision
+assignments here remain fixed controls, without per-network activation fitting.
