@@ -175,3 +175,14 @@ FP32 LOW, sparse HIGH and center*SUMW remain exactly representable. A correct
 I8 LOW dot and canonical zero are explicit assumptions; neither native FP8
 nor photonic arithmetic is certified by this numerical replay. The FFN
 quality/work tradeoff and unpriced buffer/port/physical-energy limits remain.
+
+## Recurrent state precision — 2026-12-07
+
+The [twelve-call stored-state study](../../reports/2026-12-07-partial-state-storage.md)
+reuses the same endpoint-refined products. FP16 halves logical feedback payload
+with FFN pre-store SSE 32.272457 versus 28.654060 for FP32 state; BF16 reaches
+231.080552 at the same width. Against older shared-input/FP32-state SSE
+34.631184, FP16 looks better before store but final BF16/native SSE is about
+1.06% worse. All metrics and cross terms are preserved, not only the favorable
+comparison. Full-shape capacity can change M tiling under declared queues,
+but four sampled rows do not validate native M256 service or full-task quality.
