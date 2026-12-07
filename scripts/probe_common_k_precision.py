@@ -20,6 +20,7 @@ import numpy as np
 from array_evidence_audit import array_identity, digest, round_bf16
 from common_k_precision import Source, direct_frontend, encode, receive
 from experiment_evidence import local_checkpoint, save_report, source_provenance
+from integer_partial_inventory import PartialInventory
 from producer_affine_quant import containing_steps
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -183,9 +184,21 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--operator-limit", type=int, default=12)
+    parser.add_argument(
+        "--inventory",
+        action="store_true",
+        help="Observe LOW integer widths without storing tensor copies",
+    )
+    parser.add_argument(
+        "--compare-receiver",
+        type=Path,
+        help="Require identical prior receiver output hashes and work",
+    )
     args = parser.parse_args()
     if not 1 <= args.operator_limit <= 12:
         parser.error("operator limit must be from one to twelve")
+    if args.inventory and args.compare_receiver is None:
+        parser.error("integer inventory requires --compare-receiver")
     provenance = source_provenance(
         ROOT,
         (
@@ -195,6 +208,7 @@ def main():
             "winograd_column_scatter.py",
             "array_evidence_audit.py",
             "experiment_evidence.py",
+            "integer_partial_inventory.py",
         ),
     )
     selected = set(json.loads(args.scope.read_text())["selected_layers"])
@@ -228,6 +242,11 @@ def main():
     assert len(wanted) == 12
     del source, matched, expected
     gc.collect()
+    replay = {}
+    if args.compare_receiver is not None:
+        prior = json.loads(args.compare_receiver.read_text())
+        assert prior["status"] == "complete" and prior["full_12_operator_coverage"]
+        replay = {(op["capture"], op["layer"]): op for op in prior["operators"]}
     parameters = CachedParameters(
         local_checkpoint(REPOSITORY, REVISION, args.checkpoint)
         / "vae/diffusion_pytorch_model.safetensors"
@@ -259,6 +278,12 @@ def main():
         ]
     )
     save_report(destination / "report.json", report)
+    if args.compare_receiver is not None:
+        report["receiver_control"] = dict(
+            path=str(args.compare_receiver.resolve().relative_to(ROOT)),
+            sha256=digest(args.compare_receiver),
+        )
+    report["low_inventory_enabled"] = args.inventory
     started = time.monotonic()
     for old in wanted[: args.operator_limit]:
         input_path = ROOT / old["source_arrays"]
@@ -282,6 +307,7 @@ def main():
         baseline = early_common = None
         for name, common, mode, common_weight, deferred, reduction in CASES:
             sources = group_sources(values, common=common, mode=mode)
+            inventory = PartialInventory() if args.inventory else None
             output, work = receive(
                 sources,
                 codes[common_weight],
@@ -289,6 +315,7 @@ def main():
                 deferred=deferred,
                 bias=bias,
                 reduction=reduction,
+                observe_low=None if inventory is None else inventory.observe_numpy,
             )
             identity = array_identity(output)
             if baseline is None:
@@ -335,6 +362,27 @@ def main():
                 row["squared_change_from_same_codes_early_inverse"] = float(
                     np.square(output.astype(np.float64) - early_common).sum()
                 )
+            if inventory is not None:
+                row["low_integer_inventory"] = inventory.summary()
+                assert (
+                    row["low_integer_inventory"]["raw_frame_vectors"]
+                    == work["low_array_vectors"]
+                )
+            if replay:
+                control = replay[old["capture"], old["layer"]]
+                assert all(
+                    old[key] == control[key]
+                    for key in (
+                        "source_arrays_sha256",
+                        "weight_fp32_sha256",
+                        "bias_fp32_sha256",
+                    )
+                )
+                prior_case = next(c for c in control["cases"] if c["case"] == name)
+                assert identity == prior_case["output_identity"]
+                assert work == prior_case["work"]
+                assert row["metrics"] == prior_case["metrics"]
+                row["prior_receiver_bits_work_and_metrics_verified"] = True
             cases.append(row)
         item = {
             key: value

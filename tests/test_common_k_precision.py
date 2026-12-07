@@ -146,3 +146,21 @@ def test_fp32_reduction_keeps_local_activation_grids(reduction):
     assert work["source_scale_products"] == 2 * 16 * 4 * 128
     expected_weight_products = (2 if reduction == "fully-scaled" else 1) * 16 * 4 * 128
     assert work["weight_scale_products"] == expected_weight_products
+
+
+def test_offline_low_observer_sees_read_only_core_products_without_changing_receiver():
+    sources, w, steps = problem()
+    original, old_work = receive(sources, w, steps, deferred=False)
+    calls = []
+
+    def observe(source, dots, outputs):
+        assert source.dtype == np.int8 and dots.dtype == np.int32
+        assert outputs == 128
+        assert not source.flags.writeable and not dots.flags.writeable
+        assert np.all(np.abs(dots.astype(np.int64)) <= 256 * 128 * 127)
+        calls.append(dots.size)
+
+    observed, work = receive(sources, w, steps, deferred=False, observe_low=observe)
+    np.testing.assert_array_equal(original.view(np.uint32), observed.view(np.uint32))
+    assert old_work == work
+    assert len(calls) == 32 and sum(calls) == work["independent_dot_words_checked"]

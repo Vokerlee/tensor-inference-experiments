@@ -93,11 +93,16 @@ def encode(values, *, mode):
     return Source(codes, fine_steps, coarse=~chosen)
 
 
-def _dot(codes, weights, work):
+def _dot(codes, weights, work, observe_low=None):
     """Execute signed8 LOW plus sparse HIGH before exact INT32 retirement."""
     high = (codes + 128) // 256
     low = (codes - 256 * high).astype(np.int8)
     result = (low.astype(np.float32) @ weights.astype(np.float32)).astype(np.int32)
+    if observe_low is not None:
+        source_view, result_view = low.view(), result.view()
+        source_view.setflags(write=False)
+        result_view.setflags(write=False)
+        observe_low(source_view, result_view, weights.shape[-1])
     work["low_array_vectors"] += int(np.any(low != 0, axis=-1).sum())
     for row in np.flatnonzero(np.any(high != 0, axis=-1)):
         positions = np.flatnonzero(high[row])
@@ -117,7 +122,14 @@ def _dot(codes, weights, work):
 
 
 def receive(
-    sources, weight_codes, weight_steps, *, deferred, bias=None, reduction="integer"
+    sources,
+    weight_codes,
+    weight_steps,
+    *,
+    deferred,
+    bias=None,
+    reduction="integer",
+    observe_low=None,
 ):
     """Legal K256/N128 panels, early inverse or common-grid K accumulation.
 
@@ -127,6 +139,8 @@ def receive(
     Affine full-K SUMW uses INT32, unlike the old K256 INT16 table.
     Source-scaled FP32 reduction allows local activation grids and common W
     steps. Fully-scaled FP32 reduction preserves both local quantizers.
+    Optional read-only LOW-dot observations are offline diagnostics before
+    HIGH/offset/scale processing; they never select runtime precision.
     """
     w, s = weight_codes, weight_steps
     if (
@@ -227,7 +241,7 @@ def receive(
         for group, source in enumerate(sources):
             for plane in range(16):
                 weights = w[plane, 256 * group : 256 * (group + 1), panel : panel + 128]
-                integer = _dot(source.codes[plane], weights, work)
+                integer = _dot(source.codes[plane], weights, work, observe_low)
                 if source.coarse is not None:
                     integer *= np.where(source.coarse[plane, :, None], 2, 1).astype(
                         np.int32
