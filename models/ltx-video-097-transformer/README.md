@@ -276,3 +276,14 @@ reference on these panels, with zero additional reuse error. This does not
 measure whole-network generation quality. Return-read bandwidth and metadata
 placement can erase apparent write savings; HIGH-operand retention and a
 strong HIGH-before-LOW streaming baseline remain hardware design questions.
+
+The [FIFO-free stream follow-up](../../reports/2026-12-07-tagged-high-stream.md)
+now validates HIGH-before-LOW tags and values for both direct and reused
+controls, preserving all prior firstN128 integer/final FP32 identities.
+Across960 contexts,12.209% fewer all-array packets yield only0.0013–0.069%
+lower illustrative isolated completion sums when a BF16 K256 row requires
+two source beats. With prepared period1 sources and independent RESULT ports,
+the corresponding reduction is8.076%; a shared port largely erases it.
+These are conditional schedule properties of this capture, not chip timing,
+model-wide energy or generator quality. Both controls avoid intermediate
+product FIFOs and have identical final-partial RESULT transaction counts.
