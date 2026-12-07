@@ -110,5 +110,22 @@ for those sampled FFN projections. These are local demands, not full-call traffi
 or hardware energy. All six policies and unfavorable cases remain archived.
 Independent dense oracles verify1.18M output and47.19M integer words. Captured
 gates and BF16/native discrepancies remain separate diagnostics; no generated
-video or full trajectory is changed. Activation/weight error-factor controls
-are still needed before attributing combined-error improvements to activations.
+video or full trajectory is changed. The error-factor ablation below separates
+the fixed-W8 contribution from the remaining activation/rounding error.
+
+## Fixed-weight-grid error ablation — 7 December
+
+The [same twelve-call factor ablation](../../reports/2026-12-07-ltx-error-factors.md)
+keeps every W8 bank and actual policy output fixed. Shared-half-step FFN
+remaining SSE falls83.476539 to21.419327 versus the old hybrid, a74.34%
+reduction; the cross-term change accounts for only0.35% of the total-SSE gain.
+The remainder includes activation quantization and FP32 retirement rounding.
+One FFN case still worsens, while pooled attention remaining SSE worsens1.65%.
+
+Under uniform affine9, fixed-W8 error is about80% of attention total SSE for
+these sampled calls. Fixed receiving gates reverse the two uniform9 policies'
+ranking through their cross terms, despite affine9's smaller remaining error.
+Neither observation establishes a universal error floor or online controller.
+An independent full-K decoded-W8 audit agrees on all scalar factors within
+1.80e-12; all actual output/product chains reproduce. The two FP64 reference
+summation orders have different hashes and are not claimed bit-identical.

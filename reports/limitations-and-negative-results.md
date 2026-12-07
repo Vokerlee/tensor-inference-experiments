@@ -348,3 +348,17 @@ Neither four sampled rows nor current local metrics establish whole-network
 quality, physical service feasibility or energy. A repeated instrumented audit
 validates all outputs within the resource bound; its initially anomalous RSS
 record and failed provenance/profile attempts are retained without invented causes.
+
+## Fixed-W8 factors do not imply universal refinement — 2026-12-07
+
+The [paired factor ablation](2026-12-07-ltx-error-factors.md) shows that the
+pooled FFN gain is mainly a remaining activation/rounding-error reduction,
+rather than cancellation with weight error. It still worsens one FFN call
+and pooled attention. A fixed W8 contribution limits further activation-only
+gains under this preparation, not under every possible weight representation.
+Fixed receiving gates reverse two close uniform9 rankings through cross terms;
+near-zero ungated pooled cosines cannot justify assuming independent errors.
+The independent dense/grouped FP64 references agree numerically but have
+different hashes in all twelve cases. Revisit with changed full-network
+trajectories and priced source/correction services; this local ablation does
+not select a universally optimal runtime policy or prove energy efficiency.
