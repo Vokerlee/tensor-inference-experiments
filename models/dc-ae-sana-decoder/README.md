@@ -1304,3 +1304,14 @@ and array egress. This establishes exact numerical alternatives for subsequent
 joint scheduling, not target energy, final-network quality or an unconditional
 advantage of source rematerialization. Physical line/register reuse and stronger
 weight residency remain required controls. All statistics and source are retained.
+
+## First-panel range headers — 2026-12-07
+
+The [cohort-header proof](../../reports/2026-12-07-cohort-header-reuse.md) preserves
+all four current-source receiver variants on the same twelve frozen operators.
+A12,288-byte current-cohort header table reduces range-observed values4x;
+encoding remains4x full-cache preparation, with transforms still repeated.
+Column header writes fall but encoder reads rise: total logical column-cache
+read/write bytes are unchanged. This corrects the interpretation of repeated
+range work as unavoidable; it does not prove a system energy gain. Headers
+apply only to the same immutable source, with fresh state for a new cohort.

@@ -287,3 +287,13 @@ unimplemented adjacent-rectangle/region-streaming source. Operand-use counters
 must not be treated as SRAM transactions when stronger register/line reuse exists.
 These known reuse/rematerialization mechanisms are comparison controls, not the
 new live precision algorithm still sought for the PhD.
+
+## Repeated source range scans are avoidable, encoding is not removed — 2026-12-07
+
+[Actual first-panel header reuse](2026-12-07-cohort-header-reuse.md) quarters
+range-observed values while preserving source/output bits. The12KiB table is
+paid, and later column encoding reads headers separately from receiving.
+Consequently total logical column-cache read/write bytes are unchanged in
+this implementation. Direct mode adds metadata traffic. Transformations and
+DIV encoding still repeat across output panels. Neither the old fourfold
+range work nor a free header lookup is a sound universal comparison baseline.
