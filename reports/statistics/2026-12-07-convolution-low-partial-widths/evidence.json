@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "low-partial-inventory-summary-20261207/analyze_common_k_factors.py",
+      "archive": "low-partial-inventory-summary-20261207/analyze_common_k_factors.py",
+      "bytes": 7047,
+      "sha256": "a6abaf90bc274a55f28bd38103fa86ef92fe6ff530a4ab3eca5f4fc4c3ddf15e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "low-partial-inventory-summary-20261207/analyze_low_partial_inventory.py",
+      "archive": "low-partial-inventory-summary-20261207/analyze_low_partial_inventory.py",
+      "bytes": 7199,
+      "sha256": "c4c655ff21085479cfe6ce71dd228154aa07e83fc00f13a9ac56a194e8a93c64",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "low-partial-inventory-summary-20261207/common-k-integer-inventory-full12.log",
+      "archive": "low-partial-inventory-summary-20261207/common-k-integer-inventory-full12.log",
+      "bytes": 5676,
+      "sha256": "2dbcbe4bb7e22b965af40301aea048c308e83e6a027f89954962ef6613abdd09",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "low-partial-inventory-summary-20261207/common-k-integer-inventory-smoke.log",
+      "archive": "low-partial-inventory-summary-20261207/common-k-integer-inventory-smoke.log",
+      "bytes": 475,
+      "sha256": "323aa9fb35470386c463dfe8c09c4093f8a111781877c2286c0af86df92cf419",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "low-partial-inventory-summary-20261207/executed-source/array_evidence_audit.py",
+      "archive": "low-partial-inventory-summary-20261207/executed-source/array_evidence_audit.py",
+      "bytes": 5651,
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "low-partial-inventory-summary-20261207/executed-source/common_k_precision.py",
+      "archive": "low-partial-inventory-summary-20261207/executed-source/common_k_precision.py",
+      "bytes": 13536,
+      "sha256": "ad5188f5c88aca298d186f3a0c2dfd7b835f4c83c639aa0a802d8e7cc2366dd2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "low-partial-inventory-summary-20261207/executed-source/experiment_evidence.py",
+      "archive": "low-partial-inventory-summary-20261207/executed-source/experiment_evidence.py",
+      "bytes": 2200,
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "low-partial-inventory-summary-20261207/executed-source/integer_partial_inventory.py",
+      "archive": "low-partial-inventory-summary-20261207/executed-source/integer_partial_inventory.py",
+      "bytes": 5263,
+      "sha256": "f13d120f81a5e55c0f908238463029eb61cc617a09eb0bf3f43e1e7f1a1a40b5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "low-partial-inventory-summary-20261207/executed-source/probe_common_k_precision.py",
+      "archive": "low-partial-inventory-summary-20261207/executed-source/probe_common_k_precision.py",
+      "bytes": 17145,
+      "sha256": "6fcdd875e846bfbd9cb74612a6564b1337c46e3c78ced8ba1f844986b9dbe0b1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "low-partial-inventory-summary-20261207/executed-source/producer_affine_quant.py",
+      "archive": "low-partial-inventory-summary-20261207/executed-source/producer_affine_quant.py",
+      "bytes": 6206,
+      "sha256": "0b5e7a7ec27edd3266e0dc9cd7799bb79f1ead84598ef3d8fed5bfdb1f01ed03",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "low-partial-inventory-summary-20261207/executed-source/winograd_column_scatter.py",
+      "archive": "low-partial-inventory-summary-20261207/executed-source/winograd_column_scatter.py",
+      "bytes": 2923,
+      "sha256": "30ed8554f29958fa3301222a286c8d3eeb6087b41d0374c5034c4d3687e48f65",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "low-partial-inventory-summary-20261207/low-partial-inventory-summary.log",
+      "archive": "low-partial-inventory-summary-20261207/low-partial-inventory-summary.log",
+      "bytes": 1809,
+      "sha256": "0214100c0243c02b86c5f3f5690eda50eab1f05b4dc026c0c9f778734a672ef5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "low-partial-inventory-summary-20261207/verification-record.json",
+      "archive": "low-partial-inventory-summary-20261207/verification-record.json",
+      "bytes": 595,
+      "sha256": "e9977e220e69add9225a21e433955bc2a365925787e72349cefb462bb3e512ab",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}

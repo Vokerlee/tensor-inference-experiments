@@ -1,0 +1,9 @@
+{"status": "complete", "source_git_blobs_verified": 7, "receiver_output_words_reverified": 12582912, "maximum_probe_rss_kib": 97868}
+{"case": "local-zp8-local-w8-early", "fraction_int16": 0.009480794270833334, "adaptive16_24_logical_saving_vs_fixed24": 0.0005560980902777901, "adaptive16_24_aligned_saving_vs_fixed24": -0.16350640190972232}
+{"case": "local-zp8-common-w8-early", "fraction_int16": 0.020477294921875, "adaptive16_24_logical_saving_vs_fixed24": 0.00422159830729163, "adaptive16_24_aligned_saving_vs_fixed24": -0.15984090169270826}
+{"case": "common-zp8-common-w8-early", "fraction_int16": 0.058797200520833336, "adaptive16_24_logical_saving_vs_fixed24": 0.01699490017361116, "adaptive16_24_aligned_saving_vs_fixed24": -0.14706759982638884}
+{"case": "common-zp8-common-w8-deferred", "fraction_int16": 0.058797200520833336, "adaptive16_24_logical_saving_vs_fixed24": 0.01699490017361116, "adaptive16_24_aligned_saving_vs_fixed24": -0.14706759982638884}
+{"case": "common-sym8-common-w8-deferred", "fraction_int16": 0.4095357259114583, "adaptive16_24_logical_saving_vs_fixed24": 0.13390774197048616, "adaptive16_24_aligned_saving_vs_fixed24": -0.03015475802951384}
+{"case": "common-nested-s4-common-w8-deferred", "fraction_int16": 0.237701416015625, "adaptive16_24_logical_saving_vs_fixed24": 0.076629638671875, "adaptive16_24_aligned_saving_vs_fixed24": -0.087432861328125}
+{"case": "local-zp8-local-w8-late-inverse", "fraction_int16": 0.009480794270833334, "adaptive16_24_logical_saving_vs_fixed24": 0.0005560980902777901, "adaptive16_24_aligned_saving_vs_fixed24": -0.16350640190972232}
+{"case": "local-zp8-common-w8-late-weight", "fraction_int16": 0.020477294921875, "adaptive16_24_logical_saving_vs_fixed24": 0.00422159830729163, "adaptive16_24_aligned_saving_vs_fixed24": -0.15984090169270826}
