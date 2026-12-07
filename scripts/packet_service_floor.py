@@ -15,6 +15,7 @@ class Contract:
     argument_bytes: int
     result_bytes: int
     beat_bytes: int = 256
+    result_beat_bytes: int = 512
     source_layout: str = "stream"
     source_placement: str = "operand"
     loop_order: str = "MKN"
@@ -37,6 +38,7 @@ class Contract:
                 )
             )
             or self.beat_bytes not in (64, 128, 256)
+            or self.result_beat_bytes not in (64, 128, 256, 512)
             or self.source_layout not in ("stream", "row_aligned")
             or self.source_placement not in ("operand", "producer")
             or self.loop_order not in ("MKN", "NKM")
@@ -138,7 +140,7 @@ def demand(shape, packet, work, contract, *, header_window):
     if contract.result_placement == "materialized":
         result_reads += low + high_nonzero
         result_writes += low + high_nonzero
-    result_beats = ceil(512 / contract.beat_bytes)
+    result_beats = ceil(512 / contract.result_beat_bytes)
     # Integer FMA/constant HIGH merge preserve the proved integer range. The
     # two general FP32 scales and floating offset multiply/add stay separate.
     vector_jobs = (
