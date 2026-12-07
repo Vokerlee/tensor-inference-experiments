@@ -1,0 +1,67 @@
+{
+  "status": "running",
+  "experiments": {
+    "commit": "8cb0ed731236eee6274e4babf2b14fa72d35fa96",
+    "dirty": false
+  },
+  "source_sha256": {
+    "probe_affine_shared_refinement.py": "f4d09bf7e2788aaa6b5458093ae115a3571c2af6bbb23b46323d905875460074",
+    "affine_shared_refinement.py": "50ae05e80d98e3243194ebc2eaf1248dd6e1e2047f924e678d982af55f6b6110",
+    "quarter_lattice_source.py": "a5f849bc4a69b052ce6339cbdbad2b488473e4d1c680854971c78d333a4b0bb2",
+    "integer_microscale_source.py": "cb7d5b4c3461269acd1464774d368903f3a50a579d1519a7d5f8a60fb6a0c4cd",
+    "lowbit_extension.py": "7be0b9664a89659366b9f01adf56a1beab49706cdf581028c35935817be9048f",
+    "probe_compact_hybrid_receiver.py": "19d96467676850b0788203031fd26a75fc01f115e5a76a8d00202ce0cb28072b",
+    "compact_range_carry_source.py": "4fff941c3843d629c9b549f409467f0c175103d966e029b48bae66febdf861a2",
+    "probe_streaming_f2_receiver.py": "3d1e0c1b1d3efe82cd00161b74a482a1129a8838de0dadc6741fd1ee5ee48325",
+    "range_carry_precision.py": "8397dfa511adbd84828eb82cc1f03e0a74fe289c68f40470295d698facaf2f4b",
+    "post_affine_control.py": "8850f02cad8ed3cc38b21744dea427192a97b93db5764078510538aa6919d055",
+    "one_sided_post_precision.py": "9544a4cf62f2644a0c2c65f786081728c668e85d49d87653c02fa81c047c47af",
+    "winograd_precision_control.py": "01cfbd176b1caf47d86c9148dae3702d41c604e4333a6c9e5d4eae0fa84aeed6",
+    "activation_high_correction.py": "439c62a672501f5474c4c34d7bf280ca6e4c15589f2d57ff9399d23ca74f7474",
+    "producer_affine_quant.py": "0b5e7a7ec27edd3266e0dc9cd7799bb79f1ead84598ef3d8fed5bfdb1f01ed03",
+    "array_evidence_audit.py": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "probe_common_k_precision.py": "6fcdd875e846bfbd9cb74612a6564b1337c46e3c78ced8ba1f844986b9dbe0b1",
+    "common_k_precision.py": "fba1e7136a3870a11a15d0bdaf7526d76989cd62b262019bddc239447cfccfbd",
+    "row_streamed_f2_inverse.py": "4fd055df02f9610832c1f184848de4e11d9c47f74ca767d738fdf1261153cd70",
+    "streaming_late_inverse.py": "ae99bd1d06d9aefdfafa3edd49e5800b1dc2c1e04f34ef9202e684c91a473dc9",
+    "compact_f2_source_cache.py": "a95621ad04e23272212931bd0a79c8153b18bef528b71d86f355751bfb92787a",
+    "raw_winograd_retention.py": "0b3137eec900857c4798bd42119e17220ac6520c7cc0cd2a6eb4cb6f82add2b9",
+    "integer_partial_inventory.py": "f13d120f81a5e55c0f908238463029eb61cc617a09eb0bf3f43e1e7f1a1a40b5",
+    "affine_f2_source_provider.py": "18586bc4a5b2b093fb2eac9571be16e5f23378b480f71a09b1c8f80d9a44ca3d",
+    "affine_f2_header_cache.py": "0e3cd374f0e81930b4fa596a00a0c301dbb4e2073757a25cb95bd44938ddb825",
+    "winograd_column_scatter.py": "30ed8554f29958fa3301222a286c8d3eeb6087b41d0374c5034c4d3687e48f65",
+    "probe_spatial_digit_quality.py": "561172f3d57087cc3ca5c7b19c8ba657eed5a2b4894ed9c59f741abeeb9176f8",
+    "spatial_digit_execution.py": "468d9de703d24a4252dd2274df29affb8a9a16ce5b66a0d93da431c06fe42bb2",
+    "probe_spatial_affine_winograd.py": "a89b325416078663b9c01b8bce1a161ec3789317ca75b2c8332153754e11c748",
+    "regional_int8_quantization.py": "f43d5660712e6f9c9ffbd88d8c205ba1c959441ffeeefbf90f764a9dafc6ffb7",
+    "spatial_affine_winograd.py": "17de4d87a9c0b06207e0eb68450a534aeeb3dd31b5afa755c3dcfcf04fc9ae1e"
+  },
+  "input_reports": [
+    {
+      "path": "results/common-k-full12-v3-20261207/report.json",
+      "sha256": "acb1174995a945be015d982872b1ad56debb114ee27ec65d69762540f44a89e7"
+    },
+    {
+      "path": "results/winograd-post-precision-v2-20261205/report.json",
+      "sha256": "a71aaf4f2ba315ed0a3464f0a60036aa408058eb53a27cdbad228bf092ea8dde"
+    },
+    {
+      "path": "results/range-carry-precision-20261206/report.json",
+      "sha256": "b4f6535a5f28269ab5dab6744abe9d7d5c2cbaab60bcd1b1b681faa7074352a5"
+    }
+  ],
+  "cases": [
+    "zero-point8",
+    "old-two-div-hybrid",
+    "shared-affine-half-step-s4"
+  ],
+  "operators": [],
+  "limitations": [
+    "Same twelve frozen operators, not new independent inputs or complete-network quality.",
+    "New fine query has magnitude510 and HIGH up to2; it is not the previous symmetric9 policy. Zero-HIGH refinements are included.",
+    "One source DIV and two integer queries remain paid. Normal half-step guard requires a coarse fallback outside its admitted domain.",
+    "Full source/intermediate arrays and comparator products are offline validation, never runtime selectors. No new packet/ARG/ports or energy proof is inherited.",
+    "Source ranges use the established FP64 reference containment observer, not a synthesized hardware observer."
+  ]
+}
