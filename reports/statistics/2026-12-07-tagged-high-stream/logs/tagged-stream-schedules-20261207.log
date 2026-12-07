@@ -1,0 +1,26 @@
+{"phase": "before", "status": ["VmHWM:\t   12032 kB", "VmRSS:\t   12032 kB"], "memory_max": "209715200", "memory_peak": "6090752", "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"}
+SCHEDULE 1 128 3 1rw {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 245760, 'reused_issue_span': 245133, 'direct_finish': 371520, 'reused_finish': 370893}
+SCHEDULE 1 128 3 1r1w {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 245760, 'reused_issue_span': 215755, 'direct_finish': 371520, 'reused_finish': 341515}
+SCHEDULE 1 128 4 1rw {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 245760, 'reused_issue_span': 245133, 'direct_finish': 373416, 'reused_finish': 372789}
+SCHEDULE 1 128 4 1r1w {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 245760, 'reused_issue_span': 215755, 'direct_finish': 372480, 'reused_finish': 342475}
+SCHEDULE 1 256 3 1rw {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 245760, 'reused_issue_span': 245133, 'direct_finish': 494400, 'reused_finish': 493773}
+SCHEDULE 1 256 3 1r1w {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 245760, 'reused_issue_span': 215755, 'direct_finish': 494400, 'reused_finish': 464395}
+SCHEDULE 1 256 4 1rw {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 245760, 'reused_issue_span': 245133, 'direct_finish': 496296, 'reused_finish': 495669}
+SCHEDULE 1 256 4 1r1w {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 245760, 'reused_issue_span': 215755, 'direct_finish': 495360, 'reused_finish': 465355}
+SCHEDULE 2 128 3 1rw {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 246720, 'reused_issue_span': 246715, 'direct_finish': 372480, 'reused_finish': 372475}
+SCHEDULE 2 128 3 1r1w {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 246720, 'reused_issue_span': 246463, 'direct_finish': 372480, 'reused_finish': 372223}
+SCHEDULE 2 128 4 1rw {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 246720, 'reused_issue_span': 246715, 'direct_finish': 374376, 'reused_finish': 374371}
+SCHEDULE 2 128 4 1r1w {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 246720, 'reused_issue_span': 246463, 'direct_finish': 373440, 'reused_finish': 373183}
+SCHEDULE 2 256 3 1rw {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 246720, 'reused_issue_span': 246715, 'direct_finish': 495360, 'reused_finish': 495355}
+SCHEDULE 2 256 3 1r1w {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 246720, 'reused_issue_span': 246463, 'direct_finish': 495360, 'reused_finish': 495103}
+SCHEDULE 2 256 4 1rw {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 246720, 'reused_issue_span': 246715, 'direct_finish': 497256, 'reused_finish': 497251}
+SCHEDULE 2 256 4 1r1w {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 246720, 'reused_issue_span': 246463, 'direct_finish': 496320, 'reused_finish': 496063}
+SCHEDULE 4 128 3 1rw {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 492480, 'reused_issue_span': 492475, 'direct_finish': 618240, 'reused_finish': 618235}
+SCHEDULE 4 128 3 1r1w {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 492480, 'reused_issue_span': 492223, 'direct_finish': 618240, 'reused_finish': 617983}
+SCHEDULE 4 128 4 1rw {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 492480, 'reused_issue_span': 492475, 'direct_finish': 620136, 'reused_finish': 620131}
+SCHEDULE 4 128 4 1r1w {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 492480, 'reused_issue_span': 492223, 'direct_finish': 619200, 'reused_finish': 618943}
+SCHEDULE 4 256 3 1rw {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 492480, 'reused_issue_span': 492475, 'direct_finish': 741120, 'reused_finish': 741115}
+SCHEDULE 4 256 3 1r1w {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 492480, 'reused_issue_span': 492223, 'direct_finish': 741120, 'reused_finish': 740863}
+SCHEDULE 4 256 4 1rw {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 492480, 'reused_issue_span': 492475, 'direct_finish': 743016, 'reused_finish': 743011}
+SCHEDULE 4 256 4 1r1w {'direct_array_packets': 245760, 'reused_array_packets': 215755, 'direct_issue_span': 492480, 'reused_issue_span': 492223, 'direct_finish': 742080, 'reused_finish': 741823}
+{"phase": "after", "status": ["VmHWM:\t   76584 kB", "VmRSS:\t   55036 kB"], "memory_max": "209715200", "memory_peak": "66945024", "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"}
