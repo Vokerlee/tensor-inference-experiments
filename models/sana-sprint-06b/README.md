@@ -234,5 +234,10 @@ ports, vector units and fused retirement; common-port materialization has no
 improvement. Current packet sizes can remove weight reloads near buffer-capacity
 thresholds, but metadata placement and stronger packed/binary controls often
 erase this effect. Complete curves and unfavorable conditions are preserved.
-These are logical traffic/capacity bounds, not hardware time or energy. Final-FFN
+A subsequent same-format weight-stationary comparison rejects the batch-reload
+benefit for these shapes: all M partials for one N128 panel fit RESULT, so each
+K/N weight bank can serve all rows with one load and identical source replay.
+All9792 comparable capacity/format aggregates are weakly dominated in these
+counts. Larger M/smaller RESULT need a new comparison. These are logical
+traffic/capacity bounds, not hardware time or energy. Final-FFN
 coverage remains16.964% of denoiser MACs and3.2123% of the cold-request MACs.
