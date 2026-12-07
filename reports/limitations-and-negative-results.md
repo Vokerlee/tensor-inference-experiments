@@ -148,3 +148,13 @@ two source encodings remain. Doubling LOW vectors triples encoding source
 values because the added C256 stage has larger maps and fewer output panels.
 Keep this broadened numerical candidate; do not infer whole-model energy,
 hardware speed, new-input quality or novelty from its smaller repair count.
+
+## Binary source sharing is not a universal quality improvement — 2026-12-07
+
+The [shared binary8/9 screen](2026-12-07-nested-binary-precision.md) removes
+duplicate FP normalization using an extended existing carrier. Binary S8
+raises error on all48 frozen operators, while binary S4 improves only6 despite
+a lower pooled error. Keep source sharing as a frontend component and compare
+the S4 opportunity on fresh network trajectories before claims. Carrier packing,
+range buffering, integer-query costs and sparse/offset service remain explicit.
+No new format principle, native target support or energy benefit is established.
