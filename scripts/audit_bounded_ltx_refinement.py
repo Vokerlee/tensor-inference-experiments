@@ -200,7 +200,10 @@ def state(call, capture_root):
     )
 
 
-def panel(observed, weight, bias, first, weight_hashes):
+def panel(observed, weight, bias, first, weight_hashes, *, observers=None):
+    observers = {} if observers is None else observers
+    if not set(observers) <= set(MODES):
+        raise ValueError("a declared source-policy observer is required")
     observed["reference"][:, first : first + 128] = (
         observed["x"].astype(np.float64) @ weight.astype(np.float64).T
         + bias.astype(np.float64)[None]
@@ -226,6 +229,15 @@ def panel(observed, weight, bias, first, weight_hashes):
                 accumulated[mode][:] = weight_scaled
             else:
                 np.add(accumulated[mode], weight_scaled, out=accumulated[mode])
+            if mode in observers:
+                product_view, reference_view = (
+                    weight_scaled.view(),
+                    accumulated[mode].view(),
+                )
+                product_view.flags.writeable = reference_view.flags.writeable = False
+                observers[mode].consume(
+                    first, g, len(observed["groups"]), product_view, reference_view
+                )
             for kind, value in [
                 ("integer", integer),
                 ("source_scaled", source_scaled),
@@ -245,6 +257,8 @@ def panel(observed, weight, bias, first, weight_hashes):
             observed["integer_words"] += integer.size
     for mode, value in accumulated.items():
         observed["outputs"][mode][:, first : first + 128] = value + bias[None]
+        if mode in observers:
+            observers[mode].finish_panel(first, bias)
 
 
 def finish(observed):

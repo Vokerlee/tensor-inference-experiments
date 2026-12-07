@@ -15,7 +15,7 @@ import sys
 import numpy as np
 
 from array_evidence_audit import array_identity, digest, round_bf16
-from audit_bounded_ltx_refinement import finish, panel, state
+from audit_bounded_ltx_refinement import MODES as BASELINE_MODES, finish, panel, state
 from bounded_bf16_parameters import Parameters
 from bounded_projection_refinement import weight_bank
 from endpoint_affine_refinement import prepare
@@ -182,6 +182,7 @@ def main():
     parser.add_argument("--retirement", choices=("int32", "fp32"), default="int32")
     parser.add_argument("--compare", type=Path)
     parser.add_argument("--partial-storage", action="store_true")
+    parser.add_argument("--baseline-partial-storage", choices=BASELINE_MODES)
     parser.add_argument("--early-partial-storage", action="store_true")
     parser.add_argument(
         "--state-bound-source", choices=("decoded", "metadata"), default="decoded"
@@ -232,6 +233,7 @@ def main():
     )
     calls = []
     storage_calls = []
+    baseline_storage_calls = []
     early_calls = []
     for record in parent["weights"]:
         key = record["checkpoint_key"]
@@ -249,6 +251,14 @@ def main():
         assert len(cases) == 2
         observers = [
             PartialStorageProbe(c["output"].shape) if args.partial_storage else None
+            for c in cases
+        ]
+        baseline_observers = [
+            (
+                PartialStorageProbe(c["output"].shape)
+                if args.baseline_partial_storage
+                else None
+            )
             for c in cases
         ]
         early_observers = [
@@ -277,6 +287,11 @@ def main():
                     bias,
                     first,
                     bank_hashes if j == 0 else None,
+                    observers=(
+                        {args.baseline_partial_storage: baseline_observers[j]}
+                        if args.baseline_partial_storage
+                        else None
+                    ),
                 )
                 receive(
                     case,
@@ -292,6 +307,24 @@ def main():
             "prepared_bank_chain"
         ]
         calls.extend(finish_case(c) for c in cases)
+        if args.baseline_partial_storage:
+            for case, observer in zip(cases, baseline_observers, strict=True):
+                observed = case["observed"]
+                baseline_storage_calls.append(
+                    dict(
+                        **{
+                            k: observed["call"][k]
+                            for k in ("block", "step", "operation")
+                        },
+                        cases=observer.finish(
+                            observed["outputs"][args.baseline_partial_storage],
+                            observed["reference"],
+                            observed["native"],
+                            observed["gate"],
+                            metrics,
+                        ),
+                    )
+                )
         if args.partial_storage:
             for case, observer in zip(cases, observers, strict=True):
                 observed = case["observed"]
@@ -350,6 +383,16 @@ def main():
         comparison_report=str(args.compare) if args.compare else None,
         comparison_report_sha256=digest(args.compare) if args.compare else None,
         entire_compared_calls_match=compared is not None,
+        baseline_partial_storage=dict(
+            enabled=args.baseline_partial_storage is not None,
+            source_policy=args.baseline_partial_storage,
+            calls=baseline_storage_calls,
+            limitations=[
+                "Uses the same baseline weighted products; no extra matrix operation is introduced by storage observers.",
+                "The FP32 control must match its original source-policy output exactly; only nonterminal feedback states are encoded.",
+                "This crosses local numerical controls, not full-model quality or demonstrated physical scheduling/energy.",
+            ],
+        ),
         partial_storage=dict(
             enabled=args.partial_storage,
             calls=storage_calls,
