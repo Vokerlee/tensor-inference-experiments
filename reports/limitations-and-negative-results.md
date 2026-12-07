@@ -195,3 +195,19 @@ The larger comparison was terminated by the live4GiB Windows-space guard during
 S4. Its incomplete evidence is retained, with no final256px adaptive conclusion.
 Neither the pilot nor source operation counts establish physical pipeline
 packing, SUMW/cache equivalence, accelerator throughput, energy or novelty.
+
+## Correction-only service leaves other vector demand unpriced — 2026-12-07
+
+The [typed nonmatrix profile](2026-12-07-post-control-stage-demand.md) accounts
+for direct input transforms, both output scales and inverse/K accumulation.
+These are substantial per-vector workloads even when sparse repair is small.
+A hypothetical shared128-lane unfused unit differs from dedicated pipelines;
+its calculated issue demand is not accelerator timing. Legacy encoders, integer
+queries, observer/reciprocal work and physical memory remain omitted.
+
+A retained separable stage reduces additions but introduces live FP32 state and
+traffic. Common-scale absorption/fusion can change arithmetic and quantization;
+existing calibrated FSQ is prior art, not proof for arbitrary current ranges.
+The report-journal change reduces estimated logical write demand, not measured
+VHD allocation or current host-space exhaustion. Heavy neural validation remains
+gated, and saved-record replay must not be presented as a fresh model experiment.

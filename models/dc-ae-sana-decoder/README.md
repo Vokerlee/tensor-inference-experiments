@@ -1206,3 +1206,20 @@ raw8; keep both metrics. A256px run was terminated by the live host-space guard
 during S4; its partial evidence is preserved explicitly, not treated as a final
 adaptive result. The second condition was not started. Keep the frontend as a
 component without inheriting unmeasured256px quality or physical energy gains.
+
+## Nonmatrix stage demand — 2026-12-07
+
+The [typed stage profile](../../reports/2026-12-07-post-control-stage-demand.md)
+checks18 completed control cases/216 layer records and their historical source
+hashes. The shared-S4 pilot averages488 FP32 additions and352 FP32 products per
+issued array vector before integer queries and other omitted work. Dedicated
+stages can overlap; a single shared128-lane unfused issue model instead needs
+7.044 issue slots per nominal vector interval. This is not target timing.
+
+Input retention can lower transform additions from3S to2S, but a full FP32
+first stage costs64UK bytes and one retained column16UK bytes for U windows
+and K source channels. At U64/K256 these are1MiB/256KiB. Old source fingerprints
+match horizontal retention and rematerialization on all48 frozen operators;
+no new neural trajectory or universal arithmetic claim follows. Do not rank
+policies by correction count while leaving transforms, scales, encoders or
+shared vector service unpriced.
