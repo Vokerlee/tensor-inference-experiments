@@ -113,4 +113,4 @@ controls. Further large-output campaigns are deferred near the live host-space
 guard; bounded audits, preserved statistics and theoretical/implementation work
 remain possible. Full-network trajectory/task validation and a realizable
 service/energy comparison are still required before selecting a practical
-novel PhD algorithm. The broader Winograd/im2col/data-feed direction stays open.
+adaptive algorithm. The broader Winograd/im2col/data-feed direction stays open.
