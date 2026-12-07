@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/ltx-step21-mean-bypass-gated-20261207/execution.json",
+      "archive": "results/ltx-step21-mean-bypass-gated-20261207/execution.json.gz",
+      "source_sha256": "d757abfc56e54d8cbe65b80ea6ac01b16e43a2766c543889d40595a7b1fe53ef",
+      "payload_sha256": "d757abfc56e54d8cbe65b80ea6ac01b16e43a2766c543889d40595a7b1fe53ef",
+      "archive_sha256": "fd548c70fa3906da5d977e07f8c7aa6d954e653010eec848902381c58497a890",
+      "source_bytes": 864,
+      "payload_bytes": 864,
+      "archive_bytes": 405,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/ltx-step21-mean-bypass-gated-20261207/report.json",
+      "archive": "results/ltx-step21-mean-bypass-gated-20261207/report.json.gz",
+      "source_sha256": "f0b83c36c3734e21c6aceff31f66c93cdf37d85b0ada19d436a8782d72613663",
+      "payload_sha256": "f0b83c36c3734e21c6aceff31f66c93cdf37d85b0ada19d436a8782d72613663",
+      "archive_sha256": "356aef1a6e3e14b18bac7bf6e84f2176d0c4166b5ea594ac3ea66c5361b6b018",
+      "source_bytes": 10128350,
+      "payload_bytes": 10128350,
+      "archive_bytes": 372069,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0850e54ee7b50bb1bc9254d84b0d62e5ff217ae9",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
