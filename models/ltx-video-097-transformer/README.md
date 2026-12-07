@@ -380,3 +380,15 @@ This closes functional execution, not a target-chip timing or energy claim.
 The earlier conditional service/queue study remains relevant: sparse reads,
 vector throughput and shared ports can favor another threshold. No full LTX
 trajectory was rerun for this backend, and no new models/tensor copies were made.
+
+## Current-source byte-window controls — 8 December
+
+The [exact-window receiver study](../../reports/2026-12-08-affine9-byte-windows.md)
+preserves all pinned projection FP32/BF16 outputs and source/weight grids while
+varying the current-source representation and sparse thresholds. Attention
+output and final FFN behave differently: header8 improves the sampled attention
+HIGH/weight-row counts against binary32, whereas matched FFN threshold8 has
+only296 fewer HIGH vectors and1918 extra W-row reads. Larger binary thresholds
+already capture most of the FFN opportunity. These are twelve frozen inputs,
+not a new full LTX trajectory or video-quality/energy result; all weak outcomes
+remain in the statistics capsule.
