@@ -22,6 +22,7 @@ PRODUCT_ADDITIONS = {
     "fused_complement_rows",
     "existing_affine_center_vector_uses",
 }
+HOST_DIAGNOSTICS = {"host_sparse_gather_batches"}
 REPLACED = {"complement_restore_vector_adds", "complement_sumw_vector_uses"}
 
 
@@ -38,7 +39,12 @@ def compare_work(before, after):
     source_updates = new.get("integer_center_scalar_updates", 0)
     source_bytes = new.get("fused_center_reference_payload_bytes", 0)
     old, new = before["products"], after["products"]
-    assert set(new) - set(old) <= PRODUCT_ADDITIONS
+    # The historical frozen runs precede the already-merged gather batching
+    # instrumentation. This host diagnostic is not a new fusion benefit or a
+    # target action count. Full trajectory parents already contain the field.
+    assert set(new) - set(old) <= PRODUCT_ADDITIONS | HOST_DIAGNOSTICS
+    if "host_sparse_gather_batches" not in old:
+        assert 0 <= new["host_sparse_gather_batches"] <= old["sparse_high_rows"]
     assert all(new[k] == v for k, v in old.items() if k not in REPLACED)
     fused = new.get("fused_complement_rows", 0)
     assert fused in (0, old["complement_high_rows"])
@@ -58,6 +64,11 @@ def compare_work(before, after):
         ordinary_affine_center_vectors=old["rows"],
         fused_context_affine_center_vectors=new.get(
             "existing_affine_center_vector_uses", 0
+        ),
+        new_host_gather_batch_diagnostic=(
+            new["host_sparse_gather_batches"]
+            if "host_sparse_gather_batches" not in old
+            else 0
         ),
     )
 
@@ -164,6 +175,7 @@ def main():
             "Matched recorded identities/counters, not an independent synthesis, complete memory schedule or energy measurement.",
             "Center reference bytes are summed allocations across source contexts, not simultaneous residency.",
             "Ordinary affine-center correction remains; only additional complement restoration is removed. Floating-offset mean modes remain unfused.",
+            "Historical frozen parents predate existing host-gather batch instrumentation; its new diagnostic is retained, not attributed to fusion or target hardware.",
         ],
     )
     for old, new in zip(a.before, a.after, strict=True):
