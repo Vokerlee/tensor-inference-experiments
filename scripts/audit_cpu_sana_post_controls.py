@@ -13,6 +13,10 @@ import resource
 import numpy as np
 
 from array_evidence_audit import array_identity, digest
+from audit_binary_post_rows import (
+    POLICIES as BINARY_MODES,
+    check_case as check_binary_case,
+)
 from audit_range_carry_rows import (
     POLICIES as RANGE_MODES,
     check_case as check_range_case,
@@ -267,6 +271,11 @@ def audit(path, root=ROOT):
         m in SERVICE_MODES for m in service_policies
     )
     expected_modes.extend(service_policies)
+    binary_policies = source["settings"].get("binary_policies", [])
+    assert len(set(binary_policies)) == len(binary_policies) and all(
+        mode in BINARY_MODES for mode in binary_policies
+    )
+    expected_modes.extend(binary_policies)
     assert [c["mode"] for c in source["cases"]] == expected_modes
     scope = json.loads((root / source["scope_report"]).read_text())
     operator_scope = source["settings"].get("operator_scope", "ordinary-c512")
@@ -328,7 +337,13 @@ def audit(path, root=ROOT):
                 sum(r["work"]["issued_vectors"] for r in case["layers"])
                 == case["issued_vectors"]
             )
-            if case["mode"] in RANGE_MODES:
+            if case["mode"] in BINARY_MODES:
+                verified = check_binary_case(
+                    path, case, source["settings"]["regions_per_batch"]
+                )
+                rows += verified["logical_rows_checked"]
+                trace_rows += verified["source_trace_rows_checked"]
+            elif case["mode"] in RANGE_MODES:
                 verified = check_range_case(
                     path, case, source["settings"]["regions_per_batch"]
                 )
@@ -369,6 +384,7 @@ def main():
         ROOT,
         (
             "audit_cpu_sana_post_controls.py",
+            "audit_binary_post_rows.py",
             "audit_range_carry_rows.py",
             "audit_service_refinement_rows.py",
             "post_control_geometry.py",
