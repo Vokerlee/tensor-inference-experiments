@@ -9,7 +9,6 @@ normalization is a semantic oracle, not proposed hardware float64 arithmetic.
 import numpy as np
 
 from lowbit_extension import Encoding
-from microscale_source import encode as baseline_encode
 
 
 POLICY = "integer-fp4-m10"
@@ -93,6 +92,8 @@ def source_inventory(x, codes, factors, source_active, clipped):
 
 def encode(values, *, outputs, policy):
     if policy not in (POLICY, CEIL_POLICY):
+        from microscale_source import encode as baseline_encode
+
         return baseline_encode(values, outputs=outputs, policy=policy)
     x = np.asarray(values)
     if (
