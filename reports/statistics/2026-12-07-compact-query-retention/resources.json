@@ -1,0 +1,137 @@
+{
+  "matched-retention-direct-20261207": {
+    "status": "complete",
+    "exit_code": 0,
+    "minimum_host_free_bytes": 6395482112,
+    "profiles": [
+      {
+        "phase": "before",
+        "status": [
+          "VmHWM:\t   12032 kB",
+          "VmRSS:\t   12032 kB"
+        ],
+        "memory_max": "209715200",
+        "memory_peak": "6090752",
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "phase": "after",
+        "status": [
+          "VmHWM:\t   77256 kB",
+          "VmRSS:\t   58804 kB"
+        ],
+        "memory_max": "209715200",
+        "memory_peak": "59990016",
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      }
+    ]
+  },
+  "fine-center-headroom-20261207": {
+    "status": "complete",
+    "exit_code": 0,
+    "minimum_host_free_bytes": 6395047936,
+    "profiles": [
+      {
+        "phase": "before",
+        "status": [
+          "VmHWM:\t   12032 kB",
+          "VmRSS:\t   12032 kB"
+        ],
+        "memory_max": "209715200",
+        "memory_peak": "6074368",
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "phase": "after",
+        "status": [
+          "VmHWM:\t   67756 kB",
+          "VmRSS:\t   53024 kB"
+        ],
+        "memory_max": "209715200",
+        "memory_peak": "114323456",
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      }
+    ]
+  },
+  "coarse-center-ltx-v2-20261207": {
+    "status": "complete",
+    "exit_code": 0,
+    "minimum_host_free_bytes": 6397100032,
+    "profiles": [
+      {
+        "phase": "before",
+        "status": [
+          "VmHWM:\t   12032 kB",
+          "VmRSS:\t   12032 kB"
+        ],
+        "memory_max": "209715200",
+        "memory_peak": "6348800",
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "phase": "after",
+        "status": [
+          "VmHWM:\t  101832 kB",
+          "VmRSS:\t   61584 kB"
+        ],
+        "memory_max": "209715200",
+        "memory_peak": "209715200",
+        "events": "low 0\nhigh 0\nmax 1590\noom 0\noom_kill 0\noom_group_kill 0\n"
+      }
+    ]
+  },
+  "coarse-center-ltx-independent-20261207": {
+    "status": "complete",
+    "exit_code": 0,
+    "minimum_host_free_bytes": 6396186624,
+    "profiles": [
+      {
+        "phase": "before",
+        "status": [
+          "VmHWM:\t   12032 kB",
+          "VmRSS:\t   12032 kB"
+        ],
+        "memory_max": "209715200",
+        "memory_peak": "6082560",
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "phase": "after",
+        "status": [
+          "VmHWM:\t   90908 kB",
+          "VmRSS:\t   45968 kB"
+        ],
+        "memory_max": "209715200",
+        "memory_peak": "209715200",
+        "events": "low 0\nhigh 0\nmax 827\noom 0\noom_kill 0\noom_group_kill 0\n"
+      }
+    ]
+  },
+  "resumed-combined-tests-20261207": {
+    "status": "complete",
+    "exit_code": 0,
+    "minimum_host_free_bytes": 6395482112,
+    "profiles": [
+      {
+        "phase": "before",
+        "status": [
+          "VmHWM:\t   12032 kB",
+          "VmRSS:\t   12032 kB"
+        ],
+        "memory_max": "209715200",
+        "memory_peak": "6078464",
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "phase": "after",
+        "status": [
+          "VmHWM:\t   65968 kB",
+          "VmRSS:\t   65264 kB"
+        ],
+        "memory_max": "209715200",
+        "memory_peak": "45735936",
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{"phase": "before", "status": ["VmHWM:\t   12032 kB", "VmRSS:\t   12032 kB"], "memory_max": "209715200", "memory_peak": "6078464", "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"}
+........................................................................ [ 64%]
+........................................                                 [100%]
+112 passed in 1.31s
+{"phase": "after", "status": ["VmHWM:\t   65968 kB", "VmRSS:\t   65264 kB"], "memory_max": "209715200", "memory_peak": "45735936", "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"}
