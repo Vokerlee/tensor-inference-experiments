@@ -1350,3 +1350,13 @@ This source-only comparison includes different operators and metrics from the
 favorable twelve-receiver comparison; it is not a contradiction or full-network
 quality result. Positive-zero restoration matches all original transform hashes;
 the18 initial sign-of-zero mismatches and both preflights remain visible.
+## Endpoint-coded source refinement — 7 December
+
+The [same48 frozen SANA post-F2 operators](../../reports/2026-12-07-endpoint-refinement.md)
+gain only0.67% in pooled source SSE from endpoint admission versus shared
+half-step admission. HIGH entries rise22,371 to27,887, offsets remain57,827,
+and the proposed extra carrier read is19,794,336B before output-panel fanout.
+No decoder trajectory is changed. The small quality change does not currently
+justify the extra mechanism; keep this unfavorable cohort when evaluating
+the much larger LTX FFN source gain. Header-derived endpoints, receiving
+error and a characterized physical schedule remain unverified.
