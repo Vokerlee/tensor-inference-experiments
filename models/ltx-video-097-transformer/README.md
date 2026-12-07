@@ -129,3 +129,16 @@ Neither observation establishes a universal error floor or online controller.
 An independent full-K decoded-W8 audit agrees on all scalar factors within
 1.80e-12; all actual output/product chains reproduce. The two FP64 reference
 summation orders have different hashes and are not claimed bit-identical.
+
+## Endpoint-coded source refinement — 7 December
+
+The [complete336-entry source screen](../../reports/2026-12-07-endpoint-refinement.md)
+adds9,965 fine admissions among36,864 last-FFN source rows. Source SSE improves
+33.88% over shared-half-step admission, while HIGH entries rise26,491 to55,922
+and offsets27,119 to27,121. The current endpoint implementation additionally
+pays10,416,000B of proposed carrier rereads, endpoint reductions and tail counts.
+This is a numerical/work frontier, not an energy improvement. Attention adds
+only eight admissions and improves source SSE0.16%, making it a weak target
+for this extra mechanism. All original sources and selected queries verify;
+receiving outputs and a cheaper header-derived endpoint implementation remain
+to be checked. Coexisting HIGH/offset rows cannot use the old exclusive receiver.

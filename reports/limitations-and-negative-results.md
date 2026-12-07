@@ -362,3 +362,15 @@ The independent dense/grouped FP64 references agree numerically but have
 different hashes in all twelve cases. Revisit with changed full-network
 trajectories and priced source/correction services; this local ablation does
 not select a universally optimal runtime policy or prove energy efficiency.
+
+## Endpoint refinement is weak outside LTX FFN — 2026-12-07
+
+The [336-entry source screen](2026-12-07-endpoint-refinement.md) improves SANA
+and LTX attention source SSE only0.67%/0.16%, while adding endpoint work and
+carrier reads. LTX FFN gains33.88% but more than doubles sparse HIGH entries.
+Thus neither a larger fine-admission count nor lower source SSE establishes
+an energy reduction. The currently charged endpoint reductions/reread are
+real costs of this proposed schedule; a header-derived alternative is a
+separate unverified implementation. Revisit FFN with actual receiving outputs,
+strong uniform controls, a valid coexisting-HIGH/offset receiver and priced
+header/correction services. Do not silently use the old exclusive receiver.
