@@ -142,3 +142,24 @@ only eight admissions and improves source SSE0.16%, making it a weak target
 for this extra mechanism. All original sources and selected queries verify;
 receiving outputs and a cheaper header-derived endpoint implementation remain
 to be checked. Coexisting HIGH/offset rows cannot use the old exclusive receiver.
+
+## Header endpoints and actual receiver — 7 December
+
+The [header/receiver study](../../reports/2026-12-07-header-endpoint-receiver.md)
+reuses the existing lower-range quotient and adds one upper-header division
+per source row. All336 original endpoint selections/errors match, with no
+deferred carrier reread in the proposed same-pass schedule; ports and latency
+are unverified. A signed receiver now supports sparse HIGH and an offset
+together before FP32 scaling, without requiring native U8 execution.
+
+On the twelve frozen real-weight calls, all six old policies reproduce.
+All six FFN calls improve versus shared-half-step: pooled output SSE falls
+34.631184 to28.654060, but sparse128 steps rise47,072 to80,192. Uniform affine9
+is more accurate at24.884862 and requires18,208 extra HIGH array vectors.
+Endpoint BF16/native SSE35.653536 is1.61% above affine9's35.087976. Different
+local errors are not an equal-task energy comparison. Sampled array egress and
+offset demand decrease against affine9 while sparse gathers increase.
+Attention outputs are bit-identical to the old shared policy for these calls.
+An independent audit matches every new output/product chain/metric/counter;
+FP32 array-port compatibility, resident/streamed corrections and full-task
+quality remain the next gates.

@@ -1360,3 +1360,10 @@ No decoder trajectory is changed. The small quality change does not currently
 justify the extra mechanism; keep this unfavorable cohort when evaluating
 the much larger LTX FFN source gain. Header-derived endpoints, receiving
 error and a characterized physical schedule remain unverified.
+
+The [header-derived follow-up](../../reports/2026-12-07-header-endpoint-receiver.md)
+preserves every endpoint source selection/error while removing the deferred
+carrier pass from the proposed schedule. It pays additional header division
+and all-row tail counters. This improves the dependency schedule but does
+not improve SANA's previously weak error tradeoff; no new decoder output or
+physical energy measurement is produced.

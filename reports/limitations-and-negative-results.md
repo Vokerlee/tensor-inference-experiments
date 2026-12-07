@@ -374,3 +374,17 @@ real costs of this proposed schedule; a header-derived alternative is a
 separate unverified implementation. Revisit FFN with actual receiving outputs,
 strong uniform controls, a valid coexisting-HIGH/offset receiver and priced
 header/correction services. Do not silently use the old exclusive receiver.
+
+## Header reuse is not an equal-quality energy result — 2026-12-07
+
+The [header/receiver study](2026-12-07-header-endpoint-receiver.md) removes a
+deferred carrier read from its proposed stream schedule without changing
+336-source decisions. Actual FFN output error improves17.26% against shared
+half-step, but sparse work rises70.36%. Uniform affine9 remains more accurate;
+fewer array HIGH passes and offsets do not alone price extra sparse gathers,
+normalization/query work, header latency, packet holding or partial sums.
+The conditional event-cost comparison has unknown coefficients and different
+local errors, so it is not measured equal-task energy. Independent numerical
+audits cover all new outputs/chains and work, not physical throughput or
+deployment. Revisit after FP32 output-port compatibility, complete correction
+service/arena accounting and full-task quality validation.
