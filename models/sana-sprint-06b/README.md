@@ -137,3 +137,26 @@ checks17.89M codes/steps on the same48 frozen cases with no M-sized producer
 code cache. It trades more source transformations for bounded row state. Downstream
 scale retention, input backpressure, weights and result arenas remain charged.
 These are controls for joint scheduling, not new complete-model quality results.
+
+
+## Ragged affine projections on complete modified trajectories
+
+The [2026-12-07 comparison](../../reports/2026-12-07-sana-ragged-affine.md)
+closes the native byte gate for the complete two-step1024 trajectory and all56
+historical operand samples. Nine fixed last-FFN controls run every spatial row;
+all other denoiser operators remain native. A fresh process exactly repeats
+ordinary A9 and the unfavorable A8 valid-lane mean control.
+
+K2880 leaves64 active lanes in the last K256 group. Including zero padding in
+the mean dilutes repair; using only valid lanes restores the intended centroid
+but does not guarantee lower network error. Reference A8 valid-mean raises final
+latent relative L2 from4.4256% to7.8024% despite slightly better frozen local
+error. Plain A9 gives2.7996%, reference A9 valid-mean3.3974%, and FP32-range
+A9 valid-mean2.4225%. Range adaptation therefore has no universal improvement
+across this model and LTX. All variants and per-step statistics are retained.
+
+This supersedes only the earlier statement that complete denoiser interventions
+were still absent; it does not supply decoded-image quality, a learned policy,
+physical sparse-HIGH execution, packed-memory savings or energy. Final-FFN MAC
+coverage remains16.964% of the denoiser and3.2123% of a cold request. No new model
+or tensor copies were written; text encoding and denoising load sequentially.
