@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "content_deduplicated": true,
+  "files": [
+    {
+      "source": "row-streamed-f2-audit-20261207/executed-source/array_evidence_audit.py",
+      "archive": "row-streamed-f2-audit-20261207/executed-source/array_evidence_audit.py",
+      "bytes": 5651,
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/executed-source/audit_row_inverse_traffic.py",
+      "archive": "row-streamed-f2-audit-20261207/executed-source/audit_row_inverse_traffic.py",
+      "bytes": 10078,
+      "sha256": "b698755655eb42afdafb604b9865ca67b652786df3acfad1054a90c801df30a7",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/executed-source/common_k_precision.py",
+      "archive": "row-streamed-f2-audit-20261207/executed-source/common_k_precision.py",
+      "bytes": 13499,
+      "sha256": "fba1e7136a3870a11a15d0bdaf7526d76989cd62b262019bddc239447cfccfbd",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/executed-source/compact_f2_source_cache.py",
+      "archive": "row-streamed-f2-audit-20261207/executed-source/compact_f2_source_cache.py",
+      "bytes": 4806,
+      "sha256": "a95621ad04e23272212931bd0a79c8153b18bef528b71d86f355751bfb92787a",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/executed-source/experiment_evidence.py",
+      "archive": "row-streamed-f2-audit-20261207/executed-source/experiment_evidence.py",
+      "bytes": 2200,
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/executed-source/integer_partial_inventory.py",
+      "archive": "row-streamed-f2-audit-20261207/executed-source/integer_partial_inventory.py",
+      "bytes": 5263,
+      "sha256": "f13d120f81a5e55c0f908238463029eb61cc617a09eb0bf3f43e1e7f1a1a40b5",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/executed-source/probe_common_k_precision.py",
+      "archive": "row-streamed-f2-audit-20261207/executed-source/probe_common_k_precision.py",
+      "bytes": 17145,
+      "sha256": "6fcdd875e846bfbd9cb74612a6564b1337c46e3c78ced8ba1f844986b9dbe0b1",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/executed-source/probe_streaming_f2_receiver.py",
+      "archive": "row-streamed-f2-audit-20261207/executed-source/probe_streaming_f2_receiver.py",
+      "bytes": 14913,
+      "sha256": "c497c8830dfbbcce077539a2afffe1b1834daef6b102891ca2d5f42da69c5799",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/executed-source/producer_affine_quant.py",
+      "archive": "row-streamed-f2-audit-20261207/executed-source/producer_affine_quant.py",
+      "bytes": 6206,
+      "sha256": "0b5e7a7ec27edd3266e0dc9cd7799bb79f1ead84598ef3d8fed5bfdb1f01ed03",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/executed-source/raw_winograd_retention.py",
+      "archive": "row-streamed-f2-audit-20261207/executed-source/raw_winograd_retention.py",
+      "bytes": 7207,
+      "sha256": "0b3137eec900857c4798bd42119e17220ac6520c7cc0cd2a6eb4cb6f82add2b9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/executed-source/row_streamed_f2_inverse.py",
+      "archive": "row-streamed-f2-audit-20261207/executed-source/row_streamed_f2_inverse.py",
+      "bytes": 8754,
+      "sha256": "4fd055df02f9610832c1f184848de4e11d9c47f74ca767d738fdf1261153cd70",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/executed-source/streaming_late_inverse.py",
+      "archive": "row-streamed-f2-audit-20261207/executed-source/streaming_late_inverse.py",
+      "bytes": 5457,
+      "sha256": "ae99bd1d06d9aefdfafa3edd49e5800b1dc2c1e04f34ef9202e684c91a473dc9",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/executed-source/winograd_column_scatter.py",
+      "archive": "row-streamed-f2-audit-20261207/executed-source/winograd_column_scatter.py",
+      "bytes": 2923,
+      "sha256": "30ed8554f29958fa3301222a286c8d3eeb6087b41d0374c5034c4d3687e48f65",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/negative-controls.json",
+      "archive": "row-streamed-f2-audit-20261207/negative-controls.json",
+      "bytes": 569,
+      "sha256": "06699a5a2f231a16f12c1cd091930e786446f4a18a77a5f9f04e4f8ff346da97",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/row-streamed-f2-audit.log",
+      "archive": "row-streamed-f2-audit-20261207/row-streamed-f2-audit.log",
+      "bytes": 201,
+      "sha256": "0a359d24d1e9976a0c9c059da864aebdcbec7faff4974661e4f23d7bc1517a17",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/row-streamed-f2-full12-early.log",
+      "archive": "row-streamed-f2-audit-20261207/row-streamed-f2-full12-early.log",
+      "bytes": 2532,
+      "sha256": "c1ae546af6f932e87730bea93bc0912dcfee6bd2960a59c2a7594f418246ebd2",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/row-streamed-f2-full12-late.log",
+      "archive": "row-streamed-f2-audit-20261207/row-streamed-f2-full12-late.log",
+      "bytes": 2532,
+      "sha256": "8b7237ddc61978228cdda9454a3117691ad861e592317da4a3249f3e5e9c4a7e",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/row-streamed-f2-smoke-early.log",
+      "archive": "row-streamed-f2-audit-20261207/row-streamed-f2-smoke-early.log",
+      "bytes": 211,
+      "sha256": "7dbfb0c521837cca12ab0c79f50ef71891f160679bd546e29bd3c344fbc9ea20",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/row-streamed-f2-smoke-late.log",
+      "archive": "row-streamed-f2-audit-20261207/row-streamed-f2-smoke-late.log",
+      "bytes": 211,
+      "sha256": "f2bc529f47173f8031c6a53683d8c1a2fc06ca3129a4f44c9094fcbae82c0df3",
+      "kind": "campaign-file"
+    },
+    {
+      "source": "row-streamed-f2-audit-20261207/verification-record.json",
+      "archive": "row-streamed-f2-audit-20261207/verification-record.json",
+      "bytes": 546,
+      "sha256": "c2ed88a54828b904a6a459ff7570261c9d1032c41759408601a9f0561607ce24",
+      "kind": "campaign-file"
+    }
+  ],
+  "limitations": [
+    "Campaign states are retained; an interrupted run is not silently marked complete",
+    "Only explicit directories and suffixes are archived; PNG previews are regenerable",
+    "File integrity is separate from scientific validity and transitive source completeness"
+  ]
+}
