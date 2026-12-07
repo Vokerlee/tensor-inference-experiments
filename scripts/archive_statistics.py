@@ -42,6 +42,26 @@ def portable_payload(raw: bytes) -> tuple[bytes, list[str]]:
     return (json.dumps(normalized, indent=2, allow_nan=False) + "\n").encode(), changed
 
 
+def portable_statistics(raw: bytes, source_format: str) -> tuple[bytes, list[str]]:
+    if source_format == "json":
+        return portable_payload(raw)
+    if source_format != "jsonl":
+        raise ValueError("unsupported statistical source format")
+    lines = raw.splitlines()
+    if not lines or any(not line.strip() for line in lines):
+        raise ValueError("nonempty JSONL records required")
+    records = []
+    changed = []
+    for index, line in enumerate(lines):
+        payload, fields = portable_payload(line)
+        records.append(json.loads(payload))
+        changed.extend(f"/records/{index}{field}" for field in fields)
+    if not changed:
+        return raw, changed
+    payload = "".join(json.dumps(record, separators=(",", ":"), allow_nan=False) + "\n" for record in records)
+    return payload.encode(), changed
+
+
 def archive(root: Path, destination: Path, inputs: list[Path]) -> dict:
     root = root.resolve()
     paths = sorted((path.resolve() for path in inputs), key=str)
@@ -54,9 +74,10 @@ def archive(root: Path, destination: Path, inputs: list[Path]) -> dict:
         relative = path.relative_to(root)
         raw = path.read_bytes()
         already_compressed = path.suffix == ".gz"
+        source_format = "jsonl" if path.name.endswith((".jsonl", ".jsonl.gz")) else "json"
         decoded = gzip.decompress(raw) if already_compressed else raw
-        payload, normalized = portable_payload(decoded)
-        report = json.loads(payload)
+        payload, normalized = portable_statistics(decoded, source_format)
+        report = json.loads(payload) if source_format == "json" else {}
         identity = {key: report[key] for key in ("model", "experiments", "engine")
                     if isinstance(report, dict) and key in report}
         # Preserve referenced attachment hashes when no normalization is needed.
@@ -65,7 +86,7 @@ def archive(root: Path, destination: Path, inputs: list[Path]) -> dict:
         if target in targets:
             raise ValueError("inputs resolve to the same archive attachment")
         targets.add(target)
-        prepared.append((relative, target, raw, payload, compressed, normalized, identity))
+        prepared.append((relative, target, raw, payload, compressed, normalized, identity, source_format))
     destination.mkdir(parents=True, exist_ok=False)
     manifest = {"schema": 1, "files": [], "limitations": [
         "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
@@ -73,7 +94,7 @@ def archive(root: Path, destination: Path, inputs: list[Path]) -> dict:
         "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
         "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics",
     ]}
-    for relative, target, raw, payload, compressed, normalized, identity in prepared:
+    for relative, target, raw, payload, compressed, normalized, identity, source_format in prepared:
         output = destination / target
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes(compressed)
@@ -83,6 +104,7 @@ def archive(root: Path, destination: Path, inputs: list[Path]) -> dict:
             "archive_sha256": digest(compressed), "source_bytes": len(raw),
             "payload_bytes": len(payload), "archive_bytes": len(compressed),
             "normalized_fields": normalized, **identity,
+            "source_format": source_format,
         })
     (destination / "index.json").write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n")
     return manifest
@@ -101,7 +123,11 @@ def verify(destination: Path) -> dict:
                 or len(compressed) != entry["archive_bytes"]
                 or len(payload) != entry["payload_bytes"]):
             raise ValueError(f"archive integrity mismatch: {relative}")
-        json.loads(payload)
+        if entry.get("source_format", "json") == "jsonl":
+            for line in payload.splitlines():
+                json.loads(line)
+        else:
+            json.loads(payload)
     return manifest
 
 
