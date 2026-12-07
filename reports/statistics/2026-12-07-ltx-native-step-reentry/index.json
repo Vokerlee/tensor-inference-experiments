@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/ltx-native-step21-reentry-20261207/report.json",
+      "archive": "results/ltx-native-step21-reentry-20261207/report.json.gz",
+      "source_sha256": "0466b60b0a034629b301704c5ea3559e289be9210798807f37a5438f37a9d11e",
+      "payload_sha256": "0466b60b0a034629b301704c5ea3559e289be9210798807f37a5438f37a9d11e",
+      "archive_sha256": "5db619f94cdcdc52c686b9b1bf9b377b5ffe59c5f6b2d0c97b69040040b95ff2",
+      "source_bytes": 144720,
+      "payload_bytes": 144720,
+      "archive_bytes": 54962,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "134d71bde377bc25d6c8c603cc4ef049b7922249",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
