@@ -205,7 +205,7 @@ def main():
         receiver_factory = partial(
             WindowReceiver, limit=args.sparse_limit, family=args.byte_window_family
         )
-        sources = (*SOURCES, "byte_window_receiver.py")
+        sources = (*SOURCES, "byte_window_receiver.py", "byte_window_selection.py")
     provenance = source_provenance(ROOT, sources)
     parent = json.loads((args.capture / "report.json").read_text())
     assert (
