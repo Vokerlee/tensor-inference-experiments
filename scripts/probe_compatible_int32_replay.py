@@ -11,7 +11,6 @@ import json
 from pathlib import Path
 import resource
 
-import numpy as np
 import torch
 
 from array_evidence_audit import array_identity, digest
