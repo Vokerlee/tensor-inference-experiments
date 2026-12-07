@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/probe_affine_shared_refinement.py", line 267, in <module>
+    main()
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/probe_affine_shared_refinement.py", line 161, in main
+    part, _, integer, _, work = coarse_multiply(
+                                ^^^^^^^^^^^^^^^^
+  File "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/scripts/post_affine_control.py", line 102, in multiply
+    raise ValueError("matching affine source and W8 reduction required")
+ValueError: matching affine source and W8 reduction required
