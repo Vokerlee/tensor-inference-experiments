@@ -26,6 +26,7 @@ from probe_cpu_sana_quantization import SOURCES as PIPELINE_SOURCES, score
 from probe_lowbit_extension_vision import disk_guard
 from supported_operator_contracts import bind
 from refinement_admission import POLICIES as SERVICE_MODES
+from decoder_operator_scope import SCOPES, select as select_scope
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = tuple(
@@ -40,6 +41,7 @@ SOURCES = tuple(
             "range_carry_batch_dots.py",
             "refinement_admission.py",
             "service_refinement_receiver.py",
+            "decoder_operator_scope.py",
             "range_carry_precision.py",
             "activation_high_correction.py",
             "post_affine_control.py",
@@ -63,7 +65,12 @@ def main():
         "--degree-limits", type=int, nargs="+", choices=(1, 2, 4, 8), default=[8]
     )
     parser.add_argument("--record-rows", action="store_true")
-    parser.add_argument("--range-carry", action="store_true")
+    parser.add_argument("--operator-scope", choices=SCOPES, default=SCOPES[0])
+    range_group = parser.add_mutually_exclusive_group()
+    range_group.add_argument("--range-carry", action="store_true")
+    range_group.add_argument(
+        "--range-policies", nargs="+", choices=tuple(RANGE_MODES), default=[]
+    )
     parser.add_argument(
         "--service-policies", nargs="+", choices=tuple(SERVICE_MODES), default=[]
     )
@@ -74,7 +81,10 @@ def main():
         parser.error("positive patch batch size required")
     if len(set(args.degree_limits)) != len(args.degree_limits):
         parser.error("unique declared degree limits required")
-    if args.range_carry and not args.record_rows:
+    selected_range = list(RANGE_MODES) if args.range_carry else args.range_policies
+    if len(set(selected_range)) != len(selected_range):
+        parser.error("unique range policies required")
+    if selected_range and not args.record_rows:
         parser.error(
             "--range-carry requires --record-rows for independent policy auditing"
         )
@@ -84,8 +94,7 @@ def main():
     ):
         parser.error("unique service policies require --record-rows")
     modes = (MODES[0], *(f"adaptive9-s{d}" for d in args.degree_limits))
-    if args.range_carry:
-        modes = (*modes, *RANGE_MODES)
+    modes = (*modes, *selected_range)
     modes = (*modes, *args.service_policies)
     disk_guard()
     torch.set_num_threads(2)
@@ -125,14 +134,18 @@ def main():
         ROOT / evidence["column_report"],
     )
     assert all(scope[k] == v for k, v in linked.items())
-    names = [
-        name
-        for c in linked["contracts"].values()
-        if sum(c["active_planes"]) == 16
-        and c["shape"]["channels"] == c["shape"]["outputs"] == 512
-        for name in c["layers"]
-    ]
-    assert names == baseline["selected_layers"] and len(set(names)) == 6
+    selection = select_scope(
+        linked["contracts"], args.operator_scope, reference["crop"]
+    )
+    names = [r["layer"] for r in selection["layers"]]
+    assert len(names) == (6 if args.operator_scope == SCOPES[0] else 12)
+    baseline_scope_matches = names == baseline["selected_layers"]
+    if args.operator_scope == SCOPES[0]:
+        assert baseline_scope_matches
+    if previous is not None:
+        assert (
+            previous["selected_layers"] == names
+        ), "previous controls must use the same selected operators"
     arrays_path = reference_path.parent / reference["arrays"]
     assert digest(arrays_path) == reference["arrays_sha256"]
     with np.load(arrays_path, allow_pickle=False) as arrays:
@@ -165,6 +178,8 @@ def main():
         crop=reference["crop"],
         checkpoint=reference["checkpoint"],
         selected_layers=names,
+        operator_selection=selection,
+        baseline_scope_matches=baseline_scope_matches,
         settings=dict(
             device="cpu",
             threads=2,
@@ -172,6 +187,8 @@ def main():
             degree_limits=args.degree_limits,
             record_rows=args.record_rows,
             range_carry=args.range_carry,
+            range_policies=selected_range,
+            operator_scope=args.operator_scope,
             service_policies=args.service_policies,
             K=256,
             N=128,
@@ -180,7 +197,7 @@ def main():
         cases=[],
         limitations=[
             "Two reused development conditions/crops, not original-resolution generation, new prompts, FID or unseen task validation.",
-            "Only six ordinary C512 convolutions change; other decoder operations retain the original BF16 implementation.",
+            f"Only the declared {len(names)} ordinary full-support convolutions change; other decoder operations retain the original BF16 implementation.",
             "Current-row min/max or absmax/degree choose established quantizers; no activation calibration or extra receiving GEMM selects a policy.",
             "Affine correction uses prepared I16 W sums; adaptive correction reads individual W rows. Their work, headers, preparation and buffering are additional.",
             "Service policies assume a dedicated repair lane and paid full N-panel drains; selected codes are actual, target timing is unmeasured.",
@@ -248,7 +265,7 @@ def main():
             quality=score(result, expected),
             issued_vectors=sum(r["work"]["issued_vectors"] for r in record["layers"]),
         )
-        if mode == "raw-post8":
+        if mode == "raw-post8" and baseline_scope_matches:
             old = next(c for c in baseline["cases"] if c["mode"] == mode)
             assert (
                 record["output_identity"] == old["output_identity"]
@@ -275,7 +292,7 @@ def main():
                     and record["quality"] == matching["quality"]
                     and record["issued_vectors"] == matching["issued_vectors"]
                 )
-            if mode == "raw-post8":
+            if mode == "raw-post8" and baseline_scope_matches:
                 old_path = args.baseline.parent / old["arrays"]
                 assert digest(old_path) == old["arrays_sha256"]
                 os.link(old_path, target)
