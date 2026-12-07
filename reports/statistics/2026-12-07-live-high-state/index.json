@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/binary-high-ablations-v2-20261207/report.json",
+      "archive": "results/binary-high-ablations-v2-20261207/report.json.gz",
+      "source_sha256": "0c0cd1bcf739d27947c184ca9c8845952bad03ef192909c85a366552710c13d2",
+      "payload_sha256": "0c0cd1bcf739d27947c184ca9c8845952bad03ef192909c85a366552710c13d2",
+      "archive_sha256": "b810a87378fc9719f00022e9ce2395f4f8d86aa792454f63dc2ce148fb792ca3",
+      "source_bytes": 2418334,
+      "payload_bytes": 2418334,
+      "archive_bytes": 104412,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "8f374bb62f9c77e20acb4779d1f099f429347908",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/binary-high-cohorts-20261207/report.json",
+      "archive": "results/binary-high-cohorts-20261207/report.json.gz",
+      "source_sha256": "60adc2fb17337f2e75070932a1903edb200608c0f59e19c296ab5efbbcc8b56c",
+      "payload_sha256": "60adc2fb17337f2e75070932a1903edb200608c0f59e19c296ab5efbbcc8b56c",
+      "archive_sha256": "2ce3d0101c1325d8734689bdc32b1daa9863ac24a03798e54b2beeed3b9893f7",
+      "source_bytes": 788937,
+      "payload_bytes": 788937,
+      "archive_bytes": 80275,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "80777b62bfc83dd0be397465e59cdff6dfe67735",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/binary-high-polarity-20261207/report.json",
+      "archive": "results/binary-high-polarity-20261207/report.json.gz",
+      "source_sha256": "41c356ba2e62ba946ae9a1feb83ef4df9c4864618f89f8946b7587cd64a6049e",
+      "payload_sha256": "41c356ba2e62ba946ae9a1feb83ef4df9c4864618f89f8946b7587cd64a6049e",
+      "archive_sha256": "4f618a43aa0b760968e4af085934538b530631e535944cdf3da71c85fdba91da",
+      "source_bytes": 2490931,
+      "payload_bytes": 2490931,
+      "archive_bytes": 104369,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "30a1870c134b83617cd3098a9425e2fb4304e090",
+        "dirty": false
+      }
+    },
+    {
+      "source": "results/live-carry-cohorts-20261207/report.json",
+      "archive": "results/live-carry-cohorts-20261207/report.json.gz",
+      "source_sha256": "249b4caf1a59d3995ff74b9874bd6409024edae9c475bc44b82f470eafb6d33d",
+      "payload_sha256": "249b4caf1a59d3995ff74b9874bd6409024edae9c475bc44b82f470eafb6d33d",
+      "archive_sha256": "bf0dc239d51f3f30811c82994e6e63646fe1d13a41b265899ce1fd7d0e3ae53e",
+      "source_bytes": 500953,
+      "payload_bytes": 500953,
+      "archive_bytes": 34560,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a544e7947b32db3cf2341aa0afb3f54eb830fbfe",
+        "dirty": false
+      }
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
