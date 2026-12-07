@@ -15,6 +15,10 @@ import numpy as np
 import torch
 
 from array_evidence_audit import array_identity, digest
+from binary_precision_selection import (
+    POLICIES as BINARY_MODES,
+    ROW_FIELDS as BINARY_ROW_FIELDS,
+)
 from cpu_sana_decoder import load_decoder
 from cpu_sana_quantization import modified
 from experiment_evidence import local_checkpoint, save_report, source_provenance
@@ -37,6 +41,10 @@ SOURCES = tuple(
             "post_control_batch_dots.py",
             "post_control_batch_receiver.py",
             "post_control_rows.py",
+            "binary_precision_selection.py",
+            "nested_binary_precision.py",
+            "quarter_lattice_source.py",
+            "integer_microscale_source.py",
             "range_carry_batch_receiver.py",
             "range_carry_batch_dots.py",
             "refinement_admission.py",
@@ -74,6 +82,9 @@ def main():
     parser.add_argument(
         "--service-policies", nargs="+", choices=tuple(SERVICE_MODES), default=[]
     )
+    parser.add_argument(
+        "--binary-policies", nargs="+", choices=BINARY_MODES, default=[]
+    )
     parser.add_argument("--previous-controls", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -93,9 +104,15 @@ def main():
         or len(set(args.service_policies)) != len(args.service_policies)
     ):
         parser.error("unique service policies require --record-rows")
+    if args.binary_policies and (
+        not args.record_rows
+        or len(set(args.binary_policies)) != len(args.binary_policies)
+    ):
+        parser.error("unique binary policies require --record-rows")
     modes = (MODES[0], *(f"adaptive9-s{d}" for d in args.degree_limits))
     modes = (*modes, *selected_range)
     modes = (*modes, *args.service_policies)
+    modes = (*modes, *args.binary_policies)
     disk_guard()
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
@@ -190,6 +207,7 @@ def main():
             range_policies=selected_range,
             operator_scope=args.operator_scope,
             service_policies=args.service_policies,
+            binary_policies=args.binary_policies,
             K=256,
             N=128,
             inverse="same early column/K sequential FP32 graph; source scale before W scale",
@@ -202,7 +220,8 @@ def main():
             "Affine correction uses prepared I16 W sums; adaptive correction reads individual W rows. Their work, headers, preparation and buffering are additional.",
             "Service policies assume a dedicated repair lane and paid full N-panel drains; selected codes are actual, target timing is unmeasured.",
             "Service flags are shared across all N panels; header counts include F32 scale and U8 HIGH degree before aligned physical words.",
-            "Both A8/A9 encodings are materialized by the adaptive reference; lazy fallback is only a separate ledger, not the executed encoder.",
+            "Arbitrary-step adaptive references materialize two FP encodings. Binary modes use one source carrier and two integer queries, still materialized as full candidate arrays.",
+            "Binary metadata uses the selected exponent and HIGH count; logical carrier/header counts are not physical SRAM transactions or timing.",
             "Numerical batching, NCHW storage and CPU timing do not establish physical source caching, array throughput, energy or novelty.",
             "Zero/one/two product rows count array work only; zero array rows may still need a center or sparse vector correction.",
             "Early inverse has a different FP32 association from historical plane-sum-before-inverse controls; those final bits are not an equivalence target.",
@@ -221,12 +240,19 @@ def main():
     for mode in ("original", "raw-post8", *modes):
         record = dict(mode=mode, status="running", layers=[])
         recorder = (
-            Recorder(fields=ROW_FIELDS if mode in RANGE_MODES else None)
+            Recorder(
+                fields=(
+                    BINARY_ROW_FIELDS
+                    if mode in BINARY_MODES
+                    else ROW_FIELDS if mode in RANGE_MODES else None
+                )
+            )
             if args.record_rows
             and (
                 mode.startswith("adaptive9-")
                 or mode in RANGE_MODES
                 or mode in SERVICE_MODES
+                or mode in BINARY_MODES
             )
             else None
         )
