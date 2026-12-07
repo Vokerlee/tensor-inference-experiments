@@ -1404,3 +1404,16 @@ integer group and final FP32 output while retaining INT32 partial arrays. This
 removes an INT64 reference-storage penalty; it does not halve an existing
 four-byte memory model or prove physical energy savings. No complete decoder
 trajectory/image-quality acceptance or new model/tensor copies are introduced.
+
+## Integer reconstruction and result residency — 7 December
+
+The [streamed integer inverse](../../reports/2026-12-07-compatible-integer-stream.md)
+preserves all 270 historical integer groups and 4,521,984 final FP32 words across
+the 48 frozen operators. Scaling complete spatial groups reduces that stage's
+conversions and weight-scale multiplications from sixteen to four per window,
+output channel and group. The conservative collector separately retains six
+INT32 planes and four FP32 sum planes, versus the existing six-plane scaled-FP32
+control. Its implemented matrix product provider adds another coordinate plane.
+This work/scaling-versus-residency tradeoff has no measured target energy or
+full-decoder quality benefit; exact mode invariance alone does not select a
+practical optimization.
