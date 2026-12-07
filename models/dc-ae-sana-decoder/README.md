@@ -1109,3 +1109,25 @@ cheap rows while accepting expensive rows, without proving final-quality cause.
 All nine cases per probe, three independent audits and83-test log are saved;
 no model/source tensor copies. Next broaden operator scope and quality/work
 criteria rather than tune another capacity on the same conditions.
+
+## Broader ordinary C512/C256 scope — 2026-12-07
+
+The [12-layer comparison](../../reports/2026-12-07-ordinary12-decoder.md) selects
+full-support/full-K256/N128 convolutions by contract geometry, with no activation
+calibration. Derived coverage is44.3425% of decoder dense MACs; this is not an
+energy share. Fresh full cropped forwards retain every control and changed
+trajectory. The old six-layer default passes a separate output regression.
+
+Hybrid S4/gain1 reaches57.729/50.912 dB on the two256 px inputs, versus57.479/
+50.199 for zero-point8 and58.018/50.935 for S8. It reduces sparse steps from
+2714408/2479958 to748924/538290, while adding1269854/1354826 affine offset
+vectors and retaining both encoders. Condition1 raw MSE slightly favors the
+hybrid although its image PSNR is lower; neither scalar is population accuracy.
+
+LOW vectors double relative to the six-layer scope, but source values per
+encoding triple to150994944: the C256 stage has larger spatial maps and fewer
+N panels for reuse. Prepared sum inventory falls from32768 to8192 B per layer.
+Frontend visits and offset/sparse memory costs therefore need joint evaluation.
+Four audits and69 affected tests pass; no native INT8, chip energy, new-prompt
+quality or1024 numerical result is established. C128 short reductions and
+nearest virtual-source controls remain distinct applicability cases.
