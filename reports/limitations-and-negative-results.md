@@ -169,3 +169,15 @@ frontend; separate its benefit from the coarser binary grids. Local nested-grid
 refinement without extra HIGH work can worsen final quality or increase total
 repair work through changed downstream activations; the pilot/two-input data
 retain both outcomes. No new-prompt or population quality is established.
+
+## Similar frozen error does not preserve the old quantizer — 2026-12-07
+
+The [shared normalization gate](2026-12-07-shared-normalization.md) preserves
+both queries of its explicit reciprocal/multiply contract, while old controls
+divide independently and use another fine grid. All new operator outputs pass
+direct reconstruction, but thousands of coarse and millions of fine codes
+change. Individual errors improve and worsen despite nearly equal pooled SSE.
+Do not inherit old network accuracy or assume approximate hardware reciprocals
+are equivalent. A fresh complete trajectory and charged physical source/port/
+correction evaluation remain necessary; binary-grid quality losses do not
+invalidate source sharing itself.
