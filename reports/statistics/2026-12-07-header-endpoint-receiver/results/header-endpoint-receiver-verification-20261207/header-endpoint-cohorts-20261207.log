@@ -1,0 +1,17 @@
+{"phase": "before", "status": ["VmHWM:\t   12032 kB", "VmRSS:\t   12032 kB"], "memory_max": "209715200", "memory_peak": "6131712", "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"}
+{"entries": 24}
+{"entries": 48}
+{"entries": 72}
+{"entries": 96}
+{"entries": 120}
+{"entries": 144}
+{"entries": 168}
+{"entries": 192}
+{"entries": 216}
+{"entries": 240}
+{"entries": 264}
+{"entries": 288}
+{"entries": 312}
+{"entries": 336}
+{"status": "complete", "entries": 336, "work_comparison": {"reduced_endpoint": {"endpoint_tail_comparisons": 44931968, "proposed_additional_carrier_read_bytes": 33698976, "endpoint_reduction_integer_comparisons": 59127808}, "current_header": {"endpoint_tail_comparisons": 59375616, "proposed_additional_carrier_read_bytes": 0, "endpoint_reduction_integer_comparisons": 0, "additional_header_fp32_divisions": 123904, "header_fine_integer_queries": 247808}}}
+{"phase": "after", "status": ["VmHWM:\t   88500 kB", "VmRSS:\t   51192 kB"], "memory_max": "209715200", "memory_peak": "209715200", "events": "low 0\nhigh 0\nmax 390\noom 0\noom_kill 0\noom_group_kill 0\n"}

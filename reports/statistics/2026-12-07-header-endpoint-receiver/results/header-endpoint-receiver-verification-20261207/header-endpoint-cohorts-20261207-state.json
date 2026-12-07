@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "started": 1796630551.8739505,
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "--unit=phd-header-endpoint-cohorts-20261207",
+    "-p",
+    "MemoryMax=200M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=100%",
+    "env",
+    "OPENBLAS_NUM_THREADS=1",
+    "OMP_NUM_THREADS=1",
+    "HF_HUB_OFFLINE=1",
+    "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/bin/python",
+    "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/bounded-research-profile.py",
+    "scripts/probe_header_endpoint_refinement.py",
+    "--source",
+    "results/endpoint-refinement-cohorts-20261207/report.json",
+    "--output",
+    "results/header-endpoint-cohorts-20261207"
+  ],
+  "host_minimum": 2947833856,
+  "exit_code": 0,
+  "finished": 1796630559.6057208
+}
