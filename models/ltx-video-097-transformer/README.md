@@ -392,3 +392,18 @@ only296 fewer HIGH vectors and1918 extra W-row reads. Larger binary thresholds
 already capture most of the FFN opportunity. These are twelve frozen inputs,
 not a new full LTX trajectory or video-quality/energy result; all weak outcomes
 remain in the statistics capsule.
+
+
+## Exact source-packet layout contrast
+
+The [byte-packet transport study](../../reports/2026-12-08-packet-storage-and-service.md)
+retains all256 captured rows for twelve attention/FFN operands and two affine9
+grids. Ordinary attention header8 uses28,228 continuous256-byte transfers versus
+28,377 for binary16; final-FFN header8 instead uses104,801 versus103,733, an
+unfavorable result. Per-row256-byte alignment erases both byte-size differences.
+
+These operand samples do not represent a complete modified-video trajectory.
+Even the best additional-hardware service-floor comparison stays below0.935%
+for attention and0.025% for FFN. Frozen SANA's16-row scope and complete SANA's
+1024-row scope have different weight reuse; do not transfer their conditional
+reuse results to the LTX matrices without full layout evidence.
