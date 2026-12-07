@@ -56,3 +56,48 @@ def test_excess_queue_yields_no_feasible_rows_not_negative_capacity():
         256, 4096, 4096, state_bytes=2, header_bytes=0, queue_rows=4096, row_alignment=1
     )
     assert failed["maximum_m_rows"] == 0 and failed["m_tiles"] is None
+
+
+def test_inline_headers_erase_the_full_m256_zero_queue_fit():
+    controls = {}
+    for size in (0, 2, 4):
+        for placement in ("arg", "result"):
+            controls[size, placement] = scenario(
+                256,
+                4096,
+                16384,
+                state_bytes=2,
+                header_bytes=size,
+                queue_rows=0,
+                row_alignment=1,
+                header_memory=placement,
+            )
+    assert controls[0, "result"]["maximum_m_rows"] == 256
+    assert controls[2, "result"]["maximum_m_rows"] == 254
+    assert controls[4, "result"]["maximum_m_rows"] == 252
+    assert controls[2, "result"]["m_tiles"] == controls[4, "result"]["m_tiles"] == 2
+    assert controls[4, "arg"]["maximum_m_rows"] == 256
+    assert controls[4, "arg"]["requires_result_to_arg_header_path"]
+    assert not controls[4, "result"]["requires_result_to_arg_header_path"]
+    assert controls[4, "arg"]["arg_reservation_bytes"] == 1407040
+
+
+def test_placement_grid_fits_declared_arenas_with_charged_queues():
+    for width in (0, 2, 4):
+        for place in ("arg", "result"):
+            for queue in (0, 128):
+                for alignment in (1, 64):
+                    r = scenario(
+                        256,
+                        4096,
+                        4096,
+                        state_bytes=2,
+                        header_bytes=width,
+                        queue_rows=queue,
+                        row_alignment=alignment,
+                        header_memory=place,
+                    )
+                    assert r["arg_reservation_bytes"] <= r["arg_budget_bytes"]
+                    assert r["result_reservation_bytes"] <= r["result_budget_bytes"]
+                    if width and place == "result" and alignment == 64:
+                        assert r["maximum_m_rows"] == 192
