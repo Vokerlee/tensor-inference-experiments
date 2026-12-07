@@ -24,6 +24,7 @@ from experiment_evidence import local_checkpoint, save_report, source_provenance
 from probe_bounded_ltx_refinement import SOURCES as RECEIVER_SOURCES, add_work, metrics
 from probe_header_endpoint_refinement import SOURCES as HEADER_SOURCES
 from partial_storage_probe import Probe as PartialStorageProbe
+from early_partial_probe import Probe as EarlyPartialProbe
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = tuple(
@@ -33,6 +34,8 @@ SOURCES = tuple(
             "endpoint_projection_product.py",
             "fp32_integer_retirement.py",
             "partial_storage_probe.py",
+            "early_partial_probe.py",
+            "early_partial_header.py",
             "partial_state_storage.py",
             "projection_error_factors.py",
             *HEADER_SOURCES,
@@ -87,10 +90,16 @@ def prepare_case(observed, source_entry):
     )
 
 
-def receive(case, weight, bias, first, *, retirement="int32", observer=None):
+def receive(
+    case, weight, bias, first, *, retirement="int32", observer=None, early_observer=None
+):
     accumulated = np.zeros((4, 128), np.float32)
     for g, source in enumerate(case["groups"]):
         bank, steps = weight_bank(weight[:, g * 256 : (g + 1) * 256])
+        if early_observer is not None:
+            early_observer.before_product(
+                first, g, len(case["groups"]), source, bank, steps
+            )
         part, integer, work = multiply(source, bank, retirement=retirement)
         source_scaled = part[0]
         weighted = np.multiply(source_scaled, steps[None], dtype=np.float32)
@@ -104,6 +113,8 @@ def receive(case, weight, bias, first, *, retirement="int32", observer=None):
             observer.consume(
                 first, g, len(case["groups"]), product_view, reference_view
             )
+        if early_observer is not None:
+            early_observer.consume(first, g, len(case["groups"]), weighted, accumulated)
         for key, value in (
             ("integer", integer[0]),
             ("source_scaled", source_scaled),
@@ -115,6 +126,8 @@ def receive(case, weight, bias, first, *, retirement="int32", observer=None):
     case["output"][:, first : first + 128] = accumulated + bias[None]
     if observer is not None:
         observer.finish_panel(first, bias)
+    if early_observer is not None:
+        early_observer.finish_panel(first, bias)
 
 
 def finish_case(case):
@@ -168,6 +181,7 @@ def main():
     parser.add_argument("--retirement", choices=("int32", "fp32"), default="int32")
     parser.add_argument("--compare", type=Path)
     parser.add_argument("--partial-storage", action="store_true")
+    parser.add_argument("--early-partial-storage", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     provenance = source_provenance(ROOT, SOURCES)
@@ -214,6 +228,7 @@ def main():
     )
     calls = []
     storage_calls = []
+    early_calls = []
     for record in parent["weights"]:
         key = record["checkpoint_key"]
         metadata = next(w for w in capture["weights"] if w["checkpoint_key"] == key)
@@ -230,6 +245,10 @@ def main():
         assert len(cases) == 2
         observers = [
             PartialStorageProbe(c["output"].shape) if args.partial_storage else None
+            for c in cases
+        ]
+        early_observers = [
+            EarlyPartialProbe(c["output"].shape) if args.early_partial_storage else None
             for c in cases
         ]
         full_hash = hashlib.sha256()
@@ -256,6 +275,7 @@ def main():
                     first,
                     retirement=args.retirement,
                     observer=observers[j],
+                    early_observer=early_observers[j],
                 )
         assert full_hash.hexdigest() == record["native_weight_identity"]["sha256"]
         assert {k: h.hexdigest() for k, h in bank_hashes.items()} == record[
@@ -280,11 +300,31 @@ def main():
                         ),
                     )
                 )
+        if args.early_partial_storage:
+            for case, observer in zip(cases, early_observers, strict=True):
+                observed = case["observed"]
+                early_calls.append(
+                    dict(
+                        **{
+                            k: observed["call"][k]
+                            for k in ("block", "step", "operation")
+                        },
+                        case=observer.finish(
+                            case["output"],
+                            observed["reference"],
+                            observed["native"],
+                            observed["gate"],
+                            metrics,
+                        ),
+                    )
+                )
     assert "torch" not in sys.modules
     if compared is not None:
         # Entire call dictionaries include all source fields, all six old
         # policies, the new output/product hashes, metrics and service counts.
         assert calls == compared["calls"]
+        if args.partial_storage and compared.get("partial_storage", {}).get("enabled"):
+            assert storage_calls == compared["partial_storage"]["calls"]
     output = args.output.resolve()
     output.relative_to(ROOT / "results")
     output.mkdir(parents=True, exist_ok=False)
@@ -316,6 +356,22 @@ def main():
                 "Only nonterminal feedback states are encoded; every matrix product and original FP32 result remain unchanged.",
                 "Logical payload/metadata bytes exclude physical transaction, packing, raw-delay and bank/queue costs.",
                 "All four-row local prefix/error diagnostics are offline; no per-network calibration, controller GEMM or full-neural-quality claim.",
+            ],
+        ),
+        early_partial_storage=dict(
+            enabled=args.early_partial_storage,
+            calls=early_calls,
+            header_record_columns=[
+                "output_panel_first",
+                "k_group",
+                "early_bound_rows",
+                "offline_new_state_max_rows",
+                "early_exponent_rows",
+            ],
+            limitations=[
+                "Header prediction precedes the multiply; new-state maxima/error factors/actual-max codec comparisons are offline diagnostics.",
+                "Old-state reduction and prepared metadata need physical services; no unmeasured latency/energy benefit or novel norm theorem is claimed.",
+                "Finite bound/storage failure is unsupported, with no free raw escape.",
             ],
         ),
         calls=calls,
