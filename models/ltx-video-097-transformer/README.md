@@ -358,3 +358,19 @@ gives3.1629%. Preserve this non-additive interaction. Cheap source preparation
 and floating-offset handling remain components needing cross-step/network,
 full-trajectory and physical-cost validation. Range choice is live; precision
 assignments here remain fixed controls, without per-network activation fitting.
+
+
+## Executed sparse HIGH on historical receivers
+
+The [2026-12-07 sparse receiver comparison](../../reports/2026-12-07-sparse-high-receivers.md)
+checks12 pinned inputs, all256 captured rows/fullK/firstN128, across three
+activation/offset controls and fixed sparse limits0/1/2/4. All FP32 outputs,
+BF16 stores and code/offset/weight identities match dense execution; ordinary
+A9 also matches the earlier CUDA receiving archive.
+
+At limit4,122,880 LOW plus59,364 HIGH vectors replace245,760 dense plane vectors,
+with136,992 sparse W-row reads and226 explicit complement SUMW vector uses.
+This closes functional execution, not a target-chip timing or energy claim.
+The earlier conditional service/queue study remains relevant: sparse reads,
+vector throughput and shared ports can favor another threshold. No full LTX
+trajectory was rerun for this backend, and no new models/tensor copies were made.
