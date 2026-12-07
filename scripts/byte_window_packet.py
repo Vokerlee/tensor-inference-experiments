@@ -36,6 +36,44 @@ class Decoded:
     offset: np.ndarray | None
 
 
+def alignment_check(alignment):
+    if (
+        type(alignment) is not int
+        or not 1 <= alignment <= 256
+        or alignment & (alignment - 1)
+    ):
+        raise ValueError("external row alignment must be a power of two1..256")
+
+
+def assemble(records, shape, magic, stats, alignment):
+    """Materialize all padding; alignment is an external transport contract."""
+    alignment_check(alignment)
+    header = CONTEXT.pack(magic, *shape)
+    output = bytearray(header)
+    output.extend(b"\0" * (-len(output) % alignment))
+    lengths = []
+    for record in records:
+        padded = len(record) + (-len(record) % alignment)
+        output.extend(record)
+        output.extend(b"\0" * (padded - len(record)))
+        lengths.append(padded)
+    stats["padding_bytes"] = len(output) - CONTEXT.size - sum(map(len, records))
+    return Packet(bytes(output), tuple(lengths), stats)
+
+
+def reframe(packet, row_alignment):
+    """Change external alignment without repeating source classification."""
+    if packet.statistics["padding_bytes"]:
+        raise ValueError("a compact original packet is required for reframing")
+    magic, m, k = CONTEXT.unpack_from(packet.payload)
+    records, cursor = [], CONTEXT.size
+    for size in packet.row_bytes:
+        records.append(packet.payload[cursor : cursor + size])
+        cursor += size
+    assert cursor == len(packet.payload)
+    return assemble(records, (m, k), magic, packet.statistics.copy(), row_alignment)
+
+
 def validate(codes, zero_point, steps, offset):
     if (
         codes.dtype != np.int32
@@ -64,7 +102,7 @@ def validate(codes, zero_point, steps, offset):
         )
 
 
-def encode_uniform(codes, zero_point, steps, *, offset=None):
+def encode_uniform(codes, zero_point, steps, *, offset=None, row_alignment=1):
     """Strong packed9 storage baseline without window/count header fields."""
     validate(codes, zero_point, steps, offset)
     records = []
@@ -73,22 +111,21 @@ def encode_uniform(codes, zero_point, steps, *, offset=None):
         if offset is not None:
             header += OFFSET.pack(float(offset[row]))
         records.append(header + pack(codes[row], 9))
-    payload = CONTEXT.pack(
-        b"U9F1" if offset is not None else b"U9I1", *codes.shape
-    ) + b"".join(records)
-    return Packet(
-        payload,
-        tuple(map(len, records)),
+    return assemble(
+        records,
+        codes.shape,
+        b"U9F1" if offset is not None else b"U9I1",
         dict(
             context_bytes=CONTEXT.size,
             row_header_bytes=len(codes)
             * (RAW_ROW.size + (OFFSET.size if offset is not None else 0)),
             code_bytes=len(codes) * ((9 * codes.shape[1] + 7) // 8),
         ),
+        row_alignment,
     )
 
 
-def encode(codes, zero_point, steps, *, limit, family, offset=None):
+def encode(codes, zero_point, steps, *, limit, family, offset=None, row_alignment=1):
     validate(codes, zero_point, steps, offset)
     anchor, modes, degrees = anchors(
         codes, zero_point, limit=limit, family=family, floating=offset is not None
@@ -97,7 +134,7 @@ def encode(codes, zero_point, steps, *, limit, family, offset=None):
     high = ((shifted + 128) // 256).astype(np.int8)
     low = (shifted - 256 * high.astype(np.int32)).astype(np.int8)
     k = codes.shape[1]
-    records, lengths = [], []
+    records = []
     stats = dict(
         context_bytes=CONTEXT.size,
         row_header_bytes=0,
@@ -143,7 +180,6 @@ def encode(codes, zero_point, steps, *, limit, family, offset=None):
             header += OFFSET.pack(float(offset[row]))
         record = header + low[row].tobytes() + high_payload
         records.append(record)
-        lengths.append(len(record))
         stats["row_header_bytes"] += len(header)
         stats["low_bytes"] += k
         stats["bitmap_bytes" if flags & BITMAP else "index_bytes"] += len(high_payload)
@@ -153,10 +189,14 @@ def encode(codes, zero_point, steps, *, limit, family, offset=None):
         stats["signed_sparse_weight_rows"] += (
             int(np.count_nonzero(high[row] < 0)) if not dense else 0
         )
-    payload = CONTEXT.pack(
-        b"B9F1" if offset is not None else b"B9I1", len(codes), k
-    ) + b"".join(records)
-    assert len(payload) == sum(
+    packet = assemble(
+        records,
+        codes.shape,
+        b"B9F1" if offset is not None else b"B9I1",
+        stats,
+        row_alignment,
+    )
+    assert len(packet.payload) == sum(
         stats[key]
         for key in (
             "context_bytes",
@@ -164,12 +204,14 @@ def encode(codes, zero_point, steps, *, limit, family, offset=None):
             "low_bytes",
             "index_bytes",
             "bitmap_bytes",
+            "padding_bytes",
         )
     )
-    return Packet(payload, tuple(lengths), stats)
+    return packet
 
 
-def decode(payload):
+def decode(payload, *, row_alignment=1):
+    alignment_check(row_alignment)
     if len(payload) < CONTEXT.size:
         raise ValueError("truncated packet context")
     magic, m, k = CONTEXT.unpack_from(payload)
@@ -193,6 +235,11 @@ def decode(payload):
         cursor += count
         return data
 
+    def padding():
+        if any(take(-cursor % row_alignment)):
+            raise ValueError("external alignment padding must be zero")
+
+    padding()
     for row in range(m):
         if uniform:
             step, zero = RAW_ROW.unpack(take(RAW_ROW.size))
@@ -215,6 +262,7 @@ def decode(payload):
                 raise ValueError("finite floating offset required")
         if uniform:
             codes[row] = unpack(take((9 * k + 7) // 8), k, 9)
+            padding()
             continue
         low = np.frombuffer(take(k), dtype=np.int8).astype(np.int32)
         high = np.zeros(k, np.int32)
@@ -245,6 +293,7 @@ def decode(payload):
         codes[row] = low + 256 * high + anchor
         if np.any((codes[row] < 0) | (codes[row] > 511)):
             raise ValueError("decoded unsigned9 code outside its domain")
+        padding()
     if cursor != len(payload):
         raise ValueError("trailing packet payload")
     return Decoded(codes, z, steps, offset)
