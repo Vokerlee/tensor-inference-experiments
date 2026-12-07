@@ -2,21 +2,31 @@
 
 This is a numerical lifetime reference, not a physical SRAM/encoder model.
 Input patches remain caller-owned and immutable. Borrowed code rows must be
-consumed before advancing. Source work is repeated for each output panel.
+consumed before advancing. Transforms and codes repeat for each output panel;
+optional cohort headers retain only first-visit ranges for the same source.
 """
 
 import numpy as np
 
 from common_k_precision import encode
+from affine_f2_header_cache import CohortHeaders
 from compact_f2_source_cache import TERMS, footprint as full_footprint
 from raw_winograd_retention import arena
 
 
 def footprint(
-    shape, *, mode, inverse, im2col_reserve_bytes, argument_budget_bytes=2 * 1024**2
+    shape,
+    *,
+    mode,
+    inverse,
+    im2col_reserve_bytes,
+    argument_budget_bytes=2 * 1024**2,
+    header_mode="local"
 ):
     if mode not in ("direct", "column") or inverse not in ("early", "late"):
         raise ValueError("direct/column source and early/late inverse required")
+    if header_mode not in ("local", "cohort"):
+        raise ValueError("local or immutable-cohort header lifetime required")
     base = full_footprint(
         shape,
         im2col_reserve_bytes=im2col_reserve_bytes,
@@ -24,14 +34,15 @@ def footprint(
     )
     windows, groups = base["windows"], base["groups"]
     retained_groups = groups if inverse == "late" else 1
-    header_rows = 4 * windows * retained_groups if mode == "column" else 0
+    code_rows = 4 * windows * retained_groups if mode == "column" else 0
+    header_rows = 16 * windows * groups if header_mode == "cohort" else code_rows
     sizes = {
         name: entry["bytes"]
         for name, entry in base["argument_components"].items()
         if name not in ("all_coordinate_codes", "source_steps", "source_centers")
     }
     sizes.update(
-        current_column_codes=header_rows * 256,
+        current_column_codes=code_rows * 256,
         source_steps=header_rows * 4,
         source_centers=header_rows * 2,
     )
@@ -45,7 +56,8 @@ def footprint(
         groups=groups,
         mode=mode,
         inverse=inverse,
-        encoded_cache_logical_bytes=header_rows * 262,
+        header_mode=header_mode,
+        encoded_cache_logical_bytes=code_rows * 256 + header_rows * 6,
         limitations="Disjoint BF16 patches and declared64KiB transform/encoder scratch; no adjacent-rectangle ownership, physical allocation, bank service, DMA or target timing proof.",
     )
 
@@ -59,7 +71,8 @@ class CurrentSource:
         inverse,
         panels,
         im2col_reserve_bytes,
-        argument_budget_bytes=2 * 1024**2
+        argument_budget_bytes=2 * 1024**2,
+        header_mode="local"
     ):
         if not isinstance(patches, np.ndarray) or patches.dtype != np.float32:
             raise ValueError("FP32 container of BF16-exact source patches required")
@@ -69,6 +82,7 @@ class CurrentSource:
             inverse=inverse,
             im2col_reserve_bytes=im2col_reserve_bytes,
             argument_budget_bytes=argument_budget_bytes,
+            header_mode=header_mode,
         )
         if not self.reservation["capacity_fits"]:
             raise ValueError("declared ARG reservation exceeds budget")
@@ -92,8 +106,14 @@ class CurrentSource:
         retained = self.groups if inverse == "late" else 1
         shape = (4, self.windows, retained) if mode == "column" else (0,)
         self.codes = np.empty((*shape, 256), np.int8)
-        self.steps = np.empty(shape, np.float32)
-        self.centers = np.empty(shape, np.int16)
+        local_shape = shape if header_mode == "local" else (0,)
+        self.steps = np.empty(local_shape, np.float32)
+        self.centers = np.empty(local_shape, np.int16)
+        self.headers = (
+            CohortHeaders(self.windows, self.groups)
+            if header_mode == "cohort"
+            else None
+        )
         self.direct_codes = np.empty(256, np.int8)  # inside declared encoder scratch
         self.work = dict(
             contexts=0,
@@ -115,11 +135,18 @@ class CurrentSource:
             region, 256 * group : 256 * (group + 1), y : y + 4, x : x + 4
         ]
 
-    def _encode(self, values):
-        result = encode(values[:, None, :], mode="zero-point8")
-        self.work["source_range_values"] += values.size
+    def _encode(self, values, planes, window, group):
+        observe = self.headers is None or self.position < 16 * self.groups
+        if self.headers is None:
+            result = encode(values[:, None, :], mode="zero-point8")
+        elif observe:
+            result = self.headers.observe(values, planes, window, group)
+        else:
+            result = self.headers.reencode(values, planes, window, group)
+        if observe:
+            self.work["source_range_values"] += values.size
+            self.work["range_rows"] += len(values)
         self.work["source_division_values"] += values.size
-        self.work["range_rows"] += len(values)
         return result
 
     def _prepare_column(self, column, group):
@@ -135,18 +162,28 @@ class CurrentSource:
                         for (r0, a0), (r1, a1) in TERMS
                     ]
                 )
-                source = self._encode(values)
+                source = self._encode(
+                    values, tuple(4 * r + column for r in range(4)), window, current
+                )
                 self.codes[:, window, local] = source.codes[:, 0]
-                self.steps[:, window, local] = source.steps[:, 0]
-                self.centers[:, window, local] = source.centers[:, 0]
+                if self.headers is None:
+                    self.steps[:, window, local] = source.steps[:, 0]
+                    self.centers[:, window, local] = source.centers[:, 0]
                 self.work["source_transform_fp32_additions"] += 8 * 256
                 self.work["source_values_read"] += 8 * 256
         self.work["column_preparations"] += 1
-        self.work["source_cache_write_bytes"] += self.retained_bytes
+        self.work["source_cache_write_bytes"] += (
+            self.retained_bytes if self.headers is None else self.codes.nbytes
+        )
 
     @property
     def retained_bytes(self):
-        return self.codes.nbytes + self.steps.nbytes + self.centers.nbytes
+        return (
+            self.codes.nbytes
+            + self.steps.nbytes
+            + self.centers.nbytes
+            + (self.headers.retained_bytes if self.headers is not None else 0)
+        )
 
     def context(self, row, column, group):
         if (
@@ -190,11 +227,18 @@ class CurrentSource:
                 if self.mode == "column":
                     local = group if self.inverse == "late" else 0
                     codes = self.codes[row, window, local].view()
-                    step, center = (
-                        self.steps[row, window, local],
-                        self.centers[row, window, local],
+                    if self.headers is None:
+                        step, center = (
+                            self.steps[row, window, local],
+                            self.centers[row, window, local],
+                        )
+                    else:
+                        step, center = self.headers.receiver(
+                            4 * row + column, window, group
+                        )
+                    self.work["source_cache_read_bytes"] += (
+                        262 if self.headers is None else 256
                     )
-                    self.work["source_cache_read_bytes"] += 262
                 else:
                     tile = self._window(window, group)
                     (r0, a0), (r1, a1) = TERMS[row]
@@ -202,7 +246,9 @@ class CurrentSource:
                     left = b0 * tile[:, r0, c0] + b1 * tile[:, r0, c1]
                     right = b0 * tile[:, r1, c0] + b1 * tile[:, r1, c1]
                     values = a0 * left + a1 * right
-                    source = self._encode(values[None])
+                    source = self._encode(
+                        values[None], (4 * row + column,), window, group
+                    )
                     self.direct_codes[:] = source.codes[0, 0]
                     codes = self.direct_codes.view()
                     step, center = source.steps[0, 0], source.centers[0, 0]
@@ -226,11 +272,21 @@ class CurrentSource:
     def finish(self):
         if self.state != "ready" or self.active:
             raise ValueError("all source contexts and rows must complete")
-        self.state = "complete"
         assert self.retained_bytes == self.reservation["encoded_cache_logical_bytes"]
+        extra = {}
+        if self.headers is not None:
+            header_work = self.headers.finish()
+            self.work["source_cache_write_bytes"] += header_work["header_write_bytes"]
+            self.work["source_cache_read_bytes"] += (
+                header_work["encoder_header_read_bytes"]
+                + header_work["receiver_header_read_bytes"]
+            )
+            extra["cohort_headers"] = header_work
+        self.state = "complete"
         return dict(
             **self.work,
             retained_cache_bytes=self.retained_bytes,
             direct_code_scratch_bytes=self.direct_codes.nbytes,
-            argument_reservation=self.reservation
+            argument_reservation=self.reservation,
+            **extra
         )

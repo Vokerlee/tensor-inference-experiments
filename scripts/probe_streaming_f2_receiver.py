@@ -232,6 +232,7 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--operator-limit", type=int, default=12)
     p.add_argument("--source-mode", choices=("all", "direct", "column"), default="all")
+    p.add_argument("--header-mode", choices=("local", "cohort"), default="local")
     p.add_argument(
         "--row-mode",
         choices=("early", "late"),
@@ -248,6 +249,8 @@ def main():
         p.error("operator limit must be one through twelve")
     if args.source_mode != "all" and args.row_mode is None:
         p.error("current source modes require an explicit row inverse")
+    if args.header_mode == "cohort" and args.source_mode == "all":
+        p.error("cohort header replay requires a current direct/column source")
     source = json.loads(args.source.read_text())
     weights = json.loads(args.weights.read_text())
     assert (
@@ -278,6 +281,7 @@ def main():
             "experiment_evidence.py",
             "row_streamed_f2_inverse.py",
             "affine_f2_source_provider.py",
+            "affine_f2_header_cache.py",
         ),
     )
     parameters = CachedParameters(
@@ -297,6 +301,7 @@ def main():
         im2col_reserve_bytes=args.im2col_reserve_bytes,
         row_mode=args.row_mode,
         source_mode=args.source_mode,
+        header_mode=args.header_mode,
         operators=[],
         limitations=[
             "Same frozen twelve operators, not a new input or whole-network inference. Local affine8/local-W8 quantizers are unchanged.",
@@ -305,6 +310,7 @@ def main():
             "Target native INT8 mode is proposed; fixed512B array output remains paid. No GPU/CPU timing is treated as accelerator cycles or energy.",
             "Compact source caching, horizontal transform retention and late inverse are established strong controls, not new quantization principles.",
             "Current direct/column modes use the full compact cache only as an offline row oracle. Modeled ARG excludes that oracle, includes caller-owned disjoint BF16 source patches and charges repeated source preparation across N panels. Operand uses are not verified physical SRAM accesses.",
+            "Cohort header mode observes only first-panel ranges for the same immutable input, then replays exact DIV/RNE encoding. It charges the global header table and separate encoder/receiver reads; the initialization bitmap is offline verification state, not an asserted hardware requirement. Headers are not shared across different input cohorts.",
         ]
     )
     save_report(destination / "report.json", report)
@@ -351,6 +357,7 @@ def main():
                 inverse=args.row_mode,
                 panels=codes.shape[-1] // 128,
                 im2col_reserve_bytes=args.im2col_reserve_bytes,
+                header_mode=args.header_mode,
             )
         )
         output, work, panels = receive(
@@ -367,9 +374,12 @@ def main():
         expected_work = dict(expected["work"])
         if preparation_work is not None:
             for key in ("source_range_values", "source_division_values", "range_rows"):
-                assert (
-                    preparation_work[key] == expected_work[key] * codes.shape[-1] // 128
+                visits = (
+                    codes.shape[-1] // 128
+                    if (args.header_mode == "local" or key == "source_division_values")
+                    else 1
                 )
+                assert preparation_work[key] == expected_work[key] * visits
                 expected_work[key] = preparation_work[key]
         assert work == expected_work
         measured = metrics(output, reference)
