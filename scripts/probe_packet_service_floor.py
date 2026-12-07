@@ -56,23 +56,25 @@ def scenarios():
             ),
         ),
     )
-    for capacity in (1 << 20, 4 << 20):
-        for platform, extras in platforms:
-            for layout in ("stream", "row_aligned"):
-                for loop in ("MKN", "NKM"):
-                    for placement in ("operand", "producer"):
-                        name = f"b{capacity}/{platform}/{layout}/{loop}/{placement}"
-                        yield (
-                            name,
-                            Contract(
-                                capacity,
-                                capacity,
-                                source_layout=layout,
-                                loop_order=loop,
-                                source_placement=placement,
-                                **extras,
-                            ),
-                        )
+    for result_width in (256, 512):
+        for capacity in (1 << 20, 4 << 20):
+            for platform, extras in platforms:
+                for layout in ("stream", "row_aligned"):
+                    for loop in ("MKN", "NKM"):
+                        for placement in ("operand", "producer"):
+                            name = f"r{result_width}/b{capacity}/{platform}/{layout}/{loop}/{placement}"
+                            yield (
+                                name,
+                                Contract(
+                                    capacity,
+                                    capacity,
+                                    source_layout=layout,
+                                    result_beat_bytes=result_width,
+                                    loop_order=loop,
+                                    source_placement=placement,
+                                    **extras,
+                                ),
+                            )
 
 
 def frozen_matrices(directory):
