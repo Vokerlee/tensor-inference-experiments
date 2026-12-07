@@ -67,3 +67,15 @@ def test_existing_decisions_and_receiving_products_remain_exact():
 def test_nonboolean_mode_rejected():
     with pytest.raises(ValueError, match="boolean"):
         prepare(np.zeros((1, 1, 8), np.float32), extra_coarse_center=1)
+
+
+def test_independent_interval_oracle_matches_all_selected_fields():
+    from audit_bounded_ltx_endpoint import direct_codes
+
+    rng = np.random.default_rng(116)
+    values = rng.uniform(-5, 10, (1, 7, 256)).astype(np.float32)
+    values[0, 0] = np.array([0] + [251] * 127 + [260] * 127 + [510], np.float32)
+    selected = prepare(values, endpoint_provider="header", extra_coarse_center=True)
+    expected = direct_codes(values, extra_coarse_center=True)
+    for name in ("low", "high", "centers", "steps", "formats"):
+        np.testing.assert_array_equal(getattr(selected, name), expected[name])
