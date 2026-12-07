@@ -26,6 +26,7 @@ from probe_common_k_precision import (
     prepare_weights,
 )
 from probe_streaming_f2_receiver import receive
+from probe_spatial_digit_quality import error_record
 from winograd_column_scatter import ColumnScatter, assemble_tiles
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +52,11 @@ SOURCES = (
     "affine_f2_source_provider.py",
     "affine_f2_header_cache.py",
     "winograd_column_scatter.py",
+    "probe_spatial_digit_quality.py",
+    "spatial_digit_execution.py",
+    "probe_spatial_affine_winograd.py",
+    "regional_int8_quantization.py",
+    "spatial_affine_winograd.py",
 )
 
 
@@ -212,10 +218,10 @@ def main():
         canonical = canonical_inverse(scaled, steps, bias, args.row_mode)
         np.testing.assert_array_equal(output.view(np.uint32), canonical.view(np.uint32))
         measured = metrics(output, reference)
+        historical_measured, _ = error_record(output, reference)
         same_final = array_identity(output) == control["output_identity"]
         if same_final:
-            for key in set(measured) & set(control["metrics"]):
-                assert measured[key] == control["metrics"][key]
+            assert historical_measured == control["metrics"]
         row = dict(
             capture=op["capture"],
             layer=op["layer"],
@@ -228,6 +234,7 @@ def main():
             original_metrics=control["metrics"],
             output_identity=array_identity(output),
             metrics=measured,
+            historical_regional_metrics=historical_measured,
             source_groups=source_groups,
             selection=cache.selection,
             argument_reservation=cache.reservation,
