@@ -327,3 +327,19 @@ with23.96% fewer logical array vectors and30.66% fewer sparse updates at direct
 degree limit4. All four limits and optional exact reuse remain in the archive.
 Mean8/delta9 gives4.30%, an unfavorable result. This is one-step evidence;
 physical transfers, target energy and generated-video quality are unverified.
+
+### Current-source mean correction
+
+The [mean-bypass comparison](../../reports/2026-12-07-current-mean-bypass.md)
+adds source/weight/joint fixed controls on all12 pinned local cases. Large
+source-only gains concentrate in block0 FFN-last; most other local gains are
+small, and weight-only correction sometimes hurts. Complete step21 source-only
+repair changes guided errors from3.66% to3.43% at A8 and3.09% to2.74% at A9.
+Only the96 selected projections change, not all model multiplications.
+
+Folding repair into a floating-offset affine epilogue retains local error
+norms within0.000291% relative change versus explicit repair; BF16 identities
+still differ in23 of24 comparisons. Folded full-step quality, mean-observer
+hardware, metadata traffic and energy remain unverified. These are adaptations
+of established mean/affine ideas, without fitted activation calibration. Retain
+all weak local outcomes and avoid treating the W8 source control as a floor.
