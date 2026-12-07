@@ -266,3 +266,13 @@ even the tested per-context direct-routing oracle, but bank/output ports,
 observer cost and held-out selection remain unverified. Keep these execution
 and representation properties separate from semantic token redundancy or
 whole-network energy claims.
+
+The [actual-weight follow-up](../../reports/2026-12-07-high-fifo-receiver.md)
+checks all256 rows/fullK on the firstN128 panel of the same twelve inputs.
+Six complete weight identities match;15,728,640 unique K-group integer words
+and393,216 unique final FP32 words agree across direct thresholds and exact
+references. Local W8/A9 error is0.146–0.781% versus the original-BF16 FP64
+reference on these panels, with zero additional reuse error. This does not
+measure whole-network generation quality. Return-read bandwidth and metadata
+placement can erase apparent write savings; HIGH-operand retention and a
+strong HIGH-before-LOW streaming baseline remain hardware design questions.
