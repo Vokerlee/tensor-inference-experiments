@@ -217,3 +217,22 @@ Compared with the older binary4 control, however, sparse W-row reads rise
 from2.73M to19.11M. Counter, sign, retention and port costs remain explicit.
 The conditional gain is not a measured energy reduction, and the final-FFN
 coverage remains16.964% of denoiser MACs/3.2123% of cold-request MACs.
+
+
+## Exact packet transport and capacity-sensitive reuse
+
+The [packet-backed full request and paid service screen](../../reports/2026-12-08-packet-storage-and-service.md)
+preserve every earlier A9 trajectory identity across all56 last-FFN calls.
+All5376 contexts/all17 compact formats are checked; only header8 is actually
+forwarded. This does not change the earlier2.7996% latent difference or establish
+new generation-quality acceptance.
+
+Header8 uses706,500 continuous256-byte transfers versus721,683 for binary16,
+but individually aligned rows use1,324,288 transfers for all three storage
+controls. The largest12.87% reduction of service floors needs additional W
+ports, vector units and fused retirement; common-port materialization has no
+improvement. Current packet sizes can remove weight reloads near buffer-capacity
+thresholds, but metadata placement and stronger packed/binary controls often
+erase this effect. Complete curves and unfavorable conditions are preserved.
+These are logical traffic/capacity bounds, not hardware time or energy. Final-FFN
+coverage remains16.964% of denoiser MACs and3.2123% of the cold-request MACs.
