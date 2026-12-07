@@ -6,7 +6,6 @@ delivery and downstream reconstruction. Inventories are not energy results.
 """
 
 import numpy as np
-import torch
 
 
 class PartialInventory:
@@ -52,6 +51,8 @@ class PartialInventory:
 
     def observe(self, source, dots, outputs):
         """Inspect an existing signed8×signed8 product before FP32 retirement."""
+        import torch
+
         if (
             source.device.type != "cpu"
             or source.dtype != torch.int8
@@ -67,8 +68,32 @@ class PartialInventory:
             raise ValueError(
                 "CPU K256 signed8 sources and padded N128 INT32 dots required"
             )
-        a = source.detach().numpy()
-        raw = dots.detach().numpy()
+        self.observe_numpy(source.detach().numpy(), dots.detach().numpy(), outputs)
+
+    def observe_numpy(self, source, dots, outputs):
+        """Use the same inventory for bounded NumPy receiving oracles.
+
+        Only source/dot arrays are inspected; no tensors are retained. The
+        caller establishes product correctness independently. Counts include
+        zero source rows, which are reported separately from actual issues.
+        """
+        if (
+            not isinstance(source, np.ndarray)
+            or not isinstance(dots, np.ndarray)
+            or source.dtype != np.int8
+            or dots.dtype != np.int32
+            or source.ndim != 2
+            or source.shape[1] != 256
+            or source.shape[0] < 1
+            or dots.ndim != 2
+            or dots.shape[0] != source.shape[0]
+            or dots.shape[1] % 128
+            or not 1 <= outputs <= dots.shape[1]
+        ):
+            raise ValueError(
+                "NumPy K256 signed8 sources and padded N128 INT32 dots required"
+            )
+        a, raw = source, dots
         # A zero OR is recorded separately, rather than assigned a free shift.
         combined = np.bitwise_or.reduce(np.abs(a.astype(np.int16)), axis=-1)
         nonzero = combined != 0
