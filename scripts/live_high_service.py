@@ -21,6 +21,7 @@ class Configuration:
     shared_argument_port: bool = False
     shared_join_unit: bool = True
     snapshot_state: bool = False
+    reference_only: bool = False
 
     def __post_init__(self):
         if any(
@@ -32,7 +33,8 @@ class Configuration:
         ):
             raise ValueError("positive integer scenario periods required")
         if any(type(value) is not bool for value in (
-            self.shared_argument_port, self.shared_join_unit, self.snapshot_state,
+            self.shared_argument_port, self.shared_join_unit,
+            self.snapshot_state, self.reference_only,
         )):
             raise ValueError("boolean sharing scenarios required")
 
@@ -130,7 +132,70 @@ def dispatch(jobs):
     return timing
 
 
+def build_references(schedule, configuration):
+    """Share existing HIGH FIFO results on exact matches, without a HIGH register."""
+    jobs = []
+    low = []
+    references = {}
+    previous = None
+    for row, (route, updates) in enumerate(zip(schedule.routes, schedule.updates, strict=True)):
+        release = row * configuration.source_period
+        if previous is not None:
+            # Keep the last result until the next source comparison, even if
+            # that comparison eventually finds a different mask (no foresight).
+            references[previous].append(release)
+        low_name = f"low:{row}"
+        jobs.append(Job(
+            low_name, "array", 1, configuration.array_latency, release, (),
+            (1, row, 0), configuration.shared_argument_port,
+        ))
+        low.append((low_name, f"join:{row}"))
+        reference = None
+        if route == DENSE:
+            reference = f"high:{row}"
+            jobs.append(Job(
+                reference, "array", 1, configuration.array_latency, release, (),
+                (1, row, 1), configuration.shared_argument_port,
+            ))
+        elif route == SPARSE:
+            dependencies = ()
+            for term in range(len(updates)):
+                reference = f"term:{row}:{term}"
+                jobs.append(Job(
+                    reference, "vector", configuration.vector_period,
+                    configuration.vector_period, release, dependencies,
+                    (1, row, 3), configuration.shared_argument_port,
+                ))
+                dependencies = (reference,)
+        elif route == DELTA:
+            if updates or previous is None:
+                raise ValueError("reference-only execution requires exact repeats")
+            reference = previous
+        elif route != ZERO:
+            raise ValueError("unknown HIGH route")
+        dependencies = [low_name]
+        if reference is not None:
+            references.setdefault(reference, []).append(f"join:{row}")
+            dependencies.append(reference)
+            previous = reference
+        if row:
+            dependencies.append(f"join:{row - 1}")
+        jobs.append(Job(
+            f"join:{row}", "vector" if configuration.shared_join_unit else "join",
+            configuration.join_period, configuration.join_period, release,
+            tuple(dependencies), (0, row, 0),
+        ))
+    return jobs, dict(
+        low=low,
+        dense_high=[(name, tuple(consumers)) for name, consumers in references.items() if name.startswith("high:")],
+        sparse_high=[(name, tuple(consumers)) for name, consumers in references.items() if name.startswith("term:")],
+        snapshots=[],
+    )
+
+
 def build(schedule, configuration, *, live):
+    if live and configuration.reference_only:
+        return build_references(schedule, configuration)
     jobs = []
     low = []
     dense = []
@@ -234,9 +299,12 @@ def build(schedule, configuration, *, live):
     )
 
 
-def uses(timing, consumer):
-    names = (consumer,) if isinstance(consumer, str) else consumer
-    return sorted({timing[name][0] for name in names})
+def uses(timing, consumer, *, reads_only=False):
+    names = (consumer,) if isinstance(consumer, (str, int)) else consumer
+    return sorted({
+        timing[name][0] if isinstance(name, str) else name
+        for name in names if not reads_only or isinstance(name, str)
+    })
 
 
 def inventory(timing, lifetimes):
@@ -278,7 +346,7 @@ def simulate(schedule, configuration, *, live):
             ready, used = timing[producer][1], max(uses(timing, consumer))
             if ready < used:
                 final_writes[ready] += 1
-                for tick in uses(timing, consumer):
+                for tick in uses(timing, consumer, reads_only=True):
                     fifo_reads[tick] += 1
     return dict(
         completion_ticks=max(finish for _, finish in timing.values()),
@@ -289,7 +357,7 @@ def simulate(schedule, configuration, *, live):
         live_dense_state_commits=sum(job.name.startswith("commit:") for job in jobs),
         live_snapshot_copies=sum(job.name.startswith("snapshot:") for job in jobs),
         live_snapshot_copy_payload_bytes=512 * sum(job.name.startswith("snapshot:") for job in jobs),
-        snapshot_reference_reservation_bytes=2 * rows if live and configuration.snapshot_state else 0,
+        snapshot_reference_reservation_bytes=2 * rows if live and (configuration.snapshot_state or configuration.reference_only) else 0,
         shared_argument_read_slots=sum(job.argument_read for job in jobs),
         unconsumed=fifo, peak_temporary_vectors=all_buffers["peak_vectors"],
         peak_temporary_payload_bytes=512 * all_buffers["peak_vectors"],
@@ -299,5 +367,5 @@ def simulate(schedule, configuration, *, live):
         materialized_fifo_read_vectors=sum(fifo_reads.values()),
         peak_fifo_and_join_writes_per_tick=max(final_writes.values()),
         peak_fifo_reads_per_tick=max(fifo_reads.values(), default=0),
-        receiver_state_reservation_bytes=512 if live else 0,
+        receiver_state_reservation_bytes=512 if live and not configuration.reference_only else 0,
     ), jobs, timing

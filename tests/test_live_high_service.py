@@ -103,16 +103,16 @@ def test_timed_register_and_snapshot_replay_preserves_every_high_product():
     high[3::4] = 0
     high[7::8, :3] = 1
     weights = rng.integers(-128, 128, (256, 8), dtype=np.int16).astype(np.int32)
-    for snapshot in (False, True):
-        schedule = prepare(high, tail_complement=True)
-        config = Configuration(snapshot_state=snapshot)
+    for snapshot, reference_mode in ((False, False), (True, False), (False, True)):
+        schedule = prepare(high, tail_complement=True, delta_limit=0 if reference_mode else None)
+        config = Configuration(snapshot_state=snapshot, reference_only=reference_mode)
         stats, jobs, timing = simulate(schedule, config, live=True)
         _, buffers = build(schedule, config, live=True)
         reference = {}
-        for kind in ("dense_high", "snapshots"):
+        for kind in ("dense_high", "sparse_high", "snapshots"):
             for producer, consumers in buffers[kind]:
                 for consumer in (consumers if isinstance(consumers, tuple) else (consumers,)):
-                    if consumer.startswith("join:"):
+                    if isinstance(consumer, str) and consumer.startswith("join:"):
                         reference[consumer] = producer
         events = []
         for job in jobs:
@@ -141,6 +141,21 @@ def test_timed_register_and_snapshot_replay_preserves_every_high_product():
             elif name.startswith("snapshot:"):
                 inflight[name] = retained.copy()
             elif name.startswith("join:"):
-                actual = np.zeros_like(retained) if schedule.routes[row] == ZERO else values[reference[name]] if snapshot else retained
+                actual = np.zeros_like(retained) if schedule.routes[row] == ZERO else values[reference[name]] if snapshot or reference_mode else retained
                 np.testing.assert_array_equal(actual, schedule.high[row].astype(np.int32) @ weights)
         check_calendar(jobs, timing)
+
+
+def test_exact_reference_reuse_needs_neither_state_copies_nor_commits():
+    high = np.zeros((8, 256), np.uint8)
+    high[:, :30] = 1
+    high[4:] = 0
+    high[4:, :2] = 1
+    schedule = prepare(high, delta_limit=0)
+    stats, jobs, timing = simulate(schedule, Configuration(reference_only=True), live=True)
+    assert stats["array_jobs"] == 9
+    assert stats["sparse_update_jobs"] == 2
+    assert stats["live_snapshot_copies"] == stats["live_dense_state_commits"] == 0
+    assert stats["receiver_state_reservation_bytes"] == 0
+    assert stats["snapshot_reference_reservation_bytes"] == 16
+    check_calendar(jobs, timing)
