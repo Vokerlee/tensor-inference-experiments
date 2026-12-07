@@ -176,3 +176,19 @@ are separate hardware demands, not energy savings. Tail-support masking is
 correct but saves no further dense HIGH vectors in these cases. No new models
 or tensor copies were created. Decoded-image quality and physical memory/
 vector/result service remain unevaluated.
+
+## Native decoding of modified denoising outputs — 8 December
+
+The [decoded-image follow-up](../../reports/2026-12-08-sana-decoded-quality.md)
+reproduces all historical projection/trajectory identities before decoding at
+1024×1024 with the unchanged native BF16 VAE. Raw/pixel native repeats are exact.
+Pixel PSNR to native generation is 37.8928dB for A8, 42.0813dB for A9 and
+43.0588dB for A9 with FP32 range plus valid-lane mean correction. The last
+comparison combines two numerical changes, not isolated mean repair.
+
+One component-wise statistic does not order overall fidelity: A8 has a larger
+unchanged-pixel fraction than A9 despite worse MSE; FP32/mean improves MSE and
+the extreme tail but worsens the 99th percentile against A9. One prompt/seed
+does not establish semantic quality, population robustness or target energy.
+This adds decoded-output evidence to the earlier latent-only studies. Models
+load sequentially; only statistics persist, with no new downloads or images.
