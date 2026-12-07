@@ -24,6 +24,8 @@ def test_certified_rows_pass_every_integer_prefix_and_match_wide_execution(chann
         narrow = execute(selected, u, mode, accumulator_bits=32)
         wide = execute(selected, u, mode, accumulator_bits=64)
         np.testing.assert_array_equal(narrow.output, wide.output)
+        assert narrow.output.dtype == np.int32 and wide.output.dtype == np.int64
+        assert narrow.output.nbytes * 2 == wide.output.nbytes
         assert narrow.statistics["observed_maximum_integer_prefix"] < (1 << 31)
 
 
