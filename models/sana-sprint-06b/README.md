@@ -160,3 +160,19 @@ were still absent; it does not supply decoded-image quality, a learned policy,
 physical sparse-HIGH execution, packed-memory savings or energy. Final-FFN MAC
 coverage remains16.964% of the denoiser and3.2123% of a cold request. No new model
 or tensor copies were written; text encoding and denoising load sequentially.
+
+
+## Executed sparse HIGH with unchanged trajectories
+
+The [2026-12-07 receiver study](../../reports/2026-12-07-sparse-high-receivers.md)
+executes sparse weight-row sums and dense HIGH fallback, retaining the exact
+ordinary A9 and FP32-range mean-repaired trajectories. All56 full modified
+projection outputs, intermediate-state metrics and final latent bytes match
+the dense paths. Native historical and repeat gates also pass.
+
+The full FFN trace has9.64–9.65% fewer array vectors at fixed9bit codes, but
+adds about2.73M sparse W-row reads and0.59M complement SUMW vector uses. These
+are separate hardware demands, not energy savings. Tail-support masking is
+correct but saves no further dense HIGH vectors in these cases. No new models
+or tensor copies were created. Decoded-image quality and physical memory/
+vector/result service remain unevaluated.
