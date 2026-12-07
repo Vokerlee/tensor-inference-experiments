@@ -38,6 +38,14 @@ SOURCES = (
     "experiment_evidence.py",
     "array_evidence_audit.py",
     "ltx_decoder_capture.py",
+    "ltx_projection_quality.py",
+    "cuda_affine_group.py",
+    "bounded_projection_refinement.py",
+    "high_fifo_reference.py",
+    "binary_high_state.py",
+    "unsigned_affine9.py",
+    "post_affine_control.py",
+    "producer_affine_quant.py",
 )
 
 
@@ -62,6 +70,27 @@ def replay_step(args):
         or digest(args.prompt / prompt["arrays"]) != prompt["arrays_sha256"]
     ):
         raise ValueError("native prompt provenance differs")
+    if args.projection_modes:
+        if args.cuda_receiver is None:
+            raise ValueError(
+                "a successful CUDA receiver gate is required for interventions"
+            )
+        gate = json.loads(args.cuda_receiver.read_text())
+        assert gate["status"] == "complete" and len(gate["calls"]) == 12
+        assert gate["native_parent_sha256"] == digest(args.parent / "report.json")
+        assert all(
+            row["all_integer_and_scaled_words_exact"]
+            and row["affine9_final_fp32_matches_parent"]
+            for row in gate["calls"]
+        )
+        for name in (
+            "cuda_affine_group.py",
+            "bounded_projection_refinement.py",
+            "unsigned_affine9.py",
+            "post_affine_control.py",
+            "producer_affine_quant.py",
+        ):
+            assert gate["source_sha256"][name] == digest(ROOT / "scripts" / name)
     checkpoint = local_checkpoint(REPOSITORY, REVISION, args.checkpoint)
     installed = {}
     for label, cls in (
@@ -88,8 +117,12 @@ def replay_step(args):
         installed_source_sha256=installed,
         checkpoint_files_sha256={},
         completed_blocks=[],
+        interventions=[],
+        cuda_receiver_sha256=digest(args.cuda_receiver) if args.cuda_receiver else None,
         limitations=[
-            "One existing short native clip/prompt and one step. Whole-step equality is not independent equality of every hidden tensor, full trajectory quality or a quantized model test.",
+            "One existing short native clip/prompt and one step. Native whole-step equality is not independent equality of every hidden tensor. Optional interventions measure one-step changes, not full trajectory or generated-video quality.",
+            "Interventions replace only self-attention output and FFN last projections in all48 blocks; other operations retain native BF16 execution. W8/A8/A9 use general containing FP32 range scales, not POT or fitted activation calibration. Host quantization/statistics cost is not hardware cost.",
+            "The unquantized-source W8 control also uses explicit K256 ordered FP32 accumulation, so its difference from native includes changed accumulation arithmetic as well as weight quantization.",
             "CUDA is the numerical execution host; its runtime is not target-chip performance. No target energy is measured.",
         ],
     )
@@ -125,6 +158,7 @@ def replay_step(args):
     model.to(dtype=torch.bfloat16).eval().requires_grad_(False)
     loader = BlockLoader(checkpoint / "transformer")
     handles = []
+    current_blocks = report["completed_blocks"]
     try:
         filenames = [
             name
@@ -153,7 +187,7 @@ def replay_step(args):
 
             def leave(module, inputs, output, number=number):
                 loader.release(module)
-                report["completed_blocks"].append(number)
+                current_blocks.append(number)
                 print("BLOCK", number, flush=True)
 
             handles.append(block.register_forward_pre_hook(enter))
@@ -205,6 +239,68 @@ def replay_step(args):
             raise ValueError(
                 "streamed full-step latent differs from original native bytes"
             )
+        if args.projection_modes:
+            from ltx_projection_quality import metrics, override_projections
+
+            def predict():
+                with model.cache_context("cond_uncond"):
+                    prediction = model(
+                        hidden_states=torch.cat([latent] * 2).to(torch.bfloat16),
+                        encoder_hidden_states=embeddings,
+                        timestep=timestep.expand(2),
+                        encoder_attention_mask=mask,
+                        num_frames=(settings["frames"] - 1) // 8 + 1,
+                        height=settings["height"] // 32,
+                        width=settings["width"] // 32,
+                        rope_interpolation_scale=(8 / 25, 32, 32),
+                        return_dict=False,
+                    )[0].float()
+                unconditional, conditional = prediction.chunk(2)
+                guided_prediction = unconditional + settings["guidance_scale"] * (
+                    conditional - unconditional
+                )
+                fresh_scheduler, fresh_times, _ = checked_scheduler(
+                    checkpoint, parent, device="cuda"
+                )
+                fresh_scheduler.set_begin_index(args.step)
+                updated = fresh_scheduler.step(
+                    guided_prediction, fresh_times[args.step], latent, return_dict=False
+                )[0]
+                return prediction, guided_prediction, updated
+
+            expected_weight_grids = None
+            for mode in args.projection_modes:
+                current_blocks = []
+                projections = []
+                with override_projections(model, mode, projections):
+                    modified_noise, modified_guided, modified_latent = predict()
+                assert current_blocks == list(range(config["num_layers"]))
+                assert len(projections) == 2 * config["num_layers"]
+                grids = [row["weight_grid_sha256"] for row in projections]
+                if expected_weight_grids is None:
+                    expected_weight_grids = grids
+                assert grids == expected_weight_grids
+                entry = dict(
+                    mode=mode,
+                    completed_blocks=current_blocks,
+                    projections=projections,
+                    unconditioned_prediction=metrics(modified_noise[:1], noise[:1]),
+                    conditioned_prediction=metrics(modified_noise[1:], noise[1:]),
+                    full_prediction=metrics(modified_noise, noise),
+                    guided_prediction=metrics(modified_guided, guided),
+                    update=metrics(modified_latent - latent, result - latent),
+                    latent=metrics(modified_latent, result),
+                )
+                report["interventions"].append(entry)
+                save_report(target, report)
+                print(
+                    "INTERVENTION",
+                    mode,
+                    entry["guided_prediction"]["relative_l2"],
+                    entry["update"]["relative_l2"],
+                    entry["latent"]["relative_l2"],
+                    flush=True,
+                )
         report["status"] = "complete"
     except BaseException as error:
         report.update(status="failed", error=f"{type(error).__name__}: {error}")
@@ -230,7 +326,14 @@ def main():
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--step", type=int, default=21)
     parser.add_argument("--output", required=True, type=Path)
-    replay_step(parser.parse_args())
+    parser.add_argument("--cuda-receiver", type=Path)
+    parser.add_argument(
+        "--projection-modes", nargs="+", choices=("w8", "a8w8", "a9w8"), default=[]
+    )
+    args = parser.parse_args()
+    if len(args.projection_modes) != len(set(args.projection_modes)):
+        parser.error("projection modes must be distinct")
+    replay_step(args)
 
 
 if __name__ == "__main__":
