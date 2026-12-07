@@ -1,0 +1,105 @@
+{"mode": "original", "quality": {"raw_relative_l2": 0.0, "raw_mse": 0.0, "raw_max_abs": 0.0, "image_mse": 0.0, "image_psnr_db": null}, "issued_vectors": 0}
+{"mode": "raw-post8", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "raw-post8", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "raw-post8", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "raw-post8", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "raw-post8", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "raw-post8", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "raw-post8", "layer": "up_blocks.1.1.conv1", "completed_layers": 7}
+{"mode": "raw-post8", "layer": "up_blocks.1.1.conv2", "completed_layers": 8}
+{"mode": "raw-post8", "layer": "up_blocks.1.2.conv1", "completed_layers": 9}
+{"mode": "raw-post8", "layer": "up_blocks.1.2.conv2", "completed_layers": 10}
+{"mode": "raw-post8", "layer": "up_blocks.1.3.conv1", "completed_layers": 11}
+{"mode": "raw-post8", "layer": "up_blocks.1.3.conv2", "completed_layers": 12}
+{"mode": "raw-post8", "quality": {"raw_relative_l2": 0.014868900867657107, "raw_mse": 4.6992224380689986e-05, "raw_max_abs": 0.22265625, "image_mse": 1.2989621609449387e-05, "image_psnr_db": 48.86403499837029}, "issued_vectors": 1572864}
+{"mode": "zero-point8", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "zero-point8", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "zero-point8", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "zero-point8", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "zero-point8", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "zero-point8", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "zero-point8", "layer": "up_blocks.1.1.conv1", "completed_layers": 7}
+{"mode": "zero-point8", "layer": "up_blocks.1.1.conv2", "completed_layers": 8}
+{"mode": "zero-point8", "layer": "up_blocks.1.2.conv1", "completed_layers": 9}
+{"mode": "zero-point8", "layer": "up_blocks.1.2.conv2", "completed_layers": 10}
+{"mode": "zero-point8", "layer": "up_blocks.1.3.conv1", "completed_layers": 11}
+{"mode": "zero-point8", "layer": "up_blocks.1.3.conv2", "completed_layers": 12}
+{"mode": "zero-point8", "quality": {"raw_relative_l2": 0.01249348684129139, "raw_mse": 3.317688430860183e-05, "raw_max_abs": 0.107421875, "image_mse": 9.55234281718731e-06, "image_psnr_db": 50.19890099851523}, "issued_vectors": 1572864}
+{"mode": "adaptive9-s4", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "adaptive9-s4", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "adaptive9-s4", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "adaptive9-s4", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "adaptive9-s4", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "adaptive9-s4", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "adaptive9-s4", "layer": "up_blocks.1.1.conv1", "completed_layers": 7}
+{"mode": "adaptive9-s4", "layer": "up_blocks.1.1.conv2", "completed_layers": 8}
+{"mode": "adaptive9-s4", "layer": "up_blocks.1.2.conv1", "completed_layers": 9}
+{"mode": "adaptive9-s4", "layer": "up_blocks.1.2.conv2", "completed_layers": 10}
+{"mode": "adaptive9-s4", "layer": "up_blocks.1.3.conv1", "completed_layers": 11}
+{"mode": "adaptive9-s4", "layer": "up_blocks.1.3.conv2", "completed_layers": 12}
+{"mode": "adaptive9-s4", "quality": {"raw_relative_l2": 0.012887366780961319, "raw_mse": 3.530178363115904e-05, "raw_max_abs": 0.11328125, "image_mse": 1.0023262196530899e-05, "image_psnr_db": 49.989909088702646}, "issued_vectors": 1572864}
+{"mode": "adaptive9-s8", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "adaptive9-s8", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "adaptive9-s8", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "adaptive9-s8", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "adaptive9-s8", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "adaptive9-s8", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "adaptive9-s8", "layer": "up_blocks.1.1.conv1", "completed_layers": 7}
+{"mode": "adaptive9-s8", "layer": "up_blocks.1.1.conv2", "completed_layers": 8}
+{"mode": "adaptive9-s8", "layer": "up_blocks.1.2.conv1", "completed_layers": 9}
+{"mode": "adaptive9-s8", "layer": "up_blocks.1.2.conv2", "completed_layers": 10}
+{"mode": "adaptive9-s8", "layer": "up_blocks.1.3.conv1", "completed_layers": 11}
+{"mode": "adaptive9-s8", "layer": "up_blocks.1.3.conv2", "completed_layers": 12}
+{"mode": "adaptive9-s8", "quality": {"raw_relative_l2": 0.011404655382797725, "raw_mse": 2.764601912801688e-05, "raw_max_abs": 0.08984375, "image_mse": 8.062808774411678e-06, "image_psnr_db": 50.935136402381794}, "issued_vectors": 1572864}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.1.1.conv1", "completed_layers": 7}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.1.1.conv2", "completed_layers": 8}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.1.2.conv1", "completed_layers": 9}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.1.2.conv2", "completed_layers": 10}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.1.3.conv1", "completed_layers": 11}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.1.3.conv2", "completed_layers": 12}
+{"mode": "range-carry-s4-g1", "quality": {"raw_relative_l2": 0.011384196367312523, "raw_mse": 2.7546918719416258e-05, "raw_max_abs": 0.09375, "image_mse": 8.104970523466667e-06, "image_psnr_db": 50.91248560274942}, "issued_vectors": 1572864}
+{"mode": "binary8", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "binary8", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "binary8", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "binary8", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "binary8", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "binary8", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "binary8", "layer": "up_blocks.1.1.conv1", "completed_layers": 7}
+{"mode": "binary8", "layer": "up_blocks.1.1.conv2", "completed_layers": 8}
+{"mode": "binary8", "layer": "up_blocks.1.2.conv1", "completed_layers": 9}
+{"mode": "binary8", "layer": "up_blocks.1.2.conv2", "completed_layers": 10}
+{"mode": "binary8", "layer": "up_blocks.1.3.conv1", "completed_layers": 11}
+{"mode": "binary8", "layer": "up_blocks.1.3.conv2", "completed_layers": 12}
+{"mode": "binary8", "quality": {"raw_relative_l2": 0.01937507772003265, "raw_mse": 7.979123323431836e-05, "raw_max_abs": 0.2222900390625, "image_mse": 2.126721665263176e-05, "image_psnr_db": 46.722893446764985}, "issued_vectors": 1572864}
+{"mode": "binary9-s4", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "binary9-s4", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "binary9-s4", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "binary9-s4", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "binary9-s4", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "binary9-s4", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "binary9-s4", "layer": "up_blocks.1.1.conv1", "completed_layers": 7}
+{"mode": "binary9-s4", "layer": "up_blocks.1.1.conv2", "completed_layers": 8}
+{"mode": "binary9-s4", "layer": "up_blocks.1.2.conv1", "completed_layers": 9}
+{"mode": "binary9-s4", "layer": "up_blocks.1.2.conv2", "completed_layers": 10}
+{"mode": "binary9-s4", "layer": "up_blocks.1.3.conv1", "completed_layers": 11}
+{"mode": "binary9-s4", "layer": "up_blocks.1.3.conv2", "completed_layers": 12}
+{"mode": "binary9-s4", "quality": {"raw_relative_l2": 0.013006964144643095, "raw_mse": 3.5960039244537797e-05, "raw_max_abs": 0.1728515625, "image_mse": 1.0245770681649446e-05, "image_psnr_db": 49.89455368624498}, "issued_vectors": 1572864}
+{"mode": "binary9-s4-z0", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "binary9-s4-z0", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "binary9-s4-z0", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "binary9-s4-z0", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "binary9-s4-z0", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "binary9-s4-z0", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "binary9-s4-z0", "layer": "up_blocks.1.1.conv1", "completed_layers": 7}
+{"mode": "binary9-s4-z0", "layer": "up_blocks.1.1.conv2", "completed_layers": 8}
+{"mode": "binary9-s4-z0", "layer": "up_blocks.1.2.conv1", "completed_layers": 9}
+{"mode": "binary9-s4-z0", "layer": "up_blocks.1.2.conv2", "completed_layers": 10}
+{"mode": "binary9-s4-z0", "layer": "up_blocks.1.3.conv1", "completed_layers": 11}
+{"mode": "binary9-s4-z0", "layer": "up_blocks.1.3.conv2", "completed_layers": 12}
+{"mode": "binary9-s4-z0", "quality": {"raw_relative_l2": 0.012877221580957252, "raw_mse": 3.524622492898195e-05, "raw_max_abs": 0.09619140625, "image_mse": 1.0050852627803883e-05, "image_psnr_db": 49.97797094875957}, "issued_vectors": 1572864}
