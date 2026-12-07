@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/sana-decoded-quality-20261207/report.json",
+      "archive": "results/sana-decoded-quality-20261207/report.json.gz",
+      "source_sha256": "e753fb96b5909855c716205e0a00ede0acb8d25b47e2bc388285f69e91cf999f",
+      "payload_sha256": "e753fb96b5909855c716205e0a00ede0acb8d25b47e2bc388285f69e91cf999f",
+      "archive_sha256": "fb23f03f3856a871a56217e7e9861692e9054f136691f53d57aa4563cb921ab2",
+      "source_bytes": 2355889,
+      "payload_bytes": 2355889,
+      "archive_bytes": 278284,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "2e55325d52aeca8ef52572247e385666ecca396a",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/sana-decoded-resources-20261208/report.json",
+      "archive": "results/sana-decoded-resources-20261208/report.json.gz",
+      "source_sha256": "76065bed087bc2daa9349f9b0dbf1e764122e67d31d4b9d8e0318209d6a8ba2b",
+      "payload_sha256": "76065bed087bc2daa9349f9b0dbf1e764122e67d31d4b9d8e0318209d6a8ba2b",
+      "archive_sha256": "98d3d95d6f34a9e72c5957ba199721acb0a6596e87e888f66203692ad38e8573",
+      "source_bytes": 2271,
+      "payload_bytes": 2271,
+      "archive_bytes": 722,
+      "normalized_fields": [],
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
