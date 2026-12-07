@@ -53,6 +53,7 @@ class _Receiver:
         if bits not in (32, 64):
             raise ValueError("32 or64 integer receiver required")
         self.bits = bits
+        self.dtype = np.int32 if bits == 32 else np.int64
         self.maximum = 0
         self.vectors = np.zeros((2, 2), np.int64)
         self.banks = set()
@@ -61,16 +62,20 @@ class _Receiver:
         self.digit_shifts = 0
 
     def observe(self, values):
-        self.maximum = max(self.maximum, int(np.max(np.abs(values))))
-        if np.any(values < -(2 ** (self.bits - 1))) or np.any(
-            values > 2 ** (self.bits - 1) - 1
+        wide = values.astype(np.int64, copy=False)
+        self.maximum = max(self.maximum, int(np.max(np.abs(wide))))
+        if np.any(wide < -(2 ** (self.bits - 1))) or np.any(
+            wide > 2 ** (self.bits - 1) - 1
         ):
             raise OverflowError(f"{self.bits}-bit integer receiver prefix overflow")
-        return values
+        return values.astype(self.dtype, copy=False)
 
     def add(self, left, right, sign=1):
         self.vector_additions += left.size
-        return self.observe(left + sign * right)
+        return self.observe(
+            left.astype(np.int64, copy=False)
+            + sign * right.astype(np.int64, copy=False)
+        )
 
     def dot(self, left, right, context):
         """Pack taps before slicing physical K256; keep the logical scale."""
@@ -88,7 +93,7 @@ class _Receiver:
         """Execute full-signed INT8 dots; reconstruct in integer arithmetic."""
         lhs = split256(left.astype(np.int32))
         rhs = split256(right.astype(np.int32))
-        output = np.zeros((len(left), len(right)), np.int64)
+        output = np.zeros((len(left), len(right)), self.dtype)
         for panel, start in enumerate(range(0, len(right), 128)):
             stop = min(start + 128, len(right))
             for b, kernel in enumerate(rhs):
@@ -107,7 +112,8 @@ class _Receiver:
                     self.digit_shifts += value.size if a + b else 0
                     self.digit_additions += value.size
                     output[active, start:stop] = self.observe(
-                        output[active, start:stop] + term
+                        output[active, start:stop].astype(np.int64)
+                        + term.astype(np.int64)
                     )
                     self.vectors[a, b] += len(active)
         return output
@@ -163,12 +169,13 @@ def execute(source, transformed, mode, *, accumulator_bits=64, pack_taps=True):
             "bounded integer source/compatible weight group and valid mode required"
         )
     q = recover_spatial(transformed)
-    x = source.astype(np.int64)
-    u = transformed.astype(np.int64)
     receiver = _Receiver(accumulator_bits)
+    x = source.astype(receiver.dtype)
+    u = transformed.astype(receiver.dtype)
+    q = q.astype(receiver.dtype)
     inputs = 0
     if mode == "direct":
-        output = np.zeros((len(x), len(q), 2, 2), np.int64)
+        output = np.zeros((len(x), len(q), 2, 2), receiver.dtype)
         for p in range(2):
             for r in range(2):
                 if pack_taps:
@@ -195,7 +202,7 @@ def execute(source, transformed, mode, *, accumulator_bits=64, pack_taps=True):
         inputs = source_t.size
         # G Q = U L^T is exactly integer for a compatible filter.
         weights_t = u @ L.T
-        partial = np.zeros((len(x), len(q), 4, 2), np.int64)
+        partial = np.zeros((len(x), len(q), 4, 2), receiver.dtype)
         for i in range(4):
             for r in range(2):
                 if pack_taps:
@@ -219,7 +226,7 @@ def execute(source, transformed, mode, *, accumulator_bits=64, pack_taps=True):
         source_t = receiver.observe(_input_axis(x, 2))
         source_t = receiver.observe(_input_axis(source_t, 3))
         inputs = 2 * source_t.size
-        products = np.empty((len(x), len(q), 4, 4), np.int64)
+        products = np.empty((len(x), len(q), 4, 4), receiver.dtype)
         for i in range(4):
             for j in range(4):
                 products[:, :, i, j] = receiver.dot(
