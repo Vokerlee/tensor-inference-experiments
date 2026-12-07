@@ -271,3 +271,19 @@ captured operator error difference as final-image fidelity. Provider scratch,
 bias/consumer work, physical banks/ports, stronger fusion/accumulation choices
 and source/weight retention can change the complete comparison. The fixed
 512B-per-array-vector egress is unchanged; traffic gains are on the RESULT path.
+
+## Less source cache can mean four times the quantization work — 2026-12-07
+
+[Actual affine source alternatives](2026-12-07-current-affine-source-lifetimes.md)
+preserve every prior output word in four twelve-case campaigns, while charging
+source regeneration per output panel. Direct mode removes the window-sized cache;
+current columns retain one K group early or both groups late. Neither alternative
+reduces contexts or fixed array egress at the measured cohort size.
+
+They encode25,165,824 values versus6,291,456 for full caching. Source additions
+increase4x with columns or6x direct. Smaller ARG reservation is therefore not an
+energy result. The public proof uses retained disjoint source patches, not an
+unimplemented adjacent-rectangle/region-streaming source. Operand-use counters
+must not be treated as SRAM transactions when stronger register/line reuse exists.
+These known reuse/rematerialization mechanisms are comparison controls, not the
+new live precision algorithm still sought for the PhD.

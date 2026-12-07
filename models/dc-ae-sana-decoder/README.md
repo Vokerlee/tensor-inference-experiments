@@ -1287,3 +1287,20 @@ trace hashes; deliberate trace/count corruptions fail. Thirty-seven tests pass.
 These are serialized logical stage events, not physical bank activity or chip
 energy. G1 has no access reduction; the real receiving cases here have G2.
 Provider/correction work and source/cohort/weight-retention tradeoffs remain paid.
+
+## Same-affine source lifetime controls — 2026-12-07
+
+The [current-source proof](../../reports/2026-12-07-current-affine-source-lifetimes.md)
+executes direct/current-column affine8 preparation inside matched early/late
+receivers. All four variants preserve their own previous twelve-operator output
+bits. ARG reservations fall from1,753,856 to1,217,280–1,351,424 bytes for the same
+conservative disjoint patches and512KiB extra scenario reservation. Early columns
+retain one K group, late columns both; those footprints are not interchangeable.
+
+Encoding/range work repeats across four N panels:25,165,824 encoded values versus
+6,291,456 for full caching. Current-column transforms cost4x and direct transforms
+6x the full-cache additions. Fixed cohorts still use the same weight contexts
+and array egress. This establishes exact numerical alternatives for subsequent
+joint scheduling, not target energy, final-network quality or an unconditional
+advantage of source rematerialization. Physical line/register reuse and stronger
+weight residency remain required controls. All statistics and source are retained.
