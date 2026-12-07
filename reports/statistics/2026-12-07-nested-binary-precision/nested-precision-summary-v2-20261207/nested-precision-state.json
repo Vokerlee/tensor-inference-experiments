@@ -1,0 +1,40 @@
+{
+  "status": "complete",
+  "source": "1429eaf170170caf0472f66864f7d22610262c25",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--quiet",
+    "--scope",
+    "-p",
+    "MemoryMax=1000M",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "env",
+    "HF_HUB_OFFLINE=1",
+    "HF_DATASETS_OFFLINE=1",
+    "OPENBLAS_NUM_THREADS=2",
+    "OMP_NUM_THREADS=2",
+    ".venv/bin/python",
+    "scripts/probe_nested_binary_precision.py",
+    "--comparison",
+    "results/range-carry-precision-20261206/report.json",
+    "--output",
+    "results/nested-binary-precision-20261207"
+  ],
+  "log": "nested-precision-numerical.log",
+  "output": "results/nested-binary-precision-20261207",
+  "predeclared_policies": [
+    "arbitrary-fixed8",
+    "arbitrary-adaptive9-s4",
+    "arbitrary-adaptive9-s8",
+    "binary-fixed8",
+    "binary-adaptive9-s4",
+    "binary-adaptive9-s8"
+  ],
+  "started": 1796603514.941612,
+  "returncode": 0,
+  "finished": 1796603528.146269
+}
