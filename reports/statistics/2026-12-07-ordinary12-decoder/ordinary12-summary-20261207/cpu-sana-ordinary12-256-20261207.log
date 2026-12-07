@@ -1,0 +1,66 @@
+{"mode": "original", "quality": {"raw_relative_l2": 0.0, "raw_mse": 0.0, "raw_max_abs": 0.0, "image_mse": 0.0, "image_psnr_db": null}, "issued_vectors": 0}
+{"mode": "raw-post8", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "raw-post8", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "raw-post8", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "raw-post8", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "raw-post8", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "raw-post8", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "raw-post8", "layer": "up_blocks.1.1.conv1", "completed_layers": 7}
+{"mode": "raw-post8", "layer": "up_blocks.1.1.conv2", "completed_layers": 8}
+{"mode": "raw-post8", "layer": "up_blocks.1.2.conv1", "completed_layers": 9}
+{"mode": "raw-post8", "layer": "up_blocks.1.2.conv2", "completed_layers": 10}
+{"mode": "raw-post8", "layer": "up_blocks.1.3.conv1", "completed_layers": 11}
+{"mode": "raw-post8", "layer": "up_blocks.1.3.conv2", "completed_layers": 12}
+{"mode": "raw-post8", "quality": {"raw_relative_l2": 0.0035359774642090306, "raw_mse": 6.672534656963299e-06, "raw_max_abs": 0.04541015625, "image_mse": 2.1247930514315763e-06, "image_psnr_db": 56.72683362553915}, "issued_vectors": 1572864}
+{"mode": "zero-point8", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "zero-point8", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "zero-point8", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "zero-point8", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "zero-point8", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "zero-point8", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "zero-point8", "layer": "up_blocks.1.1.conv1", "completed_layers": 7}
+{"mode": "zero-point8", "layer": "up_blocks.1.1.conv2", "completed_layers": 8}
+{"mode": "zero-point8", "layer": "up_blocks.1.2.conv1", "completed_layers": 9}
+{"mode": "zero-point8", "layer": "up_blocks.1.2.conv2", "completed_layers": 10}
+{"mode": "zero-point8", "layer": "up_blocks.1.3.conv1", "completed_layers": 11}
+{"mode": "zero-point8", "layer": "up_blocks.1.3.conv2", "completed_layers": 12}
+{"mode": "zero-point8", "quality": {"raw_relative_l2": 0.003219611569023621, "raw_mse": 5.531957307186492e-06, "raw_max_abs": 0.046875, "image_mse": 1.7870139951507251e-06, "image_psnr_db": 57.478720462671966}, "issued_vectors": 1572864}
+{"mode": "adaptive9-s4", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "adaptive9-s4", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "adaptive9-s4", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "adaptive9-s4", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "adaptive9-s4", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "adaptive9-s4", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "adaptive9-s4", "layer": "up_blocks.1.1.conv1", "completed_layers": 7}
+{"mode": "adaptive9-s4", "layer": "up_blocks.1.1.conv2", "completed_layers": 8}
+{"mode": "adaptive9-s4", "layer": "up_blocks.1.2.conv1", "completed_layers": 9}
+{"mode": "adaptive9-s4", "layer": "up_blocks.1.2.conv2", "completed_layers": 10}
+{"mode": "adaptive9-s4", "layer": "up_blocks.1.3.conv1", "completed_layers": 11}
+{"mode": "adaptive9-s4", "layer": "up_blocks.1.3.conv2", "completed_layers": 12}
+{"mode": "adaptive9-s4", "quality": {"raw_relative_l2": 0.0032094216076040912, "raw_mse": 5.496995806349414e-06, "raw_max_abs": 0.0390625, "image_mse": 1.775333657860756e-06, "image_psnr_db": 57.507200132285746}, "issued_vectors": 1572864}
+{"mode": "adaptive9-s8", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "adaptive9-s8", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "adaptive9-s8", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "adaptive9-s8", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "adaptive9-s8", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "adaptive9-s8", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "adaptive9-s8", "layer": "up_blocks.1.1.conv1", "completed_layers": 7}
+{"mode": "adaptive9-s8", "layer": "up_blocks.1.1.conv2", "completed_layers": 8}
+{"mode": "adaptive9-s8", "layer": "up_blocks.1.2.conv1", "completed_layers": 9}
+{"mode": "adaptive9-s8", "layer": "up_blocks.1.2.conv2", "completed_layers": 10}
+{"mode": "adaptive9-s8", "layer": "up_blocks.1.3.conv1", "completed_layers": 11}
+{"mode": "adaptive9-s8", "layer": "up_blocks.1.3.conv2", "completed_layers": 12}
+{"mode": "adaptive9-s8", "quality": {"raw_relative_l2": 0.002999009855005172, "raw_mse": 4.799849796257407e-06, "raw_max_abs": 0.0302734375, "image_mse": 1.5782037129004796e-06, "image_psnr_db": 58.018369392264546}, "issued_vectors": 1572864}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.2.1.conv1", "completed_layers": 1}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.2.1.conv2", "completed_layers": 2}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.2.2.conv1", "completed_layers": 3}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.2.2.conv2", "completed_layers": 4}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.2.3.conv1", "completed_layers": 5}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.2.3.conv2", "completed_layers": 6}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.1.1.conv1", "completed_layers": 7}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.1.1.conv2", "completed_layers": 8}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.1.2.conv1", "completed_layers": 9}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.1.2.conv2", "completed_layers": 10}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.1.3.conv1", "completed_layers": 11}
+{"mode": "range-carry-s4-g1", "layer": "up_blocks.1.3.conv2", "completed_layers": 12}
+{"mode": "range-carry-s4-g1", "quality": {"raw_relative_l2": 0.0031106792636139895, "raw_mse": 5.1639535781036345e-06, "raw_max_abs": 0.0458984375, "image_mse": 1.6868386107186477e-06, "image_psnr_db": 57.7292646680459}, "issued_vectors": 1572864}
