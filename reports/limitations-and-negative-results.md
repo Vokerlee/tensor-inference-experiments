@@ -425,3 +425,15 @@ headers. Thus numerical success is not a demonstrated service/energy win.
 Old-state prefetch may move rather than remove holding storage. Any metadata-
 feedback successor must pay its own header bytes, commit latency and reductions,
 retain strong controls and avoid conservative-bound growth.
+
+## Header placement can erase a nominal capacity win — 2026-12-07
+
+The [encoded-envelope study](2026-12-07-metadata-state-envelope.md) matches all
+prior scaled-FP16 outputs and avoids the old FP32 observer, but introduces
+narrow post-encoding reductions and four-byte headers. Putting those headers
+in RESULT reduces zero-queue M256 fit to252 rows and restores two M tiles.
+ARG placement retains256 but needs a proposed cross-memory path or priced
+GENERAL staging. Extra weight-bound metadata is charged beyond descriptors.
+Ordinary FP16 needs no headers and already works here. Park this scale-only
+branch unless real extended-range or physical-service evidence changes the
+comparison; next cross strong source policies with plain FP16 state.
