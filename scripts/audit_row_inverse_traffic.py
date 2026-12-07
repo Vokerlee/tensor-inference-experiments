@@ -18,6 +18,68 @@ from experiment_evidence import save_report
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def current_preparation(op, source_mode, inverse, im2col_reserve):
+    """Independent counters/arena for the frozen U64/C512/O512 contract."""
+    record = op["current_source_preparation"]
+    windows, groups, panels = 64, 2, 4
+    retained_groups = groups if inverse == "late" else 1
+    header_rows = 4 * windows * retained_groups if source_mode == "column" else 0
+    rows = 16 * windows * groups * panels
+    expected = dict(
+        contexts=16 * groups * panels,
+        rows=rows,
+        column_preparations=(
+            4 * panels * (groups if inverse == "early" else 1)
+            if source_mode == "column"
+            else 0
+        ),
+        source_transform_fp32_additions=(48 if source_mode == "direct" else 32)
+        * windows
+        * 512
+        * panels,
+        source_values_read=(64 if source_mode == "direct" else 32)
+        * windows
+        * 512
+        * panels,
+        source_range_values=rows * 256,
+        source_division_values=rows * 256,
+        range_rows=rows,
+        source_cache_write_bytes=rows * 262 if source_mode == "column" else 0,
+        source_cache_read_bytes=rows * 262 if source_mode == "column" else 0,
+        retained_cache_bytes=header_rows * 262,
+        direct_code_scratch_bytes=256,
+    )
+    for key, value in expected.items():
+        assert record[key] == value, (source_mode, inverse, key)
+    sizes = dict(
+        disjoint_bf16_source=16 * 512 * 36 * 2,
+        current_w8_bank=32768,
+        current_weight_steps=512,
+        current_int16_weight_sums=256,
+        declared_transform_encoder_scratch=65536,
+        scalar_control=4096,
+        im2col_reserve=im2col_reserve,
+        current_column_codes=header_rows * 256,
+        source_steps=header_rows * 4,
+        source_centers=header_rows * 2,
+    )
+    reservation = op["argument_reservation"]
+    assert reservation == record["argument_reservation"]
+    assert set(reservation["argument_components"]) == set(sizes)
+    offset = 0
+    for name, size in sizes.items():
+        offset = (offset + 63) // 64 * 64
+        assert reservation["argument_components"][name] == dict(
+            offset=offset, bytes=size
+        )
+        offset += size
+    assert reservation["argument_reserved_bytes"] == (offset + 63) // 64 * 64
+    assert reservation["mode"] == source_mode and reservation["inverse"] == inverse
+    assert op["actual_compact_cache_bytes"] == header_rows * 262
+    assert op["offline_oracle_cache_bytes"] == 16 * windows * (512 + 6 * groups)
+    return expected
+
+
 def symbolic_events(groups, windows, mode):
     planes = 7 if mode == "late" else 6
     reads = [0] * planes
@@ -105,6 +167,8 @@ def audit(root, source, mode):
         and len(r["operators"]) == 12
     )
     assert r["row_mode"] == mode and not r["experiments"]["dirty"]
+    source_mode = r.get("source_mode", "all")
+    assert source_mode in ("all", "direct", "column")
     commit = r["experiments"]["commit"]
     for name, checksum in r["source_sha256"].items():
         data = subprocess.check_output(
@@ -128,8 +192,18 @@ def audit(root, source, mode):
             else "local-zp8-local-w8-late-inverse"
         )
         control = next(c for c in original["cases"] if c["case"] == key)
-        for field in ("output_identity", "work", "metrics", "source"):
+        for field in ("output_identity", "metrics", "source"):
             assert op[field] == control[field]
+        expected_work = dict(control["work"])
+        preparation = None
+        if source_mode != "all":
+            preparation = current_preparation(
+                op, source_mode, mode, r["im2col_reserve_bytes"]
+            )
+            for key in ("source_range_values", "source_division_values", "range_rows"):
+                assert preparation[key] == 4 * expected_work[key]
+                expected_work[key] = preparation[key]
+        assert op["work"] == expected_work
         assert (
             op["receiver_bits_work_and_metrics_verified"]
             and op["unchanged_source_headers_and_codes_verified"]
@@ -176,6 +250,7 @@ def audit(root, source, mode):
                 output_identity=op["output_identity"],
                 work=op["work"],
                 metrics=op["metrics"],
+                source_preparation=preparation,
                 argument_bytes=op["argument_reservation"]["argument_reserved_bytes"],
                 result_bytes=max(
                     p["result_reserved_bytes"] for p in op["result_panels"]
@@ -191,6 +266,7 @@ def audit(root, source, mode):
         )
     return dict(
         mode=mode,
+        source_mode=source_mode,
         source_report=str(source.relative_to(root)),
         source_report_sha256=digest(source),
         verified_source_commit=commit,
@@ -210,13 +286,14 @@ def main():
         audit(ROOT, path.resolve(), mode)
         for mode, path in (("early", args.early), ("late", args.late))
     )
+    assert a["source_mode"] == b["source_mode"]
     for first, last in zip(a["operators"], b["operators"], strict=True):
         assert (first["capture"], first["layer"]) == (last["capture"], last["layer"])
         assert (
-            first["source"] == last["source"]
-            and first["argument_bytes"] == last["argument_bytes"]
-            and first["contexts"] == last["contexts"]
+            first["source"] == last["source"] and first["contexts"] == last["contexts"]
         )
+        if a["source_mode"] != "column":
+            assert first["argument_bytes"] == last["argument_bytes"]
         for field in first["work"]:
             if field not in ("k_fp32_additions", "inverse_fp32_additions"):
                 assert first["work"][field] == last["work"][field]
@@ -228,6 +305,7 @@ def main():
     ]
     report = dict(
         status="complete",
+        source_mode=a["source_mode"],
         early=a,
         late=b,
         logical_result_vector_accesses_early=counts[0],
@@ -239,7 +317,7 @@ def main():
         audit_source_sha256=digest(Path(__file__)),
         limitations=[
             "Symbolic event/hash and saved-numeric-identity audit, not a new receiver, model or hardware execution.",
-            "Both schedules use the same compact source and two collector vector registers; provider scratch is additional. Different source/cohort/weight-retention modes remain stronger system comparisons.",
+            "Both schedules use the same source representation and two collector vector registers. Current column source retains one K group early and all groups late, with independent arena/counter checks; source work repeats over output panels. Provider scratch is additional.",
             "Counts are logical serialized RESULT SRAM vector accesses. Physical banks/ports, cache/fusion alternatives and whole-device energy are unmeasured.",
             "Early and late preserve their own prior FP32 associations; their outputs need not match one another. No new full-network fidelity conclusion follows.",
         ],
