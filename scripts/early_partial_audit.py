@@ -9,7 +9,9 @@ from partial_storage_audit import reconstructed
 
 class Audit:
     def __init__(self, expected, shape):
-        assert expected["mode"] == "early-scaled-fp16"
+        assert expected["mode"] in ("early-scaled-fp16", "metadata-early-scaled-fp16")
+        self.metadata = expected["mode"] == "metadata-early-scaled-fp16"
+        self.bound_exponent = None
         self.expected = expected
         self.output = np.empty(shape, np.float32)
         self.state = None
@@ -40,6 +42,12 @@ class Audit:
             ),
             0,
         )
+        if self.metadata:
+            self.statistics.update(
+                encoded_exponent_observed_values=0,
+                encoded_magnitude_or_values=0,
+                old_envelope_rows=0,
+            )
 
     def before_product(self, first, group, groups, source, weight, scales):
         if self.failure is not None:
@@ -53,11 +61,16 @@ class Audit:
         maximum_l1 = int(np.sum(np.abs(weight.astype(np.int64)), axis=0).max())
         integer = extent * maximum_l1
         maximum_weight_step = np.float32(max(float(x) for x in scales))
-        previous = (
-            np.zeros(len(extent), np.float32)
-            if group == 0
-            else np.max(np.abs(self.state), axis=1)
-        )
+        if group == 0:
+            previous = np.zeros(len(extent), np.float32)
+        elif self.metadata:
+            with np.errstate(over="ignore", invalid="ignore", under="ignore"):
+                previous = np.exp2(self.bound_exponent.astype(np.float64)).astype(
+                    np.float32
+                )
+            previous[self.bound_exponent == -32768] = 0
+        else:
+            previous = np.max(np.abs(self.state), axis=1)
         with np.errstate(over="ignore", invalid="ignore", under="ignore"):
             increment = (
                 integer.astype(np.float32) * source["steps"][:, group]
@@ -78,7 +91,12 @@ class Audit:
             "exponent_queries",
         ):
             self.statistics[key] += rows
-        self.statistics["old_state_range_observed_values"] += rows * 128 if group else 0
+        if self.metadata:
+            self.statistics["old_envelope_rows"] += rows if group else 0
+        else:
+            self.statistics["old_state_range_observed_values"] += (
+                rows * 128 if group else 0
+            )
         self.statistics["weight_metadata_context_visits"] += 1
         self.statistics["weight_metadata_visit_bytes"] += 8
 
@@ -123,6 +141,22 @@ class Audit:
                 stat[k] += value.size * 2
             for k in ("feedback_metadata_write_bytes", "feedback_metadata_read_bytes"):
                 stat[k] += len(value) * 2
+            if self.metadata:
+                # Independent numerical derivation, not bit-field reduction.
+                largest_half = np.max(np.abs(half.astype(np.float32)), axis=1)
+                _, power = np.frexp(largest_half)
+                self.bound_exponent = np.where(
+                    largest_half > 0,
+                    exponent.astype(np.int32) + np.maximum(power, -14),
+                    -32768,
+                ).astype(np.int16)
+                assert [first, group, self.bound_exponent.tolist()] == self.expected[
+                    "statistics"
+                ]["envelope_records"][self.prefix_count]
+                stat["encoded_exponent_observed_values"] += value.size
+                stat["encoded_magnitude_or_values"] += value.size
+                stat["feedback_metadata_write_bytes"] += len(value) * 2
+                stat["feedback_metadata_read_bytes"] += len(value) * 2
             stat["converted_values"] += value.size
             stat["decoded_values"] += value.size
             stat["underflowed_nonzero_values"] += int(
@@ -146,6 +180,8 @@ class Audit:
 
     def finish(self, baseline, reference, native, gate):
         expected = self.expected
+        if self.metadata:
+            assert self.prefix_count == len(expected["statistics"]["envelope_records"])
         for key, value in self.statistics.items():
             assert value == expected["statistics"][key], key
         assert (
