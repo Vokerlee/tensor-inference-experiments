@@ -3,6 +3,7 @@
 The reference computes both original encodings once. Persistent cache storage
 contains no full I16/I32 codes or transformed FP32 source. Sparse slots have a
 fixed worst-case reservation; this is not a variable-size allocator or new codec.
+Input arithmetic preserves the historical vertical-then-horizontal FP32 order.
 """
 
 from dataclasses import dataclass
@@ -110,6 +111,7 @@ def footprint(shape, *, im2col_reserve_bytes, argument_budget_bytes=2 * 1024**2)
         source_division_values=2 * base["source_division_values"],
         sparse_capacity_entries=4 * rows,
         source_policy="range-carry-t4-g1",
+        input_transform_order="vertical-then-horizontal",
         frontend_scope="Both historical DIV encodings are actually evaluated; no free shared normalizer or fused observer implementation."
     )
 
@@ -148,12 +150,12 @@ def prepare(patches, *, im2col_reserve_bytes, argument_budget_bytes=2 * 1024**2)
         for group in range(groups):
             first = 256 * group
             tile = patches[region, first : first + 256, y : y + 4, x : x + 4]
-            for column, ((c0, b0), (c1, b1)) in enumerate(TERMS):
-                horizontal = b0 * tile[:, :, c0] + b1 * tile[:, :, c1]
+            for row, ((r0, a0), (r1, a1)) in enumerate(TERMS):
+                vertical = a0 * tile[:, r0, :] + a1 * tile[:, r1, :]
                 values = np.stack(
                     [
-                        a0 * horizontal[:, r0] + a1 * horizontal[:, r1]
-                        for (r0, a0), (r1, a1) in TERMS
+                        b0 * vertical[:, c0] + b1 * vertical[:, c1]
+                        for (c0, b0), (c1, b1) in TERMS
                     ]
                 )[:, None, :]
                 selected = select(
@@ -164,18 +166,20 @@ def prepare(patches, *, im2col_reserve_bytes, argument_budget_bytes=2 * 1024**2)
                     gain=1.0,
                 )
                 lo, hi = split256(selected.codes)
-                for r in range(4):
-                    plane = 4 * r + column
-                    positions = np.flatnonzero(hi[r, 0])
+                for column in range(4):
+                    plane = 4 * row + column
+                    positions = np.flatnonzero(hi[column, 0])
                     assert len(positions) <= 4 and (
-                        not len(positions) or selected.centers[r, 0] == 0
+                        not len(positions) or selected.centers[column, 0] == 0
                     )
-                    low[plane, window, first : first + 256] = lo[r, 0]
-                    steps[group, plane, window] = selected.steps[r, 0]
-                    centers[group, plane, window] = selected.centers[r, 0]
+                    low[plane, window, first : first + 256] = lo[column, 0]
+                    steps[group, plane, window] = selected.steps[column, 0]
+                    centers[group, plane, window] = selected.centers[column, 0]
                     counts[group, plane, window] = len(positions)
                     indices[group, plane, window, : len(positions)] = positions
-                    signs[group, plane, window, : len(positions)] = hi[r, 0, positions]
+                    signs[group, plane, window, : len(positions)] = hi[
+                        column, 0, positions
+                    ]
                 for key, value in selected.statistics.items():
                     if key in constants:
                         if key in statistics[group]:
