@@ -110,6 +110,8 @@ COMPLEX_STATE_CASES.update(
 )
 EQUALITY_CASE = "coherent46-equal-fp16"
 COMPLEX_STATE_CASES[EQUALITY_CASE] = ("fp16", "ordered-column-rows")
+MINUS_CASE = "coherent46-minus-fp16"
+COMPLEX_STATE_CASES[MINUS_CASE] = ("fp16", "ordered-column-rows")
 NARROW_CASES = {
     "quadratic-fp32-column": ("fp32", "column"),
     "quadratic-fp16-library": ("fp16", "legacy"),
@@ -334,7 +336,11 @@ def main():
                 source_guard = weight_guard = "sum-aware"
                 mode, combine = "coherent46", False
                 policy_options = dict(
-                    prepare_policy=partial(prepare_coherent, weight_guard=weight_guard),
+                    prepare_policy=partial(
+                        prepare_coherent,
+                        weight_guard=weight_guard,
+                        sign=-1 if label == MINUS_CASE else 1,
+                    ),
                     run_policy=partial(
                         replay_coherent,
                         source_guard=source_guard,
@@ -426,6 +432,8 @@ def main():
                 case["coordinate_inverse_layout"] = inverse_layout
                 if label == EQUALITY_CASE:
                     case["complex_product_reconstruction"] = "equal-coded-rows"
+                if label == MINUS_CASE:
+                    case["complex_karatsuba_sign"] = -1
                 if inverse_layout in ("ordered-column", "ordered-column-rows"):
                     case["consumer_execution_order"] = "panel,column,K,orbit,piece,row"
                     case["consumer_column_order"] = [0, 1, 2, 3, 5]

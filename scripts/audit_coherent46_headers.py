@@ -53,6 +53,13 @@ def audit(path):
             case.get("complex_product_reconstruction") in (None, "equal-coded-rows"),
             "known complex reconstruction declaration required",
         )
+        sign = case.get("complex_karatsuba_sign", 1)
+        require(
+            type(sign) is int
+            and sign in (-1, 1)
+            and not (sign == -1 and case.get("complex_product_reconstruction")),
+            "declared compatible Karatsuba sign required",
+        )
         guards = case["coherent46_guards"]
         require(set(guards) == {"source", "weight"}, "both declared guards required")
         require(all(v in GUARDS for v in guards.values()), "known guards required")
@@ -138,6 +145,12 @@ def audit(path):
             )
             for group in groups:
                 guards = chosen[label]["coherent46_guards"]
+                require(
+                    type(group.get("karatsuba_sign", 1)) is int
+                    and group.get("karatsuba_sign", 1)
+                    == chosen[label].get("complex_karatsuba_sign", 1),
+                    "matching source and prepared signed form required",
+                )
                 require(
                     group["source_guard"] == guards["source"]
                     and group["weight_guard"] == guards["weight"],

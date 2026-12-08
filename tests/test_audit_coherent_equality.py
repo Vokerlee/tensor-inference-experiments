@@ -67,3 +67,27 @@ def test_forged_reconstruction_metadata_and_work_reject(tmp_path, mutation):
     path.write_text(json.dumps(report))
     with pytest.raises(ValueError):
         audit(path)
+
+
+@pytest.mark.parametrize("bad", [False, True, "missing-group", "untyped-group"])
+def test_signed_case_requires_matching_typed_group_declaration(tmp_path, bad):
+    path = sample(tmp_path, active=True, format="fp16", rowwise=True)
+    report = json.loads(path.read_text())
+    header = path.parent / report["headers"]
+    with gzip.open(header, "rt") as stream:
+        records = [json.loads(line) for line in stream]
+    report["cases"][0]["complex_karatsuba_sign"] = -1 if bad is not True else 0
+    if bad != "missing-group":
+        records[0]["groups"][0]["karatsuba_sign"] = (
+            True if bad == "untyped-group" else -1
+        )
+    with gzip.open(header, "wt") as stream:
+        for record in records:
+            stream.write(json.dumps(record) + "\n")
+    report["headers_sha256"] = digest(header)
+    path.write_text(json.dumps(report))
+    if bad is False:
+        assert audit(path)["cases"]["coherent"]["totals"]["array_vectors"] == 46
+    else:
+        with pytest.raises(ValueError):
+            audit(path)
