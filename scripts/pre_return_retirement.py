@@ -27,6 +27,7 @@ class RoleRetirement:
         self.scale_multiplies = self.scale_formations = self.fallbacks = 0
         self.additions = self.assignments = self.signs = self.zero_fills = 0
         self.returns = 0
+        self.scratch_assignments = 0
 
     def begin_group(self, group, steps, weights, mode, outlier, active):
         if (
@@ -76,11 +77,13 @@ class RoleRetirement:
 
     def _value(self, value, limit):
         if (
-            value.dtype != np.int32
+            value.dtype != np.float32
             or value.shape != (self.outputs,)
-            or np.any(np.abs(value.astype(np.int64)) > limit)
+            or not np.isfinite(value).all()
+            or np.any(value != np.rint(value))
+            or np.any(np.abs(value) > limit)
         ):
-            raise ValueError("bounded independent integer vector required")
+            raise ValueError("bounded integer-valued FP32 return vector required")
 
     def _spatial(self, window, row, value):
         j = self.column
@@ -114,7 +117,9 @@ class RoleRetirement:
             )
         for row, value in zip(rows, values):
             self._value(value, DOT_LIMIT)
-            current = value.astype(np.float32)
+            current = self.pair[0]
+            current[:] = value
+            self.scratch_assignments += self.outputs
             with np.errstate(over="ignore", under="ignore"):
                 current *= self.steps[4 + self.column, row]
                 current *= self.weights[4 + self.column]
@@ -159,13 +164,14 @@ class RoleRetirement:
                 if sign == -1:
                     np.subtract(
                         np.float32(0),
-                        value.astype(np.float32),
+                        value,
                         out=self.pair[destination],
                     )
                     self.signs += self.outputs
                 else:
                     self.pair[destination] = value
                 received[destination] = True
+                self.scratch_assignments += self.outputs
             self.returns += 1
         if not np.array_equal(received, present):
             raise ValueError("all and only supported roles must arrive")
@@ -226,6 +232,8 @@ class RoleRetirement:
             consumer_leading_scalar_negations=self.signs,
             scalar_zero_synthesis=self.zero_fills,
             fixed_return_vectors=self.returns,
+            consumer_scratch_scalar_assignments=self.scratch_assignments,
+            integer_to_fp32_return_scalars=self.returns * self.outputs,
             consumer_metadata_bytes=self.steps.nbytes
             + self.weights.nbytes
             + self.active.nbytes
