@@ -1,0 +1,223 @@
+"""Independent coverage, numerical-trajectory and return/workspace accounting.
+
+No decoder, source quantizer, local aggregator or product is imported. A serial
+flush service count and output-energy ceiling are bounds, not chip predictions.
+"""
+
+import argparse
+import gzip
+import json
+from pathlib import Path
+
+import numpy as np
+
+from array_evidence_audit import digest
+from audit_pre_return_roles import counts
+from experiment_evidence import save_report, source_provenance
+from packed_inverse_traffic import grid_identity
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def audit(path):
+    report = json.loads(path.read_text())
+    if report["status"] != "complete":
+        raise ValueError("complete campaign required")
+    headers = path.parent / report["headers"]
+    if digest(headers) != report["headers_sha256"]:
+        raise ValueError("current source header container changed")
+    cases = {c["case"]: c for c in report["cases"]}
+    chosen = {
+        name: c for name, c in cases.items() if c.get("proposed_local_aggregation")
+    }
+    expected, seen, grids, weights = set(), set(), {}, {}
+    batch = report["settings"]["regions_per_batch"]
+    if batch < 1:
+        raise ValueError("positive region batch required")
+    for label, case in cases.items():
+        if case["status"] != "complete":
+            raise ValueError("all cases must be complete")
+        for call in case["calls"]:
+            h, w = call["input_shape"][-2:]
+            expected.update(
+                (label, call["layer"], start)
+                for start in range(0, len(range(0, h, 4)) * len(range(0, w, 4)), batch)
+            )
+    totals = {
+        name: dict(
+            array_vectors=0, return_vectors=0, isolated_return_vectors=0, layers={}
+        )
+        for name in chosen
+    }
+    with gzip.open(headers, "rt") as stream:
+        for line in stream:
+            record = json.loads(line)
+            label, layer, start = record["case"], record["layer"], record["batch_start"]
+            visit = label, layer, start
+            if visit not in expected or visit in seen:
+                raise ValueError("unique declared case/layer/region visit required")
+            seen.add(visit)
+            case = cases[label]
+            call = next(c for c in case["calls"] if c["layer"] == layer)
+            h, w = call["input_shape"][-2:]
+            locations = [[y, x] for y in range(0, h, 4) for x in range(0, w, 4)]
+            if record["locations_yx"] != locations[start : start + batch]:
+                raise ValueError("region geometry differs")
+            if [g["channel_start"] for g in record["groups"]] != list(
+                range(0, call["input_shape"][1], 256)
+            ):
+                raise ValueError("complete original K groups required")
+            for group in record["groups"]:
+                key = layer, start, group["channel_start"]
+                if label not in chosen:
+                    grids[label, key] = grid_identity(group)
+                    for panel in group["packet_panels"]:
+                        weights[label, key, panel["panel_start"]] = panel[
+                            "weight_coordinate_active"
+                        ]
+                    continue
+                reference = case["matched_replay"]["reference"]
+                if grids[reference, key] != grid_identity(group):
+                    raise ValueError(
+                        "current codes/scales/decisions differ from reference"
+                    )
+                mode, index = np.asarray(group["mode"]), np.asarray(group["outlier"])
+                if np.any(mode != 2) or np.any(index != 1):
+                    raise ValueError("fixed-isolate1 raw roles required")
+                flags = np.asarray(group["code_coordinate_active"], bool).reshape(
+                    4, 4, 4 * len(record["locations_yx"])
+                )
+                panels = group["pre_return_panels"]
+                if [p["panel_start"] for p in panels] != list(
+                    range(0, call["output_shape"][1], 128)
+                ):
+                    raise ValueError("complete output panels required")
+                for panel in panels:
+                    if (
+                        weights[reference, key, panel["panel_start"]]
+                        != panel["weight_coordinate_active"]
+                    ):
+                        raise ValueError("prepared weight support differs")
+                    active = flags & np.asarray(
+                        panel["weight_coordinate_active"], bool
+                    ).reshape(4, 4, 1)
+                    original, returned = counts(active, mode, index)
+                    if [c["column"] for c in panel["columns"]] != list(range(4)):
+                        raise ValueError("complete inverse columns required")
+                    for column in panel["columns"]:
+                        j = column["column"]
+                        alias = np.flatnonzero(
+                            active[2, j] & ~active[0, j] & ~active[3, j]
+                        ).tolist()
+                        if (
+                            column["ordinary_array_vectors"] != int(original[j].sum())
+                            or column["returned_vectors"] != int(returned[j].sum())
+                            or column["signed_alias_rows"] != alias
+                        ):
+                            raise ValueError(
+                                "independent return/alias accounting differs"
+                            )
+                    total = totals[label]
+                    per_layer = total["layers"].setdefault(
+                        layer,
+                        dict(
+                            array_vectors=0, return_vectors=0, isolated_return_vectors=0
+                        ),
+                    )
+                    for target in (total, per_layer):
+                        target["array_vectors"] += int(original.sum())
+                        target["return_vectors"] += int(returned.sum())
+                        target["isolated_return_vectors"] += int(active[1].sum())
+    if expected != seen:
+        raise ValueError(
+            "complete case/layer/region coverage required, including zero-work regions"
+        )
+    for label, total in totals.items():
+        case = chosen[label]
+        reference = cases[case["matched_replay"]["reference"]]
+        if (
+            case["output_identity"] != reference["output_identity"]
+            or case["vs_native"] != reference["vs_native"]
+        ):
+            raise ValueError("matched final words or quality differ")
+        for current, before in zip(case["calls"], reference["calls"]):
+            if (
+                current["layer"],
+                current["input_identity"],
+                current["output_identity"],
+            ) != (before["layer"], before["input_identity"], before["output_identity"]):
+                raise ValueError("matched layer trajectory differs")
+            data, old = current["work"], before["work"]
+            counts_for_layer = total["layers"][current["layer"]]
+            if (
+                data["issued_vectors"] != old["issued_vectors"]
+                or data["issued_vectors"] != counts_for_layer["array_vectors"]
+                or data["fixed_return_vectors"] != counts_for_layer["return_vectors"]
+                or data["software_integer_matmul_calls"]
+                != old["software_integer_matmul_calls"]
+            ):
+                raise ValueError("ordinary product/return/context work differs")
+            h, w = current["input_shape"][-2:]
+            m, n = 4 * min(batch, h * w // 16), min(128, current["output_shape"][1])
+            if (
+                data["consumer_spatial_bytes"] != 16 * m * n
+                or data["local_prefix_bytes"] != 8 * m * n
+                or data["consumer_row_scratch_bytes"] != 8 * n
+                or data["retained_plane_bytes"] != 24 * m * n
+                or data["scalar_scale_multiplies"] != old["scalar_scale_multiplies"]
+            ):
+                raise ValueError("semantic workspace or unchanged scale work differs")
+        saved = total["array_vectors"] - total["return_vectors"]
+        total["saved_fixed_fp32_interface_bytes"] = 512 * saved
+        total["serial_product_then_role_flush_service_units"] = (
+            total["array_vectors"]
+            + total["return_vectors"]
+            - total["isolated_return_vectors"]
+        )
+        total["ideal_array_return_overlap_floor_units"] = total["array_vectors"]
+        total["zero_added_cost_whole_energy_saving_ceilings"] = {
+            str(f): f * saved / total["array_vectors"]
+            for f in (0.02, 0.05, 0.1, 0.2, 0.4)
+        }
+    return dict(
+        report_sha256=digest(path),
+        headers_sha256=report["headers_sha256"],
+        cases=totals,
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--reports", nargs="+", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    provenance = source_provenance(
+        ROOT,
+        (
+            Path(__file__).name,
+            "audit_pre_return_roles.py",
+            "packed_inverse_traffic.py",
+            "array_evidence_audit.py",
+            "experiment_evidence.py",
+        ),
+    )
+    results = {str(p.resolve().relative_to(ROOT)): audit(p) for p in args.reports}
+    args.output.resolve().relative_to(ROOT / "results")
+    args.output.mkdir(parents=True, exist_ok=False)
+    save_report(
+        args.output / "report.json",
+        dict(
+            status="complete",
+            **provenance,
+            reports=results,
+            limitations=[
+                "Six semantic numerical planes plus O(N) row scratch are checked, not bank placement, queues or a realizable overlapped schedule.",
+                "The serial service count assumes one ordinary product or transfer per abstract unit and zero local/postprocessing latency; it is not chip time or a feasible full-device schedule.",
+                "The optimistic whole-energy ceilings assume a declared return-path energy fraction, linear per-return cost and zero added cost. Fractions are scenario parameters, not measured target energy shares.",
+            ],
+        ),
+    )
+
+
+if __name__ == "__main__":
+    main()
