@@ -150,11 +150,59 @@ def audit(path):
             h, w = call["input_shape"][-2:]
             r, n = min(batch, h * w // 16), min(128, call["output_shape"][1])
             p, factor, area, extent = METHOD_GEOMETRY[method(chosen[label])]
+            state_format = chosen[label].get("coordinate_state_format", "fp32")
+            if state_format not in ("fp32", "fp16", "bf16"):
+                raise ValueError("declared coordinate format required")
+            item_bytes = 4 if state_format == "fp32" else 2
             expected_sizes = dict(
-                peak_coordinate_accumulator_bytes=4 * p * factor * r * n,
+                peak_coordinate_accumulator_bytes=item_bytes * p * factor * r * n,
                 peak_spatial_result_bytes=64 * r * n,
-                retained_plane_bytes=4 * (p * factor + 16) * r * n,
+                retained_plane_bytes=(item_bytes * p * factor + 64) * r * n,
             )
+            if "coordinate_state_format" in chosen[label]:
+                layout = chosen[label]["coordinate_inverse_layout"]
+                channels, outputs = call["input_shape"][1], call["output_shape"][1]
+                regions, groups = h * w // 16, (channels + 255) // 256
+                values = p * regions * outputs
+                updates = values * groups
+                narrow = int(state_format != "fp32")
+                state_work = dict(
+                    coordinate_state_read_bytes=(updates + values) * item_bytes,
+                    coordinate_state_write_bytes=updates * item_bytes,
+                    coordinate_state_to_fp32_values=(updates + values) * narrow,
+                    coordinate_fp32_to_state_values=updates * narrow,
+                    coordinate_state_admission_values=updates * narrow,
+                    coordinate_state_initialization_bytes=values * item_bytes,
+                )
+                if any(data.get(k) != v for k, v in state_work.items()):
+                    raise ValueError("state traffic or conversion work differs")
+                rank = int(p**0.5)
+                owned = (p * item_bytes + 4 + 4 * int(state_format == "bf16")) * r * n
+                expected_sizes["peak_coordinate_storage_working_bytes"] = owned
+                if layout == "column":
+                    expected_sizes.update(
+                        peak_inverse_column_bytes=rank * r * n * 4,
+                        peak_inverse_vertical_bytes=4 * rank * r * n * 4,
+                        peak_internal_result_workspace_bytes=owned
+                        + max(5 * rank, 4 * rank + 16) * r * n * 4,
+                    )
+                    if data.get("peak_inverse_materialized_widen_bytes", 0):
+                        raise ValueError(
+                            "column path materialized full wide coordinates"
+                        )
+                    if (
+                        data.get("column_inverse_scalar_additions")
+                        != 154 * regions * outputs
+                    ):
+                        raise ValueError("column inverse arithmetic differs")
+                elif layout == "legacy" and narrow:
+                    expected_sizes.update(
+                        peak_inverse_materialized_widen_bytes=p * r * n * 4,
+                        peak_internal_result_workspace_bytes=owned
+                        + (p + 4 * rank + 16) * r * n * 4,
+                    )
+                else:
+                    raise ValueError("explicit supported inverse layout required")
             if any(data[field] != value for field, value in expected_sizes.items()):
                 raise ValueError("declared coordinate/spatial state differs")
             if (
