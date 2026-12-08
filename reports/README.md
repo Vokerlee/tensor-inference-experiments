@@ -126,3 +126,5 @@
 - [Finite LTX delta decoding](2026-12-08-ltx-delta-service.md): bounded cohort buffers, shared/separate decoding, all favorable/unfavorable service ratios and the separate cost of result reuse.
 
 - [Exact Wan P6 cache-code differences](2026-12-08-wan-cache-code-deltas.md): true neighbors, all available sampled layers, stronger raw compression and the limits of geometry-weighted extrapolation.
+
+- [Predictive cache pairs and integer error guard](2026-12-08-wan-predictive-cache.md): matched-rate source curves, exact bounded observer checks and the unfavorable strict-P6 storage result.
