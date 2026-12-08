@@ -1529,3 +1529,21 @@ adds only about1e−8 relative arithmetic discrepancy for the working guards, bu
 changes70–175 BF16 words at R2/R4 depending on axis. These are local operator
 results, not complete decoder quality or a new algorithmic identity. Shared-ALU
 work falls; independent pipelines can hide all scale-stage service differences.
+
+
+## Raw/scale lifetimes and support stability
+
+The [raw/scale lifetime study](../../reports/2026-12-08-raw-scale-lifetime.md)
+retains exact matched outputs on both axes, all48 frozen operators and complete
+cropped forwards over24 selected layers. One raw plane plus a typed raw/scale
+cache keeps six main planes and the previous22.03% modeled return reduction,
+without reducing array products. Dense state-access events fall from eight to
+six under the declared bypass/cache model; target energy is unmeasured.
+
+The finite FIFO study exposes the same five vector multiplies per four ordinary
+array vectors: sufficient declared VPU service avoids dense backpressure, while
+one multiply slot per abstract tick limits throughput. This is not chip timing.
+Across two frozen captures per layer, support and aggregation eligibility are
+unchanged despite different codes/scales. These samples therefore provide no
+observed input-aware support-dispatch benefit over a static choice. Dynamic
+range scaling remains distinct; broader input/model generality is unproven.
