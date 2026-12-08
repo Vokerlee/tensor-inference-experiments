@@ -100,7 +100,14 @@ COMPLEX_STATE_CASES = {
     },
 }
 BUDGET_CASE = "coherent46-budget-fp16"
-COMPLEX_STATE_CASES[BUDGET_CASE] = ("fp16", "ordered-column-rows")
+BUDGET_CASES = {
+    BUDGET_CASE: "ordered-column-rows",
+    "coherent46-budget-global-fp16": "packed-column",
+    "coherent46-budget-column-fp16": "ordered-column",
+}
+COMPLEX_STATE_CASES.update(
+    {label: ("fp16", layout) for label, layout in BUDGET_CASES.items()}
+)
 NARROW_CASES = {
     "quadratic-fp32-column": ("fp32", "column"),
     "quadratic-fp16-library": ("fp16", "legacy"),
@@ -333,9 +340,10 @@ def main():
                         record_source_rows=args.canonical_source_rows,
                     ),
                 )
-                if label == BUDGET_CASE:
+                if label in BUDGET_CASES:
                     joint_contract = JointColumnContract(
-                        row_engines=args.joint_row_engines
+                        row_engines=args.joint_row_engines,
+                        inverse_layout=inverse_layout,
                     )
                     policy_options["region_planner"] = joint_contract.plan
             elif label in NARROW_CASES:
@@ -417,7 +425,7 @@ def main():
                     case["consumer_column_order"] = [0, 1, 2, 3, 5]
                 if inverse_layout == "ordered-column-rows":
                     case["inverse_region_order"] = "one-row-at-a-time"
-                if label == BUDGET_CASE:
+                if label in BUDGET_CASES:
                     case["cohort_contract"] = asdict(joint_contract)
             if label in NARROW_CASES:
                 case["f4_integer_method"] = "quadratic-f4"

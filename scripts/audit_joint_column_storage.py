@@ -7,6 +7,9 @@ def footprint(settings, channels, outputs, regions):
     engines = settings["row_engines"]
     if type(engines) is not int or not 1 <= engines <= 128:
         raise ValueError("bounded row-engine count required")
+    layout = settings.get("inverse_layout", "ordered-column-rows")
+    if layout not in ("packed-column", "ordered-column", "ordered-column-rows"):
+        raise ValueError("a declared materialized or row-wise layout required")
     use = inventory(
         dict(input_geometry="complex46", format=settings["format"]),
         channels,
@@ -15,13 +18,17 @@ def footprint(settings, channels, outputs, regions):
         settings["rhs_slots"],
         settings["memory"],
         settings["service"],
-        ordered_columns=True,
-        rowwise_columns=True,
+        ordered_columns=layout != "packed-column",
+        rowwise_columns=layout == "ordered-column-rows",
     )
     result = use["result"]
-    result["inverse_workspace_bytes"] = (
-        16 * regions * min(outputs, 128) * 4 + 8 * 128 * 4 * engines
-    )
+    n = min(outputs, 128)
+    materialized = {
+        "packed-column": 160 * regions,
+        "ordered-column": 96 * regions,
+        "ordered-column-rows": 64 * regions,
+    }[layout]
+    result["inverse_workspace_bytes"] = materialized * n + 8 * 128 * 4 * engines
     result["inverse_input_register_capacity_bytes"] = 128 * 4 * engines
     result["inverse_engine_control_reservation_bytes"] = 64 * engines
     use["result_peak_bytes"] = sum(result.values())
