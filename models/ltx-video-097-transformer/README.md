@@ -1,5 +1,13 @@
 # LTX-Video 0.9.7 transformer: sampled receiver arithmetic
 
+[Prefix retention before result return](../../reports/2026-12-08-ltx-deferred-return.md)
+uses the earlier four-row integer-partial sample, not the later contiguous
+capture. It preserves ordered FP32 words while reducing returns from122,880
+to3,278 with an eight-position integer alignment limit. Ordinary near-core
+FP32 needs3,072 returns and explains the large benefit of retention; compact
+FP32 needs3,260. Finite queues and packet-header bandwidth change the service
+comparison. These are conditional interface models, not energy measurements.
+
 [Wider deadband holds](../../reports/2026-12-08-ltx-hysteresis.md) reduce modeled
 operand changes beyond the nearest-tie rule while increasing source error.
 At eight bits and a .75-step cap, changes fall8.03% and source SSE rises17.55%.

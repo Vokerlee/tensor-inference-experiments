@@ -132,3 +132,5 @@
 - [Nearest-tie operand holds](2026-12-08-ltx-tie-holds.md): last-nonzero controls, an exact future-choice bound and a small increment after ordinary gating/repetition.
 
 - [Deadband hold curves](2026-12-08-ltx-hysteresis.md): current-source error/work tradeoffs and stronger ordinary 2–8-bit allocation controls; event counts remain distinct from energy and quality.
+
+- [Exact prefix retention before result return](2026-12-08-ltx-deferred-return.md): original-order preservation, ordinary/compact FP32 controls and finite FIFO/header service; return placement explains the large traffic difference.
