@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/bf16-controls-frozen-20261208/dispatch-headers.jsonl.gz",
+      "archive": "results/bf16-controls-frozen-20261208/dispatch-headers.jsonl.gz",
+      "archive_sha256": "9035fe02b910b38240c228bbde184359a1b14d9c7e3deea2d08d3318580c0b9a",
+      "archive_bytes": 51989,
+      "source_sha256": "9035fe02b910b38240c228bbde184359a1b14d9c7e3deea2d08d3318580c0b9a",
+      "source_bytes": 51989,
+      "payload_sha256": "0ff5c90630a858027f0f7acdceb2996ab67dda30e98d9c52edbcec81db99b70e",
+      "payload_bytes": 2815920,
+      "normalized_fields": [],
+      "source_format": "jsonl"
+    },
+    {
+      "source": "results/bf16-controls-frozen-20261208/report.json",
+      "archive": "results/bf16-controls-frozen-20261208/report.json.gz",
+      "archive_sha256": "f2939229c8d8b6f68bfc09897b8d7fb2d2a858f1e632aa1e2553b6b4fca44b7f",
+      "archive_bytes": 62754,
+      "source_sha256": "c33e0c2b19b1cbd7957c1fcb68e777c378768a6bd7c2fe08a8d8726524a74cf0",
+      "payload_sha256": "c33e0c2b19b1cbd7957c1fcb68e777c378768a6bd7c2fe08a8d8726524a74cf0",
+      "source_bytes": 437153,
+      "payload_bytes": 437153,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a4fd5b64bb370c43d597ecf2329c8fd9eb25c895",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/bf16-controls-full24-20261208/report.json",
+      "archive": "results/bf16-controls-full24-20261208/report.json.gz",
+      "archive_sha256": "283b78c478fe8adbacd8ec2c108c57617e7edc18a284fe01c7d0169fd211f9af",
+      "archive_bytes": 25274,
+      "source_sha256": "b447901af8d29a4c6e10dd2b4e644e823a1e40ccf991d3cf50b3fd7b0c01dca4",
+      "payload_sha256": "b447901af8d29a4c6e10dd2b4e644e823a1e40ccf991d3cf50b3fd7b0c01dca4",
+      "source_bytes": 309374,
+      "payload_bytes": 309374,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a4fd5b64bb370c43d597ecf2329c8fd9eb25c895",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/bf16-controls-full24-20261208/source-headers.jsonl.gz",
+      "archive": "results/bf16-controls-full24-20261208/source-headers.jsonl.gz",
+      "archive_sha256": "ad9ed82da824b4259614b119b944621f8934fd17984f49278b18af6effd072b7",
+      "archive_bytes": 703025,
+      "source_sha256": "ad9ed82da824b4259614b119b944621f8934fd17984f49278b18af6effd072b7",
+      "source_bytes": 703025,
+      "payload_sha256": "c807bf9225acc10a15d6e25892dacfd7bce0e3c66fb73a8dd8b23fddee0a47cc",
+      "payload_bytes": 31430572,
+      "normalized_fields": [],
+      "source_format": "jsonl"
+    },
+    {
+      "source": "results/bf16-controls-header-audit-20261208/report.json",
+      "archive": "results/bf16-controls-header-audit-20261208/report.json.gz",
+      "archive_sha256": "8620c3a2e710c983f7af286a566a2098d540804bb4e5b3013b6aa0637eccbb00",
+      "archive_bytes": 1541,
+      "source_sha256": "c0b661a6f3e5b130deac53618acfe184192abe3ecadea435ad437c9cae2fcac4",
+      "payload_sha256": "c0b661a6f3e5b130deac53618acfe184192abe3ecadea435ad437c9cae2fcac4",
+      "source_bytes": 18257,
+      "payload_bytes": 18257,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "bfe49b0004afd3ab454cec084eba8418256a316e",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/bf16-controls-resource-comparison-20261208/report.json",
+      "archive": "results/bf16-controls-resource-comparison-20261208/report.json.gz",
+      "archive_sha256": "77965fd488f331ca73e3b256e4177360f8c3b52ced84bd9ba924fe68760b07e8",
+      "archive_bytes": 3272,
+      "source_sha256": "fea88b208caba996481b64f08e7e50f816623cecb7f315ddec96a3eb79ebc93e",
+      "payload_sha256": "fea88b208caba996481b64f08e7e50f816623cecb7f315ddec96a3eb79ebc93e",
+      "source_bytes": 38163,
+      "payload_bytes": 38163,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "75e6d255f033c29a1b07a9e12792521c932e109b",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/bf16-controls-transform-order-20261208/report.json",
+      "archive": "results/bf16-controls-transform-order-20261208/report.json.gz",
+      "archive_sha256": "3a7ff6e723e10de655bbc34e35611dd07f9a109482f1a14faf6061c2f34ba72a",
+      "archive_bytes": 5378,
+      "source_sha256": "ad32155eb3ae984340b7dc429910ec58f87a09b6e5584e5bd41484d5c5331017",
+      "payload_sha256": "ad32155eb3ae984340b7dc429910ec58f87a09b6e5584e5bd41484d5c5331017",
+      "source_bytes": 19698,
+      "payload_bytes": 19698,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0b413fb7cb4601e25dfeaafa105913aad98b8c46",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/bf16-resource-records-20261208/report.json",
+      "archive": "results/bf16-resource-records-20261208/report.json.gz",
+      "archive_sha256": "07a755efec54b1044dc5063c831922f2b39ecff588b62ad804947c57311c8979",
+      "archive_bytes": 579,
+      "source_sha256": "2f1e3c7e1975d23f18007c44bbcb765bf148d01362e677ed01a56ffa935fb398",
+      "payload_sha256": "2f1e3c7e1975d23f18007c44bbcb765bf148d01362e677ed01a56ffa935fb398",
+      "source_bytes": 3459,
+      "payload_bytes": 3459,
+      "normalized_fields": [],
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
