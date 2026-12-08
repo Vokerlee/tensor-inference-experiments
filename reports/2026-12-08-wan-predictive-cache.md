@@ -89,6 +89,14 @@ scalar queries and 1,949,696 error-value evaluations, shared-normalization
 setup, residual arithmetic and decoded BF16 views. Those are logical work
 counts, not target cycles or energy. A source proof does not make that work free.
 
+Repricing the selected code fields alone gives just **5,488 bytes** of saving
+before any added metadata, 0.74% of the P6 packet budget. The four/eight-bit
+observer precisions give 5,152/5,648 bytes respectively. These exact
+[code-body counts](statistics/2026-12-08-wan-predictive-cache/selection-ceiling.json)
+hold the reference's other components fixed. They do not bound an independent
+header compressor or another predictor, but show why metadata tuning of the
+current strict selector is a weak main optimization target.
+
 ## Verification, missing evidence and next decision
 
 An exact integer oracle tests all 65,280 finite BF16 words through selected
