@@ -110,6 +110,15 @@ widths, source flags, code cache, provider scratch, codec and bank service are
 additional. Independent bank row addresses and shared-row decoding need separate
 service models; fixed 512-byte alignment can erase the byte gain.
 
+The prepared tables also cover EVERY source-presence pattern, beyond the
+observed inputs. Their largest bound across both axes is 3,789,807, below 2²²;
+none of the nonzero prepared bounds reaches the 32-bit fallback or fits 16 bits.
+Thus a fixed 24-bit ON-state format is safe for these prepared weights under
+ANY symmetric-INT8 activation codes. It does not need the per-pattern width
+table. Current-source norms could conceivably enable 16-bit state on other sparse
+inputs, but they never do in the captured cases. This strengthens the fixed 24
+control; it does not prove that dynamic bounds can never help other workloads.
+
 ## Conversion costs and stronger baseline
 
 The existing uncompressed late-FP32 collector already defers scaling with no
