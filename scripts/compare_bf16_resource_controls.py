@@ -106,7 +106,7 @@ def compare(path):
             c["work"].get("fixed_return_vectors", c["work"]["issued_vectors"])
             for c in current["calls"]
         )
-        operand_bytes = 1 if name == label else 2
+        operand_bytes = 1 if name == label or "f4_integer_method" in current else 2
         summary[name] = dict(
             quality=current["vs_native"],
             tails=current["tails"],
