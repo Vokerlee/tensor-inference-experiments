@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/packed-receiver-current-audit-20261208/report.json",
+      "archive": "results/packed-receiver-current-audit-20261208/report.json.gz",
+      "archive_sha256": "30645de1f8761c8417f91bfdd7e765b723c647153764284d0e58b5201c0a7ae6",
+      "archive_bytes": 1289,
+      "source_sha256": "7dd81cc2030b289d5ce7ba930c52ff37486984296546b6ccc3f95a281f6614d3",
+      "payload_sha256": "7dd81cc2030b289d5ce7ba930c52ff37486984296546b6ccc3f95a281f6614d3",
+      "source_bytes": 12602,
+      "payload_bytes": 12602,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "90a5169567b8cb892620dc0eb2c15a061c558718",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/packed-receiver-current24-20261208/report.json",
+      "archive": "results/packed-receiver-current24-20261208/report.json.gz",
+      "archive_sha256": "a76e4f2b6eb2a78cfc40375041c3064c10e1223ea9aa2feb5b8afbf9b296d381",
+      "archive_bytes": 18366,
+      "source_sha256": "8c701c86df88f5b28af7d57b94606d4017a78046ddf14a6583bfce91f03c4fc4",
+      "payload_sha256": "8c701c86df88f5b28af7d57b94606d4017a78046ddf14a6583bfce91f03c4fc4",
+      "source_bytes": 185753,
+      "payload_bytes": 185753,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "90a5169567b8cb892620dc0eb2c15a061c558718",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/packed-receiver-current24-20261208/source-headers.jsonl.gz",
+      "archive": "results/packed-receiver-current24-20261208/source-headers.jsonl.gz",
+      "archive_sha256": "d1b8fa04d3d3354e32049b48111840b40c2e03929bd33d38cab06e01f97283e0",
+      "archive_bytes": 2976035,
+      "source_sha256": "d1b8fa04d3d3354e32049b48111840b40c2e03929bd33d38cab06e01f97283e0",
+      "source_bytes": 2976035,
+      "payload_sha256": "8b5890c5cef3dced81a45293b28eb7d85af0b004e4d834496225e2ce781e041d",
+      "payload_bytes": 21697805,
+      "normalized_fields": [],
+      "source_format": "jsonl"
+    },
+    {
+      "source": "results/packed-receiver-frozen-20261208/report.json",
+      "archive": "results/packed-receiver-frozen-20261208/report.json.gz",
+      "archive_sha256": "51d7c2ab1979cff187847c90d13d4cc4099cc7f0b92c069238df2aa2f947e746",
+      "archive_bytes": 11277,
+      "source_sha256": "02772308a29a1692fd2c62bd16eceb20e2516bc2010a2bee37ab796ce5990af9",
+      "payload_sha256": "02772308a29a1692fd2c62bd16eceb20e2516bc2010a2bee37ab796ce5990af9",
+      "source_bytes": 220566,
+      "payload_bytes": 220566,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "90a5169567b8cb892620dc0eb2c15a061c558718",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/packed-receiver-verification-20261208/report.json",
+      "archive": "results/packed-receiver-verification-20261208/report.json.gz",
+      "archive_sha256": "17d03c1a011556b1a56c14ff6167f61a74a6b3e904d09a328a6ad21c7bf2ed08",
+      "archive_bytes": 6048,
+      "source_sha256": "9f105b11abccb661015b399ddb9ea6d3b40bd49d6856ac77bbfe7cb66a0017cf",
+      "payload_sha256": "9f105b11abccb661015b399ddb9ea6d3b40bd49d6856ac77bbfe7cb66a0017cf",
+      "source_bytes": 30313,
+      "payload_bytes": 30313,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "90a5169567b8cb892620dc0eb2c15a061c558718",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
