@@ -1,7 +1,8 @@
 """Known complex F4 with live coherent pair codes and native real INT8 dots.
 
-All three Karatsuba products pay ordinary fixed FP32 returns. Full complex
-coordinate state, inverse workspace and pair-observer work are explicit.
+All three Karatsuba products pay ordinary fixed FP32 returns. Full-complex
+and optional known real-packed coordinate state, inverse workspace and
+pair-observer work are explicit.
 This is a numerical execution control, not a physical SRAM/energy result.
 """
 
