@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/coordinate-state-frozen-20261208/dispatch-headers.jsonl.gz",
+      "archive": "results/coordinate-state-frozen-20261208/dispatch-headers.jsonl.gz",
+      "archive_sha256": "a02bc48bf6933011a67995c3d8d626008d7603c22676b0e2523f9c36ad44d303",
+      "archive_bytes": 30707,
+      "source_sha256": "a02bc48bf6933011a67995c3d8d626008d7603c22676b0e2523f9c36ad44d303",
+      "source_bytes": 30707,
+      "payload_sha256": "22d31fcbce0b1183efe8ba528ff61b54e55298ce5c57f5e3f5755c9107474c3e",
+      "payload_bytes": 2377056,
+      "normalized_fields": [],
+      "source_format": "jsonl"
+    },
+    {
+      "source": "results/coordinate-state-frozen-20261208/report.json",
+      "archive": "results/coordinate-state-frozen-20261208/report.json.gz",
+      "archive_sha256": "d92fb46ad9a86697605b2a3d67617d205ee16e6d7bfb63ecbd06ed5ab594b279",
+      "archive_bytes": 76832,
+      "source_sha256": "8cfe528cccea441dd4cc1b8b4f95caa906c86278bcbbeace681ceffc5d1e85ad",
+      "payload_sha256": "8cfe528cccea441dd4cc1b8b4f95caa906c86278bcbbeace681ceffc5d1e85ad",
+      "source_bytes": 843304,
+      "payload_bytes": 843304,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "cf36d1b4a5656bebccf789211e4b50a52f21bc77",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/coordinate-state-full-audit-20261208/report.json",
+      "archive": "results/coordinate-state-full-audit-20261208/report.json.gz",
+      "archive_sha256": "f7691a03141db75cb65cb4cd4ae128a3b75bad3ddfdeb21466cc3a8af26449ee",
+      "archive_bytes": 1297,
+      "source_sha256": "3e565cba0e02a7f9893ec8851604bf92000fdee0b2bdfccad3b012da03dd8537",
+      "payload_sha256": "3e565cba0e02a7f9893ec8851604bf92000fdee0b2bdfccad3b012da03dd8537",
+      "source_bytes": 29691,
+      "payload_bytes": 29691,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "badeb9ec289a27382869e692ce8b002ce7cb37fa",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/coordinate-state-full24-20261208/report.json",
+      "archive": "results/coordinate-state-full24-20261208/report.json.gz",
+      "archive_sha256": "c8dd7accde2c800af23193d4b72c36c6682ee33134b516bfb140526119c9f023",
+      "archive_bytes": 36299,
+      "source_sha256": "2581956a7370c6b336f62a6391c72d3a3ace8ef4e7126807f50e45b62ff4ab50",
+      "payload_sha256": "2581956a7370c6b336f62a6391c72d3a3ace8ef4e7126807f50e45b62ff4ab50",
+      "source_bytes": 512815,
+      "payload_bytes": 512815,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "028b946e9e75ed0cd05cc71fa6fa3dd549e6287e",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/coordinate-state-full24-20261208/source-headers.jsonl.gz",
+      "archive": "results/coordinate-state-full24-20261208/source-headers.jsonl.gz",
+      "archive_sha256": "3cf5fef354b0582b2330a6c9167a9e7de13531dec9e82d24d25cde8f65cb84e3",
+      "archive_bytes": 965434,
+      "source_sha256": "3cf5fef354b0582b2330a6c9167a9e7de13531dec9e82d24d25cde8f65cb84e3",
+      "source_bytes": 965434,
+      "payload_sha256": "5b42cfa4f45b7ff8b0252edc6e5c1e2e41e74456c6156377891a4174203343e2",
+      "payload_bytes": 31890056,
+      "normalized_fields": [],
+      "source_format": "jsonl"
+    },
+    {
+      "source": "results/coordinate-state-placement-20261208/report.json",
+      "archive": "results/coordinate-state-placement-20261208/report.json.gz",
+      "archive_sha256": "afc80c6cb8a6b2781c62f6cb09454add5f3413f7c2dec0109253761c6b37b858",
+      "archive_bytes": 1636,
+      "source_sha256": "042b4cfe5b2b6d0662499461002a8769d46ed7c5dca978e0034ea5b9ee5bd99b",
+      "payload_sha256": "042b4cfe5b2b6d0662499461002a8769d46ed7c5dca978e0034ea5b9ee5bd99b",
+      "source_bytes": 5829,
+      "payload_bytes": 5829,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "af2f62683efdf288972eccffbce480049874b5d8",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/coordinate-state-placement-v2-20261208/report.json",
+      "archive": "results/coordinate-state-placement-v2-20261208/report.json.gz",
+      "archive_sha256": "5ca77067a6a1396d8ae94a3688d3c2bba4d087da00fd0ff005f2857961b8702b",
+      "archive_bytes": 1766,
+      "source_sha256": "95d8cf3808ac16745dceced6c640693b9708b84a353a2d8b9d63b16001464b92",
+      "payload_sha256": "95d8cf3808ac16745dceced6c640693b9708b84a353a2d8b9d63b16001464b92",
+      "source_bytes": 6223,
+      "payload_bytes": 6223,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "38cf87e9ad443a34e211a629b49d2029b8150b9e",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/coordinate-state-resources-20261208/report.json",
+      "archive": "results/coordinate-state-resources-20261208/report.json.gz",
+      "archive_sha256": "773602eee9e5a124910c559ce9ac038743c3b966463d44f3ddd659f5d57e6594",
+      "archive_bytes": 488,
+      "source_sha256": "b5dd6671a9c623e71071507cf44f04dbb6f489c7a0d2046c32228465e6d4fc0e",
+      "payload_sha256": "b5dd6671a9c623e71071507cf44f04dbb6f489c7a0d2046c32228465e6d4fc0e",
+      "source_bytes": 4141,
+      "payload_bytes": 4141,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/f4-half-coordinate-state-private-v2-20261208/report.json",
+      "archive": "results/f4-half-coordinate-state-private-v2-20261208/report.json.gz",
+      "archive_sha256": "a68463a55c8f961bcc24b1707193ce80e827bb6f04de846c90195840314cd074",
+      "archive_bytes": 34596,
+      "source_sha256": "77a32e01fc3d013c7162d037ed8992b76113b610353130a1e50a12f38d23e1a8",
+      "payload_sha256": "77a32e01fc3d013c7162d037ed8992b76113b610353130a1e50a12f38d23e1a8",
+      "source_bytes": 127718,
+      "payload_bytes": 127718,
+      "normalized_fields": [],
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
