@@ -72,6 +72,9 @@ def convolution(
                 "consumer_metadata_bytes",
                 "local_prefix_bytes",
                 "local_metadata_bytes",
+                "local_row_scratch_bytes",
+                "consumer_raw_scale_cache_bytes",
+                "consumer_cache_metadata_bytes",
                 "peak_oracle_coordinate_product_bytes",
             ):
                 work[field] = max(work.get(field, 0), value)
