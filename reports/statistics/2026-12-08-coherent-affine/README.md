@@ -24,3 +24,8 @@ To restore the exact source JSONs, use `restore_statistics.py` with this archive
 index and an explicit destination. Run the scripts from the experiments root;
 source/prototype paths and original parents are recorded. Original frozen
 capture arrays and pinned weights are prerequisites, not archive contents.
+
+[Independent evidence and bounded resource audit](evidence.json) checks payloads,
+historical source/prototype hashes and a conservative FP32 observer-rounding
+allowance in the continuous lower bound. Original `ceiling.json` is retained
+unchanged; its reported radius is superseded by this stricter allowance.
