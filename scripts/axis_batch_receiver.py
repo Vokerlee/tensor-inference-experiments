@@ -12,7 +12,7 @@ import torch
 
 from array_evidence_audit import array_identity
 from batched_axis_scatter import BatchedAxisScatter
-from inverse_axis_scale_sharing import shared, select, orient
+from inverse_axis_scale_sharing import shared, select, orient, ungroup_view
 from post_control_batch_dots import direct
 from producer_batch_receiver import Prepared, Replay
 from raw_winograd_frontends import transform
@@ -85,7 +85,7 @@ def prepare(weight, bias=None, *, axis, shared_weights):
     )
 
 
-def source_encoding(values, mode, axis):
+def source_encoding(values, mode, axis, *, forced_flags=None):
     base = shared(values, "coordinate")
     flags = np.zeros((4, values.shape[1]), bool)
     selected = base
@@ -99,6 +99,24 @@ def source_encoding(values, mode, axis):
         else:
             selected = proposed
             flags[:] = mode == "axis-late"
+    natural = flags.copy()
+    if forced_flags is not None:
+        if (
+            not mode.startswith("range")
+            or forced_flags.dtype != bool
+            or forced_flags.shape != flags.shape
+        ):
+            raise ValueError(
+                "counterfactual replay requires matching Boolean range-policy flags"
+            )
+        flags = forced_flags.copy()
+        plane_flags = ungroup_view(
+            np.broadcast_to(flags[:, :, None], (4, values.shape[1], 4)), axis
+        )
+        selected = Encoding(
+            np.where(plane_flags[:, :, None], proposed.codes, base.codes),
+            np.where(plane_flags, proposed.steps, base.steps),
+        )
     reconstructed = selected.codes.astype(np.float32) * selected.steps[:, :, None]
     error = reconstructed.astype(np.float64) - values.astype(np.float64)
     statistics = dict(
@@ -110,6 +128,8 @@ def source_encoding(values, mode, axis):
         admitted=flags.tolist(),
         shared_groups=int(flags.sum()),
         eligible_groups=flags.size,
+        natural_admitted=natural.tolist(),
+        counterfactual_mode_changes=int(np.count_nonzero(flags != natural)),
         source_sse=float(np.square(error).sum()),
         source_energy=float(np.square(values.astype(np.float64)).sum()),
         current_range_values=values.size,
@@ -120,7 +140,7 @@ def source_encoding(values, mode, axis):
 
 
 @torch.inference_mode()
-def replay(patches, prepared, *, mode, precombine=False):
+def replay(patches, prepared, *, mode, precombine=False, forced_flags=None):
     if mode not in MODES or prepared.shared_weights != (mode != "coordinate"):
         raise ValueError(
             "one configured policy and matching prepared weight grouping required"
@@ -130,9 +150,16 @@ def replay(patches, prepared, *, mode, precombine=False):
         raise ValueError("matching prepared channels required")
     encodings = {}
     statistics = []
+    if forced_flags is not None and set(forced_flags) != set(
+        range(0, prepared.channels, 256)
+    ):
+        raise ValueError("complete counterfactual K-group decisions required")
     for first in range(0, prepared.channels, 256):
         q, flags, record = source_encoding(
-            source[:, :, first : first + 256], mode, prepared.axis
+            source[:, :, first : first + 256],
+            mode,
+            prepared.axis,
+            forced_flags=None if forced_flags is None else forced_flags[first],
         )
         encodings[first] = (q, flags)
         statistics.append(dict(channel_start=first, **record))
@@ -153,6 +180,9 @@ def replay(patches, prepared, *, mode, precombine=False):
         current_range_values=source.size,
         current_shared_groups=sum(r["shared_groups"] for r in statistics),
         current_decision_groups=sum(r["eligible_groups"] for r in statistics),
+        counterfactual_mode_changes=sum(
+            r["counterfactual_mode_changes"] for r in statistics
+        ),
     )
     for panel in range(0, prepared.outputs, 128):
         n = min(128, prepared.outputs - panel)
