@@ -104,10 +104,10 @@ def replay(
     inverse_layout="legacy",
 ):
     if (
-        state_format not in FORMATS
+        not isinstance(prepared, Prepared)
+        or state_format not in FORMATS
         or inverse_layout not in ("legacy", "column")
         or (inverse_layout == "column" and prepared.method != "quadratic-f4")
-        or not isinstance(prepared, Prepared)
         or mode != "f4-int8"
         or precombine
         or forced_flags is not None
@@ -297,6 +297,10 @@ def replay(
         work["inverse_constant_products"] += (
             graph["inverse_constant_products_per_output_region"] * regions * n
         )
+        if state is not None:
+            # Release the previous panel before allocating the next narrow bank.
+            del state, result
+
     work.update(
         fixed_return_vectors=work["issued_vectors"],
         padded_argument_bytes=256 * work["issued_vectors"],
