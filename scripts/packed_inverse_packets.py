@@ -142,6 +142,67 @@ def bank_reads(codes, packet, rows):
     return requests.max(1)
 
 
+def admission_table():
+    """Fixed10-bit address: C class, mode, isolated index, four presence bits.
+
+    The logical Boolean table has1024bits; the NumPy reference uses bytes.
+    It is derived from the declared bank map and packet grammar, not activation
+    calibration. Invalid mode3 entries reject. Zero flags belong to the same
+    selected grid; no second encoding or product informs this decision.
+    """
+    table = np.zeros((4, 4, 4, 16), bool)
+    for ci, channels in enumerate((32, 64, 128, 256)):
+        for mode in range(3):
+            for outlier in range(4):
+                operations = compile_plan(channels, mode, outlier)
+                for mask in range(16):
+                    issued = bank_cycles = 0
+                    for operation in operations:
+                        assert all(
+                            first == 0 and last == channels
+                            for _, _, first, last in operation.parts
+                        )
+                        active = {
+                            i for i, _, _, _ in operation.parts if (mask >> i) & 1
+                        }
+                        if not active:
+                            continue
+                        issued += 1
+                        bank_cycles += (
+                            max(len(active & {0, 3}), len(active & {1, 2}))
+                            if channels == 128
+                            else 1
+                        )
+                    baseline = mask.bit_count()
+                    table[ci, mode, outlier, mask] = (
+                        issued < baseline and bank_cycles <= baseline
+                    )
+    table.flags.writeable = False
+    return table
+
+
+ADMISSION = admission_table()
+
+
+def lookup(active, modes, outliers, channels):
+    if (
+        active.dtype != bool
+        or active.ndim != 2
+        or active.shape[0] != 4
+        or channels not in (32, 64, 128, 256)
+        or modes.shape != active.shape[1:]
+        or outliers.shape != modes.shape
+        or not np.isin(modes, [0, 1, 2]).all()
+        or not np.isin(outliers, [0, 1, 2, 3]).all()
+    ):
+        raise ValueError(
+            "four Boolean coordinate flags and valid current modes required"
+        )
+    masks = sum(active[i].astype(np.uint8) << i for i in range(4))
+    ci = (32, 64, 128, 256).index(channels)
+    return ADMISSION[ci, modes, outliers, masks]
+
+
 def screen(codes, modes, outliers):
     if (
         codes.dtype != np.int32
@@ -205,7 +266,11 @@ def screen(codes, modes, outliers):
                             ],
                         )
                     )
-    admitted = (candidate[:, 0] < unpacked[:, 0]) & (candidate[:, 4] <= unpacked[:, 4])
+    admitted = lookup(np.any(codes != 0, axis=-1), modes, outliers, channels)
+    assert np.array_equal(
+        admitted,
+        (candidate[:, 0] < unpacked[:, 0]) & (candidate[:, 4] <= unpacked[:, 4]),
+    )
     selected = np.where(admitted[:, None], candidate, unpacked)
     totals = {}
     for name, array in (
