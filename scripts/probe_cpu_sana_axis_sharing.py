@@ -82,6 +82,13 @@ PACKED_COMPLEX_CASES = {
     "coherent46-packed-fp16": "fp16",
     "coherent46-packed-bf16": "bf16",
 }
+ORDERED_COMPLEX_CASES = {
+    f"coherent46-ordered-{format}": format for format in ("fp32", "fp16", "bf16")
+}
+COMPLEX_STATE_CASES = {
+    **{label: (fmt, "packed-column") for label, fmt in PACKED_COMPLEX_CASES.items()},
+    **{label: (fmt, "ordered-column") for label, fmt in ORDERED_COMPLEX_CASES.items()},
+}
 NARROW_CASES = {
     "quadratic-fp32-column": ("fp32", "column"),
     "quadratic-fp16-library": ("fp16", "legacy"),
@@ -101,6 +108,7 @@ SOURCES = tuple(
             Path(__file__).name,
             "cpu_sana_axis_sharing.py",
             "packed_complex_inverse.py",
+            "ordered_column_inverse.py",
             "coordinate_state.py",
             "coordinate_column_inverse.py",
             "coherent46_receiver.py",
@@ -163,7 +171,7 @@ def main():
         choices=tuple(
             dict.fromkeys(
                 (
-                    *PACKED_COMPLEX_CASES,
+                    *COMPLEX_STATE_CASES,
                     *NARROW_CASES,
                     *COHERENT_CASES,
                     *F4_CASES,
@@ -282,8 +290,8 @@ def main():
     ):
         for label in args.cases:
             policy_options = {}
-            if label in PACKED_COMPLEX_CASES:
-                state_format = PACKED_COMPLEX_CASES[label]
+            if label in COMPLEX_STATE_CASES:
+                state_format, inverse_layout = COMPLEX_STATE_CASES[label]
                 source_guard = weight_guard = "sum-aware"
                 mode, combine = "coherent46", False
                 policy_options = dict(
@@ -292,7 +300,7 @@ def main():
                         replay_coherent,
                         source_guard=source_guard,
                         state_format=state_format,
-                        inverse_layout="packed-column",
+                        inverse_layout=inverse_layout,
                     ),
                 )
             elif label in NARROW_CASES:
@@ -360,15 +368,18 @@ def main():
             case = dict(
                 case=label, mode=mode, precombine=combine, status="running", calls=[]
             )
-            if label in COHERENT_CASES or label in PACKED_COMPLEX_CASES:
+            if label in COHERENT_CASES or label in COMPLEX_STATE_CASES:
                 case["coherent46_guards"] = dict(
                     source=source_guard, weight=weight_guard
                 )
                 case["retirement_layout"] = "complex-coordinate-sum-before-inverse"
                 case["prepared_weight_grid"] = "coherent-complex-int8"
-            if label in PACKED_COMPLEX_CASES:
+            if label in COMPLEX_STATE_CASES:
                 case["coordinate_state_format"] = state_format
-                case["coordinate_inverse_layout"] = "packed-column"
+                case["coordinate_inverse_layout"] = inverse_layout
+                if label in ORDERED_COMPLEX_CASES:
+                    case["consumer_execution_order"] = "panel,column,K,orbit,piece,row"
+                    case["consumer_column_order"] = [0, 1, 2, 3, 5]
             if label in NARROW_CASES:
                 case["f4_integer_method"] = "quadratic-f4"
                 case["coordinate_state_format"] = state_format

@@ -28,6 +28,7 @@ SOURCES = tuple(
             Path(__file__).name,
             "coordinate_state.py",
             "packed_complex_inverse.py",
+            "ordered_column_inverse.py",
             "bf16_winograd_receiver.py",
             "coherent46_receiver.py",
             "coherent_pair_quantization.py",
@@ -55,6 +56,11 @@ def main():
         help="Also replay fixed FP32/FP16/BF16 packed state controls.",
     )
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument(
+        "--ordered-columns",
+        action="store_true",
+        help="Compare global and bounded-column packed states word for word.",
+    )
     args = parser.parse_args()
     torch.set_num_threads(2)
     provenance = source_provenance(ROOT, SOURCES)
@@ -91,9 +97,14 @@ def main():
     configurations = [
         (label, sg, wg, "fp32", "legacy") for label, (sg, wg) in CONFIGURATIONS.items()
     ]
-    if args.packed_states:
+    if args.packed_states or args.ordered_columns:
         configurations.extend(
             ("packed-" + fmt, "sum-aware", "sum-aware", fmt, "packed-column")
+            for fmt in ("fp32", "fp16", "bf16")
+        )
+    if args.ordered_columns:
+        configurations.extend(
+            ("ordered-" + fmt, "sum-aware", "sum-aware", fmt, "ordered-column")
             for fmt in ("fp32", "fp16", "bf16")
         )
     headers = args.output / "dispatch-headers.jsonl.gz"
@@ -129,9 +140,17 @@ def main():
                     per_region_sse=regions.tolist(),
                     work=result.work,
                 )
-                if inverse_layout == "packed-column":
+                if inverse_layout in ("packed-column", "ordered-column"):
                     case["coordinate_state_format"] = state_format
                     case["coordinate_inverse_layout"] = inverse_layout
+                if inverse_layout == "ordered-column":
+                    before = record["cases"]["packed-" + state_format]
+                    assert case["output_identity"] == before["output_identity"]
+                    assert case["metrics"] == before["metrics"]
+                    assert case["per_region_sse"] == before["per_region_sse"]
+                    case["global_packed_words_metrics_exact"] = True
+                    case["consumer_execution_order"] = "panel,column,K,orbit,piece,row"
+                    case["consumer_column_order"] = [0, 1, 2, 3, 5]
                 if historical is not None and method in CONFIGURATIONS:
                     old = historical["operators"][index]
                     assert all(old[k] == v for k, v in identity.items())
