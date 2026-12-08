@@ -133,6 +133,26 @@ A proposed native-I32 return could defer conversion instead, while retaining the
 same 128×32-bit width. That is a separate ISA/route modification, not a capability
 of the current fixed-FP32 interface. No energy or speedup claim follows from it.
 
+## Postprocessing can still be a service bottleneck
+
+The executed eager inverse performs 57,409,536 scalar additions, or 448,512
+full-width vector actions. With both scaling multiplies, the early control
+requires 892,160 vector-ALU actions versus 221,824 array vectors. Column R2/R4
+reduces that shared post-ALU demand to 793,260/731,858; row gives 806,468/741,268.
+This comparison cannot be dismissed by comparing scalar-operation count to MAC
+count: the units have very different parallelism.
+
+Conversely, separate one-vector-wide source/weight multiply pipelines plus an
+adder pipeline can hide all scale reductions. With the eager add graph their
+necessary demand is 448,512 at one add vector/tick for EVERY control, or 224,256
+at two, before the array floor 221,824. A shared ALU sustaining four actions/tick
+also leaves almost no difference after the array floor. These are aggregate
+ideal-overlap service bounds under explicit alternative resources, not achievable
+schedules or physical clock measurements. Known-zero-pruned/fused inverses may
+be stronger than the eager graph; frontend/controller work and memory service
+are omitted and still paid. [Complete service counts](statistics/2026-12-08-axis-post-service/README.md)
+preserve all modes and rates. Four additional tests bring the regression to 544.
+
 ## Prior work and interpretation
 
 [Chikin2022](https://openaccess.thecvf.com/content/CVPR2022/papers/Chikin_Channel_Balancing_for_Accurate_Quantization_of_Winograd_Convolutions_CVPR_2022_paper.pdf)
