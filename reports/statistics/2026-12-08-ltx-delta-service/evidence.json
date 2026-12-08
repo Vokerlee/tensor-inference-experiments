@@ -1,0 +1,284 @@
+{
+  "status": "complete",
+  "dependency_graph_timestamp_checks": 9216,
+  "case_summary": [
+    {
+      "bandwidth": 32,
+      "unpack": 32,
+      "prefix": 32,
+      "topology": "shared",
+      "ratios": {
+        "1": 1.0002831913478687,
+        "5": 1.486846665415434,
+        "10": 1.4872166106057068
+      }
+    },
+    {
+      "bandwidth": 32,
+      "unpack": 32,
+      "prefix": 32,
+      "topology": "separate",
+      "ratios": {
+        "1": 1.00002008268984,
+        "5": 1.0447057468319485,
+        "10": 1.0447749032389488
+      }
+    },
+    {
+      "bandwidth": 32,
+      "unpack": 32,
+      "prefix": 128,
+      "topology": "shared",
+      "ratios": {
+        "1": 1.0000716875763904,
+        "5": 1.1249067782051168,
+        "10": 1.1250386298933268
+      }
+    },
+    {
+      "bandwidth": 32,
+      "unpack": 32,
+      "prefix": 128,
+      "topology": "separate",
+      "ratios": {
+        "1": 1.000006355281595,
+        "5": 1.018161740683034,
+        "10": 1.0181875996800303
+      }
+    },
+    {
+      "bandwidth": 32,
+      "unpack": 128,
+      "prefix": 32,
+      "topology": "shared",
+      "ratios": {
+        "1": 1.0000994020875456,
+        "5": 1.1428327159375846,
+        "10": 1.219992345095877
+      }
+    },
+    {
+      "bandwidth": 32,
+      "unpack": 128,
+      "prefix": 32,
+      "topology": "separate",
+      "ratios": {
+        "1": 1.0000338119632828,
+        "5": 1.0378840630902335,
+        "10": 1.0870936101241646
+      }
+    },
+    {
+      "bandwidth": 32,
+      "unpack": 128,
+      "prefix": 128,
+      "topology": "shared",
+      "ratios": {
+        "1": 0.9999244950895114,
+        "5": 0.9511299298384946,
+        "10": 0.8982426949200727
+      }
+    },
+    {
+      "bandwidth": 32,
+      "unpack": 128,
+      "prefix": 128,
+      "topology": "separate",
+      "ratios": {
+        "1": 0.9999059366434991,
+        "5": 0.9510478103918223,
+        "10": 0.8819175657897166
+      }
+    },
+    {
+      "bandwidth": 64,
+      "unpack": 32,
+      "prefix": 32,
+      "topology": "shared",
+      "ratios": {
+        "1": 1.0003826314313542,
+        "5": 1.590982846162586,
+        "10": 1.7693366107985289
+      }
+    },
+    {
+      "bandwidth": 64,
+      "unpack": 32,
+      "prefix": 32,
+      "topology": "separate",
+      "ratios": {
+        "1": 1.0001146623093293,
+        "5": 1.0865093468613805,
+        "10": 1.1931907065763752
+      }
+    },
+    {
+      "bandwidth": 64,
+      "unpack": 32,
+      "prefix": 128,
+      "topology": "shared",
+      "ratios": {
+        "1": 1.000167544261304,
+        "5": 1.1826639354660085,
+        "10": 1.3027229984096111
+      }
+    },
+    {
+      "bandwidth": 64,
+      "unpack": 32,
+      "prefix": 128,
+      "topology": "separate",
+      "ratios": {
+        "1": 1.0001004248607208,
+        "5": 1.0597389475170451,
+        "10": 1.1590215204513084
+      }
+    },
+    {
+      "bandwidth": 64,
+      "unpack": 128,
+      "prefix": 32,
+      "topology": "shared",
+      "ratios": {
+        "1": 1.0002227371394092,
+        "5": 1.1940053071168664,
+        "10": 1.7645952951699084
+      }
+    },
+    {
+      "bandwidth": 64,
+      "unpack": 128,
+      "prefix": 32,
+      "topology": "separate",
+      "ratios": {
+        "1": 1.0001540852813722,
+        "5": 1.0755904199088873,
+        "10": 1.4924048298796344
+      }
+    },
+    {
+      "bandwidth": 64,
+      "unpack": 128,
+      "prefix": 128,
+      "topology": "shared",
+      "ratios": {
+        "1": 1.0000157645007344,
+        "5": 1.0000783058652356,
+        "10": 1.0349545264755315
+      }
+    },
+    {
+      "bandwidth": 64,
+      "unpack": 128,
+      "prefix": 128,
+      "topology": "separate",
+      "ratios": {
+        "1": 0.9999697423292355,
+        "5": 0.9998497032586607,
+        "10": 0.9595878027947513
+      }
+    },
+    {
+      "bandwidth": 128,
+      "unpack": 32,
+      "prefix": 32,
+      "topology": "shared",
+      "ratios": {
+        "1": 1.0004253652980226,
+        "5": 1.5837417919791152,
+        "10": 1.8482426328469046
+      }
+    },
+    {
+      "bandwidth": 128,
+      "unpack": 32,
+      "prefix": 32,
+      "topology": "separate",
+      "ratios": {
+        "1": 1.0001573826177381,
+        "5": 1.0793852697380981,
+        "10": 1.2341344869735233
+      }
+    },
+    {
+      "bandwidth": 128,
+      "unpack": 32,
+      "prefix": 128,
+      "topology": "shared",
+      "ratios": {
+        "1": 1.0002102672453466,
+        "5": 1.175335313469812,
+        "10": 1.3518484163104303
+      }
+    },
+    {
+      "bandwidth": 128,
+      "unpack": 32,
+      "prefix": 128,
+      "topology": "separate",
+      "ratios": {
+        "1": 1.0001431444487667,
+        "5": 1.0531229327330767,
+        "10": 1.19817796426189
+      }
+    },
+    {
+      "bandwidth": 128,
+      "unpack": 128,
+      "prefix": 32,
+      "topology": "shared",
+      "ratios": {
+        "1": 1.0002855633124124,
+        "5": 1.1817986551402602,
+        "10": 1.9667265332259405
+      }
+    },
+    {
+      "bandwidth": 128,
+      "unpack": 128,
+      "prefix": 32,
+      "topology": "separate",
+      "ratios": {
+        "1": 1.0002133460544202,
+        "5": 1.0664507781840602,
+        "10": 1.6316655743937885
+      }
+    },
+    {
+      "bandwidth": 128,
+      "unpack": 128,
+      "prefix": 128,
+      "topology": "shared",
+      "ratios": {
+        "1": 1.0000709458273935,
+        "5": 1.0003525139678922,
+        "10": 1.0909404719619389
+      }
+    },
+    {
+      "bandwidth": 128,
+      "unpack": 128,
+      "prefix": 128,
+      "topology": "separate",
+      "ratios": {
+        "1": 1.0000068657252317,
+        "5": 1.0000341142549574,
+        "10": 1.0000675374833032
+      }
+    }
+  ],
+  "source_prototype_sha256": "9f5c1d02f3ee4657f7546fffa641e694625d437ea8ccbb213e2c234ccde0070b",
+  "archive_auditor_sha256": "c25e0dccd492c3ca667132426edc51ea62f5013bf810d053abd4304e4a81cb92",
+  "peak_bytes": 189460480,
+  "events": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "local_decode_products_all_n": 3932160,
+  "optional_result_reuse_products_all_n": 3930624,
+  "result_reuse_requires": "Additionalraw-resultstate/reusecontrol; notimpliedbycompression-onlyREPEAT+inputcodeformat."
+}

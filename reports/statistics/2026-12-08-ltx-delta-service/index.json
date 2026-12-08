@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/ltx-delta-finite-service-v2-private-20261208/report.json",
+      "archive": "results/ltx-delta-finite-service-v2-private-20261208/report.json.gz",
+      "archive_sha256": "182a6042227a86bc84b3a5a233cf206dc667973e3b9951f7df3e72d24152a98b",
+      "archive_bytes": 82542,
+      "source_sha256": "e50fc6cfb6def1bfa228033fde9b86fc5b372daccc2e671c30bf9da1cca0eb93",
+      "payload_sha256": "e50fc6cfb6def1bfa228033fde9b86fc5b372daccc2e671c30bf9da1cca0eb93",
+      "source_bytes": 2367574,
+      "payload_bytes": 2367574,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "58b68773498978a60dc8a23d7599eb5949bb120d",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

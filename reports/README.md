@@ -122,3 +122,5 @@
 - [Exact integer-code deltas](2026-12-08-exact-code-deltas.md): sample-order limits, true local neighbors and a packet-saving increment beyond signed-repeat reuse; no extra matrix-call saving or hardware energy claim.
 
 - [Contiguous LTX code differences](2026-12-08-ltx-code-deltas.md): complete token episodes, stronger group-width/mask compression, minimal mode repricing and source-versus-output reconstruction costs.
+
+- [Finite LTX delta decoding](2026-12-08-ltx-delta-service.md): bounded cohort buffers, shared/separate decoding, all favorable/unfavorable service ratios and the separate cost of result reuse.
