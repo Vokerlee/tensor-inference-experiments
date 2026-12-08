@@ -96,7 +96,8 @@ def add(target, values):
 
 
 def audit(path):
-    report = json.loads(path.read_text())
+    with gzip.open(path, "rt") if path.suffix == ".gz" else path.open() as stream:
+        report = json.load(stream)
     if report["status"] != "complete":
         raise ValueError("complete decoder campaign required")
     headers = path.parent / report["headers"]
