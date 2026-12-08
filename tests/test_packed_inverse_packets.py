@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from packed_inverse_packets import plan, materialize, bank_reads, screen
+from packed_inverse_packets import plan, compile_plan, materialize, bank_reads, screen
 
 
 @pytest.mark.parametrize("channels", [32, 64, 128, 256])
@@ -39,7 +39,7 @@ def test_packet_integer_sums_match_coordinate_dots_and_all_support_masks(
     count = np.zeros(16, int)
     for source_signs in (False, True):
         actual = {name: np.zeros_like(value) for name, value in expected.items()}
-        for packet in plan(channels, mode, outlier):
+        for packet in compile_plan(channels, mode, outlier):
             lhs = materialize(
                 codes, packet, np.arange(16), signs_on_source=source_signs
             )
@@ -50,7 +50,9 @@ def test_packet_integer_sums_match_coordinate_dots_and_all_support_masks(
                 ]
             )
             assert lhs.dtype == np.int8 and 1 <= lhs.shape[1] <= 256
-            actual[packet.role] += lhs.astype(np.int64) @ rhs.astype(np.int64)
+            returned = lhs.astype(np.int64) @ rhs.astype(np.int64)
+            for role, polarity in packet.routes:
+                actual[role] += polarity * returned
             if not source_signs:
                 count += np.any(lhs != 0, axis=1)
         for role in expected:
@@ -97,3 +99,15 @@ def test_endpoint_packet_conflicts_are_visible_and_not_free_bandwidth():
     assert not result["admitted"][0]
     with pytest.raises(ValueError):
         screen(np.ones((4, 1, 17), np.int32), np.zeros(1, int), np.zeros(1, int))
+
+
+def test_common_tail_is_reused_and_full_c128_matches_fixed_isolate1_contexts():
+    full = compile_plan(128, 1)
+    split = compile_plan(128, 2, 1)
+    assert len(full) == len(split) == 3
+    assert {p.weight_key(128) for p in full} == {p.weight_key(128) for p in split}
+    assert sorted(len(p.routes) for p in full) == [1, 1, 2]
+    assert len(compile_plan(256, 1)) == len(compile_plan(256, 2, 1)) == 4
+    codes = np.ones((4, 1, 128), np.int32)
+    result = screen(codes, np.ones(1, int), np.zeros(1, int))
+    assert result["totals"]["guarded"]["issue_vectors"] == 3
