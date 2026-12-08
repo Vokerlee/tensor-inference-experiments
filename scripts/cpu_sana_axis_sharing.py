@@ -65,6 +65,8 @@ def convolution(
                 "main_planes",
                 "metadata_bytes",
                 "scale_scratch_vector_bytes",
+                "route_metadata_bytes",
+                "derived_weight_code_bytes",
             ):
                 work[field] = max(work.get(field, 0), value)
             else:

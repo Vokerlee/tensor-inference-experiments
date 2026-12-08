@@ -7,6 +7,7 @@ activation, image or output-array copies. CPU duration is not target latency.
 
 import argparse
 import gzip
+import hashlib
 from io import TextIOWrapper
 import json
 from pathlib import Path
@@ -23,6 +24,7 @@ from cpu_sana_decoder import load_decoder
 from experiment_evidence import local_checkpoint, save_report, source_provenance
 from modern_models import SANA
 from isolated_axis_receiver import configured, prepare_shared
+from packed_inverse_receiver import prepare as prepare_packed, replay as packed_replay
 from probe_cpu_sana_quantization import SOURCES as PIPELINE_SOURCES, score
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,6 +45,14 @@ ISOLATED_CASES = {
     for policy in ("top", "fixed0", "fixed1", "fixed2", "fixed3", "r2", "r4")
     for layout in ("early", "spatial", "vertical")
 }
+ISOLATED_CASES["isolated-full-spatial"] = ("axis-late", "spatial")
+PACKED_CASES = {
+    f"packed-{name}": (
+        "axis-late" if name == "full" else f"isolate-{name}",
+        f"isolated-{name}-spatial",
+    )
+    for name in ("full", "fixed1", "top", "r2", "r4")
+}
 SOURCES = tuple(
     dict.fromkeys(
         (
@@ -53,6 +63,9 @@ SOURCES = tuple(
             "isolated_axis_receiver.py",
             "isolated_axis_scatter.py",
             "three_plus_one_scales.py",
+            "packed_inverse_receiver.py",
+            "packed_inverse_scatter.py",
+            "packed_inverse_packets.py",
             "batched_axis_scatter.py",
             "axis_scaled_scatter.py",
             "inverse_axis_scale_sharing.py",
@@ -85,7 +98,7 @@ def main():
     parser.add_argument(
         "--cases",
         nargs="+",
-        choices=(*CASES, *ISOLATED_CASES),
+        choices=(*CASES, *ISOLATED_CASES, *PACKED_CASES),
         default=list(DEFAULT_CASES),
     )
     parser.add_argument("--decision-reference", type=Path)
@@ -96,6 +109,9 @@ def main():
         parser.error("fixed-routing diagnostic requires its decision reference")
     if not 1 <= args.regions_per_batch <= 16 or len(args.cases) != len(set(args.cases)):
         parser.error("bounded batch and unique cases required")
+    for i, label in enumerate(args.cases):
+        if label in PACKED_CASES and PACKED_CASES[label][1] not in args.cases[:i]:
+            parser.error("a packed case requires its same-grid spatial reference first")
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
     provenance = source_provenance(ROOT, SOURCES)
@@ -104,7 +120,8 @@ def main():
     assert reference["status"] == scope["status"] == "complete"
     assert digest(args.reference) == scope["reference_sha256"]
     names = scope["selected_layers"]
-    assert len(names) == len(set(names)) == 12
+    available = {c["layer"] for c in reference["repeats"][0]["convolutions"]}
+    assert names and len(names) == len(set(names)) and set(names) <= available
     arrays = args.reference.parent / reference["arrays"]
     assert digest(arrays) == reference["arrays_sha256"]
     with np.load(arrays, allow_pickle=False) as data:
@@ -147,7 +164,7 @@ def main():
         cases=[],
         limitations=[
             "Complete decoder at128px on one reused central latent crop, not the original1024px image, independent prompts, semantic quality or a population benchmark.",
-            "Twelve matched ordinary convolutions are modified; other layers execute natively. This is not all decoder layers or all model computation.",
+            f"{len(names)} declared ordinary convolutions are modified; other layers execute natively. Scope is not total model energy or all computation.",
             "Optional fixed routing is an offline counterfactual, not a deployed policy. Current source scales/codes still evolve; replaying Boolean choices does not freeze all numerical effects.",
             "Each configured policy receives its own propagated inputs and current range flags. No calibration or future output selects runtime modes.",
             "CPUtorch._int_mm evaluates integer products; counters describe proposed K256/N128 geometry, not target ISA execution or CPUtime as chiptime/energy.",
@@ -175,6 +192,7 @@ def main():
         save()
         print("AXIS_DECODER_NATIVE", repeat, flush=True)
     retained = {}
+    replay_references = {}
     headers = args.output / "source-headers.jsonl.gz"
     with (
         headers.open("xb") as raw,
@@ -183,7 +201,13 @@ def main():
     ):
         for label in args.cases:
             policy_options = {}
-            if label in ISOLATED_CASES:
+            if label in PACKED_CASES:
+                mode, matched = PACKED_CASES[label]
+                combine = False
+                policy_options = dict(
+                    prepare_policy=prepare_packed, run_policy=packed_replay
+                )
+            elif label in ISOLATED_CASES:
                 mode, layout = ISOLATED_CASES[label]
                 combine = False
                 policy_options = dict(
@@ -198,12 +222,42 @@ def main():
             if label in ISOLATED_CASES:
                 case["precombine"] = None
                 case["retirement_layout"] = layout
+            if label in PACKED_CASES:
+                case["precombine"] = None
+                case["retirement_layout"] = "packed-spatial"
             frozen = label == "range2-combined-fixed"
             case["counterfactual_routing"] = frozen
             report["cases"].append(case)
             save()
+            grid_identities = {}
 
             def observe(layer, item):
+                for group in item["groups"]:
+                    identity = {
+                        k: group[k]
+                        for k in (
+                            "channel_start",
+                            "source_identity",
+                            "codes",
+                            "steps",
+                            "mode",
+                            "outlier",
+                            "mode_counts",
+                            "outlier_counts",
+                            "source_sse",
+                            "source_energy",
+                        )
+                        if k in group
+                    }
+                    key = (layer, item["batch_start"], group["channel_start"])
+                    grid_identities[key] = hashlib.sha256(
+                        json.dumps(
+                            identity,
+                            sort_keys=True,
+                            separators=(",", ":"),
+                            allow_nan=False,
+                        ).encode()
+                    ).hexdigest()
                 stream.write(
                     json.dumps(
                         dict(case=label, layer=layer, **item),
@@ -232,7 +286,7 @@ def main():
                 **policy_options,
             ):
                 value = decoder(tensor).float().numpy()
-            assert len(case["calls"]) == 12 and {
+            assert len(case["calls"]) == len(names) and {
                 c["layer"] for c in case["calls"]
             } == set(names)
             case.update(
@@ -244,6 +298,34 @@ def main():
             )
             if frozen:
                 case["routing_reference"] = routing.finish()
+            if label in {pair[1] for pair in PACKED_CASES.values()}:
+                replay_references[label] = (
+                    value.copy(),
+                    case["calls"],
+                    grid_identities,
+                )
+            if label in PACKED_CASES:
+                baseline, calls, grids = replay_references.pop(matched)
+                assert np.array_equal(
+                    value.view(np.uint32), baseline.view(np.uint32)
+                ), "packed complete decoder changed output words"
+                assert grid_identities == grids, (
+                    "packed current grids/decisions diverged"
+                )
+                assert [
+                    (c["layer"], c["input_identity"], c["output_identity"])
+                    for c in case["calls"]
+                ] == [
+                    (c["layer"], c["input_identity"], c["output_identity"])
+                    for c in calls
+                ], "packed layer inputs/outputs diverged"
+                case["matched_replay"] = dict(
+                    reference=matched,
+                    final_words_exact=True,
+                    layer_inputs_outputs_exact=True,
+                    current_grids_exact=True,
+                    current_grid_records=len(grids),
+                )
             for other, baseline in retained.items():
                 case["vs_" + other] = score(value, baseline)
             if label in ("coordinate", "range2-sequential", "isolated-fixed1-early"):
