@@ -1687,3 +1687,9 @@ service opportunities are not chip timing or achieved energy improvements.
 ## Complex source equality and the signed baseline
 
 [Equal-row and fixed signed controls](../../reports/2026-12-08-coherent-equality.md) reduce656,880 to639,216 array vectors on the same complete24-layer128px decoder crop. All omissions occur in five resolution-increasing calls; ordinary calls gain none. Reconstruction preserves all original codes/scales, trajectories and final words, but costs18,227,520 comparisons plus reductions/flags. The known fixed difference form obtains the same vector/request counts through ordinary zero gating, without the extra detector, and measures49.943808dB versus49.516975dB pixel PSNR. This input supports the fixed signed form as a stronger comparator, with no universal quality or physical-energy conclusion.
+
+The [partial-product probe screen](../../reports/2026-12-08-partial-product-probes.md)
+retains a three-operator local A4/A6 study. A6 has local headroom with a known
+mean-remainder correction, while sampled causal policies violate their local
+budgets. These encoded-product results are separate from complete-decoder pixel
+metrics and do not establish task quality or physical energy.
