@@ -90,19 +90,21 @@ The array continues returning128 FP32 values per issued vector. The measured
 coordinate read/write inventory is1,081,995,264 logical bytes for FP32/column
 and540,997,632 for either16-bit state. The latter additionally performs
 270,498,816 scalar conversions across updates and final inverse loads.
-Physical line packing, converter throughput and bank service are not measured.
+Initial zero-state payload writes add317,313,024 bytes for FP32 and158,656,512
+for16-bit state. The placement table includes those initial writes. Physical
+line packing, converter throughput and bank service are not measured.
 
 Three explicit placements give different selected-interface counts:
 
 | Placement | FP32 state, bytes | FP16 state, bytes |
 |---|---:|---:|
-| Inline codec; raw return bypasses SRAM | 1,081,995,264 | 540,997,632 |
-| Raw FP32 result written/read once before state update | 1,774,325,760 | 1,233,328,128 |
-| Additional FP32 updated-state write/read before encoding | 1,774,325,760 | 1,998,010,368 |
+| Inline codec; raw return bypasses SRAM | 1,399,308,288 | 699,654,144 |
+| Raw FP32 result written/read once before state update | 2,091,638,784 | 1,391,984,640 |
+| Additional FP32 updated-state write/read before encoding | 2,091,638,784 | 2,156,666,880 |
 
-Thus retained-state bytes halve, while raw-staged bytes fall30.49%. Placing the
+Thus retained-state bytes halve, while raw-staged bytes fall33.45%. Placing the
 codec after an additional FP32 state store instead increases this selected byte
-count12.61%. These are conditional interface ledgers, not total SRAM/NoC or
+count3.11%. These are conditional interface ledgers, not total SRAM/NoC or
 whole-energy results: inverse/spatial, operand/cache, metadata and source traffic
 are additional. All software coordinate updates, including known-zero rows,
 are counted; no unimplemented zero-pruned epilogue is credited.
@@ -124,7 +126,10 @@ for a specified future autonomous policy and its hardware placement.
 [The lossless capsule](statistics/2026-12-08-coordinate-state) preserves all frozen
 and complete results, current headers, independent storage/conversion accounting,
 both placement summaries, the exploratory statistic reference and bounded host
-resources. No models or output-array archives are added. The997-test scoped
+resources. The [initialization supplement](statistics/2026-12-08-coordinate-initialization)
+adds initial payload writes to the final placement ledger; the earlier read/write-
+only summaries remain preserved. A first-update bypass would be a different
+implementation and is not credited here. No models or output-array archives are added. The998-test scoped
 regression passes with two existing dependency warnings. Jobs use3GiB maximum,
 2.5GiB memory-high, no swap, two CPUs and a live host-space guard; recorded memory
 limit events are zero.
