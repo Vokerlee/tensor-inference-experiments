@@ -14,6 +14,7 @@ import numpy as np
 
 from array_evidence_audit import digest
 from experiment_evidence import save_report, source_provenance
+from statistical_jsonl import lines
 
 ROOT = Path(__file__).resolve().parents[1]
 # Independently enumerate the conjugacy classes of 0, 1, -1, i, -i, infinity.
@@ -33,7 +34,8 @@ def require(condition, message):
 
 
 def audit(path):
-    report = json.loads(path.read_text())
+    with lines(path) as stream:
+        report = json.load(stream)
     require(report["status"] == "complete", "complete campaign required")
     headers = path.parent / report["headers"]
     require(digest(headers) == report["headers_sha256"], "header hash changed")

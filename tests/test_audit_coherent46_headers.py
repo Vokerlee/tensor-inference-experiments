@@ -171,3 +171,15 @@ def test_all_46_products_or_zero_work_remain_accounted(tmp_path, active, sum_awa
 def test_incomplete_or_invented_evidence_rejects(tmp_path, mutation):
     with pytest.raises(ValueError):
         audit(sample(tmp_path, mutation=mutation))
+
+
+def test_compressed_report_reads_its_existing_header_without_restoring_copies(tmp_path):
+    path = sample(tmp_path)
+    expected = audit(path)
+    compressed = path.with_suffix(".json.gz")
+    compressed.write_bytes(gzip.compress(path.read_bytes()))
+    path.unlink()
+    result = audit(compressed)
+    assert result["cases"] == expected["cases"]
+    assert result["headers_sha256"] == expected["headers_sha256"]
+    assert result["report_sha256"] == digest(compressed)

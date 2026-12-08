@@ -16,12 +16,14 @@ from array_evidence_audit import digest
 from audit_bf16_control_headers import audit
 from audit_coherent46_headers import audit as audit_coherent
 from experiment_evidence import save_report, source_provenance
+from statistical_jsonl import lines
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def compare(path):
-    report = json.loads(path.read_text())
+    with lines(path) as stream:
+        report = json.load(stream)
     audited = audit(path)
     cases = {c["case"]: c for c in report["cases"]}
     if any("coherent46_guards" in c for c in cases.values()):
