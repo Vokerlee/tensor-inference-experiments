@@ -106,3 +106,7 @@
 - [Uniform activation precision headroom](2026-12-08-activation-precision-headroom.md):
   48 fixed-weight/operator cases reject a free uniform A6/A4 reduction on twelve
   saved geometries; marginal A8 guard improvements do not establish that headroom.
+
+- [Fixed-grid correction and escape costs](2026-12-08-source-correction-and-escape.md):
+  source-only gates retain rare favorable rows, weight-row costs and weak aligned
+  storage results rather than inferring a hardware benefit from sparse counts.
