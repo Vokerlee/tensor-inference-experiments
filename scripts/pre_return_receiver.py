@@ -13,6 +13,8 @@ from isolated_weight_receiver import IsolatedWeightPrepared
 from post_control_batch_dots import direct
 from pre_return_aggregate import RawRoleAggregate
 from pre_return_retirement import RoleRetirement
+from raw_scale_aggregate import RawScaleAggregate
+from raw_scale_retirement import RawScaleRetirement
 from producer_batch_receiver import Replay
 from raw_winograd_frontends import transform
 from winograd_column_scatter import assemble_tiles
@@ -24,16 +26,22 @@ PEAK_FIELDS = {
     "consumer_metadata_bytes",
     "local_prefix_bytes",
     "local_metadata_bytes",
+    "local_row_scratch_bytes",
+    "consumer_raw_scale_cache_bytes",
+    "consumer_cache_metadata_bytes",
 }
 
 
 @torch.inference_mode()
-def replay(patches, prepared, *, mode, precombine=False, forced_flags=None):
+def replay(
+    patches, prepared, *, mode, precombine=False, forced_flags=None, layout="paired"
+):
     if (
         not isinstance(prepared, IsolatedWeightPrepared)
         or mode != "isolate-fixed1"
         or precombine
         or forced_flags is not None
+        or layout not in ("paired", "raw-scale")
     ):
         raise ValueError(
             "isolated prepared weights and live fixed-isolate1 source required"
@@ -70,10 +78,15 @@ def replay(patches, prepared, *, mode, precombine=False, forced_flags=None):
     )
     for panel in range(0, prepared.outputs, 128):
         n = min(128, prepared.outputs - panel)
-        consumer = RoleRetirement(
+        consumer_type, core_type = (
+            (RoleRetirement, RawRoleAggregate)
+            if layout == "paired"
+            else (RawScaleRetirement, RawScaleAggregate)
+        )
+        consumer = consumer_type(
             groups=len(encoded), windows=source.shape[1], outputs=n
         )
-        core = RawRoleAggregate(consumer)
+        core = core_type(consumer)
         for group, (first, (q, decision)) in enumerate(encoded.items()):
             banks = [prepared.banks[panel, first, plane] for plane in range(16)]
             weight_active = np.asarray([np.any(b.codes) for b in banks])
@@ -141,9 +154,12 @@ def replay(patches, prepared, *, mode, precombine=False, forced_flags=None):
     assert work["fixed_return_vectors"] <= work["issued_vectors"]
     work.update(
         retained_plane_bytes=work["consumer_spatial_bytes"]
-        + work["local_prefix_bytes"],
+        + work["local_prefix_bytes"]
+        + work.get("consumer_raw_scale_cache_bytes", 0),
         main_planes=6,
-        metadata_bytes=work["consumer_metadata_bytes"] + work["local_metadata_bytes"],
+        metadata_bytes=work["consumer_metadata_bytes"]
+        + work["local_metadata_bytes"]
+        + work.get("consumer_cache_metadata_bytes", 0),
         prepared_bank_payload_bytes=sum(
             b.codes.nbytes + b.steps.nbytes for b in prepared.banks.values()
         ),
