@@ -1613,6 +1613,6 @@ controls match final words, all24 layer trajectories and complete current
 headers. The column version's owned internal arrays peak at569,344 bytes
 versus970,752 for full widening. Array/fixed returns stay676,104. Narrow logical
 state bytes halve, but late codec placement can increase the selected traffic
-ledger12.61%; physical packing/ports and whole energy remain open. No new models
+ledger3.11% after initialization writes are included; physical packing/ports and whole energy remain open. No new models
 or output tensor archives are added, and this fixed-format control is not a new
 adaptive-state policy.
