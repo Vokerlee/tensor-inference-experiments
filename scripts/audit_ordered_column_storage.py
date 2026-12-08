@@ -28,7 +28,7 @@ def check_row(row):
     streamed = row["execution_order"] == "panel,column,K,orbit,piece,row"
     expected_order = (
         "panel,column,K,orbit,piece,row"
-        if "-ordered-" in row["case"]
+        if "-ordered-" in row["case"] or "-rowwise-" in row["case"]
         else "panel,K,orbit,piece,row"
     )
     if row["execution_order"] != expected_order:
@@ -48,6 +48,7 @@ def check_row(row):
             contract,
             SERVICE,
             ordered_columns=streamed,
+            rowwise_columns="-rowwise-" in row["case"],
         )
 
     actual = use(r)
@@ -90,7 +91,9 @@ def audit(path):
             labels = [
                 case["case"]
                 for case in json.load(stream)["cases"]
-                if "-ordered-" in case["case"] or "-packed-" in case["case"]
+                if "-ordered-" in case["case"]
+                or "-packed-" in case["case"]
+                or "-rowwise-" in case["case"]
             ]
         _, current = read_campaign(parent, labels)
         methods.update(current)
