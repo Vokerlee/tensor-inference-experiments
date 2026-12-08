@@ -66,3 +66,7 @@
 - [Current-product service and zero updates](2026-12-08-coherent-service.md):
   finite prefix/queue ownership, complete vector-resource demands and a weak
   support-proven gate with5.90% whole-scope opportunity.
+
+- [Typed convolution storage](2026-12-08-typed-convolution-storage.md): common
+  argument/result budgets, distinct PE programming and cache fetches, complete
+  independent capacity audits and frozen code/scale/output retile checks.

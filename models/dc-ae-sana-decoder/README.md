@@ -1629,3 +1629,10 @@ audits every existing current header and exercises72 finite update schedules.
 A support-only gate could omit30.56% of updates in five convolution calls,
 but only5.90% of all coordinate updates. These are opportunity/resource
 bounds; the receiver remains ungated and hardware timing/energy is unmeasured.
+
+[Typed storage and current contexts](../../reports/2026-12-08-typed-convolution-storage.md)
+compare seven numerical policies across4,834 conditional memory/cache scenarios.
+At2MiB per arena, padded source and one RHS slot, packed FP16 cuts PE program
+bytes9.93% versus packed FP32. LocalF2 still programs fewer weights while issuing
+more array vectors; additional cache slots can lower fetches while increasing
+programming. These are separate events without chip energy/timing claims.
