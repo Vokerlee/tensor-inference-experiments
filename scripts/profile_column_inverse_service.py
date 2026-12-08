@@ -53,6 +53,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--case", default="coherent46-rowwise-fp16")
+    parser.add_argument("--contract", choices=tuple(CONTRACTS))
     args = parser.parse_args()
     provenance = source_provenance(
         ROOT,
@@ -66,6 +68,8 @@ def main():
             "coordinate_state.py",
             "complex_winograd.py",
             "audit_coherent46_headers.py",
+            "audit_joint_column_storage.py",
+            "audit_typed_convolution_storage.py",
             "statistical_jsonl.py",
             "array_evidence_audit.py",
             "experiment_evidence.py",
@@ -74,7 +78,14 @@ def main():
     with lines(args.source) as stream:
         source = json.load(stream)
     audited = audit(args.source)
-    witnesses = select(args.source, source, label="coherent46-rowwise-fp16")
+    witnesses = select(args.source, source, label=args.case)
+    selected_contracts = (
+        CONTRACTS
+        if args.contract is None
+        else {args.contract: CONTRACTS[args.contract]}
+    )
+    if any("cohort_plan" in witness for witness in witnesses) and args.contract is None:
+        parser.error("a planned cohort requires an explicit matching service contract")
     rank = {(i, j): index for index, (i, j, _) in enumerate(ORBITS)}
     result = dict(
         status="complete",
@@ -95,12 +106,25 @@ def main():
         rows, outputs = selected["rows"], selected["outputs"]
         item = {key: value for key, value in selected.items() if key != "groups"}
         item["contracts"] = []
-        for label, contract in CONTRACTS.items():
+        for label, contract in selected_contracts.items():
             update_contract = UpdateContract(
                 arithmetic_vectors=contract.arithmetic,
                 conversion_vectors=contract.conversion,
                 queue_packets=32,
             )
+            if "cohort_plan" in selected:
+                settings = selected["cohort_plan"]["settings"]
+                if (
+                    settings["row_engines"] != contract.engines
+                    or settings["memory"]["queue_vectors"]
+                    != update_contract.queue_packets
+                    or settings["format"] != "fp16"
+                    or settings.get("inverse_layout", "ordered-column-rows")
+                    != "ordered-column-rows"
+                ):
+                    raise ValueError(
+                        "service queue/engines must match admitted row-wise state"
+                    )
             columns, operations = [], Counter()
             init = update_slots = inverse_slots = arrays = 0
             for column in COLUMNS:
@@ -159,7 +183,9 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     save_report(args.output / "report.json", result)
     print(
-        "COLUMN_INVERSE_SERVICE_WITNESSES", len(witnesses) * len(CONTRACTS), flush=True
+        "COLUMN_INVERSE_SERVICE_WITNESSES",
+        len(witnesses) * len(selected_contracts),
+        flush=True,
     )
 
 
