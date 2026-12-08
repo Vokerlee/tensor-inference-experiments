@@ -14,8 +14,10 @@ not a newly claimed convolution or quantization algorithm.
 
 ## Matched execution and arithmetic limits
 
-Each quantization control issues its existing native symmetric-INT8 products
-once. The same returned vectors feed three collectors: the old dense inverse,
+Each quantization control evaluates its existing symmetric-INT8 code products
+once, using the exact FP32 SGEMM numerical oracle. This is not execution of
+native INT8 instructions or the target accelerator. The 221,824 issue vectors
+are counts under the declared K256/N128 contract. The same returned vectors feed three collectors: the old dense inverse,
 the support-aware sequential inverse, and support-aware combined scaling.
 No extra matrix multiplication chooses or validates these inverse alternatives.
 Every old code grid, baseline output, metric and work field replays exactly.
@@ -77,7 +79,7 @@ It does not reconstruct numerical tensors from summary statistics alone.
 
 ## Stronger service comparisons
 
-All variants retain 221,824 native array vectors and the same fixed FP32 return
+All variants retain 221,824 modeled array-issue vectors and the same fixed FP32 return
 traffic. The pruned inverse uses 339,200 vector additions rather than 448,512.
 The equally pruned OFF baseline requires 443,648 scale-vector multiplications.
 
