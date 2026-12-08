@@ -7,6 +7,7 @@ activation, image or output-array copies. CPU duration is not target latency.
 
 import argparse
 from collections import Counter
+from functools import partial
 import gzip
 import hashlib
 from io import TextIOWrapper
@@ -70,6 +71,8 @@ PACKED_CASES["packed-isolated-weight-fixed1"] = (
 PRE_RETURN_CASE = "pre-return-isolated-weight-fixed1"
 MATCHED_CASES = {label: pair[1] for label, pair in PACKED_CASES.items()}
 MATCHED_CASES[PRE_RETURN_CASE] = "isolated-weight-fixed1"
+RAW_SCALE_CASE = "raw-scale-isolated-weight-fixed1"
+MATCHED_CASES[RAW_SCALE_CASE] = "isolated-weight-fixed1"
 SOURCES = tuple(
     dict.fromkeys(
         (
@@ -87,6 +90,8 @@ SOURCES = tuple(
             "pre_return_receiver.py",
             "pre_return_aggregate.py",
             "pre_return_retirement.py",
+            "raw_scale_aggregate.py",
+            "raw_scale_retirement.py",
             "batched_axis_scatter.py",
             "axis_scaled_scatter.py",
             "inverse_axis_scale_sharing.py",
@@ -121,7 +126,14 @@ def main():
         nargs="+",
         choices=tuple(
             dict.fromkeys(
-                (*CASES, *ISOLATED_CASES, *PACKED_CASES, *WEIGHT_CASES, PRE_RETURN_CASE)
+                (
+                    *CASES,
+                    *ISOLATED_CASES,
+                    *PACKED_CASES,
+                    *WEIGHT_CASES,
+                    PRE_RETURN_CASE,
+                    RAW_SCALE_CASE,
+                )
             )
         ),
         default=list(DEFAULT_CASES),
@@ -229,10 +241,14 @@ def main():
     ):
         for label in args.cases:
             policy_options = {}
-            if label == PRE_RETURN_CASE:
+            if label in (PRE_RETURN_CASE, RAW_SCALE_CASE):
                 mode, combine, matched = "isolate-fixed1", False, MATCHED_CASES[label]
                 policy_options = dict(
-                    prepare_policy=prepare_weights, run_policy=pre_return_replay
+                    prepare_policy=prepare_weights,
+                    run_policy=partial(
+                        pre_return_replay,
+                        layout="raw-scale" if label == RAW_SCALE_CASE else "paired",
+                    ),
                 )
             elif label in WEIGHT_CASES:
                 mode, combine = "isolate-fixed1", False
@@ -270,10 +286,14 @@ def main():
                 case["precombine"] = None
                 case["prepared_weight_grid"] = "fixed-isolate1"
                 case["packing_enabled"] = WEIGHT_CASES[label]
-            if label == PRE_RETURN_CASE:
+            if label in (PRE_RETURN_CASE, RAW_SCALE_CASE):
                 case["precombine"] = None
                 case["prepared_weight_grid"] = "fixed-isolate1"
-                case["retirement_layout"] = "pre-return-row-stream"
+                case["retirement_layout"] = (
+                    "raw-scale-cache"
+                    if label == RAW_SCALE_CASE
+                    else "pre-return-row-stream"
+                )
                 case["proposed_local_aggregation"] = True
             frozen = label == "range2-combined-fixed"
             case["counterfactual_routing"] = frozen
