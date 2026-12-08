@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/coherent-affine-arbitrary-private-20261208/ceiling.json",
+      "archive": "results/coherent-affine-arbitrary-private-20261208/ceiling.json.gz",
+      "archive_sha256": "0f2930c6da020bfb1d04aa959207e9bde826af3008db5c8fc7f62ae8ede963d2",
+      "archive_bytes": 1409,
+      "source_sha256": "ac63a66743159c374db61e8f56dcdf2386414c3307de498633161baae8b1505e",
+      "payload_sha256": "ac63a66743159c374db61e8f56dcdf2386414c3307de498633161baae8b1505e",
+      "source_bytes": 4509,
+      "payload_bytes": 4509,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/coherent-affine-arbitrary-private-20261208/report.json",
+      "archive": "results/coherent-affine-arbitrary-private-20261208/report.json.gz",
+      "archive_sha256": "0da910bdeb41b6bd9407194d40ca6edad914823b867fbb70011b20d1e6b44500",
+      "archive_bytes": 254294,
+      "source_sha256": "17a4cf480d9fe199e799b77bc9a5f8520f8182ed4ac3ff8cbbc89d59802f78b9",
+      "payload_sha256": "17a4cf480d9fe199e799b77bc9a5f8520f8182ed4ac3ff8cbbc89d59802f78b9",
+      "source_bytes": 2857012,
+      "payload_bytes": 2857012,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/coherent-affine-arbitrary-private-20261208/verification.json",
+      "archive": "results/coherent-affine-arbitrary-private-20261208/verification.json.gz",
+      "archive_sha256": "086dd90782db2cd6c5de95f249cfde21e70ffa2cdeaebc9f629c84c17148c294",
+      "archive_bytes": 840,
+      "source_sha256": "e41bbefb2d60cd59a815486aba38bf6c2d5bb920682795834ccb4be1a8fb4ea2",
+      "payload_sha256": "e41bbefb2d60cd59a815486aba38bf6c2d5bb920682795834ccb4be1a8fb4ea2",
+      "source_bytes": 2215,
+      "payload_bytes": 2215,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/coherent-affine-source-screen-20261208/report.json",
+      "archive": "results/coherent-affine-source-screen-20261208/report.json.gz",
+      "archive_sha256": "6ad0898d69ae60c01c222d27e12eef1229db5138daea5ddbd5f96a4f53885c0d",
+      "archive_bytes": 412312,
+      "source_sha256": "f3b3e8d7d9448fb0d4bbddbbc57fecbed4d1bebd244d7473542c9cb010ab6525",
+      "payload_sha256": "f3b3e8d7d9448fb0d4bbddbbc57fecbed4d1bebd244d7473542c9cb010ab6525",
+      "source_bytes": 7241576,
+      "payload_bytes": 7241576,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f3eb23e2c4f1cff7bbf6c59a8f1ea9fac7a59203",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

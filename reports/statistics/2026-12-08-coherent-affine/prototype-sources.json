@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "prototype_files": [
+    {
+      "path": "source/affine-arbitrary-screen-private-v2-20261208.py",
+      "sha256": "653ac72e7496ac45c0a2ba81905c750f8cd391199c606ac272a2d416ef7cc092"
+    },
+    {
+      "path": "source/verify-affine-arbitrary-private-20261208.py",
+      "sha256": "6b86fc0a866e7cf0bee04ad17dd343f08388cc56db3d327b1025c8b4e71c450e"
+    },
+    {
+      "path": "source/affine-range-ceiling-private-20261208.py",
+      "sha256": "6721a3b689bbf0d91bf38718f807a290adbd8057edb59bc9f3dd271480bdc442"
+    }
+  ],
+  "limitations": [
+    "The exhaustive arbitrary-scale program is an offline scalar opportunity oracle, not the proposed cheap hardware controller. Its original untracked source is preserved here verbatim and bound by the recorded prototype hash.",
+    "Clean committed source applies to the main power-of-two screen; the separate oracle and verifications carry explicit local-prototype provenance."
+  ]
+}
