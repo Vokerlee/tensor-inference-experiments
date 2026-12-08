@@ -14,6 +14,7 @@ from array_evidence_audit import array_identity
 from bf16_winograd_receiver import _bf16_values
 from coordinate_state import CoordinateState, FORMATS
 from coordinate_column_inverse import inverse as column_inverse
+from source_row_identity import identify_rows
 from one_sided_post_precision import encode_limit
 from post_control_batch_dots import direct
 from producer_batch_receiver import Replay
@@ -102,11 +103,13 @@ def replay(
     forced_flags=None,
     state_format="fp32",
     inverse_layout="legacy",
+    record_source_rows=False,
 ):
     if (
         not isinstance(prepared, Prepared)
         or state_format not in FORMATS
         or inverse_layout not in ("legacy", "column")
+        or type(record_source_rows) is not bool
         or (inverse_layout == "column" and prepared.method != "quadratic-f4")
         or mode != "f4-int8"
         or precombine
@@ -149,6 +152,8 @@ def replay(
                 panels=[],
             )
         )
+        if record_source_rows:
+            statistics[-1]["row_identities"] = identify_rows(codes, steps)
     work = dict(
         issued_vectors=0,
         software_integer_matmul_calls=0,
