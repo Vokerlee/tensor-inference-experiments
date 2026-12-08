@@ -15,4 +15,7 @@ words establish this execution contract, not physical SRAM, queue feasibility,
 energy or new algorithmic novelty. No new source calibration is introduced.
 
 [Interpretation and reproduction](../../2026-12-08-packed-components-receiver.md).
-Use `restore_statistics.py` with this index to restore exact older CLI inputs.
+The newer service profiler reads the compressed campaign directly. Use
+`scripts/archive_statistics.py --verify --output` with this capsule directory
+to verify its index. For older commands requiring raw JSON, decompress the
+indexed payload to its recorded source path; preserve compressed header bytes.
