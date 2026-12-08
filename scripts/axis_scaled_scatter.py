@@ -80,7 +80,7 @@ class AxisScaledScatter(OnlineColumnScatter):
         self.weight_scale_multiplies += self.outputs
         return scaled
 
-    def push(self, group, column, coordinate, window, value):
+    def _check_push(self, group, column, coordinate, window, value):
         plane, expected_window = divmod(self.calls, self.windows)
         gc, expected_coordinate = divmod(plane, 4)
         expected_group, expected_column = divmod(gc, 4)
@@ -99,6 +99,9 @@ class AxisScaledScatter(OnlineColumnScatter):
             raise ValueError(
                 "independent bounded integer-valued FP32 dot in K/column/coordinate/window order required"
             )
+
+    def push(self, group, column, coordinate, window, value):
+        self._check_push(group, column, coordinate, window, value)
         shared = self.share[column, window]
         current = (
             value
