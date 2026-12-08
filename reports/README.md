@@ -134,3 +134,4 @@
 - [Deadband hold curves](2026-12-08-ltx-hysteresis.md): current-source error/work tradeoffs and stronger ordinary 2–8-bit allocation controls; event counts remain distinct from energy and quality.
 
 - [Exact prefix retention before result return](2026-12-08-ltx-deferred-return.md): original-order preservation, ordinary/compact FP32 controls and finite FIFO/header service, including verified two-byte static-shape tags; return placement explains the large traffic difference.
+- [Multiple panels sharing transformed columns](2026-12-08-multi-panel-columns.md): stronger standard blocking control with paid per-panel result state; fewer transforms trade against spatial cohorts and weight programming.
