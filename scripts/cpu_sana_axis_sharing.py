@@ -21,6 +21,8 @@ def convolution(
     regions_per_batch,
     observe=None,
     forced=None,
+    prepare_policy=prepare,
+    run_policy=replay,
 ):
     if (
         values.device.type != "cpu"
@@ -34,7 +36,9 @@ def convolution(
         raise ValueError(
             "one four-aligned CPU BF16 image and bounded region batch required"
         )
-    prepared = prepare(weight, bias, axis=axis, shared_weights=mode != "coordinate")
+    prepared = prepare_policy(
+        weight, bias, axis=axis, shared_weights=mode != "coordinate"
+    )
     h, w = values.shape[-2:]
     padded = functional.pad(values, (1, 1, 1, 1))
     output = torch.empty((1, prepared.outputs, h, w), dtype=values.dtype)
@@ -47,7 +51,7 @@ def convolution(
             .float()
             .numpy()
         )
-        result = replay(
+        result = run_policy(
             patches,
             prepared,
             mode=mode,
@@ -87,6 +91,8 @@ def modified(
     observe=None,
     progress=None,
     forced=None,
+    prepare_policy=prepare,
+    run_policy=replay,
 ):
     layers = {name: decoder.get_submodule(name) for name in names}
     for layer in layers.values():
@@ -119,6 +125,8 @@ def modified(
                 forced=None
                 if forced is None
                 else lambda first, locations: forced(name, first, locations),
+                prepare_policy=prepare_policy,
+                run_policy=run_policy,
             )
             records.append(
                 dict(
