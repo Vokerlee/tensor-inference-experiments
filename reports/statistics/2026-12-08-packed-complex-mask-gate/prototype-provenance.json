@@ -1,0 +1,9 @@
+{
+  "prototype_sha256": "9ed0db0a25adb744cbfe750f3162a99d35ead91de4b7b16e1f6f34389b4585c1",
+  "original_headers": "reports/statistics/2026-12-08-coherent-equality/results/coherent-minus-current24-20261208/source-headers.jsonl.gz",
+  "original_headers_sha256": "3f4a8d98d3f0c4b87e2f30ec7bf876f1f9d71333bf4ad6c881d186171037b25d",
+  "limitations": [
+    "Supplementary untracked prototype source is preserved verbatim. Source cleanliness/provenance was not recorded by the original script; no clean executed-source claim is made.",
+    "Cumulative raw-prefix payload, if nonzero, would not be peak allocation or measured SRAM read/write traffic. All corresponding observed counts are zero in this negative gate."
+  ]
+}

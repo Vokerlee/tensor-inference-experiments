@@ -151,3 +151,12 @@ events. The earlier supplementary native pilot encountered soft pressure,
 retained in its own log; no hard-limit/OOM event occurred. All jobs use3GiB hard,
 2.5GiB soft memory limits, no swap, two CPUs and a live4GiB Windows-host space guard.
 No models or output tensor archives were created. Host time is not chip time.
+
+A [separate equal-component mask gate](statistics/2026-12-08-packed-complex-mask-gate/README.md)
+checked whether the same packed weight contexts could avoid extra arithmetic
+when source components are equal. A native synthetic reconstruction works, but
+none of61,450 statically admitted current source rows has that nonzero relation.
+A new detector would therefore pay millions of comparisons/reductions without
+benefit here. This variant was not promoted to the execution path. The earlier
+complete decoder's equal-component opportunity occurs outside this selected
+packing scope; aggregate pattern counts must be intersected with actual admission.
