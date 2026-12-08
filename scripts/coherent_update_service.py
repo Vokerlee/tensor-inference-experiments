@@ -23,6 +23,8 @@ class Contract:
     state_writes: int = 1
     prefix_reads: int = 1
     prefix_writes: int = 1
+    control_vectors: int = 1
+    zero_vectors: int | None = None
 
     def __post_init__(self):
         fields = (
@@ -32,11 +34,20 @@ class Contract:
             self.state_writes,
             self.prefix_reads,
             self.prefix_writes,
+            self.control_vectors,
         )
-        if any(type(value) is not int or value < 1 for value in fields) or (
-            self.conversion_vectors is not None
-            and (
-                type(self.conversion_vectors) is not int or self.conversion_vectors < 1
+        if (
+            any(type(value) is not int or value < 1 for value in fields)
+            or (
+                self.conversion_vectors is not None
+                and (
+                    type(self.conversion_vectors) is not int
+                    or self.conversion_vectors < 1
+                )
+            )
+            or (
+                self.zero_vectors is not None
+                and (type(self.zero_vectors) is not int or self.zero_vectors < 1)
             )
         ):
             raise ValueError(
@@ -60,8 +71,13 @@ class Packet:
         return self.group, self.orbit, self.row
 
 
-def packets(groups, *, narrow):
-    if type(narrow) is not bool or not groups or not groups[0]:
+def packets(groups, *, narrow, first_write=False):
+    if (
+        type(narrow) is not bool
+        or type(first_write) is not bool
+        or not groups
+        or not groups[0]
+    ):
         raise ValueError("nonempty declared groups and explicit format required")
     geometry = tuple(len(orbit) for orbit in groups[0])
     if any(pieces not in (1, 3) for pieces in geometry):
@@ -79,7 +95,7 @@ def packets(groups, *, narrow):
         raise ValueError(
             "complete typed phase support with common region coverage required"
         )
-    update = (
+    recurrent_update = (
         ("state-read",)
         + (("widen",) if narrow else ())
         + ("source-scale", "weight-scale", "state-add")
@@ -88,6 +104,19 @@ def packets(groups, *, narrow):
     )
     result = []
     for group_index, group in enumerate(groups):
+        update = (
+            (
+                "first-acquire",
+                "source-scale",
+                "weight-scale",
+                "zero-test",
+                "zero-select",
+            )
+            + (("narrow",) if narrow else ())
+            + ("state-write",)
+            if first_write and group_index == 0
+            else recurrent_update
+        )
         plane = 0
         for orbit_index, orbit in enumerate(group):
             for phase, support in enumerate(orbit):
@@ -122,29 +151,45 @@ def packets(groups, *, narrow):
     return result, rows, plane
 
 
-def _resource(stage, shared_conversion):
+def _resource(stage, shared_conversion, separate_zero=False):
     if stage.startswith("save-"):
         return "prefix-write"
     if stage.startswith("read-"):
         return "prefix-read"
     if stage in ("state-read", "state-write"):
         return stage
+    if stage == "first-acquire":
+        return "control"
+    if stage in ("zero-test", "zero-select") and separate_zero:
+        return "zero"
     if stage in ("widen", "narrow") and not shared_conversion:
         return "conversion"
     return "arithmetic"
 
 
-def simulate(groups, outputs, format, contract=Contract(), *, trace=False):
+def simulate(
+    groups,
+    outputs,
+    format,
+    contract=Contract(),
+    *,
+    trace=False,
+    initialization="explicit-zero",
+):
     if (
         format not in ("fp32", "fp16", "bf16")
         or type(outputs) is not int
         or not 1 <= outputs <= 128
         or not isinstance(contract, Contract)
+        or initialization not in ("explicit-zero", "first-write")
     ):
         raise ValueError(
             "bounded panel, typed state and explicit service contract required"
         )
-    jobs, rows, planes = packets(groups, narrow=format != "fp32")
+    first_write = initialization == "first-write"
+    jobs, rows, planes = packets(
+        groups, narrow=format != "fp32", first_write=first_write
+    )
     prefix, ready, locks, versions = {}, set(), {}, Counter()
     queue, history, work = [], [], Counter()
     cursor = ticks = stalls = high = 0
@@ -156,16 +201,19 @@ def simulate(groups, outputs, format, contract=Contract(), *, trace=False):
         "state-write": contract.state_writes,
         "prefix-read": contract.prefix_reads,
         "prefix-write": contract.prefix_writes,
+        "control": contract.control_vectors,
+        "zero": contract.zero_vectors or 0,
     }
-    # Initialize the payload before offering products; no first-K bypass.
-    initialization_slots = ceil(planes * rows / contract.state_writes)
+    initialization_slots = (
+        0 if first_write else ceil(planes * rows / contract.state_writes)
+    )
     while cursor < len(jobs) or queue:
         available = capacities.copy()
         completed = []
         operations = []
         for job in queue:
             stage, owner = job.stages[job.cursor], job.owner
-            resource = _resource(stage, shared)
+            resource = _resource(stage, shared, contract.zero_vectors is not None)
             if not available[resource]:
                 continue
             cell = job.plane, job.row
@@ -182,7 +230,9 @@ def simulate(groups, outputs, format, contract=Contract(), *, trace=False):
                 continue
             if stage == "read-b-release" and prefix.get(slot_b) != owner:
                 continue
-            if stage == "state-read" and (cell in locks or versions[cell] != job.group):
+            if stage in ("state-read", "first-acquire") and (
+                cell in locks or versions[cell] != job.group
+            ):
                 continue
             if stage == "save-a":
                 prefix[slot_a] = owner
@@ -195,7 +245,7 @@ def simulate(groups, outputs, format, contract=Contract(), *, trace=False):
             elif stage == "read-b-release":
                 del prefix[slot_b]
                 ready.remove(owner)
-            elif stage == "state-read":
+            elif stage in ("state-read", "first-acquire"):
                 locks[cell] = owner
             elif stage == "state-write":
                 assert locks.pop(cell) == owner
@@ -251,6 +301,9 @@ def simulate(groups, outputs, format, contract=Contract(), *, trace=False):
             "state-add",
         )
     )
+    zero_operations = work["zero-test"] + work["zero-select"]
+    if contract.zero_vectors is None:
+        arithmetic += zero_operations
     return dict(
         outputs=outputs,
         rows=rows,
@@ -265,7 +318,9 @@ def simulate(groups, outputs, format, contract=Contract(), *, trace=False):
         descriptor_backpressure_slots=stalls,
         peak_queue_packets=high,
         state_payload_bytes=planes * rows * outputs * width,
-        state_initialization_write_bytes=planes * rows * outputs * width,
+        state_initialization_write_bytes=(
+            0 if first_write else planes * rows * outputs * width
+        ),
         state_update_read_bytes=work["state-read"] * outputs * width,
         state_update_write_bytes=work["state-write"] * outputs * width,
         prefix_read_bytes=sum(
@@ -279,6 +334,14 @@ def simulate(groups, outputs, format, contract=Contract(), *, trace=False):
         descriptor_reservation_bytes=contract.queue_packets * 64,
         update_arithmetic_vector_operations=arithmetic,
         update_conversion_vector_operations=work["widen"] + work["narrow"],
+        initialization_policy=initialization,
+        first_write_control_vector_operations=work["first-acquire"],
+        zero_normalization_vector_operations=zero_operations,
+        # A comparison predicate remains live between zero-test and zero-select.
+        # This is fixed128-lane capacity, including N tails, not a host bool/RN.
+        first_write_predicate_register_bytes=16 * contract.queue_packets
+        if first_write
+        else 0,
         work=dict(work),
         trace=history,
     )
