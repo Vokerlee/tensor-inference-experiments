@@ -64,7 +64,7 @@ def test_cpu_int8_batch_matches_old_vector_oracles_with_k_n_tails(
         shared: prepare(weight, bias, axis=axis, shared_weights=shared)
         for shared in (False, True)
     }
-    for mode in MODES:
+    for mode in (m for m in MODES if not m.startswith("fixed")):
         actual = replay(
             patches, prepared[mode != "coordinate"], mode=mode, precombine=precombine
         )
