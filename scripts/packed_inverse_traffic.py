@@ -103,6 +103,17 @@ def audit(path):
     if digest(headers) != report["headers_sha256"]:
         raise ValueError("dispatch header container changed")
     cases = {c["case"]: c for c in report["cases"]}
+    batch = report["settings"]["regions_per_batch"]
+    if batch < 1:
+        raise ValueError("positive region batch size required")
+    expected_visits = set()
+    for label, case in cases.items():
+        for call in case["calls"]:
+            h, w = call["input_shape"][-2:]
+            count = len(range(0, h, 4)) * len(range(0, w, 4))
+            expected_visits.update(
+                (label, call["layer"], start) for start in range(0, count, batch)
+            )
     reference_grids = {}
     traces = {}
     seen = set()
@@ -119,9 +130,9 @@ def audit(path):
             h, w = call["input_shape"][-2:]
             positions = [[y, x] for y in range(0, h, 4) for x in range(0, w, 4)]
             start = record["batch_start"]
-            batch = report["settings"]["regions_per_batch"]
             if (
-                start % batch
+                visit not in expected_visits
+                or start % batch
                 or record["locations_yx"] != positions[start : start + batch]
             ):
                 raise ValueError("decoder region geometry differs")
@@ -248,6 +259,8 @@ def audit(path):
                             )
                             if len(parts) > 1:
                                 stripe["derived"].add((j, parts))
+    if seen != expected_visits:
+        raise ValueError("complete decoder case/layer/region coverage required")
     results = {}
     for label, trace in traces.items():
         case = cases[label]
