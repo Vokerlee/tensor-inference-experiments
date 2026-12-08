@@ -11,7 +11,16 @@ from axis_batch_receiver import prepare, replay
 
 @torch.inference_mode()
 def convolution(
-    values, weight, bias, *, axis, mode, precombine, regions_per_batch, observe=None
+    values,
+    weight,
+    bias,
+    *,
+    axis,
+    mode,
+    precombine,
+    regions_per_batch,
+    observe=None,
+    forced=None,
 ):
     if (
         values.device.type != "cpu"
@@ -38,7 +47,13 @@ def convolution(
             .float()
             .numpy()
         )
-        result = replay(patches, prepared, mode=mode, precombine=precombine)
+        result = replay(
+            patches,
+            prepared,
+            mode=mode,
+            precombine=precombine,
+            forced_flags=None if forced is None else forced(first, current),
+        )
         for field, value in result.work.items():
             if field == "prepared_bank_payload_bytes":
                 work[field] = max(work.get(field, 0), value)
@@ -71,6 +86,7 @@ def modified(
     regions_per_batch=16,
     observe=None,
     progress=None,
+    forced=None,
 ):
     layers = {name: decoder.get_submodule(name) for name in names}
     for layer in layers.values():
@@ -100,6 +116,9 @@ def modified(
                 precombine=precombine,
                 regions_per_batch=regions_per_batch,
                 observe=None if observe is None else lambda item: observe(name, item),
+                forced=None
+                if forced is None
+                else lambda first, locations: forced(name, first, locations),
             )
             records.append(
                 dict(
