@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/coordinate-state-initialization-resources-20261208/report.json",
+      "archive": "results/coordinate-state-initialization-resources-20261208/report.json.gz",
+      "archive_sha256": "ca6e140eaa74af6172eb0e9e1cf86175f1a9fc52f29dac34770a304d57af419e",
+      "archive_bytes": 332,
+      "source_sha256": "9286d3b718d0b10431abd22062a5d0a50f7be1f8008cfa75b756360e123c5275",
+      "payload_sha256": "9286d3b718d0b10431abd22062a5d0a50f7be1f8008cfa75b756360e123c5275",
+      "source_bytes": 989,
+      "payload_bytes": 989,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/coordinate-state-placement-v3-20261208/report.json",
+      "archive": "results/coordinate-state-placement-v3-20261208/report.json.gz",
+      "archive_sha256": "6235a67e60455af231102e47ecd8da0b3db372dd7acbe8b944c892c6d875abc5",
+      "archive_bytes": 1795,
+      "source_sha256": "1808241bb25ab382d2ad9f543f8ce4b02a217872b83fadc3cbbfc16347920b49",
+      "payload_sha256": "1808241bb25ab382d2ad9f543f8ce4b02a217872b83fadc3cbbfc16347920b49",
+      "source_bytes": 6417,
+      "payload_bytes": 6417,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "202dbe56f0e0412bc3b624aa40174e729a950e7d",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
