@@ -134,3 +134,11 @@ physical transfer granularity and task quality remain separate requirements.
 [Complete admission statistics](statistics/2026-12-08-sixbit-cost-admission/README.md)
 preserve every policy, source and resource record. No receiving products or
 models are reloaded for this calculation.
+
+## Sampling-order scope
+
+The original captures use evenly spaced tile indices. Their serialized
+sixteen-row episodes do not establish raster-neighbor traffic or deployment
+probe failure rates. The [exact-code delta follow-up](2026-12-08-exact-code-deltas.md)
+retains these indices and separately tests true neighboring direct windows
+inside saved patches, under a different encoded-operator contract.
