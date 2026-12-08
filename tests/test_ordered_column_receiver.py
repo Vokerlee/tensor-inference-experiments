@@ -14,8 +14,9 @@ from complex_winograd import ORBITS
 
 @pytest.mark.parametrize("format", ["fp32", "fp16", "bf16"])
 @pytest.mark.parametrize("zero", [False, True])
+@pytest.mark.parametrize("layout", ["ordered-column", "ordered-column-rows"])
 def test_native_column_order_matches_global_packed_words_and_source_headers(
-    format, zero
+    format, zero, layout
 ):
     torch.set_num_threads(2)
     rng = np.random.default_rng(42)
@@ -34,7 +35,7 @@ def test_native_column_order_matches_global_packed_words_and_source_headers(
         source_guard="sum-aware", state_format=format, record_source_rows=True
     )
     old = replay(patches, prepared, inverse_layout="packed-column", **options)
-    new = replay(patches, prepared, inverse_layout="ordered-column", **options)
+    new = replay(patches, prepared, inverse_layout=layout, **options)
     np.testing.assert_array_equal(
         new.output.view(np.uint32), old.output.view(np.uint32)
     )
@@ -55,6 +56,7 @@ def test_native_column_order_matches_global_packed_words_and_source_headers(
 
 def test_execution_descriptor_preserves_k_identifiers_and_canonical_coverage():
     order = execution_order(513, "ordered-column")
+    assert order == execution_order(513, "ordered-column-rows")
     assert [(column, first) for column, first, _ in order] == [
         (column, first) for column in (0, 1, 2, 3, 5) for first in (0, 256, 512)
     ]

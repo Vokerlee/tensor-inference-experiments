@@ -85,10 +85,11 @@ def execution_order(channels, inverse_layout):
     if (
         type(channels) is not int
         or channels < 1
-        or inverse_layout not in ("legacy", "packed-column", "ordered-column")
+        or inverse_layout
+        not in ("legacy", "packed-column", "ordered-column", "ordered-column-rows")
     ):
         raise ValueError("positive channels and a declared inverse layout required")
-    columns = COLUMNS if inverse_layout == "ordered-column" else (None,)
+    columns = COLUMNS if inverse_layout.startswith("ordered-column") else (None,)
     return tuple(
         (column, first, ORBITS if column is None else column_orbits(column))
         for column in columns
@@ -165,7 +166,8 @@ def replay(
         or precombine
         or forced_flags is not None
         or state_format not in FORMATS
-        or inverse_layout not in ("legacy", "packed-column", "ordered-column")
+        or inverse_layout
+        not in ("legacy", "packed-column", "ordered-column", "ordered-column-rows")
         or (inverse_layout == "legacy" and state_format != "fp32")
         or type(record_source_rows) is not bool
         or not _bf16_values(patches)
@@ -215,7 +217,7 @@ def replay(
         policy_matrix_products=0,
     )
     encoded, statistics = {}, []
-    ordered = inverse_layout == "ordered-column"
+    ordered = inverse_layout.startswith("ordered-column")
     packed = inverse_layout != "legacy"
     for first in range(0, channels, 256):
         group = {}
@@ -262,7 +264,12 @@ def replay(
         # Release the completed panel before allocating another arena.
         acc = state = result = None
         if ordered:
-            state = OrderedColumnInverse(regions, n, state_format)
+            state = OrderedColumnInverse(
+                regions,
+                n,
+                state_format,
+                rowwise=inverse_layout == "ordered-column-rows",
+            )
         elif packed:
             state = CoordinateState(36, regions, n, state_format)
         else:
