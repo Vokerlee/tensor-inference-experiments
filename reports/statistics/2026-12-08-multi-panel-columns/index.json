@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/multi-panel-columns-audit-20261208/report.json",
+      "archive": "results/multi-panel-columns-audit-20261208/report.json.gz",
+      "archive_sha256": "2500c2d428523ee67f4ef41c2f727a520aa320b0cea25e3d4436f3c32d014e7c",
+      "archive_bytes": 1490,
+      "source_sha256": "669053db500ff69c35db9061ca1315ba2bafc86ea016a84338a350740d37a02c",
+      "payload_sha256": "669053db500ff69c35db9061ca1315ba2bafc86ea016a84338a350740d37a02c",
+      "source_bytes": 14563,
+      "payload_bytes": 14563,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "1dd76b8a5fe2f4659b82110f049da4aa8b7a8386",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/multi-panel-columns-private-20261208/report.json",
+      "archive": "results/multi-panel-columns-private-20261208/report.json.gz",
+      "archive_sha256": "21e02f54a4d6542ac99f9e3ae96f7bfdab61acdbc43675162c850fea57a5a563",
+      "archive_bytes": 38197,
+      "source_sha256": "5fd01397c5ef1a403e861bc476f5d135636e2778773d5a2fa461edb2b9489d1c",
+      "payload_sha256": "5fd01397c5ef1a403e861bc476f5d135636e2778773d5a2fa461edb2b9489d1c",
+      "source_bytes": 740199,
+      "payload_bytes": 740199,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "1dd76b8a5fe2f4659b82110f049da4aa8b7a8386",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
