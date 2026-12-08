@@ -77,6 +77,12 @@ COHERENT_CASES = {
     "coherent46-weight-sum": ("fixed-half", "sum-aware"),
     "coherent46-both-sum": ("sum-aware", "sum-aware"),
 }
+NARROW_CASES = {
+    "quadratic-fp32-column": ("fp32", "column"),
+    "quadratic-fp16-library": ("fp16", "legacy"),
+    "quadratic-fp16-column": ("fp16", "column"),
+    "quadratic-bf16-column": ("bf16", "column"),
+}
 F4_CASES = {f"int8-{method}": method for method in ("classic-f4", "quadratic-f4")}
 BF16_CASES = {f"bf16-{method}": method for method in ("f2", "f4", "one-axis")}
 PRE_RETURN_CASE = "pre-return-isolated-weight-fixed1"
@@ -89,6 +95,8 @@ SOURCES = tuple(
         (
             Path(__file__).name,
             "cpu_sana_axis_sharing.py",
+            "coordinate_state.py",
+            "coordinate_column_inverse.py",
             "coherent46_receiver.py",
             "coherent_pair_quantization.py",
             "complex_winograd.py",
@@ -149,6 +157,7 @@ def main():
         choices=tuple(
             dict.fromkeys(
                 (
+                    *NARROW_CASES,
                     *COHERENT_CASES,
                     *F4_CASES,
                     *BF16_CASES,
@@ -266,7 +275,18 @@ def main():
     ):
         for label in args.cases:
             policy_options = {}
-            if label in COHERENT_CASES:
+            if label in NARROW_CASES:
+                state_format, inverse_layout = NARROW_CASES[label]
+                mode, combine = "f4-int8", False
+                policy_options = dict(
+                    prepare_policy=partial(prepare_f4, method="quadratic-f4"),
+                    run_policy=partial(
+                        replay_f4,
+                        state_format=state_format,
+                        inverse_layout=inverse_layout,
+                    ),
+                )
+            elif label in COHERENT_CASES:
                 source_guard, weight_guard = COHERENT_CASES[label]
                 mode, combine = "coherent46", False
                 policy_options = dict(
@@ -326,6 +346,12 @@ def main():
                 )
                 case["retirement_layout"] = "complex-coordinate-sum-before-inverse"
                 case["prepared_weight_grid"] = "coherent-complex-int8"
+            if label in NARROW_CASES:
+                case["f4_integer_method"] = "quadratic-f4"
+                case["coordinate_state_format"] = state_format
+                case["coordinate_inverse_layout"] = inverse_layout
+                case["retirement_layout"] = "coordinate-sum-before-inverse"
+                case["prepared_weight_grid"] = "coordinate-int8"
             if label in F4_CASES:
                 case["f4_integer_method"] = F4_CASES[label]
                 case["retirement_layout"] = "coordinate-sum-before-inverse"
