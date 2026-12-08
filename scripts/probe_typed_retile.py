@@ -66,8 +66,17 @@ def row_hashes(statistics):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--parent", required=True, type=Path)
+    parser.add_argument("--ordered-columns", action="store_true")
+    parser.add_argument("--rows", type=int, default=53)
+    parser.add_argument("--cohorts", nargs="+", type=int, default=[7, 16, 50])
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
+    if (
+        not 1 <= args.rows <= 128
+        or len(set(args.cohorts)) != len(args.cohorts)
+        or any(not 1 <= value <= args.rows for value in args.cohorts)
+    ):
+        parser.error("bounded rows and unique positive cohort sizes required")
     torch.set_num_threads(2)
     provenance = source_provenance(ROOT, SOURCES)
     parent = json.loads(args.parent.read_text())
@@ -91,11 +100,13 @@ def main():
         **provenance,
         parent_sha256=digest(args.parent),
         settings=dict(
-            selected_layers=sorted(selected), row_count=53, cohort_sizes=[7, 16, 50]
+            selected_layers=sorted(selected),
+            row_count=args.rows,
+            cohort_sizes=args.cohorts,
         ),
         operators=[],
         limitations=[
-            "Three selected layer shapes across two old captures; repeated patches reach53 rows. This is a fixed-operator geometry/code/output test, not independent media, a complete network at new cohorts or population quality.",
+            "Three selected layer shapes across two old captures; patches are repeated to exercise cohort geometry. This is a fixed-operator code/output test, not independent media, a complete network at new cohorts or population quality.",
             "Optional SHA row identities are offline proof instrumentation, not hardware statistics or costs credited to a runtime selector.",
             "Native CPU INT8 supplies bounded dots. Software time and allocations do not establish chip timing, physical SRAM admission or energy.",
         ],
@@ -104,7 +115,7 @@ def main():
         if identity["layer"] not in selected:
             continue
         original = data["patches"]
-        indices = np.arange(53) % len(original)
+        indices = np.arange(args.rows) % len(original)
         patches = original[indices].copy()
         record = dict(
             **identity,
@@ -112,15 +123,16 @@ def main():
             repeated_input_identity=array_identity(patches),
             cases={},
         )
-        for label, receiver in (
-            ("packed-fp16", complex_receiver),
-            ("quadratic-fp16", real_receiver),
-        ):
+        configurations = [
+            ("packed-fp16", complex_receiver, "packed-column"),
+            ("quadratic-fp16", real_receiver, "column"),
+        ]
+        if args.ordered_columns:
+            configurations.append(("ordered-fp16", complex_receiver, "ordered-column"))
+        for label, receiver, inverse_layout in configurations:
             kwargs = dict(
                 state_format="fp16",
-                inverse_layout="packed-column"
-                if receiver is complex_receiver
-                else "column",
+                inverse_layout=inverse_layout,
                 record_source_rows=True,
             )
             if receiver is complex_receiver:
@@ -138,7 +150,7 @@ def main():
                 unsplit_work=baseline.work,
                 cohorts=[],
             )
-            for size in (7, 16, 50):
+            for size in args.cohorts:
                 output, identities, work_totals = [], [], {}
                 for first in range(0, len(patches), size):
                     result = receiver.replay(
