@@ -1,5 +1,14 @@
 # DC-AE decoder in SANA-Sprint0.6B
 
+[Local pre-return aggregation](../../reports/2026-12-08-pre-return-execution.md)
+preserves the finer-weight result on48 frozen operators and complete128px
+decoders in both orientations. Ordinary array work remains892,928 vectors,
+while modeled fixed returns fall to696,192(-22.03%). The prior K-packed path
+uses794,496 array/return vectors with duplicated valid products. These are
+distinct tradeoffs. Six semantic planes plus O(N) row scratch are checked;
+finite-port overlap, total energy and real hardware timing remain unproven.
+Output-interface energy share bounds the maximum whole-energy benefit.
+
 [Compatible isolated-weight execution](../../reports/2026-12-08-isolated-weight-execution.md)
 improves frozen-operator SSE on all48 operators in both orientations. Complete
 128px PSNR rises49.87390->50.30473dB for row and49.28249->49.87780 for column,
