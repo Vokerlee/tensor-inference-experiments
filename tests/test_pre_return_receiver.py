@@ -11,12 +11,13 @@ from isolated_weight_receiver import prepare, replay as ordinary
 from pre_return_receiver import replay
 
 
+@pytest.mark.parametrize("layout", ["paired", "raw-scale"])
 @pytest.mark.parametrize("axis", ["row", "column"])
 @pytest.mark.parametrize(
     "channels,outputs", [(32, 7), (128, 129), (256, 7), (257, 129)]
 )
 def test_native_local_retirement_preserves_all_words_and_ordinary_array_work(
-    axis, channels, outputs
+    layout, axis, channels, outputs
 ):
     torch.set_num_threads(2)
     rng = np.random.default_rng(channels + outputs)
@@ -40,7 +41,7 @@ def test_native_local_retirement_preserves_all_words_and_ordinary_array_work(
         weight, rng.standard_normal(outputs, dtype=np.float32), axis=axis
     )
     expected = ordinary(patches, prepared, mode="isolate-fixed1", allow_packing=False)
-    actual = replay(patches, prepared, mode="isolate-fixed1")
+    actual = replay(patches, prepared, mode="isolate-fixed1", layout=layout)
     np.testing.assert_array_equal(
         actual.output.view(np.uint32), expected.output.view(np.uint32)
     )
@@ -68,3 +69,8 @@ def test_native_local_retirement_preserves_all_words_and_ordinary_array_work(
     assert actual.work["consumer_row_scratch_bytes"] <= 1024
     with pytest.raises(ValueError):
         replay(patches, prepared, mode="axis-late")
+
+
+def test_invalid_layout_rejects_before_any_tensor_work():
+    with pytest.raises(ValueError):
+        replay(None, None, mode="isolate-fixed1", layout="unknown")
