@@ -29,6 +29,7 @@ CASES = {
     "coherent46-rowwise-fp32": "complex46",
     "coherent46-rowwise-fp16": "complex46",
     "coherent46-rowwise-bf16": "complex46",
+    "coherent46-budget-fp16": "complex46",
     "quadratic-fp32-column": "quadratic49",
     "quadratic-fp16-column": "quadratic49",
     "quadratic-bf16-column": "quadratic49",
@@ -137,7 +138,9 @@ def read_campaign(path, labels):
             observed = events(
                 CASES[label],
                 tuple(bank.values()),
-                report["settings"]["regions_per_batch"],
+                calls[label][layer]
+                .get("cohort_plan", {})
+                .get("regions_per_batch", report["settings"]["regions_per_batch"]),
                 1,
                 "lru",
             )
