@@ -64,7 +64,14 @@ def check_work(old, new):
         raise ValueError("non-peak numerical/interface work changed")
 
 
-def compare(frozen_path, current_path, baseline_path):
+def compare(
+    frozen_path,
+    current_path,
+    baseline_path,
+    *,
+    candidate_prefix="coherent46-ordered-",
+    frozen_prefix="ordered-",
+):
     frozen, current, baseline = map(load, (frozen_path, current_path, baseline_path))
     for key in (
         "reference_sha256",
@@ -86,7 +93,7 @@ def compare(frozen_path, current_path, baseline_path):
     baseline_hash = header_fingerprints(baseline_path, "case")
     result = []
     for fmt in ("fp32", "fp16", "bf16"):
-        packed, ordered = "coherent46-packed-" + fmt, "coherent46-ordered-" + fmt
+        packed, ordered = "coherent46-packed-" + fmt, candidate_prefix + fmt
         before = next(case for case in baseline["cases"] if case["case"] == packed)
         after = next(case for case in current["cases"] if case["case"] == ordered)
         for key in ("output_identity", "vs_native", "tails"):
@@ -104,11 +111,11 @@ def compare(frozen_path, current_path, baseline_path):
             check_work(old["work"], new["work"])
         if baseline_hash[packed] != current_hash[ordered]:
             raise ValueError("complete current source/panel headers changed")
-        if frozen_hash["packed-" + fmt] != frozen_hash["ordered-" + fmt]:
+        if frozen_hash["packed-" + fmt] != frozen_hash[frozen_prefix + fmt]:
             raise ValueError("complete frozen source/panel headers changed")
         for operator in frozen["operators"]:
             old, new = (
-                operator["cases"][prefix + fmt] for prefix in ("packed-", "ordered-")
+                operator["cases"][prefix + fmt] for prefix in ("packed-", frozen_prefix)
             )
             for key in ("output_identity", "metrics", "per_region_sse"):
                 if old[key] != new[key]:
@@ -120,7 +127,7 @@ def compare(frozen_path, current_path, baseline_path):
                 current_layers=len(after["calls"]),
                 frozen_operators=len(frozen["operators"]),
                 current_headers=current_hash[ordered],
-                frozen_headers=frozen_hash["ordered-" + fmt],
+                frozen_headers=frozen_hash[frozen_prefix + fmt],
                 output_identity=after["output_identity"],
                 vs_native=after["vs_native"],
                 current_words_layers_headers_and_work_exact=True,
@@ -134,6 +141,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("frozen", "current", "baseline", "output"):
         parser.add_argument("--" + name, required=True, type=Path)
+    parser.add_argument("--rowwise-columns", action="store_true")
     args = parser.parse_args()
     provenance = source_provenance(
         ROOT,
@@ -145,7 +153,16 @@ def main():
             "experiment_evidence.py",
         ),
     )
-    result = compare(args.frozen, args.current, args.baseline)
+    result = compare(
+        args.frozen,
+        args.current,
+        args.baseline,
+        **(
+            dict(candidate_prefix="coherent46-rowwise-", frozen_prefix="rowwise-")
+            if args.rowwise_columns
+            else {}
+        ),
+    )
     args.output.resolve().relative_to(ROOT / "results")
     args.output.mkdir(parents=True, exist_ok=False)
     save_report(

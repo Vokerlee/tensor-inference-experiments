@@ -61,6 +61,11 @@ def main():
         action="store_true",
         help="Compare global and bounded-column packed states word for word.",
     )
+    parser.add_argument(
+        "--rowwise-columns",
+        action="store_true",
+        help="Compare global and single-row inverse states word for word.",
+    )
     args = parser.parse_args()
     torch.set_num_threads(2)
     provenance = source_provenance(ROOT, SOURCES)
@@ -97,7 +102,7 @@ def main():
     configurations = [
         (label, sg, wg, "fp32", "legacy") for label, (sg, wg) in CONFIGURATIONS.items()
     ]
-    if args.packed_states or args.ordered_columns:
+    if args.packed_states or args.ordered_columns or args.rowwise_columns:
         configurations.extend(
             ("packed-" + fmt, "sum-aware", "sum-aware", fmt, "packed-column")
             for fmt in ("fp32", "fp16", "bf16")
@@ -105,6 +110,11 @@ def main():
     if args.ordered_columns:
         configurations.extend(
             ("ordered-" + fmt, "sum-aware", "sum-aware", fmt, "ordered-column")
+            for fmt in ("fp32", "fp16", "bf16")
+        )
+    if args.rowwise_columns:
+        configurations.extend(
+            ("rowwise-" + fmt, "sum-aware", "sum-aware", fmt, "ordered-column-rows")
             for fmt in ("fp32", "fp16", "bf16")
         )
     headers = args.output / "dispatch-headers.jsonl.gz"
@@ -140,10 +150,14 @@ def main():
                     per_region_sse=regions.tolist(),
                     work=result.work,
                 )
-                if inverse_layout in ("packed-column", "ordered-column"):
+                if inverse_layout in (
+                    "packed-column",
+                    "ordered-column",
+                    "ordered-column-rows",
+                ):
                     case["coordinate_state_format"] = state_format
                     case["coordinate_inverse_layout"] = inverse_layout
-                if inverse_layout == "ordered-column":
+                if inverse_layout.startswith("ordered-column"):
                     before = record["cases"]["packed-" + state_format]
                     assert case["output_identity"] == before["output_identity"]
                     assert case["metrics"] == before["metrics"]

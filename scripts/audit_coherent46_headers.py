@@ -188,8 +188,13 @@ def audit(path):
                 peak_oracle_raw_dot_bytes=3 * peak_r * peak_n * 4,
             )
             layout = chosen[label].get("coordinate_inverse_layout")
-            ordered = layout == "ordered-column"
-            packed = layout in ("packed-column", "ordered-column")
+            rowwise = layout == "ordered-column-rows"
+            ordered = layout in ("ordered-column", "ordered-column-rows")
+            packed = layout in (
+                "packed-column",
+                "ordered-column",
+                "ordered-column-rows",
+            )
             if packed:
                 fmt = chosen[label].get("coordinate_state_format")
                 require(
@@ -207,6 +212,12 @@ def audit(path):
                         == [0, 1, 2, 3, 5],
                         "declared ordered column execution required",
                     )
+                if rowwise:
+                    require(
+                        chosen[label].get("inverse_region_order")
+                        == "one-row-at-a-time",
+                        "declared single-row inverse required",
+                    )
                 sizes.update(
                     peak_complex_coordinate_bytes=0,
                     peak_complex_spatial_bytes=0,
@@ -215,13 +226,12 @@ def audit(path):
                     peak_coordinate_owned_bytes=owned * peak_r * peak_n,
                     peak_inverse_column_bytes=(0 if ordered else 48) * peak_r * peak_n,
                     peak_inverse_vertical_bytes=(32 if ordered else 96)
-                    * peak_r
+                    * (1 if rowwise else peak_r)
                     * peak_n,
-                    peak_internal_result_workspace_bytes=(
-                        owned + (96 if ordered else 160)
-                    )
-                    * peak_r
-                    * peak_n,
+                    peak_internal_result_workspace_bytes=((owned + 64) * peak_r + 32)
+                    * peak_n
+                    if rowwise
+                    else (owned + (96 if ordered else 160)) * peak_r * peak_n,
                     retained_plane_bytes=(planes * width + 64) * peak_r * peak_n,
                 )
             else:

@@ -85,9 +85,16 @@ PACKED_COMPLEX_CASES = {
 ORDERED_COMPLEX_CASES = {
     f"coherent46-ordered-{format}": format for format in ("fp32", "fp16", "bf16")
 }
+ROWWISE_COMPLEX_CASES = {
+    f"coherent46-rowwise-{format}": format for format in ("fp32", "fp16", "bf16")
+}
 COMPLEX_STATE_CASES = {
     **{label: (fmt, "packed-column") for label, fmt in PACKED_COMPLEX_CASES.items()},
     **{label: (fmt, "ordered-column") for label, fmt in ORDERED_COMPLEX_CASES.items()},
+    **{
+        label: (fmt, "ordered-column-rows")
+        for label, fmt in ROWWISE_COMPLEX_CASES.items()
+    },
 }
 NARROW_CASES = {
     "quadratic-fp32-column": ("fp32", "column"),
@@ -377,9 +384,11 @@ def main():
             if label in COMPLEX_STATE_CASES:
                 case["coordinate_state_format"] = state_format
                 case["coordinate_inverse_layout"] = inverse_layout
-                if label in ORDERED_COMPLEX_CASES:
+                if label in ORDERED_COMPLEX_CASES or label in ROWWISE_COMPLEX_CASES:
                     case["consumer_execution_order"] = "panel,column,K,orbit,piece,row"
                     case["consumer_column_order"] = [0, 1, 2, 3, 5]
+                if label in ROWWISE_COMPLEX_CASES:
+                    case["inverse_region_order"] = "one-row-at-a-time"
             if label in NARROW_CASES:
                 case["f4_integer_method"] = "quadratic-f4"
                 case["coordinate_state_format"] = state_format
