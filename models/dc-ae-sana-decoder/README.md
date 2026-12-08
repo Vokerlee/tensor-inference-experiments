@@ -1,5 +1,11 @@
 # DC-AE decoder in SANA-Sprint0.6B
 
+[Finite mixed-return service](../../reports/2026-12-08-packed-component-service.md)
+replays all existing current headers. Strict update/inverse service opportunities
+fall 2.58–3.61% and raw-prefix read/write edges fall 40.37% at fixed cohorts.
+Typed-state updates, conversions and inverse work remain. These declared
+finite witnesses are separate from physical ports, model latency and energy.
+
 [Exclusive packed-component execution](../../reports/2026-12-08-packed-components-receiver.md)
 preserves all 24 layer input/output paths, final output words and canonical
 activation-code/scale rows on the existing 128 px crop. Array/return vectors
