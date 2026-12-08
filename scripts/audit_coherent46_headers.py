@@ -70,7 +70,8 @@ def audit(path):
                         outputs=call["output_shape"][1],
                         regions=h * w // 16,
                     )
-                    and case.get("coordinate_inverse_layout") == "ordered-column-rows"
+                    and case.get("coordinate_inverse_layout")
+                    == plan["settings"].get("inverse_layout", "ordered-column-rows")
                     and case.get("coordinate_state_format")
                     == plan["settings"]["format"],
                     "joint plan must match current geometry and receiver",
