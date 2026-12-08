@@ -38,3 +38,7 @@
 - [Raw/scale storage lifetime](2026-12-08-raw-scale-lifetime.md): exact native and
   complete decoder execution, six main planes, typed-cache access audits,
   explicit FIFO/VPU limits and unchanged support across two captured inputs.
+
+- [BF16 convolution controls](2026-12-08-bf16-controls.md): common frozen/full
+  decoder quality, distinct array/return/weight-program costs, honest retained
+  state and sensitivity to weight-transform arithmetic.
