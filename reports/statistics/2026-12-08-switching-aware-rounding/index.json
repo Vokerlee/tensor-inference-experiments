@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/switching-rounding-source-private-20261208/report.json",
+      "archive": "results/switching-rounding-source-private-20261208/report.json.gz",
+      "archive_sha256": "5591eb701665689e625c459b3761bd3297fc925394c0b83aa9e6ae48ddc5a673",
+      "archive_bytes": 38099,
+      "source_sha256": "c2d8ff1d902ca4deecf2e748f599271276aa6ae66f65ec8a30cd2a73535b4e76",
+      "payload_sha256": "c2d8ff1d902ca4deecf2e748f599271276aa6ae66f65ec8a30cd2a73535b4e76",
+      "source_bytes": 689779,
+      "payload_bytes": 689779,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "3f4d2bb6f511477633a4e52888221008f8ec0c01",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/switching-rounding-source-v2-private-20261208/report.json",
+      "archive": "results/switching-rounding-source-v2-private-20261208/report.json.gz",
+      "archive_sha256": "49a33f6b6a4de042b4f8d79e66f1861637ab6abdde156fd4b49e45a297f85d1f",
+      "archive_bytes": 39383,
+      "source_sha256": "de056b1775e88a75c5191e2b10d6fbf80097573b6941dd5842f6280622b4c0d2",
+      "payload_sha256": "de056b1775e88a75c5191e2b10d6fbf80097573b6941dd5842f6280622b4c0d2",
+      "source_bytes": 768376,
+      "payload_bytes": 768376,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "3f4d2bb6f511477633a4e52888221008f8ec0c01",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
