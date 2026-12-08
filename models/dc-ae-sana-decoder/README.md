@@ -1602,3 +1602,17 @@ placement and physical ports remain unspecified. Complex46, quadratic49 and
 BF16 F4 controls and all2,718 scenarios are retained. Inherited numerical quality
 is not a new measurement for regrouped or mixed policies. Source-only compression
 and main-state compression have different capacity opportunities.
+
+## Narrow Winograd coordinate state, 2026-12-08
+
+[Actual16-bit backing and column inverse](../../reports/2026-12-08-coordinate-state.md)
+retain current INT8 quadratic-F4 inputs/products while storing coordinate sums
+as FP16 or BF16 after FP32 updates. Complete128px PSNR is49.6645dB for FP16,
+versus49.6809 for original FP32 and49.0584 for BF16 state. Both FP16 inverse
+controls match final words, all24 layer trajectories and complete current
+headers. The column version's owned internal arrays peak at569,344 bytes
+versus970,752 for full widening. Array/fixed returns stay676,104. Narrow logical
+state bytes halve, but late codec placement can increase the selected traffic
+ledger12.61%; physical packing/ports and whole energy remain open. No new models
+or output tensor archives are added, and this fixed-format control is not a new
+adaptive-state policy.
