@@ -54,3 +54,7 @@
 - [Convolution retention and cache events](2026-12-08-convolution-residency.md):
   matched numerical contexts, explicit common-budget reservations, and separate
   backing-fetch versus PE-programming tradeoffs.
+
+- [Narrow coordinate state](2026-12-08-coordinate-state.md): true FP16/BF16
+  retention, explicit column inverse, complete decoder quality and codec
+  placements that can improve or reverse selected memory-byte counts.
