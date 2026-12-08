@@ -1,4 +1,4 @@
-"""Finite vector-service witness for ordinary three-return complex products.
+"""Finite service for ordinary real, Karatsuba and declared direct-component returns.
 
 Slots are abstract opportunities, not target clocks. A descriptor front end
 offers one real or synthesized-zero packet per slot. Every nonzero packet
@@ -71,20 +71,35 @@ class Packet:
         return self.group, self.orbit, self.row
 
 
-def packets(groups, *, narrow, first_write=False):
+def packets(
+    groups, *, narrow, first_write=False, product_layout="karatsuba", karatsuba_sign=1
+):
     if (
         type(narrow) is not bool
         or type(first_write) is not bool
         or not groups
         or not groups[0]
+        or product_layout not in ("karatsuba", "packed-components-v1")
+        or type(karatsuba_sign) is not int
+        or karatsuba_sign not in (-1, 1)
     ):
         raise ValueError("nonempty declared groups and explicit format required")
     geometry = tuple(len(orbit) for orbit in groups[0])
-    if any(pieces not in (1, 3) for pieces in geometry):
-        raise ValueError("one real or three Karatsuba pieces required")
+    allowed = (1, 3) if product_layout == "karatsuba" else (1, 2, 3)
+    if any(len(orbit) not in allowed for group in groups for orbit in group):
+        raise ValueError(
+            "one real, three Karatsuba or explicitly declared two components required"
+        )
+    # Physical piece counts may change with K. The logical coordinate planes
+    # and their K recurrence must remain identical in every group.
+    logical = tuple(1 if pieces == 1 else 2 for pieces in geometry)
     rows = len(groups[0][0][0])
     if rows < 1 or any(
-        tuple(len(orbit) for orbit in group) != geometry
+        (
+            tuple(len(orbit) for orbit in group) != geometry
+            if product_layout == "karatsuba"
+            else tuple(1 if len(orbit) == 1 else 2 for orbit in group) != logical
+        )
         or any(
             len(piece) != rows or any(type(v) is not bool for v in piece)
             for orbit in group
@@ -123,6 +138,8 @@ def packets(groups, *, narrow, first_write=False):
                 target = plane
                 if len(orbit) == 1:
                     stages = update
+                elif len(orbit) == 2:
+                    stages, target = update, plane + phase
                 elif phase == 0:
                     stages, target = ("save-a",), None
                 elif phase == 1:
@@ -130,9 +147,9 @@ def packets(groups, *, narrow, first_write=False):
                 else:
                     stages = (
                         "read-a-release",
-                        "subtract-a",
+                        "subtract-a" if karatsuba_sign == 1 else "reverse-subtract-a",
                         "read-b-release",
-                        "subtract-b",
+                        "subtract-b" if karatsuba_sign == 1 else "add-b",
                     ) + update
                     target = plane + 1
                 for row, issued in enumerate(support):
@@ -175,6 +192,8 @@ def simulate(
     *,
     trace=False,
     initialization="explicit-zero",
+    product_layout="karatsuba",
+    karatsuba_sign=1,
 ):
     if (
         format not in ("fp32", "fp16", "bf16")
@@ -188,7 +207,11 @@ def simulate(
         )
     first_write = initialization == "first-write"
     jobs, rows, planes = packets(
-        groups, narrow=format != "fp32", first_write=first_write
+        groups,
+        narrow=format != "fp32",
+        first_write=first_write,
+        product_layout=product_layout,
+        karatsuba_sign=karatsuba_sign,
     )
     prefix, ready, locks, versions = {}, set(), {}, Counter()
     queue, history, work = [], [], Counter()
@@ -296,6 +319,8 @@ def simulate(
             "real",
             "subtract-a",
             "subtract-b",
+            "reverse-subtract-a",
+            "add-b",
             "source-scale",
             "weight-scale",
             "state-add",
@@ -304,7 +329,7 @@ def simulate(
     zero_operations = work["zero-test"] + work["zero-select"]
     if contract.zero_vectors is None:
         arithmetic += zero_operations
-    return dict(
+    result = dict(
         outputs=outputs,
         rows=rows,
         groups=len(groups),
@@ -328,7 +353,13 @@ def simulate(
         )
         * 512,
         prefix_write_bytes=(work["save-a"] + work["save-b"]) * 512,
-        prefix_arena_bytes=2 * rows * 512,
+        prefix_arena_bytes=2
+        * rows
+        * 512
+        * int(
+            product_layout == "karatsuba"
+            or any(len(orbit) == 3 for group in groups for orbit in group)
+        ),
         fifo_raw_bytes=contract.queue_packets * 512,
         inflight_state_register_bytes=contract.queue_packets * 512,
         descriptor_reservation_bytes=contract.queue_packets * 64,
@@ -345,3 +376,9 @@ def simulate(
         work=dict(work),
         trace=history,
     )
+    if product_layout != "karatsuba" or karatsuba_sign != 1:
+        result.update(product_layout=product_layout, karatsuba_sign=karatsuba_sign)
+    if product_layout != "karatsuba":
+        selected = sum(len(orbit) == 2 for group in groups for orbit in group)
+        result["packed_mode_descriptor_bytes"] = 64 * ceil(16 * selected / 64)
+    return result
