@@ -41,6 +41,16 @@ def test_all_masks_reconstruct_wide_coordinate_roles_without_more_returns(
         for role in expected:
             np.testing.assert_array_equal(actual[role], expected[role])
         assert len(packets) == COUNTS[mode, outlier, mask] <= mask.bit_count()
+        count = mask.bit_count()
+        isolated = int(bool(mask & (1 << outlier)))
+        closed_form = (
+            count
+            if mode == 0
+            else min(count, 2)
+            if mode == 1
+            else isolated + min(count - isolated, 2)
+        )
+        assert len(packets) == closed_form
 
 
 def test_single_middle_coordinate_is_one_signed_fanout_not_two_returns():
