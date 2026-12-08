@@ -1,0 +1,126 @@
+{
+  "status": "complete",
+  "statistical_payloads": 5,
+  "decoded_payload_bytes": 2184633,
+  "historical_source_hash_checks": 24,
+  "prototype_hash_checks": 3,
+  "matching_public_and_earlier_scenarios": 6,
+  "complete_inventory_audit_count": 432,
+  "scoped_regression_tests": 1549,
+  "main_delta": {
+    "cohort_context_visits": -1016,
+    "pe_program_events": -1016,
+    "pe_program_useful_code_bytes": 6619136,
+    "pe_program_padded_code_bytes": -33292288,
+    "context_scale_delivery_bytes": -520192,
+    "backing_fetch_events": -1016,
+    "backing_fetch_useful_code_bytes": 6619136,
+    "backing_fetch_scale_bytes": -520192,
+    "backing_fetch_descriptor_bytes": -65024,
+    "backing_fill_padded_slot_bytes": -33877504,
+    "array_vectors": -61520,
+    "valid_macs": 1006960640,
+    "fixed_argument_capacity_bytes": -15749120,
+    "ordinary_fixed_return_capacity_bytes": -31498240,
+    "geometric_padding_product_slots": -3022848000
+  },
+  "array_only_geometric_padding_to_valid_cost_break_even": 0.33311653116531165,
+  "cohort_ranges": {
+    "baseline": [
+      1,
+      92
+    ],
+    "packed-keep-prefix": [
+      1,
+      92
+    ],
+    "packed-direct-components": [
+      1,
+      97
+    ]
+  },
+  "resources": [
+    {
+      "name": "packed-complex-products-tests-20261208",
+      "peak_bytes": 681119744,
+      "events": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0"
+      },
+      "host_minimum": 6080614400
+    },
+    {
+      "name": "packed-complex-storage-tests-20261208",
+      "peak_bytes": 295960576,
+      "events": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0"
+      },
+      "host_minimum": 6080536576
+    },
+    {
+      "name": "packed-complex-context-tests-v2-20261208",
+      "peak_bytes": 301481984,
+      "events": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0"
+      },
+      "host_minimum": 6079594496
+    },
+    {
+      "name": "packed-complex-storage-profile-20261208",
+      "peak_bytes": 331165696,
+      "events": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0"
+      },
+      "host_minimum": 6080180224
+    },
+    {
+      "name": "packed-complex-storage-audit-20261208",
+      "peak_bytes": 93388800,
+      "events": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0"
+      },
+      "host_minimum": 6080659456
+    },
+    {
+      "name": "packed-complex-regression-v2-20261208",
+      "peak_bytes": 1336270848,
+      "events": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0"
+      },
+      "host_minimum": 6081114112
+    }
+  ],
+  "limitations": [
+    "Earlier supplementary native pilot has its own2.685GB/soft-high-pressure log and is not included among these all-zero event clean-profile jobs. No new complete-network output or physical timing/energy validation.",
+    "The array-only coefficient ratio assumes equal per-category costs across representations, ignores other edges and content-dependent switching, and is not a measured energy threshold."
+  ]
+}
