@@ -119,6 +119,9 @@ an N tail. Four/eight engines reserve16,384 /32,768 bytes. Existing row scratch
 can be reused because updates and inverse execution do not overlap. The
 single-row host inventory above is not a physical-register budget for a
 multi-engine implementation; extra engines/ports must be charged separately.
+The capacity sweep reserves eight return packets, while these finite service
+witnesses use32. Their larger queues and register sets must be included in a
+joint admission calculation before combining service and largest-cohort results.
 
 Current FP16 headers select three finite shape/support witnesses. Every column
 retains the existing bounded update queue, prefix ownership, K versions and
