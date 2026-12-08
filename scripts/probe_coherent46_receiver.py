@@ -31,6 +31,7 @@ SOURCES = tuple(
             "ordered_column_inverse.py",
             "bf16_winograd_receiver.py",
             "coherent46_receiver.py",
+            "coherent_row_reconstruction.py",
             "coherent_pair_quantization.py",
             "complex_winograd.py",
             "f4_integer_receiver.py",

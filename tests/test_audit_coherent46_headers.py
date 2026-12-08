@@ -22,6 +22,7 @@ def sample(
     format=None,
     ordered=False,
     rowwise=False,
+    reconstruct=False,
 ):
     ordered = ordered or rowwise
     # Independent one-element geometry: 16 real coordinates and 10 conjugate pairs.
@@ -29,7 +30,7 @@ def sample(
     coordinates += [(i, 3) for i in (0, 1, 2, 5)]
     coordinates += [(3, j) for j in range(6)]
     coordinates.sort()
-    count = 46 if active else 0
+    count = (36 if reconstruct else 46) if active else 0
     work = dict(
         issued_vectors=count,
         fixed_return_vectors=count,
@@ -83,6 +84,9 @@ def sample(
                 issued_vectors_by_piece=[int(active)] * pieces,
             )
         )
+        if reconstruct and pieces == 3:
+            source[-1]["reconstructed_rows"] = [active]
+            panel[-1]["issued_vectors_by_piece"][2] = 0
     group = dict(
         channel_start=0,
         source_guard=guard,
@@ -109,6 +113,17 @@ def sample(
         coherent46_guards=dict(source=guard, weight="fixed-half"),
         calls=[call],
     )
+    if reconstruct:
+        case["complex_product_reconstruction"] = "equal-coded-rows"
+        work.update(
+            equality_scalar_comparisons=10,
+            equality_reduction_operations=0,
+            equality_candidate_rows=10 * active,
+            elided_third_vectors=10 * active,
+            peak_equality_flag_bytes=10,
+            peak_equality_comparison_temporary_bytes=1,
+            integer_recombine_scalar_additions=30 - 10 * active,
+        )
     if format is not None:
         width = 4 if format == "fp32" else 2
         planes = 12 if ordered else 36
