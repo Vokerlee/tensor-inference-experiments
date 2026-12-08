@@ -1,5 +1,19 @@
 # DC-AE decoder in SANA-Sprint0.6B
 
+[Current inverse-axis scale sharing in complete cropped forwards](../../reports/2026-12-08-axis-decoder.md)
+modifies twelve ordinary convolutions at128px on one existing latent crop.
+They cover50.4724% of dense3x3-convolution MACs, not total model energy. Native
+repeats match the historical reference exactly. All four fixed sharing-group
+controls, both axes, per-layer statistics and43/48 exact routing flips are
+preserved. Freezing Boolean routing alone does not remove final arithmetic
+discrepancy. No output arrays or new model downloads are added.
+
+[Isolated-coordinate source grids](../../reports/2026-12-08-three-plus-one-sources.md)
+recover much of the source reconstruction quality of independent scales on48
+frozen operators. Dynamically choosing the isolated index improves source SSE
+only0.24–0.35% over the best observed fixed index. This remains a source-only
+screen; inverse execution, whole-network quality and hardware costs are open.
+
 Actual [decoder-only loading and full-resolution native replay](../../reports/2026-12-08-sana-decoded-quality.md)
 confirm the 159,223,171-parameter/318,446,342-byte BF16 footprint below. Encoder
 parameters remain meta and the denoiser is released before decoding. This
