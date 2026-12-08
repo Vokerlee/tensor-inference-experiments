@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/isolated-weight-grid-resource-20261208/report.json",
+      "archive": "results/isolated-weight-grid-resource-20261208/report.json.gz",
+      "archive_sha256": "86f6cbb65edd5b583ab08051a865e1e157a23119a2cf2dd7201c273434487cf1",
+      "archive_bytes": 189,
+      "source_sha256": "2db60f8865bfd30fb1b6134bf76ebf02d89da546882cf4621f0af34cd16dc1fc",
+      "payload_sha256": "2db60f8865bfd30fb1b6134bf76ebf02d89da546882cf4621f0af34cd16dc1fc",
+      "source_bytes": 253,
+      "payload_bytes": 253,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/isolated-weight-grid-screen-20261208/report.json",
+      "archive": "results/isolated-weight-grid-screen-20261208/report.json.gz",
+      "archive_sha256": "89ac0e822c61a4132f0cf110f25014b2b250ad7a78668924df7ff84680590815",
+      "archive_bytes": 55601,
+      "source_sha256": "56370f0d9dc15c227ed4a77aae9dbd444eb311bea163b055efea3c1023a840c1",
+      "payload_sha256": "56370f0d9dc15c227ed4a77aae9dbd444eb311bea163b055efea3c1023a840c1",
+      "source_bytes": 356034,
+      "payload_bytes": 356034,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "5255716fff7985a53e09f9f6b627022855046368",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
