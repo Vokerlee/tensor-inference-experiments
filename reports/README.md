@@ -92,3 +92,8 @@
 - [Packed complex products and common budgets](2026-12-08-packed-complex-products.md):
   exact native two-dot control, complete source-derived inventories, increased
   valid arithmetic and a conditional energy boundary without a new full-forward claim.
+
+- [Executed packed-component receiver](2026-12-08-packed-components-receiver.md):
+  exclusive weight banks and one shared source preserve all current decoder words
+  while reducing fixed issues by 9.62%; increased valid work and useful requested
+  weight payload remain explicit. Finite service and energy are separate gates.

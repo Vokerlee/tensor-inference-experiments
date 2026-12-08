@@ -1,5 +1,12 @@
 # DC-AE decoder in SANA-Sprint0.6B
 
+[Exclusive packed-component execution](../../reports/2026-12-08-packed-components-receiver.md)
+preserves all 24 layer input/output paths, final output words and canonical
+activation-code/scale rows on the existing 128 px crop. Array/return vectors
+fall 639,216 to 577,696 (9.62%), but valid MAC slots and useful requested weight
+payload increase. This is a fixed-width execution control with unchanged range
+observers, not a new quality, physical energy or timing result.
+
 [Local pre-return aggregation](../../reports/2026-12-08-pre-return-execution.md)
 preserves the finer-weight result on48 frozen operators and complete128px
 decoders in both orientations. Ordinary array work remains892,928 vectors,

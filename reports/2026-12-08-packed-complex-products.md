@@ -1,5 +1,10 @@
 # Packed complex products: fewer fixed issues, more valid arithmetic
 
+This report records the primitive and projection stage. A subsequent
+[executed receiver gate](2026-12-08-packed-components-receiver.md) now checks the
+complete current decoder; the larger-cohort storage/event projections below
+remain distinct from that fixed-R16 execution and from physical hardware.
+
 A standard real embedding is a stronger fixed-width control for short complex
 K groups. Two packed K<=256 integer dots replace three short Karatsuba dots
 without changing component codes or integer results. Complete source-header
