@@ -13,7 +13,7 @@ from array_evidence_audit import digest
 from audit_coherent46_headers import audit
 
 
-def sample(directory, *, active=False, sum_aware=False, mutation=None):
+def sample(directory, *, active=False, sum_aware=False, mutation=None, format=None):
     # Independent one-element geometry: 16 real coordinates and 10 conjugate pairs.
     coordinates = [(i, j) for i in (0, 1, 2, 5) for j in (0, 1, 2, 5)]
     coordinates += [(i, 3) for i in (0, 1, 2, 5)]
@@ -99,7 +99,50 @@ def sample(directory, *, active=False, sum_aware=False, mutation=None):
         coherent46_guards=dict(source=guard, weight="fixed-half"),
         calls=[call],
     )
-    if mutation == "missing":
+    if format is not None:
+        width = 4 if format == "fp32" else 2
+        owned = {"fp32": 148, "fp16": 76, "bf16": 80}[format]
+        case.update(
+            coordinate_state_format=format, coordinate_inverse_layout="packed-column"
+        )
+        work.update(
+            peak_complex_coordinate_bytes=0,
+            peak_complex_spatial_bytes=0,
+            peak_inverse_intermediate_bytes=0,
+            peak_coordinate_accumulator_bytes=36 * width,
+            peak_coordinate_owned_bytes=owned,
+            peak_inverse_column_bytes=48,
+            peak_inverse_vertical_bytes=96,
+            peak_internal_result_workspace_bytes=owned + 160,
+            retained_plane_bytes=36 * width + 64,
+            scalar_scale_multiplies=72,
+            scalar_complex_accumulations=0,
+            conjugate_scalar_assignments=0,
+            conjugate_scalar_negations=0,
+            coordinate_state_read_bytes=72 * width,
+            coordinate_state_write_bytes=36 * width,
+            coordinate_state_initialization_bytes=36 * width,
+            coordinate_state_to_fp32_values=72 * int(format != "fp32"),
+            coordinate_fp32_to_state_values=36 * int(format != "fp32"),
+            coordinate_state_admission_values=36 * int(format != "fp32"),
+            packed_inverse_scalar_additions=140,
+            packed_inverse_scalar_assignments=40,
+            packed_inverse_scalar_negations=1,
+        )
+    if mutation in (
+        "coordinate_state_read_bytes",
+        "coordinate_state_initialization_bytes",
+        "coordinate_fp32_to_state_values",
+        "peak_inverse_vertical_bytes",
+        "peak_internal_result_workspace_bytes",
+        "packed_inverse_scalar_additions",
+    ):
+        work[mutation] -= 1
+    elif mutation == "format":
+        case["coordinate_state_format"] = "int16"
+    elif mutation == "wide-copy":
+        work["peak_complex_coordinate_bytes"] = 288
+    elif mutation == "missing":
         records.clear()
     elif mutation == "duplicate":
         records.append(deepcopy(records[0]))
@@ -183,3 +226,29 @@ def test_compressed_report_reads_its_existing_header_without_restoring_copies(tm
     assert result["cases"] == expected["cases"]
     assert result["headers_sha256"] == expected["headers_sha256"]
     assert result["report_sha256"] == digest(compressed)
+
+
+@pytest.mark.parametrize("format", ["fp32", "fp16", "bf16"])
+@pytest.mark.parametrize("active", [False, True])
+def test_packed_typed_arrays_and_all_raw_returns_are_charged(tmp_path, format, active):
+    assert audit(sample(tmp_path, active=active, format=format))["cases"]["coherent"][
+        "totals"
+    ]["array_vectors"] == (46 if active else 0)
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "coordinate_state_read_bytes",
+        "coordinate_state_initialization_bytes",
+        "coordinate_fp32_to_state_values",
+        "peak_inverse_vertical_bytes",
+        "peak_internal_result_workspace_bytes",
+        "packed_inverse_scalar_additions",
+        "format",
+        "wide-copy",
+    ],
+)
+def test_packed_state_cannot_hide_work_or_materialization(tmp_path, mutation):
+    with pytest.raises(ValueError):
+        audit(sample(tmp_path, format="fp16", mutation=mutation))
