@@ -7,6 +7,7 @@ import torch.nn.functional as functional
 
 from array_evidence_audit import array_identity
 from axis_batch_receiver import prepare, replay
+from bf16_winograd_receiver import PEAK_FIELDS as BF16_PEAK_FIELDS
 
 
 @torch.inference_mode()
@@ -59,7 +60,7 @@ def convolution(
             forced_flags=None if forced is None else forced(first, current),
         )
         for field, value in result.work.items():
-            if field in (
+            if field in BF16_PEAK_FIELDS or field in (
                 "prepared_bank_payload_bytes",
                 "retained_plane_bytes",
                 "main_planes",
