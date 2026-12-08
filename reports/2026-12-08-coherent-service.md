@@ -107,6 +107,17 @@ bounds. Its finite dependency graph, local register-file ports and spatial
 stores are not scheduled. Consequently initialization, update schedules and
 inverse bounds must not be added and presented as measured whole-layer latency.
 
+## Numerical stage-order check
+
+The scheduled stages were also executed numerically against an independent
+serial Torch recurrence. Six format/resource combinations cover FP32, FP16,
+BF16, shared/separate conversion, three K groups, missing real products and
+half underflow. Final words match exactly, including signed zeros. Incoming
+raw returns are already integer-valued FP32; their bounded recombination needs
+no uncharged integer-to-float conversion. The check validates this update
+schedule's ordering and arithmetic contract, not physical pipeline latency or
+an implemented inverse schedule.
+
 ## Support-proven zero updates
 
 For independently returned products A, B and C, the real component A-B is
@@ -144,7 +155,9 @@ and producer interfaces; their timing must not be transferred to another system.
 [The lossless capsule](statistics/2026-12-08-coherent-service) preserves complete
 resource demands, all72 finite witnesses, every layer's zero-update opportunity
 and bounded host resources. The1,104-test scoped regression passes with two
-existing dependency warnings. Jobs use3GiB maximum,2.5GiB memory-high, no swap,
+existing dependency warnings. A [numerical-stage supplement](statistics/2026-12-08-coherent-service-arithmetic)
+preserves43 targeted tests, including the six new numerical cases. Jobs use3GiB
+maximum,2.5GiB memory-high, no swap,
 two CPUs and a live host-space guard; recorded limit events are zero. No model,
 activation, image or output-array archive is added.
 
