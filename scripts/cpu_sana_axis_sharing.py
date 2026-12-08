@@ -9,6 +9,7 @@ from array_evidence_audit import array_identity
 from axis_batch_receiver import prepare, replay
 from bf16_winograd_receiver import PEAK_FIELDS as BF16_PEAK_FIELDS
 from f4_integer_receiver import PEAK_FIELDS as F4_PEAK_FIELDS
+from coherent46_receiver import PEAK_FIELDS as COHERENT_PEAK_FIELDS
 
 
 @torch.inference_mode()
@@ -62,7 +63,8 @@ def convolution(
         )
         for field, value in result.work.items():
             if (
-                field in F4_PEAK_FIELDS
+                field in COHERENT_PEAK_FIELDS
+                or field in F4_PEAK_FIELDS
                 or field in BF16_PEAK_FIELDS
                 or field
                 in (

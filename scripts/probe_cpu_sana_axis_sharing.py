@@ -22,6 +22,7 @@ import torch
 from array_evidence_audit import array_identity, digest
 from axis_decision_replay import DecisionReplay
 from cpu_sana_axis_sharing import modified
+from coherent46_receiver import prepare as prepare_coherent, replay as replay_coherent
 from f4_integer_receiver import prepare as prepare_f4, replay as replay_f4
 from bf16_winograd_receiver import prepare as prepare_bf16, replay as replay_bf16
 from cpu_sana_decoder import load_decoder
@@ -70,6 +71,12 @@ PACKED_CASES["packed-isolated-weight-fixed1"] = (
     "isolate-fixed1",
     "isolated-weight-fixed1",
 )
+COHERENT_CASES = {
+    "coherent46-fixed": ("fixed-half", "fixed-half"),
+    "coherent46-source-sum": ("sum-aware", "fixed-half"),
+    "coherent46-weight-sum": ("fixed-half", "sum-aware"),
+    "coherent46-both-sum": ("sum-aware", "sum-aware"),
+}
 F4_CASES = {f"int8-{method}": method for method in ("classic-f4", "quadratic-f4")}
 BF16_CASES = {f"bf16-{method}": method for method in ("f2", "f4", "one-axis")}
 PRE_RETURN_CASE = "pre-return-isolated-weight-fixed1"
@@ -82,6 +89,9 @@ SOURCES = tuple(
         (
             Path(__file__).name,
             "cpu_sana_axis_sharing.py",
+            "coherent46_receiver.py",
+            "coherent_pair_quantization.py",
+            "complex_winograd.py",
             "bf16_winograd_receiver.py",
             "f4_integer_receiver.py",
             "quadratic_winograd.py",
@@ -139,6 +149,7 @@ def main():
         choices=tuple(
             dict.fromkeys(
                 (
+                    *COHERENT_CASES,
                     *F4_CASES,
                     *BF16_CASES,
                     *CASES,
@@ -255,7 +266,14 @@ def main():
     ):
         for label in args.cases:
             policy_options = {}
-            if label in F4_CASES:
+            if label in COHERENT_CASES:
+                source_guard, weight_guard = COHERENT_CASES[label]
+                mode, combine = "coherent46", False
+                policy_options = dict(
+                    prepare_policy=partial(prepare_coherent, weight_guard=weight_guard),
+                    run_policy=partial(replay_coherent, source_guard=source_guard),
+                )
+            elif label in F4_CASES:
                 mode, combine = "f4-int8", False
                 policy_options = dict(
                     prepare_policy=partial(prepare_f4, method=F4_CASES[label]),
@@ -302,6 +320,12 @@ def main():
             case = dict(
                 case=label, mode=mode, precombine=combine, status="running", calls=[]
             )
+            if label in COHERENT_CASES:
+                case["coherent46_guards"] = dict(
+                    source=source_guard, weight=weight_guard
+                )
+                case["retirement_layout"] = "complex-coordinate-sum-before-inverse"
+                case["prepared_weight_grid"] = "coherent-complex-int8"
             if label in F4_CASES:
                 case["f4_integer_method"] = F4_CASES[label]
                 case["retirement_layout"] = "coordinate-sum-before-inverse"
