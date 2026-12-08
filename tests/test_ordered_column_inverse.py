@@ -15,8 +15,9 @@ from packed_complex_inverse import inverse
 
 @pytest.mark.parametrize("format", ["fp32", "fp16", "bf16"])
 @pytest.mark.parametrize("regions,outputs", [(1, 7), (17, 7), (53, 128)])
+@pytest.mark.parametrize("rowwise", [False, True])
 def test_recurrent_state_preserves_inverse_words_and_releases_columns(
-    format, regions, outputs
+    format, regions, outputs, rowwise
 ):
     rng = np.random.default_rng(regions + outputs)
     # Generate contributions once; each coordinate sees the same K order.
@@ -30,7 +31,7 @@ def test_recurrent_state_preserves_inverse_words_and_releases_columns(
             state.add(plane, value)
     state.words[0, 0, 0] = np.uint16(0x8000) if format == "bf16" else -0.0
     expected, old_sizes = inverse(state)
-    streamed = OrderedColumnInverse(regions, outputs, format)
+    streamed = OrderedColumnInverse(regions, outputs, format, rowwise=rowwise)
     for column in COLUMNS:
         streamed.begin(column)
         planes = column_planes(column)
@@ -58,21 +59,28 @@ def test_recurrent_state_preserves_inverse_words_and_releases_columns(
         },
     }
     factor = {"fp32": 148, "fp16": 124, "bf16": 128}[format]
-    assert sizes["peak_internal_result_workspace_bytes"] == factor * regions * outputs
+    expected_peak = factor * regions * outputs
+    if rowwise:
+        expected_peak -= 32 * (regions - 1) * outputs
+    assert sizes["peak_internal_result_workspace_bytes"] == expected_peak
     assert sizes["peak_inverse_column_bytes"] == 0
-    assert sizes["peak_inverse_vertical_bytes"] == 32 * regions * outputs
+    assert (
+        sizes["peak_inverse_vertical_bytes"]
+        == 32 * (1 if rowwise else regions) * outputs
+    )
     assert sizes["peak_coordinate_accumulator_bytes"] == (
         12 * (4 if format == "fp32" else 2) * regions * outputs
     )
 
 
-def test_all_real_coordinate_basis_vectors_and_schedule_guards():
+@pytest.mark.parametrize("rowwise", [False, True])
+def test_all_real_coordinate_basis_vectors_and_schedule_guards(rowwise):
     # Each region is a different basis vector; no unconstrained complex input.
     state = CoordinateState(36, 36, 1, "fp32")
     for plane in range(36):
         state.words[plane, plane, 0] = 1
     expected, _ = inverse(state)
-    streamed = OrderedColumnInverse(36, 1, "fp32")
+    streamed = OrderedColumnInverse(36, 1, "fp32", rowwise=rowwise)
     with pytest.raises(ValueError):
         streamed.result()
     with pytest.raises(ValueError):
@@ -97,3 +105,37 @@ def test_all_real_coordinate_basis_vectors_and_schedule_guards():
         column_planes(4)
     with pytest.raises(ValueError):
         OrderedColumnInverse(0, 1, "fp32")
+
+
+def test_rowwise_inverse_never_loads_full_planes_or_allocates_a_wide_column(
+    monkeypatch,
+):
+    rows, outputs = 17, 7
+    inverse = OrderedColumnInverse(rows, outputs, "fp16", rowwise=True)
+    original_empty, original_row_load = np.empty, CoordinateState.load_row
+    shapes, reads = [], []
+
+    def empty(shape, *args, **kwargs):
+        shapes.append(shape)
+        return original_empty(shape, *args, **kwargs)
+
+    def row_load(state, plane, row, target):
+        assert target.shape == (outputs,) and np.shares_memory(target, state.scratch)
+        reads.append((plane, row))
+        return original_row_load(state, plane, row, target)
+
+    def full_load(*args):
+        raise AssertionError("row-wise inverse loaded a full coordinate plane")
+
+    monkeypatch.setattr(np, "empty", empty)
+    monkeypatch.setattr(CoordinateState, "load_row", row_load)
+    monkeypatch.setattr(CoordinateState, "load", full_load)
+    for column in COLUMNS:
+        inverse.begin(column)
+        inverse.finish()
+    assert len(reads) == 36 * rows
+    assert shapes == [
+        shape
+        for components in (4, 4, 4, 8, 4)
+        for shape in ((rows, outputs), (components, outputs))
+    ]

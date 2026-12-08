@@ -36,15 +36,107 @@ def column_orbits(column):
     return tuple(orbit for orbit in ORBITS if LAYOUT[orbit[:2]][0] in planes)
 
 
+def _accumulate(column, vertical, spatial, scratch, load_plane):
+    """One literal opcode graph shared by full-cohort and single-row views."""
+    components = len(vertical)
+    initialized = [False] * components
+    additions = copies = signs = 0
+
+    def consume(slot, sign):
+        nonlocal additions, copies, signs
+        if initialized[slot]:
+            operation = np.add if sign == 1 else np.subtract
+            operation(vertical[slot], scratch, out=vertical[slot])
+            additions += 1
+        elif sign == 1:
+            np.copyto(vertical[slot], scratch)
+            copies += 1
+        else:
+            np.negative(scratch, out=vertical[slot])
+            signs += 1
+        initialized[slot] = True
+
+    def load(plane, sign=1):
+        nonlocal signs
+        load_plane(plane, scratch)
+        if sign == -1:
+            np.negative(scratch, out=scratch)
+            signs += 1
+
+    if column != 3:
+        sources = [(LAYOUT[i, column][0], 1) for i in (0, 1, 2)]
+        real, imag, sign = LAYOUT[3, column]
+        sources += [(real, 1), (imag, sign), (LAYOUT[5, column][0], 1)]
+        for source, (plane, sign) in enumerate(sources):
+            load(plane, sign)
+            for row, terms in enumerate(REAL_ROWS):
+                for index, coefficient in terms:
+                    if index == source:
+                        consume(row, coefficient)
+    else:
+        for i in range(6):
+            real, imag, conjugate = LAYOUT[i, column]
+            for component, plane in enumerate((real, imag)):
+                load(plane, conjugate if component == 1 else 1)
+                for row, terms in enumerate(COMPLEX_ROWS):
+                    for source, a, b in terms:
+                        if source != i:
+                            continue
+                        for output in (0, 1):
+                            needed = output if a else 1 - output
+                            if component == needed:
+                                consume(
+                                    2 * row + output,
+                                    a or (-b if output == 0 else b),
+                                )
+    assert all(initialized)
+    if column == 0:
+        np.copyto(spatial[:, 0], vertical)
+        copies += 4
+    elif column == 1:
+        np.add(spatial[:, 0], vertical, out=spatial[:, 0])
+        additions += 4
+        for j in (1, 2, 3):
+            np.copyto(spatial[:, j], vertical)
+            copies += 4
+    elif column == 2:
+        for j, sign in enumerate((1, -1, 1, -1)):
+            operation = np.add if sign == 1 else np.subtract
+            operation(spatial[:, j], vertical, out=spatial[:, j])
+            additions += 4
+    elif column == 3:
+        for j, (component, sign) in enumerate(((0, 1), (1, -1), (0, -1), (1, 1))):
+            operation = np.add if sign == 1 else np.subtract
+            # TWO literal operations preserve the reference rounding points.
+            for _ in range(2):
+                operation(
+                    spatial[:, j],
+                    vertical[component::2],
+                    out=spatial[:, j],
+                )
+                additions += 4
+    else:
+        np.add(spatial[:, 3], vertical, out=spatial[:, 3])
+        additions += 4
+    return dict(
+        packed_inverse_scalar_additions=additions * scratch.size,
+        packed_inverse_scalar_assignments=copies * scratch.size,
+        packed_inverse_scalar_negations=signs * scratch.size,
+    )
+
+
 class OrderedColumnInverse:
     """Explicit begin/add/finish lifetime; only one typed column can be live."""
 
-    def __init__(self, regions, outputs, format):
-        if format not in FORMATS or any(
-            type(v) is not int or v < 1 for v in (regions, outputs)
+    def __init__(self, regions, outputs, format, *, rowwise=False):
+        if (
+            type(rowwise) is not bool
+            or format not in FORMATS
+            or any(type(v) is not int or v < 1 for v in (regions, outputs))
         ):
             raise ValueError("positive state geometry and explicit format required")
         self.regions, self.outputs, self.format = regions, outputs, format
+        self.rowwise = rowwise
         self.spatial = np.empty((4, 4, regions, outputs), np.float32)
         self.active = None
         self.position = 0
@@ -81,87 +173,28 @@ class OrderedColumnInverse:
             raise ValueError("an active column is required")
         column, state = COLUMNS[self.position], self.active
         components = 8 if column == 3 else 4
-        vertical = np.empty((components, self.regions, self.outputs), np.float32)
-        initialized = [False] * components
-        additions = copies = signs = 0
+        shape = (self.outputs,) if self.rowwise else (self.regions, self.outputs)
+        vertical = np.empty((components, *shape), np.float32)
+        counts = dict(
+            packed_inverse_scalar_additions=0,
+            packed_inverse_scalar_assignments=0,
+            packed_inverse_scalar_negations=0,
+        )
+        for row in range(self.regions) if self.rowwise else (None,):
+            scratch = state.scratch if row is None else state.scratch[row]
+            spatial = self.spatial if row is None else self.spatial[:, :, row]
 
-        def consume(slot, sign):
-            nonlocal additions, copies, signs
-            if initialized[slot]:
-                operation = np.add if sign == 1 else np.subtract
-                operation(vertical[slot], state.scratch, out=vertical[slot])
-                additions += 1
-            elif sign == 1:
-                np.copyto(vertical[slot], state.scratch)
-                copies += 1
-            else:
-                np.negative(state.scratch, out=vertical[slot])
-                signs += 1
-            initialized[slot] = True
+            def load_plane(plane, target):
+                local = self.mapping[plane]
+                if row is None:
+                    state.load(local, target)
+                else:
+                    state.load_row(local, row, target)
 
-        def load(plane, sign=1):
-            nonlocal signs
-            state.load(self.mapping[plane], state.scratch)
-            if sign == -1:
-                np.negative(state.scratch, out=state.scratch)
-                signs += 1
-
-        if column != 3:
-            sources = [(LAYOUT[i, column][0], 1) for i in (0, 1, 2)]
-            real, imag, sign = LAYOUT[3, column]
-            sources += [(real, 1), (imag, sign), (LAYOUT[5, column][0], 1)]
-            for source, (plane, sign) in enumerate(sources):
-                load(plane, sign)
-                for row, terms in enumerate(REAL_ROWS):
-                    for index, coefficient in terms:
-                        if index == source:
-                            consume(row, coefficient)
-        else:
-            for i in range(6):
-                real, imag, conjugate = LAYOUT[i, column]
-                for component, plane in enumerate((real, imag)):
-                    load(plane, conjugate if component == 1 else 1)
-                    for row, terms in enumerate(COMPLEX_ROWS):
-                        for source, a, b in terms:
-                            if source != i:
-                                continue
-                            for output in (0, 1):
-                                needed = output if a else 1 - output
-                                if component == needed:
-                                    consume(
-                                        2 * row + output,
-                                        a or (-b if output == 0 else b),
-                                    )
-        assert all(initialized)
-        if column == 0:
-            np.copyto(self.spatial[:, 0], vertical)
-            copies += 4
-        elif column == 1:
-            np.add(self.spatial[:, 0], vertical, out=self.spatial[:, 0])
-            additions += 4
-            for j in (1, 2, 3):
-                np.copyto(self.spatial[:, j], vertical)
-                copies += 4
-        elif column == 2:
-            for j, sign in enumerate((1, -1, 1, -1)):
-                operation = np.add if sign == 1 else np.subtract
-                operation(self.spatial[:, j], vertical, out=self.spatial[:, j])
-                additions += 4
-        elif column == 3:
-            for j, (component, sign) in enumerate(((0, 1), (1, -1), (0, -1), (1, 1))):
-                operation = np.add if sign == 1 else np.subtract
-                # TWO literal operations preserve the reference rounding points.
-                for _ in range(2):
-                    operation(
-                        self.spatial[:, j],
-                        vertical[component::2],
-                        out=self.spatial[:, j],
-                    )
-                    additions += 4
-        else:
-            np.add(self.spatial[:, 3], vertical, out=self.spatial[:, 3])
-            additions += 4
-        area = self.regions * self.outputs
+            for key, value in _accumulate(
+                column, vertical, spatial, scratch, load_plane
+            ).items():
+                counts[key] += value
         sizes = dict(
             peak_coordinate_accumulator_bytes=state.words.nbytes,
             peak_coordinate_owned_bytes=state.owned_bytes,
@@ -173,15 +206,9 @@ class OrderedColumnInverse:
         )
         for key, value in sizes.items():
             self.sizes[key] = max(self.sizes[key], value)
-        counts = dict(
-            packed_inverse_scalar_additions=additions * area,
-            packed_inverse_scalar_assignments=copies * area,
-            packed_inverse_scalar_negations=signs * area,
-            **state.work,
-        )
-        for key, value in counts.items():
+        for key, value in {**counts, **state.work}.items():
             self.work[key] = self.work.get(key, 0) + value
-        # No column state or vertical view escapes this method.
+        # No column state or scratch/spatial/vertical view escapes this method.
         self.active = None
         self.mapping = None
         self.position += 1
