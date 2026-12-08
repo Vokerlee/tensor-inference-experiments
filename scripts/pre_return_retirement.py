@@ -209,6 +209,8 @@ class RoleRetirement:
             self.spatial[m, :, y, x] = 0
             self.zero_fills += self.outputs
             self.live[m, y, x] = True
+        if not np.isfinite(self.spatial).all():
+            raise ValueError("spatial accumulation exceeded finite FP32")
         return self.spatial
 
     def report(self):
