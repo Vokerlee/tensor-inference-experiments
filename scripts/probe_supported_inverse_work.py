@@ -49,6 +49,7 @@ def run(source, details, receivers):
             record = json.loads(line)
             records.setdefault(record["operator"], []).append(record)
     result = {}
+    operator_plans = []
     for axis, path in receivers.items():
         receiver = load(path)
         totals = {}
@@ -107,6 +108,9 @@ def run(source, details, receivers):
                 for reuse, state in states.items():
                     key = name + ("/precombined" if reuse else "/sequential")
                     item = state.report()
+                    operator_plans.append(
+                        dict(operator=index, axis=axis, key=key, panels=panels, **item)
+                    )
                     total = totals.setdefault(key, {})
                     for field, value in item.items():
                         if field.endswith("vectors"):
@@ -149,6 +153,7 @@ def run(source, details, receivers):
         status="complete",
         axes=result,
         source_groups=sum(map(len, records.values())),
+        operator_plans=operator_plans,
         limitations=[
             "Known-zero structural action plan only. No signed-zero-preserving sparse inverse or precombined-scale arithmetic is executed by this screen.",
             "Saved policies inherit their old numerical evidence. Reuse-aware opportunities change admission: their source/output error has not been evaluated.",
