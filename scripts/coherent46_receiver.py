@@ -17,6 +17,7 @@ from coherent_pair_quantization import GUARDS, encode
 from complex_winograd import ORBITS, scheme
 from coordinate_state import FORMATS, CoordinateState
 from one_sided_post_precision import encode_limit
+from ordered_column_inverse import COLUMNS, OrderedColumnInverse, column_orbits
 from packed_complex_inverse import LAYOUT, inverse as packed_inverse
 from post_control_batch_dots import direct
 from producer_batch_receiver import Replay
@@ -73,6 +74,26 @@ def _encode(values, guard, real):
         )
     q = encode(values, guard)
     return q.codes, q.steps, q.work
+
+
+def execution_order(channels, inverse_layout):
+    """Actual consumer order, separate from canonical source-coverage headers.
+
+    Channel starts retain their K meaning. The column selector never replaces
+    a group identifier. The native receiving loop consumes this descriptor.
+    """
+    if (
+        type(channels) is not int
+        or channels < 1
+        or inverse_layout not in ("legacy", "packed-column", "ordered-column")
+    ):
+        raise ValueError("positive channels and a declared inverse layout required")
+    columns = COLUMNS if inverse_layout == "ordered-column" else (None,)
+    return tuple(
+        (column, first, ORBITS if column is None else column_orbits(column))
+        for column in columns
+        for first in range(0, channels, 256)
+    )
 
 
 @torch.inference_mode()
@@ -144,7 +165,7 @@ def replay(
         or precombine
         or forced_flags is not None
         or state_format not in FORMATS
-        or inverse_layout not in ("legacy", "packed-column")
+        or inverse_layout not in ("legacy", "packed-column", "ordered-column")
         or (inverse_layout == "legacy" and state_format != "fp32")
         or type(record_source_rows) is not bool
         or not _bf16_values(patches)
@@ -194,7 +215,8 @@ def replay(
         policy_matrix_products=0,
     )
     encoded, statistics = {}, []
-    packed = inverse_layout == "packed-column"
+    ordered = inverse_layout == "ordered-column"
+    packed = inverse_layout != "legacy"
     for first in range(0, channels, 256):
         group = {}
         record = dict(
@@ -239,14 +261,25 @@ def replay(
         n = min(128, prepared.outputs - panel)
         # Release the completed panel before allocating another arena.
         acc = state = result = None
-        if packed:
+        if ordered:
+            state = OrderedColumnInverse(regions, n, state_format)
+        elif packed:
             state = CoordinateState(36, regions, n, state_format)
         else:
             acc = np.zeros((6, 6, regions, n), np.complex64)
-        for group_index, (first, group) in enumerate(encoded.items()):
-            record = dict(panel_start=panel, orbits=[])
-            statistics[group_index]["panels"].append(record)
-            for i, j, pair in ORBITS:
+        panel_records = {}
+        for first, source_record in zip(encoded, statistics):
+            panel_records[first] = dict(panel_start=panel, orbits=[])
+            source_record["panels"].append(panel_records[first])
+        previous_column = None
+        for column, first, current_orbits in execution_order(channels, inverse_layout):
+            if ordered and column != previous_column:
+                if previous_column is not None:
+                    state.finish()
+                state.begin(column)
+                previous_column = column
+            group, record = encoded[first], panel_records[first]
+            for i, j, pair in current_orbits:
                 lhs, alpha = group[i, j]
                 rhs, beta = prepared.banks[first, panel, i, j]
                 dots = []
@@ -328,12 +361,21 @@ def replay(
                     )
                 )
         if packed:
-            result, sizes = packed_inverse(state)
-            sizes.update(
-                peak_coordinate_accumulator_bytes=state.words.nbytes,
-                peak_coordinate_owned_bytes=state.owned_bytes,
-                retained_plane_bytes=state.words.nbytes + result.nbytes,
-            )
+            if ordered:
+                state.finish()
+                result, sizes = state.result()
+                rank = {(i, j): index for index, (i, j, _) in enumerate(ORBITS)}
+                for record in panel_records.values():
+                    record["orbits"].sort(
+                        key=lambda item: rank[tuple(item["coordinate"])]
+                    )
+            else:
+                result, sizes = packed_inverse(state)
+                sizes.update(
+                    peak_coordinate_accumulator_bytes=state.words.nbytes,
+                    peak_coordinate_owned_bytes=state.owned_bytes,
+                    retained_plane_bytes=state.words.nbytes + result.nbytes,
+                )
             for key, value in state.work.items():
                 work[key] = work.get(key, 0) + value
             for key, value in sizes.items():
