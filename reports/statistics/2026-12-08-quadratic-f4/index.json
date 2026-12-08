@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/quadratic-f4-frozen-v2-20261208/dispatch-headers.jsonl.gz",
+      "archive": "results/quadratic-f4-frozen-v2-20261208/dispatch-headers.jsonl.gz",
+      "archive_sha256": "387d686291e4be71817e83227081361e3bc91bbf79c0d8bb564447a59f00472b",
+      "archive_bytes": 25026,
+      "source_sha256": "387d686291e4be71817e83227081361e3bc91bbf79c0d8bb564447a59f00472b",
+      "source_bytes": 25026,
+      "payload_sha256": "88cc14ee3ae1e65706adfb0426bb33e8c4c7f0455ae31be3d7ab518e91e147f9",
+      "payload_bytes": 837714,
+      "normalized_fields": [],
+      "source_format": "jsonl"
+    },
+    {
+      "source": "results/quadratic-f4-frozen-v2-20261208/report.json",
+      "archive": "results/quadratic-f4-frozen-v2-20261208/report.json.gz",
+      "archive_sha256": "60fd05a7e8d592d873c24dba3de29200ab847d52f35666dfef44c7ddfbdd831c",
+      "archive_bytes": 42394,
+      "source_sha256": "68b842634e97a50346d2a0190cd6a6117036bae864389b36d543c746b46ce09c",
+      "payload_sha256": "68b842634e97a50346d2a0190cd6a6117036bae864389b36d543c746b46ce09c",
+      "source_bytes": 308729,
+      "payload_bytes": 308729,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "1d78ebeaaeb2a391d9a983a3889f0dade0d949f8",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/quadratic-f4-full24-20261208/report.json",
+      "archive": "results/quadratic-f4-full24-20261208/report.json.gz",
+      "archive_sha256": "3eb0a1556b83df28a0b951a152d9e83040317dc045304b76e12023ad7e34a7d8",
+      "archive_bytes": 25986,
+      "source_sha256": "26f6eb1cb1c8019620aeebe3bdb497e3e2de3da21f3db82043c8c9f028a24877",
+      "payload_sha256": "26f6eb1cb1c8019620aeebe3bdb497e3e2de3da21f3db82043c8c9f028a24877",
+      "source_bytes": 320966,
+      "payload_bytes": 320966,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "4c829e63b7b41ce31e8209b53673fa71717b4def",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/quadratic-f4-full24-20261208/source-headers.jsonl.gz",
+      "archive": "results/quadratic-f4-full24-20261208/source-headers.jsonl.gz",
+      "archive_sha256": "f1cd2c473448c1f676467dd10458963ffec8ea7fd590f464c6fb5eeb0f721309",
+      "archive_bytes": 672301,
+      "source_sha256": "f1cd2c473448c1f676467dd10458963ffec8ea7fd590f464c6fb5eeb0f721309",
+      "source_bytes": 672301,
+      "payload_sha256": "54757d181d7f37deba462679be607c759bc3d525b6706bede0b02d4f2205fe9d",
+      "payload_bytes": 24168864,
+      "normalized_fields": [],
+      "source_format": "jsonl"
+    },
+    {
+      "source": "results/quadratic-f4-header-audit-20261208/report.json",
+      "archive": "results/quadratic-f4-header-audit-20261208/report.json.gz",
+      "archive_sha256": "4f990defe6dddba1b0f15e1eeaa33a998e5fd7001778e0a8ca10b7754b45c3b1",
+      "archive_bytes": 1450,
+      "source_sha256": "611ac27147bf3b74cc35537e04687e0f28a07545839613d2bf10b6d75f4ede13",
+      "payload_sha256": "611ac27147bf3b74cc35537e04687e0f28a07545839613d2bf10b6d75f4ede13",
+      "source_bytes": 18200,
+      "payload_bytes": 18200,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "487716d1a96d91d4d80cf9d926b73c50f443245a",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/quadratic-f4-int8-prototype-20261208/report.json",
+      "archive": "results/quadratic-f4-int8-prototype-20261208/report.json.gz",
+      "archive_sha256": "1e360ed29ddcd836cddeddb6bec53ffcd8d87a1d53cc4ced452e6c6ddb1b3529",
+      "archive_bytes": 34315,
+      "source_sha256": "126471bf8d0ea1485830971284d9a97e2992539b246348e8b023fe7c49863a67",
+      "payload_sha256": "126471bf8d0ea1485830971284d9a97e2992539b246348e8b023fe7c49863a67",
+      "source_bytes": 144056,
+      "payload_bytes": 144056,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/quadratic-f4-resource-comparison-20261208/report.json",
+      "archive": "results/quadratic-f4-resource-comparison-20261208/report.json.gz",
+      "archive_sha256": "c95ab0bc703115bbf739514e2a1d346ea0d671e8306fdde3d0d4736ec544fddd",
+      "archive_bytes": 3274,
+      "source_sha256": "b99c9fb7c40f851ae2725da4a89fd74a6e6ccdf0a1249429673c2e03d2977f4a",
+      "payload_sha256": "b99c9fb7c40f851ae2725da4a89fd74a6e6ccdf0a1249429673c2e03d2977f4a",
+      "source_bytes": 39026,
+      "payload_bytes": 39026,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "487716d1a96d91d4d80cf9d926b73c50f443245a",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/quadratic-f4-resources-20261208/report.json",
+      "archive": "results/quadratic-f4-resources-20261208/report.json.gz",
+      "archive_sha256": "58f836956497a21170f64444803d99ca0d676327852c5a6c98ffaefbd86d0cb9",
+      "archive_bytes": 567,
+      "source_sha256": "441a5d8995b81d270dde9ae907f7c8c70b3b3ed8344b3cde483d1cf233690cbc",
+      "payload_sha256": "441a5d8995b81d270dde9ae907f7c8c70b3b3ed8344b3cde483d1cf233690cbc",
+      "source_bytes": 4532,
+      "payload_bytes": 4532,
+      "normalized_fields": [],
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
