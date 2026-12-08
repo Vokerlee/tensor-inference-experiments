@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/partial-product-probe-gate-private-20261208/report.json",
+      "archive": "results/partial-product-probe-gate-private-20261208/report.json.gz",
+      "archive_sha256": "b0bbcfe3d24738f79258b46d9948094fa9e8404e8e2ee449e74e893df15f4ec5",
+      "archive_bytes": 1385953,
+      "source_sha256": "e07de22e8961bd39bc5a6c2769521357aa81505cd0a0b67d481330c719dcd7bf",
+      "payload_sha256": "e07de22e8961bd39bc5a6c2769521357aa81505cd0a0b67d481330c719dcd7bf",
+      "source_bytes": 7901505,
+      "payload_bytes": 7901505,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f3d13ba9e58e1a5d51ad7ec2852f63c4520680e1",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/pooled-probe-format-audit-private-20261208/report.json",
+      "archive": "results/pooled-probe-format-audit-private-20261208/report.json.gz",
+      "archive_sha256": "6df779896e19b61d448a121ee40ede1015d0dc333025e9e80efee18007a453c2",
+      "archive_bytes": 5569,
+      "source_sha256": "b617c62796c33b8e29190271ceb97688785629b05b581e6a42886cf7b4753421",
+      "payload_sha256": "b617c62796c33b8e29190271ceb97688785629b05b581e6a42886cf7b4753421",
+      "source_bytes": 134472,
+      "payload_bytes": 134472,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f3d13ba9e58e1a5d51ad7ec2852f63c4520680e1",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/shared-source-probe-audit-private-20261208/report.json",
+      "archive": "results/shared-source-probe-audit-private-20261208/report.json.gz",
+      "archive_sha256": "bb591de6cf3ebbe206d2c955fc8532c846319b4d1db64d5ab4eaf0c91aafdc61",
+      "archive_bytes": 126025,
+      "source_sha256": "663eae040fd7cbd492f11a2a7133e6508ea1dcd7a3bee5605fcfdf1622b67fea",
+      "payload_sha256": "663eae040fd7cbd492f11a2a7133e6508ea1dcd7a3bee5605fcfdf1622b67fea",
+      "source_bytes": 704286,
+      "payload_bytes": 704286,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f3d13ba9e58e1a5d51ad7ec2852f63c4520680e1",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/sixbit-partial-probe-private-20261208/report.json",
+      "archive": "results/sixbit-partial-probe-private-20261208/report.json.gz",
+      "archive_sha256": "e23394ffa5b00c0d50cf41b6da8b6c0546338896db6875b5b707197c8003dbdb",
+      "archive_bytes": 38627,
+      "source_sha256": "9fdaa05587b09ed57e402ebccf45d3ebae3335c87cbf13c447d7a7dd7d03ee81",
+      "payload_sha256": "9fdaa05587b09ed57e402ebccf45d3ebae3335c87cbf13c447d7a7dd7d03ee81",
+      "source_bytes": 215357,
+      "payload_bytes": 215357,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f3d13ba9e58e1a5d51ad7ec2852f63c4520680e1",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/sixbit-pooled-probe-private-20261208/report.json",
+      "archive": "results/sixbit-pooled-probe-private-20261208/report.json.gz",
+      "archive_sha256": "14c7ab007299c9bcc3800663c441a27b8a67adfea704563158b7ec93931ebf5b",
+      "archive_bytes": 55128,
+      "source_sha256": "926197d7223a4ae17579951a9957f63dc27c540e78640f4539fe3febfffff261",
+      "payload_sha256": "926197d7223a4ae17579951a9957f63dc27c540e78640f4539fe3febfffff261",
+      "source_bytes": 303734,
+      "payload_bytes": 303734,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f3d13ba9e58e1a5d51ad7ec2852f63c4520680e1",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
