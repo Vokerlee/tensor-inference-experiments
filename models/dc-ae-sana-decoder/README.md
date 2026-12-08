@@ -1664,3 +1664,7 @@ service opportunities are not chip timing or achieved energy improvements.
 ## First-contribution initialization control
 
 [First-write accumulation](../../reports/2026-12-08-first-write-control.md) preserves words, encodings and inverse arithmetic on48 old frozen operators across three state formats. Under explicit current-header consumer schedules, omitting payload initialization and the first state read reduces the92-region strict sum from15,514 to12,250 abstract opportunities after paying shared zero handling. A separate capacity1 zero unit is slower. These are frozen numerical and finite consumer controls, with512 extra predicate bytes and a control port, not a new current full-model forward, quantizer or chip-energy result.
+
+## Complex source equality and the signed baseline
+
+[Equal-row and fixed signed controls](../../reports/2026-12-08-coherent-equality.md) reduce656,880 to639,216 array vectors on the same complete24-layer128px decoder crop. All omissions occur in five resolution-increasing calls; ordinary calls gain none. Reconstruction preserves all original codes/scales, trajectories and final words, but costs18,227,520 comparisons plus reductions/flags. The known fixed difference form obtains the same vector/request counts through ordinary zero gating, without the extra detector, and measures49.943808dB versus49.516975dB pixel PSNR. This input supports the fixed signed form as a stronger comparator, with no universal quality or physical-energy conclusion.
