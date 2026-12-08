@@ -159,7 +159,7 @@ def maximum_cohort(method, channels, outputs, regions, slots, contract):
     return lower
 
 
-def ordered_references(contexts, cohort):
+def ordered_references(contexts, cohort, *, execution_keys=None):
     if not contexts or type(cohort) is not int or cohort < 1:
         raise ValueError("nonempty complete contexts and positive cohort required")
     regions = len(contexts[0].region_rows)
@@ -170,7 +170,14 @@ def ordered_references(contexts, cohort):
         raise ValueError(
             "unique ordered contexts with the same region coverage required"
         )
-    order = sorted(range(len(contexts)), key=lambda index: keys[index])
+    if execution_keys is None:
+        order = sorted(range(len(contexts)), key=lambda index: keys[index])
+    else:
+        execution_keys = tuple(execution_keys)
+        if len(execution_keys) != len(keys) or set(execution_keys) != set(keys):
+            raise ValueError("a complete unique permutation of semantic keys required")
+        positions = {key: index for index, key in enumerate(keys)}
+        order = [positions[key] for key in execution_keys]
     if ((regions + cohort - 1) // cohort) * len(contexts) > 1_000_000:
         raise ValueError("bounded reference analysis required")
     references = [
@@ -182,10 +189,10 @@ def ordered_references(contexts, cohort):
     return np.asarray(references, np.int32)
 
 
-def events(method, contexts, cohort, slots, policy):
+def events(method, contexts, cohort, slots, policy, *, execution_keys=None):
     if method not in LAYOUTS:
         raise ValueError("known layout required")
-    refs = ordered_references(contexts, cohort)
+    refs = ordered_references(contexts, cohort, execution_keys=execution_keys)
     # The PE has one persistent RHS context. A different ARG slot alone does
     # not let it skip reprogramming; repeated identical PE context can stay.
     changed = np.ones(len(refs), bool)
