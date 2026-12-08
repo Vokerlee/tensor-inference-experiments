@@ -18,3 +18,7 @@
 - [Executed isolated-coordinate inverses](2026-12-08-isolated-axis-inverse.md):
   six/seven-plane schedules, all support patterns, matched frozen products,
   complete cropped decoder quality and conditional copy/sign cost frontiers.
+
+- [Packed integer inverse roles](2026-12-08-packed-inverse.md): exact matched
+  complete-decoder outputs, fewer fixed array returns, duplicated valid MACs,
+  and conditional operand/context/state traffic crossovers.
