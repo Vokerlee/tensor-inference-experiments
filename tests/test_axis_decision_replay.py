@@ -75,3 +75,16 @@ def test_header_mutation_and_wrong_axis_are_rejected(tmp_path):
     (tmp_path / "headers.jsonl.gz").write_bytes(b"changed")
     with pytest.raises(ValueError):
         DecisionReplay(path, case="seq", axis="row")
+
+
+@pytest.mark.parametrize("group", range(4))
+def test_fixed_group_policy_matches_explicit_grouping_without_range_decisions(group):
+    values = np.arange(1, 97, dtype=np.float32).reshape(16, 2, 3)
+    flags = np.zeros((4, 2), bool)
+    flags[group] = True
+    fixed, chosen, stats = source_encoding(values, f"fixed{group}", "row")
+    forced, _, _ = source_encoding(values, "range2.0", "row", forced_flags=flags)
+    np.testing.assert_array_equal(fixed.codes, forced.codes)
+    np.testing.assert_array_equal(fixed.steps, forced.steps)
+    assert np.array_equal(chosen, flags)
+    assert stats["range_compares"] == stats["counterfactual_mode_changes"] == 0
