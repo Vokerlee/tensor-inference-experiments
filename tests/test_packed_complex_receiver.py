@@ -13,7 +13,9 @@ from complex_winograd import ORBITS, scheme
 
 
 @pytest.mark.parametrize("guard", ["fixed-half", "sum-aware"])
-@pytest.mark.parametrize("layout", ["packed-column", "ordered-column"])
+@pytest.mark.parametrize(
+    "layout", ["packed-column", "ordered-column", "ordered-column-rows"]
+)
 @pytest.mark.parametrize(
     "format,dtype",
     [("fp32", torch.float32), ("fp16", torch.float16), ("bf16", torch.bfloat16)],
@@ -122,9 +124,10 @@ def test_native_packed_state_against_four_independent_wide_dots(
         if layout == "packed-column"
         else {"fp32": 148, "fp16": 124, "bf16": 128}
     )[format]
-    assert work["peak_internal_result_workspace_bytes"] == factor * 2 * min(
-        128, outputs
-    )
+    expected_peak = factor * 2 * min(128, outputs)
+    if layout == "ordered-column-rows":
+        expected_peak -= 32 * min(128, outputs)
+    assert work["peak_internal_result_workspace_bytes"] == expected_peak
     assert (
         work["peak_complex_coordinate_bytes"] == work["peak_complex_spatial_bytes"] == 0
     )
