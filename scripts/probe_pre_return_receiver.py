@@ -27,6 +27,8 @@ SOURCES = tuple(
             "pre_return_receiver.py",
             "pre_return_aggregate.py",
             "pre_return_retirement.py",
+            "raw_scale_aggregate.py",
+            "raw_scale_retirement.py",
             "audit_pre_return_roles.py",
             *WEIGHT_SOURCES,
         )
@@ -38,6 +40,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--parent", required=True, type=Path)
     parser.add_argument("--historical", required=True, type=Path)
+    parser.add_argument("--layout", choices=("paired", "raw-scale"), default="paired")
     parser.add_argument("--axis", required=True, choices=("row", "column"))
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
@@ -65,6 +68,7 @@ def main():
         status="running",
         **provenance,
         axis=args.axis,
+        layout=args.layout,
         parent_sha256=digest(args.parent),
         historical_sha256=digest(args.historical),
         operators=[],
@@ -89,6 +93,7 @@ def main():
                 data["patches"],
                 prepare(weight, bias, axis=args.axis),
                 mode="isolate-fixed1",
+                layout=args.layout,
             )
             assert array_identity(result.output) == old["output_identity"]
             metrics, regions = error_record(result.output, data["reference_fp64"])
