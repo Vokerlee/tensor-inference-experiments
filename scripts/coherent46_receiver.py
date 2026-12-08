@@ -20,6 +20,7 @@ from one_sided_post_precision import encode_limit
 from packed_complex_inverse import LAYOUT, inverse as packed_inverse
 from post_control_batch_dots import direct
 from producer_batch_receiver import Replay
+from source_row_identity import identify_rows
 
 PEAK_FIELDS = frozenset(
     (
@@ -134,6 +135,7 @@ def replay(
     forced_flags=None,
     state_format="fp32",
     inverse_layout="legacy",
+    record_source_rows=False,
 ):
     if (
         not isinstance(prepared, Prepared)
@@ -144,6 +146,7 @@ def replay(
         or state_format not in FORMATS
         or inverse_layout not in ("legacy", "packed-column")
         or (inverse_layout == "legacy" and state_format != "fp32")
+        or type(record_source_rows) is not bool
         or not _bf16_values(patches)
         or patches.ndim != 4
         or min(patches.shape) < 1
@@ -220,6 +223,10 @@ def replay(
                     code_support=[np.any(c != 0, axis=-1).tolist() for c in codes],
                 )
             )
+            if record_source_rows:
+                record["orbits"][-1]["row_identities"] = identify_rows(
+                    np.stack(codes), steps
+                )
         encoded[first] = group
         statistics.append(record)
     work["peak_encoded_source_bytes"] = sum(
