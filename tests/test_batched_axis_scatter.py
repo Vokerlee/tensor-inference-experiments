@@ -73,3 +73,32 @@ def test_batched_order_is_checked():
     )
     with pytest.raises(ValueError):
         r.push_column(0, 1, np.zeros((4, 2, 3), np.float32))
+
+
+@pytest.mark.parametrize("step", [1e30, 1e-30])
+def test_batch_scale_exception_matches_existing_fallback_and_cost(step):
+    batch = BatchedAxisScatter(groups=1, windows=2, outputs=3, precombine=True)
+    vectors = SupportedAxisScatter(groups=1, windows=2, outputs=3, precombine=True)
+    for r in (batch, vectors):
+        r.begin_group(
+            0,
+            np.full((16, 2), np.float32(step)),
+            np.full((16, 3), np.float32(step)),
+            np.ones((4, 2), bool),
+            np.ones((16, 2), bool),
+            np.ones(16, bool),
+        )
+    for j in range(4):
+        batch.push_column(0, j, np.zeros((4, 2, 3), np.float32))
+        for i in range(4):
+            for m in range(2):
+                vectors.push(0, j, i, m, np.zeros(3, np.float32))
+    np.testing.assert_array_equal(
+        batch.finish().view(np.uint32), vectors.finish().view(np.uint32)
+    )
+    for key in (
+        "source_scale_scalar_multiplies",
+        "weight_scale_scalar_multiplies",
+        "scale_exception_fallbacks",
+    ):
+        assert batch.report()[key] == vectors.report()[key]
