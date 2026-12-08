@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "prototype_sha256": "329e4b7cda68bcaf0ae4b1f0b764e622debc8af402f373a5191cf892463505b0",
+  "parent_compressed_sha256": "14c7ab007299c9bcc3800663c441a27b8a67adfea704563158b7ec93931ebf5b",
+  "all_policy_closed_form_cost_checks": 76,
+  "historical_source_hash_checks": 39,
+  "resource": {
+    "peak_bytes": 17715200,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "limitations": [
+    "Metadata-only static cost projection from the preserved current-source probe scalars; no new model or receiving products."
+  ]
+}

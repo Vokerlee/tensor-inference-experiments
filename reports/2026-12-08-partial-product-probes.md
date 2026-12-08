@@ -106,3 +106,31 @@ A6 maximum-score controls match all 480 source rows. Peak memory is below
 2.18 GB with no soft/hard/OOM events in these five runs. No new model, capture
 or output tensor archive is created. Earlier complete-decoder runs with soft
 memory-pressure events remain separately reported.
+
+## Stronger static cost admission
+
+Before adding more controller machinery, exclude A6 where packet alignment
+prevents a source-capacity saving. K64's six-bit body still occupies 64 bytes;
+its sum metadata and correction would add work without shrinking that body.
+Keep those families in A8, with no new modes or probes. K256 saves 64 body bytes,
+minus its two-byte low-bit sum. Only 160 of the 480 rows are statically eligible.
+
+This simple stronger control changes the 5% local-budget results:
+
+| Policy | A6 rows selected | Selected rows exceeding budget | Optimistic source bytes saved | Correction vector operations |
+|---|---:|---:|---:|---:|
+| Perfect current selector | 134 | 0 | 8,288 | 536 |
+| Pooled 4 columns / every fourth row | 84 | 9 | 5,188 | 336 |
+| Pooled 4 columns / every eighth row | 112 | 15 | 6,924 | 448 |
+| Pooled 16 columns / every fourth row | 72 | 8 | 4,444 | 288 |
+| Pooled 16 columns / every eighth row | 77 | 7 | 4,754 | 308 |
+
+The perfect selector's 13.49% source saving is a stronger opportunity result
+with far less correction work than the unrestricted format. However, the
+sampled causal policies still exceed their local budgets; static cost admission
+does not repair their missing information. Coefficient residency, sidecar ports,
+physical transfer granularity and task quality remain separate requirements.
+
+[Complete admission statistics](statistics/2026-12-08-sixbit-cost-admission/README.md)
+preserve every policy, source and resource record. No receiving products or
+models are reloaded for this calculation.
