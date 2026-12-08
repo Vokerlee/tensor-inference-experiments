@@ -1,5 +1,14 @@
 # DC-AE decoder in SANA-Sprint0.6B
 
+[Executed isolated-coordinate inverse schedules](../../reports/2026-12-08-isolated-axis-inverse.md)
+cover both axes on48 frozen operators and complete128px decoder forwards.
+The seven-plane R4 hybrid improves native-crop fidelity versus the earlier R4
+guard while reducing a unit-price scale/add/copy/sign action proxy by2.57%/1.13%
+for row/column. It adds16.67% main-plane state. Observer, encoding, ports and
+traffic costs are additional; array vectors/fixed FP32 returns do not shrink.
+Dynamic isolated-index selection remains inconsistent across the two axes.
+All weak controls, complete current headers and conditional frontiers are kept.
+
 [Current inverse-axis scale sharing in complete cropped forwards](../../reports/2026-12-08-axis-decoder.md)
 modifies twelve ordinary convolutions at128px on one existing latent crop.
 They cover50.4724% of dense3x3-convolution MACs, not total model energy. Native
