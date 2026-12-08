@@ -84,3 +84,7 @@
 - [First-write coordinate control](2026-12-08-first-write-control.md):144 frozen typed-state word checks and three current-header service witnesses, paying zero normalization, control ownership and predicates; a narrower dedicated zero unit can worsen the update schedule.
 
 - [Equal-code complex reconstruction](2026-12-08-coherent-equality.md): exact current decoder outputs with2.69% fewer array vectors; the fixed difference control matches the savings without the detector and lowers pixel error in this run.
+
+- [Live affine source ranges](2026-12-08-coherent-affine-ranges.md): joint/midpoint/mean
+  controls, an explicitly exhaustive arbitrary-scale oracle and a negative
+  optimistic one-bit screen; source error improvement without a traffic claim.
