@@ -50,3 +50,7 @@
 - [Coherent complex F4](2026-12-08-coherent46.md): complete source/weight guard
   factorial, independent real-product/observer/storage audit, and mixed results
   against quadratic49 and local F2.
+
+- [Convolution retention and cache events](2026-12-08-convolution-residency.md):
+  matched numerical contexts, explicit common-budget reservations, and separate
+  backing-fetch versus PE-programming tradeoffs.
