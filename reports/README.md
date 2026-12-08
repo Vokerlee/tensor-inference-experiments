@@ -102,3 +102,7 @@
   complete current-header coverage, mixed signed fallbacks, independent trace
   validation and 2.58–3.61% fewer strict update/inverse service opportunities;
   physical ports, full inference speed and energy remain unmeasured.
+
+- [Uniform activation precision headroom](2026-12-08-activation-precision-headroom.md):
+  48 fixed-weight/operator cases reject a free uniform A6/A4 reduction on twelve
+  saved geometries; marginal A8 guard improvements do not establish that headroom.
