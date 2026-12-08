@@ -12,6 +12,8 @@ import torch
 
 from array_evidence_audit import array_identity
 from bf16_winograd_receiver import _bf16_values
+from coordinate_state import CoordinateState, FORMATS
+from coordinate_column_inverse import inverse as column_inverse
 from one_sided_post_precision import encode_limit
 from post_control_batch_dots import direct
 from producer_batch_receiver import Replay
@@ -19,6 +21,11 @@ from quadratic_winograd import linear_graph_counts, scheme
 
 PEAK_FIELDS = frozenset(
     (
+        "peak_coordinate_storage_working_bytes",
+        "peak_internal_result_workspace_bytes",
+        "peak_inverse_column_bytes",
+        "peak_inverse_vertical_bytes",
+        "peak_inverse_materialized_widen_bytes",
         "retained_plane_bytes",
         "main_planes",
         "prepared_bank_payload_bytes",
@@ -86,9 +93,21 @@ def prepare(
 
 
 @torch.inference_mode()
-def replay(patches, prepared, *, mode="f4-int8", precombine=False, forced_flags=None):
+def replay(
+    patches,
+    prepared,
+    *,
+    mode="f4-int8",
+    precombine=False,
+    forced_flags=None,
+    state_format="fp32",
+    inverse_layout="legacy",
+):
     if (
-        not isinstance(prepared, Prepared)
+        state_format not in FORMATS
+        or inverse_layout not in ("legacy", "column")
+        or (inverse_layout == "column" and prepared.method != "quadratic-f4")
+        or not isinstance(prepared, Prepared)
         or mode != "f4-int8"
         or precombine
         or forced_flags is not None
@@ -179,7 +198,12 @@ def replay(patches, prepared, *, mode="f4-int8", precombine=False, forced_flags=
     output = np.empty((regions, prepared.outputs, 4, 4), np.float32)
     for panel in range(0, prepared.outputs, 128):
         n = min(128, prepared.outputs - panel)
-        acc = np.zeros((planes, regions, n), np.float32)
+        state = (
+            None
+            if state_format == "fp32" and inverse_layout == "legacy"
+            else CoordinateState(planes, regions, n, state_format)
+        )
+        acc = np.zeros((planes, regions, n), np.float32) if state is None else None
         for group_index, (first, group) in enumerate(encoded.items()):
             record = dict(
                 panel_start=panel,
@@ -194,7 +218,10 @@ def replay(patches, prepared, *, mode="f4-int8", precombine=False, forced_flags=
                 )
                 value = product.astype(np.float32) * q.steps[:, None]
                 value *= bank.steps[None, :]
-                acc[p] += value
+                if state is None:
+                    acc[p] += value
+                else:
+                    state.add(p, value)
                 for field in (
                     "issued_vectors",
                     "software_integer_matmul_calls",
@@ -217,18 +244,50 @@ def replay(patches, prepared, *, mode="f4-int8", precombine=False, forced_flags=
                 )
                 record["weight_coordinate_active"].append(bool(np.any(bank.codes)))
                 record["issued_vectors_by_plane"].append(vectors)
-        spatial = acc.reshape(maps.rank, maps.rank, regions, n).transpose(2, 3, 0, 1)
-        result = (maps.output @ torch.from_numpy(spatial) @ maps.output.t()).numpy()
+        if state is None:
+            spatial = acc.reshape(maps.rank, maps.rank, regions, n).transpose(
+                2, 3, 0, 1
+            )
+            result = (maps.output @ torch.from_numpy(spatial) @ maps.output.t()).numpy()
+            accumulator_bytes = acc.nbytes
+        else:
+            del product, value
+            if inverse_layout == "column":
+                result, inverse_work = column_inverse(state, maps.output.numpy())
+            else:
+                widened = state.materialize()
+                spatial = widened.reshape(maps.rank, maps.rank, regions, n).transpose(
+                    2, 3, 0, 1
+                )
+                result = (
+                    maps.output @ torch.from_numpy(spatial) @ maps.output.t()
+                ).numpy()
+                inverse_work = dict(
+                    peak_inverse_materialized_widen_bytes=widened.nbytes,
+                    peak_internal_result_workspace_bytes=state.owned_bytes
+                    + widened.nbytes
+                    + 4 * regions * n * 4 * maps.rank
+                    + result.nbytes,
+                )
+                del spatial, widened
+            accumulator_bytes = state.words.nbytes
+            inverse_work["peak_coordinate_storage_working_bytes"] = state.owned_bytes
+            for field, value in {**state.work, **inverse_work}.items():
+                work[field] = (
+                    max(work.get(field, 0), value)
+                    if field in PEAK_FIELDS
+                    else work.get(field, 0) + value
+                )
         if prepared.bias is not None:
             result += prepared.bias[None, panel : panel + n, None, None]
         if not np.isfinite(result).all():
             raise ValueError("FP32 scaling or inverse overflow")
         output[:, panel : panel + n] = result
         for field, size in dict(
-            peak_coordinate_accumulator_bytes=acc.nbytes,
+            peak_coordinate_accumulator_bytes=accumulator_bytes,
             peak_spatial_result_bytes=result.nbytes,
             peak_inverse_intermediate_bytes=4 * regions * n * 4 * maps.rank,
-            retained_plane_bytes=acc.nbytes + result.nbytes,
+            retained_plane_bytes=accumulator_bytes + result.nbytes,
         ).items():
             work[field] = max(work[field], size)
         graph = linear_graph_counts(prepared.method)
