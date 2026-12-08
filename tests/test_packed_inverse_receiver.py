@@ -13,7 +13,7 @@ from packed_inverse_receiver import prepare, replay
 
 @pytest.mark.parametrize("axis", ["row", "column"])
 @pytest.mark.parametrize(
-    "channels,outputs", [(32, 7), (128, 129), (256, 7), (257, 129)]
+    "channels,outputs", [(32, 7), (64, 128), (128, 129), (256, 7), (257, 129)]
 )
 def test_packed_cpu_outputs_match_same_grid_stream_word_for_word(
     axis, channels, outputs
