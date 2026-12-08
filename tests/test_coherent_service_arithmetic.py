@@ -16,8 +16,10 @@ from coherent_update_service import Contract, simulate
     [("fp32", torch.float32), ("fp16", torch.float16), ("bf16", torch.bfloat16)],
 )
 @pytest.mark.parametrize("conversion", [None, 1])
+@pytest.mark.parametrize("initialization", ["explicit-zero", "first-write"])
+@pytest.mark.parametrize("zero_vectors", [None, 1])
 def test_scheduled_prefixes_and_loaded_state_preserve_recurrent_output_words(
-    format, dtype, conversion
+    format, dtype, conversion, initialization, zero_vectors
 ):
     rng = np.random.default_rng(42)
     r, n, g = 3, 5, 3
@@ -66,10 +68,20 @@ def test_scheduled_prefixes_and_loaded_state_preserve_recurrent_output_words(
         support,
         n,
         format,
-        Contract(arithmetic_vectors=2, conversion_vectors=conversion, queue_packets=16),
+        Contract(
+            arithmetic_vectors=2,
+            conversion_vectors=conversion,
+            queue_packets=16,
+            zero_vectors=zero_vectors,
+        ),
         trace=True,
+        initialization=initialization,
     )
-    state = torch.zeros_like(expected)
+    state = (
+        torch.full_like(expected, float("nan"))
+        if initialization == "first-write"
+        else torch.zeros_like(expected)
+    )
     prefix, live = {}, {}
     for frame in result["trace"]:
         for group, orbit, phase, row, stage in frame["operations"]:
@@ -92,6 +104,8 @@ def test_scheduled_prefixes_and_loaded_state_preserve_recurrent_output_words(
             elif stage == "state-read":
                 plane = 0 if orbit == 0 else phase
                 item["previous"] = state[plane, row].float().numpy().copy()
+            elif stage == "first-acquire":
+                assert group == 0
             elif stage == "source-scale":
                 assert np.max(abs(item["value"])) < 2**24
                 item["value"] *= alpha[group, orbit, row]
@@ -99,6 +113,10 @@ def test_scheduled_prefixes_and_loaded_state_preserve_recurrent_output_words(
                 item["value"] *= beta[group, orbit]
             elif stage == "state-add":
                 item["value"] += item.pop("previous")
+            elif stage == "zero-test":
+                item["zero"] = item["value"] == np.float32(0)
+            elif stage == "zero-select":
+                item["value"][item.pop("zero")] = np.float32(0)
             elif stage == "narrow":
                 item["stored"] = torch.from_numpy(item["value"]).to(dtype)
             elif stage == "state-write":
