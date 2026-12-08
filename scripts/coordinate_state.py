@@ -46,12 +46,28 @@ class CoordinateState:
             or target.dtype != np.float32
         ):
             raise ValueError("matching FP32 plane destination required")
+        self._decode(self.words[plane], target)
+
+    def load_row(self, plane, row, target):
+        """Decode one region vector; charge only the values actually read."""
+        if (
+            type(plane) is not int
+            or not 0 <= plane < len(self.words)
+            or type(row) is not int
+            or not 0 <= row < self.words.shape[1]
+            or target.shape != (self.words.shape[2],)
+            or target.dtype != np.float32
+        ):
+            raise ValueError("matching FP32 region-row destination required")
+        self._decode(self.words[plane, row], target)
+
+    def _decode(self, source, target):
         if self.format == "bf16":
-            np.copyto(target.view(np.uint32), self.words[plane], casting="unsafe")
+            np.copyto(target.view(np.uint32), source, casting="unsafe")
             np.left_shift(target.view(np.uint32), 16, out=target.view(np.uint32))
         else:
-            np.copyto(target, self.words[plane], casting="unsafe")
-        self.work["coordinate_state_read_bytes"] += self.words[plane].nbytes
+            np.copyto(target, source, casting="unsafe")
+        self.work["coordinate_state_read_bytes"] += source.nbytes
         self.work["coordinate_state_to_fp32_values"] += target.size * int(
             self.format != "fp32"
         )
