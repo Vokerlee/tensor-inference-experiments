@@ -21,6 +21,7 @@ class RawScaleRetirement(RoleRetirement):
         self.seen = np.zeros(self.windows, np.uint8)
         self.cache_raw_reads = self.cache_raw_writes = 0
         self.cache_scale_reads = self.cache_scale_writes = 0
+        self.raw_additions = self.raw_signs = 0
 
     def begin_column(self, column):
         super().begin_column(column)
@@ -111,14 +112,17 @@ class RawScaleRetirement(RoleRetirement):
                     raise ValueError("pending P0 required")
                 self.cache_raw_reads += self.outputs
                 np.add(self.cache[row], value, out=self.pair[0])
+                self.raw_additions += self.outputs
                 np.subtract(np.float32(0), value, out=self.pair[1])
                 self.signs += self.outputs
+                self.raw_signs += self.outputs
                 self._pair(row, self.pair[0], self.pair[1])
             elif support[3]:
                 self._pending(row, value, RAW2)
             else:
                 np.subtract(np.float32(0), value, out=self.pair[1])
                 self.signs += self.outputs
+                self.raw_signs += self.outputs
                 self._pair(row, value, self.pair[1])
         else:
             if support[0] or support[2]:
@@ -130,13 +134,16 @@ class RawScaleRetirement(RoleRetirement):
                 if support[2]:
                     np.subtract(np.float32(0), self.pair[0], out=self.pair[1])
                     np.subtract(self.pair[1], value, out=self.pair[1])
+                    self.raw_additions += self.outputs
                 else:
                     np.subtract(np.float32(0), value, out=self.pair[1])
                 self.signs += self.outputs
+                self.raw_signs += self.outputs
                 self._pair(row, self.pair[0], self.pair[1])
             else:
                 np.subtract(np.float32(0), value, out=self.pair[1])
                 self.signs += self.outputs
+                self.raw_signs += self.outputs
                 self._pair(row, None, self.pair[1])
 
     def finish_column(self):
@@ -169,4 +176,6 @@ class RawScaleRetirement(RoleRetirement):
             cache_raw_scalar_writes=self.cache_raw_writes,
             cache_scale_scalar_reads=self.cache_scale_reads,
             cache_scale_scalar_writes=self.cache_scale_writes,
+            consumer_raw_scalar_additions=self.raw_additions,
+            consumer_raw_scalar_negations=self.raw_signs,
         )
