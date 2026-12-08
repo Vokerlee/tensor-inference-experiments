@@ -63,6 +63,15 @@ def main():
     receivers = {
         axis: json.loads(getattr(args, axis).read_text()) for axis in ("column", "row")
     }
+    for receiver in receivers.values():
+        if receiver["status"] != "complete" or any(
+            "weight_axis_codes" not in grid or "weight_axis_steps" not in grid
+            for op in receiver["operators"]
+            for grid in op["grids"]
+        ):
+            raise ValueError(
+                "regenerate receiver evidence with prepared-grid identities"
+            )
     args.output.resolve().relative_to(ROOT / "results")
     args.output.mkdir(parents=True, exist_ok=False)
     report = dict(
