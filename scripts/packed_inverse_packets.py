@@ -42,6 +42,21 @@ class Packet:
         )
 
 
+@dataclass(frozen=True)
+class Operation:
+    parts: tuple
+    routes: tuple
+
+    def segments(self, channels):
+        return self.parts
+
+    def weight_key(self, channels, *, signs_on_source=False):
+        return tuple(
+            (i, 1 if signs_on_source else sign, first, last)
+            for i, sign, first, last in self.parts
+        )
+
+
 def plan(channels, mode, outlier=0):
     if (
         type(channels) is not int
@@ -53,9 +68,9 @@ def plan(channels, mode, outlier=0):
     if mode == 0:
         roles = [(f"p{i}", (i,), (1,)) for i in range(4)]
     else:
-        # B's middle/end order avoids a needless conflict for the declared C128
-        # bank mapping. Raw integer sums are exact under the stated dot bound.
-        roles = [("a", (0, 1, 2), (1, 1, 1)), ("b", (1, 3, 2), (1, -1, -1))]
+        # A fixed ordering puts the common middle term in the tail at C128.
+        # It also makes full-sharing contexts match fixed-isolate1 contexts.
+        roles = [("a", (0, 2, 1), (1, 1, 1)), ("b", (3, 2, 1), (-1, -1, 1))]
         if mode == 2:
             roles = [
                 (
@@ -79,6 +94,26 @@ def plan(channels, mode, outlier=0):
                 )
             )
     return tuple(packets)
+
+
+def compile_plan(channels, mode, outlier=0):
+    """Share identical integer packets up to one global output sign.
+
+    This established common-subexpression control is essential: full C128
+    sharing needs three returns, not four, after its common tail is reused.
+    Routing signs/additions remain receiver work; they are not free products.
+    """
+    operations = {}
+    for packet in plan(channels, mode, outlier):
+        parts = packet.segments(channels)
+        polarity = parts[0][1]
+        canonical = tuple(
+            (i, sign * polarity, first, last) for i, sign, first, last in parts
+        )
+        operations.setdefault(canonical, []).append((packet.role, polarity))
+    return tuple(
+        Operation(parts, tuple(routes)) for parts, routes in operations.items()
+    )
 
 
 def materialize(codes, packet, rows, *, signs_on_source=False):
@@ -136,8 +171,8 @@ def screen(codes, modes, outliers):
             if not len(rows):
                 continue
             for kind, packets, counts in (
-                ("unpacked", plan(channels, 0), unpacked),
-                ("packed", plan(channels, mode, outlier), candidate),
+                ("unpacked", compile_plan(channels, 0), unpacked),
+                ("packed", compile_plan(channels, mode, outlier), candidate),
             ):
                 for packet in packets:
                     payload = materialize(codes, packet, rows)
@@ -158,7 +193,7 @@ def screen(codes, modes, outliers):
                             kind=kind,
                             mode=mode,
                             outlier=outlier,
-                            role=packet.role,
+                            routes=[list(route) for route in packet.routes],
                             segments=[list(x) for x in packet.segments(channels)],
                             rows=rows[live].tolist(),
                             weight_key=[list(x) for x in packet.weight_key(channels)],
