@@ -38,7 +38,7 @@ bits. The source-only INT32 certificate and checked prefixes prevent overflow.
 
 For G groups, M windows and N output channels in one panel:
 
-| Collector | Retained planes | Converted/scaled values | Integer additions | FP32 inverse/K additions |
+| Collector | Retained planes | Retirement conversions/scales | Integer additions | FP32 inverse/K additions |
 |---|---|---:|---:|---:|
 | Full integer inverse | 6 INT32 + 4 FP32 | 4GMN | 24GMN | 4(G−1)MN |
 | Mixed vertical inverse | 2 INT32 + 4 FP32 | 8GMN | 16GMN | (12G−4)MN |
@@ -48,6 +48,9 @@ The total number of inverse/K additions is unchanged; their type and placement
 change. Every converted value also pays the declared power-of-two source scaling
 and general weight scaling. Scale metadata, incoming product-provider scratch,
 digit reconstruction, frontend state and a retired vector are additional costs.
+The fixed array interface returns FP32 digit products: converting their exact
+integer-valued results back to INT32 is a separate receiving operation. It is
+not included in the post-inverse retirement conversion counts in the table.
 The offline product provider materializes an M-row coordinate plane; it is not
 a proven vector-only hardware producer.
 
@@ -72,7 +75,7 @@ it back. This reduces both from six to five state writes per column/window.
 Each performs five corresponding reads. Do not attribute this dead-store
 elimination to compression.
 
-The aggregate conversion/scaling counts are 8,847,360 / 17,694,720 / 35,389,440
+The aggregate retirement conversion/scaling counts are 8,847,360 / 17,694,720 / 35,389,440
 for integer/mixed/early. These describe the common prepared operator. They do
 not include input alignment, transforms or possibly wider digit work relative
 to a separately prepared raw post-INT8 baseline. The latter remains a stronger
