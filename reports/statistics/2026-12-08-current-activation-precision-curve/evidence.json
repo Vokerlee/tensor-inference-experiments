@@ -1,0 +1,605 @@
+{
+  "status": "complete",
+  "historical_source_hash_checks": [
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "activation_high_correction.py",
+      "sha256": "439c62a672501f5474c4c34d7bf280ca6e4c15589f2d57ff9399d23ca74f7474"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "activation_pilot.py",
+      "sha256": "164d65b1331947bae98ab2c173d9e0458f313d0d04d71ffad629e412e8d4b38c"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "activation_policies.py",
+      "sha256": "8df47cb6ffadeabea0d454596d7f7355512cd0dff84597bc2d33742c5928f11a"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "archive_selective_reference_evidence.py",
+      "sha256": "3b6dbd7431e595629e75a99d034ff060d48737e61b0ef447cc53d44d4adde2f2"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "archive_statistics.py",
+      "sha256": "41ad75047207787cdf48b09048c6694fe5306ec40c6c3f09f637a3293da44954"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "array_shards.py",
+      "sha256": "275799f8a623437b23953b6d9786d7d943f417c034dcbf673673ee5f923123b1"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "axis_batch_receiver.py",
+      "sha256": "ad28b6e3a231ffd57f02851eec08567042f73bba87fb298de9e9f257e4584a5e"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "axis_scaled_scatter.py",
+      "sha256": "c4e52ba7e3c28df6db246b2d07bd51211037474d6710fd4712f3b9f73ccae5fb"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "batched_axis_scatter.py",
+      "sha256": "9984b4d9e357d7c7a931f7adcb5f13c98b365eccd7a132ac67222537cca0bf55"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "bf16_exponent_storage.py",
+      "sha256": "7c33ae67ef79f6dd6aa71bf2cc9f69c0291d76affb83cd48e140495c24d1481d"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "bf16_quantizer_storage.py",
+      "sha256": "6420b68dbd0d4fd467cb00ed33f7b07b74c41f19e75d138682e1aca618c33965"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "bf16_winograd_receiver.py",
+      "sha256": "dfedddf967f9b7c4fd212fc553a1738e2864c6a1f46300d81fc4b7dbf807b763"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "binary_precision_selection.py",
+      "sha256": "a7d22c96290f9c82d104605d4805ccf74180de26c6f39d4b90f56b04a80b111d"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "block_scale_formats.py",
+      "sha256": "e09926e2c2a0e092bf2fe580a889fe648b29f3692077d0204f1a77d1aeb2394e"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "bounded_row_order.py",
+      "sha256": "7e521d6f32394a91e62727b8db5e64671429ebe9e52d47d1a37d87148c60ed74"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "code_budget_torch.py",
+      "sha256": "9fa1d1db1fbacf7a3024e036b9fb539079e79b0d39164655d452196ca3ecb49d"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "code_budget_weights.py",
+      "sha256": "424b02b03b7982355c8b7af78a228e5fd81df2d3a9117aff87ebdd404137b4f3"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "coherent46_receiver.py",
+      "sha256": "70fb0fa28877d33f62304aadebc89cded58291be7e1d097301b348977190681f"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "coherent_pair_quantization.py",
+      "sha256": "b91989e8415c9c51228b98cca0353d43c187fb30fd0c76d2d047141529f18563"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "coherent_row_reconstruction.py",
+      "sha256": "17602f65559070b2a4b8bd5bb170a8d58b88341d24357edf6cc35f5fc3515e2e"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "complex_winograd.py",
+      "sha256": "fd31028f9d744ff80e345168154c348b22da828a0ecedc0bbe1576ef9c4618f7"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "coordinate_column_inverse.py",
+      "sha256": "91f7aa1ae270251901ccf00d38ac139039aceb6ab23756086d8e0cbc7df032e0"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "coordinate_state.py",
+      "sha256": "3815b97b68d2df487a190a64b0e15c0910afcdd027ff6b9c387cf96226a58689"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "cpu_int8_matrix.py",
+      "sha256": "a52008a9e4b2048d2b8f7fdcf5dfa751f5da256c59320375e2de9bea411c41fa"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "cpu_sana_axis_sharing.py",
+      "sha256": "09b13059eb7c512493ad85f06327cd6be760b2bb276409d8b16b0cee6c355613"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "cpu_sana_decoder.py",
+      "sha256": "ed1568ce625c594ca305d9fb8dbeca09c70e14eb0ebf49f5720d55fddd521969"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "cpu_sana_quantization.py",
+      "sha256": "2a718fa9bd8f965e0e45a6399ca6218a3f92d4168e873e85954f67280dc38036"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "exact_dyadic_packing.py",
+      "sha256": "97f2f74de9a5df15b860b089df9b97d919d085dddaa533cd24ec6eebf5315e20"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "f4_integer_receiver.py",
+      "sha256": "7315318018aafe1be67db0a3082b8a5554129004f2946b61e6511c0abaa19968"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "frozen_spatial_inputs.py",
+      "sha256": "d398c3820c60c6ad4710befea3686fe61a5b2b976dd668a59b05ed1a1ccd0502"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "grn_storage_context.py",
+      "sha256": "8d2a2a7ca6ef72059571e157f4472aac53989b8f45ac7d04f0d2e87367904aa2"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "headroom_window_probe.py",
+      "sha256": "b0cd7d3f8bf3249cf6f9b34cae94d1f9ce76434889df7cf4f5cbf1cfd6b768ce"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "integer_microscale_source.py",
+      "sha256": "cb7d5b4c3461269acd1464774d368903f3a50a579d1519a7d5f8a60fb6a0c4cd"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "integer_packet_budget.py",
+      "sha256": "535135419bdfdd9a13e2dce77a3b85d9e7383155753cbc5059cfcc65c1d53aff"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "integer_precision_budget.py",
+      "sha256": "aa73d1c167806822f94d7f20401632af8e273e96425e8438ef76b4496f79f628"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "integer_precision_family.py",
+      "sha256": "7f95e26a82d2cd5d3afb0d1dded8fafba06d3f588e3745498ab7dc5683f2b1af"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "integer_winograd.py",
+      "sha256": "928016bd6d3388c0b32dfc03ad85827e0975e02c75e40bc3e382b413a6f16a23"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "inverse_axis_scale_sharing.py",
+      "sha256": "af41c8816ccd56bade1c749531629a4868daed4582f7259c62dcea4995920ffa"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "l1_alignment_headers.py",
+      "sha256": "7da0beca4715661d4a3eb485a287dd57f32c43e7a8439933bd9712bb1402548f"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "linear_error_sketch.py",
+      "sha256": "e0a787b4d51f051abe2c6cb878a35a5b3d93ac475f10f0317acaabf726175be5"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "linear_pair_storage.py",
+      "sha256": "0c882593ff39433977e23cc4a42301b431871e617f3e0745e09e48e220835dca"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "lowbit_extension.py",
+      "sha256": "7be0b9664a89659366b9f01adf56a1beab49706cdf581028c35935817be9048f"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "lowbit_extension_torch.py",
+      "sha256": "ac108a1f730c7b119917b4c3464a7355732393ebd615697a5ef1c4db316cc8e9"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "modern_models.py",
+      "sha256": "32049bfabf6646fe12a2b28a79de06792aa0758f37eede368d9f0dc18bb84814"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "nested_binary_precision.py",
+      "sha256": "13e694217373f3abc3b71906d220ebd943d91fad4173fedf2251055241bbb42a"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "normalized_control_source.py",
+      "sha256": "f8952109e2930a73c4d8f2d2a7aa09353eecef96052d1abeb67f1137958d2791"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "one_sided_post_precision.py",
+      "sha256": "9544a4cf62f2644a0c2c65f786081728c668e85d49d87653c02fa81c047c47af"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "opportunistic_precision.py",
+      "sha256": "5813edfbf0c28b2a418db6785813c789705c23546892e8f0692f872c2fb641da"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "ordered_column_inverse.py",
+      "sha256": "f54cee02cfc066646d6c94e0f9f97c213fbd5ac5dbf0869aabfde6650936b17d"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "packed_complex_inverse.py",
+      "sha256": "f3f436239cbb470666355ed84b04f2b6682fa029e660bf98863b087a0ee7a4d5"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "packed_complex_products.py",
+      "sha256": "a934d2d5bdc4e3e0588f6d7bbb16fee6b006d6482daca63b61978077e0e536bc"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "packet_source_torch.py",
+      "sha256": "9e632f3d8db136badae2cb087d727cde07767cadc7eaad578add5cbbee90c414"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "plane_encoding.py",
+      "sha256": "3d0bff5d735a1ec2669bd4d724d7d07b7244853492d312342b353d3f5fa97922"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "post_affine_control.py",
+      "sha256": "8850f02cad8ed3cc38b21744dea427192a97b93db5764078510538aa6919d055"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "post_control_batch_dots.py",
+      "sha256": "73d2aecb3fc11131c1ee981bbeacc9a52854ada7ecc15a440c29e31c3e3f624e"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "post_control_batch_receiver.py",
+      "sha256": "98a5d45bd6288d8e6e2c7044191ec4ced4e12f1c31a4a6242a7b401cf92149ce"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "probe_cpu_code_budget_vision.py",
+      "sha256": "f54184114a739cb5456f9c98d40ac0dbdd703955477e7a945ef7d033ac2f6c67"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "probe_cpu_sana_quantization.py",
+      "sha256": "2cae549b20057540aa041eb48d914a3c3554f37a24c858a1d1e7d2915af3d4d7"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "probe_lowbit_extension_vision.py",
+      "sha256": "285f345668ce365dbc94cc53e48039c2724bc7717443af7d3c2c2469b0d88854"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "probe_producer_batch_receiver.py",
+      "sha256": "d3118013af733af86415292ba567e9cdde39e65476c5040b2a6ec18fa6ded52d"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "probe_spatial_precision_vision.py",
+      "sha256": "dc05c7df3ec5c06953f2d1122a2c850bb61a056d0a1b011eb23b6f553cd7b1d5"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "producer_affine_quant.py",
+      "sha256": "0b5e7a7ec27edd3266e0dc9cd7799bb79f1ead84598ef3d8fed5bfdb1f01ed03"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "producer_batch_dots.py",
+      "sha256": "25473671d03037c56abebbbd05336a970c32a4139c1f16776e279775e0351eed"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "producer_batch_receiver.py",
+      "sha256": "6234d37d222c56b3bc3db0822c675e3bcffd15c01954f3884eae300eb87b5bdc"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "producer_coordinate_stream.py",
+      "sha256": "9c6fc7bcd07a899ab33625bc33e880a3a302bf947c3b24a2af5a67a09ee6f5bb"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "producer_dynamic_headroom.py",
+      "sha256": "9e6d7b03f64ba31e1069e2d6ced179b876265ce4f326b97284d0170e90557dca"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "producer_exact_winograd.py",
+      "sha256": "81a5b48c1ff945fe94f7086aecc1a3b82fbfddcb9ee62302af511f70c6d860ca"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "producer_fixed_headroom.py",
+      "sha256": "f48236904ce0e8dae752ab41d92d9160e9dfdb992a15ca269de049fdcf6dd953"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "producer_grid.py",
+      "sha256": "2471bd5db01b3698c7e2df6c918a7b528ab7d62e9d306f6d50c87eae9607aa16"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "producer_grid_stripes.py",
+      "sha256": "5875cd89ba41119ff09690ddc7fb67d1acc1e5cbdcff7c2c7ce09b38b706c989"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "producer_grid_winograd.py",
+      "sha256": "142c4e439799a705c33ae87e0160df43be8df4ccfafd72c6595fc736c2641ad2"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "producer_headroom_headers.py",
+      "sha256": "efcf902e94443a57dfb58bff0afb0b9875f83224b1cf386edb81129bd2bd49b3"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "producer_owned_activation.py",
+      "sha256": "46cee2505c834aaa3d1192035dfb92bade467e2f8c22aedae2362e5a2141045b"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "producer_zero_headers.py",
+      "sha256": "70f55e6c86b0acaa4fd2aabbd2b84ba95c7b79d896791c5a616dfbe11248d5d2"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "quadratic_winograd.py",
+      "sha256": "0925ecaa553c2358c7ff25c582089cb1da3169a647003fed85fc0645af2f874d"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "quarter_lattice_source.py",
+      "sha256": "a5f849bc4a69b052ce6339cbdbad2b488473e4d1c680854971c78d333a4b0bb2"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "range_carry_batch_dots.py",
+      "sha256": "8e1f3b46cbb2bccb2bdbe11e683d51263a355f73039ada8569414420ef85ea0b"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "range_carry_batch_receiver.py",
+      "sha256": "f3736b0a91e3022a204d482079387774f2ac5d8a6664cfe2f9a00efbc57e51e6"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "range_carry_precision.py",
+      "sha256": "8397dfa511adbd84828eb82cc1f03e0a74fe289c68f40470295d698facaf2f4b"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "raw_batch_receiver.py",
+      "sha256": "2adc0dd525357c751319c3d20f84840a12e0508c4788da389aaa192c8f7fc0a6"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "raw_winograd_column_cache.py",
+      "sha256": "2cb0689d848bab1cbeeb70e3e4f65d307132b689ae8a1e138e68520c8fea0e4b"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "raw_winograd_frontends.py",
+      "sha256": "d36475f673a0ddff39ed41c6e1bb8a4debe85e94e29d9cacde94d708dcdeb6b4"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "refinement_admission.py",
+      "sha256": "0c69ff52cbe03b9cecbf64d54bf9670ad036e22c71110504a1427662871c48f7"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "service_refinement_receiver.py",
+      "sha256": "63e292f3b48560275845ffcd20df7ea4ee744a21b01b2ba889e7e5db6dd9ba6b"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "shared_normalization_source.py",
+      "sha256": "8c301de24ceddff40db9347fa02cb487de1f4d802794d6e85367d8d2a0fc9f57"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "shared_zero_cohorts.py",
+      "sha256": "b36300c77b4776aa21707a7ee3f4f8da08c248c0eb7dac11403c7b6e67239ba9"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "source_consumer_graph.py",
+      "sha256": "7471fe4b9672c2666a9be1a4ada551edf306187f5be3d3d79e81943e6249b566"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "source_row_identity.py",
+      "sha256": "2a23f84a012352e9dd28f8ace97efe852d091c34976e4854e3ac952a502b40ec"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "source_storage_counts.py",
+      "sha256": "984fab7545aaf246c584a615a5272e327deb23c520ea6211d01ddbcfa163a290"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "spatial_energy_budget.py",
+      "sha256": "824635c7e9aff1f865ec8bfc185fde4f921747e7d8a1147a5965e8fb9541ed2a"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "spatial_inverse_program.py",
+      "sha256": "d0775a6b0c2ced4356a9d9d936080aeaea3e9955e2bfd4649fc35a5154e0daa7"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "spatial_joint_modes.py",
+      "sha256": "3e1f14ee79148d5e614615b8eeb2f5755088437338a42d8c66e42d6f48ebfe37"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "spatial_precision.py",
+      "sha256": "af80b885d34dae4d521377cf1cf9055848f069778a6817a53570f07006b72844"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "spatial_precision_torch.py",
+      "sha256": "ab736d6b99148c4427eefd2cf651557099c76e1b51d114d3b042f0e4c189f804"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "spatial_source_packet.py",
+      "sha256": "38e02b8ddcef00a3170f36b10ed32731431aab82db3eb2f1b0f11db0add42c4f"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "statistical_jsonl.py",
+      "sha256": "fbae6c547e13629fbb7520d4fe9d6879f9407453b3e4db8bcb890fb8aadb4b6b"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "supported_operator_contracts.py",
+      "sha256": "d8dd7d437718dc371e99ecdbe7ab753da01b5dfda09c3b0a9cc85d5e2574e722"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "vision_sample_indices.py",
+      "sha256": "a21b5b0d0081e1686ff8346a9aa48ec9eda40390d5d360fc43e0f492eb7733e6"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "winograd_column_scatter.py",
+      "sha256": "30ed8554f29958fa3301222a286c8d3eeb6087b41d0374c5034c4d3687e48f65"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "winograd_error_observer.py",
+      "sha256": "548f2178f8cb6f815b0f07d00124547dfa9705f180625c221574136b2808dbb3"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "winograd_headroom_policy.py",
+      "sha256": "3899ad2b6219ac9a0961e91eb6ac07d01f3b7fda3a42841afff655b7ccb78f68"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "winograd_input_encoding.py",
+      "sha256": "cdafb5db80612ee226c8c02dacfc47d9ee1cb3169b40e73f6c399ab73956c27b"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "winograd_mapping.py",
+      "sha256": "26767981bd3375786eb224d3bb0a6ae9e5e6c236f2e736ea7577e08109173bb9"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "winograd_one_axis.py",
+      "sha256": "b3661010301aae4abb3b46d26ab1e47febab98a5c7951850625b458254924986"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "winograd_online_scatter.py",
+      "sha256": "e70a7f479c2f5b4c8ce81984fbee9bb737ccb317a94f118a165b48a2fce99c8b"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "winograd_precision_control.py",
+      "sha256": "01cfbd176b1caf47d86c9148dae3702d41c604e4333a6c9e5d4eae0fa84aeed6"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "winograd_reference.py",
+      "sha256": "c4f0c51e5610240536c1409df6acf758d656164073c01057975761f1d1958f27"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "winograd_rounding.py",
+      "sha256": "8f41d22a53e0743f2b615a25b4ceb87a6f989451313459e7f15ffff18eecf36a"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "winograd_shift_rounding.py",
+      "sha256": "a9e588ea7128d92ee18168a95dfe2e1173868762561dbd84dee50befd09f6dea"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "winograd_streaming.py",
+      "sha256": "ba8bb5f69c06444bd5d31dfc864ce202e40c0b4ecbe3f7ab4a894b2ecc0f97d7"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "winograd_support.py",
+      "sha256": "f1d7659efca0e5ad1df4102240c6ee658cd6d53c41f76feb124e6e5b1820eddc"
+    },
+    {
+      "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+      "file": "zero_product_rows.py",
+      "sha256": "caf5f897281ec9192bbb4fa4ca6ef220733824b6de6a126b495b124de4d6e4d6"
+    }
+  ],
+  "supplementary_prototypes": [
+    {
+      "file": "source/current-activation-bit-quality-private-20261208.py",
+      "sha256": "d65c147d10b0f437cb9aa9da96ad0a5640a60a04be0f706115a17b9bd8a444c2",
+      "hash_recorded_before_execution": true
+    }
+  ],
+  "resources": [
+    {
+      "job": "current-activation-bit-quality-private-20261208",
+      "status": "complete",
+      "exit_code": 0,
+      "memory_peak_bytes": 2684874752,
+      "memory_max_bytes": 3221225472,
+      "memory_high_bytes": 2684354560,
+      "events": {
+        "low": "0",
+        "high": "570",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0"
+      }
+    }
+  ],
+  "limitations": [
+    "Prototype overrides and cost models are exploratory, not committed production codecs or old-schema header implementations.",
+    "A supplementary histogram helper did not record its own script hash before execution; source is preserved as a supplement and its totals are independently rebuilt here.",
+    "RAW mode signaling and actual decoder/bank/observer costs remain unpriced in the optimistic storage screen."
+  ]
+}

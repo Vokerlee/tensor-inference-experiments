@@ -110,3 +110,7 @@
 - [Fixed-grid correction and escape costs](2026-12-08-source-correction-and-escape.md):
   source-only gates retain rare favorable rows, weight-row costs and weak aligned
   storage results rather than inferring a hardware benefit from sparse counts.
+
+- [Complete current activation precision curve](2026-12-08-current-activation-precision-curve.md):
+  fixed prepared weights and 24 current convolution paths give pixel-PSNR
+  reference points for A8/A6/A4; task acceptance and hardware savings remain separate.

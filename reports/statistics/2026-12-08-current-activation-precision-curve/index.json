@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/current-activation-bit-quality-private-20261208/report.json",
+      "archive": "results/current-activation-bit-quality-private-20261208/report.json.gz",
+      "archive_sha256": "5cee5822aaba20f7f30771de5f2268cc2d4e30594ae16877afaa23678ae9a286",
+      "archive_bytes": 25142,
+      "source_sha256": "06a88df5ae9520f7cb5603178b2e1f39d6705540c1444cb0e862260ac4f6e73b",
+      "payload_sha256": "06a88df5ae9520f7cb5603178b2e1f39d6705540c1444cb0e862260ac4f6e73b",
+      "source_bytes": 346354,
+      "payload_bytes": 346354,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fe5099297aa6909c49d64431dc7f9d5ec073e58f",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
