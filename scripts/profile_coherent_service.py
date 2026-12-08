@@ -73,11 +73,29 @@ def program(record, panel):
         for source, weight in zip(group["orbits"], rhs["orbits"], strict=True):
             if source["coordinate"] != weight["coordinate"]:
                 raise ValueError("matching orbit coordinates required")
+            support = source["code_support"]
+            layout = source.get("product_layout", "karatsuba")
+            if layout == "packed-components":
+                if (
+                    group.get("product_layout") != "packed-components-v1"
+                    or weight.get("product_layout") != layout
+                    or len(support) != 3
+                    or len(weight["weight_support"]) != 2
+                ):
+                    raise ValueError(
+                        "explicit logical-three/physical-two contract required"
+                    )
+                shared = tuple(
+                    a or b for a, b in zip(support[0], support[1], strict=True)
+                )
+                support = (shared, shared)
+            elif layout != "karatsuba":
+                raise ValueError("declared real-product layout required")
             current.append(
                 tuple(
                     tuple(value and live for value in support)
                     for support, live in zip(
-                        source["code_support"], weight["weight_support"], strict=True
+                        support, weight["weight_support"], strict=True
                     )
                 )
             )
@@ -101,7 +119,7 @@ def select(path, report, *, label="coherent46-packed-fp16"):
                 issued = sum(
                     sum(piece) for group in groups for orbit in group for piece in orbit
                 )
-                logical = 46 * rows * len(groups)
+                logical = rows * sum(len(orbit) for group in groups for orbit in group)
                 item = dict(
                     case=label,
                     layer=record["layer"],
@@ -120,6 +138,14 @@ def select(path, report, *, label="coherent46-packed-fp16"):
                 )
                 if "cohort_plan" in call:
                     item["cohort_plan"] = call["cohort_plan"]
+                if (
+                    case.get("complex_product_layout")
+                    or case.get("complex_karatsuba_sign", 1) != 1
+                ):
+                    item["service_layout"] = case.get(
+                        "complex_product_layout", "karatsuba"
+                    )
+                    item["karatsuba_sign"] = case.get("complex_karatsuba_sign", 1)
                 # Shape/support extrema select witnesses, not deployed policies.
                 keys = {
                     "smallest-region": -rows,

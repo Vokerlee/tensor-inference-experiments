@@ -96,7 +96,7 @@ def main():
         witnesses=[],
         limitations=[
             "Abstract vector-service opportunities with unit stage latency, not chip clocks, optimal scheduling, energy or complete-layer timing. Source production, weight setup, common bias and final retirement are additional.",
-            "Update packets retain finite prefix ownership, versions, locks, descriptor queue and three ordinary128-FP32 returns. All K updates drain before each column inverse; the next column starts after inverse completion. No overlap is credited.",
+            "Update packets retain finite ownership, versions, locks and descriptor queue. Each declared physical piece pays its ordinary128-FP32 return; three-product fallbacks keep raw prefixes. All K updates drain before each column inverse; the next column starts after inverse completion. No overlap is credited.",
             "Inverse engine has one broadcast input/temporary scratch vector and4/8 vertical vectors. Scratch loads wait for all consumers; spatial targets are read into scratch, receive one/two literal FP32 operations and write once. This mapping is numerically checked, not implemented RTL or the host array path's physical traffic.",
             "Dedicated capacities/independent ports are assumptions. More row engines cost fixed128-lane register capacity, even for an N tail; existing row scratch reservations can be reused only because update/inverse phases do not overlap.",
             "Shape/support extrema select finite witnesses, not online policies or representative layer averages. Current quality belongs to the source campaign.",
@@ -133,7 +133,14 @@ def main():
                     tuple(group[index] for index in indices)
                     for group in selected["groups"]
                 )
-                received = update(groups, outputs, "fp16", update_contract)
+                received = update(
+                    groups,
+                    outputs,
+                    "fp16",
+                    update_contract,
+                    product_layout=selected.get("service_layout", "karatsuba"),
+                    karatsuba_sign=selected.get("karatsuba_sign", 1),
+                )
                 transformed = simulate(program(column, "fp16"), rows, contract)
                 init += received["initialization_slots"]
                 update_slots += received["coordinate_schedule_slots"]
