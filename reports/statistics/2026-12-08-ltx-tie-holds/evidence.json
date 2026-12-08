@@ -1,0 +1,182 @@
+{
+  "status": "complete",
+  "historical_source_hash_checks": [
+    {
+      "commit": "58b87c3d9f7e456c3d66bf5db4fa300d8828334a",
+      "file": "numpy_archive_prefix.py",
+      "sha256": "9751b60ffa65ea7bf8a6d66a47f5791b0404c6efcf320cd947b519f7dba398d7"
+    },
+    {
+      "commit": "58b87c3d9f7e456c3d66bf5db4fa300d8828334a",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "58b87c3d9f7e456c3d66bf5db4fa300d8828334a",
+      "file": "numpy_archive_prefix.py",
+      "sha256": "9751b60ffa65ea7bf8a6d66a47f5791b0404c6efcf320cd947b519f7dba398d7"
+    },
+    {
+      "commit": "58b87c3d9f7e456c3d66bf5db4fa300d8828334a",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "58b87c3d9f7e456c3d66bf5db4fa300d8828334a",
+      "file": "winograd_input_encoding.py",
+      "sha256": "cdafb5db80612ee226c8c02dacfc47d9ee1cb3169b40e73f6c399ab73956c27b"
+    }
+  ],
+  "resources": [
+    {
+      "job": "ltx-tie-hold-private-20261208",
+      "peak_bytes": 248467456,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "ltx-tie-hold-lastvalid-private-20261208",
+      "peak_bytes": 303132672,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "ltx-tie-hold-audit-private-20261208",
+      "peak_bytes": 693313536,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    }
+  ],
+  "prototype_hashes": [
+    {
+      "file": "source/ltx-tie-hold-private-20261208.py",
+      "sha256": "196399bfcc2336cb64c5969655c7f9f3ce598aaad873a07c2d8436a80b42f457"
+    },
+    {
+      "file": "source/ltx-tie-hold-lastvalid-private-20261208.py",
+      "sha256": "6adb63e8c1fdc4c9426000e537c9690c9f005732b828bfb191a840c08d5a151b"
+    },
+    {
+      "file": "source/tie_hold_reference_private_20261208.py",
+      "sha256": "eb08053c38193f32d530228578835582937e2cb5e45bfe945101689be3ca9329"
+    },
+    {
+      "file": "source/ltx_tie_hold_grid_import_private_20261208.py",
+      "sha256": "5996a55c7733a25eaea58ab0e537169caff53fc98cd42fd5f15d8a8fa276afeb"
+    },
+    {
+      "file": "source/audit-tie-hold-private-20261208.py",
+      "sha256": "1a714088975bfa7744f1c51e2bdb88432bc56704a8c3ff68d716fe60ac4a7087"
+    }
+  ],
+  "final_totals": {
+    "4": {
+      "values": 31457280,
+      "source_rows": 122880,
+      "episodes": 7680,
+      "nonzero_values": 9093266,
+      "zeros": 22364014,
+      "tie_values": 85806,
+      "changed_values": 12210,
+      "baseline_nonzero_holds": 5910959,
+      "candidate_nonzero_holds": 5924739,
+      "gained_holds": 17421,
+      "lost_holds": 3641,
+      "baseline_multiplier_updates": 3182307,
+      "candidate_multiplier_updates": 3168527,
+      "offline_optimal_multiplier_updates": 3165464,
+      "incremental_multiplier_updates_avoided": 13780,
+      "offline_maximum_updates_avoided": 16843,
+      "code_comparisons_shared_across_n": 29491200
+    },
+    "6": {
+      "values": 31457280,
+      "source_rows": 122880,
+      "episodes": 7680,
+      "nonzero_values": 19543408,
+      "zeros": 11913872,
+      "tie_values": 336430,
+      "changed_values": 59923,
+      "baseline_nonzero_holds": 8048326,
+      "candidate_nonzero_holds": 8111417,
+      "gained_holds": 78233,
+      "lost_holds": 15142,
+      "baseline_multiplier_updates": 11495082,
+      "candidate_multiplier_updates": 11431991,
+      "offline_optimal_multiplier_updates": 11408602,
+      "incremental_multiplier_updates_avoided": 63091,
+      "offline_maximum_updates_avoided": 86480,
+      "code_comparisons_shared_across_n": 29491200
+    },
+    "8": {
+      "values": 31457280,
+      "source_rows": 122880,
+      "episodes": 7680,
+      "nonzero_values": 24012360,
+      "zeros": 7444920,
+      "tie_values": 1537969,
+      "changed_values": 134138,
+      "baseline_nonzero_holds": 5508214,
+      "candidate_nonzero_holds": 5643895,
+      "gained_holds": 161122,
+      "lost_holds": 25441,
+      "baseline_multiplier_updates": 18504146,
+      "candidate_multiplier_updates": 18368465,
+      "offline_optimal_multiplier_updates": 18293768,
+      "incremental_multiplier_updates_avoided": 135681,
+      "offline_maximum_updates_avoided": 210378,
+      "code_comparisons_shared_across_n": 29491200
+    }
+  },
+  "fractions": {
+    "4": {
+      "greedy_reduction_fraction": 0.004330191901661279,
+      "offline_maximum_reduction_fraction": 0.005292701175593681,
+      "total_value_greedy_fraction": 0.0004380544026692708
+    },
+    "6": {
+      "greedy_reduction_fraction": 0.00548852109101962,
+      "offline_maximum_reduction_fraction": 0.007523217320241821,
+      "total_value_greedy_fraction": 0.002005608876546224
+    },
+    "8": {
+      "greedy_reduction_fraction": 0.007332464843284311,
+      "offline_maximum_reduction_fraction": 0.011369235845847736,
+      "total_value_greedy_fraction": 0.004313182830810547
+    }
+  },
+  "checks": {
+    "exhaustive_four_row_sequences": 4096,
+    "finite_bf16_grid_values": 195840,
+    "complete_family_recounts": 46080,
+    "source_error_counterexample": true
+  },
+  "limitations": [
+    "Twelve pre-existing contiguous BF16 input archives, all128 tokens and separate CFG branches; no model, weights, capture, or output tensors.",
+    "Matched current-row containing POT grids at4/6/8 bits; not the previous continuous-amax RNE127 grid. Only exact nearest ties may change; RNE zeros remain unchanged. No activation calibration.",
+    "Conditional weight-stationary raw integer product reuse, same weight version and external row scaling; not existing FP8 hardware or guaranteed analog semantics.",
+    "Update counts assume nonzero weights and a gateable multiplier register/pipeline. Zero bypass retains the last nonzero code; nonzero holds across zeros credited to baseline. Exact offline two-state dynamic programming supplies a noncausal nearest-tie upper opportunity bound. Accumulations, moves, outputs and all ordinary row products remain required. No chip cycles or energy claim.",
+    "Source squared errors match elementwise; directions and bias can change. No receiving-product, trajectory, or end-task quality guarantee. Detection, state, enables, synchronization and possible K-bit sideband remain charged obligations.",
+    "Offline DP knows future ties inside16 rows and is not a deployable live policy.",
+    "Event fractions apply to this sample and equal-cost multiplier-update model only; not a physical or universal energy bound.",
+    "Adjacent-only v1 is a weaker baseline. Last-valid v2 preserves held operands across zero bypass and is the final comparison."
+  ]
+}

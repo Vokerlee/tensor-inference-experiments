@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/ltx-tie-hold-audit-private-20261208/report.json",
+      "archive": "results/ltx-tie-hold-audit-private-20261208/report.json.gz",
+      "archive_sha256": "7a4349dceec0966b3633f67f617b88db9f1d2ca03a0feefa4ab588fc05b2fe81",
+      "archive_bytes": 1021,
+      "source_sha256": "16c364b73e5d266074007bca3f982c018a84d93a93c9ddfe690dc4c06bd83970",
+      "payload_sha256": "16c364b73e5d266074007bca3f982c018a84d93a93c9ddfe690dc4c06bd83970",
+      "source_bytes": 2385,
+      "payload_bytes": 2385,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "58b87c3d9f7e456c3d66bf5db4fa300d8828334a",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/ltx-tie-hold-lastvalid-private-20261208/report.json",
+      "archive": "results/ltx-tie-hold-lastvalid-private-20261208/report.json.gz",
+      "archive_sha256": "69b1fbf2e858f5622551ed9e0415a66c7b915342b4d95e7d145cf1a0ca5b5315",
+      "archive_bytes": 831895,
+      "source_sha256": "6e9ee8a21e047d74c107b5cc4913243f455b94a016e02610009f9c89c19b7b0e",
+      "payload_sha256": "6e9ee8a21e047d74c107b5cc4913243f455b94a016e02610009f9c89c19b7b0e",
+      "source_bytes": 20092562,
+      "payload_bytes": 20092562,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "58b87c3d9f7e456c3d66bf5db4fa300d8828334a",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/ltx-tie-hold-private-20261208/report.json",
+      "archive": "results/ltx-tie-hold-private-20261208/report.json.gz",
+      "archive_sha256": "b587446b38f054803b503742fe5124fa2df9546be2fa02f82c8bc911ddeececf",
+      "archive_bytes": 706704,
+      "source_sha256": "d6a13f4edb33de61291d7cd2a70bde12435f606838ba08ec8150d5dff3b0f3cb",
+      "payload_sha256": "d6a13f4edb33de61291d7cd2a70bde12435f606838ba08ec8150d5dff3b0f3cb",
+      "source_bytes": 17556599,
+      "payload_bytes": 17556599,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "58b87c3d9f7e456c3d66bf5db4fa300d8828334a",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
