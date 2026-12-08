@@ -70,3 +70,7 @@
 - [Typed convolution storage](2026-12-08-typed-convolution-storage.md): common
   argument/result budgets, distinct PE programming and cache fetches, complete
   independent capacity audits and frozen code/scale/output retile checks.
+
+- [Ordered column state](2026-12-08-ordered-column-state.md): smaller live
+  coordinate/inverse arrays with identical current outputs and source headers;
+  matched cohort/programming gains and cache/port caveats remain explicit.
