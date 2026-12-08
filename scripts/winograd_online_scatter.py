@@ -8,6 +8,31 @@ is introduced. This is a semantic buffer/arithmetic reference, not bank timing.
 import numpy as np
 
 
+def accumulate_horizontal(spatial, group, column, window, row, value):
+    """One scaled vertical result; preserve the historical FP32 addition order.
+
+    Caller validates stream order, shape and ownership. Return the number of
+    scalar additions, excluding assignments and vertical arithmetic.
+    """
+    additions = 0
+    if column < 3:
+        target = spatial[window, :, row, 0]
+        if group == column == 0:
+            target[:] = value
+        else:
+            np.add(target, value, out=target)
+            additions += value.size
+    if column > 0:
+        target = spatial[window, :, row, 1]
+        if group == 0 and column == 1:
+            target[:] = value
+        else:
+            operation = np.add if column == 1 else np.subtract
+            operation(target, value, out=target)
+            additions += value.size
+    return additions
+
+
 class OnlineColumnScatter:
     def __init__(self, *, groups, windows, outputs):
         if (
@@ -57,21 +82,9 @@ class OnlineColumnScatter:
             np.subtract(b, value, out=b)
             self.scalar_additions += self.outputs
             for y, row in enumerate((a, b)):
-                if column < 3:
-                    target = self.spatial[window, :, y, 0]
-                    if group == column == 0:
-                        target[:] = row
-                    else:
-                        np.add(target, row, out=target)
-                        self.scalar_additions += self.outputs
-                if column > 0:
-                    target = self.spatial[window, :, y, 1]
-                    if group == 0 and column == 1:
-                        target[:] = row
-                    else:
-                        operation = np.add if column == 1 else np.subtract
-                        operation(target, row, out=target)
-                        self.scalar_additions += self.outputs
+                self.scalar_additions += accumulate_horizontal(
+                    self.spatial, group, column, window, y, row
+                )
         self.calls += 1
 
     def finish(self):
