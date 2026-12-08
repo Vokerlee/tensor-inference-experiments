@@ -39,6 +39,21 @@ def check(plan):
     if plan.get("version") != 1 or plan.get("policy") != "joint-rowwise-column":
         raise ValueError("a declared joint storage plan required")
     settings, geometry = plan["settings"], plan["geometry"]
+    memory, service = settings["memory"], settings["service"]
+    if (
+        type(settings["rhs_slots"]) is not int
+        or not 1 <= settings["rhs_slots"] <= 4096
+        or settings["format"] not in ("fp32", "fp16", "bf16")
+        or any(
+            type(memory[key]) is not int or memory[key] < 1
+            for key in ("argument_bytes", "result_bytes", "queue_vectors")
+        )
+        or type(memory["padded_source"]) is not bool
+        or any(type(value) is not int or value < 1 for value in service.values())
+    ):
+        raise ValueError(
+            "positive independent queue, cache and service reservations required"
+        )
     c, n, total = (geometry[key] for key in ("channels", "outputs", "regions"))
     if any(type(value) is not int or value < 1 for value in (c, n, total)):
         raise ValueError("positive current operator geometry required")
