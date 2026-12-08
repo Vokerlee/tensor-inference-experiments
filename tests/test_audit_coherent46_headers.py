@@ -23,6 +23,7 @@ def sample(
     ordered=False,
     rowwise=False,
     reconstruct=False,
+    components=False,
 ):
     ordered = ordered or rowwise
     # Independent one-element geometry: 16 real coordinates and 10 conjugate pairs.
@@ -167,6 +168,62 @@ def sample(
             packed_inverse_scalar_assignments=40,
             packed_inverse_scalar_negations=1,
         )
+    if components:
+        case["complex_product_layout"] = group["product_layout"] = (
+            "packed-components-v1"
+        )
+        for source_orbit, weight_orbit in zip(source, panel, strict=True):
+            selected = len(weight_orbit["weight_support"]) == 3
+            layout = "packed-components" if selected else "karatsuba"
+            source_orbit.update(product_layout=layout, physical_k=2 if selected else 1)
+            weight_orbit.update(
+                product_layout=layout,
+                logical_weight_support=weight_orbit["weight_support"].copy(),
+            )
+            if selected:
+                source_orbit["physical_codes"] = dict(
+                    dtype="|i1", shape=[1, 2], sha256="0" * 64
+                )
+                weight_orbit.update(
+                    weight_support=[True, True],
+                    issued_vectors_by_piece=[int(active)] * 2,
+                )
+        count = 36 * active
+        work.update(
+            issued_vectors=count,
+            fixed_return_vectors=count,
+            valid_macs=56 * active,
+            valid_lhs_bytes=56 * active,
+            weight_contexts=count,
+            programmed_weight_payload_bytes=56 * active,
+            padded_argument_bytes=256 * count,
+            fixed_fp32_return_bytes=512 * count,
+            padded_product_slots=32768 * count,
+            peak_encoded_source_bytes=140,
+            prepared_bank_payload_bytes=160,
+            peak_oracle_raw_dot_bytes=8,
+            peak_source_packing_transient_bytes=5,
+            source_packing_scalar_assignments=20,
+            integer_recombine_scalar_additions=0,
+        )
+        pair = next(o for o in source if "physical_codes" in o)
+        physical = next(o for o in panel if len(o["weight_support"]) == 2)
+        if mutation == "packed-k":
+            pair["physical_k"] = 1
+        elif mutation == "packed-share":
+            pair["physical_codes"]["shape"] = [2, 1, 2]
+        elif mutation == "packed-bank":
+            physical["weight_support"] = [True, True, True]
+        elif mutation == "packed-mode":
+            physical["logical_weight_support"][-1] = False
+        elif mutation == "packed-third-count":
+            physical["issued_vectors_by_piece"].append(0)
+        elif mutation == "packed-undeclared":
+            del case["complex_product_layout"]
+        elif mutation == "packed-transient":
+            work["peak_source_packing_transient_bytes"] = 0
+        elif mutation == "packed-observer":
+            work["source_code_values"] -= 10
     if mutation in (
         "coordinate_state_read_bytes",
         "coordinate_state_initialization_bytes",
@@ -232,6 +289,33 @@ def test_all_46_products_or_zero_work_remain_accounted(tmp_path, active, sum_awa
         "coherent"
     ]["totals"]
     assert totals["array_vectors"] == (46 if active else 0)
+
+
+@pytest.mark.parametrize("active", [False, True])
+def test_independent_packed_components_pay_two_double_k_products(tmp_path, active):
+    totals = audit(sample(tmp_path, active=active, components=True))["cases"][
+        "coherent"
+    ]["totals"]
+    assert totals["array_vectors"] == 36 * active
+    assert totals["valid_macs"] == 56 * active
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "packed-k",
+        "packed-share",
+        "packed-bank",
+        "packed-mode",
+        "packed-third-count",
+        "packed-undeclared",
+        "packed-transient",
+        "packed-observer",
+    ],
+)
+def test_packed_family_cannot_hide_work_or_duplicate_shared_source(tmp_path, mutation):
+    with pytest.raises(ValueError):
+        audit(sample(tmp_path, active=True, components=True, mutation=mutation))
 
 
 @pytest.mark.parametrize(
