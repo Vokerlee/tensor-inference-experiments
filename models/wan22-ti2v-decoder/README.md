@@ -106,3 +106,11 @@ In the pinned causal-chunk profile, spatial F2 is no worse than full3D on16.823%
 
 [Complete comparison and assumptions](../../reports/2026-12-04-winograd-reduction-and-output-cost.md),
 [all per-operator statistics](../../reports/statistics/2026-12-04-winograd-reduction-axis-costs/README.md).
+
+## Exact-code cache comparison
+
+[Unchanged P6 cache-code differences](../../reports/2026-12-08-wan-cache-code-deltas.md)
+cover126sampledcalls/eighteenlayers acrossbear,vtest andlongvtest. Strong raw
+compression leaves3.87%horizontal/3.46%temporal pooledincrement. Allpadding is
+excluded; layer-weighted projections remain estimates fromnativewindows,
+notcompletechanged-P6cache measurements orenergy/fitproof.
