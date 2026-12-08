@@ -6,6 +6,7 @@ activation, image or output-array copies. CPU duration is not target latency.
 """
 
 import argparse
+from collections import Counter
 import gzip
 import hashlib
 from io import TextIOWrapper
@@ -29,6 +30,7 @@ from isolated_weight_receiver import (
     prepare as prepare_weights,
 )
 from packed_inverse_receiver import prepare as prepare_packed, replay as packed_replay
+from pre_return_receiver import replay as pre_return_replay
 from probe_cpu_sana_quantization import SOURCES as PIPELINE_SOURCES, score
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,6 +67,9 @@ PACKED_CASES["packed-isolated-weight-fixed1"] = (
     "isolate-fixed1",
     "isolated-weight-fixed1",
 )
+PRE_RETURN_CASE = "pre-return-isolated-weight-fixed1"
+MATCHED_CASES = {label: pair[1] for label, pair in PACKED_CASES.items()}
+MATCHED_CASES[PRE_RETURN_CASE] = "isolated-weight-fixed1"
 SOURCES = tuple(
     dict.fromkeys(
         (
@@ -79,6 +84,9 @@ SOURCES = tuple(
             "packed_inverse_receiver.py",
             "packed_inverse_scatter.py",
             "packed_inverse_packets.py",
+            "pre_return_receiver.py",
+            "pre_return_aggregate.py",
+            "pre_return_retirement.py",
             "batched_axis_scatter.py",
             "axis_scaled_scatter.py",
             "inverse_axis_scale_sharing.py",
@@ -112,7 +120,9 @@ def main():
         "--cases",
         nargs="+",
         choices=tuple(
-            dict.fromkeys((*CASES, *ISOLATED_CASES, *PACKED_CASES, *WEIGHT_CASES))
+            dict.fromkeys(
+                (*CASES, *ISOLATED_CASES, *PACKED_CASES, *WEIGHT_CASES, PRE_RETURN_CASE)
+            )
         ),
         default=list(DEFAULT_CASES),
     )
@@ -125,7 +135,7 @@ def main():
     if not 1 <= args.regions_per_batch <= 16 or len(args.cases) != len(set(args.cases)):
         parser.error("bounded batch and unique cases required")
     for i, label in enumerate(args.cases):
-        if label in PACKED_CASES and PACKED_CASES[label][1] not in args.cases[:i]:
+        if label in MATCHED_CASES and MATCHED_CASES[label] not in args.cases[:i]:
             parser.error("a packed case requires its same-grid spatial reference first")
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
@@ -208,6 +218,9 @@ def main():
         print("AXIS_DECODER_NATIVE", repeat, flush=True)
     retained = {}
     replay_references = {}
+    pending_matches = Counter(
+        MATCHED_CASES[label] for label in args.cases if label in MATCHED_CASES
+    )
     headers = args.output / "source-headers.jsonl.gz"
     with (
         headers.open("xb") as raw,
@@ -216,7 +229,12 @@ def main():
     ):
         for label in args.cases:
             policy_options = {}
-            if label in WEIGHT_CASES:
+            if label == PRE_RETURN_CASE:
+                mode, combine, matched = "isolate-fixed1", False, MATCHED_CASES[label]
+                policy_options = dict(
+                    prepare_policy=prepare_weights, run_policy=pre_return_replay
+                )
+            elif label in WEIGHT_CASES:
                 mode, combine = "isolate-fixed1", False
                 if label in PACKED_CASES:
                     _, matched = PACKED_CASES[label]
@@ -252,6 +270,11 @@ def main():
                 case["precombine"] = None
                 case["prepared_weight_grid"] = "fixed-isolate1"
                 case["packing_enabled"] = WEIGHT_CASES[label]
+            if label == PRE_RETURN_CASE:
+                case["precombine"] = None
+                case["prepared_weight_grid"] = "fixed-isolate1"
+                case["retirement_layout"] = "pre-return-row-stream"
+                case["proposed_local_aggregation"] = True
             frozen = label == "range2-combined-fixed"
             case["counterfactual_routing"] = frozen
             report["cases"].append(case)
@@ -325,14 +348,14 @@ def main():
             )
             if frozen:
                 case["routing_reference"] = routing.finish()
-            if label in {pair[1] for pair in PACKED_CASES.values()}:
+            if label in pending_matches:
                 replay_references[label] = (
                     value.copy(),
                     case["calls"],
                     grid_identities,
                 )
-            if label in PACKED_CASES:
-                baseline, calls, grids = replay_references.pop(matched)
+            if label in MATCHED_CASES:
+                baseline, calls, grids = replay_references[matched]
                 assert np.array_equal(
                     value.view(np.uint32), baseline.view(np.uint32)
                 ), "packed complete decoder changed output words"
@@ -353,6 +376,9 @@ def main():
                     current_grids_exact=True,
                     current_grid_records=len(grids),
                 )
+                pending_matches[matched] -= 1
+                if not pending_matches[matched]:
+                    del replay_references[matched]
             for other, baseline in retained.items():
                 case["vs_" + other] = score(value, baseline)
             if label in ("coordinate", "range2-sequential", "isolated-fixed1-early"):
