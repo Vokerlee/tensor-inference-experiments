@@ -2,7 +2,9 @@
 
 A single L-byte source read feeds L independent lookup lanes and a pipelined
 three-field balanced tree. Each active K<=256 group owns one accumulator context.
-Groups are interleaved round-robin; a context is reused only after its last write.
+Groups are interleaved round-robin; default reuse waits for the last write.
+An opt-in stronger control carries group tags and initializes the next group
+while old operations remain in flight; symbolic prefix ownership is audited.
 All input groups already reside in a fixed256-byte-slot source bank. Preparing
 or filling that bank, quantization and all subsequent decisions are outside.
 Service opportunities here are not target clock cycles or energy estimates.
