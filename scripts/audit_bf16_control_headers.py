@@ -13,6 +13,7 @@ import numpy as np
 
 from array_evidence_audit import digest
 from experiment_evidence import save_report, source_provenance
+from statistical_jsonl import lines
 
 ROOT = Path(__file__).resolve().parents[1]
 METHOD_GEOMETRY = {
@@ -29,7 +30,8 @@ def method(case):
 
 
 def audit(path):
-    report = json.loads(path.read_text())
+    with lines(path) as stream:
+        report = json.load(stream)
     if report["status"] != "complete":
         raise ValueError("complete campaign required")
     headers = path.parent / report["headers"]
