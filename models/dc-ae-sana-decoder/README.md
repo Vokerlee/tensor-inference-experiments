@@ -1578,3 +1578,15 @@ but PSNR is lower: there is no universal quality or energy dominance.
 This path retains49 coordinate sums before inverse transformation. Coherent
 46-product complex Winograd is a required stronger comparator; independent
 coordinate rounding does not automatically preserve its reuse identities.
+
+## Coherent complex F4 control, 2026-12-08
+
+[Complete current-input factorial](../../reports/2026-12-08-coherent46.md)
+compares known complex F4 with independent live-source and prepared-weight sum
+guards on the same128px/24-layer scope. PSNR rises48.0164->49.5461dB when both
+change; weight-only gives49.2402dB, so the gain is not solely dynamic activation
+adaptation. Quadratic49 gives49.6809dB. Coherent46 uses656,880 array/fixed returns,
+2.84% fewer than quadratic49, but60% more materialized main state and6.12% more
+all-row scale multiplies. Frozen48-operator ordering reverses: coherent46 issues
+more vectors there because zero support differs. All statistics and weak cases
+are retained; no whole-energy, population-quality or new-transform claim follows.
