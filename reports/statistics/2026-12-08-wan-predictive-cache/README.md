@@ -30,3 +30,9 @@ audit with their immutable output paths and standard resource limits. Helper
 files must stay beside their importing prototypes. No weights/new capture is needed.
 
 [Interpretation](../../2026-12-08-wan-predictive-cache.md).
+
+[Code-body opportunity](selection-ceiling.json) independently sums every
+selected residual width before metadata. At six fractional guard bits, only
+5,488 code bytes can be removed from this sample. Its preserved pricing script
+reads the complete compressed observer payload directly; no campaign rerun or
+model is required.
