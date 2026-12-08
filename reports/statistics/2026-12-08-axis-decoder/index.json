@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/axis-decoder-column-fixed128-20261208/report.json",
+      "archive": "results/axis-decoder-column-fixed128-20261208/report.json.gz",
+      "archive_sha256": "320a1c763edee364a570176ae3d847b737cad8a08e6e0f0c13fd54bfb3baf2e9",
+      "archive_bytes": 9830,
+      "source_sha256": "b7cb01efe94b50be18e2b76c36d4a99f108b071e8d2226da3183c45be9d296fa",
+      "payload_sha256": "b7cb01efe94b50be18e2b76c36d4a99f108b071e8d2226da3183c45be9d296fa",
+      "source_bytes": 86262,
+      "payload_bytes": 86262,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "334f735311001b9b29ae5665653b799eb9fd0a44",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/axis-decoder-column-fixed128-20261208/source-headers.jsonl.gz",
+      "archive": "results/axis-decoder-column-fixed128-20261208/source-headers.jsonl.gz",
+      "archive_sha256": "51529f9be80139d93745d866154fe4124cd50a7ed3a9b446ec37a4e0baf337b4",
+      "archive_bytes": 3384800,
+      "source_sha256": "51529f9be80139d93745d866154fe4124cd50a7ed3a9b446ec37a4e0baf337b4",
+      "source_bytes": 3384800,
+      "payload_sha256": "c1b2074b1d1ce229bf270c0c62a7672bfe7afdfba975020e0e405c9df9744e57",
+      "payload_bytes": 16524122,
+      "normalized_fields": [],
+      "source_format": "jsonl"
+    },
+    {
+      "source": "results/axis-decoder-column128-20261208/report.json",
+      "archive": "results/axis-decoder-column128-20261208/report.json.gz",
+      "archive_sha256": "2e36d1ae1d23f3f22558c05f952214ae3b7625952b74a52758d76cd541da0353",
+      "archive_bytes": 13055,
+      "source_sha256": "debdb62badd0247d5dc1fc4c98ed3fc1f9833d04d804dafb7db0ba972fd382f0",
+      "payload_sha256": "debdb62badd0247d5dc1fc4c98ed3fc1f9833d04d804dafb7db0ba972fd382f0",
+      "source_bytes": 124525,
+      "payload_bytes": 124525,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "74a024ebc3fc2d37e8d20ea4ad734151d5f3010f",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/axis-decoder-column128-20261208/source-headers.jsonl.gz",
+      "archive": "results/axis-decoder-column128-20261208/source-headers.jsonl.gz",
+      "archive_sha256": "815c295f3e7b1d76ec47b6a0e58c3832c21043f891a660dd91099ac924fdfa1b",
+      "archive_bytes": 5097159,
+      "source_sha256": "815c295f3e7b1d76ec47b6a0e58c3832c21043f891a660dd91099ac924fdfa1b",
+      "source_bytes": 5097159,
+      "payload_sha256": "2e7f360eccd7243ca6594398b69076bc11953f8a9837cabf4d7ee523fcb37163",
+      "payload_bytes": 24653823,
+      "normalized_fields": [],
+      "source_format": "jsonl"
+    },
+    {
+      "source": "results/axis-decoder-final-header-audit-20261208/report.json",
+      "archive": "results/axis-decoder-final-header-audit-20261208/report.json.gz",
+      "archive_sha256": "13541fea6d63a63c3f76202a384e043c605648f026d8c57db2bd988afd3105fc",
+      "archive_bytes": 1230,
+      "source_sha256": "d9ca88086ad2087f5f77c7c5e6b37d0f6ffd23d6caf2612498b167b876f9b809",
+      "payload_sha256": "d9ca88086ad2087f5f77c7c5e6b37d0f6ffd23d6caf2612498b167b876f9b809",
+      "source_bytes": 6521,
+      "payload_bytes": 6521,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "334f735311001b9b29ae5665653b799eb9fd0a44",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/axis-decoder-header-audit-20261208/report.json",
+      "archive": "results/axis-decoder-header-audit-20261208/report.json.gz",
+      "archive_sha256": "0f76a767761bb67cdc4e1f027dd26c268a4f5627e80e7e2b028169ed0aa419a0",
+      "archive_bytes": 1110,
+      "source_sha256": "e7bd59e60b30f60b6676cbd8cec6e9ace72528809626d79e2c714d241863692e",
+      "payload_sha256": "e7bd59e60b30f60b6676cbd8cec6e9ace72528809626d79e2c714d241863692e",
+      "source_bytes": 4666,
+      "payload_bytes": 4666,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "74a024ebc3fc2d37e8d20ea4ad734151d5f3010f",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/axis-decoder-resources-20261208/report.json",
+      "archive": "results/axis-decoder-resources-20261208/report.json.gz",
+      "archive_sha256": "7447a0e2a409f9b693a442d963def187fe0459fb4bbbdabf5b0742d98a8a37a1",
+      "archive_bytes": 662,
+      "source_sha256": "72f614deb0358c1c1ebd2ba0af131eabe919cdae831932e69b9aad7766616b16",
+      "payload_sha256": "72f614deb0358c1c1ebd2ba0af131eabe919cdae831932e69b9aad7766616b16",
+      "source_bytes": 4390,
+      "payload_bytes": 4390,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/axis-decoder-routing128-20261208/report.json",
+      "archive": "results/axis-decoder-routing128-20261208/report.json.gz",
+      "archive_sha256": "9b64af8cde4bd0d864b4598dfcc53694cc95c40aca11b4271f905edd24f5a405",
+      "archive_bytes": 8623,
+      "source_sha256": "62c1e75b74851a0e9e3fca419a856c93e6872cef5a8cbe9426ae78d2a3a36112",
+      "payload_sha256": "62c1e75b74851a0e9e3fca419a856c93e6872cef5a8cbe9426ae78d2a3a36112",
+      "source_bytes": 66502,
+      "payload_bytes": 66502,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "7fae66c3f45cbe31a7d06d2bb894fee879b1f8b3",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/axis-decoder-routing128-20261208/source-headers.jsonl.gz",
+      "archive": "results/axis-decoder-routing128-20261208/source-headers.jsonl.gz",
+      "archive_sha256": "85ed3184f2bc9780aab3f3a5223ec27c529c08babaf601aee014a7178198f971",
+      "archive_bytes": 2567727,
+      "source_sha256": "85ed3184f2bc9780aab3f3a5223ec27c529c08babaf601aee014a7178198f971",
+      "source_bytes": 2567727,
+      "payload_sha256": "4c5b6849f147ef0c14eed3bc3c834b21527d57e88ff644436c0dbde1cc4a4c87",
+      "payload_bytes": 12387687,
+      "normalized_fields": [],
+      "source_format": "jsonl"
+    },
+    {
+      "source": "results/axis-decoder-row-fixed128-20261208/report.json",
+      "archive": "results/axis-decoder-row-fixed128-20261208/report.json.gz",
+      "archive_sha256": "51c0a7d009fba77a1cab14059fb1aaf08e50bca6ef5eb2a04a495bbe0185eeed",
+      "archive_bytes": 9824,
+      "source_sha256": "447e9faba3f3d0d973ec99f1e5bedfb0875bdfbf730d897ed75bd21e17e1c219",
+      "payload_sha256": "447e9faba3f3d0d973ec99f1e5bedfb0875bdfbf730d897ed75bd21e17e1c219",
+      "source_bytes": 86247,
+      "payload_bytes": 86247,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "334f735311001b9b29ae5665653b799eb9fd0a44",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/axis-decoder-row-fixed128-20261208/source-headers.jsonl.gz",
+      "archive": "results/axis-decoder-row-fixed128-20261208/source-headers.jsonl.gz",
+      "archive_sha256": "5070ea462afcbb4b204b3cfc1b7587131fe3bd15304a0baf9c2d57616c739024",
+      "archive_bytes": 3385390,
+      "source_sha256": "5070ea462afcbb4b204b3cfc1b7587131fe3bd15304a0baf9c2d57616c739024",
+      "source_bytes": 3385390,
+      "payload_sha256": "ea9929b9eaf09bdc5f1f922548d2c17497fd35969bf9fba43ab4331991cb02b0",
+      "payload_bytes": 16524560,
+      "normalized_fields": [],
+      "source_format": "jsonl"
+    },
+    {
+      "source": "results/axis-decoder-row128-20261208/report.json",
+      "archive": "results/axis-decoder-row128-20261208/report.json.gz",
+      "archive_sha256": "643c1e6751531f5c5b2d2e0c977a58a734e3560b36890686fdf87c74a3c12345",
+      "archive_bytes": 12870,
+      "source_sha256": "d8a96450bfbb8cb9254e7ca45b13e4a00cc68562c02a9980a69af48061f31471",
+      "payload_sha256": "d8a96450bfbb8cb9254e7ca45b13e4a00cc68562c02a9980a69af48061f31471",
+      "source_bytes": 120650,
+      "payload_bytes": 120650,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "c6c873f8fc72f13aee0c987de7df29d19e20f4a1",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/axis-decoder-row128-20261208/source-headers.jsonl.gz",
+      "archive": "results/axis-decoder-row128-20261208/source-headers.jsonl.gz",
+      "archive_sha256": "d50724e1ff1e225a2b479daa98a7622aa3e31d978a3f4104e6fcf3bd0010b761",
+      "archive_bytes": 5046971,
+      "source_sha256": "d50724e1ff1e225a2b479daa98a7622aa3e31d978a3f4104e6fcf3bd0010b761",
+      "source_bytes": 5046971,
+      "payload_sha256": "51eed8884a7b989fe2e21db585eb84fd954ee295f234daee0f3dfb96cf66c5fe",
+      "payload_bytes": 23420242,
+      "normalized_fields": [],
+      "source_format": "jsonl"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
