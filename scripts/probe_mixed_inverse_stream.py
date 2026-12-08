@@ -23,6 +23,7 @@ from probe_compatible_integer_modes import SOURCES, assemble
 from probe_compatible_integer_stream import replay
 from probe_spatial_digit_quality import error_record
 from winograd_online_scatter import OnlineColumnScatter
+from vertical_integer_store import Packed
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -58,11 +59,16 @@ class IntegerWrites:
 
 
 class Fanout:
-    def __init__(self, **shape):
+    def __init__(self, *, packed_state=False, **shape):
         self.exact = CompatibleIntegerStream(**shape)
         self.writes = IntegerWrites()
         self.mixed = MixedInverseStream(**shape, observer=self.writes)
         self.early = OnlineColumnScatter(**shape)
+        self.packed = (
+            MixedInverseStream(**shape, storage_factory=Packed)
+            if packed_state
+            else None
+        )
 
     def __getattr__(self, name):
         return getattr(self.exact, name)
@@ -70,10 +76,14 @@ class Fanout:
     def begin_group(self, group, exponents, steps):
         self.exact.begin_group(group, exponents, steps)
         self.mixed.begin_group(group, exponents, steps)
+        if self.packed is not None:
+            self.packed.begin_group(group, exponents, steps)
 
     def push(self, group, column, coordinate, window, value):
         self.exact.push(group, column, coordinate, window, value)
         self.mixed.push(group, column, coordinate, window, value)
+        if self.packed is not None:
+            self.packed.push(group, column, coordinate, window, value)
         early = np.ldexp(value.astype(np.float32), self.exponents[window])
         early *= self.steps
         self.early.push(group, column, coordinate, window, early)
@@ -81,6 +91,8 @@ class Fanout:
     def finish(self):
         self.mixed.finish()
         self.early.finish()
+        if self.packed is not None:
+            assert self.packed.finish().tobytes() == self.mixed.finish().tobytes()
         return self.exact.finish()
 
 
@@ -88,6 +100,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--parent", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--packed-state", action="store_true")
+    p.add_argument("--dense-evidence", type=Path)
     a = p.parse_args()
     source = source_provenance(
         ROOT,
@@ -98,6 +112,8 @@ def main():
                     "mixed_inverse_stream.py",
                     "winograd_online_scatter.py",
                     "compatible_integer_stream.py",
+                    "integer_vector_packet.py",
+                    "vertical_integer_store.py",
                     "probe_compatible_integer_stream.py",
                     "probe_compatible_integer_modes.py",
                     *SOURCES,
@@ -112,6 +128,11 @@ def main():
     a.output.resolve().relative_to(ROOT / "results")
     a.output.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(2)
+    dense = json.loads(a.dense_evidence.read_text()) if a.dense_evidence else None
+    if dense is not None:
+        assert dense["status"] == "complete" and dense["parent_sha256"] == digest(
+            a.parent
+        )
     report = dict(
         status="running",
         **source,
@@ -121,6 +142,8 @@ def main():
         ),
         parent_sha256=digest(a.parent),
         operators=[],
+        packed_state=a.packed_state,
+        dense_evidence_sha256=digest(a.dense_evidence) if a.dense_evidence else None,
         limitations=[
             "Same48 frozen convolution cases/two existing inputs, not a changed full decoder or final-image quality result.",
             "No new source/weight quantizer, automatic policy or novelty claim for moving a scale through a linear transform.",
@@ -135,7 +158,7 @@ def main():
         fanouts = []
 
         def factory(**shape):
-            receiver = Fanout(**shape)
+            receiver = Fanout(packed_state=a.packed_state, **shape)
             fanouts.append(receiver)
             return receiver
 
@@ -170,6 +193,22 @@ def main():
                 ),
             )
         assert controls["integer"]["metrics"] == old["metrics"]
+        if dense is not None:
+            previous = dense["operators"][len(report["operators"])]
+            assert controls == previous["controls"]
+        packed_panels = (
+            [
+                dict(
+                    state=f.packed.state,
+                    storage=f.packed.storage.report(),
+                    fp32_state_bytes=f.packed.output.nbytes,
+                    all_outputs_exact_dense_mixed=True,
+                )
+                for f in fanouts
+            ]
+            if a.packed_state
+            else []
+        )
         report["operators"].append(
             dict(
                 **identity,
@@ -189,6 +228,7 @@ def main():
                     )
                     for f in fanouts
                 ],
+                packed_panels=packed_panels,
             )
         )
         save_report(a.output / "report.json", report)
