@@ -80,7 +80,7 @@ def main():
         status="complete",
         **provenance,
         source_report=str(args.source.resolve().relative_to(ROOT)),
-        source_sha256=digest(args.source),
+        source_report_sha256=digest(args.source),
         current_header_audit=audited,
         witnesses=[],
         limitations=[
