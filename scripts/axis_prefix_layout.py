@@ -32,6 +32,7 @@ def layout(l1, share, *, outputs=128, maximum_weight=127):
         l1.dtype.kind not in "iu"
         or l1.ndim != 2
         or l1.shape[0] != 4
+        or np.any(l1 < 0)
         or np.any(l1 > 256 * 127)
         or share.dtype != bool
         or share.shape != (l1.shape[1],)

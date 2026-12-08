@@ -2,9 +2,15 @@ from pathlib import Path
 import sys
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from axis_prefix_layout import widths_from_geometry, layout
+
+
+def test_negative_norm_is_rejected_before_width_planning():
+    with pytest.raises(ValueError):
+        layout(np.full((4, 1), -1, np.int32), np.ones(1, bool))
 
 
 def test_symmetric_domain_is_essential_for_24bit_second_prefix():
