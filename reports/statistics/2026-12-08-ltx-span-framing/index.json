@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/ltx-span-framing-audit-20261208/report.json",
+      "archive": "results/ltx-span-framing-audit-20261208/report.json.gz",
+      "archive_sha256": "bf49a8bf138cafa085b2a8614b5aaf6a9cb35b378a62770e7fedf834ee4eb6be",
+      "archive_bytes": 998,
+      "source_sha256": "da56d122bd9034863a7a1401e438833c74015d2ba7a297145d0a534372d5d629",
+      "payload_sha256": "da56d122bd9034863a7a1401e438833c74015d2ba7a297145d0a534372d5d629",
+      "source_bytes": 4625,
+      "payload_bytes": 4625,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "47f61484e09012cf7d0a1b69aa81f0ca99f351f6",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/ltx-span-framing-private-20261208/report.json",
+      "archive": "results/ltx-span-framing-private-20261208/report.json.gz",
+      "archive_sha256": "28b18cea3ae387de65abee1400701af037727fb51a7a16f5bd5209586b706a5c",
+      "archive_bytes": 48140,
+      "source_sha256": "dff516ffa1a3639143b0da566eb2fc1bc282c71c2e2bfef90cc917dd57f6bf59",
+      "payload_sha256": "dff516ffa1a3639143b0da566eb2fc1bc282c71c2e2bfef90cc917dd57f6bf59",
+      "source_bytes": 3108783,
+      "payload_bytes": 3108783,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "47f61484e09012cf7d0a1b69aa81f0ca99f351f6",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

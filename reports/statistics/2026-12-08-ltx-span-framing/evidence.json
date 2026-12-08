@@ -1,0 +1,235 @@
+{
+  "status": "complete",
+  "historical_source_hash_checks": [
+    {
+      "commit": "47f61484e09012cf7d0a1b69aa81f0ca99f351f6",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "47f61484e09012cf7d0a1b69aa81f0ca99f351f6",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    }
+  ],
+  "resources": [
+    {
+      "job": "ltx-span-framing-private-20261208",
+      "peak_bytes": 50827264,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "ltx-span-framing-audit-20261208",
+      "peak_bytes": 71098368,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    }
+  ],
+  "prototype_hashes": [
+    {
+      "file": "source/profile-ltx-span-framing-20261208.py",
+      "sha256": "c46cef86074e7283de19fb799f655549caeaab4c138032f7fea565046b6bab2d"
+    },
+    {
+      "file": "source/audit-ltx-span-framing-20261208.py",
+      "sha256": "c97cd17f40f28cf5390ba5e8a1512588b058f64cf12dcf9230db38d131e280f2"
+    },
+    {
+      "file": "source/span_tag_private_20261208.py",
+      "sha256": "3750eb922b7b13c31659d988dd01f7005bcd52c4f1eba8922833347ec06111fe"
+    }
+  ],
+  "reused_sources": [
+    {
+      "path": "reports/statistics/2026-12-08-ltx-deferred-return/source/deferred_return_metadata_private_20261208.py",
+      "sha256": "ea2c5258e77243c4af5d4fe60db8b363ec1eedc4b7636cad457774ed1b3353b5"
+    },
+    {
+      "path": "reports/statistics/2026-12-08-ltx-deferred-return/source/audit-deferred-return-final-private-20261208.py",
+      "sha256": "647a2a43361d6fa7e55dd199c40a1c2b7b593fd01d931c227d4f41c848944178"
+    }
+  ],
+  "parents": [
+    {
+      "path": "reports/statistics/2026-12-08-ltx-deferred-return/results/ltx-deferred-prefix-controls-private-20261208/report.json.gz",
+      "archive_sha256": "cb6455669c43f3c5b4bd365fb5672c1d8d712cd3ed391a6e74833275e5bfab9f",
+      "payload_sha256": "646e39cf6953779ada964940586923990582384dbc5072dcf7029007596c208c"
+    },
+    {
+      "path": "reports/statistics/2026-12-08-ltx-deferred-return/results/ltx-deferred-return-metadata-v3-private-20261208/report.json.gz",
+      "archive_sha256": "a0e9a52cc70b03fbc1c163765d918ffd8643f0779fd9977677844c52c031cb27",
+      "payload_sha256": "939be4d1c2670a1a628be35a2a55264ec1f8ce7044893e62c869a610f48f3f2f"
+    }
+  ],
+  "checks": {
+    "domain_enumerations": [
+      {
+        "shape": [
+          4,
+          32,
+          16
+        ],
+        "enumerated": 65536,
+        "valid": 3968
+      },
+      {
+        "shape": [
+          4,
+          32,
+          64
+        ],
+        "enumerated": 65536,
+        "valid": 16256
+      },
+      {
+        "shape": [
+          3,
+          5,
+          7
+        ],
+        "enumerated": 65536,
+        "valid": 195
+      },
+      {
+        "shape": [
+          1,
+          1,
+          1
+        ],
+        "enumerated": 256,
+        "valid": 1
+      }
+    ],
+    "malformed_cases": 16,
+    "programs": 120,
+    "tagged_packets": 44834,
+    "profile_cases": 2880,
+    "comparisons": {
+      "shorter": 864,
+      "equal": 2016
+    },
+    "small_full_traces": 96,
+    "rejected_trace_mutations": 4
+  },
+  "representative_totals": {
+    "integer-shift4/offered5/updates4/fifo4/control1": {
+      "opportunities": 91808,
+      "received": 122880,
+      "returns": 38296,
+      "update_events": 88450,
+      "output_backpressure_ticks": 70386,
+      "row_hazard_ticks": 194,
+      "update_capacity_ticks": 20954,
+      "header_wait_opportunities": 38296
+    },
+    "integer-shift4/offered5/updates4/fifo4/control8": {
+      "opportunities": 56312,
+      "received": 122880,
+      "returns": 38296,
+      "update_events": 88450,
+      "output_backpressure_ticks": 34524,
+      "row_hazard_ticks": 602,
+      "update_capacity_ticks": 20966,
+      "header_wait_opportunities": 0
+    },
+    "integer-shift8/offered5/updates4/fifo4/control1": {
+      "opportunities": 31222,
+      "received": 122880,
+      "returns": 3278,
+      "update_events": 122692,
+      "output_backpressure_ticks": 386,
+      "row_hazard_ticks": 18,
+      "update_capacity_ticks": 30602,
+      "header_wait_opportunities": 3278
+    },
+    "integer-shift8/offered5/updates4/fifo4/control8": {
+      "opportunities": 30920,
+      "received": 122880,
+      "returns": 3278,
+      "update_events": 122692,
+      "output_backpressure_ticks": 168,
+      "row_hazard_ticks": 30,
+      "update_capacity_ticks": 30602,
+      "header_wait_opportunities": 0
+    },
+    "raw/offered5/updates4/fifo4/control1": {
+      "opportunities": 122904,
+      "received": 122880,
+      "returns": 122880,
+      "update_events": 0,
+      "output_backpressure_ticks": 122760,
+      "row_hazard_ticks": 0,
+      "update_capacity_ticks": 0,
+      "header_wait_opportunities": 0
+    },
+    "raw/offered5/updates4/fifo4/control8": {
+      "opportunities": 122904,
+      "received": 122880,
+      "returns": 122880,
+      "update_events": 0,
+      "output_backpressure_ticks": 122760,
+      "row_hazard_ticks": 0,
+      "update_capacity_ticks": 0,
+      "header_wait_opportunities": 0
+    },
+    "fp32-full/offered5/updates4/fifo4/control1": {
+      "opportunities": 30816,
+      "received": 122880,
+      "returns": 3072,
+      "update_events": 122880,
+      "output_backpressure_ticks": 0,
+      "row_hazard_ticks": 0,
+      "update_capacity_ticks": 30696,
+      "header_wait_opportunities": 0
+    },
+    "fp32-full/offered5/updates4/fifo4/control8": {
+      "opportunities": 30816,
+      "received": 122880,
+      "returns": 3072,
+      "update_events": 122880,
+      "output_backpressure_ticks": 0,
+      "row_hazard_ticks": 0,
+      "update_capacity_ticks": 30696,
+      "header_wait_opportunities": 0
+    },
+    "fp32-compact/offered5/updates4/fifo4/control1": {
+      "opportunities": 31186,
+      "received": 122880,
+      "returns": 3260,
+      "update_events": 122692,
+      "output_backpressure_ticks": 342,
+      "row_hazard_ticks": 26,
+      "update_capacity_ticks": 30602,
+      "header_wait_opportunities": 3260
+    },
+    "fp32-compact/offered5/updates4/fifo4/control8": {
+      "opportunities": 30904,
+      "received": 122880,
+      "returns": 3260,
+      "update_events": 122692,
+      "output_backpressure_ticks": 144,
+      "row_hazard_ticks": 36,
+      "update_capacity_ticks": 30602,
+      "header_wait_opportunities": 0
+    }
+  },
+  "scope": [
+    "One drained command epoch, statically known rows/N128 panels/Kgroups. Prefix/endminus1 and direct/group tags have bounded shape-derived fields and zero padding. Interleaved commands require an additional epoch contract.",
+    "Initial one-group direct partial canonicalizes to a prefix under the existing positive-zero FP32 start. Later independent prefixes are prohibited by per-context coverage validation. Packet values and original numeric decisions remain unchanged.",
+    "Reuse the published model and numeric payloads directly from gzip, without restoring raw replicas or recomputing tensors. Compact tags change only the header service argument. Existing8-byte sensitivity remains untouched.",
+    "Abstract opportunities, equal whole-update capacity, ideal input backpressure and queue storage retain the previous assumptions. No physical clock, energy, bank implementation, source bandwidth or end-task claim."
+  ]
+}
