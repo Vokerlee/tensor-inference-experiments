@@ -1423,3 +1423,25 @@ control. Its implemented matrix product provider adds another coordinate plane.
 This work/scaling-versus-residency tradeoff has no measured target energy or
 full-decoder quality benefit; exact mode invariance alone does not select a
 practical optimization.
+
+
+## Shared-code mixed inverse and packed prefix state
+
+The [matched inverse study](../../reports/2026-12-08-mixed-inverse-state.md)
+compares integer, mixed and early-scaled collectors on48 old frozen operators.
+All4,521,984 output words of packet-backed state match the dense mixed collector;
+full-integer historical identities also pass. The mixed collector retains two
+INT32 plus four FP32 planes, converts/scales half as many values as the early
+control, and changes220 BF16 stores relative to the integer control. Additional
+arithmetic L2 is5.22e-8 of original-reference norm; existing quantization L2 is
+about2.07%. This is not a changed full-decoder or final-image quality check.
+
+Actual state packets support zero/INT16/INT24/INT32, with wide fallback verified
+on adversarial tests. Removing a dead write benefits both storage paths.
+Adaptive payload improves29.30% over zero-gated32 but only5.73% over the stronger
+zero-gated24/fallback32 control. Logical panel state peaks are89.06–92.06% of
+dense six-plane state, without a bounded physical arena/fragmentation proof.
+512-byte alignment can erase transfer savings. Generic bank-address witnesses
+separate shared-row and independently addressed layouts; fixed FP32 array return
+and metadata/codec service still apply. No new quantization identity or hardware
+energy/latency result is established.
