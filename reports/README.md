@@ -116,3 +116,5 @@
   reference points for A8/A6/A4; task acceptance and hardware savings remain separate.
 
 - [Sampled partial-product errors](2026-12-08-partial-product-probes.md): shared-source A4/A6 opportunity, correction costs and failed causal probe controls.
+
+- [Rounding versus lossless bus inversion](2026-12-08-switching-aware-rounding.md): complete source-error/encoded-transition/decoded-transition tradeoffs and conditional component-energy limits.
