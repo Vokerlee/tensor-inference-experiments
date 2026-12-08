@@ -66,9 +66,8 @@ class IsolatedAxisScatter(OnlineColumnScatter):
             raise ValueError(
                 "next group and matching finite scales/modes/support required"
             )
+        self._validate_weights(weights, mode, outlier)
         for j in range(4):
-            if not np.all(weights[j::4] == weights[j]):
-                raise ValueError("prepared weights must share each inverse-axis scale")
             for m in range(self.windows):
                 indices = [i for i in range(4) if mode[j, m] == 1 or i != outlier[j, m]]
                 if mode[j, m] and not np.all(
@@ -79,6 +78,14 @@ class IsolatedAxisScatter(OnlineColumnScatter):
         self.mode, self.outlier = mode.copy(), outlier.copy()
         self.active = active.copy() & weight_active[:, None]
         self.group = group
+
+    def _validate_weights(self, weights, mode, outlier):
+        for j in range(4):
+            if not np.all(weights[j::4] == weights[j]):
+                raise ValueError("prepared weights must share each inverse-axis scale")
+
+    def _isolated_weight(self, column, window):
+        return self.weights[column]
 
     def _assign(self, target, value, sign):
         if sign == 1:
@@ -211,7 +218,7 @@ class IsolatedAxisScatter(OnlineColumnScatter):
                     scaled = self._early(
                         value,
                         self.steps[4 * coordinate + column, window],
-                        self.weights[column],
+                        self._isolated_weight(column, window),
                     )
                     for row, coefficients in enumerate(ROLES):
                         if coefficients[coordinate]:

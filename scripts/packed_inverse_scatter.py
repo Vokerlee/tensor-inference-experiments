@@ -106,7 +106,9 @@ class PackedInverseScatter(IsolatedAxisScatter):
     def _isolated(self, column, window, value):
         coordinate = self.outlier[column, window]
         scaled = self._early(
-            value, self.steps[4 * coordinate + column, window], self.weights[column]
+            value,
+            self.steps[4 * coordinate + column, window],
+            self._isolated_weight(column, window),
         )
         for row, coefficients in enumerate(ROLES):
             if coefficients[coordinate]:
