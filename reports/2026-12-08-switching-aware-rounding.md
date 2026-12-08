@@ -83,3 +83,11 @@ encoder work. All 630 transition records match the initial version; sixty
 independent bitstring codec cases and 1,920 exhaustive two-byte group-choice
 checks pass. Peak campaign memory is below 297 MB, with zero soft/hard/OOM
 events. No model or output tensor archive is created.
+
+## Sampling-order scope
+
+The original captures use evenly spaced tile indices. Their serialized
+sixteen-row episodes do not establish raster-neighbor traffic or deployment
+probe failure rates. The [exact-code delta follow-up](2026-12-08-exact-code-deltas.md)
+retains these indices and separately tests true neighboring direct windows
+inside saved patches, under a different encoded-operator contract.

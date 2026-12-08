@@ -1699,3 +1699,11 @@ compares bounded-error rounding with lossless bus inversion on thirty saved
 source families. Encoded bus transitions and decoded operand transitions behave
 differently; source error increases, and no whole-decoder quality or hardware
 energy improvement is established.
+
+The [exact-code delta follow-up](../../reports/2026-12-08-exact-code-deltas.md)
+separates evenly sampled transform tiles from true neighboring direct windows.
+After crediting 4,324 repeated rows to the baseline and using its smaller mode
+format, narrow deltas save another 214,392 operand bytes in the local direct
+sample. This is separate from unique-pixel storage, full-model execution and
+physical energy; the complete source statistics retain both favorable and weak
+regimes.

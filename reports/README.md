@@ -118,3 +118,5 @@
 - [Sampled partial-product errors](2026-12-08-partial-product-probes.md): shared-source A4/A6 opportunity, correction costs and failed causal probe controls.
 
 - [Rounding versus lossless bus inversion](2026-12-08-switching-aware-rounding.md): complete source-error/encoded-transition/decoded-transition tradeoffs and conditional component-energy limits.
+
+- [Exact integer-code deltas](2026-12-08-exact-code-deltas.md): sample-order limits, true local neighbors and a packet-saving increment beyond signed-repeat reuse; no extra matrix-call saving or hardware energy claim.
