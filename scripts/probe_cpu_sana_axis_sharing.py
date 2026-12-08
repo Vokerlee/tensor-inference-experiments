@@ -22,6 +22,7 @@ from cpu_sana_axis_sharing import modified
 from cpu_sana_decoder import load_decoder
 from experiment_evidence import local_checkpoint, save_report, source_provenance
 from modern_models import SANA
+from isolated_axis_receiver import configured, prepare_shared
 from probe_cpu_sana_quantization import SOURCES as PIPELINE_SOURCES, score
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +38,11 @@ DEFAULT_CASES = tuple(CASES)
 CASES["range2-combined-fixed"] = ("range2.0", True)
 for index in range(4):
     CASES[f"fixed{index}-combined"] = (f"fixed{index}", True)
+ISOLATED_CASES = {
+    f"isolated-{policy}-{layout}": (f"isolate-{policy}", layout)
+    for policy in ("top", "fixed0", "fixed1", "fixed2", "fixed3", "r2", "r4")
+    for layout in ("early", "spatial", "vertical")
+}
 SOURCES = tuple(
     dict.fromkeys(
         (
@@ -44,6 +50,9 @@ SOURCES = tuple(
             "cpu_sana_axis_sharing.py",
             "axis_decision_replay.py",
             "axis_batch_receiver.py",
+            "isolated_axis_receiver.py",
+            "isolated_axis_scatter.py",
+            "three_plus_one_scales.py",
             "batched_axis_scatter.py",
             "axis_scaled_scatter.py",
             "inverse_axis_scale_sharing.py",
@@ -74,7 +83,10 @@ def main():
     parser.add_argument("--scope", type=Path, required=True)
     parser.add_argument("--axis", choices=("row", "column"), default="row")
     parser.add_argument(
-        "--cases", nargs="+", choices=tuple(CASES), default=list(DEFAULT_CASES)
+        "--cases",
+        nargs="+",
+        choices=(*CASES, *ISOLATED_CASES),
+        default=list(DEFAULT_CASES),
     )
     parser.add_argument("--decision-reference", type=Path)
     parser.add_argument("--regions-per-batch", type=int, default=16)
@@ -170,11 +182,22 @@ def main():
         TextIOWrapper(compressed, encoding="utf8") as stream,
     ):
         for label in args.cases:
-            mode, combine = CASES[label]
+            policy_options = {}
+            if label in ISOLATED_CASES:
+                mode, layout = ISOLATED_CASES[label]
+                combine = False
+                policy_options = dict(
+                    prepare_policy=prepare_shared, run_policy=configured(layout)
+                )
+            else:
+                mode, combine = CASES[label]
             report["phase"] = label
             case = dict(
                 case=label, mode=mode, precombine=combine, status="running", calls=[]
             )
+            if label in ISOLATED_CASES:
+                case["precombine"] = None
+                case["retirement_layout"] = layout
             frozen = label == "range2-combined-fixed"
             case["counterfactual_routing"] = frozen
             report["cases"].append(case)
@@ -206,6 +229,7 @@ def main():
                 observe=observe,
                 progress=progress,
                 forced=routing.lookup if frozen else None,
+                **policy_options,
             ):
                 value = decoder(tensor).float().numpy()
             assert len(case["calls"]) == 12 and {
@@ -222,7 +246,7 @@ def main():
                 case["routing_reference"] = routing.finish()
             for other, baseline in retained.items():
                 case["vs_" + other] = score(value, baseline)
-            if label in ("coordinate", "range2-sequential"):
+            if label in ("coordinate", "range2-sequential", "isolated-fixed1-early"):
                 retained[label] = value.copy()
             save()
             print("AXIS_DECODER_CASE", label, case["vs_native"], flush=True)

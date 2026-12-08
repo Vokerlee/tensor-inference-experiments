@@ -59,7 +59,13 @@ def convolution(
             forced_flags=None if forced is None else forced(first, current),
         )
         for field, value in result.work.items():
-            if field == "prepared_bank_payload_bytes":
+            if field in (
+                "prepared_bank_payload_bytes",
+                "retained_plane_bytes",
+                "main_planes",
+                "metadata_bytes",
+                "scale_scratch_vector_bytes",
+            ):
                 work[field] = max(work.get(field, 0), value)
             else:
                 work[field] = work.get(field, 0) + value
