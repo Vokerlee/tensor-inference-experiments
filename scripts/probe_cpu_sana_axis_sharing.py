@@ -112,6 +112,8 @@ EQUALITY_CASE = "coherent46-equal-fp16"
 COMPLEX_STATE_CASES[EQUALITY_CASE] = ("fp16", "ordered-column-rows")
 MINUS_CASE = "coherent46-minus-fp16"
 COMPLEX_STATE_CASES[MINUS_CASE] = ("fp16", "ordered-column-rows")
+COMPONENTS_CASE = "coherent46-components-fp16"
+COMPLEX_STATE_CASES[COMPONENTS_CASE] = ("fp16", "ordered-column-rows")
 NARROW_CASES = {
     "quadratic-fp32-column": ("fp32", "column"),
     "quadratic-fp16-library": ("fp16", "legacy"),
@@ -125,6 +127,7 @@ MATCHED_CASES = {label: pair[1] for label, pair in PACKED_CASES.items()}
 MATCHED_CASES[PRE_RETURN_CASE] = "isolated-weight-fixed1"
 RAW_SCALE_CASE = "raw-scale-isolated-weight-fixed1"
 MATCHED_CASES[RAW_SCALE_CASE] = "isolated-weight-fixed1"
+MATCHED_CASES[COMPONENTS_CASE] = MINUS_CASE
 SOURCES = tuple(
     dict.fromkeys(
         (
@@ -142,6 +145,7 @@ SOURCES = tuple(
             "coordinate_state.py",
             "coordinate_column_inverse.py",
             "coherent46_receiver.py",
+            "packed_complex_products.py",
             "coherent_pair_quantization.py",
             "coherent_row_reconstruction.py",
             "complex_winograd.py",
@@ -335,11 +339,16 @@ def main():
                 state_format, inverse_layout = COMPLEX_STATE_CASES[label]
                 source_guard = weight_guard = "sum-aware"
                 mode, combine = "coherent46", False
+                if label == COMPONENTS_CASE:
+                    matched = MINUS_CASE
                 policy_options = dict(
                     prepare_policy=partial(
                         prepare_coherent,
                         weight_guard=weight_guard,
-                        sign=-1 if label == MINUS_CASE else 1,
+                        sign=-1 if label in (MINUS_CASE, COMPONENTS_CASE) else 1,
+                        product_layout="packed-components-v1"
+                        if label == COMPONENTS_CASE
+                        else "karatsuba",
                     ),
                     run_policy=partial(
                         replay_coherent,
@@ -432,8 +441,10 @@ def main():
                 case["coordinate_inverse_layout"] = inverse_layout
                 if label == EQUALITY_CASE:
                     case["complex_product_reconstruction"] = "equal-coded-rows"
-                if label == MINUS_CASE:
+                if label in (MINUS_CASE, COMPONENTS_CASE):
                     case["complex_karatsuba_sign"] = -1
+                if label == COMPONENTS_CASE:
+                    case["complex_product_layout"] = "packed-components-v1"
                 if inverse_layout in ("ordered-column", "ordered-column-rows"):
                     case["consumer_execution_order"] = "panel,column,K,orbit,piece,row"
                     case["consumer_column_order"] = [0, 1, 2, 3, 5]
@@ -501,6 +512,14 @@ def main():
                         )
                         if k in group
                     }
+                    if "orbits" in group:
+                        identity["orbits"] = [
+                            {
+                                key: orbit[key]
+                                for key in ("coordinate", "codes", "steps")
+                            }
+                            for orbit in group["orbits"]
+                        ]
                     key = (layer, item["batch_start"], group["channel_start"])
                     grid_identities[key] = hashlib.sha256(
                         json.dumps(
@@ -573,6 +592,14 @@ def main():
                 assert grid_identities == grids, (
                     "packed current grids/decisions diverged"
                 )
+                if args.canonical_source_rows:
+                    reference_case = next(
+                        c for c in report["cases"] if c["case"] == matched
+                    )
+                    assert (
+                        case["canonical_source_rows"]
+                        == reference_case["canonical_source_rows"]
+                    ), "canonical source-code/scale rows diverged"
                 assert [
                     (c["layer"], c["input_identity"], c["output_identity"])
                     for c in case["calls"]
