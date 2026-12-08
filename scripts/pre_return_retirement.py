@@ -175,6 +175,12 @@ class RoleRetirement:
             self.returns += 1
         if not np.array_equal(received, present):
             raise ValueError("all and only supported roles must arrive")
+        self._scale_roles(row, present)
+        self.next_row += 1
+
+    def _scale_roles(self, row, present):
+        """Retire the two row scratch roles without changing FP32 association."""
+        j = self.column
         shared = False
         if present.all():
             with np.errstate(over="ignore", under="ignore"):
@@ -196,7 +202,6 @@ class RoleRetirement:
             if not np.isfinite(current).all():
                 raise ValueError("role scaling exceeded finite FP32")
             self._spatial(row, destination, current)
-        self.next_row += 1
 
     def finish_column(self):
         if (
