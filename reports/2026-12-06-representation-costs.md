@@ -159,6 +159,12 @@ in the selected comparisons. Producer/transformed-cache paths have not yet
 received matched multi-panel planning, so this follow-up is not an updated
 three-way energy ranking. Direct filling and finite combined service remain open.
 
+The later [paid three-representation panel study](2026-12-08-panel-representations.md)
+adds raw coordinate-row caches, producer caches with explicit copy/direct-fill
+graphs and logical code-buffer reads for all three families. Existing materialized
+controls already share preparation across all N panels and retain their original
+stage/receiver contract. Physical combined service and energy remain open.
+
 To regenerate at the named source versions with existing linked reports restored,
 use fresh destinations and the recorded bounded resource settings:
 

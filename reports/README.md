@@ -135,3 +135,4 @@
 
 - [Exact prefix retention before result return](2026-12-08-ltx-deferred-return.md): original-order preservation, ordinary/compact FP32 controls and finite FIFO/header service, including verified two-byte static-shape tags; return placement explains the large traffic difference.
 - [Multiple panels sharing transformed columns](2026-12-08-multi-panel-columns.md): stronger standard blocking control with paid per-panel result state; fewer transforms trade against spatial cohorts and weight programming.
+- [Paid panel reuse across source representations](2026-12-08-panel-representations.md): raw coordinate/column caches, producer copy/direct-fill controls and materialized INT8 with explicit logical code-buffer reads; complete signed action tradeoffs.

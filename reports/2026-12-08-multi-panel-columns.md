@@ -84,3 +84,8 @@ savings to an encoded producer. A subsequent combined comparison must give
 producer-coded and transformed-cache alternatives the same blocking option,
 pay their extra digits/metadata and retain the actual source/receiver arithmetic
 contracts. This screen alone does not choose a dynamic policy or an energy winner.
+
+The [three-representation follow-up](2026-12-08-panel-representations.md) now
+adds a paid single-coordinate cache, producer digit-cache/copy/direct-fill
+controls and inherited materialized raw INT8. It keeps both the earlier
+column-only comparison and the full signed action tradeoffs.
