@@ -96,6 +96,15 @@ use implicit order. The last header cycle can also transfer the payload;
 headers of consecutive packets do not overlap. This is a conservative explicit
 framing choice, not a lower bound or an implemented ISA.
 
+A separate compact control uses the actual static domains: four row contexts,
+32 N panels and16/64 K groups need2 row bits,5 panel bits,4/6 group bits
+and one prefix/direct bit. The resulting12/14 bits occupy **two bytes**.
+The group field denotes prefix-end-minus-one or the ordinary group index.
+Initial one-group packets use a canonical prefix code. Unused padding and
+out-of-domain fields are rejected. This applies within one separately drained
+command epoch; larger shapes or interleaved commands require an appropriate
+format or epoch contract. It is not a universal two-byte ISA header.
+
 For offered rate5, update capacity4 and FIFO4, summed opportunities over the
 24 separately initialized arithmetic cases are:
 
@@ -106,6 +115,23 @@ For offered rate5, update capacity4 and FIFO4, summed opportunities over the
 | Integer prefix, shift8 | 38,990 | 30,920 |
 | FP32 compute + compact state | 38,846 | 30,904 |
 | Full FP32 near-core accumulation | **30,816** | **30,816** |
+
+With the same decisions, queue model and two-byte shape-derived tags:
+
+| Policy | Control1 B/opportunity | Control8 B/opportunity |
+|---|---:|---:|
+| Raw returns, implicit order | 122,904 | 122,904 |
+| Integer prefix, shift4 | 91,808 | 56,312 |
+| Integer prefix, shift8 | 31,222 | 30,920 |
+| FP32 compute + compact state | 31,186 | 30,904 |
+| Full FP32 near-core accumulation, implicit order | **30,816** | **30,816** |
+
+Thus the shift4 loss against raw returns on the narrow link is specific to
+the conservative eight-byte framing; it disappears with a legal compact tag
+in this configuration. Ordinary FP32 retention remains stronger in both
+tables. Across2,880 unchanged profile configurations, compact framing gives
+864 shorter schedules and2,016 identical ones; none is longer. At control8,
+both formats occupy one header-service opportunity, so schedules are unchanged.
 
 A large payload reduction can still lose against raw returns when metadata
 service is narrow, as the shift4 condition shows. At offered rate1, FIFO4 and
@@ -133,6 +159,16 @@ Every finite profile preserves per-context K coverage and output order:
 120 programs and4,320 profile cases are recounted;96 small complete FIFO
 traces pass a separate auditor, and four corrupted traces are rejected.
 These trace checks are not a physical timing proof for every real case.
+
+The [compact-framing capsule](statistics/2026-12-08-ltx-span-framing/README.md)
+adds an independent binary-string parser and exhaustive enumeration of all
+65,536 two-byte words for each of the two LTX shapes and a non-power-of-two
+shape, plus all256 words for a one-byte singleton shape. It checks44,834
+actual tagged packets, all120 programs and2,880 profile configurations;
+96 small complete queue traces pass and four corrupted traces are rejected.
+This changes metadata service, not numerical values or arithmetic decisions.
+The maximum peak across these two new jobs is71,098,368 bytes, with no
+high/max/OOM events under the same resource guard.
 
 [Complete statistics and reproducible sources](statistics/2026-12-08-ltx-deferred-return/README.md)
 retain every shift limit, both controls, FIFO variants and framing assumptions.
