@@ -1,0 +1,1620 @@
+{
+  "status": "complete",
+  "historical_source_hash_checks": [
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "continuation_codec.py",
+      "sha256": "cf1807f09b1a3c8de0e3d4a93d51b5476d9fee0b059a7e0ddbf42810ad0bd47b"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "continuation_grid.py",
+      "sha256": "84345962ad8aea11d144ec475625ebd7d1c4f04265a207cca5be0f50b682aa5e"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "integer_winograd.py",
+      "sha256": "928016bd6d3388c0b32dfc03ad85827e0975e02c75e40bc3e382b413a6f16a23"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "packed_causal_frame.py",
+      "sha256": "c7c3dd114018c925dc390b88ce3e9858190b25dc637f5ac51b0819bed2fcce13"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "plane_encoding.py",
+      "sha256": "3d0bff5d735a1ec2669bd4d724d7d07b7244853492d312342b353d3f5fa97922"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "range_class_headers.py",
+      "sha256": "2333feaaa4bf4623f84f1523c761b40e5a000acfb97219c2db02cea0bc8e9f85"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "winograd_input_encoding.py",
+      "sha256": "cdafb5db80612ee226c8c02dacfc47d9ee1cb3169b40e73f6c399ab73956c27b"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "winograd_reference.py",
+      "sha256": "c4f0c51e5610240536c1409df6acf758d656164073c01057975761f1d1958f27"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "winograd_rounding.py",
+      "sha256": "8f41d22a53e0743f2b615a25b4ceb87a6f989451313459e7f15ffff18eecf36a"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "winograd_shift_rounding.py",
+      "sha256": "a9e588ea7128d92ee18168a95dfe2e1173868762561dbd84dee50befd09f6dea"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "winograd_streaming.py",
+      "sha256": "ba8bb5f69c06444bd5d31dfc864ce202e40c0b4ecbe3f7ab4a894b2ecc0f97d7"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "winograd_support.py",
+      "sha256": "f1d7659efca0e5ad1df4102240c6ee658cd6d53c41f76feb124e6e5b1820eddc"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "zero_product_rows.py",
+      "sha256": "caf5f897281ec9192bbb4fa4ca6ef220733824b6de6a126b495b124de4d6e4d6"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "continuation_codec.py",
+      "sha256": "cf1807f09b1a3c8de0e3d4a93d51b5476d9fee0b059a7e0ddbf42810ad0bd47b"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "continuation_grid.py",
+      "sha256": "84345962ad8aea11d144ec475625ebd7d1c4f04265a207cca5be0f50b682aa5e"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "integer_winograd.py",
+      "sha256": "928016bd6d3388c0b32dfc03ad85827e0975e02c75e40bc3e382b413a6f16a23"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "packed_causal_frame.py",
+      "sha256": "c7c3dd114018c925dc390b88ce3e9858190b25dc637f5ac51b0819bed2fcce13"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "plane_encoding.py",
+      "sha256": "3d0bff5d735a1ec2669bd4d724d7d07b7244853492d312342b353d3f5fa97922"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "range_class_headers.py",
+      "sha256": "2333feaaa4bf4623f84f1523c761b40e5a000acfb97219c2db02cea0bc8e9f85"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "winograd_input_encoding.py",
+      "sha256": "cdafb5db80612ee226c8c02dacfc47d9ee1cb3169b40e73f6c399ab73956c27b"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "winograd_reference.py",
+      "sha256": "c4f0c51e5610240536c1409df6acf758d656164073c01057975761f1d1958f27"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "winograd_rounding.py",
+      "sha256": "8f41d22a53e0743f2b615a25b4ceb87a6f989451313459e7f15ffff18eecf36a"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "winograd_shift_rounding.py",
+      "sha256": "a9e588ea7128d92ee18168a95dfe2e1173868762561dbd84dee50befd09f6dea"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "winograd_streaming.py",
+      "sha256": "ba8bb5f69c06444bd5d31dfc864ce202e40c0b4ecbe3f7ab4a894b2ecc0f97d7"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "winograd_support.py",
+      "sha256": "f1d7659efca0e5ad1df4102240c6ee658cd6d53c41f76feb124e6e5b1820eddc"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "zero_product_rows.py",
+      "sha256": "caf5f897281ec9192bbb4fa4ca6ef220733824b6de6a126b495b124de4d6e4d6"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "activation_pilot.py",
+      "sha256": "164d65b1331947bae98ab2c173d9e0458f313d0d04d71ffad629e412e8d4b38c"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "activation_policies.py",
+      "sha256": "8df47cb6ffadeabea0d454596d7f7355512cd0dff84597bc2d33742c5928f11a"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "archive_selective_reference_evidence.py",
+      "sha256": "3b6dbd7431e595629e75a99d034ff060d48737e61b0ef447cc53d44d4adde2f2"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "archive_statistics.py",
+      "sha256": "41ad75047207787cdf48b09048c6694fe5306ec40c6c3f09f637a3293da44954"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "continuation_codec.py",
+      "sha256": "cf1807f09b1a3c8de0e3d4a93d51b5476d9fee0b059a7e0ddbf42810ad0bd47b"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "integer_bitstream.py",
+      "sha256": "2081a0aa52a7e195a20e0a1a277f11abae3d0f01c98e1bfc15ef1d5f7bcbe8d7"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "integer_winograd.py",
+      "sha256": "928016bd6d3388c0b32dfc03ad85827e0975e02c75e40bc3e382b413a6f16a23"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "packed_transfer_ledger.py",
+      "sha256": "59c9c907bf0ec78376ef75d0d471c7ff4065cd1f378d0b5a0c6c9dfc832a4083"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "plane_encoding.py",
+      "sha256": "3d0bff5d735a1ec2669bd4d724d7d07b7244853492d312342b353d3f5fa97922"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "range_class_headers.py",
+      "sha256": "2333feaaa4bf4623f84f1523c761b40e5a000acfb97219c2db02cea0bc8e9f85"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "report_winograd.py",
+      "sha256": "f7f06bbc2864d398416e37c784632f5fab672f5230fd22d478c5aa26998e1146"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "screen_producer_width.py",
+      "sha256": "da2f5c45a5eabcc5700a89cdca2cab14a164763bae4b2587f83293c2e433c428"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "statistical_jsonl.py",
+      "sha256": "fbae6c547e13629fbb7520d4fe9d6879f9407453b3e4db8bcb890fb8aadb4b6b"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "winograd_input_encoding.py",
+      "sha256": "cdafb5db80612ee226c8c02dacfc47d9ee1cb3169b40e73f6c399ab73956c27b"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "winograd_reference.py",
+      "sha256": "c4f0c51e5610240536c1409df6acf758d656164073c01057975761f1d1958f27"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "winograd_rounding.py",
+      "sha256": "8f41d22a53e0743f2b615a25b4ceb87a6f989451313459e7f15ffff18eecf36a"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "winograd_shift_rounding.py",
+      "sha256": "a9e588ea7128d92ee18168a95dfe2e1173868762561dbd84dee50befd09f6dea"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "winograd_streaming.py",
+      "sha256": "ba8bb5f69c06444bd5d31dfc864ce202e40c0b4ecbe3f7ab4a894b2ecc0f97d7"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "winograd_support.py",
+      "sha256": "f1d7659efca0e5ad1df4102240c6ee658cd6d53c41f76feb124e6e5b1820eddc"
+    },
+    {
+      "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+      "file": "zero_product_rows.py",
+      "sha256": "caf5f897281ec9192bbb4fa4ca6ef220733824b6de6a126b495b124de4d6e4d6"
+    }
+  ],
+  "resources": [
+    {
+      "job": "wan-cache-code-delta-private-20261208",
+      "peak_bytes": 849506304,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "wan-cache-code-delta-all-layers-private-20261208",
+      "peak_bytes": 808321024,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "wan-cache-code-delta-audit-v2-private-20261208",
+      "peak_bytes": 978010112,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    }
+  ],
+  "prototypes": [
+    {
+      "file": "source/wan-cache-code-delta-private-20261208.py",
+      "sha256": "434a4a77a76a40c7e3f7ed3b0b640cd604e0d1c9b8cace05a3ba392144e9e0fe"
+    },
+    {
+      "file": "source/wan-cache-code-delta-all-layers-private-20261208.py",
+      "sha256": "451e05e1635fa955c60e31701646bd25b626e88ef17c6c548b406ad022e8332c"
+    },
+    {
+      "file": "source/verify-wan-cache-delta-v2-private-20261208.py",
+      "sha256": "d6bc60c40a9cbe87729c0ef2cfbedd16a1634c47293d628aa5fdb0a95c55819a"
+    }
+  ],
+  "selected_source_operators": 21,
+  "complete_available_layer_operators": 126,
+  "overlapping_operator_records_identical": 21,
+  "independent_checks": {
+    "row_body_recounts": 172080,
+    "actual_delta_container_roundtrips": 40354,
+    "operator_coordinate_and_header_checks": 126
+  },
+  "scientific_v1_v2_audit_fields_equal": true,
+  "layer_geometry": {
+    "mid_block.resnets.0.conv1": {
+      "channels": 1024,
+      "height": 16,
+      "width": 16,
+      "p6_two_frame_bytes": 399360
+    },
+    "mid_block.resnets.0.conv2": {
+      "channels": 1024,
+      "height": 16,
+      "width": 16,
+      "p6_two_frame_bytes": 399360
+    },
+    "mid_block.resnets.1.conv1": {
+      "channels": 1024,
+      "height": 16,
+      "width": 16,
+      "p6_two_frame_bytes": 399360
+    },
+    "mid_block.resnets.1.conv2": {
+      "channels": 1024,
+      "height": 16,
+      "width": 16,
+      "p6_two_frame_bytes": 399360
+    },
+    "up_blocks.0.resnets.0.conv1": {
+      "channels": 1024,
+      "height": 16,
+      "width": 16,
+      "p6_two_frame_bytes": 399360
+    },
+    "up_blocks.0.resnets.0.conv2": {
+      "channels": 1024,
+      "height": 16,
+      "width": 16,
+      "p6_two_frame_bytes": 399360
+    },
+    "up_blocks.0.resnets.1.conv1": {
+      "channels": 1024,
+      "height": 16,
+      "width": 16,
+      "p6_two_frame_bytes": 399360
+    },
+    "up_blocks.0.resnets.1.conv2": {
+      "channels": 1024,
+      "height": 16,
+      "width": 16,
+      "p6_two_frame_bytes": 399360
+    },
+    "up_blocks.0.resnets.2.conv1": {
+      "channels": 1024,
+      "height": 16,
+      "width": 16,
+      "p6_two_frame_bytes": 399360
+    },
+    "up_blocks.0.resnets.2.conv2": {
+      "channels": 1024,
+      "height": 16,
+      "width": 16,
+      "p6_two_frame_bytes": 399360
+    },
+    "up_blocks.1.resnets.0.conv1": {
+      "channels": 1024,
+      "height": 32,
+      "width": 32,
+      "p6_two_frame_bytes": 1597440
+    },
+    "up_blocks.1.resnets.0.conv2": {
+      "channels": 1024,
+      "height": 32,
+      "width": 32,
+      "p6_two_frame_bytes": 1597440
+    },
+    "up_blocks.1.resnets.1.conv1": {
+      "channels": 1024,
+      "height": 32,
+      "width": 32,
+      "p6_two_frame_bytes": 1597440
+    },
+    "up_blocks.1.resnets.1.conv2": {
+      "channels": 1024,
+      "height": 32,
+      "width": 32,
+      "p6_two_frame_bytes": 1597440
+    },
+    "up_blocks.1.resnets.2.conv1": {
+      "channels": 1024,
+      "height": 32,
+      "width": 32,
+      "p6_two_frame_bytes": 1597440
+    },
+    "up_blocks.1.resnets.2.conv2": {
+      "channels": 1024,
+      "height": 32,
+      "width": 32,
+      "p6_two_frame_bytes": 1597440
+    },
+    "up_blocks.2.resnets.0.conv1": {
+      "channels": 1024,
+      "height": 64,
+      "width": 64,
+      "p6_two_frame_bytes": 6389760
+    },
+    "up_blocks.2.resnets.0.conv2": {
+      "channels": 512,
+      "height": 64,
+      "width": 64,
+      "p6_two_frame_bytes": 3194880
+    },
+    "up_blocks.2.resnets.1.conv1": {
+      "channels": 512,
+      "height": 64,
+      "width": 64,
+      "p6_two_frame_bytes": 3194880
+    },
+    "up_blocks.2.resnets.1.conv2": {
+      "channels": 512,
+      "height": 64,
+      "width": 64,
+      "p6_two_frame_bytes": 3194880
+    },
+    "up_blocks.2.resnets.2.conv1": {
+      "channels": 512,
+      "height": 64,
+      "width": 64,
+      "p6_two_frame_bytes": 3194880
+    },
+    "up_blocks.2.resnets.2.conv2": {
+      "channels": 512,
+      "height": 64,
+      "width": 64,
+      "p6_two_frame_bytes": 3194880
+    },
+    "up_blocks.3.resnets.0.conv1": {
+      "channels": 512,
+      "height": 128,
+      "width": 128,
+      "p6_two_frame_bytes": 12779520
+    },
+    "up_blocks.3.resnets.0.conv2": {
+      "channels": 256,
+      "height": 128,
+      "width": 128,
+      "p6_two_frame_bytes": 6389760
+    },
+    "up_blocks.3.resnets.1.conv1": {
+      "channels": 256,
+      "height": 128,
+      "width": 128,
+      "p6_two_frame_bytes": 6389760
+    },
+    "up_blocks.3.resnets.1.conv2": {
+      "channels": 256,
+      "height": 128,
+      "width": 128,
+      "p6_two_frame_bytes": 6389760
+    },
+    "up_blocks.3.resnets.2.conv1": {
+      "channels": 256,
+      "height": 128,
+      "width": 128,
+      "p6_two_frame_bytes": 6389760
+    },
+    "up_blocks.3.resnets.2.conv2": {
+      "channels": 256,
+      "height": 128,
+      "width": 128,
+      "p6_two_frame_bytes": 6389760
+    }
+  },
+  "hypothetical_projections": [
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "axis": "horizontal",
+      "covered_plain_cache_bytes": 76677120,
+      "hypothetical_weighted_cache_bytes": 77306639.33640553,
+      "hypothetical_with_other_raw_cache_bytes": 99375887.33640553,
+      "layers": [
+        {
+          "layer": "mid_block.resnets.0.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "mid_block.resnets.0.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "mid_block.resnets.1.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "mid_block.resnets.1.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.0.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.0.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.1.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.1.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.2.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.2.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.1.resnets.0.conv1",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9709795580763323
+        },
+        {
+          "layer": "up_blocks.1.resnets.0.conv2",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9391232423490488
+        },
+        {
+          "layer": "up_blocks.1.resnets.1.conv1",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.8831619992910316
+        },
+        {
+          "layer": "up_blocks.1.resnets.1.conv2",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9867659222497932
+        },
+        {
+          "layer": "up_blocks.1.resnets.2.conv1",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9944227815195558
+        },
+        {
+          "layer": "up_blocks.1.resnets.2.conv2",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9277797471345859
+        },
+        {
+          "layer": "up_blocks.2.resnets.0.conv1",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.95254637835283
+        },
+        {
+          "layer": "up_blocks.2.resnets.0.conv2",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9822285241640081
+        },
+        {
+          "layer": "up_blocks.2.resnets.1.conv1",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9945173106463429
+        },
+        {
+          "layer": "up_blocks.2.resnets.1.conv2",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9964078931820868
+        },
+        {
+          "layer": "up_blocks.2.resnets.2.conv1",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 1.0007562330142976
+        },
+        {
+          "layer": "up_blocks.2.resnets.2.conv2",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9931939028713223
+        },
+        {
+          "layer": "up_blocks.3.resnets.0.conv1",
+          "p6_two_frame_bytes": 12779520,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9688053881602269
+        },
+        {
+          "layer": "up_blocks.3.resnets.0.conv2",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9200283587380361
+        },
+        {
+          "layer": "up_blocks.3.resnets.1.conv1",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9461183977313009
+        },
+        {
+          "layer": "up_blocks.3.resnets.1.conv2",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9691835046673757
+        },
+        {
+          "layer": "up_blocks.3.resnets.2.conv1",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9563275434243176
+        },
+        {
+          "layer": "up_blocks.3.resnets.2.conv2",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.8825948245303084
+        }
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "axis": "temporal",
+      "covered_plain_cache_bytes": 76677120,
+      "hypothetical_weighted_cache_bytes": 73794121.14285715,
+      "hypothetical_with_other_raw_cache_bytes": 95863369.14285715,
+      "layers": [
+        {
+          "layer": "mid_block.resnets.0.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "mid_block.resnets.0.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "mid_block.resnets.1.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "mid_block.resnets.1.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.0.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.0.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.1.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.1.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.2.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.2.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.1.resnets.0.conv1",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9794871794871794
+        },
+        {
+          "layer": "up_blocks.1.resnets.0.conv2",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9667257473709087
+        },
+        {
+          "layer": "up_blocks.1.resnets.1.conv1",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9055654023395959
+        },
+        {
+          "layer": "up_blocks.1.resnets.1.conv2",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9928157863641734
+        },
+        {
+          "layer": "up_blocks.1.resnets.2.conv1",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9990547087321281
+        },
+        {
+          "layer": "up_blocks.1.resnets.2.conv2",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.999527354366064
+        },
+        {
+          "layer": "up_blocks.2.resnets.0.conv1",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9340186695025404
+        },
+        {
+          "layer": "up_blocks.2.resnets.0.conv2",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9763677183032021
+        },
+        {
+          "layer": "up_blocks.2.resnets.1.conv1",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9784473590925203
+        },
+        {
+          "layer": "up_blocks.2.resnets.1.conv2",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9699397376816732
+        },
+        {
+          "layer": "up_blocks.2.resnets.2.conv1",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9843081649533263
+        },
+        {
+          "layer": "up_blocks.2.resnets.2.conv2",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9325062034739454
+        },
+        {
+          "layer": "up_blocks.3.resnets.0.conv1",
+          "p6_two_frame_bytes": 12779520,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9419591161526646
+        },
+        {
+          "layer": "up_blocks.3.resnets.0.conv2",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.841380125251093
+        },
+        {
+          "layer": "up_blocks.3.resnets.1.conv1",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.8629327661585726
+        },
+        {
+          "layer": "up_blocks.3.resnets.1.conv2",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.8527236204655559
+        },
+        {
+          "layer": "up_blocks.3.resnets.2.conv1",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.8780574264445232
+        },
+        {
+          "layer": "up_blocks.3.resnets.2.conv2",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.7892000472645634
+        }
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "axis": "horizontal",
+      "covered_plain_cache_bytes": 76677120,
+      "hypothetical_weighted_cache_bytes": 76829162.76497696,
+      "hypothetical_with_other_raw_cache_bytes": 98898410.76497696,
+      "layers": [
+        {
+          "layer": "mid_block.resnets.0.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "mid_block.resnets.0.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "mid_block.resnets.1.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "mid_block.resnets.1.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.0.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.0.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.1.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.1.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.2.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.2.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.1.resnets.0.conv1",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9030131159163417
+        },
+        {
+          "layer": "up_blocks.1.resnets.0.conv2",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.8656741108354011
+        },
+        {
+          "layer": "up_blocks.1.resnets.1.conv1",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.8836346449249675
+        },
+        {
+          "layer": "up_blocks.1.resnets.1.conv2",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9426208200401749
+        },
+        {
+          "layer": "up_blocks.1.resnets.2.conv1",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9640789318208673
+        },
+        {
+          "layer": "up_blocks.1.resnets.2.conv2",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.8896845090393477
+        },
+        {
+          "layer": "up_blocks.2.resnets.0.conv1",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9118043247075505
+        },
+        {
+          "layer": "up_blocks.2.resnets.0.conv2",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9533026113671275
+        },
+        {
+          "layer": "up_blocks.2.resnets.1.conv1",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9742880775138839
+        },
+        {
+          "layer": "up_blocks.2.resnets.1.conv2",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9814722911497105
+        },
+        {
+          "layer": "up_blocks.2.resnets.2.conv1",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9918704950963015
+        },
+        {
+          "layer": "up_blocks.2.resnets.2.conv2",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9896017960534089
+        },
+        {
+          "layer": "up_blocks.3.resnets.0.conv1",
+          "p6_two_frame_bytes": 12779520,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9684272716530781
+        },
+        {
+          "layer": "up_blocks.3.resnets.0.conv2",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9064161644806806
+        },
+        {
+          "layer": "up_blocks.3.resnets.1.conv1",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9521682618456812
+        },
+        {
+          "layer": "up_blocks.3.resnets.1.conv2",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9672929221316318
+        },
+        {
+          "layer": "up_blocks.3.resnets.2.conv1",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9850643979676238
+        },
+        {
+          "layer": "up_blocks.3.resnets.2.conv2",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9317499704596479
+        }
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "axis": "temporal",
+      "covered_plain_cache_bytes": 76677120,
+      "hypothetical_weighted_cache_bytes": 73581355.64976959,
+      "hypothetical_with_other_raw_cache_bytes": 95650603.64976959,
+      "layers": [
+        {
+          "layer": "mid_block.resnets.0.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "mid_block.resnets.0.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "mid_block.resnets.1.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "mid_block.resnets.1.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.0.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.0.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.1.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.1.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.2.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.2.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.1.resnets.0.conv1",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9640789318208673
+        },
+        {
+          "layer": "up_blocks.1.resnets.0.conv2",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9264563393595652
+        },
+        {
+          "layer": "up_blocks.1.resnets.1.conv1",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9091575091575091
+        },
+        {
+          "layer": "up_blocks.1.resnets.1.conv2",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9651187522155265
+        },
+        {
+          "layer": "up_blocks.1.resnets.2.conv1",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 1.0002835873803615
+        },
+        {
+          "layer": "up_blocks.1.resnets.2.conv2",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9966914805624483
+        },
+        {
+          "layer": "up_blocks.2.resnets.0.conv1",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9364764267990074
+        },
+        {
+          "layer": "up_blocks.2.resnets.0.conv2",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9882783882783883
+        },
+        {
+          "layer": "up_blocks.2.resnets.1.conv1",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9903580290677065
+        },
+        {
+          "layer": "up_blocks.2.resnets.1.conv2",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9841191066997519
+        },
+        {
+          "layer": "up_blocks.2.resnets.2.conv1",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9992437669857025
+        },
+        {
+          "layer": "up_blocks.2.resnets.2.conv2",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9561384851707432
+        },
+        {
+          "layer": "up_blocks.3.resnets.0.conv1",
+          "p6_two_frame_bytes": 12779520,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9481980385206191
+        },
+        {
+          "layer": "up_blocks.3.resnets.0.conv2",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.8304147465437788
+        },
+        {
+          "layer": "up_blocks.3.resnets.1.conv1",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.8470518728583245
+        },
+        {
+          "layer": "up_blocks.3.resnets.1.conv2",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.8281460475008862
+        },
+        {
+          "layer": "up_blocks.3.resnets.2.conv1",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.8508330379298121
+        },
+        {
+          "layer": "up_blocks.3.resnets.2.conv2",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.8016778920004727
+        }
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "axis": "horizontal",
+      "covered_plain_cache_bytes": 76677120,
+      "hypothetical_weighted_cache_bytes": 78901992.72727273,
+      "hypothetical_with_other_raw_cache_bytes": 100971240.72727273,
+      "layers": [
+        {
+          "layer": "mid_block.resnets.0.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "mid_block.resnets.0.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "mid_block.resnets.1.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "mid_block.resnets.1.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.0.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.0.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.1.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.1.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.2.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.2.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.1.resnets.0.conv1",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9165501165501165
+        },
+        {
+          "layer": "up_blocks.1.resnets.0.conv2",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9631701631701631
+        },
+        {
+          "layer": "up_blocks.1.resnets.1.conv1",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.931002331002331
+        },
+        {
+          "layer": "up_blocks.1.resnets.1.conv2",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9757575757575757
+        },
+        {
+          "layer": "up_blocks.1.resnets.2.conv1",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9813519813519813
+        },
+        {
+          "layer": "up_blocks.1.resnets.2.conv2",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9351981351981352
+        },
+        {
+          "layer": "up_blocks.2.resnets.0.conv1",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9440559440559441
+        },
+        {
+          "layer": "up_blocks.2.resnets.0.conv2",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9855477855477855
+        },
+        {
+          "layer": "up_blocks.2.resnets.1.conv1",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.993006993006993
+        },
+        {
+          "layer": "up_blocks.2.resnets.1.conv2",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9958041958041958
+        },
+        {
+          "layer": "up_blocks.2.resnets.2.conv1",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9986013986013986
+        },
+        {
+          "layer": "up_blocks.2.resnets.2.conv2",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 1.0013986013986014
+        },
+        {
+          "layer": "up_blocks.3.resnets.0.conv1",
+          "p6_two_frame_bytes": 12779520,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9780885780885781
+        },
+        {
+          "layer": "up_blocks.3.resnets.0.conv2",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9137529137529138
+        },
+        {
+          "layer": "up_blocks.3.resnets.1.conv1",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 1.005128205128205
+        },
+        {
+          "layer": "up_blocks.3.resnets.1.conv2",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9995337995337995
+        },
+        {
+          "layer": "up_blocks.3.resnets.2.conv1",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 1.005128205128205
+        },
+        {
+          "layer": "up_blocks.3.resnets.2.conv2",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9864801864801864
+        }
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "axis": "temporal",
+      "covered_plain_cache_bytes": 76677120,
+      "hypothetical_weighted_cache_bytes": 70114210.9090909,
+      "hypothetical_with_other_raw_cache_bytes": 92183458.9090909,
+      "layers": [
+        {
+          "layer": "mid_block.resnets.0.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "mid_block.resnets.0.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "mid_block.resnets.1.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "mid_block.resnets.1.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.0.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.0.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.1.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.1.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.2.conv1",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.0.resnets.2.conv2",
+          "p6_two_frame_bytes": 399360,
+          "sampled": false,
+          "candidate_to_plain_sample_ratio": 1
+        },
+        {
+          "layer": "up_blocks.1.resnets.0.conv1",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9655011655011655
+        },
+        {
+          "layer": "up_blocks.1.resnets.0.conv2",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9748251748251748
+        },
+        {
+          "layer": "up_blocks.1.resnets.1.conv1",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9617715617715618
+        },
+        {
+          "layer": "up_blocks.1.resnets.1.conv2",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9864801864801864
+        },
+        {
+          "layer": "up_blocks.1.resnets.2.conv1",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9995337995337995
+        },
+        {
+          "layer": "up_blocks.1.resnets.2.conv2",
+          "p6_two_frame_bytes": 1597440,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9948717948717949
+        },
+        {
+          "layer": "up_blocks.2.resnets.0.conv1",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9491841491841492
+        },
+        {
+          "layer": "up_blocks.2.resnets.0.conv2",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9906759906759907
+        },
+        {
+          "layer": "up_blocks.2.resnets.1.conv1",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.986013986013986
+        },
+        {
+          "layer": "up_blocks.2.resnets.1.conv2",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9682983682983684
+        },
+        {
+          "layer": "up_blocks.2.resnets.2.conv1",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9832167832167832
+        },
+        {
+          "layer": "up_blocks.2.resnets.2.conv2",
+          "p6_two_frame_bytes": 3194880,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.9151515151515152
+        },
+        {
+          "layer": "up_blocks.3.resnets.0.conv1",
+          "p6_two_frame_bytes": 12779520,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.8974358974358975
+        },
+        {
+          "layer": "up_blocks.3.resnets.0.conv2",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.7258741258741259
+        },
+        {
+          "layer": "up_blocks.3.resnets.1.conv1",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.7986013986013986
+        },
+        {
+          "layer": "up_blocks.3.resnets.1.conv2",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.7296037296037297
+        },
+        {
+          "layer": "up_blocks.3.resnets.2.conv1",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.7445221445221445
+        },
+        {
+          "layer": "up_blocks.3.resnets.2.conv2",
+          "p6_two_frame_bytes": 6389760,
+          "sampled": true,
+          "candidate_to_plain_sample_ratio": 0.7128205128205128
+        }
+      ]
+    }
+  ],
+  "all_layers_totals": {
+    "horizontal": {
+      "source_cells": 86040,
+      "episodes": 31680,
+      "a_mode_bytes": 54360,
+      "b_mode_bytes": 31680,
+      "candidate_mode_bytes": 54360,
+      "plain_code_bytes": 8259840,
+      "a_body_bytes": 8107168,
+      "b_body_bytes": 8107168,
+      "candidate_body_bytes": 7760672,
+      "zero_cells": 0,
+      "repeat_cells": 0,
+      "delta_cells": 10816,
+      "RAW6_cells": 70488,
+      "DELTA_PACKED_cells": 6998,
+      "DELTA_SPARSE_cells": 3818,
+      "PACKED_cells": 3646,
+      "class12_header_bytes": 129060,
+      "a_total_bytes": 8290588,
+      "b_total_bytes": 8267908,
+      "candidate_total_bytes": 7944092,
+      "plain_total_bytes": 8388900,
+      "strong_baseline_total_bytes": 8263572,
+      "incremental_bytes_saved": 319480,
+      "SPARSE_cells": 1090
+    },
+    "temporal": {
+      "source_cells": 86040,
+      "episodes": 24480,
+      "a_mode_bytes": 48960,
+      "b_mode_bytes": 24480,
+      "candidate_mode_bytes": 48960,
+      "plain_code_bytes": 8259840,
+      "a_body_bytes": 8107168,
+      "b_body_bytes": 8107168,
+      "candidate_body_bytes": 7794624,
+      "zero_cells": 0,
+      "repeat_cells": 0,
+      "delta_cells": 9361,
+      "RAW6_cells": 71996,
+      "DELTA_SPARSE_cells": 3694,
+      "DELTA_PACKED_cells": 5667,
+      "PACKED_cells": 3593,
+      "class12_header_bytes": 129060,
+      "a_total_bytes": 8285188,
+      "b_total_bytes": 8260708,
+      "candidate_total_bytes": 7972644,
+      "plain_total_bytes": 8388900,
+      "strong_baseline_total_bytes": 8258488,
+      "incremental_bytes_saved": 285844,
+      "SPARSE_cells": 1090
+    }
+  },
+  "limitations": [
+    "SamechosenP6codes/classheaders only, actualspatial/temporalpaddingexcluded andtruecoordinate runs. No changednetworktrajectory orcompletecachemeasurement.",
+    "Strongcontroltakesoptimisticwholecallmin(plainP6,sixmode3bitraw,fourmode2bitraw); not a deployedcausalformatselector. Candidatefixed3bit8modeformat.",
+    "Layergeometrycovers28ownedcachelayers; samplescover18layers/76677120of80670720plainP6bytes, notallframevalues. Weightedprojectionsassumerepresentativesamples andunmeasuredlayersunchanged; nofit/energyproof.",
+    "Sourcecodecompression,dynamicpredictionandformatselectionhavepriorhardware/disclosure. No novelty or circuit-cost claim."
+  ]
+}
