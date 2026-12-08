@@ -41,14 +41,14 @@ class RawScaleRetirement(RoleRetirement):
         self._scale_roles(row, present)
         self.tags[row] = DONE
 
-    def _scaled(self, row, role, value):
+    def _scaled(self, row, role, value, formed_scale=None):
         current = self.pair[0]
         current[:] = value
         self.scratch_assignments += self.outputs
         with np.errstate(over="ignore", under="ignore"):
             if self.tags[row] == SIGMA:
-                current *= self.cache[row]
-                self.cache_scale_reads += self.outputs
+                current *= self.cache[row] if formed_scale is None else formed_scale
+                self.cache_scale_reads += self.outputs if formed_scale is None else 0
                 self.scale_multiplies += self.outputs
             else:
                 current *= self.steps[self.column, row]
@@ -83,9 +83,8 @@ class RawScaleRetirement(RoleRetirement):
                 if self.tags[row] != EMPTY:
                     raise ValueError("first aggregated role requires an empty cache")
                 with np.errstate(over="ignore", under="ignore"):
-                    np.multiply(
-                        self.steps[j, row], self.weights[j], out=self.cache[row]
-                    )
+                    np.multiply(self.steps[j, row], self.weights[j], out=self.sigma)
+                self.cache[row] = self.sigma
                 self.scale_formations += self.outputs
                 self.scale_multiplies += self.outputs
                 self.cache_scale_writes += self.outputs
@@ -94,7 +93,8 @@ class RawScaleRetirement(RoleRetirement):
                 )
                 self.tags[row] = SIGMA if shared else SEQUENTIAL
                 self.fallbacks += int(not shared)
-                self._scaled(row, 0, value)
+                # Forward from the counted N-element scale scratch.
+                self._scaled(row, 0, value, formed_scale=self.sigma)
             else:
                 if self.tags[row] not in (SIGMA, SEQUENTIAL):
                     raise ValueError("second role requires a completed first role")
