@@ -24,6 +24,33 @@ def test_current_header_support_is_intersected_per_real_product():
         program(record, 0)
 
 
+def test_packed_header_requires_explicit_shared_source_and_two_physical_forms():
+    source = dict(
+        coordinate=[3, 0],
+        code_support=[[True, False], [False, True], [True, True]],
+        product_layout="packed-components",
+    )
+    rhs = dict(
+        coordinate=[3, 0],
+        weight_support=[True, True],
+        product_layout="packed-components",
+    )
+    group = dict(
+        product_layout="packed-components-v1",
+        orbits=[source],
+        panels=[dict(panel_start=0, orbits=[rhs])],
+    )
+    record = dict(groups=[group])
+    assert program(record, 0) == ((((True, True), (True, True)),),)
+    del group["product_layout"]
+    with pytest.raises(ValueError):
+        program(record, 0)
+    group["product_layout"] = "packed-components-v1"
+    rhs["weight_support"] = [True, True, True]
+    with pytest.raises(ValueError):
+        program(record, 0)
+
+
 def test_aggregate_bound_keeps_inverse_copies_signs_and_final_widening():
     # One dense full group:46returns,36statevalues,140inverseadds peroutput.
     work = dict(
