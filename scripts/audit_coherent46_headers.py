@@ -34,6 +34,83 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def packed_modes(group, k, r, enabled):
+    """Independent static admission; never import the receiver or its selector.
+
+    Shapes/support audit storage and issue declarations. A fingerprint alone
+    cannot prove its underlying values; numerical/grid proofs remain separate.
+    """
+    require(
+        group.get("product_layout") == ("packed-components-v1" if enabled else None),
+        "matching declared physical product layout required",
+    )
+    selected = []
+    for index, (source, (_, _, pieces)) in enumerate(zip(group["orbits"], ORBITS)):
+        if not enabled:
+            require(
+                not {"product_layout", "physical_k", "physical_codes"} & source.keys(),
+                "undeclared packed source evidence",
+            )
+            require(
+                all(
+                    not {"product_layout", "logical_weight_support"}
+                    & panel["orbits"][index].keys()
+                    for panel in group["panels"]
+                ),
+                "undeclared packed prepared evidence",
+            )
+            selected.append(False)
+            continue
+        logical = [
+            panel["orbits"][index].get("logical_weight_support")
+            for panel in group["panels"]
+        ]
+        require(
+            all(
+                np.asarray(row).dtype == bool and np.asarray(row).shape == (pieces,)
+                for row in logical
+            ),
+            "typed complete logical prepared support required",
+        )
+        use = pieces == 3 and k <= 128 and all(all(row) for row in logical)
+        require(
+            source.get("product_layout")
+            == ("packed-components" if use else "karatsuba")
+            and source.get("physical_k") == k * (2 if use else 1),
+            "whole-N static physical source admission differs",
+        )
+        if use:
+            identity = source.get("physical_codes", {})
+            require(
+                identity.get("shape") == [r, 2 * k]
+                and identity.get("dtype") == "|i1"
+                and isinstance(identity.get("sha256"), str)
+                and len(identity["sha256"]) == 64
+                and all(c in "0123456789abcdef" for c in identity["sha256"]),
+                "one typed shared 2K source identity required",
+            )
+            support = np.asarray(source["code_support"])
+            require(
+                support.dtype == bool
+                and support.shape == (3, r)
+                and np.all(support.sum(axis=0) >= 2 * np.any(support[:2], axis=0)),
+                "packed support must be consistent with logical three-form codes",
+            )
+        else:
+            require(
+                "physical_codes" not in source, "no duplicate packed source on fallback"
+            )
+        for panel, original in zip(group["panels"], logical, strict=True):
+            orbit = panel["orbits"][index]
+            require(
+                orbit.get("product_layout") == source["product_layout"]
+                and orbit["weight_support"] == ([True, True] if use else original),
+                "exclusive physical prepared family differs",
+            )
+        selected.append(use)
+    return selected
+
+
 def audit(path):
     with lines(path) as stream:
         report = json.load(stream)
@@ -47,8 +124,17 @@ def audit(path):
     batch = report["settings"]["regions_per_batch"]
     require(type(batch) is int and 1 <= batch <= 16, "bounded cohort required")
     expected, seen, totals, calls, batches = set(), set(), {}, {}, {}
+    selected_groups = {}
     for label, case in chosen.items():
         require(case["status"] == "complete", "complete cases required")
+        require(
+            case.get("complex_product_layout") in (None, "packed-components-v1")
+            and not (
+                case.get("complex_product_layout")
+                and case.get("complex_product_reconstruction")
+            ),
+            "known compatible physical complex product layout required",
+        )
         require(
             case.get("complex_product_reconstruction") in (None, "equal-coded-rows"),
             "known complex reconstruction declaration required",
@@ -166,6 +252,24 @@ def audit(path):
                     == [[i, j] for i, j, _ in ORBITS],
                     "complete unique source orbits required",
                 )
+                require(
+                    all(
+                        [o["coordinate"] for o in p["orbits"]]
+                        == [[i, j] for i, j, _ in ORBITS]
+                        for p in group["panels"]
+                    ),
+                    "complete unique prepared orbits required",
+                )
+                modes = packed_modes(
+                    group, k, r, bool(chosen[label].get("complex_product_layout"))
+                )
+                selection_key = label, layer, group["channel_start"]
+                require(
+                    selection_key not in selected_groups
+                    or selected_groups[selection_key] == modes,
+                    "prepared whole-N modes must stay fixed across current cohorts",
+                )
+                selected_groups[selection_key] = modes
                 supports, equality = [], []
                 for orbit, (_, _, pieces) in zip(group["orbits"], ORBITS):
                     require(
@@ -210,9 +314,15 @@ def audit(path):
                         == [[i, j] for i, j, _ in ORBITS],
                         "complete unique panel orbits required",
                     )
-                    for source, flags, orbit, (_, _, pieces) in zip(
-                        supports, equality, panel["orbits"], ORBITS
+                    for source, flags, orbit, (_, _, pieces), selected in zip(
+                        supports, equality, panel["orbits"], ORBITS, modes
                     ):
+                        physical_k = 2 * k if selected else k
+                        if selected:
+                            source = np.repeat(
+                                np.any(source[:2], axis=0)[None, :], 2, axis=0
+                            )
+                            pieces = 2
                         weight = np.asarray(orbit["weight_support"])
                         require(
                             weight.dtype == bool and weight.shape == (pieces,),
@@ -234,10 +344,10 @@ def audit(path):
                         count, contexts = int(counts.sum()), int((counts > 0).sum())
                         total = totals[label][layer]
                         total["array_vectors"] += count
-                        total["valid_macs"] += count * k * n
-                        total["valid_lhs_bytes"] += count * k
+                        total["valid_macs"] += count * physical_k * n
+                        total["valid_lhs_bytes"] += count * physical_k
                         total["weight_contexts"] += contexts
-                        total["weight_payload_bytes"] += contexts * k * n
+                        total["weight_payload_bytes"] += contexts * physical_k * n
     require(seen == expected, "all regions required including zero work")
     for label, layers in totals.items():
         extra = int(chosen[label]["coherent46_guards"]["source"] == "sum-aware")
@@ -269,6 +379,22 @@ def audit(path):
                 prepared_bank_payload_bytes=46 * c * n + 26 * groups * n * 4,
                 peak_oracle_raw_dot_bytes=3 * peak_r * peak_n * 4,
             )
+            modes = [
+                (min(256, c - first), flags)
+                for (name, current, first), flags in selected_groups.items()
+                if (name, current) == (label, layer)
+            ]
+            selected_count = sum(sum(flags) for _, flags in modes)
+            selected_channels = sum(k * sum(flags) for k, flags in modes)
+            if chosen[label].get("complex_product_layout"):
+                sizes["peak_encoded_source_bytes"] -= peak_r * selected_channels
+                sizes["prepared_bank_payload_bytes"] += n * selected_channels
+                sizes["peak_source_packing_transient_bytes"] = (
+                    5 * peak_r * max((k for k, flags in modes if any(flags)), default=0)
+                )
+                # All orbits are executed even if their source rows are zero.
+                raw_pieces = 2 if selected_count == 10 * groups else 3
+                sizes["peak_oracle_raw_dot_bytes"] = raw_pieces * peak_r * peak_n * 4
             layout = chosen[label].get("coordinate_inverse_layout")
             rowwise = layout == "ordered-column-rows"
             ordered = layout in ("ordered-column", "ordered-column-rows")
@@ -347,6 +473,15 @@ def audit(path):
                 fixed_fp32_return_bytes=512 * count["array_vectors"],
                 padded_product_slots=256 * 128 * count["array_vectors"],
             )
+            if chosen[label].get("complex_product_layout"):
+                scalar.update(
+                    source_packing_scalar_assignments=2 * r * selected_channels,
+                    integer_recombine_scalar_additions=(
+                        30 * groups - 3 * selected_count
+                    )
+                    * r
+                    * n,
+                )
             if chosen[label].get("complex_product_reconstruction"):
                 scalar.update(
                     equality_scalar_comparisons=10 * r * c,
