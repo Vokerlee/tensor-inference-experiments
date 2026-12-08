@@ -13,7 +13,15 @@ from array_evidence_audit import digest
 from audit_coherent46_headers import audit
 
 
-def sample(directory, *, active=False, sum_aware=False, mutation=None, format=None):
+def sample(
+    directory,
+    *,
+    active=False,
+    sum_aware=False,
+    mutation=None,
+    format=None,
+    ordered=False,
+):
     # Independent one-element geometry: 16 real coordinates and 10 conjugate pairs.
     coordinates = [(i, j) for i in (0, 1, 2, 5) for j in (0, 1, 2, 5)]
     coordinates += [(i, 3) for i in (0, 1, 2, 5)]
@@ -101,20 +109,27 @@ def sample(directory, *, active=False, sum_aware=False, mutation=None, format=No
     )
     if format is not None:
         width = 4 if format == "fp32" else 2
-        owned = {"fp32": 148, "fp16": 76, "bf16": 80}[format]
+        planes = 12 if ordered else 36
+        owned = planes * width + 4 + (4 if format == "bf16" else 0)
         case.update(
-            coordinate_state_format=format, coordinate_inverse_layout="packed-column"
+            coordinate_state_format=format,
+            coordinate_inverse_layout="ordered-column" if ordered else "packed-column",
         )
+        if ordered:
+            case.update(
+                consumer_execution_order="panel,column,K,orbit,piece,row",
+                consumer_column_order=[0, 1, 2, 3, 5],
+            )
         work.update(
             peak_complex_coordinate_bytes=0,
             peak_complex_spatial_bytes=0,
             peak_inverse_intermediate_bytes=0,
-            peak_coordinate_accumulator_bytes=36 * width,
+            peak_coordinate_accumulator_bytes=planes * width,
             peak_coordinate_owned_bytes=owned,
-            peak_inverse_column_bytes=48,
-            peak_inverse_vertical_bytes=96,
-            peak_internal_result_workspace_bytes=owned + 160,
-            retained_plane_bytes=36 * width + 64,
+            peak_inverse_column_bytes=0 if ordered else 48,
+            peak_inverse_vertical_bytes=32 if ordered else 96,
+            peak_internal_result_workspace_bytes=owned + (96 if ordered else 160),
+            retained_plane_bytes=planes * width + 64,
             scalar_scale_multiplies=72,
             scalar_complex_accumulations=0,
             conjugate_scalar_assignments=0,
@@ -140,6 +155,8 @@ def sample(directory, *, active=False, sum_aware=False, mutation=None, format=No
         work[mutation] -= 1
     elif mutation == "format":
         case["coordinate_state_format"] = "int16"
+    elif mutation == "column-order":
+        case["consumer_column_order"] = [0, 1, 2, 5, 3]
     elif mutation == "wide-copy":
         work["peak_complex_coordinate_bytes"] = 288
     elif mutation == "missing":
@@ -230,10 +247,13 @@ def test_compressed_report_reads_its_existing_header_without_restoring_copies(tm
 
 @pytest.mark.parametrize("format", ["fp32", "fp16", "bf16"])
 @pytest.mark.parametrize("active", [False, True])
-def test_packed_typed_arrays_and_all_raw_returns_are_charged(tmp_path, format, active):
-    assert audit(sample(tmp_path, active=active, format=format))["cases"]["coherent"][
-        "totals"
-    ]["array_vectors"] == (46 if active else 0)
+@pytest.mark.parametrize("ordered", [False, True])
+def test_packed_typed_arrays_and_all_raw_returns_are_charged(
+    tmp_path, format, active, ordered
+):
+    assert audit(sample(tmp_path, active=active, format=format, ordered=ordered))[
+        "cases"
+    ]["coherent"]["totals"]["array_vectors"] == (46 if active else 0)
 
 
 @pytest.mark.parametrize(
@@ -249,6 +269,12 @@ def test_packed_typed_arrays_and_all_raw_returns_are_charged(tmp_path, format, a
         "wide-copy",
     ],
 )
-def test_packed_state_cannot_hide_work_or_materialization(tmp_path, mutation):
+@pytest.mark.parametrize("ordered", [False, True])
+def test_packed_state_cannot_hide_work_or_materialization(tmp_path, mutation, ordered):
     with pytest.raises(ValueError):
-        audit(sample(tmp_path, format="fp16", mutation=mutation))
+        audit(sample(tmp_path, format="fp16", mutation=mutation, ordered=ordered))
+
+
+def test_ordered_column_descriptor_cannot_reassociate_the_inverse(tmp_path):
+    with pytest.raises(ValueError):
+        audit(sample(tmp_path, format="fp16", ordered=True, mutation="column-order"))
