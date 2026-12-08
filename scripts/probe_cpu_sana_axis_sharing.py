@@ -17,6 +17,7 @@ import numpy as np
 import torch
 
 from array_evidence_audit import array_identity, digest
+from axis_decision_replay import DecisionReplay
 from cpu_sana_axis_sharing import modified
 from cpu_sana_decoder import load_decoder
 from experiment_evidence import local_checkpoint, save_report, source_provenance
@@ -32,11 +33,14 @@ CASES = {
     "range2-combined": ("range2.0", True),
     "range4-combined": ("range4.0", True),
 }
+DEFAULT_CASES = tuple(CASES)
+CASES["range2-combined-fixed"] = ("range2.0", True)
 SOURCES = tuple(
     dict.fromkeys(
         (
             Path(__file__).name,
             "cpu_sana_axis_sharing.py",
+            "axis_decision_replay.py",
             "axis_batch_receiver.py",
             "batched_axis_scatter.py",
             "axis_scaled_scatter.py",
@@ -67,10 +71,15 @@ def main():
     parser.add_argument("--reference", type=Path, required=True)
     parser.add_argument("--scope", type=Path, required=True)
     parser.add_argument("--axis", choices=("row", "column"), default="row")
-    parser.add_argument("--cases", nargs="+", choices=tuple(CASES), default=list(CASES))
+    parser.add_argument(
+        "--cases", nargs="+", choices=tuple(CASES), default=list(DEFAULT_CASES)
+    )
+    parser.add_argument("--decision-reference", type=Path)
     parser.add_argument("--regions-per-batch", type=int, default=16)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if ("range2-combined-fixed" in args.cases) != (args.decision_reference is not None):
+        parser.error("fixed-routing diagnostic requires its decision reference")
     if not 1 <= args.regions_per_batch <= 16 or len(args.cases) != len(set(args.cases)):
         parser.error("bounded batch and unique cases required")
     torch.set_num_threads(2)
@@ -87,6 +96,14 @@ def main():
     with np.load(arrays, allow_pickle=False) as data:
         inputs, expected = data["input"].copy(), data["raw"].copy()
     assert inputs.shape == (32, 4, 4) and expected.shape == (1, 3, 128, 128)
+    routing = None
+    if args.decision_reference is not None:
+        routing = DecisionReplay(
+            args.decision_reference, case="range2-sequential", axis=args.axis
+        )
+        assert routing.report["input_identity"] == array_identity(inputs)
+        assert routing.report["selected_layers"] == names
+        assert routing.report["settings"]["regions_per_batch"] == args.regions_per_batch
     folder = local_checkpoint(*SANA) / "vae"
     assert (
         reference["checkpoint"]["repository"],
@@ -117,6 +134,7 @@ def main():
         limitations=[
             "Complete decoder at128px on one reused central latent crop, not the original1024px image, independent prompts, semantic quality or a population benchmark.",
             "Twelve matched ordinary convolutions are modified; other layers execute natively. This is not all decoder layers or all model computation.",
+            "Optional fixed routing is an offline counterfactual, not a deployed policy. Current source scales/codes still evolve; replaying Boolean choices does not freeze all numerical effects.",
             "Each configured policy receives its own propagated inputs and current range flags. No calibration or future output selects runtime modes.",
             "CPUtorch._int_mm evaluates integer products; counters describe proposed K256/N128 geometry, not target ISA execution or CPUtime as chiptime/energy.",
             "Software materializes diagnostic candidate source encodings and batch scales. This is not a physical one-pass observer, finite-bank allocation or achieved schedule.",
@@ -155,6 +173,8 @@ def main():
             case = dict(
                 case=label, mode=mode, precombine=combine, status="running", calls=[]
             )
+            frozen = label == "range2-combined-fixed"
+            case["counterfactual_routing"] = frozen
             report["cases"].append(case)
             save()
 
@@ -183,6 +203,7 @@ def main():
                 regions_per_batch=args.regions_per_batch,
                 observe=observe,
                 progress=progress,
+                forced=routing.lookup if frozen else None,
             ):
                 value = decoder(tensor).float().numpy()
             assert len(case["calls"]) == 12 and {
@@ -195,6 +216,8 @@ def main():
                 tails=tail_statistics(value, expected),
                 host_duration_seconds=time.monotonic() - started,
             )
+            if frozen:
+                case["routing_reference"] = routing.finish()
             for other, baseline in retained.items():
                 case["vs_" + other] = score(value, baseline)
             if label in ("coordinate", "range2-sequential"):
