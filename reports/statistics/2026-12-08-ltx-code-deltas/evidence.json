@@ -1,0 +1,570 @@
+{
+  "status": "complete",
+  "historical_source_hash_checks": [
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "numpy_archive_prefix.py",
+      "sha256": "9751b60ffa65ea7bf8a6d66a47f5791b0404c6efcf320cd947b519f7dba398d7"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "one_sided_post_precision.py",
+      "sha256": "9544a4cf62f2644a0c2c65f786081728c668e85d49d87653c02fa81c047c47af"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "winograd_precision_control.py",
+      "sha256": "01cfbd176b1caf47d86c9148dae3702d41c604e4333a6c9e5d4eae0fa84aeed6"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "numpy_archive_prefix.py",
+      "sha256": "9751b60ffa65ea7bf8a6d66a47f5791b0404c6efcf320cd947b519f7dba398d7"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "one_sided_post_precision.py",
+      "sha256": "9544a4cf62f2644a0c2c65f786081728c668e85d49d87653c02fa81c047c47af"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "winograd_precision_control.py",
+      "sha256": "01cfbd176b1caf47d86c9148dae3702d41c604e4333a6c9e5d4eae0fa84aeed6"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "numpy_archive_prefix.py",
+      "sha256": "9751b60ffa65ea7bf8a6d66a47f5791b0404c6efcf320cd947b519f7dba398d7"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "one_sided_post_precision.py",
+      "sha256": "9544a4cf62f2644a0c2c65f786081728c668e85d49d87653c02fa81c047c47af"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "winograd_precision_control.py",
+      "sha256": "01cfbd176b1caf47d86c9148dae3702d41c604e4333a6c9e5d4eae0fa84aeed6"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "numpy_archive_prefix.py",
+      "sha256": "9751b60ffa65ea7bf8a6d66a47f5791b0404c6efcf320cd947b519f7dba398d7"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "one_sided_post_precision.py",
+      "sha256": "9544a4cf62f2644a0c2c65f786081728c668e85d49d87653c02fa81c047c47af"
+    },
+    {
+      "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+      "file": "winograd_precision_control.py",
+      "sha256": "01cfbd176b1caf47d86c9148dae3702d41c604e4333a6c9e5d4eae0fa84aeed6"
+    }
+  ],
+  "resources": [
+    {
+      "job": "ltx-delta-inventory-20261208",
+      "peak_bytes": 62341120,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "ltx-code-delta-32-private-20261208",
+      "peak_bytes": 165105664,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "ltx-code-delta-128-private-20261208",
+      "peak_bytes": 575557632,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "ltx-delta-group-control-private-20261208",
+      "peak_bytes": 861024256,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "ltx-code-delta-audit-private-20261208",
+      "peak_bytes": 506732544,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    }
+  ],
+  "input_inventory": [
+    {
+      "capture": "ltx-contiguous-block0-20261207",
+      "step": 0,
+      "block": 0,
+      "operation": "self_attention_out",
+      "exists": true,
+      "shape": [
+        2,
+        128,
+        4096
+      ],
+      "archive_bytes": 1661315,
+      "one_batch_payload_bytes": 1048576,
+      "sha256": "fb4e44f0fd6a9e530a9ec5d0ad707641521d2941baa70cb8964229c807c30b88"
+    },
+    {
+      "capture": "ltx-contiguous-block0-20261207",
+      "step": 0,
+      "block": 0,
+      "operation": "ffn_last",
+      "exists": true,
+      "shape": [
+        2,
+        128,
+        16384
+      ],
+      "archive_bytes": 5145960,
+      "one_batch_payload_bytes": 4194304,
+      "sha256": "5f6e587e1c32f3c50f0bca47e60db6c42a7ec2f4a514d32408c90a38f8576c80"
+    },
+    {
+      "capture": "ltx-contiguous-block0-20261207",
+      "step": 49,
+      "block": 0,
+      "operation": "self_attention_out",
+      "exists": true,
+      "shape": [
+        2,
+        128,
+        4096
+      ],
+      "archive_bytes": 1554544,
+      "one_batch_payload_bytes": 1048576,
+      "sha256": "845e20da725cb479bf6eb4a55eacff970b777260c279d2fb55a14918f6bb3ab0"
+    },
+    {
+      "capture": "ltx-contiguous-block0-20261207",
+      "step": 49,
+      "block": 0,
+      "operation": "ffn_last",
+      "exists": true,
+      "shape": [
+        2,
+        128,
+        16384
+      ],
+      "archive_bytes": 4671080,
+      "one_batch_payload_bytes": 4194304,
+      "sha256": "e3a14580badab3bf50bc3c8ad2c49b6ea0bdfd664f064017da7c750095a3ea9b"
+    },
+    {
+      "capture": "ltx-contiguous-depth-20261207",
+      "step": 0,
+      "block": 23,
+      "operation": "self_attention_out",
+      "exists": true,
+      "shape": [
+        2,
+        128,
+        4096
+      ],
+      "archive_bytes": 1665400,
+      "one_batch_payload_bytes": 1048576,
+      "sha256": "78a076056515bf5b59fd3ff549c1a9934724a89973a44aa9b17a7486a9701002"
+    },
+    {
+      "capture": "ltx-contiguous-depth-20261207",
+      "step": 0,
+      "block": 23,
+      "operation": "ffn_last",
+      "exists": true,
+      "shape": [
+        2,
+        128,
+        16384
+      ],
+      "archive_bytes": 6331758,
+      "one_batch_payload_bytes": 4194304,
+      "sha256": "c182d0fe364c9b9fdebecfca234e5204a8b51fa9e320b15609db542ac97c84a9"
+    },
+    {
+      "capture": "ltx-contiguous-depth-20261207",
+      "step": 0,
+      "block": 47,
+      "operation": "self_attention_out",
+      "exists": true,
+      "shape": [
+        2,
+        128,
+        4096
+      ],
+      "archive_bytes": 1688989,
+      "one_batch_payload_bytes": 1048576,
+      "sha256": "70b668eb2772e48adb0401d864e26871d0b3cb2193a950828ce325cf66d5aa86"
+    },
+    {
+      "capture": "ltx-contiguous-depth-20261207",
+      "step": 0,
+      "block": 47,
+      "operation": "ffn_last",
+      "exists": true,
+      "shape": [
+        2,
+        128,
+        16384
+      ],
+      "archive_bytes": 6317302,
+      "one_batch_payload_bytes": 4194304,
+      "sha256": "c5d2a5b4ca36250e99cadbb3cd4bd29bbf098b007c011763b8b61acf98831b18"
+    },
+    {
+      "capture": "ltx-contiguous-depth-20261207",
+      "step": 49,
+      "block": 23,
+      "operation": "self_attention_out",
+      "exists": true,
+      "shape": [
+        2,
+        128,
+        4096
+      ],
+      "archive_bytes": 1662504,
+      "one_batch_payload_bytes": 1048576,
+      "sha256": "61c85ebc98d43524f45f9d9841aa9b4de510b72e957719d463cbabb56cf5b4e8"
+    },
+    {
+      "capture": "ltx-contiguous-depth-20261207",
+      "step": 49,
+      "block": 23,
+      "operation": "ffn_last",
+      "exists": true,
+      "shape": [
+        2,
+        128,
+        16384
+      ],
+      "archive_bytes": 6089401,
+      "one_batch_payload_bytes": 4194304,
+      "sha256": "135ab860989ae9807de42409fcc90c1c2e246e9782168291bf8e541f2f4a0f47"
+    },
+    {
+      "capture": "ltx-contiguous-depth-20261207",
+      "step": 49,
+      "block": 47,
+      "operation": "self_attention_out",
+      "exists": true,
+      "shape": [
+        2,
+        128,
+        4096
+      ],
+      "archive_bytes": 1677470,
+      "one_batch_payload_bytes": 1048576,
+      "sha256": "1b1cd3a0933e003b01046e8536283e352b30ea1e79270fc77e3cecd5192fddb8"
+    },
+    {
+      "capture": "ltx-contiguous-depth-20261207",
+      "step": 49,
+      "block": 47,
+      "operation": "ffn_last",
+      "exists": true,
+      "shape": [
+        2,
+        128,
+        16384
+      ],
+      "archive_bytes": 5689835,
+      "one_batch_payload_bytes": 4194304,
+      "sha256": "d3a94ecdcf3321e34909ea3e0d4b862243d793a59f8a578d6afea24dd7a8b82e"
+    }
+  ],
+  "roles": {
+    "rows32-rowrange": {
+      "self_attention_out": {
+        "source_rows": 6144,
+        "episodes": 384,
+        "baseline_mode_bytes": 1536,
+        "candidate_mode_bytes": 2304,
+        "baseline_body_bytes": 1569280,
+        "candidate_body_bytes": 1357056,
+        "zero_rows": 0,
+        "repeat_rows": 14,
+        "product_requests_per_n_panel": 6130,
+        "delta_rows": 2341,
+        "RAW8_rows": 3789,
+        "DELTA4_rows": 975,
+        "baseline_total_bytes": 1570816,
+        "candidate_total_bytes": 1359360,
+        "incremental_bytes_saved": 211456,
+        "DELTA6_rows": 1366,
+        "REPEAT+_rows": 14
+      },
+      "ffn_last": {
+        "source_rows": 24576,
+        "episodes": 1536,
+        "baseline_mode_bytes": 6144,
+        "candidate_mode_bytes": 9216,
+        "baseline_body_bytes": 6291456,
+        "candidate_body_bytes": 5824832,
+        "zero_rows": 0,
+        "repeat_rows": 0,
+        "product_requests_per_n_panel": 24576,
+        "delta_rows": 6583,
+        "RAW8_rows": 17993,
+        "DELTA6_rows": 5875,
+        "baseline_total_bytes": 6297600,
+        "candidate_total_bytes": 5834048,
+        "incremental_bytes_saved": 463552,
+        "DELTA4_rows": 708
+      }
+    },
+    "rows128-rowrange": {
+      "self_attention_out": {
+        "source_rows": 24576,
+        "episodes": 1536,
+        "baseline_mode_bytes": 6144,
+        "candidate_mode_bytes": 9216,
+        "baseline_body_bytes": 6279168,
+        "candidate_body_bytes": 5423680,
+        "zero_rows": 0,
+        "repeat_rows": 48,
+        "product_requests_per_n_panel": 24528,
+        "delta_rows": 9503,
+        "RAW8_rows": 15025,
+        "DELTA4_rows": 3864,
+        "baseline_total_bytes": 6285312,
+        "candidate_total_bytes": 5432896,
+        "incremental_bytes_saved": 852416,
+        "DELTA6_rows": 5639,
+        "REPEAT+_rows": 48
+      },
+      "ffn_last": {
+        "source_rows": 98304,
+        "episodes": 6144,
+        "baseline_mode_bytes": 24576,
+        "candidate_mode_bytes": 36864,
+        "baseline_body_bytes": 25165824,
+        "candidate_body_bytes": 23310528,
+        "zero_rows": 0,
+        "repeat_rows": 0,
+        "product_requests_per_n_panel": 98304,
+        "delta_rows": 26265,
+        "RAW8_rows": 72039,
+        "DELTA6_rows": 23541,
+        "baseline_total_bytes": 25190400,
+        "candidate_total_bytes": 23347392,
+        "incremental_bytes_saved": 1843008,
+        "DELTA4_rows": 2724
+      }
+    },
+    "rows128-subgroup": {
+      "self_attention_out": {
+        "source_rows": 24576,
+        "episodes": 1536,
+        "baseline_mode_bytes": 9216,
+        "candidate_mode_bytes": 9216,
+        "original_mode_bytes": 6144,
+        "original_body_bytes": 6279168,
+        "baseline_body_bytes": 6191776,
+        "candidate_body_bytes": 4804864,
+        "delta_rows": 16578,
+        "delta_reconstructed_scalars": 4243968,
+        "product_requests_per_n_panel": 24528,
+        "zero_rows": 0,
+        "repeat_rows": 48,
+        "RAW8_rows": 7747,
+        "DELTA_PACKED_rows": 15653,
+        "DELTA_SPARSE_rows": 925,
+        "original_total_bytes": 6285312,
+        "baseline_total_bytes": 6200992,
+        "candidate_total_bytes": 4814080,
+        "incremental_bytes_saved": 1386912,
+        "PACKED_rows": 203,
+        "REPEAT+_rows": 48
+      },
+      "ffn_last": {
+        "source_rows": 98304,
+        "episodes": 6144,
+        "baseline_mode_bytes": 36864,
+        "candidate_mode_bytes": 36864,
+        "original_mode_bytes": 24576,
+        "original_body_bytes": 25165824,
+        "baseline_body_bytes": 18756640,
+        "candidate_body_bytes": 16439840,
+        "delta_rows": 46435,
+        "delta_reconstructed_scalars": 11887360,
+        "product_requests_per_n_panel": 98304,
+        "zero_rows": 0,
+        "repeat_rows": 0,
+        "SPARSE_rows": 19326,
+        "DELTA_SPARSE_rows": 20589,
+        "original_total_bytes": 25190400,
+        "baseline_total_bytes": 18793504,
+        "candidate_total_bytes": 16476704,
+        "incremental_bytes_saved": 2316800,
+        "PACKED_rows": 23981,
+        "DELTA_PACKED_rows": 25846,
+        "RAW8_rows": 8562
+      }
+    }
+  },
+  "prototype_hashes": [
+    {
+      "file": "source/ltx-code-delta-private-20261208.py",
+      "sha256": "656172f27d212d83172c1a300bad347185ba29f3df9f24b0347eed32fe31e059"
+    },
+    {
+      "file": "source/ltx-delta-group-control-private-20261208.py",
+      "sha256": "ee99d4fe6bc3c5ad8697da9b6a065cb7d4e27f5e80389e322cab320344e78078"
+    },
+    {
+      "file": "source/verify-ltx-code-delta-private-20261208.py",
+      "sha256": "45e58e6a4aab4e92f85734e7f8f81ad8dd31f73a403465bdc29222981326aa94"
+    },
+    {
+      "file": "source/inspect-ltx-delta-inputs-20261208.py",
+      "sha256": "8615bb3fd443204f64556ac3d70c9c3f8ddde86ea48daab1536574a3d30bcb7c"
+    },
+    {
+      "file": "source/reprice-ltx-delta-modes-20261208.py",
+      "sha256": "76257dfd7ec809d38ce754b5debbd34fa8a6bb0ebd11e6921842a0e7c916d696"
+    }
+  ],
+  "independent_checks": {
+    "all_row_body_recounts": 122880,
+    "actual_row_container_roundtrips": 61440,
+    "malformed_container_rejections": 66,
+    "boundary_container_roundtrips": 22
+  },
+  "costs": {
+    "source_delta_adds": 16131328,
+    "compute_delta_output_adds": 258101248,
+    "source_products_all_32_n_panels": 3930624,
+    "cohort_decoded_codes_bytes": 4096,
+    "previous_codes_bytes": 256,
+    "one_k_all_n_weight_bytes": 1048576,
+    "conditional_source_decode_serial_cycles": {
+      "16": 1008208,
+      "32": 504104,
+      "64": 252052,
+      "128": 126026,
+      "256": 63013
+    },
+    "assumptions": "AllcapturedprojectionsN4096, proposedINT8K256/N128; source decodedcohort reused across32Npanels withpaidstaging/weightservice. Idealarrayissue1sourceproduct/cycle is a comparison unit, not measured targetcycles. Rawgroupdecode, packing, observer and ports are additional; no free pipeline overlap."
+  },
+  "limitations": [
+    "Stored128token sequences perCFGbranch,12calls,oneoldprompt/shortclip; not independent media population or fulltransformer coverage.",
+    "Storage includes declared32Bbodyalignment andpackedmode/groupheaders. Physical SRAM/NoCtraffic, costed decoder throughput and energy remain unmeasured.",
+    "Subgroup codec provides stronger comparison and broaderdeltaformat; its14.82%increment mustnotbe substituted forcoarse4/6rowcontrol8.56%.",
+    "Exact code containers andscalarchecks preservechosenINTcodes only; quantizationversusnativeBF16 andfullnetworkquality are separate questions."
+  ],
+  "minimal_mode_repricing": {
+    "rationale": "Stronger universalbaselineRAW8/PACKED/SPARSE/REPEAT+ hasfourmodes2bits. ZERO canbeencodedbyPACKED; opposite repeats fallbackRAW/PACKED/SPARSE, so no numericalcaseisunsupported. Thisactualsample haszeroZERO/REPEAT-rows, verifiedrowbyrow, so bodyunchanged. CandidateaddsDELTA_PACKED/SPARSE(sixmodes3bits). Originalexecutedgenericbaseline3bitrecordsremainunchanged.",
+    "totals": {
+      "baseline_body_bytes": 24948416,
+      "candidate_body_bytes": 21244704,
+      "source_rows": 122880,
+      "baseline_mode_bytes": 30720,
+      "candidate_mode_bytes": 46080,
+      "episodes": 7680,
+      "baseline_total_bytes": 24979136,
+      "candidate_total_bytes": 21290784,
+      "incremental_bytes_saved": 3688352
+    },
+    "roles": {
+      "self_attention_out": {
+        "baseline_body_bytes": 6191776,
+        "candidate_body_bytes": 4804864,
+        "source_rows": 24576,
+        "baseline_mode_bytes": 6144,
+        "candidate_mode_bytes": 9216,
+        "episodes": 1536,
+        "baseline_total_bytes": 6197920,
+        "candidate_total_bytes": 4814080,
+        "incremental_bytes_saved": 1383840
+      },
+      "ffn_last": {
+        "baseline_body_bytes": 18756640,
+        "candidate_body_bytes": 16439840,
+        "source_rows": 98304,
+        "baseline_mode_bytes": 24576,
+        "candidate_mode_bytes": 36864,
+        "episodes": 6144,
+        "baseline_total_bytes": 18781216,
+        "candidate_total_bytes": 16476704,
+        "incremental_bytes_saved": 2304512
+      }
+    },
+    "fraction_saved": 0.147657308883702,
+    "prototype_sha256": "76257dfd7ec809d38ce754b5debbd34fa8a6bb0ebd11e6921842a0e7c916d696",
+    "raw_payload_sha256": "4884c4324eea04992057d11b384f5d83f115e7b755e7b5c102e52acb97c101a8"
+  }
+}
