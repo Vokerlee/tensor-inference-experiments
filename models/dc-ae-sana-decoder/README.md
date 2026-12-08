@@ -1,5 +1,14 @@
 # DC-AE decoder in SANA-Sprint0.6B
 
+[Compatible isolated-weight execution](../../reports/2026-12-08-isolated-weight-execution.md)
+improves frozen-operator SSE on all48 operators in both orientations. Complete
+128px PSNR rises49.87390->50.30473dB for row and49.28249->49.87780 for column,
+with unchanged packed issue counts. Each new packed/unpacked pair preserves
+final words, all24 layer trajectories and641 current source-grid records.
+Row maximum raw error worsens despite improved MSE. Additional scale metadata
+and the existing packing/MAC/port costs remain; this is a stronger standard
+control, not an established energy gain or a new weight quantizer.
+
 [Packed inverse-role products](../../reports/2026-12-08-packed-inverse.md)
 preserve every same-grid output word and current controller decision on48
 frozen operators and complete128px forwards covering24 dense3x3 layers.
@@ -15,7 +24,7 @@ No additional model, capture or output-array archive is introduced.
 reduces transformed-weight SSE16.25%/15.51% for row/column by isolating coordinate1
 with an additional scale group. All24 unique weight tensors are retained in the
 statistics. This is a standard finer-granularity control, not a new quantizer;
-the existing receiver rejects unequal weight scales and no output-quality gain
+the baseline receiver rejects unequal weight scales and no output-quality gain
 is inferred from weight SSE alone.
 
 [Executed isolated-coordinate inverse schedules](../../reports/2026-12-08-isolated-axis-inverse.md)
