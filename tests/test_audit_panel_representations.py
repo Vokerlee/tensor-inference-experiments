@@ -54,6 +54,26 @@ def test_independent_actions_cover_tails_headers_caches_and_digit_envelopes():
         audit_point(profile, row)
 
 
+def test_direct_fill_is_checked_as_a_distinct_action_graph():
+    shape = Shape(31, 33, 512, 512)
+    y, x = axis_inventory(31)[3], axis_inventory(33)[4]
+    policy = ProducerPolicy("stripe", "panel")
+    profile = dict(
+        shape=asdict(shape),
+        representation="producer",
+        panel_block=2,
+        layout="coordinate",
+        fill="direct",
+        policy=asdict(policy),
+        parts=1,
+    )
+    row = producer_point(shape, policy, "coordinate", 2, y, x, fill="direct")
+    audit_point(profile, row)
+    row["actions"]["operand_code_buffer_write_bytes"] -= 1
+    with pytest.raises(AssertionError):
+        audit_point(profile, row)
+
+
 @pytest.mark.parametrize(
     "field",
     [
