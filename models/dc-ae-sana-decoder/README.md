@@ -1693,3 +1693,9 @@ retains a three-operator local A4/A6 study. A6 has local headroom with a known
 mean-remainder correction, while sampled causal policies violate their local
 budgets. These encoded-product results are separate from complete-decoder pixel
 metrics and do not establish task quality or physical energy.
+
+The [source switching screen](../../reports/2026-12-08-switching-aware-rounding.md)
+compares bounded-error rounding with lossless bus inversion on thirty saved
+source families. Encoded bus transitions and decoded operand transitions behave
+differently; source error increases, and no whole-decoder quality or hardware
+energy improvement is established.
