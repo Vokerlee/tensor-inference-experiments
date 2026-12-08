@@ -74,8 +74,11 @@ projections account for 1,383,840 saved bytes and FFN outputs for 2,304,512.
 Projection operands must not be confused with the attention core's energy.
 
 There are 48 same-code repeats, no all-zero source rows, and 63,013 additional
-delta admissions. Both sides request 122,832 row products per N panel before
-zero-weight filtering: **no additional matrix-call elision**. Twelve calls of
+delta admissions. If an additional raw-result reuse mechanism is supplied,
+both sides can request 122,832 row products per N panel before zero-weight
+filtering. Compression-only local input reconstruction instead issues all
+122,880 rows: repeated codes do not automatically skip their products.
+There is **no additional matrix-call elision** from delta support. Twelve calls of
 one short clip and prompt are not a full-model profile or independent media
 population.
 
@@ -95,7 +98,9 @@ rate or port assignment.
 Even the smaller addition count is not free. A dedicated 32-lane unit needs
 at least 504,104 lane-service cycles, before ordinary unpacking, observers,
 RAW/repeat handling, conflicts and startup. An ideal one-row-product-per-cycle
-array would issue 3,930,624 products across 32 panels. These are conditional
+array would issue 3,932,160 products across 32 panels in the compression-only
+route. The archived earlier 3,930,624 count additionally assumes result reuse;
+its required state is separate from input-code compression. These are conditional
 service units, **not target-chip timings**. Overlap needs proof. Baseline group
 unpacking also costs work, and shared vector resources can introduce contention.
 
@@ -119,7 +124,9 @@ and resource records. The largest campaign peak is 861,024,256 bytes with zero
 high/max/OOM events. No new model data was downloaded.
 
 This is a useful representation/control baseline, not a selected PhD contribution.
-Next compare finite shared-N source decoding with ordinary group decompression,
-including physical accesses and weight residency. A specific improvement beyond
-known differential hardware is needed for novelty. Output-prefix implementation
-and another full-network run are unnecessary for this local-decode gate.
+The [finite source-service sensitivity](2026-12-08-ltx-delta-service.md) now
+compares ordinary group decompression and delta decoding with two cohort slots.
+It finds both slower and faster conditional cases, rather than a universal
+throughput benefit. A specific improvement beyond known differential hardware
+is needed for novelty. Output-prefix implementation and another full-network
+run remain unnecessary for this local-decode gate.

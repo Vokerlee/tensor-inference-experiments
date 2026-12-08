@@ -504,6 +504,13 @@
     "malformed_container_rejections": 66,
     "boundary_container_roundtrips": 22
   },
+  "local_decode_product_count_clarification": {
+    "all_source_rows_per_n_panel": 122880,
+    "all_source_rows_across_32_n_panels": 3932160,
+    "optional_raw_result_reuse_per_n_panel": 122832,
+    "optional_raw_result_reuse_across_32_n_panels": 3930624,
+    "scope": "The original costs.source_products_all_32_n_panels field additionally credits raw-result reuse for 48 repeated codes. Compression-only input decoding has no such result state and issues every row. Preserve original payloads; use 3932160 for that route."
+  },
   "costs": {
     "source_delta_adds": 16131328,
     "compute_delta_output_adds": 258101248,
