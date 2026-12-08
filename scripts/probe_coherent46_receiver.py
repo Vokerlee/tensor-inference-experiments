@@ -26,6 +26,8 @@ SOURCES = tuple(
     dict.fromkeys(
         (
             Path(__file__).name,
+            "coordinate_state.py",
+            "packed_complex_inverse.py",
             "bf16_winograd_receiver.py",
             "coherent46_receiver.py",
             "coherent_pair_quantization.py",
@@ -47,6 +49,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--parent", required=True, type=Path)
     parser.add_argument("--historical", type=Path)
+    parser.add_argument(
+        "--packed-states",
+        action="store_true",
+        help="Also replay fixed FP32/FP16/BF16 packed state controls.",
+    )
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     torch.set_num_threads(2)
@@ -77,10 +84,18 @@ def main():
         limitations=[
             "Native CPU INT8 supplies exact bounded coordinate dots for proposed K256/N128; FP32 retirement is declared numerical arithmetic, not hardware timing or energy.",
             "Common6x6->4x4 frozen operators only; current complete decoder quality is measured separately.",
-            "Full complex coordinate state and inverse workspace are separate. Three raw Karatsuba products pay three fixed FP32 returns; no smaller physical arena or pre-return fusion is assumed.",
+            "Full-complex and optional known36-real packed state are numerical controls with declared arrays, not physical SRAM. Three raw Karatsuba products pay three fixed FP32 returns without pre-return fusion.",
             "No new model, capture or output tensor archive.",
         ],
     )
+    configurations = [
+        (label, sg, wg, "fp32", "legacy") for label, (sg, wg) in CONFIGURATIONS.items()
+    ]
+    if args.packed_states:
+        configurations.extend(
+            ("packed-" + fmt, "sum-aware", "sum-aware", fmt, "packed-column")
+            for fmt in ("fp32", "fp16", "bf16")
+        )
     headers = args.output / "dispatch-headers.jsonl.gz"
     with (
         headers.open("xb") as raw,
@@ -90,11 +105,19 @@ def main():
         for identity, data, weight, bias in operators(ROOT, work):
             record = dict(**identity, shape=list(data["patches"].shape), cases={})
             index = len(report["operators"])
-            for method, (source_guard, weight_guard) in CONFIGURATIONS.items():
+            for (
+                method,
+                source_guard,
+                weight_guard,
+                state_format,
+                inverse_layout,
+            ) in configurations:
                 result = replay(
                     data["patches"],
                     prepare(weight, bias, weight_guard=weight_guard),
                     source_guard=source_guard,
+                    state_format=state_format,
+                    inverse_layout=inverse_layout,
                 )
                 metrics, regions = error_record(result.output, data["reference_fp64"])
                 case = dict(
@@ -106,7 +129,10 @@ def main():
                     per_region_sse=regions.tolist(),
                     work=result.work,
                 )
-                if historical is not None:
+                if inverse_layout == "packed-column":
+                    case["coordinate_state_format"] = state_format
+                    case["coordinate_inverse_layout"] = inverse_layout
+                if historical is not None and method in CONFIGURATIONS:
                     old = historical["operators"][index]
                     assert all(old[k] == v for k, v in identity.items())
                     before = old["cases"][method]
