@@ -13,7 +13,6 @@ from pathlib import Path
 import numpy as np
 
 from array_evidence_audit import digest
-from convolution_context_headers import read_campaign
 from experiment_evidence import save_report, source_provenance
 from operand_replacement import audit_slots, replacement_trace
 from statistical_jsonl import lines
@@ -214,6 +213,9 @@ def check_scenario(layout, layer, row, service):
 
 
 def audit(path):
+    # Keep pure byte/event arithmetic reusable by header admission audits.
+    from convolution_context_headers import read_campaign
+
     with lines(path) as stream:
         report = json.load(stream)
     if report["status"] != "complete":

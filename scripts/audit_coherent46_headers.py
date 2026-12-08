@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 
 from array_evidence_audit import digest
+from audit_joint_column_storage import check as check_joint_plan
 from experiment_evidence import save_report, source_provenance
 from statistical_jsonl import lines
 
@@ -45,7 +46,7 @@ def audit(path):
     require(bool(chosen), "coherent comparison required")
     batch = report["settings"]["regions_per_batch"]
     require(type(batch) is int and 1 <= batch <= 16, "bounded cohort required")
-    expected, seen, totals, calls = set(), set(), {}, {}
+    expected, seen, totals, calls, batches = set(), set(), {}, {}, {}
     for label, case in chosen.items():
         require(case["status"] == "complete", "complete cases required")
         guards = case["coherent46_guards"]
@@ -57,8 +58,30 @@ def audit(path):
         for layer, call in calls[label].items():
             h, w = call["input_shape"][-2:]
             require(h > 0 and w > 0 and h % 4 == w % 4 == 0, "aligned image required")
+            if "cohort_contract" in case:
+                plan = call.get("cohort_plan")
+                require(isinstance(plan, dict), "executed cohort plan required")
+                check_joint_plan(plan)
+                require(
+                    plan["settings"] == case["cohort_contract"]
+                    and plan["geometry"]
+                    == dict(
+                        channels=call["input_shape"][1],
+                        outputs=call["output_shape"][1],
+                        regions=h * w // 16,
+                    )
+                    and case.get("coordinate_inverse_layout") == "ordered-column-rows"
+                    and case.get("coordinate_state_format")
+                    == plan["settings"]["format"],
+                    "joint plan must match current geometry and receiver",
+                )
+                current_batch = plan["regions_per_batch"]
+            else:
+                require("cohort_plan" not in call, "undeclared runtime cohort plan")
+                current_batch = batch
+            batches[label, layer] = current_batch
             expected.update(
-                (label, layer, start) for start in range(0, h * w // 16, batch)
+                (label, layer, start) for start in range(0, h * w // 16, current_batch)
             )
             totals[label][layer] = dict(
                 array_vectors=0,
@@ -81,11 +104,19 @@ def audit(path):
             )
             seen.add(visit)
             call = calls[label][layer]
+            current_batch = batches[label, layer]
+            if "cohort_plan" in call:
+                require(
+                    record.get("cohort_plan") == call["cohort_plan"],
+                    "dispatch cohort plan differs",
+                )
+            else:
+                require("cohort_plan" not in record, "unexpected dispatch cohort plan")
             _, channels, h, w = call["input_shape"]
             outputs = call["output_shape"][1]
             locations = [[y, x] for y in range(0, h, 4) for x in range(0, w, 4)]
             require(
-                record["locations_yx"] == locations[start : start + batch],
+                record["locations_yx"] == locations[start : start + current_batch],
                 "region geometry differs",
             )
             r = len(record["locations_yx"])
@@ -176,7 +207,7 @@ def audit(path):
             _, c, h, w = call["input_shape"]
             n = call["output_shape"][1]
             r, groups = h * w // 16, (c + 255) // 256
-            peak_r, peak_n = min(batch, r), min(128, n)
+            peak_r, peak_n = min(batches[label, layer], r), min(128, n)
             sizes = dict(
                 peak_complex_coordinate_bytes=36 * peak_r * peak_n * 8,
                 peak_complex_spatial_bytes=16 * peak_r * peak_n * 8,
