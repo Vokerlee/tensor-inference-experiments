@@ -1,0 +1,65 @@
+"""Exercise the complete profile writer with real update and inverse schedulers."""
+
+import json
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from array_evidence_audit import digest
+from complex_winograd import ORBITS
+import profile_column_inverse_service as profile
+
+
+def test_profile_keeps_source_provenance_and_charges_fixed_register_lanes(
+    tmp_path, monkeypatch
+):
+    source = tmp_path / "source.json"
+    source.write_text(json.dumps(dict(status="complete")))
+    groups = (
+        tuple(
+            tuple((True,) for _ in range(1 if pair == (i, j) else 3))
+            for i, j, pair in ORBITS
+        ),
+    )
+    selected = dict(
+        layer="one",
+        batch_start=0,
+        panel_start=0,
+        rows=1,
+        outputs=7,
+        array_vectors=46,
+        logical_packets=46,
+        groups=groups,
+    )
+    monkeypatch.setattr(profile, "ROOT", tmp_path)
+    monkeypatch.setattr(
+        profile,
+        "source_provenance",
+        lambda *args: dict(source_sha256={"source.py": "pinned"}),
+    )
+    monkeypatch.setattr(profile, "audit", lambda path: dict(status="tested-separately"))
+    monkeypatch.setattr(profile, "select", lambda *args, **kwargs: [selected])
+    out = tmp_path / "results/service"
+    monkeypatch.setattr(
+        sys, "argv", ["profile", "--source", str(source), "--output", str(out)]
+    )
+    profile.main()
+    result = json.loads((out / "report.json").read_text())
+    assert result["source_sha256"] == {"source.py": "pinned"}
+    assert result["source_report_sha256"] == digest(source)
+    contracts = result["witnesses"][0]["contracts"]
+    assert len(contracts) == 6
+    for row in contracts:
+        assert row["fixed_return_vectors"] == 46
+        assert (
+            row["allocated_inverse_register_capacity_bytes"]
+            == 4096 * row["inverse_contract"]["engines"]
+        )
+        assert row["spatial_valid_read_bytes"] == 40 * 7 * 4
+        assert row["spatial_valid_write_bytes"] == 56 * 7 * 4
+        assert (
+            row["strict_phase_witness_slots"]
+            == row["initialization_slots"]
+            + row["coordinate_update_slots"]
+            + row["inverse_slots"]
+        )
