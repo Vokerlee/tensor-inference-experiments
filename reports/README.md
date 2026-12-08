@@ -62,3 +62,7 @@
 - [Conjugate-packed coordinate state](2026-12-08-packed-complex-state.md):
   real-only inverse, typed recurrent storage, complete current-input quality
   and initialization-inclusive placement costs against stronger controls.
+
+- [Current-product service and zero updates](2026-12-08-coherent-service.md):
+  finite prefix/queue ownership, complete vector-resource demands and a weak
+  support-proven gate with5.90% whole-scope opportunity.

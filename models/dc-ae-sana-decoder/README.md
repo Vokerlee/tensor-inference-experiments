@@ -1623,3 +1623,9 @@ owned internal workspace is483,328B versus569,344B for quadratic49 FP16, while
 complete128px PSNR is49.5170 versus49.6645dB. All46 real product forms and fixed
 returns remain paid; late state-codec placement can erase the selected traffic
 saving. Full current trajectories differ from the original complex inverse.
+
+[Current-product service](../../reports/2026-12-08-coherent-service.md)
+audits every existing current header and exercises72 finite update schedules.
+A support-only gate could omit30.56% of updates in five convolution calls,
+but only5.90% of all coordinate updates. These are opportunity/resource
+bounds; the receiver remains ungated and hardware timing/energy is unmeasured.
