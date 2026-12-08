@@ -13,6 +13,7 @@ import numpy as np
 import torch
 
 from array_evidence_audit import array_identity, digest
+from cohort_row_identity import row_hashes
 import coherent46_receiver as complex_receiver
 import f4_integer_receiver as real_receiver
 from experiment_evidence import save_report, source_provenance
@@ -25,42 +26,12 @@ SOURCES = tuple(
         (
             Path(__file__).name,
             "source_row_identity.py",
+            "cohort_row_identity.py",
             "coordinate_column_inverse.py",
             *RECEIVER_SOURCES,
         )
     )
 )
-
-
-def row_hashes(statistics):
-    first = statistics[0]
-    count = len(
-        first["orbits"][0]["row_identities"]
-        if "orbits" in first
-        else first["row_identities"]
-    )
-    hashes = [hashlib.sha256() for _ in range(count)]
-    for group in statistics:
-        records = (
-            [
-                (orbit["coordinate"], orbit["row_identities"])
-                for orbit in group["orbits"]
-            ]
-            if "orbits" in group
-            else [(None, group["row_identities"])]
-        )
-        for coordinate, rows in records:
-            if len(rows) != count:
-                raise ValueError("complete code/scale row identities required")
-            for state, identity in zip(hashes, rows, strict=True):
-                state.update(
-                    json.dumps(
-                        (group["channel_start"], coordinate, identity),
-                        sort_keys=True,
-                        separators=(",", ":"),
-                    ).encode()
-                )
-    return [state.hexdigest() for state in hashes]
 
 
 def main():
