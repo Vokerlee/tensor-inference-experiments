@@ -1,5 +1,13 @@
 # LTX-Video 0.9.7 transformer: sampled receiver arithmetic
 
+[Nearest-tie operand holds](../../reports/2026-12-08-ltx-tie-holds.md) reuse the
+twelve contiguous calls with separately matched current POT grids. Keeping
+source squared errors unchanged reduces nonzero operand-change events by
+0.73% at eight bits; even an offline nearest-choice optimum reaches only1.14%
+within the declared sixteen-row resets. Natural holds across zero bypass
+belong to the baseline. This small event increment is not a matrix-call,
+receiving-quality or hardware-energy result.
+
 [Contiguous source-code differences](../../reports/2026-12-08-ltx-code-deltas.md)
 reuse twelve old calls at blocks0/23/47, steps0/49, with128tokens perCFGbranch.
 Beyond lossless sixteen-value raw width/mask compression, exact deltas save
