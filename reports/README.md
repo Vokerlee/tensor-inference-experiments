@@ -34,3 +34,7 @@
 - [Executed local pre-return aggregation](2026-12-08-pre-return-execution.md):
   unchanged ordinary products, exact complete-decoder outputs, fewer fixed
   returns, bounded semantic state and explicit port/whole-energy limits.
+
+- [Raw/scale storage lifetime](2026-12-08-raw-scale-lifetime.md): exact native and
+  complete decoder execution, six main planes, typed-cache access audits,
+  explicit FIFO/VPU limits and unchanged support across two captured inputs.
