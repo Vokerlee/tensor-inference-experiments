@@ -58,3 +58,7 @@
 - [Narrow coordinate state](2026-12-08-coordinate-state.md): true FP16/BF16
   retention, explicit column inverse, complete decoder quality and codec
   placements that can improve or reverse selected memory-byte counts.
+
+- [Conjugate-packed coordinate state](2026-12-08-packed-complex-state.md):
+  real-only inverse, typed recurrent storage, complete current-input quality
+  and initialization-inclusive placement costs against stronger controls.

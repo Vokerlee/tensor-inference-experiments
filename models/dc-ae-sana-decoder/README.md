@@ -1616,3 +1616,10 @@ state bytes halve, but late codec placement can increase the selected traffic
 ledger3.11% after initialization writes are included; physical packing/ports and whole energy remain open. No new models
 or output tensor archives are added, and this fixed-format control is not a new
 adaptive-state policy.
+
+[Conjugate-packed coordinate state](../../reports/2026-12-08-packed-complex-state.md)
+combines known36-real storage with FP16 and a real-only inverse. At R16/N128,
+owned internal workspace is483,328B versus569,344B for quadratic49 FP16, while
+complete128px PSNR is49.5170 versus49.6645dB. All46 real product forms and fixed
+returns remain paid; late state-codec placement can erase the selected traffic
+saving. Full current trajectories differ from the original complex inverse.
