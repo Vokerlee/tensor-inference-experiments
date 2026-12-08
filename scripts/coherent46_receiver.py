@@ -1,0 +1,308 @@
+"""Known complex F4 with live coherent pair codes and native real INT8 dots.
+
+All three Karatsuba products pay ordinary fixed FP32 returns. Full complex
+coordinate state, inverse workspace and pair-observer work are explicit.
+This is a numerical execution control, not a physical SRAM/energy result.
+"""
+
+from dataclasses import dataclass
+
+import numpy as np
+import torch
+
+from array_evidence_audit import array_identity
+from bf16_winograd_receiver import _bf16_values
+from coherent_pair_quantization import GUARDS, encode
+from complex_winograd import ORBITS, scheme
+from one_sided_post_precision import encode_limit
+from post_control_batch_dots import direct
+from producer_batch_receiver import Replay
+
+PEAK_FIELDS = frozenset(
+    (
+        "retained_plane_bytes",
+        "prepared_bank_payload_bytes",
+        "peak_complex_coordinate_bytes",
+        "peak_complex_spatial_bytes",
+        "peak_inverse_intermediate_bytes",
+        "peak_transformed_source_bytes",
+        "peak_encoded_source_bytes",
+        "peak_oracle_raw_dot_bytes",
+        "peak_inverse_imaginary_residual",
+    )
+)
+
+
+@dataclass(frozen=True)
+class Prepared:
+    channels: int
+    outputs: int
+    banks: dict
+    bias: np.ndarray | None
+    weight_guard: str
+
+
+def _encode(values, guard, real):
+    if real:
+        if np.any(values.imag != 0):
+            raise ValueError("a self-conjugate coordinate must be real")
+        q = encode_limit(values.real.copy(), 127)
+        size, rows = values.size, q.steps.size
+        return (
+            (q.codes.astype(np.int8),),
+            q.steps,
+            dict(
+                observer_scalar_additions=0,
+                observer_scalar_absolute_values=size,
+                observer_scalar_maximum_comparisons=rows * (values.shape[-1] - 1),
+                integer_code_sum_additions=0,
+                source_code_values=size,
+                source_scale_values=rows,
+                scalar_divisions=size,
+                scalar_roundings=size,
+            ),
+        )
+    q = encode(values, guard)
+    return q.codes, q.steps, q.work
+
+
+@torch.inference_mode()
+def prepare(
+    weight, bias=None, *, weight_guard="fixed-half", axis="row", shared_weights=True
+):
+    if (
+        weight_guard not in GUARDS
+        or axis not in ("row", "column")
+        or shared_weights is not True
+        or not _bf16_values(weight)
+        or weight.ndim != 4
+        or min(weight.shape) < 1
+        or weight.shape[-2:] != (3, 3)
+        or (
+            bias is not None
+            and (not _bf16_values(bias) or bias.shape != (len(weight),))
+        )
+    ):
+        raise ValueError(
+            "finite BF16-exact dense weights/bias and declared prepared guard required"
+        )
+    maps = scheme()
+    transformed = (
+        (maps.weight @ torch.from_numpy(weight).to(torch.complex64) @ maps.weight.t())
+        .permute(2, 3, 1, 0)
+        .contiguous()
+        .numpy()
+    )
+    banks = {}
+    for first in range(0, weight.shape[1], 256):
+        for panel in range(0, len(weight), 128):
+            for i, j, pair in ORBITS:
+                codes, steps, _ = _encode(
+                    transformed[i, j, first : first + 256, panel : panel + 128].T,
+                    weight_guard,
+                    pair == (i, j),
+                )
+                for code in codes:
+                    code.flags.writeable = False
+                steps.flags.writeable = False
+                banks[first, panel, i, j] = codes, steps
+    return Prepared(
+        weight.shape[1],
+        len(weight),
+        banks,
+        None if bias is None else bias.copy(),
+        weight_guard,
+    )
+
+
+@torch.inference_mode()
+def replay(
+    patches,
+    prepared,
+    *,
+    mode="coherent46",
+    source_guard="fixed-half",
+    precombine=False,
+    forced_flags=None,
+):
+    if (
+        not isinstance(prepared, Prepared)
+        or source_guard not in GUARDS
+        or mode != "coherent46"
+        or precombine
+        or forced_flags is not None
+        or not _bf16_values(patches)
+        or patches.ndim != 4
+        or min(patches.shape) < 1
+        or patches.shape[1:] != (prepared.channels, 6, 6)
+    ):
+        raise ValueError(
+            "matching finite BF16-exact patches and declared coherent source policy required"
+        )
+    maps = scheme()
+    source = (
+        (maps.input @ torch.from_numpy(patches).to(torch.complex64) @ maps.input.t())
+        .permute(2, 3, 0, 1)
+        .contiguous()
+        .numpy()
+    )
+    regions, channels = len(patches), prepared.channels
+    work = dict(
+        issued_vectors=0,
+        software_integer_matmul_calls=0,
+        merged_coordinate_vectors=0,
+        zero_coordinate_rows=0,
+        zero_weight_coordinate_rows=0,
+        valid_macs=0,
+        valid_lhs_bytes=0,
+        weight_contexts=0,
+        programmed_weight_payload_bytes=0,
+        scalar_scale_multiplies=0,
+        integer_recombine_scalar_additions=0,
+        scalar_complex_accumulations=0,
+        conjugate_scalar_assignments=0,
+        conjugate_scalar_negations=0,
+        peak_complex_coordinate_bytes=0,
+        peak_complex_spatial_bytes=0,
+        peak_inverse_intermediate_bytes=0,
+        retained_plane_bytes=0,
+        peak_oracle_raw_dot_bytes=0,
+        peak_inverse_imaginary_residual=0.0,
+        peak_transformed_source_bytes=source.nbytes,
+        peak_encoded_source_bytes=0,
+        prepared_bank_payload_bytes=sum(
+            sum(c.nbytes for c in codes) + steps.nbytes
+            for codes, steps in prepared.banks.values()
+        ),
+        current_range_values=0,
+        policy_matrix_products=0,
+    )
+    encoded, statistics = {}, []
+    for first in range(0, channels, 256):
+        group = {}
+        record = dict(
+            channel_start=first,
+            source_guard=source_guard,
+            weight_guard=prepared.weight_guard,
+            source_identity=array_identity(source[:, :, :, first : first + 256]),
+            orbits=[],
+            panels=[],
+        )
+        for i, j, pair in ORBITS:
+            codes, steps, observed = _encode(
+                source[i, j, :, first : first + 256], source_guard, pair == (i, j)
+            )
+            group[i, j] = codes, steps
+            for key, value in observed.items():
+                work[key] = work.get(key, 0) + value
+            work["current_range_values"] += (
+                (1 if pair == (i, j) else 2) * regions * codes[0].shape[-1]
+            )
+            record["orbits"].append(
+                dict(
+                    coordinate=[i, j],
+                    codes=array_identity(np.stack(codes)),
+                    steps=array_identity(steps),
+                    code_support=[np.any(c != 0, axis=-1).tolist() for c in codes],
+                )
+            )
+        encoded[first] = group
+        statistics.append(record)
+    work["peak_encoded_source_bytes"] = sum(
+        sum(c.nbytes for c in codes) + steps.nbytes
+        for group in encoded.values()
+        for codes, steps in group.values()
+    )
+    output = np.empty((regions, prepared.outputs, 4, 4), np.float32)
+    for panel in range(0, prepared.outputs, 128):
+        n = min(128, prepared.outputs - panel)
+        acc = np.zeros((6, 6, regions, n), np.complex64)
+        for group_index, (first, group) in enumerate(encoded.items()):
+            record = dict(panel_start=panel, orbits=[])
+            statistics[group_index]["panels"].append(record)
+            for i, j, pair in ORBITS:
+                lhs, alpha = group[i, j]
+                rhs, beta = prepared.banks[first, panel, i, j]
+                dots = []
+                counts = []
+                for x, y in zip(lhs, rhs):
+                    dot, count = direct(x, y.T)
+                    dots.append(dot)
+                    counts.append(count["issued_vectors"])
+                    for key in (
+                        "issued_vectors",
+                        "software_integer_matmul_calls",
+                        "merged_coordinate_vectors",
+                        "zero_coordinate_rows",
+                        "zero_weight_coordinate_rows",
+                    ):
+                        work[key] += count[key]
+                    vectors = count["issued_vectors"]
+                    k = x.shape[-1]
+                    work["valid_macs"] += vectors * k * n
+                    work["valid_lhs_bytes"] += vectors * k
+                    work["weight_contexts"] += int(vectors > 0)
+                    work["programmed_weight_payload_bytes"] += int(vectors > 0) * k * n
+                if len(dots) == 1:
+                    pr = dots[0]
+                    pi = np.zeros_like(pr)
+                else:
+                    pr = dots[0] - dots[1]
+                    pi = dots[2] - dots[0] - dots[1]
+                    work["integer_recombine_scalar_additions"] += 3 * regions * n
+                if (
+                    np.abs(pr).max(initial=0) >= 2**24
+                    or np.abs(pi).max(initial=0) >= 2**24
+                ):
+                    raise ValueError(
+                        "Karatsuba prefixes exceeded integer-valued FP32 contract"
+                    )
+                real = pr.astype(np.float32) * alpha[:, None]
+                real *= beta[None, :]
+                imag = pi.astype(np.float32) * alpha[:, None]
+                imag *= beta[None, :]
+                value = real + np.complex64(1j) * imag
+                if not np.isfinite(value).all():
+                    raise ValueError("coherent scaling exceeded finite FP32")
+                acc[i, j] += value
+                work["scalar_scale_multiplies"] += 4 * regions * n
+                work["scalar_complex_accumulations"] += regions * n
+                if pair != (i, j):
+                    acc[pair[0], pair[1]] += value.conj()
+                    work["scalar_complex_accumulations"] += regions * n
+                    work["conjugate_scalar_assignments"] += 2 * regions * n
+                    work["conjugate_scalar_negations"] += regions * n
+                work["peak_oracle_raw_dot_bytes"] = max(
+                    work["peak_oracle_raw_dot_bytes"], sum(d.nbytes for d in dots)
+                )
+                record["orbits"].append(
+                    dict(
+                        coordinate=[i, j],
+                        weight_support=[bool(np.any(c)) for c in rhs],
+                        issued_vectors_by_piece=counts,
+                    )
+                )
+        result = (
+            maps.output @ torch.from_numpy(acc.transpose(2, 3, 0, 1)) @ maps.output.t()
+        ).numpy()
+        if prepared.bias is not None:
+            result.real[:] += prepared.bias[None, panel : panel + n, None, None]
+        if not np.isfinite(result).all():
+            raise ValueError("complex inverse exceeded finite FP32")
+        output[:, panel : panel + n] = result.real
+        sizes = dict(
+            peak_complex_coordinate_bytes=acc.nbytes,
+            peak_complex_spatial_bytes=result.nbytes,
+            peak_inverse_intermediate_bytes=24 * regions * n * 8,
+            retained_plane_bytes=acc.nbytes + result.nbytes,
+            peak_inverse_imaginary_residual=float(np.abs(result.imag).max()),
+        )
+        for key, value in sizes.items():
+            work[key] = max(work[key], value)
+    work.update(
+        fixed_return_vectors=work["issued_vectors"],
+        padded_argument_bytes=256 * work["issued_vectors"],
+        fixed_fp32_return_bytes=512 * work["issued_vectors"],
+        padded_product_slots=256 * 128 * work["issued_vectors"],
+    )
+    return Replay(output, [], work, tuple(statistics))
