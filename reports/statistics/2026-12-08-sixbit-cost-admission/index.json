@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/sixbit-cost-admission-private-20261208/report.json",
+      "archive": "results/sixbit-cost-admission-private-20261208/report.json.gz",
+      "archive_sha256": "a3087d8ddf4aacce06f2dc4ee964479595a751214824fc718fe8d4d84d79b547",
+      "archive_bytes": 4355,
+      "source_sha256": "4b50667c813e001023089205601c16f2f2b221efefd75dadc3d29ce6a7587f31",
+      "payload_sha256": "4b50667c813e001023089205601c16f2f2b221efefd75dadc3d29ce6a7587f31",
+      "source_bytes": 48549,
+      "payload_bytes": 48549,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f3d13ba9e58e1a5d51ad7ec2852f63c4520680e1",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
