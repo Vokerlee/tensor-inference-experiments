@@ -155,3 +155,61 @@ def test_compressed_report_reads_its_existing_header_without_restoring_copies(tm
     assert result["cases"] == expected["cases"]
     assert result["headers_sha256"] == expected["headers_sha256"]
     assert result["report_sha256"] == digest(compressed)
+
+
+@pytest.mark.parametrize("mutation", [None, "format", "read", "widen", "scratch"])
+def test_narrow_column_state_bytes_and_conversion_work_are_not_fp32_fictions(
+    tmp_path, mutation
+):
+    path = sample(tmp_path)
+    report = json.loads(path.read_text())
+    case = report["cases"][0]
+    case.pop("bf16_method")
+    case.update(
+        f4_integer_method="quadratic-f4",
+        coordinate_state_format="fp16",
+        coordinate_inverse_layout="column",
+    )
+    work = case["calls"][0]["work"]
+    work.update(
+        peak_coordinate_accumulator_bytes=12544,
+        peak_spatial_result_bytes=8192,
+        retained_plane_bytes=20736,
+        peak_coordinate_storage_working_bytes=13056,
+        peak_inverse_column_bytes=3584,
+        peak_inverse_vertical_bytes=14336,
+        peak_internal_result_workspace_bytes=35584,
+        coordinate_state_read_bytes=25088,
+        coordinate_state_write_bytes=12544,
+        coordinate_state_to_fp32_values=12544,
+        coordinate_fp32_to_state_values=6272,
+        coordinate_state_admission_values=6272,
+        coordinate_state_initialization_bytes=12544,
+        column_inverse_scalar_additions=19712,
+    )
+    header = path.parent / report["headers"]
+    with gzip.open(header, "rt") as stream:
+        record = json.loads(stream.read())
+    group = record["groups"][0]
+    group.pop("source_coordinate_active")
+    group["source_identity"]["shape"] = [49, 1, 128]
+    group["code_coordinate_active"] = [[False] for _ in range(49)]
+    group["panels"][0].update(
+        weight_coordinate_active=[True] * 49, issued_vectors_by_plane=[0] * 49
+    )
+    if mutation == "format":
+        case["coordinate_state_format"] = "fp32"
+    elif mutation == "read":
+        work["coordinate_state_read_bytes"] = 0
+    elif mutation == "widen":
+        work["peak_inverse_materialized_widen_bytes"] = 25088
+    elif mutation == "scratch":
+        work["peak_coordinate_storage_working_bytes"] = 12544
+    header.write_bytes(gzip.compress((json.dumps(record) + "\n").encode()))
+    report["headers_sha256"] = digest(header)
+    path.write_text(json.dumps(report))
+    if mutation is None:
+        assert audit(path)["cases"][case["case"]]["totals"]["array_vectors"] == 0
+    else:
+        with pytest.raises(ValueError):
+            audit(path)
