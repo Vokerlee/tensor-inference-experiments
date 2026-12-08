@@ -7,6 +7,11 @@ to3,278 with an eight-position integer alignment limit. Ordinary near-core
 FP32 needs3,072 returns and explains the large benefit of retention; compact
 FP32 needs3,260. Finite queues and packet-header bandwidth change the service
 comparison. These are conditional interface models, not energy measurements.
+For the sampled static shapes, a verified two-byte tag is a stronger framing
+control than the initial eight-byte sensitivity: at offered5/update4/FIFO4
+and a one-byte control link, shift8 needs31,222 abstract opportunities versus
+30,816 for ordinary near-core FP32. Compact tags preserve all packet decisions;
+they do not establish an integer-retention or end-to-end energy advantage.
 
 [Wider deadband holds](../../reports/2026-12-08-ltx-hysteresis.md) reduce modeled
 operand changes beyond the nearest-tie rule while increasing source error.
