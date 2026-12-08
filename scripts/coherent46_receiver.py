@@ -14,7 +14,9 @@ from array_evidence_audit import array_identity
 from bf16_winograd_receiver import _bf16_values
 from coherent_pair_quantization import GUARDS, encode
 from complex_winograd import ORBITS, scheme
+from coordinate_state import FORMATS, CoordinateState
 from one_sided_post_precision import encode_limit
+from packed_complex_inverse import LAYOUT, inverse as packed_inverse
 from post_control_batch_dots import direct
 from producer_batch_receiver import Replay
 
@@ -29,6 +31,11 @@ PEAK_FIELDS = frozenset(
         "peak_encoded_source_bytes",
         "peak_oracle_raw_dot_bytes",
         "peak_inverse_imaginary_residual",
+        "peak_coordinate_accumulator_bytes",
+        "peak_coordinate_owned_bytes",
+        "peak_inverse_column_bytes",
+        "peak_inverse_vertical_bytes",
+        "peak_internal_result_workspace_bytes",
     )
 )
 
@@ -124,6 +131,8 @@ def replay(
     source_guard="fixed-half",
     precombine=False,
     forced_flags=None,
+    state_format="fp32",
+    inverse_layout="legacy",
 ):
     if (
         not isinstance(prepared, Prepared)
@@ -131,6 +140,9 @@ def replay(
         or mode != "coherent46"
         or precombine
         or forced_flags is not None
+        or state_format not in FORMATS
+        or inverse_layout not in ("legacy", "packed-column")
+        or (inverse_layout == "legacy" and state_format != "fp32")
         or not _bf16_values(patches)
         or patches.ndim != 4
         or min(patches.shape) < 1
@@ -178,6 +190,7 @@ def replay(
         policy_matrix_products=0,
     )
     encoded, statistics = {}, []
+    packed = inverse_layout == "packed-column"
     for first in range(0, channels, 256):
         group = {}
         record = dict(
@@ -216,7 +229,12 @@ def replay(
     output = np.empty((regions, prepared.outputs, 4, 4), np.float32)
     for panel in range(0, prepared.outputs, 128):
         n = min(128, prepared.outputs - panel)
-        acc = np.zeros((6, 6, regions, n), np.complex64)
+        # Release the completed panel before allocating another arena.
+        acc = state = result = None
+        if packed:
+            state = CoordinateState(36, regions, n, state_format)
+        else:
+            acc = np.zeros((6, 6, regions, n), np.complex64)
         for group_index, (first, group) in enumerate(encoded.items()):
             record = dict(panel_start=panel, orbits=[])
             statistics[group_index]["panels"].append(record)
@@ -259,6 +277,25 @@ def replay(
                     )
                 real = pr.astype(np.float32) * alpha[:, None]
                 real *= beta[None, :]
+                if packed:
+                    state.add(LAYOUT[i, j][0], real)
+                    work["scalar_scale_multiplies"] += 2 * regions * n
+                    if len(dots) != 1:
+                        imag = pi.astype(np.float32) * alpha[:, None]
+                        imag *= beta[None, :]
+                        state.add(LAYOUT[i, j][1], imag)
+                        work["scalar_scale_multiplies"] += 2 * regions * n
+                    work["peak_oracle_raw_dot_bytes"] = max(
+                        work["peak_oracle_raw_dot_bytes"], sum(d.nbytes for d in dots)
+                    )
+                    record["orbits"].append(
+                        dict(
+                            coordinate=[i, j],
+                            weight_support=[bool(np.any(c)) for c in rhs],
+                            issued_vectors_by_piece=counts,
+                        )
+                    )
+                    continue
                 imag = pi.astype(np.float32) * alpha[:, None]
                 imag *= beta[None, :]
                 value = real + np.complex64(1j) * imag
@@ -282,6 +319,27 @@ def replay(
                         issued_vectors_by_piece=counts,
                     )
                 )
+        if packed:
+            result, sizes = packed_inverse(state)
+            sizes.update(
+                peak_coordinate_accumulator_bytes=state.words.nbytes,
+                peak_coordinate_owned_bytes=state.owned_bytes,
+                retained_plane_bytes=state.words.nbytes + result.nbytes,
+            )
+            for key, value in state.work.items():
+                work[key] = work.get(key, 0) + value
+            for key, value in sizes.items():
+                work[key] = (
+                    max(work.get(key, 0), value)
+                    if key in PEAK_FIELDS
+                    else work.get(key, 0) + value
+                )
+            if prepared.bias is not None:
+                result += prepared.bias[None, panel : panel + n, None, None]
+            if not np.isfinite(result).all():
+                raise ValueError("packed inverse and bias exceeded finite FP32")
+            output[:, panel : panel + n] = result
+            continue
         result = (
             maps.output @ torch.from_numpy(acc.transpose(2, 3, 0, 1)) @ maps.output.t()
         ).numpy()
