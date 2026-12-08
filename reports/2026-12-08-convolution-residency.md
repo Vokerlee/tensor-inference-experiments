@@ -78,6 +78,8 @@ interfaces therefore support different choices; the result cannot be called a
 whole-energy improvement without the missing physical costs.
 
 MIN supplies an offline future-aware bound, not a runtime activation policy.
+Its guarantee concerns miss count and equal-size padded slot fills; it does
+not solve a weighted replacement problem for unequal useful tail payloads.
 Even selecting sampled cache sizes to minimize its backing reads can greatly
 increase programming: for F2, useful program bytes rise to435.618MB while
 backing reads fall to75.399MB. Padded PE programming grows3.39x versus one slot.

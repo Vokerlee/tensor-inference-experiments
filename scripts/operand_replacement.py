@@ -2,6 +2,8 @@
 
 MIN uses a known future reference sequence. It is an established comparison
 bound, not an activation predictor, new replacement algorithm or cycle model.
+The bound applies to misses/equal-size padded fills, not unequal useful-tail
+payload costs. A weighted-transfer objective needs a different optimum.
 All policies start cold. Dirty data, prefetch and variable-cost transfers are
 outside this read-only operand contract.
 """
