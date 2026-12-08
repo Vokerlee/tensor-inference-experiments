@@ -13,13 +13,14 @@ from complex_winograd import ORBITS, scheme
 
 
 @pytest.mark.parametrize("guard", ["fixed-half", "sum-aware"])
+@pytest.mark.parametrize("layout", ["packed-column", "ordered-column"])
 @pytest.mark.parametrize(
     "format,dtype",
     [("fp32", torch.float32), ("fp16", torch.float16), ("bf16", torch.bfloat16)],
 )
 @pytest.mark.parametrize("channels,outputs", [(32, 7), (257, 129)])
 def test_native_packed_state_against_four_independent_wide_dots(
-    guard, format, dtype, channels, outputs
+    guard, layout, format, dtype, channels, outputs
 ):
     torch.set_num_threads(2)
     rng = np.random.default_rng(channels)
@@ -45,7 +46,7 @@ def test_native_packed_state_against_four_independent_wide_dots(
     )
     p = prepare(w, bias, weight_guard=guard)
     result = replay(
-        x, p, source_guard=guard, state_format=format, inverse_layout="packed-column"
+        x, p, source_guard=guard, state_format=format, inverse_layout=layout
     )
     old = replay(x, p, source_guard=guard)
     assert result.source_statistics == old.source_statistics
@@ -116,7 +117,11 @@ def test_native_packed_state_against_four_independent_wide_dots(
     assert work["coordinate_state_initialization_bytes"] == 36 * 2 * outputs * width
     assert work["scalar_scale_multiplies"] == 72 * groups * 2 * outputs
     assert work["packed_inverse_scalar_additions"] == 140 * 2 * outputs
-    factor = {"fp32": 308, "fp16": 236, "bf16": 240}[format]
+    factor = (
+        {"fp32": 308, "fp16": 236, "bf16": 240}
+        if layout == "packed-column"
+        else {"fp32": 148, "fp16": 124, "bf16": 128}
+    )[format]
     assert work["peak_internal_result_workspace_bytes"] == factor * 2 * min(
         128, outputs
     )
