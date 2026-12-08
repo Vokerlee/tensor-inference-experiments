@@ -50,7 +50,7 @@ class RawRoleAggregate:
         n = self.consumer.outputs
         self.array_vectors += len(rows)
         if coordinate == 1:
-            self.consumer.isolated(rows, values)
+            self.consumer.isolated(rows, values.astype(np.float32))
         else:
             for row, value in zip(rows, values):
                 if coordinate in (0, 2):
@@ -80,9 +80,9 @@ class RawRoleAggregate:
             packets = []
             if self.live[0, row]:
                 routes = ((0, 1), (1, -1)) if self.alias[row] else ((0, 1),)
-                packets.append((self.prefix[0, row], routes))
+                packets.append((self.prefix[0, row].astype(np.float32), routes))
             if self.live[1, row] and not self.alias[row]:
-                packets.append((self.prefix[1, row], ((1, 1),)))
+                packets.append((self.prefix[1, row].astype(np.float32), ((1, 1),)))
             self.consumer.roles(row, packets)
         self.consumer.finish_column()
         self.column = None
