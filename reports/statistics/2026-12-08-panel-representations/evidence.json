@@ -1,0 +1,485 @@
+{
+  "status": "complete",
+  "historical_source_hash_checks": [
+    {
+      "commit": "8480b9673c83d04554e5a8b3446a88e54c7d12c2",
+      "file": "profile_panel_representations.py",
+      "sha256": "a71ebaf25b105dfd916869bf9107af075cf1a73accdb306e4e25987b954a816e"
+    },
+    {
+      "commit": "8480b9673c83d04554e5a8b3446a88e54c7d12c2",
+      "file": "panel_reuse_counts.py",
+      "sha256": "f19e27417d906359574e82ffb2b64eece665f1ff5a4340064aeae7474057d415"
+    },
+    {
+      "commit": "8480b9673c83d04554e5a8b3446a88e54c7d12c2",
+      "file": "panel_reuse_producer.py",
+      "sha256": "6d543e3c244c1d86886c6cb935b08b12b3e009f60ff3f9b28abb445a030b6a0a"
+    },
+    {
+      "commit": "8480b9673c83d04554e5a8b3446a88e54c7d12c2",
+      "file": "producer_stream_retention.py",
+      "sha256": "992b572503ee951991f0147d8ff0e3d398acb9f16923d0141481644e2b3c1151"
+    },
+    {
+      "commit": "8480b9673c83d04554e5a8b3446a88e54c7d12c2",
+      "file": "joint_raw_winograd.py",
+      "sha256": "4f5d4a35fec391cc8471834b12fe8ed36fe57e6edeb3c9271c70d3eeeb945e04"
+    },
+    {
+      "commit": "8480b9673c83d04554e5a8b3446a88e54c7d12c2",
+      "file": "raw_winograd_retention.py",
+      "sha256": "0b3137eec900857c4798bd42119e17220ac6520c7cc0cd2a6eb4cb6f82add2b9"
+    },
+    {
+      "commit": "8480b9673c83d04554e5a8b3446a88e54c7d12c2",
+      "file": "winograd_representation_actions.py",
+      "sha256": "620847b474aba2108af8a2c4c6a3de4cee8dd85c504c6113879db52a29198dbd"
+    },
+    {
+      "commit": "8480b9673c83d04554e5a8b3446a88e54c7d12c2",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "8480b9673c83d04554e5a8b3446a88e54c7d12c2",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "103098164dbffc16df84e6bf0d670bc6d9455519",
+      "file": "audit_panel_representations.py",
+      "sha256": "3ea405812502513a9699e943504f2d5f897c6495610a0c71d1cf099df050b143"
+    },
+    {
+      "commit": "103098164dbffc16df84e6bf0d670bc6d9455519",
+      "file": "audit_joint_raw_winograd.py",
+      "sha256": "21e9f71f8bebca6cbfd5240bc7af7c461d508cdb9914be7e2581f340f0359ff3"
+    },
+    {
+      "commit": "103098164dbffc16df84e6bf0d670bc6d9455519",
+      "file": "winograd_representation_actions.py",
+      "sha256": "620847b474aba2108af8a2c4c6a3de4cee8dd85c504c6113879db52a29198dbd"
+    },
+    {
+      "commit": "103098164dbffc16df84e6bf0d670bc6d9455519",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "103098164dbffc16df84e6bf0d670bc6d9455519",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "103098164dbffc16df84e6bf0d670bc6d9455519",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "02d0b66e7ea7586a19628fdabf5a64d80c9ad344",
+      "file": "profile_panel_representations.py",
+      "sha256": "105a092b8d4d85832d9776d261e3bc8c3690b7e17bc7ad02ee884b691aafdcc6"
+    },
+    {
+      "commit": "02d0b66e7ea7586a19628fdabf5a64d80c9ad344",
+      "file": "panel_reuse_counts.py",
+      "sha256": "f19e27417d906359574e82ffb2b64eece665f1ff5a4340064aeae7474057d415"
+    },
+    {
+      "commit": "02d0b66e7ea7586a19628fdabf5a64d80c9ad344",
+      "file": "panel_reuse_producer.py",
+      "sha256": "a139dd65c638a6e8e139b4ef87a43a498c0df69622a13745a898bdb42b0039b0"
+    },
+    {
+      "commit": "02d0b66e7ea7586a19628fdabf5a64d80c9ad344",
+      "file": "producer_stream_retention.py",
+      "sha256": "992b572503ee951991f0147d8ff0e3d398acb9f16923d0141481644e2b3c1151"
+    },
+    {
+      "commit": "02d0b66e7ea7586a19628fdabf5a64d80c9ad344",
+      "file": "joint_raw_winograd.py",
+      "sha256": "4f5d4a35fec391cc8471834b12fe8ed36fe57e6edeb3c9271c70d3eeeb945e04"
+    },
+    {
+      "commit": "02d0b66e7ea7586a19628fdabf5a64d80c9ad344",
+      "file": "raw_winograd_retention.py",
+      "sha256": "0b3137eec900857c4798bd42119e17220ac6520c7cc0cd2a6eb4cb6f82add2b9"
+    },
+    {
+      "commit": "02d0b66e7ea7586a19628fdabf5a64d80c9ad344",
+      "file": "winograd_representation_actions.py",
+      "sha256": "620847b474aba2108af8a2c4c6a3de4cee8dd85c504c6113879db52a29198dbd"
+    },
+    {
+      "commit": "02d0b66e7ea7586a19628fdabf5a64d80c9ad344",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "02d0b66e7ea7586a19628fdabf5a64d80c9ad344",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "d9c66e4e06a490745a3983a121727d8165cf9e40",
+      "file": "audit_panel_representations.py",
+      "sha256": "3d2b1f83994018bae9e19b1c7e84d11e46a3a7c060666535db5eff83cffb8c54"
+    },
+    {
+      "commit": "d9c66e4e06a490745a3983a121727d8165cf9e40",
+      "file": "audit_joint_raw_winograd.py",
+      "sha256": "21e9f71f8bebca6cbfd5240bc7af7c461d508cdb9914be7e2581f340f0359ff3"
+    },
+    {
+      "commit": "d9c66e4e06a490745a3983a121727d8165cf9e40",
+      "file": "winograd_representation_actions.py",
+      "sha256": "620847b474aba2108af8a2c4c6a3de4cee8dd85c504c6113879db52a29198dbd"
+    },
+    {
+      "commit": "d9c66e4e06a490745a3983a121727d8165cf9e40",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "d9c66e4e06a490745a3983a121727d8165cf9e40",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "d9c66e4e06a490745a3983a121727d8165cf9e40",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    }
+  ],
+  "resources": [
+    {
+      "job": "panel-representations-v2-20261208",
+      "peak_bytes": 245059584,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "panel-representations-audit-20261208",
+      "peak_bytes": 249118720,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "panel-representations-summary-20261208",
+      "peak_bytes": 102973440,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "panel-representations-v3-20261208",
+      "peak_bytes": 263725056,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "panel-representations-audit-v3-20261208",
+      "peak_bytes": 222605312,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "panel-representations-summary-v3-20261208",
+      "peak_bytes": 56475648,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    }
+  ],
+  "tests": {
+    "job": "panel-representations-tests-v3-20261208",
+    "passed": 36,
+    "peak_bytes": 49053696,
+    "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+  },
+  "prototype_hashes": [
+    {
+      "file": "source/summarize-panel-representations-20261208.py",
+      "sha256": "bf97ba5fc18a0252ccefbb8cdb37914d92437da8ab556042e94ef9440b90fa56"
+    },
+    {
+      "file": "source/summarize-panel-representations-v3-20261208.py",
+      "sha256": "c39a7030c6fb5c83757d06783d2af18678b183d2c79555465cf46dda84f0ab7e"
+    }
+  ],
+  "baseline_compatibility": {
+    "copy_only_profiles_unchanged": 372,
+    "copy_only_rows_unchanged": 2206
+  },
+  "summary_checks": {
+    "selected_records": 112,
+    "signed_comparisons": 96
+  },
+  "final_audit": {
+    "profiles": 484,
+    "planned_rows": 1338,
+    "inherited_materialized_rows": 1206,
+    "independent_cache_replays": 444
+  },
+  "parent": {
+    "path": "reports/statistics/2026-12-06-representation-costs/representation-costs-20261206/report.json.gz",
+    "sha256": "5ba53c93417e5756cb654e393849607ceec8c6470e9ad114b85883f48b5722ee"
+  },
+  "scope": [
+    "Known blocking/cache controls and logical action inventories, not a new quantization algorithm, physical schedule, chip timing or energy measurement.",
+    "Two2MiB arenas, aligned K256/N128, padded weight contexts, cold-start MRU, im2col outside arguments. Raw and producer retain separate numerical contracts; equal quality is not presumed.",
+    "Each active N panel pays a complete six-plane/control arena. A one-row stream cannot share preparations across panels. Producer caches retain both digit slots, staging and returned metadata; only present digit payloads are copied/read.",
+    "One/two-part producer envelopes do not extrapolate frozen-sample digit fractions to full images. BF16 general-memory source and other graph consumers remain unchanged.",
+    "Materialized controls are reused from the hash-bound audited parent: they already prepare once for all N panels, retain their explicit copy, stage allowance and single-panel receiver. Added code-buffer reads are logical values, not bank transactions.",
+    "No model, new product, capture, checkpoint or output tensor is generated. Input producer readiness, physical ports/queues, SRAM transactions, circuit widths and full-system energy remain outside this capacity/action screen."
+  ],
+  "direct_fill": "Both digit slots are written directly; the extra per-row staging reservation remains, all statistics/encoding/metadata/return work stays paid. This is a declared bypass graph, not an implemented writer/port schedule.",
+  "exclusions": [
+    "Initial CLI test selected a nonexistent test filename; no tests ran. A first profile failed before saving its first result on the historical stage-budget field name. Original states/logs and source commit58778c75 are retained privately, while the corrected profile has a regression test."
+  ],
+  "selected_witnesses_source": "results/panel-representations-summary-v3-20261208/report.json.gz",
+  "report_witnesses": [
+    {
+      "shape": [
+        512,
+        512,
+        512,
+        256
+      ],
+      "family": "raw-original",
+      "objective": "general-first",
+      "profile": 349,
+      "row": 12,
+      "candidates": 108,
+      "fill": null,
+      "layout": "stream",
+      "block": 1,
+      "policy": {
+        "source": "stripe",
+        "loop": "panel"
+      },
+      "tile_windows": [
+        20,
+        22
+      ],
+      "cohorts": 156,
+      "program_code_bytes": 327155712,
+      "listed_general_bytes": 588316672
+    },
+    {
+      "shape": [
+        512,
+        512,
+        512,
+        256
+      ],
+      "family": "raw-paid-reuse",
+      "objective": "general-first",
+      "profile": 338,
+      "row": 0,
+      "candidates": 69,
+      "fill": null,
+      "layout": "coordinate",
+      "block": 2,
+      "policy": {
+        "source": "stripe",
+        "loop": "cohort"
+      },
+      "tile_windows": [
+        16,
+        20
+      ],
+      "cohorts": 208,
+      "program_code_bytes": 436207616,
+      "listed_general_bytes": 481323008
+    },
+    {
+      "shape": [
+        512,
+        512,
+        512,
+        256
+      ],
+      "family": "producer-1-original",
+      "objective": "general-first",
+      "profile": 289,
+      "row": 0,
+      "candidates": 39,
+      "fill": "copy",
+      "layout": "stream",
+      "block": 1,
+      "policy": {
+        "source": "retained",
+        "loop": "cohort",
+        "weights": "padded",
+        "cache": "mru",
+        "source_layout": "compact",
+        "headers": "source"
+      },
+      "tile_windows": [
+        26,
+        26
+      ],
+      "cohorts": 100,
+      "program_code_bytes": 209715200,
+      "listed_general_bytes": 446853120
+    },
+    {
+      "shape": [
+        512,
+        512,
+        512,
+        256
+      ],
+      "family": "producer-1-paid-reuse",
+      "objective": "general-first",
+      "profile": 343,
+      "row": 0,
+      "candidates": 142,
+      "fill": "direct",
+      "layout": "coordinate",
+      "block": 2,
+      "policy": {
+        "source": "stripe",
+        "loop": "cohort",
+        "weights": "padded",
+        "cache": "mru",
+        "source_layout": "compact",
+        "headers": "source"
+      },
+      "tile_windows": [
+        16,
+        20
+      ],
+      "cohorts": 208,
+      "program_code_bytes": 436207616,
+      "listed_general_bytes": 425412608
+    },
+    {
+      "shape": [
+        512,
+        512,
+        512,
+        256
+      ],
+      "family": "producer-2-original",
+      "objective": "general-first",
+      "profile": 294,
+      "row": 0,
+      "candidates": 39,
+      "fill": "copy",
+      "layout": "stream",
+      "block": 1,
+      "policy": {
+        "source": "retained",
+        "loop": "cohort",
+        "weights": "padded",
+        "cache": "mru",
+        "source_layout": "compact",
+        "headers": "source"
+      },
+      "tile_windows": [
+        26,
+        26
+      ],
+      "cohorts": 100,
+      "program_code_bytes": 209715200,
+      "listed_general_bytes": 446853120
+    },
+    {
+      "shape": [
+        512,
+        512,
+        512,
+        256
+      ],
+      "family": "producer-2-paid-reuse",
+      "objective": "general-first",
+      "profile": 348,
+      "row": 0,
+      "candidates": 142,
+      "fill": "direct",
+      "layout": "coordinate",
+      "block": 2,
+      "policy": {
+        "source": "stripe",
+        "loop": "cohort",
+        "weights": "padded",
+        "cache": "mru",
+        "source_layout": "compact",
+        "headers": "source"
+      },
+      "tile_windows": [
+        16,
+        20
+      ],
+      "cohorts": 208,
+      "program_code_bytes": 436207616,
+      "listed_general_bytes": 425412608
+    },
+    {
+      "shape": [
+        512,
+        512,
+        512,
+        256
+      ],
+      "family": "materialized",
+      "objective": "general-first",
+      "profile": 378,
+      "row": 3,
+      "candidates": 193,
+      "fill": null,
+      "layout": "materialized",
+      "block": 1,
+      "policy": {
+        "preparation": "cap8",
+        "storage": "argument",
+        "weights": "padded",
+        "cache": "mru"
+      },
+      "tile_windows": [
+        6,
+        32
+      ],
+      "cohorts": 344,
+      "program_code_bytes": 721420288,
+      "listed_general_bytes": 990089216
+    }
+  ]
+}
