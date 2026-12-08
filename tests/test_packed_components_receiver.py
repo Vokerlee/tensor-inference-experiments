@@ -149,3 +149,101 @@ def test_reconstruction_and_unknown_layout_are_rejected():
     p = prepare(w, product_layout="packed-components-v1")
     with pytest.raises(ValueError):
         replay(x, p, reconstruct_equal_rows=True)
+
+
+@pytest.mark.parametrize("format", ["fp32", "fp16", "bf16"])
+def test_model_adapter_batches_stitches_and_passes_independent_header_audit(
+    tmp_path, format
+):
+    import gzip
+    import json
+    from functools import partial
+
+    from array_evidence_audit import digest
+    from audit_coherent46_headers import audit
+    from cpu_sana_axis_sharing import convolution
+
+    _, weight, bias = tensors(17, 7)
+    values = torch.arange(17 * 8 * 8).reshape(1, 17, 8, 8).bfloat16() / 1024
+    options = dict(
+        axis="row",
+        mode="coherent46",
+        precombine=False,
+        regions_per_batch=3,
+        run_policy=partial(
+            replay,
+            source_guard="sum-aware",
+            state_format=format,
+            inverse_layout="ordered-column-rows",
+        ),
+    )
+    original, _ = convolution(
+        values,
+        weight,
+        bias,
+        **options,
+        prepare_policy=partial(prepare, sign=-1, weight_guard="sum-aware"),
+    )
+    records, preparations = [], []
+
+    def once(*args, **kwargs):
+        preparations.append(1)
+        return prepare(
+            *args,
+            **kwargs,
+            sign=-1,
+            weight_guard="sum-aware",
+            product_layout="packed-components-v1",
+        )
+
+    current, work = convolution(
+        values,
+        weight,
+        bias,
+        **options,
+        prepare_policy=once,
+        observe=lambda item: records.append(dict(case="packed", layer="one", **item)),
+    )
+    assert preparations == [1]
+    np.testing.assert_array_equal(
+        original.float().numpy().view(np.uint32),
+        current.float().numpy().view(np.uint32),
+    )
+    headers = tmp_path / "headers.jsonl.gz"
+    headers.write_bytes(
+        gzip.compress("".join(json.dumps(r) + "\n" for r in records).encode())
+    )
+    report = dict(
+        status="complete",
+        settings=dict(regions_per_batch=3),
+        headers=headers.name,
+        headers_sha256=digest(headers),
+        cases=[
+            dict(
+                case="packed",
+                status="complete",
+                coherent46_guards=dict(source="sum-aware", weight="sum-aware"),
+                complex_karatsuba_sign=-1,
+                complex_product_layout="packed-components-v1",
+                coordinate_state_format=format,
+                coordinate_inverse_layout="ordered-column-rows",
+                consumer_execution_order="panel,column,K,orbit,piece,row",
+                consumer_column_order=[0, 1, 2, 3, 5],
+                inverse_region_order="one-row-at-a-time",
+                calls=[
+                    dict(
+                        layer="one",
+                        input_shape=[1, 17, 8, 8],
+                        output_shape=[1, 7, 8, 8],
+                        work=work,
+                    )
+                ],
+            )
+        ],
+    )
+    path = tmp_path / "report.json"
+    path.write_text(json.dumps(report))
+    assert (
+        audit(path)["cases"]["packed"]["totals"]["array_vectors"]
+        == work["issued_vectors"]
+    )
