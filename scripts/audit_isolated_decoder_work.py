@@ -209,7 +209,7 @@ def validate(report, path):
         points.append(
             dict(
                 case=case["case"],
-                source=str(path.relative_to(ROOT)),
+                source=str(path.resolve().relative_to(ROOT)),
                 work=total,
                 image_mse=case["vs_native"]["image_mse"],
                 raw_relative_l2=case["vs_native"]["raw_relative_l2"],
