@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/first-write-frozen-service-20261208/report.json",
+      "archive": "results/first-write-frozen-service-20261208/report.json.gz",
+      "archive_sha256": "bf42c9c65af6724ab16bfffda5862b96b3eb756e5a37aa048054cac2f016a103",
+      "archive_bytes": 70903,
+      "source_sha256": "91841efbdb903adea9aee689ea9007ae4fc7e821bfeff1062c33cbeb369cf5f1",
+      "payload_sha256": "91841efbdb903adea9aee689ea9007ae4fc7e821bfeff1062c33cbeb369cf5f1",
+      "source_bytes": 1138946,
+      "payload_bytes": 1138946,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "f41e450304bc86c262563b584b09179afadc696f",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/first-write-resources-20261208/report.json",
+      "archive": "results/first-write-resources-20261208/report.json.gz",
+      "archive_sha256": "93ba0b915d7a78ce39817a53502e09c8bc04a3ba9a0bf78b0f504b21f9362aa7",
+      "archive_bytes": 456,
+      "source_sha256": "62a709642451fde33e090bdce744d387241d93fb9baf01ddb89ace0af13a7edb",
+      "payload_sha256": "62a709642451fde33e090bdce744d387241d93fb9baf01ddb89ace0af13a7edb",
+      "source_bytes": 2691,
+      "payload_bytes": 2691,
+      "normalized_fields": [],
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
