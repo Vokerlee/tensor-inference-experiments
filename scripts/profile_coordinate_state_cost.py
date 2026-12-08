@@ -5,6 +5,7 @@ physical line packing, banks and energy coefficients remain separate.
 """
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -94,6 +95,37 @@ def main():
                 "post_fp32_store_codec_bytes",
             )
         }
+    pair = [
+        next(c for c in report["cases"] if c["case"] == label)
+        for label in ("quadratic-fp16-library", "quadratic-fp16-column")
+    ]
+    hashes = {c["case"]: hashlib.sha256() for c in pair}
+    with lines(args.source.parent / report["headers"]) as stream:
+        for line in stream:
+            record = json.loads(line)
+            label = record.pop("case")
+            if label in hashes:
+                hashes[label].update(
+                    json.dumps(
+                        record, sort_keys=True, separators=(",", ":"), allow_nan=False
+                    ).encode()
+                )
+    matched = dict(
+        final_words_exact=pair[0]["output_identity"] == pair[1]["output_identity"],
+        all_layer_inputs_outputs_exact=[
+            (c["layer"], c["input_identity"], c["output_identity"])
+            for c in pair[0]["calls"]
+        ]
+        == [
+            (c["layer"], c["input_identity"], c["output_identity"])
+            for c in pair[1]["calls"]
+        ],
+        complete_current_headers_exact=len({h.hexdigest() for h in hashes.values()})
+        == 1,
+        current_header_canonical_hashes={
+            label: h.hexdigest() for label, h in hashes.items()
+        },
+    )
     args.output.resolve().relative_to(ROOT / "results")
     args.output.mkdir(parents=True, exist_ok=False)
     save_report(
@@ -104,6 +136,7 @@ def main():
             parent_sha256=digest(args.source),
             headers_sha256=verified["headers_sha256"],
             cases=cases,
+            fp16_inverse_pair=matched,
             limitations=[
                 "These are distinct conditional placements: inline codecs bypass raw SRAM, raw-staged codecs write/read raw results once, and post-store codecs additionally write/read FP32 updated state before encoding.",
                 "All numerical software coordinate updates, including known-zero rows, are charged. No unimplemented zero-pruned state update is credited.",
