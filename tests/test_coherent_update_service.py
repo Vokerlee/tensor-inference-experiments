@@ -46,6 +46,8 @@ def test_closed_form_keeps_zero_events_conversions_and_raw_prefixes(
     assert result["prefix_write_bytes"] == 8 * 512
     assert result["prefix_arena_bytes"] == 2 * 2 * 512
     assert result["peak_queue_packets"] <= queue
+    assert "reverse-subtract-a" not in result["work"]
+    assert "add-b" not in result["work"]
     if queue == 1:
         assert result["coordinate_schedule_slots"] == (117 if format != "fp32" else 93)
     assert (

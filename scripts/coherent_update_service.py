@@ -319,13 +319,13 @@ def simulate(
             "real",
             "subtract-a",
             "subtract-b",
-            "reverse-subtract-a",
-            "add-b",
             "source-scale",
             "weight-scale",
             "state-add",
         )
     )
+    # Do not insert new zero-count keys into the legacy serialized work schema.
+    arithmetic += work.get("reverse-subtract-a", 0) + work.get("add-b", 0)
     zero_operations = work["zero-test"] + work["zero-select"]
     if contract.zero_vectors is None:
         arithmetic += zero_operations
