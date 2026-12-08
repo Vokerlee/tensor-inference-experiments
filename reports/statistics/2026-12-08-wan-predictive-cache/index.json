@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/wan-pair-predictive-cache-private-20261208/report.json",
+      "archive": "results/wan-pair-predictive-cache-private-20261208/report.json.gz",
+      "archive_sha256": "f805ec6ea7d1ec91362c9bc77320068077359cdc041819c513778e9f578ee29d",
+      "archive_bytes": 1659502,
+      "source_sha256": "9505a60182f48de95aca71aef67aa7b348669f0699d7c23b76ab0e0f1228dc51",
+      "payload_sha256": "9505a60182f48de95aca71aef67aa7b348669f0699d7c23b76ab0e0f1228dc51",
+      "source_bytes": 7793781,
+      "payload_bytes": 7793781,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "99bbdd3fe6e39bfa1ac9f5731cd38e549258e919",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/wan-predictive-guard-audit-private-20261208/report.json",
+      "archive": "results/wan-predictive-guard-audit-private-20261208/report.json.gz",
+      "archive_sha256": "d7faebb16438a1f15c1cbe406fa8bc0d6141931a44584dfeca198e71aaf5d08d",
+      "archive_bytes": 3023,
+      "source_sha256": "fb74cfe6233a1e7c51fd7261a3cfe2ca8fffea47b84f786d1dde52529d5c9104",
+      "payload_sha256": "fb74cfe6233a1e7c51fd7261a3cfe2ca8fffea47b84f786d1dde52529d5c9104",
+      "source_bytes": 22509,
+      "payload_bytes": 22509,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "9410693106167653c13d72e7212e51821011746a",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/wan-predictive-integer-guard-private-20261208/report.json",
+      "archive": "results/wan-predictive-integer-guard-private-20261208/report.json.gz",
+      "archive_sha256": "5458b9cb756ee6b2021fc1617f20a01236f468986f5e154b317f2520506f36d6",
+      "archive_bytes": 340370,
+      "source_sha256": "28f52511ebcf2cc7254d5cc7ce5ac5f522cc390536eab352237acbd282182167",
+      "payload_sha256": "28f52511ebcf2cc7254d5cc7ce5ac5f522cc390536eab352237acbd282182167",
+      "source_bytes": 3010577,
+      "payload_bytes": 3010577,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "4eac8b8740ed153403a668a709b302177f22bdbb",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/wan-predictive-integer-guard-v2-private-20261208/report.json",
+      "archive": "results/wan-predictive-integer-guard-v2-private-20261208/report.json.gz",
+      "archive_sha256": "7173d8be30247b803ba7621647f3816fcbd29560501a2f712f91cb127d780281",
+      "archive_bytes": 347108,
+      "source_sha256": "7f2c4da03196e744c9c0affbc5508c96779edd1be7e1a6a78e2c8fbb4bf524dc",
+      "payload_sha256": "7f2c4da03196e744c9c0affbc5508c96779edd1be7e1a6a78e2c8fbb4bf524dc",
+      "source_bytes": 3031875,
+      "payload_bytes": 3031875,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "4eac8b8740ed153403a668a709b302177f22bdbb",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
