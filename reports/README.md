@@ -114,3 +114,5 @@
 - [Complete current activation precision curve](2026-12-08-current-activation-precision-curve.md):
   fixed prepared weights and 24 current convolution paths give pixel-PSNR
   reference points for A8/A6/A4; task acceptance and hardware savings remain separate.
+
+- [Sampled partial-product errors](2026-12-08-partial-product-probes.md): shared-source A4/A6 opportunity, correction costs and failed causal probe controls.
