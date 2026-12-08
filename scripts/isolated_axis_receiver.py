@@ -174,3 +174,18 @@ def prepare_shared(weight, bias, *, axis, shared_weights=True):
     if shared_weights is not True:
         raise ValueError("isolated receiver requires shared-axis prepared weights")
     return prepare(weight, bias, axis=axis, shared_weights=True)
+
+
+def configured(layout):
+    """Adapt one declared retirement layout to the existing CPU model adapter."""
+    if layout not in LAYOUTS:
+        raise ValueError("a declared isolated retirement layout is required")
+
+    def run(patches, prepared, *, mode, precombine=False, forced_flags=None):
+        if precombine or forced_flags is not None:
+            raise ValueError(
+                "isolated layouts have explicit arithmetic and live source choices"
+            )
+        return replay(patches, prepared, mode=mode, layout=layout)
+
+    return run
