@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/coherent-service-arithmetic-20261208/report.json",
+      "archive": "results/coherent-service-arithmetic-20261208/report.json.gz",
+      "archive_sha256": "2cd2599e2ede27107de1aedb489ed6b42df9ebdbeef84d3e323d4df4b431ce8e",
+      "archive_bytes": 522,
+      "source_sha256": "c48f21a01d03be016a2ea53e12529d0138f1f5dc8107ed805d12b6b7d0988904",
+      "payload_sha256": "c48f21a01d03be016a2ea53e12529d0138f1f5dc8107ed805d12b6b7d0988904",
+      "source_bytes": 882,
+      "payload_bytes": 882,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "0e40fdd2bf54d79b3a448d0f2e0c9ac5e77055f2",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
