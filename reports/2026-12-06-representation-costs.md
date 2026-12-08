@@ -152,6 +152,13 @@ metadata overhead and prior work must be checked before calling it a new method.
 A bank/port trace model is more useful next than another model download. Complete
 network interventions follow a candidate with a credible full-cost allowance.
 
+The [raw multi-panel column control](2026-12-08-multi-panel-columns.md) now
+counts that first blocking alternative on four recorded shapes. It reduces
+repeated transform work but holds more output state and increases programming
+in the selected comparisons. Producer/transformed-cache paths have not yet
+received matched multi-panel planning, so this follow-up is not an updated
+three-way energy ranking. Direct filling and finite combined service remain open.
+
 To regenerate at the named source versions with existing linked reports restored,
 use fresh destinations and the recorded bounded resource settings:
 
