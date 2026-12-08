@@ -85,8 +85,7 @@ def program(record, panel):
     return tuple(result)
 
 
-def select(path, report):
-    label = "coherent46-packed-fp16"
+def select(path, report, *, label="coherent46-packed-fp16"):
     case = next(c for c in report["cases"] if c["case"] == label)
     calls = {call["layer"]: call for call in case["calls"]}
     chosen = {}
