@@ -1656,3 +1656,7 @@ conditional2MiB budgets, one-slot padded program bytes reach322,469,888 versus
 witnesses charge registers, conversions, spatial transactions and independent
 ports. More engines do not help a cohort with insufficient rows; these abstract
 service opportunities are not chip timing or achieved energy improvements.
+
+## Executed cohorts with joint storage reservations
+
+[Joint-budget execution](../../reports/2026-12-08-joint-cohort-execution.md) uses current operator geometry to choose actual cohorts for three FP16 inverse layouts under matched2MiB arenas,32 return packets and four row engines. All complete24-layer trajectories, canonical activation codes/scales and final words match. Single-row storage uses116 cohorts versus136 for whole-column and206 for global packed; projected padded weight programming is332,529,664 /370,737,152 /565,936,128 bytes respectively. Native context requests are observed, hardware transfers are replayed; finite service is checked at the actual92-region maximum. No whole-model energy or physical bank result follows.

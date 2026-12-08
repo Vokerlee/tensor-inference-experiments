@@ -78,3 +78,5 @@
 - [Single-row inverse and service](2026-12-08-rowwise-column-state.md): bounded
   row loads, unchanged complete outputs, larger conditional cohorts and finite
   register/port witnesses that price postprocessing explicitly.
+
+- [Executed joint-budget cohorts](2026-12-08-joint-cohort-execution.md): complete current decoder forwards for global, whole-column and single-row inverse layouts, matched queue/register budgets, exact canonical activation rows and finite service at admitted cohorts.
