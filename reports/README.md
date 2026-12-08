@@ -30,3 +30,7 @@
 - [Executed compatible isolated-weight receiver](2026-12-08-isolated-weight-execution.md):
   all-mask arithmetic contracts, native operator quality, complete decoder
   accuracy/tail tradeoffs, exact packet replay and retained hardware costs.
+
+- [Executed local pre-return aggregation](2026-12-08-pre-return-execution.md):
+  unchanged ordinary products, exact complete-decoder outputs, fewer fixed
+  returns, bounded semantic state and explicit port/whole-energy limits.
