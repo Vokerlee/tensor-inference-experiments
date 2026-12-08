@@ -7,6 +7,7 @@ activation, image or output-array copies. CPU duration is not target latency.
 
 import argparse
 from collections import Counter
+from dataclasses import asdict
 from functools import partial
 import gzip
 import hashlib
@@ -23,6 +24,8 @@ from array_evidence_audit import array_identity, digest
 from axis_decision_replay import DecisionReplay
 from cpu_sana_axis_sharing import modified
 from coherent46_receiver import prepare as prepare_coherent, replay as replay_coherent
+from cohort_row_identity import RowIdentityLedger
+from joint_column_storage import JointColumnContract
 from f4_integer_receiver import prepare as prepare_f4, replay as replay_f4
 from bf16_winograd_receiver import prepare as prepare_bf16, replay as replay_bf16
 from cpu_sana_decoder import load_decoder
@@ -96,6 +99,8 @@ COMPLEX_STATE_CASES = {
         for label, fmt in ROWWISE_COMPLEX_CASES.items()
     },
 }
+BUDGET_CASE = "coherent46-budget-fp16"
+COMPLEX_STATE_CASES[BUDGET_CASE] = ("fp16", "ordered-column-rows")
 NARROW_CASES = {
     "quadratic-fp32-column": ("fp32", "column"),
     "quadratic-fp16-library": ("fp16", "legacy"),
@@ -114,6 +119,13 @@ SOURCES = tuple(
         (
             Path(__file__).name,
             "cpu_sana_axis_sharing.py",
+            "cohort_row_identity.py",
+            "source_row_identity.py",
+            "joint_column_storage.py",
+            "ordered_column_storage.py",
+            "typed_convolution_storage.py",
+            "convolution_residency.py",
+            "spatial_source_packet.py",
             "packed_complex_inverse.py",
             "ordered_column_inverse.py",
             "coordinate_state.py",
@@ -173,6 +185,12 @@ def main():
     parser.add_argument("--scope", type=Path, required=True)
     parser.add_argument("--axis", choices=("row", "column"), default="row")
     parser.add_argument(
+        "--canonical-source-rows",
+        action="store_true",
+        help="Compact offline code/scale proof independent of cohort boundaries.",
+    )
+    parser.add_argument("--joint-row-engines", type=int, choices=(1, 4, 8), default=4)
+    parser.add_argument(
         "--cases",
         nargs="+",
         choices=tuple(
@@ -198,6 +216,8 @@ def main():
     parser.add_argument("--regions-per-batch", type=int, default=16)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.canonical_source_rows and not set(args.cases) <= COMPLEX_STATE_CASES.keys():
+        parser.error("canonical source-row proof requires coherent typed-state cases")
     if ("range2-combined-fixed" in args.cases) != (args.decision_reference is not None):
         parser.error("fixed-routing diagnostic requires its decision reference")
     if not 1 <= args.regions_per_batch <= 16 or len(args.cases) != len(set(args.cases)):
@@ -265,6 +285,8 @@ def main():
             "Only cached decoder parameters load via meta/per-tensor assignment. No encoder, denoiser, new checkpoint or output-array archive is allocated.",
         ],
     )
+    if args.canonical_source_rows:
+        report["settings"]["canonical_source_rows"] = True
     path = args.output / "report.json"
 
     def save():
@@ -308,8 +330,14 @@ def main():
                         source_guard=source_guard,
                         state_format=state_format,
                         inverse_layout=inverse_layout,
+                        record_source_rows=args.canonical_source_rows,
                     ),
                 )
+                if label == BUDGET_CASE:
+                    joint_contract = JointColumnContract(
+                        row_engines=args.joint_row_engines
+                    )
+                    policy_options["region_planner"] = joint_contract.plan
             elif label in NARROW_CASES:
                 state_format, inverse_layout = NARROW_CASES[label]
                 mode, combine = "f4-int8", False
@@ -384,11 +412,13 @@ def main():
             if label in COMPLEX_STATE_CASES:
                 case["coordinate_state_format"] = state_format
                 case["coordinate_inverse_layout"] = inverse_layout
-                if label in ORDERED_COMPLEX_CASES or label in ROWWISE_COMPLEX_CASES:
+                if inverse_layout in ("ordered-column", "ordered-column-rows"):
                     case["consumer_execution_order"] = "panel,column,K,orbit,piece,row"
                     case["consumer_column_order"] = [0, 1, 2, 3, 5]
-                if label in ROWWISE_COMPLEX_CASES:
+                if inverse_layout == "ordered-column-rows":
                     case["inverse_region_order"] = "one-row-at-a-time"
+                if label == BUDGET_CASE:
+                    case["cohort_contract"] = asdict(joint_contract)
             if label in NARROW_CASES:
                 case["f4_integer_method"] = "quadratic-f4"
                 case["coordinate_state_format"] = state_format
@@ -427,8 +457,11 @@ def main():
             report["cases"].append(case)
             save()
             grid_identities = {}
+            row_ledger = RowIdentityLedger() if args.canonical_source_rows else None
 
             def observe(layer, item):
+                if row_ledger is not None:
+                    row_ledger.collect(layer, item["batch_start"], item["groups"])
                 for group in item["groups"]:
                     identity = {
                         k: group[k]
@@ -486,6 +519,15 @@ def main():
             assert len(case["calls"]) == len(names) and {
                 c["layer"] for c in case["calls"]
             } == set(names)
+            if row_ledger is not None:
+                case["canonical_source_rows"] = row_ledger.finish(
+                    {
+                        call["layer"]: call["input_shape"][-1]
+                        * call["input_shape"][-2]
+                        // 16
+                        for call in case["calls"]
+                    }
+                )
             case.update(
                 status="complete",
                 output_identity=array_identity(value),
