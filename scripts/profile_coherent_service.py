@@ -118,6 +118,8 @@ def select(path, report, *, label="coherent46-packed-fp16"):
                     array_vectors=issued,
                     logical_packets=logical,
                 )
+                if "cohort_plan" in call:
+                    item["cohort_plan"] = call["cohort_plan"]
                 # Shape/support extrema select witnesses, not deployed policies.
                 keys = {
                     "smallest-region": -rows,
