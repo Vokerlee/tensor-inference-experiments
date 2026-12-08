@@ -54,6 +54,9 @@ def audit(path):
         )
         for name in chosen
     }
+    cache_events = {
+        name: dict(eligible_scalars=0, pending_scalars=0) for name in chosen
+    }
     with gzip.open(headers, "rt") as stream:
         for line in stream:
             record = json.loads(line)
@@ -107,6 +110,15 @@ def audit(path):
                         panel["weight_coordinate_active"], bool
                     ).reshape(4, 4, 1)
                     original, returned = counts(active, mode, index)
+                    if case.get("retirement_layout") == "raw-scale-cache":
+                        n = min(128, call["output_shape"][1] - panel["panel_start"])
+                        eligible = active[[0, 2, 3]].all(axis=0)
+                        pending = (active[0] | (active[2] & active[3])) & ~eligible
+                        events = cache_events[label].setdefault(
+                            layer, dict(eligible_scalars=0, pending_scalars=0)
+                        )
+                        events["eligible_scalars"] += int(eligible.sum()) * n
+                        events["pending_scalars"] += int(pending.sum()) * n
                     if [c["column"] for c in panel["columns"]] != list(range(4)):
                         raise ValueError("complete inverse columns required")
                     for column in panel["columns"]:
@@ -176,14 +188,46 @@ def audit(path):
                 raise ValueError("ordinary product/return/context work differs")
             h, w = current["input_shape"][-2:]
             m, n = 4 * min(batch, h * w // 16), min(128, current["output_shape"][1])
+            raw_scale = case.get("retirement_layout") == "raw-scale-cache"
             if (
                 data["consumer_spatial_bytes"] != 16 * m * n
-                or data["local_prefix_bytes"] != 8 * m * n
+                or data["local_prefix_bytes"] != (4 if raw_scale else 8) * m * n
                 or data["consumer_row_scratch_bytes"] != 8 * n
                 or data["retained_plane_bytes"] != 24 * m * n
                 or data["scalar_scale_multiplies"] != old["scalar_scale_multiplies"]
             ):
                 raise ValueError("semantic workspace or unchanged scale work differs")
+            if raw_scale:
+                events = cache_events[label].get(
+                    current["layer"], dict(eligible_scalars=0, pending_scalars=0)
+                )
+                eligible, pending = (
+                    events["eligible_scalars"],
+                    events["pending_scalars"],
+                )
+                expected_events = dict(
+                    consumer_raw_scale_cache_bytes=4 * m * n,
+                    local_row_scratch_bytes=8 * n,
+                    local_prefix_scalar_reads=2 * eligible,
+                    local_prefix_scalar_writes=2 * eligible,
+                    cache_scale_scalar_writes=eligible,
+                    cache_raw_scalar_reads=pending,
+                    cache_raw_scalar_writes=pending,
+                    local_scalar_additions=2 * eligible,
+                    local_leading_scalar_negations=eligible,
+                )
+                if data["scale_exception_fallbacks"] == 0:
+                    expected_events["cache_scale_scalar_reads"] = eligible
+                elif not 0 <= data["cache_scale_scalar_reads"] <= eligible:
+                    raise ValueError("invalid exceptional-scale cache read count")
+                if any(data.get(k) != v for k, v in expected_events.items()):
+                    raise ValueError(
+                        "typed raw/scale state or independent events differ"
+                    )
+                counts_for_layer["raw_scale_events"] = {
+                    **expected_events,
+                    "cache_scale_scalar_reads": data["cache_scale_scalar_reads"],
+                }
         saved = total["array_vectors"] - total["return_vectors"]
         total["saved_fixed_fp32_interface_bytes"] = 512 * saved
         total["serial_product_then_role_flush_service_units"] = (

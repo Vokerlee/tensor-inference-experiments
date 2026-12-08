@@ -143,3 +143,50 @@ def test_inconsistent_evidence_rejects(tmp_path, bad):
     path = write(tmp_path, cases, records)
     with pytest.raises(ValueError):
         audit(path)
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        None,
+        "local_prefix_scalar_reads",
+        "local_prefix_scalar_writes",
+        "cache_scale_scalar_writes",
+        "cache_raw_scalar_reads",
+        "cache_raw_scalar_writes",
+        "consumer_raw_scale_cache_bytes",
+        "local_row_scratch_bytes",
+    ],
+)
+def test_raw_scale_zero_work_requires_real_cache_footprint_and_zero_events(
+    tmp_path, field
+):
+    cases, records = fixture()
+    cases[1]["retirement_layout"] = "raw-scale-cache"
+    work = cases[1]["calls"][0]["work"]
+    work.update(
+        local_prefix_bytes=2048,
+        consumer_raw_scale_cache_bytes=2048,
+        local_row_scratch_bytes=1024,
+        local_prefix_scalar_reads=0,
+        local_prefix_scalar_writes=0,
+        cache_scale_scalar_writes=0,
+        cache_scale_scalar_reads=0,
+        cache_raw_scalar_reads=0,
+        cache_raw_scalar_writes=0,
+        local_scalar_additions=0,
+        local_leading_scalar_negations=0,
+    )
+    if field:
+        work[field] += 1
+    path = write(tmp_path, cases, records)
+    if field:
+        with pytest.raises(ValueError, match="typed raw/scale"):
+            audit(path)
+    else:
+        assert (
+            audit(path)["cases"]["local"]["layers"]["zero"]["raw_scale_events"][
+                "consumer_raw_scale_cache_bytes"
+            ]
+            == 2048
+        )
