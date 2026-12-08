@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/integer-observer-stream-20261208/report.json",
+      "archive": "results/integer-observer-stream-20261208/report.json.gz",
+      "archive_sha256": "15d3c2e12a9516e6370b4e90a2eb0ee3dac3c6ff3fbd57ec341fae1c938e54d4",
+      "archive_bytes": 872746,
+      "source_sha256": "a7671e8cb35dc29bb964019d8a18264ada14a57578b3f54c2c8767ae6832c30c",
+      "payload_sha256": "a7671e8cb35dc29bb964019d8a18264ada14a57578b3f54c2c8767ae6832c30c",
+      "source_bytes": 6436203,
+      "payload_bytes": 6436203,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "92ac45c5e50061bf7b4b9b881bc43d1119ab6230",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/integer-observer-stream-audit-20261208/report.json",
+      "archive": "results/integer-observer-stream-audit-20261208/report.json.gz",
+      "archive_sha256": "7f20c5dc0d511be6536642efae214cdbf48b1cb4618a78d6d2b9c781db09ebd3",
+      "archive_bytes": 683,
+      "source_sha256": "a8e3bf1753f9796624d155ec37212f4365d2e98fa169133ac741a8e70461f11d",
+      "payload_sha256": "a8e3bf1753f9796624d155ec37212f4365d2e98fa169133ac741a8e70461f11d",
+      "source_bytes": 1230,
+      "payload_bytes": 1230,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "92ac45c5e50061bf7b4b9b881bc43d1119ab6230",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/integer-observer-stream-audit-v2-20261208/report.json",
+      "archive": "results/integer-observer-stream-audit-v2-20261208/report.json.gz",
+      "archive_sha256": "879500b8491d7abf86816f06ca6702bc0f42f039ca3ad8ea7e803b8074e0a1de",
+      "archive_bytes": 701,
+      "source_sha256": "f303541c2152935092f5aa3e0a401b2fe291f16d9dda118dc02ed8c738b8eba0",
+      "payload_sha256": "f303541c2152935092f5aa3e0a401b2fe291f16d9dda118dc02ed8c738b8eba0",
+      "source_bytes": 1258,
+      "payload_bytes": 1258,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a78ac61ae53b684563827c05232996888d52e6e8",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/integer-observer-stream-summary-20261208/report.json",
+      "archive": "results/integer-observer-stream-summary-20261208/report.json.gz",
+      "archive_sha256": "ad571d4cd35f26559d6c1aa5d87cf2843f38a8462a7e5e427bf0f9863650d87b",
+      "archive_bytes": 3165,
+      "source_sha256": "151368256485b4de2fa9bceb91e862f574d461aa5027d12b71142987bf0f4880",
+      "payload_sha256": "151368256485b4de2fa9bceb91e862f574d461aa5027d12b71142987bf0f4880",
+      "source_bytes": 76723,
+      "payload_bytes": 76723,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a78ac61ae53b684563827c05232996888d52e6e8",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/integer-observer-stream-v2-20261208/report.json",
+      "archive": "results/integer-observer-stream-v2-20261208/report.json.gz",
+      "archive_sha256": "11674b6ab6c1fa7408e952a0e301a3adf86341599f87a9e1bad2e6afb933fa2f",
+      "archive_bytes": 1700842,
+      "source_sha256": "b202900c7c0304120f62510a26188e6eadecff1425bbfc2d3cc981f24e580e90",
+      "payload_sha256": "b202900c7c0304120f62510a26188e6eadecff1425bbfc2d3cc981f24e580e90",
+      "source_bytes": 12654359,
+      "payload_bytes": 12654359,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "a78ac61ae53b684563827c05232996888d52e6e8",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
