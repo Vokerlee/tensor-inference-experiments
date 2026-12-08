@@ -30,6 +30,8 @@ CASES = {
     "coherent46-rowwise-fp16": "complex46",
     "coherent46-rowwise-bf16": "complex46",
     "coherent46-budget-fp16": "complex46",
+    "coherent46-budget-global-fp16": "complex46",
+    "coherent46-budget-column-fp16": "complex46",
     "quadratic-fp32-column": "quadratic49",
     "quadratic-fp16-column": "quadratic49",
     "quadratic-bf16-column": "quadratic49",

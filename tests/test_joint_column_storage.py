@@ -16,10 +16,15 @@ from joint_column_storage import JointColumnContract
 @pytest.mark.parametrize("format", ["fp32", "fp16", "bf16"])
 @pytest.mark.parametrize("engines", [1, 4, 8])
 @pytest.mark.parametrize("outputs", [7, 129])
+@pytest.mark.parametrize(
+    "layout", ["packed-column", "ordered-column", "ordered-column-rows"]
+)
 def test_joint_plan_matches_independent_inventory_and_exhaustive_cuts(
-    format, engines, outputs
+    format, engines, outputs, layout
 ):
-    config = JointColumnContract(format=format, row_engines=engines)
+    config = JointColumnContract(
+        format=format, row_engines=engines, inverse_layout=layout
+    )
     plan = config.plan(channels=257, outputs=outputs, regions=128)
     assert check(plan) == plan["inventory"]
     fitting = []
