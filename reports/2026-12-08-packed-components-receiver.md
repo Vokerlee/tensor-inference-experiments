@@ -95,3 +95,39 @@ reference/scope, R16, canonical source rows, and cases `coherent46-minus-fp16`
 followed by `coherent46-components-fp16`. Then run `audit_coherent46_headers.py`
 on the complete current report. Restore raw JSON/header paths from the capsule
 when necessary; no checkpoint download is required.
+
+## Supplementary component-range screen
+
+The three-product form restricts both component codes and their signed sum.
+After selecting the two-product form, that sum need not be encoded. An
+exploratory screen replaces its activation guard with ordinary symmetric INT8
+absmax over the two components, sharing one scale. Weight codes/scales and
+the native receiver are unchanged. This is a standard quantizer control.
+
+Only the three packing-eligible operators from the same twelve-geometry scan
+are executed, using their first four frozen regions and FP16 coordinate state.
+The complete source changes, receiver results and work counters are preserved.
+
+| Saved operator | Source SSE change | Output SSE change | Maximum output error |
+|---|---:|---:|---|
+| Capture 0, `conv_in` | -17.64% | -0.853% | Worsens |
+| Capture 0, `up_blocks.0.1.conv1` | -8.67% | -0.00787% | Worsens |
+| Capture 1, `conv_in` | -35.49% | -3.074% | Improves |
+
+These are relative changes against each operator's fixed-minus packed control.
+The unnormalized sum of output SSE falls only 0.00791%, while source SSE falls
+8.67%. The large operator dominates that sum, so it must not replace the
+per-operator comparisons or a complete-network quality metric. Both policies
+issue the same number of array vectors in every tested operator. Smaller source
+SSE therefore supplies neither a traffic saving nor uniformly smaller maximum
+output error.
+
+The guard can omit the selected source's signed-sum observation and third-code
+construction, while still paying component extrema, scales, rounding and
+packing. Counters do not prove a realizable encoder or its energy. The prototype
+uses a temporary source-only override and two logical codes, so the existing
+three-code header schema is deliberately not exported or advertised as audited.
+This remains a weak frozen quality screen, with no new full current forward,
+dynamic precision policy or novelty claim. A production variant would need an
+explicit new grid/schema and a separate complete-network gate. Full provenance
+and the original prototype are in the [supplementary capsule](statistics/2026-12-08-packed-component-range-screen/README.md).
