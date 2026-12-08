@@ -25,7 +25,17 @@ def rounded(value):
     return (value + 63) // 64 * 64
 
 
-def inventory(layout, channels, outputs, regions, slots, contract, service):
+def inventory(
+    layout,
+    channels,
+    outputs,
+    regions,
+    slots,
+    contract,
+    service,
+    *,
+    ordered_columns=False,
+):
     geometry, format = layout["input_geometry"], layout["format"]
     if (
         geometry not in ("complex46", "quadratic49", "f2-local")
@@ -63,6 +73,10 @@ def inventory(layout, channels, outputs, regions, slots, contract, service):
         )
     else:
         planes, inverse, raw = (36, 160, 2) if geometry == "complex46" else (49, 176, 1)
+        if ordered_columns:
+            if geometry != "complex46":
+                raise ValueError("ordered columns require complex46 inputs")
+            planes, inverse = 12, 96
         word = 4 if format == "fp32" else 2
         result = dict(
             coordinate_owned_bytes=(planes * word + 4 + 4 * (format == "bf16"))
@@ -72,7 +86,9 @@ def inventory(layout, channels, outputs, regions, slots, contract, service):
             output_copy_bytes=64 * regions * n,
             raw_prefix_bytes=raw * regions * 512,
             state_version_reservation_bytes=rounded(
-                planes * regions * service["version_tag_bytes_per_vector"]
+                (36 if ordered_columns else planes)
+                * regions
+                * service["version_tag_bytes_per_vector"]
             ),
             prefix_tag_reservation_bytes=rounded(
                 raw * regions * service["prefix_tag_bytes_per_vector"]
@@ -96,11 +112,20 @@ def inventory(layout, channels, outputs, regions, slots, contract, service):
     )
 
 
-def event_replay(contexts, cohort, slots, policy):
+def event_replay(contexts, cohort, slots, policy, *, ordered_columns=False):
+    conjugate = (0, 1, 2, 4, 3, 5)
+    columns = tuple(
+        3 if j in (3, 4) else j
+        for i in range(6)
+        for j in range(6)
+        if (i, j) <= (conjugate[i], conjugate[j])
+        for _ in range(1 if (i, j) == (conjugate[i], conjugate[j]) else 3)
+    )
     ordered = sorted(
         range(len(contexts)),
         key=lambda index: (
             contexts[index].panel,
+            columns[contexts[index].order] if ordered_columns else 0,
             contexts[index].group,
             contexts[index].order,
         ),
