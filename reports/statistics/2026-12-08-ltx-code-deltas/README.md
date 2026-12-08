@@ -29,3 +29,5 @@ group control, the independent verifier and the final mode repricing in that
 order. Output paths are immutable. Repricing also expects this capsule's
 evidence layout. No model weights, new capture or tensor-output archive is needed.
 
+[Interpretation](../../2026-12-08-ltx-code-deltas.md).
+
