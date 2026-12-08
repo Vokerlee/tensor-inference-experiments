@@ -12,9 +12,7 @@ from convolution_residency import Context
 from test_packed_complex_contexts import fixture
 
 
-def test_profile_preserves_static_baseline_and_exact_new_vector_totals(
-    tmp_path, monkeypatch
-):
+def campaign_fixture(tmp_path, monkeypatch):
     records, calls = fixture()
     contexts = []
     for panel in records[0]["groups"][0]["panels"]:
@@ -38,9 +36,6 @@ def test_profile_preserves_static_baseline_and_exact_new_vector_totals(
                 order += 1
     source = tmp_path / "campaign.json"
     source.write_text("{}")
-    (tmp_path / "headers.jsonl").write_text(
-        "".join(json.dumps(r) + "\n" for r in records)
-    )
     for record in records:
         record["case"] = "fixture"
     (tmp_path / "headers.jsonl").write_text(
@@ -54,7 +49,13 @@ def test_profile_preserves_static_baseline_and_exact_new_vector_totals(
             dict(fixture=dict(calls=calls, contexts=dict(x=tuple(contexts)))),
         ),
     )
-    result = profile.profile(source, "fixture")
+    return profile.profile(source, "fixture"), records, calls
+
+
+def test_profile_preserves_static_baseline_and_exact_new_vector_totals(
+    tmp_path, monkeypatch
+):
+    result, _, _ = campaign_fixture(tmp_path, monkeypatch)
     assert result["totals"]["baseline"]["array_vectors"] == 164
     assert result["totals"]["packed-keep-prefix"]["array_vectors"] == 144
     assert result["totals"]["packed-direct-components"]["array_vectors"] == 144
