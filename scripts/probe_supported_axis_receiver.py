@@ -1,4 +1,4 @@
-"""Fan native INT8 products to dense, supported and combined-scale inverses.
+"""Fan exact INT8-code dot oracles to dense, supported and combined-scale inverses.
 
 Replays every old grid/baseline field exactly before comparing the alternatives.
 No additional matrix products select or validate the inverse variants: all
@@ -106,7 +106,7 @@ def main():
         operators=[],
         limitations=[
             "Same48 frozen convolution operands/two old inputs, not complete changed networks or final-image quality.",
-            "One existing set of native products per quantization control feeds all inverse variants. No extra product or output-error decision is introduced.",
+            "Exact FP32 SGEMM evaluates the bounded INT8-code products once per control and fans them to all inverse variants. Modeled K256/N128 vector counts are not actual native INT8 instructions or target execution. No extra product or output-error decision is introduced.",
             "Supported sequential arithmetic validates a finite no-scaling-underflow positive-zero native-dot domain; equality on these inputs is not a universal IEEE proof.",
             "Combined current/prepared scales are a known dequantization optimization with distinct FP32 association. Exception formation/fallback and512B scratch remain paid.",
             "Support flags, first assignment, leading negation/zero canonicalization, arrays, source/frontend and physical ports are not free. No target cycles, energy, allocator or bank proof.",
