@@ -10,9 +10,17 @@ from typed_convolution_storage import ServiceStorage, footprint as global_footpr
 
 
 def footprint(
-    layout, channels, outputs, regions, slots, contract, service=ServiceStorage()
+    layout,
+    channels,
+    outputs,
+    regions,
+    slots,
+    contract,
+    service=ServiceStorage(),
+    *,
+    rowwise=False,
 ):
-    if layout.input_geometry != "complex46":
+    if layout.input_geometry != "complex46" or type(rowwise) is not bool:
         raise ValueError("implemented ordered complex columns required")
     result = global_footprint(
         layout, channels, outputs, regions, slots, contract, service
@@ -23,21 +31,33 @@ def footprint(
         coordinate_owned_bytes=(12 * width + 4 + (4 if layout.format == "bf16" else 0))
         * regions
         * n,
-        inverse_workspace_bytes=96 * regions * n,
+        inverse_workspace_bytes=(64 * regions + 32) * n
+        if rowwise
+        else 96 * regions * n,
     )
     result["result_peak_bytes"] = sum(result["result"].values())
     return result
 
 
 def maximum_cohort(
-    layout, channels, outputs, regions, slots, contract, service=ServiceStorage()
+    layout,
+    channels,
+    outputs,
+    regions,
+    slots,
+    contract,
+    service=ServiceStorage(),
+    *,
+    rowwise=False,
 ):
     if type(regions) is not int or regions < 1:
         raise ValueError("positive complete region coverage required")
     low, high = 0, regions
     while low < high:
         middle = (low + high + 1) // 2
-        use = footprint(layout, channels, outputs, middle, slots, contract, service)
+        use = footprint(
+            layout, channels, outputs, middle, slots, contract, service, rowwise=rowwise
+        )
         if (
             use["argument_peak_bytes"] <= contract.argument_bytes
             and use["result_peak_bytes"] <= contract.result_bytes
