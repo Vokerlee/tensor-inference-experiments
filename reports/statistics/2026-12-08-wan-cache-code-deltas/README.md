@@ -27,3 +27,5 @@ Reproduction needs the hash-bound old capture archives and `scripts` on
 `PYTHONPATH`, under the standard resource limits. Run the initial source screen,
 then the streaming all-layer screen and public-scope verifier. Output paths
 are immutable. No model weights or new capture is needed.
+
+[Interpretation](../../2026-12-08-wan-cache-code-deltas.md).

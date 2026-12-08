@@ -124,3 +124,5 @@
 - [Contiguous LTX code differences](2026-12-08-ltx-code-deltas.md): complete token episodes, stronger group-width/mask compression, minimal mode repricing and source-versus-output reconstruction costs.
 
 - [Finite LTX delta decoding](2026-12-08-ltx-delta-service.md): bounded cohort buffers, shared/separate decoding, all favorable/unfavorable service ratios and the separate cost of result reuse.
+
+- [Exact Wan P6 cache-code differences](2026-12-08-wan-cache-code-deltas.md): true neighbors, all available sampled layers, stronger raw compression and the limits of geometry-weighted extrapolation.
