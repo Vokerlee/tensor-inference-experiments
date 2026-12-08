@@ -1,0 +1,499 @@
+{
+  "status": "complete",
+  "historical_source_hash_checks": [
+    {
+      "commit": "c77d80db8fc360624487134ff7e55c0f3b1bb0c3",
+      "file": "probe_integer_partial_codec.py",
+      "sha256": "843b2620b45a139850318eb0a918f83db11d48b54d02e2ddba61efbfdc5717bb"
+    },
+    {
+      "commit": "c77d80db8fc360624487134ff7e55c0f3b1bb0c3",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "c77d80db8fc360624487134ff7e55c0f3b1bb0c3",
+      "file": "probe_integer_partial_codec.py",
+      "sha256": "843b2620b45a139850318eb0a918f83db11d48b54d02e2ddba61efbfdc5717bb"
+    },
+    {
+      "commit": "c77d80db8fc360624487134ff7e55c0f3b1bb0c3",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "c77d80db8fc360624487134ff7e55c0f3b1bb0c3",
+      "file": "fp32_lattice_codec.py",
+      "sha256": "90cbb8c903458b8d3e644b1fe26dc86062d65665f658db73c266cabff07ee932"
+    },
+    {
+      "commit": "c77d80db8fc360624487134ff7e55c0f3b1bb0c3",
+      "file": "probe_integer_partial_codec.py",
+      "sha256": "843b2620b45a139850318eb0a918f83db11d48b54d02e2ddba61efbfdc5717bb"
+    },
+    {
+      "commit": "c77d80db8fc360624487134ff7e55c0f3b1bb0c3",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "c77d80db8fc360624487134ff7e55c0f3b1bb0c3",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "c77d80db8fc360624487134ff7e55c0f3b1bb0c3",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "c77d80db8fc360624487134ff7e55c0f3b1bb0c3",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    }
+  ],
+  "resources": [
+    {
+      "job": "ltx-deferred-prefix-private-20261208",
+      "peak_bytes": 135340032,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "ltx-deferred-prefix-controls-private-20261208",
+      "peak_bytes": 56872960,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "ltx-deferred-prefix-audit-private-20261208",
+      "peak_bytes": 57368576,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "ltx-deferred-return-queue-private-20261208",
+      "peak_bytes": 37580800,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "ltx-deferred-return-metadata-v3-private-20261208",
+      "peak_bytes": 71958528,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "ltx-deferred-return-final-audit-private-20261208",
+      "peak_bytes": 92717056,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    }
+  ],
+  "prototype_hashes": [
+    {
+      "file": "source/ltx-deferred-prefix-private-20261208.py",
+      "sha256": "113bd47b22192328e2b3e3aaa78ce69b2539955fd0050d24effc1456b611dcf0"
+    },
+    {
+      "file": "source/ltx-deferred-prefix-controls-private-20261208.py",
+      "sha256": "4d2b6549726a858a6898cd8da91b5148e01231bcbe8c00c686c9e21e5be357c2"
+    },
+    {
+      "file": "source/audit-deferred-prefix-private-20261208.py",
+      "sha256": "4d087ad728a2ef4948f6867c05146082be2ccb3592e7b35b943ea10fa17d9522"
+    },
+    {
+      "file": "source/profile-deferred-return-queue-private-20261208.py",
+      "sha256": "ffb5519f9d1177a3fe3d411f71a2eb7b2a28cf5f5db117f37ecb2fd07125d752"
+    },
+    {
+      "file": "source/profile-deferred-return-metadata-v3-private-20261208.py",
+      "sha256": "5487e7adddb8e747ed93cb316619398450d7214d61014ec5188b972ca8f05b57"
+    },
+    {
+      "file": "source/audit-deferred-return-final-private-20261208.py",
+      "sha256": "647a2a43361d6fa7e55dd199c40a1c2b7b593fd01d931c227d4f41c848944178"
+    },
+    {
+      "file": "source/deferred_prefix_controls_private_20261208.py",
+      "sha256": "eb1dab8ec69fb998803341246b5f93656c7220095b0c9b3dbd639470d871f7d5"
+    },
+    {
+      "file": "source/deferred_return_queue_private_20261208.py",
+      "sha256": "4a3b6b981d2003102fc1196ea3dcc39f0b04481ae1e466531a41eb3c244968ff"
+    },
+    {
+      "file": "source/deferred_return_metadata_private_20261208.py",
+      "sha256": "ea2c5258e77243c4af5d4fe60db8b363ec1eedc4b7636cad457774ed1b3353b5"
+    }
+  ],
+  "numerical_totals": {
+    "cohort1/shift0": {
+      "contexts": 3072,
+      "raw_vectors": 122880,
+      "fp32_near_core_returns": 3072,
+      "prefix_flush_returns": 3072,
+      "direct_returns": 117172,
+      "first_failures": 3072,
+      "candidate_align_value_checks": 2247680,
+      "candidate_integer_lane_adds": 1123840,
+      "candidate_zero_distance_shifts": 1854464,
+      "final_prefix_returns": 0,
+      "candidate_returns": 120244,
+      "returns_avoided": 2636
+    },
+    "cohort1/shift1": {
+      "contexts": 3072,
+      "raw_vectors": 122880,
+      "fp32_near_core_returns": 3072,
+      "prefix_flush_returns": 2962,
+      "direct_returns": 103532,
+      "first_failures": 2962,
+      "candidate_align_value_checks": 5711360,
+      "candidate_integer_lane_adds": 2855680,
+      "candidate_zero_distance_shifts": 4192000,
+      "final_prefix_returns": 110,
+      "candidate_returns": 106604,
+      "returns_avoided": 16276
+    },
+    "cohort1/shift2": {
+      "contexts": 3072,
+      "raw_vectors": 122880,
+      "fp32_near_core_returns": 3072,
+      "prefix_flush_returns": 1958,
+      "direct_returns": 73372,
+      "first_failures": 1958,
+      "candidate_align_value_checks": 13175296,
+      "candidate_integer_lane_adds": 6587648,
+      "candidate_zero_distance_shifts": 8703488,
+      "final_prefix_returns": 1114,
+      "candidate_returns": 76444,
+      "returns_avoided": 46436
+    },
+    "cohort1/shift4": {
+      "contexts": 3072,
+      "raw_vectors": 122880,
+      "fp32_near_core_returns": 3072,
+      "prefix_flush_returns": 794,
+      "direct_returns": 35224,
+      "first_failures": 794,
+      "candidate_align_value_checks": 22643200,
+      "candidate_integer_lane_adds": 11321600,
+      "candidate_zero_distance_shifts": 13901056,
+      "final_prefix_returns": 2278,
+      "candidate_returns": 38296,
+      "returns_avoided": 84584
+    },
+    "cohort1/shift8": {
+      "contexts": 3072,
+      "raw_vectors": 122880,
+      "fp32_near_core_returns": 3072,
+      "prefix_flush_returns": 18,
+      "direct_returns": 206,
+      "first_failures": 18,
+      "candidate_align_value_checks": 31409152,
+      "candidate_integer_lane_adds": 15704576,
+      "candidate_zero_distance_shifts": 18798592,
+      "final_prefix_returns": 3054,
+      "candidate_returns": 3278,
+      "returns_avoided": 119602
+    },
+    "cohort1/shift31": {
+      "contexts": 3072,
+      "raw_vectors": 122880,
+      "fp32_near_core_returns": 3072,
+      "prefix_flush_returns": 18,
+      "direct_returns": 206,
+      "first_failures": 18,
+      "candidate_align_value_checks": 31409152,
+      "candidate_integer_lane_adds": 15704576,
+      "candidate_zero_distance_shifts": 18798592,
+      "final_prefix_returns": 3054,
+      "candidate_returns": 3278,
+      "returns_avoided": 119602
+    },
+    "cohort1/fp32-compact": {
+      "contexts": 3072,
+      "raw_vectors": 122880,
+      "fp32_near_core_returns": 3072,
+      "fp32_lane_adds": 15704576,
+      "lattice_value_admissions": 15704576,
+      "prefix_flush_returns": 18,
+      "direct_returns": 188,
+      "first_failures": 18,
+      "final_prefix_returns": 3054,
+      "candidate_returns": 3260,
+      "returns_avoided": 119620
+    },
+    "cohort4/shift0": {
+      "contexts": 3072,
+      "raw_vectors": 122880,
+      "fp32_near_core_returns": 3072,
+      "prefix_flush_returns": 3072,
+      "direct_returns": 118088,
+      "first_failures": 3072,
+      "candidate_align_value_checks": 2013184,
+      "candidate_integer_lane_adds": 1006592,
+      "candidate_zero_distance_shifts": 1694208,
+      "final_prefix_returns": 0,
+      "candidate_returns": 121160,
+      "returns_avoided": 1720
+    },
+    "cohort4/shift1": {
+      "contexts": 3072,
+      "raw_vectors": 122880,
+      "fp32_near_core_returns": 3072,
+      "prefix_flush_returns": 3072,
+      "direct_returns": 109960,
+      "first_failures": 3072,
+      "candidate_align_value_checks": 4093952,
+      "candidate_integer_lane_adds": 2046976,
+      "candidate_zero_distance_shifts": 3122944,
+      "final_prefix_returns": 0,
+      "candidate_returns": 113032,
+      "returns_avoided": 9848
+    },
+    "cohort4/shift2": {
+      "contexts": 3072,
+      "raw_vectors": 122880,
+      "fp32_near_core_returns": 3072,
+      "prefix_flush_returns": 2544,
+      "direct_returns": 92688,
+      "first_failures": 2544,
+      "candidate_align_value_checks": 8380416,
+      "candidate_integer_lane_adds": 4190208,
+      "candidate_zero_distance_shifts": 5793024,
+      "final_prefix_returns": 528,
+      "candidate_returns": 95760,
+      "returns_avoided": 27120
+    },
+    "cohort4/shift4": {
+      "contexts": 3072,
+      "raw_vectors": 122880,
+      "fp32_near_core_returns": 3072,
+      "prefix_flush_returns": 824,
+      "direct_returns": 39224,
+      "first_failures": 824,
+      "candidate_align_value_checks": 21626880,
+      "candidate_integer_lane_adds": 10813440,
+      "candidate_zero_distance_shifts": 13328384,
+      "final_prefix_returns": 2248,
+      "candidate_returns": 42296,
+      "returns_avoided": 80584
+    },
+    "cohort4/shift8": {
+      "contexts": 3072,
+      "raw_vectors": 122880,
+      "fp32_near_core_returns": 3072,
+      "prefix_flush_returns": 32,
+      "direct_returns": 416,
+      "first_failures": 32,
+      "candidate_align_value_checks": 31358976,
+      "candidate_integer_lane_adds": 15679488,
+      "candidate_zero_distance_shifts": 18771456,
+      "final_prefix_returns": 3040,
+      "candidate_returns": 3488,
+      "returns_avoided": 119392
+    },
+    "cohort4/shift31": {
+      "contexts": 3072,
+      "raw_vectors": 122880,
+      "fp32_near_core_returns": 3072,
+      "prefix_flush_returns": 32,
+      "direct_returns": 416,
+      "first_failures": 32,
+      "candidate_align_value_checks": 31358976,
+      "candidate_integer_lane_adds": 15679488,
+      "candidate_zero_distance_shifts": 18771456,
+      "final_prefix_returns": 3040,
+      "candidate_returns": 3488,
+      "returns_avoided": 119392
+    },
+    "cohort4/fp32-compact": {
+      "contexts": 3072,
+      "raw_vectors": 122880,
+      "fp32_near_core_returns": 3072,
+      "fp32_lane_adds": 15679488,
+      "lattice_value_admissions": 15679488,
+      "prefix_flush_returns": 32,
+      "direct_returns": 384,
+      "first_failures": 32,
+      "final_prefix_returns": 3040,
+      "candidate_returns": 3456,
+      "returns_avoided": 119424
+    }
+  },
+  "prefix_checks": {
+    "v1_cases_unchanged": 288,
+    "independent_scalar_prefixes": 3072,
+    "scaled_partial_words": 15728640,
+    "association_counterexample": true,
+    "independently_audited_queue_traces": 48,
+    "recounted_v2_cases": 336
+  },
+  "transport_checks": {
+    "real_programs": 120,
+    "real_profile_cases": 4320,
+    "exact_tagged_traces": 96,
+    "rejected_trace_mutations": 4,
+    "old_zero_extra_latency_aggregates": 60
+  },
+  "representative_totals": {
+    "integer-shift4/offered5/updates4/fifo4/control1": {
+      "opportunities": 312768,
+      "received": 122880,
+      "returns": 38296,
+      "update_events": 88450,
+      "output_backpressure_ticks": 291338,
+      "row_hazard_ticks": 22,
+      "update_capacity_ticks": 20558,
+      "header_wait_opportunities": 268072
+    },
+    "integer-shift4/offered5/updates4/fifo4/control8": {
+      "opportunities": 56312,
+      "received": 122880,
+      "returns": 38296,
+      "update_events": 88450,
+      "output_backpressure_ticks": 34524,
+      "row_hazard_ticks": 602,
+      "update_capacity_ticks": 20966,
+      "header_wait_opportunities": 0
+    },
+    "integer-shift8/offered5/updates4/fifo4/control1": {
+      "opportunities": 38990,
+      "received": 122880,
+      "returns": 3278,
+      "update_events": 122692,
+      "output_backpressure_ticks": 7950,
+      "row_hazard_ticks": 8,
+      "update_capacity_ticks": 30240,
+      "header_wait_opportunities": 22946
+    },
+    "integer-shift8/offered5/updates4/fifo4/control8": {
+      "opportunities": 30920,
+      "received": 122880,
+      "returns": 3278,
+      "update_events": 122692,
+      "output_backpressure_ticks": 168,
+      "row_hazard_ticks": 30,
+      "update_capacity_ticks": 30602,
+      "header_wait_opportunities": 0
+    },
+    "raw/offered5/updates4/fifo4/control1": {
+      "opportunities": 122904,
+      "received": 122880,
+      "returns": 122880,
+      "update_events": 0,
+      "output_backpressure_ticks": 122760,
+      "row_hazard_ticks": 0,
+      "update_capacity_ticks": 0,
+      "header_wait_opportunities": 0
+    },
+    "raw/offered5/updates4/fifo4/control8": {
+      "opportunities": 122904,
+      "received": 122880,
+      "returns": 122880,
+      "update_events": 0,
+      "output_backpressure_ticks": 122760,
+      "row_hazard_ticks": 0,
+      "update_capacity_ticks": 0,
+      "header_wait_opportunities": 0
+    },
+    "fp32-full/offered5/updates4/fifo4/control1": {
+      "opportunities": 30816,
+      "received": 122880,
+      "returns": 3072,
+      "update_events": 122880,
+      "output_backpressure_ticks": 0,
+      "row_hazard_ticks": 0,
+      "update_capacity_ticks": 30696,
+      "header_wait_opportunities": 0
+    },
+    "fp32-full/offered5/updates4/fifo4/control8": {
+      "opportunities": 30816,
+      "received": 122880,
+      "returns": 3072,
+      "update_events": 122880,
+      "output_backpressure_ticks": 0,
+      "row_hazard_ticks": 0,
+      "update_capacity_ticks": 30696,
+      "header_wait_opportunities": 0
+    },
+    "fp32-compact/offered5/updates4/fifo4/control1": {
+      "opportunities": 38846,
+      "received": 122880,
+      "returns": 3260,
+      "update_events": 122692,
+      "output_backpressure_ticks": 7798,
+      "row_hazard_ticks": 14,
+      "update_capacity_ticks": 30242,
+      "header_wait_opportunities": 22820
+    },
+    "fp32-compact/offered5/updates4/fifo4/control8": {
+      "opportunities": 30904,
+      "received": 122880,
+      "returns": 3260,
+      "update_events": 122692,
+      "output_backpressure_ticks": 144,
+      "row_hazard_ticks": 36,
+      "update_capacity_ticks": 30602,
+      "header_wait_opportunities": 0
+    }
+  },
+  "numerical_scope": [
+    "Old twelve-call/four-row LTX INT8/POT integer partials; RNE and one SR control, not new media or the later contiguous128-token capture. No weights/new products/models/output arrays.",
+    "Existing I001 guarded INT24 state plus proposed pre-return placement. One exact prefix from zero; after first failure, prefix flush then original ascending-K DIRECT forever. No reassociated later chunks.",
+    "INT64 is an offline INT32-overflow oracle; signed24 stored integers, a common row/N128 exponent and bounded shifts. Arbitrary native FP8/BF16/non-POT values are outside this prototype domain.",
+    "Matched FP32 near-core accumulation always emits one final vector; this is a strong known baseline, not a new proposed method. Candidate return savings versus raw mode do not imply savings versus this control.",
+    "Fixed128-FP32 width retained, fewer packets requires a new accumulator/ISA mode upstream of the return boundary. No energy, physical cycles, synthesized control or task-quality claim; all incoming products remain required."
+  ],
+  "transport_scope": [
+    "Actual four-row saved contexts, one N128 panel resident at a time; panel->Kgroup->row order. No new tensor products/model/capture.",
+    "Abstract offered raw rates1/5/10, complete update capacities1/4 and return FIFO1/4. One output packet per opportunity; no same-physical-row updates within a tick. Perfect producer backpressure and immutable full-payload queue copies are declared assumptions.",
+    "Integer first-failure flush may emit two packets; one pending raw input is held until both are queued. FP32+compact emits an updated prefix, including its failing addition. All packets preserve per-context K coverage.",
+    "One update opportunity includes the complete policy-specific update logic. Equal capacity is not proof of equal hardware area, achievable clock, pipeline latency or energy. No source/weight service, array fill/drain or physical-bank realization inferred.",
+    "Variable prefix/direct packets carry an explicit8-byte header on a declared independent1/8-byte-per-opportunity control link. Fixed raw/full-FP32 streams use implicit order and no added header. The last header cycle can also transfer the payload; no inter-packet header overlap. These are service assumptions, not an ISA specification.",
+    "State-byte inventory is a declared capacity model. INT24 packing/unpacking/bank layout, all normalization/guard stages, source/control transport and hardware implementation remain additional obligations."
+  ],
+  "exclusions": [
+    "The first metadata profile had a recorded parameter-label collision. The private invalid report, failed audit and prototypes remain preserved; a separate private check confirms all2880 actual schedules/inventories equal the corrected version. Only schema-correct complete profiles appear here.",
+    "No new model, weight, matrix product, capture, output tensor, physical energy or hardware-clock measurement."
+  ]
+}
