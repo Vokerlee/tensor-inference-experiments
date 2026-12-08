@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/ltx-code-delta-128-private-20261208/report.json",
+      "archive": "results/ltx-code-delta-128-private-20261208/report.json.gz",
+      "archive_sha256": "81064b64ab52e6ab448c83e83f0246b16efe6edb2d39bd34fd08c3bbf03f755e",
+      "archive_bytes": 1368089,
+      "source_sha256": "b8536d92ed9cb41dd526f6982708fa6b300d2ea70533eb6c30b8e7636a3da877",
+      "payload_sha256": "b8536d92ed9cb41dd526f6982708fa6b300d2ea70533eb6c30b8e7636a3da877",
+      "source_bytes": 59877842,
+      "payload_bytes": 59877842,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/ltx-code-delta-32-private-20261208/report.json",
+      "archive": "results/ltx-code-delta-32-private-20261208/report.json.gz",
+      "archive_sha256": "da1d42cf13abbe16d9278586567ebdf6c52013851aac29af0ccd59223c857d5f",
+      "archive_bytes": 319522,
+      "source_sha256": "ee001e00718ce1b56fe53e482b6745af5b9131589a9bfe78f921d90c0dd7fda0",
+      "payload_sha256": "ee001e00718ce1b56fe53e482b6745af5b9131589a9bfe78f921d90c0dd7fda0",
+      "source_bytes": 14967618,
+      "payload_bytes": 14967618,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/ltx-code-delta-audit-private-20261208/report.json",
+      "archive": "results/ltx-code-delta-audit-private-20261208/report.json.gz",
+      "archive_sha256": "5eb49c39324761502bad579ed17c9a53873084bcd72f2bb5626011823c48536f",
+      "archive_bytes": 2450,
+      "source_sha256": "465100459a156e13007eff00f286d6acae62a38b6e928250a49b8790a440f6f6",
+      "payload_sha256": "465100459a156e13007eff00f286d6acae62a38b6e928250a49b8790a440f6f6",
+      "source_bytes": 12946,
+      "payload_bytes": 12946,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/ltx-delta-group-control-private-20261208/report.json",
+      "archive": "results/ltx-delta-group-control-private-20261208/report.json.gz",
+      "archive_sha256": "02f58d1f1a782bd51e8703918fc1ebb9aab536e02f58186127d67eca7b6babe1",
+      "archive_bytes": 1091025,
+      "source_sha256": "4884c4324eea04992057d11b384f5d83f115e7b755e7b5c102e52acb97c101a8",
+      "payload_sha256": "4884c4324eea04992057d11b384f5d83f115e7b755e7b5c102e52acb97c101a8",
+      "source_bytes": 69416051,
+      "payload_bytes": 69416051,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "989629e60748c192d14f9714a0e768df9d9f43bd",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
