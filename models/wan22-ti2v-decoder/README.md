@@ -110,7 +110,12 @@ In the pinned causal-chunk profile, spatial F2 is no worse than full3D on16.823%
 ## Exact-code cache comparison
 
 [Unchanged P6 cache-code differences](../../reports/2026-12-08-wan-cache-code-deltas.md)
-cover126sampledcalls/eighteenlayers acrossbear,vtest andlongvtest. Strong raw
-compression leaves3.87%horizontal/3.46%temporal pooledincrement. Allpadding is
-excluded; layer-weighted projections remain estimates fromnativewindows,
-notcompletechanged-P6cache measurements orenergy/fitproof.
+cover 126 sampled calls in eighteen layers across bear, vtest and long vtest.
+Strong raw compression leaves a 3.87% horizontal / 3.46% temporal increment.
+Padding is excluded. Layer-weighted projections remain estimates from native
+windows, rather than complete measurements of a changed P6 cache.
+
+[Predictive cache pairs](../../reports/2026-12-08-wan-predictive-cache.md) improve
+selected matched-rate source-error curves. A bounded integer observer enforces
+local source SSE, but its strict-P6 storage budget loses after metadata. These
+are native-input samples; receiving error, video quality and energy are unmeasured.

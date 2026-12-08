@@ -28,3 +28,5 @@ Reproduction needs the old source archives and initial layer selection from the
 `scripts` on `PYTHONPATH`. Run the pair screen, the two guard versions and the
 audit with their immutable output paths and standard resource limits. Helper
 files must stay beside their importing prototypes. No weights/new capture is needed.
+
+[Interpretation](../../2026-12-08-wan-predictive-cache.md).
