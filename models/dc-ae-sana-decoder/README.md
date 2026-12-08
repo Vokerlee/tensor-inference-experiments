@@ -1647,3 +1647,12 @@ can worsen both programming and fetches by shrinking cohorts. All46 input forms,
 three fixed returns, unchanged state initialization/conversion work and spatial
 partial traffic remain paid. This is a known-dataflow control, not a new
 quantizer or an established whole-energy improvement.
+
+[Single-row inverse and finite service](../../reports/2026-12-08-rowwise-column-state.md)
+reduce FP16 internal arrays to92RN+32N with unchanged global-control words,
+24 layer trajectories and591 complete current headers per format. At the same
+conditional2MiB budgets, one-slot padded program bytes reach322,469,888 versus
+360,677,376 with whole-cohort vertical buffers. The finite update/inverse
+witnesses charge registers, conversions, spatial transactions and independent
+ports. More engines do not help a cohort with insufficient rows; these abstract
+service opportunities are not chip timing or achieved energy improvements.

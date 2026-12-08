@@ -74,3 +74,7 @@
 - [Ordered column state](2026-12-08-ordered-column-state.md): smaller live
   coordinate/inverse arrays with identical current outputs and source headers;
   matched cohort/programming gains and cache/port caveats remain explicit.
+
+- [Single-row inverse and service](2026-12-08-rowwise-column-state.md): bounded
+  row loads, unchanged complete outputs, larger conditional cohorts and finite
+  register/port witnesses that price postprocessing explicitly.
