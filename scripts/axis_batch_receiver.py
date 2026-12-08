@@ -28,6 +28,7 @@ MODES = (
     "range1.5",
     "range2.0",
     "range4.0",
+    *(f"fixed{i}" for i in range(4)),
 )
 
 
@@ -85,6 +86,16 @@ def prepare(weight, bias=None, *, axis, shared_weights):
     )
 
 
+def mix_grids(base, proposed, flags, axis):
+    planes = ungroup_view(
+        np.broadcast_to(flags[:, :, None], (4, flags.shape[1], 4)), axis
+    )
+    return Encoding(
+        np.where(planes[:, :, None], proposed.codes, base.codes),
+        np.where(planes, proposed.steps, base.steps),
+    )
+
+
 def source_encoding(values, mode, axis, *, forced_flags=None):
     base = shared(values, "coordinate")
     flags = np.zeros((4, values.shape[1]), bool)
@@ -96,6 +107,9 @@ def source_encoding(values, mode, axis, *, forced_flags=None):
                 values, base, proposed, axis=axis, ratio=float(mode[5:])
             )
             flags = decision["admitted"]
+        elif mode.startswith("fixed"):
+            flags[int(mode[-1])] = True
+            selected = mix_grids(base, proposed, flags, axis)
         else:
             selected = proposed
             flags[:] = mode == "axis-late"
@@ -110,13 +124,7 @@ def source_encoding(values, mode, axis, *, forced_flags=None):
                 "counterfactual replay requires matching Boolean range-policy flags"
             )
         flags = forced_flags.copy()
-        plane_flags = ungroup_view(
-            np.broadcast_to(flags[:, :, None], (4, values.shape[1], 4)), axis
-        )
-        selected = Encoding(
-            np.where(plane_flags[:, :, None], proposed.codes, base.codes),
-            np.where(plane_flags, proposed.steps, base.steps),
-        )
+        selected = mix_grids(base, proposed, flags, axis)
     reconstructed = selected.codes.astype(np.float32) * selected.steps[:, :, None]
     error = reconstructed.astype(np.float64) - values.astype(np.float64)
     statistics = dict(
@@ -128,6 +136,7 @@ def source_encoding(values, mode, axis, *, forced_flags=None):
         admitted=flags.tolist(),
         shared_groups=int(flags.sum()),
         eligible_groups=flags.size,
+        range_compares=flags.size if mode.startswith("range") else 0,
         natural_admitted=natural.tolist(),
         counterfactual_mode_changes=int(np.count_nonzero(flags != natural)),
         source_sse=float(np.square(error).sum()),
@@ -180,6 +189,7 @@ def replay(patches, prepared, *, mode, precombine=False, forced_flags=None):
         current_range_values=source.size,
         current_shared_groups=sum(r["shared_groups"] for r in statistics),
         current_decision_groups=sum(r["eligible_groups"] for r in statistics),
+        range_compares=sum(r["range_compares"] for r in statistics),
         counterfactual_mode_changes=sum(
             r["counterfactual_mode_changes"] for r in statistics
         ),
