@@ -8,6 +8,7 @@ import torch.nn.functional as functional
 from array_evidence_audit import array_identity
 from axis_batch_receiver import prepare, replay
 from bf16_winograd_receiver import PEAK_FIELDS as BF16_PEAK_FIELDS
+from f4_integer_receiver import PEAK_FIELDS as F4_PEAK_FIELDS
 
 
 @torch.inference_mode()
@@ -60,23 +61,28 @@ def convolution(
             forced_flags=None if forced is None else forced(first, current),
         )
         for field, value in result.work.items():
-            if field in BF16_PEAK_FIELDS or field in (
-                "prepared_bank_payload_bytes",
-                "retained_plane_bytes",
-                "main_planes",
-                "metadata_bytes",
-                "scale_scratch_vector_bytes",
-                "route_metadata_bytes",
-                "derived_weight_code_bytes",
-                "consumer_spatial_bytes",
-                "consumer_row_scratch_bytes",
-                "consumer_metadata_bytes",
-                "local_prefix_bytes",
-                "local_metadata_bytes",
-                "local_row_scratch_bytes",
-                "consumer_raw_scale_cache_bytes",
-                "consumer_cache_metadata_bytes",
-                "peak_oracle_coordinate_product_bytes",
+            if (
+                field in F4_PEAK_FIELDS
+                or field in BF16_PEAK_FIELDS
+                or field
+                in (
+                    "prepared_bank_payload_bytes",
+                    "retained_plane_bytes",
+                    "main_planes",
+                    "metadata_bytes",
+                    "scale_scratch_vector_bytes",
+                    "route_metadata_bytes",
+                    "derived_weight_code_bytes",
+                    "consumer_spatial_bytes",
+                    "consumer_row_scratch_bytes",
+                    "consumer_metadata_bytes",
+                    "local_prefix_bytes",
+                    "local_metadata_bytes",
+                    "local_row_scratch_bytes",
+                    "consumer_raw_scale_cache_bytes",
+                    "consumer_cache_metadata_bytes",
+                    "peak_oracle_coordinate_product_bytes",
+                )
             ):
                 work[field] = max(work.get(field, 0), value)
             else:

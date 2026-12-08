@@ -22,6 +22,7 @@ import torch
 from array_evidence_audit import array_identity, digest
 from axis_decision_replay import DecisionReplay
 from cpu_sana_axis_sharing import modified
+from f4_integer_receiver import prepare as prepare_f4, replay as replay_f4
 from bf16_winograd_receiver import prepare as prepare_bf16, replay as replay_bf16
 from cpu_sana_decoder import load_decoder
 from experiment_evidence import local_checkpoint, save_report, source_provenance
@@ -69,6 +70,7 @@ PACKED_CASES["packed-isolated-weight-fixed1"] = (
     "isolate-fixed1",
     "isolated-weight-fixed1",
 )
+F4_CASES = {f"int8-{method}": method for method in ("classic-f4", "quadratic-f4")}
 BF16_CASES = {f"bf16-{method}": method for method in ("f2", "f4", "one-axis")}
 PRE_RETURN_CASE = "pre-return-isolated-weight-fixed1"
 MATCHED_CASES = {label: pair[1] for label, pair in PACKED_CASES.items()}
@@ -81,6 +83,8 @@ SOURCES = tuple(
             Path(__file__).name,
             "cpu_sana_axis_sharing.py",
             "bf16_winograd_receiver.py",
+            "f4_integer_receiver.py",
+            "quadratic_winograd.py",
             "winograd_error_observer.py",
             "winograd_one_axis.py",
             "winograd_mapping.py",
@@ -135,6 +139,7 @@ def main():
         choices=tuple(
             dict.fromkeys(
                 (
+                    *F4_CASES,
                     *BF16_CASES,
                     *CASES,
                     *ISOLATED_CASES,
@@ -250,7 +255,13 @@ def main():
     ):
         for label in args.cases:
             policy_options = {}
-            if label in BF16_CASES:
+            if label in F4_CASES:
+                mode, combine = "f4-int8", False
+                policy_options = dict(
+                    prepare_policy=partial(prepare_f4, method=F4_CASES[label]),
+                    run_policy=replay_f4,
+                )
+            elif label in BF16_CASES:
                 mode, combine = "bf16", False
                 policy_options = dict(
                     prepare_policy=partial(prepare_bf16, method=BF16_CASES[label]),
@@ -291,6 +302,10 @@ def main():
             case = dict(
                 case=label, mode=mode, precombine=combine, status="running", calls=[]
             )
+            if label in F4_CASES:
+                case["f4_integer_method"] = F4_CASES[label]
+                case["retirement_layout"] = "coordinate-sum-before-inverse"
+                case["prepared_weight_grid"] = "coordinate-int8"
             if label in BF16_CASES:
                 case["prepared_weight_grid"] = "bf16"
                 case["retirement_layout"] = "coordinate-sum-before-inverse"
