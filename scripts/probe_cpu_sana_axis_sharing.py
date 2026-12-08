@@ -22,6 +22,7 @@ import torch
 from array_evidence_audit import array_identity, digest
 from axis_decision_replay import DecisionReplay
 from cpu_sana_axis_sharing import modified
+from bf16_winograd_receiver import prepare as prepare_bf16, replay as replay_bf16
 from cpu_sana_decoder import load_decoder
 from experiment_evidence import local_checkpoint, save_report, source_provenance
 from modern_models import SANA
@@ -68,6 +69,7 @@ PACKED_CASES["packed-isolated-weight-fixed1"] = (
     "isolate-fixed1",
     "isolated-weight-fixed1",
 )
+BF16_CASES = {f"bf16-{method}": method for method in ("f2", "f4", "one-axis")}
 PRE_RETURN_CASE = "pre-return-isolated-weight-fixed1"
 MATCHED_CASES = {label: pair[1] for label, pair in PACKED_CASES.items()}
 MATCHED_CASES[PRE_RETURN_CASE] = "isolated-weight-fixed1"
@@ -78,6 +80,12 @@ SOURCES = tuple(
         (
             Path(__file__).name,
             "cpu_sana_axis_sharing.py",
+            "bf16_winograd_receiver.py",
+            "winograd_error_observer.py",
+            "winograd_one_axis.py",
+            "winograd_mapping.py",
+            "winograd_streaming.py",
+            "zero_product_rows.py",
             "axis_decision_replay.py",
             "axis_batch_receiver.py",
             "isolated_axis_receiver.py",
@@ -127,6 +135,7 @@ def main():
         choices=tuple(
             dict.fromkeys(
                 (
+                    *BF16_CASES,
                     *CASES,
                     *ISOLATED_CASES,
                     *PACKED_CASES,
@@ -204,7 +213,7 @@ def main():
             f"{len(names)} declared ordinary convolutions are modified; other layers execute natively. Scope is not total model energy or all computation.",
             "Optional fixed routing is an offline counterfactual, not a deployed policy. Current source scales/codes still evolve; replaying Boolean choices does not freeze all numerical effects.",
             "Each configured policy receives its own propagated inputs and current range flags. No calibration or future output selects runtime modes.",
-            "CPUtorch._int_mm evaluates integer products; counters describe proposed K256/N128 geometry, not target ISA execution or CPUtime as chiptime/energy.",
+            "Integer cases use CPUtorch._int_mm at modeled K256/N128; BF16 controls use CPUFP32 GEMM on BF16-exact operands at K128/N128. Neither establishes target accumulator bits, chip timing or energy.",
             "Software materializes diagnostic candidate source encodings and batch scales. This is not a physical one-pass observer, finite-bank allocation or achieved schedule.",
             "Only cached decoder parameters load via meta/per-tensor assignment. No encoder, denoiser, new checkpoint or output-array archive is allocated.",
         ],
@@ -241,7 +250,13 @@ def main():
     ):
         for label in args.cases:
             policy_options = {}
-            if label in (PRE_RETURN_CASE, RAW_SCALE_CASE):
+            if label in BF16_CASES:
+                mode, combine = "bf16", False
+                policy_options = dict(
+                    prepare_policy=partial(prepare_bf16, method=BF16_CASES[label]),
+                    run_policy=replay_bf16,
+                )
+            elif label in (PRE_RETURN_CASE, RAW_SCALE_CASE):
                 mode, combine, matched = "isolate-fixed1", False, MATCHED_CASES[label]
                 policy_options = dict(
                     prepare_policy=prepare_weights,
@@ -276,6 +291,10 @@ def main():
             case = dict(
                 case=label, mode=mode, precombine=combine, status="running", calls=[]
             )
+            if label in BF16_CASES:
+                case["prepared_weight_grid"] = "bf16"
+                case["retirement_layout"] = "coordinate-sum-before-inverse"
+                case["bf16_method"] = BF16_CASES[label]
             if label in ISOLATED_CASES:
                 case["precombine"] = None
                 case["retirement_layout"] = layout
