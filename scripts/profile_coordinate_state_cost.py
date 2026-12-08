@@ -17,13 +17,16 @@ from statistical_jsonl import lines
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def placement_bytes(read, write, updates, raw_return, *, narrow):
+def placement_bytes(read, write, updates, raw_return, *, narrow, initialization=0):
     if (
-        any(type(v) is not int or v < 0 for v in (read, write, updates, raw_return))
+        any(
+            type(v) is not int or v < 0
+            for v in (read, write, updates, raw_return, initialization)
+        )
         or type(narrow) is not bool
     ):
         raise ValueError("nonnegative byte/update counts and explicit format required")
-    state = read + write
+    state = read + write + initialization
     return dict(
         retained_coordinate_logical_bytes=state,
         inline_state_codec_bytes=state,
@@ -60,6 +63,9 @@ def main():
         format = case["coordinate_state_format"]
         read = sum(c["work"]["coordinate_state_read_bytes"] for c in case["calls"])
         write = sum(c["work"]["coordinate_state_write_bytes"] for c in case["calls"])
+        initialization = sum(
+            c["work"]["coordinate_state_initialization_bytes"] for c in case["calls"]
+        )
         updates = write // (4 if format == "fp32" else 2)
         raw = sum(c["work"]["fixed_fp32_return_bytes"] for c in case["calls"])
         cases.append(
@@ -70,6 +76,7 @@ def main():
                 quality=case["vs_native"],
                 state_reads=read,
                 state_writes=write,
+                state_initialization_bytes=initialization,
                 scalar_updates=updates,
                 raw_fixed_return_bytes=raw,
                 to_fp32_values=sum(
@@ -82,7 +89,14 @@ def main():
                     c["work"]["peak_internal_result_workspace_bytes"]
                     for c in case["calls"]
                 ),
-                **placement_bytes(read, write, updates, raw, narrow=format != "fp32"),
+                **placement_bytes(
+                    read,
+                    write,
+                    updates,
+                    raw,
+                    narrow=format != "fp32",
+                    initialization=initialization,
+                ),
             )
         )
     baseline = next(c for c in cases if c["case"] == "quadratic-fp32-column")
