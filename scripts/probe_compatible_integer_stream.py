@@ -29,7 +29,7 @@ from producer_grid import quantize
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def replay(patches, weight, bias, old):
+def replay(patches, weight, bias, old, *, stream_factory=CompatibleIntegerStream):
     grid = quantize(torch.from_numpy(patches), spatial=1, group=128, bits=8)
     aligned = reconcile_k(grid.windows(0, 4 * len(patches), tile=2, padding=0))
     codes, exponents = aligned.codes.numpy(), aligned.exponents.numpy()
@@ -39,9 +39,7 @@ def replay(patches, weight, bias, old):
     records, panels, certificates = [], [], {}
     for start in range(0, len(weight), 128):
         stop = min(start + 128, len(weight))
-        stream = CompatibleIntegerStream(
-            groups=groups, windows=windows, outputs=stop - start
-        )
+        stream = stream_factory(groups=groups, windows=windows, outputs=stop - start)
         for k, first in enumerate(range(0, weight.shape[1], 256)):
             last = min(first + 256, weight.shape[1])
             source = codes[:, first:last]
