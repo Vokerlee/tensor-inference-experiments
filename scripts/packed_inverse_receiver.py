@@ -81,11 +81,21 @@ def dispatch(codes, modes, outliers, admitted):
 
 
 @torch.inference_mode()
-def replay(patches, prepared, *, mode, precombine=False, forced_flags=None):
+def replay(
+    patches,
+    prepared,
+    *,
+    mode,
+    precombine=False,
+    forced_flags=None,
+    collector_type=PackedInverseScatter,
+    allow_packing=True,
+):
     if (
         not isinstance(prepared, PackedPrepared)
         or precombine
         or forced_flags is not None
+        or type(allow_packing) is not bool
     ):
         raise ValueError("prepared packed banks and live source choices required")
     source = transform(patches, "fp32-horizontal").values
@@ -125,7 +135,7 @@ def replay(patches, prepared, *, mode, precombine=False, forced_flags=None):
     )
     for panel in range(0, prepared.outputs, 128):
         n = min(128, prepared.outputs - panel)
-        collector = PackedInverseScatter(
+        collector = collector_type(
             groups=len(encoded), windows=source.shape[1], outputs=n
         )
         for group, (first, (q, decision)) in enumerate(encoded.items()):
@@ -156,7 +166,7 @@ def replay(patches, prepared, *, mode, precombine=False, forced_flags=None):
                 modes, outliers = decision["mode"][column], decision["outlier"][column]
                 admitted = (
                     lookup(active, modes, outliers, coordinates.shape[-1])
-                    if coordinates.shape[-1] in (32, 64, 128, 256)
+                    if allow_packing and coordinates.shape[-1] in (32, 64, 128, 256)
                     else np.zeros(source.shape[1], bool)
                 )
                 work["original_supported_vectors"] += int(active.sum())
