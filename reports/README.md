@@ -24,5 +24,9 @@
   and conditional operand/context/state traffic crossovers.
 
 - [Finer prepared-weight scale control](2026-12-08-isolated-weight-grid.md):
-  weight-only reconstruction evidence for a stronger standard comparison;
-  a compatible receiver and output-quality evaluation remain separate steps.
+  the earlier weight-only reconstruction screen, preceding the separately
+  executed compatible receiver and output-quality evaluation below.
+
+- [Executed compatible isolated-weight receiver](2026-12-08-isolated-weight-execution.md):
+  all-mask arithmetic contracts, native operator quality, complete decoder
+  accuracy/tail tradeoffs, exact packet replay and retained hardware costs.
