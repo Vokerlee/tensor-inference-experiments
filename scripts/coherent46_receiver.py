@@ -40,6 +40,8 @@ PEAK_FIELDS = frozenset(
         "peak_inverse_column_bytes",
         "peak_inverse_vertical_bytes",
         "peak_internal_result_workspace_bytes",
+        "peak_equality_flag_bytes",
+        "peak_equality_comparison_temporary_bytes",
     )
 )
 

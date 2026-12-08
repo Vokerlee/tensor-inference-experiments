@@ -108,6 +108,8 @@ BUDGET_CASES = {
 COMPLEX_STATE_CASES.update(
     {label: ("fp16", layout) for label, layout in BUDGET_CASES.items()}
 )
+EQUALITY_CASE = "coherent46-equal-fp16"
+COMPLEX_STATE_CASES[EQUALITY_CASE] = ("fp16", "ordered-column-rows")
 NARROW_CASES = {
     "quadratic-fp32-column": ("fp32", "column"),
     "quadratic-fp16-library": ("fp16", "legacy"),
@@ -139,6 +141,7 @@ SOURCES = tuple(
             "coordinate_column_inverse.py",
             "coherent46_receiver.py",
             "coherent_pair_quantization.py",
+            "coherent_row_reconstruction.py",
             "complex_winograd.py",
             "bf16_winograd_receiver.py",
             "f4_integer_receiver.py",
@@ -338,6 +341,7 @@ def main():
                         state_format=state_format,
                         inverse_layout=inverse_layout,
                         record_source_rows=args.canonical_source_rows,
+                        reconstruct_equal_rows=label == EQUALITY_CASE,
                     ),
                 )
                 if label in BUDGET_CASES:
@@ -420,6 +424,8 @@ def main():
             if label in COMPLEX_STATE_CASES:
                 case["coordinate_state_format"] = state_format
                 case["coordinate_inverse_layout"] = inverse_layout
+                if label == EQUALITY_CASE:
+                    case["complex_product_reconstruction"] = "equal-coded-rows"
                 if inverse_layout in ("ordered-column", "ordered-column-rows"):
                     case["consumer_execution_order"] = "panel,column,K,orbit,piece,row"
                     case["consumer_column_order"] = [0, 1, 2, 3, 5]

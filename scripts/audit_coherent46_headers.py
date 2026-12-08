@@ -49,6 +49,10 @@ def audit(path):
     expected, seen, totals, calls, batches = set(), set(), {}, {}, {}
     for label, case in chosen.items():
         require(case["status"] == "complete", "complete cases required")
+        require(
+            case.get("complex_product_reconstruction") in (None, "equal-coded-rows"),
+            "known complex reconstruction declaration required",
+        )
         guards = case["coherent46_guards"]
         require(set(guards) == {"source", "weight"}, "both declared guards required")
         require(all(v in GUARDS for v in guards.values()), "known guards required")
@@ -91,6 +95,12 @@ def audit(path):
                 weight_payload_bytes=0,
                 weight_contexts=0,
             )
+            if case.get("complex_product_reconstruction"):
+                totals[label][layer].update(
+                    equality_candidate_rows=0,
+                    elided_third_vectors=0,
+                    recombination_saved_scalar_additions=0,
+                )
     with gzip.open(headers, "rt") as stream:
         for line in stream:
             record = json.loads(line)
@@ -143,7 +153,7 @@ def audit(path):
                     == [[i, j] for i, j, _ in ORBITS],
                     "complete unique source orbits required",
                 )
-                supports = []
+                supports, equality = [], []
                 for orbit, (_, _, pieces) in zip(group["orbits"], ORBITS):
                     require(
                         orbit["codes"]["shape"] == [pieces, r, k]
@@ -156,6 +166,25 @@ def audit(path):
                         "typed complete source support required",
                     )
                     supports.append(support)
+                    enabled = chosen[label].get("complex_product_reconstruction")
+                    if enabled and pieces == 3:
+                        flags = np.asarray(orbit.get("reconstructed_rows"))
+                        require(
+                            flags.dtype == bool
+                            and flags.shape == (r,)
+                            and np.all(~flags | support.all(axis=0)),
+                            "typed live reconstruction rows required",
+                        )
+                        totals[label][layer]["equality_candidate_rows"] += int(
+                            flags.sum()
+                        )
+                    else:
+                        require(
+                            "reconstructed_rows" not in orbit,
+                            "undeclared reconstruction or real-coordinate flag",
+                        )
+                        flags = np.zeros(r, bool)
+                    equality.append(flags)
                 require(
                     [p["panel_start"] for p in group["panels"]]
                     == list(range(0, outputs, 128)),
@@ -168,8 +197,8 @@ def audit(path):
                         == [[i, j] for i, j, _ in ORBITS],
                         "complete unique panel orbits required",
                     )
-                    for source, orbit, (_, _, pieces) in zip(
-                        supports, panel["orbits"], ORBITS
+                    for source, flags, orbit, (_, _, pieces) in zip(
+                        supports, equality, panel["orbits"], ORBITS
                     ):
                         weight = np.asarray(orbit["weight_support"])
                         require(
@@ -177,6 +206,14 @@ def audit(path):
                             "typed weight support required",
                         )
                         counts = (source & weight[:, None]).sum(axis=1)
+                        if enabled and pieces == 3:
+                            skipped = int((source[2] & weight[2] & flags).sum())
+                            counts[2] -= skipped
+                            total = totals[label][layer]
+                            total["elided_third_vectors"] += skipped
+                            total["recombination_saved_scalar_additions"] += (
+                                int(flags.sum()) * n
+                            )
                         require(
                             counts.tolist() == orbit["issued_vectors_by_piece"],
                             "all real product issues must be paid",
@@ -297,6 +334,19 @@ def audit(path):
                 fixed_fp32_return_bytes=512 * count["array_vectors"],
                 padded_product_slots=256 * 128 * count["array_vectors"],
             )
+            if chosen[label].get("complex_product_reconstruction"):
+                scalar.update(
+                    equality_scalar_comparisons=10 * r * c,
+                    equality_reduction_operations=10 * r * (c - groups),
+                    equality_candidate_rows=count["equality_candidate_rows"],
+                    elided_third_vectors=count["elided_third_vectors"],
+                    peak_equality_flag_bytes=10 * peak_r * groups,
+                    peak_equality_comparison_temporary_bytes=peak_r * min(256, c),
+                    integer_recombine_scalar_additions=(
+                        30 * r * n * groups
+                        - count["recombination_saved_scalar_additions"]
+                    ),
+                )
             if packed:
                 scalar.update(
                     scalar_scale_multiplies=72 * r * n * groups,
