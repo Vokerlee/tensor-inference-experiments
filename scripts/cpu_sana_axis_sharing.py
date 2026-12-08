@@ -26,6 +26,7 @@ def convolution(
     forced=None,
     prepare_policy=prepare,
     run_policy=replay,
+    region_planner=None,
 ):
     if (
         values.device.type != "cpu"
@@ -39,10 +40,28 @@ def convolution(
         raise ValueError(
             "one four-aligned CPU BF16 image and bounded region batch required"
         )
+    h, w = values.shape[-2:]
+    plan = None
+    if region_planner is not None:
+        if not callable(region_planner):
+            raise ValueError("a callable runtime region planner required")
+        geometry = dict(
+            channels=values.shape[1], outputs=len(weight), regions=h * w // 16
+        )
+        plan = region_planner(**geometry)
+        if (
+            not isinstance(plan, dict)
+            or plan.get("geometry") != geometry
+            or type(plan.get("regions_per_batch")) is not int
+            or not 1 <= plan["regions_per_batch"] <= min(128, geometry["regions"])
+        ):
+            raise ValueError(
+                "a bounded plan for the current operator geometry required"
+            )
+        regions_per_batch = plan["regions_per_batch"]
     prepared = prepare_policy(
         weight, bias, axis=axis, shared_weights=mode != "coordinate"
     )
-    h, w = values.shape[-2:]
     padded = functional.pad(values, (1, 1, 1, 1))
     output = torch.empty((1, prepared.outputs, h, w), dtype=values.dtype)
     locations = [(y, x) for y in range(0, h, 4) for x in range(0, w, 4)]
@@ -94,13 +113,14 @@ def convolution(
                 output.dtype
             )
         if observe is not None:
-            observe(
-                dict(
-                    batch_start=first,
-                    locations_yx=[list(p) for p in current],
-                    groups=result.source_statistics,
-                )
+            item = dict(
+                batch_start=first,
+                locations_yx=[list(p) for p in current],
+                groups=result.source_statistics,
             )
+            if plan is not None:
+                item["cohort_plan"] = plan
+            observe(item)
     return output, work
 
 
@@ -119,6 +139,7 @@ def modified(
     forced=None,
     prepare_policy=prepare,
     run_policy=replay,
+    region_planner=None,
 ):
     layers = {name: decoder.get_submodule(name) for name in names}
     for layer in layers.values():
@@ -139,6 +160,16 @@ def modified(
             identity = array_identity(values.float().numpy())
             weight = layer.weight.detach().float().numpy()
             bias = None if layer.bias is None else layer.bias.detach().float().numpy()
+            observed_plan = {}
+
+            def observe_batch(item):
+                if "cohort_plan" in item:
+                    if observed_plan and observed_plan != item["cohort_plan"]:
+                        raise ValueError("cohort plan changed within one operator")
+                    observed_plan.update(item["cohort_plan"])
+                if observe is not None:
+                    observe(name, item)
+
             result, work = convolution(
                 values,
                 weight,
@@ -147,23 +178,27 @@ def modified(
                 mode=mode,
                 precombine=precombine,
                 regions_per_batch=regions_per_batch,
-                observe=None if observe is None else lambda item: observe(name, item),
+                observe=observe_batch
+                if observe is not None or region_planner is not None
+                else None,
                 forced=None
                 if forced is None
                 else lambda first, locations: forced(name, first, locations),
                 prepare_policy=prepare_policy,
                 run_policy=run_policy,
+                region_planner=region_planner,
             )
-            records.append(
-                dict(
-                    layer=name,
-                    input_shape=list(values.shape),
-                    output_shape=list(result.shape),
-                    input_identity=identity,
-                    output_identity=array_identity(result.float().numpy()),
-                    work=work,
-                )
+            record = dict(
+                layer=name,
+                input_shape=list(values.shape),
+                output_shape=list(result.shape),
+                input_identity=identity,
+                output_identity=array_identity(result.float().numpy()),
+                work=work,
             )
+            if observed_plan:
+                record["cohort_plan"] = observed_plan
+            records.append(record)
             if progress is not None:
                 progress()
             return result
