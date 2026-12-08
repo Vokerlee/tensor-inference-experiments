@@ -24,6 +24,10 @@ from cpu_sana_decoder import load_decoder
 from experiment_evidence import local_checkpoint, save_report, source_provenance
 from modern_models import SANA
 from isolated_axis_receiver import configured, prepare_shared
+from isolated_weight_receiver import (
+    configured as configured_weights,
+    prepare as prepare_weights,
+)
 from packed_inverse_receiver import prepare as prepare_packed, replay as packed_replay
 from probe_cpu_sana_quantization import SOURCES as PIPELINE_SOURCES, score
 
@@ -53,6 +57,14 @@ PACKED_CASES = {
     )
     for name in ("full", "fixed1", "top", "r2", "r4")
 }
+WEIGHT_CASES = {
+    "isolated-weight-fixed1": False,
+    "packed-isolated-weight-fixed1": True,
+}
+PACKED_CASES["packed-isolated-weight-fixed1"] = (
+    "isolate-fixed1",
+    "isolated-weight-fixed1",
+)
 SOURCES = tuple(
     dict.fromkeys(
         (
@@ -61,6 +73,7 @@ SOURCES = tuple(
             "axis_decision_replay.py",
             "axis_batch_receiver.py",
             "isolated_axis_receiver.py",
+            "isolated_weight_receiver.py",
             "isolated_axis_scatter.py",
             "three_plus_one_scales.py",
             "packed_inverse_receiver.py",
@@ -98,7 +111,9 @@ def main():
     parser.add_argument(
         "--cases",
         nargs="+",
-        choices=(*CASES, *ISOLATED_CASES, *PACKED_CASES),
+        choices=tuple(
+            dict.fromkeys((*CASES, *ISOLATED_CASES, *PACKED_CASES, *WEIGHT_CASES))
+        ),
         default=list(DEFAULT_CASES),
     )
     parser.add_argument("--decision-reference", type=Path)
@@ -201,7 +216,15 @@ def main():
     ):
         for label in args.cases:
             policy_options = {}
-            if label in PACKED_CASES:
+            if label in WEIGHT_CASES:
+                mode, combine = "isolate-fixed1", False
+                if label in PACKED_CASES:
+                    _, matched = PACKED_CASES[label]
+                policy_options = dict(
+                    prepare_policy=prepare_weights,
+                    run_policy=configured_weights(allow_packing=WEIGHT_CASES[label]),
+                )
+            elif label in PACKED_CASES:
                 mode, matched = PACKED_CASES[label]
                 combine = False
                 policy_options = dict(
@@ -225,6 +248,10 @@ def main():
             if label in PACKED_CASES:
                 case["precombine"] = None
                 case["retirement_layout"] = "packed-spatial"
+            if label in WEIGHT_CASES:
+                case["precombine"] = None
+                case["prepared_weight_grid"] = "fixed-isolate1"
+                case["packing_enabled"] = WEIGHT_CASES[label]
             frozen = label == "range2-combined-fixed"
             case["counterfactual_routing"] = frozen
             report["cases"].append(case)
