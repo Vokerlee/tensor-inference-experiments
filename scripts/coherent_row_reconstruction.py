@@ -1,7 +1,8 @@
 """Elide a Karatsuba third product on exact equal-code source rows.
 
-For ar == ai over the complete K vector, imag(ar*wr + i*ai*wi) uses
-p0+p1; the ordinary third dot is unnecessary. The identity is elementary,
+For ar == ai over the complete K vector, the imaginary component of
+(ar + i*ai) @ (wr + i*wi) is p0+p1; the third dot is unnecessary.
+The identity is elementary,
 not a claim of novelty. No additional weight family or approximate equality.
 """
 
