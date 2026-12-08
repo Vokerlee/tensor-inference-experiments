@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/activation-precision-headroom-private-20261208/report.json",
+      "archive": "results/activation-precision-headroom-private-20261208/report.json.gz",
+      "archive_sha256": "96dc265e3c39cddfd0cba9358fd277f0456ba71a826d44cf166a49d36cece82a",
+      "archive_bytes": 11608,
+      "source_sha256": "99c40ea360b393730f066611aee004d2b566883ff5dc38fd689735c0bfddd396",
+      "payload_sha256": "99c40ea360b393730f066611aee004d2b566883ff5dc38fd689735c0bfddd396",
+      "source_bytes": 159256,
+      "payload_bytes": 159256,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "eba40130fbf90cedcc21777ed0a5674caa6fe3a2",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

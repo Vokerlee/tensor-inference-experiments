@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "source_hash_checks": 38,
+  "prototype_sha256": "1d8889af3b41ddf5e9b30017e4f8c1279aa292cc8c3457190e0b7090557e3566",
+  "memory_peak_bytes": 2684850176,
+  "memory_max_bytes": 3221225472,
+  "memory_high_bytes": 2684354560,
+  "events": {
+    "low": "0",
+    "high": "105",
+    "max": "0",
+    "oom": "0",
+    "oom_kill": "0",
+    "oom_group_kill": "0"
+  },
+  "limitations": [
+    "Exploratory source override is not a committed production encoder or audited old header schema.",
+    "Soft high pressure occurred; no hard memory limit or OOM event. Do not repeat this weight-heavy screen just for summary statistics."
+  ]
+}
