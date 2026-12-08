@@ -158,6 +158,7 @@ def replay(
     state_format="fp32",
     inverse_layout="legacy",
     record_source_rows=False,
+    state_initialization="explicit-zero",
 ):
     if (
         not isinstance(prepared, Prepared)
@@ -169,6 +170,8 @@ def replay(
         or inverse_layout
         not in ("legacy", "packed-column", "ordered-column", "ordered-column-rows")
         or (inverse_layout == "legacy" and state_format != "fp32")
+        or state_initialization not in ("explicit-zero", "first-write")
+        or (inverse_layout == "legacy" and state_initialization != "explicit-zero")
         or type(record_source_rows) is not bool
         or not _bf16_values(patches)
         or patches.ndim != 4
@@ -269,9 +272,12 @@ def replay(
                 n,
                 state_format,
                 rowwise=inverse_layout == "ordered-column-rows",
+                initialization=state_initialization,
             )
         elif packed:
-            state = CoordinateState(36, regions, n, state_format)
+            state = CoordinateState(
+                36, regions, n, state_format, initialization=state_initialization
+            )
         else:
             acc = np.zeros((6, 6, regions, n), np.complex64)
         panel_records = {}

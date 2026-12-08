@@ -128,15 +128,25 @@ def _accumulate(column, vertical, spatial, scratch, load_plane):
 class OrderedColumnInverse:
     """Explicit begin/add/finish lifetime; only one typed column can be live."""
 
-    def __init__(self, regions, outputs, format, *, rowwise=False):
+    def __init__(
+        self,
+        regions,
+        outputs,
+        format,
+        *,
+        rowwise=False,
+        initialization="explicit-zero",
+    ):
         if (
             type(rowwise) is not bool
+            or initialization not in ("explicit-zero", "first-write")
             or format not in FORMATS
             or any(type(v) is not int or v < 1 for v in (regions, outputs))
         ):
             raise ValueError("positive state geometry and explicit format required")
         self.regions, self.outputs, self.format = regions, outputs, format
         self.rowwise = rowwise
+        self.initialization = initialization
         self.spatial = np.empty((4, 4, regions, outputs), np.float32)
         self.active = None
         self.position = 0
@@ -160,7 +170,11 @@ class OrderedColumnInverse:
         planes = column_planes(column)
         self.mapping = {plane: local for local, plane in enumerate(planes)}
         self.active = CoordinateState(
-            len(planes), self.regions, self.outputs, self.format
+            len(planes),
+            self.regions,
+            self.outputs,
+            self.format,
+            initialization=self.initialization,
         )
 
     def add(self, plane, value):
