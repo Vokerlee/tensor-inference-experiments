@@ -51,6 +51,8 @@ def reference_events(lengths, contract):
             if slot["offset"] == lengths[group]:
                 ready[group] = written
                 finished += 1
+                if contract.get("early_reuse", False):
+                    del occupied[winner]
             cursor = (winner + 1) % contexts
         tick += 1
     return events, ready
@@ -67,7 +69,7 @@ def inventory(lengths, contract):
         terms = 2**level
         widths = sum((peak * terms).bit_length() for peak in (16129, 225, 9))
         registers += (lanes // terms) * widths * latency
-    return dict(
+    result = dict(
         logical_lookup_contents_bits=lanes * (128 * 14 + 16 * 7 + 8 * 8 + 4 * 3),
         joint_table_control_contents_bits=lanes * 256 * 26,
         source_code_fixed_slot_bytes=256 * len(lengths),
@@ -90,6 +92,37 @@ def inventory(lengths, contract):
         summary_write_ports=1,
         summary_write_width_bytes=9,
     )
+    if contract.get("early_reuse", False):
+        result["early_reuse_group_tag_bits"] = max(
+            1, (len(lengths) - 1).bit_length()
+        ) * (front + latency)
+    return result
+
+
+def check_register_lifetimes(events, lengths):
+    """Check every pipelined read/write using symbolic group/prefix ownership.
+
+    First partials initialize without reading the old context. Writes precede
+    same-tick reads, implementing the declared forwarding option. No value
+    cancellation or floating arithmetic is assumed by this prefix proof.
+    """
+    actions = []
+    for event in events:
+        actions.append((event[5], 1, event))
+        actions.append((event[6], 0, event))
+    state = {}
+    completed = set()
+    for _, action, event in sorted(actions):
+        group, context, _, offset, count, _, _ = event
+        if action:
+            if offset:
+                assert state.get(context) == (group, offset)
+        else:
+            state[context] = (group, offset + count)
+            if offset + count == lengths[group]:
+                assert group not in completed
+                completed.add(group)
+    assert completed == set(range(len(lengths)))
 
 
 def audit(trace, lengths):
@@ -121,4 +154,5 @@ def audit(trace, lengths):
     )
     assert trace["totals"] == expected
     assert trace["reservations"] == inventory(lengths, c)
+    check_register_lifetimes(events, lengths)
     return dict(groups=len(lengths), events=len(events), finish=max(ready))
