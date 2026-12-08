@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/supported-axis-audit-20261208/report.json",
+      "archive": "results/supported-axis-audit-20261208/report.json.gz",
+      "archive_sha256": "ce4e924a61a25cabab19ca3f4be735e1aa942307009fb2f9be2ee6f9a0aa3b42",
+      "archive_bytes": 1931,
+      "source_sha256": "04d93c8b5d75cccdca46a71f60539c6f72e87c67d4f7d39aa447865c9cf74cb4",
+      "payload_sha256": "04d93c8b5d75cccdca46a71f60539c6f72e87c67d4f7d39aa447865c9cf74cb4",
+      "source_bytes": 13596,
+      "payload_bytes": 13596,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "23d68f99ebdb9d4a9a741611d7fbd5af6a43c013",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/supported-axis-column-20261208/report.json",
+      "archive": "results/supported-axis-column-20261208/report.json.gz",
+      "archive_sha256": "4f2dbff9b9f3c16ff1649af826bd2b3fd3a48b4145f3790d53a8a1552b6b039c",
+      "archive_bytes": 226143,
+      "source_sha256": "55dd3625a2c37fd2e188b6bf85a60605f4ee6f970f3c2ea4c60790e03d24a159",
+      "payload_sha256": "55dd3625a2c37fd2e188b6bf85a60605f4ee6f970f3c2ea4c60790e03d24a159",
+      "source_bytes": 5446923,
+      "payload_bytes": 5446923,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "d8f7e2d2a0cd82abd640bdf8f01c9b2d83a5106f",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/supported-axis-row-20261208/report.json",
+      "archive": "results/supported-axis-row-20261208/report.json.gz",
+      "archive_sha256": "7b2e91ee330126432f16c3ecf9577fbf0c36bf262e25790eddb363231d531840",
+      "archive_bytes": 222222,
+      "source_sha256": "e5b054e4c75b6c5599e81ae5aa40b2b09e3d4fc698d5d81ca26868051707d2fb",
+      "payload_sha256": "e5b054e4c75b6c5599e81ae5aa40b2b09e3d4fc698d5d81ca26868051707d2fb",
+      "source_bytes": 5446147,
+      "payload_bytes": 5446147,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "12d2b2211d726f28e233565f305eac7c56399068",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/supported-inverse-plans-20261208/report.json",
+      "archive": "results/supported-inverse-plans-20261208/report.json.gz",
+      "archive_sha256": "31e7830267169bda667b6ba68359fbecaf332db9587c6819fa1b1df4ee458540",
+      "archive_bytes": 24049,
+      "source_sha256": "3dd91b842bdc22d4399dcc59dd538a08f2a6802cc6c4103e9816688f6337f190",
+      "payload_sha256": "3dd91b842bdc22d4399dcc59dd538a08f2a6802cc6c4103e9816688f6337f190",
+      "source_bytes": 1814818,
+      "payload_bytes": 1814818,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "23d68f99ebdb9d4a9a741611d7fbd5af6a43c013",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/supported-inverse-resources-20261208/report.json",
+      "archive": "results/supported-inverse-resources-20261208/report.json.gz",
+      "archive_sha256": "5b72ffc1e92fba5eaa502b55b6e32756c67e7e9679601f0eda56aea2c3663373",
+      "archive_bytes": 898,
+      "source_sha256": "bb38cb50cd5830971bb08e149d0e60a24ddbe214a07a8d404084b0d9a3e3cbbe",
+      "payload_sha256": "bb38cb50cd5830971bb08e149d0e60a24ddbe214a07a8d404084b0d9a3e3cbbe",
+      "source_bytes": 7203,
+      "payload_bytes": 7203,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/supported-inverse-screen-20261208/report.json",
+      "archive": "results/supported-inverse-screen-20261208/report.json.gz",
+      "archive_sha256": "c56fc85c6aedbd77eacd1be9cdf440ed63356e4d4e3e42b66fbe8f6b2c0194e9",
+      "archive_bytes": 3369,
+      "source_sha256": "0d89589a7804f80572c2061858466e97c8e54875ffe889ab120d332db4850d0e",
+      "payload_sha256": "0d89589a7804f80572c2061858466e97c8e54875ffe889ab120d332db4850d0e",
+      "source_bytes": 156868,
+      "payload_bytes": 156868,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "05c169ef8c6840c3d4e4ab55b3df509f4a851a29",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
