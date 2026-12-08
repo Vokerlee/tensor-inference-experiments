@@ -9,6 +9,7 @@ import json
 import numpy as np
 
 from audit_bf16_control_headers import audit as audit_real
+from audit_coherent46_headers import audit as audit_complex
 from compare_bf16_resource_controls import compare
 from convolution_residency import Context, LAYOUTS, events
 from statistical_jsonl import lines
@@ -19,6 +20,12 @@ CASES = {
     "int8-quadratic-f4": "quadratic49",
     "raw-scale-isolated-weight-fixed1": "f2-local",
     "bf16-f4": "bf16-f4",
+    "coherent46-packed-fp32": "complex46",
+    "coherent46-packed-fp16": "complex46",
+    "coherent46-packed-bf16": "complex46",
+    "quadratic-fp32-column": "quadratic49",
+    "quadratic-fp16-column": "quadratic49",
+    "quadratic-bf16-column": "quadratic49",
 }
 
 
@@ -34,11 +41,14 @@ def read_campaign(path, labels):
         report = json.load(stream)
     if not labels or len(set(labels)) != len(labels) or not set(labels) <= CASES.keys():
         raise ValueError("unique declared comparison cases required")
-    audited = (
-        compare(path)
-        if "raw-scale-isolated-weight-fixed1" in labels
-        else audit_real(path)
-    )
+    if "raw-scale-isolated-weight-fixed1" in labels:
+        audited = compare(path)["summary"]
+    else:
+        audited = {}
+        if any(CASES[label] == "complex46" for label in labels):
+            audited.update(audit_complex(path)["cases"])
+        if any(CASES[label] != "complex46" for label in labels):
+            audited.update(audit_real(path)["cases"])
     cases = {c["case"]: c for c in report["cases"]}
     if not set(labels) <= cases.keys():
         raise ValueError("requested cases missing from campaign")
@@ -125,11 +135,7 @@ def read_campaign(path, labels):
                 1,
                 "lru",
             )
-            baseline = (
-                audited["summary"][label]["layers"][layer]
-                if "summary" in audited
-                else audited["cases"][label]["layers"][layer]
-            )
+            baseline = audited[label]["layers"][layer]
             for key, old in (
                 ("array_vectors", "array_vectors"),
                 ("valid_macs", "valid_macs"),
