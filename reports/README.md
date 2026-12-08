@@ -82,3 +82,5 @@
 - [Executed joint-budget cohorts](2026-12-08-joint-cohort-execution.md): complete current decoder forwards for global, whole-column and single-row inverse layouts, matched queue/register budgets, exact canonical activation rows and finite service at admitted cohorts.
 
 - [First-write coordinate control](2026-12-08-first-write-control.md):144 frozen typed-state word checks and three current-header service witnesses, paying zero normalization, control ownership and predicates; a narrower dedicated zero unit can worsen the update schedule.
+
+- [Equal-code complex reconstruction](2026-12-08-coherent-equality.md): exact current decoder outputs with2.69% fewer array vectors; the fixed difference control matches the savings without the detector and lowers pixel error in this run.
