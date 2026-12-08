@@ -1,0 +1,737 @@
+{
+  "status": "complete",
+  "historical_source_hash_checks": [
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "bf16_winograd_receiver.py",
+      "sha256": "dfedddf967f9b7c4fd212fc553a1738e2864c6a1f46300d81fc4b7dbf807b763"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "block_scale_formats.py",
+      "sha256": "e09926e2c2a0e092bf2fe580a889fe648b29f3692077d0204f1a77d1aeb2394e"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "coherent46_receiver.py",
+      "sha256": "70fb0fa28877d33f62304aadebc89cded58291be7e1d097301b348977190681f"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "coherent_pair_quantization.py",
+      "sha256": "b91989e8415c9c51228b98cca0353d43c187fb30fd0c76d2d047141529f18563"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "coherent_row_reconstruction.py",
+      "sha256": "17602f65559070b2a4b8bd5bb170a8d58b88341d24357edf6cc35f5fc3515e2e"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "complex_winograd.py",
+      "sha256": "fd31028f9d744ff80e345168154c348b22da828a0ecedc0bbe1576ef9c4618f7"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "coordinate_state.py",
+      "sha256": "3815b97b68d2df487a190a64b0e15c0910afcdd027ff6b9c387cf96226a58689"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "exact_dyadic_packing.py",
+      "sha256": "97f2f74de9a5df15b860b089df9b97d919d085dddaa533cd24ec6eebf5315e20"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "integer_winograd.py",
+      "sha256": "928016bd6d3388c0b32dfc03ad85827e0975e02c75e40bc3e382b413a6f16a23"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "linear_error_sketch.py",
+      "sha256": "e0a787b4d51f051abe2c6cb878a35a5b3d93ac475f10f0317acaabf726175be5"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "numpy_archive_prefix.py",
+      "sha256": "9751b60ffa65ea7bf8a6d66a47f5791b0404c6efcf320cd947b519f7dba398d7"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "one_sided_post_precision.py",
+      "sha256": "9544a4cf62f2644a0c2c65f786081728c668e85d49d87653c02fa81c047c47af"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "ordered_column_inverse.py",
+      "sha256": "f54cee02cfc066646d6c94e0f9f97c213fbd5ac5dbf0869aabfde6650936b17d"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "packed_complex_inverse.py",
+      "sha256": "f3f436239cbb470666355ed84b04f2b6682fa029e660bf98863b087a0ee7a4d5"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "packed_complex_products.py",
+      "sha256": "a934d2d5bdc4e3e0588f6d7bbb16fee6b006d6482daca63b61978077e0e536bc"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "plane_encoding.py",
+      "sha256": "3d0bff5d735a1ec2669bd4d724d7d07b7244853492d312342b353d3f5fa97922"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "post_control_batch_dots.py",
+      "sha256": "73d2aecb3fc11131c1ee981bbeacc9a52854ada7ecc15a440c29e31c3e3f624e"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "producer_batch_dots.py",
+      "sha256": "25473671d03037c56abebbbd05336a970c32a4139c1f16776e279775e0351eed"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "producer_batch_receiver.py",
+      "sha256": "6234d37d222c56b3bc3db0822c675e3bcffd15c01954f3884eae300eb87b5bdc"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "producer_exact_winograd.py",
+      "sha256": "81a5b48c1ff945fe94f7086aecc1a3b82fbfddcb9ee62302af511f70c6d860ca"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "producer_grid.py",
+      "sha256": "2471bd5db01b3698c7e2df6c918a7b528ab7d62e9d306f6d50c87eae9607aa16"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "producer_grid_stripes.py",
+      "sha256": "5875cd89ba41119ff09690ddc7fb67d1acc1e5cbdcff7c2c7ce09b38b706c989"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "producer_grid_winograd.py",
+      "sha256": "142c4e439799a705c33ae87e0160df43be8df4ccfafd72c6595fc736c2641ad2"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "source_row_identity.py",
+      "sha256": "2a23f84a012352e9dd28f8ace97efe852d091c34976e4854e3ac952a502b40ec"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_column_scatter.py",
+      "sha256": "30ed8554f29958fa3301222a286c8d3eeb6087b41d0374c5034c4d3687e48f65"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_error_observer.py",
+      "sha256": "548f2178f8cb6f815b0f07d00124547dfa9705f180625c221574136b2808dbb3"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_input_encoding.py",
+      "sha256": "cdafb5db80612ee226c8c02dacfc47d9ee1cb3169b40e73f6c399ab73956c27b"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_mapping.py",
+      "sha256": "26767981bd3375786eb224d3bb0a6ae9e5e6c236f2e736ea7577e08109173bb9"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_one_axis.py",
+      "sha256": "b3661010301aae4abb3b46d26ab1e47febab98a5c7951850625b458254924986"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_precision_control.py",
+      "sha256": "01cfbd176b1caf47d86c9148dae3702d41c604e4333a6c9e5d4eae0fa84aeed6"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_reference.py",
+      "sha256": "c4f0c51e5610240536c1409df6acf758d656164073c01057975761f1d1958f27"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_rounding.py",
+      "sha256": "8f41d22a53e0743f2b615a25b4ceb87a6f989451313459e7f15ffff18eecf36a"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_shift_rounding.py",
+      "sha256": "a9e588ea7128d92ee18168a95dfe2e1173868762561dbd84dee50befd09f6dea"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_streaming.py",
+      "sha256": "ba8bb5f69c06444bd5d31dfc864ce202e40c0b4ecbe3f7ab4a894b2ecc0f97d7"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_support.py",
+      "sha256": "f1d7659efca0e5ad1df4102240c6ee658cd6d53c41f76feb124e6e5b1820eddc"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "zero_product_rows.py",
+      "sha256": "caf5f897281ec9192bbb4fa4ca6ef220733824b6de6a126b495b124de4d6e4d6"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "bf16_winograd_receiver.py",
+      "sha256": "dfedddf967f9b7c4fd212fc553a1738e2864c6a1f46300d81fc4b7dbf807b763"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "block_scale_formats.py",
+      "sha256": "e09926e2c2a0e092bf2fe580a889fe648b29f3692077d0204f1a77d1aeb2394e"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "coherent46_receiver.py",
+      "sha256": "70fb0fa28877d33f62304aadebc89cded58291be7e1d097301b348977190681f"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "coherent_pair_quantization.py",
+      "sha256": "b91989e8415c9c51228b98cca0353d43c187fb30fd0c76d2d047141529f18563"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "coherent_row_reconstruction.py",
+      "sha256": "17602f65559070b2a4b8bd5bb170a8d58b88341d24357edf6cc35f5fc3515e2e"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "complex_winograd.py",
+      "sha256": "fd31028f9d744ff80e345168154c348b22da828a0ecedc0bbe1576ef9c4618f7"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "coordinate_state.py",
+      "sha256": "3815b97b68d2df487a190a64b0e15c0910afcdd027ff6b9c387cf96226a58689"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "exact_dyadic_packing.py",
+      "sha256": "97f2f74de9a5df15b860b089df9b97d919d085dddaa533cd24ec6eebf5315e20"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "integer_winograd.py",
+      "sha256": "928016bd6d3388c0b32dfc03ad85827e0975e02c75e40bc3e382b413a6f16a23"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "linear_error_sketch.py",
+      "sha256": "e0a787b4d51f051abe2c6cb878a35a5b3d93ac475f10f0317acaabf726175be5"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "numpy_archive_prefix.py",
+      "sha256": "9751b60ffa65ea7bf8a6d66a47f5791b0404c6efcf320cd947b519f7dba398d7"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "one_sided_post_precision.py",
+      "sha256": "9544a4cf62f2644a0c2c65f786081728c668e85d49d87653c02fa81c047c47af"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "ordered_column_inverse.py",
+      "sha256": "f54cee02cfc066646d6c94e0f9f97c213fbd5ac5dbf0869aabfde6650936b17d"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "packed_complex_inverse.py",
+      "sha256": "f3f436239cbb470666355ed84b04f2b6682fa029e660bf98863b087a0ee7a4d5"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "packed_complex_products.py",
+      "sha256": "a934d2d5bdc4e3e0588f6d7bbb16fee6b006d6482daca63b61978077e0e536bc"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "plane_encoding.py",
+      "sha256": "3d0bff5d735a1ec2669bd4d724d7d07b7244853492d312342b353d3f5fa97922"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "post_control_batch_dots.py",
+      "sha256": "73d2aecb3fc11131c1ee981bbeacc9a52854ada7ecc15a440c29e31c3e3f624e"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "producer_batch_dots.py",
+      "sha256": "25473671d03037c56abebbbd05336a970c32a4139c1f16776e279775e0351eed"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "producer_batch_receiver.py",
+      "sha256": "6234d37d222c56b3bc3db0822c675e3bcffd15c01954f3884eae300eb87b5bdc"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "producer_exact_winograd.py",
+      "sha256": "81a5b48c1ff945fe94f7086aecc1a3b82fbfddcb9ee62302af511f70c6d860ca"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "producer_grid.py",
+      "sha256": "2471bd5db01b3698c7e2df6c918a7b528ab7d62e9d306f6d50c87eae9607aa16"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "producer_grid_stripes.py",
+      "sha256": "5875cd89ba41119ff09690ddc7fb67d1acc1e5cbdcff7c2c7ce09b38b706c989"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "producer_grid_winograd.py",
+      "sha256": "142c4e439799a705c33ae87e0160df43be8df4ccfafd72c6595fc736c2641ad2"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "source_row_identity.py",
+      "sha256": "2a23f84a012352e9dd28f8ace97efe852d091c34976e4854e3ac952a502b40ec"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_column_scatter.py",
+      "sha256": "30ed8554f29958fa3301222a286c8d3eeb6087b41d0374c5034c4d3687e48f65"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_error_observer.py",
+      "sha256": "548f2178f8cb6f815b0f07d00124547dfa9705f180625c221574136b2808dbb3"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_input_encoding.py",
+      "sha256": "cdafb5db80612ee226c8c02dacfc47d9ee1cb3169b40e73f6c399ab73956c27b"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_mapping.py",
+      "sha256": "26767981bd3375786eb224d3bb0a6ae9e5e6c236f2e736ea7577e08109173bb9"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_one_axis.py",
+      "sha256": "b3661010301aae4abb3b46d26ab1e47febab98a5c7951850625b458254924986"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_precision_control.py",
+      "sha256": "01cfbd176b1caf47d86c9148dae3702d41c604e4333a6c9e5d4eae0fa84aeed6"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_reference.py",
+      "sha256": "c4f0c51e5610240536c1409df6acf758d656164073c01057975761f1d1958f27"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_rounding.py",
+      "sha256": "8f41d22a53e0743f2b615a25b4ceb87a6f989451313459e7f15ffff18eecf36a"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_shift_rounding.py",
+      "sha256": "a9e588ea7128d92ee18168a95dfe2e1173868762561dbd84dee50befd09f6dea"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_streaming.py",
+      "sha256": "ba8bb5f69c06444bd5d31dfc864ce202e40c0b4ecbe3f7ab4a894b2ecc0f97d7"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_support.py",
+      "sha256": "f1d7659efca0e5ad1df4102240c6ee658cd6d53c41f76feb124e6e5b1820eddc"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "zero_product_rows.py",
+      "sha256": "caf5f897281ec9192bbb4fa4ca6ef220733824b6de6a126b495b124de4d6e4d6"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "bf16_winograd_receiver.py",
+      "sha256": "dfedddf967f9b7c4fd212fc553a1738e2864c6a1f46300d81fc4b7dbf807b763"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "block_scale_formats.py",
+      "sha256": "e09926e2c2a0e092bf2fe580a889fe648b29f3692077d0204f1a77d1aeb2394e"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "coherent46_receiver.py",
+      "sha256": "70fb0fa28877d33f62304aadebc89cded58291be7e1d097301b348977190681f"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "coherent_pair_quantization.py",
+      "sha256": "b91989e8415c9c51228b98cca0353d43c187fb30fd0c76d2d047141529f18563"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "coherent_row_reconstruction.py",
+      "sha256": "17602f65559070b2a4b8bd5bb170a8d58b88341d24357edf6cc35f5fc3515e2e"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "complex_winograd.py",
+      "sha256": "fd31028f9d744ff80e345168154c348b22da828a0ecedc0bbe1576ef9c4618f7"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "coordinate_state.py",
+      "sha256": "3815b97b68d2df487a190a64b0e15c0910afcdd027ff6b9c387cf96226a58689"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "exact_dyadic_packing.py",
+      "sha256": "97f2f74de9a5df15b860b089df9b97d919d085dddaa533cd24ec6eebf5315e20"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "integer_winograd.py",
+      "sha256": "928016bd6d3388c0b32dfc03ad85827e0975e02c75e40bc3e382b413a6f16a23"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "linear_error_sketch.py",
+      "sha256": "e0a787b4d51f051abe2c6cb878a35a5b3d93ac475f10f0317acaabf726175be5"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "numpy_archive_prefix.py",
+      "sha256": "9751b60ffa65ea7bf8a6d66a47f5791b0404c6efcf320cd947b519f7dba398d7"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "one_sided_post_precision.py",
+      "sha256": "9544a4cf62f2644a0c2c65f786081728c668e85d49d87653c02fa81c047c47af"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "ordered_column_inverse.py",
+      "sha256": "f54cee02cfc066646d6c94e0f9f97c213fbd5ac5dbf0869aabfde6650936b17d"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "packed_complex_inverse.py",
+      "sha256": "f3f436239cbb470666355ed84b04f2b6682fa029e660bf98863b087a0ee7a4d5"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "packed_complex_products.py",
+      "sha256": "a934d2d5bdc4e3e0588f6d7bbb16fee6b006d6482daca63b61978077e0e536bc"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "plane_encoding.py",
+      "sha256": "3d0bff5d735a1ec2669bd4d724d7d07b7244853492d312342b353d3f5fa97922"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "post_control_batch_dots.py",
+      "sha256": "73d2aecb3fc11131c1ee981bbeacc9a52854ada7ecc15a440c29e31c3e3f624e"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "producer_batch_dots.py",
+      "sha256": "25473671d03037c56abebbbd05336a970c32a4139c1f16776e279775e0351eed"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "producer_batch_receiver.py",
+      "sha256": "6234d37d222c56b3bc3db0822c675e3bcffd15c01954f3884eae300eb87b5bdc"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "producer_exact_winograd.py",
+      "sha256": "81a5b48c1ff945fe94f7086aecc1a3b82fbfddcb9ee62302af511f70c6d860ca"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "producer_grid.py",
+      "sha256": "2471bd5db01b3698c7e2df6c918a7b528ab7d62e9d306f6d50c87eae9607aa16"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "producer_grid_stripes.py",
+      "sha256": "5875cd89ba41119ff09690ddc7fb67d1acc1e5cbdcff7c2c7ce09b38b706c989"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "producer_grid_winograd.py",
+      "sha256": "142c4e439799a705c33ae87e0160df43be8df4ccfafd72c6595fc736c2641ad2"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "source_row_identity.py",
+      "sha256": "2a23f84a012352e9dd28f8ace97efe852d091c34976e4854e3ac952a502b40ec"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_column_scatter.py",
+      "sha256": "30ed8554f29958fa3301222a286c8d3eeb6087b41d0374c5034c4d3687e48f65"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_error_observer.py",
+      "sha256": "548f2178f8cb6f815b0f07d00124547dfa9705f180625c221574136b2808dbb3"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_input_encoding.py",
+      "sha256": "cdafb5db80612ee226c8c02dacfc47d9ee1cb3169b40e73f6c399ab73956c27b"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_mapping.py",
+      "sha256": "26767981bd3375786eb224d3bb0a6ae9e5e6c236f2e736ea7577e08109173bb9"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_one_axis.py",
+      "sha256": "b3661010301aae4abb3b46d26ab1e47febab98a5c7951850625b458254924986"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_precision_control.py",
+      "sha256": "01cfbd176b1caf47d86c9148dae3702d41c604e4333a6c9e5d4eae0fa84aeed6"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_reference.py",
+      "sha256": "c4f0c51e5610240536c1409df6acf758d656164073c01057975761f1d1958f27"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_rounding.py",
+      "sha256": "8f41d22a53e0743f2b615a25b4ceb87a6f989451313459e7f15ffff18eecf36a"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_shift_rounding.py",
+      "sha256": "a9e588ea7128d92ee18168a95dfe2e1173868762561dbd84dee50befd09f6dea"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_streaming.py",
+      "sha256": "ba8bb5f69c06444bd5d31dfc864ce202e40c0b4ecbe3f7ab4a894b2ecc0f97d7"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_support.py",
+      "sha256": "f1d7659efca0e5ad1df4102240c6ee658cd6d53c41f76feb124e6e5b1820eddc"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "zero_product_rows.py",
+      "sha256": "caf5f897281ec9192bbb4fa4ca6ef220733824b6de6a126b495b124de4d6e4d6"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "numpy_archive_prefix.py",
+      "sha256": "9751b60ffa65ea7bf8a6d66a47f5791b0404c6efcf320cd947b519f7dba398d7"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "one_sided_post_precision.py",
+      "sha256": "9544a4cf62f2644a0c2c65f786081728c668e85d49d87653c02fa81c047c47af"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_precision_control.py",
+      "sha256": "01cfbd176b1caf47d86c9148dae3702d41c604e4333a6c9e5d4eae0fa84aeed6"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "numpy_archive_prefix.py",
+      "sha256": "9751b60ffa65ea7bf8a6d66a47f5791b0404c6efcf320cd947b519f7dba398d7"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "one_sided_post_precision.py",
+      "sha256": "9544a4cf62f2644a0c2c65f786081728c668e85d49d87653c02fa81c047c47af"
+    },
+    {
+      "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+      "file": "winograd_precision_control.py",
+      "sha256": "01cfbd176b1caf47d86c9148dae3702d41c604e4333a6c9e5d4eae0fa84aeed6"
+    }
+  ],
+  "supplementary_prototypes": [
+    {
+      "file": "source/encoded-row-delta-gate-private-20261208.py",
+      "sha256": "688849ac5d14cc5e173765d0af582696bf58c356f8b634e57c2c2e465378bfcb",
+      "hash_recorded_before_execution": true
+    },
+    {
+      "file": "source/all-coordinate-delta-gate-private-20261208.py",
+      "sha256": "9be47511933f0fe6937316a9720352181d0fcbab0a3766b48d958270926699e6",
+      "hash_recorded_before_execution": true
+    },
+    {
+      "file": "source/encoded-delta-zero-audit-private-20261208.py",
+      "sha256": "1491ebd5bda754176cb665af0f8c8a5eda9e8ff39de6977fe33a32271e05f59f",
+      "hash_recorded_before_execution": true
+    },
+    {
+      "file": "source/contiguous-direct-delta-private-20261208.py",
+      "sha256": "f2afc4c153d991fdff748e40bec18b228f280f31efba0ef02be1c2964c6adca6",
+      "hash_recorded_before_execution": true
+    },
+    {
+      "file": "source/contiguous-direct-delta-v2-private-20261208.py",
+      "sha256": "41f79474131a857c063294a001eb7e1df9893c9c597d1bdb2e8d989db99bf9b1",
+      "hash_recorded_before_execution": true
+    }
+  ],
+  "resources": [
+    {
+      "job": "encoded-row-delta-gate-private-20261208",
+      "peak_bytes": 294785024,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "all-coordinate-delta-gate-private-20261208",
+      "peak_bytes": 356392960,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "encoded-delta-zero-audit-private-20261208",
+      "peak_bytes": 45608960,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "contiguous-direct-delta-private-20261208",
+      "peak_bytes": 340004864,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "contiguous-direct-delta-v2-private-20261208",
+      "peak_bytes": 343633920,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    }
+  ],
+  "independent_final_mode_recount": {
+    "baseline": 2400000,
+    "candidate": 2183808,
+    "repeat": 4324,
+    "delta": 3246
+  },
+  "families": 900,
+  "synthetic_current_scale_prefix_checks": 60,
+  "limitations": [
+    "F4 capture rows are evenly sampled tiles, not proven raster-neighbor episodes. Contiguous direct control uses true4x4 local output neighbors within saved6x6 patches, with a different direct quantized operator.",
+    "Initial direct projection omits signed-repeat reuse. Final v2 baseline includes it;4324repeats are baseline savings, not novel differential gains. Both use3bitmodes;216192byte increment is beyond that control.",
+    "Source-only counts and one indexing check peroperator; no real-weight prefix receiver, fullnetwork execution, finite pipeline or energy measurement. All recorded capacity and mathematical exactness conditions require the stated contract."
+  ],
+  "minimal_baseline_mode_repricing": {
+    "rationale": "Every nonzero nonrepeat source row in this current-amax direct quantizer is RAW8; RAW4/6 are unused. A specialized ZERO/RAW8/REPEAT+/REPEAT- baseline uses2bits, candidate adds DELTA4/6 and uses3bits. Generic v2 reserves3bits onboth sides; retain its raw record unchanged.",
+    "families": 900,
+    "baseline_mode_bytes": 3600,
+    "candidate_mode_bytes": 5400,
+    "baseline_total_bytes": 2403600,
+    "candidate_total_bytes": 2189208,
+    "bytes_saved": 214392,
+    "fraction_saved": 0.0891962056914628
+  }
+}
