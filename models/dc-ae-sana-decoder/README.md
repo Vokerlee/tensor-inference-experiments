@@ -11,6 +11,13 @@ for about40.3% of dense F2 issue geometry despite about25% of dense3x3 MACs;
 uniform per-layer samples and the earlier twelve-layer scope miss this weighting.
 No additional model, capture or output-array archive is introduced.
 
+[Prepared-weight grouping control](../../reports/2026-12-08-isolated-weight-grid.md)
+reduces transformed-weight SSE16.25%/15.51% for row/column by isolating coordinate1
+with an additional scale group. All24 unique weight tensors are retained in the
+statistics. This is a standard finer-granularity control, not a new quantizer;
+the existing receiver rejects unequal weight scales and no output-quality gain
+is inferred from weight SSE alone.
+
 [Executed isolated-coordinate inverse schedules](../../reports/2026-12-08-isolated-axis-inverse.md)
 cover both axes on48 frozen operators and complete128px decoder forwards.
 The seven-plane R4 hybrid improves native-crop fidelity versus the earlier R4
