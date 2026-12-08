@@ -88,3 +88,7 @@
 - [Live affine source ranges](2026-12-08-coherent-affine-ranges.md): joint/midpoint/mean
   controls, an explicitly exhaustive arbitrary-scale oracle and a negative
   optimistic one-bit screen; source error improvement without a traffic claim.
+
+- [Packed complex products and common budgets](2026-12-08-packed-complex-products.md):
+  exact native two-dot control, complete source-derived inventories, increased
+  valid arithmetic and a conditional energy boundary without a new full-forward claim.
