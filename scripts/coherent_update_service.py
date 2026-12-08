@@ -4,7 +4,7 @@ Slots are abstract opportunities, not target clocks. A descriptor front end
 offers one real or synthesized-zero packet per slot. Every nonzero packet
 pays a fixed128-FP32 return. The declared scheduler executes at most one
 dependent stage per packet per slot, oldest-ready first, with finite buffers.
-Independent1R1W ports permit same-slot forwarding of newly written prefixes
+Independent1R1W ports permit same-slot forwarding of prefixes, state words
 and readiness tags. Arithmetic operations have unit stage latency; this is a
 declared scheduling witness, not a reconstruction of an unspecified VPU.
 """
@@ -228,7 +228,7 @@ def simulate(groups, outputs, format, contract=Contract(), *, trace=False):
                     operations=operations,
                     incoming=None
                     if incoming is None
-                    else incoming.owner + (incoming.phase,),
+                    else (incoming.group, incoming.orbit, incoming.phase, incoming.row),
                     occupancy=len(queue),
                 )
             )

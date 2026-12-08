@@ -62,11 +62,15 @@ def test_trace_respects_capacity_dependencies_and_recurrence(shared):
     result = simulate(program(rows=4, groups=3), 128, "fp16", contract, trace=True)
     prefix, locks, versions, last = {}, {}, Counter(), {}
     real_completed = set()
+    arrived = set()
     for frame in result["trace"]:
         resources = Counter()
         assert frame["occupancy"] <= contract.queue_packets
         for g, orbit, phase, row, stage in frame["operations"]:
             key, owner = (g, orbit, phase, row), (g, orbit, row)
+            assert key in arrived, (
+                "a packet stage cannot execute before its descriptor arrives"
+            )
             assert last.get(key, -1) < frame["slot"]
             last[key] = frame["slot"]
             if stage.startswith("save-"):
@@ -102,6 +106,10 @@ def test_trace_respects_capacity_dependencies_and_recurrence(shared):
                 ] += 1
                 if stage == "real":
                     real_completed.add(owner)
+        if frame["incoming"] is not None:
+            key = tuple(frame["incoming"])
+            assert key not in arrived
+            arrived.add(key)
         assert resources["arithmetic"] <= 2
         assert resources["conversion"] <= (0 if shared else 1)
         assert all(
