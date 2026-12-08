@@ -18,13 +18,13 @@ from array_evidence_audit import array_identity, digest
 from axis_scaled_scatter import AxisScaledScatter
 from experiment_evidence import save_report, source_provenance
 from frozen_spatial_inputs import operators
-from inverse_axis_scale_sharing import shared, select
+from inverse_axis_scale_sharing import shared, select, orient
 from one_sided_post_precision import full_signed_dot
 from probe_raw_winograd_frontends import SOURCES
 from probe_spatial_digit_quality import error_record
 from raw_winograd_frontends import transform
 from winograd_column_scatter import ColumnScatter, assemble_tiles
-from winograd_precision_control import Encoding, coefficients
+from winograd_precision_control import coefficients
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = (
@@ -36,18 +36,6 @@ CASES = (
     "range2.0",
     "range4.0",
 )
-
-
-def orient(encoding, axis):
-    if axis == "column":
-        return encoding
-
-    def transpose(value):
-        return np.ascontiguousarray(
-            value.reshape(4, 4, *value.shape[1:]).swapaxes(0, 1).reshape(value.shape)
-        )
-
-    return Encoding(transpose(encoding.codes), transpose(encoding.steps))
 
 
 def replay(
