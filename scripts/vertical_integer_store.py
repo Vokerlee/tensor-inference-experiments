@@ -40,6 +40,7 @@ class Packed:
         self.live = self.peak = self.read_bytes = self.write_bytes = 0
         self.reads = self.writes = 0
         self.modes = [0] * 4
+        self.read_modes = [0] * 4
         self.offset_table_bytes = 2 * windows * 4
 
     def read(self, plane, window):
@@ -48,6 +49,7 @@ class Packed:
             raise ValueError("integer state was not initialized")
         self.reads += 1
         self.read_bytes += len(packet)
+        self.read_modes[packet[0]] += 1
         return decode(packet)
 
     def write(self, plane, window, value):
@@ -76,6 +78,7 @@ class Packed:
             packet_read_bytes=self.read_bytes,
             packet_write_bytes=self.write_bytes,
             write_modes=self.modes,
+            read_modes=self.read_modes,
             peak_payload_bytes=self.peak,
             offset_table_bytes=self.offset_table_bytes,
             peak_logical_bytes=self.peak + self.offset_table_bytes,
