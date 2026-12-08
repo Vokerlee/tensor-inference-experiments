@@ -50,7 +50,15 @@ def orient(encoding, axis):
     return Encoding(transpose(encoding.codes), transpose(encoding.steps))
 
 
-def replay(patches, weight, bias, previous, *, axis="column"):
+def replay(
+    patches,
+    weight,
+    bias,
+    previous,
+    *,
+    axis="column",
+    receiver_factory=AxisScaledScatter,
+):
     if axis not in ("column", "row"):
         raise ValueError("a fixed row/column axis is required")
     names = tuple(name.replace("column", axis) for name in CASES)
@@ -63,7 +71,7 @@ def replay(patches, weight, bias, previous, *, axis="column"):
     groups = (c + 255) // 256
     receivers = {
         name: [
-            AxisScaledScatter(groups=groups, windows=m, outputs=min(128, n - start))
+            receiver_factory(groups=groups, windows=m, outputs=min(128, n - start))
             for start in range(0, n, 128)
         ]
         for name in names
