@@ -1,0 +1,151 @@
+{
+  "status": "complete",
+  "historical_source_hash_checks": [
+    {
+      "commit": "e9ac56a48f07405663007fe599536c930cc81746",
+      "file": "profile_spatial_source_envelopes.py",
+      "sha256": "6a1df579052256415df56726c8f1432609fa030f4e29994d730f5526b97cf0bc"
+    },
+    {
+      "commit": "e9ac56a48f07405663007fe599536c930cc81746",
+      "file": "spatial_work_envelope.py",
+      "sha256": "3bb215e08d77144be06d63c575e506fd4c9c8d95f4f9ee77ba366fbc0c6e7f2b"
+    },
+    {
+      "commit": "e9ac56a48f07405663007fe599536c930cc81746",
+      "file": "profile_spatial_receiver_resources.py",
+      "sha256": "c4a6e88ddef658b1c5744bfdb65c581eb1106c1a95ca5341b5ab58e2001291cc"
+    },
+    {
+      "commit": "e9ac56a48f07405663007fe599536c930cc81746",
+      "file": "spatial_inverse_program.py",
+      "sha256": "d0775a6b0c2ced4356a9d9d936080aeaea3e9955e2bfd4649fc35a5154e0daa7"
+    },
+    {
+      "commit": "e9ac56a48f07405663007fe599536c930cc81746",
+      "file": "profile_spatial_source_packets.py",
+      "sha256": "8f93911dc286edb511aa7386bb39da37aa5dd77a055c7b25b4a85016af706f2a"
+    },
+    {
+      "commit": "e9ac56a48f07405663007fe599536c930cc81746",
+      "file": "spatial_source_packet.py",
+      "sha256": "38e02b8ddcef00a3170f36b10ed32731431aab82db3eb2f1b0f11db0add42c4f"
+    },
+    {
+      "commit": "e9ac56a48f07405663007fe599536c930cc81746",
+      "file": "replay_spatial_joint_thresholds.py",
+      "sha256": "f8326f8b3ad6d4be88ad1c286e4b95765d7e056f553df961d045148b4bb745b1"
+    },
+    {
+      "commit": "e9ac56a48f07405663007fe599536c930cc81746",
+      "file": "spatial_joint_thresholds.py",
+      "sha256": "c22b818a7b1e9d012c6534aebff4f4d3ef977bb3b9fb3c149d3a3feba0e3fc6f"
+    },
+    {
+      "commit": "e9ac56a48f07405663007fe599536c930cc81746",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "e9ac56a48f07405663007fe599536c930cc81746",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "d1c7bd717525b0c49debc372f397e316bdf4c960",
+      "file": "audit_spatial_source_envelopes.py",
+      "sha256": "002831b1fcdd6fd5260132df33d4a38d40f5bacb0f96491832e7a538696c1cb1"
+    },
+    {
+      "commit": "d1c7bd717525b0c49debc372f397e316bdf4c960",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "d1c7bd717525b0c49debc372f397e316bdf4c960",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "d1c7bd717525b0c49debc372f397e316bdf4c960",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "d1c7bd717525b0c49debc372f397e316bdf4c960",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    }
+  ],
+  "resources": [
+    {
+      "job": "spatial-source-envelopes-20261208",
+      "peak_bytes": 384077824,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "spatial-source-envelopes-audit-20261208",
+      "peak_bytes": 320540672,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "spatial-source-envelopes-summary-20261208",
+      "peak_bytes": 79585280,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    }
+  ],
+  "tests": {
+    "passed": 29,
+    "job": "spatial-source-envelope-tests-v3-20261208",
+    "peak_bytes": 67309568,
+    "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+    "mutation_rejections": 7
+  },
+  "prototype": {
+    "file": "source/summarize-spatial-source-envelopes-20261208.py",
+    "sha256": "1a7adc9a0b3bf2cd6b7c83bd6c30eb7e3d527e3959d9a0509e98b226abcdbd35"
+  },
+  "parent": {
+    "path": "reports/statistics/2026-12-04-spatial-joint-modes/spatial-joint-p1536-200-20261204/report.json.gz",
+    "sha256": "d2d2296833ce717cffcffae3c2466d7042404dbcf87e9b9ba6c438522c66f69f"
+  },
+  "scope": [
+    "Ideal maxima of independent work demands, not causal schedules, actual chip cycles, energy, speedup bounds or whole-model latency. Fill/drain, weight setup, readiness, buffers and contention are omitted.",
+    "Source bandwidths256/512/1024B per abstract opportunity are explicit alternatives, separate from the fixed256B matrix input and128-FP32 result interfaces. No actual general-memory bus is inferred.",
+    "FP32/BF16 source formats are hypothetical placements on the saved FP32 trajectories, not a new BF16 numerical run. Prepared mixed packet bytes are derived from saved modes, not re-encoded hidden activations; encoding/prepass costs are outside that source scenario.",
+    "Complete partial/bias service is one declared pipeline opportunity; inverse either shares that resource or has1/2/4 dedicated vector lanes. Query units price complete price predicates, not one scalar comparator or a free circuit.",
+    "Query work reuses the already validated causal-last hint; current prices only determine offline replay work. Modes, outputs and model weights do not change. Source observation, boundaries, transform/codec service and physical controller implementation remain additional.",
+    "Only the selected18 output projections are covered. All K/N tails and dense final writes are paid. Counts and inherited task metrics do not establish energy, population quality or speed superiority."
+  ],
+  "checked_calls": 14400,
+  "checked_scenarios": 1440,
+  "exact_source_commits": {
+    "spatial-source-envelopes-20261208": "e9ac56a48f07405663007fe599536c930cc81746",
+    "spatial-source-envelopes-audit-20261208": "d1c7bd717525b0c49debc372f397e316bdf4c960",
+    "spatial-source-envelopes-summary-20261208": "d1c7bd717525b0c49debc372f397e316bdf4c960"
+  },
+  "exclusions": [
+    "Initial focused suite had one incorrect hand-counted packet expectation (9920 instead of9984); the assertion was corrected with its complete header/tile/edge breakdown. Original failed log and source4fd9b017 remain private. No scientific payload was changed."
+  ]
+}
