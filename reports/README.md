@@ -42,3 +42,7 @@
 - [BF16 convolution controls](2026-12-08-bf16-controls.md): common frozen/full
   decoder quality, distinct array/return/weight-program costs, honest retained
   state and sensitivity to weight-transform arithmetic.
+
+- [Current INT8 classic/quadratic F4](2026-12-08-quadratic-f4.md): exact known
+  identity, complete decoder quality, array-versus-weight/scale tradeoffs and
+  the required coherent46-product comparison.
