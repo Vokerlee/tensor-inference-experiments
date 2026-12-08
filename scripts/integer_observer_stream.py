@@ -20,6 +20,7 @@ class Contract:
     lookup_latency: int = 1
     adder_latency: int = 1
     same_tick_forwarding: bool = True
+    early_reuse: bool = False
 
     def __post_init__(self):
         if (
@@ -31,6 +32,7 @@ class Contract:
                 for value in (self.contexts, self.lookup_latency, self.adder_latency)
             )
             or type(self.same_tick_forwarding) is not bool
+            or type(self.early_reuse) is not bool
         ):
             raise ValueError(
                 "power-of-two lanes1..256 and positive bounded service required"
@@ -51,7 +53,7 @@ def reservations(lengths, contract):
         (c.lanes >> level) * (26 + 3 * level) * c.adder_latency
         for level in range(1, depth + 1)
     )
-    return dict(
+    result = dict(
         logical_lookup_contents_bits=c.lanes * 1980,
         joint_table_control_contents_bits=c.lanes * 256 * 26,
         source_code_fixed_slot_bytes=len(lengths) * 256,
@@ -73,6 +75,12 @@ def reservations(lengths, contract):
         summary_write_ports=1,
         summary_write_width_bytes=9,
     )
+    if c.early_reuse:
+        # A reused descriptor no longer identifies older in-flight results.
+        result["early_reuse_group_tag_bits"] = identity * (
+            c.front_latency + c.adder_latency
+        )
+    return result
 
 
 def event_digest(events):
@@ -135,6 +143,10 @@ def schedule(lengths, contract):
         if last:
             complete[group] = written
             remaining -= 1
+            if c.early_reuse:
+                # The next first partial initializes without reading the old
+                # state. Older reads/writes stay ordered in the pipeline.
+                slots[index] = None
         cursor = (index + 1) % c.contexts
         now += 1
     chunks = len(events)

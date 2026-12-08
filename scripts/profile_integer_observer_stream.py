@@ -69,6 +69,7 @@ def main():
             coefficient_fields_equal=True,
         ),
         logical_contents=logical_contents(),
+        early_reuse_controls=True,
         datasets=[],
         scope=[
             "Known exact lookup/remainder and bounded interleaving controls, not a new quantization principle or selected PhD novelty.",
@@ -79,6 +80,8 @@ def main():
             "Source-code, exponent and summary arenas are listed simultaneously as a conservative declared layout, not minimum liveness or joint ARG/RESULT/weight fit.",
             "Service ticks and idle counts belong to this explicit staged graph, not measured/predicted target clocks or full-model speedup. Source word reads here are the only priced memory edge.",
             "Native numerical check uses one old packet witness; no new model inference, task metric, source grid, output tensor or quality claim. Synthetic tail lengths are not new neural-network calls.",
+            "Early context reuse is a separate known stronger control: the next first partial initializes while older operations remain in flight. Extra group-ID pipeline tags are charged and an independent symbolic ownership audit checks every read/write. Conservative reuse waits for the last write.",
+            "Summary slots reserve9B but only contain50 field bits plus padding here; the existing2B exponent sidecar is unchanged and unread. No free exponent fetch/combined-record packing is credited. Initial descriptor setup is outside this prepared-source observer service.",
         ],
     )
     for name, lengths in (
@@ -86,10 +89,10 @@ def main():
         ("tail-controls", [1, 31, 32, 33, 127, 128, 129, 255, 256]),
     ):
         profiles = []
-        for lanes, contexts, latency, forwarding in product(
-            (16, 32, 64, 128), (1, 2, 4, 8, 16), (1, 2, 4), (True, False)
+        for lanes, contexts, latency, forwarding, early_reuse in product(
+            (16, 32, 64, 128), (1, 2, 4, 8, 16), (1, 2, 4), (True, False), (False, True)
         ):
-            c = Contract(lanes, contexts, 1, latency, forwarding)
+            c = Contract(lanes, contexts, 1, latency, forwarding, early_reuse)
             trace = schedule(lengths, c)
             trace.pop("lengths")
             if name == "native":

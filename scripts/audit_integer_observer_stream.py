@@ -89,23 +89,21 @@ def main():
         for trace in dataset["profiles"]:
             c = trace["contract"]
             assert c["lookup_latency"] == 1
-            contracts.add(
-                tuple(
-                    c[key]
-                    for key in (
-                        "lanes",
-                        "contexts",
-                        "adder_latency",
-                        "same_tick_forwarding",
-                    )
-                )
-            )
+            keys = ("lanes", "contexts", "adder_latency", "same_tick_forwarding")
+            if report.get("early_reuse_controls"):
+                keys += ("early_reuse",)
+            contracts.add(tuple(c[key] for key in keys))
             result = audit(trace, lengths)
             events += result["events"]
-        assert contracts == set(
-            product((16, 32, 64, 128), (1, 2, 4, 8, 16), (1, 2, 4), (True, False))
+        dimensions = ((16, 32, 64, 128), (1, 2, 4, 8, 16), (1, 2, 4), (True, False))
+        if report.get("early_reuse_controls"):
+            dimensions += ((False, True),)
+        assert contracts == set(product(*dimensions))
+        assert (
+            len(dataset["profiles"])
+            == len(contracts)
+            == (240 if report.get("early_reuse_controls") else 120)
         )
-        assert len(dataset["profiles"]) == len(contracts) == 120
         checked.append(
             dict(
                 dataset=dataset["name"],
@@ -125,7 +123,7 @@ def main():
             profile=dict(path=str(args.profile), sha256=digest(args.profile)),
             checked_codes=codes.size,
             checked=checked,
-            scope="Independent scalar fields, all group sums, 240 complete clock-step traces/recorded event hashes, resource inventories and coverage. No source encoder, refill/controller/consumer timing or physical area/energy proof.",
+            scope="Independent scalar fields, all group sums, complete clock-step traces/recorded event hashes, symbolic register ownership, resource inventories and coverage. No source encoder, refill/controller/consumer timing or physical area/energy proof.",
         ),
     )
 
