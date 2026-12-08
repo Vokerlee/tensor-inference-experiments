@@ -84,7 +84,9 @@ r-i under unrestricted **real** centers. This optimistic radius has a closed
 scalar expression in the six extrema, checked against independently enumerated
 small-polytope vertices. It ignores integer-center limits and rounding costs.
 With the existing scale alpha, the smallest observed ratio t/(126*alpha) among
-3,584 nonzero-radius rows is0.53950665. A seven-bit version using the same
+3,584 nonzero-radius rows exceeds0.539506. This conservative lower bound
+subtracts a worst-case FP32 signed-sum observer rounding allowance before
+forming the ratio. A seven-bit version using the same
 one-LSB guard rule requires t/(126*alpha)<=62/126, approximately0.4921.
 No evaluated nonconstant row passes, even before integer restrictions and cost.
 The736 zero-radius rows are excluded; their baseline support is already absent.
@@ -126,3 +128,8 @@ exhaustive oracle at2,215,550,976 bytes. All high/hard-limit/OOM events are zero
 Host execution times are not chip timing. Unit coverage includes exhaustive
 small-bound integer feasibility, an independent continuous-radius check, RNE
 parity, native integer restoration and a statistics-only report fixture.
+
+The complete inherited scope plus the26 new cases passes1,504 tests, with two
+existing dependency warnings. [Evidence audit](statistics/2026-12-08-coherent-affine/evidence.json)
+checks all four compressed payloads, nine historical source hashes, three
+supplementary prototype hashes and the rounding-safe precision ceiling.
