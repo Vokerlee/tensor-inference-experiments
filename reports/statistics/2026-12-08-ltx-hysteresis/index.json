@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/ltx-hysteresis-audit-private-20261208/report.json",
+      "archive": "results/ltx-hysteresis-audit-private-20261208/report.json.gz",
+      "archive_sha256": "a530105305b5ad8ab8e01a44215751417cd4c81472a4935ecfdd602982ee9daa",
+      "archive_bytes": 1259,
+      "source_sha256": "cf674940e4caa3a479fa34e989e17d2561f98f2a145ce4125c66e83d5eb7fbad",
+      "payload_sha256": "cf674940e4caa3a479fa34e989e17d2561f98f2a145ce4125c66e83d5eb7fbad",
+      "source_bytes": 4631,
+      "payload_bytes": 4631,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "469ff8bd1a86a1a32ff61d866682cc0e067cb57d",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/ltx-hysteresis-multiwidth-audit-private-20261208/report.json",
+      "archive": "results/ltx-hysteresis-multiwidth-audit-private-20261208/report.json.gz",
+      "archive_sha256": "a6d1d10725846b7452593dad0fbce23c2a99b798dfd66485860e58307f4378e8",
+      "archive_bytes": 1558,
+      "source_sha256": "bc833ebe71886a91dcfb32a54a51a1ccd65522cf1c10d0b7fcd6c96aff22b441",
+      "payload_sha256": "bc833ebe71886a91dcfb32a54a51a1ccd65522cf1c10d0b7fcd6c96aff22b441",
+      "source_bytes": 6154,
+      "payload_bytes": 6154,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "469ff8bd1a86a1a32ff61d866682cc0e067cb57d",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/ltx-hysteresis-private-20261208/report.json",
+      "archive": "results/ltx-hysteresis-private-20261208/report.json.gz",
+      "archive_sha256": "31473e96904571b3d2e45b3c4c08313694c96da7214d95a157b6a52768b98e7b",
+      "archive_bytes": 9704021,
+      "source_sha256": "fcc0210c37feb63fb731ea928e06bd10d58d51101bfe1034c7f874c86abbbaed",
+      "payload_sha256": "fcc0210c37feb63fb731ea928e06bd10d58d51101bfe1034c7f874c86abbbaed",
+      "source_bytes": 96866416,
+      "payload_bytes": 96866416,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "668301bba1bcd726e93086c9d03bb3fdc37b633d",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/ltx-hysteresis-static-controls-private-20261208/report.json",
+      "archive": "results/ltx-hysteresis-static-controls-private-20261208/report.json.gz",
+      "archive_sha256": "1bbd5879eee110d59144221c70e821fa4d4a76ab75d77b98d0e569f5da8834d4",
+      "archive_bytes": 2020839,
+      "source_sha256": "9ed8f745c14bfd7e27ac8aaf23b94a214a0259da885980e17b2ee60ebe52d933",
+      "payload_sha256": "9ed8f745c14bfd7e27ac8aaf23b94a214a0259da885980e17b2ee60ebe52d933",
+      "source_bytes": 25698212,
+      "payload_bytes": 25698212,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "469ff8bd1a86a1a32ff61d866682cc0e067cb57d",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
