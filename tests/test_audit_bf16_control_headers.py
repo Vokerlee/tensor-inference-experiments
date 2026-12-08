@@ -143,3 +143,15 @@ def test_integer_controls_have_k256_groups_and_one_byte_operand_events(
     path.write_text(json.dumps(report))
     with pytest.raises(ValueError, match="K blocks"):
         audit(path)
+
+
+def test_compressed_report_reads_its_existing_header_without_restoring_copies(tmp_path):
+    path = sample(tmp_path)
+    expected = audit(path)
+    compressed = path.with_suffix(".json.gz")
+    compressed.write_bytes(gzip.compress(path.read_bytes()))
+    path.unlink()
+    result = audit(compressed)
+    assert result["cases"] == expected["cases"]
+    assert result["headers_sha256"] == expected["headers_sha256"]
+    assert result["report_sha256"] == digest(compressed)
