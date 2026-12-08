@@ -19,3 +19,6 @@ or physical bank/queue schedule is claimed.
 Restore exact JSONs using `restore_statistics.py` with this index before running
 older commands that need raw paths. The original source campaign/header capsule
 is already retained separately; new network downloads are unnecessary.
+
+[Interpretation](../../2026-12-08-packed-complex-products.md) and
+[historical source/resource verification](evidence.json).
