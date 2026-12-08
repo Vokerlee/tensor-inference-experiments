@@ -187,7 +187,9 @@ def audit(path):
                 prepared_bank_payload_bytes=46 * c * n + 26 * groups * n * 4,
                 peak_oracle_raw_dot_bytes=3 * peak_r * peak_n * 4,
             )
-            packed = chosen[label].get("coordinate_inverse_layout") == "packed-column"
+            layout = chosen[label].get("coordinate_inverse_layout")
+            ordered = layout == "ordered-column"
+            packed = layout in ("packed-column", "ordered-column")
             if packed:
                 fmt = chosen[label].get("coordinate_state_format")
                 require(
@@ -195,19 +197,32 @@ def audit(path):
                     "declared packed state format required",
                 )
                 width = 4 if fmt == "fp32" else 2
-                owned = 36 * width + 4 + (4 if fmt == "bf16" else 0)
+                planes = 12 if ordered else 36
+                owned = planes * width + 4 + (4 if fmt == "bf16" else 0)
+                if ordered:
+                    require(
+                        chosen[label].get("consumer_execution_order")
+                        == "panel,column,K,orbit,piece,row"
+                        and chosen[label].get("consumer_column_order")
+                        == [0, 1, 2, 3, 5],
+                        "declared ordered column execution required",
+                    )
                 sizes.update(
                     peak_complex_coordinate_bytes=0,
                     peak_complex_spatial_bytes=0,
                     peak_inverse_intermediate_bytes=0,
-                    peak_coordinate_accumulator_bytes=36 * width * peak_r * peak_n,
+                    peak_coordinate_accumulator_bytes=planes * width * peak_r * peak_n,
                     peak_coordinate_owned_bytes=owned * peak_r * peak_n,
-                    peak_inverse_column_bytes=48 * peak_r * peak_n,
-                    peak_inverse_vertical_bytes=96 * peak_r * peak_n,
-                    peak_internal_result_workspace_bytes=(owned + 160)
+                    peak_inverse_column_bytes=(0 if ordered else 48) * peak_r * peak_n,
+                    peak_inverse_vertical_bytes=(32 if ordered else 96)
                     * peak_r
                     * peak_n,
-                    retained_plane_bytes=(36 * width + 64) * peak_r * peak_n,
+                    peak_internal_result_workspace_bytes=(
+                        owned + (96 if ordered else 160)
+                    )
+                    * peak_r
+                    * peak_n,
+                    retained_plane_bytes=(planes * width + 64) * peak_r * peak_n,
                 )
             else:
                 require(
