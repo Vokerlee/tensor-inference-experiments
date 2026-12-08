@@ -1,0 +1,73 @@
+"""Independent joint inventory/admission; no runtime planner import."""
+
+from audit_typed_convolution_storage import inventory
+
+
+def footprint(settings, channels, outputs, regions):
+    engines = settings["row_engines"]
+    if type(engines) is not int or not 1 <= engines <= 128:
+        raise ValueError("bounded row-engine count required")
+    use = inventory(
+        dict(input_geometry="complex46", format=settings["format"]),
+        channels,
+        outputs,
+        regions,
+        settings["rhs_slots"],
+        settings["memory"],
+        settings["service"],
+        ordered_columns=True,
+        rowwise_columns=True,
+    )
+    result = use["result"]
+    result["inverse_workspace_bytes"] = (
+        16 * regions * min(outputs, 128) * 4 + 8 * 128 * 4 * engines
+    )
+    result["inverse_input_register_capacity_bytes"] = 128 * 4 * engines
+    result["inverse_engine_control_reservation_bytes"] = 64 * engines
+    use["result_peak_bytes"] = sum(result.values())
+    return use
+
+
+def check(plan):
+    if plan.get("version") != 1 or plan.get("policy") != "joint-rowwise-column":
+        raise ValueError("a declared joint storage plan required")
+    settings, geometry = plan["settings"], plan["geometry"]
+    c, n, total = (geometry[key] for key in ("channels", "outputs", "regions"))
+    if any(type(value) is not int or value < 1 for value in (c, n, total)):
+        raise ValueError("positive current operator geometry required")
+    limit = settings["region_limit"]
+    r = plan["regions_per_batch"]
+    if (
+        type(limit) is not int
+        or not 1 <= limit <= 128
+        or type(r) is not int
+        or not 1 <= r <= min(total, limit)
+    ):
+        raise ValueError("bounded complete cohort required")
+    actual = footprint(settings, c, n, r)
+    memory = settings["memory"]
+    if (
+        actual != plan["inventory"]
+        or actual["argument_peak_bytes"] > memory["argument_bytes"]
+        or actual["result_peak_bytes"] > memory["result_bytes"]
+    ):
+        raise ValueError("joint register/queue inventory or admission changed")
+    following = None if r == min(total, limit) else footprint(settings, c, n, r + 1)
+    if following != plan["next_inventory"]:
+        raise ValueError("next cohort inventory changed")
+    if (
+        following is not None
+        and following["argument_peak_bytes"] <= memory["argument_bytes"]
+        and following["result_peak_bytes"] <= memory["result_bytes"]
+    ):
+        raise ValueError("cohort is not maximal")
+    reason = (
+        "complete-coverage"
+        if r == total
+        else "software-region-limit"
+        if r == limit
+        else "memory-budget"
+    )
+    if plan["limit"] != reason:
+        raise ValueError("cohort limiting constraint changed")
+    return actual
