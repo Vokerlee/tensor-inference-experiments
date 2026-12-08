@@ -42,7 +42,9 @@ widths, scale-delivery ports, range-admission logic and physical bank layout.
 
 ## Complete-case work demand
 
-The existing128px decoder scope contains24 modified ordinary3x3 layers. Each
+The [existing128px decoder scope](2026-12-08-packed-complex-state.md) reuses one
+central4x4 latent crop and24 modified ordinary3x3 layers; it is not population
+or task-quality validation. Each
 case's own current headers and native counters are audited; inherited quality
 belongs to those already executed numerical policies. No network is run again.
 
@@ -115,7 +117,7 @@ No extra matrix product or observer is used.
 
 Across all24 layers,4,145,152 of70,225,920 scalar state updates meet this
 sufficient proof:5.9026%. The same proof hash appears for all three packed
-current numerical controls. Five upsampling-associated convolution calls each
+current numerical controls. Five calls named `up_blocks.*.0.conv` each
 have30.5556% proved zeros; all remaining calls have none under this proof.
 The maximum within this set is8,290,304 avoided scale multiplies and16,580,608
 FP16 payload read/write bytes. Initial writes and inverse accesses remain.
