@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/packed-complex-equal-mask-gate-private-20261208/report.json",
+      "archive": "results/packed-complex-equal-mask-gate-private-20261208/report.json.gz",
+      "archive_sha256": "e5b86ec0931d69884b0133be00b8235bf37c6bc109fcc96dc3237be57e906b75",
+      "archive_bytes": 1048,
+      "source_sha256": "114c039923cb5cae9d8395f024bc8635064f626af7f98d4f55b2fcc1a97a79f5",
+      "payload_sha256": "114c039923cb5cae9d8395f024bc8635064f626af7f98d4f55b2fcc1a97a79f5",
+      "source_bytes": 4094,
+      "payload_bytes": 4094,
+      "normalized_fields": [],
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
