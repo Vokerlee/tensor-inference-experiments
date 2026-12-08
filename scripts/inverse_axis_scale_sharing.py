@@ -108,3 +108,15 @@ def select(values, baseline, candidate, *, axis, ratio):
         range_compares=admitted.size,
         scope="Conditional per-N-panel scale vectors under a shared prepared-weight axis. Source-only flags and current scales, no output accuracy/weight oracle. Scalar work, retention and tags remain additional costs.",
     )
+
+
+def orient(encoding, axis):
+    if axis == "column":
+        return encoding
+
+    def transpose(value):
+        return np.ascontiguousarray(
+            value.reshape(4, 4, *value.shape[1:]).swapaxes(0, 1).reshape(value.shape)
+        )
+
+    return Encoding(transpose(encoding.codes), transpose(encoding.steps))
