@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/all-coordinate-delta-gate-private-20261208/report.json",
+      "archive": "results/all-coordinate-delta-gate-private-20261208/report.json.gz",
+      "archive_sha256": "8450a6ad410b8cf71015223002458437aa1d679585dcf972901d4beee19c7c5e",
+      "archive_bytes": 109300,
+      "source_sha256": "c6c010a4cc8c15fbb2bf2889de3dd6e4c55dd87e1624b5cab9ec33a10bc0e98d",
+      "payload_sha256": "c6c010a4cc8c15fbb2bf2889de3dd6e4c55dd87e1624b5cab9ec33a10bc0e98d",
+      "source_bytes": 9241509,
+      "payload_bytes": 9241509,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/contiguous-direct-delta-private-20261208/report.json",
+      "archive": "results/contiguous-direct-delta-private-20261208/report.json.gz",
+      "archive_sha256": "a9f14e5d97bd3aa6e90e7c8e45bd487da87b402d6a88ceb8a70ffb319d4581d4",
+      "archive_bytes": 111170,
+      "source_sha256": "8b8190c35087cf9819dbc32b97320f6e8d3ab7f49a59fe582fdbb46855ef8e52",
+      "payload_sha256": "8b8190c35087cf9819dbc32b97320f6e8d3ab7f49a59fe582fdbb46855ef8e52",
+      "source_bytes": 7528320,
+      "payload_bytes": 7528320,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/contiguous-direct-delta-v2-private-20261208/report.json",
+      "archive": "results/contiguous-direct-delta-v2-private-20261208/report.json.gz",
+      "archive_sha256": "49d5a9421f7baf4ee31fd8992bc1f2554dc4cfdd575b9ab1231175a91c9167a8",
+      "archive_bytes": 117180,
+      "source_sha256": "a401929aee61f4d683fde839e0f9706e6581f38535951f6dd32a0819d7f087d5",
+      "payload_sha256": "a401929aee61f4d683fde839e0f9706e6581f38535951f6dd32a0819d7f087d5",
+      "source_bytes": 8131708,
+      "payload_bytes": 8131708,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/encoded-delta-zero-audit-private-20261208/report.json",
+      "archive": "results/encoded-delta-zero-audit-private-20261208/report.json.gz",
+      "archive_sha256": "c7a74abea54b47a31c46a248d78dca6c78e878088c626dba3a746669c0176838",
+      "archive_bytes": 17602,
+      "source_sha256": "e411a219ee96986b120a3c98592193b482f9ed284f4ec65be98f44e0540ec8d7",
+      "payload_sha256": "e411a219ee96986b120a3c98592193b482f9ed284f4ec65be98f44e0540ec8d7",
+      "source_bytes": 1732876,
+      "payload_bytes": 1732876,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/encoded-row-delta-gate-private-20261208/report.json",
+      "archive": "results/encoded-row-delta-gate-private-20261208/report.json.gz",
+      "archive_sha256": "451cecca985046fc535aa0fe99e63afe57e40f7ea571509dd0b2c1440344db36",
+      "archive_bytes": 7162,
+      "source_sha256": "af7e116fd246779ac7d777a8f1a430bf462e355232f0997a9621356a4e000e25",
+      "payload_sha256": "af7e116fd246779ac7d777a8f1a430bf462e355232f0997a9621356a4e000e25",
+      "source_bytes": 159812,
+      "payload_bytes": 159812,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "65e7143f55420e68ba6e133c32b073137ed0ae52",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
