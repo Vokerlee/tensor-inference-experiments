@@ -22,3 +22,7 @@
 - [Packed integer inverse roles](2026-12-08-packed-inverse.md): exact matched
   complete-decoder outputs, fewer fixed array returns, duplicated valid MACs,
   and conditional operand/context/state traffic crossovers.
+
+- [Finer prepared-weight scale control](2026-12-08-isolated-weight-grid.md):
+  weight-only reconstruction evidence for a stronger standard comparison;
+  a compatible receiver and output-quality evaluation remain separate steps.
