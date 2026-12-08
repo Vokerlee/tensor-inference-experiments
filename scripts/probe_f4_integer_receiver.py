@@ -59,6 +59,12 @@ def main():
         **provenance,
         parent_report=str(args.parent.resolve().relative_to(ROOT)),
         parent_sha256=digest(args.parent),
+        historical_report_sha256=None
+        if args.historical is None
+        else digest(args.historical),
+        historical_report=None
+        if args.historical is None
+        else str(args.historical.resolve().relative_to(ROOT)),
         operators=[],
         limitations=[
             "Native CPU INT8 supplies exact bounded coordinate dots for proposed K256/N128; FP32 retirement is declared numerical arithmetic, not hardware timing or energy.",
