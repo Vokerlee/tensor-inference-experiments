@@ -1547,3 +1547,19 @@ Across two frozen captures per layer, support and aggregation eligibility are
 unchanged despite different codes/scales. These samples therefore provide no
 observed input-aware support-dispatch benefit over a static choice. Dynamic
 range scaling remains distinct; broader input/model generality is unproven.
+
+
+## Strong BF16 controls on the complete cropped scope
+
+The [BF16 control comparison](../../reports/2026-12-08-bf16-controls.md) runs F2,
+F4 and one-axis convolutions on the same24-layer128px decoder scope. F4/BF16
+PSNR50.8544dB slightly exceeds local INT8 F2's50.3047dB on this one crop, with
+9.17% fewer modeled array vectors but16.50% more returns and4.68x cohort weight
+program bytes. F2/BF16 reaches56.2250dB at higher array/return demand. These are
+conditional quality/resource tradeoffs, not target energy or population quality.
+
+The BF16 implementation retains coordinate sums before the inverse; it is not
+the six-plane inverse. F4's old/new frozen arithmetic references differ more than
+F2's, and an isolated diagnostic changes many transformed BF16 weight codes
+through preparation association alone. Validation must fix this boundary before
+ascribing every accuracy change to the runtime quantization policy.
