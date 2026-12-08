@@ -6,7 +6,7 @@ pair-observer work are explicit.
 This is a numerical execution control, not a physical SRAM/energy result.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 import torch
@@ -20,6 +20,7 @@ from coordinate_state import FORMATS, CoordinateState
 from one_sided_post_precision import encode_limit
 from ordered_column_inverse import COLUMNS, OrderedColumnInverse, column_orbits
 from packed_complex_inverse import LAYOUT, inverse as packed_inverse
+from packed_complex_products import pack as pack_components, prepare as pack_weights
 from post_control_batch_dots import direct
 from producer_batch_receiver import Replay
 from source_row_identity import identify_rows
@@ -42,6 +43,7 @@ PEAK_FIELDS = frozenset(
         "peak_internal_result_workspace_bytes",
         "peak_equality_flag_bytes",
         "peak_equality_comparison_temporary_bytes",
+        "peak_source_packing_transient_bytes",
     )
 )
 
@@ -54,6 +56,9 @@ class Prepared:
     bias: np.ndarray | None
     weight_guard: str
     sign: int = 1
+    product_layout: str = "karatsuba"
+    packed_orbits: frozenset = field(default_factory=frozenset)
+    logical_weight_support: dict = field(default_factory=dict)
 
 
 def _encode(values, guard, real, *, sign=1):
@@ -110,11 +115,13 @@ def prepare(
     axis="row",
     shared_weights=True,
     sign=1,
+    product_layout="karatsuba",
 ):
     if (
         weight_guard not in GUARDS
         or type(sign) is not int
         or sign not in (-1, 1)
+        or product_layout not in ("karatsuba", "packed-components-v1")
         or axis not in ("row", "column")
         or shared_weights is not True
         or not _bf16_values(weight)
@@ -150,6 +157,30 @@ def prepare(
                     code.flags.writeable = False
                 steps.flags.writeable = False
                 banks[first, panel, i, j] = codes, steps
+    selected, support = set(), {}
+    if product_layout == "packed-components-v1":
+        # Admission covers ALL N panels, so a source orbit has one retained
+        # family. Only prepared shape/support chooses this execution control.
+        support = {
+            key: tuple(bool(np.any(code)) for code in codes)
+            for key, (codes, _) in banks.items()
+        }
+        for first in range(0, weight.shape[1], 256):
+            if min(256, weight.shape[1] - first) > 128:
+                continue
+            for i, j, pair in ORBITS:
+                if pair == (i, j) or not all(
+                    all(support[first, panel, i, j])
+                    for panel in range(0, len(weight), 128)
+                ):
+                    continue
+                selected.add((first, i, j))
+                for panel in range(0, len(weight), 128):
+                    key = first, panel, i, j
+                    codes, steps = banks[key]
+                    native = pack_weights(codes[0], codes[1])
+                    # Replace, rather than retain, the three old code banks.
+                    banks[key] = (native.real.T, native.imag.T), steps
     return Prepared(
         weight.shape[1],
         len(weight),
@@ -157,6 +188,9 @@ def prepare(
         None if bias is None else bias.copy(),
         weight_guard,
         sign,
+        product_layout,
+        frozenset(selected),
+        support,
     )
 
 
@@ -179,6 +213,7 @@ def replay(
         not isinstance(prepared, Prepared)
         or type(prepared.sign) is not int
         or prepared.sign not in (-1, 1)
+        or prepared.product_layout not in ("karatsuba", "packed-components-v1")
         or source_guard not in GUARDS
         or mode != "coherent46"
         or precombine
@@ -191,6 +226,7 @@ def replay(
         or (inverse_layout == "legacy" and state_initialization != "explicit-zero")
         or type(reconstruct_equal_rows) is not bool
         or (reconstruct_equal_rows and prepared.sign != 1)
+        or (reconstruct_equal_rows and prepared.product_layout != "karatsuba")
         or type(record_source_rows) is not bool
         or not _bf16_values(patches)
         or patches.ndim != 4
@@ -239,6 +275,11 @@ def replay(
         policy_matrix_products=0,
     )
     encoded, statistics, equality = {}, [], {}
+    if prepared.product_layout != "karatsuba":
+        work.update(
+            source_packing_scalar_assignments=0,
+            peak_source_packing_transient_bytes=0,
+        )
     if reconstruct_equal_rows:
         work.update(
             equality_scalar_comparisons=0,
@@ -262,6 +303,8 @@ def replay(
         )
         if prepared.sign != 1:
             record["karatsuba_sign"] = prepared.sign
+        if prepared.product_layout != "karatsuba":
+            record["product_layout"] = prepared.product_layout
         for i, j, pair in ORBITS:
             codes, steps, observed = _encode(
                 source[i, j, :, first : first + 256],
@@ -269,7 +312,6 @@ def replay(
                 pair == (i, j),
                 sign=prepared.sign,
             )
-            group[i, j] = codes, steps
             for key, value in observed.items():
                 work[key] = work.get(key, 0) + value
             work["current_range_values"] += (
@@ -302,6 +344,26 @@ def replay(
                 record["orbits"][-1]["row_identities"] = identify_rows(
                     np.stack(codes), steps
                 )
+            selected = (first, i, j) in prepared.packed_orbits
+            if prepared.product_layout != "karatsuba":
+                orbit = record["orbits"][-1]
+                orbit["product_layout"] = (
+                    "packed-components" if selected else "karatsuba"
+                )
+                orbit["physical_k"] = codes[0].shape[-1] * (2 if selected else 1)
+            if selected:
+                lhs = pack_components(codes[0], codes[1])
+                work["source_packing_scalar_assignments"] += lhs.size
+                work["peak_source_packing_transient_bytes"] = max(
+                    work["peak_source_packing_transient_bytes"],
+                    sum(code.nbytes for code in codes) + lhs.nbytes,
+                )
+                orbit["physical_codes"] = array_identity(lhs)
+                # The canonical three-code identity above stays unchanged.
+                # Actual retained storage owns only ONE 2K LHS for both dots.
+                group[i, j] = (lhs,), steps
+            else:
+                group[i, j] = codes, steps
         encoded[first] = group
         statistics.append(record)
     if reconstruct_equal_rows:
@@ -345,6 +407,9 @@ def replay(
             for i, j, pair in current_orbits:
                 lhs, alpha = group[i, j]
                 rhs, beta = prepared.banks[first, panel, i, j]
+                selected = (first, i, j) in prepared.packed_orbits
+                if selected:
+                    lhs = lhs * 2  # Two references to the SAME source allocation.
                 dots = []
                 counts = []
                 flags = equality.get((first, i, j))
@@ -374,7 +439,9 @@ def replay(
                     work["valid_lhs_bytes"] += vectors * k
                     work["weight_contexts"] += int(vectors > 0)
                     work["programmed_weight_payload_bytes"] += int(vectors > 0) * k * n
-                if len(dots) == 1:
+                if selected:
+                    pr, pi = dots
+                elif len(dots) == 1:
                     pr = dots[0]
                     pi = np.zeros_like(pr)
                 else:
@@ -418,6 +485,7 @@ def replay(
                             issued_vectors_by_piece=counts,
                         )
                     )
+                    _physical_header(record["orbits"][-1], prepared, first, panel, i, j)
                     continue
                 imag = pi.astype(np.float32) * alpha[:, None]
                 imag *= beta[None, :]
@@ -442,6 +510,7 @@ def replay(
                         issued_vectors_by_piece=counts,
                     )
                 )
+                _physical_header(record["orbits"][-1], prepared, first, panel, i, j)
         if packed:
             if ordered:
                 state.finish()
@@ -496,3 +565,14 @@ def replay(
         padded_product_slots=256 * 128 * work["issued_vectors"],
     )
     return Replay(output, [], work, tuple(statistics))
+
+
+def _physical_header(orbit, prepared, first, panel, i, j):
+    """Keep physical two-dot evidence separate from the canonical code grid."""
+    if prepared.product_layout == "karatsuba":
+        return
+    selected = (first, i, j) in prepared.packed_orbits
+    orbit["product_layout"] = "packed-components" if selected else "karatsuba"
+    orbit["logical_weight_support"] = list(
+        prepared.logical_weight_support[first, panel, i, j]
+    )
