@@ -115,10 +115,23 @@ def audit(path):
                         eligible = active[[0, 2, 3]].all(axis=0)
                         pending = (active[0] | (active[2] & active[3])) & ~eligible
                         events = cache_events[label].setdefault(
-                            layer, dict(eligible_scalars=0, pending_scalars=0)
+                            layer,
+                            dict(
+                                eligible_scalars=0,
+                                pending_scalars=0,
+                                raw_additions=0,
+                                raw_signs=0,
+                            ),
                         )
                         events["eligible_scalars"] += int(eligible.sum()) * n
                         events["pending_scalars"] += int(pending.sum()) * n
+                        events["raw_additions"] += (
+                            int((active[2] & (active[0] | active[3]) & ~eligible).sum())
+                            * n
+                        )
+                        events["raw_signs"] += (
+                            int(((active[2] | active[3]) & ~eligible).sum()) * n
+                        )
                     if [c["column"] for c in panel["columns"]] != list(range(4)):
                         raise ValueError("complete inverse columns required")
                     for column in panel["columns"]:
@@ -215,6 +228,8 @@ def audit(path):
                     cache_raw_scalar_writes=pending,
                     local_scalar_additions=2 * eligible,
                     local_leading_scalar_negations=eligible,
+                    consumer_raw_scalar_additions=events.get("raw_additions", 0),
+                    consumer_raw_scalar_negations=events.get("raw_signs", 0),
                 )
                 if data["scale_exception_fallbacks"] == 0:
                     expected_events["cache_scale_scalar_reads"] = eligible

@@ -81,6 +81,8 @@ def test_raw_scale_lifetime_matches_old_words_masks_k_groups_and_scale_fallbacks
         eligible * outputs if scales == "normal" else 0
     )
     assert local["local_bypassed_role_vectors"] == 2 * eligible
+    assert a["consumer_raw_scalar_additions"] == 32 * outputs
+    assert a["consumer_raw_scalar_negations"] == 80 * outputs
     assert a["consumer_row_scratch_bytes"] == 8 * outputs
     assert local["local_row_scratch_bytes"] == 8 * outputs
     assert a["consumer_scratch_scalar_assignments"] > 0

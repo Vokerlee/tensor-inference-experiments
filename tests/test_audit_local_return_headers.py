@@ -176,6 +176,8 @@ def test_raw_scale_zero_work_requires_real_cache_footprint_and_zero_events(
         cache_raw_scalar_writes=0,
         local_scalar_additions=0,
         local_leading_scalar_negations=0,
+        consumer_raw_scalar_additions=0,
+        consumer_raw_scalar_negations=0,
     )
     if field:
         work[field] += 1
