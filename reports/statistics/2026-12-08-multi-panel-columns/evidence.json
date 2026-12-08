@@ -1,0 +1,339 @@
+{
+  "status": "complete",
+  "historical_source_hash_checks": [
+    {
+      "commit": "1dd76b8a5fe2f4659b82110f049da4aa8b7a8386",
+      "file": "joint_raw_winograd.py",
+      "sha256": "4f5d4a35fec391cc8471834b12fe8ed36fe57e6edeb3c9271c70d3eeeb945e04"
+    },
+    {
+      "commit": "1dd76b8a5fe2f4659b82110f049da4aa8b7a8386",
+      "file": "raw_winograd_retention.py",
+      "sha256": "0b3137eec900857c4798bd42119e17220ac6520c7cc0cd2a6eb4cb6f82add2b9"
+    },
+    {
+      "commit": "1dd76b8a5fe2f4659b82110f049da4aa8b7a8386",
+      "file": "audit_joint_raw_winograd.py",
+      "sha256": "21e9f71f8bebca6cbfd5240bc7af7c461d508cdb9914be7e2581f340f0359ff3"
+    },
+    {
+      "commit": "1dd76b8a5fe2f4659b82110f049da4aa8b7a8386",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    }
+  ],
+  "resources": [
+    {
+      "job": "multi-panel-columns-v2-20261208",
+      "peak_bytes": 107663360,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "job": "multi-panel-columns-audit-20261208",
+      "peak_bytes": 107302912,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    }
+  ],
+  "checks": {
+    "profiles": 40,
+    "frontier_rows": 223,
+    "exact_baseline_profiles": 16,
+    "independent_cache_replays": 133,
+    "nondominated_views_by_block": {
+      "2": 42,
+      "4": 8
+    }
+  },
+  "prototype_hashes": [
+    {
+      "file": "source/screen-multi-panel-columns-v2-20261208.py",
+      "sha256": "7517ef5c69b358913339e13d5ff7aedcb269f7de2a30eeed50d28156b160ab4e"
+    },
+    {
+      "file": "source/audit-multi-panel-columns-20261208.py",
+      "sha256": "f55bdbadc4aa5f887a5ef6dbe4fd5cc4bcc07fa36c2ec8bba7e7bfcbc1b5371c"
+    }
+  ],
+  "parent": {
+    "path": "reports/statistics/2026-12-06-joint-raw-schedules/joint-raw-schedules-20261206/report.json.gz",
+    "archive_sha256": "dc90fe8c46614071d174d61686284d0adb44b3a962174162c550102424e3d767",
+    "payload_sha256": "cc4a4f2785907259612b015a7e03c15876448392daa39c3a60f283d933db60a6"
+  },
+  "scope": [
+    "Standard output-channel blocking baseline, not a new algorithm, dynamic precision policy, quality measurement or physical schedule.",
+    "Loop: cohort or N-block outer, then K, transform column, coordinate, N inside the block, spatial row. Retained four-coordinate codes/scales are shared across N. Each N preserves its original K/column arithmetic order.",
+    "Reserve the complete six-plane receiver and4096B controls for every active N panel; share only the512B retirement vector. Both arenas2MiB, padded fixed weight contexts, cold-start MRU scan, no im2col reserve.",
+    "Ordinary256B matrix input and128-FP32 output packets, all products and inverse work remain. Valid code accesses are logical, not physical bank transactions; queues/ports/overlap/energy unproved.",
+    "The old rematerializing stream has only one source-code row. Sharing its transforms without a retained column would require different weight programming or extra state, so it remains an unmodified strong control."
+  ],
+  "summary_selector": "Minimum programmed codes, then listed general bytes, then input-transform additions. Not an energy optimum.",
+  "selected_witnesses": [
+    {
+      "shape": {
+        "height": 128,
+        "width": 128,
+        "channels": 1024,
+        "outputs": 512
+      },
+      "panel_block": 1,
+      "policy": {
+        "source": "stripe",
+        "frontend": "stream",
+        "loop": "panel",
+        "weights": "padded",
+        "cache": "mru"
+      },
+      "tile_windows": [
+        10,
+        64
+      ],
+      "cohorts": 7,
+      "program_code_bytes": 58720256,
+      "listed_general_bytes": 191262720,
+      "frontend_additions": 805306368,
+      "array_vectors": 1048576
+    },
+    {
+      "shape": {
+        "height": 128,
+        "width": 128,
+        "channels": 1024,
+        "outputs": 512
+      },
+      "panel_block": 2,
+      "policy": {
+        "source": "stripe",
+        "frontend": "column",
+        "loop": "panel",
+        "weights": "padded",
+        "cache": "mru"
+      },
+      "tile_windows": [
+        5,
+        64
+      ],
+      "cohorts": 13,
+      "program_code_bytes": 109051904,
+      "listed_general_bytes": 167284736,
+      "frontend_additions": 268435456,
+      "array_vectors": 1048576
+    },
+    {
+      "shape": {
+        "height": 128,
+        "width": 128,
+        "channels": 1024,
+        "outputs": 512
+      },
+      "panel_block": 4,
+      "policy": {
+        "source": "stripe",
+        "frontend": "column",
+        "loop": "cohort",
+        "weights": "padded",
+        "cache": "mru"
+      },
+      "tile_windows": [
+        13,
+        13
+      ],
+      "cohorts": 25,
+      "program_code_bytes": 209715200,
+      "listed_general_bytes": 214929408,
+      "frontend_additions": 134217728,
+      "array_vectors": 1048576
+    },
+    {
+      "shape": {
+        "height": 256,
+        "width": 256,
+        "channels": 512,
+        "outputs": 512
+      },
+      "panel_block": 1,
+      "policy": {
+        "source": "stripe",
+        "frontend": "stream",
+        "loop": "panel",
+        "weights": "padded",
+        "cache": "mru"
+      },
+      "tile_windows": [
+        26,
+        26
+      ],
+      "cohorts": 25,
+      "program_code_bytes": 104857600,
+      "listed_general_bytes": 338722816,
+      "frontend_additions": 1610612736,
+      "array_vectors": 2097152
+    },
+    {
+      "shape": {
+        "height": 256,
+        "width": 256,
+        "channels": 512,
+        "outputs": 512
+      },
+      "panel_block": 2,
+      "policy": {
+        "source": "stripe",
+        "frontend": "column",
+        "loop": "panel",
+        "weights": "padded",
+        "cache": "mru"
+      },
+      "tile_windows": [
+        13,
+        26
+      ],
+      "cohorts": 50,
+      "program_code_bytes": 209715200,
+      "listed_general_bytes": 271280128,
+      "frontend_additions": 536870912,
+      "array_vectors": 2097152
+    },
+    {
+      "shape": {
+        "height": 256,
+        "width": 256,
+        "channels": 512,
+        "outputs": 512
+      },
+      "panel_block": 4,
+      "policy": {
+        "source": "stripe",
+        "frontend": "column",
+        "loop": "cohort",
+        "weights": "padded",
+        "cache": "mru"
+      },
+      "tile_windows": [
+        13,
+        13
+      ],
+      "cohorts": 100,
+      "program_code_bytes": 419430400,
+      "listed_general_bytes": 356429824,
+      "frontend_additions": 268435456,
+      "array_vectors": 2097152
+    },
+    {
+      "shape": {
+        "height": 512,
+        "width": 512,
+        "channels": 512,
+        "outputs": 256
+      },
+      "panel_block": 1,
+      "policy": {
+        "source": "stripe",
+        "frontend": "stream",
+        "loop": "panel",
+        "weights": "padded",
+        "cache": "mru"
+      },
+      "tile_windows": [
+        26,
+        26
+      ],
+      "cohorts": 100,
+      "program_code_bytes": 209715200,
+      "listed_general_bytes": 679249920,
+      "frontend_additions": 3221225472,
+      "array_vectors": 4194304
+    },
+    {
+      "shape": {
+        "height": 512,
+        "width": 512,
+        "channels": 512,
+        "outputs": 256
+      },
+      "panel_block": 2,
+      "policy": {
+        "source": "stripe",
+        "frontend": "column",
+        "loop": "cohort",
+        "weights": "padded",
+        "cache": "mru"
+      },
+      "tile_windows": [
+        13,
+        26
+      ],
+      "cohorts": 200,
+      "program_code_bytes": 419430400,
+      "listed_general_bytes": 542638080,
+      "frontend_additions": 1073741824,
+      "array_vectors": 4194304
+    },
+    {
+      "shape": {
+        "height": 512,
+        "width": 512,
+        "channels": 256,
+        "outputs": 256
+      },
+      "panel_block": 1,
+      "policy": {
+        "source": "retained",
+        "frontend": "stream",
+        "loop": "cohort",
+        "weights": "padded",
+        "cache": "mru"
+      },
+      "tile_windows": [
+        26,
+        26
+      ],
+      "cohorts": 100,
+      "program_code_bytes": 104857600,
+      "listed_general_bytes": 195804160,
+      "frontend_additions": 1610612736,
+      "array_vectors": 2097152
+    },
+    {
+      "shape": {
+        "height": 512,
+        "width": 512,
+        "channels": 256,
+        "outputs": 256
+      },
+      "panel_block": 2,
+      "policy": {
+        "source": "retained",
+        "frontend": "column",
+        "loop": "cohort",
+        "weights": "padded",
+        "cache": "mru"
+      },
+      "tile_windows": [
+        13,
+        26
+      ],
+      "cohorts": 200,
+      "program_code_bytes": 209715200,
+      "listed_general_bytes": 177602560,
+      "frontend_additions": 536870912,
+      "array_vectors": 2097152
+    }
+  ],
+  "exclusions": [
+    "Initial private job failed before output creation because the parent path included a nonexistent results prefix. Its original source/log/state remain private; the corrected complete run is preserved."
+  ]
+}
