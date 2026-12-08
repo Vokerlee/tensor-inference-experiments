@@ -24,3 +24,15 @@ def test_zero_work_and_invalid_counts():
     assert not any(placement_bytes(0, 0, 0, 0, narrow=True).values())
     with pytest.raises(ValueError):
         placement_bytes(-1, 0, 0, 0, narrow=True)
+
+
+def test_initial_zero_state_is_a_separate_charged_write():
+    empty = placement_bytes(10, 20, 2, 100, narrow=True)
+    initialized = placement_bytes(10, 20, 2, 100, narrow=True, initialization=40)
+    for key in (
+        "retained_coordinate_logical_bytes",
+        "inline_state_codec_bytes",
+        "raw_sram_staged_bytes",
+        "post_fp32_store_codec_bytes",
+    ):
+        assert initialized[key] == empty[key] + 40
