@@ -1,0 +1,45 @@
+{
+  "status": "complete",
+  "prototype_sha256": "0e069b1e6620d81f0c3ea4d314a389305cf2ae83763d64963195f4ad2a6c5ce1",
+  "source_archive_sha256": "7173d8be30247b803ba7621647f3816fcbd29560501a2f712f91cb127d780281",
+  "reference_packet_budget_bytes": 746432,
+  "cases": [
+    {
+      "fraction_bits": 4,
+      "cells": 3808,
+      "modes": {
+        "6": 3662,
+        "4": 117,
+        "3": 28,
+        "2": 1
+      },
+      "code_body_bytes_saved_before_metadata": 5152,
+      "fraction_of_reference_packet_budget": 0.0069021692531938605
+    },
+    {
+      "fraction_bits": 6,
+      "cells": 3808,
+      "modes": {
+        "6": 3652,
+        "4": 126,
+        "3": 29,
+        "2": 1
+      },
+      "code_body_bytes_saved_before_metadata": 5488,
+      "fraction_of_reference_packet_budget": 0.007352310726228243
+    },
+    {
+      "fraction_bits": 8,
+      "cells": 3808,
+      "modes": {
+        "6": 3648,
+        "4": 129,
+        "3": 29,
+        "2": 2
+      },
+      "code_body_bytes_saved_before_metadata": 5648,
+      "fraction_of_reference_packet_budget": 0.007566663808625568
+    }
+  ],
+  "scope": "Exactcode-bodydifference forcurrentfixed-anchor6/DIRECT6-orDELTA2/3/4selections. Allbaselineothercomponentsheldfixed; additionalheaders/offsets/decodeunpaid. ThisdoesNOTboundunrelatedheadercompression,otherpredictors,sourcequalitybudgetsorwholechipenergy."
+}
