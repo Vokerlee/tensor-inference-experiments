@@ -6,14 +6,15 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from integer_observer_stream import Contract, schedule
-from integer_observer_stream_audit import audit
+from integer_observer_stream_audit import audit, check_register_lifetimes
 
 
 @pytest.mark.parametrize("lanes", [1, 16, 128, 256])
 @pytest.mark.parametrize("contexts", [1, 3])
 @pytest.mark.parametrize("forwarding", [True, False])
+@pytest.mark.parametrize("early", [True, False])
 def test_independent_replay_covers_tails_contexts_and_feedback(
-    lanes, contexts, forwarding
+    lanes, contexts, forwarding, early
 ):
     lengths = [1, 31, 33, 127, 128, 129, 255, 256]
     trace = schedule(
@@ -23,10 +24,30 @@ def test_independent_replay_covers_tails_contexts_and_feedback(
             contexts=contexts,
             adder_latency=3,
             same_tick_forwarding=forwarding,
+            early_reuse=early,
         ),
     )
     result = audit(trace, lengths)
     assert result["groups"] == 8
+
+
+def test_early_reuse_keeps_tagged_prefixes_and_charges_group_pipeline():
+    lengths = [256] * 8
+    strong = schedule(
+        lengths, Contract(lanes=128, contexts=4, adder_latency=4, early_reuse=True)
+    )
+    conservative = schedule(lengths, Contract(lanes=128, contexts=4, adder_latency=4))
+    assert [row[2] for row in strong["events"]] == list(range(16))
+    assert strong["totals"]["finish"] == 48
+    assert conservative["totals"]["finish"] > 48
+    assert strong["reservations"]["early_reuse_group_tag_bits"] == 99
+    audit(strong, lengths)
+
+
+def test_symbolic_read_before_prefix_write_rejects():
+    events = [[0, 0, 0, 0, 1, 1, 4], [0, 0, 1, 1, 1, 2, 5]]
+    with pytest.raises(AssertionError):
+        check_register_lifetimes(events, [2])
 
 
 @pytest.mark.parametrize("damage", ["issue", "reuse", "read", "rom", "state", "finish"])
