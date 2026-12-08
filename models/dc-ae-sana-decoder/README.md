@@ -1445,3 +1445,18 @@ dense six-plane state, without a bounded physical arena/fragmentation proof.
 separate shared-row and independently addressed layouts; fixed FP32 array return
 and metadata/codec service still apply. No new quantization identity or hardware
 energy/latency result is established.
+
+## Current scale-sharing axes and a prepared-bound counterexample
+
+The [axis-sharing study](../../reports/2026-12-08-axis-scale-sharing.md) reuses the
+same 48 frozen operators and native INT8 products. Current range guards reduce
+scale-vector work by 19–36% for the two reported thresholds, while matrix vectors
+and fixed FP32 returns remain unchanged. Axis-shared weight quantization causes
+most additional error; row sharing has the better quality tradeoff here. These
+are local operator results, not full-decoder or final-image quality checks.
+
+A current-source L1 observer offers no narrower byte widths than prepared-weight
+bounds in any tested policy: all active shared prefixes use 24-bit vectors.
+The extra runtime reduction is therefore deprioritized. Packing additionally
+needs type conversions on the existing FP32-return interface, and physical
+bank/codec costs remain unknown. All statistics and stronger controls are retained.
