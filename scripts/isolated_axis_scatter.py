@@ -84,8 +84,9 @@ class IsolatedAxisScatter(OnlineColumnScatter):
         if sign == 1:
             target[:] = value
         else:
-            np.negative(value, out=target)
-            target[target == 0] = np.float32(0)
+            # One FP32 zero subtraction gives the required positive-zero
+            # canonicalization without a separate per-lane zero scan/write.
+            np.subtract(np.float32(0), value, out=target)
             self.negations += self.outputs
         self.assignments += self.outputs
 

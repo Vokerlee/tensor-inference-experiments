@@ -157,3 +157,24 @@ def test_rejects_bad_scale_grouping_product_support_and_stream_order():
         receiver.push(0, 0, 1, 0, np.zeros(2, np.float32))
     with pytest.raises(ValueError, match="all K"):
         receiver.finish()
+
+
+@pytest.mark.parametrize("layout", ["spatial", "vertical"])
+def test_leading_negative_actual_zero_uses_one_zero_subtraction(layout):
+    receiver = IsolatedAxisScatter(groups=1, windows=1, outputs=2, layout=layout)
+    active = np.zeros((16, 1), bool)
+    active[8:12] = True
+    receiver.begin_group(
+        0,
+        np.ones((16, 1), np.float32),
+        np.ones((16, 2), np.float32),
+        np.full((4, 1), 2, np.uint8),
+        np.ones((4, 1), int),
+        active,
+        np.ones(16, bool),
+    )
+    for j in range(4):
+        for i in range(4):
+            receiver.push(0, j, i, 0, np.zeros(2, np.float32))
+    assert not receiver.finish().view(np.uint32).any()
+    assert receiver.report()["leading_scalar_negations"] > 0
