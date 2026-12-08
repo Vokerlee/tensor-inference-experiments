@@ -1,5 +1,16 @@
 # DC-AE decoder in SANA-Sprint0.6B
 
+[Packed inverse-role products](../../reports/2026-12-08-packed-inverse.md)
+preserve every same-grid output word and current controller decision on48
+frozen operators and complete128px forwards covering24 dense3x3 layers.
+Fixed-index isolation reduces modeled array returns11.02%, while valid MAC
+slots increase7.07%. Current largest-range isolation can increase operand/return
+traffic through weight-context diversity. These are conditional dispatch/event
+results, not accelerator energy or speed. The C128 high-spatial layers account
+for about40.3% of dense F2 issue geometry despite about25% of dense3x3 MACs;
+uniform per-layer samples and the earlier twelve-layer scope miss this weighting.
+No additional model, capture or output-array archive is introduced.
+
 [Executed isolated-coordinate inverse schedules](../../reports/2026-12-08-isolated-axis-inverse.md)
 cover both axes on48 frozen operators and complete128px decoder forwards.
 The seven-plane R4 hybrid improves native-crop fidelity versus the earlier R4
