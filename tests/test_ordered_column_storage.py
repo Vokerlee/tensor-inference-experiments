@@ -21,14 +21,15 @@ from typed_convolution_storage import ResultLayout, footprint as global_footprin
 
 
 @pytest.mark.parametrize("format", ["fp32", "fp16", "bf16"])
-def test_bytes_match_actual_arrays_and_exhaustive_admission(format):
+@pytest.mark.parametrize("rowwise", [False, True])
+def test_bytes_match_actual_arrays_and_exhaustive_admission(format, rowwise):
     layout, contract = ResultLayout("complex46", format), Contract(700000, 900000)
-    inverse = OrderedColumnInverse(3, 7, format)
+    inverse = OrderedColumnInverse(3, 7, format, rowwise=rowwise)
     for column in COLUMNS:
         inverse.begin(column)
         inverse.finish()
     _, sizes = inverse.result()
-    use = footprint(layout, 257, 7, 3, 4, contract)
+    use = footprint(layout, 257, 7, 3, 4, contract, rowwise=rowwise)
     assert (
         use["result"]["coordinate_owned_bytes"]
         + use["result"]["inverse_workspace_bytes"]
@@ -39,9 +40,9 @@ def test_bytes_match_actual_arrays_and_exhaustive_admission(format):
     for key in old["result"]:
         if key not in ("coordinate_owned_bytes", "inverse_workspace_bytes"):
             assert use["result"][key] == old["result"][key]
-    actual = maximum_cohort(layout, 257, 129, 128, 4, contract)
+    actual = maximum_cohort(layout, 257, 129, 128, 4, contract, rowwise=rowwise)
     for rows in range(1, 129):
-        use = footprint(layout, 257, 129, rows, 4, contract)
+        use = footprint(layout, 257, 129, rows, 4, contract, rowwise=rowwise)
         fits = (
             use["argument_peak_bytes"] <= contract.argument_bytes
             and use["result_peak_bytes"] <= contract.result_bytes

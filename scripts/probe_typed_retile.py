@@ -67,6 +67,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--parent", required=True, type=Path)
     parser.add_argument("--ordered-columns", action="store_true")
+    parser.add_argument("--rowwise-columns", action="store_true")
     parser.add_argument("--rows", type=int, default=53)
     parser.add_argument("--cohorts", nargs="+", type=int, default=[7, 16, 50])
     parser.add_argument("--output", required=True, type=Path)
@@ -129,6 +130,10 @@ def main():
         ]
         if args.ordered_columns:
             configurations.append(("ordered-fp16", complex_receiver, "ordered-column"))
+        if args.rowwise_columns:
+            configurations.append(
+                ("rowwise-fp16", complex_receiver, "ordered-column-rows")
+            )
         for label, receiver, inverse_layout in configurations:
             kwargs = dict(
                 state_format="fp16",

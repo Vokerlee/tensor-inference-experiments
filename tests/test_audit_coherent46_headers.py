@@ -21,7 +21,9 @@ def sample(
     mutation=None,
     format=None,
     ordered=False,
+    rowwise=False,
 ):
+    ordered = ordered or rowwise
     # Independent one-element geometry: 16 real coordinates and 10 conjugate pairs.
     coordinates = [(i, j) for i in (0, 1, 2, 5) for j in (0, 1, 2, 5)]
     coordinates += [(i, 3) for i in (0, 1, 2, 5)]
@@ -113,13 +115,19 @@ def sample(
         owned = planes * width + 4 + (4 if format == "bf16" else 0)
         case.update(
             coordinate_state_format=format,
-            coordinate_inverse_layout="ordered-column" if ordered else "packed-column",
+            coordinate_inverse_layout="ordered-column-rows"
+            if rowwise
+            else "ordered-column"
+            if ordered
+            else "packed-column",
         )
         if ordered:
             case.update(
                 consumer_execution_order="panel,column,K,orbit,piece,row",
                 consumer_column_order=[0, 1, 2, 3, 5],
             )
+        if rowwise:
+            case["inverse_region_order"] = "one-row-at-a-time"
         work.update(
             peak_complex_coordinate_bytes=0,
             peak_complex_spatial_bytes=0,
@@ -247,13 +255,15 @@ def test_compressed_report_reads_its_existing_header_without_restoring_copies(tm
 
 @pytest.mark.parametrize("format", ["fp32", "fp16", "bf16"])
 @pytest.mark.parametrize("active", [False, True])
-@pytest.mark.parametrize("ordered", [False, True])
+@pytest.mark.parametrize(
+    "ordered,rowwise", [(False, False), (True, False), (True, True)]
+)
 def test_packed_typed_arrays_and_all_raw_returns_are_charged(
-    tmp_path, format, active, ordered
+    tmp_path, format, active, ordered, rowwise
 ):
-    assert audit(sample(tmp_path, active=active, format=format, ordered=ordered))[
-        "cases"
-    ]["coherent"]["totals"]["array_vectors"] == (46 if active else 0)
+    assert audit(
+        sample(tmp_path, active=active, format=format, ordered=ordered, rowwise=rowwise)
+    )["cases"]["coherent"]["totals"]["array_vectors"] == (46 if active else 0)
 
 
 @pytest.mark.parametrize(
