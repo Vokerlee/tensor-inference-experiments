@@ -14,3 +14,7 @@
 - [Source-only isolated-coordinate grids](2026-12-08-three-plus-one-sources.md):
   three-plus-one grouping, static isolated-index controls and the weak measured
   increment from choosing the isolated index dynamically.
+
+- [Executed isolated-coordinate inverses](2026-12-08-isolated-axis-inverse.md):
+  six/seven-plane schedules, all support patterns, matched frozen products,
+  complete cropped decoder quality and conditional copy/sign cost frontiers.
