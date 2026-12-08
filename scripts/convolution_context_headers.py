@@ -16,6 +16,7 @@ from statistical_jsonl import lines
 
 
 CASES = {
+    "coherent46-minus-fp16": "complex46",
     "coherent46-both-sum": "complex46",
     "int8-quadratic-f4": "quadratic49",
     "raw-scale-isolated-weight-fixed1": "f2-local",
