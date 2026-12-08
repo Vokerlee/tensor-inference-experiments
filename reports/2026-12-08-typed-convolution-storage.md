@@ -140,5 +140,5 @@ independent audits for current cases. `probe_typed_convolution_storage.py`
 reads three existing capsules and sweeps budgets; `audit_typed_convolution_storage.py`
 reconstructs memory and cache/PE events without importing the typed planner.
 `probe_typed_retile.py` uses old captures and optional row diagnostics to check
-fixed-operator regrouping. Current source/weight/simulator prerequisites remain
-unchanged.
+fixed-operator regrouping. The byte sweep reads only statistical capsules; the frozen numerical check
+requires the existing local checkpoints and captured operands.
