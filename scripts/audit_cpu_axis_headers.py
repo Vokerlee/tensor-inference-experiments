@@ -36,6 +36,8 @@ def group_check(record, mode, axis, counterfactual=False):
         )
     elif mode == "axis-late":
         natural[:] = True
+    elif mode.startswith("fixed"):
+        natural[int(mode[-1])] = True
     saved = np.asarray(record.get("natural_admitted", record["admitted"]), bool)
     flags = np.asarray(record["admitted"], bool)
     if not np.array_equal(natural, saved) or (

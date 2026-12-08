@@ -35,6 +35,8 @@ CASES = {
 }
 DEFAULT_CASES = tuple(CASES)
 CASES["range2-combined-fixed"] = ("range2.0", True)
+for index in range(4):
+    CASES[f"fixed{index}-combined"] = (f"fixed{index}", True)
 SOURCES = tuple(
     dict.fromkeys(
         (
