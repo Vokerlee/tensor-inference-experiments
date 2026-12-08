@@ -1,5 +1,12 @@
 # LTX-Video 0.9.7 transformer: sampled receiver arithmetic
 
+[Wider deadband holds](../../reports/2026-12-08-ltx-hysteresis.md) reduce modeled
+operand changes beyond the nearest-tie rule while increasing source error.
+At eight bits and a .75-step cap, changes fall8.03% and source SSE rises17.55%.
+An offline ordinary2–8-bit cohort allocation covers most of the measured
+opportunity. This does not establish a live width selector or model quality;
+the complete error/work curves and unfavorable controls are retained.
+
 [Nearest-tie operand holds](../../reports/2026-12-08-ltx-tie-holds.md) reuse the
 twelve contiguous calls with separately matched current POT grids. Keeping
 source squared errors unchanged reduces nonzero operand-change events by

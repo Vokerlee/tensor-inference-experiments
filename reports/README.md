@@ -130,3 +130,5 @@
 - [Predictive cache pairs and integer error guard](2026-12-08-wan-predictive-cache.md): matched-rate source curves, exact bounded observer checks and the unfavorable strict-P6 storage result.
 
 - [Nearest-tie operand holds](2026-12-08-ltx-tie-holds.md): last-nonzero controls, an exact future-choice bound and a small increment after ordinary gating/repetition.
+
+- [Deadband hold curves](2026-12-08-ltx-hysteresis.md): current-source error/work tradeoffs and stronger ordinary 2–8-bit allocation controls; event counts remain distinct from energy and quality.
