@@ -1460,3 +1460,13 @@ bounds in any tested policy: all active shared prefixes use 24-bit vectors.
 The extra runtime reduction is therefore deprioritized. Packing additionally
 needs type conversions on the existing FP32-return interface, and physical
 bank/codec costs remain unknown. All statistics and stronger controls are retained.
+
+## Executed known-zero inverse and shared scale formation
+
+The [supported-inverse controls](../../reports/2026-12-08-supported-inverse.md)
+preserve every frozen sequential FP32/BF16 output while reducing inverse additions
+by24.37%. This benefits all policies. Reusing the current/prepared scale product
+adds only about1e−8 relative arithmetic discrepancy for the working guards, but
+changes70–175 BF16 words at R2/R4 depending on axis. These are local operator
+results, not complete decoder quality or a new algorithmic identity. Shared-ALU
+work falls; independent pipelines can hide all scale-stage service differences.
