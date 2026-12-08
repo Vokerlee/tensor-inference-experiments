@@ -75,10 +75,9 @@ packing can offset fewer padded issues. The earlier projections for R92/R97,
 one-slot cache behavior and 2 MiB budgets remain separately labeled projections.
 This execution does not turn them into a physical memory or timing result.
 
-The finite old three-return packet service still needs a distinct two-component
-owner/update protocol. This gate establishes numerical direct components, not
-queue/bank feasibility, prefix-reservation removal or physical energy. CPU
-duration is not chip latency. Strong F2/F4 controls remain necessary.
+This numerical gate precedes the [finite mixed-return service check](2026-12-08-packed-component-service.md).
+Its direct components alone do not prove queue/bank feasibility or physical
+energy. CPU duration is not chip latency. Strong F2/F4 controls remain necessary.
 
 The frozen gate peaks at 2,447,998,976 bytes, full current replay at 1,664,249,856,
 and complete scoped tests at 1,129,852,928 (cgroup accounting). All run under 3 GiB,

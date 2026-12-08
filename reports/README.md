@@ -97,3 +97,8 @@
   exclusive weight banks and one shared source preserve all current decoder words
   while reducing fixed issues by 9.62%; increased valid work and useful requested
   weight payload remain explicit. Finite service and energy are separate gates.
+
+- [Finite packed-component service](2026-12-08-packed-component-service.md):
+  complete current-header coverage, mixed signed fallbacks, independent trace
+  validation and 2.58–3.61% fewer strict update/inverse service opportunities;
+  physical ports, full inference speed and energy remain unmeasured.
