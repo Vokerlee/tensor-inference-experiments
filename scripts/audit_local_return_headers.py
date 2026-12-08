@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def audit(path):
-    report = json.loads(path.read_text())
+    with gzip.open(path, "rt") if path.suffix == ".gz" else path.open() as stream:
+        report = json.load(stream)
     if report["status"] != "complete":
         raise ValueError("complete campaign required")
     headers = path.parent / report["headers"]
@@ -30,6 +31,8 @@ def audit(path):
     chosen = {
         name: c for name, c in cases.items() if c.get("proposed_local_aggregation")
     }
+    if len(cases) != len(report["cases"]) or not chosen:
+        raise ValueError("unique cases and a local aggregation comparison required")
     expected, seen, grids, weights = set(), set(), {}, {}
     batch = report["settings"]["regions_per_batch"]
     if batch < 1:
@@ -37,6 +40,8 @@ def audit(path):
     for label, case in cases.items():
         if case["status"] != "complete":
             raise ValueError("all cases must be complete")
+        if len({c["layer"] for c in case["calls"]}) != len(case["calls"]):
+            raise ValueError("unique layers required in each case")
         for call in case["calls"]:
             h, w = call["input_shape"][-2:]
             expected.update(
@@ -140,6 +145,10 @@ def audit(path):
             or case["vs_native"] != reference["vs_native"]
         ):
             raise ValueError("matched final words or quality differ")
+        if [c["layer"] for c in case["calls"]] != [
+            c["layer"] for c in reference["calls"]
+        ]:
+            raise ValueError("complete ordered matching layer trajectories required")
         for current, before in zip(case["calls"], reference["calls"]):
             if (
                 current["layer"],
@@ -148,6 +157,14 @@ def audit(path):
             ) != (before["layer"], before["input_identity"], before["output_identity"]):
                 raise ValueError("matched layer trajectory differs")
             data, old = current["work"], before["work"]
+            for name in (
+                "scalar_scale_product_formations",
+                "scale_exception_fallbacks",
+                "spatial_scalar_additions",
+                "scalar_zero_synthesis",
+            ):
+                if data[name] != old[name]:
+                    raise ValueError("common postprocessing arithmetic differs")
             counts_for_layer = total["layers"][current["layer"]]
             if (
                 data["issued_vectors"] != old["issued_vectors"]
@@ -177,6 +194,8 @@ def audit(path):
         total["ideal_array_return_overlap_floor_units"] = total["array_vectors"]
         total["zero_added_cost_whole_energy_saving_ceilings"] = {
             str(f): f * saved / total["array_vectors"]
+            if total["array_vectors"]
+            else None
             for f in (0.02, 0.05, 0.1, 0.2, 0.4)
         }
     return dict(
