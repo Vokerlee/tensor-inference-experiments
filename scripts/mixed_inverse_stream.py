@@ -96,7 +96,8 @@ class MixedInverseStream(CompatibleIntegerStream):
         else:
             a, b = (self.storage.read(p, window) for p in (0, 1))
             self._combine(b, value, subtract=True)
-            self.storage.write(1, window, b)
+            # b feeds retirement immediately and is overwritten in the next
+            # column/group; neither dense nor packed state needs this writeback.
             for row, integer in enumerate((a, b)):
                 scaled = integer.astype(np.float32)
                 np.ldexp(scaled, self.exponents[window], out=scaled)

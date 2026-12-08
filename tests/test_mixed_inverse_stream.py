@@ -101,7 +101,7 @@ def test_packet_backed_vertical_state_matches_dense_with_wide_fallback():
         packed.finish().view(np.uint32), dense.finish().view(np.uint32)
     )
     assert packed.storage.report()["write_modes"][3] > 0
-    assert packed.storage.report()["writes"] == 6 * 4 * 2 * 3
+    assert packed.storage.report()["writes"] == 5 * 4 * 2 * 3
     assert packed.storage.report()["reads"] == 5 * 4 * 2 * 3
     with pytest.raises(AttributeError):
         _ = packed.vertical
