@@ -49,6 +49,9 @@ def measure(values, encoding, base, *, potential_scales):
     )
     return dict(
         codes=array_identity(encoding.codes),
+        code_l1=np.abs(encoding.codes.astype(np.int16))
+        .sum(-1, dtype=np.int32)
+        .tolist(),
         steps=array_identity(encoding.steps),
         reconstruction=array_identity(reconstructed),
         source_sse=float(np.square(delta).sum()),
