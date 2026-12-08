@@ -1563,3 +1563,18 @@ the six-plane inverse. F4's old/new frozen arithmetic references differ more tha
 F2's, and an isolated diagnostic changes many transformed BF16 weight codes
 through preparation association alone. Validation must fix this boundary before
 ascribing every accuracy change to the runtime quantization policy.
+
+
+## Quadratic F4 with current INT8 source scales
+
+The [classic/quadratic F4 study](../../reports/2026-12-08-quadratic-f4.md)
+reproduces all48 exploratory operators and evaluates all24 selected dense3x3
+layers on the old128px decoder crop. Quadratic INT8 F4 reaches49.6809dB versus
+42.4651dB for classic INT8 F4 and50.3047dB for local INT8 F2. It reduces array
+vectors24.28% and fixed returns2.89% against local F2, while increasing cohort
+weight programming3.01x and scalar dequantization work. Maximum error is smaller,
+but PSNR is lower: there is no universal quality or energy dominance.
+
+This path retains49 coordinate sums before inverse transformation. Coherent
+46-product complex Winograd is a required stronger comparator; independent
+coordinate rounding does not automatically preserve its reuse identities.
