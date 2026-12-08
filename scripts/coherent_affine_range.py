@@ -168,6 +168,19 @@ def plan(summary, *, method="joint", guard=126, bound=127, means=None):
         raise ValueError("two finite current means required")
     if summary.maximum == 0:
         return dict(step=1.0, exponent=0, centers=(0, 0), scalar_candidate_checks=1)
+    if method == "zero":
+        exponent = max(
+            -126,
+            ceil_exponent(max(summary.maximum / guard, np.finfo(np.float32).tiny)),
+        )
+        if exponent > 127:
+            raise ValueError("no finite normal FP32 power-of-two step admitted")
+        return dict(
+            step=math.ldexp(1.0, exponent),
+            exponent=exponent,
+            centers=(0, 0),
+            scalar_candidate_checks=1,
+        )
     lower = max(summary.component_maximum / (guard + bound), np.finfo(np.float32).tiny)
     first = max(-126, ceil_exponent(lower))
     for exponent in range(first, 128):
