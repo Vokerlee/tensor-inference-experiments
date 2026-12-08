@@ -14,6 +14,7 @@ import numpy as np
 
 from array_evidence_audit import digest
 from audit_bf16_control_headers import audit
+from audit_coherent46_headers import audit as audit_coherent
 from experiment_evidence import save_report, source_provenance
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +24,8 @@ def compare(path):
     report = json.loads(path.read_text())
     audited = audit(path)
     cases = {c["case"]: c for c in report["cases"]}
+    if any("coherent46_guards" in c for c in cases.values()):
+        audited["cases"].update(audit_coherent(path)["cases"])
     integer = {
         k: v
         for k, v in cases.items()
@@ -106,7 +109,13 @@ def compare(path):
             c["work"].get("fixed_return_vectors", c["work"]["issued_vectors"])
             for c in current["calls"]
         )
-        operand_bytes = 1 if name == label or "f4_integer_method" in current else 2
+        operand_bytes = (
+            1
+            if name == label
+            or "f4_integer_method" in current
+            or "coherent46_guards" in current
+            else 2
+        )
         summary[name] = dict(
             quality=current["vs_native"],
             tails=current["tails"],
@@ -117,6 +126,15 @@ def compare(path):
             logical_two_operand_use_bytes=2 * operand_bytes * totals["valid_macs"],
             current_range_values=sum(
                 c["work"].get("current_range_values", 0) for c in current["calls"]
+            ),
+            scalar_scale_multiplies=sum(
+                c["work"].get("scalar_scale_multiplies", 0) for c in current["calls"]
+            ),
+            observer_scalar_additions=sum(
+                c["work"].get("observer_scalar_additions", 0) for c in current["calls"]
+            ),
+            peak_retained_plane_bytes=max(
+                c["work"]["retained_plane_bytes"] for c in current["calls"]
             ),
             layers=result["layers"],
         )
@@ -164,6 +182,7 @@ def main():
         (
             Path(__file__).name,
             "audit_bf16_control_headers.py",
+            "audit_coherent46_headers.py",
             "array_evidence_audit.py",
             "experiment_evidence.py",
         ),
