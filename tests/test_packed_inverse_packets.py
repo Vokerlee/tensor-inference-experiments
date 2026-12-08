@@ -6,6 +6,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from packed_inverse_packets import plan, compile_plan, materialize, bank_reads, screen
+from packed_inverse_packets import ADMISSION, lookup
 
 
 @pytest.mark.parametrize("channels", [32, 64, 128, 256])
@@ -111,3 +112,12 @@ def test_common_tail_is_reused_and_full_c128_matches_fixed_isolate1_contexts():
     codes = np.ones((4, 1, 128), np.int32)
     result = screen(codes, np.ones(1, int), np.zeros(1, int))
     assert result["totals"]["guarded"]["issue_vectors"] == 3
+
+
+def test_fixed_boolean_table_is_readonly_and_invalid_modes_reject():
+    assert ADMISSION.size == 1024 and not ADMISSION.flags.writeable
+    assert not ADMISSION[:, 3].any()
+    assert not ADMISSION[:, 0].any()
+    flags = np.ones((4, 1), bool)
+    with pytest.raises(ValueError):
+        lookup(flags, np.full(1, 3), np.zeros(1, int), 128)
