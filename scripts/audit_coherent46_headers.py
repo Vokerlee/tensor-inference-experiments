@@ -187,6 +187,34 @@ def audit(path):
                 prepared_bank_payload_bytes=46 * c * n + 26 * groups * n * 4,
                 peak_oracle_raw_dot_bytes=3 * peak_r * peak_n * 4,
             )
+            packed = chosen[label].get("coordinate_inverse_layout") == "packed-column"
+            if packed:
+                fmt = chosen[label].get("coordinate_state_format")
+                require(
+                    fmt in ("fp32", "fp16", "bf16"),
+                    "declared packed state format required",
+                )
+                width = 4 if fmt == "fp32" else 2
+                owned = 36 * width + 4 + (4 if fmt == "bf16" else 0)
+                sizes.update(
+                    peak_complex_coordinate_bytes=0,
+                    peak_complex_spatial_bytes=0,
+                    peak_inverse_intermediate_bytes=0,
+                    peak_coordinate_accumulator_bytes=36 * width * peak_r * peak_n,
+                    peak_coordinate_owned_bytes=owned * peak_r * peak_n,
+                    peak_inverse_column_bytes=48 * peak_r * peak_n,
+                    peak_inverse_vertical_bytes=96 * peak_r * peak_n,
+                    peak_internal_result_workspace_bytes=(owned + 160)
+                    * peak_r
+                    * peak_n,
+                    retained_plane_bytes=(36 * width + 64) * peak_r * peak_n,
+                )
+            else:
+                require(
+                    "coordinate_state_format" not in chosen[label]
+                    and "coordinate_inverse_layout" not in chosen[label],
+                    "unsupported state or inverse declaration",
+                )
             require(
                 all(work[k] == v for k, v in sizes.items()),
                 "materialized complex state or code/scale payload differs",
@@ -212,6 +240,34 @@ def audit(path):
                 fixed_fp32_return_bytes=512 * count["array_vectors"],
                 padded_product_slots=256 * 128 * count["array_vectors"],
             )
+            if packed:
+                scalar.update(
+                    scalar_scale_multiplies=72 * r * n * groups,
+                    scalar_complex_accumulations=0,
+                    conjugate_scalar_assignments=0,
+                    conjugate_scalar_negations=0,
+                    coordinate_state_read_bytes=36 * width * r * n * (groups + 1),
+                    coordinate_state_write_bytes=36 * width * r * n * groups,
+                    coordinate_state_initialization_bytes=36 * width * r * n,
+                    coordinate_state_to_fp32_values=36
+                    * r
+                    * n
+                    * (groups + 1)
+                    * int(fmt != "fp32"),
+                    coordinate_fp32_to_state_values=36
+                    * r
+                    * n
+                    * groups
+                    * int(fmt != "fp32"),
+                    coordinate_state_admission_values=36
+                    * r
+                    * n
+                    * groups
+                    * int(fmt != "fp32"),
+                    packed_inverse_scalar_additions=140 * r * n,
+                    packed_inverse_scalar_assignments=40 * r * n,
+                    packed_inverse_scalar_negations=r * n,
+                )
             require(
                 all(work[k] == v for k, v in scalar.items()),
                 "observer, epilogue or fixed interface work differs",
@@ -252,7 +308,7 @@ def main():
             limitations=[
                 "Support records check all real issues, not numerical code correctness, which has an independent wide-dot oracle.",
                 "Program bytes assume only within-cohort weight reuse; no physical SRAM schedule, optimal context reuse, total energy or chip clocks is established.",
-                "The existing full-complex numerical state is charged; a smaller conjugate-packed physical arena is unimplemented.",
+                "Full-complex and optional36-real typed packing have separate declared arrays, conversion work and initialization traffic; physical banks and aliasing are not established.",
             ],
         ),
     )
