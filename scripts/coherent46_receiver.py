@@ -53,9 +53,10 @@ class Prepared:
     banks: dict
     bias: np.ndarray | None
     weight_guard: str
+    sign: int = 1
 
 
-def _encode(values, guard, real):
+def _encode(values, guard, real, *, sign=1):
     if real:
         if np.any(values.imag != 0):
             raise ValueError("a self-conjugate coordinate must be real")
@@ -75,7 +76,7 @@ def _encode(values, guard, real):
                 scalar_roundings=size,
             ),
         )
-    q = encode(values, guard)
+    q = encode(values, guard, sign=sign)
     return q.codes, q.steps, q.work
 
 
@@ -102,10 +103,18 @@ def execution_order(channels, inverse_layout):
 
 @torch.inference_mode()
 def prepare(
-    weight, bias=None, *, weight_guard="fixed-half", axis="row", shared_weights=True
+    weight,
+    bias=None,
+    *,
+    weight_guard="fixed-half",
+    axis="row",
+    shared_weights=True,
+    sign=1,
 ):
     if (
         weight_guard not in GUARDS
+        or type(sign) is not int
+        or sign not in (-1, 1)
         or axis not in ("row", "column")
         or shared_weights is not True
         or not _bf16_values(weight)
@@ -135,6 +144,7 @@ def prepare(
                     transformed[i, j, first : first + 256, panel : panel + 128].T,
                     weight_guard,
                     pair == (i, j),
+                    sign=sign,
                 )
                 for code in codes:
                     code.flags.writeable = False
@@ -146,6 +156,7 @@ def prepare(
         banks,
         None if bias is None else bias.copy(),
         weight_guard,
+        sign,
     )
 
 
@@ -166,6 +177,8 @@ def replay(
 ):
     if (
         not isinstance(prepared, Prepared)
+        or type(prepared.sign) is not int
+        or prepared.sign not in (-1, 1)
         or source_guard not in GUARDS
         or mode != "coherent46"
         or precombine
@@ -177,6 +190,7 @@ def replay(
         or state_initialization not in ("explicit-zero", "first-write")
         or (inverse_layout == "legacy" and state_initialization != "explicit-zero")
         or type(reconstruct_equal_rows) is not bool
+        or (reconstruct_equal_rows and prepared.sign != 1)
         or type(record_source_rows) is not bool
         or not _bf16_values(patches)
         or patches.ndim != 4
@@ -246,9 +260,14 @@ def replay(
             orbits=[],
             panels=[],
         )
+        if prepared.sign != 1:
+            record["karatsuba_sign"] = prepared.sign
         for i, j, pair in ORBITS:
             codes, steps, observed = _encode(
-                source[i, j, :, first : first + 256], source_guard, pair == (i, j)
+                source[i, j, :, first : first + 256],
+                source_guard,
+                pair == (i, j),
+                sign=prepared.sign,
             )
             group[i, j] = codes, steps
             for key, value in observed.items():
@@ -364,6 +383,8 @@ def replay(
                         imaginary(*dots, flags)
                         if flags is not None
                         else dots[2] - dots[0] - dots[1]
+                        if prepared.sign == 1
+                        else dots[0] + dots[1] - dots[2]
                     )
                     work["integer_recombine_scalar_additions"] += 3 * regions * n
                     if flags is not None:

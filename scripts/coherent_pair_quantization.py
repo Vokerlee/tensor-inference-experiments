@@ -1,4 +1,4 @@
-"""Common-scale real/imaginary INT8 codes with a bounded integer sum.
+"""Common-scale real/imaginary INT8 codes with a bounded signed combination.
 
 Fixed-half is a stronger simple control. Sum-aware observes an additional
 current sum and reserves one rounding LSB. Neither algorithm is claimed novel.
@@ -19,9 +19,11 @@ class PairEncoding:
     work: dict
 
 
-def encode(values, guard):
+def encode(values, guard, *, sign=1):
     if (
         guard not in GUARDS
+        or type(sign) is not int
+        or sign not in (-1, 1)
         or not isinstance(values, np.ndarray)
         or values.dtype != np.complex64
         or values.ndim < 2
@@ -32,9 +34,13 @@ def encode(values, guard):
     real, imag = values.real.copy(), values.imag.copy()
     component = np.maximum(np.abs(real), np.abs(imag))
     with np.errstate(over="ignore"):
-        current_sum = real + imag if guard == "sum-aware" else None
+        current_sum = (
+            (real + imag if sign == 1 else real - imag)
+            if guard == "sum-aware"
+            else None
+        )
     if current_sum is not None and not np.isfinite(current_sum).all():
-        raise ValueError("current real-plus-imaginary range exceeded finite FP32")
+        raise ValueError("current signed component range exceeded finite FP32")
     observed = (
         component if current_sum is None else np.maximum(component, np.abs(current_sum))
     )
@@ -49,10 +55,10 @@ def encode(values, guard):
         raise ValueError("a finite normal containing FP32 step is required")
     qr = np.rint(real / steps[..., None]).astype(np.int32)
     qi = np.rint(imag / steps[..., None]).astype(np.int32)
-    qs = qr + qi
+    qs = qr + qi if sign == 1 else qr - qi
     if any(np.abs(code).max(initial=0) > 127 for code in (qr, qi, qs)):
         raise ValueError(
-            "rounded component codes and their sum must fit symmetric INT8"
+            "rounded component codes and combination must fit symmetric INT8"
         )
     size, rows = values.size, maximum.size
     extra = int(guard == "sum-aware")
