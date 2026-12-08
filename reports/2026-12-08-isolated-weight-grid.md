@@ -1,5 +1,9 @@
 # Finer prepared-weight scales: stronger control for the packed receiver
 
+The subsequent [executed receiver study](2026-12-08-isolated-weight-execution.md)
+evaluates output quality and exact packed replay; this report retains the
+earlier weight-only screen and its narrower evidence scope.
+
 The [packed inverse](2026-12-08-packed-inverse.md) keeps one prepared-weight
 scale across all four coordinates of an inverse column. That is stricter than
 necessary when one coordinate already has a separate activation scale and is
