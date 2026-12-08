@@ -1636,3 +1636,14 @@ At2MiB per arena, padded source and one RHS slot, packed FP16 cuts PE program
 bytes9.93% versus packed FP32. LocalF2 still programs fewer weights while issuing
 more array vectors; additional cache slots can lower fetches while increasing
 programming. These are separate events without chip energy/timing claims.
+
+[Ordered column retention](../../reports/2026-12-08-ordered-column-state.md)
+keeps the existing typed recurrence and literal inverse operation order while
+releasing each column after all K contributions. All final words,24 layer
+trajectories and591 complete current headers per format match the prior global
+packed control. FP16 owned core drops236RN->124RN; under the declared2MiB arenas,
+one-slot padded PE program bytes drop565,936,128->360,677,376. More cache space
+can worsen both programming and fetches by shrinking cohorts. All46 input forms,
+three fixed returns, unchanged state initialization/conversion work and spatial
+partial traffic remain paid. This is a known-dataflow control, not a new
+quantizer or an established whole-energy improvement.
