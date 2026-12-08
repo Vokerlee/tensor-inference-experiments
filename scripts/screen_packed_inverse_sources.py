@@ -165,6 +165,12 @@ def main():
                             total["source_sign_weight_contexts"] += (
                                 result["source_sign_weight_contexts"] * panels
                             )
+                            total["source_sign_lane_operations"] += (
+                                result["totals"]["guarded"][
+                                    "source_sign_lane_operations"
+                                ]
+                                * panels
+                            )
                             total["baseline_weight_contexts"] += (
                                 int(np.any(current[:, column] != 0, axis=(1, 2)).sum())
                                 * panels
