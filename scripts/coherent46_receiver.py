@@ -14,6 +14,7 @@ import torch
 from array_evidence_audit import array_identity
 from bf16_winograd_receiver import _bf16_values
 from coherent_pair_quantization import GUARDS, encode
+from coherent_row_reconstruction import equal_rows, imaginary, third_dot
 from complex_winograd import ORBITS, scheme
 from coordinate_state import FORMATS, CoordinateState
 from one_sided_post_precision import encode_limit
@@ -159,6 +160,7 @@ def replay(
     inverse_layout="legacy",
     record_source_rows=False,
     state_initialization="explicit-zero",
+    reconstruct_equal_rows=False,
 ):
     if (
         not isinstance(prepared, Prepared)
@@ -172,6 +174,7 @@ def replay(
         or (inverse_layout == "legacy" and state_format != "fp32")
         or state_initialization not in ("explicit-zero", "first-write")
         or (inverse_layout == "legacy" and state_initialization != "explicit-zero")
+        or type(reconstruct_equal_rows) is not bool
         or type(record_source_rows) is not bool
         or not _bf16_values(patches)
         or patches.ndim != 4
@@ -219,7 +222,16 @@ def replay(
         current_range_values=0,
         policy_matrix_products=0,
     )
-    encoded, statistics = {}, []
+    encoded, statistics, equality = {}, [], {}
+    if reconstruct_equal_rows:
+        work.update(
+            equality_scalar_comparisons=0,
+            equality_reduction_operations=0,
+            equality_candidate_rows=0,
+            elided_third_vectors=0,
+            peak_equality_flag_bytes=0,
+            peak_equality_comparison_temporary_bytes=0,
+        )
     ordered = inverse_layout.startswith("ordered-column")
     packed = inverse_layout != "legacy"
     for first in range(0, channels, 256):
@@ -250,12 +262,29 @@ def replay(
                     code_support=[np.any(c != 0, axis=-1).tolist() for c in codes],
                 )
             )
+            if reconstruct_equal_rows and pair != (i, j):
+                # The existing third-form support excludes already-zero rows.
+                flags = equal_rows(codes[0], codes[1]) & np.asarray(
+                    record["orbits"][-1]["code_support"][2], dtype=bool
+                )
+                equality[first, i, j] = flags
+                record["orbits"][-1]["reconstructed_rows"] = flags.tolist()
+                work["equality_scalar_comparisons"] += codes[0].size
+                work["equality_reduction_operations"] += regions * (
+                    codes[0].shape[-1] - 1
+                )
+                work["equality_candidate_rows"] += int(np.count_nonzero(flags))
+                work["peak_equality_comparison_temporary_bytes"] = max(
+                    work["peak_equality_comparison_temporary_bytes"], codes[0].size
+                )
             if record_source_rows:
                 record["orbits"][-1]["row_identities"] = identify_rows(
                     np.stack(codes), steps
                 )
         encoded[first] = group
         statistics.append(record)
+    if reconstruct_equal_rows:
+        work["peak_equality_flag_bytes"] = sum(v.nbytes for v in equality.values())
     work["peak_encoded_source_bytes"] = sum(
         sum(c.nbytes for c in codes) + steps.nbytes
         for group in encoded.values()
@@ -297,8 +326,17 @@ def replay(
                 rhs, beta = prepared.banks[first, panel, i, j]
                 dots = []
                 counts = []
-                for x, y in zip(lhs, rhs):
-                    dot, count = direct(x, y.T)
+                flags = equality.get((first, i, j))
+                for piece, (x, y) in enumerate(zip(lhs, rhs)):
+                    dot, count = (
+                        third_dot(x, y.T, flags)
+                        if flags is not None and piece == 2
+                        else direct(x, y.T)
+                    )
+                    if reconstruct_equal_rows:
+                        work["elided_third_vectors"] += count.get(
+                            "elided_third_vectors", 0
+                        )
                     dots.append(dot)
                     counts.append(count["issued_vectors"])
                     for key in (
@@ -320,8 +358,16 @@ def replay(
                     pi = np.zeros_like(pr)
                 else:
                     pr = dots[0] - dots[1]
-                    pi = dots[2] - dots[0] - dots[1]
+                    pi = (
+                        imaginary(*dots, flags)
+                        if flags is not None
+                        else dots[2] - dots[0] - dots[1]
+                    )
                     work["integer_recombine_scalar_additions"] += 3 * regions * n
+                    if flags is not None:
+                        work["integer_recombine_scalar_additions"] -= (
+                            int(np.count_nonzero(flags)) * n
+                        )
                 if (
                     np.abs(pr).max(initial=0) >= 2**24
                     or np.abs(pi).max(initial=0) >= 2**24
