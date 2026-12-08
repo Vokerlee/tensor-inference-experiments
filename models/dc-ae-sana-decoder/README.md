@@ -1,5 +1,11 @@
 # DC-AE decoder in SANA-Sprint0.6B
 
+[Current activation precision curve](../../reports/2026-12-08-current-activation-precision-curve.md)
+keeps prepared W8 and FP16 state fixed in 24 ordinary convolutions on the saved
+128 px crop. Pixel PSNR is 49.94/50.05 dB for original/stronger A8, 41.33 dB for
+A6 and 30.52 dB for A4. These are current trajectory measurements, not semantic
+quality thresholds or native lower-bit hardware performance.
+
 [Finite mixed-return service](../../reports/2026-12-08-packed-component-service.md)
 replays all existing current headers. Strict update/inverse service opportunities
 fall 2.58–3.61% and raw-prefix read/write edges fall 40.37% at fixed cohorts.
