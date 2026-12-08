@@ -47,6 +47,23 @@ def load(path):
         return json.load(stream)
 
 
+def historical_axis(report):
+    """The first column campaign predates the explicit axis field."""
+    declared = report.get("axis")
+    inferred = []
+    for axis in ("row", "column"):
+        required = {"weight-" + axis, axis + "-early"}
+        if report["operators"] and all(
+            required <= op["cases"].keys() for op in report["operators"]
+        ):
+            inferred.append(axis)
+    if len(inferred) != 1 or (declared is not None and declared != inferred[0]):
+        raise ValueError(
+            "historical case names do not establish a unique matching axis"
+        )
+    return inferred[0]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--parent", required=True, type=Path)
@@ -60,7 +77,7 @@ def main():
     provenance = source_provenance(ROOT, SOURCES)
     parent, historical = load(args.parent), load(args.historical)
     assert parent["status"] == historical["status"] == "complete"
-    assert historical["axis"] == args.axis
+    assert historical_axis(historical) == args.axis
     work = ROOT / parent["work_report"]
     assert digest(work) == parent["work_report_sha256"]
     args.output.resolve().relative_to(ROOT / "results")
