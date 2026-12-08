@@ -19,7 +19,9 @@ from panel_reuse_counts import (
 from producer_stream_retention import ProducerPolicy, fixed_arguments, row_actions
 
 
-def producer_point(shape, policy, layout, block, y, x, *, parts=1, budget=2 * 1024**2):
+def producer_point(
+    shape, policy, layout, block, y, x, *, parts=1, fill="copy", budget=2 * 1024**2
+):
     validate(shape, block, policy.loop)
     if not isinstance(policy, ProducerPolicy) or (
         policy.weights != "padded" or policy.cache != "mru"
@@ -29,6 +31,8 @@ def producer_point(shape, policy, layout, block, y, x, *, parts=1, budget=2 * 10
         raise ValueError("multiple panels require a retained digit-row cache")
     if parts not in (1, 2):
         raise ValueError("one/two-part conditional envelope required")
+    if fill not in ("copy", "direct") or (fill == "direct" and layout != "coordinate"):
+        raise ValueError("direct fill requires the retained coordinate cache")
     windows, pixels = y[0] * x[0], y[2] * x[2]
     reserved = result_bytes(windows, block, paired=True)
     if reserved > budget:
@@ -74,8 +78,13 @@ def producer_point(shape, policy, layout, block, y, x, *, parts=1, budget=2 * 10
         copied_codes = parts * source_values * preparation_counts["panels"]
         # Existing 2K staging writes both candidate digits. Charge an additional
         # present-digit copy into the retained cache, even at B1.
-        actions["operand_code_buffer_write_bytes"] += copied_codes
-        extra["operand_code_buffer_read_bytes"] += copied_codes
+        if fill == "copy":
+            actions["operand_code_buffer_write_bytes"] += copied_codes
+            extra["operand_code_buffer_read_bytes"] += copied_codes
+        # Direct fill routes the generated pair into fixed cache slots instead
+        # of staging and copying it. Both slots are written, even with one
+        # present part. Keep the staging reservation conservatively. This is a
+        # declared bypass action graph, not a port/clock implementation.
         extra.update(
             prepared_exponent_write_bytes=2 * prepared_rows,
             prepared_exponent_read_bytes=2 * source_rows * counts["panels"],

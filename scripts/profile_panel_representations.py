@@ -190,21 +190,30 @@ def main():
             ):
                 policy = ProducerPolicy(source, loop, headers=header)
                 for block in [1] if layout == "stream" else blocks:
-                    profile = enumerate_profile(
-                        shape,
-                        block,
-                        lambda y, x: producer_point(
-                            shape, policy, layout, block, y, x, parts=parts
-                        ),
-                        paired=True,
-                    )
-                    profile.update(
-                        representation="producer",
-                        layout=layout,
-                        policy=asdict(policy),
-                        parts=parts,
-                    )
-                    report["profiles"].append(profile)
+                    for fill in ["copy"] if layout == "stream" else ["copy", "direct"]:
+                        profile = enumerate_profile(
+                            shape,
+                            block,
+                            lambda y, x: producer_point(
+                                shape,
+                                policy,
+                                layout,
+                                block,
+                                y,
+                                x,
+                                parts=parts,
+                                fill=fill,
+                            ),
+                            paired=True,
+                        )
+                        profile.update(
+                            representation="producer",
+                            layout=layout,
+                            fill=fill,
+                            policy=asdict(policy),
+                            parts=parts,
+                        )
+                        report["profiles"].append(profile)
         report["profiles"].extend(inherited_materialized(parent, shape))
         save_report(args.output / "report.json", report)
         print("SHAPE_COMPLETE", asdict(shape), flush=True)
