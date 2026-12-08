@@ -114,3 +114,48 @@ def test_isolated_backend_reuses_stitching_and_single_preparation(axis, layout):
     assert torch.equal(actual, expected)
     assert len(preparations) == 1
     assert work["issued_vectors"] == whole.work["issued_vectors"]
+
+
+@pytest.mark.parametrize("axis", ["row", "column"])
+def test_packed_backend_reuses_weight_cache_and_preserves_region_stitching(axis):
+    from packed_inverse_receiver import (
+        prepare as packet_prepare,
+        replay as packet_replay,
+    )
+
+    torch.set_num_threads(2)
+    rng = np.random.default_rng(116)
+    values = torch.from_numpy(
+        rng.standard_normal((1, 128, 8, 8), dtype=np.float32)
+    ).bfloat16()
+    weight = rng.standard_normal((128, 128, 3, 3), dtype=np.float32)
+    bias = rng.standard_normal(128, dtype=np.float32)
+    actual, work = convolution(
+        values,
+        weight,
+        bias,
+        axis=axis,
+        mode="isolate-fixed1",
+        precombine=False,
+        regions_per_batch=1,
+        prepare_policy=packet_prepare,
+        run_policy=packet_replay,
+    )
+    positions = [(y, x) for y in (0, 4) for x in (0, 4)]
+    padded = torch.nn.functional.pad(values, (1, 1, 1, 1))
+    patches = (
+        torch.stack([padded[0, :, y : y + 6, x : x + 6] for y, x in positions])
+        .float()
+        .numpy()
+    )
+    prepared = packet_prepare(weight, bias, axis=axis)
+    whole = packet_replay(patches, prepared, mode="isolate-fixed1")
+    expected = torch.empty_like(actual)
+    for i, (y, x) in enumerate(positions):
+        expected[0, :, y : y + 4, x : x + 4] = torch.from_numpy(
+            whole.output[i]
+        ).bfloat16()
+    assert torch.equal(actual, expected)
+    assert work["issued_vectors"] == whole.work["issued_vectors"]
+    assert work["derived_weight_code_bytes"] == whole.work["derived_weight_code_bytes"]
+    assert work["new_weight_packet_contexts"] == len(prepared.packet_banks)
