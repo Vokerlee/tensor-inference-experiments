@@ -15,7 +15,17 @@ from array_evidence_audit import digest
 from experiment_evidence import save_report, source_provenance
 
 ROOT = Path(__file__).resolve().parents[1]
-METHOD_GEOMETRY = {"f2": (16, 4, 4, 4), "f4": (36, 1, 16, 6), "one-axis": (4, 8, 2, 4)}
+METHOD_GEOMETRY = {
+    "classic-f4": (36, 1, 16, 6),
+    "quadratic-f4": (49, 1, 16, 6),
+    "f2": (16, 4, 4, 4),
+    "f4": (36, 1, 16, 6),
+    "one-axis": (4, 8, 2, 4),
+}
+
+
+def method(case):
+    return case.get("bf16_method", case.get("f4_integer_method"))
 
 
 def audit(path):
@@ -28,13 +38,15 @@ def audit(path):
     cases = {c["case"]: c for c in report["cases"]}
     if len(cases) != len(report["cases"]):
         raise ValueError("unique cases required")
-    chosen = {k: v for k, v in cases.items() if "bf16_method" in v}
+    chosen = {
+        k: v for k, v in cases.items() if "bf16_method" in v or "f4_integer_method" in v
+    }
     if not chosen:
         raise ValueError("BF16 comparison required")
     expected, seen, totals = set(), set(), {}
     batch = report["settings"]["regions_per_batch"]
     for label, case in chosen.items():
-        if case["status"] != "complete" or case["bf16_method"] not in METHOD_GEOMETRY:
+        if case["status"] != "complete" or method(case) not in METHOD_GEOMETRY:
             raise ValueError("complete supported BF16 case required")
         if len({c["layer"] for c in case["calls"]}) != len(case["calls"]):
             raise ValueError("unique layer calls required")
@@ -61,15 +73,17 @@ def audit(path):
             if record["locations_yx"] != locations[start : start + batch]:
                 raise ValueError("complete matching region geometry required")
             regions = len(record["locations_yx"])
-            planes, factor, area, extent = METHOD_GEOMETRY[case["bf16_method"]]
+            planes, factor, area, extent = METHOD_GEOMETRY[method(case)]
             windows = factor * regions
             reduction = call["input_shape"][1] * (
-                3 if case["bf16_method"] == "one-axis" else 1
+                3 if method(case) == "one-axis" else 1
             )
+            element_bytes = 1 if "f4_integer_method" in case else 2
+            block = 256 if element_bytes == 1 else 128
             if [g["channel_start"] for g in record["groups"]] != list(
-                range(0, reduction, 128)
+                range(0, reduction, block)
             ):
-                raise ValueError("complete K128 blocks required")
+                raise ValueError("complete declared K blocks required")
             layer_total = totals[label].setdefault(
                 layer,
                 dict(
@@ -81,10 +95,15 @@ def audit(path):
                 ),
             )
             for group in record["groups"]:
-                k = min(128, reduction - group["channel_start"])
+                k = min(block, reduction - group["channel_start"])
                 if group["source_identity"]["shape"] != [planes, windows, k]:
                     raise ValueError("source shape differs from BF16 geometry")
-                support = np.asarray(group["source_coordinate_active"], bool)
+                support = np.asarray(
+                    group["code_coordinate_active"]
+                    if element_bytes == 1
+                    else group["source_coordinate_active"],
+                    bool,
+                )
                 if support.shape != (planes, windows):
                     raise ValueError("complete support rows required")
                 if [p["panel_start"] for p in group["panels"]] != list(
@@ -102,10 +121,12 @@ def audit(path):
                         raise ValueError("independent supported issue counts differ")
                     layer_total["array_vectors"] += int(counts.sum())
                     layer_total["valid_macs"] += int(counts.sum()) * k * n
-                    layer_total["valid_lhs_bytes"] += int(counts.sum()) * 2 * k
+                    layer_total["valid_lhs_bytes"] += (
+                        int(counts.sum()) * element_bytes * k
+                    )
                     layer_total["weight_contexts"] += int((counts > 0).sum())
                     layer_total["weight_payload_bytes"] += (
-                        int((counts > 0).sum()) * 2 * k * n
+                        int((counts > 0).sum()) * element_bytes * k * n
                     )
     if seen != expected:
         raise ValueError("all BF16 regions required, including zero-work regions")
@@ -126,7 +147,7 @@ def audit(path):
                     )
             h, w = call["input_shape"][-2:]
             r, n = min(batch, h * w // 16), min(128, call["output_shape"][1])
-            p, factor, area, extent = METHOD_GEOMETRY[chosen[label]["bf16_method"]]
+            p, factor, area, extent = METHOD_GEOMETRY[method(chosen[label])]
             expected_sizes = dict(
                 peak_coordinate_accumulator_bytes=4 * p * factor * r * n,
                 peak_spatial_result_bytes=64 * r * n,

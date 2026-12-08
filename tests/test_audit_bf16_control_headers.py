@@ -96,3 +96,50 @@ def test_zero_work_is_a_complete_record_with_real_coordinate_storage(tmp_path):
 def test_incomplete_or_fabricated_evidence_rejects(tmp_path, mutation):
     with pytest.raises(ValueError):
         audit(sample(tmp_path, mutation))
+
+
+@pytest.mark.parametrize("method,planes", [("classic-f4", 36), ("quadratic-f4", 49)])
+def test_integer_controls_have_k256_groups_and_one_byte_operand_events(
+    tmp_path, method, planes
+):
+    path = sample(tmp_path)
+    report = json.loads(path.read_text())
+    case = report["cases"][0]
+    case.pop("bf16_method")
+    case["f4_integer_method"] = method
+    case["calls"][0]["input_shape"][1] = 384
+    work = case["calls"][0]["work"]
+    work["peak_coordinate_accumulator_bytes"] = 4 * planes * 128
+    work["retained_plane_bytes"] = 4 * (planes + 16) * 128
+    header = path.parent / report["headers"]
+    record = dict(
+        case=case["case"],
+        layer="zero",
+        batch_start=0,
+        locations_yx=[[0, 0]],
+        groups=[
+            dict(
+                channel_start=first,
+                source_identity=dict(shape=[planes, 1, k]),
+                code_coordinate_active=[[False] for _ in range(planes)],
+                panels=[
+                    dict(
+                        panel_start=0,
+                        weight_coordinate_active=[True] * planes,
+                        issued_vectors_by_plane=[0] * planes,
+                    )
+                ],
+            )
+            for first, k in ((0, 256), (256, 128))
+        ],
+    )
+    header.write_bytes(gzip.compress((json.dumps(record) + "\n").encode()))
+    report["headers_sha256"] = digest(header)
+    path.write_text(json.dumps(report))
+    assert audit(path)["cases"][case["case"]]["totals"]["array_vectors"] == 0
+    record["groups"][1]["channel_start"] = 128
+    header.write_bytes(gzip.compress((json.dumps(record) + "\n").encode()))
+    report["headers_sha256"] = digest(header)
+    path.write_text(json.dumps(report))
+    with pytest.raises(ValueError, match="K blocks"):
+        audit(path)
