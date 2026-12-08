@@ -46,3 +46,7 @@
 - [Current INT8 classic/quadratic F4](2026-12-08-quadratic-f4.md): exact known
   identity, complete decoder quality, array-versus-weight/scale tradeoffs and
   the required coherent46-product comparison.
+
+- [Coherent complex F4](2026-12-08-coherent46.md): complete source/weight guard
+  factorial, independent real-product/observer/storage audit, and mixed results
+  against quadratic49 and local F2.
