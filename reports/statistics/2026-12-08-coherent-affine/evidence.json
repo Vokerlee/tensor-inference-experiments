@@ -1,0 +1,121 @@
+{
+  "status": "complete",
+  "statistical_files": 4,
+  "historical_source_hashes": 9,
+  "prototype_hashes": 3,
+  "nonzero_radius_rows": 3584,
+  "already_constant_rows": 736,
+  "observer_rounding_safe_minimum_continuous_radius_ratio": 0.5395065307790666,
+  "seven_bit_threshold": 0.49206349206349204,
+  "optimistic_additional_bit_eligible_rows": 0,
+  "resources": [
+    {
+      "name": "coherent-affine-range-tests-20261208",
+      "peak_bytes": 55992320,
+      "events": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0"
+      },
+      "host_minimum": 6080651264
+    },
+    {
+      "name": "coherent-affine-pair-tests-20261208",
+      "peak_bytes": 663371776,
+      "events": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0"
+      },
+      "host_minimum": 6080733184
+    },
+    {
+      "name": "coherent-affine-probe-tests-20261208",
+      "peak_bytes": 300154880,
+      "events": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0"
+      },
+      "host_minimum": 6079557632
+    },
+    {
+      "name": "coherent-affine-source-screen-20261208",
+      "peak_bytes": 1842327552,
+      "events": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0"
+      },
+      "host_minimum": 6079557632
+    },
+    {
+      "name": "coherent-affine-arbitrary-private-v2-20261208",
+      "peak_bytes": 2215550976,
+      "events": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0"
+      },
+      "host_minimum": 6079315968
+    },
+    {
+      "name": "verify-coherent-affine-arbitrary-private-20261208",
+      "peak_bytes": 2213601280,
+      "events": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0"
+      },
+      "host_minimum": 6079143936
+    },
+    {
+      "name": "coherent-affine-ceiling-private-20261208",
+      "peak_bytes": 36290560,
+      "events": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0"
+      },
+      "host_minimum": 6079209472
+    },
+    {
+      "name": "coherent-affine-regression-20261208",
+      "peak_bytes": 1345167360,
+      "events": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0"
+      },
+      "host_minimum": 6078742528
+    }
+  ],
+  "limitations": [
+    "The observer-rounding-safe geometric bound pertains only to the same-resolution containing-range test, not network error or energy.",
+    "Supplementary arbitrary-scale source remains an untracked-prototype execution; hashes prove identity, not global optimality."
+  ]
+}
