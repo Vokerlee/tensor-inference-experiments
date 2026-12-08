@@ -39,10 +39,11 @@ class AxisPrepared(Prepared):
 
 
 @torch.inference_mode()
-def prepare(weight, bias=None, *, axis, shared_weights):
+def prepare(weight, bias=None, *, axis, shared_weights, weight_encoding=shared):
     if (
         axis not in ("row", "column")
         or type(shared_weights) is not bool
+        or not callable(weight_encoding)
         or weight.dtype != np.float32
         or weight.ndim != 4
         or min(weight.shape) < 1
@@ -65,7 +66,7 @@ def prepare(weight, bias=None, *, axis, shared_weights):
     ).numpy()
     banks = {}
     for first in range(0, weight.shape[1], 256):
-        encoding = shared(
+        encoding = weight_encoding(
             kernel[:, first : first + 256].transpose(0, 2, 1),
             axis if shared_weights else "coordinate",
         )
