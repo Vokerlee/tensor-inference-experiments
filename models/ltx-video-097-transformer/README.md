@@ -1,5 +1,13 @@
 # LTX-Video 0.9.7 transformer: sampled receiver arithmetic
 
+[Contiguous source-code differences](../../reports/2026-12-08-ltx-code-deltas.md)
+reuse twelve old calls at blocks0/23/47, steps0/49, with128tokens perCFGbranch.
+Beyond lossless sixteen-value raw width/mask compression, exact deltas save
+14.77% container capacity including a smaller two-bit baseline mode format.
+Attention-output and FFN projections differ; this is one short clip, no changed
+trajectory or energy measurement. Source reconstruction can share work across
+N panels; a finite decoding/memory schedule remains unproved.
+
 The [ordinary integer-center fusion](../../reports/2026-12-08-fused-integer-center.md)
 preserves every existing frozen receiver identity and eliminates 226 additional
 complement additions/SUMW uses for the twelve-call A9/limit4 subset. Sparse W-row
