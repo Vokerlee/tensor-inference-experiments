@@ -74,3 +74,27 @@ def test_retained_cache_pays_for_staging_copy_and_per_panel_results():
     )
     with pytest.raises(ValueError):
         producer_point(shape, policy, "stream", 2, axis, axis)
+
+
+def test_direct_fill_writes_both_slots_without_a_conditional_copy():
+    shape = Shape(32, 32, 512, 512)
+    axis = axis_inventory(32)[3]
+    policy = ProducerPolicy()
+    copied = producer_point(shape, policy, "coordinate", 2, axis, axis)
+    direct = producer_point(shape, policy, "coordinate", 2, axis, axis, fill="direct")
+    two = producer_point(
+        shape, policy, "coordinate", 2, axis, axis, parts=2, fill="direct"
+    )
+    assert copied["arguments"] == direct["arguments"] == two["arguments"]
+    assert (
+        direct["actions"]["operand_code_buffer_write_bytes"]
+        == two["actions"]["operand_code_buffer_write_bytes"]
+    )
+    assert (
+        copied["actions"]["operand_code_buffer_write_bytes"] * 2
+        == direct["actions"]["operand_code_buffer_write_bytes"] * 3
+    )
+    assert (
+        direct["extra_actions"]["operand_code_buffer_read_bytes"] * 2
+        == two["extra_actions"]["operand_code_buffer_read_bytes"]
+    )

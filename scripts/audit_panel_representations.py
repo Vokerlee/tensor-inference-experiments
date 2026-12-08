@@ -58,7 +58,11 @@ def audit_point(profile, row):
     windows, groups, panels = ((h + 1) // 2) * ((w + 1) // 2), c // 256, n // 128
     producer = profile["representation"] == "producer"
     parts = profile.get("parts", 1)
+    fill = profile.get("fill", "copy")
     assert parts in (1, 2)
+    assert fill in ("copy", "direct") and (
+        fill != "direct" or producer and layout == "coordinate"
+    )
     source, loop = policy["source"], policy["loop"]
     assert source in ("retained", "stripe") and loop in ("cohort", "panel")
     assert layout in (
@@ -213,8 +217,9 @@ def audit_point(profile, row):
         )
         if layout == "coordinate":
             copied = parts * 16 * windows * c * prep
-            a["operand_code_buffer_write_bytes"] += copied
-            extra["operand_code_buffer_read_bytes"] += copied
+            if fill == "copy":
+                a["operand_code_buffer_write_bytes"] += copied
+                extra["operand_code_buffer_read_bytes"] += copied
             extra.update(
                 prepared_exponent_write_bytes=2 * prepared_rows,
                 prepared_exponent_read_bytes=2 * vectors,
