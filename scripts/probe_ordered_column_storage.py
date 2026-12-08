@@ -1,6 +1,7 @@
 """Compare executed global/column controls under matched memory/cache budgets."""
 
 import argparse
+from functools import partial
 from dataclasses import asdict
 from pathlib import Path
 
@@ -41,9 +42,11 @@ def main():
     parser.add_argument("--current", required=True, type=Path)
     parser.add_argument("--baseline", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--rowwise-columns", action="store_true")
     args = parser.parse_args()
     provenance = source_provenance(ROOT, SOURCES)
-    ordered = tuple("coherent46-ordered-" + fmt for fmt in ("fp32", "fp16", "bf16"))
+    prefix = "coherent46-rowwise-" if args.rowwise_columns else "coherent46-ordered-"
+    ordered = tuple(prefix + fmt for fmt in ("fp32", "fp16", "bf16"))
     packed = tuple("coherent46-packed-" + fmt for fmt in ("fp32", "fp16", "bf16"))
     current_report, current = read_campaign(args.current, ordered)
     baseline_report, baseline = read_campaign(args.baseline, packed)
@@ -108,8 +111,16 @@ def main():
                 contract = Contract(2097152, 2097152, padded_source=padded)
                 for slots in (1, 4, 16):
                     for streamed in (False, True):
-                        size = maximum_cohort if streamed else global_maximum
-                        inventory = footprint if streamed else global_footprint
+                        size = (
+                            partial(maximum_cohort, rowwise=args.rowwise_columns)
+                            if streamed
+                            else global_maximum
+                        )
+                        inventory = (
+                            partial(footprint, rowwise=args.rowwise_columns)
+                            if streamed
+                            else global_footprint
+                        )
                         cohort = size(layout, c, n, regions, slots, contract)
                         if not cohort:
                             continue

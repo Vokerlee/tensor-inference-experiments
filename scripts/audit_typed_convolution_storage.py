@@ -35,7 +35,10 @@ def inventory(
     service,
     *,
     ordered_columns=False,
+    rowwise_columns=False,
 ):
+    if rowwise_columns and not ordered_columns:
+        raise ValueError("row-wise inverse requires ordered column state")
     geometry, format = layout["input_geometry"], layout["format"]
     if (
         geometry not in ("complex46", "quadratic49", "f2-local")
@@ -82,7 +85,9 @@ def inventory(
             coordinate_owned_bytes=(planes * word + 4 + 4 * (format == "bf16"))
             * regions
             * n,
-            inverse_workspace_bytes=inverse * regions * n,
+            inverse_workspace_bytes=(64 * regions + 32) * n
+            if rowwise_columns
+            else inverse * regions * n,
             output_copy_bytes=64 * regions * n,
             raw_prefix_bytes=raw * regions * 512,
             state_version_reservation_bytes=rounded(
