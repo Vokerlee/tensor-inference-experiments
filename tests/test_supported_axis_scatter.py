@@ -106,3 +106,23 @@ def test_underflow_is_not_claimed_inside_sequential_bitwise_proof():
     )
     with pytest.raises(ValueError, match="underflow"):
         r.push(0, 0, 0, 0, np.ones(1, np.float32))
+
+
+@pytest.mark.parametrize("step", [1e30, 1e-30])
+def test_invalid_scale_product_falls_back_and_counts_failed_formation(step):
+    r = SupportedAxisScatter(groups=1, windows=1, outputs=1, precombine=True)
+    r.begin_group(
+        0,
+        np.full((16, 1), np.float32(step)),
+        np.full((16, 1), np.float32(step)),
+        np.ones((4, 1), bool),
+        np.ones((16, 1), bool),
+        np.ones(16, bool),
+    )
+    for j in range(4):
+        for i in range(4):
+            r.push(0, j, i, 0, np.zeros(1, np.float32))
+    assert np.all(r.finish() == 0)
+    assert r.report()["scale_exception_fallbacks"] == 4
+    assert r.report()["source_scale_scalar_multiplies"] == 12
+    assert r.report()["weight_scale_scalar_multiplies"] == 8
