@@ -1590,3 +1590,15 @@ adaptation. Quadratic49 gives49.6809dB. Coherent46 uses656,880 array/fixed retur
 all-row scale multiplies. Frozen48-operator ordering reverses: coherent46 issues
 more vectors there because zero support differs. All statistics and weak cases
 are retained; no whole-energy, population-quality or new-transform claim follows.
+
+## Common-budget context comparison, 2026-12-08
+
+[Retention/cache sweep](../../reports/2026-12-08-convolution-residency.md)
+reuses current24-layer headers without rerunning the network. Under the declared
+2MiB ARG/result contract, F2 cache-up-to16/MRU reduces useful backing code reads
+22.84% relative to one slot, but increases padded PE programming13.95% as the
+largest cohort shrinks96->77 regions. These are separate events; prepared backing
+placement and physical ports remain unspecified. Complex46, quadratic49 and
+BF16 F4 controls and all2,718 scenarios are retained. Inherited numerical quality
+is not a new measurement for regrouped or mixed policies. Source-only compression
+and main-state compression have different capacity opportunities.
