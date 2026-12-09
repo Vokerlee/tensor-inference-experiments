@@ -1,0 +1,111 @@
+{
+  "status": "complete",
+  "row_plans": 174,
+  "checked_constructed_fp32_words": 8192,
+  "summaries": [
+    {
+      "dataset": "sana",
+      "operators": 48,
+      "verified_totals": [
+        {
+          "cohorts": 27136,
+          "adopted": 12,
+          "baseline_products": 436505,
+          "selected_products": 436409,
+          "rebuilt_weight_code_bytes": 15728640,
+          "lane_mode_bytes": 3072,
+          "fixed_global_unavailable_adoptions": 12,
+          "saved_products": 96,
+          "saved_issue_and_return_bytes": 73728
+        },
+        {
+          "cohorts": 6784,
+          "adopted": 0,
+          "baseline_products": 436505,
+          "selected_products": 436505,
+          "rebuilt_weight_code_bytes": 0,
+          "lane_mode_bytes": 0,
+          "fixed_global_unavailable_adoptions": 0,
+          "saved_products": 0,
+          "saved_issue_and_return_bytes": 0
+        },
+        {
+          "cohorts": 1696,
+          "adopted": 0,
+          "baseline_products": 436505,
+          "selected_products": 436505,
+          "rebuilt_weight_code_bytes": 0,
+          "lane_mode_bytes": 0,
+          "fixed_global_unavailable_adoptions": 0,
+          "saved_products": 0,
+          "saved_issue_and_return_bytes": 0
+        },
+        {
+          "cohorts": 424,
+          "adopted": 0,
+          "baseline_products": 436505,
+          "selected_products": 436505,
+          "rebuilt_weight_code_bytes": 0,
+          "lane_mode_bytes": 0,
+          "fixed_global_unavailable_adoptions": 0,
+          "saved_products": 0,
+          "saved_issue_and_return_bytes": 0
+        }
+      ]
+    },
+    {
+      "dataset": "wan",
+      "operators": 126,
+      "verified_totals": [
+        {
+          "cohorts": 22572,
+          "adopted": 62,
+          "baseline_products": 461324,
+          "selected_products": 461036,
+          "rebuilt_weight_code_bytes": 47185920,
+          "lane_mode_bytes": 15872,
+          "fixed_global_unavailable_adoptions": 62,
+          "saved_products": 288,
+          "saved_issue_and_return_bytes": 221184
+        },
+        {
+          "cohorts": 5967,
+          "adopted": 1,
+          "baseline_products": 461324,
+          "selected_products": 461320,
+          "rebuilt_weight_code_bytes": 655360,
+          "lane_mode_bytes": 256,
+          "fixed_global_unavailable_adoptions": 1,
+          "saved_products": 4,
+          "saved_issue_and_return_bytes": 3072
+        },
+        {
+          "cohorts": 2835,
+          "adopted": 0,
+          "baseline_products": 461324,
+          "selected_products": 461324,
+          "rebuilt_weight_code_bytes": 0,
+          "lane_mode_bytes": 0,
+          "fixed_global_unavailable_adoptions": 0,
+          "saved_products": 0,
+          "saved_issue_and_return_bytes": 0
+        },
+        {
+          "cohorts": 2835,
+          "adopted": 0,
+          "baseline_products": 461324,
+          "selected_products": 461324,
+          "rebuilt_weight_code_bytes": 0,
+          "lane_mode_bytes": 0,
+          "fixed_global_unavailable_adoptions": 0,
+          "saved_products": 0,
+          "saved_issue_and_return_bytes": 0
+        }
+      ]
+    }
+  ],
+  "unreplayed_fields": [
+    "Native eligible totals and admission masks require source replay; archived audit verifies chosen-cost accounting."
+  ],
+  "evidence_sha256": "2daa76917f271668d290102f8225793e5635942972ec745eaa37c4c819d24aac"
+}

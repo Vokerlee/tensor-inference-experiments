@@ -1,5 +1,11 @@
 # Wan2.2 TI2V decoder
 
+[Lane-composed filters](../../reports/2026-12-09-lane-composed-filters.md)
+save only 288 further products for single-row cohorts, four for one four-row
+cohort, and none for larger tested cohorts. Explicit weight rebuilding requires
+213.3 times the avoided issue/return payload. These are retained weak-variant
+results under the declared common-fine-grid rule, not a general impossibility.
+
 [Bounded short-filter catalogue](../../reports/2026-12-09-bounded-filter-catalogue.md)
 reproduces all 126 prior native calls and row decisions from clean public source.
 Forty additional entries save 2,544 products (0.548%) beyond the augmented menu,
