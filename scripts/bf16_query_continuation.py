@@ -10,7 +10,12 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from bf16_query_window import QueryWindow, encode as encode_base
+from bf16_query_window import (
+    QueryWindow,
+    as_float32,
+    divided_integer_codes,
+    encode as encode_base,
+)
 
 
 @dataclass(frozen=True)
@@ -28,13 +33,26 @@ class ContinuedWindow:
             self.payload, self.headers, self.cell_offsets, self.row_bases, self.sidecar
         ))
 
-    def decode(self, *, fine=False):
+    def decode(self, *, fine=False, fine_cells=None):
         maximum = self.headers & np.uint16(0x7FFF)
         base = QueryWindow(self.payload, maximum, self.cell_size)
         words = base.decode_words()
         read_bytes = base.logical_bytes
         # Coarse reads deliberately do not access the sidecar or its indexes.
-        if not fine:
+        if fine_cells is None:
+            requested = np.full(maximum.shape, bool(fine), dtype=bool)
+        elif (
+            not isinstance(fine_cells, np.ndarray)
+            or fine_cells.dtype != np.bool_
+            or fine_cells.shape != maximum.shape
+        ):
+            raise ValueError("fine-query mask must match the stored cells")
+        else:
+            requested = fine_cells
+        if not np.any(requested):
+            return words, read_bytes
+        active = ((self.headers & 0x8000) != 0) & requested
+        if not np.any(active):
             return words, read_bytes
         if (
             words.ndim != 3
@@ -49,7 +67,6 @@ class ContinuedWindow:
             or self.sidecar.ndim != 1
         ):
             raise ValueError("malformed continuation indexes or stream")
-        active = (self.headers & 0x8000) != 0
         for row in range(len(words)):
             if not np.any(active[row]):
                 continue
@@ -80,6 +97,29 @@ class ContinuedWindow:
                 ).astype(np.uint16)
                 read_bytes += 2 + mask_bytes + len(selected)
         return words, read_bytes
+
+    def integer_query(self, scales, bits=8):
+        """Route admitted FP32 divided queries without consulting source values.
+
+        The two floors belong to the tested division/RNE contract. A request
+        below the fine floor explicitly requires a raw-source fallback. This
+        method does not choose a precision/scale or certify an arbitrary observer.
+        """
+        if (
+            not isinstance(scales, np.ndarray)
+            or scales.dtype != np.float32
+            or scales.shape != self.headers.shape
+            or not np.isfinite(scales).all()
+            or np.any(scales < 0)
+        ):
+            raise ValueError("finite FP32 query scales must match stored cells")
+        maximum = as_float32(self.headers & np.uint16(0x7FFF))
+        base_floor = np.float32(maximum / np.float32(127))
+        fine_floor = np.float32(np.float32(0.5) * maximum / np.float32(127))
+        if np.any(scales < fine_floor):
+            raise ValueError("query below retained range requires raw-source fallback")
+        words, read_bytes = self.decode(fine_cells=scales < base_floor)
+        return divided_integer_codes(words, scales, bits), read_bytes
 
 
 def encode(words):
