@@ -113,7 +113,13 @@ def main():
         reference = data['reference_fp64']
         for mode, saved in record['modes'].items():
             outputs, gap = replay(data['patches'].astype(np.float64), weight.astype(np.float64), mode)
-            assert np.isclose(gap, saved['algebra']['common_product_gap_sse'], rtol=2e-10, atol=1e-25)
+            if not np.isclose(gap, saved['algebra']['common_product_gap_sse'], rtol=2e-10, atol=1e-25):
+                diagnostic = dict(operator=identity, mode=mode, gap_actual=gap,
+                                  gap_expected=saved['algebra']['common_product_gap_sse'],
+                                  case_sse_actual={key: float(np.square(value + (bias[None, :, None, None] if bias is not None else 0) - reference).sum()) for key, value in outputs.items()},
+                                  case_sse_expected={key: sum(value['region_sse']) for key, value in saved['cases'].items()})
+                (args.evidence / 'audit-failure.json').write_text(json.dumps(diagnostic, indent=2) + '\n')
+                raise AssertionError('independent product gap differs; preserved diagnostic, no tolerance relaxation')
             for key, value in outputs.items():
                 if bias is not None:
                     value += bias[None, :, None, None]
