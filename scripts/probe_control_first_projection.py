@@ -10,7 +10,8 @@ import numpy as np
 
 from control_first_projection import (
     bf16_values, content_error_envelope, controls_from_projection, fp8_values,
-    normalize, output_error_envelope, panel_issues, projection_error_envelope,
+    normalize, output_error_envelope, panel_issues, prepare_projection_summary,
+    projection_error_envelope,
     scan, scan_error_envelope,
 )
 
@@ -30,6 +31,8 @@ def run(destination):
     output_weight = bf16_values(rng.normal(size=(expanded, dimension)) / np.sqrt(expanded))
     output_norm = float(np.linalg.norm(output_weight, ord=2))
     encoded_weight, _ = fp8_values(weight, axis=0)
+    summary = prepare_projection_summary(
+        weight[:, expanded:2 * expanded], encoded_weight[:, expanded:2 * expanded], heads, width)
     skip = np.ones(heads)
     rate = np.linspace(1, 16, heads)
     arrays = dict(weight=weight, kernel=kernel, output_weight=output_weight,
@@ -44,9 +47,7 @@ def run(destination):
         role_projection[:, expanded:2 * expanded] = (
             encoded @ encoded_weight[:, expanded:2 * expanded])
         full_projection = encoded @ encoded_weight
-        projection_bound = projection_error_envelope(
-            source, encoded, weight[:, expanded:2 * expanded],
-            encoded_weight[:, expanded:2 * expanded], heads, width)
+        projection_bound = projection_error_envelope(source, encoded, summary)
         projection_oracle = np.linalg.norm(
             (role_projection - reference_projection)[:, expanded:2 * expanded]
             .reshape(length, heads, width), axis=2)
