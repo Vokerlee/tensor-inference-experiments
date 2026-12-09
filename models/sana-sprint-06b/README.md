@@ -300,3 +300,19 @@ indexes increases storage to 3,981,821 bytes. Two extra FP32 moments per group-3
 cell instead exceed that lossless control. These observations concern source
 representation and admitted integer-query equality, not generation quality,
 complete-model traffic or chip energy.
+
+## Gated FFN storage and spatial fusion — 9 December
+
+The [GLUMBConv comparison](../../reports/2026-12-09-glu-storage-residency.md)
+checks the actual PW → SiLU → DW → GLU → PW order with shared finite buffers.
+At 1024 tokens, partial MRU caching is substantially stronger than LRU; a
+three-stripe RAW fusion control eliminates gated general-memory writes but
+repeats weights and expansion halos. At 64 tokens, RAW already retains the
+intermediate, so low-bit storage yields no extra general-memory saving.
+
+For 896 existing sampled rows, G64/POT six-bit storage has 1.0103% median and
+5.4397% maximum local gated-residual relative error; four bits reach 17.3353%
+maximum. These are local offline diagnostics, not generation-quality scores
+or hardware arithmetic certificates. Low-bit storage keeps BF16 matrix geometry
+and fixed FP32 returns; repeated decoding must be paid. All signed errors,
+per-row distributions and unfavorable controls are retained.
