@@ -74,6 +74,24 @@ def main() -> None:
                              "separate_bytes": separate_w + m * requests * tiles * 768,
                              "pooled_bytes": pooled_w + m * requests * tiles * 768,
                              "saved_bytes": separate_w - pooled_w}
+            if "k_outer" in row:
+                # Full spills at each contraction boundary, not a byte saving
+                # silently exchanged with weight-programming traffic.
+                all_weights = len(strips(k, kt)) * len(strips(n, 128)) * 32768
+                boundaries = len(strips(k, kt)) - 1
+                single_spill = 2 * m * 512 * boundaries * len(strips(n, 128)) if m > maximum else 0
+                pooled_spill = (2 * requests * m * 512 * boundaries * len(strips(n, 128))
+                                if requests * m > maximum else 0)
+                saving = pooled_w - all_weights
+                assert row["k_outer"] == {
+                    "weight_separate_bytes": requests * all_weights, "weight_pooled_bytes": all_weights,
+                    "separate_general_partial_bytes": requests * single_spill,
+                    "pooled_general_partial_bytes": pooled_spill,
+                    "separate_general_reservation_bytes": m * 512 if single_spill else 0,
+                    "pooled_general_reservation_bytes": requests * m * 512 if pooled_spill else 0,
+                    "weight_programming_saved_against_pooled_resident": saving,
+                    "extra_partial_bytes_against_pooled_resident": pooled_spill,
+                    "programming_to_general_price_threshold": pooled_spill / saving if saving else None}
             counts += 1
         for field in ("logical", "panel"):
             total = {key: sum(row[field][key] for row in scenario["records"])
@@ -88,6 +106,11 @@ def main() -> None:
             "calls": len(small), "weight_bytes": small_weights,
             "weight_fraction_of_linears": small_weights / total_weights,
             "macs": small_macs, "mac_fraction_of_denoiser": small_macs / scenario["matrix_convolution_macs"]}
+        if "k_outer_comparison" in scenario:
+            assert scenario["k_outer_comparison"] == {
+                "programming_saved": sum(row["k_outer"]["weight_programming_saved_against_pooled_resident"] for row in scenario["records"]),
+                "extra_partial_bytes": sum(row["k_outer"]["extra_partial_bytes_against_pooled_resident"] for row in scenario["records"]),
+                "largest_partial_reservation": max(row["k_outer"]["pooled_general_reservation_bytes"] for row in scenario["records"])}
     print(json.dumps({"status": "complete", "scenarios": len(report["outputs"]),
                       "linear_ledgers": counts, "input_profiles": len(sources),
                       "scope": report["scope"]}))
