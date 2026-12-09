@@ -2,7 +2,7 @@
 
 ## Precise question
 
-Can two calls distinguish a product sum rounded to FP32 before adding C from
+Can two scalar final-addend observations distinguish a product sum rounded to FP32 before adding C from
 one accumulated without that intermediate rounding, while the final sum crosses
 the additional-carry boundary? [Accurate Models, v4](https://arxiv.org/html/2512.07004v4),
 §4.1.2 footnote 3, explicitly distinguishes this question from ordinary
@@ -92,6 +92,10 @@ intermediate can retain this S exactly and also matches the pair. The result
 therefore does not uniquely recover physical width, exclude all normalization
 schemes, reproduce the authors' complete SMT query or establish A100 behavior
 from an Ada card. Larger fused sizes are mathematical results only.
+
+The minimum counts scalar observations, not MMA instructions. A subsequent
+[domain-wide precision analysis](2026-12-09-carry-domain-observability.md) proves
+the surviving exact-precision ceiling and packs the pair into one MMA.
 
 The experiment establishes discrimination for the stated numerical family.
 It measures neither deployment usefulness nor whole-simulator performance.
