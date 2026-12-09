@@ -91,7 +91,7 @@ def main():
     torch.backends.cudnn.allow_tf32 = False
     torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction = False
     try:
-        hashes = {name: digest(checkpoint / name) for name in expected}
+        hashes = {name: digest(checkpoint / name, release_cache=True) for name in expected}
         if hashes != expected:
             raise ValueError("local checkpoint contents differ from pinned hashes")
         report["checkpoint_files_sha256"] = hashes
