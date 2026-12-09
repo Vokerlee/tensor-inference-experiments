@@ -139,6 +139,8 @@ def main():
                             np.testing.assert_array_equal(result.view(np.uint32), np.full(128, expected).view(np.uint32))
                             report["records"].append(dict(format=kind, active_products=active, activation=sign * magnitude,
                                                            accumulator=c_sign * magnitude, expected=float(expected),
+                                                           packed_activation=activation.value, packed_one=one.value,
+                                                           accumulator_bits=struct.unpack("<I", struct.pack("<f", accumulator.value))[0],
                                                            output_index=len(outputs)))
                             outputs.append(result)
             finally:
