@@ -7,13 +7,26 @@ are deliberately outside this module's import graph.
 import csv
 import hashlib
 import math
+import os
 from pathlib import Path
 
 import numpy as np
 
 
-def digest(path):
+def digest(path, *, release_cache=False):
     with path.open("rb") as stream:
+        if release_cache:
+            result = hashlib.sha256()
+            offset = 0
+            while chunk := stream.read(8 * 1024**2):
+                result.update(chunk)
+                if hasattr(os, "posix_fadvise"):
+                    try:
+                        os.posix_fadvise(stream.fileno(), offset, len(chunk), os.POSIX_FADV_DONTNEED)
+                    except OSError:
+                        pass  # Cache advice is optional; the resource guard remains authoritative.
+                offset += len(chunk)
+            return result.hexdigest()
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
