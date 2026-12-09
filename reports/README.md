@@ -166,3 +166,7 @@
 - [Same products through dense and sparse instructions](2026-12-10-sparse-embedding-semantics.md):
   native zero-expansion and row-dependent sparse comparisons, with all 667776
   output words independently replayed using the existing finite arithmetic model.
+
+- [Spectral truncation and the valid convolution region](2026-12-10-spectral-crop-contracts.md):
+  exact crop/receiving-weight counterexamples and all 8192 guard decisions;
+  the corrected guard admits no inexact case on the constructed grid.
