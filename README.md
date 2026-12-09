@@ -132,3 +132,5 @@ snapshots that were previously stored as branches. Their commit identities
 are preserved. Fetch the required tag explicitly before restoring its source
 revision; the statistical archives record the executed commits and hashes.
 Branch deletion does not delete published reports or these source anchors.
+
+[Recurrent writeback budget gate](reports/2026-12-09-recurrent-state-budgets.md) retains exact rounding paths, late-fallback failures and matched-quality fixed-format controls; no device-energy benefit is claimed.
