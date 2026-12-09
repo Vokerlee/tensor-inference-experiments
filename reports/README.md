@@ -162,3 +162,7 @@
 - [Finite paired rounding and codec costs](2026-12-10-coupled-codec.md): exact
   finite-marginal budgets and complete old-source replay; the RNE-guarded
   aligned-byte increment remains below 0.054% before controller costs.
+
+- [Same products through dense and sparse instructions](2026-12-10-sparse-embedding-semantics.md):
+  native zero-expansion and row-dependent sparse comparisons, with all 667776
+  output words independently replayed using the existing finite arithmetic model.
