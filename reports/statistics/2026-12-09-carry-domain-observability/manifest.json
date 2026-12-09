@@ -1,0 +1,79 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "923f62f273f91d9b2b74d9200d457a779f02446a1cd55f12af27af35e3cfa2c5",
+  "members": {
+    "checks/audit-carry-domain-20261209.py": "08cc43eadd494b50d09fdf293e617c3712027ad0218271a716e491d28689cb6f",
+    "checks/carry-ceiling-note-checks-20261209.json": "8e088d99e7a8b5412c1a2863a913fb870a21b73e982af758ff95b6f245d2e03a",
+    "checks/carry-domain-core-checks-20261209.json": "e8f12e1291c2d85a4256c72765ebf8a0f1e7eb298adb9b598121e440d7e3e20d",
+    "checks/carry-domain-independent-audit-20261209.json.gz": "7d08a1bb428bdea77afa7a341236172a323d028004c207f3680d9dbe29ad8790",
+    "checks/carry-domain-public-audit-20261209.json.gz": "b13c35da677be086971615c904898862e2147b40d4cd6888ce3cd7a8863f8f04",
+    "checks/verify-carry-domain-core-20261209.py": "aba8ae5e7f054b8e6f31e436ffd56bf496c73b47aef82d2d8c32e6c18229712e",
+    "default/outputs.npz": "6c94735c5f23ed3e65c07cfd2bdf731f2fd94680274d2478591651122d2be950",
+    "default/probe.ptx": "7ce5b3dbaca419e7b387f85039f87c99fb63834a27cbf8d647dc2f7c1650a665",
+    "default/report.json": "2d08fb96f9b6ee1a4b82881b9eeb83ef88c4f6469140e45a42d23d09ffd1d8e2",
+    "domains/report.json": "d8703b8d63c56bc22058789638b895efba2e28be9c5c40bf25e37005faba9d88",
+    "packed/outputs.npz": "0fe72806e8ee0607698fd3f73717235aae9fe2f83e083154897c91136504ffb5",
+    "packed/probe.ptx": "7ce5b3dbaca419e7b387f85039f87c99fb63834a27cbf8d647dc2f7c1650a665",
+    "packed/report.json": "0522495665a0d7b8574b8e8c68b9819837e8459f775c53d7b8983d65fa1a9c19",
+    "resources/carry-ceiling-note-build-20261209-state.json": "ce262a3d6cac9fa7a85ab2818845e26b1b5af29314722516fbd7dbd859cab19e",
+    "resources/carry-ceiling-note-build-20261209.log": "7ce52bdc2586c3340f10a13d64128c11ae50a1fe93bb3550b15ce8e6c539da27",
+    "resources/carry-domain-core-checks-20261209-state.json": "1e97fe4ce4a002908e4810a27a2230b29ece6a0e86b883267b86b76594d5fbea",
+    "resources/carry-domain-core-checks-20261209.log": "4c8b4d1e42455d99b56f03e3dc4ce79c533679e9dcbcbd92ea2d8bb1ed6e83e0",
+    "resources/carry-domain-default-native-20261209-state.json": "d03d62140ce94adbbb8e224e577d289b6a3e9f54e5a85fac26f3f89b2838de2f",
+    "resources/carry-domain-default-native-20261209.log": "48e2c5a68a31cd8515fce5634b90c11e2f01af113e5df0ea6ba1dc58ae95718f",
+    "resources/carry-domain-independent-audit-20261209-state.json": "1da2414a4e9d5870e129bde0d18f58fe71f7ce776717b7be4ae341378364c7ec",
+    "resources/carry-domain-independent-audit-20261209.log": "7de9c428b7bb3e512d1ceff4def2bace2aa9582b45a9e1cc7ba13916515170c9",
+    "resources/carry-domain-packed-native-20261209-state.json": "6b86d308f8901fa23567a9c82caa04eb20b4e2c0e9e4b995940c5c3a43cd5692",
+    "resources/carry-domain-packed-native-20261209.log": "f4f6e048405b97bd5e982d84f06ff57c1f278a33bce220c483abd46675d80cfd",
+    "resources/carry-domain-precision-20261209-state.json": "53c68d21a5651531615f9cea91f6fd59740e72b7b345496070c21dc33ec1aaee",
+    "resources/carry-domain-precision-20261209.log": "cf271a48e3090e21fa3be207d754616ed9e94260db9a567360ff43ee8050aa86",
+    "resources/carry-domain-public-audit-20261209-state.json": "403ba3e19665003b3c602e2f209d150590dbb75fec9ec9610eb308d816b6f0b5",
+    "resources/carry-domain-public-audit-20261209.log": "5e5cb3e5ca6ee4a180d78c2c330b35fd93d9c1108f1e9aa46c3b7156756ed775",
+    "sources/3788f15bd7034adc3f15148aaa0fe254c355d2afdc71827d4fa8191cfa0947b0/normalization_separator.cu.in": "3788f15bd7034adc3f15148aaa0fe254c355d2afdc71827d4fa8191cfa0947b0",
+    "sources/4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e/array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+    "sources/68546977d10bc1ca514c9e7e4607e36128c554233392aa7aaf8155a7798ee9cb/probe_normalization_separator.py": "68546977d10bc1ca514c9e7e4607e36128c554233392aa7aaf8155a7798ee9cb",
+    "sources/a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be/experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "sources/c5c6c47a3cc128ad1a360b265be1ff10921966f6e41dd2740a167026619555cb/probe_carry_instructions.py": "c5c6c47a3cc128ad1a360b265be1ff10921966f6e41dd2740a167026619555cb",
+    "sources/cd4c2b709b08ce06a99b94938b32644506bfd067814845477a35e4d73481bc50/carry_domain_precision.py": "cd4c2b709b08ce06a99b94938b32644506bfd067814845477a35e4d73481bc50",
+    "sources/e37b633ea516bab62f8710de8f14e4c7ea7e0b811a5df2e9eaea69b15537709a/normalization_separator.py": "e37b633ea516bab62f8710de8f14e4c7ea7e0b811a5df2e9eaea69b15537709a"
+  },
+  "datasets": {
+    "domains": {
+      "report": "domains/report.json",
+      "sources": {
+        "carry_domain_precision.py": "sources/cd4c2b709b08ce06a99b94938b32644506bfd067814845477a35e4d73481bc50/carry_domain_precision.py",
+        "normalization_separator.py": "sources/e37b633ea516bab62f8710de8f14e4c7ea7e0b811a5df2e9eaea69b15537709a/normalization_separator.py",
+        "experiment_evidence.py": "sources/a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be/experiment_evidence.py",
+        "array_evidence_audit.py": "sources/4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e/array_evidence_audit.py"
+      }
+    },
+    "packed": {
+      "report": "packed/report.json",
+      "sources": {
+        "probe_normalization_separator.py": "sources/68546977d10bc1ca514c9e7e4607e36128c554233392aa7aaf8155a7798ee9cb/probe_normalization_separator.py",
+        "normalization_separator.py": "sources/e37b633ea516bab62f8710de8f14e4c7ea7e0b811a5df2e9eaea69b15537709a/normalization_separator.py",
+        "probe_carry_instructions.py": "sources/c5c6c47a3cc128ad1a360b265be1ff10921966f6e41dd2740a167026619555cb/probe_carry_instructions.py",
+        "normalization_separator.cu.in": "sources/3788f15bd7034adc3f15148aaa0fe254c355d2afdc71827d4fa8191cfa0947b0/normalization_separator.cu.in",
+        "experiment_evidence.py": "sources/a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be/experiment_evidence.py",
+        "array_evidence_audit.py": "sources/4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e/array_evidence_audit.py"
+      },
+      "outputs.npz": "packed/outputs.npz",
+      "probe.ptx": "packed/probe.ptx"
+    },
+    "default": {
+      "report": "default/report.json",
+      "sources": {
+        "probe_normalization_separator.py": "sources/68546977d10bc1ca514c9e7e4607e36128c554233392aa7aaf8155a7798ee9cb/probe_normalization_separator.py",
+        "normalization_separator.py": "sources/e37b633ea516bab62f8710de8f14e4c7ea7e0b811a5df2e9eaea69b15537709a/normalization_separator.py",
+        "probe_carry_instructions.py": "sources/c5c6c47a3cc128ad1a360b265be1ff10921966f6e41dd2740a167026619555cb/probe_carry_instructions.py",
+        "normalization_separator.cu.in": "sources/3788f15bd7034adc3f15148aaa0fe254c355d2afdc71827d4fa8191cfa0947b0/normalization_separator.cu.in",
+        "experiment_evidence.py": "sources/a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be/experiment_evidence.py",
+        "array_evidence_audit.py": "sources/4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e/array_evidence_audit.py"
+      },
+      "outputs.npz": "default/outputs.npz",
+      "probe.ptx": "default/probe.ptx"
+    }
+  },
+  "audit_module_sha256": "7f35baec0924ca507d88abcc8eedd6b85390e73b0ca63c56ec4671fac65919a5",
+  "scope": "Exact restricted numerical model and explicit SM89 outputs; no NPU timing or energy claim."
+}
