@@ -95,6 +95,10 @@ def main():
             a = list(map(Fraction, row["a"]))
             values = (allocation, ct.c_uint(half_pair(a[0], a[1])), ct.c_uint(half_pair(a[6], a[7])),
                       ct.c_uint(half_pair(maximum, maximum)), ct.c_float(float(Fraction(row["c"]))))
+            row["packed_full"] = values[1].value
+            row["packed_last"] = values[2].value
+            row["packed_weight"] = values[3].value
+            row["accumulator_bits"] = struct.unpack("<I", struct.pack("<f", values[4].value))[0]
             arguments = (ct.c_void_p * len(values))(*(ct.addressof(value) for value in values))
             launch(function, 1, 1, 1, 32, 1, 1, 0, None, arguments, None)
             bind(cuda, "cuCtxSynchronize", [])()
