@@ -10,7 +10,7 @@ import numpy as np
 
 from experiment_evidence import source_provenance
 from probe_carry_instructions import NVRTC, bound, compile_ptx
-from sparse_embedding_cases import base_cases, fixtures, output_matrix
+from sparse_embedding_cases import base_cases, fixtures, integer_contract_fixtures, output_matrix
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,9 +71,9 @@ def execute(words, destination, report):
     return outputs
 
 
-def run(destination):
+def run(destination, *, integer_contract=False):
     destination.mkdir(parents=True, exist_ok=False)
-    words, records = fixtures()
+    words, records = integer_contract_fixtures() if integer_contract else fixtures()
     np.savez_compressed(destination / 'inputs.npz', words=words)
     report = dict(status='running', records=records,
                   **source_provenance(ROOT, ('probe_sparse_embedding.py', 'sparse_embedding_cases.py',
@@ -94,6 +94,14 @@ def run(destination):
                     np.testing.assert_array_equal(actual.view(np.uint32), expected.view(np.uint32))
                     integer_checks += actual.size
         report['integer_output_words_checked'] = integer_checks
+        witness_checks = 0
+        for index, row in enumerate(records):
+            if 'expected_path_values' in row:
+                for path, number in enumerate(row['expected_path_values']):
+                    expected = np.full((32, 4), number, dtype=np.float32)
+                    np.testing.assert_array_equal(outputs[index, path].view(np.uint32), expected.view(np.uint32))
+                    witness_checks += 128
+        report['prespecified_witness_words_checked'] = witness_checks
         raw = outputs.view(np.uint32)
         report['comparisons'] = {
             label: dict(different_cases=int(np.any(raw[:, first] != raw[:, second], axis=(1, 2)).sum()),
@@ -120,4 +128,6 @@ def run(destination):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('destination', type=Path)
-    run(parser.parse_args().destination.resolve())
+    parser.add_argument('--integer-contract', action='store_true')
+    arguments = parser.parse_args()
+    run(arguments.destination.resolve(), integer_contract=arguments.integer_contract)
