@@ -1,5 +1,13 @@
 # LTX-Video 0.9.7 transformer: sampled receiver arithmetic
 
+[Finite coupling and codec costs](../../reports/2026-12-10-coupled-codec.md)
+reuse the same twelve paired captures without loading weights. A covariance-
+credit FP8 controller saves only0.028–0.053% aligned source-container bytes
+after a pre-coin local RNE-error guard, across two fixed scale modes/four pilot
+seeds. Unguarded savings remain below0.621% and worsen the local expected error.
+Allcontrols use the same temporal/cross-branch codec. The physical decoded
+array interface and full-network quality remain unmodified/unmeasured.
+
 [Paired-rounding support](../../reports/2026-12-09-paired-rounding-reuse.md)
 uses twelve existing nine-frame/256-square operands with aligned CFG branches.
 RNE already supplies4096 K256-vector hits among61440pairs. Even a free ideal
