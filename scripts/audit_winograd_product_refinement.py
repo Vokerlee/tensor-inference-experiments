@@ -60,7 +60,14 @@ def multiply(left, right, mode):
 
 
 def input_plane(source, row, column):
-    return np.tensordot(source, np.outer(row, column), axes=([-2, -1], [0, 1]))
+    # Replay the declared ordered graph, not a mathematically reassociated dot.
+    intermediate = np.zeros(source.shape[:-2] + (source.shape[-1],))
+    for index in range(source.shape[-2]):
+        intermediate = np.add(intermediate, np.multiply(source[..., index, :], row[index]))
+    output = np.zeros(source.shape[:-2])
+    for index in range(source.shape[-1]):
+        output = np.add(output, np.multiply(intermediate[..., index], column[index]))
+    return output
 
 
 def spatial(planes, output):
@@ -76,7 +83,7 @@ def replay(patches, weights, mode):
     fine = np.empty((4, 4, 4, len(patches), len(weights)))
     for i in range(6):
         for j in range(6):
-            rhs = np.tensordot(weights, np.outer(KERNEL[i], KERNEL[j]), axes=([-2, -1], [0, 1])).T
+            rhs = input_plane(weights, KERNEL[i], KERNEL[j]).T
             coarse[i, j] = multiply(input_plane(patches, INPUT4[i], INPUT4[j]), rhs, mode)
             if i in SHARED and j in SHARED:
                 p, q = SHARED.index(i), SHARED.index(j)
