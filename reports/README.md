@@ -1,3 +1,7 @@
+- [Paired rounding and native-vector reuse](2026-12-09-paired-rounding-reuse.md):
+  scalar accuracy/agreement conflict, matched LTX sources, exact product-law
+  ceilings and the distinction between whole-vector reuse and lane compression.
+
 - [Control-preserving projection error gate](2026-12-09-control-first-projection.md):
   fixed-control nonlinear envelopes, native FP8 checks, complete constructed
   traces and an unfavorable normalization/fallback gate.
