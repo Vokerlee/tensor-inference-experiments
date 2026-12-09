@@ -2,6 +2,11 @@
 
 ## Decision
 
+The [paid-layout follow-up](2026-12-09-prefix-tie-layout-cost.md) qualifies the
+comparison below: all frozen-data cases still lose after charging transposition,
+while one favorable synthetic case has a small observed advantage. The original
+table compares prepared layouts and is preserved as such.
+
 Park this acceleration path. Replacing the six-integer transfer tree with a
 single base-prefix scan and warp tie masks preserves exact ordered results,
 but it loses to the strongest native exact control in every measured case,
