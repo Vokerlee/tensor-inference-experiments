@@ -1,0 +1,66 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "7121dc903acb6c452833a397d1d152af0947171280e40962a717f29fcf0b5465",
+  "members": {
+    "checks/audit_prefix_tie.py": "4aaf51b43332337a8fb18046dcf36e80da6713e051640f15b7d5bfef7fff510c",
+    "checks/independent-audit.json.gz": "90aa27d7b0e5ebe06dcf62dc2868d0895800a8719a2701ab6e0aca8e19f7d182",
+    "checks/source-checks.json": "886f486fe5ecf1dfa5de3f0b4ba0fe1006a36616ef504d04cf6cb414016e0c34",
+    "gpu/compile.log": "64f7e34e95e4ccbc42d3c60f698215f4b8d7f7adf5552a0d9349f6f2ff782c0b",
+    "gpu/constructed_ties-outputs.bin": "efb8a806534cc19518e1d6af29e97cc84ba542d6e4041d6486a448261764be40",
+    "gpu/constructed_ties-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gpu/constructed_ties-stdout.txt": "533089ca0653006bf395a1e3601fdb9f73fb64d44c5b1fad47ff6a0f68dfc0f8",
+    "gpu/frozen_pv-outputs.bin": "7efdf75bf6f3cc57748cde323e2936f202d188795079d91dbef2eef584807711",
+    "gpu/frozen_pv-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gpu/frozen_pv-stdout.txt": "b2481848d9fb6e4c091d240297cfb672ee1bbbae0b14c0b4416eec2faebff9c0",
+    "gpu/inputs.npz": "2c698ed7f1d0e7d40893266fbd71ee91e2d9b8f953e6b5b528a6c6d443f67c41",
+    "gpu/original-input.txt": "7e3cf307e0386a88ac0662562da76b922c87c3cf73571ffac79887030418233e",
+    "gpu/report.json": "d53fc600aa0f13637e5c2fe936bf196baa07aa6b7789970ca3e8d1a46345c2ef",
+    "math/report.json.gz": "8ee52b8f8be1354c5ca7c650516d89317b90dc4edbba2b85d0a0413d83956a27",
+    "resources/prefix-tie-format-20261209-state.json": "e6885b003170391918e5c635762268842ccda1fc97eabcef451e16ab8f67635c",
+    "resources/prefix-tie-format-20261209.log": "b59603894ff16c5afad1819047c0fe9552641b46cb2981d6404cbc50720d1899",
+    "resources/prefix-tie-gpu-cost-20261209-state.json": "2012632c1a2de84ce278529a78085862f42d25971456c1e16c57b7feb08f4827",
+    "resources/prefix-tie-gpu-cost-20261209.log": "6cec0f8c4b66dd22c58d3ed0452d34a483bf51d779dbf3ac0dbf8df8ed0ea54f",
+    "resources/prefix-tie-independent-audit-20261209-state.json": "206d83ba960b6e89ad3b26f4f15e0959205c17dcb1422642e75925d460524d64",
+    "resources/prefix-tie-independent-audit-20261209.log": "dd452d8c9fb488975951601618a44e8c0f8780b937ac5d56ad38862307b93c0b",
+    "resources/prefix-tie-math-20261209-state.json": "b854672e652ff6b608472c574187df43eca19aad98e0033d13c1bcb37ae985a8",
+    "resources/prefix-tie-math-20261209.log": "3ceef2f631f8688031a2c13f33d8aeac4333be59c724343b57bfa708c323728f",
+    "resources/prefix-tie-note-build-20261209-state.json": "aade19a324e4cffaa3af0a4ee36373be449c803c09999c3ccd2be469bcf48513",
+    "resources/prefix-tie-note-build-20261209.log": "d878039629d54a1fa66c93e06eb2b6c09d2246334957eaf7432a92fda726a2c6",
+    "resources/prefix-tie-source-checks-20261209-state.json": "d3dc5d3bd0acb975c695911217b506047aac477dad1a3d036d8f5f3b181e2d84",
+    "resources/prefix-tie-source-checks-20261209.log": "1f0620d28b5b7692e675cd9fc878593811f0927ba89f3c00cd698a4df616b757",
+    "sources/1118e656a4bdf4f821b4433f964d6d11a4b489bc2eb1aa084dcc09a6ecea7d6f/prefix_tie_mask.py": "1118e656a4bdf4f821b4433f964d6d11a4b489bc2eb1aa084dcc09a6ecea7d6f",
+    "sources/3b27089d1d50e74712ccee369b4a0da2b25fda029d37e2508a9bbb769eac3402/benchmark_prefix_tie.cu": "3b27089d1d50e74712ccee369b4a0da2b25fda029d37e2508a9bbb769eac3402",
+    "sources/4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e/array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+    "sources/8165bddf62f49a8ea4e31fbaca0b6021d01b0b50fbdd6e5cc5db6cf8243ad872/benchmark_prefix_tie.py": "8165bddf62f49a8ea4e31fbaca0b6021d01b0b50fbdd6e5cc5db6cf8243ad872",
+    "sources/8bf45fa49e797b0d0a0a1a4ce0e991a5fcc8d8ec85fb330455a55d5930ccca42/prefix_tie_mask.cuh": "8bf45fa49e797b0d0a0a1a4ce0e991a5fcc8d8ec85fb330455a55d5930ccca42",
+    "sources/9ecabde197110be59d7b9197f3271c682e6817ff78ce546feab5307ebb689142/probe_prefix_tie_mask.py": "9ecabde197110be59d7b9197f3271c682e6817ff78ce546feab5307ebb689142",
+    "sources/a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be/experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "sources/d1f660f23da6f6ed84a22529591d83366a12904ebdf99e407cd9ebe052e91e65/ordered_sum_controls.cuh": "d1f660f23da6f6ed84a22529591d83366a12904ebdf99e407cd9ebe052e91e65",
+    "sources/e37b633ea516bab62f8710de8f14e4c7ea7e0b811a5df2e9eaea69b15537709a/normalization_separator.py": "e37b633ea516bab62f8710de8f14e4c7ea7e0b811a5df2e9eaea69b15537709a"
+  },
+  "datasets": {
+    "math": {
+      "report": "math/report.json.gz",
+      "sources": {
+        "probe_prefix_tie_mask.py": "sources/9ecabde197110be59d7b9197f3271c682e6817ff78ce546feab5307ebb689142/probe_prefix_tie_mask.py",
+        "prefix_tie_mask.py": "sources/1118e656a4bdf4f821b4433f964d6d11a4b489bc2eb1aa084dcc09a6ecea7d6f/prefix_tie_mask.py",
+        "normalization_separator.py": "sources/e37b633ea516bab62f8710de8f14e4c7ea7e0b811a5df2e9eaea69b15537709a/normalization_separator.py",
+        "experiment_evidence.py": "sources/a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be/experiment_evidence.py",
+        "array_evidence_audit.py": "sources/4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e/array_evidence_audit.py"
+      }
+    },
+    "gpu": {
+      "report": "gpu/report.json",
+      "sources": {
+        "benchmark_prefix_tie.py": "sources/8165bddf62f49a8ea4e31fbaca0b6021d01b0b50fbdd6e5cc5db6cf8243ad872/benchmark_prefix_tie.py",
+        "benchmark_prefix_tie.cu": "sources/3b27089d1d50e74712ccee369b4a0da2b25fda029d37e2508a9bbb769eac3402/benchmark_prefix_tie.cu",
+        "ordered_sum_controls.cuh": "sources/d1f660f23da6f6ed84a22529591d83366a12904ebdf99e407cd9ebe052e91e65/ordered_sum_controls.cuh",
+        "prefix_tie_mask.cuh": "sources/8bf45fa49e797b0d0a0a1a4ce0e991a5fcc8d8ec85fb330455a55d5930ccca42/prefix_tie_mask.cuh",
+        "experiment_evidence.py": "sources/a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be/experiment_evidence.py",
+        "array_evidence_audit.py": "sources/4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e/array_evidence_audit.py"
+      }
+    }
+  },
+  "audit_module_sha256": "4aaf51b43332337a8fb18046dcf36e80da6713e051640f15b7d5bfef7fff510c",
+  "scope": "Exact ordered-sum primitive, full GPU candidate cost; no NPU timing or energy claim."
+}
