@@ -1,0 +1,50 @@
+extern "C" __global__ void sparse_embedding_probe(const unsigned int *inputs,
+                                                  float *output) {
+    const unsigned int lane = threadIdx.x & 31;
+    const unsigned int *words = inputs + 448 * blockIdx.x;
+    const unsigned int ac0 = words[2 * lane];
+    const unsigned int ac1 = words[2 * lane + 1];
+    const unsigned int bc = words[64 + lane];
+    const unsigned int af0 = words[96 + 4 * lane];
+    const unsigned int af1 = words[96 + 4 * lane + 1];
+    const unsigned int af2 = words[96 + 4 * lane + 2];
+    const unsigned int af3 = words[96 + 4 * lane + 3];
+    const unsigned int bf0 = words[224 + 2 * lane];
+    const unsigned int bf1 = words[224 + 2 * lane + 1];
+    const float c0 = __uint_as_float(words[288 + 4 * lane]);
+    const float c1 = __uint_as_float(words[288 + 4 * lane + 1]);
+    const float c2 = __uint_as_float(words[288 + 4 * lane + 2]);
+    const float c3 = __uint_as_float(words[288 + 4 * lane + 3]);
+    const unsigned int metadata = words[416 + lane];
+    float d0, d1, d2, d3;
+    asm volatile("mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32 "
+                 "{%0, %1, %2, %3}, {%4, %5}, {%6}, {%7, %8, %9, %10};\n"
+                 : "=f"(d0), "=f"(d1), "=f"(d2), "=f"(d3)
+                 : "r"(ac0), "r"(ac1), "r"(bc), "f"(c0), "f"(c1), "f"(c2),
+                   "f"(c3));
+    float *destination = output + 384 * blockIdx.x + 4 * lane;
+    destination[0] = d0;
+    destination[1] = d1;
+    destination[2] = d2;
+    destination[3] = d3;
+    asm volatile("mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32 "
+                 "{%0, %1, %2, %3}, {%4, %5, %6, %7}, {%8, %9}, "
+                 "{%10, %11, %12, %13};\n"
+                 : "=f"(d0), "=f"(d1), "=f"(d2), "=f"(d3)
+                 : "r"(af0), "r"(af1), "r"(af2), "r"(af3), "r"(bf0), "r"(bf1),
+                   "f"(c0), "f"(c1), "f"(c2), "f"(c3));
+    destination[128] = d0;
+    destination[129] = d1;
+    destination[130] = d2;
+    destination[131] = d3;
+    asm volatile("mma.sp.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32 "
+                 "{%0, %1, %2, %3}, {%4, %5}, {%6, %7}, "
+                 "{%8, %9, %10, %11}, %12, 0x0;\n"
+                 : "=f"(d0), "=f"(d1), "=f"(d2), "=f"(d3)
+                 : "r"(ac0), "r"(ac1), "r"(bf0), "r"(bf1), "f"(c0), "f"(c1),
+                   "f"(c2), "f"(c3), "r"(metadata));
+    destination[256] = d0;
+    destination[257] = d1;
+    destination[258] = d2;
+    destination[259] = d3;
+}
