@@ -88,3 +88,10 @@ ordinary UINT8, E4M3 and value centering change rank across K64/K256/whole-key
 groups. Probability mass alone does not determine PV error; V variation and
 value quantization matter. These are local controls on native trajectories,
 with all source arrays preserved, rather than policy-modified task results.
+
+[Contiguous receiver-group geometry](../../reports/2026-12-09-receiver-geometry.md)
+reuses the preserved V tensors at256/512px. Four64-key groups retain median
+maximum radii0.483/0.484 of the full block diameter. Squared-norm removal is a
+different statistic. This limits assumptions about compact contiguous boxes
+on these captures; it is not a precision-policy or energy result. All1440
+records and exact replay sources are preserved.
