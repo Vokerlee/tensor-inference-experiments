@@ -1,0 +1,22 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "f4734082971a948f864f26e87e79ed8c1298b97b9d1264e795a53d1ec658a84e",
+  "members": [
+    "report.json",
+    "primitives.npz",
+    "residue-service-tests-20261209.log",
+    "residue-service-tests-20261209-state.json",
+    "residue-service-tests-20261209-r2.log",
+    "residue-service-tests-20261209-r2-state.json",
+    "residue-service-combined-tests-20261209.log",
+    "residue-service-combined-tests-20261209-state.json",
+    "residue-weight-service-pilot-20261209.log",
+    "residue-weight-service-pilot-20261209-state.json"
+  ],
+  "execution_source": "4c9017c2a66a13f679c83d384ac98214d1643f21",
+  "test_source": "bf0f0b861be014a1aef93f520297eade50cc6161",
+  "source_files": [
+    "scripts/residue_weight_service.py",
+    "scripts/probe_residue_weight_service.py"
+  ]
+}
