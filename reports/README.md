@@ -1,4 +1,6 @@
-
+- [GLUMBConv storage and stronger RAW schedules](2026-12-09-glu-storage-residency.md):
+  partial-cache controls, finite spatial fusion, complete sampled local error
+  distributions and explicit unchanged-port/codec limits.
 - [Current inverse-axis scale sharing](2026-12-08-axis-scale-sharing.md): both axes,
   native-product quality controls, unchanged matrix traffic and the prepared-bound
   counterexample to an additional activation-L1 observer.
