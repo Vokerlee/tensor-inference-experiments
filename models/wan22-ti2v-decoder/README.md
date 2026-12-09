@@ -1,5 +1,13 @@
 # Wan2.2 TI2V decoder
 
+[One-mixed-source filtering](../../reports/2026-12-09-single-mix-filters.md)
+reuses 126 native calls from 18 available layers over three clips. All recorded
+within-call pairs are re-encoded as current A8/POT/G256 source views; this is
+not the earlier P6/G128 cache grid or a changed-state replay. The added family
+saves 6,332–6,344 N128-weighted vectors, 1.344–1.349% beyond the specified
+strong menus, before guard/bank costs. Every row plan and per-clip count is
+retained; no additional generation, task-quality or energy result is claimed.
+
 Pinned configuration and shape-only evidence for the decoder component.
 
 

@@ -1,0 +1,88 @@
+{
+  "status": "complete",
+  "plans": 174,
+  "historical_files": 18,
+  "sana_legacy_operator_matches": 48,
+  "datasets": [
+    {
+      "dataset": "sana",
+      "operators": 48,
+      "row_groups": 27136,
+      "weighted": {
+        "signed_direct": 530216,
+        "previous_five": 442298,
+        "optimistic_four_or_previous": 441221,
+        "single_mix_augmented": 437404,
+        "five_only_augmented": 438481
+      },
+      "incremental_vectors": [
+        3817,
+        3817
+      ],
+      "menu_fraction_interval": [
+        0.008629928238427486,
+        0.008650993493056768
+      ],
+      "by_capture": {
+        "sana-discovery-common-winograd-observer-20261202": {
+          "signed_direct": 265108,
+          "previous_five": 220636,
+          "optimistic_four_or_previous": 220042,
+          "single_mix_augmented": 218673,
+          "five_only_augmented": 219267
+        },
+        "sana-followup-common-winograd-observer-20261202": {
+          "signed_direct": 265108,
+          "previous_five": 221662,
+          "optimistic_four_or_previous": 221179,
+          "single_mix_augmented": 218731,
+          "five_only_augmented": 219214
+        }
+      }
+    },
+    {
+      "dataset": "wan",
+      "operators": 126,
+      "row_groups": 22572,
+      "weighted": {
+        "signed_direct": 507240,
+        "previous_five": 471106,
+        "optimistic_four_or_previous": 470200,
+        "single_mix_augmented": 463868,
+        "five_only_augmented": 464762
+      },
+      "incremental_vectors": [
+        6332,
+        6344
+      ],
+      "menu_fraction_interval": [
+        0.013440711856779579,
+        0.013492131008081668
+      ],
+      "by_capture": {
+        "wan-real-video-capture-20261201": {
+          "signed_direct": 230764,
+          "previous_five": 212946,
+          "optimistic_four_or_previous": 212538,
+          "single_mix_augmented": 209400,
+          "five_only_augmented": 209808
+        },
+        "wan-heldout-vtest-capture-20261201": {
+          "signed_direct": 230764,
+          "previous_five": 215832,
+          "optimistic_four_or_previous": 215454,
+          "single_mix_augmented": 212634,
+          "five_only_augmented": 213000
+        },
+        "wan-long-vtest-capture-20261201": {
+          "signed_direct": 45712,
+          "previous_five": 42328,
+          "optimistic_four_or_previous": 42208,
+          "single_mix_augmented": 41834,
+          "five_only_augmented": 41954
+        }
+      }
+    }
+  ],
+  "audit_source_sha256": "f569495550cc8a28eff1b7a6cfc8f8a1e1581b40feeeea4979b28c9dd63fbe97"
+}
