@@ -1,0 +1,18 @@
+extern "C" __global__ void carry_probe(float* output, unsigned int activation, unsigned int one,
+    int active, float accumulator)
+{
+    unsigned int lane = threadIdx.x & 31;
+    unsigned int first_k = (lane & 3) * 2;
+    unsigned int b0 = first_k < active ? one : 0;
+    unsigned int b1 = first_k + 8 < active ? one : 0;
+    float d0, d1, d2, d3;
+    asm volatile("mma.sync.aligned.m16n8k16.row.col.f32.INPUT.INPUT.f32 "
+                 "{%0, %1, %2, %3}, {%4, %4, %4, %4}, {%5, %6}, "
+                 "{%7, %7, %7, %7};\n"
+        : "=f"(d0), "=f"(d1), "=f"(d2), "=f"(d3)
+        : "r"(activation), "r"(b0), "r"(b1), "f"(accumulator));
+    output[4 * lane] = d0;
+    output[4 * lane + 1] = d1;
+    output[4 * lane + 2] = d2;
+    output[4 * lane + 3] = d3;
+}
