@@ -1,5 +1,7 @@
 # Progressive Winograd product-reuse evidence
 
+See the [mechanism, results and decision](../../2026-12-09-winograd-product-refinement.md).
+
 `evidence.zip`: 434,061 bytes, 32 members; SHA-256
 `5340fcb343f96632da7c2e992b95ce45eda52c545bfdc8c530ea712b25d9df71`.
 It preserves both complete result versions, the successful ordered-graph
