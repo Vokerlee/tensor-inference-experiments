@@ -1,0 +1,2189 @@
+{
+  "schema": 1,
+  "status": "complete",
+  "payloads": {
+    "catalogue.json": {
+      "bytes": 106319,
+      "sha256": "e18a796d0931c1bd0a605bae3d2e62547d9feb641e401f0008fdf4ee7bac9d07"
+    },
+    "input-manifests/sana.json": {
+      "bytes": 20556,
+      "sha256": "3123d9bb0b4fc0ee18cb51b76eb7d523c18499cc372a9e3c39a77031614e3666"
+    },
+    "results/sana-prototype.json.gz": {
+      "bytes": 12072,
+      "sha256": "e0550fc3454b3891dcc22d3a290ff9ce8c09b6056eaa6d74e359ef1d6d405a5c"
+    },
+    "results/sana-public.json.gz": {
+      "bytes": 13083,
+      "sha256": "f4ad9e50678a4332c0a42c15b72e0f5fd7972ee09312f78b80ea4dbc7d4005ca"
+    },
+    "input-manifests/wan.json": {
+      "bytes": 86191,
+      "sha256": "982b2e627a2489c8ce6d41822562a6458002035110ca9a055c29622212f8e484"
+    },
+    "results/wan-prototype.json.gz": {
+      "bytes": 25507,
+      "sha256": "5bfdc40a9fa8b7065120fc8fdf848d87b111da9d69a96d4d2824cf6ab03a0072"
+    },
+    "results/wan-public.json.gz": {
+      "bytes": 26495,
+      "sha256": "8e28081f52b8c6a3597df7f59f8e21f80011a57ec37bfe6ce35806cd76b2ff18"
+    },
+    "row-plans.zip": {
+      "bytes": 1806829,
+      "sha256": "42759f0cff91d73191ec385aa054eaa6a1754d05bd1da8f110dcfc064b2eca48"
+    },
+    "development-history.zip": {
+      "bytes": 85735,
+      "sha256": "ed1c43b5c612e898c989fa5deffa3cebed6553b8a131e6e45468060f85ac0dd0"
+    },
+    "assess.py": {
+      "bytes": 5448,
+      "sha256": "2966f89ec54bcf43d6eca40c519086bb3f5fe69aa8bbff8cb8e8ffeb57b21e3e"
+    },
+    "structural-costs.json": {
+      "bytes": 2804,
+      "sha256": "d3ea895a111d800338b40255ed750ceafa57b28d3f8d6b9723b397dd6c0e59e2"
+    }
+  },
+  "row_plan_members": {
+    "sana/prototype/operator000.npz": {
+      "bytes": 4561,
+      "sha256": "f9a222d19fbef7da5df37e0e7e5d8b10e631cae2980f010b6e2d9b64a7b5ce2b"
+    },
+    "sana/prototype/operator001.npz": {
+      "bytes": 15486,
+      "sha256": "a7934d2355687f23531a501ef206e7e61c5b1ffd14ed13522fe480479dd3209d"
+    },
+    "sana/prototype/operator002.npz": {
+      "bytes": 14143,
+      "sha256": "56eebc1f28b60dc1b475ca084fa6298fe426b160cdc1a23b244580a2640c3de9"
+    },
+    "sana/prototype/operator003.npz": {
+      "bytes": 7500,
+      "sha256": "5bf1a07d08130f83b28c8bd30cb8f14856b71ee0936ddce5da92c636c2f02769"
+    },
+    "sana/prototype/operator004.npz": {
+      "bytes": 12216,
+      "sha256": "72b83d52099e1875d30e96d09874821a25e6f9708a61230850a5eea2b0fa5800"
+    },
+    "sana/prototype/operator005.npz": {
+      "bytes": 14783,
+      "sha256": "1bc9e249b89dc5669144f4279697130fcedd594f8f6a4aa5c8352e7ab3fc3266"
+    },
+    "sana/prototype/operator006.npz": {
+      "bytes": 12445,
+      "sha256": "2601a82d7d726735677311daf2b4c26dded6eefebbe3070932cce7c0c8b9898d"
+    },
+    "sana/prototype/operator007.npz": {
+      "bytes": 15940,
+      "sha256": "5fed707005d8c1274751a38d007cf4e239a1496b64b352d6ddc3e8f0f9f9e01e"
+    },
+    "sana/prototype/operator008.npz": {
+      "bytes": 12533,
+      "sha256": "b8afc8c63dfced644c96586f9572451168b3cbba6365bb6e84d8ed09dfbe3a40"
+    },
+    "sana/prototype/operator009.npz": {
+      "bytes": 14600,
+      "sha256": "260b1fd75f2abf4502f1540d19ab9fb2dac74a41b7c105a6444bc03c0cdcb996"
+    },
+    "sana/prototype/operator010.npz": {
+      "bytes": 7417,
+      "sha256": "fb8d4f88a7d36b6f8c87a6629697e30d6eae4c54f1160c787aea1a9bf4786bdc"
+    },
+    "sana/prototype/operator011.npz": {
+      "bytes": 7703,
+      "sha256": "1c4e97ff79271ffc444351ab9073c91430ca4073ea5b03783b89b639dc4d403f"
+    },
+    "sana/prototype/operator012.npz": {
+      "bytes": 8918,
+      "sha256": "3874849c8e7f6cca541910f8fe3aad8bffb0386167c712b5153930175bc7a06c"
+    },
+    "sana/prototype/operator013.npz": {
+      "bytes": 7678,
+      "sha256": "415c7420ce3e236b48fb770d2d85f9681271d33f1b92e081b60354410136dbc0"
+    },
+    "sana/prototype/operator014.npz": {
+      "bytes": 9155,
+      "sha256": "5826a8091d4a3205487064772dbf759761efd908a131c5f651516444ce139131"
+    },
+    "sana/prototype/operator015.npz": {
+      "bytes": 7590,
+      "sha256": "0793341bcd7f932ed19512560ae878a5ed99049346e86aa7e0b4aba883bd7a30"
+    },
+    "sana/prototype/operator016.npz": {
+      "bytes": 9528,
+      "sha256": "f095cc8954a3e87ac9898a50ee48f29ba0c4daa84f5a8d038fbb444d1bb0c927"
+    },
+    "sana/prototype/operator017.npz": {
+      "bytes": 4802,
+      "sha256": "4b0f33cea02dd0b53fae5aff215a08df5a23073a9aa2989c6f018180da182e4f"
+    },
+    "sana/prototype/operator018.npz": {
+      "bytes": 5515,
+      "sha256": "5a002cff0600fc29c5d78dc2f9846f669064b46a896ca544a21b8f29bac538fe"
+    },
+    "sana/prototype/operator019.npz": {
+      "bytes": 6918,
+      "sha256": "49ff94d00e66525a87934dafa321140a5bd4da02938269728025275295bd780e"
+    },
+    "sana/prototype/operator020.npz": {
+      "bytes": 5430,
+      "sha256": "8e4785a0e6756a5f8198a2872988b198f25e398eac4b2ef4c942e696f4bffe03"
+    },
+    "sana/prototype/operator021.npz": {
+      "bytes": 6780,
+      "sha256": "11a80acf084d16d4bc5f962cf297c8e19334f6e4c38a3d9410eec37d06386092"
+    },
+    "sana/prototype/operator022.npz": {
+      "bytes": 5351,
+      "sha256": "2d5fa0cb1ff30c3a29f66c3e67697168628b7c68c10f4ad965bf1a7bf1579772"
+    },
+    "sana/prototype/operator023.npz": {
+      "bytes": 7127,
+      "sha256": "e54cae6e54c91d748f9047027c5588b29038fc8ebb1b9b8d296389785705ff22"
+    },
+    "sana/prototype/operator024.npz": {
+      "bytes": 4473,
+      "sha256": "40807632b1f0f1cb7430072b6d1cd5105875f6b844c2e6c3288ca2a0e05a48ec"
+    },
+    "sana/prototype/operator025.npz": {
+      "bytes": 15919,
+      "sha256": "6d45251205dc00401352b35d076c4efb8760007872311397c1f84b6236da3690"
+    },
+    "sana/prototype/operator026.npz": {
+      "bytes": 15670,
+      "sha256": "9b7c1de1c24eb4990412972f7e7fe36e936cf93e8938a40bf84299c8d2e025a7"
+    },
+    "sana/prototype/operator027.npz": {
+      "bytes": 8089,
+      "sha256": "d0344ad0ead5a7bac46b721808ccdcdb534d24e7ba81e0a68b4d715e7a740082"
+    },
+    "sana/prototype/operator028.npz": {
+      "bytes": 12618,
+      "sha256": "e736e03726c11253514f0befa7badd7b82797f523c2ae71dc19020244d825e35"
+    },
+    "sana/prototype/operator029.npz": {
+      "bytes": 14539,
+      "sha256": "254d19d2527e721f27d0a3c6209c6cac9a4027ded1836349d8e1dd31455ce3f0"
+    },
+    "sana/prototype/operator030.npz": {
+      "bytes": 12594,
+      "sha256": "926c7b55c91584a62422194a7fb4a22a96aabf20709164e16a4eae40e52ad41e"
+    },
+    "sana/prototype/operator031.npz": {
+      "bytes": 15763,
+      "sha256": "1edb681300efdc0a87ab5e4e3f6a35cc4cc7372479bf0b5331873c96844778e8"
+    },
+    "sana/prototype/operator032.npz": {
+      "bytes": 12431,
+      "sha256": "d12dfa5b0b45e53d8b751314588aab15775107afd63c9816bf0409ee1673e41e"
+    },
+    "sana/prototype/operator033.npz": {
+      "bytes": 14280,
+      "sha256": "b21df072b33ec8093e195051f8ce789bc44738222a71be2fd2a9686cf2771099"
+    },
+    "sana/prototype/operator034.npz": {
+      "bytes": 7605,
+      "sha256": "ecb3e6c7c67107c92c178a3f60d1d03ac177c23f2c13b3a454ce0f4be1565e09"
+    },
+    "sana/prototype/operator035.npz": {
+      "bytes": 7435,
+      "sha256": "ab61646444dfa0ab315119d199511cbb3d239d7e4e5d8edaf0c982de3c407a2e"
+    },
+    "sana/prototype/operator036.npz": {
+      "bytes": 8667,
+      "sha256": "3bc85180f3f3e76135dad581f92dc3ccd4391ca2e56078673893a2434725140b"
+    },
+    "sana/prototype/operator037.npz": {
+      "bytes": 7466,
+      "sha256": "b90cdc3261a3904616946a0eff2974459e85b6c86ddd32bc7d6ea411ab16e210"
+    },
+    "sana/prototype/operator038.npz": {
+      "bytes": 9389,
+      "sha256": "959885f6e98a8e5b1fcc9c60b55f20847e73d83edbb635c8f541821c623cced4"
+    },
+    "sana/prototype/operator039.npz": {
+      "bytes": 7342,
+      "sha256": "714e9a35839b8d8e5e0a79219bc7e2503f1270e447173d114c5c62e434fe5ab4"
+    },
+    "sana/prototype/operator040.npz": {
+      "bytes": 9275,
+      "sha256": "d4dfa962596b820f51409562a71bc02db24b20a59436191b7148ef2efdec7c3b"
+    },
+    "sana/prototype/operator041.npz": {
+      "bytes": 4852,
+      "sha256": "2dd429bcf4f588400d375f174ed72ea8cc4e4f6159b46bca782075557cea0b78"
+    },
+    "sana/prototype/operator042.npz": {
+      "bytes": 5629,
+      "sha256": "0e30db722983ea2284d8db1df7552839049188e2d284967d5c6ca0eb0b76cf6f"
+    },
+    "sana/prototype/operator043.npz": {
+      "bytes": 7141,
+      "sha256": "50776778bfc89423e285203cfdcebbe2e7c04620613f8e597cd83d3b74937a80"
+    },
+    "sana/prototype/operator044.npz": {
+      "bytes": 5635,
+      "sha256": "05ef62d7efc976a9318bd8b9c8b027a47567eba56e338a28775523d9e2495710"
+    },
+    "sana/prototype/operator045.npz": {
+      "bytes": 6849,
+      "sha256": "e83403724a6eed37c48cefde7b1619d2c273ce833261ec11f847a823c51d0c39"
+    },
+    "sana/prototype/operator046.npz": {
+      "bytes": 5642,
+      "sha256": "8c4fa5ca55e9571e081582801e8a11ba86d342444542750a53a1052e219a1895"
+    },
+    "sana/prototype/operator047.npz": {
+      "bytes": 7141,
+      "sha256": "21e296dcf301aeeb1ef8de2aa42c78c84154f2ae477ebb18e299bbcc5aecb1c6"
+    },
+    "sana/public/operator000.npz": {
+      "bytes": 4785,
+      "sha256": "037c51c4ba8d3195321a56ccc9dc2fb5127b579adbad4890fca372521867d5ef"
+    },
+    "sana/public/operator001.npz": {
+      "bytes": 15715,
+      "sha256": "f8d99f478e0ed4cecaccc390a024cb3d4202ef70b88589737277af1b223676f8"
+    },
+    "sana/public/operator002.npz": {
+      "bytes": 14372,
+      "sha256": "49f2a579a9b02b0a5901bc4b437037568fe2b4d03e6bd2652f88e1fe6f1cab5a"
+    },
+    "sana/public/operator003.npz": {
+      "bytes": 7723,
+      "sha256": "6015920766bcf54533c7ee84bbb87a034e2acb1d32acc0d8861ad9f99a772f17"
+    },
+    "sana/public/operator004.npz": {
+      "bytes": 12439,
+      "sha256": "701a9bdaa0aa8ad802304e33fd497f5ba5cb333870268454fccff1e3e2e0508f"
+    },
+    "sana/public/operator005.npz": {
+      "bytes": 15025,
+      "sha256": "d470c065c5fef5af52c6c34ef68f98c2bd8c8fbd8ce6787509b27e3d0cd8e1be"
+    },
+    "sana/public/operator006.npz": {
+      "bytes": 12668,
+      "sha256": "07f0b52e61d0d2427e2034cfb0bb199f4e35b2722baea73ec5c5f51f3bb6e5af"
+    },
+    "sana/public/operator007.npz": {
+      "bytes": 16231,
+      "sha256": "ad4e51344d2ef43166e55b6dce00c7232e92c2ef54a93e6165da46014ab842cd"
+    },
+    "sana/public/operator008.npz": {
+      "bytes": 12756,
+      "sha256": "1c7301855ef815732beb88079d1525e7a60ccdf75d81a3e1160d88be98e9ed23"
+    },
+    "sana/public/operator009.npz": {
+      "bytes": 14887,
+      "sha256": "f1ebea2a0e0400df1cd0195c27443a47bd201c19f3785c4bb272bef42de685a3"
+    },
+    "sana/public/operator010.npz": {
+      "bytes": 7640,
+      "sha256": "07ca727db17994776abdf2df30ed7b1e4025b3e8ef65ba745f873aab4877e160"
+    },
+    "sana/public/operator011.npz": {
+      "bytes": 7928,
+      "sha256": "96b3cdcda2e3ff09306a6c1541e56c1907663e0e19ba4eb6e1a3559794f23a32"
+    },
+    "sana/public/operator012.npz": {
+      "bytes": 9150,
+      "sha256": "c71adc60e839e46c88df3460d8c16f262e4d3b7a7dab844fab921193269ef767"
+    },
+    "sana/public/operator013.npz": {
+      "bytes": 7899,
+      "sha256": "2f22e1b51c0786c7fa9b8fa391c06c4426be6ec8dfa232ed105794f1775ebc16"
+    },
+    "sana/public/operator014.npz": {
+      "bytes": 9393,
+      "sha256": "81a53be3b11b50d9cf1883fd070bc81e58cf6b87dec1a067be18b1843d794bbc"
+    },
+    "sana/public/operator015.npz": {
+      "bytes": 7811,
+      "sha256": "f7b42174c4e82cede9e787540bf2d05a852000eebcd1cb3bd091c865618858bd"
+    },
+    "sana/public/operator016.npz": {
+      "bytes": 9774,
+      "sha256": "3175330010a17800f2546ffc6585697412b16686f0ce9934587049f0e84e76ec"
+    },
+    "sana/public/operator017.npz": {
+      "bytes": 5023,
+      "sha256": "d8c83b1d400b26e97410c2d9ca190b87c687daafe88fdcdbf217169651db8669"
+    },
+    "sana/public/operator018.npz": {
+      "bytes": 5734,
+      "sha256": "e4ea0e16f3e09ffdd4e3f903eba9d875b762df56eee72b81bfaa41e82df93392"
+    },
+    "sana/public/operator019.npz": {
+      "bytes": 7137,
+      "sha256": "f83eb32a0d55e95e8783dc648f4369c82196a01eee1602c37feb6023555fc6aa"
+    },
+    "sana/public/operator020.npz": {
+      "bytes": 5649,
+      "sha256": "d8f1dfdc31ca9b1f35b4f0ebbc765b0b8f5dadbb1637d388983f807994f7753d"
+    },
+    "sana/public/operator021.npz": {
+      "bytes": 6999,
+      "sha256": "93dc74972d663ae3598d3b2ea6e10e478a11e705fb3d85c76f808e01c680f699"
+    },
+    "sana/public/operator022.npz": {
+      "bytes": 5570,
+      "sha256": "6d0ec08158465776d1d70655fe2bd65976041b1a4b7ccfb2f81965670d142874"
+    },
+    "sana/public/operator023.npz": {
+      "bytes": 7358,
+      "sha256": "8912a13dd4ae03459bde08702406b9a026e011c5c7e32b1aba994f30c54a84bc"
+    },
+    "sana/public/operator024.npz": {
+      "bytes": 4695,
+      "sha256": "2a5e3154cb2883d00c366d947ce9c946b6dfefa37a1c89cb70a05aebb76a1188"
+    },
+    "sana/public/operator025.npz": {
+      "bytes": 16148,
+      "sha256": "bad7df216e7db6593f99c1fa6328e5101581aea09c78665e9a240b127fb7ac9e"
+    },
+    "sana/public/operator026.npz": {
+      "bytes": 15899,
+      "sha256": "a8d36b1d88d9da94d3cefa91945546bdbaeb6f3cc0abc0f80479baaa4cfdb145"
+    },
+    "sana/public/operator027.npz": {
+      "bytes": 8312,
+      "sha256": "135705fd601f8aeb5301a5123dfdc2d92c7e69090c24f9fb533b6d99f1408c8e"
+    },
+    "sana/public/operator028.npz": {
+      "bytes": 12841,
+      "sha256": "8402548d400ef18bf6bdec7a485ad3634b10f92e9a5c511f488297c63159a0e4"
+    },
+    "sana/public/operator029.npz": {
+      "bytes": 14767,
+      "sha256": "1b232416c7e533696d6ce1811e1dc42d82db3a094f9916140586be0c1f937c7b"
+    },
+    "sana/public/operator030.npz": {
+      "bytes": 12817,
+      "sha256": "d01faed37568a589f477b137622e0a65b2d9b6c9d1a2e695ed14fdb65a29c094"
+    },
+    "sana/public/operator031.npz": {
+      "bytes": 16046,
+      "sha256": "260a5a47911f3316ef3e86599b59f06e9f1b1b492dde3b21c3d1884663b585da"
+    },
+    "sana/public/operator032.npz": {
+      "bytes": 12654,
+      "sha256": "18e4cd9b0bea4fb66af5382d0eaca3076c26811e2b3180a77519d0951356a85f"
+    },
+    "sana/public/operator033.npz": {
+      "bytes": 14533,
+      "sha256": "d263cfcd8a3a77cb3181040b757ee78d67d7c1f8d44860bb5aa38105cb4eb816"
+    },
+    "sana/public/operator034.npz": {
+      "bytes": 7828,
+      "sha256": "e1d49fcbdefc22ab616af0b9f191a5a4dacd46aa0fe56dcc6a81afe11fdd4710"
+    },
+    "sana/public/operator035.npz": {
+      "bytes": 7660,
+      "sha256": "bdeb9ca7000e7910593ff7161bb0ce49425f103be83c03bd10cbe0eb50622fa4"
+    },
+    "sana/public/operator036.npz": {
+      "bytes": 8906,
+      "sha256": "643b058e440d8eddec72d5c3f2384e263a000f7635a6f2b81710c638f07c671d"
+    },
+    "sana/public/operator037.npz": {
+      "bytes": 7691,
+      "sha256": "cf1a45da8963c573f4e6cbe04f6ba05dbd582f9e927fdca91b53fb57852d382c"
+    },
+    "sana/public/operator038.npz": {
+      "bytes": 9640,
+      "sha256": "159b7ef399e6ccb7571e5359d232f2124e82db50f44646ced228b1a5e2cb4c81"
+    },
+    "sana/public/operator039.npz": {
+      "bytes": 7563,
+      "sha256": "aabe759ed5091d25356d3d2b8f88f06be81bfbf694c6056963a263414a31142a"
+    },
+    "sana/public/operator040.npz": {
+      "bytes": 9527,
+      "sha256": "0bd1706d6d0723e2386f3587d20860122073117043614e8e87cf7e07ea6a9bff"
+    },
+    "sana/public/operator041.npz": {
+      "bytes": 5073,
+      "sha256": "aee22f35d61003376e00e4529f665d62e1acb7ea3f2d42b597cc91175c97c382"
+    },
+    "sana/public/operator042.npz": {
+      "bytes": 5848,
+      "sha256": "e035e42b6fd4bb9c6804fe3bd412971b54bed448507c8e6c4941df5be3c5747a"
+    },
+    "sana/public/operator043.npz": {
+      "bytes": 7371,
+      "sha256": "e92ccca662efb2f5c3feea5e3eda3dba0a32a5f9c9924737bcc22182a452459d"
+    },
+    "sana/public/operator044.npz": {
+      "bytes": 5854,
+      "sha256": "dc876bdbb49b807551fc7bc73b0b5b8381b8501aec55f90851a414c697921e88"
+    },
+    "sana/public/operator045.npz": {
+      "bytes": 7068,
+      "sha256": "87c22efbf5a3d752df84d806b8d920f0963e20fd371c84b1a84926d1959723ea"
+    },
+    "sana/public/operator046.npz": {
+      "bytes": 5861,
+      "sha256": "2adb6ca41dd38134c254d5bba955a8f16771cbc7bdd2c4ea2efab1327de7f381"
+    },
+    "sana/public/operator047.npz": {
+      "bytes": 7368,
+      "sha256": "dff3dd5052060ff03948db71ae2e93d938bac28c5e3c75ddfd5435a4c8f67204"
+    },
+    "wan/prototype/operator000.npz": {
+      "bytes": 6723,
+      "sha256": "8ba8468f7c7eccf798611c1feb0477d1a7fced1bcb51e79e4cbda6ff08ac0ba3"
+    },
+    "wan/prototype/operator001.npz": {
+      "bytes": 8152,
+      "sha256": "39d3834ab3d58f9dc34adf45241070afb39048f46a02aa02459a1c3ab1f7d6d5"
+    },
+    "wan/prototype/operator002.npz": {
+      "bytes": 6915,
+      "sha256": "c53f384828ae3b8a7ba84d2d3b5c3bacc4938bffb7047189845fa86bb7f84803"
+    },
+    "wan/prototype/operator003.npz": {
+      "bytes": 8203,
+      "sha256": "5da757ef85db156503c49c4445ab768d532a57ec38c6a6a8f22ed080a2890590"
+    },
+    "wan/prototype/operator004.npz": {
+      "bytes": 6666,
+      "sha256": "47c975410941e4ba8b78f2ac373419fbce86290fc64fbf4c5b9d61c36483fe27"
+    },
+    "wan/prototype/operator005.npz": {
+      "bytes": 7811,
+      "sha256": "5787468603bcfba9e28bf78b6fcad664a31255bbb72ce2291b310b9f592684e6"
+    },
+    "wan/prototype/operator006.npz": {
+      "bytes": 6822,
+      "sha256": "dea1cd6b248cbfac1b9cf1f2d083a77625ac237469fd3e426f09566a1d9bb99a"
+    },
+    "wan/prototype/operator007.npz": {
+      "bytes": 8044,
+      "sha256": "5b9b8c320f51984e3320e5ca607a4a333c97a093e369aafca9de337aca543c04"
+    },
+    "wan/prototype/operator008.npz": {
+      "bytes": 6853,
+      "sha256": "93f9dd42e51b819cf06b2e5aa56c79efb274d3f45f18e3fbd78e9f9872d979ad"
+    },
+    "wan/prototype/operator009.npz": {
+      "bytes": 7892,
+      "sha256": "d171929624557bff39d6a018d4db1e2dcbe434fd2203f240bca691b1f0bfd573"
+    },
+    "wan/prototype/operator010.npz": {
+      "bytes": 6247,
+      "sha256": "9c9ad0814d8ea9b1c2bd743f1e007a032b142b55ca4263681b83dfed113abc5f"
+    },
+    "wan/prototype/operator011.npz": {
+      "bytes": 7178,
+      "sha256": "6164bf8ccef7ca6400c474d746cbfb70c733cb878e4cd50ef118f16f1d43a035"
+    },
+    "wan/prototype/operator012.npz": {
+      "bytes": 12390,
+      "sha256": "56c41f759f982731e7b16728eef5a2bda3c0e23dfcb0a60f3e11ce8240265b26"
+    },
+    "wan/prototype/operator013.npz": {
+      "bytes": 14248,
+      "sha256": "9b9385ba1e482e3fe2b52c3db58857808ebe151487e83e43b3248ac08dabab36"
+    },
+    "wan/prototype/operator014.npz": {
+      "bytes": 7000,
+      "sha256": "726f45df7b79ecfaa9a12a9e797912538561c62d2d9de6fcb2fcfe680ae20958"
+    },
+    "wan/prototype/operator015.npz": {
+      "bytes": 7995,
+      "sha256": "b42defc22b7d7d75152fd40c98eae74709e6da56fad6d1d2e8feed928463e769"
+    },
+    "wan/prototype/operator016.npz": {
+      "bytes": 6958,
+      "sha256": "fa2a5e24e0e5252ecf3bc902038f37b0b7979be2b5bfc9d979238962b86797a5"
+    },
+    "wan/prototype/operator017.npz": {
+      "bytes": 8014,
+      "sha256": "bcf13c50895187a584198ec7268a42caf20f5e61713a02839e4d44807f6c5673"
+    },
+    "wan/prototype/operator018.npz": {
+      "bytes": 7002,
+      "sha256": "b0c74f9808ee94ad601cb316107d6e71797a37bdd6e3070a5b1a47294cef9ecc"
+    },
+    "wan/prototype/operator019.npz": {
+      "bytes": 7882,
+      "sha256": "f545f9eb8dacd12ff912467f6506dd6a65f1abf38a0e81a95857d4db944d8a48"
+    },
+    "wan/prototype/operator020.npz": {
+      "bytes": 7180,
+      "sha256": "4fa63cf58c4d8945ee0f7536e161601f93e105b3f23c31dd950334011a99c8b9"
+    },
+    "wan/prototype/operator021.npz": {
+      "bytes": 7981,
+      "sha256": "b38f507b2302a59b3299eba74169434bf15d03d30b422170d1a2aa2b0115b89f"
+    },
+    "wan/prototype/operator022.npz": {
+      "bytes": 6639,
+      "sha256": "e9eed5ec0419972ab1dad309bd4c2f0f1888b163a29551451c1fd331142993e5"
+    },
+    "wan/prototype/operator023.npz": {
+      "bytes": 7772,
+      "sha256": "8930908fdf6b14ba7930b43eccfc7487d9251ff44061f6c2087da3cc6f48e6b0"
+    },
+    "wan/prototype/operator024.npz": {
+      "bytes": 6653,
+      "sha256": "0d7fe2e47886fd50dc4bc35ea860c6fd31f3c9fcf0e795be82b67dd95cbdac07"
+    },
+    "wan/prototype/operator025.npz": {
+      "bytes": 7644,
+      "sha256": "ed2b8ec9abfdd51454c28f4a36a08a35ad4d0aaa817b7c9d856880214d4df8c5"
+    },
+    "wan/prototype/operator026.npz": {
+      "bytes": 3991,
+      "sha256": "36902bb2434a74e3e15378624f2ebac7a1cdb2229ad7de7b778cffdf5a831efa"
+    },
+    "wan/prototype/operator027.npz": {
+      "bytes": 4385,
+      "sha256": "af117e1e085bd5f81a81f4420f5ee34aba31ae14f6a72b0786cf9f544b68cd27"
+    },
+    "wan/prototype/operator028.npz": {
+      "bytes": 4286,
+      "sha256": "26e12182457e05de768f7b0e31438e6d20fb5960845b9ea5b125925d992791ab"
+    },
+    "wan/prototype/operator029.npz": {
+      "bytes": 4679,
+      "sha256": "777ee9430130009c0bc1ed6a56c01f42a4bfc6d1c69528a350b18ccce94530af"
+    },
+    "wan/prototype/operator030.npz": {
+      "bytes": 4477,
+      "sha256": "8c8e7b7d460484a0ce9f296806c286bc1ec64fff4d769098629334cb467f639b"
+    },
+    "wan/prototype/operator031.npz": {
+      "bytes": 4782,
+      "sha256": "5670c9016bb3a3239336e247cda70f8b8846d6d2f84aa439c61e85ffea63c1a8"
+    },
+    "wan/prototype/operator032.npz": {
+      "bytes": 4292,
+      "sha256": "b65d13bcb666b92764a44286554ebf41e64a43bdb7c31d5e87a7149c5468d2cc"
+    },
+    "wan/prototype/operator033.npz": {
+      "bytes": 4781,
+      "sha256": "431493e9133b971e0dfb05bc3c93980a0476d7e88e5172aa18d2136d402b6abd"
+    },
+    "wan/prototype/operator034.npz": {
+      "bytes": 4476,
+      "sha256": "ac212cecdfc0d20db20d6c6d0868e789b0c02e5488a6d547210dba4de331bd9e"
+    },
+    "wan/prototype/operator035.npz": {
+      "bytes": 4862,
+      "sha256": "40198c75bee59b421efc49e91a7b6d115c28f5f6a1d24cfe0c53041029825cfe"
+    },
+    "wan/prototype/operator036.npz": {
+      "bytes": 6688,
+      "sha256": "e4d3adf6b2466cdb8baf47ad79d6159572c09828d25b00ac1a7cb0bea24fdebb"
+    },
+    "wan/prototype/operator037.npz": {
+      "bytes": 7978,
+      "sha256": "0dab181f6aa952c2c8dd17660bdda0a0b0eb855abdcdbc9d7b3728039cb7f419"
+    },
+    "wan/prototype/operator038.npz": {
+      "bytes": 6766,
+      "sha256": "fc8e5fe111010ec97059dd93a835fac94fbe202ab417f0aaed7d4ed2aa1de3bf"
+    },
+    "wan/prototype/operator039.npz": {
+      "bytes": 7959,
+      "sha256": "1159c502e1eb070b5780cfb51e5ee4c7de5c4c21b008304b98f1ae851f3ce7ba"
+    },
+    "wan/prototype/operator040.npz": {
+      "bytes": 6600,
+      "sha256": "6419ac3cfb551a2357a21fab6f71e009ee5e23eafbb1b0259b120d14dd7b8507"
+    },
+    "wan/prototype/operator041.npz": {
+      "bytes": 7944,
+      "sha256": "25d7264e6eac70dcf4b96a714a1accaf9a7855a12fa2b876a3d83fd02e2cd225"
+    },
+    "wan/prototype/operator042.npz": {
+      "bytes": 6608,
+      "sha256": "57671913aceca34d14bb720956b16bc98ae291b7617b266507949a33a14bd134"
+    },
+    "wan/prototype/operator043.npz": {
+      "bytes": 8044,
+      "sha256": "bd278b020d7cde8a66aaf8a864860c2039e3917787eb45a29a5f626c99f95215"
+    },
+    "wan/prototype/operator044.npz": {
+      "bytes": 6940,
+      "sha256": "384d48b7af18c499bc31baa92cd23f96fdab3a9eb59bffa80206ac350522882a"
+    },
+    "wan/prototype/operator045.npz": {
+      "bytes": 7994,
+      "sha256": "114a9742c4fd836b991af032123b7a01bc68c02e5c7f495b4f97b8432cb0c9ba"
+    },
+    "wan/prototype/operator046.npz": {
+      "bytes": 5741,
+      "sha256": "4d95c1b62575f8e01aaab7456806d446e070f7439e951992a28b5a26f1a065e2"
+    },
+    "wan/prototype/operator047.npz": {
+      "bytes": 7200,
+      "sha256": "46b3fcce105d92e01c109cd4cc64665ea9626256f878f29a96490428315e35ac"
+    },
+    "wan/prototype/operator048.npz": {
+      "bytes": 12532,
+      "sha256": "a54cb7bdf62c429b1348362da06288b9be89121bb31a7b7d341cdca98ab2947e"
+    },
+    "wan/prototype/operator049.npz": {
+      "bytes": 14051,
+      "sha256": "f8a6e43928767d8e77ca330de65c5f49fb78dac89f2c76350afa34d9e2bfe82c"
+    },
+    "wan/prototype/operator050.npz": {
+      "bytes": 7153,
+      "sha256": "4c281d9f0a7f3d24deb55a6062144b85b502f47c6b0efbf8742b246c848e8c8b"
+    },
+    "wan/prototype/operator051.npz": {
+      "bytes": 8047,
+      "sha256": "f828cf3f5e707fad1deec14d7fc167677ae50d7c91bf3ade0f96461d1d34ddbe"
+    },
+    "wan/prototype/operator052.npz": {
+      "bytes": 7126,
+      "sha256": "47d81539469358e19e9a27c80984a5c71de3142febc2c14b5b2b5330fd3ecf26"
+    },
+    "wan/prototype/operator053.npz": {
+      "bytes": 7594,
+      "sha256": "b200a6d2788c7d431b1b41a7398aaa35d949471dcf8501f6dec58feb7efc6c3b"
+    },
+    "wan/prototype/operator054.npz": {
+      "bytes": 6969,
+      "sha256": "5b2dd99ee2e1e8574b8aa0a671836f130e600c4fdb4761c5b01165f8c33623b0"
+    },
+    "wan/prototype/operator055.npz": {
+      "bytes": 7636,
+      "sha256": "ef6791bfea80e8f0da98f7a628ddcb92530139e9b661ca5e9f7c3062cf12d592"
+    },
+    "wan/prototype/operator056.npz": {
+      "bytes": 6970,
+      "sha256": "19aa0aff14f80a30af2f45c8e7d2c5e63f9d439f094e6bce4367a18038e25916"
+    },
+    "wan/prototype/operator057.npz": {
+      "bytes": 7462,
+      "sha256": "c5eb8f9ae32a97f9f79dc84e3aceb7c3fa1849c11317bac496646b96dcca3896"
+    },
+    "wan/prototype/operator058.npz": {
+      "bytes": 6950,
+      "sha256": "21c6153bfa57480518de23b8af1f27f2cdbfc0477398cfacab20b491d2686cc4"
+    },
+    "wan/prototype/operator059.npz": {
+      "bytes": 7638,
+      "sha256": "1a4477de679608a40c34aa8dfcdca4aeb5b5ec31b833831e4471b28f633855ba"
+    },
+    "wan/prototype/operator060.npz": {
+      "bytes": 6801,
+      "sha256": "4af9d2b3b15822c1c39408ec5808514af18c3df1a80cd5c049a256a2b51e6fa7"
+    },
+    "wan/prototype/operator061.npz": {
+      "bytes": 7764,
+      "sha256": "f1d0cba901f30ccf16a5729d779087b91d5e4c91c2852ba9d905ce2e47519b8c"
+    },
+    "wan/prototype/operator062.npz": {
+      "bytes": 4075,
+      "sha256": "cf45050b5d9f19945453a5c2b89edc308f8941bbc1d881898981e8adc6fa6fac"
+    },
+    "wan/prototype/operator063.npz": {
+      "bytes": 4585,
+      "sha256": "ea0bb23a6aae33801f35cd6bdd4333d135db4e901346b3cd803cf0b0a6998c74"
+    },
+    "wan/prototype/operator064.npz": {
+      "bytes": 4275,
+      "sha256": "7b8946f7ea58cb0328ddbe44a16b8817df9cb1b8bf8cb045497e25e3c04739ba"
+    },
+    "wan/prototype/operator065.npz": {
+      "bytes": 4559,
+      "sha256": "941f17ad4b814965e3c86d602971ab68199408b6a9901a13288042eace0af213"
+    },
+    "wan/prototype/operator066.npz": {
+      "bytes": 4415,
+      "sha256": "ff9c250c9a0a6d849830f66eaa062496e41f8444b1f19e4610d0da6598222124"
+    },
+    "wan/prototype/operator067.npz": {
+      "bytes": 4763,
+      "sha256": "9bfe2f17c18e22b0f2d94a43354d8d9573aa515f61ab1f5a8fa9aff8bdb029b4"
+    },
+    "wan/prototype/operator068.npz": {
+      "bytes": 4268,
+      "sha256": "f728eaed9afe8d36c053eeeb0b471543349002c4c1fb5fdd3add02154f7cf146"
+    },
+    "wan/prototype/operator069.npz": {
+      "bytes": 4599,
+      "sha256": "033f91c73b1f7250dfcf07683dfa8b68d61519216cf244fd8ca5024c5d774865"
+    },
+    "wan/prototype/operator070.npz": {
+      "bytes": 4396,
+      "sha256": "b51561b875f48cfab0c2fcc30c589eba2be5b72a2a386acbd0a4e4b6c1a46e2b"
+    },
+    "wan/prototype/operator071.npz": {
+      "bytes": 4753,
+      "sha256": "ff017ec4bcccbe919fb8ff2c1cb39e132fa7caf425a815c70dbc260cb5a32907"
+    },
+    "wan/prototype/operator072.npz": {
+      "bytes": 2853,
+      "sha256": "7e98f7e3d8c8ded35e03d78a853088133c6b053849a16a536c34a5c61c15f1e9"
+    },
+    "wan/prototype/operator073.npz": {
+      "bytes": 2930,
+      "sha256": "f5a9579d6500f7ce30d159cfe3da0831da3daec19957c372e76f9f6ddd04c75c"
+    },
+    "wan/prototype/operator074.npz": {
+      "bytes": 2953,
+      "sha256": "02483ee6854b9e023b8f46f0eed8cd81f86f70877382f8403374804b8e424e89"
+    },
+    "wan/prototype/operator075.npz": {
+      "bytes": 2890,
+      "sha256": "3673f9986387c1b3f2f2e19eacd98164a2480a7b26022342868715bd4a45462e"
+    },
+    "wan/prototype/operator076.npz": {
+      "bytes": 2915,
+      "sha256": "677a37569f5c6df18899bda41ddff0a54e3f8adff93aaf0fbfd0f66d0fb6f1a4"
+    },
+    "wan/prototype/operator077.npz": {
+      "bytes": 2884,
+      "sha256": "3ef48be64aecfe8c734bdd575fc1a98685184367654a5aeac1cfd6f35a99ebaa"
+    },
+    "wan/prototype/operator078.npz": {
+      "bytes": 2882,
+      "sha256": "09c3d4beb665be8f97a692914cf77756b4902c18e7ee6c5a8b4fc06dd4faaf42"
+    },
+    "wan/prototype/operator079.npz": {
+      "bytes": 2979,
+      "sha256": "e216872e37eaca375478fa367d11fbe376938c2f94afdeaed7453e28361b6822"
+    },
+    "wan/prototype/operator080.npz": {
+      "bytes": 2938,
+      "sha256": "b01a16c92c2e7451f298759a3b804bc61fc29bd1f862a89f913360055b8d371d"
+    },
+    "wan/prototype/operator081.npz": {
+      "bytes": 2878,
+      "sha256": "509a0e0cd862306b3c8350605b446f6794865479d1a09dc466748324a023e59c"
+    },
+    "wan/prototype/operator082.npz": {
+      "bytes": 3039,
+      "sha256": "f4fa126e068fdca15ef6926d58163d09adba1d494759a4eb1d5aa329a0057ad4"
+    },
+    "wan/prototype/operator083.npz": {
+      "bytes": 3017,
+      "sha256": "679737ca039a5e6bf7ec1854deebd18e594058662508952a4e08d8a4f3c4f59d"
+    },
+    "wan/prototype/operator084.npz": {
+      "bytes": 2869,
+      "sha256": "29e120812211fb390e7795905325eab3454318d5e510f1503b217a3d77452ed2"
+    },
+    "wan/prototype/operator085.npz": {
+      "bytes": 3013,
+      "sha256": "a72211d8ba03fc4b072b13f2eb46ea47a26c33b5f549bf1929e1d5d76dc2f0fd"
+    },
+    "wan/prototype/operator086.npz": {
+      "bytes": 3011,
+      "sha256": "96fe1b26fe1a962b6fdd5a2eb899ecca3455916005e6287a09413dc41b4b5e44"
+    },
+    "wan/prototype/operator087.npz": {
+      "bytes": 2662,
+      "sha256": "1585610177afc57dbb999b30592f1edbfb494ab840ee21512d2be1fa04fad1f8"
+    },
+    "wan/prototype/operator088.npz": {
+      "bytes": 2868,
+      "sha256": "ef0b71b1a44e22f1944b7a864e0aa64b1f55cb851e714e8efdbfbae4e4ad02fe"
+    },
+    "wan/prototype/operator089.npz": {
+      "bytes": 2892,
+      "sha256": "cd235d58b70530c34df121ccb81574333e121ab8b01da398dc24c1c2883ec33c"
+    },
+    "wan/prototype/operator090.npz": {
+      "bytes": 3737,
+      "sha256": "5c8226218b5e245de71204509379d4fffd8211daf04150895b4cc0c4cc4d2e43"
+    },
+    "wan/prototype/operator091.npz": {
+      "bytes": 3936,
+      "sha256": "a47ab829af904f7e972d3814e503de7092a7038422571a2a52c57208549abddd"
+    },
+    "wan/prototype/operator092.npz": {
+      "bytes": 3900,
+      "sha256": "e3cf04b092277895aa82e4ed3a479dabb01d235fd051298fbbd45cce5464c166"
+    },
+    "wan/prototype/operator093.npz": {
+      "bytes": 2972,
+      "sha256": "353938513ecce9baff0dbfc66c8608dd8a77a5d7d9ee80091663297eaaa2e2e9"
+    },
+    "wan/prototype/operator094.npz": {
+      "bytes": 3036,
+      "sha256": "b15f7545fceeef0102a03c5d45c7eaf45dbe6b01ad750e25c9a77a4b85182591"
+    },
+    "wan/prototype/operator095.npz": {
+      "bytes": 3039,
+      "sha256": "294d01aace73e2dbd51f366e810acd662f8e5228e07496d32459c4e33bbcbb9f"
+    },
+    "wan/prototype/operator096.npz": {
+      "bytes": 2938,
+      "sha256": "8bbea038a19ea4b92031c5189452554fa652b194c92a6ba4fb807e241bfb6614"
+    },
+    "wan/prototype/operator097.npz": {
+      "bytes": 3027,
+      "sha256": "7ec28a1d8463f33cc8fa3958a75b1b70e860b494b816d9c9135a4748017f9535"
+    },
+    "wan/prototype/operator098.npz": {
+      "bytes": 3003,
+      "sha256": "7fe15e003ad3d79a7e20494693daf8df8546326d28d16722a5c2e1992f6efd95"
+    },
+    "wan/prototype/operator099.npz": {
+      "bytes": 2957,
+      "sha256": "a534a02fd4810a454718f315cbeda3ba88b3b71853398ba9e55a2b3a0d8ac405"
+    },
+    "wan/prototype/operator100.npz": {
+      "bytes": 3030,
+      "sha256": "c30e24c71a08893505f04903823d235f396f9332c96d3fd10e315d6f09cb7bb4"
+    },
+    "wan/prototype/operator101.npz": {
+      "bytes": 3054,
+      "sha256": "d54fe7682fc1e53f7c2e661e5f6cf1d91e56080581976208f8707a2420d1d4e4"
+    },
+    "wan/prototype/operator102.npz": {
+      "bytes": 2912,
+      "sha256": "761604d3285950a8c408f51663b30e61028217aa9bcdf58b9e34dea58030e1e2"
+    },
+    "wan/prototype/operator103.npz": {
+      "bytes": 2989,
+      "sha256": "fe8aae57962dd4b15d9a3bd19e0f0ad3315348da4b98199158ab5dceb85ae876"
+    },
+    "wan/prototype/operator104.npz": {
+      "bytes": 2933,
+      "sha256": "9ef6305355f794f4ca5e145515248be81a916bfd88e1706fb658e4787aab8c93"
+    },
+    "wan/prototype/operator105.npz": {
+      "bytes": 2891,
+      "sha256": "1a0f068097be2bc6e1b3be310f84605ae9739ff3d2784a5a73d2da402edfeaa8"
+    },
+    "wan/prototype/operator106.npz": {
+      "bytes": 2946,
+      "sha256": "3fff7309fc0f18a3150b502f5e6f5f89589f6f7d5ed7dc8e4343d673dd09429e"
+    },
+    "wan/prototype/operator107.npz": {
+      "bytes": 2922,
+      "sha256": "a90fe37eca4a71bc1d12a4319b64cdd5326070af3440c6e0fa253627d84185b5"
+    },
+    "wan/prototype/operator108.npz": {
+      "bytes": 2907,
+      "sha256": "735f3407f456061f152597e873cd92331c321962ef4a89e670ae2a22115b77d8"
+    },
+    "wan/prototype/operator109.npz": {
+      "bytes": 2873,
+      "sha256": "34a229d6cd587540b3802d4819a0da6b79d68cfc95724f111eed4fc48cb719b1"
+    },
+    "wan/prototype/operator110.npz": {
+      "bytes": 2859,
+      "sha256": "1a9753c3994bccc04354725de069745aa7b117305feb6879548a1d32460da3ce"
+    },
+    "wan/prototype/operator111.npz": {
+      "bytes": 2445,
+      "sha256": "8ff38fffafa92860b28069c4296627f47af21b8a29387f6a87180c0d37d78fbd"
+    },
+    "wan/prototype/operator112.npz": {
+      "bytes": 2458,
+      "sha256": "1e403e8c9f756c14afdcdeb0d5cd4cb1965b7f08f226f13ce605c504b4ca23dd"
+    },
+    "wan/prototype/operator113.npz": {
+      "bytes": 2442,
+      "sha256": "48fc440de3f996b60805440c44c20dcae1d5e563ebdf38b978ddeb7c26f92e1a"
+    },
+    "wan/prototype/operator114.npz": {
+      "bytes": 2447,
+      "sha256": "4bbcffa9aefe362f3f1b9d0cfda3493d0244fdb7b49484755d2b91b0ab0d8fd9"
+    },
+    "wan/prototype/operator115.npz": {
+      "bytes": 2421,
+      "sha256": "50a72c09e326d954ae0a6ab9819b9f659c3258239ca13fd413e8c24a87c02fe1"
+    },
+    "wan/prototype/operator116.npz": {
+      "bytes": 2394,
+      "sha256": "25eb2db3eba3f6be776813158082ac0de2c33d300447b43f741a7e989cfe7d2c"
+    },
+    "wan/prototype/operator117.npz": {
+      "bytes": 2488,
+      "sha256": "e7bc8863eb9cd82e0b609ac9b6cfc5dd4cd49cc1264348ec6a2ddc027c15b3a1"
+    },
+    "wan/prototype/operator118.npz": {
+      "bytes": 2413,
+      "sha256": "53c40222be42b674b346532679f5243c940921c565b5a9d1000afc64bc06aa6c"
+    },
+    "wan/prototype/operator119.npz": {
+      "bytes": 2441,
+      "sha256": "eaf96d628dc084dd7e16c1b91d1cc4e2d96cc83702402a9a8f6e5690cd7b3909"
+    },
+    "wan/prototype/operator120.npz": {
+      "bytes": 2445,
+      "sha256": "b07c9b86d715e3e1df8aa703036d6ac12e7944a420ba15a1554cd38c95827315"
+    },
+    "wan/prototype/operator121.npz": {
+      "bytes": 2394,
+      "sha256": "fbb79d9c19bd5f071872b1346f128b52372f1cb297bd20ab11545b70f433c46a"
+    },
+    "wan/prototype/operator122.npz": {
+      "bytes": 2402,
+      "sha256": "002c10a898c5a4c43e6bac62692da87e10f88b0bc135ce38dbbe5c7eb0cc7a54"
+    },
+    "wan/prototype/operator123.npz": {
+      "bytes": 2480,
+      "sha256": "6b1f6bdf355f5ea0764b583e039fa27f8f9a9995e02abf62961a9f10fe922188"
+    },
+    "wan/prototype/operator124.npz": {
+      "bytes": 2463,
+      "sha256": "42fdc36379f571b5437ada385f93c8bb59836b729ecb8ddb35e996e09d2f35d9"
+    },
+    "wan/prototype/operator125.npz": {
+      "bytes": 2473,
+      "sha256": "bea796ffdad454b77ac601c4fb606ee410dd07c799bf7757a527b459f1bde99f"
+    },
+    "wan/public/operator000.npz": {
+      "bytes": 6943,
+      "sha256": "c5b28fcb11002e581c16998ffb8479b8f15a7421414a5cb7229099ca12a99189"
+    },
+    "wan/public/operator001.npz": {
+      "bytes": 8413,
+      "sha256": "91ac98a64b9d49e5493d34a66d7ee109d87f08d6f4987a1abe0ddb004f2127da"
+    },
+    "wan/public/operator002.npz": {
+      "bytes": 7135,
+      "sha256": "bbeae5b00cc071ddf129ce451bd85cfa711809c5c0b494eef01cfb9cfde47e8c"
+    },
+    "wan/public/operator003.npz": {
+      "bytes": 8423,
+      "sha256": "0facc9594c5a08a3975c97f1c9822aa291af42e49ef7a804e978f6d6e5c38c2f"
+    },
+    "wan/public/operator004.npz": {
+      "bytes": 6886,
+      "sha256": "76378717f06e48715caff4ab3cda2b47adc40a1bd278b2f7fd888f119251a764"
+    },
+    "wan/public/operator005.npz": {
+      "bytes": 8045,
+      "sha256": "02bd07f18dcbe84e0bb2c0c2a9fca822bf5d4fb5ba3b0c1b014c71c6fd9844d9"
+    },
+    "wan/public/operator006.npz": {
+      "bytes": 7042,
+      "sha256": "2a4b26cc47fa3ec0336cb503287142b58cd96f9ac3dd3162730cfa950bd6bc6c"
+    },
+    "wan/public/operator007.npz": {
+      "bytes": 8266,
+      "sha256": "6d824d91121fc7aa4f29d6cee985f9acebe5bfbfcbf1af4917f2afdbdb72ab2a"
+    },
+    "wan/public/operator008.npz": {
+      "bytes": 7073,
+      "sha256": "a2f393a43794ab652c05ba8f37d35b72663ca1d001421aae4354b392c6101a4a"
+    },
+    "wan/public/operator009.npz": {
+      "bytes": 8115,
+      "sha256": "7808f41c0f85ae05db7e9ef567475c00e5ef650f3191c32b1c01c8e65da0a51f"
+    },
+    "wan/public/operator010.npz": {
+      "bytes": 6467,
+      "sha256": "2581d9d2f9392aea766fc8b27a9f4b707c0b9d82b13883261c37a34412bd86e9"
+    },
+    "wan/public/operator011.npz": {
+      "bytes": 7398,
+      "sha256": "78337196405141fe58c33dfc4e2b85570dafcd2fe0c4e07624242f150748efde"
+    },
+    "wan/public/operator012.npz": {
+      "bytes": 12647,
+      "sha256": "091886aae9e2d1462a3a469613b34cd30772ff542ca990753f7118932ae80695"
+    },
+    "wan/public/operator013.npz": {
+      "bytes": 14554,
+      "sha256": "3999d06dea725b59605673cca686436e5929ef8bd26b80087b97972c08d73a08"
+    },
+    "wan/public/operator014.npz": {
+      "bytes": 7221,
+      "sha256": "6df37180573384d4cc14c4fa6552e7749fcd0cc67f6a5f2ad7bf206782544ce7"
+    },
+    "wan/public/operator015.npz": {
+      "bytes": 8251,
+      "sha256": "d3be7691b3c5e00374429f3a1d96be650a8eb67214810ff1f30f967173e0ffd7"
+    },
+    "wan/public/operator016.npz": {
+      "bytes": 7179,
+      "sha256": "1c42c70e0efd5f569cd3084eddfec89eabbaec4da080b4dc4a7d93b251025e60"
+    },
+    "wan/public/operator017.npz": {
+      "bytes": 8271,
+      "sha256": "fd7c499b36d175f12ce8ca13965923078f9a4f15441b43fb1773b1660a213497"
+    },
+    "wan/public/operator018.npz": {
+      "bytes": 7223,
+      "sha256": "c24df084ef3d2cfe5ce7bc5bbf58651520c2f11b278d165ef827c0746b06e2fc"
+    },
+    "wan/public/operator019.npz": {
+      "bytes": 8127,
+      "sha256": "0a8629b325734466bd72242f7d7f4df1d007ce03ddb61062c2fa5ff10a87939e"
+    },
+    "wan/public/operator020.npz": {
+      "bytes": 7404,
+      "sha256": "66895e305ed7a587bc3b9f237a7d585601da1c91f77f9b8df3ca964000aee396"
+    },
+    "wan/public/operator021.npz": {
+      "bytes": 8229,
+      "sha256": "3b7f9689a44e072d44d91f35ff01a5bae32dfd5028188bd6d58daa5295c5f5fa"
+    },
+    "wan/public/operator022.npz": {
+      "bytes": 6862,
+      "sha256": "b4e876d7653dc6cc3e59f7f2bd37b6908266f4e360f730c96a91b8363127d32c"
+    },
+    "wan/public/operator023.npz": {
+      "bytes": 8015,
+      "sha256": "43eab871924b35420dd6828e86e41ced4184cee2280cda335cdc04b09dc8af26"
+    },
+    "wan/public/operator024.npz": {
+      "bytes": 6876,
+      "sha256": "d7010110c7f8a0a9fa63d9c3260cfc177c3f6da07614de0f69d793c24bc59e0a"
+    },
+    "wan/public/operator025.npz": {
+      "bytes": 7881,
+      "sha256": "34f12f13994390a626dfbb63cb7c9a2a6922c7e6ac385ff794ba51b23bd3ddb6"
+    },
+    "wan/public/operator026.npz": {
+      "bytes": 4209,
+      "sha256": "3a77f9d50d059fb27b4fdf1847e3f644db4335fddc1b759d8e8ec2ad05980b5c"
+    },
+    "wan/public/operator027.npz": {
+      "bytes": 4603,
+      "sha256": "ad03878666c31965a3caca4fbccc30a83bf2a840285868af4bb813fad7977628"
+    },
+    "wan/public/operator028.npz": {
+      "bytes": 4507,
+      "sha256": "4d8700678425bfd96a57cfb13eff7465259262275cca1555d34366f28dfd1e2f"
+    },
+    "wan/public/operator029.npz": {
+      "bytes": 4897,
+      "sha256": "812fbf21b528e3598aec19403b32034f75647e14b7789cce77bdd255e3d0f70b"
+    },
+    "wan/public/operator030.npz": {
+      "bytes": 4695,
+      "sha256": "cb17cf80645c1068a3b6e9df88d2f93917d79fd7b1effeca9e4231ea9269bf77"
+    },
+    "wan/public/operator031.npz": {
+      "bytes": 5005,
+      "sha256": "6fa802803bdbbec2cdef236e94bcdd12414c2c002451b8d83d8a4581522d8bfe"
+    },
+    "wan/public/operator032.npz": {
+      "bytes": 4510,
+      "sha256": "9b7e058cf717756eb464d7f0f52b223fdc6162367bcbe287551df4f1cd8be572"
+    },
+    "wan/public/operator033.npz": {
+      "bytes": 5009,
+      "sha256": "78a44aae1acc31d591398717962564d816489ceb48fba760a849f410c47649dd"
+    },
+    "wan/public/operator034.npz": {
+      "bytes": 4694,
+      "sha256": "1a449fc672d59dc917bb91ff594fe192464ff4ef70346cca3b2e8ff2b53ba833"
+    },
+    "wan/public/operator035.npz": {
+      "bytes": 5085,
+      "sha256": "7874be46f44a27337746d8929ee4fca1ce2dd6ad7c8baed5e04aa91e545c2ac7"
+    },
+    "wan/public/operator036.npz": {
+      "bytes": 6908,
+      "sha256": "b717c8d72900116574b7a62b0091801c626fd11cc4833089bba9be865bb3cc5f"
+    },
+    "wan/public/operator037.npz": {
+      "bytes": 8229,
+      "sha256": "c376e3b926d4b576c06c7975e9e888b3993cf0c1aa593137c108032521a72496"
+    },
+    "wan/public/operator038.npz": {
+      "bytes": 6986,
+      "sha256": "a3ef48dc097a9a9aea2c9ead8b7a2ed8d3cbdf105b4540d658cabffb9805acf8"
+    },
+    "wan/public/operator039.npz": {
+      "bytes": 8179,
+      "sha256": "fd69add968d557d00a5b0f905a86b09bccd5dbc7580ed6dd463123450eff8f38"
+    },
+    "wan/public/operator040.npz": {
+      "bytes": 6820,
+      "sha256": "09ec6d384797e379d50187ba1e00b49d12910cfb7671239e9180f90097ab6375"
+    },
+    "wan/public/operator041.npz": {
+      "bytes": 8180,
+      "sha256": "7067cf976d207455e653251eacdd43a22c2a16f5932c9c69749303464f0226f4"
+    },
+    "wan/public/operator042.npz": {
+      "bytes": 6828,
+      "sha256": "095a83e0ba58dfb8f541f247f9b104b871f80a2eedfaf1e9160740f0472a8300"
+    },
+    "wan/public/operator043.npz": {
+      "bytes": 8266,
+      "sha256": "940a6d03387e52a13d60018db32d3219988a59d6d5eec41929244613dfd210d6"
+    },
+    "wan/public/operator044.npz": {
+      "bytes": 7160,
+      "sha256": "a6f8c04a75429e0e690ab4a70f2b2011f048335a7e6a488a960bae7c67c937b6"
+    },
+    "wan/public/operator045.npz": {
+      "bytes": 8214,
+      "sha256": "f08ef1912d1e1a5c2fd7b51c2f2aec5fcff4b4cd0f9da49e54bceb6d182dd8f0"
+    },
+    "wan/public/operator046.npz": {
+      "bytes": 5961,
+      "sha256": "160724fa1e8c6d54d1e542b059636c181303ea41c81c4019742600c35f939ca3"
+    },
+    "wan/public/operator047.npz": {
+      "bytes": 7420,
+      "sha256": "1d8f2231969d7d0e91031089a4481f455149ea0d58a879f62b4c20add1987156"
+    },
+    "wan/public/operator048.npz": {
+      "bytes": 12793,
+      "sha256": "db1d8b3db4427d13427b9fbf43a682f6927d78d7186b0128b852ce322d7907fd"
+    },
+    "wan/public/operator049.npz": {
+      "bytes": 14338,
+      "sha256": "92e5704ee20d9358df0f823b3d0cca5c2f0e6247b0bcb8d77d234a45d134a032"
+    },
+    "wan/public/operator050.npz": {
+      "bytes": 7379,
+      "sha256": "c15ff5f10ed454a1d26c284ffd615b7f6118957a4b28627d9206f6b446121848"
+    },
+    "wan/public/operator051.npz": {
+      "bytes": 8312,
+      "sha256": "388179ad264b8de28f9ba958bd687403ac8747e1f15e96150443bfab43d1d352"
+    },
+    "wan/public/operator052.npz": {
+      "bytes": 7347,
+      "sha256": "70e8d557554b8f7785de6e19344dd620cff725162ef3768f5de63361e709d932"
+    },
+    "wan/public/operator053.npz": {
+      "bytes": 7845,
+      "sha256": "bc942ac0537a0e6bd4a355b1a404efec211d9641dc3670a2b420c4dc4f655c00"
+    },
+    "wan/public/operator054.npz": {
+      "bytes": 7190,
+      "sha256": "1cdf6b45309fe3a4fc5a4aa2792e8a70e9b992ce7ec52adbb3825208e21f9b6a"
+    },
+    "wan/public/operator055.npz": {
+      "bytes": 7871,
+      "sha256": "85f756244400c8740d788584471cf7a05a988e1324a5a372949e5c3d75e5d360"
+    },
+    "wan/public/operator056.npz": {
+      "bytes": 7191,
+      "sha256": "e0852df6cff665b6aa07a44bae2da63d76bc6208493a478791ab51327e794f74"
+    },
+    "wan/public/operator057.npz": {
+      "bytes": 7690,
+      "sha256": "41ee93f808ffbf30937a7bdda6a5617b769e2b1d9199ec5de79ba9400c98724e"
+    },
+    "wan/public/operator058.npz": {
+      "bytes": 7171,
+      "sha256": "150255398fc3445ac201acf59af99954dbf3ff3293bf901d58157983db9051c3"
+    },
+    "wan/public/operator059.npz": {
+      "bytes": 7883,
+      "sha256": "5d8a866e1904bef6da8a0f99d20bfe5aa00aa4ce741deaff880069eef405f1c2"
+    },
+    "wan/public/operator060.npz": {
+      "bytes": 7022,
+      "sha256": "576b86c6779f267a1c35e7ddeb13e91f90f775dfb3556c77b22eb49e23afe68a"
+    },
+    "wan/public/operator061.npz": {
+      "bytes": 8022,
+      "sha256": "2e29bea6af7cbf19d10a2fdc8f297f221439247596e6b9e0b5f4ffad9b9de0c3"
+    },
+    "wan/public/operator062.npz": {
+      "bytes": 4293,
+      "sha256": "061c2009eac79194197470187c43040d2bd006489215c1a83a5850aa4fba1a1b"
+    },
+    "wan/public/operator063.npz": {
+      "bytes": 4808,
+      "sha256": "5b337f116dba5ef4af10419186973068a4449e5dd5ca74eae2d139e19460f96e"
+    },
+    "wan/public/operator064.npz": {
+      "bytes": 4493,
+      "sha256": "78bf7dab644cba549f6fc061536249e5c3deaa949f8aaacd5ac665ce08f2e832"
+    },
+    "wan/public/operator065.npz": {
+      "bytes": 4784,
+      "sha256": "34f42c90307ac4e1ae739ce93a98ae254929c4979688b516dc0568eb5e3ac32f"
+    },
+    "wan/public/operator066.npz": {
+      "bytes": 4637,
+      "sha256": "2eeef741cd2e3f5e64ccf4ba1092e65efc156b663eda903055290dfcd1844060"
+    },
+    "wan/public/operator067.npz": {
+      "bytes": 4987,
+      "sha256": "6c98f85acaa4e1f38b9e75e240ba4559415888150544b97149a97920ada5615d"
+    },
+    "wan/public/operator068.npz": {
+      "bytes": 4486,
+      "sha256": "4ba6d23661d1afeb81df1dcfb41bf08c7c90297807cc3ceca98c22b88d279a4c"
+    },
+    "wan/public/operator069.npz": {
+      "bytes": 4824,
+      "sha256": "c9d16fc45acc9ac6ef39e636dabadc8005670feabb968d7dffb641e5262c320f"
+    },
+    "wan/public/operator070.npz": {
+      "bytes": 4614,
+      "sha256": "fc64f8463a16b6b88ede10c0f9693b82a05af194b3c04ece92f8a44368b9529a"
+    },
+    "wan/public/operator071.npz": {
+      "bytes": 4977,
+      "sha256": "0592af663467ef206acd31f1b64d5a65535e68da7224575a9d049ca81ad8eae5"
+    },
+    "wan/public/operator072.npz": {
+      "bytes": 3071,
+      "sha256": "6ff3751b08774e61359e69bea0dd41976075026ff636894dc8656208e368e7e1"
+    },
+    "wan/public/operator073.npz": {
+      "bytes": 3148,
+      "sha256": "5764131b5556df6828eff68151f40d05c6523349bc035be2eecec27ffae17eac"
+    },
+    "wan/public/operator074.npz": {
+      "bytes": 3174,
+      "sha256": "af863f645f36495ef87b3ca4c1234aa621a1468fb4c0018503db259754e9de98"
+    },
+    "wan/public/operator075.npz": {
+      "bytes": 3108,
+      "sha256": "eceb07f115f86f5883c1adcbcb13c5bf8cbdd93b6fd8d22c65412e735444a152"
+    },
+    "wan/public/operator076.npz": {
+      "bytes": 3133,
+      "sha256": "18d5aaba6e1fe6744b6ed49d7def395108cbb63d0bea3f04f08b3d123a0ddae2"
+    },
+    "wan/public/operator077.npz": {
+      "bytes": 3102,
+      "sha256": "d22f60a7332bbccf78789e7f5cf0ec1ac11280591019c2f66a5a25233d328e4a"
+    },
+    "wan/public/operator078.npz": {
+      "bytes": 3100,
+      "sha256": "ef29799faa777617b084081d68274ff2f7bb4ede70d203f9604b49be840f2c79"
+    },
+    "wan/public/operator079.npz": {
+      "bytes": 3202,
+      "sha256": "5799eb1500542d9a742853f422999244ba6f0936212b0f18b1e1ce019958be32"
+    },
+    "wan/public/operator080.npz": {
+      "bytes": 3156,
+      "sha256": "971d212983c7e3cb1f9bd8d890b84a5b69a569eb4bdcccdaf61d8516a200e652"
+    },
+    "wan/public/operator081.npz": {
+      "bytes": 3096,
+      "sha256": "baa149654559350fd53f78e48125e34b3625c2d5d0b2738a8e9b052b9d7aacb0"
+    },
+    "wan/public/operator082.npz": {
+      "bytes": 3257,
+      "sha256": "2850f3f13ac12ace712b89a14d5472c73da5f2d40fe32ed0586711ef5339c69e"
+    },
+    "wan/public/operator083.npz": {
+      "bytes": 3235,
+      "sha256": "211af5accd5e6f8c9e01de8576d9cffe913f44b20c338219482c7f711031c531"
+    },
+    "wan/public/operator084.npz": {
+      "bytes": 3087,
+      "sha256": "f24e6b64a3840b8c70428dfcd8b104c59e0e14f0b949ec5b7fdc396c67b16664"
+    },
+    "wan/public/operator085.npz": {
+      "bytes": 3231,
+      "sha256": "81330db774bfe88b1ce0e51d11168d1916a198ef9f91ac3894409963c4db1932"
+    },
+    "wan/public/operator086.npz": {
+      "bytes": 3229,
+      "sha256": "46ecb56a712f19ea2f6541a65b727a61258fcc48fd0e623f0de615e20ac5ce53"
+    },
+    "wan/public/operator087.npz": {
+      "bytes": 2880,
+      "sha256": "4679268aeb2186c34917a8edbe2e68740dd4fd6d5aed9a9a40cb433a0cc3f771"
+    },
+    "wan/public/operator088.npz": {
+      "bytes": 3086,
+      "sha256": "079a6eb21517210cbee420f564bb4bc418e45cdd03c31ac0bd3afc1d6e8a7d32"
+    },
+    "wan/public/operator089.npz": {
+      "bytes": 3110,
+      "sha256": "762f290b907dc30d2a22a0a5b7fd6281e87037a34753d593b592204762210238"
+    },
+    "wan/public/operator090.npz": {
+      "bytes": 3961,
+      "sha256": "d7e885deb1b5288b5327242a7b15e6f0adab0b458e1636b7d45ffb2f837a4a00"
+    },
+    "wan/public/operator091.npz": {
+      "bytes": 4177,
+      "sha256": "d7ae274db3aa588b396c7613d84942be9f710b29c4d296c120382dc37ac19f7a"
+    },
+    "wan/public/operator092.npz": {
+      "bytes": 4136,
+      "sha256": "e73a3bbb3588af3110042592e7db195142d38fe9f48a91feffebb18ffecc920f"
+    },
+    "wan/public/operator093.npz": {
+      "bytes": 3194,
+      "sha256": "6e4d6d62ada26c5915b2a43b80c0594fe5d1051f6f07564d177eed09400669bf"
+    },
+    "wan/public/operator094.npz": {
+      "bytes": 3263,
+      "sha256": "537568221f85abba2dae6f083d278369c28c4826f34689a0056c8db0f7d09048"
+    },
+    "wan/public/operator095.npz": {
+      "bytes": 3261,
+      "sha256": "773a2cf1172009a3d14f72df99a28bd4361e28e6696d98b5f7967a838d7004ce"
+    },
+    "wan/public/operator096.npz": {
+      "bytes": 3156,
+      "sha256": "3cfedbe9d497c3d249945975176be6162513b655f6f3aeeb494ce315bb56b017"
+    },
+    "wan/public/operator097.npz": {
+      "bytes": 3258,
+      "sha256": "74638abc3b713e6e127ae45af99ce24a677ac278980def480928f242eb4f645c"
+    },
+    "wan/public/operator098.npz": {
+      "bytes": 3230,
+      "sha256": "e66780b38db1de16b73c9a1bd80e0c54cb53f26fef04d7ed27de516046a19a34"
+    },
+    "wan/public/operator099.npz": {
+      "bytes": 3175,
+      "sha256": "aba522db1432bc0a0c9feaea0bbca20ddcc77079e58106b188f40bb9ee93d59c"
+    },
+    "wan/public/operator100.npz": {
+      "bytes": 3256,
+      "sha256": "35c116ba1453893706221fe6f4a0e708f30a17d701e17cad93c7e136c9cb7258"
+    },
+    "wan/public/operator101.npz": {
+      "bytes": 3279,
+      "sha256": "57c20961755b8706398cfc3fcae52f391b1f2da952bc7a6d901732668c5d93d5"
+    },
+    "wan/public/operator102.npz": {
+      "bytes": 3130,
+      "sha256": "0666adbb271c632247bd8bcded34bf4697b551ddecf3c3025f0c8d0522b33b82"
+    },
+    "wan/public/operator103.npz": {
+      "bytes": 3211,
+      "sha256": "b177c5ebece95f6be303b7f1708cfeca4c9cc51419b1d03c19c2f3de6d0b67c1"
+    },
+    "wan/public/operator104.npz": {
+      "bytes": 3160,
+      "sha256": "3d24f9a0f2bcb164ae65473cb57ea45242910476c6a7b380d0f1d7e3f25b0b1c"
+    },
+    "wan/public/operator105.npz": {
+      "bytes": 3109,
+      "sha256": "dea5c419653bc25469d513bf32742bbc334a20c5750fcc96dd2589ff8a8373a9"
+    },
+    "wan/public/operator106.npz": {
+      "bytes": 3167,
+      "sha256": "8b87d9bfc5afb33eddb7e59500fc65409ed367e52e4dd05a3c28968a91108ab0"
+    },
+    "wan/public/operator107.npz": {
+      "bytes": 3140,
+      "sha256": "59db0af2f6c34f620d11f1687515e757be9cab2bfb6982715d74901f56d97c91"
+    },
+    "wan/public/operator108.npz": {
+      "bytes": 3125,
+      "sha256": "332eeb74c29bde1c24295af8d760b30654b16f34df8a063742e72926a897429e"
+    },
+    "wan/public/operator109.npz": {
+      "bytes": 3091,
+      "sha256": "d66fb8edd04520822c4f29bdbff0daf728e8836cd877978f79a116ccffb62918"
+    },
+    "wan/public/operator110.npz": {
+      "bytes": 3077,
+      "sha256": "c00fe2a50788bb4d2202655d51b3069be3c0b80a6f92c7e163c62e9a35bce0ca"
+    },
+    "wan/public/operator111.npz": {
+      "bytes": 2662,
+      "sha256": "f625f5cd613db72ae3fbdb370302efcb902e7fbf8176dd622fb7ecc76ccabb97"
+    },
+    "wan/public/operator112.npz": {
+      "bytes": 2675,
+      "sha256": "1e57b7194ce531a4989ae8f38aed2d7c2ac1716018fcaa7a0ecf0e0fef83e1ea"
+    },
+    "wan/public/operator113.npz": {
+      "bytes": 2659,
+      "sha256": "ad72ebb9d7363255ed90e92375bad7e0b6971feb4b10903d73151003976d1f87"
+    },
+    "wan/public/operator114.npz": {
+      "bytes": 2664,
+      "sha256": "f8bdfc4548c529aa087e69e859c178947eba4f72647707f2770522c459e71c46"
+    },
+    "wan/public/operator115.npz": {
+      "bytes": 2638,
+      "sha256": "97f88280b85f06db8885a901aa5e07189632b76dfe4e5f6472814d5ee6030213"
+    },
+    "wan/public/operator116.npz": {
+      "bytes": 2611,
+      "sha256": "f167e15b1eb2a0588f5b5e532e48bc503054b3c17290f80ff44aa2f17e1b9f27"
+    },
+    "wan/public/operator117.npz": {
+      "bytes": 2705,
+      "sha256": "4351116f66e2b91a73af061dc12a8d3b46fa30354e64191a5203b61b28fe6fad"
+    },
+    "wan/public/operator118.npz": {
+      "bytes": 2630,
+      "sha256": "fc9530f8ccf8a7b80fe0ffd0098c1e29a9fc6aa8c34814cf66523baec72af2e3"
+    },
+    "wan/public/operator119.npz": {
+      "bytes": 2658,
+      "sha256": "b081d272ea31b62cb52ab035768c443c62ca5f22cad8e31fd593a8baed0bbf69"
+    },
+    "wan/public/operator120.npz": {
+      "bytes": 2662,
+      "sha256": "96052749263ce0bf09f0780a8452ca20f4a09d088ced57dbcfe6c509e1c63ffe"
+    },
+    "wan/public/operator121.npz": {
+      "bytes": 2611,
+      "sha256": "ccdfa8ceab46384743cf477378d772fa9411a8d23aadb9c07f3aab5ee0659318"
+    },
+    "wan/public/operator122.npz": {
+      "bytes": 2619,
+      "sha256": "7b8b3c8755951b4dc34a53060eaa410119987c207054a7d96c80fb1cb16eb080"
+    },
+    "wan/public/operator123.npz": {
+      "bytes": 2700,
+      "sha256": "7ec91beba38eb39e2844480c48dddd2505d3a533aac2e0021f17dbfabf3073f7"
+    },
+    "wan/public/operator124.npz": {
+      "bytes": 2680,
+      "sha256": "c1498ae5578bcfaddb315229da0dd0b5179b6d47489bd292c82e2a0904e9d828"
+    },
+    "wan/public/operator125.npz": {
+      "bytes": 2693,
+      "sha256": "7ec87da78ee23fd43ce748872c75b54ff92c96bd707734ded230386ce22da6f1"
+    }
+  },
+  "history_members": {
+    "search-bounded-filter-catalogue-20261209.py": {
+      "bytes": 7951,
+      "sha256": "a902e58781fdb2aacee6c1f712ee781532d802939161e5cb282753f5b575b8e2"
+    },
+    "bounded-filter-catalogue-20261209-evidence.json": {
+      "bytes": 71031,
+      "sha256": "d3a4654ad823266dbc8744b6991a6e7e8f15e102523daa4760665e3949fefc82"
+    },
+    "verify-single-mix-bank-union-20261209.py": {
+      "bytes": 13675,
+      "sha256": "f04386003da07a745b80475d4b0011f6d8c03e0785a8c1cc448c459499091ff7"
+    },
+    "audit-bounded-filter-catalogue-20261209.py": {
+      "bytes": 6076,
+      "sha256": "17c31a2ebc14586b25a1cc225dc123681d3d9b2816dc7b57c1aeef742166fdf5"
+    },
+    "audit-bounded-filter-catalogue-v1-20261209.py": {
+      "bytes": 6021,
+      "sha256": "19ffd5623ca13c2b0ea387ba544826e7bfe6e3a611b40b387dca5ceac2ca24af"
+    },
+    "bounded-filter-catalogue-audit-20261209-evidence.json": {
+      "bytes": 17147,
+      "sha256": "933f87b4c505e048a49ef5a94a32ddaade0a8204a3f2949273a5217ef8fb31c3"
+    },
+    "probe-bounded-filter-catalogue-20261209.py": {
+      "bytes": 8503,
+      "sha256": "b301918b76771645a3181d13b0d2c5453ea3e27a3aac85b454fb14abeeda01a0"
+    },
+    "test-bounded-filter-prefix-20261209.py": {
+      "bytes": 4853,
+      "sha256": "6dadd52db405ba33e9b11fc15a141d95a2500dcae089a97c3b71f09b53daaf19"
+    },
+    "bounded-filter-prefix-tests-20261209-evidence.json": {
+      "bytes": 29170,
+      "sha256": "9913d870a1eabea592d4d412b15065545b04ebc666f2b4d4e300df2ec3d2d359"
+    },
+    "verify-block-guard-cover-20261209.py": {
+      "bytes": 8494,
+      "sha256": "1e354b597f34ebab76b6a83d88d0debf66a2fbf85da90af2e31a9185c0152ecd"
+    },
+    "verify-block-guard-cover-v1-20261209.py": {
+      "bytes": 6514,
+      "sha256": "44e9ea28baf55202f17fc3ce960db7636210c716697b895aea624f5f95e8783c"
+    },
+    "block-guard-cover-20261209-evidence.json": {
+      "bytes": 21903,
+      "sha256": "148220ed177cfa9b8ef69e19b3cbf6cbf2547b9ae9b252f859dd39f063a69c92"
+    },
+    "block-guard-cover-v1-20261209-evidence.json": {
+      "bytes": 15502,
+      "sha256": "e8dc521ac2b795f63a340e6351a44dfc166c9c2a490076915d763d6c4f86013b"
+    },
+    "block-guard-cover-20261209.npz": {
+      "bytes": 14558,
+      "sha256": "77cc9181acab0b80bdf6ee027d3250076a041df69b8de857e1fd3abc5a62cb8b"
+    },
+    "block-guard-cover-v1-20261209.npz": {
+      "bytes": 6473,
+      "sha256": "321644312c14194d8125ac8093b1d6ff0b4110ec371d1806163962b1b2e19cd4"
+    },
+    "bounded-filter-catalogue-20261209-r1.log": {
+      "bytes": 1765,
+      "sha256": "8eeb7b0a53377c6f157288a7670ac3bb119b47e93d5a626970bad0be915cdcc7"
+    },
+    "audit-bounded-filter-catalogue-20261209-r1.log": {
+      "bytes": 2301,
+      "sha256": "c7ec9ec6a8188f9093b7342747b5dbb2236bac7760f7c32d57d35fd5e24aa259"
+    },
+    "audit-bounded-filter-catalogue-20261209-r2.log": {
+      "bytes": 1092,
+      "sha256": "22b37e01773ad9fdc4936bd0703e64338ae9a3b8d56a38283e9b8273599cfa7c"
+    },
+    "probe-bounded-filter-sana-20261209-r1.log": {
+      "bytes": 17733,
+      "sha256": "b48899950d5d51f17269b312ad67a3dc990ac06dc0bf73ddf64af4f23614cd35"
+    },
+    "probe-bounded-filter-wan-20261209-r1.log": {
+      "bytes": 44947,
+      "sha256": "ffeb0431ffa48663a24e5c93337382510ac9979b15617b50093a89da1c02cae3"
+    },
+    "test-bounded-filter-prefix-20261209-r1.log": {
+      "bytes": 813,
+      "sha256": "07d7a9c956c6ef6103f064a95e9f077034520b278bae14816bc8cf7f8bc570c9"
+    },
+    "verify-block-guard-cover-20261209-r1.log": {
+      "bytes": 944,
+      "sha256": "030ed2b5c010f0acd24fa52915e3f8ceb33463137a5ef1985f2f64af2c9243ac"
+    },
+    "verify-block-guard-cover-20261209-r2.log": {
+      "bytes": 5859,
+      "sha256": "21ce4fc7e533018a3e6cf304e6efae91c22e2aea6d45d0bd96a401487feca1a1"
+    },
+    "filter-catalogue-source-tests-20261209-r1.log": {
+      "bytes": 566,
+      "sha256": "c43d47eec2f348e5bd3069dcb4264d8f5a3546574f46a3111c67481e411d0209"
+    },
+    "filter-catalogue-runtime-tests-20261209-r1.log": {
+      "bytes": 566,
+      "sha256": "7911c4059cf204819ae35bf401ead8b2381bf9959f48f64b0647a9dbdace773e"
+    },
+    "bounded-filter-public-generate-20261209-r1.log": {
+      "bytes": 509,
+      "sha256": "238d6d3970d00f27732c8cc417c49c6fbc165b4dac0ee202afeb65c1af272f78"
+    },
+    "bounded-filter-public-sana-20261209-r1.log": {
+      "bytes": 17733,
+      "sha256": "8b9f52c1e6d4129cc8d9b4c82bee790a37810ec4ca76f6613b1e27b64c387815"
+    },
+    "bounded-filter-public-wan-20261209-r1.log": {
+      "bytes": 44947,
+      "sha256": "7fda231922deebe8c76f4fbda8179767ea7c15f647b6c70cb1c117c63ea4f2b2"
+    },
+    "audit-bounded-filter-public-v1-20261209.py": {
+      "bytes": 7641,
+      "sha256": "0f5e4a9a71e8e1447421ec519e424da0cb36a3e760c4c23e04213c4c97e2aae8"
+    },
+    "audit-bounded-filter-public-20261209-r1.log": {
+      "bytes": 1537,
+      "sha256": "5114be0a9d3dc64143e5d8a0f18c79e50c05545428b52bb0cf3c975d931f9ad2"
+    },
+    "audit-bounded-filter-public-20261209-r2.log": {
+      "bytes": 1117,
+      "sha256": "4be46842977e7ce16dd775642b063a37709dc6b009ac8549db9b2f91ecc7bc53"
+    },
+    "bounded-filter-public-structural-20261209-r1.log": {
+      "bytes": 2566,
+      "sha256": "a7010fc6cc37b4923682b0aade65c36db671943cb4d37e247a14311ea4c2daa9"
+    }
+  },
+  "comparisons": [
+    {
+      "dataset": "sana",
+      "operators": 48,
+      "totals": {
+        "weighted_previous": 437404,
+        "weighted_catalogue": 436505,
+        "weighted_previous_five": 438481,
+        "weighted_catalogue_five": 437582,
+        "improved_rows": 273,
+        "row_groups": 27136
+      },
+      "all_row_arrays_equal": true
+    },
+    {
+      "dataset": "wan",
+      "operators": 126,
+      "totals": {
+        "weighted_previous": 463868,
+        "weighted_catalogue": 461324,
+        "weighted_previous_five": 464762,
+        "weighted_catalogue_five": 462218,
+        "improved_rows": 590,
+        "row_groups": 22572
+      },
+      "all_row_arrays_equal": true
+    }
+  ],
+  "executions": [
+    {
+      "dataset": "sana",
+      "commit": "d1681113cdd024b88e657f8336492662822bc4f2",
+      "dirty": false,
+      "source_sha256": {
+        "array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+        "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+        "filter_catalogue.py": "a858caa49d7b9a14a52eae79e9d1bddf798bbdf7d80d1ae4b727d09b3d50d748",
+        "filter_catalogue_runtime.py": "fe84ad6fa4e0d452f67a651db78197139938f6b18ed859d46a11fe1a418dee34",
+        "integer_winograd.py": "928016bd6d3388c0b32dfc03ad85827e0975e02c75e40bc3e382b413a6f16a23",
+        "plane_encoding.py": "3d0bff5d735a1ec2669bd4d724d7d07b7244853492d312342b353d3f5fa97922",
+        "probe_filter_catalogue.py": "fb1a489313976f26b3e588e4ac7ee678fdb7ec07ce49f0b39847979ebb08a639",
+        "probe_single_mix_filter.py": "d05cd76d11cc3f6b9c391089175ceb259690136d953fa0fd12f853c1678f7005",
+        "single_mix_filter.py": "c50b17e31637efe32fce3e66da4b8dc655bf701fee35224897e43d910e474714",
+        "temporal_source_screen.py": "c6ddeb8e62b5fdcecc5a55e712be7eddb24b814820e48b31229fc9bf84d321f2",
+        "winograd_input_encoding.py": "cdafb5db80612ee226c8c02dacfc47d9ee1cb3169b40e73f6c399ab73956c27b",
+        "winograd_reference.py": "c4f0c51e5610240536c1409df6acf758d656164073c01057975761f1d1958f27",
+        "winograd_rounding.py": "8f41d22a53e0743f2b615a25b4ceb87a6f989451313459e7f15ffff18eecf36a",
+        "winograd_shift_rounding.py": "a9e588ea7128d92ee18168a95dfe2e1173868762561dbd84dee50befd09f6dea",
+        "winograd_streaming.py": "ba8bb5f69c06444bd5d31dfc864ce202e40c0b4ecbe3f7ab4a894b2ecc0f97d7",
+        "winograd_support.py": "f1d7659efca0e5ad1df4102240c6ee658cd6d53c41f76feb124e6e5b1820eddc",
+        "zero_product_rows.py": "caf5f897281ec9192bbb4fa4ca6ef220733824b6de6a126b495b124de4d6e4d6"
+      }
+    },
+    {
+      "dataset": "wan",
+      "commit": "d1681113cdd024b88e657f8336492662822bc4f2",
+      "dirty": false,
+      "source_sha256": {
+        "array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+        "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+        "filter_catalogue.py": "a858caa49d7b9a14a52eae79e9d1bddf798bbdf7d80d1ae4b727d09b3d50d748",
+        "filter_catalogue_runtime.py": "fe84ad6fa4e0d452f67a651db78197139938f6b18ed859d46a11fe1a418dee34",
+        "integer_winograd.py": "928016bd6d3388c0b32dfc03ad85827e0975e02c75e40bc3e382b413a6f16a23",
+        "plane_encoding.py": "3d0bff5d735a1ec2669bd4d724d7d07b7244853492d312342b353d3f5fa97922",
+        "probe_filter_catalogue.py": "fb1a489313976f26b3e588e4ac7ee678fdb7ec07ce49f0b39847979ebb08a639",
+        "probe_single_mix_filter.py": "d05cd76d11cc3f6b9c391089175ceb259690136d953fa0fd12f853c1678f7005",
+        "single_mix_filter.py": "c50b17e31637efe32fce3e66da4b8dc655bf701fee35224897e43d910e474714",
+        "temporal_source_screen.py": "c6ddeb8e62b5fdcecc5a55e712be7eddb24b814820e48b31229fc9bf84d321f2",
+        "winograd_input_encoding.py": "cdafb5db80612ee226c8c02dacfc47d9ee1cb3169b40e73f6c399ab73956c27b",
+        "winograd_reference.py": "c4f0c51e5610240536c1409df6acf758d656164073c01057975761f1d1958f27",
+        "winograd_rounding.py": "8f41d22a53e0743f2b615a25b4ceb87a6f989451313459e7f15ffff18eecf36a",
+        "winograd_shift_rounding.py": "a9e588ea7128d92ee18168a95dfe2e1173868762561dbd84dee50befd09f6dea",
+        "winograd_streaming.py": "ba8bb5f69c06444bd5d31dfc864ce202e40c0b4ecbe3f7ab4a894b2ecc0f97d7",
+        "winograd_support.py": "f1d7659efca0e5ad1df4102240c6ee658cd6d53c41f76feb124e6e5b1820eddc",
+        "zero_product_rows.py": "caf5f897281ec9192bbb4fa4ca6ef220733824b6de6a126b495b124de4d6e4d6"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "job": "bounded-filter-catalogue-20261209-r1",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5392044032,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6774784",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t   33280 kB",
+            "VmRSS:\t   33280 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "17248256",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "audit-bounded-filter-catalogue-20261209-r1",
+      "status": "failed",
+      "exit_code": 1,
+      "host_minimum": 5392334848,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6774784",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t   32512 kB",
+            "VmRSS:\t   32512 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "16551936",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "audit-bounded-filter-catalogue-20261209-r2",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5392334848,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6746112",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t   33860 kB",
+            "VmRSS:\t   33060 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "17674240",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "probe-bounded-filter-sana-20261209-r1",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5395099648,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6881280",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t  618036 kB",
+            "VmRSS:\t  555272 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "373760000",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "probe-bounded-filter-wan-20261209-r1",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5394931712,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12544 kB",
+            "VmRSS:\t   12544 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6934528",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t  563788 kB",
+            "VmRSS:\t  540676 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "318484480",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "test-bounded-filter-prefix-20261209-r1",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5394997248,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6737920",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t  521024 kB",
+            "VmRSS:\t  521024 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "280576000",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "verify-block-guard-cover-20261209-r1",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5393911808,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6733824",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t  531572 kB",
+            "VmRSS:\t  529576 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "282378240",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "verify-block-guard-cover-20261209-r2",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5393006592,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6737920",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t  531932 kB",
+            "VmRSS:\t  531932 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "282202112",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "filter-catalogue-source-tests-20261209-r1",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5391585280,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6639616",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t   55288 kB",
+            "VmRSS:\t   54360 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "37306368",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "filter-catalogue-runtime-tests-20261209-r1",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5391482880,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6770688",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t   57068 kB",
+            "VmRSS:\t   55932 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "38600704",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "bounded-filter-public-generate-20261209-r1",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5391536128,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6778880",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t   34816 kB",
+            "VmRSS:\t   34816 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "35483648",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "bounded-filter-public-sana-20261209-r1",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5391536128,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6746112",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t  619576 kB",
+            "VmRSS:\t  557424 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "374550528",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "bounded-filter-public-wan-20261209-r1",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5391601664,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6750208",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t  564744 kB",
+            "VmRSS:\t  548892 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "319098880",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    }
+  ],
+  "structural": {
+    "bank_addition_output_histogram": {
+      "(4, 2, 6)": 4,
+      "(4, 3, 7)": 24,
+      "(5, 1, 6)": 2,
+      "(5, 3, 7)": 16
+    },
+    "source_form_union": [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        -1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        -1
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        -1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    "weight_bank_union": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        1,
+        0,
+        -1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ]
+  },
+  "limits": [
+    "Prototype and clean-source executions are retained as separate receipts, without model tensors.",
+    "Structural counts are algebraic; physical transactions and circuits are not measured."
+  ]
+}

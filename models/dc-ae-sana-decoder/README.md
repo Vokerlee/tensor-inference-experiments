@@ -1,5 +1,12 @@
 # DC-AE decoder in SANA-Sprint0.6B
 
+[Bounded short-filter catalogue](../../reports/2026-12-09-bounded-filter-catalogue.md)
+reproduces all 48 prior operators and row decisions from clean public source.
+Forty additional entries save 899 products (0.206%) beyond the augmented menu,
+but every adopted row adds three source additions per lane and a seventh output
+contribution relative to direct execution. Complete statistics are retained;
+the small increment is not an energy result.
+
 [One-mixed-source filtering](../../reports/2026-12-09-single-mix-filters.md)
 reuses 48 frozen operators from 24 decoder layers and two native input sets.
 The added five-product realization saves 3,817 N128-weighted vectors,

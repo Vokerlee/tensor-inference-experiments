@@ -1,0 +1,125 @@
+{
+  "status": "complete",
+  "additional_source_forms": [
+    [
+      0,
+      1,
+      0,
+      -1
+    ],
+    [
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      -1,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0
+    ]
+  ],
+  "additional_weight_banks": [
+    [
+      1,
+      0,
+      -1
+    ],
+    [
+      1,
+      0,
+      1
+    ]
+  ],
+  "summaries": [
+    {
+      "dataset": "sana",
+      "weighted_before_after_histogram": {
+        "(6, 5)": 899
+      },
+      "activity": {
+        "active_output_contributions_n128": 6293,
+        "improved_rows": 273,
+        "improved_rows_n128": 899,
+        "nominal_source_additions_scalar": 209664,
+        "selected_products_n128": 4495,
+        "previous_products_n128": 5394
+      }
+    },
+    {
+      "dataset": "wan",
+      "weighted_before_after_histogram": {
+        "(6, 5)": 2544
+      },
+      "activity": {
+        "active_output_contributions_n128": 17808,
+        "improved_rows": 590,
+        "improved_rows_n128": 2544,
+        "nominal_source_additions_scalar": 453120,
+        "selected_products_n128": 12720,
+        "previous_products_n128": 15264
+      }
+    }
+  ],
+  "static_all_resident_reservations": [
+    {
+      "menu": "previous-six",
+      "k": 128,
+      "m": 512,
+      "source_slots": 10,
+      "banks": 7,
+      "byte_source_slots": 655360,
+      "byte_banks": 114688,
+      "subtotal": 770048,
+      "fits_2mib": true
+    },
+    {
+      "menu": "all-46",
+      "k": 128,
+      "m": 512,
+      "source_slots": 14,
+      "banks": 9,
+      "byte_source_slots": 917504,
+      "byte_banks": 147456,
+      "subtotal": 1064960,
+      "fits_2mib": true
+    },
+    {
+      "menu": "previous-six",
+      "k": 256,
+      "m": 512,
+      "source_slots": 10,
+      "banks": 7,
+      "byte_source_slots": 1310720,
+      "byte_banks": 229376,
+      "subtotal": 1540096,
+      "fits_2mib": true
+    },
+    {
+      "menu": "all-46",
+      "k": 256,
+      "m": 512,
+      "source_slots": 14,
+      "banks": 9,
+      "byte_source_slots": 1835008,
+      "byte_banks": 294912,
+      "subtotal": 2129920,
+      "fits_2mib": false
+    }
+  ],
+  "limits": [
+    "Algebraic activity and hypothetical static reservations, not physical bank traces or energy.",
+    "Nominal additions do not subtract zero-form cancellations; shifts, observers and writes remain extra.",
+    "Output contributions count nonzero terms before reconstruction CSE; a fused design may reduce traffic.",
+    "Source additions are shared across N panels; output contributions and products are N128 weighted.",
+    "M512 is a reservation example, not the native sampled-row geometry or a required array dimension.",
+    "Static reservations allocate every form, even when a row's narrow-domain guard rejects it; scheduling can reuse slots."
+  ]
+}
