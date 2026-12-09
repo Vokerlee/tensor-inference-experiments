@@ -1,0 +1,40 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "661ea179f5c2d71eae9575e1b8f06989ce7d0827322a6ea55078e107578d7b7a",
+  "members": {
+    "data/initial.json": "747bb3d7ee238cf1bb79a27994b6f21dc5d9604c7e296492c3bd272299da9891",
+    "data/with-convolution-projections.json": "a37c1a626f7029fb2d589363dc69fd74c582dd42c2d3040cf42636acf1e2b638",
+    "preflight/syntax-error-source.py": "54178952b28ab240207ce926ae376eef933c01141e7029bb5ed2f771f138ce98",
+    "resources/positive-attention-dense-scope-20261209-state.json": "6af5eea73b90986f6c638c134bd810e17c74ce74679de7cbedfc78013555413a",
+    "resources/positive-attention-dense-scope-20261209.log": "c20d0a8758fd5b2ad00b068557f095db6cf9e1d62ef8d7efe56c49129b6563fc",
+    "resources/positive-attention-dense-scope-r2-20261209-state.json": "d0742b906402e31be09c19770dbb15793db33fdba81a0c4ace8145fb3032d45f",
+    "resources/positive-attention-dense-scope-r2-20261209.log": "7ae324d076fc90c9f7d2f3b2dcf02da29e5562122f4f51ab080fc6ceb65392c0",
+    "resources/positive-attention-scope-20261209-state.json": "fc428eecea8493732035cd3d165c1fa7c5626c1c8b6119d1e4a88121f7b7f0c6",
+    "resources/positive-attention-scope-20261209.log": "3c7fcd4b7a5881bdc12554d013562a7c1a8660d580366ba4f5d7556f6581cd02",
+    "resources/positive-attention-scope-inspect-20261209-state.json": "d00f254513f61e307b6fe9e4067c7024a5facf4e2a9cdbe54f75fb570f09dae2",
+    "resources/positive-attention-scope-inspect-20261209.log": "0ee386cb19ab71f4edf43d06f75dbed67329f437eeb28a28c5e0ddccf285b79f",
+    "sources/0441aceb1101d8d77d4b8e535fec8112d20469b1385406b508a255aa4bfb38ad/positive_attention_scope.py": "0441aceb1101d8d77d4b8e535fec8112d20469b1385406b508a255aa4bfb38ad",
+    "sources/4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e/array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+    "sources/78650ffe29b605c4c2d52fe16e87dab7e08dd610ede6faac870a00430b6c6230/positive_attention_scope.py": "78650ffe29b605c4c2d52fe16e87dab7e08dd610ede6faac870a00430b6c6230",
+    "sources/a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be/experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+  },
+  "sources": {
+    "initial": {
+      "positive_attention_scope.py": "sources/0441aceb1101d8d77d4b8e535fec8112d20469b1385406b508a255aa4bfb38ad/positive_attention_scope.py",
+      "experiment_evidence.py": "sources/a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be/experiment_evidence.py",
+      "array_evidence_audit.py": "sources/4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e/array_evidence_audit.py"
+    },
+    "with-convolution-projections": {
+      "positive_attention_scope.py": "sources/78650ffe29b605c4c2d52fe16e87dab7e08dd610ede6faac870a00430b6c6230/positive_attention_scope.py",
+      "experiment_evidence.py": "sources/a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be/experiment_evidence.py",
+      "array_evidence_audit.py": "sources/4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e/array_evidence_audit.py"
+    }
+  },
+  "input_sha256": {
+    "reports/statistics/2026-12-02-sana-causal-projection-risk/checks/pipeline-profile.json": "5558f71a3294ffd666ba6a1a80d255f3646bc31816f062e67d75bb575761025f",
+    "reports/statistics/2026-12-01-diffusion-decoder-scope/sana-sprint-1024-denoiser-decoder-scope-20261201/report.json.gz": "38ccb0214177b8c3a3a020f48e800e1946e210b2f39cce7e4cc09b7ad18964b6",
+    "reports/statistics/2026-12-01-diffusion-decoder-scope/sana-sprint-256-denoiser-decoder-scope-20261201/report.json.gz": "eda449d0c805160d42e52058ea4bb3bfac7e2542d19c5645e3f6ada0047b485f"
+  },
+  "input_reference_commit": "9b9e20b0b333322699c6bc58d1479e3f85887d02",
+  "preflight": "First expanded-denominator source had a syntax error before numerical execution; retained, corrected before publication"
+}
