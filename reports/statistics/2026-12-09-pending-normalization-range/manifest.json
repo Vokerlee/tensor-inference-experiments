@@ -1,0 +1,20 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "7adf033ca8e3248264449f2a32ad9d37804379aa4bca67eef010de1bca3563f9",
+  "members": {
+    "checks/audit_pending_norm_range.py": "3d0a7ad78ce4cf589c7f1530a9f0e251807c27925cda99d356da8a60f1824a4c",
+    "data/audit.json": "a72136974c4e2a1344116a101c1a92a581adb8b6313a939df5bf4a15f7897838",
+    "data/report.json": "0a4b408f75ef91370ec921c642b9a1cf2d588591fc28322dd05540acbd1a4b69",
+    "resources/pending-range-audit-20261209-state.json": "76a27fe94bdc019101223fbb2ed5620198d8d9fb1cf1f77d139518ba29be95fd",
+    "resources/pending-range-audit-20261209.log": "d035402f06af0878232afeebe31bb807307a2242da6981a7f2f2329dba40334e",
+    "resources/pending-range-probe-20261209-state.json": "85a057f9aaccab4b0f77f72e77180b907b4378c42b0fbe29c78a6ca21d9f4807",
+    "resources/pending-range-probe-20261209.log": "144d9d37a902267c9e99b5c0a085b012901e5ef4f60bc5efb8b1c3a964562b66",
+    "sources/array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+    "sources/experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "sources/pending_norm_range.py": "f999028dc783055520e7bfc9253384b5ffcc3e4cf97c9ee9eb50b6fcbff0e3dc",
+    "sources/probe_pending_norm_range.py": "e5659994095f7548fbf280ca3b9c2e6ffb5d418203a23d603e634d42162c196f"
+  },
+  "producer_commit": "db7bffcba728875ea91aa209b5378eff26dd20c8",
+  "auditor_commit": "677a27d4c",
+  "scope": "Constructed finite operator, not network or hardware performance"
+}
