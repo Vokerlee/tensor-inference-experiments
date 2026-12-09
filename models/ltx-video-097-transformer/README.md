@@ -1,5 +1,15 @@
 # LTX-Video 0.9.7 transformer: sampled receiver arithmetic
 
+The [weight-reuse screen](../../reports/2026-12-09-weight-reuse-opportunity.md)
+uses existing full projection geometries, including M=7392/14784 at 161 frames
+and 512x704. Four-request pooling changes resident-panel payload by 0/0.0713%
+for the three final-projection families. Retaining weights across all row
+strips is a separate alternative with general-memory partial spills; its
+declared BF16 price boundary is 129.9375 programming-energy units per general-
+memory unit per byte. Unknown hardware prices prevent selecting an energy
+winner. Small clips give much larger payload opportunities and must not be
+substituted for the large-video case. No new model execution was performed.
+
 [Prefix retention before result return](../../reports/2026-12-08-ltx-deferred-return.md)
 uses the earlier four-row integer-partial sample, not the later contiguous
 capture. It preserves ordered FP32 words while reducing returns from122,880

@@ -1,5 +1,18 @@
 # SANA-Sprint0.6B
 
+## Weight reuse and small-row conditioning — 9 December
+
+The [saved-geometry screen](../../reports/2026-12-09-weight-reuse-opportunity.md)
+separates logical tensor traffic from padded matrix input/return traffic.
+For four compatible requests, the 1024 profile gives 24.1922% logical versus
+3.7707% resident-panel payload reduction in the declared BF16 ledgers; these
+fractions have different denominators and are not energy measurements.
+
+Five recorded M <= 4 linear calls account for 3.5862% of linear weight elements
+but only 0.001999% of denoiser MACs. Small compute share alone does not determine
+their energy significance or prove that their outputs can be cached. The 256
+and 1024 shape cases remain separate. No new generation or quality test ran.
+
 ## Matched-input fidelity and native SCM controls — 9 December
 
 The [matched-input study](../../reports/2026-12-09-sana-matched-fidelity.md)
