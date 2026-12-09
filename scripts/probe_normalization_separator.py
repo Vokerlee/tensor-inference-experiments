@@ -28,6 +28,8 @@ def half_pair(first, second):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--pack-pair", action="store_true",
+                        help="Place both final addends in alternating columns of one MMA.")
     args = parser.parse_args()
     destination = args.output.resolve()
     destination.relative_to(ROOT / "results")
@@ -58,6 +60,14 @@ def main():
                                 c_offset=str(offset), raw_alignment_exponent=0, final_carry_threshold=32))
     assert [row["c"] for row in records[1:]] == paired_case["c"]
     assert [row["full"] for row in records[1:]] == paired_case["target_outputs"]
+    if args.pack_pair:
+        records = [records[1]]
+    for row in records:
+        partner = Fraction(paired_case["c"][1] if args.pack_pair else row["c"])
+        subtotal = Fraction(row["subtotal"])
+        row["partner_c"] = str(partner)
+        row["partner_full"] = str(trunc32(subtotal + partner))
+        row["partner_early"] = str(trunc32(trunc32(subtotal) + partner))
     cuda = ct.CDLL("libcuda.so.1")
     nvrtc = ct.CDLL(str(runtime.NVRTC))
     bind = runtime.bound
@@ -94,18 +104,22 @@ def main():
         for row in records:
             a = list(map(Fraction, row["a"]))
             values = (allocation, ct.c_uint(half_pair(a[0], a[1])), ct.c_uint(half_pair(a[6], a[7])),
-                      ct.c_uint(half_pair(maximum, maximum)), ct.c_float(float(Fraction(row["c"]))))
+                      ct.c_uint(half_pair(maximum, maximum)), ct.c_float(float(Fraction(row["c"]))),
+                      ct.c_float(float(Fraction(row["partner_c"]))))
             row["packed_full"] = values[1].value
             row["packed_last"] = values[2].value
             row["packed_weight"] = values[3].value
             row["accumulator_bits"] = struct.unpack("<I", struct.pack("<f", values[4].value))[0]
+            row["partner_accumulator_bits"] = struct.unpack("<I", struct.pack("<f", values[5].value))[0]
             arguments = (ct.c_void_p * len(values))(*(ct.addressof(value) for value in values))
             launch(function, 1, 1, 1, 32, 1, 1, 0, None, arguments, None)
             bind(cuda, "cuCtxSynchronize", [])()
             result = np.empty(128, dtype=np.float32)
             bind(cuda, "cuMemcpyDtoH_v2", [ct.c_void_p, ct.c_uint64, ct.c_size_t])(result.ctypes.data, allocation, result.nbytes)
-            expected = np.float32(float(Fraction(row["full"])))
-            early = np.float32(float(Fraction(row["early"])))
+            expected = np.tile(np.array([float(Fraction(row["full"])),
+                                        float(Fraction(row["partner_full"]))], dtype=np.float32), 64)
+            early = np.tile(np.array([float(Fraction(row["early"])),
+                                     float(Fraction(row["partner_early"]))], dtype=np.float32), 64)
             row["matches_full"] = bool(np.all(result.view(np.uint32) == expected.view(np.uint32)))
             row["matches_early"] = bool(np.all(result.view(np.uint32) == early.view(np.uint32)))
             row["observed_values"] = np.unique(result).tolist()
@@ -121,9 +135,12 @@ def main():
                   **provenance, device=device_name.value.decode(), compute_capability=architecture,
                   driver_version=driver.value, nvrtc_version=[nv_major.value, nv_minor.value],
                   kernel_sha256=hashlib.sha256(source.encode()).hexdigest(),
-                  scope="Explicit instruction on the recorded device; specified normalization models, not arbitrary hardware width identification.")
+                  packed_pair=args.pack_pair, mma_instructions=len(records),
+                  scope="Scalar observation count differs from MMA instruction count; no arbitrary hardware width identification.")
     (destination / "report.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps(report))
+    print(json.dumps(dict(status="complete", packed_pair=args.pack_pair,
+                          mma_instructions=len(records), device=report["device"],
+                          matches_full=all(row["matches_full"] for row in records))))
 
 
 if __name__ == "__main__":
