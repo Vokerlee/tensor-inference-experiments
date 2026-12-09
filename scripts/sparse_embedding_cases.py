@@ -25,9 +25,19 @@ def pack_case(a, b, c, pattern, poison):
     selected = np.asarray([4 * block + index for block in range(4) for index in pattern])
     expanded_a[:, selected] = a
     expanded_b[selected] = b
+    patterns = np.broadcast_to(np.asarray(pattern), (16, 4, 2))
+    return pack_general(a, b, c, expanded_a, expanded_b, patterns)
+
+
+def pack_general(a, b, c, expanded_a, expanded_b, patterns):
+    """Explicit fragments; compact B is a separate row-oracle fixture if needed.
+
+    patterns[row,quad] contains that row/quad's two retained indices. Sparse
+    metadata has four nibbles for row groupID and four for groupID+8.
+    """
+    if patterns.shape != (16, 4, 2) or any(tuple(pair) not in PATTERNS for pair in patterns.reshape(-1, 2)):
+        raise ValueError("four valid 2:4 pairs per row required")
     words = np.zeros(448, dtype=np.uint32)
-    nibble = pattern[0] | (pattern[1] << 2)
-    metadata = sum(nibble << (4 * digit) for digit in range(8))
     for lane in range(32):
         row, offset = lane // 4, 2 * (lane % 4)
         words[2 * lane:2 * lane + 2] = [pair(a[row, offset:offset + 2]), pair(a[row + 8, offset:offset + 2])]
@@ -39,7 +49,9 @@ def pack_case(a, b, c, pattern, poison):
             pair(expanded_b[offset:offset + 2, row]), pair(expanded_b[offset + 8:offset + 10, row])]
         words[288 + 4 * lane:292 + 4 * lane] = c[[row, row, row + 8, row + 8],
                                                [offset, offset + 1, offset, offset + 1]].view(np.uint32)
-        words[416 + lane] = metadata
+        selectors = np.concatenate((patterns[row], patterns[row + 8]))
+        words[416 + lane] = sum((int(i) | (int(j) << 2)) << (4 * digit)
+                                for digit, (i, j) in enumerate(selectors))
     return words
 
 
