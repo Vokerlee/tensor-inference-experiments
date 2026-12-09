@@ -8,6 +8,7 @@ The probe returns the high output, so every low output sees a high-path input.
 import argparse
 import gzip
 from importlib.metadata import version
+import inspect
 import json
 from pathlib import Path
 import sys
@@ -98,6 +99,10 @@ def main():
                         height=1024, width=1024, guidance_scale=4.5)
         pipe, prompt, mask, loading = load_pipeline(checkpoint, settings)
         report["component_loading"] = loading
+        report["scheduler_configuration"] = dict(pipe.scheduler.config)
+        default_intermediate = inspect.signature(type(pipe).__call__).parameters["intermediate_timesteps"].default
+        report["two_step_intermediate_default"] = default_intermediate
+        report["limits"].append("SCM redraws sampling noise between steps; temporal smoothness is an unverified premise.")
         report["cuda_device"] = torch.cuda.get_device_name()
         report["cuda_runtime"] = torch.version.cuda
         report["cudnn_version"] = torch.backends.cudnn.version()
@@ -107,8 +112,10 @@ def main():
         shared = {}
         for steps in args.steps:
             for seed in args.seeds:
-                settings.update(steps=steps, seed=seed)
+                settings.update(steps=steps, seed=seed,
+                                intermediate_timesteps=default_intermediate if steps == 2 else None)
                 native = host(generate(pipe, prompt, mask, settings))
+                schedule = host(pipe.scheduler.timesteps).tolist()
                 probe = MatchedFidelityProbe(original, mode, tuple(args.bits), shared=shared)
                 try:
                     with activation_modes(pipe.transformer, mode) as selected:
@@ -130,6 +137,12 @@ def main():
                            arrays_sha256=digest(args.output / filename),
                            native_final=array_identity(native), paired_matches_native_bytes=True,
                            selected_modules=selected, calls=probe.records)
+                run.update(intermediate_timesteps=settings["intermediate_timesteps"],
+                           sampler_timesteps=schedule)
+                if "conditioning" not in report:
+                    np.savez_compressed(args.output / "conditioning.npz", **shared)
+                    report.update(conditioning="conditioning.npz",
+                                  conditioning_sha256=digest(args.output / "conditioning.npz"))
                 if "selected_module_geometry" not in report:
                     geometry = {}
                     for name in selected:
@@ -157,9 +170,7 @@ def main():
                 save_report(report_path, report)
                 storage_check(args.output, args.storage_mib * 1024**2)
                 print(json.dumps(dict(steps=steps, seed=seed, status="complete", arrays=filename)), flush=True)
-        np.savez_compressed(args.output / "conditioning.npz", **shared)
-        report.update(status="complete", conditioning="conditioning.npz",
-                      conditioning_sha256=digest(args.output / "conditioning.npz"),
+        report.update(status="complete",
                       cuda_peak_allocated_bytes=torch.cuda.max_memory_allocated(),
                       cuda_peak_reserved_bytes=torch.cuda.max_memory_reserved())
         save_report(report_path, report)
