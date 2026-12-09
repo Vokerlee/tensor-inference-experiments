@@ -77,3 +77,20 @@ def test_lossless_control_headers_and_dictionary_are_not_free():
     assert costs["chosen"].item() == 34
     varied = np.arange(0x3C00, 0x4000, 32, dtype=np.uint16).reshape(1, 32)
     assert cell_costs(varied)["span"].item() == 46
+
+
+@pytest.mark.parametrize("length", [64, 576, 1152, 2880])
+def test_native_row_tails_are_serialized_without_padding(length):
+    from probe_bf16_query_window import source_segments
+
+    values = np.ones((2, length), dtype=np.float32)
+    segments = list(source_segments(values, 256))
+    assert sum(segment.size for _, segment in segments) == values.size
+    stored_bytes = 0
+    for size, segment in segments:
+        source = words(segment).reshape(-1, size)
+        packed = encode(source)
+        np.testing.assert_array_equal(packed.decode_words(), source)
+        stored_bytes += packed.logical_bytes
+    cells_per_row = (length + 255) // 256
+    assert stored_bytes == values.size * 11 // 8 + 4 * cells_per_row
