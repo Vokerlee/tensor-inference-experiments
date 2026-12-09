@@ -258,3 +258,18 @@ All9792 comparable capacity/format aggregates are weakly dominated in these
 counts. Larger M/smaller RESULT need a new comparison. These are logical
 traffic/capacity bounds, not hardware time or energy. Final-FFN
 coverage remains16.964% of denoiser MACs and3.2123% of the cold-request MACs.
+
+## Late-query source storage — 9 December
+
+The [query-storage study](../../reports/2026-12-09-bf16-query-storage.md) reuses
+56 last-FFN captures, each with sixteen saved rows and 2880 BF16 source
+channels. A nominal 256-value storage cell leaves a 64-value row tail; it is
+serialized at its actual length. These are stored locations from the existing
+trajectory, not a new whole-model population.
+
+The base query window uses 3,709,440 bytes at group 32 against 4,041,492 for
+the optimistic lossless control. Supporting half-range INT8 queries with actual
+indexes increases storage to 3,981,821 bytes. Two extra FP32 moments per group-32
+cell instead exceed that lossless control. These observations concern source
+representation and admitted integer-query equality, not generation quality,
+complete-model traffic or chip energy.
