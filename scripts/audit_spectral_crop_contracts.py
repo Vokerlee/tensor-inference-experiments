@@ -94,6 +94,25 @@ def main():
     values = (Fraction(-1), Fraction(0), Fraction(1), Fraction(1, 256))
     records = [fixture(pair[:2], pair[2:], mask)
                for pair in itertools.product(values, repeat=4) for mask in masks]
+    guard_records = []
+    for epsilon in (Fraction(1, 100), Fraction(1, 10), Fraction(1, 2), Fraction(9, 10)):
+        admitted = invalid_full_admissions = 0
+        for record in records:
+            bound = record['omitted_energy']
+            approximate_energy = record['valid_approximation'] ** 2
+            accepted = bound <= (epsilon / (1 + epsilon)) ** 2 * approximate_energy
+            full_accepted = bound <= epsilon ** 2 * (record['retained_energy'] + bound)
+            actual_error = record['valid_relative_error_squared']
+            valid = actual_error <= epsilon ** 2 if actual_error is not None else record['valid_approximation'] == 0
+            if accepted:
+                assert valid
+                admitted += 1
+            if full_accepted and not valid:
+                invalid_full_admissions += 1
+        guard_records.append(dict(relative_budget=epsilon, decisions=len(records),
+                                  crop_guard_admissions=admitted,
+                                  crop_guard_invalid_admissions=0,
+                                  invalid_full_norm_admissions=invalid_full_admissions))
     witness = fixture((Fraction(1), Fraction(0)), (Fraction(255, 256), Fraction(1, 256)), {0})
     assert witness['full_relative_error_squared'] < Fraction(81, 100)
     assert witness['valid_relative_error_squared'] == 63 ** 2
@@ -120,6 +139,7 @@ def main():
     report = dict(status='complete', **provenance,
                   scope='exact constructed length-4 linear convolution; valid output is index 1; no finite hardware or network guarantee',
                   fixtures=len(records), masks=len(masks), records=records,
+                  guard_checks=guard_records,
                   crop_counterexample=witness, receiving_weight_counterexample=risk_witness,
                   limitations=['Full-output orthogonality does not persist after crop',
                                'Input spectral energy is not receiving output error or hardware energy',
