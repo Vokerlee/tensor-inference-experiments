@@ -1,0 +1,66 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "3934bd244039184518c68a467ca2dd65abf1cc09e00c12ba8f34f23925b0fc41",
+  "members": {
+    "data/independent-audit.json": "15d8f0873dc1423bcef7b86fe95b97282cddce0f5f2cbeb5328fbc2db0c1538c",
+    "data/initial-report.json": "34e3832da3e1b4c82916f6c9742c9f29dc80942a79806c4ac90f3d8ee21286f6",
+    "data/paired-rounding-inputs-20261209.json": "38b17ce693edc1a1748c49616484557687daad1de8673e82990de897c837911d",
+    "data/paired-rounding-source-check-20261209.json": "501488f6757d23993e2041e6c0ddee05802dcb9234e0cc353d9b527348ffde94",
+    "data/paired-rounding-source-check-r2-20261209.json": "008d8e262dce88ea60a9d70e0f3161080b84dde1fdeaa177cfbb145c8db628e9",
+    "data/prepared-report.json": "2e70f5da5da543fa1c1c4deafac7880ded7e3f1e2c11c2bf6e47ba69151b7709",
+    "data/statistics-00.npz": "9d84fcb886496f6deb6ae9b5036197fa6b8f1b407e4d9967c809ad2938a87c7d",
+    "data/statistics-01.npz": "46e0baddcd915e76fcb9f60826024867a52dcb330ec85800b76e3de037bb05f8",
+    "data/statistics-02.npz": "780a7e6499f059e28795b9858438f5226f4cef222dc8a5fe99134bc3d9f73653",
+    "data/statistics-03.npz": "ac35a04f5d839712a5fe195de32d7adcf443217cd9b51120bde82986ed7ddc0e",
+    "data/statistics-04.npz": "d92757dee31bdd562802a9df02ea7649970708f195ba2298c567bded9880bccc",
+    "data/statistics-05.npz": "e8d779205247fdf331ec838354b540dfdbececd57ec4032bd9f8fae9c801a304",
+    "data/statistics-06.npz": "f767d78241ed786488b23b8de1dd0b35ebf3b57e0c7fdb7e25c3db7910dbbe9d",
+    "data/statistics-07.npz": "bfae64f49d23aa6c922f90cf170262b14c5e4b817126d3af65548cea5c365443",
+    "data/statistics-08.npz": "1b7d6e65cb348eb6ec46a1c67403faefc978c2ee2c8899342cee0a5d24c52617",
+    "data/statistics-09.npz": "712ec07d72d278910c3a06f89a7e91bd8eb9beff16b305d520dadfa8f1126102",
+    "data/statistics-10.npz": "323b44603228b7e44dcc32741a55ba53f3a12b3d7181c985cad0ec2c83f89bf4",
+    "data/statistics-11.npz": "edf59b9bad316a70b3f63e4e6919538886461ff00a6915c4a6524660f50f4bd0",
+    "resources/paired-rounding-independent-audit-20261209-state.json": "2c0626abf3f5761fa7a6b799eb23b80f419232f58ee379340c66fa761d2df992",
+    "resources/paired-rounding-independent-audit-20261209.log": "2c4901069172ca9194b36e7e03e17b260819fe3a4389cfc415ee7fbacecc7842",
+    "resources/paired-rounding-inputs-20261209-state.json": "19b04cb554a11f2917b4267c18ad44f75813f974274d5bcabbb25c22b9a0615d",
+    "resources/paired-rounding-inputs-20261209.log": "6926aca8f675fb1596fbea071ac14c5e4aad026eeaa1519ae20d47b16d133080",
+    "resources/paired-rounding-literature-checks-20261209-state.json": "e4609b4b791545feba45d8aad09e42f761bb45d6c7bde6b1d101296db5ce89d0",
+    "resources/paired-rounding-literature-checks-20261209.log": "a195d8943c6df14f1ec5ebd3c0cf9a61b3a0a4f873dc9bbd0267cd61f4d57f76",
+    "resources/paired-rounding-reuse-20261209-state.json": "54b06ace144b56569afd67f5a309cee738be09a82e25bef430f6a429c909f500",
+    "resources/paired-rounding-reuse-20261209.log": "f5977af0a524d280cc40f1102e906cdae7a192325ba5e5e1dc06c7ebbd99778b",
+    "resources/paired-rounding-reuse-r2-20261209-state.json": "e219fcd1f56c4b6689161a6cd2a0e88d14c04ec4b4a33214d365f8b56862c6aa",
+    "resources/paired-rounding-reuse-r2-20261209.log": "b3d513286dd8a6721a1638f1b5d4c71e84828d59c8799bb9ebeff0182ccc3881",
+    "resources/paired-rounding-source-check-20261209-state.json": "b15f0246344cecd8c10aa20d7a1eba48e4fe6e843d584873319f1a6b71e37bef",
+    "resources/paired-rounding-source-check-20261209.log": "6c313d2c7480760a80293ad8fa5304ad9c0b7b37f5ff093a6c8dfdddded0c6da",
+    "resources/paired-rounding-source-check-r2-20261209-state.json": "2984b9e04b1717f78f12e21250c2b0995c262d482041b69635a9fd1fe347a8db",
+    "resources/paired-rounding-source-check-r2-20261209.log": "2c6a4d9fae0c477ee97164b44fc78c56117b8cee68be7b6b8358cdb098304db9",
+    "sources/07226b58e8b13be35d0a662ef46005573a268f5fb30bb812e5f218664552d669.py": "07226b58e8b13be35d0a662ef46005573a268f5fb30bb812e5f218664552d669",
+    "sources/1fe05a4dcddc7b1f0932cb01dbf94a5ac0d4befb1b6217bad4f1e5f0cad9bd7d.py": "1fe05a4dcddc7b1f0932cb01dbf94a5ac0d4befb1b6217bad4f1e5f0cad9bd7d",
+    "sources/2892d6585dc9237fad07770759a04de78a2b628676c964aefa1ba749e201f882.py": "2892d6585dc9237fad07770759a04de78a2b628676c964aefa1ba749e201f882",
+    "sources/2f7f48098c4d55110099b7137bbacc7d1daac82141220b4bc066cf94b7f4dbe8.py": "2f7f48098c4d55110099b7137bbacc7d1daac82141220b4bc066cf94b7f4dbe8",
+    "sources/b2ed41d5ec655a55b35235ae0084755cf2c7b58fe1f9b29a6260a1c599eac850.py": "b2ed41d5ec655a55b35235ae0084755cf2c7b58fe1f9b29a6260a1c599eac850",
+    "sources/check-paired-rounding-source-20261209.py": "2f869900e1bbabc187e7c75399ee04391439310225df80cd67f09ff44c367e2f",
+    "sources/check-paired-rounding-source-initial-20261209.py": "1c43905e7d053a5c970988eede0f9b63c360d3cadc4c8fa8fc6674beeda2d401",
+    "sources/independent_audit.py": "c3cff5e5d0b274bca1d7a36edd0cf27c51ba832882bc8927f6cbfcf06f568b13",
+    "sources/inspect-paired-rounding-inputs-20261209.py": "83dd660ec0a7da2b479aa93625939a964f5aa573e2c98543eded1813ba2f8a21"
+  },
+  "sources": {
+    "initial": {
+      "paired_rounding_bounds.py": "sources/b2ed41d5ec655a55b35235ae0084755cf2c7b58fe1f9b29a6260a1c599eac850.py",
+      "probe_paired_rounding_bounds.py": "sources/07226b58e8b13be35d0a662ef46005573a268f5fb30bb812e5f218664552d669.py",
+      "control_first_projection.py": "sources/1fe05a4dcddc7b1f0932cb01dbf94a5ac0d4befb1b6217bad4f1e5f0cad9bd7d.py"
+    },
+    "prepared": {
+      "paired_rounding_bounds.py": "sources/2892d6585dc9237fad07770759a04de78a2b628676c964aefa1ba749e201f882.py",
+      "probe_paired_rounding_bounds.py": "sources/2f7f48098c4d55110099b7137bbacc7d1daac82141220b4bc066cf94b7f4dbe8.py",
+      "control_first_projection.py": "sources/1fe05a4dcddc7b1f0932cb01dbf94a5ac0d4befb1b6217bad4f1e5f0cad9bd7d.py"
+    }
+  },
+  "source_public_revisions": {
+    "d8f1137c4": "cac775aea9d771dc866f07c256b0efb6a30be073",
+    "b381b0496": "2c0096d104ca1105b5501ae06f4a1d014257c1aa",
+    "c6b6d63a7": "e4343cc2f724f65e54b1369122dca89fc1732bf9",
+    "4ba36bffe": "7177304376f50ce037307cfafec66956d16d5536"
+  },
+  "note": "initial NPZ reconstructed exactly by removing dyadic fields; no original captures duplicated"
+}
