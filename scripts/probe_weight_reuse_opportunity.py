@@ -8,7 +8,9 @@ import json
 from pathlib import Path
 
 from experiment_evidence import source_provenance
-from weight_reuse_opportunity import MatrixShape, logical_payload, panel_payload, summarize
+from weight_reuse_opportunity import (
+    MatrixShape, logical_payload, panel_payload, streamed_weight_payload, summarize,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 SCOPE = Path("reports/statistics/2026-12-01-diffusion-decoder-scope")
@@ -59,16 +61,23 @@ def main() -> None:
             records = []
             for row in capture["linears"]:
                 shape = MatrixShape(**row["shape"])
+                panel = panel_payload(shape, width, requests=4,
+                                      argument_bytes=2 * 1024**2, result_bytes=2 * 1024**2)
                 records.append({**row,
                     "logical": logical_payload(shape, width, requests=4),
-                    "panel": panel_payload(shape, width, requests=4,
-                                           argument_bytes=2 * 1024**2, result_bytes=2 * 1024**2)})
+                    "panel": panel,
+                    "k_outer": streamed_weight_payload(shape, width, requests=4,
+                                                       row_capacity=panel["row_capacity"])})
             short = [row for row in records if row["shape"]["rows"] <= 4]
             total_weights = sum(row["logical"]["weight_bytes_per_call"] for row in records)
             short_weights = sum(row["logical"]["weight_bytes_per_call"] for row in short)
             short_macs = sum(row["shape"]["rows"] * row["shape"]["contraction"] * row["shape"]["columns"] for row in short)
             outputs.append({**capture, "operand_bytes": width, "requests": 4, "records": records,
                             "logical": summarize(records, "logical"), "panel": summarize(records, "panel"),
+                            "k_outer_comparison": {
+                                "programming_saved": sum(row["k_outer"]["weight_programming_saved_against_pooled_resident"] for row in records),
+                                "extra_partial_bytes": sum(row["k_outer"]["extra_partial_bytes_against_pooled_resident"] for row in records),
+                                "largest_partial_reservation": max(row["k_outer"]["pooled_general_reservation_bytes"] for row in records)},
                             "small_m": {"calls": len(short), "weight_bytes": short_weights,
                                         "weight_fraction_of_linears": short_weights / total_weights,
                                         "macs": short_macs,
@@ -76,12 +85,13 @@ def main() -> None:
     report = {"status": "complete", **provenance, "input_sha256": source_hashes,
               "argument_bytes": 2 * 1024**2, "result_bytes": 2 * 1024**2,
               "outputs": outputs,
-              "scope": "Conditional logical and padded-port ledgers; no arrival simulation, readiness proof, quality, timing or energy."}
+              "scope": "Conditional logical, resident-panel and K-outer spill ledgers; no arrival simulation, readiness proof, quality, timing or energy."}
     (destination / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print(json.dumps({"status": "complete", "captures": len(captures), "scenarios": len(outputs),
                       "summary": [{"key": row["key"], "operand_bytes": row["operand_bytes"],
                                    "panel_saved_fraction": row["panel"]["saved_fraction"],
                                    "logical_saved_fraction": row["logical"]["saved_fraction"],
+                                   "k_outer": row["k_outer_comparison"],
                                    "small_m": row["small_m"]} for row in outputs]}))
 
 
