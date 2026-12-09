@@ -73,3 +73,38 @@ def summarize(records: list[dict], field: str) -> dict:
     total["saved_fraction"] = total["saved_bytes"] / total["separate_bytes"]
     assert total["separate_bytes"] - total["pooled_bytes"] == total["saved_bytes"]
     return total
+
+
+def streamed_weight_payload(shape: MatrixShape, operand_bytes: int, requests: int,
+                            row_capacity: int) -> dict:
+    """K-outer alternative: retain weights, fully spill a nonresident panel.
+
+    This is an explicit alternative, not a minimum-spill schedule. Partial
+    output reads and writes are additional general-memory traffic; they are
+    not silently combined with the array's fixed output port.
+    """
+    kt = 256 // operand_bytes
+    k_tiles = ceil(shape.contraction / kt)
+    n_tiles = ceil(shape.columns / 128)
+    weight_bytes = k_tiles * n_tiles * 32768
+    rows = requests * shape.rows
+
+    def spill(count: int) -> int:
+        return (2 * count * 512 * (k_tiles - 1) * n_tiles
+                if count > row_capacity else 0)
+
+    separate_spill, pooled_spill = requests * spill(shape.rows), spill(rows)
+    # One N128 panel is staged at a time; other model state is not reserved.
+    separate_capacity = shape.rows * 512 if separate_spill else 0
+    pooled_capacity = rows * 512 if pooled_spill else 0
+    saved_programming = (ceil(rows / row_capacity) - 1) * weight_bytes
+    return {"weight_separate_bytes": requests * weight_bytes,
+            "weight_pooled_bytes": weight_bytes,
+            "separate_general_partial_bytes": separate_spill,
+            "pooled_general_partial_bytes": pooled_spill,
+            "separate_general_reservation_bytes": separate_capacity,
+            "pooled_general_reservation_bytes": pooled_capacity,
+            "weight_programming_saved_against_pooled_resident": saved_programming,
+            "extra_partial_bytes_against_pooled_resident": pooled_spill,
+            "programming_to_general_price_threshold": (
+                pooled_spill / saved_programming if saved_programming > 0 else None)}
