@@ -1,3 +1,7 @@
+- [Control-preserving projection error gate](2026-12-09-control-first-projection.md):
+  fixed-control nonlinear envelopes, native FP8 checks, complete constructed
+  traces and an unfavorable normalization/fallback gate.
+
 - [Progressive Winograd product reuse](2026-12-09-winograd-product-refinement.md):
   shared-weight reconstruction, quantization counterexample, complete frozen
   numerical replay and unfavorable paid fallback counts, including failed audits.
