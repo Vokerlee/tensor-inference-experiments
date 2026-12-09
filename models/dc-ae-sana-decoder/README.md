@@ -1,5 +1,11 @@
 # DC-AE decoder in SANA-Sprint0.6B
 
+[Lane-composed filters](../../reports/2026-12-09-lane-composed-filters.md)
+save only 96 further products for single-row cohorts and none for the larger
+tested cohorts under common-fine-grid alignment. Explicit weight rebuilding
+requires 213.3 times the avoided issue/return payload. The weak variant and
+every cohort plan are preserved; alternative weight service is not evaluated.
+
 [Bounded short-filter catalogue](../../reports/2026-12-09-bounded-filter-catalogue.md)
 reproduces all 48 prior operators and row decisions from clean public source.
 Forty additional entries save 899 products (0.206%) beyond the augmented menu,

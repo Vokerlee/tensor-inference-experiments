@@ -1,0 +1,1067 @@
+{
+  "status": "complete",
+  "payloads": {
+    "results/sana.json.gz": {
+      "bytes": 5711,
+      "sha256": "11d2d768c18c5bb6009b27ed128f1a797975164a4d2d284385740dce15f79ed0"
+    },
+    "results/wan.json.gz": {
+      "bytes": 13010,
+      "sha256": "4ef3bfa0be578a19a443149aac20061f01d7d74a6cfe9d097c14a12e9bec50ed"
+    },
+    "row-plans.zip": {
+      "bytes": 138046,
+      "sha256": "14fe1e055bc67f1d010e5f51004cea62072ba6cecc7e029a1bcdf022067a0f45"
+    },
+    "development-history.zip": {
+      "bytes": 22913,
+      "sha256": "4325ff4cdb5e2f0d2ea625ea6832c473cfdd431cfac6d58732b4ddb135d77415"
+    }
+  },
+  "row_plan_members": {
+    "sana/operator000.npz": {
+      "bytes": 1030,
+      "sha256": "9e45413834146c326150fa3f9243676422fa075d4758b625018b71678cd71224"
+    },
+    "sana/operator001.npz": {
+      "bytes": 1994,
+      "sha256": "1fecdc5eb247b8aeb6573d9c322cf725e4a038b581f71b269c69db78fe949542"
+    },
+    "sana/operator002.npz": {
+      "bytes": 1828,
+      "sha256": "9f7fa2cd0249cf58571cd7002fc08c6be0215461c9b2089cfdf6a9f221c34166"
+    },
+    "sana/operator003.npz": {
+      "bytes": 1255,
+      "sha256": "dcb1bff0d1e0fe5151c19078a0cda53c90e8081e4ae9fed689977185c188ea8e"
+    },
+    "sana/operator004.npz": {
+      "bytes": 1377,
+      "sha256": "8a22979be516a97a3545be4ee3b99d59a75ece9854b48349d1dd80449c330513"
+    },
+    "sana/operator005.npz": {
+      "bytes": 1882,
+      "sha256": "50caf4315f157de3b68a922cb49f060d8ea283453e10ce2630f08d8b60248977"
+    },
+    "sana/operator006.npz": {
+      "bytes": 1419,
+      "sha256": "3b2b4b5cc5ffc81a1f9c2202fcaad3e418e3882b8d05cfe6f0e296253e0119c2"
+    },
+    "sana/operator007.npz": {
+      "bytes": 1992,
+      "sha256": "0fd5d04a10a9c6acf06a360b6e4794e07f7e7e1743ace9b07da92aff5577ee5f"
+    },
+    "sana/operator008.npz": {
+      "bytes": 1353,
+      "sha256": "0674efc61ef35b6ba096354ed9c401a7e1d9d7c6ceb8689fe098f8efc2d34d32"
+    },
+    "sana/operator009.npz": {
+      "bytes": 1761,
+      "sha256": "ec1f88df7ea72c3f3dd7570dc5c1cc80b6b64eb7d7325d1ea28df56322d848d6"
+    },
+    "sana/operator010.npz": {
+      "bytes": 1250,
+      "sha256": "34652dab58122cf8b8e3f5524cf8dba748ae6458095c593391b86d76a35a2d9d"
+    },
+    "sana/operator011.npz": {
+      "bytes": 1256,
+      "sha256": "5cd74d37994e7b0b451a6f42736271169c2a806db66de001e8abf11258bc52b3"
+    },
+    "sana/operator012.npz": {
+      "bytes": 1397,
+      "sha256": "afd51d5a4c712155a4adf697d66ceb963975132215876b9b18b1e78fe1429df9"
+    },
+    "sana/operator013.npz": {
+      "bytes": 1265,
+      "sha256": "716f2dc90c33af1159261126dd064d66542bc44252dc8703f12cc53d653656bc"
+    },
+    "sana/operator014.npz": {
+      "bytes": 1438,
+      "sha256": "4267db95554e917d3fa7b0130d13ae2ef91335e29483bb68a419b4ff317fc7ea"
+    },
+    "sana/operator015.npz": {
+      "bytes": 1277,
+      "sha256": "7490de1a43a88f0a747bf136c18ccd8f6dad53d8d1d127aa337aa1b68b42f9be"
+    },
+    "sana/operator016.npz": {
+      "bytes": 1566,
+      "sha256": "21fb088f3b2cff7b6a1d4d659e54c050c846542aba8f2b9e463b3736cb5b67c4"
+    },
+    "sana/operator017.npz": {
+      "bytes": 1079,
+      "sha256": "a9a6513ac9c85275824332d10ace0324e6283c8989fd0d98a7362af75194ea1f"
+    },
+    "sana/operator018.npz": {
+      "bytes": 1033,
+      "sha256": "a1c9f4b9f4caa7031cf36566a0dd9174816575655a62046aa959393f9ae2fe3c"
+    },
+    "sana/operator019.npz": {
+      "bytes": 1147,
+      "sha256": "3367356a8baa41ca2815391b66809ef953b421cbe67f2d3b392d259ae4ee1eb5"
+    },
+    "sana/operator020.npz": {
+      "bytes": 1029,
+      "sha256": "f0341e7f6ddd91804183ead782c034f93f5a71bcb33a265c1305b68906f42f79"
+    },
+    "sana/operator021.npz": {
+      "bytes": 1138,
+      "sha256": "2de48e9d1b738ccc32e3b5a3bf8beaeee0f7e839d0dc97930681fc0d148e68d4"
+    },
+    "sana/operator022.npz": {
+      "bytes": 1002,
+      "sha256": "e57e5343a5db0e496fba0235fb107eb140605a791d02fd2fddbb5dfef2118bb2"
+    },
+    "sana/operator023.npz": {
+      "bytes": 1224,
+      "sha256": "f9aaab86747b691c8f365e3e58f6cd1785014d41d6532afb77ba404ef079b442"
+    },
+    "sana/operator024.npz": {
+      "bytes": 998,
+      "sha256": "b187b37b3ac66951c384ebdd047a7a6f8a0dc9457e95a934995d70e2f8b6d27c"
+    },
+    "sana/operator025.npz": {
+      "bytes": 2117,
+      "sha256": "7571352138b0b481994548b44e3d22be49705f19e24ac9af52e754c182128bc0"
+    },
+    "sana/operator026.npz": {
+      "bytes": 1973,
+      "sha256": "1f2d0a8aec4c680f1791d5d3df94d837c10048ba92a41409f73d303e0fe6240b"
+    },
+    "sana/operator027.npz": {
+      "bytes": 1328,
+      "sha256": "3542f3ccd50f83b4ea7a06753c1aa6e35bcb0e67b4962facf9cbc24c4353a4a0"
+    },
+    "sana/operator028.npz": {
+      "bytes": 1482,
+      "sha256": "bf2a729b1c43249f35033877b354ea73894b79d48e32ff947666737b665f16c8"
+    },
+    "sana/operator029.npz": {
+      "bytes": 1842,
+      "sha256": "f7515f2d42e2cbddafea4176f007368a474e0f59a84dc53bdc05d4eddf7f226a"
+    },
+    "sana/operator030.npz": {
+      "bytes": 1449,
+      "sha256": "6a371fbbbe39cc4308c3b0822c9856eedca2ece570ceb5c3cccaa84954d1c442"
+    },
+    "sana/operator031.npz": {
+      "bytes": 1947,
+      "sha256": "e28c16a6e625896316b040e320b0fe2418e14f8256a778515bcb4642b344ed4d"
+    },
+    "sana/operator032.npz": {
+      "bytes": 1447,
+      "sha256": "80140fd9e989c4d1a0d9f0cab3ce17680719b3186193f37c8c4f8afe95ec4109"
+    },
+    "sana/operator033.npz": {
+      "bytes": 1765,
+      "sha256": "4a50bd18cf4ab1aa54b9ddd03e57725d73617ceab26abe0fd683d27c7fb80a63"
+    },
+    "sana/operator034.npz": {
+      "bytes": 1316,
+      "sha256": "ff835e8e7d2dae1fc4adcb92eb4b187eec572415e663a682d4b72610a427b8e8"
+    },
+    "sana/operator035.npz": {
+      "bytes": 1277,
+      "sha256": "404ba9b9eaf5fee79f410d12e17bc8c5597675e53e9f06e58945b3554fcf47f9"
+    },
+    "sana/operator036.npz": {
+      "bytes": 1381,
+      "sha256": "ab5bdfaa95e6bdc9a55a912de40696ac6e8cf67bae86d3aa555b96f4f893194b"
+    },
+    "sana/operator037.npz": {
+      "bytes": 1271,
+      "sha256": "ee3bbaa4668a4747bd59f587a28d252d296af3f5788e318527dad8173d7d3bcf"
+    },
+    "sana/operator038.npz": {
+      "bytes": 1474,
+      "sha256": "bd9057052fbe7b29ee0b322e967d374db6b0b4658fa71a09da63e2cd7d5a5ec7"
+    },
+    "sana/operator039.npz": {
+      "bytes": 1258,
+      "sha256": "0b55f5255544f3da02a93482861e89e358f46d676bcde0b2d1de093ab3d1c471"
+    },
+    "sana/operator040.npz": {
+      "bytes": 1494,
+      "sha256": "a6b64209ec315bdae788f2892f414e016fefa447e23e4a83e34064b26b4b1450"
+    },
+    "sana/operator041.npz": {
+      "bytes": 1136,
+      "sha256": "fd13d1b4323d4f773fdfe19862d07da01507d0fa5dae55e969ce7b546a5d2b8c"
+    },
+    "sana/operator042.npz": {
+      "bytes": 1007,
+      "sha256": "9f1547b10a766ded2615d7a036725379c3321296ad1d4ce3d0948a81d5cbfddd"
+    },
+    "sana/operator043.npz": {
+      "bytes": 1154,
+      "sha256": "2643091f98551b4ffa0c803b81445ae89b48c22be28bff504441a44ba9345057"
+    },
+    "sana/operator044.npz": {
+      "bytes": 1006,
+      "sha256": "95d27adf2b9cb3f6119678174dbfece7c088fc45951219e7978324e3ec500c5d"
+    },
+    "sana/operator045.npz": {
+      "bytes": 1219,
+      "sha256": "d48cca5d6f85a173d81e5d31a329b68af4d1e2185bf8ce8b2ce1d4e809ee374a"
+    },
+    "sana/operator046.npz": {
+      "bytes": 1013,
+      "sha256": "fd4eca132b404ee4da515e0d920be36e39383b61de0cea3bbb85f455f602a648"
+    },
+    "sana/operator047.npz": {
+      "bytes": 1213,
+      "sha256": "d01caa3775a3b09a0141761c1d3fe5cfe92f45afee7a038b9387afa21e803af4"
+    },
+    "wan/operator000.npz": {
+      "bytes": 1287,
+      "sha256": "96bd820838029e71c8a1dd1752988ec471fc2718ab60b297973bfd122b9443ec"
+    },
+    "wan/operator001.npz": {
+      "bytes": 1255,
+      "sha256": "01d5cd47f38463728cc3abc1d6efbdcd5976b6587c24afef7f7cdd4ea5a1e6a5"
+    },
+    "wan/operator002.npz": {
+      "bytes": 1308,
+      "sha256": "c4726a3017763666f0e0309d37a773b90e53e428d23d5151ab0cad0fd91fdf45"
+    },
+    "wan/operator003.npz": {
+      "bytes": 1322,
+      "sha256": "d810998c271d95086025a0cd65e3d37ec0a05363d1f1bf85c9b78946a4f88508"
+    },
+    "wan/operator004.npz": {
+      "bytes": 1272,
+      "sha256": "a74bf55ccb57b20eef7a365eeef712a4404d797379e4df9b22e35e51f4359cd3"
+    },
+    "wan/operator005.npz": {
+      "bytes": 1232,
+      "sha256": "798ea0a702707fd86a7e9027719c9fb8e4333e3613011669c4e153444f901648"
+    },
+    "wan/operator006.npz": {
+      "bytes": 1289,
+      "sha256": "161f454bfcc81d6be9532d32754330eff2d130774c7c07781706248f97323db6"
+    },
+    "wan/operator007.npz": {
+      "bytes": 1205,
+      "sha256": "6246f3de7f766253f90a05a5730749738f5a8f5e860f95b68beff3dee8b17f7a"
+    },
+    "wan/operator008.npz": {
+      "bytes": 1268,
+      "sha256": "abc2f1dacc3f6d8baa07bfcbc4de1b926e83379639fe2db4aafc53c72731df86"
+    },
+    "wan/operator009.npz": {
+      "bytes": 1127,
+      "sha256": "63e9fea2f3b5c5f83b4acb841e89aa2952b6e182480cff085b341f56f9981a3f"
+    },
+    "wan/operator010.npz": {
+      "bytes": 1210,
+      "sha256": "66f237307fb2f30884e22f8ed7696579049d93e49bf5bde00ebd45bc3f8eb7c6"
+    },
+    "wan/operator011.npz": {
+      "bytes": 1031,
+      "sha256": "7a63082882f342da1de82510ad2ceee73efe41d25030ed94248f064a05464f13"
+    },
+    "wan/operator012.npz": {
+      "bytes": 1651,
+      "sha256": "63c6adf5fee7d085663310e4b01735940e2205f618674ce280e766f68f9c7ec7"
+    },
+    "wan/operator013.npz": {
+      "bytes": 1651,
+      "sha256": "48b2aa43edc0295c5790e3767450fe8c3f458b98b50c1e24d2f027b8a66da78d"
+    },
+    "wan/operator014.npz": {
+      "bytes": 1299,
+      "sha256": "0fefd176578a43f3830e1189ac9c8e7dc4f3c71b6aa16a8deebeb957a3d5e3fe"
+    },
+    "wan/operator015.npz": {
+      "bytes": 1299,
+      "sha256": "822be0fd70c178831e33803a4e9736e9d43b48ed4c108f7f643a469edc42c998"
+    },
+    "wan/operator016.npz": {
+      "bytes": 1258,
+      "sha256": "6cd49c660d9090efe02bf95ec15b345fa41f816980bb7c7139a8442d603c3b56"
+    },
+    "wan/operator017.npz": {
+      "bytes": 1301,
+      "sha256": "544b3827a725e6dc78ee0c4b52e5a60742ad66601351781e950e361c21a030ba"
+    },
+    "wan/operator018.npz": {
+      "bytes": 1283,
+      "sha256": "6a8dd60f59af553f17c3cd5bd4c4b00f18c6bbb992d96bf63f823dcc95da57ff"
+    },
+    "wan/operator019.npz": {
+      "bytes": 1306,
+      "sha256": "a1c27d404210342db25050156524f5e725d1ddc9076f5263838e28f22d8d83e6"
+    },
+    "wan/operator020.npz": {
+      "bytes": 1293,
+      "sha256": "c56139629f9b428415e8ceddf0068ec5bf96ffebdf1fbde7291400c0be7189ff"
+    },
+    "wan/operator021.npz": {
+      "bytes": 1285,
+      "sha256": "0ab614e87879b8718c91f585273857b900798969708a2172c1b711e79c256da3"
+    },
+    "wan/operator022.npz": {
+      "bytes": 1237,
+      "sha256": "1ebeaf541e0cd0eab2b0f42a48d2d0a0ac51156e56c6c1fd31742c610b3b297a"
+    },
+    "wan/operator023.npz": {
+      "bytes": 1261,
+      "sha256": "2ba7876b34b2cb06ec41cc17301d2c5f08dd463b94e7d549cc54ffa4540f3017"
+    },
+    "wan/operator024.npz": {
+      "bytes": 1228,
+      "sha256": "e4b40502dd3f93727b4c235fedff9c95257aed9e70c91d9bf635244c64d117b0"
+    },
+    "wan/operator025.npz": {
+      "bytes": 1258,
+      "sha256": "e8aadf968dcd3371b089a914e80895c5633110649a41e5f0186e061a136d0b92"
+    },
+    "wan/operator026.npz": {
+      "bytes": 1017,
+      "sha256": "76f996495b6496adf53e605abf21de1f406d1783424208e11a1606a88a17b26d"
+    },
+    "wan/operator027.npz": {
+      "bytes": 989,
+      "sha256": "2f2be74fcb8758581634039d84ea7f35e2c41afa6ecf04a8ff308cee9753d93b"
+    },
+    "wan/operator028.npz": {
+      "bytes": 1065,
+      "sha256": "ee75f1b88ea8e427363a59014d6db2f6b012b16bbafc8a928c1cf1ec7ff53483"
+    },
+    "wan/operator029.npz": {
+      "bytes": 1064,
+      "sha256": "8de22e9fa32d89dbe88c25491975c83a5a91deab04a465d9d87b4202f8ee40c7"
+    },
+    "wan/operator030.npz": {
+      "bytes": 1073,
+      "sha256": "87c3dcd1ba0a749c4304318045da881db7508d6e86954525ae3199b7df665330"
+    },
+    "wan/operator031.npz": {
+      "bytes": 1089,
+      "sha256": "8381693b76c025c52ea46840be7ac73bb43734b5360345e27bca26b5185246c9"
+    },
+    "wan/operator032.npz": {
+      "bytes": 1074,
+      "sha256": "65f7b6f263594dc7385f2459a0a539df190f0ca987085ed4bf25aff5186a9855"
+    },
+    "wan/operator033.npz": {
+      "bytes": 1040,
+      "sha256": "ce5429f67eeaa2238e0536778466e35dd7513bc6b08b94eee3ecca14411d3c80"
+    },
+    "wan/operator034.npz": {
+      "bytes": 1108,
+      "sha256": "9bc7af72f8e471388be53fcfdc7de62f9cfbe32e45af050bfd22133703213e54"
+    },
+    "wan/operator035.npz": {
+      "bytes": 1072,
+      "sha256": "a1c924dd4beec62c33ddbd9e7675c272841de5081cc1aee6a01bb8c7fc9d97b4"
+    },
+    "wan/operator036.npz": {
+      "bytes": 1284,
+      "sha256": "cf06e973d870d4eb21f67856dbc5a17252ea55584fba50f3ff577b00ba31e90c"
+    },
+    "wan/operator037.npz": {
+      "bytes": 1312,
+      "sha256": "2216694ac64c8fb85d54682e599d72bba8944abcd8981a4e2447549912bab0f8"
+    },
+    "wan/operator038.npz": {
+      "bytes": 1256,
+      "sha256": "4312cec5985fc9975a8a7c985311cfdf248eb1d96616370791f0962f14095582"
+    },
+    "wan/operator039.npz": {
+      "bytes": 1274,
+      "sha256": "9b4a50f522d1b3f8a7671b58eb702c9ac2b84c987fe76c8ea71b7e78ca30dbd2"
+    },
+    "wan/operator040.npz": {
+      "bytes": 1305,
+      "sha256": "7435746c384bbe7791b78fc78bb36649f978d90741999a19ff90b10593367285"
+    },
+    "wan/operator041.npz": {
+      "bytes": 1319,
+      "sha256": "4421ef600232409abfeb7421f4e473667d77a515a23856ee3123e7dd4fddd78b"
+    },
+    "wan/operator042.npz": {
+      "bytes": 1220,
+      "sha256": "6e510974f88c061f3ca64dc68ffb8086a029b7f0a1decbd68a36f29c62dbd03b"
+    },
+    "wan/operator043.npz": {
+      "bytes": 1219,
+      "sha256": "0257391b9fafa8b38ce37647a6427ce804236a7d2eb589665699cbcf5c01fa27"
+    },
+    "wan/operator044.npz": {
+      "bytes": 1262,
+      "sha256": "e0e3339fb95b0ed1490f2a72fc396bcf7f3615037fd012cda9d5099d26398b97"
+    },
+    "wan/operator045.npz": {
+      "bytes": 1222,
+      "sha256": "7f39bc0020cc69bdb1076d401b612ef331d6e4e8953f600615be22118962a022"
+    },
+    "wan/operator046.npz": {
+      "bytes": 1075,
+      "sha256": "4ddbeeed3dd0a04b099c28a436edaadf7341cf6f9219cbc5656f03b9d863f46f"
+    },
+    "wan/operator047.npz": {
+      "bytes": 1015,
+      "sha256": "47e7ccb55874267c6497147d292fdb6a28be16809db31aad2862ae9936ddbc95"
+    },
+    "wan/operator048.npz": {
+      "bytes": 1661,
+      "sha256": "ef2203c9994bb2aa02e2f4053343c4694e8a04d3319259ee01fa4c0d5ee3a9b3"
+    },
+    "wan/operator049.npz": {
+      "bytes": 1711,
+      "sha256": "2c7ec3425df1e157b023de536a99cfd9fd9e0f4ce6d0b88cb47b9fc1603ef238"
+    },
+    "wan/operator050.npz": {
+      "bytes": 1306,
+      "sha256": "ce3e7a37848c8e332281b2ee49cb786285bb203a2715d84382dc96b9cb9f2054"
+    },
+    "wan/operator051.npz": {
+      "bytes": 1359,
+      "sha256": "c5b13331507b54236a23c9bdcd3a8af8fb28acb17dc748964eded19008d55b99"
+    },
+    "wan/operator052.npz": {
+      "bytes": 1304,
+      "sha256": "0c9a23129bcc86a0d64f30f4fd5653f1219d3e14da5605d38b54db632b3c606e"
+    },
+    "wan/operator053.npz": {
+      "bytes": 1315,
+      "sha256": "347bf326ffee372f48f7f712dcebd020e68856a75bd71fcab900429716088cf4"
+    },
+    "wan/operator054.npz": {
+      "bytes": 1309,
+      "sha256": "47b04c742fbfcf555de73e19537a9b71fc040dab59dcdb859868a4ba85d5df6d"
+    },
+    "wan/operator055.npz": {
+      "bytes": 1272,
+      "sha256": "d2f399dbfcbf4fcfa3800f1ed3cce725322fa222eda9f7ca6f8a66e4983fcd25"
+    },
+    "wan/operator056.npz": {
+      "bytes": 1262,
+      "sha256": "8deca5ed6f45b2ba9e707f9486c74a2fdcc2e3e8c179f5b64ae60afe6484b079"
+    },
+    "wan/operator057.npz": {
+      "bytes": 1233,
+      "sha256": "7608263847cccd11727c497a01a2874de0dd246a49998ad61acf45bb7ae63f9a"
+    },
+    "wan/operator058.npz": {
+      "bytes": 1276,
+      "sha256": "ab1ec5107bcc35e54eeb24d68fb14b15bff89b4c36d12476ba4352e5e76af1f3"
+    },
+    "wan/operator059.npz": {
+      "bytes": 1324,
+      "sha256": "9deffbd668b76a7f93437595d448f225cd62a2c4db60a10e04c3e47ae8e8d348"
+    },
+    "wan/operator060.npz": {
+      "bytes": 1256,
+      "sha256": "1df9ac8e2cf58d3460952bcdd188e4dd2702f97cc81d0701f8f31ba336b24202"
+    },
+    "wan/operator061.npz": {
+      "bytes": 1286,
+      "sha256": "d7dfd33cd1e41833e3c337cf72da8e5b868e66bae57cbbc37c0cd66d21a1ecab"
+    },
+    "wan/operator062.npz": {
+      "bytes": 1023,
+      "sha256": "8be59a224fe9e00516e6f707d0f42d7c265d0939cc4066c7c18caac3dadd816d"
+    },
+    "wan/operator063.npz": {
+      "bytes": 1037,
+      "sha256": "ba7b184e07d65c3cdbbeb211381e937ab70dc996e610c2ae9a33a670e1e718fb"
+    },
+    "wan/operator064.npz": {
+      "bytes": 1079,
+      "sha256": "708209c819181aae0de68adedecf93bc667ca3abecf70c7fe39f780993252966"
+    },
+    "wan/operator065.npz": {
+      "bytes": 1029,
+      "sha256": "0a1bd0c98318db9f8657b9a75d84904a87c13a49735dd6ef75b82f1c3233fac5"
+    },
+    "wan/operator066.npz": {
+      "bytes": 1071,
+      "sha256": "9522ee3efa47a76f674a975afed6563a933e246464b99f95404417693f6cdddb"
+    },
+    "wan/operator067.npz": {
+      "bytes": 1060,
+      "sha256": "1fb75e7639cfa5e91c827e603329333d254820efe5b23b7f89ba960a7c2e6095"
+    },
+    "wan/operator068.npz": {
+      "bytes": 1070,
+      "sha256": "020a99855e641fa6b4d0b021f650fbe1d963b6a0c497de364ac67dc25ce3e9c5"
+    },
+    "wan/operator069.npz": {
+      "bytes": 1040,
+      "sha256": "7f96a59b927e2b1d2f7cb5fc1b7f82a9d380d6ebee18af62495c3feef01fae90"
+    },
+    "wan/operator070.npz": {
+      "bytes": 1086,
+      "sha256": "baef08dabb9c6efe0cbf0562f52df761fd116a374cfc60798775a5c02974608a"
+    },
+    "wan/operator071.npz": {
+      "bytes": 1059,
+      "sha256": "c0c5f3f573f9e69805fd586b2bd9c81c0f6c768837f53fb65a4275e0da99197c"
+    },
+    "wan/operator072.npz": {
+      "bytes": 999,
+      "sha256": "7beae0d995004da1ef8fe0671c818f842b95c4e33c5c18da6cd8a23d0562ea0d"
+    },
+    "wan/operator073.npz": {
+      "bytes": 1045,
+      "sha256": "f490ed88150471c9d50c838a5a31b856a915c860f8930e99def2c22e19b1f156"
+    },
+    "wan/operator074.npz": {
+      "bytes": 1041,
+      "sha256": "f1e960553e4531475416367e2252665a6d814a3c84572b0dced8f26c0678d354"
+    },
+    "wan/operator075.npz": {
+      "bytes": 1018,
+      "sha256": "86e158fcfca7e9d60894ca0553d389e48ffec32cd6d70ddd6758b26c3042bcf1"
+    },
+    "wan/operator076.npz": {
+      "bytes": 1032,
+      "sha256": "9953b7ff949ad74679e463e2e39c370a2011627a6470a601072044df47f66849"
+    },
+    "wan/operator077.npz": {
+      "bytes": 1013,
+      "sha256": "846eafc0703086fcb37adb30f197f946496f1fd7c3b3753507e609ba051bf4ae"
+    },
+    "wan/operator078.npz": {
+      "bytes": 1019,
+      "sha256": "b153f9c29f9b3c5db2d5fcc0e4ef1cb26952eefbe04ec31e1bf23e7980ee1fec"
+    },
+    "wan/operator079.npz": {
+      "bytes": 987,
+      "sha256": "c7500d9148fbc6c1f79d798db91dae868f38d87f6cb41f2b5006ea428fb69cdf"
+    },
+    "wan/operator080.npz": {
+      "bytes": 992,
+      "sha256": "4df8b2632fab2fa8c2c1ff3407b99f7ade313eb719e24f7ac57932e0b69a2009"
+    },
+    "wan/operator081.npz": {
+      "bytes": 1029,
+      "sha256": "32d955581663bb80cf6eceac6e8d72ef5992955d189cb0be88b6d7f76381b408"
+    },
+    "wan/operator082.npz": {
+      "bytes": 1015,
+      "sha256": "d7a309f1ae643ab8da2e172c96b410c579f3f2f5412e1b9550a5374361c6210a"
+    },
+    "wan/operator083.npz": {
+      "bytes": 1040,
+      "sha256": "93a3c4354e7591e1fe46273161926a1e9c63f03c5dcfe655bd34e8116255f0fc"
+    },
+    "wan/operator084.npz": {
+      "bytes": 1008,
+      "sha256": "f32ed71f7681dbae42e75f7fbae73646efe35056a5d51fc713cc40fd1a27a4a8"
+    },
+    "wan/operator085.npz": {
+      "bytes": 998,
+      "sha256": "4628ffb192382a77089c378985b0db8d7da172d63dc5da722f45ab7f9efc8270"
+    },
+    "wan/operator086.npz": {
+      "bytes": 1000,
+      "sha256": "53a9709fe169b914b2d65aaffd13c269560c70e2afe077dae7b6c87089a648a5"
+    },
+    "wan/operator087.npz": {
+      "bytes": 937,
+      "sha256": "21e986930eac20ba9bc960eabb5b936db6e481cc6ea1e5fde52703bec8824a33"
+    },
+    "wan/operator088.npz": {
+      "bytes": 937,
+      "sha256": "fe42e1e1339c8d06b5e54aa4aa989cc54605fd76b1a2a4222e800d930b86d439"
+    },
+    "wan/operator089.npz": {
+      "bytes": 937,
+      "sha256": "fe42e1e1339c8d06b5e54aa4aa989cc54605fd76b1a2a4222e800d930b86d439"
+    },
+    "wan/operator090.npz": {
+      "bytes": 1110,
+      "sha256": "063f2f7860bf14dc989fc8a5b5f28cd20a51657e0c339e074b8e4aeeea6fd064"
+    },
+    "wan/operator091.npz": {
+      "bytes": 1101,
+      "sha256": "ccc434be2b6fa6200b45d7d9359c840e2aaf500e542c093f26f86aa6c19d94f0"
+    },
+    "wan/operator092.npz": {
+      "bytes": 1086,
+      "sha256": "6e68e8077f198411fbddc55c1b151b9638eaa83e75f449e5e8e30dbf76f39199"
+    },
+    "wan/operator093.npz": {
+      "bytes": 1004,
+      "sha256": "bd780903eee0e2bb581397b37dcdc8fffae8e2905a95d2712b633b908660563c"
+    },
+    "wan/operator094.npz": {
+      "bytes": 1010,
+      "sha256": "5efad1018052a366643eba96578e5702c114c8643a49a71f8731cc53c898bfcb"
+    },
+    "wan/operator095.npz": {
+      "bytes": 1015,
+      "sha256": "d30d1ca15ca6f6980e21dc14fcd29b847f3c533f2d74def48ac508a214bf46ce"
+    },
+    "wan/operator096.npz": {
+      "bytes": 1014,
+      "sha256": "9c0cd5fde87327913cb0760c36a789065880945c38cf1e9185090da8af90f7e0"
+    },
+    "wan/operator097.npz": {
+      "bytes": 1004,
+      "sha256": "93abbf9ed55bb29898215d1e5710e45f99cc47b256630aa89979229bffd833a4"
+    },
+    "wan/operator098.npz": {
+      "bytes": 999,
+      "sha256": "eec9027f60db83643250aa1c24383db0e2eea2d0808400b38ee0c2a252b779f1"
+    },
+    "wan/operator099.npz": {
+      "bytes": 1015,
+      "sha256": "eb554e440c3432d4682cc86e5a8a6195d83a2dd6f6d752a9460d08e98fa8a8c2"
+    },
+    "wan/operator100.npz": {
+      "bytes": 1005,
+      "sha256": "6e6c351a82d357e45bc8079772d725f74a58817f4221d8e67dc332b0f563d93d"
+    },
+    "wan/operator101.npz": {
+      "bytes": 993,
+      "sha256": "79f76c6ab555c2e8a8888603f10b249d450ae511f02b5d8979e43922947d409c"
+    },
+    "wan/operator102.npz": {
+      "bytes": 982,
+      "sha256": "a9dfb3627cd4ef91372e186b1130521f04cf681b89c472225652cd6ca2be05b7"
+    },
+    "wan/operator103.npz": {
+      "bytes": 983,
+      "sha256": "63b1dfd5356e04759cd95fc17edc4e989d47089bfc0584ff9b63bd4432614809"
+    },
+    "wan/operator104.npz": {
+      "bytes": 948,
+      "sha256": "3489005926bbb903e6775d1ad5a68bd2114f2293da191e7da1268a11b773ee36"
+    },
+    "wan/operator105.npz": {
+      "bytes": 980,
+      "sha256": "ed8b3275b25e2f71e82b485d67e5aa33aa654329c031f2b43b9805bec7f3f84a"
+    },
+    "wan/operator106.npz": {
+      "bytes": 959,
+      "sha256": "292400ce38d67acca1b4b287e9711f435074f8f4c846899a323cd34847f840c2"
+    },
+    "wan/operator107.npz": {
+      "bytes": 933,
+      "sha256": "6b8e064fb773f1caf488333e71d6be4ccb220054bd70e439b2b02cc2cec7450d"
+    },
+    "wan/operator108.npz": {
+      "bytes": 986,
+      "sha256": "276a6ef7d12fc6e11259ee7a3a3e7f2779d5a009a969112bdccae85fa70f4b34"
+    },
+    "wan/operator109.npz": {
+      "bytes": 964,
+      "sha256": "0570d940e6079e317d13a616a8e5599d88aef16f928d4904d3f24cf2e16e6d14"
+    },
+    "wan/operator110.npz": {
+      "bytes": 936,
+      "sha256": "d1ef74e5f1d5cd74c4fd42eb3bcb85400c02af3830444a98a5ae44481c2a23f5"
+    },
+    "wan/operator111.npz": {
+      "bytes": 903,
+      "sha256": "71dda25a0596cc02a6edb7c359f1d3770c83f666601593760df44eaa3f941168"
+    },
+    "wan/operator112.npz": {
+      "bytes": 902,
+      "sha256": "76fa3f3373cdfcbc081e5f5453ae82deefb445b6b92058b640b9c82808141154"
+    },
+    "wan/operator113.npz": {
+      "bytes": 892,
+      "sha256": "5731a789876ccbeedc8f5dad34bb632fed507d6909003f7c20ea6c26561356f5"
+    },
+    "wan/operator114.npz": {
+      "bytes": 922,
+      "sha256": "199f84dfdc7b9c0bc4a0e224b94425166a191fcbd99f400fa011e4ef822298f1"
+    },
+    "wan/operator115.npz": {
+      "bytes": 892,
+      "sha256": "5731a789876ccbeedc8f5dad34bb632fed507d6909003f7c20ea6c26561356f5"
+    },
+    "wan/operator116.npz": {
+      "bytes": 902,
+      "sha256": "fec0af228fc6c319562669fd803b1591daf5635ec8019a84412fc2824fe005ef"
+    },
+    "wan/operator117.npz": {
+      "bytes": 924,
+      "sha256": "2e467c23085a3ea57b6d5b4e210f5f28e455dcfe367f8fbe79c1f85e7f7f2252"
+    },
+    "wan/operator118.npz": {
+      "bytes": 886,
+      "sha256": "91f8bdedf5b307acd9d4d3526a2340984c52464f4972d279fc0795f06f9bf1ae"
+    },
+    "wan/operator119.npz": {
+      "bytes": 897,
+      "sha256": "1e483d3cfb3f9ab6913cc5ddb551f9bd2e40d31cc383caed560bfc89638ea67a"
+    },
+    "wan/operator120.npz": {
+      "bytes": 906,
+      "sha256": "b5576b025409151862b70e57642c4b6be6ef40f9a9d7da279190d9ae8115a552"
+    },
+    "wan/operator121.npz": {
+      "bytes": 886,
+      "sha256": "91f8bdedf5b307acd9d4d3526a2340984c52464f4972d279fc0795f06f9bf1ae"
+    },
+    "wan/operator122.npz": {
+      "bytes": 895,
+      "sha256": "97de33d1c010ca3209ad859d6aa621eec6fa2fb4e474df69c0b43087ff9e316e"
+    },
+    "wan/operator123.npz": {
+      "bytes": 921,
+      "sha256": "27b33e0b094fb0f3cf65e3d7c92268cedf7370020cac7d10532f8d2609ae9016"
+    },
+    "wan/operator124.npz": {
+      "bytes": 900,
+      "sha256": "8869c63f264e695d17151e63f4f179a9c58b14d4d6d3062040d8d4a5e6052546"
+    },
+    "wan/operator125.npz": {
+      "bytes": 889,
+      "sha256": "3e892b2f0df2e90b582d740425498e2d009a483fa2af3933bd931f8ceadd2071"
+    }
+  },
+  "history_members": {
+    "probe-lane-composed-filters-20261209.py": {
+      "bytes": 5733,
+      "sha256": "34ac0c8a92bfd735f0dc4ab45c51ee913a5d258cf16e06d5c6c395045c7c780f"
+    },
+    "lane-composed-filters-20261209.json": {
+      "bytes": 11784,
+      "sha256": "62d4ac23b684def87eb3115d93a83f609d24db2e9104642d1a966da25e0b7083"
+    },
+    "lane-composed-filters-20261209.npz": {
+      "bytes": 8043,
+      "sha256": "285c270cfe7e77720c6d8b971fd2098164e8035fdbdc4814cb29e6472de0ec2a"
+    },
+    "audit-lane-composition-controls-20261209.py": {
+      "bytes": 1620,
+      "sha256": "b0f7d2def914d808f5a8e51f1138b8d6688f011777e0cdf543c52da22337c17f"
+    },
+    "lane-composition-controls-20261209.json": {
+      "bytes": 7639,
+      "sha256": "09011cf2645d98e8f12109653ebb96ea857bf7054999b993535c65ea8e9f558f"
+    },
+    "screen-lane-composed-native-20261209.py": {
+      "bytes": 7473,
+      "sha256": "5cfc6997396da9f8af4fd4a1c290715398a1aa9d03ee0e7bb1eff220dbd9f313"
+    },
+    "screen-lane-composed-native-v1-20261209.py": {
+      "bytes": 7405,
+      "sha256": "a06cf329dc471daf75b062e81f9f673bba7e72b4d99891bfaca6f3868b659560"
+    },
+    "lane-composed-filters-20261209-r1.log": {
+      "bytes": 7048,
+      "sha256": "94e47bdaa0b60abf4d05a0aca817e9fdd2582306b09d3afb86467c4d466b85d2"
+    },
+    "lane-composition-controls-20261209-r1.log": {
+      "bytes": 4277,
+      "sha256": "57b44d375f2228b8b46680bfa79b7aa475069c292865507dc10306809d2859ec"
+    },
+    "lane-composed-native-sana-20261209-r1.log": {
+      "bytes": 1275,
+      "sha256": "5d297163c4dd50e07c97cc75e909b3681a3a908ccd4533bca39b4099b8084a6c"
+    },
+    "lane-composed-native-sana-20261209-r2.log": {
+      "bytes": 43335,
+      "sha256": "d2790a623a35ca06eb433c5ec51c7495049c2640a7b23ec3573b22a131aec041"
+    },
+    "lane-composed-native-wan-20261209-r1.log": {
+      "bytes": 110609,
+      "sha256": "8db6a5936cf13c93b0c92f2cd32bbae6904bba643201b36d00ce3411c0faa26f"
+    }
+  },
+  "pinned_helper_checkout": {
+    "commit": "d1681113cdd024b88e657f8336492662822bc4f2",
+    "dirty": false,
+    "scripts_sha256": {
+      "array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+      "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+      "filter_catalogue.py": "a858caa49d7b9a14a52eae79e9d1bddf798bbdf7d80d1ae4b727d09b3d50d748",
+      "filter_catalogue_runtime.py": "fe84ad6fa4e0d452f67a651db78197139938f6b18ed859d46a11fe1a418dee34",
+      "integer_winograd.py": "928016bd6d3388c0b32dfc03ad85827e0975e02c75e40bc3e382b413a6f16a23",
+      "plane_encoding.py": "3d0bff5d735a1ec2669bd4d724d7d07b7244853492d312342b353d3f5fa97922",
+      "probe_filter_catalogue.py": "fb1a489313976f26b3e588e4ac7ee678fdb7ec07ce49f0b39847979ebb08a639",
+      "probe_single_mix_filter.py": "d05cd76d11cc3f6b9c391089175ceb259690136d953fa0fd12f853c1678f7005",
+      "single_mix_filter.py": "c50b17e31637efe32fce3e66da4b8dc655bf701fee35224897e43d910e474714",
+      "temporal_source_screen.py": "c6ddeb8e62b5fdcecc5a55e712be7eddb24b814820e48b31229fc9bf84d321f2",
+      "winograd_input_encoding.py": "cdafb5db80612ee226c8c02dacfc47d9ee1cb3169b40e73f6c399ab73956c27b",
+      "winograd_reference.py": "c4f0c51e5610240536c1409df6acf758d656164073c01057975761f1d1958f27",
+      "winograd_rounding.py": "8f41d22a53e0743f2b615a25b4ceb87a6f989451313459e7f15ffff18eecf36a",
+      "winograd_shift_rounding.py": "a9e588ea7128d92ee18168a95dfe2e1173868762561dbd84dee50befd09f6dea",
+      "winograd_streaming.py": "ba8bb5f69c06444bd5d31dfc864ce202e40c0b4ecbe3f7ab4a894b2ecc0f97d7",
+      "winograd_support.py": "f1d7659efca0e5ad1df4102240c6ee658cd6d53c41f76feb124e6e5b1820eddc",
+      "zero_product_rows.py": "caf5f897281ec9192bbb4fa4ca6ef220733824b6de6a126b495b124de4d6e4d6"
+    }
+  },
+  "summaries": [
+    {
+      "dataset": "sana",
+      "operators": 48,
+      "totals": [
+        {
+          "width": 1,
+          "cohorts": 27136,
+          "eligible": 19358,
+          "adopted": 12,
+          "baseline_products": 436505,
+          "selected_products": 436409,
+          "rebuilt_weight_code_bytes": 15728640,
+          "lane_mode_bytes": 3072,
+          "fixed_global_unavailable_adoptions": 12,
+          "saved_products": 96,
+          "saved_issue_and_return_bytes": 73728
+        },
+        {
+          "width": 4,
+          "cohorts": 6784,
+          "eligible": 2332,
+          "adopted": 0,
+          "baseline_products": 436505,
+          "selected_products": 436505,
+          "rebuilt_weight_code_bytes": 0,
+          "lane_mode_bytes": 0,
+          "fixed_global_unavailable_adoptions": 0,
+          "saved_products": 0,
+          "saved_issue_and_return_bytes": 0
+        },
+        {
+          "width": 16,
+          "cohorts": 1696,
+          "eligible": 101,
+          "adopted": 0,
+          "baseline_products": 436505,
+          "selected_products": 436505,
+          "rebuilt_weight_code_bytes": 0,
+          "lane_mode_bytes": 0,
+          "fixed_global_unavailable_adoptions": 0,
+          "saved_products": 0,
+          "saved_issue_and_return_bytes": 0
+        },
+        {
+          "width": 64,
+          "cohorts": 424,
+          "eligible": 3,
+          "adopted": 0,
+          "baseline_products": 436505,
+          "selected_products": 436505,
+          "rebuilt_weight_code_bytes": 0,
+          "lane_mode_bytes": 0,
+          "fixed_global_unavailable_adoptions": 0,
+          "saved_products": 0,
+          "saved_issue_and_return_bytes": 0
+        }
+      ]
+    },
+    {
+      "dataset": "wan",
+      "operators": 126,
+      "totals": [
+        {
+          "width": 1,
+          "cohorts": 22572,
+          "eligible": 11398,
+          "adopted": 62,
+          "baseline_products": 461324,
+          "selected_products": 461036,
+          "rebuilt_weight_code_bytes": 47185920,
+          "lane_mode_bytes": 15872,
+          "fixed_global_unavailable_adoptions": 62,
+          "saved_products": 288,
+          "saved_issue_and_return_bytes": 221184
+        },
+        {
+          "width": 4,
+          "cohorts": 5967,
+          "eligible": 1033,
+          "adopted": 1,
+          "baseline_products": 461324,
+          "selected_products": 461320,
+          "rebuilt_weight_code_bytes": 655360,
+          "lane_mode_bytes": 256,
+          "fixed_global_unavailable_adoptions": 1,
+          "saved_products": 4,
+          "saved_issue_and_return_bytes": 3072
+        },
+        {
+          "width": 16,
+          "cohorts": 2835,
+          "eligible": 551,
+          "adopted": 0,
+          "baseline_products": 461324,
+          "selected_products": 461324,
+          "rebuilt_weight_code_bytes": 0,
+          "lane_mode_bytes": 0,
+          "fixed_global_unavailable_adoptions": 0,
+          "saved_products": 0,
+          "saved_issue_and_return_bytes": 0
+        },
+        {
+          "width": 64,
+          "cohorts": 2835,
+          "eligible": 551,
+          "adopted": 0,
+          "baseline_products": 461324,
+          "selected_products": 461324,
+          "rebuilt_weight_code_bytes": 0,
+          "lane_mode_bytes": 0,
+          "fixed_global_unavailable_adoptions": 0,
+          "saved_products": 0,
+          "saved_issue_and_return_bytes": 0
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "job": "lane-composed-filters-20261209-r1",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5389357056,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "7127040",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t   46012 kB",
+            "VmRSS:\t   43660 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "27897856",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "lane-composition-controls-20261209-r1",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5389160448,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12544 kB",
+            "VmRSS:\t   12544 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "7061504",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t   33280 kB",
+            "VmRSS:\t   33280 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "31842304",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "lane-composed-native-sana-20261209-r1",
+      "status": "failed",
+      "exit_code": 1,
+      "host_minimum": 5389352960,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6742016",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t   14592 kB",
+            "VmRSS:\t   14244 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "8433664",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "lane-composed-native-sana-20261209-r2",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5389135872,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6791168",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t  624796 kB",
+            "VmRSS:\t  547912 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "379678720",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "lane-composed-native-wan-20261209-r1",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5389168640,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6897664",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t  565724 kB",
+            "VmRSS:\t  549844 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "318889984",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Native screens are preserved prototype executions against a clean pinned public helper checkout.",
+    "The portable replay adapter is supplied separately and must be checked against these rows.",
+    "Saved cohorts follow sampled-row ordering, not a physical contiguous execution trace."
+  ]
+}
