@@ -1,5 +1,12 @@
 # Wan2.2 TI2V decoder
 
+[Bounded short-filter catalogue](../../reports/2026-12-09-bounded-filter-catalogue.md)
+reproduces all 126 prior native calls and row decisions from clean public source.
+Forty additional entries save 2,544 products (0.548%) beyond the augmented menu,
+but every adopted row adds three source additions per lane and a seventh output
+contribution relative to direct execution. These are source opportunities before
+bank, observation and reconstruction costs, not measured energy.
+
 [One-mixed-source filtering](../../reports/2026-12-09-single-mix-filters.md)
 reuses 126 native calls from 18 available layers over three clips. All recorded
 within-call pairs are re-encoded as current A8/POT/G256 source views; this is

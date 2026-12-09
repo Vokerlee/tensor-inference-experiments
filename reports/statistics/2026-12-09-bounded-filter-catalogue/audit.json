@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "catalogue_algorithms": 46,
+  "row_plan_pairs": 174,
+  "verified_public_modules": 17,
+  "summaries": [
+    {
+      "dataset": "sana",
+      "operators": 48,
+      "totals": {
+        "weighted_previous": 437404,
+        "weighted_catalogue": 436505,
+        "weighted_previous_five": 438481,
+        "weighted_catalogue_five": 437582,
+        "improved_rows": 273,
+        "row_groups": 27136
+      }
+    },
+    {
+      "dataset": "wan",
+      "operators": 126,
+      "totals": {
+        "weighted_previous": 463868,
+        "weighted_catalogue": 461324,
+        "weighted_previous_five": 464762,
+        "weighted_catalogue_five": 462218,
+        "improved_rows": 590,
+        "row_groups": 22572
+      }
+    }
+  ],
+  "evidence_sha256": "feeb7a3f228064c63564187a0eb4371cde5d1517174291dce6a600ef5af35347"
+}
