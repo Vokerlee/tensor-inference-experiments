@@ -1,0 +1,62 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "ef6f0f24fb56f59a38338971ef412ddb13375337a263bc58d8f03615ba84faef",
+  "members": {
+    "checks/audit_weight_reuse_opportunity.py": "b3197ff0d86b6e5585c287d0f666a27a6d4302bb506744a7c61da8e166adf662",
+    "data/final.json": "5bacc9072901f3c20e1b8127e81a1ecb3e3fa94580a2aa4b3bc6359362d94373",
+    "data/first-spill.json": "d9c1470aa0ee4c3b4fd8fbce65f6490d9162c088add446d7de5299a9701d9ed8",
+    "data/initial.json": "eb0077213a42cd0a516e4dc48d4cc89d54dd11c004d8204ab092838b902e724b",
+    "resources/weight-ltx-scope-20261209-state.json": "01cdcd727809fec1d22a5c37601f7124c9072328b12657c9167da8dbc19e844f",
+    "resources/weight-ltx-scope-20261209.log": "278903726c56577c93d0c99741fe3a2f418c18b15058d7460574e5aa00375b27",
+    "resources/weight-opportunity-inputs-20261209-state.json": "0694ec2e616a78550368b7516ea1707577bbe4bf926effd1c8363e662215042d",
+    "resources/weight-opportunity-inputs-20261209.log": "c770b22979b3e53db8f77d0c621a196f63009e451557098f0436504a89618e37",
+    "resources/weight-reuse-audit-20261209-state.json": "c26f2254bdbe250556aad9064c1be14bb22ecf7afaef353be987cb774bd900a6",
+    "resources/weight-reuse-audit-20261209.log": "d7caa1adcb1952545f6ec6f60951a9453b1c9a530729e7406bd47e77d0ce42ca",
+    "resources/weight-reuse-kouter-audit-20261209-state.json": "7937f9a43d80dc09fb690def82cfb24b02be8cbc6b4be88b6c06a43d13bcbfef",
+    "resources/weight-reuse-kouter-audit-20261209.log": "8985fea5cf940a5371c2b3056917be759f04a7c04071ba4abe02d87bda8916ac",
+    "resources/weight-reuse-kouter-final-20261209-state.json": "37745436896b711c4a22365a8ec2cf01096406fb5328c0735f7c3ef77def8bd1",
+    "resources/weight-reuse-kouter-final-20261209.log": "9b86b8fdb7ae3a5f289eb221bc7995da202d834dcffba14368ff5ef156b8ccdd",
+    "resources/weight-reuse-kouter-probe-20261209-state.json": "ef7cbf2fbd48d8136075f75d28074c8bffaa6ecf00df7ddc656505e36dc5dd11",
+    "resources/weight-reuse-kouter-probe-20261209.log": "4dba1342427535d090f24e15e1b8c67356d244949c264e234a3f3a0391a34171",
+    "resources/weight-reuse-probe-20261209-state.json": "513ebfbd71705d6abf28ee49f2576064068809a41fe7c42570fcadd4ff9eaa6f",
+    "resources/weight-reuse-probe-20261209.log": "8b25d9addb396458d4e6af03491cda2dbe03dd510f06695637d122bbd4173ab3",
+    "resources/weight-source-checks-20261209-state.json": "e1d4d3fea38cf1b7c8201ec75513a64feddde9509141234dd5f8c2f7363fad15",
+    "resources/weight-source-checks-20261209.log": "0ecc7f3561adfc71ab8abb0a4341dc3980f3cddef4e1861bbdb508fb8a2ebace",
+    "sources/0b95333c549834206e5b21d12465801f13be59e743aeba5ec9024193bfafc338/weight_reuse_opportunity.py": "0b95333c549834206e5b21d12465801f13be59e743aeba5ec9024193bfafc338",
+    "sources/4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e/array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+    "sources/7538a22f8134f133f6397a1f3b3efa8ea7e402d120033392ee572d329b0fe23a/probe_weight_reuse_opportunity.py": "7538a22f8134f133f6397a1f3b3efa8ea7e402d120033392ee572d329b0fe23a",
+    "sources/7a59db3cb4a17fc9eb894bf8198cf1ec77f85bf385a5395a06406260ee912651/weight_reuse_opportunity.py": "7a59db3cb4a17fc9eb894bf8198cf1ec77f85bf385a5395a06406260ee912651",
+    "sources/a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be/experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "sources/a75ecc139caed045de5e4d10e55a33d1c501fc69827400e9d239588af14f54da/probe_weight_reuse_opportunity.py": "a75ecc139caed045de5e4d10e55a33d1c501fc69827400e9d239588af14f54da",
+    "sources/f1701c133c4bbcf1ac01c5088f39af383c96658664a38442316364e835ef75f9/weight_reuse_opportunity.py": "f1701c133c4bbcf1ac01c5088f39af383c96658664a38442316364e835ef75f9"
+  },
+  "sources": {
+    "initial": {
+      "weight_reuse_opportunity.py": "sources/0b95333c549834206e5b21d12465801f13be59e743aeba5ec9024193bfafc338/weight_reuse_opportunity.py",
+      "probe_weight_reuse_opportunity.py": "sources/7538a22f8134f133f6397a1f3b3efa8ea7e402d120033392ee572d329b0fe23a/probe_weight_reuse_opportunity.py",
+      "experiment_evidence.py": "sources/a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be/experiment_evidence.py",
+      "array_evidence_audit.py": "sources/4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e/array_evidence_audit.py"
+    },
+    "first-spill": {
+      "weight_reuse_opportunity.py": "sources/f1701c133c4bbcf1ac01c5088f39af383c96658664a38442316364e835ef75f9/weight_reuse_opportunity.py",
+      "probe_weight_reuse_opportunity.py": "sources/a75ecc139caed045de5e4d10e55a33d1c501fc69827400e9d239588af14f54da/probe_weight_reuse_opportunity.py",
+      "experiment_evidence.py": "sources/a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be/experiment_evidence.py",
+      "array_evidence_audit.py": "sources/4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e/array_evidence_audit.py"
+    },
+    "final": {
+      "weight_reuse_opportunity.py": "sources/7a59db3cb4a17fc9eb894bf8198cf1ec77f85bf385a5395a06406260ee912651/weight_reuse_opportunity.py",
+      "probe_weight_reuse_opportunity.py": "sources/a75ecc139caed045de5e4d10e55a33d1c501fc69827400e9d239588af14f54da/probe_weight_reuse_opportunity.py",
+      "experiment_evidence.py": "sources/a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be/experiment_evidence.py",
+      "array_evidence_audit.py": "sources/4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e/array_evidence_audit.py"
+    }
+  },
+  "input_sha256": {
+    "reports/statistics/2026-12-01-diffusion-decoder-scope/sana-sprint-1024-denoiser-decoder-scope-20261201/report.json.gz": "38ccb0214177b8c3a3a020f48e800e1946e210b2f39cce7e4cc09b7ad18964b6",
+    "reports/statistics/2026-12-01-diffusion-decoder-scope/sana-sprint-256-denoiser-decoder-scope-20261201/report.json.gz": "eda449d0c805160d42e52058ea4bb3bfac7e2542d19c5645e3f6ada0047b485f",
+    "reports/statistics/2026-12-01-diffusion-decoder-scope/wan-denoiser-decoder-scope-20261201/report.json.gz": "0c8ed14fa5987abf45e25d745b15399e28fa330b36da6b035633485b66b2f490",
+    "models/ltx-video-097-decoder/last-projection-scope-2026-12-02.json": "6f8bf6361e8ba520c66b0ec42111eea519409bd4f00da612c1597dca3cb75b76"
+  },
+  "input_reference_commit": "c8e4d4b1e101f816a4ff26758bf2b854d7c9aa14",
+  "auditor_commit": "8bf5c1857",
+  "scope": "Conditional logical, resident-panel and K-outer spill ledgers; no arrival simulation, readiness proof, quality, timing or energy."
+}
