@@ -57,6 +57,7 @@ def main():
                   work_report=str(args.work.resolve().relative_to(ROOT)), work_report_sha256=digest(args.work),
                   small_controls=small_controls(), operators=[],
                   limitations=[
+                      'Transforms use ordered FP64 first-axis then second-axis sums, including zero terms; reassociation is not the same numerical contract',
                       'Canonical shared kernel weights and inverse normalization change the historical arithmetic contract',
                       'K128/N128 grouped BF16/POT-INT8 operands; FP64 products/inverse are numerical diagnostics, not a native device',
                       'Reference-based region selection is an unavailable oracle; no cheap live guard implemented',

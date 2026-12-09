@@ -58,7 +58,14 @@ def products(sources, weight, mode):
 
 
 def transform(source, row, column):
-    return np.einsum('u,mcuv,v->mc', row, source, column, optimize=True)
+    """Ordered FP64 first-axis sums, then second-axis sums, including zeros."""
+    partial = np.zeros_like(source[..., 0, :], dtype=np.float64)
+    for u, coefficient in enumerate(row):
+        partial += coefficient * source[..., u, :]
+    result = np.zeros_like(partial[..., 0])
+    for v, coefficient in enumerate(column):
+        result += coefficient * partial[..., v]
+    return result
 
 
 def inverse(planes, output):
@@ -83,7 +90,7 @@ def evaluate(patches, weight, *, mode):
     quadrant = [source[..., y:y + 4, x:x + 4] for y, x in ((0, 0), (0, 2), (2, 0), (2, 2))]
     for i in range(6):
         for j in range(6):
-            rhs = np.einsum('u,ocuv,v->co', G4[i], weights, G4[j], optimize=True)
+            rhs = transform(weights, G4[i], G4[j]).T
             inputs = [transform(source, B4[i], B4[j])]
             shared = i in COMMON and j in COMMON
             if shared:
