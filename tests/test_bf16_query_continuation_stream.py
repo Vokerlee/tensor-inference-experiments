@@ -39,8 +39,9 @@ def test_coarse_reads_need_no_sidecar_or_index_access():
     restored, count = missing.decode(fine=False)
     np.testing.assert_array_equal(restored, words)
     assert count == 6 * 13
-    with pytest.raises(ValueError, match="indexes"):
-        missing.decode(fine=True)
+    fine, fine_count = missing.decode(fine=True)
+    np.testing.assert_array_equal(fine, words)
+    assert fine_count == count
 
 
 def test_truncated_fine_payload_is_rejected():
@@ -57,3 +58,21 @@ def test_row_relative_indexes_reject_overflow_before_narrowing():
     words[..., 0] = 0x42FE
     with pytest.raises(ValueError, match="uint16"):
         encode(words)
+
+
+def test_query_scales_route_only_the_cells_needing_continuation():
+    words = np.zeros((1, 4, 8), dtype=np.uint16)
+    words[..., 0] = 0x42FE
+    words[..., 1] = 0x3EC0
+    stored = encode(words)
+    scales = np.array([[1.0, 0.5, 2.0, 0.75]], dtype=np.float32)
+    codes, count = stored.integer_query(scales)
+    np.testing.assert_array_equal(codes, divided_integer_codes(words, scales))
+    # Four base cells; one row pointer; two indexes and two two-byte sidecars.
+    assert count == 4 * 13 + 4 + 2 * 2 + 2 * 2
+    missing = replace(stored, cell_offsets=None, row_bases=None, sidecar=None)
+    coarse, count = missing.integer_query(np.ones((1, 4), dtype=np.float32))
+    np.testing.assert_array_equal(coarse, divided_integer_codes(words, np.ones((1, 4), np.float32)))
+    assert count == 4 * 13
+    with pytest.raises(ValueError, match="raw-source fallback"):
+        missing.integer_query(np.full((1, 4), 0.25, dtype=np.float32))
