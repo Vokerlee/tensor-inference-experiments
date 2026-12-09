@@ -1,0 +1,488 @@
+{
+  "status": "complete",
+  "payloads": {
+    "results/initial.json.gz": {
+      "bytes": 1640,
+      "sha256": "5bbf2815eff649fb53f24b25ad9906f300f60377fda1a528eb647c880c650ccc"
+    },
+    "results/bounded.json.gz": {
+      "bytes": 1636,
+      "sha256": "1438b237121a695d4614b46971a08afa8c251709693625d41eaff06976ba94ec"
+    },
+    "results/public.json.gz": {
+      "bytes": 1871,
+      "sha256": "6b002daa38a0de026c6ffd401a70b36d45284ec5f1fa4d8103bb2486f67d1f30"
+    },
+    "pilot-arrays.zip": {
+      "bytes": 4116469,
+      "sha256": "968d94aafb5759284179514ee13a741a9ef3177e1f4fc0a6ed4afb2ffd4e9ea3"
+    },
+    "development-history.zip": {
+      "bytes": 36456,
+      "sha256": "0cb8908e44004b4d0c88f1906a34fcf57a88a8bd0ab6357c035332393f9380b5"
+    }
+  },
+  "pilot_array_members": {
+    "initial/case0-a4-sketch.npz": {
+      "bytes": 10918,
+      "sha256": "f85249683470e6b4060048c06c02789dc37e694f14d06b02b5408ed88a338405"
+    },
+    "initial/case0-a4-source-bound.npz": {
+      "bytes": 10063,
+      "sha256": "42bef9f3bc89f4cb8e3ae5c866091217a54acbfa9edaa229d0349950ee1c96e8"
+    },
+    "initial/case0-a8-sketch.npz": {
+      "bytes": 13915,
+      "sha256": "cfd76365e7053f5bb1896927bf18f273a5244a2215f2c61a73fd5af7f760fb02"
+    },
+    "initial/case0-a8-source-bound.npz": {
+      "bytes": 13336,
+      "sha256": "4dbabb82b489ce5ee4bc011bf53551cc83489ffcb93d42124764dd1621026e1a"
+    },
+    "initial/case0-inputs.npz": {
+      "bytes": 54568,
+      "sha256": "987d62a7c385d916af2b5687b5df2d2f13b3fc2e9eeebf3c6cbdc7c36998dd8b"
+    },
+    "initial/case1-a4-sketch.npz": {
+      "bytes": 34784,
+      "sha256": "2ca91411fb045a24016d7e9d07e2555e567e104709f12f07a9ef26940806a63e"
+    },
+    "initial/case1-a4-source-bound.npz": {
+      "bytes": 33623,
+      "sha256": "d51c4e765fb1beedce4ee43df8ab7105dba2d15d82a1f0b5d982111c0467b5ff"
+    },
+    "initial/case1-a8-sketch.npz": {
+      "bytes": 46665,
+      "sha256": "e8fca47d7d5075ff6940027412b1b505461450bad809f5c74b7b4e5e9138b4c7"
+    },
+    "initial/case1-a8-source-bound.npz": {
+      "bytes": 46246,
+      "sha256": "302b061f410f07fcc181b02e3194a8380670d1a3f529d24888faf725120d3806"
+    },
+    "initial/case1-inputs.npz": {
+      "bytes": 122858,
+      "sha256": "1db52d9bfda0d62a7e6fc969ef88efaa791a68d916402bc7b10aeae4347532d9"
+    },
+    "initial/case2-a4-sketch.npz": {
+      "bytes": 126735,
+      "sha256": "222161df0356b714da9cd27d59bd1ffce7e562c2a0fd4ec214690458f215b37f"
+    },
+    "initial/case2-a4-source-bound.npz": {
+      "bytes": 124656,
+      "sha256": "df19a0719a873c2a1ce9e0bb0e91caac406820858873d7d36481e6f5902bfcf1"
+    },
+    "initial/case2-a8-sketch.npz": {
+      "bytes": 172204,
+      "sha256": "32bcff304db6ca56e3fea64d0f7f1ca56319f528074cc293a4457b8a58410238"
+    },
+    "initial/case2-a8-source-bound.npz": {
+      "bytes": 173343,
+      "sha256": "8adddc8a0660bad6ee3ca8c733d91ccb3fa7b5b97aeed45b03eb6dddd50360b9"
+    },
+    "initial/case2-inputs.npz": {
+      "bytes": 395265,
+      "sha256": "5ba322969835e0cfe09ddd236cbf2d284a956581bc918fc063ce7b23c2360934"
+    },
+    "bounded/case0-a4-sketch.npz": {
+      "bytes": 10918,
+      "sha256": "f85249683470e6b4060048c06c02789dc37e694f14d06b02b5408ed88a338405"
+    },
+    "bounded/case0-a4-source-bound.npz": {
+      "bytes": 10063,
+      "sha256": "42bef9f3bc89f4cb8e3ae5c866091217a54acbfa9edaa229d0349950ee1c96e8"
+    },
+    "bounded/case0-a8-sketch.npz": {
+      "bytes": 13915,
+      "sha256": "cfd76365e7053f5bb1896927bf18f273a5244a2215f2c61a73fd5af7f760fb02"
+    },
+    "bounded/case0-a8-source-bound.npz": {
+      "bytes": 13336,
+      "sha256": "4dbabb82b489ce5ee4bc011bf53551cc83489ffcb93d42124764dd1621026e1a"
+    },
+    "bounded/case0-inputs.npz": {
+      "bytes": 54568,
+      "sha256": "987d62a7c385d916af2b5687b5df2d2f13b3fc2e9eeebf3c6cbdc7c36998dd8b"
+    },
+    "bounded/case1-a4-sketch.npz": {
+      "bytes": 34784,
+      "sha256": "2ca91411fb045a24016d7e9d07e2555e567e104709f12f07a9ef26940806a63e"
+    },
+    "bounded/case1-a4-source-bound.npz": {
+      "bytes": 33623,
+      "sha256": "d51c4e765fb1beedce4ee43df8ab7105dba2d15d82a1f0b5d982111c0467b5ff"
+    },
+    "bounded/case1-a8-sketch.npz": {
+      "bytes": 46665,
+      "sha256": "e8fca47d7d5075ff6940027412b1b505461450bad809f5c74b7b4e5e9138b4c7"
+    },
+    "bounded/case1-a8-source-bound.npz": {
+      "bytes": 46246,
+      "sha256": "302b061f410f07fcc181b02e3194a8380670d1a3f529d24888faf725120d3806"
+    },
+    "bounded/case1-inputs.npz": {
+      "bytes": 122858,
+      "sha256": "1db52d9bfda0d62a7e6fc969ef88efaa791a68d916402bc7b10aeae4347532d9"
+    },
+    "bounded/case2-a4-sketch.npz": {
+      "bytes": 126735,
+      "sha256": "222161df0356b714da9cd27d59bd1ffce7e562c2a0fd4ec214690458f215b37f"
+    },
+    "bounded/case2-a4-source-bound.npz": {
+      "bytes": 124656,
+      "sha256": "df19a0719a873c2a1ce9e0bb0e91caac406820858873d7d36481e6f5902bfcf1"
+    },
+    "bounded/case2-a8-sketch.npz": {
+      "bytes": 172204,
+      "sha256": "32bcff304db6ca56e3fea64d0f7f1ca56319f528074cc293a4457b8a58410238"
+    },
+    "bounded/case2-a8-source-bound.npz": {
+      "bytes": 173343,
+      "sha256": "8adddc8a0660bad6ee3ca8c733d91ccb3fa7b5b97aeed45b03eb6dddd50360b9"
+    },
+    "bounded/case2-inputs.npz": {
+      "bytes": 395265,
+      "sha256": "5ba322969835e0cfe09ddd236cbf2d284a956581bc918fc063ce7b23c2360934"
+    },
+    "public/case0-a4-sketch.npz": {
+      "bytes": 10918,
+      "sha256": "f85249683470e6b4060048c06c02789dc37e694f14d06b02b5408ed88a338405"
+    },
+    "public/case0-a4-source-bound.npz": {
+      "bytes": 10063,
+      "sha256": "42bef9f3bc89f4cb8e3ae5c866091217a54acbfa9edaa229d0349950ee1c96e8"
+    },
+    "public/case0-a8-sketch.npz": {
+      "bytes": 13915,
+      "sha256": "cfd76365e7053f5bb1896927bf18f273a5244a2215f2c61a73fd5af7f760fb02"
+    },
+    "public/case0-a8-source-bound.npz": {
+      "bytes": 13336,
+      "sha256": "4dbabb82b489ce5ee4bc011bf53551cc83489ffcb93d42124764dd1621026e1a"
+    },
+    "public/case0-inputs.npz": {
+      "bytes": 54568,
+      "sha256": "987d62a7c385d916af2b5687b5df2d2f13b3fc2e9eeebf3c6cbdc7c36998dd8b"
+    },
+    "public/case1-a4-sketch.npz": {
+      "bytes": 34784,
+      "sha256": "2ca91411fb045a24016d7e9d07e2555e567e104709f12f07a9ef26940806a63e"
+    },
+    "public/case1-a4-source-bound.npz": {
+      "bytes": 33623,
+      "sha256": "d51c4e765fb1beedce4ee43df8ab7105dba2d15d82a1f0b5d982111c0467b5ff"
+    },
+    "public/case1-a8-sketch.npz": {
+      "bytes": 46665,
+      "sha256": "e8fca47d7d5075ff6940027412b1b505461450bad809f5c74b7b4e5e9138b4c7"
+    },
+    "public/case1-a8-source-bound.npz": {
+      "bytes": 46246,
+      "sha256": "302b061f410f07fcc181b02e3194a8380670d1a3f529d24888faf725120d3806"
+    },
+    "public/case1-inputs.npz": {
+      "bytes": 122858,
+      "sha256": "1db52d9bfda0d62a7e6fc969ef88efaa791a68d916402bc7b10aeae4347532d9"
+    },
+    "public/case2-a4-sketch.npz": {
+      "bytes": 126735,
+      "sha256": "222161df0356b714da9cd27d59bd1ffce7e562c2a0fd4ec214690458f215b37f"
+    },
+    "public/case2-a4-source-bound.npz": {
+      "bytes": 124656,
+      "sha256": "df19a0719a873c2a1ce9e0bb0e91caac406820858873d7d36481e6f5902bfcf1"
+    },
+    "public/case2-a8-sketch.npz": {
+      "bytes": 172204,
+      "sha256": "32bcff304db6ca56e3fea64d0f7f1ca56319f528074cc293a4457b8a58410238"
+    },
+    "public/case2-a8-source-bound.npz": {
+      "bytes": 173343,
+      "sha256": "8adddc8a0660bad6ee3ca8c733d91ccb3fa7b5b97aeed45b03eb6dddd50360b9"
+    },
+    "public/case2-inputs.npz": {
+      "bytes": 395265,
+      "sha256": "5ba322969835e0cfe09ddd236cbf2d284a956581bc918fc063ce7b23c2360934"
+    }
+  },
+  "history_members": {
+    "quantizer-prefix-sketch-v1-20261209.py": {
+      "bytes": 10595,
+      "sha256": "f6225aa02a53ddc1d7c7f4678960ce62a4e11b06ff810f7f0fd350edceb0d0d4"
+    },
+    "quantizer-prefix-sketch-20261209.py": {
+      "bytes": 11344,
+      "sha256": "68cfcae5c944ec57a525dbe71375a0f964fe31ff03195b9ffc12aa20cc6722f5"
+    },
+    "verify-prefix-theory-and-counterexamples-v1-20261209.py": {
+      "bytes": 5605,
+      "sha256": "5e381574d569fec3769ea1c39867bedc4ed1bdc709d8350c0d2ffa00357e5b50"
+    },
+    "verify-prefix-theory-and-counterexamples-20261209.py": {
+      "bytes": 5610,
+      "sha256": "90e36d5209b0898cd518aa85274fa558d6ecf2ab82a33d9545de8a24899584d4"
+    },
+    "prefix-theory-counterexamples-20261209.json": {
+      "bytes": 433402,
+      "sha256": "e86ca5e22df1a02afee8c7bec09945a940e72d5f1e507c066586acb7e0154216"
+    },
+    "prefix-theory-counterexamples-20261209.npz": {
+      "bytes": 19707,
+      "sha256": "50a47584f4b03e4e0ae6a9447516ff798db942b7813688e4acea3aee5aae343e"
+    },
+    "assess-prefix-sketch-costs-20261209.py": {
+      "bytes": 2481,
+      "sha256": "996b7db4aa9874728fd0ca06d3f499d6821989cf575a2177274570e63fea843e"
+    },
+    "prefix-sketch-paid-costs-20261209.json": {
+      "bytes": 2174,
+      "sha256": "820fe6019ea3cf085ea256e065a6dba018b2fd0541c8fef37f506a159ec38774"
+    },
+    "quantizer-prefix-sketch-20261209-r1.log": {
+      "bytes": 7949,
+      "sha256": "96af483c5625bdc764de25ce008aa128ec77c21e9ce68b43a4bb1546127d626e"
+    },
+    "quantizer-prefix-sketch-20261209-r2.log": {
+      "bytes": 7948,
+      "sha256": "0eb4d450baf70206ad81c57ba83a258d808ddef1821caf4c86e217cad5aaa886"
+    },
+    "prefix-theory-counterexamples-20261209-r1.log": {
+      "bytes": 2489,
+      "sha256": "fd0f14f6acf6433be3d44d42f024e3afba4a757c15604c5cac99266ae810d337"
+    },
+    "prefix-theory-counterexamples-20261209-r2.log": {
+      "bytes": 6387,
+      "sha256": "da02111a5fde1fcffef5a47557f5bba5f5b0ffe3fcec238767e4159445b41448"
+    },
+    "prefix-sketch-paid-costs-20261209-r1.log": {
+      "bytes": 2334,
+      "sha256": "1ee88f97e3278a8013628ff32bc8c731bf6f664896f7072073d2e313a039f9e5"
+    },
+    "quantized-reference-prefix-tests-20261209-r1.log": {
+      "bytes": 566,
+      "sha256": "5f7a48713eabcc6b5aa778f394fa5618005737e0ec2281f91d81bcf878aff2ff"
+    },
+    "quantized-prefix-public-pilot-20261209-r1.log": {
+      "bytes": 7954,
+      "sha256": "ba59d3e500abe3055c3175632524d5ac682d6c588d360e6ddafe54c875ed1696"
+    }
+  },
+  "public_commit": "7448550da86a62f34cea6876337b661b379991fc",
+  "resources": [
+    {
+      "job": "quantizer-prefix-sketch-20261209-r1",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5380067328,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12544 kB",
+            "VmRSS:\t   12544 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6897664",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t   48020 kB",
+            "VmRSS:\t   41076 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "30597120",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "quantizer-prefix-sketch-20261209-r2",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5379121152,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6864896",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t   47820 kB",
+            "VmRSS:\t   41032 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "29671424",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "prefix-theory-counterexamples-20261209-r1",
+      "status": "failed",
+      "exit_code": 1,
+      "host_minimum": 5379178496,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6733824",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t   43264 kB",
+            "VmRSS:\t   43264 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "24268800",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "prefix-theory-counterexamples-20261209-r2",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5379039232,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6754304",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t   45312 kB",
+            "VmRSS:\t   44152 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "26853376",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "prefix-sketch-paid-costs-20261209-r1",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5379121152,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "7008256",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t   39328 kB",
+            "VmRSS:\t   38600 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "23863296",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "quantized-reference-prefix-tests-20261209-r1",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5378801664,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6742016",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t   56836 kB",
+            "VmRSS:\t   55752 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "41472000",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    },
+    {
+      "job": "quantized-prefix-public-pilot-20261209-r1",
+      "status": "complete",
+      "exit_code": 0,
+      "host_minimum": 5379670016,
+      "observations": [
+        {
+          "phase": "before",
+          "status": [
+            "VmHWM:\t   12800 kB",
+            "VmRSS:\t   12800 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "6737920",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        },
+        {
+          "phase": "after",
+          "status": [
+            "VmHWM:\t   48700 kB",
+            "VmRSS:\t   47336 kB"
+          ],
+          "memory_max": "3221225472",
+          "memory_high": "2684354560",
+          "memory_peak": "35545088",
+          "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+        }
+      ]
+    }
+  ],
+  "numeric_replay_equal": true,
+  "limits": [
+    "Every non-timing statistic and numeric array matches across all three versions; timing receipts remain separate.",
+    "Synthetic operator inputs, not model or workload-frequency observations.",
+    "Formal-note drafts and private hypotheses are not included."
+  ]
+}
