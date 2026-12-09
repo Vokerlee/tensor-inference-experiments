@@ -75,6 +75,12 @@ independent archived audit recounts chosen costs and executes the constructed
 receivers without loading models. Native admission frequencies require replay
 from the hash-bound source manifests; task quality is not measured.
 
+Clean public-source replay at `5f8d7677137c8ab3ccadbf1c5f24f26fef59765c`
+reproduces all 174 operators, cohort plans and totals. Complete replay receipts
+also retain all 75 adopted lane-mode vectors. Independent random W7 receiving
+products on those actual encoded native sources match 624 FP32 output words;
+the weights are diagnostic synthetic receivers, not the current network weights.
+
 Live transform overflow and reciprocal input/weight rescaling are already
 disclosed in [WO2020135093A1](https://patents.google.com/patent/WO2020135093A1/en).
 Measured clipping feedback controlling subsequent scales/path use appears in
