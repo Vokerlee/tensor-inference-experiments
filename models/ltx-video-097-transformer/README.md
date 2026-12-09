@@ -1,5 +1,13 @@
 # LTX-Video 0.9.7 transformer: sampled receiver arithmetic
 
+[Paired-rounding support](../../reports/2026-12-09-paired-rounding-reuse.md)
+uses twelve existing nine-frame/256-square operands with aligned CFG branches.
+RNE already supplies4096 K256-vector hits among61440pairs. Even a free ideal
+coupling preserving product SR marginals adds at most0.1264/0.1271% of the
+strong baseline issue count under separate/shared POT scales. This is a
+conditional source-reuse ceiling for those inputs; scalar matches, memory
+codecs and other joint laws have different scopes. No model or task rerun.
+
 The [weight-reuse screen](../../reports/2026-12-09-weight-reuse-opportunity.md)
 uses existing full projection geometries, including M=7392/14784 at 161 frames
 and 512x704. Four-request pooling changes resident-panel payload by 0/0.0713%
