@@ -1,5 +1,22 @@
 # SANA-Sprint0.6B
 
+## Matched-input fidelity and native SCM controls — 9 December
+
+The [matched-input study](../../reports/2026-12-09-sana-matched-fidelity.md)
+retains two seeds at native two/four-step schedules. Activation-only current
+INT8/INT4 reconstruction changes 289 Linear/dense1×1 inputs while BF16 arithmetic
+and weights remain unchanged. The high-return probe preserves every native
+trajectory, and sampler-only replay matches all 12 inputs/four final latents
+bit for bit without loading weights.
+
+On four steps, every measured interpolation anchor worsens local prediction.
+The geometry-selected clean-latent RMSE ratio is 98.16–105.85 for A8 and 8.51–9.28
+for A4; keeping the previous full residual also worsens it. SCM redraws noise,
+so these cases do not establish deterministic-ODE smoothness or reject other
+samplers. All raw observations, 6936 quantizer records, controls and the first
+campaign's failed-prefix status are preserved. No changed-state rollout,
+decoded-image quality, native integer speed or NPU energy is measured here.
+
 2025 text-conditioned few-step diffusion model. This profile covers its denoiser only: linear/cross attention, pointwise channel mixing and depthwise spatial processing. Text encoding and VAE decoding are excluded.
 
 - Source: [paper](https://arxiv.org/abs/2503.09641v1).

@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/sana-matched-fidelity-20261209/steps2-seed247019.npz",
+      "archive": "results/sana-matched-fidelity-20261209/steps2-seed247019.npz",
+      "bytes": 622825,
+      "sha256": "d76c695a3e6f6364a3ece7350ffe656c437a5365c5c5e4212fd79089e28b8fa1"
+    },
+    {
+      "source": "results/sana-matched-fidelity-20261209/steps2-seed247020.npz",
+      "archive": "results/sana-matched-fidelity-20261209/steps2-seed247020.npz",
+      "bytes": 621609,
+      "sha256": "ecb141b019188fa0f796f0c3cd4accc2396fcb23edc8429f70efe70f82c75ddd"
+    },
+    {
+      "source": "results/sana-matched-fidelity-4step-20261209/conditioning.npz",
+      "archive": "results/sana-matched-fidelity-4step-20261209/conditioning.npz",
+      "bytes": 1306734,
+      "sha256": "b20d7b2ba54a7c041d6176c208c97a83022b96ae2958bb597591666cb7c9e093"
+    },
+    {
+      "source": "results/sana-matched-fidelity-4step-20261209/steps4-seed247019.npz",
+      "archive": "results/sana-matched-fidelity-4step-20261209/steps4-seed247019.npz",
+      "bytes": 1124406,
+      "sha256": "a661fc918cfce6d8892e393d966280877c5bc75e2a1dd076c53c66f3fd165d35"
+    },
+    {
+      "source": "results/sana-matched-fidelity-4step-20261209/steps4-seed247020.npz",
+      "archive": "results/sana-matched-fidelity-4step-20261209/steps4-seed247020.npz",
+      "bytes": 1121040,
+      "sha256": "43559e10fb5f7fbec3cb1cba5ae4cd52eb549ce44564c690914d75abec6688ef"
+    }
+  ],
+  "public_private_numeric_records_equal": true,
+  "source_commits": [
+    "420631e8cd8734e893c09a015a1e25b158c12f62",
+    "cf8d89b9e63c1533f64a6c978269d946beabdd6a",
+    "fc46c6a4fe1c89430c5edc87e8c0cea9a2b27186"
+  ],
+  "limits": [
+    "Raw matched outputs are retained, not new model weights or decoded images.",
+    "The first campaign retains its failed status; completed prefixes are explicitly selected.",
+    "Resource observations preserve soft pressure; model runs have nonzero high events."
+  ],
+  "archived_gzip_replay_numeric_records_equal": true,
+  "checked_native_model_inputs": 12,
+  "checked_native_final_latents": 4,
+  "historical_source_hash_checks": [
+    {
+      "commit": "420631e8cd8734e893c09a015a1e25b158c12f62",
+      "file": "activation_fake_quantization.py",
+      "sha256": "85dc33da6685dbb12e68c58766c60f05460fd32e4f94f7a91db7cfb81b22cfa0"
+    },
+    {
+      "commit": "420631e8cd8734e893c09a015a1e25b158c12f62",
+      "file": "activation_pilot.py",
+      "sha256": "164d65b1331947bae98ab2c173d9e0458f313d0d04d71ffad629e412e8d4b38c"
+    },
+    {
+      "commit": "420631e8cd8734e893c09a015a1e25b158c12f62",
+      "file": "activation_policies.py",
+      "sha256": "8df47cb6ffadeabea0d454596d7f7355512cd0dff84597bc2d33742c5928f11a"
+    },
+    {
+      "commit": "420631e8cd8734e893c09a015a1e25b158c12f62",
+      "file": "array_evidence_audit.py",
+      "sha256": "9a793b22caa771920241d29dbf9d3066e718c7f7c44ac71d44113dd6e6fc4e41"
+    },
+    {
+      "commit": "420631e8cd8734e893c09a015a1e25b158c12f62",
+      "file": "convolution_regions.py",
+      "sha256": "d58b7cb049fb629b8846a808ce92805639dd6bbfde71f405a45e7db9e2750f49"
+    },
+    {
+      "commit": "420631e8cd8734e893c09a015a1e25b158c12f62",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "420631e8cd8734e893c09a015a1e25b158c12f62",
+      "file": "matched_fidelity_probe.py",
+      "sha256": "5e84dfc29d1c1c1ee01368b8aeffb46a7d485da390112764c38ffea2b5e8c050"
+    },
+    {
+      "commit": "420631e8cd8734e893c09a015a1e25b158c12f62",
+      "file": "modern_models.py",
+      "sha256": "32049bfabf6646fe12a2b28a79de06792aa0758f37eede368d9f0dc18bb84814"
+    },
+    {
+      "commit": "420631e8cd8734e893c09a015a1e25b158c12f62",
+      "file": "probe_sana_fidelity_outputs.py",
+      "sha256": "8ff5a18adeeec0d757fc13fb16e7f5331a12c45f118173cef6a8018dac796338"
+    },
+    {
+      "commit": "420631e8cd8734e893c09a015a1e25b158c12f62",
+      "file": "sana_component_pipeline.py",
+      "sha256": "d47fee5b7a659d9b44f84482767641884b72bceda67a3ec3aec782d358b8beed"
+    },
+    {
+      "commit": "420631e8cd8734e893c09a015a1e25b158c12f62",
+      "file": "sana_projection_capture.py",
+      "sha256": "7bb2447c361f4f5eaa6a23a66f75cee8d9cd6be150a1a7d7f367b08d0a7f8586"
+    },
+    {
+      "commit": "cf8d89b9e63c1533f64a6c978269d946beabdd6a",
+      "file": "activation_fake_quantization.py",
+      "sha256": "85dc33da6685dbb12e68c58766c60f05460fd32e4f94f7a91db7cfb81b22cfa0"
+    },
+    {
+      "commit": "cf8d89b9e63c1533f64a6c978269d946beabdd6a",
+      "file": "activation_pilot.py",
+      "sha256": "164d65b1331947bae98ab2c173d9e0458f313d0d04d71ffad629e412e8d4b38c"
+    },
+    {
+      "commit": "cf8d89b9e63c1533f64a6c978269d946beabdd6a",
+      "file": "activation_policies.py",
+      "sha256": "8df47cb6ffadeabea0d454596d7f7355512cd0dff84597bc2d33742c5928f11a"
+    },
+    {
+      "commit": "cf8d89b9e63c1533f64a6c978269d946beabdd6a",
+      "file": "array_evidence_audit.py",
+      "sha256": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e"
+    },
+    {
+      "commit": "cf8d89b9e63c1533f64a6c978269d946beabdd6a",
+      "file": "convolution_regions.py",
+      "sha256": "d58b7cb049fb629b8846a808ce92805639dd6bbfde71f405a45e7db9e2750f49"
+    },
+    {
+      "commit": "cf8d89b9e63c1533f64a6c978269d946beabdd6a",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "commit": "cf8d89b9e63c1533f64a6c978269d946beabdd6a",
+      "file": "matched_fidelity_probe.py",
+      "sha256": "5e84dfc29d1c1c1ee01368b8aeffb46a7d485da390112764c38ffea2b5e8c050"
+    },
+    {
+      "commit": "cf8d89b9e63c1533f64a6c978269d946beabdd6a",
+      "file": "modern_models.py",
+      "sha256": "32049bfabf6646fe12a2b28a79de06792aa0758f37eede368d9f0dc18bb84814"
+    },
+    {
+      "commit": "cf8d89b9e63c1533f64a6c978269d946beabdd6a",
+      "file": "probe_sana_fidelity_outputs.py",
+      "sha256": "9b540def79c15ef7fa038c55179810dcf76c6ed029235d34253a0bdbe76db6cb"
+    },
+    {
+      "commit": "cf8d89b9e63c1533f64a6c978269d946beabdd6a",
+      "file": "sana_component_pipeline.py",
+      "sha256": "a50c940a52cdb8879650f44f1085bfc4bf272a4ea3f9c53e90ca9d1b70e2b4a3"
+    },
+    {
+      "commit": "cf8d89b9e63c1533f64a6c978269d946beabdd6a",
+      "file": "sana_projection_capture.py",
+      "sha256": "7bb2447c361f4f5eaa6a23a66f75cee8d9cd6be150a1a7d7f367b08d0a7f8586"
+    },
+    {
+      "commit": "fc46c6a4fe1c89430c5edc87e8c0cea9a2b27186",
+      "file": "analyze_sana_fidelity_outputs.py",
+      "sha256": "e62f36d3b0bafab30035534ce775c8a569f73cc18d9868d99ed3ff205ac9da31"
+    },
+    {
+      "commit": "fc46c6a4fe1c89430c5edc87e8c0cea9a2b27186",
+      "file": "sana_sampler_replay.py",
+      "sha256": "413d3a79e71c0fbe190597635a7dce489fe8f3e2903a48a7489beeceaba71104"
+    },
+    {
+      "commit": "fc46c6a4fe1c89430c5edc87e8c0cea9a2b27186",
+      "file": "fidelity_observation_analysis.py",
+      "sha256": "33a96f8dd5cafc1a0182492b51121aa1e90f4542f350c5a188f1d1e9e47a14dc"
+    },
+    {
+      "commit": "fc46c6a4fe1c89430c5edc87e8c0cea9a2b27186",
+      "file": "array_evidence_audit.py",
+      "sha256": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e"
+    },
+    {
+      "commit": "fc46c6a4fe1c89430c5edc87e8c0cea9a2b27186",
+      "file": "experiment_evidence.py",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    }
+  ]
+}

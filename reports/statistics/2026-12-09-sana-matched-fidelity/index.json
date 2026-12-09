@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/sana-matched-fidelity-20261209/report.json",
+      "archive": "results/sana-matched-fidelity-20261209/report.json.gz",
+      "archive_sha256": "8fec2d050fda1bff5c0184b65eded9b6d7382b7811c3cceee333229f478f764f",
+      "archive_bytes": 7085,
+      "source_sha256": "f0c71453b542d49dcd7d61c3d1b52a67e060cf6f9eba153ddd43aea699448c8e",
+      "payload_sha256": "f0c71453b542d49dcd7d61c3d1b52a67e060cf6f9eba153ddd43aea699448c8e",
+      "source_bytes": 99636,
+      "payload_bytes": 99636,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "420631e8cd8734e893c09a015a1e25b158c12f62",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/sana-matched-fidelity-20261209/steps2-seed247019-quantizer.json.gz",
+      "archive": "results/sana-matched-fidelity-20261209/steps2-seed247019-quantizer.json.gz",
+      "archive_sha256": "dd55e1902484543958894eda8df98af3c1687f51b93e6ccd22809bcfe6a68e76",
+      "archive_bytes": 51811,
+      "source_sha256": "dd55e1902484543958894eda8df98af3c1687f51b93e6ccd22809bcfe6a68e76",
+      "payload_sha256": "8e04a31b4e27c3923f282a353a1b3ddce7d608ccd19ea39150f7f578164f8ae3",
+      "source_bytes": 51811,
+      "payload_bytes": 625562,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/sana-matched-fidelity-20261209/steps2-seed247020-quantizer.json.gz",
+      "archive": "results/sana-matched-fidelity-20261209/steps2-seed247020-quantizer.json.gz",
+      "archive_sha256": "071c1defa89830fa03c46c967c50f7e3acffa715bd52506a40cfdfd675d2b842",
+      "archive_bytes": 52073,
+      "source_sha256": "071c1defa89830fa03c46c967c50f7e3acffa715bd52506a40cfdfd675d2b842",
+      "payload_sha256": "ced5bb7c8448c1f4e0c46bfce395a96423cf56dd8a90a46d853453cfb7f8377e",
+      "source_bytes": 52073,
+      "payload_bytes": 625810,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/sana-matched-fidelity-4step-20261209/report.json",
+      "archive": "results/sana-matched-fidelity-4step-20261209/report.json.gz",
+      "archive_sha256": "38a4caa166e43f5e954647cb106132877eec193ed942b30733c0a7ecb68d0a6a",
+      "archive_bytes": 8386,
+      "source_sha256": "40df3d7282671853db0bc4e58d90d770171622394e316617f82921fea3c5357b",
+      "payload_sha256": "40df3d7282671853db0bc4e58d90d770171622394e316617f82921fea3c5357b",
+      "source_bytes": 116473,
+      "payload_bytes": 116473,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "cf8d89b9e63c1533f64a6c978269d946beabdd6a",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/sana-matched-fidelity-4step-20261209/steps4-seed247019-quantizer.json.gz",
+      "archive": "results/sana-matched-fidelity-4step-20261209/steps4-seed247019-quantizer.json.gz",
+      "archive_sha256": "3c339f060953da1e00adc9ac127a72b661bc91c39f7e397dec429d2f77992d9f",
+      "archive_bytes": 103293,
+      "source_sha256": "3c339f060953da1e00adc9ac127a72b661bc91c39f7e397dec429d2f77992d9f",
+      "payload_sha256": "cb41d959459a5c9d4a4001509438bd772f8a14e591d34f75fcb43a61c0b4f683",
+      "source_bytes": 103293,
+      "payload_bytes": 1252632,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/sana-matched-fidelity-4step-20261209/steps4-seed247020-quantizer.json.gz",
+      "archive": "results/sana-matched-fidelity-4step-20261209/steps4-seed247020-quantizer.json.gz",
+      "archive_sha256": "21279f27edd8f6c1ff60048d5e73bc0582b93e650952379247de32afab05c582",
+      "archive_bytes": 103315,
+      "source_sha256": "21279f27edd8f6c1ff60048d5e73bc0582b93e650952379247de32afab05c582",
+      "payload_sha256": "275841d504e455819a23d2c153dffdbd5116907e8d7fd642e4cb999cac9cf9bb",
+      "source_bytes": 103315,
+      "payload_bytes": 1252508,
+      "normalized_fields": [],
+      "source_format": "json"
+    },
+    {
+      "source": "results/sana-matched-fidelity-analysis-portable-20261209/report.json",
+      "archive": "results/sana-matched-fidelity-analysis-portable-20261209/report.json.gz",
+      "archive_sha256": "6d9635d77b8cc49b11ad7c37e7b71530ebb2861838c4121743fb121d92ef81b1",
+      "archive_bytes": 10854,
+      "source_sha256": "7ba6c5ad3930df6520c78f4612e41f7379d79662606583b990ed0caa16fe0fbe",
+      "payload_sha256": "7ba6c5ad3930df6520c78f4612e41f7379d79662606583b990ed0caa16fe0fbe",
+      "source_bytes": 75299,
+      "payload_bytes": 75299,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "fc46c6a4fe1c89430c5edc87e8c0cea9a2b27186",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/sana-matched-fidelity-analysis-portable-20261209/resources.json",
+      "archive": "results/sana-matched-fidelity-analysis-portable-20261209/resources.json.gz",
+      "archive_sha256": "e69167be9d131420c799e1b28635fd0e920b811be9bd2f172199650ec4fe5d30",
+      "archive_bytes": 945,
+      "source_sha256": "ea6f2b8021ec999466884008f6ad2a396de2226f75163011e7aca961ee28f25f",
+      "payload_sha256": "ea6f2b8021ec999466884008f6ad2a396de2226f75163011e7aca961ee28f25f",
+      "source_bytes": 6735,
+      "payload_bytes": 6735,
+      "normalized_fields": [],
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}
