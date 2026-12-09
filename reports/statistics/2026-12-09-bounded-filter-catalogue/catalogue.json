@@ -1,0 +1,7351 @@
+{
+  "schema": 1,
+  "status": "complete",
+  "class_definition": {
+    "source_coefficients": [
+      -1,
+      0,
+      1
+    ],
+    "source_l1_at_most": 2,
+    "weight_coefficients": [
+      -1,
+      0,
+      1
+    ],
+    "weight_l1_at_most": 2,
+    "output_coefficients": [
+      -1,
+      0,
+      1
+    ],
+    "products": 5
+  },
+  "candidate_product_matrices": 36,
+  "hankel_product_matrices": 2,
+  "hyperplane_groups": [
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "candidate_matrices": 12,
+      "combinations": 792,
+      "accepted": 18
+    },
+    {
+      "normal": [
+        1,
+        -2
+      ],
+      "candidate_matrices": 3,
+      "combinations": 0,
+      "accepted": 0
+    },
+    {
+      "normal": [
+        1,
+        -1
+      ],
+      "candidate_matrices": 7,
+      "combinations": 21,
+      "accepted": 5
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "candidate_matrices": 12,
+      "combinations": 792,
+      "accepted": 18
+    },
+    {
+      "normal": [
+        1,
+        1
+      ],
+      "candidate_matrices": 7,
+      "combinations": 21,
+      "accepted": 5
+    },
+    {
+      "normal": [
+        1,
+        2
+      ],
+      "candidate_matrices": 3,
+      "combinations": 0,
+      "accepted": 0
+    },
+    {
+      "normal": [
+        2,
+        -1
+      ],
+      "candidate_matrices": 3,
+      "combinations": 0,
+      "accepted": 0
+    },
+    {
+      "normal": [
+        2,
+        1
+      ],
+      "candidate_matrices": 3,
+      "combinations": 0,
+      "accepted": 0
+    }
+  ],
+  "algorithms": [
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            -1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        4,
+        5
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            -1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        }
+      ],
+      "mixed_sources": 2,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        4,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 2,
+      "output_contributions": 6,
+      "previous_name": "old--1-True"
+    },
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            -1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            -1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        4,
+        5
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        4,
+        5
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 2,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        4,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 2,
+      "output_contributions": 6,
+      "previous_name": "old-1-True"
+    },
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            -1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        },
+        {
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        4,
+        5
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            -1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        5,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            -1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            -1,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        6,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            -1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            1,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "weight": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        6,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            -1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            -1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        6,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            -1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        5,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            -1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            -1,
+            0
+          ],
+          "weight": [
+            1,
+            -1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        6,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        5,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            -1,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        6,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            -1,
+            0
+          ],
+          "weight": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        6,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            1,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            -1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        6,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          -1,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        5,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        0,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            1,
+            0
+          ],
+          "weight": [
+            1,
+            -1,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        6,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          -1,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        -1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "weight": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            1,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        4,
+        6
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        -1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        }
+      ],
+      "mixed_sources": 1,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        4,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 1,
+      "output_contributions": 6,
+      "previous_name": "center--1"
+    },
+    {
+      "normal": [
+        1,
+        -1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "weight": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            -1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        4,
+        6
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        -1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        6,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        -1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            -1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        6,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            -1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            -1,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        4,
+        6
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            -1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        4,
+        6
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            -1,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        4,
+        5
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        4,
+        5
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            -1,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        }
+      ],
+      "mixed_sources": 2,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        4,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 2,
+      "output_contributions": 6,
+      "previous_name": "old--1-False"
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            -1,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        4,
+        5
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 2,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        4,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 2,
+      "output_contributions": 6,
+      "previous_name": "old-1-False"
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        4,
+        5
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            -1,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        4,
+        6
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        4,
+        6
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            1,
+            -1
+          ],
+          "weight": [
+            0,
+            1,
+            -1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            -1,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        4,
+        6
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            1,
+            -1
+          ],
+          "weight": [
+            0,
+            1,
+            -1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            1
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        4,
+        6
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            1,
+            0,
+            -1
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "weight": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            -1,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        4,
+        6
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            -1
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "weight": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        4,
+        6
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            0,
+            -1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            -1,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        5,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            -1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            0,
+            -1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        5,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            -1,
+            0
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            -1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        5,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        0
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            -1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            -1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 1,
+      "output_weight_growth": [
+        5,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            -1,
+            0
+          ],
+          "weight": [
+            1,
+            -1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            -1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        4,
+        6
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            -1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            -1
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 1,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        4,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 1,
+      "output_contributions": 6,
+      "previous_name": "center-1"
+    },
+    {
+      "normal": [
+        1,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            0,
+            -1,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            -1,
+            0
+          ],
+          "weight": [
+            1,
+            -1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            1,
+            0,
+            -1,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        4,
+        6
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          -1,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            -1
+          ],
+          "output": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            -1
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        6,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    },
+    {
+      "normal": [
+        1,
+        1
+      ],
+      "terms": [
+        {
+          "source": [
+            0,
+            -1,
+            0,
+            1
+          ],
+          "weight": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            -1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            -1
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "source": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "weight": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ]
+        },
+        {
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "weight": [
+            1,
+            0,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mixed_sources": 3,
+      "mixed_weights": 2,
+      "output_weight_growth": [
+        6,
+        4
+      ],
+      "unique_source_forms": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "weight_banks": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "source_additions_per_lane": 3,
+      "output_contributions": 7
+    }
+  ],
+  "mixed_form_histogram": {
+    "(1, 2)": 2,
+    "(2, 1)": 4,
+    "(3, 1)": 16,
+    "(3, 2)": 24
+  },
+  "known_algorithms": 6,
+  "additional_algorithms": 40,
+  "limits": [
+    "Finite normalized ternary coefficient class, not all bilinear algorithms.",
+    "Coefficient identities do not establish numerical, hardware or priority claims.",
+    "Source additions and output contributions are algebraic counts, not physical memory transactions."
+  ],
+  "experiments": {
+    "commit": "d1681113cdd024b88e657f8336492662822bc4f2",
+    "dirty": false
+  },
+  "source_sha256": {
+    "array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "filter_catalogue.py": "a858caa49d7b9a14a52eae79e9d1bddf798bbdf7d80d1ae4b727d09b3d50d748",
+    "generate_filter_catalogue.py": "a831bff9dbfb96926df6f7df1c041b3a1bc410458e491d4410b197bffb2fc443"
+  }
+}

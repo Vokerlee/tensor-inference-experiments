@@ -1,0 +1,3937 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 44,
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0044.npz",
+      "arrays_sha256": "9cd5dfe9e9c8efc1d527f979c0f5c95e890d134550703fa0b2916cd299ab57fd",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 78,
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0078.npz",
+      "arrays_sha256": "7eda4df730b458ecaf3148f8775394a3f46ec4ffbce09b92e1d11d1d5333646f",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 45,
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0045.npz",
+      "arrays_sha256": "01cfd7b2edfec86bda4e489079328099325537b892ac3dffe2bf1dff1244d064",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 79,
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0079.npz",
+      "arrays_sha256": "50af67938117b783cd7c04f6c921a7e20fa470cb2fd808f7dc50ef0303ee3ddc",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 46,
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0046.npz",
+      "arrays_sha256": "9fe76a63d48ffa076ffef63ff89ef3125f9b151a046dc210e380c89087ae6608",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 80,
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0080.npz",
+      "arrays_sha256": "a423361805863e084da1f71b9dbb44d52d22ee3d25c26810c1454e6bb25090a2",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 47,
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0047.npz",
+      "arrays_sha256": "f92028cb75b8eddd7b7c1c64e807b386e87683009cfd18422630d80be49e22e8",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 81,
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0081.npz",
+      "arrays_sha256": "f60585cfdfcb66d5ae970ab3f2a0fde4608039aa0464b7fb36200eb94df83612",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 48,
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0048.npz",
+      "arrays_sha256": "9eb9f909fe7db1274ab77a036c3aea81aeb4ee22f9aff9a28fad71ba92ef900b",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 82,
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0082.npz",
+      "arrays_sha256": "83a1509ff34930c87f01b6e22bae3a0cddd9f5c7f140aba7994e68908c492fd9",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 49,
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0049.npz",
+      "arrays_sha256": "cde66b09e75f25db00471f82f2d4e7ddc92872fc95ec283a442b4e0d5106adb6",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 83,
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0083.npz",
+      "arrays_sha256": "e7de3a14138cbcfefdbf3c3553c856c2209676fd3f5bc9cca6dc96e9bbd23fa2",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 52,
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0052.npz",
+      "arrays_sha256": "d7c4a9f79bb13e44c26ed4355872599afb81820f85844cc5abbf0aa35325be6f",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        1024,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 86,
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0086.npz",
+      "arrays_sha256": "8a24a136f6935b880cd4c2b6d780ae9276163aba44181fe35c4a8648dcb5509c",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        1024,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 53,
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0053.npz",
+      "arrays_sha256": "ee3865636fe12fe694434dea03e3ed2756e194b09214a7d2f852d91f5c1b0e5a",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        1,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 87,
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0087.npz",
+      "arrays_sha256": "9a0b45524524010a1d13a4513a789f94f0477f79445cb1078c68c58d2f284a67",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 54,
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0054.npz",
+      "arrays_sha256": "21967c760ec3153318d0cbedfe9e22ae5578a986a0ea8f88d4c90fecfdf5fb5f",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        1,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 88,
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0088.npz",
+      "arrays_sha256": "fdf3247e9d6eb83b5b484def18e92bc29ffeb00bd3fe32051f5d9e96dd87ee18",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 55,
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0055.npz",
+      "arrays_sha256": "a16f6cc98e2a06143b653aef7bdf10fc4f1cf2dbda2524d2e628ef667977f359",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        1,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 89,
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0089.npz",
+      "arrays_sha256": "3defaa8c877dff5d0af9693f0ddf0359dcd023964360ea21ab4d5c78ba3f225f",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 56,
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0056.npz",
+      "arrays_sha256": "fd056a5186639ae30c1c79552eb707d56590180d46f62a11616d87205df55231",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        1,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 90,
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0090.npz",
+      "arrays_sha256": "f5299d1306e4a2cab4b99c95db31b85461d67702e426d6efea7fa81ab167ecf8",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 57,
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0057.npz",
+      "arrays_sha256": "efc594e0b5e7e1a396801784e861ab5e0fda10f268063eaa8882d4599ef257fe",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        1,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 91,
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0091.npz",
+      "arrays_sha256": "188023f3de2498e36deed535a02e51d7342b1756abe4098934470a2388f0345e",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 59,
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0059.npz",
+      "arrays_sha256": "2818253a63b17ab2aa2917b09381ed8457fdac05592c0bbfbb6f4617c5b67c73",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        512,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        512,
+        1,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 93,
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0093.npz",
+      "arrays_sha256": "17032e8b4620db8719459a93aaa819192765671acf5722ee9a50400f9592c64e",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        512,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 60,
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0060.npz",
+      "arrays_sha256": "366e2f05553d6f9e46da2c73295627cad00760022d43efdbc97ddf23415f1929",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        1,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 94,
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0094.npz",
+      "arrays_sha256": "843ecaa178e36eb89467f13656ccf8089696615c5d4e4b4d7f1f71cb21f9aff6",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 61,
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0061.npz",
+      "arrays_sha256": "2bee4210c7bfa43c9fedcbcf9a1d9d8b4a242fd38dd36412dbacb04c3dc6b43e",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        1,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 95,
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0095.npz",
+      "arrays_sha256": "64b446ed06a395105885861a4e07208f66f34214ece76f4974ae05acd18be5ea",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 62,
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0062.npz",
+      "arrays_sha256": "2e8dc5b621ee589fc11f904763dbb6d5be14f50c562334a7643f020742673739",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        1,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 96,
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0096.npz",
+      "arrays_sha256": "92b443aa958406544dfb6d239c4d43b81f78f162576dfbdf132bdbde5fe49cdd",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 63,
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0063.npz",
+      "arrays_sha256": "1341fba6b737c6a8a1f0fb7f440ab2d2eedeb2eab899979a60e73a31b0872d04",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        1,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 97,
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0097.npz",
+      "arrays_sha256": "817d28757c76e8f293df16d5cd22207ae88bc23246ada64801cf359032c62e78",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 64,
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0064.npz",
+      "arrays_sha256": "1b109e4d3b0d97b606ec2ea68f6db289838d6d16a52599fe4a44298da89e73af",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        1,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-real-video-capture-20261201",
+      "call": 98,
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "arrays": "results/wan-real-video-capture-20261201/samples/call-0098.npz",
+      "arrays_sha256": "0cbf1955b169d39379e96f8f5ea755151d174b4f229c64fdf3c0a954fbd26993",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 44,
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0044.npz",
+      "arrays_sha256": "8f36491e4c3b438f0496a71edd59116893837e7349eaa1e9e9e9a875d81777ef",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 78,
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0078.npz",
+      "arrays_sha256": "c101e988ee3e296e22fe09fbfbcdd7f941b02685da4afff70f3c6c0ed8be45a8",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 45,
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0045.npz",
+      "arrays_sha256": "584277723df0aa1fa3324d957452a12639ee8d3759bace4d99ea88b4e6812b8a",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 79,
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0079.npz",
+      "arrays_sha256": "57e554cd3c4af8f82740d32044fa8398cec338066e1dd6119be1a30f511fe675",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 46,
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0046.npz",
+      "arrays_sha256": "8c45bfd0867b47be9ef8ae5ba2edad803581b1a3074ad72c0bf0fe49166f5d8d",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 80,
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0080.npz",
+      "arrays_sha256": "f34867d7d29973950d002a698cd25125c911d345416290914c4d11e2b68b1faa",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 47,
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0047.npz",
+      "arrays_sha256": "26bb7e0c70abc7f878d0057dcfb199eee4d2cb9fd8aa2cfe3c1ad1766bc8a0ac",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 81,
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0081.npz",
+      "arrays_sha256": "d8e415026405cd9b0eb244fbffa78b890a4a6ea13ff16b55f3354d332ec4b1bc",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 48,
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0048.npz",
+      "arrays_sha256": "141db7fe69f30334af74247ecb2dffdfa1824d9e1265f680b9f236c5e0932b44",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 82,
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0082.npz",
+      "arrays_sha256": "4c8289d4601c76aefbef96fbf8e3418c436475de0b98f95deb4a2518a561e22c",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 49,
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0049.npz",
+      "arrays_sha256": "e9f5a35757f5928c66da6c32a1fe2aae48e1e110e1c7b27a27702ea757b05e85",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 83,
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0083.npz",
+      "arrays_sha256": "3312d0a7386dfb6724dfe6b52deb988be35f40bb29cfc5b5399134e2bbaf1883",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 52,
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0052.npz",
+      "arrays_sha256": "864b1fb48b7a997ea106ec7ca9c918a76e561172b4ffdad7d93298a179b8382b",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        1024,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 86,
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0086.npz",
+      "arrays_sha256": "27642604f7fc536c3364194198bc7a97983eafbb36f9d1ac48fee23bf3a1d4d3",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        1024,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 53,
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0053.npz",
+      "arrays_sha256": "fb076452613eb12defd367ce9669288e6e4c2ee39a0a70edbea769be270afde1",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        1,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 87,
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0087.npz",
+      "arrays_sha256": "3e4cc2b76092a0eaa957c289a9a22e742d6361235ffdae7197e79545d1713eec",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 54,
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0054.npz",
+      "arrays_sha256": "4d09443d310bf743b177260afc0812dfd250574a7dbd52a856a6e6dc1371142b",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        1,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 88,
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0088.npz",
+      "arrays_sha256": "419412cfdc0204660a5acce88521558b765d73669dca53c1a947c9c650bcd53c",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 55,
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0055.npz",
+      "arrays_sha256": "c797b071635d15fe914889da0d9ac732150e0f707039d53948c82e9370c6d510",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        1,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 89,
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0089.npz",
+      "arrays_sha256": "f82e651827abe84ea9376a8d12e6de1bb592fc4b77af681de562913768e28922",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 56,
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0056.npz",
+      "arrays_sha256": "8a8d1fca9cdf0c9146b68a745932af2be922924489b13e8cdbea03647d110e4f",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        1,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 90,
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0090.npz",
+      "arrays_sha256": "e2d9d54ba68eaa3ad3a5223ae8881d8bd3d715b7b868f00cf72cc6d9d9486d5b",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 57,
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0057.npz",
+      "arrays_sha256": "cc9a3c9a088ff599801566d63627f764b1156e3c7f97de13d56d5943012c6854",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        1,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 91,
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0091.npz",
+      "arrays_sha256": "9945c13199cd263b33db02ae7b075ba3a4785dba2757d4ab7b2016e2ba061f7d",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 59,
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0059.npz",
+      "arrays_sha256": "171dafcd39659059e44cc5a1d5a295a02703ae85f144b26e896b83738875d330",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        512,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        512,
+        1,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 93,
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0093.npz",
+      "arrays_sha256": "560af04b11a11dfd93856408d66342e796faa421acf84ecb4d17da3d1c5955ae",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        512,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 60,
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0060.npz",
+      "arrays_sha256": "3da6897bb56b22474df7a9355fb1b42522194bbbf680d6f9b934f4ecc2ff6e10",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        1,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 94,
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0094.npz",
+      "arrays_sha256": "df3d7e183352488252fd8bacd76d66b13937d0aea33395746f58e66442f925a2",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 61,
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0061.npz",
+      "arrays_sha256": "f8669d3c78732ddf76b19d2ac5e130d15de9d3b5007b784ff2529011a34f94c8",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        1,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 95,
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0095.npz",
+      "arrays_sha256": "a341f0b620c72ff050991d350f40db07ac139655dd4e3f234d3187a8fd037296",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 62,
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0062.npz",
+      "arrays_sha256": "2b013f4c875434880f707fdf741b118448b504ca20700d3199bb554a161040f5",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        1,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 96,
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0096.npz",
+      "arrays_sha256": "c70abc8b860076a85ec2b9612e64d7c9715084383690827a5576dae52036d0b7",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 63,
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0063.npz",
+      "arrays_sha256": "f0eba8cd8470f289441024988ca1535d698833e3d609de01bebf0d0cfd2361e8",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        1,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 97,
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0097.npz",
+      "arrays_sha256": "7c3cd271d2cbe0235ae978b1333326487168948d5baa7f97ff5313c4dfc645c3",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 64,
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0064.npz",
+      "arrays_sha256": "05e1ae8d33d7de37edbef9982069eaa0ceb012c9a6fdbf1e88a167d127eb237b",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        1,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-heldout-vtest-capture-20261201",
+      "call": 98,
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "arrays": "results/wan-heldout-vtest-capture-20261201/samples/call-0098.npz",
+      "arrays_sha256": "fc3cd231cf73bdb84778bf370baa8ec7de8a33d55239baf2a77c9b3e15264c65",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        128,
+        128
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        128,
+        128
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 44,
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0044.npz",
+      "arrays_sha256": "3f3cc730aa134f9572a4712b2ca1985c76272fed92418f9c8524cf50ee679cfe",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        16,
+        16
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 724,
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0724.npz",
+      "arrays_sha256": "d0e8a822acf78da22d2bcfbc3dec4d515db8299f61f638c1d0641d58c039e07f",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 1370,
+      "layer": "up_blocks.1.resnets.0.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-1370.npz",
+      "arrays_sha256": "0c6b8145f84609c258a0fcf0b95c0efd3cd28ea408d44145fa94ebc47bb9c115",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 45,
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0045.npz",
+      "arrays_sha256": "d462bb1e32cdb6f4bbdcc896ce0da4ce6cc80b585f4f53a4be6afdffc0ac5e58",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        16,
+        16
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 725,
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0725.npz",
+      "arrays_sha256": "c85a9b9e60cf134480f3ff58054b4f22e95f972fafd317b9885a2ca18f1ec266",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 1371,
+      "layer": "up_blocks.1.resnets.0.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-1371.npz",
+      "arrays_sha256": "0667d7658ba71566313ae9d0a52e4ab428822e9e709259a4e67efdb6b89d700c",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 46,
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0046.npz",
+      "arrays_sha256": "d586e81830b970ef07415c68988158140040e1cfaaaf1c783147adba3eda75b4",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        16,
+        16
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 726,
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0726.npz",
+      "arrays_sha256": "ef1eeefe9cb49c0ace7534e5c7df3f681d4eccc6bd6a376f2f52e66b7ed8ca69",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 1372,
+      "layer": "up_blocks.1.resnets.1.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-1372.npz",
+      "arrays_sha256": "eefa85fc84a4b506a6b7864f09dcf3680f6b755cdc2bd73509ba975d41975201",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 47,
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0047.npz",
+      "arrays_sha256": "18ce8d074d0f289cddd52947d795a7e03c8ab284305d9a61117c2808c6f1a6f8",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        16,
+        16
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 727,
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0727.npz",
+      "arrays_sha256": "ecdea77cde0ee9ad9b6f77829e76d76e81d3da1866fed938891475d772bd0f7e",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 1373,
+      "layer": "up_blocks.1.resnets.1.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-1373.npz",
+      "arrays_sha256": "5dfa6a633ca2e71317b5b303ead6a559674f869af3e0a55387192f4c98029afd",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 48,
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0048.npz",
+      "arrays_sha256": "8b08ad2f0e25e0ecc83774e63b3f79f028cc31461374236b508114f2220b6f4d",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        16,
+        16
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 728,
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0728.npz",
+      "arrays_sha256": "3d85904055ce1480fe74b1698e92dea69f8f6638916b6f00eca8d3bc6203cabe",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 1374,
+      "layer": "up_blocks.1.resnets.2.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-1374.npz",
+      "arrays_sha256": "74626afe08e3e4d518c4e6ebec58b7e7b545628d27768176eb35343d592a1598",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 49,
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0049.npz",
+      "arrays_sha256": "73fac47a412c723e350a729cc9b0930803a965feceab5dcc0d27256583f1fc10",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        16,
+        16
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 729,
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0729.npz",
+      "arrays_sha256": "914599de2f26ffe93fc18a213d07bf9d4d35d69c8f291ee1e73fbfa525cd71be",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 1375,
+      "layer": "up_blocks.1.resnets.2.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-1375.npz",
+      "arrays_sha256": "84049924c972c13aabe3d4400e6aec71aa56d58ac32246a027c1a62bc72c7d7f",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 1024,
+      "input_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        16,
+        16
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 52,
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0052.npz",
+      "arrays_sha256": "7ed2056472d3f98dc06f70b596b1b164eff997f0c432cd38e9badb424c4f0b9b",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        1024,
+        4,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 732,
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0732.npz",
+      "arrays_sha256": "31d12eac554876dc6d2f9ed55b60bb7f6367d5d4513208d3d68155ea4b51a968",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        1024,
+        4,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 1378,
+      "layer": "up_blocks.2.resnets.0.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-1378.npz",
+      "arrays_sha256": "edca44e6b21d20cbdbbef3b17b4177551e462aae8afb0f36aef509c222053f11",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        1024,
+        4,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        1024,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 53,
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0053.npz",
+      "arrays_sha256": "513a39df1f9455fd3be3d9b69937fe05ba6e78ad4099e897c470315cc3718028",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        512,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 733,
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0733.npz",
+      "arrays_sha256": "4a89c229f120965303c0b4a568552d77f3d3cc08b0f15fd3e7be281d3d9d34f0",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 1379,
+      "layer": "up_blocks.2.resnets.0.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-1379.npz",
+      "arrays_sha256": "74b9eba52bf41dd813c46c1cb529c0a9220189110d13f66e5db3ced650766e76",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 54,
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0054.npz",
+      "arrays_sha256": "a358f4d8d542f3fdcd746d85b8e763c01360053f88fde5f06ca874900018b9ac",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        512,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 734,
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0734.npz",
+      "arrays_sha256": "800a2cec0973b460690ee8ad9215033eec731f65a2d981f4f48fa8c10ab4e440",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 1380,
+      "layer": "up_blocks.2.resnets.1.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-1380.npz",
+      "arrays_sha256": "3120f49f6ee661dd604c06d933990678138102dde247bede88883396c64475c2",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 55,
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0055.npz",
+      "arrays_sha256": "314a036560779f1aca5c496b850ec1bb7dc18ba64718ce7eb7e1192ee6f92816",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        512,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 735,
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0735.npz",
+      "arrays_sha256": "13b5f1a55fa5483b063257ba90888d363a9e119e417a85bea887f05ba15248a0",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 1381,
+      "layer": "up_blocks.2.resnets.1.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-1381.npz",
+      "arrays_sha256": "f9c3b89c7b0b9c2c140b1f2724724fceecc476fdc1dd2f6f1cea0366ae4a9a3c",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 56,
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0056.npz",
+      "arrays_sha256": "2891c37f2e51e4815225fadd747dce1cd42cbf61351979f59a7e8fad1483a030",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        512,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 736,
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0736.npz",
+      "arrays_sha256": "09b7f038978892298fe85abc5417d03b9a24574c0badd853bcbf768d00b71c71",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 1382,
+      "layer": "up_blocks.2.resnets.2.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-1382.npz",
+      "arrays_sha256": "269f918601a10f1126fa75f4d42413a02c1f65842ec640f43b4b5a7a125568db",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 57,
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0057.npz",
+      "arrays_sha256": "8ad8da1e13d0e4b61ba03b9dedec4d71072c7cab7db9da79356ecf19c369f6e5",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        512,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 737,
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0737.npz",
+      "arrays_sha256": "78ac89ba58e5574f4891650f9f375275561ff8a1d06680b5f5414978fa2518e3",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 1383,
+      "layer": "up_blocks.2.resnets.2.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-1383.npz",
+      "arrays_sha256": "b7cc5b17b3934d3883cd5f25f87415324fc54e86be2b45dfd3f962baf6f75f42",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 512,
+      "input_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        512,
+        4,
+        32,
+        32
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        32,
+        32
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 59,
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0059.npz",
+      "arrays_sha256": "d5c987828d8e0049363703b07014aae52e8b885478afc4d42ed95802ec108309",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        1,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 739,
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0739.npz",
+      "arrays_sha256": "578876aa072dcf805754df7c8007f464c7c7ca9d8a6c0532f94e22d7ee151c5c",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 1385,
+      "layer": "up_blocks.3.resnets.0.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-1385.npz",
+      "arrays_sha256": "621906ab905dd9bb61eefc713020bd1c7c13d5a742d21121b5f30eb341927245",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        512,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        512,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 60,
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0060.npz",
+      "arrays_sha256": "b98b28732b499c1cab7fad5589bec0393327ad31a2b3425119395878c450ae7d",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        256,
+        1,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 740,
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0740.npz",
+      "arrays_sha256": "640869dd51716a528523496024590a364f118b713637893f83575dd77d873b15",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 1386,
+      "layer": "up_blocks.3.resnets.0.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-1386.npz",
+      "arrays_sha256": "41076c24a19b56c924ae5549755554224d5ae3d1c7656aa2187ebfacc2f8fed1",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 61,
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0061.npz",
+      "arrays_sha256": "1b082f8224d73332231eacdc68d0e5121412cf499a5c7d0dc7c44ca7085eab81",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        256,
+        1,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 741,
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0741.npz",
+      "arrays_sha256": "4d146c1fea9fa57a3ad4663b658d124b56789c5fa6a6c00258705f326369afdb",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 1387,
+      "layer": "up_blocks.3.resnets.1.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-1387.npz",
+      "arrays_sha256": "02c5069abf6d6f28336567ddee140e1833738e4c6719b6818119ad389219635e",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 62,
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0062.npz",
+      "arrays_sha256": "4fc826411f25c0f398e39e47e2c42862d6250be6f5cce44e4733aef2af08dbab",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        256,
+        1,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 742,
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0742.npz",
+      "arrays_sha256": "d874822eeae810d3c38f00d84b6059cd7d40ff7c8b38b41289a344326f901367",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 1388,
+      "layer": "up_blocks.3.resnets.1.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-1388.npz",
+      "arrays_sha256": "a95833e6a345d0b88bb5a381ac82fae98b080c2eb7828fb4e39af8086456be67",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 63,
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0063.npz",
+      "arrays_sha256": "5d53ae12db9ef26b2aa0985f98e0fd01f2bc839890f619807075574c36943229",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        256,
+        1,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 743,
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0743.npz",
+      "arrays_sha256": "78572a3a5b1ce48d154e792921d3a722e32329a2c884fc7cce094c81f3db9b0f",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 1389,
+      "layer": "up_blocks.3.resnets.2.conv1",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-1389.npz",
+      "arrays_sha256": "38f7b2e4d16bf067ae2996153cf1c6b4d0065792475cbd86889524a7a65115c4",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 64,
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0064.npz",
+      "arrays_sha256": "1397a2e774a168248b01191d98343d8ed4cd05cefe24c485fc2dd13c9d56e9f8",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        256,
+        1,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 744,
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-0744.npz",
+      "arrays_sha256": "0c30a3d7240bb18b9ac1af177e6dc32afdfd1a9fd849a3f0697edb6bd33fa471",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        64,
+        64
+      ]
+    },
+    {
+      "capture": "wan-long-vtest-capture-20261201",
+      "call": 1390,
+      "layer": "up_blocks.3.resnets.2.conv2",
+      "arrays": "results/wan-long-vtest-capture-20261201/samples/call-1390.npz",
+      "arrays_sha256": "30d7f9189f555c4b4db4bd02bddb3cde8211dd77b6035060ff1118d252968b0d",
+      "array_key": "source",
+      "layout": "temporal-channel-major",
+      "output_channels": 256,
+      "input_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        256,
+        4,
+        64,
+        64
+      ],
+      "cache_shape": [
+        1,
+        256,
+        2,
+        64,
+        64
+      ]
+    }
+  ],
+  "provenance": [
+    {
+      "report": "results/wan-real-video-capture-20261201/report.json",
+      "sha256": "ef0e9bde0c2b4262ca6a26f4e46b41de288e6fe866758a5edf3d709fd6fe9ef1",
+      "capture_source": {
+        "commit": "6fa2f68675aac0cec9e01fecbb06635b84205387",
+        "dirty": false
+      }
+    },
+    {
+      "report": "results/wan-heldout-vtest-capture-20261201/report.json",
+      "sha256": "2e175f959614593af6a2368fbe60584842097cacf6931380aa9ded612755db53",
+      "capture_source": {
+        "commit": "6c425e9c84bf4b43c0773195cbd125df78c0be6a",
+        "dirty": false
+      }
+    },
+    {
+      "report": "results/wan-long-vtest-capture-20261201/report.json",
+      "sha256": "498f3f91a8ed352fa56f994134fda7e813d78a28e0db8908f77070f1eac2d417",
+      "capture_source": {
+        "commit": "a6b33080f6104606d61e3e714fcf65e616a993a6",
+        "dirty": false
+      }
+    }
+  ]
+}
