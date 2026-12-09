@@ -30,6 +30,18 @@ SOURCES = (
 )
 
 
+def source_segments(values, nominal_size):
+    """Keep row tails at their actual aligned length; introduce no padding."""
+    if values.ndim != 2 or values.shape[-1] % 8:
+        raise ValueError("nonempty rows aligned to eight source values required")
+    length = values.shape[-1]
+    whole = length // nominal_size * nominal_size
+    if whole:
+        yield nominal_size, values[:, :whole]
+    if whole < length:
+        yield length - whole, values[:, whole:]
+
+
 def analyze(values, size):
     assert values.dtype == np.float32 and values.shape[-1] % size == 0
     assert np.all((values.view(np.uint32) & 65535) == 0)
@@ -119,19 +131,21 @@ def main():
                     ltx_sources(ROOT, receiver, native_parent, ltx_frozen))
     for index, (tags, values, _) in enumerate(readers):
         call = dict(**tags, shape=list(values.shape), cases=[])
-        for size in (32, 256):
-            arrays, summary = analyze(values, size)
-            name = f"call{index:03d}-g{size}.npz"
-            np.savez_compressed(args.output / name, **arrays)
-            summary.update(arrays=name, arrays_sha256=digest(args.output / name))
-            call["cases"].append(summary)
-            key = f"{tags['network']}/{tags['operation']}/g{size}"
+        for nominal in (32, 256):
+            key = f"{tags['network']}/{tags['operation']}/g{nominal}"
             aggregate = result["aggregates"].setdefault(key, dict(calls=0, cells=0, values=0, totals={}))
             aggregate["calls"] += 1
-            aggregate["cells"] += summary["cells"]
-            aggregate["values"] += summary["values"]
-            for field, number in summary["totals"].items():
-                aggregate["totals"][field] = aggregate["totals"].get(field, 0) + number
+            for size, segment in source_segments(values, nominal):
+                arrays, summary = analyze(segment, size)
+                name = f"call{index:03d}-g{nominal}-n{size}.npz"
+                np.savez_compressed(args.output / name, **arrays)
+                summary.update(nominal_cell_size=nominal, arrays=name,
+                               arrays_sha256=digest(args.output / name))
+                call["cases"].append(summary)
+                aggregate["cells"] += summary["cells"]
+                aggregate["values"] += summary["values"]
+                for field, number in summary["totals"].items():
+                    aggregate["totals"][field] = aggregate["totals"].get(field, 0) + number
         result["calls"].append(call)
         save_report(args.output / "report.json", result)
     assert len(result["calls"]) == 68
