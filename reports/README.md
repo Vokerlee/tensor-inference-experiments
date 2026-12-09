@@ -158,3 +158,7 @@
 - [Quantized-reference prefix checks](2026-12-09-quantized-reference-prefixes.md):
   fixed-family sign projections preserve the declared code/scale contract on
   constructed cases, but paid verification exceeds the saved reference work.
+
+- [Finite paired rounding and codec costs](2026-12-10-coupled-codec.md): exact
+  finite-marginal budgets and complete old-source replay; the RNE-guarded
+  aligned-byte increment remains below 0.054% before controller costs.
