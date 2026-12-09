@@ -28,9 +28,24 @@ For GPU replay, extract `gpu/original-input.txt` from `evidence.zip`, then run
 `scripts/benchmark_prefix_tie.py --input PATH --output results/prefix-tie-gpu-replay`
 with a fresh result directory. This uses the existing CUDA12.8 toolchain and
 SM89 GPU; it downloads nothing. The driver supplies both row-major and
-column-major layouts and rotates five methods over seven timing rounds.
+column-major layouts. The initial driver rotated five methods; the current
+driver adds a sixth control that pays for GPU transposition on every invocation.
 
 Timings include candidate decoding, scan, masks, guards and exact fallback.
 Product generation, input-layout conversion, graph setup and host transfers are
 excluded equally. Results concern a host GPU simulation primitive; they do not
 measure whole-GEMM speed, complete network simulation or target-device energy.
+
+## Follow-up with paid layout conversion
+
+`layout-evidence.zip` retains the additional complete run, all six methods,
+raw timings, native outputs, sources and resource logs. `layout-manifest.json`
+binds it to the unchanged input members in the original capsule; the inputs
+are reused without duplication. Run the independent follow-up audit with:
+
+```sh
+.venv/bin/python reports/statistics/2026-12-09-prefix-tie-mask/audit_layout.py
+```
+
+This checks another 126,144 output words and 21,024 diagnostic masks and compares
+the original-row input contract separately from the prepared-column lower bound.
