@@ -141,3 +141,6 @@
 - [Lane-composed filtering](2026-12-09-lane-composed-filters.md): shared output
   decoders permit lane-varying exact schemes, but explicit weight rebuilding
   overwhelms the small saved-source opportunity in the tested implementation.
+- [Quantized-reference prefix checks](2026-12-09-quantized-reference-prefixes.md):
+  fixed-family sign projections preserve the declared code/scale contract on
+  constructed cases, but paid verification exceeds the saved reference work.
