@@ -33,8 +33,8 @@ def pack_case(a, b, c, pattern, poison):
         words[2 * lane:2 * lane + 2] = [pair(a[row, offset:offset + 2]), pair(a[row + 8, offset:offset + 2])]
         words[64 + lane] = pair(b[offset:offset + 2, row])
         words[96 + 4 * lane:100 + 4 * lane] = [
-            pair(expanded_a[row, offset:offset + 2]), pair(expanded_a[row, offset + 8:offset + 10]),
-            pair(expanded_a[row + 8, offset:offset + 2]), pair(expanded_a[row + 8, offset + 8:offset + 10])]
+            pair(expanded_a[row, offset:offset + 2]), pair(expanded_a[row + 8, offset:offset + 2]),
+            pair(expanded_a[row, offset + 8:offset + 10]), pair(expanded_a[row + 8, offset + 8:offset + 10])]
         words[224 + 2 * lane:226 + 2 * lane] = [
             pair(expanded_b[offset:offset + 2, row]), pair(expanded_b[offset + 8:offset + 10, row])]
         words[288 + 4 * lane:292 + 4 * lane] = c[[row, row, row + 8, row + 8],
