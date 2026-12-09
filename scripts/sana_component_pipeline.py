@@ -93,6 +93,9 @@ def load_pipeline(checkpoint, settings):
 
 @torch.inference_mode()
 def generate(pipe, prompt, mask, settings, callback=None):
+    options = {}
+    if "intermediate_timesteps" in settings:
+        options["intermediate_timesteps"] = settings["intermediate_timesteps"]
     return pipe(
         prompt_embeds=prompt,
         prompt_attention_mask=mask,
@@ -103,4 +106,5 @@ def generate(pipe, prompt, mask, settings, callback=None):
         output_type="latent",
         generator=torch.Generator("cuda").manual_seed(settings["seed"]),
         callback_on_step_end=callback,
+        **options,
     ).images
