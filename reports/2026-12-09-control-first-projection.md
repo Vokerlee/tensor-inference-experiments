@@ -44,13 +44,18 @@ relative error or task quality. Neither threshold was changed after execution.
 | Posterior norm-envelope admission | 0/8 | 0/8 |
 | Exact-projection-error oracle plus remaining envelope | 0/8 | 0/8 |
 
+Both low-format executions violate the actual budgets in every case. There is
+therefore no feasible low-format block here on which to measure missed
+admissions; zero admissions alone does not demonstrate a controller failure.
+
 Across cases, maximum row error is 5.0983–6.5478% of input norm for content-only
 FP8 and 7.3840–34.4985% for complete input-projection FP8. This constructed
 comparison supports protecting controls; it does not demonstrate a trained-
 model benefit or a successful adaptive policy. Posterior bounds reach over a
 million times the 1% budget. Even exact projection-error norms do not rescue
-the downstream envelope. Its accumulation/normalization conservatism is a
-decisive obstacle to this particular certificate.
+the downstream envelope. Its accumulation/normalization conservatism and the
+absence of a budget-feasible low execution are separate obstacles. These
+cases do not establish which obstacle dominates on trained parameters.
 
 Separate counterexamples show why forgetting alone is insufficient: exact
 zero-order-hold bounded-input gain can remain constant as decay increases,
