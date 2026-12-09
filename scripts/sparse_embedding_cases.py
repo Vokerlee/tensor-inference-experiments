@@ -111,3 +111,40 @@ def fixtures():
                                     poison=poison, **metadata))
                 words.append(pack_case(a, b, c, pattern, poison))
     return np.stack(words), records
+
+
+def integer_contract_fixtures():
+    """Prespecified exact witnesses at one FP32 retirement boundary.
+
+    Paths are compact dense, zero-expanded dense and sparse. Expected values
+    follow the already established eight-product T-FDPA model; test its sparse
+    extension without tuning an acceptance tolerance after device observation.
+    """
+    boundary = 2**24
+    specifications = [
+        ('int8_maximum', [127.] * 8, [127.] * 8, 0., [8 * 127**2] * 3),
+        ('exact_first_retirement', [127.] * 8, [127.] * 8,
+         boundary - 4 * 127**2, [boundary + 4 * 127**2] * 3),
+        ('unit_increment_lost', [1.] * 8, [1., 0., 0., 0., 1., 0., 0., 0.],
+         boundary, [boundary + 2, boundary, boundary + 2]),
+        ('all_unit_products_swallowed', [1.] * 8, [1., 0., 0., 0., 1., 0., 0., 0.],
+         2 * boundary, [2 * boundary] * 3),
+        ('negative_increment_lost', [1.] * 8, [-1., 0., 0., 0., -1., 0., 0., 0.],
+         -boundary, [-boundary - 2, -boundary, -boundary - 2]),
+        ('zero_total_but_different_retirement', [1.] * 8, [1., 0., 0., 0., -1., 0., 0., 0.],
+         boundary, [boundary, boundary - 1, boundary]),
+        ('three_product_cancellation', [1.] * 8, [1024., 2.**-14, 0., 0., -1024., 0., 0., 0.],
+         0., [2.**-14, 0., 2.**-14]),
+    ]
+    words, records = [], []
+    for base_id, (label, av, bv, cv, expected) in enumerate(specifications):
+        a = np.broadcast_to(np.asarray(av, dtype=np.float16), (16, 8)).copy()
+        b = np.broadcast_to(np.asarray(bv, dtype=np.float16)[:, None], (8, 8)).copy()
+        c = np.full((16, 8), cv, dtype=np.float32)
+        for pattern_id, pattern in enumerate(PATTERNS):
+            for poison in (0., 32768.):
+                records.append(dict(kind='retirement_contract', base_id=base_id, label=label,
+                                    pattern_id=pattern_id, pattern=pattern, poison=poison,
+                                    expected_path_values=expected))
+                words.append(pack_case(a, b, c, pattern, poison))
+    return np.stack(words), records
