@@ -74,3 +74,14 @@ def test_full_int32_fold_range_is_certified_without_random_sampling():
                 values = np.arange(start, start + length + 1)
                 folded = (values & 255) + (256 - modulus) * (values >> 8)
                 assert fold_interval(start, start + length, modulus) == (folded.min(), folded.max())
+
+
+def test_deferring_modulo_requires_integer_inverse_not_fp32_inverse():
+    products = np.zeros((6, 6), dtype=np.int64)
+    products[3, 3], products[1, 1] = 2**20, 1
+    expected = A @ products @ A.T
+    rounded = A.astype(np.float32) @ products.astype(np.float32) @ A.T.astype(np.float32)
+    assert expected[3, 3] == 2**26 + 1 and rounded[3, 3] == 2**26
+    assert int(rounded[3, 3]) % 253 != expected[3, 3] % 253
+    early = A.astype(np.float32) @ (products % 253).astype(np.float32) @ A.T.astype(np.float32)
+    np.testing.assert_array_equal(early.astype(np.int64) % 253, expected % 253)
