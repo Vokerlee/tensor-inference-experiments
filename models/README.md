@@ -15,6 +15,7 @@ estimates. An architecture name alone does not define a reproducible run.
 | LTX-Video 0.9.7 transformer | sampled attention/FFN integer partials, steps 0/24/49; no new generation | [Card](ltx-video-097-transformer/README.md) |
 | LTX-Video0.9.7 decoder |17 frames at256×256; shape profile | [Card](ltx-video-097-decoder/README.md) |
 | Wan2.2 TI2V decoder |9 frames at256×256; chunked shape profile | [Card](wan22-ti2v-decoder/README.md) |
+| Wan2.2 TI2V transformer | retained small latent geometry; conditioning/linear traffic screen | [Card](wan22-ti2v-transformer/README.md) |
 | ResNet18 | retained historical profile | [Card](resnet18/README.md) |
 | ResNet50 | retained historical profile | [Card](resnet50/README.md) |
 | ConvNeXt Tiny | retained historical profile | [Card](convnext-tiny/README.md) |
