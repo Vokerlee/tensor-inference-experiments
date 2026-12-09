@@ -1,0 +1,55 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "f350d878a347d62987d12b3e5ebfefe93dc098749fb1df55ba8330dbada278b6",
+  "members": {
+    "data/control-first-inventory-20261209.json": "993f95b766b35b373b92541791a9758c11a12c63484ea09f4186325f750a8bc4",
+    "data/control-first-source-check-20261209.json": "ff89fefba469c93fd2f529a187486a19a52dc40b0eab350693fdb4330a3ac746",
+    "data/initial-audit.json": "81dcf434801e1489f33d1dc52637691a5defdc74e5ce5fbc1d24b04de73d25e1",
+    "data/initial-report.json": "0a9486ca101a0ff8407d811a53fa83cdc2604bfc50f164181f66f51c409e1dba",
+    "data/prepared-audit.json": "81dcf434801e1489f33d1dc52637691a5defdc74e5ce5fbc1d24b04de73d25e1",
+    "data/prepared-report.json": "e92dbfb37dde980ed6cfd41c0c7b460e9376700e714006072dd4feda7fb5cc72",
+    "data/traces.npz": "18672bb381a146eb308d6b9f0acca53c736974c75898a9e02cba24a991ae4253",
+    "resources/control-first-audit-20261209-state.json": "daa3c8e57786b054fbe1fd45a6850f759758fe561dc8ba1c34bf187bf816a843",
+    "resources/control-first-audit-20261209.log": "c31ad00cc4bbad8a0135a6f4732bc4507ef58b207527d5d869eea5d760553d29",
+    "resources/control-first-audit-r2-20261209-state.json": "56e874d24a2c03ffa6f53d5ffc56b2e322f1850d0354ed7b483fb9c6c309f8e4",
+    "resources/control-first-audit-r2-20261209.log": "03cd0abbcf21ce6bf15aadd1ea5c6b31d221cb3300904af471fbe536d79cbe83",
+    "resources/control-first-audit-r3-20261209-state.json": "b7f44b080869aaf3988fdeb85acb78c8b575fa479470401fa32a55a2bc7c84c8",
+    "resources/control-first-audit-r3-20261209.log": "990765aa5e86a7c952ed9885bc37a07c993760c70984e9621532d9d0e441f7a4",
+    "resources/control-first-inventory-20261209-state.json": "e6b631f98aa217ced015a1dd5e131778378bf230c555647981b9b3f053079ac4",
+    "resources/control-first-inventory-20261209.log": "4d499b791f3bd27a0dc248c9b6fbdb5d825ad5a841d23d2f1c8f618f383a216d",
+    "resources/control-first-literature-checks-20261209-state.json": "19e29ee1890ebf7ebaf73f8783a7c3ea28fa91418abb36d83e088dcd8e08f651",
+    "resources/control-first-literature-checks-20261209.log": "721d300fd2c315396594fceb67d6b88dfdd558fa6b267db2fca4973a2e8490fb",
+    "resources/control-first-package-20261209-state.json": "b0766ff786eae13f6e5e5f1d7ff307d353cead0864394e0f8519159b6e0258d7",
+    "resources/control-first-package-20261209.log": "3073dfde320aec0b710e4ccb0bf3bb23d70737839fe0d147f6dc589140a1284b",
+    "resources/control-first-pilot-20261209-state.json": "71390dad0c7d6efab9001e485cf738de75cc6f8e4ee1a04bb2600687a9cc3720",
+    "resources/control-first-pilot-20261209.log": "4d339faabe034f4d596fa22cc190819328b4986b9e63f7f70ed686a404e1bcfe",
+    "resources/control-first-pilot-r2-20261209-state.json": "33c9a912797b246bd1ff4993dd6577116a0be176793f13e3bf90d1761eb97abe",
+    "resources/control-first-pilot-r2-20261209.log": "61bae19f4ed8f33466a623df1e5e7c689c949123690e52f0148ff3b74aad32e2",
+    "resources/control-first-source-check-20261209-state.json": "69fcf03a74a637cabf46b869bc68cd9fda0107988c1c22253de1442b2759d35a",
+    "resources/control-first-source-check-20261209.log": "d8741f12f46a768c400dda9caf8021c5a760c39e855387b2176bf28f148e9165",
+    "sources/1fe05a4dcddc7b1f0932cb01dbf94a5ac0d4befb1b6217bad4f1e5f0cad9bd7d.py": "1fe05a4dcddc7b1f0932cb01dbf94a5ac0d4befb1b6217bad4f1e5f0cad9bd7d",
+    "sources/3e5bd44520f75c2e93ac3171cb55dd586d9d0eaa21d32e85d17aa4cb64cd5b55.py": "3e5bd44520f75c2e93ac3171cb55dd586d9d0eaa21d32e85d17aa4cb64cd5b55",
+    "sources/6ad23e40930db8932c3ad7efa0ea756939eaa44c422078cbfd42a3e9bbd679f7.py": "6ad23e40930db8932c3ad7efa0ea756939eaa44c422078cbfd42a3e9bbd679f7",
+    "sources/776f5c8132dc573b63ebc9b781514477d9edb08e5424bf9264dff96a1d56d682.py": "776f5c8132dc573b63ebc9b781514477d9edb08e5424bf9264dff96a1d56d682",
+    "sources/audit_control_first_projection.py": "bc9aca3b69182a1b23a08def6eb6b7e88ed9894fe8e6a3684183288dc651fc21",
+    "sources/control-first-inventory-20261209.py": "e859d530c55a75e65800a681cb11203148e63a7beda93f40e77be43509f62c05",
+    "sources/control-first-source-check-20261209.py": "975ee5985d4b2fa9cb697b055d01eda2c66b927baca1ef89f064d95e4017414a"
+  },
+  "sources": {
+    "initial": {
+      "control_first_projection.py": "sources/3e5bd44520f75c2e93ac3171cb55dd586d9d0eaa21d32e85d17aa4cb64cd5b55.py",
+      "probe_control_first_projection.py": "sources/6ad23e40930db8932c3ad7efa0ea756939eaa44c422078cbfd42a3e9bbd679f7.py"
+    },
+    "prepared": {
+      "control_first_projection.py": "sources/1fe05a4dcddc7b1f0932cb01dbf94a5ac0d4befb1b6217bad4f1e5f0cad9bd7d.py",
+      "probe_control_first_projection.py": "sources/776f5c8132dc573b63ebc9b781514477d9edb08e5424bf9264dff96a1d56d682.py"
+    }
+  },
+  "source_public_revisions": {
+    "6ac9bfb59": "fd3555d84cdab82741145e0569ee627f7c26bff1",
+    "ad00c00b2": "3e9f152d1d8b508d73188d57d7bd08a0a6c84d5f",
+    "42b825654": "9d8ea4d05c551561faff80007cdc6d46980a6392",
+    "162d2fed7": "cad8991c7b07732fbfee8e080cf79e0be07173f1"
+  },
+  "audit_source": "sources/audit_control_first_projection.py"
+}
