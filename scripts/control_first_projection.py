@@ -123,17 +123,28 @@ def scan_error_envelope(content_error, controls):
     return output
 
 
-def projection_error_envelope(source, encoded, weight, encoded_weight, heads, width):
-    """Prepared spectral norms and current row norms; no receiving GEMM."""
-    source_error = np.linalg.norm(source - encoded, axis=1)
-    encoded_norm = np.linalg.norm(encoded, axis=1)
+@dataclass(frozen=True)
+class ProjectionSummary:
+    weight_norm: tuple[float, ...]
+    residual_norm: tuple[float, ...]
+
+
+def prepare_projection_summary(weight, encoded_weight, heads, width):
+    """Weight-only preparation; SVD cost/storage are not runtime controller work."""
     weight_norm, residual_norm = [], []
     for head in range(heads):
         columns = slice(head * width, (head + 1) * width)
         weight_norm.append(np.linalg.norm(weight[:, columns], ord=2))
         residual_norm.append(np.linalg.norm((weight - encoded_weight)[:, columns], ord=2))
-    return (source_error[:, None] * np.asarray(weight_norm)
-            + encoded_norm[:, None] * np.asarray(residual_norm))
+    return ProjectionSummary(tuple(weight_norm), tuple(residual_norm))
+
+
+def projection_error_envelope(source, encoded, summary):
+    """Current row statistics and immutable scalar summaries; no weight access."""
+    source_error = np.linalg.norm(source - encoded, axis=1)
+    encoded_norm = np.linalg.norm(encoded, axis=1)
+    return (source_error[:, None] * np.asarray(summary.weight_norm)
+            + encoded_norm[:, None] * np.asarray(summary.residual_norm))
 
 
 def content_error_envelope(projected_error, kernel, heads, width):
