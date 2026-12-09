@@ -1,5 +1,12 @@
 # DC-AE decoder in SANA-Sprint0.6B
 
+[Exact local-scale controls](../../reports/2026-12-09-exact-local-scales.md)
+find no exact INT8 merging of distinct active source scales in the saved
+convolution queries. A historical nine-bit POT-compatible codec remains
+cheaper than the eleven-bit arbitrary-scale window, with 2.21 times its
+source reconstruction SSE here. These are different numerical contracts;
+neither source SSE nor partition counts establish task quality or energy.
+
 [Lane-composed filters](../../reports/2026-12-09-lane-composed-filters.md)
 save only 96 further products for single-row cohorts and none for the larger
 tested cohorts under common-fine-grid alignment. Explicit weight rebuilding
