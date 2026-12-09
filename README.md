@@ -138,3 +138,5 @@ Branch deletion does not delete published reports or these source anchors.
 [Live residue-range screen](reports/2026-12-09-residue-winograd-range.md) compares exact residue/F2 choices, current-input admission and paid weight-bank payload on saved decoder inputs.
 
 [Residue weight-service gate](reports/2026-12-09-residue-weight-service.md) checks compact kernels, exact integer inverse reduction and explicit vector-ALU capacity against saved admission masks.
+
+[Late-query BF16 storage](reports/2026-12-09-bf16-query-storage.md) compares exact admitted integer queries, indexed small-tail refinement and optimistic lossless controls on frozen activations; logical bytes remain separate from hardware energy.
