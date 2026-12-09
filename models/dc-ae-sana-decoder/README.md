@@ -1,5 +1,12 @@
 # DC-AE decoder in SANA-Sprint0.6B
 
+[One-mixed-source filtering](../../reports/2026-12-09-single-mix-filters.md)
+reuses 48 frozen operators from 24 decoder layers and two native input sets.
+The added five-product realization saves 3,817 N128-weighted vectors,
+0.863–0.865% beyond the specified strong menus, before guard/bank costs.
+All row decisions and failures are preserved. No new model trajectory or
+energy improvement is established; this is a small retained component.
+
 [Current activation precision curve](../../reports/2026-12-08-current-activation-precision-curve.md)
 keeps prepared W8 and FP16 state fixed in 24 ordinary convolutions on the saved
 128 px crop. Pixel PSNR is 49.94/50.05 dB for original/stronger A8, 41.33 dB for

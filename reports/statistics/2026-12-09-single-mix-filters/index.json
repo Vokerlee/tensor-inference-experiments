@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "results/single-mix-sana-public-20261209/report.json",
+      "archive": "results/single-mix-sana-public-20261209/report.json.gz",
+      "archive_sha256": "9fe2ee1c36eefd9c91c332799c25fcd89a6b67d400e3ec714d44f9dc4e4b4613",
+      "archive_bytes": 10114,
+      "source_sha256": "dc9b6b8e7210bcbd62d3b03c32c098ada78e329158714ffbfbc0e7818651a351",
+      "payload_sha256": "dc9b6b8e7210bcbd62d3b03c32c098ada78e329158714ffbfbc0e7818651a351",
+      "source_bytes": 69140,
+      "payload_bytes": 69140,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "64e8261e33a71fa367550d96177271a7461f2ea0",
+        "dirty": false
+      },
+      "source_format": "json"
+    },
+    {
+      "source": "results/single-mix-wan-public-20261209/report.json",
+      "archive": "results/single-mix-wan-public-20261209/report.json.gz",
+      "archive_sha256": "11c81ae5307b8f62bedc771fa9e979331d8f1bfc7b6b1103708d58657578db53",
+      "archive_bytes": 24204,
+      "source_sha256": "324dfd2a13b0c81d8d3b380b28d0695dc8221e776acb40037a84e45c68b6a124",
+      "payload_sha256": "324dfd2a13b0c81d8d3b380b28d0695dc8221e776acb40037a84e45c68b6a124",
+      "source_bytes": 214473,
+      "payload_bytes": 214473,
+      "normalized_fields": [],
+      "experiments": {
+        "commit": "64e8261e33a71fa367550d96177271a7461f2ea0",
+        "dirty": false
+      },
+      "source_format": "json"
+    }
+  ],
+  "limitations": [
+    "Archiving preserves recorded evidence; it does not verify scientific validity or source cleanliness",
+    "Missing/dirty source metadata and preliminary runs remain as recorded",
+    "Only listed machine-local path fields are normalized; scientific numerical values are unchanged",
+    "Checkpoints, generated images and numerical output arrays are separate from these JSON statistics"
+  ]
+}

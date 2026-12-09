@@ -1,0 +1,503 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "conv_in",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator000.npz",
+      "arrays_sha256": "496a41d7e079350c6b90c83e5fae4650f231f812fdf6ba6ee0ae04a3ad3b2103",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 1024
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.4.0.conv",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator001.npz",
+      "arrays_sha256": "a89011362a331370d985d3dd6a7d24c137056d97d411eedbfcfa9378c11de98e",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 1024
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.3.0.conv",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator002.npz",
+      "arrays_sha256": "b19add0072d945feac8de4eb5ad56612f969b03ce2fce324b45ce258c07bc935",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 512
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.2.0.conv",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator003.npz",
+      "arrays_sha256": "10ce78de8b85bb28c342399123c260b31bac9ce3735ac3fb64559ec20fa6324d",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 512
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.2.1.conv1",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator004.npz",
+      "arrays_sha256": "57de166556b1e9beea423cbdbe01cbfbf91217f10fda194156376bc72344cfce",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 512
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.2.1.conv2",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator005.npz",
+      "arrays_sha256": "63aa4ee339e59fd6d31d95b854b18f1403477cf36f0326fa88706ddfbf188449",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 512
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.2.2.conv1",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator006.npz",
+      "arrays_sha256": "7effb593826ed0aade30e24f1e9883cd14be408032c50cb4f0694c7efccdc5c7",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 512
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.2.2.conv2",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator007.npz",
+      "arrays_sha256": "3bab58bed416c2ca9baad788730744972f2988a34ae67351a1beed7339db2f7f",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 512
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.2.3.conv1",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator008.npz",
+      "arrays_sha256": "e0620351484f7612a0ac706d3b2f575aa890bfbd9d0f94c390b703abed132e16",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 512
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.2.3.conv2",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator009.npz",
+      "arrays_sha256": "0174cd206d4202c58d718b236805e60794994ddd3fcdcbdc9140f718393b0282",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 512
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.1.0.conv",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator010.npz",
+      "arrays_sha256": "e01f87e73f84009a1ca1b503da8fe908a989e5bdfc9a8020e0fbcef3f543de51",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 256
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.1.1.conv1",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator011.npz",
+      "arrays_sha256": "cbf29555412dff14bdf35b844ea6649394c1086bd24b781475e7b5cbd7d53fec",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 256
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.1.1.conv2",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator012.npz",
+      "arrays_sha256": "bb152f084187f86be4fba81ed64acddc37d42cca170c6f0fb3b7d4458aca337c",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 256
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.1.2.conv1",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator013.npz",
+      "arrays_sha256": "7e68f09dc0ae360acf5409caa600169fbf9858a62ce0ee97f01710f02102430e",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 256
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.1.2.conv2",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator014.npz",
+      "arrays_sha256": "8b232530fab51deebceb482cabe8e8b9ff191ba3e2dd0770f837f13c4cc874c0",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 256
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.1.3.conv1",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator015.npz",
+      "arrays_sha256": "e20edee6f7f5de585605dc67b5597fdd24b1675824227791782a67c21e046a1e",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 256
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.1.3.conv2",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator016.npz",
+      "arrays_sha256": "636ae27f3cec6dd10c7b307dc301bb35d064c873c39b1aee5a7942e030174bb7",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 256
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.0.0.conv",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator017.npz",
+      "arrays_sha256": "7337b34d37ebce373804373e93eb1336587455142d872920e5205d0e1e04c443",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 128
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.0.1.conv1",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator018.npz",
+      "arrays_sha256": "9001e33f009d848e3876788125bfeedfa58b5341cfced10bd68cc1e8dd9f0807",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 128
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.0.1.conv2",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator019.npz",
+      "arrays_sha256": "c0c1977f0d4d8c7906405dbe567c2b84b55634d1fa3038abe10e9b0ae109c8a3",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 128
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.0.2.conv1",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator020.npz",
+      "arrays_sha256": "d0d48807522dcc86aa128c8b6623e7e5e625b66cebcceb3797929e4354618caf",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 128
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.0.2.conv2",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator021.npz",
+      "arrays_sha256": "c923abf9601785ee4abdb21a9118d72915d966ecbb1e925ef3dde0c87b6d9f68",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 128
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.0.3.conv1",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator022.npz",
+      "arrays_sha256": "06a992ce1a6604dd994c4e4eb4e8bb2dad6c02a48e8619262d8b5ab474830907",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 128
+    },
+    {
+      "capture": "sana-discovery-common-winograd-observer-20261202",
+      "capture_index": 0,
+      "layer": "up_blocks.0.3.conv2",
+      "arrays": "results/sana-discovery-common-winograd-observer-20261202/operator023.npz",
+      "arrays_sha256": "8044592b19c133adbb593ce200c2c51a809d5517bbe12527569816cd5f583c0a",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 128
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "conv_in",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator000.npz",
+      "arrays_sha256": "0b1fa13afebeb93c6a5a66609bf458bc5f14ec00fd0635f154c8d8f1bf35088c",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 1024
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.4.0.conv",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator001.npz",
+      "arrays_sha256": "06234b46367252b9203662d26855ecd620daddd31df1751873384e173aca7cd3",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 1024
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.3.0.conv",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator002.npz",
+      "arrays_sha256": "3579244d5895401c9ef2e192f023556e622a091edd5d35a63c6e8fb78eda88ac",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 512
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.2.0.conv",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator003.npz",
+      "arrays_sha256": "318e0e5525ebd075f0dc68edf8c8a04df7c48eb2aeaf3111fdabc6f9bb9cbeb2",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 512
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.2.1.conv1",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator004.npz",
+      "arrays_sha256": "d74bd1966913e0a0a2dbe8781cadfba0c477a1705aea9d35ef3572ff23befa72",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 512
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.2.1.conv2",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator005.npz",
+      "arrays_sha256": "c7d3df7df8c2c01e5339474fc0d250f0888e2065f48c66c6cc27db74d1eb650f",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 512
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.2.2.conv1",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator006.npz",
+      "arrays_sha256": "4dc46ee2f0393b56d6f8dca9b09cd3e03c97c9bf23fcf2f271dd2a5c55b25b9d",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 512
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.2.2.conv2",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator007.npz",
+      "arrays_sha256": "293b91554864351fce8892c5d2099d71021e485b596f208ff16ff24d5a968dc7",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 512
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.2.3.conv1",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator008.npz",
+      "arrays_sha256": "980e43c2ed834c2a1b24b4d6b0d530235fec225ca4d91a2769d950bb4178f55d",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 512
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.2.3.conv2",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator009.npz",
+      "arrays_sha256": "6c914526e4b9f4c7740b0ad65e61383e48820b4ca9bae99fd152ad538823ed72",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 512
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.1.0.conv",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator010.npz",
+      "arrays_sha256": "02062f75036c5d44f28b1c105995bcc597f34fdd53c6fc2e967b57fccfee8214",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 256
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.1.1.conv1",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator011.npz",
+      "arrays_sha256": "8f4705fcab9079985ab29983fbd523cc4a62171955dd348ff092a906cf276686",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 256
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.1.1.conv2",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator012.npz",
+      "arrays_sha256": "92aa73e313e6a9fc6a9018e4dd3683132ee5c971efc7b2dac9c5fd24b7e42f64",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 256
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.1.2.conv1",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator013.npz",
+      "arrays_sha256": "fe7c092aeaa224e7a826a7e0ea03ea51231b33a95d36ea9a2e3f49077169fec0",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 256
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.1.2.conv2",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator014.npz",
+      "arrays_sha256": "8e5096842fad179bbbeb859bfcce7b1187c80d4691aa55882528e1d7d8da8beb",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 256
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.1.3.conv1",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator015.npz",
+      "arrays_sha256": "be0e23990469c82a53c6ef272f243778ce1ada0d0211e4c838399f241645376e",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 256
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.1.3.conv2",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator016.npz",
+      "arrays_sha256": "9332eab79ba90951a168c3e5dc5aeb1b528ca6d30a34beca22f363372ba7f63d",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 256
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.0.0.conv",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator017.npz",
+      "arrays_sha256": "ab7130c9514487c91d0f78182f72009520c85a47aab3d9ca2497c581d357acc8",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 128
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.0.1.conv1",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator018.npz",
+      "arrays_sha256": "9fd1302b0a25f6f1b37ff2e426f199cc3861e586bd78490c9d03cddfe7e6899d",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 128
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.0.1.conv2",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator019.npz",
+      "arrays_sha256": "2156b9efc6b5a23d200caef5a0689af19b430597034e8f6da2671f74817e5706",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 128
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.0.2.conv1",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator020.npz",
+      "arrays_sha256": "6b6fc297b8d979eecaf2d66397a2b20e84ebf192874def5a705d9a699470bf88",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 128
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.0.2.conv2",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator021.npz",
+      "arrays_sha256": "05638f6d43f7b89f75e30d619e241703c1edf3a347db077818537b4978b12d0a",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 128
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.0.3.conv1",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator022.npz",
+      "arrays_sha256": "504a802d9dee193dfbbd20fd7f2cf4b9f3288e6d8a706d48a16436116e272bb8",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 128
+    },
+    {
+      "capture": "sana-followup-common-winograd-observer-20261202",
+      "capture_index": 1,
+      "layer": "up_blocks.0.3.conv2",
+      "arrays": "results/sana-followup-common-winograd-observer-20261202/operator023.npz",
+      "arrays_sha256": "75e4db98041fed7b87762f1a7e7ff086c7c03762dcd5e7f3ddd06cbc98c6e84b",
+      "array_key": "patches",
+      "layout": "spatial6",
+      "output_channels": 128
+    }
+  ],
+  "provenance": [
+    {
+      "report": "results/sana-discovery-common-winograd-observer-20261202/report.json",
+      "sha256": "38b9e8f3a734eefaeaa67a75a024576dc85bb2ba2bd226bd2ccfc5c2229f1a03",
+      "capture_source": {
+        "commit": "3081900acb3363568ed9e0000c57a33793e687a2",
+        "dirty": false
+      }
+    },
+    {
+      "report": "results/sana-followup-common-winograd-observer-20261202/report.json",
+      "sha256": "43c10890cb5e0e35341c51da8e8c17245a6bd29541eb95c4a502cea746e00ee1",
+      "capture_source": {
+        "commit": "3081900acb3363568ed9e0000c57a33793e687a2",
+        "dirty": false
+      }
+    }
+  ]
+}
