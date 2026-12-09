@@ -1,0 +1,64 @@
+{
+  "capsule_sha256": "ace25cf970be12231c18a3d6ce90e8b20d0fdee318a138465af26e0f5a5c5445",
+  "bytes": 72784,
+  "members": {
+    "runs/initial/report.json": {
+      "bytes": 1197971,
+      "sha256": "f2ea12cad4cc3e129d9752e3862098b4b7c7e2397c67c7374dee23a3dbfddeb6"
+    },
+    "source/initial/audit_spectral_crop_contracts.py": {
+      "bytes": 6660,
+      "sha256": "fbf9e924ce6cf0b798326aaab8306d7ee07951c4788067927ef74a6569f6693b"
+    },
+    "source/initial/experiment_evidence.py": {
+      "bytes": 2200,
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    "runs/guard/report.json": {
+      "bytes": 1198754,
+      "sha256": "bd7886c5fc7642f95f266e16f6cb3036990fe10f0fc28cf705800375b8a5fc51"
+    },
+    "source/guard/audit_spectral_crop_contracts.py": {
+      "bytes": 7842,
+      "sha256": "7f6cd4d91b41df2d4c08922649f1b2e2f5394c4e9eaa2cf077e7b90bb6d12a5f"
+    },
+    "source/guard/experiment_evidence.py": {
+      "bytes": 2200,
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    "resources/spectral-crop-contracts-20261210-state.json": {
+      "bytes": 1094,
+      "sha256": "c5dd308a40547e0dc48de5fe8e9809affd571a22c2403f2002ffb5d9fcc9789f"
+    },
+    "resources/spectral-crop-contracts-20261210.log": {
+      "bytes": 576,
+      "sha256": "58177abb61324e95f79b50d5eac683a49500f2620c6102ed2d57fb6558bc910c"
+    },
+    "resources/spectral-crop-guard-20261210-state.json": {
+      "bytes": 1085,
+      "sha256": "981ebcc804aa7d3561b7a49f12e326e6df2cb4ffd2efe41c4562b8139253db98"
+    },
+    "resources/spectral-crop-guard-20261210.log": {
+      "bytes": 576,
+      "sha256": "3bfc7a51fbd28f3f1707610ad3504da69f01f08bcd7c5b41f160d0bb6053fa3b"
+    }
+  },
+  "runs": {
+    "initial": {
+      "development_revision": "a7e8c14c71d6f1d58831ea956de87557cd6c1576",
+      "public_revision": "a5c1d350e3fc039d970648ad5df09883e3d419c8",
+      "sources": {
+        "audit_spectral_crop_contracts.py": "fbf9e924ce6cf0b798326aaab8306d7ee07951c4788067927ef74a6569f6693b",
+        "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+      }
+    },
+    "guard": {
+      "development_revision": "cc1469598b4a61f9b00e4e4088a2d45cdf330f92",
+      "public_revision": "34fa53bf580e27dcfc6a43a1e09da66ca10f9db1",
+      "sources": {
+        "audit_spectral_crop_contracts.py": "7f6cd4d91b41df2d4c08922649f1b2e2f5394c4e9eaa2cf077e7b90bb6d12a5f",
+        "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+      }
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "portable_verifier_sha256": "e93777ee5e35e01e9a3c7fb6de6a6f64361dd588f2ce7f8091d779f51f37dad2",
+  "result": {
+    "status": "complete",
+    "fixtures": 2048,
+    "decisions": 8192,
+    "guards": [
+      {
+        "relative_budget": "1/100",
+        "admissions": 622,
+        "admitted_inexact": 0,
+        "actually_feasible_inexact": 114,
+        "invalid_full_norm_admissions": 0
+      },
+      {
+        "relative_budget": "1/10",
+        "admissions": 622,
+        "admitted_inexact": 0,
+        "actually_feasible_inexact": 114,
+        "invalid_full_norm_admissions": 0
+      },
+      {
+        "relative_budget": "1/2",
+        "admissions": 622,
+        "admitted_inexact": 0,
+        "actually_feasible_inexact": 822,
+        "invalid_full_norm_admissions": 72
+      },
+      {
+        "relative_budget": "9/10",
+        "admissions": 622,
+        "admitted_inexact": 0,
+        "actually_feasible_inexact": 922,
+        "invalid_full_norm_admissions": 200
+      }
+    ],
+    "producer_free": true,
+    "exact_fraction_arithmetic": true
+  },
+  "state": {
+    "memory_high_bytes": 2684354560,
+    "status": "complete",
+    "started": 1796856974.7262433,
+    "command": [
+      "systemd-run",
+      "--user",
+      "--quiet",
+      "--scope",
+      "--unit=phd-spectral-crop-independent-audit-r2-20261210",
+      "-p",
+      "MemoryMax=3G",
+      "-p",
+      "MemoryHigh=2560M",
+      "-p",
+      "MemorySwapMax=0",
+      "-p",
+      "CPUQuota=200%",
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "OMP_NUM_THREADS=1",
+      "HF_HUB_OFFLINE=1",
+      "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/bin/python",
+      "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/bounded-cache-profile.py",
+      "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/reports/statistics/2026-12-10-spectral-crop/audit.py"
+    ],
+    "host_minimum": 5334122496,
+    "exit_code": 0,
+    "finished": 1796856975.154139
+  },
+  "resource_profiles": [
+    {
+      "phase": "before",
+      "status": [
+        "VmHWM:\t   13056 kB",
+        "VmRSS:\t   13056 kB"
+      ],
+      "memory_max": "3221225472",
+      "memory_high": "2684354560",
+      "memory_peak": "7110656",
+      "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+    },
+    {
+      "phase": "after",
+      "status": [
+        "VmHWM:\t   29592 kB",
+        "VmRSS:\t   24516 kB"
+      ],
+      "memory_max": "3221225472",
+      "memory_high": "2684354560",
+      "memory_peak": "19939328",
+      "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+    }
+  ],
+  "failed_report_receipt": {
+    "state": {
+      "memory_high_bytes": 2684354560,
+      "status": "failed",
+      "started": 1796857028.1870492,
+      "command": [
+        "systemd-run",
+        "--user",
+        "--quiet",
+        "--scope",
+        "--unit=phd-spectral-crop-report-check-20261210",
+        "-p",
+        "MemoryMax=3G",
+        "-p",
+        "MemoryHigh=2560M",
+        "-p",
+        "MemorySwapMax=0",
+        "-p",
+        "CPUQuota=200%",
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "HF_HUB_OFFLINE=1",
+        "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/bin/python",
+        "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/bounded-cache-profile.py",
+        "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/check-spectral-crop-report-20261210.py"
+      ],
+      "host_minimum": 5331427328,
+      "exit_code": 1,
+      "finished": 1796857028.3950229
+    },
+    "log": "{\"phase\": \"before\", \"status\": [\"VmHWM:\\t   12544 kB\", \"VmRSS:\\t   12544 kB\"], \"memory_max\": \"3221225472\", \"memory_high\": \"2684354560\", \"memory_peak\": \"6918144\", \"events\": \"low 0\\nhigh 0\\nmax 0\\noom 0\\noom_kill 0\\noom_group_kill 0\\n\"}\n{\"phase\": \"after\", \"status\": [\"VmHWM:\\t   23444 kB\", \"VmRSS:\\t   23084 kB\"], \"memory_max\": \"3221225472\", \"memory_high\": \"2684354560\", \"memory_peak\": \"30875648\", \"events\": \"low 0\\nhigh 0\\nmax 0\\noom 0\\noom_kill 0\\noom_group_kill 0\\n\"}\nTraceback (most recent call last):\n  File \"/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/bounded-cache-profile.py\", line 10, in <module>\n    runpy.run_path(sys.argv[0],run_name='__main__')\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/check-spectral-crop-report-20261210.py\", line 40, in <module>\n    (ops/'spectral-crop-report-checks-20261210.json').write_text(json.dumps(dict(status='complete',report_numbers_checked=True,**result),indent=2)+'\\n')\n                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: dict() got multiple values for keyword argument 'status'\n",
+    "source": "import ast\nimport hashlib\nimport json\nfrom pathlib import Path\nimport subprocess\nimport zipfile\n\nops=Path(__file__).resolve().parent\nroot=ops.parents[1]; exp=root/'code/tensor-inference-experiments'\nfolder=exp/'reports/statistics/2026-12-10-spectral-crop'\njob='spectral-crop-independent-audit-r2-20261210'\nstate=json.loads((ops/(job+'-state.json')).read_text())\nassert state['status']=='complete' and state['exit_code']==0\nlog=(ops/(job+'.log')).read_text()\nprofiles=[json.loads(line) for line in log.splitlines() if line.startswith('{\"phase\":')]\nresult=next(json.loads(line) for line in log.splitlines() if line.startswith('{\"status\":'))\nassert result['decisions']==8192 and result['fixtures']==2048\nassert all(row['admitted_inexact']==0 and row['admissions']==622 for row in result['guards'])\nassert [row['actually_feasible_inexact'] for row in result['guards']]==[114,114,822,922]\nassert [row['invalid_full_norm_admissions'] for row in result['guards']]==[0,0,72,200]\nassert all(int(line.split()[1])==0 for line in profiles[-1]['events'].splitlines())\nassert state['host_minimum']>=4*1024**3\nmanifest=json.loads((folder/'manifest.json').read_text())\nassert manifest['bytes']==72784\nwith zipfile.ZipFile(folder/'evidence.zip') as archive:\n    report=json.loads(archive.read('runs/guard/report.json'))\n    assert report['crop_counterexample']['full_relative_error_squared']=='24321/32513'\n    assert report['crop_counterexample']['valid_relative_error_squared']=='3969'\ntext=(exp/'reports/2026-12-10-spectral-crop-contracts.md').read_text()\nassert '| 1/100 | 622 | 0 | 114 | 0 |' in text\nassert '| 1/10 | 622 | 0 | 114 | 0 |' in text\nassert '| 1/2 | 622 | 0 | 822 | 72 |' in text\nassert '| 9/10 | 622 | 0 | 922 | 200 |' in text\nassert '2026-12-10-spectral-crop-contracts.md' in (exp/'reports/README.md').read_text()\nfor path in [folder/'audit.py',exp/'scripts/audit_spectral_crop_contracts.py']:\n    ast.parse(path.read_text()); assert '\\t' not in path.read_text()\n(folder/'verification.json').write_text(json.dumps(dict(portable_verifier_sha256=hashlib.sha256((folder/'audit.py').read_bytes()).hexdigest(),result=result,state=state,resource_profiles=profiles),indent=2)+'\\n')\nfor repo in [root,exp]:\n    subprocess.run(['git','diff','--check'],cwd=repo,check=True)\n(ops/'spectral-crop-report-checks-20261210.json').write_text(json.dumps(dict(status='complete',report_numbers_checked=True,**result),indent=2)+'\\n')\nprint(json.dumps(dict(status='complete',fixtures=2048,decisions=8192,report_numbers_checked=True)))\n",
+    "diagnosis": "Duplicate status keyword while writing the final private check receipt; all preceding numerical/report assertions passed. No tolerance changed."
+  }
+}
