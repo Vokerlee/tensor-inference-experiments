@@ -1,0 +1,63 @@
+{
+  "portable_verifier_sha256": "a05001c73c59e0dc2238a10e305f1e5c7742459838df5cb66cfed943dfbb3aed",
+  "state": {
+    "memory_high_bytes": 2684354560,
+    "status": "complete",
+    "started": 1796855689.7003279,
+    "command": [
+      "systemd-run",
+      "--user",
+      "--quiet",
+      "--scope",
+      "--unit=phd-sparse-embedding-portable-audit-20261210",
+      "-p",
+      "MemoryMax=3G",
+      "-p",
+      "MemoryHigh=2560M",
+      "-p",
+      "MemorySwapMax=0",
+      "-p",
+      "CPUQuota=200%",
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "OMP_NUM_THREADS=1",
+      "HF_HUB_OFFLINE=1",
+      "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/bin/python",
+      "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/bounded-cache-profile.py",
+      "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/reports/statistics/2026-12-10-sparse-embedding/audit.py"
+    ],
+    "host_minimum": 5345366016,
+    "exit_code": 0,
+    "finished": 1796855694.5395825
+  },
+  "resource_profiles": [
+    {
+      "phase": "before",
+      "status": [
+        "VmHWM:\t   13056 kB",
+        "VmRSS:\t   13056 kB"
+      ],
+      "memory_max": "3221225472",
+      "memory_high": "2684354560",
+      "memory_peak": "7000064",
+      "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+    },
+    {
+      "phase": "after",
+      "status": [
+        "VmHWM:\t  135612 kB",
+        "VmRSS:\t  119108 kB"
+      ],
+      "memory_max": "3221225472",
+      "memory_high": "2684354560",
+      "memory_peak": "123518976",
+      "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+    }
+  ],
+  "stdout": [
+    "{\"status\": \"complete\", \"records\": 1332, \"model_output_words\": 511488, \"metadata_and_real_product_identity_checked\": true, \"existing_t_fdpa_model\": \"Lmax8/F24/raw product exponents/RZ32\", \"model_cache_entries\": 100000}",
+    "{\"status\": \"complete\", \"records\": 323, \"model_output_words\": 124032, \"metadata_and_real_product_identity_checked\": true, \"existing_t_fdpa_model\": \"Lmax8/F24/raw product exponents/RZ32\", \"model_cache_entries\": 14031}",
+    "{\"status\": \"complete\", \"records\": 84, \"model_output_words\": 32256, \"metadata_and_real_product_identity_checked\": true, \"existing_t_fdpa_model\": \"Lmax8/F24/raw product exponents/RZ32\", \"model_cache_entries\": 127}",
+    "{\"status\": \"complete\", \"native_output_words\": 667776, \"all_member_hashes_checked\": true, \"historical_failure_retained\": true}"
+  ]
+}
