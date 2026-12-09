@@ -1,7 +1,8 @@
 #include "ordered_sum_controls.cuh"
+#include "ordered_sum_transpose.cuh"
 #include "prefix_tie_mask.cuh"
 
-void launch_prefix_benchmark(unsigned method, const float* row, const float* column, float* output,
+void launch_prefix_benchmark(unsigned method, const float* row, float* column, float* output,
     unsigned count, cudaStream_t stream)
 {
     unsigned blocks = (count * 32 + 127) / 128;
@@ -20,6 +21,11 @@ void launch_prefix_benchmark(unsigned method, const float* row, const float* col
         break;
     case 4:
         prefix_tie_mask<<<blocks, 128, 0, stream>>>(row, output, count, nullptr);
+        break;
+    case 5:
+        transpose_ordered_input<<<dim3(8, (count + 31) / 32), dim3(32, 8), 0, stream>>>(row, column,
+            count);
+        direct<true><<<(count + 127) / 128, 128, 0, stream>>>(column, output, count);
         break;
     default:
         throw std::runtime_error("invalid benchmark method");
@@ -76,8 +82,8 @@ int main(int argc, char** argv)
         checked(cudaMemcpy(a, row.data(), row.size() * sizeof(unsigned), cudaMemcpyHostToDevice));
         checked(cudaMemcpy(b, column.data(), column.size() * sizeof(unsigned),
             cudaMemcpyHostToDevice));
-        std::array<cudaGraph_t, 5> graphs;
-        std::array<cudaGraphExec_t, 5> executables;
+        std::array<cudaGraph_t, 6> graphs;
+        std::array<cudaGraphExec_t, 6> executables;
         auto verify = [&]() {
             checked(cudaStreamSynchronize(stream));
             checked(cudaMemcpy(actual.data(), output, count * sizeof(unsigned),
@@ -86,7 +92,7 @@ int main(int argc, char** argv)
                 throw std::runtime_error("ordered output mismatch");
             }
         };
-        for (unsigned method = 0; method < 5; ++method) {
+        for (unsigned method = 0; method < 6; ++method) {
             launch_prefix_benchmark(method, a, b, output, count, stream);
             verify();
             saved.write(reinterpret_cast<const char*>(actual.data()),
@@ -102,8 +108,8 @@ int main(int argc, char** argv)
             verify();
         }
         for (unsigned round = 0; round < 7; ++round) {
-            for (unsigned position = 0; position < 5; ++position) {
-                unsigned method = (round + position) % 5;
+            for (unsigned position = 0; position < 6; ++position) {
+                unsigned method = (round + position) % 6;
                 cudaEvent_t begin, end;
                 checked(cudaEventCreate(&begin));
                 checked(cudaEventCreate(&end));
@@ -130,7 +136,7 @@ int main(int argc, char** argv)
             cudaMemcpyDeviceToHost));
         saved.write(reinterpret_cast<const char*>(admissions.data()),
             admissions.size() * sizeof(unsigned));
-        for (unsigned method = 0; method < 5; ++method) {
+        for (unsigned method = 0; method < 6; ++method) {
             checked(cudaGraphExecDestroy(executables[method]));
             checked(cudaGraphDestroy(graphs[method]));
         }
