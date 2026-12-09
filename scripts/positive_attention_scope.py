@@ -77,6 +77,8 @@ def main():
     provenance = source_provenance(ROOT, (Path(__file__).name, "experiment_evidence.py", "array_evidence_audit.py"))
     pipeline, pipeline_hash = load_profile(PIPELINE)
     assert pipeline["checkpoint"]["revision"] == "aa76e7f4f4928f378716b6716a2130fba3caf5b1"
+    pipeline_matrices = pipeline["components"]["denoiser"]["matrix_shapes"]
+    convolution_projection_names = {row["name"] for row in pipeline_matrices if row["kind"] == "Conv2d"}
     records, hashes = [], {PIPELINE: pipeline_hash}
     for relative in PROFILES:
         profile, digest = load_profile(relative)
@@ -86,6 +88,7 @@ def main():
         linears = denoiser["linear_calls"]
         q = [row for row in linears if row["name"].endswith(".attn1.to_q")]
         assert len(q) == 28 and all(row["output_shape"][-1] == 1152 for row in q)
+        assert all(len(row["output_shape"]) == 3 and row["output_shape"][0] == 1 for row in q)
         tokens = prod(q[0]["output_shape"][:-1])
         assert all(prod(row["output_shape"][:-1]) == tokens for row in q)
         # Head metadata is verified in the pinned config, not inferred from width alone.
@@ -93,23 +96,43 @@ def main():
         residual = (denoiser["explicit_matrix_macs"] - sum(row["macs"] for row in linears))
         core = attention_core(tokens, heads, dimension, layers, 128)
         assert core["macs"] == residual
+        conv_projections = [row for row in denoiser["convolution_calls"]
+                            if row["name"] in convolution_projection_names]
+        assert {row["name"] for row in conv_projections} == convolution_projection_names
+        assert all(row["macs"] == prod(row["output_shape"][2:]) * row["output_shape"][0]
+                   * row["input_shape"][1] * row["output_shape"][1] for row in conv_projections)
         rows = []
         for mode, k_tile in (("bf16", 128), ("one_byte", 256)):
             geometry = attention_core(tokens, heads, dimension, layers, k_tile)
             linear_vectors = sum(issues(prod(row["output_shape"][:-1]), row["input_shape"][-1],
                                          row["output_shape"][-1], k_tile) for row in linears)
+            convolution_vectors = sum(issues(prod(row["output_shape"][2:]) * row["output_shape"][0],
+                                              row["input_shape"][1], row["output_shape"][1], k_tile)
+                                      for row in conv_projections)
+            dense_vectors = linear_vectors + convolution_vectors
             if tokens == 1024:
                 pipeline_linears = [row for row in pipeline["components"]["denoiser"]["matrix_shapes"]
                                     if row["kind"] == "Linear"]
                 expected_key = "bf16" if mode == "bf16" else "fp8"
                 assert sum(row["interface"][expected_key]["vector_count"] for row in pipeline_linears) == linear_vectors
+                assert sum(row["interface"][expected_key]["vector_count"] for row in pipeline_matrices) == dense_vectors
             fraction = Fraction(geometry["best_vectors"], geometry["best_vectors"] + linear_vectors)
             # Price ratio required for this core to reach 10% of core+Linear energy,
             # under an explicitly separate per-issued-vector energy abstraction.
             threshold = Fraction(linear_vectors, 9 * geometry["best_vectors"])
-            rows.append(dict(mode=mode, **geometry, linear_vectors=linear_vectors,
-                             core_fraction_of_core_plus_linear_vectors=str(fraction),
-                             core_energy_per_vector_over_linear_for_ten_percent=str(threshold)))
+            dense_fraction = Fraction(geometry["best_vectors"], geometry["best_vectors"] + dense_vectors)
+            dense_threshold = Fraction(dense_vectors, 9 * geometry["best_vectors"])
+            rows.append(dict(
+                mode=mode,
+                **geometry,
+                linear_vectors=linear_vectors,
+                core_fraction_of_core_plus_linear_vectors=str(fraction),
+                core_energy_per_vector_over_linear_for_ten_percent=str(threshold),
+                convolution_projection_vectors=convolution_vectors,
+                dense_projection_vectors=dense_vectors,
+                core_fraction_of_core_plus_dense_vectors=str(dense_fraction),
+                core_energy_per_vector_over_dense_for_ten_percent=str(dense_threshold),
+            ))
         records.append(dict(path=relative, tokens=tokens, heads=heads, dimension=dimension, layers=layers,
                             denoiser_matrix_conv_macs=denoiser["matrix_and_convolution_macs"],
                             core_macs=core["macs"],
@@ -125,7 +148,7 @@ def main():
                       "One recorded denoiser, two sizes; not all linear attention or video models",
                       "Appended denominator row retained; epsilon, division, cast and controller are not priced",
                       "Two orientations only; transposes, tensor layouts, fill/drain, weight programming and ports are not priced",
-                      "Whole-network counts are MACs; issue fraction excludes convolutions, SDPA and all vector work",
+                      "Linear-only fraction excludes all convolutions; expanded dense fraction adds inventoried 1x1 convolutions, still excluding depthwise, SDPA and vector work",
                       "INT8 compute and new packing/fusion modes are proposals; one-byte geometry alone is not equal-quality quantization",
                       "Per-vector energy ratio is a conditional abstraction, not a target-chip measurement",
                   ])
