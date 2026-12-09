@@ -13,7 +13,7 @@ import numpy as np
 from experiment_evidence import source_provenance
 
 ROOT = Path(__file__).resolve().parents[1]
-METHODS = ("direct_rows", "direct_columns", "warp_serial", "packed_tree", "prefix_tie_mask")
+METHODS = ("direct_rows", "direct_columns", "warp_serial", "packed_tree", "prefix_tie_mask", "transpose_columns")
 COUNTS = (144, 1152, 9216)
 
 
@@ -37,11 +37,13 @@ def parse_timing(stdout: str) -> list[dict]:
             values = samples[(count, method)]
             assert sorted(value["round"] for value in values) == list(range(7))
             medians[method] = statistics.median(value["milliseconds"] for value in values)
-        best = min(medians[method] for method in (0, 1, 2))
+        best = min(medians[method] for method in (0, 1, 2, 5))
+        row_input_best = min(medians[method] for method in (0, 2, 5))
         for method, name in enumerate(METHODS):
             records.append({"trajectories": count, "method": name,
                             "median_microseconds": 1000 * medians[method],
                             "ratio_to_best_exact_control": medians[method] / best,
+                            "ratio_to_best_row_input_control": medians[method] / row_input_best,
                             "samples": samples[(count, method)]})
     return records
 
@@ -56,7 +58,7 @@ def main() -> None:
     output.relative_to(ROOT / "results")
     provenance = source_provenance(
         ROOT, (Path(__file__).name, "benchmark_prefix_tie.cu", "ordered_sum_controls.cuh",
-               "prefix_tie_mask.cuh", "experiment_evidence.py", "array_evidence_audit.py"))
+               "prefix_tie_mask.cuh", "ordered_sum_transpose.cuh", "experiment_evidence.py", "array_evidence_audit.py"))
     payload = args.input.read_bytes()
     values = np.fromstring(payload.decode(), dtype=np.uint32, sep=" ")
     assert tuple(values[:2]) == (144, 256) and values.size == 2 + 144 * 256
@@ -88,13 +90,14 @@ def main() -> None:
         stdout = run.stdout.decode()
         assert stdout.splitlines()[-1] == "complete"
         records.extend({"cohort": name, **row} for row in parse_timing(stdout))
-        assert native.stat().st_size == sum(COUNTS) * 6 * 4
-    result = {"status": "complete", **provenance, "records": records,
+        assert native.stat().st_size == sum(COUNTS) * 7 * 4
+    result = {"status": "complete", **provenance, "records": records, "methods": METHODS,
               "original_input_sha256": hashlib.sha256(payload).hexdigest(),
               "compile_command": command,
               "toolchain": subprocess.check_output([str(compiler), "--version"], text=True),
               "device": stdout.splitlines()[0],
-              "limitations": ["Prepared product tape; product generation and host/device layout conversion excluded equally.",
+              "limitations": ["Prepared product tape; product generation and host transfers excluded equally.",
+                              "Prepared-column control excludes conversion; row-input comparison charges the tiled transpose.",
                               "Constructed favorable cohort is not measured neural prevalence.",
                               "Larger batches repeat the same 144 original trajectories.",
                               "Full candidate decode, scan, masks, guards and fallback timed.",
