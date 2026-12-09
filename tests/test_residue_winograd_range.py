@@ -74,3 +74,5 @@ def test_native_panel_selector_never_improves_by_using_reference_outputs():
     assert np.all(result["live_interval_vectors"] <= result["live_symmetric_vectors"])
     assert np.all(result["live_symmetric_vectors"] <= result["static_vectors"])
     assert np.all(result["best_vectors"] <= result["f2_vectors"])
+    assert np.all(result["strong_f2_vectors"] <= result["f2_vectors"])
+    assert np.all(result["strong_best_vectors"] <= result["strong_f2_vectors"])

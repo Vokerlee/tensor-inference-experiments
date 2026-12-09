@@ -27,22 +27,24 @@ from spatial_affine_winograd import recode, split_codes, transform_source, trans
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def f2_control(source, weights):
+def f2_control(source, weights, *, weight_offsets=False):
     """Best source-offset digit F2/direct count on the unchanged A8/W8 codes.
 
     All digit products count; no extra matrix product is used for selection.
     Output correction, transform and bank costs are separately unpriced.
     """
     tiles = windows(source)
-    right = split_codes(transform_weights(weights, factor_endpoints=True))
-    right_count = sum(np.any(v != 0, axis=(1, 2)) for v in right)
+    transformed_right = transform_weights(weights, factor_endpoints=True)
     direct = direct_vectors(tiles)
     best = direct.copy()
-    for mode in ("none", "dc", "planes"):
-        left = split_codes(recode(transform_source(tiles), axis=2, mode=mode).centered)
-        left_count = sum(np.any(v != 0, axis=2) for v in left)
-        candidate = np.sum(left_count * right_count[:, None], axis=0)
-        best = np.minimum(best, candidate)
+    for weight_mode in (("none", "planes") if weight_offsets else ("none",)):
+        right = split_codes(recode(transformed_right, axis=1, mode=weight_mode).centered)
+        right_count = sum(np.any(v != 0, axis=(1, 2)) for v in right)
+        for mode in ("none", "dc", "planes"):
+            left = split_codes(recode(transform_source(tiles), axis=2, mode=mode).centered)
+            left_count = sum(np.any(v != 0, axis=2) for v in left)
+            candidate = np.sum(left_count * right_count[:, None], axis=0)
+            best = np.minimum(best, candidate)
     return best.reshape(len(source), 4).sum(1), direct.reshape(len(source), 4).sum(1)
 
 
@@ -60,13 +62,20 @@ def screen_group(source, weights):
         )
     # Exact modulo conversion is algorithm work, not an available free producer.
     active = np.zeros((len(MODULI), len(source), panels), dtype=np.int16)
+    left_masks, right_masks = [], []
     for j, modulus in enumerate(MODULI):
         left, right = transforms(source, weights, modulus)
         left_active = np.any(left != 0, axis=2)
+        panel_right = []
         for panel, start in enumerate(range(0, len(weights), 128)):
             right_active = np.any(right[:, :, start:start + 128] != 0, axis=(1, 2))
+            panel_right.append(right_active)
             active[j, :, panel] = np.sum(left_active & right_active[:, None], axis=0)
+        left_masks.append(left_active)
+        right_masks.append(np.stack(panel_right, axis=1))
     saved["active_residue_vectors"] = active
+    saved["left_active_masks"] = np.stack(left_masks)
+    saved["right_active_masks"] = np.stack(right_masks)
     for name in counts:
         use = np.arange(len(MODULI))[:, None, None] < saved[name + "_panel_counts"]
         saved[name + "_vectors"] = (active * use).sum(0)
@@ -74,6 +83,18 @@ def screen_group(source, weights):
                        for p in range(0, len(weights), 128)), strict=True)
     saved["f2_vectors"], saved["direct_vectors"] = np.stack(f2, 1), np.stack(direct, 1)
     saved["best_vectors"] = np.minimum(saved["f2_vectors"], saved["live_interval_vectors"])
+    strong = [f2_control(source, weights[p:p + 128], weight_offsets=True)[0]
+              for p in range(0, len(weights), 128)]
+    saved["strong_f2_vectors"] = np.stack(strong, axis=1)
+    saved["strong_best_vectors"] = np.minimum(saved["strong_f2_vectors"], saved["live_interval_vectors"])
+    selected = saved["live_interval_vectors"] < saved["strong_f2_vectors"]
+    program = np.zeros((len(MODULI), 36, panels), dtype=bool)
+    for j in range(len(MODULI)):
+        for panel in range(panels):
+            rows = selected[:, panel] & (saved["live_interval_panel_counts"][:, panel] > j)
+            program[j, :, panel] = np.any(saved["left_active_masks"][j][:, rows], axis=1)
+            program[j, :, panel] &= saved["right_active_masks"][j, :, panel]
+    saved["selected_residue_weight_bank_masks"] = program
 
     # One column and two regions per physical group: correctness witnesses only.
     witness_source, witness_weight = source[:2], weights[:1]
@@ -135,7 +156,9 @@ def main():
                                  source_identity=array_identity(source), weight_identity=array_identity(coefficients),
                                  arrays=name, arrays_sha256=digest(output / name),
                                  vectors={key: int(saved[key + "_vectors"].sum())
-                                          for key in ("direct", "f2", "static", "live_symmetric", "live_interval", "best")},
+                                          for key in ("direct", "f2", "strong_f2", "static", "live_symmetric", "live_interval", "best", "strong_best")},
+                                 new_residue_weight_program_payload_bytes=int(saved["selected_residue_weight_bank_masks"].sum()) * 256 * 128,
+                                 avoided_argument_return_bytes=int((saved["strong_f2_vectors"] - saved["strong_best_vectors"]).sum()) * (256 + 128 * 4),
                                  residue_panel_counts={key: np.bincount(saved[key + "_panel_counts"].ravel(), minlength=5).tolist()
                                                        for key in ("static", "live_symmetric", "live_interval")})
                     report["operators"].append(entry)
