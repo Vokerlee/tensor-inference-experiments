@@ -443,3 +443,18 @@ Even the best additional-hardware service-floor comparison stays below0.935%
 for attention and0.025% for FFN. Frozen SANA's16-row scope and complete SANA's
 1024-row scope have different weight reuse; do not transfer their conditional
 reuse results to the LTX matrices without full layout evidence.
+
+## Late-query source storage — 9 December
+
+The [query-storage study](../../reports/2026-12-09-bf16-query-storage.md) reuses
+the twelve existing attention/FFN operands, with 256 captured rows per call.
+Attention and FFN source distributions again favor different storage tradeoffs.
+At group 32, indexed small-tail storage is 9,509,011 bytes for attention versus
+9,322,832 for the optimistic lossless control, an unfavorable storage result.
+Its coarse reads still use only the 9,043,968-byte base. FFN indexed storage
+is 38,911,766 bytes versus 40,005,427 for the same control.
+
+All admitted source queries and mixed-scale routed queries match their original
+values. This does not evaluate a new clipping policy or modified video output.
+Indexes, optional moments, access reuse and bank alignment must remain separate
+costs; these twelve operands do not establish whole-transformer energy savings.
