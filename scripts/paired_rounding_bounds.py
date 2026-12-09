@@ -7,6 +7,7 @@ quality. Native-vector statistics must not be replaced by scalar match rates.
 
 from fractions import Fraction
 from itertools import product
+from math import prod
 
 import numpy as np
 
@@ -139,3 +140,62 @@ def pair_statistics(source, *, shared):
                 log_common=log_product(common), product_law_upper=upper,
                 scalar_max_match=np.mean(scalar_max, axis=-1),
                 common_scalar_match=np.mean(common, axis=-1))
+
+
+def support_probability_ceiling(source, *, shared):
+    """Offline exact-dyadic aggregation of upward scalar support probabilities.
+
+    Each rounded scalar mass is enlarged by one binary64 successor, then to
+    a multiple of 1/256. Source scaling and grid-gap division are powers of
+    two; the difference in each numerator has one binary64 RNE operation.
+    This covers its rounding error without using 1-minus-rounded-probability
+    for a very small complementary mass. Source values must stay normal after
+    scaling; represented BF16 inputs meet that condition in this experiment.
+
+    Products and ceiling exponents use Python integers. The result is a bound
+    under product marginal laws, not a cheap hardware controller or proof for
+    arbitrary floating-point/flush-to-zero execution. Impossible support has
+    a separate flag; its stored exponent is ignored.
+    """
+    scale = containing_scales(source, shared=shared)
+    lo, hi, _, _ = fp8_brackets(source, scale)
+    positive = fp8_levels()
+    levels = np.concatenate((-positive[1:][::-1], positive))
+    scaled = source / scale
+    assert np.all((scaled == 0) | (np.abs(scaled) >= np.finfo(np.float64).tiny))
+    gap = levels[hi] - levels[lo]
+    mass0 = np.divide(levels[hi] - scaled, gap,
+                      out=np.ones_like(scaled), where=gap > 0)
+    mass1 = np.divide(scaled - levels[lo], gap,
+                      out=np.zeros_like(scaled), where=gap > 0)
+    # Interior endpoints have positive support even if a rounded complementary
+    # probability was indistinguishable from one. Exact values are singletons.
+    support0 = np.ones_like(lo, dtype=bool)
+    support1 = gap > 0
+    ticks = []
+    for branch in (0, 1):
+        other = 1 - branch
+        valid = []
+        for own in (lo, hi):
+            valid.append(((own[branch] == lo[other]) & support0[other])
+                         | ((own[branch] == hi[other]) & support1[other]))
+        lower = np.where(valid[0], mass0[branch], 0)
+        upper = np.where(valid[1] & support1[branch], mass1[branch], 0)
+        full = valid[0] & (valid[1] | ~support1[branch])
+        # A partial intersection contains exactly one supported atom; avoid
+        # adding rounded complementary probabilities in that case.
+        partial = np.maximum(lower, upper)
+        enlarged = np.minimum(256, np.ceil(np.nextafter(partial, np.inf) * 256))
+        possible = (valid[0] & support0[branch]) | (valid[1] & support1[branch])
+        ticks.append(np.where(full, 256, np.where(possible, enlarged, 0)).astype(np.uint16))
+    exponents, impossible = [], []
+    for table in ticks:
+        powers, absent = [], []
+        for row in table.reshape(-1, table.shape[-1]):
+            numerator = prod(map(int, row))
+            absent.append(numerator == 0)
+            powers.append((numerator - 1).bit_length() - 8 * len(row) if numerator else 0)
+        exponents.append(np.asarray(powers, dtype=np.int32).reshape(table.shape[:-1]))
+        impossible.append(np.asarray(absent).reshape(table.shape[:-1]))
+    return dict(dyadic_exponent=np.minimum(*exponents),
+                dyadic_impossible=np.logical_or(*impossible))

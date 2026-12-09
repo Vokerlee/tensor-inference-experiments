@@ -1,6 +1,8 @@
 """Bound exact-vector reuse on existing hash-bound matched LTX source rows."""
 
 import argparse
+from collections import Counter
+from fractions import Fraction
 import hashlib
 import json
 from pathlib import Path
@@ -8,7 +10,7 @@ import subprocess
 
 import numpy as np
 
-from paired_rounding_bounds import pair_statistics
+from paired_rounding_bounds import pair_statistics, support_probability_ceiling
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,7 +28,7 @@ def summarize(stats):
     baseline = 2 * count - int(np.sum(rne))
     support_additional = int(np.sum(possible & misses))
     product_additional = float(np.sum(stats["product_law_upper"][misses]))
-    return dict(paired_vectors=count, rne_hits=int(np.sum(rne)), baseline_issues=baseline,
+    result = dict(paired_vectors=count, rne_hits=int(np.sum(rne)), baseline_issues=baseline,
                 support_possible=int(np.sum(possible)),
                 additional_support_ceiling=support_additional,
                 additional_support_fraction=support_additional / baseline,
@@ -34,6 +36,14 @@ def summarize(stats):
                 additional_product_law_fraction_estimate=product_additional / baseline,
                 scalar_max_match_mean=float(np.mean(stats["scalar_max_match"])),
                 common_scalar_match_mean=float(np.mean(stats["common_scalar_match"])))
+    eligible = misses & ~stats["dyadic_impossible"]
+    histogram = Counter(map(int, stats["dyadic_exponent"][eligible]))
+    exact = sum((Fraction(n, 1 << -power) for power, n in histogram.items()), Fraction(0))
+    result["dyadic_additional_numerator"] = str(exact.numerator)
+    result["dyadic_additional_denominator"] = str(exact.denominator)
+    result["dyadic_additional_fraction"] = float(exact / baseline)
+    result["dyadic_gate_passes_one_percent"] = 100 * exact > baseline
+    return result
 
 
 def run(destination):
@@ -63,6 +73,8 @@ def run(destination):
             payload, summaries = {}, {}
             for mode in ("independent_scales", "shared_scale"):
                 stats = pair_statistics(source, shared=mode == "shared_scale")
+                stats.update(support_probability_ceiling(source, shared=mode == "shared_scale"))
+                assert np.array_equal(stats["dyadic_impossible"], ~stats["support_possible"])
                 summaries[mode] = summarize(stats)
                 payload.update({mode + "_" + key: value for key, value in stats.items()})
             name = f"{capture}-{index:02d}-statistics.npz"
@@ -83,6 +95,12 @@ def run(destination):
         total["additional_product_law_fraction_estimate"] = total["additional_product_law_estimate"] / total["baseline_issues"]
         total["support_only_gate_passes_one_percent"] = (
             100 * total["additional_support_ceiling"] > total["baseline_issues"])
+        exact = sum((Fraction(int(row["dyadic_additional_numerator"]),
+                              int(row["dyadic_additional_denominator"])) for row in rows), Fraction(0))
+        total["dyadic_additional_numerator"] = str(exact.numerator)
+        total["dyadic_additional_denominator"] = str(exact.denominator)
+        total["dyadic_additional_fraction"] = float(exact / total["baseline_issues"])
+        total["dyadic_gate_passes_one_percent"] = 100 * exact > total["baseline_issues"]
         report["totals"][mode] = total
     report["status"] = "complete"
     (destination / "report.json").write_text(json.dumps(report, indent=2) + "\n")
