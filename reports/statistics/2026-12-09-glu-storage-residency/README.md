@@ -4,6 +4,8 @@ This evidence separates a partial-cache trace, an existing-capture error
 diagnostic and a finite-memory geometry control.
 None measures hardware energy or whole-network quality.
 
+See the [interpretation and comparison tables](../../2026-12-09-glu-storage-residency.md).
+
 `evidence.zip`: 195,032 bytes, 26 members; SHA-256
 `342ca775e41edca870cb12ae42cd28450f2ef58d9d57d086b25899eb08dfea56`.
 It preserves reports, audit receipts, executed sources and five resource logs.
