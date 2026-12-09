@@ -1,0 +1,36 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "3b8b09639cbb9c0d62c29d9e249080a5894c52f1b973a354cd00b35008763dc4",
+  "members": {
+    "checks/audit_unary_sharing.py": "0aa258dba93a12e69c391ae4633d6faeddb2c42cb5beb6d0dfbd346d1e536fb9",
+    "data/report.json": "3e57fd86cc5da4ce20da81141c62b22829173578647ad70acd8f45cfe5c625e8",
+    "resources/unary-sharing-audit-20261209-state.json": "30566ea1bd2a9a4dc60bff59e454595e5f3e75e5d0b74731db22e55859051c6b",
+    "resources/unary-sharing-audit-20261209.log": "6683a8c49497075c5858b2a0e6765b01e65da1ab5ada99cf06fe1ae32e3c0802",
+    "resources/unary-sharing-probe-20261209-state.json": "24c2f1e0edac96c2a961b64a33c4e56cf50f6cf6ca7f1989c8843aac10ce2583",
+    "resources/unary-sharing-probe-20261209.log": "85d8d9d26c2ad32d050e4455ef622317bfea29b3599fd56c358ee8e196f5e2fa",
+    "sources/array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+    "sources/experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "sources/probe_unary_sharing.py": "16432f94171c46645c5c35c4e7e0dd5c0e1155a25df7a3da5a61f1b6ce6bf171",
+    "sources/unary_sharing.py": "93e9b6307a2a840a6b3c179d84706d3b4b7096eded32bbbc8fc757b9e6800d41"
+  },
+  "source_versions": {
+    "unary_sharing.py": {
+      "commit": "58d455ba96efc26aba1805a2fb77e2b823a8d577",
+      "sha256": "93e9b6307a2a840a6b3c179d84706d3b4b7096eded32bbbc8fc757b9e6800d41"
+    },
+    "probe_unary_sharing.py": {
+      "commit": "58d455ba96efc26aba1805a2fb77e2b823a8d577",
+      "sha256": "16432f94171c46645c5c35c4e7e0dd5c0e1155a25df7a3da5a61f1b6ce6bf171"
+    },
+    "experiment_evidence.py": {
+      "commit": "58d455ba96efc26aba1805a2fb77e2b823a8d577",
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    "array_evidence_audit.py": {
+      "commit": "58d455ba96efc26aba1805a2fb77e2b823a8d577",
+      "sha256": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e"
+    }
+  },
+  "auditor_commit": "3dd93d678",
+  "scope": "Exact declared finite seed models; no model, PaYN reproduction, timing or energy claim."
+}
