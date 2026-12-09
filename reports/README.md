@@ -138,3 +138,6 @@
 - [Paid panel reuse across source representations](2026-12-08-panel-representations.md): raw coordinate/column caches, producer copy/direct-fill controls and materialized INT8 with explicit logical code-buffer reads; complete signed action tradeoffs.
 - [Bounded short-filter catalogue](2026-12-09-bounded-filter-catalogue.md): exact
   restricted search, complete paired replay and additional source/output costs.
+- [Lane-composed filtering](2026-12-09-lane-composed-filters.md): shared output
+  decoders permit lane-varying exact schemes, but explicit weight rebuilding
+  overwhelms the small saved-source opportunity in the tested implementation.
