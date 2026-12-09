@@ -1,3 +1,7 @@
+- [Progressive Winograd product reuse](2026-12-09-winograd-product-refinement.md):
+  shared-weight reconstruction, quantization counterexample, complete frozen
+  numerical replay and unfavorable paid fallback counts, including failed audits.
+
 - [GLUMBConv storage and stronger RAW schedules](2026-12-09-glu-storage-residency.md):
   partial-cache controls, finite spatial fusion, complete sampled local error
   distributions and explicit unchanged-port/codec limits.

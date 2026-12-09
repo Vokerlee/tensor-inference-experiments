@@ -316,3 +316,15 @@ maximum. These are local offline diagnostics, not generation-quality scores
 or hardware arithmetic certificates. Low-bit storage keeps BF16 matrix geometry
 and fixed FP32 returns; repeated decoding must be paid. All signed errors,
 per-row distributions and unfavorable controls are retained.
+
+## Progressive Winograd reuse — 9 December
+
+The [product-refinement study](../../reports/2026-12-09-winograd-product-refinement.md)
+reuses 48 saved decoder operators / 768 output regions. Common canonical
+weights permit approximate F4-to-F2 product reconstruction, with a favorable
+coefficient-16 corner, but strict reference-based fallback needs more modeled
+K128/N128 vectors than always-F2. A relaxed INT8 point saves only 1328 of
+524,288 vectors before extra costs. This staged route is parked for this scope.
+The corpus also contains a concrete FP64-transform association witness that
+changes an integer code; both initial and explicitly ordered versions and
+the failed audit history are retained. No new network execution or downloads.
