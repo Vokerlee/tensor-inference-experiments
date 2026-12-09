@@ -1,5 +1,19 @@
 # SANA-Sprint0.6B
 
+## Linear-attention core versus projections — 9 December
+
+The [saved geometry comparison](../../reports/2026-12-09-positive-attention-scope.md)
+separates the two context/readout products from dense projections. At 1024 px,
+the core is 0.3888% of recorded denoiser matrix/conv MACs; its padded issue share
+against core plus Linear/dense-1×1 projections is 1.5666% for BF16 and 2.1367%
+for one-byte geometry. The latter is not a measured quantized-quality result.
+
+Head dimension 32 leaves contraction underfill even with one-byte inputs.
+The appended normalization channel participates in both products; transposed
+orientations and their layout costs require separate treatment. Small MAC or
+issue fractions alone do not measure energy. These two shapes of one checkpoint
+do not establish the scope of every linear-attention or video architecture.
+
 ## Weight reuse and small-row conditioning — 9 December
 
 The [saved-geometry screen](../../reports/2026-12-09-weight-reuse-opportunity.md)
