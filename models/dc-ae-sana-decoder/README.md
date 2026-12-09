@@ -1,5 +1,12 @@
 # DC-AE decoder in SANA-Sprint0.6B
 
+[Query-conditioned bitplane reads](../../reports/2026-12-09-query-bitplane-reads.md)
+preserve all 40.3 million frozen queries but save only about 0.5% beyond packed
+eleven-bit reads at 16–64-byte granularity, before paying two endpoint
+conversions per value. POT9 continuation is needed at only 47,149 halfway
+cases. Complete masks and transaction counts are retained; this does not
+establish task quality, energy or a whole-image memory schedule.
+
 [Exact local-scale controls](../../reports/2026-12-09-exact-local-scales.md)
 find no exact INT8 merging of distinct active source scales in the saved
 convolution queries. A historical nine-bit POT-compatible codec remains
