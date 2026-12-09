@@ -1,0 +1,62 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "5340fcb343f96632da7c2e992b95ce45eda52c545bfdc8c530ea712b25d9df71",
+  "members": {
+    "data/initial-audit-failure.json": "a9c6f24a089d3f715a2b8a82ca6a7a0606dce55ef373ba30d8beedc71ac26e67",
+    "data/initial.json": "65b8e2dd1bcb595651ac7f34087100b5630d51525ae5d84731f48357030f782c",
+    "data/ordered-audit.json": "7d5eb2af88ac30a3f5af6836a1f9e1fe99814965e42f8030ef626a602e0fbd82",
+    "data/ordered.json": "cb4fc7d532eadcf7b0a740a1c85fb255ffa2d628f4fd04821fc0e5b2d6553e26",
+    "data/rounding-diagnostic.json": "6efd481b6c92a7fabf87aec147fef47156a681efa6b016f0465c14f7a424d02a",
+    "failure-sources/50e7791ee-audit.py": "ce695e8a8e160ce399d18db9f903ef062cd34faa7bb84ad79d574e83ff285813",
+    "failure-sources/f8e8d4a00-audit.py": "6fa1752cdf7228203724198a2737b0567b6f882cbe7044e5f97c75d5bb6a0755",
+    "resources/refinement-input-inspect-20261209-state.json": "c2af75f4736f1312fb92e62b3808360b44b4db960b750ae61564e17418cd8ef8",
+    "resources/refinement-input-inspect-20261209.log": "eb315f4f64f74ab938b13a9157356c573f1f5a1fa74f6de599d783ee27f63f0d",
+    "resources/refinement-rounding-diagnostic-20261209-state.json": "c725a8a153671537d135a3c51bb71211f3b954cadd0c66e644fe4bb3adbd8d40",
+    "resources/refinement-rounding-diagnostic-20261209.log": "da0836eb5467dca020a9b3b367e4c593c3cb561b7511b7d99364595dc255bc9f",
+    "resources/refinement-source-checks-20261209-state.json": "4ba6acd8e08139e421051b514123ceb09b63ac03e1bbf5a43abcc258049f1d1c",
+    "resources/refinement-source-checks-20261209.log": "1d378d058bbd5918fa67fcb073eefa93c1288cd10e1363b41de5856ff0e88461",
+    "resources/winograd-product-refinement-20261209-state.json": "7899d4a34d9b958e9c9ffb4094931ad7d0d5192f44c7b0a40c0bbbecb270d7b4",
+    "resources/winograd-product-refinement-20261209.log": "17e89d645703dbc37a62cb9352d73c6471bbe4d23a262c1556e68f09d0f53cf6",
+    "resources/winograd-product-refinement-audit-20261209-state.json": "7c1b64f67c4f6b4190fec508952c5bb9c5321ed633a680ff45844646a448818a",
+    "resources/winograd-product-refinement-audit-20261209.log": "3ff33ea8446384dcbc32270943d62254333f11e39a344a68a535dacc4ed400fb",
+    "resources/winograd-product-refinement-audit-diagnostic-20261209-state.json": "0b8c5b018a4281bd0ebfde5936c8ff56b66ba3053cfca7144b7007d4b87dc4b9",
+    "resources/winograd-product-refinement-audit-diagnostic-20261209.log": "6b77c5858f9bf44542645652aa547271c3bec0111f5ebfcbbe4bfa442bda1b64",
+    "resources/winograd-product-refinement-audit-r2-20261209-state.json": "61b2012b41beefdf58c33745d5034869f4b4f9a26a423c80c8336c0a28f168d9",
+    "resources/winograd-product-refinement-audit-r2-20261209.log": "df815df520930798a00997cb36a619afc7b259b044d84138babd957bef49fb51",
+    "resources/winograd-product-refinement-r2-20261209-state.json": "5a1c8900afa256193f15a0630a0e74a81b7f07470af19286e8bf28d60260608c",
+    "resources/winograd-product-refinement-r2-20261209.log": "5e91e4372a5ea44af29708598ea8d198f099d61429f0652932b4580f01e083e3",
+    "sources/26960cb3650e90c2d804b6982a183402c30b2ce33899ef5e9d87f18c0c2318ce/probe_winograd_product_refinement.py": "26960cb3650e90c2d804b6982a183402c30b2ce33899ef5e9d87f18c0c2318ce",
+    "sources/2e3254018baa05319ebaa45fc2da64b644b297ea1271bce2ae266e7aed733efe/audit_winograd_product_refinement.py": "2e3254018baa05319ebaa45fc2da64b644b297ea1271bce2ae266e7aed733efe",
+    "sources/4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e/array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+    "sources/586bf209d1bf06339a02c453f7e5149b3ef3567a5519ffcef1cc91d2b8d7bb43/winograd_product_refinement.py": "586bf209d1bf06339a02c453f7e5149b3ef3567a5519ffcef1cc91d2b8d7bb43",
+    "sources/6c9de97b1548b8265a6b5dde8835eb550428d60c295f716fb1702ad03eb01a40/winograd_product_refinement.py": "6c9de97b1548b8265a6b5dde8835eb550428d60c295f716fb1702ad03eb01a40",
+    "sources/a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be/experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "sources/d398c3820c60c6ad4710befea3686fe61a5b2b976dd668a59b05ed1a1ccd0502/frozen_spatial_inputs.py": "d398c3820c60c6ad4710befea3686fe61a5b2b976dd668a59b05ed1a1ccd0502",
+    "sources/ffaee4e036a96f672ec1e79040f2aedadd931e0d58446c3777356b2d12747d5b/probe_winograd_product_refinement.py": "ffaee4e036a96f672ec1e79040f2aedadd931e0d58446c3777356b2d12747d5b",
+    "sources/rounding-diagnostic.py": "54b6dd804f750d9a7fe2b79bc75693693b73e36effd259fa4129bc2e0b8aac1e"
+  },
+  "sources": {
+    "initial": {
+      "probe_winograd_product_refinement.py": "sources/ffaee4e036a96f672ec1e79040f2aedadd931e0d58446c3777356b2d12747d5b/probe_winograd_product_refinement.py",
+      "winograd_product_refinement.py": "sources/586bf209d1bf06339a02c453f7e5149b3ef3567a5519ffcef1cc91d2b8d7bb43/winograd_product_refinement.py",
+      "frozen_spatial_inputs.py": "sources/d398c3820c60c6ad4710befea3686fe61a5b2b976dd668a59b05ed1a1ccd0502/frozen_spatial_inputs.py",
+      "array_evidence_audit.py": "sources/4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e/array_evidence_audit.py",
+      "experiment_evidence.py": "sources/a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be/experiment_evidence.py"
+    },
+    "ordered": {
+      "probe_winograd_product_refinement.py": "sources/26960cb3650e90c2d804b6982a183402c30b2ce33899ef5e9d87f18c0c2318ce/probe_winograd_product_refinement.py",
+      "winograd_product_refinement.py": "sources/6c9de97b1548b8265a6b5dde8835eb550428d60c295f716fb1702ad03eb01a40/winograd_product_refinement.py",
+      "frozen_spatial_inputs.py": "sources/d398c3820c60c6ad4710befea3686fe61a5b2b976dd668a59b05ed1a1ccd0502/frozen_spatial_inputs.py",
+      "array_evidence_audit.py": "sources/4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e/array_evidence_audit.py",
+      "experiment_evidence.py": "sources/a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be/experiment_evidence.py"
+    },
+    "ordered-audit": {
+      "audit_winograd_product_refinement.py": "sources/2e3254018baa05319ebaa45fc2da64b644b297ea1271bce2ae266e7aed733efe/audit_winograd_product_refinement.py",
+      "frozen_spatial_inputs.py": "sources/d398c3820c60c6ad4710befea3686fe61a5b2b976dd668a59b05ed1a1ccd0502/frozen_spatial_inputs.py",
+      "array_evidence_audit.py": "sources/4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e/array_evidence_audit.py",
+      "experiment_evidence.py": "sources/a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be/experiment_evidence.py"
+    }
+  },
+  "original_models_inputs_or_weights_duplicated": false,
+  "initial_audit": "failed on legitimate transform reassociation; retained; ordered version is a new specified numerical contract"
+}
