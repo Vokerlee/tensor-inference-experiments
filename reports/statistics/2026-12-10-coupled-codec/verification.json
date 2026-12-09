@@ -1,0 +1,138 @@
+{
+  "portable_verifier_sha256": "62eb6186081a1dde14941835003368775259c69b6224f988e4b89ed4328b4e68",
+  "corrected_failures": "unsigned byte counters and original built-in sum; no tolerance changed",
+  "receipts": {
+    "coupled-codec-capsule-20261210": {
+      "state": {
+        "memory_high_bytes": 2684354560,
+        "status": "failed",
+        "started": 1796852556.4339995,
+        "command": [
+          "systemd-run",
+          "--user",
+          "--quiet",
+          "--scope",
+          "--unit=phd-coupled-codec-capsule-20261210",
+          "-p",
+          "MemoryMax=3G",
+          "-p",
+          "MemoryHigh=2560M",
+          "-p",
+          "MemorySwapMax=0",
+          "-p",
+          "CPUQuota=200%",
+          "env",
+          "OPENBLAS_NUM_THREADS=1",
+          "OMP_NUM_THREADS=1",
+          "HF_HUB_OFFLINE=1",
+          "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/bin/python",
+          "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/bounded-cache-profile.py",
+          "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/reports/statistics/2026-12-10-coupled-codec/audit.py"
+        ],
+        "host_minimum": 5362409472,
+        "exit_code": 1,
+        "finished": 1796852556.8674393
+      },
+      "log": "{\"phase\": \"before\", \"status\": [\"VmHWM:\\t   13056 kB\", \"VmRSS:\\t   13056 kB\"], \"memory_max\": \"3221225472\", \"memory_high\": \"2684354560\", \"memory_peak\": \"7004160\", \"events\": \"low 0\\nhigh 0\\nmax 0\\noom 0\\noom_kill 0\\noom_group_kill 0\\n\"}\n{\"phase\": \"after\", \"status\": [\"VmHWM:\\t   62976 kB\", \"VmRSS:\\t   38368 kB\"], \"memory_max\": \"3221225472\", \"memory_high\": \"2684354560\", \"memory_peak\": \"48005120\", \"events\": \"low 0\\nhigh 0\\nmax 0\\noom 0\\noom_kill 0\\noom_group_kill 0\\n\"}\nTraceback (most recent call last):\n  File \"/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/bounded-cache-profile.py\", line 10, in <module>\n    runpy.run_path(sys.argv[0],run_name='__main__')\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/reports/statistics/2026-12-10-coupled-codec/audit.py\", line 79, in <module>\n    audit()\n  File \"/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/reports/statistics/2026-12-10-coupled-codec/audit.py\", line 60, in audit\n    totals[mode][name]['bytes'] += aligned.sum(axis=(1, 2))\nnumpy._core._exceptions._UFuncOutputCastingError: Cannot cast ufunc 'add' output from dtype('float64') to dtype('int64') with casting rule 'same_kind'\n"
+    },
+    "coupled-codec-capsule-r2-20261210": {
+      "state": {
+        "memory_high_bytes": 2684354560,
+        "status": "failed",
+        "started": 1796852571.9013875,
+        "command": [
+          "systemd-run",
+          "--user",
+          "--quiet",
+          "--scope",
+          "--unit=phd-coupled-codec-capsule-r2-20261210",
+          "-p",
+          "MemoryMax=3G",
+          "-p",
+          "MemoryHigh=2560M",
+          "-p",
+          "MemorySwapMax=0",
+          "-p",
+          "CPUQuota=200%",
+          "env",
+          "OPENBLAS_NUM_THREADS=1",
+          "OMP_NUM_THREADS=1",
+          "HF_HUB_OFFLINE=1",
+          "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/bin/python",
+          "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/bounded-cache-profile.py",
+          "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/reports/statistics/2026-12-10-coupled-codec/audit.py"
+        ],
+        "host_minimum": 5362409472,
+        "exit_code": 1,
+        "finished": 1796852572.5957983
+      },
+      "log": "{\"phase\": \"before\", \"status\": [\"VmHWM:\\t   13056 kB\", \"VmRSS:\\t   13056 kB\"], \"memory_max\": \"3221225472\", \"memory_high\": \"2684354560\", \"memory_peak\": \"7012352\", \"events\": \"low 0\\nhigh 0\\nmax 0\\noom 0\\noom_kill 0\\noom_group_kill 0\\n\"}\n{\"phase\": \"after\", \"status\": [\"VmHWM:\\t   62976 kB\", \"VmRSS:\\t   52452 kB\"], \"memory_max\": \"3221225472\", \"memory_high\": \"2684354560\", \"memory_peak\": \"47968256\", \"events\": \"low 0\\nhigh 0\\nmax 0\\noom 0\\noom_kill 0\\noom_group_kill 0\\n\"}\nTraceback (most recent call last):\n  File \"/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/bounded-cache-profile.py\", line 10, in <module>\n    runpy.run_path(sys.argv[0],run_name='__main__')\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/reports/statistics/2026-12-10-coupled-codec/audit.py\", line 79, in <module>\n    audit()\n  File \"/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/reports/statistics/2026-12-10-coupled-codec/audit.py\", line 69, in audit\n    assert total['sse'] == expected['expected_sse']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    "coupled-codec-debug-sums-20261210": {
+      "state": {
+        "memory_high_bytes": 2684354560,
+        "status": "complete",
+        "started": 1796852700.2716117,
+        "command": [
+          "systemd-run",
+          "--user",
+          "--quiet",
+          "--scope",
+          "--unit=phd-coupled-codec-debug-sums-20261210",
+          "-p",
+          "MemoryMax=3G",
+          "-p",
+          "MemoryHigh=2560M",
+          "-p",
+          "MemorySwapMax=0",
+          "-p",
+          "CPUQuota=200%",
+          "env",
+          "OPENBLAS_NUM_THREADS=1",
+          "OMP_NUM_THREADS=1",
+          "HF_HUB_OFFLINE=1",
+          "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/bin/python",
+          "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/bounded-cache-profile.py",
+          "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/debug-coupled-sums-20261210.py"
+        ],
+        "host_minimum": 5361717248,
+        "exit_code": 0,
+        "finished": 1796852700.478086
+      },
+      "log": "{\"phase\": \"before\", \"status\": [\"VmHWM:\\t   13056 kB\", \"VmRSS:\\t   13056 kB\"], \"memory_max\": \"3221225472\", \"memory_high\": \"2684354560\", \"memory_peak\": \"7180288\", \"events\": \"low 0\\nhigh 0\\nmax 0\\noom 0\\noom_kill 0\\noom_group_kill 0\\n\"}\n{\"mode\": \"independent_scales\", \"name\": \"common\", \"pooled\": 48626.16479837923, \"report\": 48626.16479837922, \"delta\": 7.275957614183426e-12}\n{\"mode\": \"shared_scale\", \"name\": \"budget_rne_guard\", \"pooled\": 42058.4215156568, \"report\": 42058.42151565681, \"delta\": -7.275957614183426e-12}\n{\"phase\": \"after\", \"status\": [\"VmHWM:\\t   29696 kB\", \"VmRSS:\\t   29696 kB\"], \"memory_max\": \"3221225472\", \"memory_high\": \"2684354560\", \"memory_peak\": \"40361984\", \"events\": \"low 0\\nhigh 0\\nmax 0\\noom 0\\noom_kill 0\\noom_group_kill 0\\n\"}\n"
+    },
+    "coupled-codec-capsule-r3-20261210": {
+      "state": {
+        "memory_high_bytes": 2684354560,
+        "status": "complete",
+        "started": 1796852727.3540215,
+        "command": [
+          "systemd-run",
+          "--user",
+          "--quiet",
+          "--scope",
+          "--unit=phd-coupled-codec-capsule-r3-20261210",
+          "-p",
+          "MemoryMax=3G",
+          "-p",
+          "MemoryHigh=2560M",
+          "-p",
+          "MemorySwapMax=0",
+          "-p",
+          "CPUQuota=200%",
+          "env",
+          "OPENBLAS_NUM_THREADS=1",
+          "OMP_NUM_THREADS=1",
+          "HF_HUB_OFFLINE=1",
+          "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/bin/python",
+          "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/bounded-cache-profile.py",
+          "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/reports/statistics/2026-12-10-coupled-codec/audit.py"
+        ],
+        "host_minimum": 5361577984,
+        "exit_code": 0,
+        "finished": 1796852730.1232378
+      },
+      "log": "{\"phase\": \"before\", \"status\": [\"VmHWM:\\t   13056 kB\", \"VmRSS:\\t   13056 kB\"], \"memory_max\": \"3221225472\", \"memory_high\": \"2684354560\", \"memory_peak\": \"7041024\", \"events\": \"low 0\\nhigh 0\\nmax 0\\noom 0\\noom_kill 0\\noom_group_kill 0\\n\"}\n{\"status\": \"complete\", \"reconstructed_original_npz\": 12, \"paired_mode_vectors\": 122880, \"members\": 801, \"all_prespecified_gates_fail\": true}\n{\"phase\": \"after\", \"status\": [\"VmHWM:\\t   62464 kB\", \"VmRSS:\\t   51132 kB\"], \"memory_max\": \"3221225472\", \"memory_high\": \"2684354560\", \"memory_peak\": \"81149952\", \"events\": \"low 0\\nhigh 0\\nmax 0\\noom 0\\noom_kill 0\\noom_group_kill 0\\n\"}\n"
+    }
+  }
+}
