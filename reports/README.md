@@ -1,3 +1,5 @@
+- [preserve complete finite precision-decision evidence](2026-12-10-decision-information.md): Complete exact finite-domain replay separates observation limits and error-bound conservatism; all states and policies retained.
+
 - [Paired rounding and native-vector reuse](2026-12-09-paired-rounding-reuse.md):
   scalar accuracy/agreement conflict, matched LTX sources, exact product-law
   ceilings and the distinction between whole-vector reuse and lane compression.
