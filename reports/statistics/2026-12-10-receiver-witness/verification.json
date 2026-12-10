@@ -1,0 +1,69 @@
+{
+  "status": "complete",
+  "auditor_sha256": "788d30dbed4401c414d3e6454af49cf2a4affd92ea28ae3d78c7ac724b7e7186",
+  "manifest_sha256": "93bfa45fb1dd4661ff2c5ab61f2bff44a08386c7d3db8fbf28e441f24d67867f",
+  "guard": {
+    "memory_high_bytes": 2684354560,
+    "status": "complete",
+    "started": 1796862050.6772797,
+    "command": [
+      "systemd-run",
+      "--user",
+      "--quiet",
+      "--scope",
+      "--unit=phd-receiver-witness-portable-20261210",
+      "-p",
+      "MemoryMax=3G",
+      "-p",
+      "MemoryHigh=2560M",
+      "-p",
+      "MemorySwapMax=0",
+      "-p",
+      "CPUQuota=200%",
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "OMP_NUM_THREADS=1",
+      "HF_HUB_OFFLINE=1",
+      "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/bin/python",
+      "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/bounded-cache-profile.py",
+      "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/reports/statistics/2026-12-10-receiver-witness/audit.py"
+    ],
+    "host_minimum": 5358878720,
+    "exit_code": 0,
+    "finished": 1796862050.8807673
+  },
+  "output": [
+    {
+      "phase": "before",
+      "status": [
+        "VmHWM:\t   13056 kB",
+        "VmRSS:\t   13056 kB"
+      ],
+      "memory_max": "3221225472",
+      "memory_high": "2684354560",
+      "memory_peak": "7000064",
+      "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+    },
+    {
+      "status": "complete",
+      "saved_statistics_cases": 20,
+      "rows": {
+        "convnextv2": 256,
+        "sana": 96,
+        "ltx": 1536
+      },
+      "scope": "Saved-statistics consistency only; full Torch replay receipt is retained separately"
+    },
+    {
+      "phase": "after",
+      "status": [
+        "VmHWM:\t   39956 kB",
+        "VmRSS:\t   39956 kB"
+      ],
+      "memory_max": "3221225472",
+      "memory_high": "2684354560",
+      "memory_peak": "23511040",
+      "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+    }
+  ]
+}
