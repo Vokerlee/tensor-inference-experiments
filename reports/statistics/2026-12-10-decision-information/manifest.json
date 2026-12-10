@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "capsule_sha256": "e6b43ff37fabf5a6709c436c37278d1491f7bbe699266cb985dd3c4efe6fc0f4",
+  "capsule_bytes": 119511,
+  "result_directory": "results/decision-information-20261210",
+  "members": {
+    "receipts/decision-information-20261210-state.json": "f02fb64a1f238e40b60d1f925a705e126fa95397a55c8e5cdf1b09c98f4c0261",
+    "receipts/decision-information-20261210.log": "5cb622da2939e6f7317af5e9a3b8d5abfe6a451d2cacf0ac27264b8e935eb822",
+    "receipts/decision-information-independent-20261210-state.json": "98c32f1e90aaebcff77902119640c6a1ecefe5df66329e786c33cdc91c1fb832",
+    "receipts/decision-information-independent-20261210.log": "7c9f37927b769bb6e297511429d4defc0b9aba52775c574b4400bce51deee674",
+    "results/decision-information-20261210/evidence.json.gz": "56912d173ddfdf0eefb90de8fc12faf06ebf068c78e7d1b1722c91f9f5c4b0a9",
+    "results/decision-information-20261210/report.json": "c0a90ab3e55b2e8eefb3c37a24b1638414c75bd6284fbf1b5593db6109cc2b89",
+    "scripts/array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+    "scripts/audit_decision_information.py": "8bf2a2db2b69845452ac2fd12d1b9d012cb17846ecf0c02690bb3ea82faabc60",
+    "scripts/decision_information.py": "90c0caddd154f1329ef9a887d04cb39bc7372d63e221104222d863dd16733622",
+    "scripts/experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "scripts/probe_decision_information.py": "76aeee16e0c1efd6d5fa3f23f2cacaa6a83f867b903c4d282cc4a36831a94545"
+  },
+  "scope": "Finite constructed full replay"
+}
