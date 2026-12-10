@@ -1,0 +1,81 @@
+{
+  "status": "complete",
+  "auditor_sha256": "66371703cc1e59fdfff56026e5eed2f50de34633feebfb2ab208dd284fd90308",
+  "manifest_sha256": "51023b65d94513abba7ac141fac22e9e871e9f7037c28d2270941a512386f943",
+  "guard": {
+    "memory_high_bytes": 2684354560,
+    "status": "complete",
+    "started": 1796862037.6422756,
+    "command": [
+      "systemd-run",
+      "--user",
+      "--quiet",
+      "--scope",
+      "--unit=phd-decision-information-portable-20261210",
+      "-p",
+      "MemoryMax=3G",
+      "-p",
+      "MemoryHigh=2560M",
+      "-p",
+      "MemorySwapMax=0",
+      "-p",
+      "CPUQuota=200%",
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "OMP_NUM_THREADS=1",
+      "HF_HUB_OFFLINE=1",
+      "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/.venv/bin/python",
+      "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/.research-local/autonomous-20261205/bounded-cache-profile.py",
+      "/home/vokerlee/projects/phd-topic/energy-efficient-inference-phd/code/tensor-inference-experiments/reports/statistics/2026-12-10-decision-information/audit.py"
+    ],
+    "host_minimum": 5358886912,
+    "exit_code": 0,
+    "finished": 1796862038.6983507
+  },
+  "output": [
+    {
+      "phase": "before",
+      "status": [
+        "VmHWM:\t   13056 kB",
+        "VmRSS:\t   13056 kB"
+      ],
+      "memory_max": "3221225472",
+      "memory_high": "2684354560",
+      "memory_peak": "7004160",
+      "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+    },
+    {
+      "status": "complete",
+      "independently_replayed_states": 6561,
+      "exact_state_action_pairs": 26244,
+      "curves": [
+        {
+          "budget_units": 1,
+          "information_gap": 6646,
+          "certificate_gap": 0
+        },
+        {
+          "budget_units": 2,
+          "information_gap": 19518,
+          "certificate_gap": 0
+        },
+        {
+          "budget_units": 4,
+          "information_gap": 13456,
+          "certificate_gap": 27742
+        }
+      ]
+    },
+    {
+      "phase": "after",
+      "status": [
+        "VmHWM:\t   19968 kB",
+        "VmRSS:\t   19968 kB"
+      ],
+      "memory_max": "3221225472",
+      "memory_high": "2684354560",
+      "memory_peak": "35061760",
+      "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+    }
+  ]
+}
