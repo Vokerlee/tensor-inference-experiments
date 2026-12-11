@@ -7,6 +7,7 @@ controller, a finite hardware implementation, task accuracy or energy savings.
 import argparse
 from collections import Counter
 from fractions import Fraction
+from hashlib import sha256
 from itertools import product
 import json
 from pathlib import Path
@@ -32,10 +33,15 @@ def main():
     provenance = source_provenance(ROOT, (
         Path(__file__).name, 'quantization_support.py', 'experiment_evidence.py'
     ))
+    snapshot = args.output / 'executed-source'
+    snapshot.mkdir()
+    for name in provenance['source_sha256']:
+        (snapshot / name).write_bytes((ROOT / 'scripts' / name).read_bytes())
     histograms = {name: Counter() for name in (
         'mean_reduction', 'metadata_gap', 'information_gap', 'fourth_metadata_gap'
     )}
     witnesses = {}
+    statistics_hash = sha256()
     cases = improvements = 0
     domain = [Fraction(index, 4) for index in range(5)]
     for coefficients in product((0, 1, 4), repeat=4):
@@ -57,6 +63,14 @@ def main():
             one_table = max(coefficients) * sparse
             assert actual_fourth <= tight_fourth <= two_table <= one_table
             assert one_table <= max(coefficients) ** 2 * total
+            case_record = [
+                list(coefficients), list(map(rational, variance)),
+                *map(rational, (actual, full, sparse, baseline, actual_fourth,
+                                tight_fourth, two_table, one_table)),
+            ]
+            statistics_hash.update(
+                (json.dumps(case_record, separators=(',', ':')) + '\n').encode('utf-8')
+            )
             gaps = dict(mean_reduction=baseline - sparse, metadata_gap=sparse - full,
                         information_gap=full - actual,
                         fourth_metadata_gap=two_table - tight_fourth)
@@ -69,8 +83,15 @@ def main():
             cases += 1
     assert cases == 50625
     report = dict(status='complete', **provenance, scope=__doc__,
+                  source_snapshot_directory='executed-source',
                   coefficients=[0, 1, 4], variances=list(map(rational, domain)), dimension=4,
                   sparse_ranks=[0, 1, 4], cases=cases, strict_improvements=improvements,
+                  per_case_statistics_sha256=statistics_hash.hexdigest(),
+                  per_case_statistics_encoding='compact UTF-8 JSON arrays, LF per case',
+                  per_case_statistics_fields=[
+                      'coefficients', 'variance', 'actual', 'full', 'sparse', 'baseline',
+                      'actual_fourth', 'tight_fourth', 'two_table', 'one_table',
+                  ],
                   histograms={key: dict(sorted(value.items())) for key, value in histograms.items()},
                   witnesses=witnesses)
     (args.output / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
