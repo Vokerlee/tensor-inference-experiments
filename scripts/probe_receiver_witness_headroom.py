@@ -26,6 +26,7 @@ def quantize(values, bits, axis):
     qmax = 2 ** (bits - 1) - 1
     exponent = np.frexp(maximum)[1] - (bits - 1)
     exponent += maximum > np.ldexp(np.full_like(maximum, qmax), exponent)
+    exponent = np.where(maximum == 0, 0, exponent)
     scale = np.where(maximum == 0, 1, np.ldexp(np.ones_like(maximum), exponent))
     codes = np.rint(values / scale).astype(np.int16)
     assert np.abs(codes).max(initial=0) <= qmax
