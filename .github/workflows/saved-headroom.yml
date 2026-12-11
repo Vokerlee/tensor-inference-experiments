@@ -1,0 +1,117 @@
+name: Saved precision headroom
+run-name: Saved precision headroom at ${{ inputs.source_revision || github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/headroom-validation-*
+  workflow_dispatch:
+    inputs:
+      source_revision:
+        description: Complete commit SHA containing the saved-data diagnostic
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: saved-headroom
+  cancel-in-progress: false
+
+jobs:
+  saved-headroom:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      SOURCE_REVISION: ${{ inputs.source_revision || github.sha }}
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Require an immutable source revision
+        run: '[[ "$SOURCE_REVISION" =~ ^[0-9a-f]{40}$ ]]'
+
+      - name: Check out only the diagnostic and existing statistics
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.source_revision || github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /requirements.txt
+            /scripts/saved_headroom_data.py
+            /scripts/saved_headroom_metrics.py
+            /scripts/probe_saved_headroom.py
+            /scripts/audit_saved_headroom.py
+            /scripts/research_log_capsule.py
+            /scripts/experiment_evidence.py
+            /scripts/array_evidence_audit.py
+            /tests/test_saved_headroom_metrics.py
+            /reports/statistics/2026-12-10-conditional-moments/
+            /reports/statistics/2026-12-10-receiver-witness/
+            /deps/tensor-inference-engine
+
+      - name: Set up the recorded Python version
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Install only the required packages from their owning pins
+        run: |
+          engine_revision="$(git ls-tree HEAD deps/tensor-inference-engine | awk '{print $3}')"
+          [[ "$engine_revision" =~ ^[0-9a-f]{40}$ ]]
+          curl --fail --location --retry 2 --max-time 60 \
+            "https://raw.githubusercontent.com/Vokerlee/tensor-inference-engine/$engine_revision/requirements.txt" \
+            --output "$RUNNER_TEMP/engine-requirements.txt"
+          awk '/^(iniconfig|packaging|pluggy|pygments|pytest)==/' \
+            "$RUNNER_TEMP/engine-requirements.txt" > "$RUNNER_TEMP/headroom-requirements.txt"
+          awk '/^numpy==/' requirements.txt >> "$RUNNER_TEMP/headroom-requirements.txt"
+          [[ "$(wc -l < "$RUNNER_TEMP/headroom-requirements.txt")" -eq 6 ]]
+          python -m pip install --no-cache-dir --no-deps --only-binary=:all: \
+            --requirement "$RUNNER_TEMP/headroom-requirements.txt"
+          python --version
+          python -m pip freeze
+          sha256sum "$RUNNER_TEMP/engine-requirements.txt" "$RUNNER_TEMP/headroom-requirements.txt"
+
+      - name: Check independent analytical anchors
+        run: |
+          ulimit -v 1048576
+          ulimit -t 240
+          /usr/bin/time -v timeout 300s python -m pytest -q -p no:cacheprovider \
+            tests/test_saved_headroom_metrics.py
+
+      - name: Produce the full saved-data diagnostic
+        run: |
+          ulimit -v 1048576
+          ulimit -t 240
+          /usr/bin/time -v timeout 300s python scripts/probe_saved_headroom.py \
+            --output results/saved-headroom-ci
+
+      - name: Independently replay the actual decisions
+        run: |
+          ulimit -v 1048576
+          ulimit -t 240
+          /usr/bin/time -v timeout 300s python scripts/audit_saved_headroom.py \
+            results/saved-headroom-ci
+
+      - name: Preserve source identities and the small result in the run log
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/saved_headroom_data.py scripts/saved_headroom_metrics.py \
+            scripts/probe_saved_headroom.py scripts/audit_saved_headroom.py \
+            scripts/research_log_capsule.py scripts/experiment_evidence.py \
+            scripts/array_evidence_audit.py tests/test_saved_headroom_metrics.py
+          ulimit -v 1048576
+          ulimit -t 240
+          /usr/bin/time -v timeout 300s python scripts/research_log_capsule.py \
+            results/saved-headroom-ci
