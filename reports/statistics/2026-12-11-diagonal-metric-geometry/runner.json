@@ -1,0 +1,54 @@
+{
+  "run_id": 48798447033,
+  "job_id": 150029723320,
+  "attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48798447033",
+  "source_revision": "368a3ca9c3cea6dcd226c8105b154e5968c8ba9f",
+  "snapshot_tag": "snapshot/diagonal-metric-geometry-2026-12-11",
+  "tests_passed": 14,
+  "producer": {
+    "peak_rss_kib": 438136,
+    "wall_seconds": 8.24
+  },
+  "auditor": {
+    "peak_rss_kib": 445248,
+    "wall_seconds": 5.74
+  },
+  "runtime": "CPython3.12.16 on standard public ubuntu24.04 GitHub-hosted runner; single BLAS/OMP thread",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 240,
+    "wall_seconds": 300,
+    "job_minutes": 12
+  },
+  "selected_weight_payload_bytes": 41877504,
+  "local_numerical_execution": false,
+  "local_parameter_download": false,
+  "package_pins": "NumPy from experiments requirements; pytest dependencies from recorded engine gitlink requirements; exact pins in reconstructible log",
+  "no_artifact_or_cache_upload": true,
+  "raw_log_sha256": "c428d8f0f08c32e50fda90792de2bd3f409751e5e026d997a6aadfeb6b2e1b0e",
+  "log_format": "Lossless metadata plus offsets into retained evidence.zip; research_log_archive.py restore reproduces exact original job log",
+  "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
+  "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
+  "source_sha256": {
+    "probe_diagonal_metric_geometry.py": "39ed2cae97498239e255407fe3764ce22f50a4b4ae521f290651277f80a4eb66",
+    "diagonal_metric_geometry.py": "d1b4d9149e9cefdd3e65f2061f3a2def408f06266f49e888ac696a6f5689439c",
+    "diagonal_metric_certificate.py": "2ecabd5bc9b8325863254908316f76a1ec00fa6334d5df7ccf3e46f547f85143",
+    "full_operator_geometry.py": "0fe3f4f2f7b116539c8fde45c19ee1be3d1c3450635fb6171ebbfd009c615b98",
+    "bounded_remote_parameters.py": "75e5a82c8f488b9c41682f080a86ef87418474b23bb8f42268a470ba92d12904",
+    "full_operator_cases.json": "3964360192b2148471b632e89ee4f21dce6309756fe858a9a571387f16a7b9c3",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e"
+  },
+  "workflow_sha256": "c9f38f2ae8c54fd7c895cee1d266a5a59aeb203f95dc62b81efb09f3cc35d0de",
+  "failed_predecessor": {
+    "run_id": 48797923627,
+    "job_id": 150027904243,
+    "source_revision": "b55a493407158ac957fa809f7adefe40da75e45a",
+    "snapshot_tag": "snapshot/diagonal-metric-failed-signed-zero-2026-12-11",
+    "raw_log_sha256": "8b2a71811fffcf858e413ef7c954d220fa7bc3f374d93d92a01698d25a61c4d3",
+    "status": "Tests and producer passed; independent strict reconstructed-weight byte identity failed before any exact witness audit",
+    "resolution": "Preserve RNE negative-zero sign when reconstructing float weights; keep separate integer coefficients. Add regression; do not weaken hash gate.",
+    "result_capsule_emitted": false
+  }
+}
