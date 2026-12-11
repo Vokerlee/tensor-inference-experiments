@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from geometry_priced_admission import log_tail, prices
 from paired_probe_payback import lower_calibration
 from protected_residual_screen import POLICIES, controls, costs, decisions, left_basis
+from probe_bank_preparation import preparation_profiles
 
 
 def test_generic_control_agrees_with_existing_scalar_calibration():
@@ -70,3 +71,34 @@ def test_zero_candidate_norm_never_gets_a_relative_error_admission():
     a = np.zeros((len(POLICIES), 1))
     admitted, _ = decisions(a, a, 0., 64)
     assert not admitted.any()
+
+
+def test_preparation_pays_the_full_output_tile_and_a_trailing_unused_bank():
+    nominal, fresh, pooled, trailing = preparation_profiles((16, 2880, 1152), 1024)
+    assert fresh['preparation_issues'] == 25920
+    assert fresh['preparation_fraction'] > nominal['preparation_fraction']
+    assert pooled['preparation_fraction'] == fresh['preparation_fraction'] / 2
+    assert trailing['preparation_fraction'] == fresh['preparation_fraction']
+    assert trailing['last_unused_banks'] == 1
+    assert pooled['pending_bank_bytes'] == 725760
+    assert pooled['prepared_result_reservation_bytes'] == 1474560
+
+
+def test_packed_independent_sign_banks_retain_their_separate_integer_products():
+    w = np.array([[1, -2, 3], [4, 1, -1]], dtype=np.int64)
+    a = np.array([[1, 1], [-1, 1]], dtype=np.int64)
+    b = np.array([[-1, 1], [1, 1]], dtype=np.int64)
+    packed = w.T @ np.c_[a, b]
+    np.testing.assert_array_equal(packed[:, :2], w.T @ a)
+    np.testing.assert_array_equal(packed[:, 2:], w.T @ b)
+
+
+def test_future_independent_bank_survives_a_small_adaptive_input_witness():
+    signs = np.array([[a, b] for a in (-1, 1) for b in (-1, 1)])
+    reused, fresh = [], []
+    for first in signs:
+        error = np.array([first[1], -first[0]])
+        reused.append((error @ first) ** 2)
+        fresh.extend((error @ second) ** 2 for second in signs)
+    assert not any(reused)
+    assert fresh.count(0) == fresh.count(4) == 8
