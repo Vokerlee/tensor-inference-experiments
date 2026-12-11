@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "cases": 20,
+  "rows": 1888,
+  "spectral_scalar_decisions": 5845248,
+  "report_sha256": "a9747ede8188e444f9a41403e47070c93539cdc41637b9ba5cac3ea6cba6d789",
+  "auditor_sha256": "da53ec4fdfe1504dd02664969799e025abcb6f0bd0aa170a9d1bf972bdc5c7c9",
+  "source_revision": "8dbd2f383ebd3bc55cc24e87bfb2508abc136112",
+  "threshold_slack": 0,
+  "numerical_comparison_rtol": 1e-10,
+  "spectrum_check": "independent SVD consistency; scalar replay uses the recorded spectrum",
+  "raw_neural_products_reconstructed": false,
+  "eigenvalue_enclosures_certified": false,
+  "scope": "saved-statistics numerical diagnostic only, not a neural/native/energy guarantee"
+}
