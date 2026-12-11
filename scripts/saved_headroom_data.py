@@ -39,7 +39,8 @@ class Capsule:
                 raise ValueError("Capsule member set differs from its manifest")
             for name in self.manifest["members"]:
                 self.read(name)
-            self.prefix = self.manifest["result_directory"] + "/"
+            result_directory = self.manifest.get("result_directory")
+            self.prefix = result_directory + "/" if result_directory else ""
             self.report_bytes = self.read(self.prefix + "report.json")
             self.report = json.loads(self.report_bytes)
             if self.report["status"] != "complete" or len(self.report["cases"]) != 20:
@@ -60,10 +61,15 @@ class Capsule:
             raise ValueError(f"Member hash mismatch: {name}")
         return data
 
-    def arrays(self, record: dict, expected: set[str]) -> dict[str, np.ndarray]:
+    def statistics_bytes(self, record: dict) -> bytes:
+        """Return verified case bytes for either historical capsule layout."""
         data = self.read(self.prefix + record["statistics"])
         if sha256(data).hexdigest() != record["statistics_sha256"]:
             raise ValueError("Statistics do not match the recorded case")
+        return data
+
+    def arrays(self, record: dict, expected: set[str]) -> dict[str, np.ndarray]:
+        data = self.statistics_bytes(record)
         with np.load(io.BytesIO(data), allow_pickle=False) as archive:
             if set(archive.files) != expected:
                 raise ValueError("Unexpected statistics field set")
