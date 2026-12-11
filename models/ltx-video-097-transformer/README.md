@@ -4,6 +4,11 @@
 separate Q/K RMSNorm from the first FFN projection/tanh-GELU boundary in the
 installed source. No new numerical or model execution is implied.
 
+[Normalization domains](../../reports/2026-12-11-static-operator-scope.md#normalization-domains-and-sampled-matrix-panels)
+follow the full projection width in the inspected across-head Q/K path.
+The saved attention-output/FFN panels are different operators and do not
+establish error attenuation by Q/K normalization.
+
 [Finite coupling and codec costs](../../reports/2026-12-10-coupled-codec.md)
 reuse the same twelve paired captures without loading weights. A covariance-
 credit FP8 controller saves only0.028–0.053% aligned source-container bytes
