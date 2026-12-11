@@ -1,0 +1,26 @@
+{
+  "capsule_bytes": 116301,
+  "capsule_sha256": "b33a90768e8b38957a9207ca8273e9048bd39b8fed3af4df6f575c8f95a8dda1",
+  "members": {
+    "audit.json": "0d7637ec1fd90b7912b7f63fcb9bb38c2a207db1c77cbbfa02ff747d8ef5e97d",
+    "case00.npz": "4b29ea728f6313d5c00db97479ee5a708ff51c97aa4abb9fee5e77051a0032b6",
+    "case01.npz": "50b264f9633c79b662ff3f9c04f0e8684311cf33144dd15827a826578b0ab58d",
+    "case02.npz": "cb08f447fcefa14b2d7170602fd2ef42a0f22cc9dc291d7c8b29369e3423efd7",
+    "case03.npz": "8af99db06d521d7fb74535fae0ff04e19b1338b626ec764430516262285b14af",
+    "case04.npz": "7a05b85aba0689f895a582972f4f0d40a9bdfa621bb2cb54ee33d323bf387c72",
+    "case05.npz": "d6c94d3532ded1698e3f59358bfe4e4880b8bf92dc323d82b087bbaacca7a437",
+    "case06.npz": "5a72c760fcf4bf7bacf33cd515a4c5cd79dbb46166747ae359c460e5f3871df5",
+    "case07.npz": "b1ead5ed9ceadc67fab94a23cba307304b482b47c1a3658efb6fc57156c0ef80",
+    "report.json": "67ec920661683747b96567b3a306175079ffa13ca6f8e9369c5da0391c58f2ea"
+  },
+  "source_revision": "4e29b51935cc6c1b1c74c8ec7f7117a0b9e05a47",
+  "report_sha256": "67ec920661683747b96567b3a306175079ffa13ca6f8e9369c5da0391c58f2ea",
+  "parent_capsules": {
+    "2026-12-11-full-output-inputs": "a299aaf859d1815cb171db6e3f75cf2ef9929805d1cd0ed5e66b55644fddd3a5",
+    "2026-12-11-norm-probe-sampling": "61ffe417c9429ad516d5e6ebbe4c31ff67fe405b65f501143ac6a00c81f5fd44",
+    "2026-12-11-paired-probe-sampling": "83e05ca806f14b7484f2e50094a7e16da37aa303b1b67404a1ff232d6efb1148",
+    "2026-12-11-exact-residual-observation": "845b9663db8fb4a3c2ab1d4ebeb399204176d51d66ef64b8eeb7f2a3ddedef2e",
+    "2026-12-11-remaining-operator-profiles": "9eca6b36ba98c31ee296a2958c7b8016450ed83fb069160c7846aa4f2bb4cc29"
+  },
+  "scope": "Fixed-count nearest-residual opportunity screen; ordered source Gram and old direct observations; no served/task/energy guarantee"
+}
