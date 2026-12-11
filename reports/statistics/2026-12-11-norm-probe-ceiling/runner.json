@@ -1,0 +1,40 @@
+{
+  "run_id": 48809695641,
+  "job_id": 150069456982,
+  "attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48809695641",
+  "source_revision": "b3905756402ae0f8cb25ecff1699b775d29c7064",
+  "snapshot_tag": "snapshot/norm-probe-ceiling-2026-12-11",
+  "tests_passed": 12,
+  "producer": {
+    "peak_rss_kib": 338176,
+    "wall_seconds": 0.95
+  },
+  "auditor": {
+    "peak_rss_kib": 328920,
+    "wall_seconds": 2.25
+  },
+  "runtime": "CPython3.12.16 on standard public ubuntu24.04 GitHub-hosted runner; single BLAS/OMP thread",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 240,
+    "wall_seconds": 300,
+    "job_minutes": 12
+  },
+  "selected_weight_payload_bytes": 0,
+  "local_numerical_execution": false,
+  "local_parameter_download": false,
+  "package_pins": "NumPy from experiments requirements; pytest dependencies from recorded engine gitlink requirements; exact pins in reconstructible log",
+  "no_artifact_or_cache_upload": true,
+  "raw_log_sha256": "ddb50350cc61615f0e3ecc2162738a6f77e747af05155340c55d6005c51c8b52",
+  "log_format": "Lossless metadata plus offsets into retained evidence.zip; research_log_archive.py restore reproduces exact original log",
+  "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
+  "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
+  "source_sha256": {
+    "scripts/norm_probe_ceiling.py": "f3b029a99e88f20dd99ddfbacd512fbf1a57a7b166f2ccdec21fb1cc4372abc5",
+    "scripts/probe_norm_probe_ceiling.py": "1adeee78edf71af81f53c1c36b6a29156b63166f66be5ed93d73595403fada88",
+    "scripts/audit_norm_probe_ceiling.py": "77cae4373aad4a906f63c350760e065be5256f5f91eb53c58fd3fa2278f373af",
+    "tests/test_norm_probe_ceiling.py": "3a6da7fdf5947e75905e33dbf3fb09714a6157e07c2cfcaed24489aac5c21b8d",
+    ".github/workflows/full-operator-geometry.yml": "bce036439e636ffccbf052f5ec25a5eb6c8d890658c20f7e8ddb35b445ca331d"
+  }
+}
