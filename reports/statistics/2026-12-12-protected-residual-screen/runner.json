@@ -1,0 +1,57 @@
+{
+  "run_id": 48878933128,
+  "job_id": 150315013262,
+  "attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48878933128",
+  "source_revision": "0e244009f582dc29a14cb1f291d47568d24a0213",
+  "snapshot_tag": "snapshot/protected-residual-preparation-2026-12-12",
+  "tests_passed": 10,
+  "tests_warning_count": 0,
+  "producer": {
+    "peak_rss_kib": 70548,
+    "wall_seconds": 0.53
+  },
+  "auditor": {
+    "peak_rss_kib": 78472,
+    "wall_seconds": 0.82
+  },
+  "runtime": "CPython3.12.16 on standard public ubuntu24.04 GitHub-hosted runner; single BLAS/OMP thread",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 240,
+    "wall_seconds": 300,
+    "job_minutes": 12
+  },
+  "downloaded_parameter_bytes": 0,
+  "local_numerical_execution": false,
+  "local_parameter_download": false,
+  "no_artifact_or_cache_upload": true,
+  "package_pins": "NumPy from experiments requirements; pytest dependencies from recorded engine gitlink requirements; exact pins in reconstructible log",
+  "raw_log_sha256": "a5cf4cf25c8e2660a6b02bbc83f8da569c44e9ab086f4f60d5647d05bb20f467",
+  "log_format": "Lossless metadata plus offsets into retained evidence.zip; research_log_archive.py restore reproduces exact original log",
+  "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
+  "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
+  "source_sha256": {
+    "scripts/protected_residual_screen.py": "04df9ed867cff035ce688011c115c9167793c68b3befe7e6b482cd6f61923323",
+    "scripts/probe_protected_residual_screen.py": "d457d87d0e37c464e1368978d0c13f6a88e70ebaad885e856e8d1d2ea23254c7",
+    "scripts/audit_protected_residual_screen.py": "cf8f99bea98902d1bffcfdce71e2b6bfdf75ac6767cdf067803754711aa7f12e",
+    "scripts/probe_bank_preparation.py": "b745e9e9cc459c74cb06371979ec1e331106b9eb306b8042792c16f2438e1a9e",
+    "tests/test_protected_residual_screen.py": "6b3213a5103438f4f84e39823bb8980d0f924a740dde3cc9ab2e88193217823d",
+    ".github/workflows/full-operator-geometry.yml": "e946e6f45e9c95615127ca4e35be53551e65a599bf492464d8c714aae9405824"
+  },
+  "initial_successful_run": {
+    "run_id": 48876159897,
+    "job_id": 150305317560,
+    "source_revision": "6ef464f5fa4755eb0a630a661def5173adedf469",
+    "complete_log": "nominal-control.log.gz",
+    "tests_passed": 7
+  },
+  "column_control_run": {
+    "run_id": 48878434091,
+    "job_id": 150313260025,
+    "source_revision": "38506a942fe28357738e1b0e82f78fb67040703f",
+    "complete_log": "column-control.log.gz"
+  },
+  "checkout_failure_run": 48878275547,
+  "source_identity_scope": "All files byte-matched to immutable tested Git source; five Python source/test hashes also printed in job log"
+}
