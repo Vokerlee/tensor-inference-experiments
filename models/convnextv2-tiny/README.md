@@ -533,3 +533,21 @@ and [evidence](../../reports/statistics/2026-12-06-integer-microscale-vision/REA
 The family is established; no target energy or narrow-core implementation is
 claimed. Later hidden sources differ between policies, so their group-count
 differences alone do not identify a causal quantizer effect.
+## Retained source rows versus original invocation — 11 December 2026
+
+Metadata-only reinspection of the two source archives behind the
+[complete-output input manifest](../../reports/statistics/2026-12-11-full-output-inputs/manifest.json)
+establishes complete source matrices of **784x768** and **9216x768** for
+`stages.1.blocks.0.mlp.fc2`. Their authenticated original reports record source
+shapes `[1,28,28,768]` and `[1,96,96,768]`, with complete output width192.
+The December11 diagnostic capsule selects only128 rows from each. The original
+archives retain the wider sources; no new model run or download is needed to
+recover those particular inputs while the archives remain available.
+
+Report and archive SHA256 values match the committed manifest. The older
+capture's `matrix_shape` ends in128 because it retained a weight/output panel;
+its `full_output_shape` ends in192. Neither dimension should be confused with
+the physical N128 array or a full-model workload law. This new metadata does
+not retroactively turn selected128-row quality measurements into invocation
+measurements, and it does not change the P2 observation-OFF result in the
+current panel/geometry screens.
