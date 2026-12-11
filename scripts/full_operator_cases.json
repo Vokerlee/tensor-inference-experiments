@@ -1,0 +1,273 @@
+{
+  "scope": "Eight prespecified complete linear operators from two previously used pinned model revisions; no activation inputs or final-quality/energy claims",
+  "cases": [
+    {
+      "index": 0,
+      "family": "convnext",
+      "role": "expansion",
+      "source": {
+        "repository": "timm/convnextv2_tiny.fcmae_ft_in22k_in1k",
+        "revision": "b1dd46230e80bf4cc3fa0c3c905db2c3ec53a817",
+        "path": "model.safetensors",
+        "header_bytes": 19702,
+        "header_sha256": "88174838bb8907d33b2d0ed16eeaec7f02125549f011c1b1b583ef6457cb6254",
+        "prefix_hex": "f64c000000000000"
+      },
+      "weight_key": "stages.1.blocks.0.mlp.fc1.weight",
+      "weight": {
+        "dtype": "F32",
+        "shape": [
+          768,
+          192
+        ],
+        "data_offsets": [
+          4083232,
+          4673056
+        ]
+      },
+      "bias_key": "stages.1.blocks.0.mlp.fc1.bias",
+      "bias": {
+        "dtype": "F32",
+        "shape": [
+          768
+        ],
+        "data_offsets": [
+          4080160,
+          4083232
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "family": "convnext",
+      "role": "contraction",
+      "source": {
+        "repository": "timm/convnextv2_tiny.fcmae_ft_in22k_in1k",
+        "revision": "b1dd46230e80bf4cc3fa0c3c905db2c3ec53a817",
+        "path": "model.safetensors",
+        "header_bytes": 19702,
+        "header_sha256": "88174838bb8907d33b2d0ed16eeaec7f02125549f011c1b1b583ef6457cb6254",
+        "prefix_hex": "f64c000000000000"
+      },
+      "weight_key": "stages.1.blocks.0.mlp.fc2.weight",
+      "weight": {
+        "dtype": "F32",
+        "shape": [
+          192,
+          768
+        ],
+        "data_offsets": [
+          4673824,
+          5263648
+        ]
+      },
+      "bias_key": "stages.1.blocks.0.mlp.fc2.bias",
+      "bias": {
+        "dtype": "F32",
+        "shape": [
+          192
+        ],
+        "data_offsets": [
+          4673056,
+          4673824
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "family": "convnext",
+      "role": "expansion",
+      "source": {
+        "repository": "timm/convnextv2_tiny.fcmae_ft_in22k_in1k",
+        "revision": "b1dd46230e80bf4cc3fa0c3c905db2c3ec53a817",
+        "path": "model.safetensors",
+        "header_bytes": 19702,
+        "header_sha256": "88174838bb8907d33b2d0ed16eeaec7f02125549f011c1b1b583ef6457cb6254",
+        "prefix_hex": "f64c000000000000"
+      },
+      "weight_key": "stages.3.blocks.0.mlp.fc1.weight",
+      "weight": {
+        "dtype": "F32",
+        "shape": [
+          3072,
+          768
+        ],
+        "data_offsets": [
+          52741408,
+          62178592
+        ]
+      },
+      "bias_key": "stages.3.blocks.0.mlp.fc1.bias",
+      "bias": {
+        "dtype": "F32",
+        "shape": [
+          3072
+        ],
+        "data_offsets": [
+          52729120,
+          52741408
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "family": "sana",
+      "role": "joint_glu_expansion",
+      "source": {
+        "repository": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers",
+        "revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1",
+        "path": "transformer/diffusion_pytorch_model.safetensors",
+        "header_bytes": 76144,
+        "header_sha256": "35e99d51b40ba0baeadbb364be9e32ad6627b23a622988ea865140f6f0588401",
+        "prefix_hex": "7029010000000000"
+      },
+      "weight_key": "transformer_blocks.0.ff.conv_inverted.weight",
+      "weight": {
+        "dtype": "BF16",
+        "shape": [
+          5760,
+          1152,
+          1,
+          1
+        ],
+        "data_offsets": [
+          51941440,
+          65212480
+        ]
+      },
+      "bias_key": "transformer_blocks.0.ff.conv_inverted.bias",
+      "bias": {
+        "dtype": "BF16",
+        "shape": [
+          5760
+        ],
+        "data_offsets": [
+          51929920,
+          51941440
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "family": "sana",
+      "role": "joint_glu_expansion",
+      "source": {
+        "repository": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers",
+        "revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1",
+        "path": "transformer/diffusion_pytorch_model.safetensors",
+        "header_bytes": 76144,
+        "header_sha256": "35e99d51b40ba0baeadbb364be9e32ad6627b23a622988ea865140f6f0588401",
+        "prefix_hex": "7029010000000000"
+      },
+      "weight_key": "transformer_blocks.27.ff.conv_inverted.weight",
+      "weight": {
+        "dtype": "BF16",
+        "shape": [
+          5760,
+          1152,
+          1,
+          1
+        ],
+        "data_offsets": [
+          877971520,
+          891242560
+        ]
+      },
+      "bias_key": "transformer_blocks.27.ff.conv_inverted.bias",
+      "bias": {
+        "dtype": "BF16",
+        "shape": [
+          5760
+        ],
+        "data_offsets": [
+          877960000,
+          877971520
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "family": "sana",
+      "role": "square_query",
+      "source": {
+        "repository": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers",
+        "revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1",
+        "path": "transformer/diffusion_pytorch_model.safetensors",
+        "header_bytes": 76144,
+        "header_sha256": "35e99d51b40ba0baeadbb364be9e32ad6627b23a622988ea865140f6f0588401",
+        "prefix_hex": "7029010000000000"
+      },
+      "weight_key": "transformer_blocks.0.attn1.to_q.weight",
+      "weight": {
+        "dtype": "BF16",
+        "shape": [
+          1152,
+          1152
+        ],
+        "data_offsets": [
+          35875648,
+          38529856
+        ]
+      },
+      "bias_key": null,
+      "bias": null
+    },
+    {
+      "index": 6,
+      "family": "sana",
+      "role": "square_query",
+      "source": {
+        "repository": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers",
+        "revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1",
+        "path": "transformer/diffusion_pytorch_model.safetensors",
+        "header_bytes": 76144,
+        "header_sha256": "35e99d51b40ba0baeadbb364be9e32ad6627b23a622988ea865140f6f0588401",
+        "prefix_hex": "7029010000000000"
+      },
+      "weight_key": "transformer_blocks.27.attn1.to_q.weight",
+      "weight": {
+        "dtype": "BF16",
+        "shape": [
+          1152,
+          1152
+        ],
+        "data_offsets": [
+          861905728,
+          864559936
+        ]
+      },
+      "bias_key": null,
+      "bias": null
+    },
+    {
+      "index": 7,
+      "family": "sana",
+      "role": "contraction",
+      "source": {
+        "repository": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers",
+        "revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1",
+        "path": "transformer/diffusion_pytorch_model.safetensors",
+        "header_bytes": 76144,
+        "header_sha256": "35e99d51b40ba0baeadbb364be9e32ad6627b23a622988ea865140f6f0588401",
+        "prefix_hex": "7029010000000000"
+      },
+      "weight_key": "transformer_blocks.0.ff.conv_point.weight",
+      "weight": {
+        "dtype": "BF16",
+        "shape": [
+          1152,
+          2880,
+          1,
+          1
+        ],
+        "data_offsets": [
+          65212480,
+          71848000
+        ]
+      },
+      "bias_key": null,
+      "bias": null
+    }
+  ],
+  "maximum_payload_bytes": 67108864
+}
