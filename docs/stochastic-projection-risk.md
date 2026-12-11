@@ -49,6 +49,18 @@ metadata/decision path is not a rigorously outward-rounded target implementation
 Tested values must also avoid FP64 underflow/overflow. A PRNG does not establish
 ideal independence simply by being seeded.
 
+The random-error identity belongs to the logical quantization event. If an
+activation is encoded once and its code is reused across N panels, branches
+or overlapping convolution windows, those reads share its rounding error.
+They are not fresh independent draws. The panel union bound above remains
+valid without panel independence; summing energy variances as if all reused
+outputs were independent would require a different justification. Source
+aliases must be retained even when physical windows or memory banks differ.
+Equal values at separately encoded positions do not alone imply shared draws.
+This matrix-row reference does not validate a pre-im2col reuse policy.
+Encoding choices and the fixed gate must satisfy the stated conditional law;
+coin-dependent feedback or selection needs its own joint-law analysis.
+
 `alpha_row` covers one row. Reusing that value for every row/layer/step does not
 make it a whole-network failure probability or quality bound. Local budgets also
 do not replace a bound on subsequent error amplification. Evaluate modified
