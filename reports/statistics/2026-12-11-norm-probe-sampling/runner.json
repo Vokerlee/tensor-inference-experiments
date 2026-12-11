@@ -1,0 +1,62 @@
+{
+  "run_id": 48814035277,
+  "job_id": 150084782984,
+  "attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48814035277",
+  "source_revision": "73b5ff68a3397f430249e43398650e8ccb007117",
+  "snapshot_tag": "snapshot/norm-probe-sampling-2026-12-11",
+  "tests_passed": 7,
+  "producer": {
+    "peak_rss_kib": 181892,
+    "wall_seconds": 14.35
+  },
+  "auditor": {
+    "peak_rss_kib": 185820,
+    "wall_seconds": 12.16
+  },
+  "runtime": "CPython3.12.16 on standard public ubuntu24.04 GitHub-hosted runner; single BLAS/OMP thread",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 240,
+    "wall_seconds": 300,
+    "job_minutes": 12
+  },
+  "selected_weight_payload_bytes": 20496384,
+  "local_numerical_execution": false,
+  "local_parameter_download": false,
+  "package_pins": "NumPy from experiments requirements; pytest dependencies from recorded engine gitlink requirements; exact pins in reconstructible log",
+  "no_artifact_or_cache_upload": true,
+  "raw_log_sha256": "898900162bca4065184c1be62bc69db15faf214627efbb48dfaad024e35ce8b3",
+  "log_format": "Lossless metadata plus offsets into retained evidence.zip; research_log_archive.py restore reproduces exact original log",
+  "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
+  "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
+  "source_sha256": {
+    "scripts/norm_probe_sampling.py": "b26c82fde98c268a9b35e5604d8a9c15582a2f6413b6a710e15e1af07db9b398",
+    "scripts/probe_norm_probe_sampling.py": "086303ee8b0c82b48df528b7106d789953eb75c062e072d3bb5bf8353ae2f7b9",
+    "scripts/audit_norm_probe_sampling.py": "b61e66cfbbf60ea715e7c519e7931aa635b9d789f60cb81327950752957aefb7",
+    "tests/test_norm_probe_sampling.py": "65d8e8f91bf6ac563e10d4ade8edd9dd275df7f69f3b419eabda1fdcfd0333cd",
+    ".github/workflows/full-operator-geometry.yml": "ce4a4d8cf69760b5eb4532108e4a6c7cca3c833373b2404a2d9e223715889a8d"
+  },
+  "failed_setup_predecessors": [
+    {
+      "run_id": 48813270031,
+      "job_id": 150082075068,
+      "source_revision": "25fc14559a076d100c107ddf388a0203779db44b",
+      "source_tag": "snapshot/norm-probe-sampling-failed-import-2026-12-11",
+      "failure": "FAILED before numerical sampling: test import path absent; fix only own unpublished test startup; no gate weakened",
+      "raw_log_sha256": "b18c61c0a163b39674698144a26167c96e4d5b11567016d1a37d02b52e33408d",
+      "log": "failed-48813270031.log.gz",
+      "result_capsule_emitted": false
+    },
+    {
+      "run_id": 48813650341,
+      "job_id": 150083398821,
+      "source_revision": "23a0c273fcf13d99e36749e4a104a93a2fe93b93",
+      "source_tag": "snapshot/norm-probe-sampling-failed-cache-2026-12-11",
+      "failure": "FAILED auditor startup: attempted to recreate already-owned transient cache. Seven tests/producer passed. Reuse receipts identical to published prior and verify cached bytes; no numerical gate weakened.",
+      "raw_log_sha256": "a9e39feeac5ef83cd75f196c3b6f7c95ba11bfd8b885f101de6570ff0dce0ad3",
+      "log": "failed-48813650341.log.gz",
+      "result_capsule_emitted": false
+    }
+  ]
+}

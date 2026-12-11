@@ -1,0 +1,24 @@
+{
+  "capsule_sha256": "61ffe417c9429ad516d5e6ebbe4c31ff67fe405b65f501143ac6a00c81f5fd44",
+  "capsule_bytes": 4160200,
+  "members": {
+    "audit.json": "c3e8ca9f79fcd207001a1225f8a25bc573ad27bdce585cb0600a61b254717a75",
+    "case00.npz": "681c2e44fb8c978b529b25371bc1bf60798ccc119e6b0febc0055cfa411c067b",
+    "case01.npz": "6242091f7b52d67aa57d63ea0010b00a1c93c7d97736c1ef68c34aa89dd13431",
+    "case02.npz": "d4dbae12d57c5a323241d404eb534a20bf936d6aaf41288cd1bdfcd993d398f3",
+    "case03.npz": "dac9b7829911a0fb6a76b0adde4ccb80c26729e6d39d77b97a0e31a5974650dd",
+    "case04.npz": "9926a15fb99dc7290a038d37dfa9d321b319f2383ea24136812fcb74c5f7e33f",
+    "case05.npz": "c0aaad116abe9206693d4f14f7b3e1542a2c95aa3f75896184a19974418ae156",
+    "case06.npz": "c43adb0df6081efb79d89af61828e368383e2097fdc5eae265838f926de17fff",
+    "case07.npz": "e4e0867280bb96a0df757b688581fc18834880309db1b1c7f977cc51ba462fc1",
+    "convnext-family.npz": "6f780d507dae8eb899aad3df24116e124b0d1cc693b40aa9325fa82d6bef8325",
+    "report.json": "fcb3efe2e50eed41e0719b8932de1dc130def368bc03623260c1aa9da8af1a6b",
+    "sana-family.npz": "586ff68a867a77a1fa37cd8f565b68fe881b4ad6ff875c98f2f118f6f14a76e7"
+  },
+  "report_sha256": "fcb3efe2e50eed41e0719b8932de1dc130def368bc03623260c1aa9da8af1a6b",
+  "source_revision": "73b5ff68a3397f430249e43398650e8ccb007117",
+  "input_capsule_sha256": "a299aaf859d1815cb171db6e3f75cf2ef9929805d1cd0ed5e66b55644fddd3a5",
+  "prior_capsule_sha256": "1db07c365e8271a5b3dd93cb0b253b82e29b4a2dab35b1643775e6f04cf52182",
+  "ceiling_capsule_sha256": "49a723e0a5709bcbb15a3fef4e6db383afade56c0ba99363402f95637470e734",
+  "scope": "Actual conditional fixed-candidate sign-bank sampling; no network/source-risk/native/energy validation"
+}
