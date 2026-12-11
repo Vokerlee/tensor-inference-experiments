@@ -1,5 +1,12 @@
 # Paired observations: preparation and reuse determine the opportunity
 
+Follow-up: [actual joint sampling](2026-12-11-paired-probe-sampling.md) verifies
+that the original SANA invocation contains 1024 rows, while the 16 rows here
+are only a captured cohort. It separately prices preparation owned by one
+complete invocation and a union budget across its groups. Results below retain
+the original per-cohort preparation scope; they do not exclude that later
+within-invocation schedule.
+
 The [previous attribution](2026-12-11-norm-gate-attribution.md) exposed separate losses from the source radius and norm witness. This screen replaces that radius by a hypothetical direct observation of the actual residual, charges both measurement streams, and includes preparation of their projection weights. It uses existing scalar error/reference energies only. No residual directions are invented and no paired probes are sampled.
 
 [Hosted run 48821988034](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48821988034) passed ten tests, independent replay of 243,840 admission-bound pairs and 3,810 calibration constants. Immutable source `8221a7836c9f0b5760778ace62babf4c93372e8c` is tagged `snapshot/paired-probe-payback-2026-12-11`.
