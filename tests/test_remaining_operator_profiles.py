@@ -72,6 +72,8 @@ def test_profile_rejects_noninteger_asymmetric_or_overflowing_inputs():
         weight_profiles(np.array([[1, 2], [0, 1]], dtype=np.int64), 0)
     with pytest.raises(ValueError):
         weight_profiles(np.diag([2 ** 62, 1]).astype(np.int64), 0)
+    with pytest.raises(ValueError):
+        weight_profiles(np.diag([2 ** 53 + 1, 1]).astype(np.int64), 0)
 
 
 def test_first_certificate_rule_does_not_select_a_later_cheaper_oracle():
