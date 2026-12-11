@@ -11,7 +11,9 @@ from exact_residual_probe import bit_words, direct_squared_allowances, residual_
 
 @pytest.mark.parametrize("exponent", [-20, 0, 20])
 def test_exhaustive_finite_bf16_values_on_an_unclipped_fixed_grid(exponent):
-    values = (np.arange(65536, dtype=np.uint32) << 16).view(np.float32).astype(float)
+    words = np.arange(65536, dtype=np.uint32)
+    words = words[(words & 0x7f80) != 0x7f80]
+    values = (words << 16).view(np.float32).astype(float)
     step = 2. ** exponent
     values = values[np.isfinite(values) & (np.abs(values) <= 127 * step)]
     q = np.rint(values / step) * step
