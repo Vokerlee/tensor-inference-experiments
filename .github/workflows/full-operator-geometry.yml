@@ -183,6 +183,7 @@ jobs:
             /scripts/audit_geometry_priced_admission.py
             /tests/test_geometry_priced_admission.py
             /scripts/protected_residual_screen.py
+            /scripts/probe_bank_preparation.py
             /scripts/probe_protected_residual_screen.py
             /scripts/audit_protected_residual_screen.py
             /tests/test_protected_residual_screen.py
@@ -354,7 +355,8 @@ jobs:
             scripts/geometry_priced_admission.py scripts/probe_geometry_priced_admission.py \
             scripts/audit_geometry_priced_admission.py tests/test_geometry_priced_admission.py \
             scripts/protected_residual_screen.py scripts/probe_protected_residual_screen.py \
-            scripts/audit_protected_residual_screen.py tests/test_protected_residual_screen.py
+            scripts/audit_protected_residual_screen.py tests/test_protected_residual_screen.py \
+            scripts/probe_bank_preparation.py
           ulimit -v 1048576
           ulimit -t 240
           /usr/bin/time -v timeout 300s python scripts/research_log_capsule.py \
