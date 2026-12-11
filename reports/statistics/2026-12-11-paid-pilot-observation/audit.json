@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "source": "independent scalar decisions and resource arithmetic; no policy helpers",
+  "report_sha256": "9e502eb448605ea090bebe35d88b7eebe5e0cfdce36964a60e3d3709c65ae787",
+  "cases": 8,
+  "events_replayed": 81920,
+  "counter_values_replayed": 1392640,
+  "parent_capsules": {
+    "2026-12-11-exact-residual-observation": "845b9663db8fb4a3c2ab1d4ebeb399204176d51d66ef64b8eeb7f2a3ddedef2e",
+    "2026-12-11-paired-probe-native": "ff61e04527c875817ed75fa156800e4e8e5ac12230c8896b7f1592a17698c4f0",
+    "2026-12-11-paired-probe-sampling": "83e05ca806f14b7484f2e50094a7e16da37aa303b1b67404a1ff232d6efb1148"
+  },
+  "native_device_or_risk_or_full_call_population_validated": false
+}
