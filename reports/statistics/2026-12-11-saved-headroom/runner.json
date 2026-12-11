@@ -1,0 +1,41 @@
+{
+  "run_id": 48779378070,
+  "job_id": 149963476210,
+  "run_attempt": 1,
+  "status": "completed",
+  "conclusion": "success",
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48779378070",
+  "head_sha": "8dbd2f383ebd3bc55cc24e87bfb2508abc136112",
+  "snapshot_tag": "snapshot/saved-headroom-2026-12-11",
+  "runner": "standard GitHub-hosted ubuntu-24.04",
+  "python": "3.12.16",
+  "process_address_space_bytes": 1073741824,
+  "process_cpu_seconds": 240,
+  "process_wall_seconds": 300,
+  "job_timeout_minutes": 12,
+  "blas_threads": 1,
+  "cache_uploads": false,
+  "artifact_uploads": false,
+  "models_downloaded": false,
+  "local_numerical_execution": false,
+  "tests_passed": 12,
+  "spectral_scalar_decisions": 5845248,
+  "source_sha256": {
+    "probe_saved_headroom.py": "deed0c4edebbb53b0b6d4a31d0e1cdde4ea1f57ecdce22b231eb23bd030aaad5",
+    "saved_headroom_data.py": "4464167627e51c079e9b0609d4587cbd4e5edf40afb5b929386c4d3f1493f52b",
+    "saved_headroom_metrics.py": "63372216c5846c6fca4c914f2dcc2b1ee989782ed69f3d2c0975aaab7138bd23",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e"
+  },
+  "auditor_sha256": "da53ec4fdfe1504dd02664969799e025abcb6f0bd0aa170a9d1bf972bdc5c7c9",
+  "host_peak_rss_kib": {
+    "tests": 53104,
+    "producer": 60468,
+    "auditor": 64120
+  },
+  "host_wall_seconds": {
+    "tests": 0.61,
+    "producer": 0.55,
+    "auditor": 5.17
+  }
+}
