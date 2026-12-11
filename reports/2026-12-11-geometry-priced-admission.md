@@ -1,5 +1,10 @@
 # Paying for source geometry does not yet repay the confidence test
 
+Follow-up: the [generic post-candidate baseline](2026-12-12-protected-residual-screen.md)
+uses the classical `Var(U)<=2 mu²` inequality without buying an operator bound.
+It was absent from the four controls below and performs better. Their failures
+therefore do not exclude all available-information post-candidate gates.
+
 A source-residual Gram improves a variance-sensitive error bound but does not
 make the primary precision controller useful on these cases. At RNE, 5% and
 the previously declared whole-invocation union allocation, the paid source-Gram

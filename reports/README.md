@@ -1,3 +1,7 @@
+- [Generic and protected residual controls](2026-12-12-protected-residual-screen.md):
+  restored classical baseline, asymmetric adjoint costs, both preparation
+  orientations, sealed-bank scenarios and complete independent replay.
+
 - [Geometry-priced admission](2026-12-11-geometry-priced-admission.md):
   fixed-count variance-sensitive tests, complete-candidate fallback, paid narrow
   source Grams and the failure of separate source/weight operator bounds.

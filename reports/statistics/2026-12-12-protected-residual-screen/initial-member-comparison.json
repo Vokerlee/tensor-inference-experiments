@@ -1,0 +1,425 @@
+{
+  "status": "Every initial admission and nominal price array is byte-identical; some floating basis/energy/singular-value arrays differ, both independently validated; no universal byte identity claim",
+  "initial_capsule_sha256": "14cf2bd8843e7d1ce4ce286fb033e6ab3754eb8cf736524a2feedf789fc17da0",
+  "final_capsule_sha256": "8915902395c79ae09c246a1945a8518c8cc64ca823b4fdcace4dd16bb7eeeb7d",
+  "matched": [
+    {
+      "case": 0,
+      "member": "accepted.npy"
+    },
+    {
+      "case": 0,
+      "member": "calibration.npy"
+    },
+    {
+      "case": 0,
+      "member": "issue_cost.npy"
+    },
+    {
+      "case": 0,
+      "member": "extra_program_bytes.npy"
+    },
+    {
+      "case": 0,
+      "member": "enabled.npy"
+    },
+    {
+      "case": 0,
+      "member": "served_low.npy"
+    },
+    {
+      "case": 0,
+      "member": "candidate_norm_squared.npy"
+    },
+    {
+      "case": 0,
+      "member": "measured_error_squared.npy"
+    },
+    {
+      "case": 1,
+      "member": "accepted.npy"
+    },
+    {
+      "case": 1,
+      "member": "calibration.npy"
+    },
+    {
+      "case": 1,
+      "member": "issue_cost.npy"
+    },
+    {
+      "case": 1,
+      "member": "extra_program_bytes.npy"
+    },
+    {
+      "case": 1,
+      "member": "enabled.npy"
+    },
+    {
+      "case": 1,
+      "member": "served_low.npy"
+    },
+    {
+      "case": 1,
+      "member": "candidate_norm_squared.npy"
+    },
+    {
+      "case": 1,
+      "member": "measured_error_squared.npy"
+    },
+    {
+      "case": 2,
+      "member": "accepted.npy"
+    },
+    {
+      "case": 2,
+      "member": "calibration.npy"
+    },
+    {
+      "case": 2,
+      "member": "issue_cost.npy"
+    },
+    {
+      "case": 2,
+      "member": "extra_program_bytes.npy"
+    },
+    {
+      "case": 2,
+      "member": "enabled.npy"
+    },
+    {
+      "case": 2,
+      "member": "served_low.npy"
+    },
+    {
+      "case": 2,
+      "member": "candidate_norm_squared.npy"
+    },
+    {
+      "case": 2,
+      "member": "measured_error_squared.npy"
+    },
+    {
+      "case": 3,
+      "member": "accepted.npy"
+    },
+    {
+      "case": 3,
+      "member": "calibration.npy"
+    },
+    {
+      "case": 3,
+      "member": "issue_cost.npy"
+    },
+    {
+      "case": 3,
+      "member": "extra_program_bytes.npy"
+    },
+    {
+      "case": 3,
+      "member": "enabled.npy"
+    },
+    {
+      "case": 3,
+      "member": "served_low.npy"
+    },
+    {
+      "case": 3,
+      "member": "candidate_norm_squared.npy"
+    },
+    {
+      "case": 3,
+      "member": "measured_error_squared.npy"
+    },
+    {
+      "case": 4,
+      "member": "accepted.npy"
+    },
+    {
+      "case": 4,
+      "member": "calibration.npy"
+    },
+    {
+      "case": 4,
+      "member": "issue_cost.npy"
+    },
+    {
+      "case": 4,
+      "member": "extra_program_bytes.npy"
+    },
+    {
+      "case": 4,
+      "member": "enabled.npy"
+    },
+    {
+      "case": 4,
+      "member": "served_low.npy"
+    },
+    {
+      "case": 4,
+      "member": "candidate_norm_squared.npy"
+    },
+    {
+      "case": 4,
+      "member": "measured_error_squared.npy"
+    },
+    {
+      "case": 5,
+      "member": "accepted.npy"
+    },
+    {
+      "case": 5,
+      "member": "calibration.npy"
+    },
+    {
+      "case": 5,
+      "member": "issue_cost.npy"
+    },
+    {
+      "case": 5,
+      "member": "extra_program_bytes.npy"
+    },
+    {
+      "case": 5,
+      "member": "enabled.npy"
+    },
+    {
+      "case": 5,
+      "member": "served_low.npy"
+    },
+    {
+      "case": 5,
+      "member": "candidate_norm_squared.npy"
+    },
+    {
+      "case": 5,
+      "member": "measured_error_squared.npy"
+    },
+    {
+      "case": 6,
+      "member": "accepted.npy"
+    },
+    {
+      "case": 6,
+      "member": "calibration.npy"
+    },
+    {
+      "case": 6,
+      "member": "issue_cost.npy"
+    },
+    {
+      "case": 6,
+      "member": "extra_program_bytes.npy"
+    },
+    {
+      "case": 6,
+      "member": "enabled.npy"
+    },
+    {
+      "case": 6,
+      "member": "served_low.npy"
+    },
+    {
+      "case": 6,
+      "member": "candidate_norm_squared.npy"
+    },
+    {
+      "case": 6,
+      "member": "measured_error_squared.npy"
+    },
+    {
+      "case": 7,
+      "member": "accepted.npy"
+    },
+    {
+      "case": 7,
+      "member": "calibration.npy"
+    },
+    {
+      "case": 7,
+      "member": "issue_cost.npy"
+    },
+    {
+      "case": 7,
+      "member": "extra_program_bytes.npy"
+    },
+    {
+      "case": 7,
+      "member": "enabled.npy"
+    },
+    {
+      "case": 7,
+      "member": "served_low.npy"
+    },
+    {
+      "case": 7,
+      "member": "candidate_norm_squared.npy"
+    },
+    {
+      "case": 7,
+      "member": "measured_error_squared.npy"
+    }
+  ],
+  "changed": [
+    {
+      "case": 0,
+      "member": "oracle_basis.npy"
+    },
+    {
+      "case": 0,
+      "member": "pilot_basis.npy"
+    },
+    {
+      "case": 0,
+      "member": "protected_energy.npy"
+    },
+    {
+      "case": 0,
+      "member": "residual_observation_upper.npy"
+    },
+    {
+      "case": 0,
+      "member": "error_singular_values.npy"
+    },
+    {
+      "case": 1,
+      "member": "oracle_basis.npy"
+    },
+    {
+      "case": 1,
+      "member": "pilot_basis.npy"
+    },
+    {
+      "case": 1,
+      "member": "protected_energy.npy"
+    },
+    {
+      "case": 1,
+      "member": "residual_observation_upper.npy"
+    },
+    {
+      "case": 1,
+      "member": "error_singular_values.npy"
+    },
+    {
+      "case": 2,
+      "member": "oracle_basis.npy"
+    },
+    {
+      "case": 2,
+      "member": "pilot_basis.npy"
+    },
+    {
+      "case": 2,
+      "member": "protected_energy.npy"
+    },
+    {
+      "case": 2,
+      "member": "residual_observation_upper.npy"
+    },
+    {
+      "case": 2,
+      "member": "error_singular_values.npy"
+    },
+    {
+      "case": 3,
+      "member": "oracle_basis.npy"
+    },
+    {
+      "case": 3,
+      "member": "pilot_basis.npy"
+    },
+    {
+      "case": 3,
+      "member": "protected_energy.npy"
+    },
+    {
+      "case": 3,
+      "member": "residual_observation_upper.npy"
+    },
+    {
+      "case": 3,
+      "member": "error_singular_values.npy"
+    },
+    {
+      "case": 4,
+      "member": "oracle_basis.npy"
+    },
+    {
+      "case": 4,
+      "member": "pilot_basis.npy"
+    },
+    {
+      "case": 4,
+      "member": "protected_energy.npy"
+    },
+    {
+      "case": 4,
+      "member": "residual_observation_upper.npy"
+    },
+    {
+      "case": 4,
+      "member": "error_singular_values.npy"
+    },
+    {
+      "case": 5,
+      "member": "oracle_basis.npy"
+    },
+    {
+      "case": 5,
+      "member": "pilot_basis.npy"
+    },
+    {
+      "case": 5,
+      "member": "protected_energy.npy"
+    },
+    {
+      "case": 5,
+      "member": "residual_observation_upper.npy"
+    },
+    {
+      "case": 5,
+      "member": "error_singular_values.npy"
+    },
+    {
+      "case": 6,
+      "member": "oracle_basis.npy"
+    },
+    {
+      "case": 6,
+      "member": "pilot_basis.npy"
+    },
+    {
+      "case": 6,
+      "member": "protected_energy.npy"
+    },
+    {
+      "case": 6,
+      "member": "residual_observation_upper.npy"
+    },
+    {
+      "case": 6,
+      "member": "error_singular_values.npy"
+    },
+    {
+      "case": 7,
+      "member": "oracle_basis.npy"
+    },
+    {
+      "case": 7,
+      "member": "pilot_basis.npy"
+    },
+    {
+      "case": 7,
+      "member": "protected_energy.npy"
+    },
+    {
+      "case": 7,
+      "member": "residual_observation_upper.npy"
+    },
+    {
+      "case": 7,
+      "member": "error_singular_values.npy"
+    }
+  ]
+}

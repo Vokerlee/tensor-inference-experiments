@@ -1,0 +1,25 @@
+{
+  "capsule_bytes": 437854,
+  "capsule_sha256": "8915902395c79ae09c246a1945a8518c8cc64ca823b4fdcace4dd16bb7eeeb7d",
+  "members": {
+    "audit.json": "b5b50f529cf08b7b77cfac899f8c6fe782c1072a90b4d05267caee5c96e02519",
+    "case00.npz": "388743db69540c44587993ec41c4b89d6f02faca72887cbf1267868a9397303c",
+    "case01.npz": "3e55722a27d56dca316f7a2abbfff3515ae4c31f57c931b7410f39afd6768475",
+    "case02.npz": "ed99a58a427bb9f4e3204967ae355e32eba09e9f3a6ed66d81d44c4c2e9a6197",
+    "case03.npz": "b40d8f87a766ceabb6d2ca7d107fb734b5f87239009e5be62a2f767aeb9ef645",
+    "case04.npz": "16f2748c67f3b19b6caf88d1865adf77e9c950e3065d3f6359c3049ba7a781ce",
+    "case05.npz": "78ad7deca3eee49cb2754c4be91f52db6dcdf394630b74bf024a89e59aa7a521",
+    "case06.npz": "779c9a131d66e612a3e2dd61f64d0e794a6a196cbb955d5262d88dbd5a3cf84e",
+    "case07.npz": "2f61716223831187e8597a5b7490da229bc18f9293b18592f8c84c7eaef4bd94",
+    "report.json": "b4f0b577b07b3496a8b5a4d160204357788439ce1473e1efc8f86a74cb697005"
+  },
+  "source_revision": "0e244009f582dc29a14cb1f291d47568d24a0213",
+  "report_sha256": "b4f0b577b07b3496a8b5a4d160204357788439ce1473e1efc8f86a74cb697005",
+  "parent_capsules": {
+    "2026-12-11-norm-probe-sampling": "61ffe417c9429ad516d5e6ebbe4c31ff67fe405b65f501143ac6a00c81f5fd44",
+    "2026-12-11-paired-probe-sampling": "83e05ca806f14b7484f2e50094a7e16da37aa303b1b67404a1ff232d6efb1148",
+    "2026-12-11-exact-residual-observation": "845b9663db8fb4a3c2ab1d4ebeb399204176d51d66ef64b8eeb7f2a3ddedef2e",
+    "2026-12-11-geometry-priced-admission": "b33a90768e8b38957a9207ca8273e9048bd39b8fed3af4df6f575c8f95a8dda1"
+  },
+  "scope": "Generic/protected residual opportunity and full preparation orientations; ideal paid protected queries, no native task or energy certificate"
+}
