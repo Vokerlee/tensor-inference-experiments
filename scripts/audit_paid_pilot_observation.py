@@ -86,7 +86,8 @@ def main():
             er = a['routed_error_radii'][:, 1, :, 62].copy()
         stats = (args.directory / record['statistics']).read_bytes()
         assert sha256(stats).hexdigest() == record['statistics_sha256']
-        with np.load(io.BytesIO(stats), allow_pickle=False) as saved:
+        with np.load(io.BytesIO(stats), allow_pickle=False) as archive:
+            saved = {name: archive[name] for name in archive.files}
             assert saved['full_gate'].shape == (4, 2, 4, 4, 5, 16)
             primary_counts = np.zeros((4, 2, 4), dtype=int)
             for mode in range(4):
@@ -146,9 +147,11 @@ def main():
                 full = saved['full_gate'][key]; b = saved['acquire'][key]; low = saved['served_low'][key]
                 assert summary['full_admitted'] == int(full.sum())
                 assert summary['acquired'] == int(b.sum()) and summary['served_low'] == int(low.sum())
-                assert summary['admissions_lost_to_pilot'] == int((full & ~b).sum())
+                assert summary['admissions_lost_to_acquisition_or_geometry'] == int((full & ~b).sum())
                 assert math.isclose(summary['mean_issue_cost'], float(saved['issue_cost'][key].mean()), rel_tol=1e-14)
-                always = 63 / scope_rows + 2 / panels + np.where(full, kl / kh, 1) if enabled else np.ones(16)
+                always = 63 / scope_rows + 2 / panels + np.where(full, kl / kh, 1)
+                geometry_only = always if enabled else np.ones(16)
+                assert math.isclose(summary['mean_geometry_only_cost'], float(geometry_only.mean()), rel_tol=1e-14)
                 assert math.isclose(summary['mean_always_observe_cost'], float(always.mean()), rel_tol=1e-14)
                 assert math.isclose(summary['offline_acquisition_oracle_cost'], float(np.minimum(1, always).mean()), rel_tol=1e-14)
                 for grid in summary['paid_price_sensitivity']:

@@ -90,7 +90,8 @@ def main():
         for mode in range(4):
             key = (mode, 1, 3, 0, 2)
             a = data['full_gate'][key]; b = data['acquire'][key]; low = data['served_low'][key]
-            always = costs(plan, np.ones(16, dtype=bool), a, 16)
+            geometry_only = costs(plan, np.ones(16, dtype=bool), a, 16)
+            always = PROBES / plan['scope_rows'] + 2 / plan['n_panels'] + np.where(a, plan['k_low'] / plan['k_high'], 1.)
             price = data['issue_cost'][key]
             prog = data['extra_pe_program_bytes'][key]
             setups = data['extra_tile_setups'][key]
@@ -101,9 +102,10 @@ def main():
                     grid.append(dict(programming_price=wp, setup_cycles=setup,
                                      mean_cost_by_schedule_bound=paid.mean(axis=0).tolist()))
             primary.append(dict(label=native['candidate_labels'][mode], full_admitted=int(a.sum()),
-                acquired=int(b.sum()), served_low=int(low.sum()), admissions_lost_to_pilot=int((a & ~b).sum()),
-                mean_issue_cost=float(price.mean()), mean_always_observe_cost=float(always['issue_cost'].mean()),
-                mean_reference_cost=1., offline_acquisition_oracle_cost=float(np.minimum(1., always['issue_cost']).mean()),
+                acquired=int(b.sum()), served_low=int(low.sum()), admissions_lost_to_acquisition_or_geometry=int((a & ~b).sum()),
+                mean_issue_cost=float(price.mean()), mean_always_observe_cost=float(always.mean()),
+                mean_geometry_only_cost=float(geometry_only['issue_cost'].mean()),
+                mean_reference_cost=1., offline_acquisition_oracle_cost=float(np.minimum(1., always).mean()),
                 mean_extra_pe_program_bytes=prog.mean(axis=0).tolist(),
                 paid_price_sensitivity=grid))
         filename = f'case{index:02d}.npz'
