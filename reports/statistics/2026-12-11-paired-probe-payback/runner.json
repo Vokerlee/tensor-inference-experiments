@@ -1,0 +1,40 @@
+{
+  "run_id": 48821988034,
+  "job_id": 150113035169,
+  "attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48821988034",
+  "source_revision": "8221a7836c9f0b5760778ace62babf4c93372e8c",
+  "snapshot_tag": "snapshot/paired-probe-payback-2026-12-11",
+  "tests_passed": 10,
+  "producer": {
+    "peak_rss_kib": 89980,
+    "wall_seconds": 0.89
+  },
+  "auditor": {
+    "peak_rss_kib": 96172,
+    "wall_seconds": 0.97
+  },
+  "runtime": "CPython3.12.16 on standard public ubuntu24.04 GitHub-hosted runner; single BLAS/OMP thread",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 240,
+    "wall_seconds": 300,
+    "job_minutes": 12
+  },
+  "selected_weight_payload_bytes": 0,
+  "local_numerical_execution": false,
+  "local_parameter_download": false,
+  "package_pins": "NumPy from experiments requirements; pytest dependencies from recorded engine gitlink requirements; exact pins in reconstructible log",
+  "no_artifact_or_cache_upload": true,
+  "raw_log_sha256": "1d32af5bd015041f4107f1e2276c1e70fe0e64d669c6e35a51353be662471cdc",
+  "log_format": "Lossless metadata plus offsets into retained evidence.zip; research_log_archive.py restore reproduces exact original log",
+  "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
+  "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
+  "source_sha256": {
+    "scripts/paired_probe_payback.py": "1f29c2ba0f2e8712a3aa63acd1f1033ffcd2938bf3390cc91640af4b0bd82c68",
+    "scripts/probe_paired_probe_payback.py": "de04b6d999cfc69657c025e2b75f5842c147080354dc8406a960e1f0812d9668",
+    "scripts/audit_paired_probe_payback.py": "3d97c83da7a7fe5f6a0371e44008680f5f8bb4cd458fd759aec27ff4900a7b76",
+    "tests/test_paired_probe_payback.py": "2f9b744b9ad82ce1b1676c8c6b314188d3811b1b460414bf5b795d3e8fd240bd",
+    ".github/workflows/full-operator-geometry.yml": "6017daf2c32cd47de75533a3a998c7e5c251a00a0f35ee62a49d215bfbce6cbf"
+  }
+}
