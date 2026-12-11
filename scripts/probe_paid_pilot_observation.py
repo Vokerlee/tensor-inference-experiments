@@ -22,7 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PARENTS = ('2026-12-11-exact-residual-observation', '2026-12-11-paired-probe-native',
            '2026-12-11-paired-probe-sampling')
 METRICS = ('issue_cost', 'observer_lhs_bytes', 'observer_rows', 'fp32_return_bytes',
-           'quantization_elements', 'extra_pe_program_bytes', 'extra_tile_setups')
+           'quantization_elements', 'extra_pe_program_bytes', 'extra_tile_setups',
+           'general_to_argument_source_bytes', 'general_candidate_write_bytes',
+           'source_statistic_groups', 'norm_square_elements')
 
 
 def main():
@@ -107,7 +109,13 @@ def main():
         filename = f'case{index:02d}.npz'
         np.savez_compressed(args.output / filename, **data)
         report['cases'].append(dict(index=index, network=dr['network'], layout=plan,
-            full_gate_admissions=prior_counts.tolist(), primary=primary, statistics=filename,
+            full_gate_admissions=prior_counts.tolist(), primary=primary,
+            fixed_counters={name: np.asarray(costs(plan, np.ones(16, dtype=bool), np.ones(16, dtype=bool), 1)[name]).tolist()
+                for name in ('general_to_argument_bank_bytes', 'general_to_argument_extra_weight_bytes', 'coefficient_metadata_elements')},
+            source_staging_schedule='quantizer reads X; materializes D/Q in general memory; separate X/D or X/Q observer reads; main reads retained X or Q',
+            residual_formation_elements='equal quantization_elements for exact-D modes; zero extra residual formation for legacy Q/X modes',
+            full_gate_admissions_are_arithmetic_controls=True,
+            statistics=filename,
             statistics_sha256=sha256((args.output / filename).read_bytes()).hexdigest()))
         print(json.dumps(dict(case=index, primary=primary[0]['mean_issue_cost'],
                               acquired=primary[0]['acquired'], admitted=primary[0]['served_low'])), flush=True)
