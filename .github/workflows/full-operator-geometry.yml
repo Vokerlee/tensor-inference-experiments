@@ -9,6 +9,7 @@ on:
       - ci/full-output-validation-*
       - ci/norm-ceiling-validation-*
       - ci/norm-sampling-validation-*
+      - ci/norm-attribution-validation-*
   workflow_dispatch:
     inputs:
       source_revision:
@@ -26,6 +27,7 @@ on:
           - full_output
           - norm_ceiling
           - norm_sampling
+          - norm_attribution
 
 permissions:
   contents: read
@@ -40,7 +42,7 @@ jobs:
     timeout-minutes: 12
     env:
       SOURCE_REVISION: ${{ inputs.source_revision || github.sha }}
-      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/norm-sampling-validation-') && 'norm_sampling' || startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
+      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/norm-attribution-validation-') && 'norm_attribution' || startsWith(github.ref_name, 'ci/norm-sampling-validation-') && 'norm_sampling' || startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -113,6 +115,11 @@ jobs:
             /scripts/probe_norm_probe_sampling.py
             /scripts/audit_norm_probe_sampling.py
             /tests/test_norm_probe_sampling.py
+            /scripts/norm_gate_attribution.py
+            /scripts/probe_norm_gate_attribution.py
+            /scripts/audit_norm_gate_attribution.py
+            /tests/test_norm_gate_attribution.py
+            /reports/statistics/2026-12-11-norm-probe-sampling/
             /deps/tensor-inference-engine
 
       - name: Set up recorded Python version
@@ -145,6 +152,7 @@ jobs:
             full_output) tests="tests/test_full_output_opportunity.py tests/test_zero_group_exponents.py" ;;
             norm_ceiling) tests=tests/test_norm_probe_ceiling.py ;;
             norm_sampling) tests=tests/test_norm_probe_sampling.py ;;
+            norm_attribution) tests=tests/test_norm_gate_attribution.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
@@ -160,12 +168,13 @@ jobs:
             full_output) probe=probe_full_output_opportunity.py ;;
             norm_ceiling) probe=probe_norm_probe_ceiling.py ;;
             norm_sampling) probe=probe_norm_probe_sampling.py ;;
+            norm_attribution) probe=probe_norm_gate_attribution.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
           ulimit -t 240
           arguments=(--output results/full-operator-ci)
-          if [[ "$DIAGNOSTIC" != norm_ceiling ]]; then
+          if [[ "$DIAGNOSTIC" != norm_ceiling && "$DIAGNOSTIC" != norm_attribution ]]; then
             arguments+=(--transient-cache "$RUNNER_TEMP/selected-operator-weights")
           fi
           /usr/bin/time -v timeout 300s python "scripts/$probe" "${arguments[@]}"
@@ -178,12 +187,13 @@ jobs:
             full_output) auditor=audit_full_output_opportunity.py ;;
             norm_ceiling) auditor=audit_norm_probe_ceiling.py ;;
             norm_sampling) auditor=audit_norm_probe_sampling.py ;;
+            norm_attribution) auditor=audit_norm_gate_attribution.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
           ulimit -t 240
           arguments=(results/full-operator-ci)
-          if [[ "$DIAGNOSTIC" != norm_ceiling ]]; then
+          if [[ "$DIAGNOSTIC" != norm_ceiling && "$DIAGNOSTIC" != norm_attribution ]]; then
             arguments+=(--transient-cache "$RUNNER_TEMP/selected-operator-weights")
           fi
           /usr/bin/time -v timeout 300s python "scripts/$auditor" "${arguments[@]}"
@@ -222,7 +232,9 @@ jobs:
             scripts/norm_probe_ceiling.py scripts/probe_norm_probe_ceiling.py \
             scripts/audit_norm_probe_ceiling.py tests/test_norm_probe_ceiling.py \
             scripts/norm_probe_sampling.py scripts/probe_norm_probe_sampling.py \
-            scripts/audit_norm_probe_sampling.py tests/test_norm_probe_sampling.py
+            scripts/audit_norm_probe_sampling.py tests/test_norm_probe_sampling.py \
+            scripts/norm_gate_attribution.py scripts/probe_norm_gate_attribution.py \
+            scripts/audit_norm_gate_attribution.py tests/test_norm_gate_attribution.py
           ulimit -v 1048576
           ulimit -t 240
           /usr/bin/time -v timeout 300s python scripts/research_log_capsule.py \
