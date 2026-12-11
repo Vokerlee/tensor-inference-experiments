@@ -66,3 +66,28 @@ replay does not validate any actual RNG circuit, finite outward rounding,
 whole-network risk, hardware speed or energy. A passing observer would still
 need a useful decision benefit and an affordable implementation of all its
 statistics, metadata and random generation.
+
+## Posterior-norm and fallback-price prescreen
+
+Input `diagnostic=retirement`, or `ci/retirement-validation-*`, selects a third
+distinct diagnostic. It reuses audited MGF profiles and original moments to
+compare old Cantelli, range-Hoeffding, the source-law hull and their pre-coin
+minimum portfolio. It retains all widths, budgets, risks and row/cohort
+granularities. No candidate draws or live post-product gate are executed.
+
+The diagnostic classifies a norm-only posterior-gate bracket into three
+regions: acceptance throughout the radius event, an unresolved band, and no
+acceptance on that event. It then gives zero-observer-cost bounds under
+explicit additional-reference prices, weighted by the selected panels' native
+issue counts. One minus a cost bound describes remaining observer headroom;
+negative values are preserved. In particular K=2880 costs 23 BF16 issues or
+12 proposed integer-carrier issues per row, rather than an exact factor two.
+A4/A6 use that same carrier, without invented extra native width gains.
+
+Result/source/weight retention bytes and scalar norm work are recorded
+separately. Setup, stalls, actual vector-unit rates, random generation and
+observer costs are not measured or assumed free. Additional finite-kernel
+error allowance is zero for this explicitly optimistic prescreen; source-only
+FP64 radii do not establish the needed finite reference/candidate contract.
+Neither a positive service-demand headroom nor the norm bracket proves
+target-chip energy savings, final-task quality or population generalization.

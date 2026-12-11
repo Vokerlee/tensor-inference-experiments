@@ -6,6 +6,7 @@ on:
     branches:
       - ci/headroom-validation-*
       - ci/mgf-validation-*
+      - ci/retirement-validation-*
   workflow_dispatch:
     inputs:
       source_revision:
@@ -20,6 +21,7 @@ on:
         options:
           - moments
           - mgf
+          - retirement
 
 permissions:
   contents: read
@@ -34,7 +36,7 @@ jobs:
     timeout-minutes: 12
     env:
       SOURCE_REVISION: ${{ inputs.source_revision || github.sha }}
-      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/mgf-validation-') && 'mgf' || inputs.diagnostic || 'moments' }}
+      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/retirement-validation-') && 'retirement' || startsWith(github.ref_name, 'ci/mgf-validation-') && 'mgf' || inputs.diagnostic || 'moments' }}
       HF_HUB_OFFLINE: "1"
       TRANSFORMERS_OFFLINE: "1"
       OPENBLAS_NUM_THREADS: "1"
@@ -66,14 +68,19 @@ jobs:
             /scripts/bernoulli_mgf.py
             /scripts/probe_saved_mgf.py
             /scripts/audit_saved_mgf.py
+            /scripts/retirement_headroom.py
+            /scripts/probe_saved_retirement.py
+            /scripts/audit_saved_retirement.py
             /scripts/research_log_capsule.py
             /scripts/experiment_evidence.py
             /scripts/array_evidence_audit.py
             /tests/test_saved_headroom_metrics.py
             /tests/test_bernoulli_mgf.py
+            /tests/test_retirement_headroom.py
             /reports/statistics/2026-12-10-conditional-moments/
             /reports/statistics/2026-12-10-receiver-witness/
             /reports/statistics/2026-12-11-saved-headroom/
+            /reports/statistics/2026-12-11-saved-mgf/
             /deps/tensor-inference-engine
 
       - name: Set up the recorded Python version
@@ -103,6 +110,7 @@ jobs:
           case "$DIAGNOSTIC" in
             moments) test_file=tests/test_saved_headroom_metrics.py ;;
             mgf) test_file=tests/test_bernoulli_mgf.py ;;
+            retirement) test_file=tests/test_retirement_headroom.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
@@ -115,6 +123,7 @@ jobs:
           case "$DIAGNOSTIC" in
             moments) probe=probe_saved_headroom.py ;;
             mgf) probe=probe_saved_mgf.py ;;
+            retirement) probe=probe_saved_retirement.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
@@ -127,6 +136,7 @@ jobs:
           case "$DIAGNOSTIC" in
             moments) auditor=audit_saved_headroom.py ;;
             mgf) auditor=audit_saved_mgf.py ;;
+            retirement) auditor=audit_saved_retirement.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
@@ -142,7 +152,9 @@ jobs:
             scripts/research_log_capsule.py scripts/experiment_evidence.py \
             scripts/array_evidence_audit.py tests/test_saved_headroom_metrics.py \
             scripts/bernoulli_mgf.py scripts/probe_saved_mgf.py \
-            scripts/audit_saved_mgf.py tests/test_bernoulli_mgf.py
+            scripts/audit_saved_mgf.py tests/test_bernoulli_mgf.py \
+            scripts/retirement_headroom.py scripts/probe_saved_retirement.py \
+            scripts/audit_saved_retirement.py tests/test_retirement_headroom.py
           ulimit -v 1048576
           ulimit -t 240
           /usr/bin/time -v timeout 300s python scripts/research_log_capsule.py \
