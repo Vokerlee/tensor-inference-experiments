@@ -65,3 +65,12 @@ def test_invalid_scope_and_unfittable_observation_bank_are_not_credited():
         layout([16, 2880, 1152], 1023)
     with pytest.raises(ValueError):
         layout([16, 2880, 1152], 1024, planes=3)
+
+
+def test_source_streams_and_vector_statistics_are_separate_from_pe_programming():
+    c = costs(layout([16, 2880, 1152], 1024), np.array([False]), np.array([False]), 1)
+    assert c['general_to_argument_source_bytes'][0] == 6 * 2880 + 2 * 16 * 2880
+    assert c['general_candidate_write_bytes'][0] == 3 * 2880
+    assert c['norm_square_elements'][0] == 126
+    assert c['source_statistic_groups'][0] == 12
+    assert c['general_to_argument_bank_bytes'] == 725760 / 64

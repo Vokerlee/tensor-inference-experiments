@@ -128,4 +128,12 @@ def costs(plan, acquire, served_low, pilot_rows):
                 extra_pe_program_bytes=programming, extra_tile_setups=setups,
                 enabled=enabled, perfect_acceptance_issue_price=minimum,
                 baseline_lhs_bytes=plan['baseline_issues'] * 256,
-                preparation_lhs_bytes=prep_issues * 256)
+                preparation_lhs_bytes=prep_issues * 256,
+                general_to_argument_source_bytes=6 * k * observed_rows + m * k * np.where(low, 1, 2),
+                general_candidate_write_bytes=3 * k * observed_rows,
+                general_to_argument_bank_bytes=bank / g if enabled else 0.,
+                general_to_argument_extra_weight_bytes=np.array([k * plan['shape'][2] / g,
+                    (2 if g > 1 else 1) * k * plan['shape'][2] / g]) if enabled else np.zeros(2),
+                source_statistic_groups=math.ceil(k / 256) * observed_rows,
+                norm_square_elements=2 * PROBES * observed_rows,
+                coefficient_metadata_elements=plan['planes'] * PROBES * k / g if enabled else 0.)
