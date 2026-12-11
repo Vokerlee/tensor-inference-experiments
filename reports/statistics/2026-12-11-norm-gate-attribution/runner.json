@@ -1,0 +1,40 @@
+{
+  "run_id": 48816765793,
+  "job_id": 150094455015,
+  "attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48816765793",
+  "source_revision": "9d874d65f9ed6c39501a2d9778a8133ea0b9339c",
+  "snapshot_tag": "snapshot/norm-gate-attribution-2026-12-11",
+  "tests_passed": 6,
+  "producer": {
+    "peak_rss_kib": 106160,
+    "wall_seconds": 14.99
+  },
+  "auditor": {
+    "peak_rss_kib": 110480,
+    "wall_seconds": 16.28
+  },
+  "runtime": "CPython3.12.16 on standard public ubuntu24.04 GitHub-hosted runner; single BLAS/OMP thread",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 240,
+    "wall_seconds": 300,
+    "job_minutes": 12
+  },
+  "selected_weight_payload_bytes": 0,
+  "local_numerical_execution": false,
+  "local_parameter_download": false,
+  "package_pins": "NumPy from experiments requirements; pytest dependencies from recorded engine gitlink requirements; exact pins in reconstructible log",
+  "no_artifact_or_cache_upload": true,
+  "raw_log_sha256": "7f3e15fd0ee8709d21acf78a7817ef7412d514b9a386a53e05003bed5a2713ea",
+  "log_format": "Lossless metadata plus offsets into retained evidence.zip; research_log_archive.py restore reproduces exact original log",
+  "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
+  "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
+  "source_sha256": {
+    "scripts/norm_gate_attribution.py": "9fe4ae530922f7561841a92e2ac3a2edc13fb6de61881cf21592e6647f7c5c55",
+    "scripts/probe_norm_gate_attribution.py": "02d32f693dabbf00ce17bdd472873956155d0b5c3ae1f1a4fcb1a0e40a6136d7",
+    "scripts/audit_norm_gate_attribution.py": "a78c0e6d5859d16fc3f09fefcdb1648790bdcc36041a052ed38bd80b4e832f33",
+    "tests/test_norm_gate_attribution.py": "06b34b3c6df6c3aaf5da495e77bc7ed440d0c7a477cf8362a4493011b79f76b0",
+    ".github/workflows/full-operator-geometry.yml": "0c0ea58b22fdeb5e487bb44f0030942850acc21c834e1c278063a28147718a15"
+  }
+}
