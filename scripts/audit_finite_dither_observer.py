@@ -81,7 +81,7 @@ def audit_tiny(a, report):
         assert Counter(conditioned) == Counter(error_vectors)
     moments = []
     for index, (d, record) in enumerate(zip(sources, report['tiny_cases'], strict=True)):
-        assert record['source'] == [list(row) for row in d]
+        assert tuple(tuple(row) for row in record['source']) == d
         actual = []
         alternate = []
         for bank, r in enumerate(signs):
