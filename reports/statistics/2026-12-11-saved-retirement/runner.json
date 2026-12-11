@@ -1,0 +1,46 @@
+{
+  "run_id": 48788359550,
+  "job_id": 149994517447,
+  "run_attempt": 1,
+  "status": "completed",
+  "conclusion": "success",
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48788359550",
+  "head_sha": "40c03bcac91cf7f3b719baa5e32abdbe4b340a26",
+  "snapshot_tag": "snapshot/saved-retirement-2026-12-11",
+  "runner": "standard GitHub-hosted ubuntu-24.04",
+  "python": "3.12.16",
+  "process_address_space_bytes": 1073741824,
+  "process_cpu_seconds": 240,
+  "process_wall_seconds": 300,
+  "job_timeout_minutes": 12,
+  "blas_threads": 1,
+  "cache_uploads": false,
+  "artifact_uploads": false,
+  "models_downloaded": false,
+  "local_numerical_execution": false,
+  "tests_passed": 11,
+  "source_sha256": {
+    "probe_saved_retirement.py": "827049a18fa19377172ae46fc7aa5b8926a2d7fa9c3ef5aacfd3a8facc0b20ae",
+    "retirement_headroom.py": "18194d200fe6f728c6758211c66d67aa21a859642d13c85bff4f96657d7d0689",
+    "saved_headroom_data.py": "70bb0c9806b9eae7b1daa53a54bbd5d9ba2ad1773886b82a936b344be3ce3744",
+    "saved_headroom_metrics.py": "63372216c5846c6fca4c914f2dcc2b1ee989782ed69f3d2c0975aaab7138bd23",
+    "bernoulli_mgf.py": "a7cab272f0786bf93d11aceac30b0e6ab0b30b576851961b9501bc7f8dbad9ea",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e"
+  },
+  "auditor_sha256": "2a7689633e0205f781c0c815158d8a21012cc4c2e1d8ff1ad6edbe1150d2f32c",
+  "host_peak_rss_kib": {
+    "tests": 55064,
+    "producer": 59504,
+    "auditor": 66500
+  },
+  "host_wall_seconds": {
+    "tests": 0.39,
+    "producer": 1.13,
+    "auditor": 2.06
+  },
+  "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
+  "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
+  "local_log_archive_validation": "byte-exact metadata pack/restore, no numerical packages or array import",
+  "log_payload_deduplicated": true
+}

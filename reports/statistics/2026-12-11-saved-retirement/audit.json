@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "cases": 20,
+  "rows": 1888,
+  "row_region_decisions": 1631232,
+  "cohort_region_decisions": 17280,
+  "report_sha256": "a6b3510ad82fac8475c5d29b4db16138071ceae5e9d71e636eab5eaa6f54b6fc",
+  "auditor_sha256": "2a7689633e0205f781c0c815158d8a21012cc4c2e1d8ff1ad6edbe1150d2f32c",
+  "source_revision": "40c03bcac91cf7f3b719baa5e32abdbe4b340a26",
+  "source_mgf_profiles_recomputed": false,
+  "source_mgf_profiles_previously_audited_and_hash_bound": true,
+  "numerical_comparison_rtol": 1e-10,
+  "threshold_slack": 0,
+  "candidate_draws_native_contract_or_energy_validated": false
+}
