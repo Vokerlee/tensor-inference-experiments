@@ -6,6 +6,7 @@ on:
     branches:
       - ci/full-operator-validation-*
       - ci/diagonal-metric-validation-*
+      - ci/full-output-validation-*
   workflow_dispatch:
     inputs:
       source_revision:
@@ -20,6 +21,7 @@ on:
         options:
           - full
           - diagonal
+          - full_output
 
 permissions:
   contents: read
@@ -34,7 +36,7 @@ jobs:
     timeout-minutes: 12
     env:
       SOURCE_REVISION: ${{ inputs.source_revision || github.sha }}
-      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
+      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -72,6 +74,31 @@ jobs:
             /tests/test_full_operator_geometry.py
             /tests/test_diagonal_metric_geometry.py
             /reports/statistics/2026-12-11-full-operator-geometry/
+            /scripts/full_output_opportunity.py
+            /scripts/probe_full_output_opportunity.py
+            /scripts/audit_full_output_moments.py
+            /scripts/audit_full_output_opportunity.py
+            /scripts/package_full_output_inputs.py
+            /scripts/bf16_probability_counts.py
+            /scripts/probe_conditional_moment_headroom.py
+            /scripts/probe_receiver_witness_headroom.py
+            /scripts/probe_saved_retirement.py
+            /scripts/retirement_headroom.py
+            /scripts/bernoulli_mgf.py
+            /scripts/saved_headroom_metrics.py
+            /scripts/saved_headroom_data.py
+            /scripts/receiver_witness_inputs.py
+            /scripts/frozen_affine9_sources.py
+            /scripts/pinned_receiver_inputs.py
+            /scripts/bounded_bf16_parameters.py
+            /scripts/audit_saved_headroom.py
+            /scripts/audit_saved_mgf.py
+            /scripts/audit_saved_retirement.py
+            /tests/test_zero_group_exponents.py
+            /tests/test_full_output_opportunity.py
+            /reports/statistics/2026-12-11-full-output-inputs/
+            /reports/statistics/2026-12-10-receiver-witness/
+            /reports/statistics/2026-12-10-conditional-moments/
             /deps/tensor-inference-engine
 
       - name: Set up recorded Python version
@@ -101,18 +128,20 @@ jobs:
           case "$DIAGNOSTIC" in
             full) tests=tests/test_full_operator_geometry.py ;;
             diagonal) tests=tests/test_diagonal_metric_geometry.py ;;
+            full_output) tests="tests/test_full_output_opportunity.py tests/test_zero_group_exponents.py" ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
           ulimit -t 240
           /usr/bin/time -v timeout 300s python -m pytest -q -p no:cacheprovider \
-            "$tests"
+            $tests
 
       - name: Read bounded selected weights and profile complete operators
         run: |
           case "$DIAGNOSTIC" in
             full) probe=probe_full_operator_geometry.py ;;
             diagonal) probe=probe_diagonal_metric_geometry.py ;;
+            full_output) probe=probe_full_output_opportunity.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
@@ -126,6 +155,7 @@ jobs:
           case "$DIAGNOSTIC" in
             full) auditor=audit_full_operator_geometry.py ;;
             diagonal) auditor=audit_diagonal_metric_geometry.py ;;
+            full_output) auditor=audit_full_output_opportunity.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
@@ -143,7 +173,28 @@ jobs:
             scripts/experiment_evidence.py scripts/array_evidence_audit.py \
             scripts/research_log_capsule.py scripts/diagonal_metric_certificate.py \
             scripts/diagonal_metric_geometry.py scripts/probe_diagonal_metric_geometry.py \
-            scripts/audit_diagonal_metric_geometry.py tests/test_diagonal_metric_geometry.py
+            scripts/audit_diagonal_metric_geometry.py tests/test_diagonal_metric_geometry.py \
+            scripts/full_output_opportunity.py \
+            scripts/probe_full_output_opportunity.py \
+            scripts/audit_full_output_moments.py \
+            scripts/audit_full_output_opportunity.py \
+            scripts/package_full_output_inputs.py \
+            scripts/bf16_probability_counts.py \
+            scripts/probe_conditional_moment_headroom.py \
+            scripts/probe_receiver_witness_headroom.py \
+            scripts/probe_saved_retirement.py \
+            scripts/retirement_headroom.py \
+            scripts/bernoulli_mgf.py \
+            scripts/saved_headroom_metrics.py \
+            scripts/saved_headroom_data.py \
+            scripts/receiver_witness_inputs.py \
+            scripts/frozen_affine9_sources.py \
+            scripts/pinned_receiver_inputs.py \
+            scripts/bounded_bf16_parameters.py \
+            scripts/audit_saved_headroom.py \
+            scripts/audit_saved_mgf.py \
+            scripts/audit_saved_retirement.py \
+            tests/test_zero_group_exponents.py tests/test_full_output_opportunity.py
           ulimit -v 1048576
           ulimit -t 240
           /usr/bin/time -v timeout 300s python scripts/research_log_capsule.py \
