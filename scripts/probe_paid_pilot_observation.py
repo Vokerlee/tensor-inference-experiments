@@ -53,6 +53,9 @@ def main():
         programming_price_unit='PE-program byte cost / 256-byte-LHS issue byte cost; unspecified RHS rate',
         sensitivity_programming_prices=[0., .01, .1, 1.], sensitivity_setup_cycles=[0., 128., 1024.])
     total_events = total_gate = 0
+    sana_costs = []
+    sana_programs = []
+    sana_setups = []
     for dr, nr, pr in zip(direct['cases'], native['cases'], paired['cases'], strict=True):
         index = dr['index']; assert nr['index'] == pr['index'] == index
         plan = layout(dr['matrix_shape'], dr['full_invocation_rows'], dr['planes'])
@@ -108,10 +111,18 @@ def main():
                 mean_reference_cost=1., offline_acquisition_oracle_cost=float(np.minimum(1., always).mean()),
                 mean_extra_pe_program_bytes=prog.mean(axis=0).tolist(),
                 paid_price_sensitivity=grid))
+        summary = {name: data[name].mean(axis=5).tolist() for name in
+            ('issue_cost', 'extra_pe_program_bytes', 'extra_tile_setups')}
+        summary.update(acquisition_counts=data['acquire'].sum(axis=5).tolist(),
+                       served_low_counts=data['served_low'].sum(axis=5).tolist())
+        if dr['network'] == 'sana':
+            sana_costs.append(data['issue_cost'][0, 1, 3].mean(axis=-1))
+            sana_programs.append(data['extra_pe_program_bytes'][0, 1, 3].mean(axis=2))
+            sana_setups.append(data['extra_tile_setups'][0, 1, 3].mean(axis=2))
         filename = f'case{index:02d}.npz'
         np.savez_compressed(args.output / filename, **data)
         report['cases'].append(dict(index=index, network=dr['network'], layout=plan,
-            full_gate_admissions=prior_counts.tolist(), primary=primary,
+            full_gate_admissions=prior_counts.tolist(), primary=primary, sensitivity_summary=summary,
             fixed_counters={name: np.asarray(costs(plan, np.ones(16, dtype=bool), np.ones(16, dtype=bool), 1)[name]).tolist()
                 for name in ('general_to_argument_bank_bytes', 'general_to_argument_extra_weight_bytes', 'coefficient_metadata_elements')},
             source_staging_schedule='quantizer reads X; materializes D/Q in general memory; separate X/D or X/Q observer reads; main reads retained X or Q',
@@ -121,6 +132,22 @@ def main():
             statistics_sha256=sha256((args.output / filename).read_bytes()).hexdigest()))
         print(json.dumps(dict(case=index, primary=primary[0]['mean_issue_cost'],
                               acquired=primary[0]['acquired'], admitted=primary[0]['served_low'])), flush=True)
+    mean_cost = np.stack(sana_costs).mean(axis=0)
+    mean_program = np.stack(sana_programs).mean(axis=0)
+    mean_setups = np.stack(sana_setups).mean(axis=0)
+    best = np.unravel_index(mean_cost.argmin(), mean_cost.shape)
+    baseline_issues = report['cases'][2]['layout']['baseline_issues']
+    report['sana_unweighted_saved_groups'] = dict(
+        scope='six saved groups and sixteen old banks; not a full invocation or model workload law',
+        mean_issue_cost_by_pilot_multiplier=mean_cost.tolist(), primary_cost=float(mean_cost[0, 2]),
+        posthoc_best_sensitivity=dict(pilot_rows=PILOT_ROWS[best[0]], aggressiveness=AGGRESSIVENESS[best[1]],
+                                     issue_cost=float(mean_cost[best])),
+        mean_extra_program_bytes_by_pilot_multiplier=mean_program.tolist(),
+        mean_extra_setups_by_pilot_multiplier=mean_setups.tolist(),
+        paid_sensitivity=[dict(programming_price=w, setup_cycles=s,
+            costs_by_pilot_multiplier_schedule_bound=(mean_cost[..., None, None] +
+                w * mean_program / (baseline_issues * 256) + s * mean_setups / baseline_issues).tolist())
+            for w in report['sensitivity_programming_prices'] for s in report['sensitivity_setup_cycles']])
     for z in archives:
         z.close()
     report.update(status='complete', acquisition_events=total_events, full_gate_events=total_gate,
