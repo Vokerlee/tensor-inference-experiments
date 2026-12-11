@@ -1,5 +1,10 @@
 # Finite paired observations: exact coefficients do not remove every allowance
 
+Follow-up: [direct exact residual observation](2026-12-11-exact-residual-observation.md)
+compares a better-conditioned path and adds strict uint32 checks of the
+retained baseline outputs. The original source and evidence below remain
+unchanged.
+
 An explicit BF16-input/FP32-accumulation model verifies exact prepared
 coefficients and candidate partial sums on all eight saved cohorts. A
 weight-only range bound also reduces SANA coefficient storage from three to

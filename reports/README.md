@@ -1,3 +1,7 @@
+- [Direct exact residual observations](2026-12-11-exact-residual-observation.md):
+  exact nearest-grid differences, independent integer format checks, native
+  output words, cheap step bounds, routed fallback and paid full-bank ownership.
+
 - [Finite paired arithmetic and weight-bounded layouts](2026-12-11-paired-probe-native.md):
   exact preparation/candidate partials, explicit ordered FP32 observations,
   rational allowances, tighter layouts and retained unfavorable gate controls.
