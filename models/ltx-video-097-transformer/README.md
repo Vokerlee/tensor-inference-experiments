@@ -1,5 +1,9 @@
 # LTX-Video 0.9.7 transformer: sampled receiver arithmetic
 
+[Static operator boundaries](../../reports/2026-12-11-static-operator-scope.md)
+separate Q/K RMSNorm from the first FFN projection/tanh-GELU boundary in the
+installed source. No new numerical or model execution is implied.
+
 [Finite coupling and codec costs](../../reports/2026-12-10-coupled-codec.md)
 reuse the same twelve paired captures without loading weights. A covariance-
 credit FP8 controller saves only0.028–0.053% aligned source-container bytes

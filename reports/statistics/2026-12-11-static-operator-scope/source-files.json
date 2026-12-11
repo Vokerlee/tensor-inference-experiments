@@ -1,0 +1,27 @@
+{
+  "evidence_type": "static source inspection",
+  "date": "2026-12-11",
+  "models_instantiated": false,
+  "weights_loaded": false,
+  "new_shape_or_quality_measurements": false,
+  "installed_packages": {
+    "timm": "1.0.22",
+    "diffusers": "0.35.2"
+  },
+  "source_root": ".venv/lib/python3.12/site-packages",
+  "sha256": {
+    "timm/models/eva.py": "9f0cc2eb38aadd4c69ea0297d5c12ed080b3f9fb7a3047b0a5a0479d6baf708d",
+    "timm/layers/mlp.py": "c024128a1c7e2a55ebc5e33a7c94c585ae1e960cd032b39b08445ea30f05c5a5",
+    "diffusers/models/transformers/transformer_ltx.py": "6c59fc41b246ecefd50c248889d425fa8be49778c5116406e004f79bd072ebbe",
+    "diffusers/models/transformers/transformer_wan.py": "e1dbc8ae21c27555417f71fa9fdbd2e547bd040ad1f76659a454d5600416aec0",
+    "diffusers/models/transformers/sana_transformer.py": "a6a5f3abe9e912c79ee5ab5e2cbe0f4b6a07b31f11cffc77e95712c8a58d7188",
+    "diffusers/models/attention.py": "c31ae4949ead0f0795ad3144276a026dc5087dd4616b88ab3d0eb4db035310ca",
+    "diffusers/models/activations.py": "ab1767e8e44e7d4bf1cb18299ba33654329e2711fa983b1423fc4fe12de2c3ab",
+    "diffusers/models/attention_processor.py": "d56adb29122171c897568ae0235dba6c5409b9a4176de6196d563c6f56c9df90"
+  },
+  "repository_source": {
+    "path": "scripts/modern_models.py",
+    "sha256": "32049bfabf6646fe12a2b28a79de06792aa0758f37eede368d9f0dc18bb84814"
+  },
+  "scope": "Installed source and constructor defaults only; not an executed module, prior-run identity, neural statistic or hardware result"
+}

@@ -1,5 +1,9 @@
 # Wan2.2 TI2V transformer: saved conditioning and linear geometry
 
+[Static operator boundaries](../../reports/2026-12-11-static-operator-scope.md)
+record Q/K RMSNorm and the first FFN projection/tanh-GELU boundary in the
+installed source, separately from this card's retained shape-only evidence.
+
 This card concerns the denoiser, separately from the
 [decoder](../wan22-ti2v-decoder/README.md).
 
