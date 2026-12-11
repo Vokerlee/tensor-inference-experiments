@@ -181,6 +181,47 @@ def replay() -> dict:
     }
 
 
+def same_json_value(actual: object, expected: object) -> bool:
+    """Compare values without accepting booleans or floats as integer counts."""
+    if type(actual) is not type(expected):
+        return False
+    if isinstance(expected, dict):
+        return actual.keys() == expected.keys() and all(
+            same_json_value(actual[key], value) for key, value in expected.items()
+        )
+    if isinstance(expected, list):
+        return len(actual) == len(expected) and all(
+            same_json_value(left, right)
+            for left, right in zip(actual, expected, strict=True)
+        )
+    return actual == expected
+
+
+def check_report(report: dict, directory: Path) -> dict:
+    """Validate records and snapshots against an independent reconstruction."""
+    header = {
+        "status": "complete",
+        "coefficients": [0, 1, 4],
+        "variances": [quarter_text(value) for value in range(5)],
+        "dimension": 4,
+        "sparse_ranks": [0, 1, 4],
+        "per_case_statistics_encoding": "compact UTF-8 JSON arrays, LF per case",
+        "per_case_statistics_fields": [
+            "coefficients", "variance", "actual", "full", "sparse", "baseline",
+            "actual_fourth", "tight_fourth", "two_table", "one_table",
+        ],
+    }
+    for name, value in header.items():
+        if not same_json_value(report.get(name), value):
+            raise ValueError(f"Unexpected report field: {name}")
+    source_validation = check_recorded_sources(report, directory)
+    expected = replay()
+    for name, value in expected.items():
+        if not same_json_value(report.get(name), value):
+            raise ValueError(f"Independent replay differs: {name}")
+    return {"statistics": expected, "source_validation": source_validation}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
@@ -188,20 +229,8 @@ def main() -> None:
     directory = args.directory.resolve()
     directory.relative_to(ROOT / "results")
     raw = (directory / "report.json").read_bytes()
-    report = json.loads(raw)
-    assert report["status"] == "complete"
-    assert report["coefficients"] == [0, 1, 4]
-    assert report["variances"] == [quarter_text(value) for value in range(5)]
-    assert report["dimension"] == 4 and report["sparse_ranks"] == [0, 1, 4]
-    assert report["per_case_statistics_encoding"] == "compact UTF-8 JSON arrays, LF per case"
-    assert report["per_case_statistics_fields"] == [
-        "coefficients", "variance", "actual", "full", "sparse", "baseline",
-        "actual_fourth", "tight_fourth", "two_table", "one_table",
-    ]
-    source_validation = check_recorded_sources(report, directory)
-    expected = replay()
-    for name, value in expected.items():
-        assert report[name] == value, f"Independent replay differs: {name}"
+    checked = check_report(json.loads(raw), directory)
+    expected = checked["statistics"]
     print(json.dumps({
         "status": "complete",
         "cases": expected["cases"],
@@ -210,7 +239,7 @@ def main() -> None:
         "report_sha256": sha256(raw).hexdigest(),
         "auditor_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
         "method": "box/simplex vertex enumeration in integer quarter-units",
-        "source_validation": source_validation,
+        "source_validation": checked["source_validation"],
         "scope": "finite support domain and listed source snapshots only",
     }))
 
