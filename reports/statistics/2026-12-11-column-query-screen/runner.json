@@ -1,0 +1,42 @@
+{
+  "run_id": 48860033720,
+  "job_id": 150248149815,
+  "attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48860033720",
+  "source_revision": "574627246ed3ee1bf50d8e80d99f1dd7184a5c8c",
+  "snapshot_tag": "snapshot/column-query-padded-2026-12-11",
+  "tests_passed": 8,
+  "tests_warning_count": 0,
+  "producer": {
+    "peak_rss_kib": 64500,
+    "wall_seconds": 0.58
+  },
+  "auditor": {
+    "peak_rss_kib": 63476,
+    "wall_seconds": 1.48
+  },
+  "runtime": "CPython3.12.16 on standard public ubuntu24.04 GitHub-hosted runner; single BLAS/OMP thread",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 240,
+    "wall_seconds": 300,
+    "job_minutes": 12
+  },
+  "downloaded_parameter_bytes": 0,
+  "local_numerical_execution": false,
+  "local_parameter_download": false,
+  "no_artifact_or_cache_upload": true,
+  "package_pins": "NumPy from experiments requirements; pytest dependencies from recorded engine gitlink requirements; exact pins in reconstructible log",
+  "raw_log_sha256": "3049a6ffc96e7e156f9b235dc8735b4c5db2f49e2673a3d7a33ff21b9aaa36b1",
+  "log_format": "Lossless metadata plus offsets into retained evidence.zip; research_log_archive.py restore reproduces exact original log",
+  "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
+  "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
+  "source_sha256": {
+    "scripts/column_query_screen.py": "ead62408dcf01ec7d7dfcd603fa93998d980de6539192c9951070bef476e6258",
+    "scripts/probe_column_query_screen.py": "8bdb16fe356127395aa50a7c13f26df4ec1bbd3998bb0edcb135359deeaa3bb6",
+    "scripts/audit_column_query_screen.py": "b14e3a90003b4a07ba5af2c175c1657e86a685bc25b6350aebee6017514dd441",
+    "tests/test_column_query_screen.py": "3b2a1184304a7dcbee20a11a5c75e39a15a5fd2a7787da96e15fcd165a766fc8",
+    ".github/workflows/full-operator-geometry.yml": "e93689c8c0905a915cbd9a48fe41ae48875ab4878f07cdad2f9aa3cfd344f48f"
+  },
+  "previous_successful_run": 48857887419
+}
