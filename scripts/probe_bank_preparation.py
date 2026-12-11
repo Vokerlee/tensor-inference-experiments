@@ -1,8 +1,8 @@
-"""Physical preparation tiles and explicitly consumed fresh-bank pools.
+"""Physical preparation orientations and explicitly consumed fresh-bank pools.
 
-A future bank must remain numerically unexposed until its own invocation.
-Pooling is a conditional scheduling scenario, not a proof of causal runtime
-isolation, a free leftover bank or a completed native implementation.
+R^T W streams probe directions as M rows; W^T R pads them as N columns.
+Future banks must remain numerically unexposed until their own invocation.
+These are scheduling scenarios, not a native causal-isolation implementation.
 """
 
 import math
@@ -20,30 +20,36 @@ def preparation_profiles(shape, full_rows, *, directions=63, planes=2):
     pool = 128 // directions
     baseline = scope * kh * panels
     encoded = 2 * k * planes * directions
-    variants = [('nominal_floor', 0, 0), ('fresh_array', 1, 1),
-                ('sealed_pool_two_visits', pool, 2), ('sealed_pool_one_visit', pool, 1)]
+    variants = [
+        ('row_issue_only', 'row', 1, 1, False),
+        ('fresh_row_array', 'row', 1, 1, True),
+        ('fresh_column_array', 'column', 1, 1, True),
+        ('sealed_column_pool_two_visits', 'column', pool, 2, True),
+        ('sealed_column_pool_one_visit', 'column', pool, 1, True),
+        ('sealed_row_pool_two_visits', 'row', pool, 2, True),
+    ]
     result = []
-    for name, pack, visits in variants:
-        if not pack:
-            fraction = directions / scope
-            programs = 0.
-            preparations = issues = lhs_bytes = returns = 0
+    for name, orientation, pack, visits, pay_program in variants:
+        preparations = math.ceil(visits / pack)
+        if orientation == 'row':
+            issues = preparations * pack * directions * panels * kh
+            rhs_bytes = 2 * panels * 128 * kh * 128
+            reservation = 4 * pack * directions * kh * 128
         else:
-            preparations = math.ceil(visits / pack)
             output_panels = math.ceil(pack * directions / 128)
             issues = preparations * k * panels * output_panels
-            fraction = issues / (visits * baseline)
-            programs = preparations * 2 * panels * 128 * output_panels * 128 / (visits * groups)
-            lhs_bytes = issues * 256
-            returns = issues * 512
-        result.append(dict(name=name, preparation_fraction=fraction,
-            additional_program_bytes_per_group=programs, packed_banks=pack,
-            consumed_visits=visits, preparation_passes=preparations,
-            preparation_issues=issues, preparation_lhs_bytes=lhs_bytes,
-            preparation_fp32_return_bytes=returns,
-            encoded_bank_bytes=encoded, pending_bank_bytes=max(0, pack - 1) * encoded,
-            prepared_result_reservation_bytes=(4 * k * math.ceil(pack * directions / 128) * 128 if pack else 0),
-            last_unused_banks=max(0, preparations * pack - visits),
-            scope=('Mathematical preparation floor only' if not pack else
-                   'Full BF16 K128/N128 preparation; sealed independent banks consumed at most once')))
+            rhs_bytes = 2 * panels * 128 * output_panels * 128
+            reservation = 4 * k * output_panels * 128
+        fraction = issues / (visits * baseline)
+        program = preparations * rhs_bytes / (visits * groups) if pay_program else 0.
+        result.append(dict(name=name, orientation=orientation,
+            preparation_fraction=fraction, additional_program_bytes_per_group=program,
+            packed_banks=pack, consumed_visits=visits, preparation_passes=preparations,
+            preparation_issues=issues, preparation_lhs_bytes=issues * 256,
+            preparation_fp32_return_bytes=issues * 512,
+            encoded_bank_bytes=encoded, pending_bank_bytes=(pack - 1) * encoded,
+            prepared_result_reservation_bytes=reservation,
+            last_unused_banks=preparations * pack - visits,
+            scope=('Row-oriented physical issues; prep RHS program omitted' if not pay_program else
+                   'Full BF16 K128/N128; sealed independent banks consumed at most once')))
     return result
