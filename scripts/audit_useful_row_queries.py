@@ -107,7 +107,12 @@ def main():
                 for oi in range(3):
                     for bi, eps in enumerate(report['budgets']):
                         gains = upper[mode, cap] - e[mode] + eps * eps * ref
-                        order = list(range(m)) if oi == 0 else sorted(range(m), key=lambda j: -float(xn[j] if oi == 1 else gains[j]))
+                        if oi == 0:
+                            order = list(range(m))
+                        elif oi == 1:
+                            order = sorted(range(m), key=lambda j: -float(xn[j]))
+                        else:
+                            order = sorted(range(m), key=lambda j: (-float(gains[j]), -int(ref[j] > 0), j))
                         key = (mode, cap, oi, bi)
                         np.testing.assert_array_equal(order, saved['orders'][key])
                         for count in range(m + 1):
