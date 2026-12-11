@@ -1,3 +1,7 @@
+- [Actual paired observations and invocation-owned preparation](2026-12-11-paired-probe-sampling.md):
+  shared/independent probes, cohort/whole-call risk allocation, original M1024
+  scope, extra input streams, SRAM exclusions and complete independent replay.
+
 - [preserve receiver error-bound opportunity screen](2026-12-10-receiver-witness-headroom.md): Independent 20-panel replay diagnoses conservative global bounds; portable saved-statistics audit has a separate explicit scope.
 
 - [preserve complete finite precision-decision evidence](2026-12-10-decision-information.md): Complete exact finite-domain replay separates observation limits and error-bound conservatism; all states and policies retained.

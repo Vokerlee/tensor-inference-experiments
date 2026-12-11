@@ -1,0 +1,24 @@
+{
+  "capsule_sha256": "83e05ca806f14b7484f2e50094a7e16da37aa303b1b67404a1ff232d6efb1148",
+  "capsule_bytes": 4730196,
+  "members": {
+    "audit.json": "f2575d198ff21b37118303bac4565e7adeaad09cc71105c043ec6985cb3446a6",
+    "case00.npz": "90d90abfab8c6a2efd9f59ff6c5f4a67685ca0b1caaedf299730135701e1b02a",
+    "case01.npz": "8f693c518b85dbb3498ad23ef248d404911b6f4f671a462a2f9c8d504f11d44d",
+    "case02.npz": "84d016c9e063bd25e23e6668e340c9721322ef6627359c4f17c94416b1f2e77d",
+    "case03.npz": "fb1f76ab0d19ebfbf4b1ab2699ad2c7dca2daaebb33e7f548c0b49b439258f67",
+    "case04.npz": "4f08c830ad6304ea8c8214962e5630a66261561c95a1f2edd0463404e9158901",
+    "case05.npz": "c3c8676513dff5dabb73e81cb7d7c600b5f7464c8106b8e9765408abc52fb7e0",
+    "case06.npz": "3a6a329c141b7e0adda46607332716c1f70ed6873f775b56e32ca6b08a2cbb2e",
+    "case07.npz": "1249a27b1b38ebd811de7850dd87d2d5d08c585390c90671b59aee92867bebe4",
+    "convnext-family.npz": "419b9444264ef36545443e924334badc6a4fb4943c9d3e1c2ecde0387851fc54",
+    "report.json": "bafc348f66e67bcc4f3adb51d5df87c5c52f5eb04f51106133ce580d9554eac6",
+    "sana-family.npz": "e542974647631bdf8f41b5e62b9f07caf527a99f5d73d5c6e4d1856c0976f5b8"
+  },
+  "report_sha256": "bafc348f66e67bcc4f3adb51d5df87c5c52f5eb04f51106133ce580d9554eac6",
+  "source_revision": "00511fc53a995e52b53fad597843a4a8e072a2e3",
+  "input_capsule_sha256": "a299aaf859d1815cb171db6e3f75cf2ef9929805d1cd0ed5e66b55644fddd3a5",
+  "parent_capsule_sha256": "61ffe417c9429ad516d5e6ebbe4c31ff67fe405b65f501143ac6a00c81f5fd44",
+  "invocation_report_sha256": "926f7d3d653d1f884025090f56ec6eb1e2b399e1c1ec400cded3f4100a3d8a58",
+  "scope": "Fixed captured cohorts: joint paired observations, paid preparation and per-call risk allocation; unsampled rows and native arithmetic unvalidated"
+}

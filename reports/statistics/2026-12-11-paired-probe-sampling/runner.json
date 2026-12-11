@@ -1,0 +1,50 @@
+{
+  "run_id": 48828398866,
+  "job_id": 150135830966,
+  "attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48828398866",
+  "source_revision": "00511fc53a995e52b53fad597843a4a8e072a2e3",
+  "snapshot_tag": "snapshot/paired-probe-sampling-2026-12-11",
+  "tests_passed": 5,
+  "producer": {
+    "peak_rss_kib": 257944,
+    "wall_seconds": 14.92
+  },
+  "auditor": {
+    "peak_rss_kib": 253176,
+    "wall_seconds": 16.34
+  },
+  "runtime": "CPython3.12.16 on standard public ubuntu24.04 GitHub-hosted runner; single BLAS/OMP thread",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 240,
+    "wall_seconds": 300,
+    "job_minutes": 12
+  },
+  "selected_weight_payload_bytes": 20496384,
+  "local_numerical_execution": false,
+  "local_parameter_download": false,
+  "package_pins": "NumPy from experiments requirements; pytest dependencies from recorded engine gitlink requirements; exact pins in reconstructible log",
+  "no_artifact_or_cache_upload": true,
+  "raw_log_sha256": "510ad53792a85f1c68876e9dca1d6a929e764205c82cf2f2ab3c72966e37ca8e",
+  "log_format": "Lossless metadata plus offsets into retained evidence.zip; research_log_archive.py restore reproduces exact original log",
+  "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
+  "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
+  "source_sha256": {
+    "scripts/paired_probe_sampling.py": "c4f1a362bd1391e45de69bab9d717f9b7d0703bbaab0a5fc95379483fb618eaf",
+    "scripts/probe_paired_probe_sampling.py": "2867303f9ec3ad5af29030cfb110ce83efc59600e750d5daa3230aa82ca91b9f",
+    "scripts/audit_paired_probe_sampling.py": "02947a08b3e3b80c06bc12ea7877c416645e167c2bf02447df5c5f83421a49b7",
+    "tests/test_paired_probe_sampling.py": "eddc8904c51d946e81f2ee7a0a8054505eedc92dc06603cb7cc6e7ed7857366b",
+    ".github/workflows/full-operator-geometry.yml": "c84e22754d41b376ffd27206a63a45a4a187b74c6d569c96c35115f8b84cf972"
+  },
+  "failed_predecessors": [
+    {
+      "run_id": 48828053624,
+      "job_id": 150134606139,
+      "source_revision": "717a9b02019b0534038fbd3e8f249536db2f7293",
+      "snapshot_tag": "snapshot/paired-probe-sampling-failed-capacity-2026-12-11",
+      "reason": "Test expected both s42 BF16 staging plans to fit; independent plan correctly exceeded shared SRAM. Cost mask unchanged; test corrected to assert boundary. No producer/result.",
+      "raw_log_sha256": "d5d167ff57f84296068a331d0da3cc74d7e641311b2c35f68a2ed77a5e33d5fa"
+    }
+  ]
+}
