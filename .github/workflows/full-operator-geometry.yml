@@ -20,6 +20,7 @@ on:
       - ci/remaining-profile-validation-*
       - ci/geometry-admission-validation-*
       - ci/protected-residual-validation-*
+      - ci/native-generic-validation-*
   workflow_dispatch:
     inputs:
       source_revision:
@@ -48,6 +49,7 @@ on:
           - remaining_profiles
           - geometry_admission
           - protected_residual
+          - native_generic
 
 permissions:
   contents: read
@@ -62,7 +64,7 @@ jobs:
     timeout-minutes: 12
     env:
       SOURCE_REVISION: ${{ inputs.source_revision || github.sha }}
-      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/protected-residual-validation-') && 'protected_residual' || startsWith(github.ref_name, 'ci/geometry-admission-validation-') && 'geometry_admission' || startsWith(github.ref_name, 'ci/remaining-profile-validation-') && 'remaining_profiles' || startsWith(github.ref_name, 'ci/column-query-validation-') && 'column_queries' || startsWith(github.ref_name, 'ci/useful-row-validation-') && 'useful_rows' || startsWith(github.ref_name, 'ci/paid-pilot-validation-') && 'paid_pilot' || startsWith(github.ref_name, 'ci/exact-residual-validation-') && 'exact_residual' || startsWith(github.ref_name, 'ci/paired-native-validation-') && 'paired_native' || startsWith(github.ref_name, 'ci/paired-sampling-validation-') && 'paired_sampling' || startsWith(github.ref_name, 'ci/paired-payback-validation-') && 'paired_payback' || startsWith(github.ref_name, 'ci/norm-attribution-validation-') && 'norm_attribution' || startsWith(github.ref_name, 'ci/norm-sampling-validation-') && 'norm_sampling' || startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
+      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/native-generic-validation-') && 'native_generic' || startsWith(github.ref_name, 'ci/protected-residual-validation-') && 'protected_residual' || startsWith(github.ref_name, 'ci/geometry-admission-validation-') && 'geometry_admission' || startsWith(github.ref_name, 'ci/remaining-profile-validation-') && 'remaining_profiles' || startsWith(github.ref_name, 'ci/column-query-validation-') && 'column_queries' || startsWith(github.ref_name, 'ci/useful-row-validation-') && 'useful_rows' || startsWith(github.ref_name, 'ci/paid-pilot-validation-') && 'paid_pilot' || startsWith(github.ref_name, 'ci/exact-residual-validation-') && 'exact_residual' || startsWith(github.ref_name, 'ci/paired-native-validation-') && 'paired_native' || startsWith(github.ref_name, 'ci/paired-sampling-validation-') && 'paired_sampling' || startsWith(github.ref_name, 'ci/paired-payback-validation-') && 'paired_payback' || startsWith(github.ref_name, 'ci/norm-attribution-validation-') && 'norm_attribution' || startsWith(github.ref_name, 'ci/norm-sampling-validation-') && 'norm_sampling' || startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -190,6 +192,13 @@ jobs:
             /reports/statistics/2026-12-11-geometry-priced-admission/
             /reports/statistics/2026-12-11-remaining-operator-profiles/
             /reports/statistics/2026-12-11-column-query-screen/
+            /scripts/native_scalar_gate.py
+            /scripts/native_receiving_kernels.py
+            /scripts/probe_native_generic_gate.py
+            /scripts/audit_native_generic_gate.py
+            /tests/test_native_scalar_gate.py
+            /tests/test_native_receiving_kernels.py
+            /reports/statistics/2026-12-12-protected-residual-screen/
             /deps/tensor-inference-engine
 
       - name: Set up recorded Python version
@@ -233,6 +242,7 @@ jobs:
             remaining_profiles) tests=tests/test_remaining_operator_profiles.py ;;
             geometry_admission) tests=tests/test_geometry_priced_admission.py ;;
             protected_residual) tests=tests/test_protected_residual_screen.py ;;
+            native_generic) tests="tests/test_native_scalar_gate.py tests/test_native_receiving_kernels.py" ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
@@ -259,6 +269,7 @@ jobs:
             remaining_profiles) probe=probe_remaining_operator_profiles.py ;;
             geometry_admission) probe=probe_geometry_priced_admission.py ;;
             protected_residual) probe=probe_protected_residual_screen.py ;;
+            native_generic) probe=probe_native_generic_gate.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
@@ -288,6 +299,7 @@ jobs:
             remaining_profiles) auditor=audit_remaining_operator_profiles.py ;;
             geometry_admission) auditor=audit_geometry_priced_admission.py ;;
             protected_residual) auditor=audit_protected_residual_screen.py ;;
+            native_generic) auditor=audit_native_generic_gate.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
@@ -356,7 +368,10 @@ jobs:
             scripts/audit_geometry_priced_admission.py tests/test_geometry_priced_admission.py \
             scripts/protected_residual_screen.py scripts/probe_protected_residual_screen.py \
             scripts/audit_protected_residual_screen.py tests/test_protected_residual_screen.py \
-            scripts/probe_bank_preparation.py
+            scripts/probe_bank_preparation.py \
+            scripts/native_scalar_gate.py scripts/native_receiving_kernels.py \
+            scripts/probe_native_generic_gate.py scripts/audit_native_generic_gate.py \
+            tests/test_native_scalar_gate.py tests/test_native_receiving_kernels.py
           ulimit -v 1048576
           ulimit -t 240
           /usr/bin/time -v timeout 300s python scripts/research_log_capsule.py \
