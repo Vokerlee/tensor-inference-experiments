@@ -73,15 +73,19 @@ def test_zero_candidate_norm_never_gets_a_relative_error_admission():
     assert not admitted.any()
 
 
-def test_preparation_pays_the_full_output_tile_and_a_trailing_unused_bank():
-    nominal, fresh, pooled, trailing = preparation_profiles((16, 2880, 1152), 1024)
-    assert fresh['preparation_issues'] == 25920
-    assert fresh['preparation_fraction'] > nominal['preparation_fraction']
-    assert pooled['preparation_fraction'] == fresh['preparation_fraction'] / 2
-    assert trailing['preparation_fraction'] == fresh['preparation_fraction']
+def test_preparation_pays_both_orientations_and_a_trailing_unused_bank():
+    issue_only, row, column, pooled, trailing, row_pool = preparation_profiles((16, 2880, 1152), 1024)
+    assert row['preparation_issues'] == 13041
+    assert row['preparation_fraction'] == issue_only['preparation_fraction'] == 63 / 1024
+    assert column['preparation_issues'] == 25920
+    assert pooled['preparation_fraction'] == column['preparation_fraction'] / 2
+    assert trailing['preparation_fraction'] == column['preparation_fraction']
     assert trailing['last_unused_banks'] == 1
     assert pooled['pending_bank_bytes'] == 725760
     assert pooled['prepared_result_reservation_bytes'] == 1474560
+    assert row_pool['preparation_fraction'] == row['preparation_fraction']
+    assert row_pool['additional_program_bytes_per_group'] == row['additional_program_bytes_per_group'] / 2
+    assert pooled['additional_program_bytes_per_group'] < row_pool['additional_program_bytes_per_group']
 
 
 def test_packed_independent_sign_banks_retain_their_separate_integer_products():

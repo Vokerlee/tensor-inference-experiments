@@ -115,22 +115,31 @@ def main():
         bh, bl, bv = 2 * high * 128 * panels * 128, 2 * low * 256 * panels * 128, 2 * high * 128 * 128
         bd = 2 * ((m + 127) // 128) * 128 * high * 128
         preparation = []
-        for variant, pack, visits in zip(record['preparation_profiles'], (0, 1, 2, 2), (0, 1, 2, 1), strict=True):
-            if pack:
-                passes = (visits + pack - 1) // pack
+        specifications = [('row', 1, 1, False), ('row', 1, 1, True),
+                          ('column', 1, 1, True), ('column', 2, 2, True),
+                          ('column', 2, 1, True), ('row', 2, 2, True)]
+        for variant, (orientation, pack, visits, pay_program) in zip(record['preparation_profiles'], specifications, strict=True):
+            passes = (visits + pack - 1) // pack
+            if orientation == 'row':
+                prep_issues = passes * pack * 63 * panels * high
+                rhs_bytes = 2 * panels * 128 * high * 128
+                reservation = 4 * pack * 63 * high * 128
+            else:
                 output_panels = (pack * 63 + 127) // 128
                 prep_issues = passes * k * panels * output_panels
-                fraction = prep_issues / (visits * scope * high * panels)
-                sign_program = passes * 2 * panels * 128 * output_panels * 128 / (visits * groups)
-                assert variant['preparation_issues'] == prep_issues
-                assert variant['preparation_lhs_bytes'] == prep_issues * 256
-                assert variant['preparation_fp32_return_bytes'] == prep_issues * 512
-                assert variant['last_unused_banks'] == passes * pack - visits
-            else:
-                fraction, sign_program = 63 / scope, 0.
+                rhs_bytes = 2 * panels * 128 * output_panels * 128
+                reservation = 4 * k * output_panels * 128
+            fraction = prep_issues / (visits * scope * high * panels)
+            sign_program = passes * rhs_bytes / (visits * groups) if pay_program else 0.
+            assert variant['orientation'] == orientation
+            assert variant['preparation_issues'] == prep_issues
+            assert variant['preparation_lhs_bytes'] == prep_issues * 256
+            assert variant['preparation_fp32_return_bytes'] == prep_issues * 512
+            assert variant['prepared_result_reservation_bytes'] == reservation
+            assert variant['last_unused_banks'] == passes * pack - visits
             assert variant['preparation_fraction'] == fraction
             assert variant['additional_program_bytes_per_group'] == sign_program
-            assert variant['pending_bank_bytes'] == max(0, pack - 1) * 2 * k * 2 * 63
+            assert variant['pending_bank_bytes'] == (pack - 1) * 2 * k * 2 * 63
             preparation.append((fraction, sign_program))
         for i, policy in enumerate(report['policies']):
             rank = policy['rank']
