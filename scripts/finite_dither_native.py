@@ -17,7 +17,7 @@ from native_scalar_gate import (ScalarModel, UnsupportedArithmetic, constant,
 def fixed_shifts(weight_codes):
     """Only fixed weight L1 bounds choose the scale, never realized signs."""
     w = np.asarray(weight_codes)
-    if w.dtype != np.int32 or w.ndim != 2 or np.any((w < -127) | (w > 127)):
+    if w.dtype != np.int32 or w.ndim != 2 or min(w.shape) < 1 or np.any((w < -127) | (w > 127)):
         raise UnsupportedArithmetic('Fixed signed weight codes required')
     shifts, bounds = [], []
     for first in range(0, w.shape[1], 256):
@@ -56,7 +56,7 @@ def pack_bank(coefficients, shifts, dither):
 def packed_product(source_codes, source_exponents, bank, bank_exponents):
     """Exact INT32 tiles and POT scaling; ordered normal FP32 tile merges."""
     d, b = np.asarray(source_codes), np.asarray(bank)
-    if (d.dtype != np.int32 or d.ndim != 2 or np.any((d < -64) | (d > 64)) or
+    if (d.dtype != np.int32 or d.ndim != 2 or min(d.shape) < 1 or np.any((d < -64) | (d > 64)) or
             b.dtype != np.int32 or b.shape != (128, d.shape[1]) or np.any((b < -128) | (b > 127))):
         raise UnsupportedArithmetic('Residual codes<=64 and full signed8 N128 bank required')
     groups = math.ceil(d.shape[1] / 256)

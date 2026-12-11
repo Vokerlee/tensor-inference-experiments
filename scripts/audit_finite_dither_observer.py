@@ -36,17 +36,7 @@ def dot(a, b):
     return sum(x * y for x, y in zip(a, b, strict=True))
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('directory', type=Path)
-    args = parser.parse_args()
-    path = args.directory / 'report.json'
-    report = json.loads(path.read_text())
-    assert report['status'] == 'complete' and report['no_downloads']
-    stats = args.directory / report['statistics']
-    assert sha256(stats.read_bytes()).hexdigest() == report['statistics_sha256']
-    with np.load(stats, allow_pickle=False) as archive:
-        a = {name: archive[name] for name in archive.files}
+def audit_scalar(a, report):
     quotients = (-126, -2, -1, 0, 1, 125)
     assert report['scalar_quotients'] == list(quotients)
     assert a['scalar_codes'].shape == (6, 256, 256)
@@ -69,6 +59,10 @@ def main():
     assert scalar_variance == F(256 ** 2 - 1, 12 * 256 ** 2)
     assert scalar_fourth == F(3 * 256 ** 4 - 10 * 256 ** 2 + 7, 240 * 256 ** 4)
     assert scalar_fourth < 3 * scalar_variance ** 2
+    return scalar_cells, scalar_variance, scalar_fourth
+
+
+def audit_tiny(a, report):
     weights = ((1, 2, 1), (-2, 1, 1))
     sources = (((1, -3, 5),), ((1, 0, 0),), ((1, 1, 0), (0, 1, -1)), ((0, 0, 0),))
     signs = tuple(itertools.product((-1, 1), repeat=2))
@@ -123,6 +117,10 @@ def main():
     assert moments[0] == dict(target=ratio(0), mean=ratio(F(175, 4)), second=ratio(F(67837, 16)))
     assert moments[1] == dict(target=ratio(5), mean=ratio(F(25, 4)), second=ratio(F(1297, 16)))
     assert moments[2]['mean'] == ratio(16)
+    return moments
+
+
+def audit_mutations(report):
     mutation = report['mutations']
     nearest = [round(F(1, 2) + F(u, 4)) - F(1, 2) - F(u, 4) - F(1, 8) for u in range(-2, 2)]
     assert [ratio(v) for v in nearest] == mutation['nearest_even_errors']
@@ -132,6 +130,10 @@ def main():
     assert mutation['independent_energy'] == ratio(F(5, 32))
     assert mutation['sign_dependent_scale_variances'] == [ratio(F(5, 64)), ratio(F(5, 16))]
     assert mutation['clipped_bias'] == ratio(F(-3, 4)) and mutation['overload_rejected']
+    return 5
+
+
+def audit_native(a, report):
     # Native fixture: independently derive inputs, coefficients and bank.
     m, k, n = 3, 517, 129
     expected_weight = np.array([[(13 * i + 17 * q) % 255 - 127 for q in range(k)] for i in range(n)], dtype=np.int32)
@@ -211,6 +213,24 @@ def main():
         observer_issues=9, lhs_bytes=2304, fp32_return_bytes=4608,
         padded_rhs_program_bytes=196608, assembly_subtractions=378, assembly_pot_scales=192)
     assert all(native[key] == value for key, value in expected_costs.items())
+    return count_words, error
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('directory', type=Path)
+    args = parser.parse_args()
+    path = args.directory / 'report.json'
+    report = json.loads(path.read_text())
+    assert report['status'] == 'complete' and report['no_downloads']
+    stats = args.directory / report['statistics']
+    assert sha256(stats.read_bytes()).hexdigest() == report['statistics_sha256']
+    with np.load(stats, allow_pickle=False) as archive:
+        a = {name: archive[name] for name in archive.files}
+    scalar_cells, scalar_variance, scalar_fourth = audit_scalar(a, report)
+    moments = audit_tiny(a, report)
+    audit_mutations(report)
+    count_words, error = audit_native(a, report)
     assert report['complete_tiny_joint_states'] == 1024 and scalar_cells == 393216
     audit = dict(status='passed', scalar_cells=scalar_cells, unique_phase_cells=65536,
         complete_tiny_joint_states=1024, conditional_joint_error_histograms=4,
