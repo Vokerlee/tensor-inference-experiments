@@ -1,0 +1,12 @@
+{
+  "capsule_bytes": 26858,
+  "capsule_sha256": "48813d5be7b82cc7f31a5ce7b116cd0ebae5b57de158a9e147e4f8233eababb9",
+  "members": {
+    "audit.json": "43b6d2f2a315e9b2dfb490b451e552f3fc4908950d28c61f17949fc1abe1e7bf",
+    "finite-domain.npz": "4f70e50887af64470811740e6ca2c6d7c3fb740a9b687b082a974672f0583dfc",
+    "report.json": "5b529ebab037324d176d28db14881d9a1706dc4d93760a52a0ef6f13fa029902"
+  },
+  "source_revision": "5113aa34ed8f06cfaeca20ae8114662ac9ee5d70",
+  "report_sha256": "5b529ebab037324d176d28db14881d9a1706dc4d93760a52a0ef6f13fa029902",
+  "scope": "Exhaustive digital-law and packed-native diagnostic, without parameters.\n\nConstructed finite domains validate conventions and declared arithmetic only.\nNo neural model, population reliability, chip timing or energy is measured.\n"
+}
