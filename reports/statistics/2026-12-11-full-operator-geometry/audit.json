@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "cases": 8,
+  "variants": 16,
+  "complete_spectra_replayed": 32,
+  "maximum_relative_spectrum_difference": 2.382902815340253e-15,
+  "report_sha256": "4bd3bca3f69eaede25370a3eafefe06cba1b606b6842510cbea2823168eaef7e",
+  "source_sha256": "729304da13e50afa91537caf2698f89fef51c15f10cbb23569fa6fd0a0cb39e6",
+  "limitation": "Shared NumPy/LAPACK; no outward spectral or native arithmetic certification"
+}
