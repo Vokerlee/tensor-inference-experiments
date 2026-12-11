@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "cases": 20,
+  "rows": 1888,
+  "mgf_row_decisions": 1223424,
+  "mgf_cohort_decisions": 12960,
+  "report_sha256": "32782a9d25a51b3b59cf70ec1370ef248258ff76e1dc9fda653952564cbc2b54",
+  "auditor_sha256": "ccabdac4ca4a37c883d9b1a243d710a2940d1cf3deafeeaa91f8316ed0a898a7",
+  "source_revision": "09ecd185d3419f340a7a88011b8108923d09f7ec",
+  "numerical_comparison_rtol": 1e-10,
+  "threshold_slack": 0,
+  "joint_rng_or_native_or_task_guarantee_validated": false
+}
