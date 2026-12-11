@@ -1,0 +1,25 @@
+{
+  "capsule_sha256": "845b9663db8fb4a3c2ab1d4ebeb399204176d51d66ef64b8eeb7f2a3ddedef2e",
+  "capsule_bytes": 1570232,
+  "members": {
+    "audit.json": "8badce6d8193287c17701ed4553a0fce2df712ccadfdd1c29f8da4e128395851",
+    "case00.npz": "c31f79c65f61dd83f015bae18105d2e37c99270a48b5d8c61d72db51b7564649",
+    "case01.npz": "ead0f367d75ae762325873f434aaa7c59c8c9124afb7f7a3a41611603fc24071",
+    "case02.npz": "5f841c3e2f2da8249c15130b5395908d8dda6096b361f80a573d87e0772740dc",
+    "case03.npz": "3f105415b4021ab63aed80c8bf172bde2e0c957ae991cf25e6f7b72c24a3eb66",
+    "case04.npz": "c5c01ab5f64fbc4a1fad2dddd6641364ec29daafff4dd6a4d29d5f25a9ceff13",
+    "case05.npz": "05558c0d2174467b0488ec65e378ce26850d7d8390425623e0aebd91fbe1e993",
+    "case06.npz": "b9ea8afd70894c189d541dc52ce5a907e754ee95ec0b2a7bbfc8e0596c34297a",
+    "case07.npz": "2afd9e683ea97c7252fa8f142a0d56c6fe103b3036aca78415ea9e23be008b98",
+    "report.json": "1e7e4ac5cff0f87b78e7d90f19dab5b924258c040c4701e43a745fbcdc3882ec"
+  },
+  "report_sha256": "1e7e4ac5cff0f87b78e7d90f19dab5b924258c040c4701e43a745fbcdc3882ec",
+  "source_revision": "9a84f8d60c65ee6a9ec7398dd6bda2930b35f6c4",
+  "parent_capsules": {
+    "input_capsule_sha256": "a299aaf859d1815cb171db6e3f75cf2ef9929805d1cd0ed5e66b55644fddd3a5",
+    "candidate_capsule_sha256": "61ffe417c9429ad516d5e6ebbe4c31ff67fe405b65f501143ac6a00c81f5fd44",
+    "paired_capsule_sha256": "83e05ca806f14b7484f2e50094a7e16da37aa303b1b67404a1ff232d6efb1148",
+    "native_capsule_sha256": "ff61e04527c875817ed75fa156800e4e8e5ac12230c8896b7f1592a17698c4f0"
+  },
+  "scope": "Exact residual formats and routed native-model observations on 16 old banks; fixed full63 bank paid; no empirical rare-risk/native-device/task/energy claim"
+}

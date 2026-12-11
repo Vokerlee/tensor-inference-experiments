@@ -1,0 +1,42 @@
+{
+  "run_id": 48837984065,
+  "job_id": 150169848900,
+  "attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48837984065",
+  "source_revision": "9a84f8d60c65ee6a9ec7398dd6bda2930b35f6c4",
+  "snapshot_tag": "snapshot/exact-residual-observation-2026-12-11",
+  "tests_passed": 7,
+  "tests_warning_count": 3,
+  "tests_warning_scope": "Raw BF16 NaN bit patterns cast to FP64 before finite-range filtering in the three exhaustive fixtures; warnings retained in the exact log",
+  "producer": {
+    "peak_rss_kib": 388764,
+    "wall_seconds": 16.28
+  },
+  "auditor": {
+    "peak_rss_kib": 411060,
+    "wall_seconds": 20.01
+  },
+  "runtime": "CPython3.12.16 on standard public ubuntu24.04 GitHub-hosted runner; single BLAS/OMP thread",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 240,
+    "wall_seconds": 300,
+    "job_minutes": 12
+  },
+  "selected_weight_payload_bytes": 20496384,
+  "local_numerical_execution": false,
+  "local_parameter_download": false,
+  "package_pins": "NumPy from experiments requirements; pytest dependencies from recorded engine gitlink requirements; exact pins in reconstructible log",
+  "no_artifact_or_cache_upload": true,
+  "raw_log_sha256": "3b15f6a327bd6b3ae6bd2caf05a23ddb06194a182d57a9c3fb5fcba4918c5cb4",
+  "log_format": "Lossless metadata plus offsets into retained evidence.zip; research_log_archive.py restore reproduces exact original log",
+  "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
+  "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
+  "source_sha256": {
+    "scripts/exact_residual_probe.py": "a7ad5a5499533161dd4b1fde785406527220c00dd326d88e918bba893cd90569",
+    "scripts/probe_exact_residual_observation.py": "0d7a94d60b1ef2a83f79e3bebd5a1ea4c9e6c5525ea7c3f16599abd4978a98d6",
+    "scripts/audit_exact_residual_observation.py": "fc490cad4e59197003189dcf67f04e9191e057c6f1a5001a57f7875356f226aa",
+    "tests/test_exact_residual_probe.py": "f07d28150834480d3755e8bb6f657a3036b36a1ba70c873cb7ec331bef53520c",
+    ".github/workflows/full-operator-geometry.yml": "23a565424a8345a36c6c87e11d9636bf599e595a292ced45e7bb0c551434603a"
+  }
+}
