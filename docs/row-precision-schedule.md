@@ -7,6 +7,14 @@ mode row order remains stable; row IDs restore the original output positions.
 The reduction coordinate K and each row's accumulation order are unchanged.
 A row is not a physical PE-array M dimension.
 
+This changes the M-row cohort of the existing joint K256 decision. It does not
+select K128 halves independently or rearrange reduction coordinates. Increasing
+FP8 coverage by changing cohort32 to cohort1 belongs to the selection policy;
+reordering the same selected rows belongs to the execution schedule. Their
+effects must be reported separately. The
+[recorded follow-up](../reports/2026-12-11-precision-granularity.md) identifies
+the already measured campaigns and the limits of their evidence.
+
 `--row-buffer 32 --resident-rows 1024` records an explicit residency option:
 for each K slice and N128 output window, retain the required original/FP8 weight
 tiles while streaming up to1024 rows through32-row lookahead windows. The next

@@ -22,6 +22,12 @@ true output norm, so it is not a relative-output or task-quality guarantee.
 Only scalar reductions/products/comparisons are used, without an additional
 receiving matrix product. No activation calibration or fitted labels are used.
 
+The decision covers the current complete K256 slice (or its remaining tail),
+after forming that slice's encoding and summaries. It is not the conjunction
+of separately selected K128 halves. The paired issue count therefore follows
+the joint decision recorded by this implementation; marginal eligibility of
+individual K128 halves is neither collected nor needed by this selector.
+
 A configurable cohort of M rows shares one mode per128-column window. The
 cohort is a control/buffering choice, not a physical M dimension. Adaptive
 policies leave K<=128 tails in BF16 because there is no pair to combine.
@@ -43,6 +49,10 @@ not automatically result-SRAM transactions. Counts assume a dense issue
 schedule; neither zero gating nor a free mixed-format weight schedule is
 provided. Internal accumulator precision/stationarity remain explicit target
 questions. Final-model quality must be evaluated separately from local bounds.
+
+The [decision-granularity readback](../reports/2026-12-11-precision-granularity.md)
+distinguishes K pairing, M-row eligibility, row ordering and frozen-trace setup
+replay, and links the subsequent moment/row experiments.
 
 ## Modern model pilots and complete statistics
 
