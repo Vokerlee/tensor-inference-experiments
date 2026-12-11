@@ -1,0 +1,31 @@
+{
+  "controls": [
+    {
+      "control": "initial-control",
+      "bit_identical_complete_case_archives": [
+        "case00.npz",
+        "case01.npz",
+        "case02.npz",
+        "case03.npz",
+        "case04.npz",
+        "case05.npz",
+        "case06.npz",
+        "case07.npz"
+      ]
+    },
+    {
+      "control": "provenance-control",
+      "bit_identical_complete_case_archives": [
+        "case00.npz",
+        "case01.npz",
+        "case02.npz",
+        "case03.npz",
+        "case04.npz",
+        "case05.npz",
+        "case06.npz",
+        "case07.npz"
+      ]
+    }
+  ],
+  "interpretation": "All native outputs, decisions, counters and prices retained byte-identically; report/audit provenance differs. R2 and final exact measured-case records agree."
+}

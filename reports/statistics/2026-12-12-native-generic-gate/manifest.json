@@ -1,0 +1,25 @@
+{
+  "capsule_bytes": 1105494,
+  "capsule_sha256": "065f0cf9aa94b87f6ebf655c9f8353b9e11c236c55b901aaf5e4921ead530c07",
+  "members": {
+    "audit.json": "347d13bd424bbf6461e3a3b80906ea636beeefb268f8f95f3502a453e31377df",
+    "case00.npz": "14a98230466b8309ade5c294023c07185d58eb859e846409a05d47e84161852f",
+    "case01.npz": "fcfe4b4ff7cface1c905dec501bebd9522bb59d94d71fee6c09cc43e36f901de",
+    "case02.npz": "17aab6a08c996ef5045bbacb9254031a1f6797980b233b6c1f05b273e15cc766",
+    "case03.npz": "669c05549f967b9ce85eb00ed77bbbcc83919b411769f2dd7b5223e132902308",
+    "case04.npz": "59d802a81d1668176c8fa64ed9f9c7e2e1cf79e24b14f09d0cb4e4bc7dd0eec7",
+    "case05.npz": "c57530456db2d89f853c51b291b7dd7711d30c035749bd24cf08d64442c687d9",
+    "case06.npz": "ffa65c2a12ac197af32551aa81fcb9e6867089e92d6febb3ef533161e70de27f",
+    "case07.npz": "7ad47c7988e364d9926248a34bd3eb99adab7b1bb9da839bd44deeba5e41b34c",
+    "report.json": "09e53de024dbccfa6e26f8220fa000dccb7857fa4351be99f2e5cbc449299a8f"
+  },
+  "source_revision": "d9dc31b997d5b548f89c17a1247605057b03c302",
+  "report_sha256": "09e53de024dbccfa6e26f8220fa000dccb7857fa4351be99f2e5cbc449299a8f",
+  "parent_capsules": {
+    "2026-12-11-full-output-inputs": "a299aaf859d1815cb171db6e3f75cf2ef9929805d1cd0ed5e66b55644fddd3a5",
+    "2026-12-11-paired-probe-sampling": "83e05ca806f14b7484f2e50094a7e16da37aa303b1b67404a1ff232d6efb1148",
+    "2026-12-11-exact-residual-observation": "845b9663db8fb4a3c2ab1d4ebeb399204176d51d66ef64b8eeb7f2a3ddedef2e",
+    "2026-12-12-protected-residual-screen": "8915902395c79ae09c246a1945a8518c8cc64ca823b4fdcace4dd16bb7eeeb7d"
+  },
+  "scope": "Finite receiving kernels and paid scalar control on eight frozen groups.\n\nFour bounded weight intervals only; no model, capture or new sign bank. This\nspecifies arithmetic and cost scenarios, not custom-device or task accuracy.\n"
+}
