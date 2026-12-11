@@ -7,6 +7,7 @@ on:
       - ci/full-operator-validation-*
       - ci/diagonal-metric-validation-*
       - ci/full-output-validation-*
+      - ci/norm-ceiling-validation-*
   workflow_dispatch:
     inputs:
       source_revision:
@@ -22,6 +23,7 @@ on:
           - full
           - diagonal
           - full_output
+          - norm_ceiling
 
 permissions:
   contents: read
@@ -36,7 +38,7 @@ jobs:
     timeout-minutes: 12
     env:
       SOURCE_REVISION: ${{ inputs.source_revision || github.sha }}
-      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
+      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -99,6 +101,11 @@ jobs:
             /reports/statistics/2026-12-11-full-output-inputs/
             /reports/statistics/2026-12-10-receiver-witness/
             /reports/statistics/2026-12-10-conditional-moments/
+            /scripts/norm_probe_ceiling.py
+            /scripts/probe_norm_probe_ceiling.py
+            /scripts/audit_norm_probe_ceiling.py
+            /tests/test_norm_probe_ceiling.py
+            /reports/statistics/2026-12-11-full-output-opportunity/
             /deps/tensor-inference-engine
 
       - name: Set up recorded Python version
@@ -129,6 +136,7 @@ jobs:
             full) tests=tests/test_full_operator_geometry.py ;;
             diagonal) tests=tests/test_diagonal_metric_geometry.py ;;
             full_output) tests="tests/test_full_output_opportunity.py tests/test_zero_group_exponents.py" ;;
+            norm_ceiling) tests=tests/test_norm_probe_ceiling.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
@@ -136,19 +144,22 @@ jobs:
           /usr/bin/time -v timeout 300s python -m pytest -q -p no:cacheprovider \
             $tests
 
-      - name: Read bounded selected weights and profile complete operators
+      - name: Run the selected source or saved-data diagnostic
         run: |
           case "$DIAGNOSTIC" in
             full) probe=probe_full_operator_geometry.py ;;
             diagonal) probe=probe_diagonal_metric_geometry.py ;;
             full_output) probe=probe_full_output_opportunity.py ;;
+            norm_ceiling) probe=probe_norm_probe_ceiling.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
           ulimit -t 240
-          /usr/bin/time -v timeout 300s python "scripts/$probe" \
-            --output results/full-operator-ci \
-            --transient-cache "$RUNNER_TEMP/selected-operator-weights"
+          arguments=(--output results/full-operator-ci)
+          if [[ "$DIAGNOSTIC" != norm_ceiling ]]; then
+            arguments+=(--transient-cache "$RUNNER_TEMP/selected-operator-weights")
+          fi
+          /usr/bin/time -v timeout 300s python "scripts/$probe" "${arguments[@]}"
 
       - name: Independently replay spectra and any exact witnesses
         run: |
@@ -156,13 +167,16 @@ jobs:
             full) auditor=audit_full_operator_geometry.py ;;
             diagonal) auditor=audit_diagonal_metric_geometry.py ;;
             full_output) auditor=audit_full_output_opportunity.py ;;
+            norm_ceiling) auditor=audit_norm_probe_ceiling.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
           ulimit -t 240
-          /usr/bin/time -v timeout 300s python "scripts/$auditor" \
-            results/full-operator-ci \
-            --transient-cache "$RUNNER_TEMP/selected-operator-weights"
+          arguments=(results/full-operator-ci)
+          if [[ "$DIAGNOSTIC" != norm_ceiling ]]; then
+            arguments+=(--transient-cache "$RUNNER_TEMP/selected-operator-weights")
+          fi
+          /usr/bin/time -v timeout 300s python "scripts/$auditor" "${arguments[@]}"
 
       - name: Preserve source identities and small statistics in job log
         run: |
@@ -194,7 +208,9 @@ jobs:
             scripts/audit_saved_headroom.py \
             scripts/audit_saved_mgf.py \
             scripts/audit_saved_retirement.py \
-            tests/test_zero_group_exponents.py tests/test_full_output_opportunity.py
+            tests/test_zero_group_exponents.py tests/test_full_output_opportunity.py \
+            scripts/norm_probe_ceiling.py scripts/probe_norm_probe_ceiling.py \
+            scripts/audit_norm_probe_ceiling.py tests/test_norm_probe_ceiling.py
           ulimit -v 1048576
           ulimit -t 240
           /usr/bin/time -v timeout 300s python scripts/research_log_capsule.py \
