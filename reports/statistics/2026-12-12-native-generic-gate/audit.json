@@ -1,0 +1,317 @@
+{
+  "status": "passed",
+  "receiving_output_words": 319488,
+  "exact_kernel_frobenius_enclosures": 16,
+  "static_norm_descriptors": 228,
+  "native_decisions_replayed": 1024,
+  "complete_scalar_work_replayed": true,
+  "exact_measured_cases": [
+    {
+      "index": 0,
+      "high_kernel_error_squared": [
+        "44028881",
+        "36893488147419103232"
+      ],
+      "low_kernel_error_squared": [
+        "0",
+        "1"
+      ],
+      "native_low_high_error_squared": [
+        "654778812753648415",
+        "1152921504606846976"
+      ],
+      "native_high_norm_squared": [
+        "856829606899063855903",
+        "1152921504606846976"
+      ],
+      "empirical_inaccurate_admissions_by_budget_scope": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "scope": "Sixteen retained banks; no native RNG or distributional failure-rate validation"
+    },
+    {
+      "index": 1,
+      "high_kernel_error_squared": [
+        "44415845",
+        "18446744073709551616"
+      ],
+      "low_kernel_error_squared": [
+        "0",
+        "1"
+      ],
+      "native_low_high_error_squared": [
+        "644087234007778829",
+        "1152921504606846976"
+      ],
+      "native_high_norm_squared": [
+        "1528496217195515856397",
+        "1152921504606846976"
+      ],
+      "empirical_inaccurate_admissions_by_budget_scope": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "scope": "Sixteen retained banks; no native RNG or distributional failure-rate validation"
+    },
+    {
+      "index": 2,
+      "high_kernel_error_squared": [
+        "4154117443",
+        "73786976294838206464"
+      ],
+      "low_kernel_error_squared": [
+        "0",
+        "1"
+      ],
+      "native_low_high_error_squared": [
+        "1277358962401944275",
+        "1152921504606846976"
+      ],
+      "native_high_norm_squared": [
+        "10472488934447338332883",
+        "1152921504606846976"
+      ],
+      "empirical_inaccurate_admissions_by_budget_scope": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "scope": "Sixteen retained banks; no native RNG or distributional failure-rate validation"
+    },
+    {
+      "index": 3,
+      "high_kernel_error_squared": [
+        "4016516107",
+        "18446744073709551616"
+      ],
+      "low_kernel_error_squared": [
+        "0",
+        "1"
+      ],
+      "native_low_high_error_squared": [
+        "1088926773058288219",
+        "72057594037927936"
+      ],
+      "native_high_norm_squared": [
+        "1727115575399523039835",
+        "72057594037927936"
+      ],
+      "empirical_inaccurate_admissions_by_budget_scope": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "scope": "Sixteen retained banks; no native RNG or distributional failure-rate validation"
+    },
+    {
+      "index": 4,
+      "high_kernel_error_squared": [
+        "1431625409",
+        "1152921504606846976"
+      ],
+      "low_kernel_error_squared": [
+        "0",
+        "1"
+      ],
+      "native_low_high_error_squared": [
+        "1271502222985563961",
+        "9007199254740992"
+      ],
+      "native_high_norm_squared": [
+        "1681921414292802113337",
+        "9007199254740992"
+      ],
+      "empirical_inaccurate_admissions_by_budget_scope": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "scope": "Sixteen retained banks; no native RNG or distributional failure-rate validation"
+    },
+    {
+      "index": 5,
+      "high_kernel_error_squared": [
+        "8428205909",
+        "295147905179352825856"
+      ],
+      "low_kernel_error_squared": [
+        "0",
+        "1"
+      ],
+      "native_low_high_error_squared": [
+        "2398532141355348365",
+        "4611686018427387904"
+      ],
+      "native_high_norm_squared": [
+        "21186128465072619401613",
+        "4611686018427387904"
+      ],
+      "empirical_inaccurate_admissions_by_budget_scope": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "scope": "Sixteen retained banks; no native RNG or distributional failure-rate validation"
+    },
+    {
+      "index": 6,
+      "high_kernel_error_squared": [
+        "1664638081",
+        "9223372036854775808"
+      ],
+      "low_kernel_error_squared": [
+        "0",
+        "1"
+      ],
+      "native_low_high_error_squared": [
+        "68605414011978303",
+        "4503599627370496"
+      ],
+      "native_high_norm_squared": [
+        "87169378815248279103",
+        "4503599627370496"
+      ],
+      "empirical_inaccurate_admissions_by_budget_scope": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "scope": "Sixteen retained banks; no native RNG or distributional failure-rate validation"
+    },
+    {
+      "index": 7,
+      "high_kernel_error_squared": [
+        "232195851",
+        "288230376151711744"
+      ],
+      "low_kernel_error_squared": [
+        "0",
+        "1"
+      ],
+      "native_low_high_error_squared": [
+        "11637968026748597697",
+        "288230376151711744"
+      ],
+      "native_high_norm_squared": [
+        "35981021672800784823745",
+        "288230376151711744"
+      ],
+      "empirical_inaccurate_admissions_by_budget_scope": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "scope": "Sixteen retained banks; no native RNG or distributional failure-rate validation"
+    }
+  ],
+  "report_sha256": "09e53de024dbccfa6e26f8220fa000dccb7857fa4351be99f2e5cbc449299a8f",
+  "source_sha256": "808b18f020bbd4d403e5163eff299d259a02dffa961e54fc957df75325777e7b",
+  "limitation": "Declared IEEE NumPy arithmetic; no custom-device, iid PRNG, final task, energy or complete schedule proof"
+}
