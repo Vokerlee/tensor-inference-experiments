@@ -1,3 +1,7 @@
+- [Remaining-operator profiles](2026-12-11-remaining-operator-profiles.md):
+  exact static Gram metadata, monotone complete-error bounds, causal stopping,
+  independent integer replay and the unfavorable profitable-query result.
+
 - [Common output-panel queries](2026-12-11-column-query-screen.md):
   intrinsic receiving outputs, shared-set constraints, full reduction padding,
   complete subset controls and the gap between oracle and available information.
