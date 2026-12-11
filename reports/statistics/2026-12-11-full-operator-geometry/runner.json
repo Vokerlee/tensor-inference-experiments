@@ -1,0 +1,42 @@
+{
+  "run_id": 48794409299,
+  "job_id": 150015646389,
+  "attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48794409299",
+  "source_revision": "ffc55e8f049d30f7a16c0ab5d16a7718e3b05cd6",
+  "snapshot_tag": "snapshot/full-operator-geometry-2026-12-11",
+  "tests_passed": 12,
+  "producer": {
+    "peak_rss_kib": 287476,
+    "wall_seconds": 6.76
+  },
+  "auditor": {
+    "peak_rss_kib": 299372,
+    "wall_seconds": 6.92
+  },
+  "runtime": "CPython3.12.16 on standard public ubuntu24.04 GitHub-hosted runner; single BLAS/OMP thread",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 240,
+    "wall_seconds": 300,
+    "job_minutes": 12,
+    "parameter_payload_bytes": 49142016
+  },
+  "local_numerical_execution": false,
+  "local_parameter_download": false,
+  "package_pins": "NumPy from experiments requirements; pytest dependencies from recorded engine gitlink requirements; exact pins in reconstructible log",
+  "no_artifact_or_cache_upload": true,
+  "raw_log_sha256": "37c2ba042ec93e23db9e248f226e5e47a1fea11f3ed181873cc7d9c18120a5e8",
+  "log_format": "Lossless metadata plus offsets into retained evidence.zip; research_log_archive.py restore reproduces exact original log bytes",
+  "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
+  "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
+  "source_sha256": {
+    "probe_full_operator_geometry.py": "034e693cc61994a5171026afbe502f8f25659c39d3878465fbe488ce7fed9f67",
+    "bounded_remote_parameters.py": "75e5a82c8f488b9c41682f080a86ef87418474b23bb8f42268a470ba92d12904",
+    "full_operator_geometry.py": "0fe3f4f2f7b116539c8fde45c19ee1be3d1c3450635fb6171ebbfd009c615b98",
+    "full_operator_cases.json": "3964360192b2148471b632e89ee4f21dce6309756fe858a9a571387f16a7b9c3",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e"
+  },
+  "workflow_sha256": "74fecf6d9cbc1c6f27f599a80ba09b84831df56d3dec92701e79f27698a241be"
+}
