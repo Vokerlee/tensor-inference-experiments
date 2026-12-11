@@ -18,6 +18,7 @@ on:
       - ci/useful-row-validation-*
       - ci/column-query-validation-*
       - ci/remaining-profile-validation-*
+      - ci/geometry-admission-validation-*
   workflow_dispatch:
     inputs:
       source_revision:
@@ -44,6 +45,7 @@ on:
           - useful_rows
           - column_queries
           - remaining_profiles
+          - geometry_admission
 
 permissions:
   contents: read
@@ -58,7 +60,7 @@ jobs:
     timeout-minutes: 12
     env:
       SOURCE_REVISION: ${{ inputs.source_revision || github.sha }}
-      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/remaining-profile-validation-') && 'remaining_profiles' || startsWith(github.ref_name, 'ci/column-query-validation-') && 'column_queries' || startsWith(github.ref_name, 'ci/useful-row-validation-') && 'useful_rows' || startsWith(github.ref_name, 'ci/paid-pilot-validation-') && 'paid_pilot' || startsWith(github.ref_name, 'ci/exact-residual-validation-') && 'exact_residual' || startsWith(github.ref_name, 'ci/paired-native-validation-') && 'paired_native' || startsWith(github.ref_name, 'ci/paired-sampling-validation-') && 'paired_sampling' || startsWith(github.ref_name, 'ci/paired-payback-validation-') && 'paired_payback' || startsWith(github.ref_name, 'ci/norm-attribution-validation-') && 'norm_attribution' || startsWith(github.ref_name, 'ci/norm-sampling-validation-') && 'norm_sampling' || startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
+      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/geometry-admission-validation-') && 'geometry_admission' || startsWith(github.ref_name, 'ci/remaining-profile-validation-') && 'remaining_profiles' || startsWith(github.ref_name, 'ci/column-query-validation-') && 'column_queries' || startsWith(github.ref_name, 'ci/useful-row-validation-') && 'useful_rows' || startsWith(github.ref_name, 'ci/paid-pilot-validation-') && 'paid_pilot' || startsWith(github.ref_name, 'ci/exact-residual-validation-') && 'exact_residual' || startsWith(github.ref_name, 'ci/paired-native-validation-') && 'paired_native' || startsWith(github.ref_name, 'ci/paired-sampling-validation-') && 'paired_sampling' || startsWith(github.ref_name, 'ci/paired-payback-validation-') && 'paired_payback' || startsWith(github.ref_name, 'ci/norm-attribution-validation-') && 'norm_attribution' || startsWith(github.ref_name, 'ci/norm-sampling-validation-') && 'norm_sampling' || startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -174,6 +176,11 @@ jobs:
             /scripts/probe_remaining_operator_profiles.py
             /scripts/audit_remaining_operator_profiles.py
             /tests/test_remaining_operator_profiles.py
+            /scripts/geometry_priced_admission.py
+            /scripts/probe_geometry_priced_admission.py
+            /scripts/audit_geometry_priced_admission.py
+            /tests/test_geometry_priced_admission.py
+            /reports/statistics/2026-12-11-remaining-operator-profiles/
             /reports/statistics/2026-12-11-column-query-screen/
             /deps/tensor-inference-engine
 
@@ -216,6 +223,7 @@ jobs:
             useful_rows) tests=tests/test_useful_row_queries.py ;;
             column_queries) tests=tests/test_column_query_screen.py ;;
             remaining_profiles) tests=tests/test_remaining_operator_profiles.py ;;
+            geometry_admission) tests=tests/test_geometry_priced_admission.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
@@ -240,12 +248,13 @@ jobs:
             useful_rows) probe=probe_useful_row_queries.py ;;
             column_queries) probe=probe_column_query_screen.py ;;
             remaining_profiles) probe=probe_remaining_operator_profiles.py ;;
+            geometry_admission) probe=probe_geometry_priced_admission.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
           ulimit -t 240
           arguments=(--output results/full-operator-ci)
-          if [[ "$DIAGNOSTIC" != norm_ceiling && "$DIAGNOSTIC" != norm_attribution && "$DIAGNOSTIC" != paired_payback && "$DIAGNOSTIC" != paid_pilot && "$DIAGNOSTIC" != useful_rows && "$DIAGNOSTIC" != column_queries ]]; then
+          if [[ "$DIAGNOSTIC" != norm_ceiling && "$DIAGNOSTIC" != norm_attribution && "$DIAGNOSTIC" != paired_payback && "$DIAGNOSTIC" != paid_pilot && "$DIAGNOSTIC" != useful_rows && "$DIAGNOSTIC" != column_queries && "$DIAGNOSTIC" != geometry_admission ]]; then
             arguments+=(--transient-cache "$RUNNER_TEMP/selected-operator-weights")
           fi
           /usr/bin/time -v timeout 300s python "scripts/$probe" "${arguments[@]}"
@@ -267,12 +276,13 @@ jobs:
             useful_rows) auditor=audit_useful_row_queries.py ;;
             column_queries) auditor=audit_column_query_screen.py ;;
             remaining_profiles) auditor=audit_remaining_operator_profiles.py ;;
+            geometry_admission) auditor=audit_geometry_priced_admission.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
           ulimit -t 240
           arguments=(results/full-operator-ci)
-          if [[ "$DIAGNOSTIC" != norm_ceiling && "$DIAGNOSTIC" != norm_attribution && "$DIAGNOSTIC" != paired_payback && "$DIAGNOSTIC" != paid_pilot && "$DIAGNOSTIC" != useful_rows && "$DIAGNOSTIC" != column_queries ]]; then
+          if [[ "$DIAGNOSTIC" != norm_ceiling && "$DIAGNOSTIC" != norm_attribution && "$DIAGNOSTIC" != paired_payback && "$DIAGNOSTIC" != paid_pilot && "$DIAGNOSTIC" != useful_rows && "$DIAGNOSTIC" != column_queries && "$DIAGNOSTIC" != geometry_admission ]]; then
             arguments+=(--transient-cache "$RUNNER_TEMP/selected-operator-weights")
           fi
           /usr/bin/time -v timeout 300s python "scripts/$auditor" "${arguments[@]}"
@@ -330,7 +340,9 @@ jobs:
             scripts/column_query_screen.py scripts/probe_column_query_screen.py \
             scripts/audit_column_query_screen.py tests/test_column_query_screen.py \
             scripts/remaining_operator_profiles.py scripts/probe_remaining_operator_profiles.py \
-            scripts/audit_remaining_operator_profiles.py tests/test_remaining_operator_profiles.py
+            scripts/audit_remaining_operator_profiles.py tests/test_remaining_operator_profiles.py \
+            scripts/geometry_priced_admission.py scripts/probe_geometry_priced_admission.py \
+            scripts/audit_geometry_priced_admission.py tests/test_geometry_priced_admission.py
           ulimit -v 1048576
           ulimit -t 240
           /usr/bin/time -v timeout 300s python scripts/research_log_capsule.py \
