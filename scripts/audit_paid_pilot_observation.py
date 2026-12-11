@@ -71,6 +71,10 @@ def main():
         legal = max(arg_high, arg_low) <= 2 * 1024 ** 2 and result <= 2 * 1024 ** 2 and general <= 64 * 1024 ** 2
         assert plan['capacity_legal'] == legal and not plan['other_groups_observed']
         enabled = legal and 63 / scope_rows + 2 / panels + kl / kh < 1
+        assert record['fixed_counters'] == dict(
+            general_to_argument_bank_bytes=bank_bytes / groups if enabled else 0.,
+            general_to_argument_extra_weight_bytes=[k * columns / groups, (2 if groups > 1 else 1) * k * columns / groups] if enabled else [0., 0.],
+            coefficient_metadata_elements=126 * k / groups if enabled else 0.)
         table = pr['calibration_tables'][str(p['union_groups'])]
         with np.load(io.BytesIO(nz.read(n['statistics'])), allow_pickle=False) as a:
             errors = a['native_error_observations'].copy()
@@ -114,7 +118,11 @@ def main():
                                     expect = dict(issue_cost=(main + observer + prep) / (m * panels * kh),
                                         observer_lhs_bytes=observer * 256, observer_rows=observed_rows,
                                         fp32_return_bytes=(main + observer + prep) * 512,
-                                        quantization_elements=k * observed_rows)
+                                        quantization_elements=k * observed_rows,
+                                        general_to_argument_source_bytes=6 * k * observed_rows + m * k * (1 if low else 2),
+                                        general_candidate_write_bytes=3 * k * observed_rows,
+                                        source_statistic_groups=((k + 255) // 256) * observed_rows,
+                                        norm_square_elements=126 * observed_rows)
                                     for field, value in expect.items():
                                         assert math.isclose(float(saved[field][key]), value, rel_tol=1e-14, abs_tol=1e-14), (index, key, field)
                                         counters += 1
