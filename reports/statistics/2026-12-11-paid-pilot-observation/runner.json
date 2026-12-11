@@ -1,0 +1,46 @@
+{
+  "run_id": 48848885463,
+  "job_id": 150208632902,
+  "attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48848885463",
+  "source_revision": "22be6bcd3d69124820497471a51aec2a952a84c8",
+  "snapshot_tag": "snapshot/paid-pilot-observation-2026-12-11",
+  "tests_passed": 15,
+  "tests_warning_count": 0,
+  "producer": {
+    "peak_rss_kib": 74120,
+    "wall_seconds": 1.33
+  },
+  "auditor": {
+    "peak_rss_kib": 82460,
+    "wall_seconds": 3.75
+  },
+  "runtime": "CPython3.12.16 on standard public ubuntu24.04 GitHub-hosted runner; single BLAS/OMP thread",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 240,
+    "wall_seconds": 300,
+    "job_minutes": 12
+  },
+  "downloaded_parameter_bytes": 0,
+  "local_numerical_execution": false,
+  "local_parameter_download": false,
+  "no_artifact_or_cache_upload": true,
+  "package_pins": "NumPy from experiments requirements; pytest dependencies from recorded engine gitlink requirements; exact pins in reconstructible log",
+  "raw_log_sha256": "74d1cf6ec952cc1f4fe170f23bd7fc390505413ea687f5295cfbe84fa0fc897e",
+  "log_format": "Lossless metadata plus offsets into retained evidence.zip; research_log_archive.py restore reproduces exact original log",
+  "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
+  "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
+  "source_sha256": {
+    "scripts/paid_pilot_observation.py": "fe7b4afb42bfd1c8d0595320e0dc7dd46a61e6f2b9ff498eb43fefa927aad0a0",
+    "scripts/probe_paid_pilot_observation.py": "08c35def0e9c007e00d2b1f730b251f9cf1dac9824238e5836bf0533b4c76de9",
+    "scripts/audit_paid_pilot_observation.py": "5d9914c7d04b623cb7e48afdf1ff8e29cc51affcfc64ca9fcb6b248913d48222",
+    "tests/test_paid_pilot_observation.py": "60b5d161b3fa204ab663b53e23cd103ad8862a4e0ff010700939b61061d46785",
+    "tests/test_exact_residual_probe.py": "236e42de17c424566f2a289614df442a6781082f93d62c2855329e7d11afd693",
+    ".github/workflows/full-operator-geometry.yml": "1e2a754ce9fa28bc01ee33faccef0e8992857c2789ccb6d53f9b732fa6f472fc"
+  },
+  "previous_successful_runs": [
+    48847985458,
+    48848520384
+  ]
+}

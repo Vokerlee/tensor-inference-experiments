@@ -1,3 +1,7 @@
+- [Paid pilot acquisition](2026-12-11-paid-pilot-observation.md):
+  complete fixed-gate event restriction, reusable pilot work, acquisition failures,
+  source/PE traffic, capacity witnesses and paid scheduling sensitivities.
+
 - [Direct exact residual observations](2026-12-11-exact-residual-observation.md):
   exact nearest-grid differences, independent integer format checks, native
   output words, cheap step bounds, routed fallback and paid full-bank ownership.
