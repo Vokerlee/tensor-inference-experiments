@@ -45,7 +45,7 @@ def test_native_observation_radius_covers_exact_uniform_entry_allowance():
     wexp = [-9, -10]
     magnitudes = [1000, 1200]
     radius, rows = observation_radius(exponents, wexp, magnitudes, 300, ScalarModel())
-    gamma = Fraction(132, 2 ** 24 - 132)
+    gamma = Fraction(134, 2 ** 24 - 134)
     truth = 0
     for row in range(2):
         bound = sum(Fraction(min(256, 300 - 256 * g) * magnitudes[g]) *
