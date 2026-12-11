@@ -5,12 +5,21 @@ on:
   push:
     branches:
       - ci/headroom-validation-*
+      - ci/mgf-validation-*
   workflow_dispatch:
     inputs:
       source_revision:
         description: Complete commit SHA containing the saved-data diagnostic
         required: true
         type: string
+      diagnostic:
+        description: Prespecified saved-data diagnostic
+        required: true
+        type: choice
+        default: moments
+        options:
+          - moments
+          - mgf
 
 permissions:
   contents: read
@@ -25,6 +34,7 @@ jobs:
     timeout-minutes: 12
     env:
       SOURCE_REVISION: ${{ inputs.source_revision || github.sha }}
+      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/mgf-validation-') && 'mgf' || inputs.diagnostic || 'moments' }}
       HF_HUB_OFFLINE: "1"
       TRANSFORMERS_OFFLINE: "1"
       OPENBLAS_NUM_THREADS: "1"
@@ -53,12 +63,17 @@ jobs:
             /scripts/saved_headroom_metrics.py
             /scripts/probe_saved_headroom.py
             /scripts/audit_saved_headroom.py
+            /scripts/bernoulli_mgf.py
+            /scripts/probe_saved_mgf.py
+            /scripts/audit_saved_mgf.py
             /scripts/research_log_capsule.py
             /scripts/experiment_evidence.py
             /scripts/array_evidence_audit.py
             /tests/test_saved_headroom_metrics.py
+            /tests/test_bernoulli_mgf.py
             /reports/statistics/2026-12-10-conditional-moments/
             /reports/statistics/2026-12-10-receiver-witness/
+            /reports/statistics/2026-12-11-saved-headroom/
             /deps/tensor-inference-engine
 
       - name: Set up the recorded Python version
@@ -85,23 +100,38 @@ jobs:
 
       - name: Check independent analytical anchors
         run: |
+          case "$DIAGNOSTIC" in
+            moments) test_file=tests/test_saved_headroom_metrics.py ;;
+            mgf) test_file=tests/test_bernoulli_mgf.py ;;
+            *) exit 2 ;;
+          esac
           ulimit -v 1048576
           ulimit -t 240
           /usr/bin/time -v timeout 300s python -m pytest -q -p no:cacheprovider \
-            tests/test_saved_headroom_metrics.py
+            "$test_file"
 
       - name: Produce the full saved-data diagnostic
         run: |
+          case "$DIAGNOSTIC" in
+            moments) probe=probe_saved_headroom.py ;;
+            mgf) probe=probe_saved_mgf.py ;;
+            *) exit 2 ;;
+          esac
           ulimit -v 1048576
           ulimit -t 240
-          /usr/bin/time -v timeout 300s python scripts/probe_saved_headroom.py \
+          /usr/bin/time -v timeout 300s python "scripts/$probe" \
             --output results/saved-headroom-ci
 
       - name: Independently replay the actual decisions
         run: |
+          case "$DIAGNOSTIC" in
+            moments) auditor=audit_saved_headroom.py ;;
+            mgf) auditor=audit_saved_mgf.py ;;
+            *) exit 2 ;;
+          esac
           ulimit -v 1048576
           ulimit -t 240
-          /usr/bin/time -v timeout 300s python scripts/audit_saved_headroom.py \
+          /usr/bin/time -v timeout 300s python "scripts/$auditor" \
             results/saved-headroom-ci
 
       - name: Preserve source identities and the small result in the run log
@@ -110,7 +140,9 @@ jobs:
           sha256sum scripts/saved_headroom_data.py scripts/saved_headroom_metrics.py \
             scripts/probe_saved_headroom.py scripts/audit_saved_headroom.py \
             scripts/research_log_capsule.py scripts/experiment_evidence.py \
-            scripts/array_evidence_audit.py tests/test_saved_headroom_metrics.py
+            scripts/array_evidence_audit.py tests/test_saved_headroom_metrics.py \
+            scripts/bernoulli_mgf.py scripts/probe_saved_mgf.py \
+            scripts/audit_saved_mgf.py tests/test_bernoulli_mgf.py
           ulimit -v 1048576
           ulimit -t 240
           /usr/bin/time -v timeout 300s python scripts/research_log_capsule.py \
