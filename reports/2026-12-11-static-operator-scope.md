@@ -34,6 +34,42 @@ to all SANA attention operations by architecture name.
 
 ## Scope and strong existing controls
 
+### A shared input is not necessarily three preparation sites
+
+Follow-up source inspection distinguishes shared projection inputs from the
+nonlinear operations *after* their outputs. Q/K normalization restricts an
+affine score calculation; it does not prevent Q/K/V from sharing the source
+before their projections.
+
+| Inspected path | Shared source / projection boundary | Required comparison scope |
+|---|---|---|
+| DINO EVA fused-QKV branch | One `qkv` linear produces all three outputs before reshape/unbind | A per-linear preparation already sees the combined QKV weights. Three separately prepared conversions are an alternative, not the existing fused baseline. |
+| LTX self-attention processor | `encoder_hidden_states=None` aliases the current hidden tensor for separate Q, K and V calls | Compare common preparation with separate preparation at this actual input. The inspected processor calls the separate linears; a generic fusion flag alone does not establish a fused execution path. |
+| Wan self-attention helper | Unfused branch calls separate Q/K/V; fused branch calls `to_qkv(...).chunk(3)` | `WanAttention.fuse_projections` already concatenates weights and biases. Include this supported source path rather than crediting ordinary QKV fusion as new. |
+| LTX/Wan cross-attention | Q consumes hidden states; K and V consume encoder states | The source-sharing group is K/V. Q is a different tensor and cannot be included merely because its dimensions match. Wan also provides a fused KV branch. |
+| SANA self-attention | `SanaLinearAttnProcessor2_0` uses the same hidden tensor for separate Q/K/V calls | ReLU on Q/K occurs later. Common source preparation is a distinct question from affine score correction. The cross-attention processor instead shares encoder input between K/V. |
+| SANA GLUMBConv expansion | One `conv_inverted` produces both content/gate halves before nonlinear and depthwise operations | A later `chunk` does not create two independently prepared expansion inputs. A linear-layer quantizer does not automatically implement convolution support. |
+
+These are supported branches and constructor defaults, not observations of
+which branch a historical model run executed. Shape matching alone establishes
+neither tensor identity nor storage/code reuse. Group boundaries also depend on
+the actual processor and any later model transformation.
+
+Common preparation is already implemented in
+[SmoothQuant](https://github.com/mit-han-lab/smoothquant/blob/c61476d728e42ae0d8a35e7e78494edcac3237b5/smoothquant/smooth.py):
+its helpers jointly rescale QKV, gate/up and one parallel attention/FFN case.
+[Model Optimizer](https://github.com/NVIDIA/Model-Optimizer/blob/be1bfe5af2643c7746b826b0d705f4cd63c23b66/modelopt/torch/export/quant_utils.py)
+also prepares common prescales and quantizer metadata for grouped consumers.
+Neither source inspection proves a target-hardware conversion/traffic saving.
+
+A future numerical comparison must retain native/fused operation, common
+preparation, and independent preparation as separate controls, with the same
+weight format and full receiving-block quality check. Charge actual source
+reads, conversion work, metadata and lifetimes. Independent consumers do not
+require simultaneous full encoded copies: a retained raw source with just-in-time
+conversion is another legal control. No capacity gain follows from counting
+copies that the competing schedule need not retain.
+
 The DINO record's pinned constructor is selected through
 [`modern_models.py`](../scripts/modern_models.py), which reads the checkpoint
 configuration and does not inject a Q/K-normalization override. This inspection
