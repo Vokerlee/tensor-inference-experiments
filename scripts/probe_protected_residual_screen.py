@@ -68,9 +68,11 @@ def main():
         z2 = float(np.square(candidate).sum())
         accepted, calibration = decisions(result['protected_energy'], result['residual_observation_upper'], z2, p['union_groups'])
         issue, program, plans = costs(p['matrix_shape'], p['full_invocation_rows'], accepted)
+        enabled = np.array([plan['enabled'] for plan in plans]).reshape(len(POLICIES), 2)
         filename = f'case{index:02d}.npz'
         np.savez_compressed(args.output / filename, **result, accepted=accepted,
             calibration=calibration, issue_cost=issue, extra_program_bytes=program,
+            enabled=enabled, served_low=accepted[:, None] & enabled[:, :, None, None, None],
             candidate_norm_squared=z2, measured_error_squared=float(np.square(error).sum()))
         report['cases'].append(dict(index=index, network=c['network'], shape=p['matrix_shape'],
             full_rows=p['full_invocation_rows'], union_groups=p['union_groups'], plans=plans,
