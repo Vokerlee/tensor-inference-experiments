@@ -5,12 +5,21 @@ on:
   push:
     branches:
       - ci/full-operator-validation-*
+      - ci/diagonal-metric-validation-*
   workflow_dispatch:
     inputs:
       source_revision:
         description: Complete immutable diagnostic source SHA
         required: true
         type: string
+      diagnostic:
+        description: Prespecified full-operator diagnostic
+        required: true
+        type: choice
+        default: full
+        options:
+          - full
+          - diagonal
 
 permissions:
   contents: read
@@ -25,6 +34,7 @@ jobs:
     timeout-minutes: 12
     env:
       SOURCE_REVISION: ${{ inputs.source_revision || github.sha }}
+      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -50,12 +60,18 @@ jobs:
             /scripts/full_operator_cases.json
             /scripts/bounded_remote_parameters.py
             /scripts/full_operator_geometry.py
+            /scripts/diagonal_metric_certificate.py
+            /scripts/diagonal_metric_geometry.py
+            /scripts/probe_diagonal_metric_geometry.py
+            /scripts/audit_diagonal_metric_geometry.py
             /scripts/probe_full_operator_geometry.py
             /scripts/audit_full_operator_geometry.py
             /scripts/experiment_evidence.py
             /scripts/array_evidence_audit.py
             /scripts/research_log_capsule.py
             /tests/test_full_operator_geometry.py
+            /tests/test_diagonal_metric_geometry.py
+            /reports/statistics/2026-12-11-full-operator-geometry/
             /deps/tensor-inference-engine
 
       - name: Set up recorded Python version
@@ -80,26 +96,41 @@ jobs:
           python -m pip freeze
           sha256sum "$RUNNER_TEMP/engine-requirements.txt" "$RUNNER_TEMP/operator-requirements.txt"
 
-      - name: Check domain and hostile HTTP anchors
+      - name: Check analytical and integer anchors
         run: |
+          case "$DIAGNOSTIC" in
+            full) tests=tests/test_full_operator_geometry.py ;;
+            diagonal) tests=tests/test_diagonal_metric_geometry.py ;;
+            *) exit 2 ;;
+          esac
           ulimit -v 1048576
           ulimit -t 240
           /usr/bin/time -v timeout 300s python -m pytest -q -p no:cacheprovider \
-            tests/test_full_operator_geometry.py
+            "$tests"
 
       - name: Read bounded selected weights and profile complete operators
         run: |
+          case "$DIAGNOSTIC" in
+            full) probe=probe_full_operator_geometry.py ;;
+            diagonal) probe=probe_diagonal_metric_geometry.py ;;
+            *) exit 2 ;;
+          esac
           ulimit -v 1048576
           ulimit -t 240
-          /usr/bin/time -v timeout 300s python scripts/probe_full_operator_geometry.py \
+          /usr/bin/time -v timeout 300s python "scripts/$probe" \
             --output results/full-operator-ci \
             --transient-cache "$RUNNER_TEMP/selected-operator-weights"
 
-      - name: Independently replay spectra from transient parameter bytes
+      - name: Independently replay spectra and any exact witnesses
         run: |
+          case "$DIAGNOSTIC" in
+            full) auditor=audit_full_operator_geometry.py ;;
+            diagonal) auditor=audit_diagonal_metric_geometry.py ;;
+            *) exit 2 ;;
+          esac
           ulimit -v 1048576
           ulimit -t 240
-          /usr/bin/time -v timeout 300s python scripts/audit_full_operator_geometry.py \
+          /usr/bin/time -v timeout 300s python "scripts/$auditor" \
             results/full-operator-ci \
             --transient-cache "$RUNNER_TEMP/selected-operator-weights"
 
@@ -110,7 +141,9 @@ jobs:
             scripts/full_operator_geometry.py scripts/probe_full_operator_geometry.py \
             scripts/audit_full_operator_geometry.py tests/test_full_operator_geometry.py \
             scripts/experiment_evidence.py scripts/array_evidence_audit.py \
-            scripts/research_log_capsule.py
+            scripts/research_log_capsule.py scripts/diagonal_metric_certificate.py \
+            scripts/diagonal_metric_geometry.py scripts/probe_diagonal_metric_geometry.py \
+            scripts/audit_diagonal_metric_geometry.py tests/test_diagonal_metric_geometry.py
           ulimit -v 1048576
           ulimit -t 240
           /usr/bin/time -v timeout 300s python scripts/research_log_capsule.py \
