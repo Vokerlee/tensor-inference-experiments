@@ -1,0 +1,41 @@
+{
+  "run_id": 48852894702,
+  "job_id": 150222824931,
+  "attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48852894702",
+  "source_revision": "4c586322570ce1a3d3ca776b2026e0efd44dda0a",
+  "snapshot_tag": "snapshot/useful-row-queries-2026-12-11",
+  "tests_passed": 6,
+  "tests_warning_count": 0,
+  "producer": {
+    "peak_rss_kib": 81984,
+    "wall_seconds": 0.5
+  },
+  "auditor": {
+    "peak_rss_kib": 84312,
+    "wall_seconds": 1.59
+  },
+  "runtime": "CPython3.12.16 on standard public ubuntu24.04 GitHub-hosted runner; single BLAS/OMP thread",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 240,
+    "wall_seconds": 300,
+    "job_minutes": 12
+  },
+  "downloaded_parameter_bytes": 0,
+  "local_numerical_execution": false,
+  "local_parameter_download": false,
+  "no_artifact_or_cache_upload": true,
+  "package_pins": "NumPy from experiments requirements; pytest dependencies from recorded engine gitlink requirements; exact pins in reconstructible log",
+  "raw_log_sha256": "3d53911cd294fcd1de0b827b1afd84c122baa279810aa456c607a153328c4d7d",
+  "log_format": "Lossless metadata plus offsets into retained evidence.zip; research_log_archive.py restore reproduces exact original log",
+  "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
+  "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
+  "source_sha256": {
+    "scripts/useful_row_queries.py": "bd43c9f38ad9ddfb336e3977058130a325c993dc8d18b3b1b709740d5b74e5b0",
+    "scripts/probe_useful_row_queries.py": "7a6faba10d7011c761e77baa527f6f9c5e8cf7babaafe0b5a01c2fe39093b848",
+    "scripts/audit_useful_row_queries.py": "b23b6da653fc0cca150dd31a75873a8bf749fda4acf1a10233da5311db1a1db0",
+    "tests/test_useful_row_queries.py": "ff51f5d99acc7567b4dd45c3e2fbfce0c1bf3309bce199eebea6f770f8607d50",
+    ".github/workflows/full-operator-geometry.yml": "3860dc8a67c60e38a386783586a96630e3763e2dd91db1f2f60add7f12bb5553"
+  }
+}

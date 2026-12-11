@@ -1,3 +1,7 @@
+- [Cached paired row queries](2026-12-11-useful-row-queries.md):
+  monotone residual-completion certificates, exact metadata versus unpaid
+  oracles, reused work, programming scenarios and the negative bound result.
+
 - [Paid pilot acquisition](2026-12-11-paid-pilot-observation.md):
   complete fixed-gate event restriction, reusable pilot work, acquisition failures,
   source/PE traffic, capacity witnesses and paid scheduling sensitivities.
