@@ -125,7 +125,7 @@ def main():
     dm, dz = parent('2026-12-11-exact-residual-observation')
     direct = json.loads(dz.read('report.json'))
     comparisons, decision_count, kernel_enclosures, static_values = 0, 0, 0, 0
-    cache = {}
+    cache, measured_cases = {}, []
     for spec, result, old in zip(im['cases'], report['cases'], direct['cases'], strict=True):
         index, wi = spec['index'], spec['weight_index']
         assert index == result['index'] == old['index']
@@ -160,6 +160,9 @@ def main():
             products = source[:, first:first + 128].T[:, :, None] * weight[:, first:first + 128].astype(np.float32).T[:, None, :]
             high += np.add.accumulate(products, axis=0, dtype=np.float32)[-1]
         comparisons += compare_words(high, a['high_output']) + compare_words(low, a['low_output'])
+        assert result['retained_quantizer_matches_exactly']
+        assert result['native_candidate_identity'] == dict(dtype=q.dtype.str, shape=list(q.shape),
+            sha256=sha256(np.ascontiguousarray(q).tobytes()).hexdigest())
         # Exact integer full-product oracle on a shared dyadic lattice.
         nonzero = np.abs(source[source != 0])
         qx = int(np.frexp(nonzero)[1].min()) - 8 if len(nonzero) else 0
@@ -180,6 +183,22 @@ def main():
             errors.append(F(sum(int(v) ** 2 for v in differences.flat)) * F(2) ** (2 * (qx + qw)))
         bridge = result['receiving_bridge']
         assert errors[0] <= fraction(bridge['high']) ** 2 and errors[1] <= fraction(bridge['low']) ** 2
+        # Native HIGH and LOW are binary32 dyadics, so both full error and
+        # reference norms are exact offline quantities rather than FP64 GEMMs.
+        native_error2 = exact_squared(low.astype(float) - high.astype(float))
+        reference2 = exact_squared(high)
+        violations = []
+        for b, tolerance in enumerate(report['budgets']):
+            inaccurate = native_error2 > F(tolerance) ** 2 * reference2
+            violations.append([int(np.count_nonzero(a['accepted'][scope, b])) if inaccurate else 0
+                               for scope in range(2)])
+        measured_cases.append(dict(index=index,
+            high_kernel_error_squared=[str(errors[0].numerator), str(errors[0].denominator)],
+            low_kernel_error_squared=[str(errors[1].numerator), str(errors[1].denominator)],
+            native_low_high_error_squared=[str(native_error2.numerator), str(native_error2.denominator)],
+            native_high_norm_squared=[str(reference2.numerator), str(reference2.denominator)],
+            empirical_inaccurate_admissions_by_budget_scope=violations,
+            scope='Sixteen retained banks; no native RNG or distributional failure-rate validation'))
         kernel_enclosures += 2
         common, sums = Replay(), []
         for position, width, values in ((0, 128, source), (1, 256, q)):
@@ -276,6 +295,7 @@ def main():
     audit = dict(status='passed', receiving_output_words=comparisons,
         exact_kernel_frobenius_enclosures=kernel_enclosures, static_norm_descriptors=static_values,
         native_decisions_replayed=decision_count, complete_scalar_work_replayed=True,
+        exact_measured_cases=measured_cases,
         report_sha256=sha256(path.read_bytes()).hexdigest(),
         source_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         limitation='Declared IEEE NumPy arithmetic; no custom-device, iid PRNG, final task, energy or complete schedule proof')
