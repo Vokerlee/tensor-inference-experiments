@@ -1,0 +1,22 @@
+{
+  "capsule_sha256": "ff61e04527c875817ed75fa156800e4e8e5ac12230c8896b7f1592a17698c4f0",
+  "capsule_bytes": 6741022,
+  "members": {
+    "audit.json": "583d6edc422bf450e7d2c7b091bfd9a1b048e0023632a88947421847d3c2442c",
+    "case00.npz": "8be0fbfd996f2e0d27ef3e8dc2e38df1695049b99a5ca4c4cd38caf3ed19e28c",
+    "case01.npz": "6415d2085993022b9e454e5d9aa739c43a1490fe0cbc02b3683d94a99e486666",
+    "case02.npz": "23615fab46aa064bf157150072dce1399327615ebc0c23ab9693269466db3738",
+    "case03.npz": "f4596be2d1133b7e470071b08e551e719b2727d66160b467b919e748c98eae40",
+    "case04.npz": "43ee2799b0ac8a4c977a161c5a0ddc252dbdc5ff3ed8ee970f3294e91c807ffc",
+    "case05.npz": "c0e0ce2fc33f7cfc64c73de0483269941a41f69b4fbd96c3a7f5a984bacd4c5c",
+    "case06.npz": "4291dc6ec3d8aae3f96f5e980ad30210ce546f9cda024bd8a1c32832a8fbfe0a",
+    "case07.npz": "f3c7fbde976eb27d4d4072a95dbcba868d43943d30048e7e8d769b584db0fae6",
+    "report.json": "303cb981ef5f27e1a8d8b7db86d21a40720e6631bdd38604ebc87112b1197d49"
+  },
+  "report_sha256": "303cb981ef5f27e1a8d8b7db86d21a40720e6631bdd38604ebc87112b1197d49",
+  "source_revision": "e4af06ad4f93c1712af42e2779e7aa23a4adc0ac",
+  "input_capsule_sha256": "a299aaf859d1815cb171db6e3f75cf2ef9929805d1cd0ed5e66b55644fddd3a5",
+  "candidate_capsule_sha256": "61ffe417c9429ad516d5e6ebbe4c31ff67fe405b65f501143ac6a00c81f5fd44",
+  "parent_capsule_sha256": "83e05ca806f14b7484f2e50094a7e16da37aa303b1b67404a1ff232d6efb1148",
+  "scope": "Specified IEEE paired observation model and static weight layouts; 16 old banks are arithmetic controls, not rare-risk/native-device validation"
+}

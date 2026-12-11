@@ -1,3 +1,7 @@
+- [Finite paired arithmetic and weight-bounded layouts](2026-12-11-paired-probe-native.md):
+  exact preparation/candidate partials, explicit ordered FP32 observations,
+  rational allowances, tighter layouts and retained unfavorable gate controls.
+
 - [Actual paired observations and invocation-owned preparation](2026-12-11-paired-probe-sampling.md):
   shared/independent probes, cohort/whole-call risk allocation, original M1024
   scope, extra input streams, SRAM exclusions and complete independent replay.
