@@ -42,7 +42,8 @@ def open_input(directory):
     for name, digest in manifest["members"].items():
         if sha256(archive.read(name)).hexdigest() != digest:
             raise ValueError("Input capsule member hash changed")
-    prefix = manifest["result_directory"] + "/"
+    result_directory = manifest.get("result_directory")
+    prefix = result_directory + "/" if result_directory else ""
     report_bytes = archive.read(prefix + "report.json")
     return archive, prefix, json.loads(report_bytes), sha256(report_bytes).hexdigest(), manifest
 
