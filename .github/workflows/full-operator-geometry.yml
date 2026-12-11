@@ -220,6 +220,7 @@ jobs:
             /scripts/probe_observer_representations.py
             /scripts/audit_observer_representations.py
             /tests/test_observer_representations.py
+            /tests/test_audit_observer_representations.py
             /deps/tensor-inference-engine
 
       - name: Set up recorded Python version
@@ -263,7 +264,7 @@ jobs:
             remaining_profiles) tests=tests/test_remaining_operator_profiles.py ;;
             geometry_admission) tests=tests/test_geometry_priced_admission.py ;;
             protected_residual) tests=tests/test_protected_residual_screen.py ;;
-            observer_representations) tests="tests/test_observer_representations.py tests/test_finite_dither_observer.py tests/test_native_scalar_gate.py tests/test_native_receiving_kernels.py" ;;
+            observer_representations) tests="tests/test_observer_representations.py tests/test_audit_observer_representations.py tests/test_finite_dither_observer.py tests/test_native_scalar_gate.py tests/test_native_receiving_kernels.py" ;;
             finite_dither) tests="tests/test_finite_dither_observer.py tests/test_audit_finite_dither_observer.py tests/test_native_scalar_gate.py tests/test_native_receiving_kernels.py" ;;
             low_observer) tests="tests/test_low_precision_observer.py tests/test_native_scalar_gate.py tests/test_native_receiving_kernels.py" ;;
             native_generic) tests="tests/test_native_scalar_gate.py tests/test_native_receiving_kernels.py" ;;
@@ -341,7 +342,11 @@ jobs:
           /usr/bin/time -v timeout 300s python "scripts/$auditor" "${arguments[@]}"
 
       - name: Preserve source identities and small statistics in job log
+        if: ${{ always() }}
         run: |
+          if [[ ! -f results/full-operator-ci/report.json ]]; then
+            exit 0
+          fi
           git rev-parse HEAD
           sha256sum scripts/full_operator_cases.json scripts/bounded_remote_parameters.py \
             scripts/full_operator_geometry.py scripts/probe_full_operator_geometry.py \
@@ -408,7 +413,8 @@ jobs:
             scripts/probe_finite_dither_observer.py scripts/audit_finite_dither_observer.py \
             tests/test_finite_dither_observer.py tests/test_audit_finite_dither_observer.py \
             scripts/observer_representations.py scripts/probe_observer_representations.py \
-            scripts/audit_observer_representations.py tests/test_observer_representations.py
+            scripts/audit_observer_representations.py tests/test_observer_representations.py \
+            tests/test_audit_observer_representations.py
           ulimit -v 1048576
           ulimit -t 240
           /usr/bin/time -v timeout 300s python scripts/research_log_capsule.py \
