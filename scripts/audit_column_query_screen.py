@@ -121,7 +121,8 @@ def main():
         np.testing.assert_array_equal(selected, saved['selected_decisions'])
         h = np.arange(1, p + 1)
         general = 3 * scope * k + 3 * n * k + 4 * scope * n + 8 * scope * 128 * h + 64 * scope
-        arguments, result = 3 * m * k + 256 * k, 2 * scope * 128 * 4
+        k_high, k_low = kh * 128, kl * 256
+        arguments, result = m * (2 * k_high + k_low) + 256 * k_low, 2 * scope * 128 * 4
         capacity = (general <= 64 * 1024 ** 2) & (arguments <= 2 * 1024 ** 2) & (result <= 2 * 1024 ** 2)
         enabled = (kl / kh + h / p < 1) & capacity
         issued_raw = m * (h * (kh + kl) + (p - h) * np.where(selected, kl, kh))
@@ -129,13 +130,19 @@ def main():
         np.testing.assert_array_equal(saved['issue_cost'], issued / (m * kh * p))
         np.testing.assert_array_equal(saved['raw_issue_cost'], issued_raw / (m * kh * p))
         np.testing.assert_array_equal(saved['served_low'], selected & enabled)
-        lower = np.broadcast_to(2 * k * 128 * h / groups, selected.shape)
-        high = np.zeros(selected.shape) + 2 * k * 128 * p / groups if groups > 1 else lower
+        high_w, low_w = 2 * k_high * 128 * p, 2 * k_low * 128 * p
+        lower = np.where(selected, low_w - high_w + high_w * h / p, low_w * h / p) / groups
+        high = np.zeros(selected.shape) + low_w / groups if groups > 1 else lower
         programming = np.stack((lower, high), axis=-1) * enabled[..., None]
+        valid_lo = np.broadcast_to(2 * k * 128 * h / groups, selected.shape)
+        valid_hi = np.zeros(selected.shape) + 2 * k * 128 * p / groups if groups > 1 else valid_lo
+        valid_programming = np.stack((valid_lo, valid_hi), axis=-1) * enabled[..., None]
         sl = np.broadcast_to(kl * h / groups, selected.shape)
         su = np.zeros(selected.shape) + kl * p / groups if groups > 1 else sl
         setup = np.stack((sl, su), axis=-1) * enabled[..., None]
-        checks = dict(extra_pe_program_bytes=programming, extra_tile_setups=setup,
+        padding = np.where(enabled, m * (h * (2 * (k_high - k) + k_low - k) + (p - h) * np.where(selected, k_low - k, 2 * (k_high - k))), 2 * m * p * (k_high - k))
+        checks = dict(extra_pe_program_bytes=programming, valid_k_extra_pe_program_bytes=valid_programming,
+            generated_argument_padding_bytes=padding, extra_tile_setups=setup,
             lhs_issue_bytes=issued * 256, fp32_return_bytes=issued * 512,
             general_to_argument_source_bytes=np.where(enabled, m * k * (3 * h + (p - h) * np.where(selected, 1, 2)), 2 * m * k * p),
             source_quantization_read_bytes=2 * m * k * enabled, candidate_write_bytes=m * k * enabled,
@@ -143,7 +150,9 @@ def main():
         for name, expected in checks.items():
             np.testing.assert_array_equal(saved[name], expected); counters += expected.size
         plan = record['layout']; assert plan['common_panel_set_per_invocation'] and plan['groups'] == groups
-        assert plan['programmed_padded_weight_bytes'] == 2 * k * 128 * p
+        assert plan['programmed_padded_weight_bytes'] == 2 * k_high * 128 * p
+        assert plan['low_programmed_padded_weight_bytes'] == 2 * k_low * 128 * p
+        np.testing.assert_array_equal(saved['general_to_argument_source_bytes'] + padding, saved['lhs_issue_bytes'])
         assert plan['logical_weight_bf16_bytes'] == 2 * k * n
         assert record['profitable_panel_counts'] == (np.flatnonzero(enabled) + 1).tolist()
         assert record['argument_reservation_bytes'] == arguments and record['result_reservation_bytes'] == result

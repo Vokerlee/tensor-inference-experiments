@@ -82,9 +82,12 @@ def resource_plan(shape, full_rows, *, common_panel_set=True):
     return dict(shape=list(shape), full_rows=full_rows, scope_rows=scope, groups=scope // m,
         panels=p, high_k=kh, low_k=kl, ratio=kl / kh, baseline_issues=m * kh * p,
         common_panel_set_per_invocation=common_panel_set,
-        logical_weight_bf16_bytes=2 * k * n, programmed_padded_weight_bytes=2 * k * 128 * p,
+        logical_weight_bf16_bytes=2 * k * n, valid_k_padded_weight_bytes=2 * k * 128 * p,
+        high_reduction_padded=128 * kh, low_reduction_padded=256 * kl,
+        programmed_padded_weight_bytes=2 * kh * 128 * 128 * p,
+        low_programmed_padded_weight_bytes=2 * kl * 256 * 128 * p,
         full_scope_verified=full_rows is not None,
-        programming_model='common queried N128 panels, paired pass then disjoint remaining panels; one K-tile PE context')
+        programming_model='common N128 panels; complete K128/K256 coefficient loads in the declared BF16-view traffic model; one K-tile PE context')
 
 
 def paid_costs(plan, accepted):
@@ -93,26 +96,37 @@ def paid_costs(plan, accepted):
     if accepted.shape[-1] != p:
         raise ValueError('Every nonempty panel prefix must be retained')
     general = 3 * plan['scope_rows'] * k + 3 * n * k + 4 * plan['scope_rows'] * n + 8 * plan['scope_rows'] * 128 * h + 64 * plan['scope_rows']
-    arguments = 3 * m * k + 256 * k
+    k_high, k_low = plan['high_reduction_padded'], plan['low_reduction_padded']
+    arguments = m * (2 * k_high + k_low) + 256 * k_low
     result = 2 * plan['scope_rows'] * 128 * 4
     capacity = (general <= 64 * 1024 ** 2) & (arguments <= 2 * 1024 ** 2) & (result <= 2 * 1024 ** 2)
     enabled = (plan['ratio'] + h / p < 1) & capacity
     low = accepted & enabled
     raw_issued = m * (h * (kh + kl) + (p - h) * np.where(accepted, kl, kh))
     issued = np.where(enabled, raw_issued, plan['baseline_issues'])
-    lower = np.broadcast_to(2 * k * 128 * h / g, accepted.shape)
-    upper = np.zeros(accepted.shape) + (plan['programmed_padded_weight_bytes'] / g) if g > 1 else lower
+    high_weight = plan['programmed_padded_weight_bytes']
+    low_weight = plan['low_programmed_padded_weight_bytes']
+    lower = np.where(accepted, low_weight - high_weight + high_weight * h / p, low_weight * h / p) / g
+    upper = np.zeros(accepted.shape) + low_weight / g if g > 1 else lower
     programming = np.stack((lower, upper), axis=-1) * enabled[..., None]
+    valid_lower = np.broadcast_to(2 * k * 128 * h / g, accepted.shape)
+    valid_upper = np.zeros(accepted.shape) + 2 * k * 128 * p / g if g > 1 else valid_lower
+    valid_programming = np.stack((valid_lower, valid_upper), axis=-1) * enabled[..., None]
     # Conservative extra setup: do not credit fewer low-K completion tiles.
     sl = np.broadcast_to(kl * h / g, accepted.shape)
     su = np.zeros(accepted.shape) + kl * p / g if g > 1 else sl
     setups = np.stack((sl, su), axis=-1) * enabled[..., None]
     source = m * k * (3 * h + (p - h) * np.where(accepted, 1, 2))
     source = np.where(enabled, source, 2 * m * k * p)
+    padding = m * (h * (2 * (k_high - k) + k_low - k) +
+        (p - h) * np.where(accepted, k_low - k, 2 * (k_high - k)))
+    padding = np.where(enabled, padding, 2 * m * p * (k_high - k))
+    np.testing.assert_array_equal(source + padding, issued * 256)
     return dict(issue_cost=issued / plan['baseline_issues'], raw_issue_cost=raw_issued / plan['baseline_issues'],
-        served_low=low, enabled=enabled, extra_pe_program_bytes=programming, extra_tile_setups=setups,
+        served_low=low, enabled=enabled, extra_pe_program_bytes=programming,
+        valid_k_extra_pe_program_bytes=valid_programming, extra_tile_setups=setups,
         lhs_issue_bytes=issued * 256, fp32_return_bytes=issued * 512,
-        general_to_argument_source_bytes=source,
+        general_to_argument_source_bytes=source, generated_argument_padding_bytes=padding,
         source_quantization_read_bytes=2 * m * k * enabled, candidate_write_bytes=m * k * enabled,
         source_norm_elements=2 * m * k * enabled,
         general_reservation_bytes=general, argument_reservation_bytes=arguments,
