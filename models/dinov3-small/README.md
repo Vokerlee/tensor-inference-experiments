@@ -1,5 +1,9 @@
 # DINOv3 ViT-S
 
+[Static operator boundaries](../../reports/2026-12-11-static-operator-scope.md)
+record the installed EVA fused-QKV path, default normalization and activation
+scope; this is source inspection, not a new model or quality run.
+
 [Integer projection task and result-width observations](../../reports/2026-12-06-dinov3-integer-feature-task.md)
 test all 48 linears on 100 existing CIFAR100 queries with the fixed BF16 gallery
 and a current CPU FP32 query reference. Integer-microfactor FP4 gives 70 correct
