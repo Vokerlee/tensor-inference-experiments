@@ -1,0 +1,54 @@
+{
+  "run_id": 48803499767,
+  "job_id": 150047501793,
+  "attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48803499767",
+  "source_revision": "cafc9f279198e04647278341f70d9fe94b0b9eea",
+  "snapshot_tag": "snapshot/full-output-opportunity-2026-12-11",
+  "tests_passed": 11,
+  "producer": {
+    "peak_rss_kib": 280780,
+    "wall_seconds": 5.92
+  },
+  "auditor": {
+    "peak_rss_kib": 228044,
+    "wall_seconds": 4.91
+  },
+  "runtime": "CPython3.12.16 on standard public ubuntu24.04 GitHub-hosted runner; single BLAS/OMP thread",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 240,
+    "wall_seconds": 300,
+    "job_minutes": 12
+  },
+  "selected_weight_payload_bytes": 20496384,
+  "local_numerical_execution": false,
+  "local_parameter_download": false,
+  "local_input_packaging": "Standard-library header, hash and row-byte operations only; hosted BF16 conversion and old controls validate the actual numeric inputs",
+  "package_pins": "NumPy from experiments requirements; pytest dependencies from recorded engine gitlink requirements; exact pins in reconstructible log",
+  "no_artifact_or_cache_upload": true,
+  "raw_log_sha256": "da341fd8566f310232d1bcc1f35fa7f438aad8703872e373468b3d27e014401b",
+  "log_format": "Lossless metadata plus offsets into retained evidence.zip; research_log_archive.py restore reproduces exact original log",
+  "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
+  "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
+  "source_sha256": {
+    "probe_full_output_opportunity.py": "ea8af95fdba24a9bfd9177b76b0a0454a5bce640e37f4fecfaf2cb5ced73fbc6",
+    "full_output_opportunity.py": "7e10edb9bbe125a83a279cefb3ad8ab28bd7ce96563e637ecd8a5ba1c7c9c4c5",
+    "bounded_remote_parameters.py": "75e5a82c8f488b9c41682f080a86ef87418474b23bb8f42268a470ba92d12904",
+    "full_operator_geometry.py": "0fe3f4f2f7b116539c8fde45c19ee1be3d1c3450635fb6171ebbfd009c615b98",
+    "probe_conditional_moment_headroom.py": "9e8081de875337ffca26440087b320e7f621b10e39fe56d16eae547c81ac6cb3",
+    "probe_receiver_witness_headroom.py": "1e4302b93adb22cfbf8ff063eee1c7da925d9be34e9509d266a16cd7de0a1a6b",
+    "probe_saved_retirement.py": "827049a18fa19377172ae46fc7aa5b8926a2d7fa9c3ef5aacfd3a8facc0b20ae",
+    "retirement_headroom.py": "18194d200fe6f728c6758211c66d67aa21a859642d13c85bff4f96657d7d0689",
+    "bernoulli_mgf.py": "a7cab272f0786bf93d11aceac30b0e6ab0b30b576851961b9501bc7f8dbad9ea",
+    "saved_headroom_metrics.py": "63372216c5846c6fca4c914f2dcc2b1ee989782ed69f3d2c0975aaab7138bd23",
+    "saved_headroom_data.py": "70bb0c9806b9eae7b1daa53a54bbd5d9ba2ad1773886b82a936b344be3ce3744",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+    "receiver_witness_inputs.py": "2113fdf70dc2f59760fae591a3a7bd577131d7cd173af0d466cd1fda852174f8",
+    "frozen_affine9_sources.py": "f8eb27bd6f0f2f736e699e7c193f77fcbcf7f623f8260892bfe5410165a4bd64",
+    "pinned_receiver_inputs.py": "414e9e79c2fddf90ea6bf2b2954c875fdd49dd3b007cab2487f3575e6e5d7361",
+    "bounded_bf16_parameters.py": "a045639291a77cc631e5b8a97c8fef5bedce751e521996ddc006ac0b65f756f6"
+  },
+  "workflow_sha256": "91f8a14055d72ad0987f5c8300ccaa31f7d1f530faba2a5998ddc375402351f6"
+}
