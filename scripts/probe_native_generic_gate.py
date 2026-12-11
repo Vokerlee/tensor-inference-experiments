@@ -22,6 +22,7 @@ from full_operator_geometry import reconstruct_w8
 from native_receiving_kernels import (high_product, low_product, source_codes,
     reconstructed_source, receiving_radius, observation_radius)
 from native_scalar_gate import ScalarModel, calibration, rational
+from norm_probe_sampling import candidate
 from paired_probe_native import prepare, encode
 from probe_bank_preparation import preparation_profiles
 from probe_norm_probe_sampling import capsule
@@ -68,7 +69,7 @@ def main():
     scripts = (Path(__file__).name, 'native_scalar_gate.py', 'native_receiving_kernels.py',
         'paired_probe_native.py', 'probe_bank_preparation.py', 'probe_norm_probe_sampling.py',
         'bounded_remote_parameters.py', 'full_operator_geometry.py', 'experiment_evidence.py',
-        'array_evidence_audit.py')
+        'array_evidence_audit.py', 'norm_probe_sampling.py', 'probe_receiver_witness_headroom.py')
     provenance = source_provenance(ROOT, scripts)
     args.output.resolve().relative_to(ROOT / 'results')
     args.output.mkdir(parents=True, exist_ok=False)
@@ -100,6 +101,9 @@ def main():
         assert array_identity(weight) == p['fixed_weight_identity']
         codes, se = source_codes(source)
         q = reconstructed_source(codes, se)
+        # Bind the new native quantizer to the exact candidate used by the
+        # retained residual observations; this is an offline provenance check.
+        np.testing.assert_array_equal(q.astype(float), candidate(source.astype(float)))
         weight_codes = np.ldexp(weight, -np.repeat(we, 256)[:weight.shape[1]]).astype(np.int32)
         high, low = high_product(source, weight), low_product(codes, se, weight_codes, we)
         common = ScalarModel()
@@ -150,6 +154,7 @@ def main():
         record = dict(index=index, network=spec['family'], shape=p['matrix_shape'],
             full_rows=p['full_invocation_rows'], union_groups=p['union_groups'],
             fixed_weight_identity=p['fixed_weight_identity'], tables=tables, receiving_bridge=bridge,
+            native_candidate_identity=array_identity(q), retained_quantizer_matches_exactly=True,
             common_work=dict(common.work), bank_work=bank_work, gate_work=gate_work,
             baseline_issues=baseline, primary_admissions=int(accepted[1, 3].sum()),
             primary_issue=issue[:, 1, 3].mean(axis=-1).tolist(),
