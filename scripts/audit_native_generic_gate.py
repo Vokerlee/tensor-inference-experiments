@@ -173,19 +173,21 @@ def main():
         assert int(np.abs(xi).max(initial=0)) * int(np.abs(wi_codes).max(initial=0)) * k < 2 ** 62
         assert int(np.abs(qi).max(initial=0)) * int(np.abs(wi_codes).max(initial=0)) * k < 2 ** 62
         truths = (xi @ wi_codes.T, qi @ wi_codes.T)
-        errors = []
+        errors, output_units = [], []
         for output, truth in zip((high, low), truths, strict=True):
             units = np.ldexp(output.astype(float), -qx - qw)
             assert np.max(np.abs(units)) < 2 ** 53
             integers = units.astype(np.int64)
             np.testing.assert_array_equal(integers.astype(float), units)
+            output_units.append(integers)
             differences = integers - truth
             errors.append(F(sum(int(v) ** 2 for v in differences.flat)) * F(2) ** (2 * (qx + qw)))
         bridge = result['receiving_bridge']
         assert errors[0] <= fraction(bridge['high']) ** 2 and errors[1] <= fraction(bridge['low']) ** 2
         # Native HIGH and LOW are binary32 dyadics, so both full error and
         # reference norms are exact offline quantities rather than FP64 GEMMs.
-        native_error2 = exact_squared(low.astype(float) - high.astype(float))
+        native_difference = output_units[1] - output_units[0]
+        native_error2 = F(sum(int(v) ** 2 for v in native_difference.flat)) * F(2) ** (2 * (qx + qw))
         reference2 = exact_squared(high)
         violations = []
         for b, tolerance in enumerate(report['budgets']):
