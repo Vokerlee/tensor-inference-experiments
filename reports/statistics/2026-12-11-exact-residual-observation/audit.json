@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "cases": 8,
+  "candidates": 32,
+  "residual_values_checked": 1892352,
+  "nearest_residual_values_exact": 473088,
+  "direct_residual_values_executed": 473088,
+  "native_output_words_compared": 2128896,
+  "routed_admission_counts_replayed": 725760,
+  "report_sha256": "1e7e4ac5cff0f87b78e7d90f19dab5b924258c040c4701e43a745fbcdc3882ec",
+  "source_sha256": "fc490cad4e59197003189dcf67f04e9191e057c6f1a5001a57f7875356f226aa",
+  "scope": "Exact integer-unit format checks and native-model uint32 outputs; not device equivalence, rare-risk or final-task/energy validation"
+}
