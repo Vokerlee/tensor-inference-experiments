@@ -60,7 +60,8 @@ def source_geometry(d):
     rowsums = [sum((F.from_float(abs(float(v))) for v in row), F(0))
                + gamma * row_up[i] * total_rows for i, row in enumerate(gram)]
     return dict(native_gram=gram, frobenius_upper=upper32(sum(squared, F(0))),
-                gram_upper=upper32(max(rowsums)), common_exponent=quantum)
+                gram_upper=upper32(max(rowsums)), common_exponent=quantum,
+                row_norm_upper=np.array([float(v) for v in row_up]))
 
 
 def log_tail(mean_upper, target, operator_upper, count):
