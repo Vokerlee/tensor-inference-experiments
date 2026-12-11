@@ -45,3 +45,24 @@ under an immutable snapshot tag; individual source changes then pass through
 separate master PRs. Manual dispatch takes a complete `source_revision` SHA.
 Local WSL resource guards remain unchanged; hosted validation does not imply
 that local numerical work is safe.
+
+## Finite-law exponential comparison
+
+Manual input `diagnostic=mgf`, or a dedicated `ci/mgf-validation-*` integration
+branch, selects the separate MGF producer, supporting-line/scalar auditor and
+analytical tests. The original moment/rank diagnostic remains available as
+`diagnostic=moments`; the new job does not rerun it as fresh evidence.
+
+The MGF screen uses the same cases and full width/budget/risk grid. It compares
+Hoeffding proxies, a finite-law variance-ratio proxy and a universal concave
+source-law hull built from Bernoulli exponential coefficients. The existing
+saved-headroom result is retained as a hash-bound comparator. No new weights,
+activation captures or model executions are needed.
+
+Exponential concentration requires a conditional joint MGF contract; the
+declared independent-coordinate/independent-row law is stronger than the
+four-wise independence sufficient for the old moment calculation. Numerical
+replay does not validate any actual RNG circuit, finite outward rounding,
+whole-network risk, hardware speed or energy. A passing observer would still
+need a useful decision benefit and an affordable implementation of all its
+statistics, metadata and random generation.
