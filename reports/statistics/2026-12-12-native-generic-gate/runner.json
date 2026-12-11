@@ -1,0 +1,49 @@
+{
+  "run_id": 48885255215,
+  "job_id": 150337221307,
+  "attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48885255215",
+  "source_revision": "d9dc31b997d5b548f89c17a1247605057b03c302",
+  "snapshot_tag": "snapshot/native-generic-gate-2026-12-12",
+  "tests_passed": 15,
+  "tests_warning_count": 0,
+  "producer": {
+    "peak_rss_kib": 445372,
+    "wall_seconds": 9.81
+  },
+  "auditor": {
+    "peak_rss_kib": 266768,
+    "wall_seconds": 5.34
+  },
+  "runtime": "CPython3.12.16; standard public ubuntu24.04 hosted runner; single BLAS/OMP thread",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 240,
+    "wall_seconds": 300,
+    "job_minutes": 12
+  },
+  "downloaded_parameter_bytes": 20496384,
+  "parameter_scope": "Four immutable hash-bound ranges, only on the hosted runner; no full model, new capture or new bank",
+  "local_numerical_execution": false,
+  "local_parameter_download": false,
+  "no_artifact_or_cache_upload": true,
+  "package_pins": "NumPy from experiments requirements; pytest dependencies from recorded engine gitlink requirements; exact pins in reconstructible log",
+  "raw_log_sha256": "8e1126efee34340fd2c60c8f15963818c8dfd7a45874ce913a27a7fdb231b138",
+  "log_format": "Lossless metadata plus offsets into retained evidence.zip",
+  "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
+  "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
+  "source_sha256": {
+    "scripts/native_scalar_gate.py": "2cfb1e72b8788ad78e35cced86c2e4fd50be6da01e3bbcccd71d1bccb41a2f7d",
+    "scripts/native_receiving_kernels.py": "8ea3a658970a603238b7156e7032b802db1901e09ab30d16e9f73deb920cbaae",
+    "scripts/probe_native_generic_gate.py": "9c65da3078f15eaf5eeba6acecf64ab1d946de0791c757c1e4592c7736b5f1e0",
+    "scripts/audit_native_generic_gate.py": "808b18f020bbd4d403e5163eff299d259a02dffa961e54fc957df75325777e7b",
+    "tests/test_native_scalar_gate.py": "85ce8445446786a17c3601975752556f59e101bc3e4acd10292a89d868022072",
+    "tests/test_native_receiving_kernels.py": "57c4c1323f583b8512934c74dc653c8b6de2610a8d55577e7c0fb5f182d5b152",
+    ".github/workflows/full-operator-geometry.yml": "a5f3b2d4e0197f12e2b5ce9c9af31970d117f1d23a3adb268f2bcec83aeff2e3"
+  },
+  "prior_successful_runs": [
+    48884600139,
+    48885147357
+  ],
+  "scope": "Arithmetic and cost model, not custom-device equivalence, iid native RNG, network accuracy, energy or complete schedule"
+}

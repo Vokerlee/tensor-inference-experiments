@@ -1,5 +1,10 @@
 # Restore the generic baseline before paying for error directions
 
+The subsequent [finite-kernel and native-scalar validation](2026-12-12-native-generic-gate.md)
+raises the generic baseline's issue index to 0.996457. The tested fresh and
+pooled preparation scenarios lose after programming costs, before a complete
+vector schedule. The opportunity figures below retain their original scope.
+
 The classical fixed-count error-norm gate, using the already computed
 candidate's norm, outperforms the tested protected-direction variants on this
 saved corpus. Its six-group unweighted issue index is **0.965207**. Including
