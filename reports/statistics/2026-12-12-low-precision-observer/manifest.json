@@ -1,0 +1,24 @@
+{
+  "capsule_bytes": 3417758,
+  "capsule_sha256": "11cab117dede009cd2bb070ea0ba5b1555c5258a00c32976bb43d1c06928afe9",
+  "members": {
+    "audit.json": "669035f69efbe8c8d408245e1d641aec4bf54870c417bd9c50e169cb64ea5020",
+    "case00.npz": "82277124ba576edfd2c8cffd63a22f3af7eab789f82870257f2483084d59a246",
+    "case01.npz": "2136ffce0a6c8b6cd708c470ab1370db0546d309b7f6b7773e52d8215b68cfc1",
+    "case02.npz": "073be96cf642df10db5ca8b14942f1ef3141fec4f7d2d386546bb478760bb2b0",
+    "case03.npz": "95c135734cb710f6e1fb47b45183b1bc1cc753283fa8850675eddfddb07fc0f5",
+    "case04.npz": "6c743a7ba9d92ec3884d6836e2a3f2a0d5864c9ad1467661e6ae41f3fea56bce",
+    "case05.npz": "11f5cb4459ad74b5f5165233f7c87445b8e956cf15001d6c458f6e0386d9e137",
+    "case06.npz": "658fb0f30e230065f6bb264c82071a68c68211211d5db1876641de72948a6476",
+    "case07.npz": "7dc497bf2a99d88655d74fcce91da22e3518c56a369fb739cd5dd87bd3aeb34e",
+    "report.json": "e678851f53654ca59e789df2505d73ea4ec3e8302f66169fdc5ce86c7a012a54"
+  },
+  "source_revision": "7aa8d42778cd27205c5c50cfe2036ff582d197af",
+  "report_sha256": "e678851f53654ca59e789df2505d73ea4ec3e8302f66169fdc5ce86c7a012a54",
+  "parent_capsules": {
+    "2026-12-11-full-output-inputs": "a299aaf859d1815cb171db6e3f75cf2ef9929805d1cd0ed5e66b55644fddd3a5",
+    "2026-12-11-paired-probe-sampling": "83e05ca806f14b7484f2e50094a7e16da37aa303b1b67404a1ff232d6efb1148",
+    "2026-12-12-native-generic-gate": "065f0cf9aa94b87f6ebf655c9f8353b9e11c236c55b901aaf5e4921ead530c07"
+  },
+  "scope": "One fixed eight-group opportunity test for an INT8 error observer.\n\nNo new captures, banks, receiving outputs or neural model execution. Four\nbounded remote parameter intervals reconstruct the same fixed weight words.\n"
+}
