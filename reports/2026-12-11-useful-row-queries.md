@@ -9,12 +9,12 @@ or setup is priced. It does not exclude other error contracts or query axes.
 
 ## Executed evidence
 
-[Hosted run 48852894702](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48852894702)
-passed at source `4c586322570ce1a3d3ca776b2026e0efd44dda0a`, tag
-`snapshot/useful-row-queries-2026-12-11`. Six tests passed without warnings.
+[Hosted run 48855486659](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48855486659)
+passed at source `c23956d8528cbdad1b0ec399988b8ce19730e60d`, tag
+`snapshot/useful-row-positive-ties-2026-12-11`. Seven tests passed without warnings.
 The independent implementation replayed 207,360 prefix decisions and 147,456
 cost-counter values on 1,408 row/candidate values, including all controls.
-The [complete evidence](statistics/2026-12-11-useful-row-queries/) is 449,429 bytes.
+The [complete evidence](statistics/2026-12-11-useful-row-queries/) is 449,427 bytes.
 
 Inputs are eight old groups: two ConvNeXt groups with 128 rows and six SANA
 groups with 16 selected rows. Each has one fixed nearest candidate and three
@@ -94,7 +94,10 @@ For fixed epsilon the certification slack is
 
 Every revealed term is nonnegative on the valid-cap event. With equal row query
 cost, sorting these true terms gives the best cardinality oracle: no other
-size-k set has a larger slack. This elementary ordering fact is also checked
+size-k set has a larger slack. On equal gains the order prefers a row with
+positive reference energy: a zero-denominator prefix cannot certify even when
+its slack is zero. A two-row counterexample is an explicit regression test.
+This elementary ordering fact is also checked
 against exhaustive subsets in a small test. It is not a new theorem or a
 runtime query-ranking algorithm, since the true terms require paid outputs.
 
@@ -185,5 +188,10 @@ algorithm is claimed from an oracle control.
 Run the bounded hosted mode `useful_rows` at the immutable source SHA. Exact
 NumPy/test pins come from their owning requirements. All parent capsule hashes
 and source identities are recorded. No transient-weight cache is used. Hosted
-producer/auditor times 0.50/1.59 s and peak RSS 81,984/84,312 KiB describe reproduction
+producer/auditor times 0.71/2.18 s and peak RSS 82,096/84,132 KiB describe reproduction
 only; no local numerical job, package/model download or artifact upload ran.
+
+The original run48852894702 also passed. The final run adds the positive-
+reference tie rule and its boundary test. All eight numerical case NPZ files
+are byte-identical between runs; the observed result is unchanged. Earlier
+source, evidence and log remain reproducible through the preceding Git revision.

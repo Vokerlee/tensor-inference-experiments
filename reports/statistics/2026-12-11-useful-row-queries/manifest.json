@@ -1,8 +1,8 @@
 {
-  "capsule_sha256": "fc7e2b7a0703acdf8200decb7cda6f611d88d56d97cd860e4fd82c832a58f0f7",
-  "capsule_bytes": 449429,
+  "capsule_sha256": "0d76e0e279ec387d980c8f6d7a92c58b52726670d3826951679133444cf77938",
+  "capsule_bytes": 449427,
   "members": {
-    "audit.json": "07a332532d641d9ede1e397c4e45933daea3f163276551d3a9b7e298e9fda192",
+    "audit.json": "63bfac7657188b04d1582de888fea597c44a2f4b848de0356da0399bc33eae66",
     "case00.npz": "2ce7ae962924970a90655b7b30d5f4da16810b5be81078f990773197d582465d",
     "case01.npz": "4f218943e32b82c7ff55cdf2da4cf6e228460722a528590983228036ce0704e5",
     "case02.npz": "e2730a25831f478a8c78db33699d912dde5d822a5d48005041b8f06081bb3c28",
@@ -11,10 +11,10 @@
     "case05.npz": "25205f894839f5095247b83a3331cfccf2e591ae332086b71e8922dd09afe6ee",
     "case06.npz": "915396d4be77341bb9a55939cde0efcec22a7ef5aaaf7e0b5106a3175dad9e50",
     "case07.npz": "6ba154f40d2173fbac67deb9b797d8bf24b69e6d632e5f2c1390ef2eb3862938",
-    "report.json": "9fdbb40323542b5483cec6c62be14db919417ea719a8cf63feedd072fdf2b276"
+    "report.json": "247397c8558157f9003ebd9e0c8b04dfcd2e0623f77eaf8bd09d015128ad1ed1"
   },
-  "report_sha256": "9fdbb40323542b5483cec6c62be14db919417ea719a8cf63feedd072fdf2b276",
-  "source_revision": "4c586322570ce1a3d3ca776b2026e0efd44dda0a",
+  "report_sha256": "247397c8558157f9003ebd9e0c8b04dfcd2e0623f77eaf8bd09d015128ad1ed1",
+  "source_revision": "c23956d8528cbdad1b0ec399988b8ce19730e60d",
   "parent_capsules": {
     "2026-12-11-full-output-inputs": "a299aaf859d1815cb171db6e3f75cf2ef9929805d1cd0ed5e66b55644fddd3a5",
     "2026-12-11-norm-probe-sampling": "61ffe417c9429ad516d5e6ebbe4c31ff67fe405b65f501143ac6a00c81f5fd44",
@@ -22,5 +22,6 @@
     "2026-12-11-full-output-opportunity": "1db07c365e8271a5b3dd93cb0b253b82e29b4a2dab35b1643775e6f04cf52182",
     "2026-12-11-paired-probe-native": "ff61e04527c875817ed75fa156800e4e8e5ac12230c8896b7f1592a17698c4f0"
   },
-  "scope": "All cached paired-row prefix certificates and paid batch scenarios; inherited FP64 products, no native/task/energy guarantee"
+  "scope": "All cached paired-row prefix certificates and paid batch scenarios; inherited FP64 products, no native/task/energy guarantee",
+  "previous_case_arrays_byte_identical": true
 }

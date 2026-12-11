@@ -1,19 +1,19 @@
 {
-  "run_id": 48852894702,
-  "job_id": 150222824931,
+  "run_id": 48855486659,
+  "job_id": 150232003851,
   "attempt": 1,
-  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48852894702",
-  "source_revision": "4c586322570ce1a3d3ca776b2026e0efd44dda0a",
-  "snapshot_tag": "snapshot/useful-row-queries-2026-12-11",
-  "tests_passed": 6,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48855486659",
+  "source_revision": "c23956d8528cbdad1b0ec399988b8ce19730e60d",
+  "snapshot_tag": "snapshot/useful-row-positive-ties-2026-12-11",
+  "tests_passed": 7,
   "tests_warning_count": 0,
   "producer": {
-    "peak_rss_kib": 81984,
-    "wall_seconds": 0.5
+    "peak_rss_kib": 82096,
+    "wall_seconds": 0.71
   },
   "auditor": {
-    "peak_rss_kib": 84312,
-    "wall_seconds": 1.59
+    "peak_rss_kib": 84132,
+    "wall_seconds": 2.18
   },
   "runtime": "CPython3.12.16 on standard public ubuntu24.04 GitHub-hosted runner; single BLAS/OMP thread",
   "limits": {
@@ -27,15 +27,17 @@
   "local_parameter_download": false,
   "no_artifact_or_cache_upload": true,
   "package_pins": "NumPy from experiments requirements; pytest dependencies from recorded engine gitlink requirements; exact pins in reconstructible log",
-  "raw_log_sha256": "3d53911cd294fcd1de0b827b1afd84c122baa279810aa456c607a153328c4d7d",
+  "raw_log_sha256": "e34b833f818ab25ffd43d7f61e8b804676c773367674f198ba6054818d8c9139",
   "log_format": "Lossless metadata plus offsets into retained evidence.zip; research_log_archive.py restore reproduces exact original log",
   "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
   "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
   "source_sha256": {
-    "scripts/useful_row_queries.py": "bd43c9f38ad9ddfb336e3977058130a325c993dc8d18b3b1b709740d5b74e5b0",
+    "scripts/useful_row_queries.py": "e81382c87b4cca0a49b5cb58b69bd7da34944db1318eb26f30c865039a6fa519",
     "scripts/probe_useful_row_queries.py": "7a6faba10d7011c761e77baa527f6f9c5e8cf7babaafe0b5a01c2fe39093b848",
-    "scripts/audit_useful_row_queries.py": "b23b6da653fc0cca150dd31a75873a8bf749fda4acf1a10233da5311db1a1db0",
-    "tests/test_useful_row_queries.py": "ff51f5d99acc7567b4dd45c3e2fbfce0c1bf3309bce199eebea6f770f8607d50",
+    "scripts/audit_useful_row_queries.py": "84300e6f936ae31f58eaed005e3663bcdc7bfecb60e45ca153a6bc85652264c1",
+    "tests/test_useful_row_queries.py": "c18422e5842d6cc4b676fbc046ab17114551b49b1795d939070226bc10b8fcab",
     ".github/workflows/full-operator-geometry.yml": "3860dc8a67c60e38a386783586a96630e3763e2dd91db1f2f60add7f12bb5553"
-  }
+  },
+  "previous_successful_run": 48852894702,
+  "all_eight_case_arrays_byte_identical": true
 }
