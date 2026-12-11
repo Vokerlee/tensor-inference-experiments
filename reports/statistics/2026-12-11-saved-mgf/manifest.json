@@ -1,0 +1,51 @@
+{
+  "capsule_sha256": "064091dbd2d48caeb98d0486506d578b96354a6abfccb6f97be2546b9e4662aa",
+  "capsule_bytes": 394940,
+  "members": {
+    "audit.json": "a888e9c9da2fc22780c00cb830a88ba4a1e310d80ecfece7db8041431e3f0ddd",
+    "case000.npz": "192a16d4ca06a3d23d7f3110627d0bd545d34dbaa3d2fc68ee3665ffebd40fa8",
+    "case001.npz": "1edf2bfcc67ceea0839ef12c564bd2c328eadefaf4981cf1184cc3a613a497b5",
+    "case002.npz": "506a195575539d15389dda325af6f046f415081c3d00e7426ec5e0a387563b16",
+    "case003.npz": "1112127827aaf2664e0aaa3a3125dd20bfdf3eaa50ef0419ac89988f6367eddc",
+    "case004.npz": "4176e4fbb57021f9366791338ccf3c0af4c475878f7c8e3e6892dd3c7273a697",
+    "case005.npz": "1bbe181ff4ddb0114cb0cbcaf8ed97fe406db4ab6539b43a664c7e825e571ddf",
+    "case006.npz": "0bb6e4a83fdfca0b9ec9ab158d2f8a22b2a1b54764f3f0a708ba129a80ea8dde",
+    "case007.npz": "97436880b767dc5cb18600fb9d6c3b178e5755bbf8b2da429125a9a078dc839c",
+    "case008.npz": "96c10ef657191a05145a9ffeeabd86429f4dbe39d3ec7dd8ae950ba5605276d6",
+    "case009.npz": "c32d102a35ee5c1265dd19a105a37e21c751da5697ee82c79e355c7cd7cd7317",
+    "case010.npz": "f2ee184e58549ffa30f54b5fc856f5c73e23df8d0f16c137db4629ff62eb2e54",
+    "case011.npz": "0de9530b4f2522aa20033c902cbed9f219e2b9f64353c23d05c4285bafbed873",
+    "case012.npz": "a223c013c2858b36b1fe3c861f297c537c50a3feace6ff46c2db6707cfb358b3",
+    "case013.npz": "f53e3f66e8f0091aa0469b5810eb2e8ad1c1c8ad17b794313005866b3f1a7599",
+    "case014.npz": "f2ea78802bba5635a3eef30d97059ec5423e8bc0affe51492f64d1aa5ddb4308",
+    "case015.npz": "8ab50b5c2da51673885e6e6ff1ec3f69f4f912a3d79b41887850ff61029fd374",
+    "case016.npz": "6439f848436e4dfba7880ec14134cb1845d43e9e0a53b67236b4a2e0e8400c24",
+    "case017.npz": "980636696b631eee273a52240f75ed3ddc688f949ad933f09c2bc9a6c054bbff",
+    "case018.npz": "33b07664d90df095ec7f584116f0b1ab3697145474d26fb3aa61a22a58ab16c5",
+    "case019.npz": "3e6018a063b8a93ad135ef09e3b1ba5b394c2177791026892ed82b5a832af5bd",
+    "executed-source/array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+    "executed-source/bernoulli_mgf.py": "a7cab272f0786bf93d11aceac30b0e6ab0b30b576851961b9501bc7f8dbad9ea",
+    "executed-source/experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "executed-source/probe_saved_mgf.py": "214ce6e186902cec4d5ee6477952a8a363c769bcfdb1c180d69c913fe11f1d87",
+    "executed-source/saved_headroom_data.py": "4464167627e51c079e9b0609d4587cbd4e5edf40afb5b929386c4d3f1493f52b",
+    "executed-source/saved_headroom_metrics.py": "63372216c5846c6fca4c914f2dcc2b1ee989782ed69f3d2c0975aaab7138bd23",
+    "report.json": "32782a9d25a51b3b59cf70ec1370ef248258ff76e1dc9fda653952564cbc2b54"
+  },
+  "input_capsules": {
+    "moments": "1efdae725068046474b415caebe7bf2c9481bfed69e3820cd85f96baa9a17aa4",
+    "receivers": "43f7913471f607b77e805f56d5cd95dd26fa39e070ef0503168da7646b6571e4"
+  },
+  "previous_headroom_report_sha256": "a9747ede8188e444f9a41403e47070c93539cdc41637b9ba5cac3ea6cba6d789",
+  "report_sha256": "32782a9d25a51b3b59cf70ec1370ef248258ff76e1dc9fda653952564cbc2b54",
+  "raw_log_sha256": "278a81218be931090949dd7ce36a1cccf4e1ba364355d7a7c08183e7a79a9426",
+  "raw_log_bytes": 574589,
+  "files": {
+    "audit.json": "a888e9c9da2fc22780c00cb830a88ba4a1e310d80ecfece7db8041431e3f0ddd",
+    "evidence.zip": "064091dbd2d48caeb98d0486506d578b96354a6abfccb6f97be2546b9e4662aa",
+    "run-log.txt.gz": "4185f62c551f0da5f7d054a6608340ccce5602fb08ec3583d3403180183ec723",
+    "runner.json": "9332940dadb00fb2a804ea3f777d30e871734055e20a9d8cd0985e70baa45007"
+  },
+  "transitive_dependency_closure_checked": false,
+  "raw_neural_inputs_included": false,
+  "joint_rng_contract_validated": false
+}
