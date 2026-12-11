@@ -94,8 +94,9 @@ def paid_costs(plan, accepted):
     q = np.asarray(plan['queries'])
     if accepted.shape[-1] != len(q):
         raise ValueError('Last decision dimension must enumerate query batches')
-    fraction = q / m
-    issue = np.where(accepted, ratio + fraction, 1 + ratio * fraction)
+    kh, kl, p = plan['high_k'], plan['low_k'], plan['panels']
+    issued = np.where(accepted, (m * kl + q * kh) * p, (m * kh + q * kl) * p)
+    issue = issued / plan['baseline_issues']
     # Both query versions are cached. Completion needs one format in a
     # homogeneous call, two in a mixed call; baseline owns one high W pass.
     w = plan['weight_bf16_view_bytes']
@@ -104,8 +105,8 @@ def paid_costs(plan, accepted):
     low_setups = np.where(accepted, 2 * kl, kh + kl) * p / groups
     high_setups = (kh + 2 * kl) * p / groups + np.zeros_like(accepted, dtype=float) if groups > 1 else low_setups
     setups = np.stack((low_setups, high_setups), axis=-1)
-    lhs_bytes = issue * plan['baseline_issues'] * 256
-    fp32_returns = issue * plan['baseline_issues'] * 512
+    lhs_bytes = issued * 256
+    fp32_returns = issued * 512
     source_bytes = k * (3 * q + (m - q) * np.where(accepted, 1, 2))
     selected_scope_rows = np.asarray(q * groups)
     general = 3 * scope_k(plan) + 3 * n * k + 4 * plan['scope_rows'] * n + 8 * selected_scope_rows * n + 64 * plan['scope_rows']
@@ -119,7 +120,8 @@ def paid_costs(plan, accepted):
                 general_to_argument_source_bytes=source_bytes,
                 general_reservation_bytes=general, argument_reservation_bytes=arguments,
                 result_reservation_bytes=result, capacity_legal=legal,
-                source_quantization_elements=m * k, source_norm_elements=2 * m * k)
+                source_quantization_elements=m * k, source_norm_elements=2 * m * k,
+                source_quantization_read_bytes=2 * m * k, candidate_write_bytes=m * k)
 
 
 def scope_k(plan):
