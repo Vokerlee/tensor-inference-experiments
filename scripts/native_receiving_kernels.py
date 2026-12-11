@@ -97,7 +97,9 @@ def weight_norms(weight_codes, exponents, width):
     result = []
     for first in range(0, weight_codes.shape[1], width):
         codes = weight_codes[:, first:first + width].astype(np.int64)
-        square = Fraction(int(np.square(codes).sum())) * Fraction(2) ** (2 * exponents[first // 256])
+        # NumPy integer powers can leak bounded scalar types into Fraction
+        # internals. Exact offline descriptors require Python integer exponents.
+        square = Fraction(int(np.square(codes).sum())) * Fraction(2) ** (2 * int(exponents[first // 256]))
         result.append(root_constant(square))
     return np.array(result, dtype=np.float32)
 
