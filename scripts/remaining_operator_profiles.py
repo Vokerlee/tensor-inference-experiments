@@ -59,6 +59,8 @@ def weight_profiles(gram, emin, panel_width=128):
     if maximum * outputs >= 2 ** 63 or panels > np.iinfo(np.int16).max:
         raise ValueError('Safe int64 sums and int16 panel descriptors required')
     absolute = np.abs(gram.astype(np.int64, copy=False))
+    if int(absolute.sum(axis=1, dtype=np.int64).max()) >= 2 ** 53:
+        raise ValueError('The exact binary64 gamma control requires row sums below2^53')
     by_panel = np.stack([absolute[:, start:start + panel_width].sum(axis=1, dtype=np.int64)
                          for start in range(0, outputs, panel_width)], axis=1)
     gamma_int = np.empty((2, panels + 1), dtype=np.int64)
