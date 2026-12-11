@@ -1,0 +1,40 @@
+{
+  "run_id": 48833775299,
+  "job_id": 150154897043,
+  "attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48833775299",
+  "source_revision": "e4af06ad4f93c1712af42e2779e7aa23a4adc0ac",
+  "snapshot_tag": "snapshot/paired-probe-native-2026-12-11",
+  "tests_passed": 4,
+  "producer": {
+    "peak_rss_kib": 391088,
+    "wall_seconds": 16.26
+  },
+  "auditor": {
+    "peak_rss_kib": 398056,
+    "wall_seconds": 18.52
+  },
+  "runtime": "CPython3.12.16 on standard public ubuntu24.04 GitHub-hosted runner; single BLAS/OMP thread",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 240,
+    "wall_seconds": 300,
+    "job_minutes": 12
+  },
+  "selected_weight_payload_bytes": 20496384,
+  "local_numerical_execution": false,
+  "local_parameter_download": false,
+  "package_pins": "NumPy from experiments requirements; pytest dependencies from recorded engine gitlink requirements; exact pins in reconstructible log",
+  "no_artifact_or_cache_upload": true,
+  "raw_log_sha256": "61cffc11a03baca609165b436ae968d1494080f19086677bda4592a72b80426e",
+  "log_format": "Lossless metadata plus offsets into retained evidence.zip; research_log_archive.py restore reproduces exact original log",
+  "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
+  "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
+  "source_sha256": {
+    "scripts/paired_probe_native.py": "557bf1f66e2af620dcf3d27a11b026ed5139cb1a95f04dc1a866c2eb6b531bc4",
+    "scripts/probe_paired_probe_native.py": "0ad388d087bdec129d1309a7baee5a7e2d615c6fbc61ad1e9bb78d25f9458f24",
+    "scripts/audit_paired_probe_native.py": "fa1986e2278dbe4e347fd5208c8f3ffb8c6c7d87534e5abcea46edd9f0b5f830",
+    "tests/test_paired_probe_native.py": "0d8a55a8012549bd1c174541c6cf83e8b2fb88384a45724231fa4630993e63f2",
+    ".github/workflows/full-operator-geometry.yml": "cd3c760d69bcb2b907ddb412f9f63e803b73580bb9e6f5477f615aa4453e2c55"
+  }
+}
