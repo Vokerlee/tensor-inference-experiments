@@ -1,9 +1,10 @@
-"""Check mutation rejection, not producer correctness or hardware validity.
+"""Check analytical support anchors and mutation rejection.
 
-The independent vertex reconstruction is evaluated once per test module.
-Synthetic report records reuse that trusted baseline only to exercise schema,
-statistic and source-binding failures. The separate producer-versus-auditor
-experiment remains necessary to validate the producer's numerical results.
+Hand-derived integer-quarter anchors check the reconstruction separately from
+report comparison. The full vertex reconstruction is evaluated once per module;
+synthetic reports reuse it only to exercise schema, statistic and source-binding
+failures. The separate producer-versus-auditor experiment remains necessary.
+These tests do not validate a rounding law, neural quality or hardware behavior.
 """
 
 from copy import deepcopy
@@ -16,6 +17,30 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import audit_quantization_support as auditor
+
+
+@pytest.mark.parametrize(
+    ("coefficients", "total", "maximum", "exact", "sparse"),
+    [
+        ((0, 0, 0, 0), 0, 0, 0, 0),
+        ((4, 1, 0, 0), 8, 4, 20, 20),
+        ((4, 4, 1, 1), 10, 4, 34, 40),
+        ((16, 16, 1, 1), 9, 4, 129, 136),
+    ],
+)
+def test_independent_analytical_support_anchors(
+    coefficients, total, maximum, exact, sparse
+):
+    """Use closed-form answers, not replay output or the producer's fill.
+
+    For (4, 1, 0, 0), total 8 and cap 4 allocate four quarter-units to
+    each positive coefficient: 4*4 + 1*4 = 20. For (a, a, 1, 1), an
+    amount 8+s with 0<=s<=8 gives exact support 8*a+s, whereas ranks
+    0/1/4 give min(a*(8+s), 4*(2*a+2)). Thus (a,s)=(4,2) gives 34/40
+    and (16,1) gives 129/136. Neither anchor is a full fourth moment.
+    """
+    assert auditor.vertex_maximum(coefficients, total, maximum) == exact
+    assert auditor.sparse_ceiling(coefficients, total, maximum) == sparse
 
 
 @pytest.fixture(scope="module")
