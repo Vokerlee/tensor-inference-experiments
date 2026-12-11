@@ -1,0 +1,34 @@
+{
+  "run_id": 48773599428,
+  "job_id": 149943724524,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48773599428",
+  "source_revision": "c2f20a5aeda2e534980efca8a632d6d28635e772",
+  "status": "hosted producer, independent actual-report replay and 22 tests passed",
+  "cases": 50625,
+  "strict_improvements": 31900,
+  "ordered_statistics_sha256": "e4039f635e4007d514bd3b396a10b87a54938d2208aa85b04665b8d074a10f35",
+  "producer_report_sha256": "58530c67a30ebb1f99826cb4316dc373373ab63e72b09da3727008e8e5e1ef93",
+  "log_sha256": "e7515684823f0f2ebc49e90f2ee714c5adbb863c8286a7b7b908b8b925397f41",
+  "support_source_sha256": {
+    "scripts/quantization_support.py": "c940f11cb7bd668214ae881ef843686cc39457cc99b9dadaeb1934c8cb149ab7",
+    "scripts/probe_quantization_support.py": "e188c28a208115b99cf937436b8bff70e1a94860d5d9c4ae5a1a06efb96de8c8",
+    "scripts/audit_quantization_support.py": "fbd66e75b7dadc6970e7231e3e6608655878f1b45abf41559e2368051419846d",
+    "tests/test_audit_quantization_support.py": "ca36ba93a34d3bfec9b6eb4883cfd29320cf8b5a3e8af47c2f2ff95c015df0e3"
+  },
+  "execution": "standard GitHub-hosted Ubuntu runner; no local numerical execution",
+  "python": "3.12.16",
+  "snapshot_tag": "snapshot/support-algebra-2026-12-11",
+  "numerical_process_limits": {
+    "address_space_bytes": 536870912,
+    "cpu_seconds": 240,
+    "wall_seconds": 300
+  },
+  "observed_peak_rss_kib": {
+    "producer": 40420,
+    "auditor": 20876,
+    "tests": 37456
+  },
+  "tests_passed": 22,
+  "full_fourth_moment_validated": false,
+  "rounding_law_validated": false
+}
