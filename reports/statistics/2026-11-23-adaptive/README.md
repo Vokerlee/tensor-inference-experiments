@@ -27,6 +27,10 @@ All records preserve unfavorable results. The separate1000-image classifier
 comparison does not establish an adaptive-precision advantage over uniform FP8.
 MAC proportions and interface capacities do not establish energy proportions.
 
+The [decision-granularity readback](../../2026-12-11-precision-granularity.md)
+maps these completed campaigns to their joint K256 decisions, M-row cohorts,
+bounded ordering and frozen-trace replay. It adds no numerical results.
+
 ```sh
 .venv/bin/python scripts/archive_statistics.py --verify \
     --output reports/statistics/2026-11-23-adaptive
