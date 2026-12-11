@@ -52,6 +52,7 @@ def main():
     dz, nz, pz = [z for _, z in parents]
     dr, nr, pr = [json.loads(z.read('report.json')) for z in (dz, nz, pz)]
     events = counters = 0
+    sana_costs, sana_programs, sana_setups = [], [], []
     for record, d, n, p in zip(report['cases'], dr['cases'], nr['cases'], pr['cases'], strict=True):
         index = d['index']; assert record['index'] == n['index'] == p['index'] == index
         shape = d['matrix_shape']; m, k, columns = shape
@@ -142,6 +143,14 @@ def main():
                                     np.testing.assert_array_equal(saved['extra_tile_setups'][key], setups)
                                     events += 1; counters += 8
             np.testing.assert_array_equal(primary_counts, record['full_gate_admissions'])
+            for name in ('issue_cost', 'extra_pe_program_bytes', 'extra_tile_setups'):
+                np.testing.assert_allclose(saved[name].mean(axis=5), record['sensitivity_summary'][name], rtol=1e-14, atol=1e-14)
+            for name, field in (('acquire', 'acquisition_counts'), ('served_low', 'served_low_counts')):
+                np.testing.assert_array_equal(saved[name].sum(axis=5), record['sensitivity_summary'][field])
+            if record['network'] == 'sana':
+                sana_costs.append(saved['issue_cost'][0, 1, 3].mean(axis=-1))
+                sana_programs.append(saved['extra_pe_program_bytes'][0, 1, 3].mean(axis=2))
+                sana_setups.append(saved['extra_tile_setups'][0, 1, 3].mean(axis=2))
             for mode, summary in enumerate(record['primary']):
                 key = (mode, 1, 3, 0, 2)
                 full = saved['full_gate'][key]; b = saved['acquire'][key]; low = saved['served_low'][key]
@@ -157,6 +166,22 @@ def main():
                 for grid in summary['paid_price_sensitivity']:
                     paid = saved['issue_cost'][key][:, None, None] + grid['programming_price'] * saved['extra_pe_program_bytes'][key] / (m * kh * panels * 256) + grid['setup_cycles'] * saved['extra_tile_setups'][key] / (m * kh * panels)
                     np.testing.assert_allclose(paid.mean(axis=0), grid['mean_cost_by_schedule_bound'], rtol=1e-14, atol=1e-14)
+    summary = report['sana_unweighted_saved_groups']
+    costs = np.stack(sana_costs).mean(axis=0)
+    programs = np.stack(sana_programs).mean(axis=0)
+    setups = np.stack(sana_setups).mean(axis=0)
+    for values, name in ((costs, 'mean_issue_cost_by_pilot_multiplier'),
+                         (programs, 'mean_extra_program_bytes_by_pilot_multiplier'),
+                         (setups, 'mean_extra_setups_by_pilot_multiplier')):
+        np.testing.assert_allclose(values, summary[name], rtol=1e-14, atol=1e-14)
+    best = np.unravel_index(costs.argmin(), costs.shape)
+    assert summary['posthoc_best_sensitivity'] == dict(pilot_rows=report['pilot_rows'][best[0]],
+        aggressiveness=report['aggressiveness'][best[1]], issue_cost=float(costs[best]))
+    assert summary['primary_cost'] == float(costs[0, 2])
+    assert len(summary['paid_sensitivity']) == 12
+    for row in summary['paid_sensitivity']:
+        paid = costs[..., None, None] + row['programming_price'] * programs / (16 * 23 * 9 * 256) + row['setup_cycles'] * setups / (16 * 23 * 9)
+        np.testing.assert_allclose(paid, row['costs_by_pilot_multiplier_schedule_bound'], rtol=1e-14, atol=1e-14)
     for _, z in parents:
         z.close()
     assert events == report['acquisition_events'] == report['full_gate_events']
