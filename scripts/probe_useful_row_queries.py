@@ -7,7 +7,6 @@ separate. Finite gate arithmetic is not outward-certified.
 """
 
 import argparse
-from fractions import Fraction
 from hashlib import sha256
 import io
 import json
@@ -105,6 +104,8 @@ def main():
             capacity_legal=price['capacity_legal'].tolist(),
             source_quantization_elements=price['source_quantization_elements'],
             source_norm_elements=price['source_norm_elements'],
+            source_quantization_read_bytes=price['source_quantization_read_bytes'],
+            candidate_write_bytes=price['candidate_write_bytes'],
             statistics=filename, statistics_sha256=sha256((args.output / filename).read_bytes()).hexdigest())
         report['cases'].append(record)
         if p['network'] == 'sana':
