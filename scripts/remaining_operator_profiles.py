@@ -120,7 +120,8 @@ def certificates(error_panel, reference_panel, residual_squared, profiles):
 def first_certificate_controller(accepted, enabled, fixed_prices):
     """Stop at first admissible profitable prefix, otherwise at fixed cutoff.
 
-    This is a causal prefix rule, not a per-case best-price oracle. A common
+    At least one query is required in supported geometry, including the
+    free-denominator diagnostic. This is a causal rule, not a best-price oracle. A common
     weight-only panel order gives nested group prefixes; at most two formats
     visit any panel. Unknown-group program bounds inherit that declared trace.
     """
