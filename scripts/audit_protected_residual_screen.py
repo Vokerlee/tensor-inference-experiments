@@ -67,6 +67,7 @@ def main():
     cr, pr, dr = [json.loads(z.read('report.json')) for z in (cz, pz, dz)]
     decisions = resources = projections = 0
     sana_issues, sana_programs = [], []
+    sana_prepared_issues, sana_prepared_programs = [], []
     for record, c, p, d in zip(report['cases'], cr['cases'], pr['cases'], dr['cases'], strict=True):
         assert record['index'] == c['index'] == p['index'] == d['index']
         candidate = get_arrays(cz, c)['candidate_outputs'][0]
@@ -113,6 +114,24 @@ def main():
         groups = scope // m
         bh, bl, bv = 2 * high * 128 * panels * 128, 2 * low * 256 * panels * 128, 2 * high * 128 * 128
         bd = 2 * ((m + 127) // 128) * 128 * high * 128
+        preparation = []
+        for variant, pack, visits in zip(record['preparation_profiles'], (0, 1, 2, 2), (0, 1, 2, 1), strict=True):
+            if pack:
+                passes = (visits + pack - 1) // pack
+                output_panels = (pack * 63 + 127) // 128
+                prep_issues = passes * k * panels * output_panels
+                fraction = prep_issues / (visits * scope * high * panels)
+                sign_program = passes * 2 * panels * 128 * output_panels * 128 / (visits * groups)
+                assert variant['preparation_issues'] == prep_issues
+                assert variant['preparation_lhs_bytes'] == prep_issues * 256
+                assert variant['preparation_fp32_return_bytes'] == prep_issues * 512
+                assert variant['last_unused_banks'] == passes * pack - visits
+            else:
+                fraction, sign_program = 63 / scope, 0.
+            assert variant['preparation_fraction'] == fraction
+            assert variant['additional_program_bytes_per_group'] == sign_program
+            assert variant['pending_bank_bytes'] == max(0, pack - 1) * 2 * k * 2 * 63
+            preparation.append((fraction, sign_program))
         for i, policy in enumerate(report['policies']):
             rank = policy['rank']
             for mode in range(2):
@@ -134,9 +153,21 @@ def main():
                 np.testing.assert_array_equal(a & enabled, actual['served_low'][i, mode])
                 assert enabled == bool(actual['enabled'][i, mode])
                 resources += issue.size + program.size
+                for v, (fraction, sign_program) in enumerate(preparation):
+                    vbase = low / high + 1 / panels + fraction + rank / m + source_issues / (m * high * panels)
+                    venabled = vbase < 1
+                    vi = np.where(a, vbase, 1 + vbase) if venabled else np.ones(a.shape)
+                    vp = np.stack((lower, upper), axis=-1) + sign_program if venabled else np.zeros(a.shape + (2,))
+                    np.testing.assert_array_equal(vi, actual['prepared_issue_cost'][v, i, mode])
+                    np.testing.assert_array_equal(vp, actual['prepared_extra_program_bytes'][v, i, mode])
+                    np.testing.assert_array_equal(a & venabled, actual['prepared_served_low'][v, i, mode])
+                    assert venabled == bool(actual['prepared_enabled'][v, i, mode])
+                    resources += vi.size + vp.size
         if record['network'] == 'sana':
             sana_issues.append(actual['issue_cost'])
             sana_programs.append(actual['extra_program_bytes'])
+            sana_prepared_issues.append(actual['prepared_issue_cost'])
+            sana_prepared_programs.append(actual['prepared_extra_program_bytes'])
     mean = np.stack(sana_issues).mean(axis=(0, -1))
     program = np.stack(sana_programs).mean(axis=(0, -2))
     summary = report['sana_unweighted_controls']
@@ -144,6 +175,13 @@ def main():
     np.testing.assert_array_equal(mean[:, 1, 1, 3], summary['primary_issue'])
     for item in summary['programming_sensitivity']:
         np.testing.assert_array_equal(mean[..., None] + item['price'] * program / (16 * 23 * 9 * 256), item['mean_prices'])
+    prepared_mean = np.stack(sana_prepared_issues).mean(axis=(0, -1))
+    prepared_program = np.stack(sana_prepared_programs).mean(axis=(0, -2))
+    summary = report['sana_preparation_controls']
+    np.testing.assert_array_equal(prepared_mean, summary['issue_prices'])
+    np.testing.assert_array_equal(prepared_mean[:, :, 1, 1, 3], summary['primary_issue'])
+    for item in summary['programming_sensitivity']:
+        np.testing.assert_array_equal(prepared_mean[..., None] + item['price'] * prepared_program / (16 * 23 * 9 * 256), item['mean_prices'])
     assert decisions == report['decision_values']
     audit = dict(status='passed', report_sha256=sha256(raw).hexdigest(),
         projector_checks=projections, decisions=decisions, resource_values=resources,

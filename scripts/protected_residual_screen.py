@@ -84,7 +84,7 @@ def decisions(protected, observed_upper, candidate_squared, groups):
     return accepted, calibration
 
 
-def costs(shape, full_rows, accepted):
+def costs(shape, full_rows, accepted, *, preparation_fraction=None, additional_program_bytes=0.):
     """Batched full-K scenario; each positive-rank policy pays an adjoint pass.
 
     The array source projection also pays a changing padded D RHS per group.
@@ -98,6 +98,7 @@ def costs(shape, full_rows, accepted):
     if scope % m:
         raise ValueError('Whole equal-sized group ownership required')
     groups = scope // m
+    preparation = 63 / scope if preparation_fraction is None else preparation_fraction
     high_weight = 2 * ph * 128 * panels * 128
     low_weight = 2 * pl * 256 * panels * 128
     bank_weight = 2 * ph * 128 * 128
@@ -109,7 +110,7 @@ def costs(shape, full_rows, accepted):
     for i, policy in enumerate(POLICIES):
         for mode, name in enumerate(PROJECTIONS):
             source_issue = policy.rank * math.ceil(m / 128) * ph if mode == 1 else 0
-            base = pl / ph + 1 / panels + 63 / scope + policy.rank / m + source_issue / baseline
+            base = pl / ph + 1 / panels + preparation + policy.rank / m + source_issue / baseline
             enabled = base < 1
             selected = accepted[i]
             issue[i, mode] = np.where(selected, base, 1 + base) if enabled else 1.
@@ -121,7 +122,7 @@ def costs(shape, full_rows, accepted):
                 dynamic = 0
                 lo = (np.where(selected, low_weight - high_weight, low_weight) + bank_weight) / groups
                 hi = np.full(selected.shape, (low_weight + bank_weight) / groups) if groups > 1 else lo
-            program[i, mode] = np.stack((lo, hi), axis=-1) if enabled else 0.
+            program[i, mode] = np.stack((lo, hi), axis=-1) + additional_program_bytes if enabled else 0.
             plans.append(dict(policy=policy.name, projection=name, enabled=enabled,
                 accepted_issue=base, source_projection_issues=source_issue,
                 adjoint_issues=policy.rank * ph * panels,
