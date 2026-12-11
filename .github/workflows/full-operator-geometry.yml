@@ -14,6 +14,7 @@ on:
       - ci/paired-sampling-validation-*
       - ci/paired-native-validation-*
       - ci/exact-residual-validation-*
+      - ci/paid-pilot-validation-*
   workflow_dispatch:
     inputs:
       source_revision:
@@ -36,6 +37,7 @@ on:
           - paired_sampling
           - paired_native
           - exact_residual
+          - paid_pilot
 
 permissions:
   contents: read
@@ -50,7 +52,7 @@ jobs:
     timeout-minutes: 12
     env:
       SOURCE_REVISION: ${{ inputs.source_revision || github.sha }}
-      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/exact-residual-validation-') && 'exact_residual' || startsWith(github.ref_name, 'ci/paired-native-validation-') && 'paired_native' || startsWith(github.ref_name, 'ci/paired-sampling-validation-') && 'paired_sampling' || startsWith(github.ref_name, 'ci/paired-payback-validation-') && 'paired_payback' || startsWith(github.ref_name, 'ci/norm-attribution-validation-') && 'norm_attribution' || startsWith(github.ref_name, 'ci/norm-sampling-validation-') && 'norm_sampling' || startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
+      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/paid-pilot-validation-') && 'paid_pilot' || startsWith(github.ref_name, 'ci/exact-residual-validation-') && 'exact_residual' || startsWith(github.ref_name, 'ci/paired-native-validation-') && 'paired_native' || startsWith(github.ref_name, 'ci/paired-sampling-validation-') && 'paired_sampling' || startsWith(github.ref_name, 'ci/paired-payback-validation-') && 'paired_payback' || startsWith(github.ref_name, 'ci/norm-attribution-validation-') && 'norm_attribution' || startsWith(github.ref_name, 'ci/norm-sampling-validation-') && 'norm_sampling' || startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -148,6 +150,11 @@ jobs:
             /scripts/audit_exact_residual_observation.py
             /tests/test_exact_residual_probe.py
             /reports/statistics/2026-12-11-paired-probe-native/
+            /scripts/paid_pilot_observation.py
+            /scripts/probe_paid_pilot_observation.py
+            /scripts/audit_paid_pilot_observation.py
+            /tests/test_paid_pilot_observation.py
+            /reports/statistics/2026-12-11-exact-residual-observation/
             /deps/tensor-inference-engine
 
       - name: Set up recorded Python version
@@ -185,6 +192,7 @@ jobs:
             paired_sampling) tests=tests/test_paired_probe_sampling.py ;;
             paired_native) tests=tests/test_paired_probe_native.py ;;
             exact_residual) tests=tests/test_exact_residual_probe.py ;;
+            paid_pilot) tests="tests/test_paid_pilot_observation.py tests/test_exact_residual_probe.py" ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
@@ -205,12 +213,13 @@ jobs:
             paired_sampling) probe=probe_paired_probe_sampling.py ;;
             paired_native) probe=probe_paired_probe_native.py ;;
             exact_residual) probe=probe_exact_residual_observation.py ;;
+            paid_pilot) probe=probe_paid_pilot_observation.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
           ulimit -t 240
           arguments=(--output results/full-operator-ci)
-          if [[ "$DIAGNOSTIC" != norm_ceiling && "$DIAGNOSTIC" != norm_attribution && "$DIAGNOSTIC" != paired_payback ]]; then
+          if [[ "$DIAGNOSTIC" != norm_ceiling && "$DIAGNOSTIC" != norm_attribution && "$DIAGNOSTIC" != paired_payback && "$DIAGNOSTIC" != paid_pilot ]]; then
             arguments+=(--transient-cache "$RUNNER_TEMP/selected-operator-weights")
           fi
           /usr/bin/time -v timeout 300s python "scripts/$probe" "${arguments[@]}"
@@ -228,12 +237,13 @@ jobs:
             paired_sampling) auditor=audit_paired_probe_sampling.py ;;
             paired_native) auditor=audit_paired_probe_native.py ;;
             exact_residual) auditor=audit_exact_residual_observation.py ;;
+            paid_pilot) auditor=audit_paid_pilot_observation.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
           ulimit -t 240
           arguments=(results/full-operator-ci)
-          if [[ "$DIAGNOSTIC" != norm_ceiling && "$DIAGNOSTIC" != norm_attribution && "$DIAGNOSTIC" != paired_payback ]]; then
+          if [[ "$DIAGNOSTIC" != norm_ceiling && "$DIAGNOSTIC" != norm_attribution && "$DIAGNOSTIC" != paired_payback && "$DIAGNOSTIC" != paid_pilot ]]; then
             arguments+=(--transient-cache "$RUNNER_TEMP/selected-operator-weights")
           fi
           /usr/bin/time -v timeout 300s python "scripts/$auditor" "${arguments[@]}"
@@ -283,7 +293,9 @@ jobs:
             scripts/paired_probe_native.py scripts/probe_paired_probe_native.py \
             scripts/audit_paired_probe_native.py tests/test_paired_probe_native.py \
             scripts/exact_residual_probe.py scripts/probe_exact_residual_observation.py \
-            scripts/audit_exact_residual_observation.py tests/test_exact_residual_probe.py
+            scripts/audit_exact_residual_observation.py tests/test_exact_residual_probe.py \
+            scripts/paid_pilot_observation.py scripts/probe_paid_pilot_observation.py \
+            scripts/audit_paid_pilot_observation.py tests/test_paid_pilot_observation.py
           ulimit -v 1048576
           ulimit -t 240
           /usr/bin/time -v timeout 300s python scripts/research_log_capsule.py \
