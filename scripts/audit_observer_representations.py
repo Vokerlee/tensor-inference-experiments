@@ -30,6 +30,19 @@ def identity(values):
     return dict(dtype=a.dtype.str, shape=list(a.shape), sha256=sha256(a.tobytes()).hexdigest())
 
 
+def reconstruct_candidate(x):
+    """Independent nearest-grid decoder with integer-code zero semantics."""
+    q, se = np.empty_like(x), []
+    for first in range(0, x.shape[1], 256):
+        block = x[:, first:first + 256]
+        maximum = np.max(np.abs(block), axis=1)
+        e = np.array([math.ceil(math.log2(float(v) / 127)) if v else 0 for v in maximum], dtype=np.int32)
+        code = np.rint(np.ldexp(block, -e[:, None])).astype(np.int64)
+        q[:, first:first + 256] = np.ldexp(code.astype(np.float32), e[:, None])
+        se.append(e)
+    return q, np.stack(se, axis=1)
+
+
 def source_encoding(x, q, se, old):
     residual = q - x
     dc = np.empty(x.shape, dtype=np.int32)
@@ -249,14 +262,7 @@ def main():
         assert sha256(stat.read_bytes()).hexdigest() == result['statistics_sha256']
         with np.load(stat, allow_pickle=False) as archive:
             a = {key: archive[key] for key in archive.files}
-        q, se = np.empty_like(x), []
-        for first in range(0, k, 256):
-            block = x[:, first:first + 256]
-            maximum = np.max(np.abs(block), axis=1)
-            e = np.array([math.ceil(math.log2(float(v) / 127)) if v else 0 for v in maximum], dtype=np.int32)
-            q[:, first:first + 256] = np.ldexp(np.rint(np.ldexp(block, -e[:, None])), e[:, None])
-            se.append(e)
-        se = np.stack(se, axis=1)
+        q, se = reconstruct_candidate(x)
         assert identity(q) == old['native_candidate_identity']
         dc, decoded, dnorms, rho_d, source_work = source_encoding(x, q, se, old)
         assert identity(dc) == result['residual_code_identity'] and dict(source_work) == result['source_encoding_work']
