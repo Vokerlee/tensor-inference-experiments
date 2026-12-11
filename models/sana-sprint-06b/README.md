@@ -1,5 +1,9 @@
 # SANA-Sprint0.6B
 
+[Static operator boundaries](../../reports/2026-12-11-static-operator-scope.md)
+record both SiLU locations around depthwise convolution and distinguish
+self-attention's ReLU feature map. This adds no model or quality measurement.
+
 ## Linear-attention core versus projections — 9 December
 
 The [saved geometry comparison](../../reports/2026-12-09-positive-attention-scope.md)
