@@ -332,3 +332,18 @@ K128/N128 vectors than always-F2. A relaxed INT8 point saves only 1328 of
 The corpus also contains a concrete FP64-transform association witness that
 changes an integer code; both initial and explicitly ordered versions and
 the failed audit history are retained. No new network execution or downloads.
+## Source ownership in current precision-decision screens — 11 December 2026
+
+The six current selected source archives at blocks0/14/27 and two captured
+steps contain **16x2880** values each, as verified from their NPY headers.
+The authenticated [original capture report](../../reports/statistics/2026-12-11-paired-invocation-scope/capture-report.json)
+instead records the actual convolution source `[1,2880,32,32]`, corresponding
+to **1024 matrix rows**. The
+[complete-output input manifest](../../reports/statistics/2026-12-11-full-output-inputs/manifest.json)
+binds both the original report and selected archive identities.
+
+Preparation may be priced under an explicitly declared M1024 reuse scenario,
+but only the selected16 rows have numerical observations in these archives.
+The other63 row groups cannot be cloned, counted as independent samples or
+assigned the observed group's precision decisions. Whole-invocation quality
+would require an actual complete source and the appropriate statistical law.
