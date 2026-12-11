@@ -4,6 +4,8 @@ Box/simplex vertices and integer quarter-units replace the producer's sorted
 fractional fill. No producer, support module, model or numerical package is
 imported. An audit pass covers this finite algebraic domain, not a hardware
 certificate, controller, complete provenance closure or neural-quality result.
+The fourth-named quantities are squared-coefficient linear variance proxies;
+neither a complete fourth moment nor a rounding distribution is validated.
 """
 
 import argparse
@@ -205,6 +207,12 @@ def check_report(report: dict, directory: Path) -> dict:
         "variances": [quarter_text(value) for value in range(5)],
         "dimension": 4,
         "sparse_ranks": [0, 1, 4],
+        "quantity_contract": {
+            "linear_target": "sum_i d_i * v_i",
+            "squared_coefficient_target": "sum_i d_i**2 * v_i",
+            "full_fourth_moment_validated": False,
+            "rounding_law_validated": False,
+        },
         "per_case_statistics_encoding": "compact UTF-8 JSON arrays, LF per case",
         "per_case_statistics_fields": [
             "coefficients", "variance", "actual", "full", "sparse", "baseline",
@@ -219,7 +227,11 @@ def check_report(report: dict, directory: Path) -> dict:
     for name, value in expected.items():
         if not same_json_value(report.get(name), value):
             raise ValueError(f"Independent replay differs: {name}")
-    return {"statistics": expected, "source_validation": source_validation}
+    return {
+        "statistics": expected,
+        "quantity_contract": header["quantity_contract"],
+        "source_validation": source_validation,
+    }
 
 
 def main() -> None:
@@ -239,6 +251,7 @@ def main() -> None:
         "report_sha256": sha256(raw).hexdigest(),
         "auditor_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
         "method": "box/simplex vertex enumeration in integer quarter-units",
+        "quantity_contract": checked["quantity_contract"],
         "source_validation": checked["source_validation"],
         "scope": "finite support domain and listed source snapshots only",
     }))

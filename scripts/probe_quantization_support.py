@@ -1,7 +1,9 @@
 """Exhaust a small rational domain for compressed weight-moment envelopes.
 
-This verifies a classical support construction; it does not prove a novel
-controller, a finite hardware implementation, task accuracy or energy savings.
+This verifies a classical support construction; it does not simulate a rounding
+law or prove a novel controller, hardware implementation, task accuracy or
+energy savings. The fourth-named fields are squared-coefficient linear proxies,
+not complete fourth moments of a receiving matrix multiplication's error.
 """
 
 import argparse
@@ -84,6 +86,12 @@ def main():
     assert cases == 50625
     report = dict(status='complete', **provenance, scope=__doc__,
                   source_snapshot_directory='executed-source',
+                  quantity_contract={
+                      'linear_target': 'sum_i d_i * v_i',
+                      'squared_coefficient_target': 'sum_i d_i**2 * v_i',
+                      'full_fourth_moment_validated': False,
+                      'rounding_law_validated': False,
+                  },
                   coefficients=[0, 1, 4], variances=list(map(rational, domain)), dimension=4,
                   sparse_ranks=[0, 1, 4], cases=cases, strict_improvements=improvements,
                   per_case_statistics_sha256=statistics_hash.hexdigest(),
