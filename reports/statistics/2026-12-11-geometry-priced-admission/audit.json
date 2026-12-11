@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "report_sha256": "67ec920661683747b96567b3a306175079ffa13ca6f8e9369c5da0391c58f2ea",
+  "native_gram_words": 34304,
+  "decisions": 4096,
+  "resource_values": 12288,
+  "scope": "Independent cumulative-sum Gram, dyadic bound, tail and price replay.\n\nNo new producer helper is imported. Source reconstruction uses an older\nindependent quantizer. This is not a native served-output or task audit.\n"
+}

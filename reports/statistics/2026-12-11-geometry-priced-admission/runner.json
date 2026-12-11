@@ -1,0 +1,42 @@
+{
+  "run_id": 48872137254,
+  "job_id": 150291167661,
+  "attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48872137254",
+  "source_revision": "4e29b51935cc6c1b1c74c8ec7f7117a0b9e05a47",
+  "snapshot_tag": "snapshot/geometry-priced-admission-2026-12-11",
+  "tests_passed": 7,
+  "tests_warning_count": 0,
+  "producer": {
+    "peak_rss_kib": 78744,
+    "wall_seconds": 1.42
+  },
+  "auditor": {
+    "peak_rss_kib": 80112,
+    "wall_seconds": 0.67
+  },
+  "runtime": "CPython3.12.16 on standard public ubuntu24.04 GitHub-hosted runner; single BLAS/OMP thread",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 240,
+    "wall_seconds": 300,
+    "job_minutes": 12
+  },
+  "downloaded_parameter_bytes": 0,
+  "local_numerical_execution": false,
+  "local_parameter_download": false,
+  "no_artifact_or_cache_upload": true,
+  "package_pins": "NumPy from experiments requirements; pytest dependencies from recorded engine gitlink requirements; exact pins in reconstructible log",
+  "raw_log_sha256": "db9b967ecd32aacde83ddaceb19cb3b13d762350ee796d4054c17237ec029aa5",
+  "log_format": "Lossless metadata plus offsets into retained evidence.zip; research_log_archive.py restore reproduces exact original log",
+  "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
+  "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
+  "source_sha256": {
+    "scripts/geometry_priced_admission.py": "4b51373aae879f3fdd6b15add060143452b818ff22756ec7a7c582dfaff1aae9",
+    "scripts/probe_geometry_priced_admission.py": "167cc3f80399f704d22d2cd2fbd2b20d666eb3b54fb434f50f03eac4caa5cf9e",
+    "scripts/audit_geometry_priced_admission.py": "e5f4acd89b041386ef01c72c8c6a0b031c1ac8a80604d4185943e5d4666512cc",
+    "tests/test_geometry_priced_admission.py": "608c491dd5f60d08e84ed4ba613a2ea3eca2784316863b2095decf73d5492d05",
+    ".github/workflows/full-operator-geometry.yml": "84484e4441650b5601661deed9913dbb49b121ede1da4672b7817eb9f1f241a2"
+  },
+  "source_identity_scope": "All files byte-matched to immutable tested Git source; four Python source/test hashes also printed in job log"
+}
