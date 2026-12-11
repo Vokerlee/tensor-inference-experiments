@@ -74,7 +74,8 @@ then applied, and digit planes and reduction panels are accumulated in a
 declared FP32 order. Finally the candidate and reference observations are
 subtracted in FP32. The producer uses FP32 operations; the independent auditor
 reverses matrix orientation and explicitly rounds each FP64 sum back to FP32.
-Every saved output agrees bit for bit.
+Every saved output value agrees exactly. The comparison checks floating-point
+values; it does not distinguish positive and negative zero bit patterns.
 
 Preparation on a common W8 power-of-two grid can be exact: every partial
 integer sign sum remains below2^24, and checked scaling stays in range.
