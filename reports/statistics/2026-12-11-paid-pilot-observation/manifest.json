@@ -1,0 +1,24 @@
+{
+  "capsule_sha256": "eb725acb68a507bd9f8b593ff8b4fd86daa6c1aefc3fc411acd2b67dd9f6541c",
+  "capsule_bytes": 125025,
+  "members": {
+    "audit.json": "0ff1943f3d6a7cd1028e9242ce5539ff08f1070230101a75005aa2f70efc1531",
+    "case00.npz": "deb59e63ce18a59663664003ccdf0c2582a208e55ad8056938f1408589dd4680",
+    "case01.npz": "dfb966e5c1f0ff6d01cbdfd5081c96c7e8edeea970de0fc73f760cb1c2ff63d4",
+    "case02.npz": "69ce7e2d80b96595abc70c64723b0dc2f7d4e5cc1375f2fa42d899ff5ddd4755",
+    "case03.npz": "a916a7a46d769258a6e1b80646111df1dabf25ac972391a9d81a6e1840ad4a9a",
+    "case04.npz": "fe43fc598f22d8c9d619d6b15537143a2b3644ab8b081631ec163f7f0bdbe618",
+    "case05.npz": "f985a0ca4e447ab61641ede4e1dd45b2d71368f27ce4bcfa2cd717c37ca0b41d",
+    "case06.npz": "f3c9ce774af6b5b5fbc591b07b7e53fd4eb72ed82e611abc7870b485e1e07412",
+    "case07.npz": "6fe8eb77807416f8e28ba64b9da930e8b756ebeaab9d61a3be94d0e564885ebf",
+    "report.json": "9e502eb448605ea090bebe35d88b7eebe5e0cfdce36964a60e3d3709c65ae787"
+  },
+  "report_sha256": "9e502eb448605ea090bebe35d88b7eebe5e0cfdce36964a60e3d3709c65ae787",
+  "source_revision": "22be6bcd3d69124820497471a51aec2a952a84c8",
+  "parent_capsules": {
+    "2026-12-11-exact-residual-observation": "845b9663db8fb4a3c2ab1d4ebeb399204176d51d66ef64b8eeb7f2a3ddedef2e",
+    "2026-12-11-paired-probe-native": "ff61e04527c875817ed75fa156800e4e8e5ac12230c8896b7f1592a17698c4f0",
+    "2026-12-11-paired-probe-sampling": "83e05ca806f14b7484f2e50094a7e16da37aa303b1b67404a1ff232d6efb1148"
+  },
+  "scope": "Paid fixed pilot acquisition on eight retained cohorts and sixteen old banks; hardware issue/byte scenarios, not measured energy, full-call population or rare-risk validation"
+}
