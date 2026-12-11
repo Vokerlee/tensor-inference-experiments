@@ -32,6 +32,40 @@ Q and K before its context/readout products. Its cross-attention uses another
 processor. Consequently an affine self-score argument must not be assigned
 to all SANA attention operations by architecture name.
 
+## Normalization domains and sampled matrix panels
+
+In the inspected LTX source, `LTXAttention` supports
+`qk_norm="rms_norm_across_heads"`. It constructs Q/K `torch.nn.RMSNorm`
+over `dim_head * heads` and `dim_head * kv_heads`, respectively, with
+`eps=1e-5` and affine parameters enabled. The processor applies both norms
+before `unflatten` divides the projection outputs into heads. These Q/K
+parameters are separate from the block's `norm1`/`norm2` configuration.
+This describes the hash-bound installed source, not a newly instantiated
+checkpoint or measured affine-parameter values.
+
+A physical N128 output panel is consequently not automatically one LTX
+normalization domain. Likewise, the LTX cases in the
+[receiver-witness screen](2026-12-10-receiver-witness-headroom.md) are sampled
+attention-output and FFN-output projections; they are not Q/K projection
+captures. `receiver_witness_inputs.py` and `pinned_receiver_inputs.py`
+retain full K and the first 128 output rows of those weight matrices.
+
+The portable receiver capsule stores reference energy and candidate-error
+energy, but not candidate-output energy or paired full outputs. Those two
+norms alone do not identify error after RMS normalization. Neither a full
+normalization-domain metric nor a claim of attenuation can be reconstructed
+by independently normalizing this panel. Learned affine gains, the actual
+regularizer and finite normalization arithmetic add further requirements.
+The saved error uses `(candidate - x) @ w.T`; a paired finite-output metric
+must also distinguish this residual-product path from subtracting two
+separately computed products.
+
+Finally, LTX's residual stream remains an input to addition as well as later
+normalization. A scale change invisible to an ideal normalized branch can
+still affect an unnormalized consumer. Record the actual consumers and axes
+before using a normalization invariant to select precision. These are scope
+observations; no new model, activation or quality measurement was performed.
+
 ## Scope and strong existing controls
 
 ### A shared input is not necessarily three preparation sites
