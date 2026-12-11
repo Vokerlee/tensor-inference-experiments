@@ -1,3 +1,7 @@
+- [Common output-panel queries](2026-12-11-column-query-screen.md):
+  intrinsic receiving outputs, shared-set constraints, full reduction padding,
+  complete subset controls and the gap between oracle and available information.
+
 - [Cached paired row queries](2026-12-11-useful-row-queries.md):
   monotone residual-completion certificates, exact metadata versus unpaid
   oracles, reused work, programming scenarios and the negative bound result.

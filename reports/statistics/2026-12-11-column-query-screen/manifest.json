@@ -1,0 +1,34 @@
+{
+  "capsule_sha256": "61a51969aa8ae6136c9de5df3706d4ec16545837b1bd7801d0a286f482ce56e8",
+  "capsule_bytes": 66791,
+  "members": {
+    "audit.json": "e04b4f5ed3b2a7b286be307030e7028bd41537efc8bdc96e40b0e1de52437ef3",
+    "case00.npz": "a620fb6a766bb9c9971f82c10f00c7ef2279845960b48a8eab2d73878904ead7",
+    "case01.npz": "c0d2e8109c7801d7d4d72043cc01794fd73a2fcdb654dfca34be2ba3da225c8c",
+    "case02.npz": "73186c4c2bc6c00e2255161bc9e38962b8dfe98c290ab1ebff8cdd0bf64aa3f3",
+    "case03.npz": "5cba24e2a480d90c10e1b83b47793a532c4ecb30f54ae8b7ffb4c90ed00b6e2f",
+    "case04.npz": "12370001a178079d3d2620af9f9e7a7e774c1af89635ae342f817ecea91e2853",
+    "case05.npz": "9695d17a42804085b4f04b185137bbbadb8412e7820b528efea9d9172dd36d74",
+    "case06.npz": "dbdb46dd307aa22e264e61312bfe27e24f7d7fa974a62a2f49d3467201223f52",
+    "case07.npz": "a2554b002722a34e4ed098108073c0b35ca5086760586896ae7019236617c395",
+    "report.json": "69b8b77e63813c169b933ca9a949b8d64d92917b9396d8bc1d948a23736f967d"
+  },
+  "report_sha256": "69b8b77e63813c169b933ca9a949b8d64d92917b9396d8bc1d948a23736f967d",
+  "source_revision": "574627246ed3ee1bf50d8e80d99f1dd7184a5c8c",
+  "parent_capsules": {
+    "2026-12-11-useful-row-queries": "0d76e0e279ec387d980c8f6d7a92c58b52726670d3826951679133444cf77938",
+    "2026-12-11-paired-probe-sampling": "83e05ca806f14b7484f2e50094a7e16da37aa303b1b67404a1ff232d6efb1148",
+    "2026-12-11-norm-probe-sampling": "61ffe417c9429ad516d5e6ebbe4c31ff67fe405b65f501143ac6a00c81f5fd44"
+  },
+  "scope": "Saved FP64 common-panel query controls, complete subsets and paid weight/issue scenarios; no native task or energy certificate",
+  "quality_members_byte_identical_to_valid_k_control": [
+    "panel_error_squared.npy",
+    "panel_reference_squared.npy",
+    "cap_values.npy",
+    "cap_upper_by_prefix.npy",
+    "reference_lower_by_prefix.npy",
+    "orders.npy",
+    "accepted_by_prefix.npy",
+    "selected_decisions.npy"
+  ]
+}
