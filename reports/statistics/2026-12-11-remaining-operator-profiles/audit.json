@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "report_sha256": "92716d988f9d68beaa9174149f9716cd87b59b9a08c4611fbab5d965027c9738",
+  "weights": 4,
+  "cases": 8,
+  "integer_gram_entries_replayed": 4018176,
+  "gamma_prefix_values": 66,
+  "prefix_decisions": 12672,
+  "counter_values": 145116,
+  "scope": "independent int64 Gram/full rowsums/FP32 metadata/gates/resources; spectral LAPACK control remains numerical; no device/task/energy guarantee"
+}

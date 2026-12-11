@@ -1,0 +1,29 @@
+{
+  "capsule_bytes": 183081,
+  "capsule_sha256": "9eca6b36ba98c31ee296a2958c7b8016450ed83fb069160c7846aa4f2bb4cc29",
+  "members": {
+    "audit.json": "78cc945983da90c47d2156104d042eee1896a103961f604db2b56ade8555782d",
+    "case00.npz": "c4f04365e26d69d5d049a38a1351cb9ed6ee0d8213517874ad38b1baf2619e99",
+    "case01.npz": "79e0de3c2c88596a64548986157ae845141c34cb0045f24243ce76b3ab103d45",
+    "case02.npz": "3fad1f69ce87ddaed717f37ffede14ddad9777a4d0bb195a3a1bdf39208e607d",
+    "case03.npz": "6d24027b9fd12694f093df925f22dc3a0056d3f55ea8f23ef5e80add8c3b250d",
+    "case04.npz": "db449fa0f88cde998f4e187c4dfe4330ac10e432c18d7c7f35835e43f0256a4f",
+    "case05.npz": "d94ec1aeaf6393879c020cba28859293d809a663e5b99d420846c9cb1bf76aef",
+    "case06.npz": "09906144a9079a60305bab58454ab5d2d9c06c67a4bd1c39ed85117bddf0abc6",
+    "case07.npz": "e689eae7765b132a153609b6fe78cc0105eef80e13b1076f5db35be50910c9e9",
+    "report.json": "92716d988f9d68beaa9174149f9716cd87b59b9a08c4611fbab5d965027c9738",
+    "weight00.npz": "66931242f2f65f9d31429373b13afec4629ed1fd4afdbe738c83f402d6404408",
+    "weight01.npz": "5a6c582298b93073d4718775382968da93a27dccf88fe498c44a434bb7c35bb4",
+    "weight02.npz": "cb1f4cdb10fe0f6e0e4b59f1a31ad320f2d327095f866b7454b9b426234e07f7",
+    "weight03.npz": "e8cf17d049e80c8a46a27c6347b03251188f897c5abd0fb64cddd459051af3e4"
+  },
+  "report_sha256": "92716d988f9d68beaa9174149f9716cd87b59b9a08c4611fbab5d965027c9738",
+  "source_revision": "55e590b7e10e7cc6308bf031035fe6bfcf748ec6",
+  "parent_capsules": {
+    "2026-12-11-full-output-inputs": "a299aaf859d1815cb171db6e3f75cf2ef9929805d1cd0ed5e66b55644fddd3a5",
+    "2026-12-11-column-query-screen": "61a51969aa8ae6136c9de5df3706d4ec16545837b1bd7801d0a286f482ce56e8",
+    "2026-12-11-useful-row-queries": "0d76e0e279ec387d980c8f6d7a92c58b52726670d3826951679133444cf77938",
+    "2026-12-11-full-output-opportunity": "1db07c365e8271a5b3dd93cb0b253b82e29b4a2dab35b1643775e6f04cf52182"
+  },
+  "scope": "Exact immutable-weight metadata; saved FP64 remaining-operator gates and paid scenarios; no native task or energy certificate"
+}
