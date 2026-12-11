@@ -30,3 +30,6 @@ The experiment validates its declared four-coordinate algebraic domain.
 Passing does not validate a rounding law, complete fourth moment, native
 hardware arithmetic, neural quality or energy saving. Hosted execution also
 does not relax local WSL memory/disk guards.
+
+The [first complete result](../reports/2026-12-11-support-algebra.md) retains
+the actual producer report, independent replay output and all test evidence.

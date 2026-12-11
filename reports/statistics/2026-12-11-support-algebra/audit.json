@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "cases": 50625,
+  "strict_improvements": 31900,
+  "per_case_statistics_sha256": "e4039f635e4007d514bd3b396a10b87a54938d2208aa85b04665b8d074a10f35",
+  "report_sha256": "58530c67a30ebb1f99826cb4316dc373373ab63e72b09da3727008e8e5e1ef93",
+  "auditor_sha256": "fbd66e75b7dadc6970e7231e3e6608655878f1b45abf41559e2368051419846d",
+  "method": "box/simplex vertex enumeration in integer quarter-units",
+  "quantity_contract": {
+    "linear_target": "sum_i d_i * v_i",
+    "squared_coefficient_target": "sum_i d_i**2 * v_i",
+    "full_fourth_moment_validated": false,
+    "rounding_law_validated": false
+  },
+  "source_validation": {
+    "listed_snapshots_hash_matched": true,
+    "original_revision_available": true,
+    "original_git_blobs_checked": true,
+    "transitive_dependency_closure_checked": false
+  },
+  "scope": "finite support domain and listed source snapshots only"
+}

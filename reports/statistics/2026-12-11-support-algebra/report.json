@@ -1,0 +1,203 @@
+{
+  "status": "complete",
+  "experiments": {
+    "commit": "c2f20a5aeda2e534980efca8a632d6d28635e772",
+    "dirty": false
+  },
+  "source_sha256": {
+    "probe_quantization_support.py": "e188c28a208115b99cf937436b8bff70e1a94860d5d9c4ae5a1a06efb96de8c8",
+    "quantization_support.py": "c940f11cb7bd668214ae881ef843686cc39457cc99b9dadaeb1934c8cb149ab7",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+  },
+  "scope": "Exhaust a small rational domain for compressed weight-moment envelopes.\n\nThis verifies a classical support construction; it does not simulate a rounding\nlaw or prove a novel controller, hardware implementation, task accuracy or\nenergy savings. The fourth-named fields are squared-coefficient linear proxies,\nnot complete fourth moments of a receiving matrix multiplication's error.\n",
+  "source_snapshot_directory": "executed-source",
+  "quantity_contract": {
+    "linear_target": "sum_i d_i * v_i",
+    "squared_coefficient_target": "sum_i d_i**2 * v_i",
+    "full_fourth_moment_validated": false,
+    "rounding_law_validated": false
+  },
+  "coefficients": [
+    0,
+    1,
+    4
+  ],
+  "variances": [
+    "0/1",
+    "1/4",
+    "1/2",
+    "3/4",
+    "1/1"
+  ],
+  "dimension": 4,
+  "sparse_ranks": [
+    0,
+    1,
+    4
+  ],
+  "cases": 50625,
+  "strict_improvements": 31900,
+  "per_case_statistics_sha256": "e4039f635e4007d514bd3b396a10b87a54938d2208aa85b04665b8d074a10f35",
+  "per_case_statistics_encoding": "compact UTF-8 JSON arrays, LF per case",
+  "per_case_statistics_fields": [
+    "coefficients",
+    "variance",
+    "actual",
+    "full",
+    "sparse",
+    "baseline",
+    "actual_fourth",
+    "tight_fourth",
+    "two_table",
+    "one_table"
+  ],
+  "histograms": {
+    "mean_reduction": {
+      "0/1": 18725,
+      "1/1": 2762,
+      "1/2": 1346,
+      "1/4": 1476,
+      "10/1": 100,
+      "11/1": 28,
+      "11/2": 132,
+      "11/4": 28,
+      "12/1": 4,
+      "13/2": 48,
+      "13/4": 552,
+      "15/2": 52,
+      "15/4": 1456,
+      "17/4": 408,
+      "2/1": 1912,
+      "21/4": 1060,
+      "25/4": 120,
+      "27/4": 84,
+      "29/4": 48,
+      "3/1": 3606,
+      "3/2": 2544,
+      "3/4": 2044,
+      "33/4": 28,
+      "4/1": 1742,
+      "5/1": 1372,
+      "5/2": 352,
+      "5/4": 896,
+      "6/1": 1572,
+      "7/1": 916,
+      "7/2": 156,
+      "7/4": 316,
+      "8/1": 518,
+      "9/1": 256,
+      "9/2": 1306,
+      "9/4": 2660
+    },
+    "metadata_gap": {
+      "0/1": 45233,
+      "1/1": 384,
+      "1/2": 1388,
+      "1/4": 1272,
+      "3/2": 348,
+      "3/4": 1712,
+      "5/4": 288
+    },
+    "information_gap": {
+      "0/1": 9645,
+      "1/1": 5070,
+      "1/2": 3068,
+      "1/4": 3488,
+      "11/2": 144,
+      "11/4": 708,
+      "13/4": 1056,
+      "15/4": 816,
+      "17/4": 240,
+      "19/4": 324,
+      "2/1": 3290,
+      "21/4": 96,
+      "25/4": 60,
+      "3/1": 4390,
+      "3/2": 3128,
+      "3/4": 4940,
+      "4/1": 2410,
+      "5/1": 372,
+      "5/2": 1092,
+      "5/4": 1200,
+      "6/1": 174,
+      "7/1": 60,
+      "7/2": 492,
+      "7/4": 1176,
+      "8/1": 6,
+      "9/2": 348,
+      "9/4": 2832
+    },
+    "fourth_metadata_gap": {
+      "0/1": 45233,
+      "1/1": 384,
+      "1/2": 1388,
+      "1/4": 1272,
+      "3/2": 348,
+      "3/4": 1136,
+      "5/4": 504,
+      "7/4": 360
+    }
+  },
+  "witnesses": {
+    "mean_reduction": {
+      "gap": "12/1",
+      "coefficients": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "variance": [
+        "1/1",
+        "1/1",
+        "1/1",
+        "1/1"
+      ]
+    },
+    "metadata_gap": {
+      "gap": "3/2",
+      "coefficients": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "variance": [
+        "0/1",
+        "1/2",
+        "1/1",
+        "1/1"
+      ]
+    },
+    "information_gap": {
+      "gap": "8/1",
+      "coefficients": [
+        0,
+        0,
+        4,
+        4
+      ],
+      "variance": [
+        "1/1",
+        "1/1",
+        "0/1",
+        "0/1"
+      ]
+    },
+    "fourth_metadata_gap": {
+      "gap": "7/4",
+      "coefficients": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "variance": [
+        "0/1",
+        "1/4",
+        "1/1",
+        "1/1"
+      ]
+    }
+  }
+}

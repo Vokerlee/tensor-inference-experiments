@@ -1,0 +1,23 @@
+{
+  "scope": "hosted report/log evidence; source snapshots restored separately from the immutable Git tag",
+  "files": {
+    "audit.json": {
+      "bytes": 902,
+      "sha256": "b399d5cb37d5c1896c02698f903ba601c8aa008ad279f50e52d0e99109d3183c"
+    },
+    "report.json": {
+      "bytes": 4191,
+      "sha256": "58530c67a30ebb1f99826cb4316dc373373ab63e72b09da3727008e8e5e1ef93"
+    },
+    "runner.json": {
+      "bytes": 1597,
+      "sha256": "2d6ba78fe561740420ad42410e11bd8d7459bc1eab748bfbb4873dba8a825d2d"
+    },
+    "run-log.txt.gz": {
+      "bytes": 10562,
+      "sha256": "6a38b2e1a54042a20c959283d1d3b62c8fb7ec8cffd6988aa8072aa042dec1bb",
+      "payload_bytes": 48945,
+      "payload_sha256": "e7515684823f0f2ebc49e90f2ee714c5adbb863c8286a7b7b908b8b925397f41"
+    }
+  }
+}
