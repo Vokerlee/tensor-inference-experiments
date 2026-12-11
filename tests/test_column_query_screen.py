@@ -56,7 +56,7 @@ def test_column_programming_owns_only_query_weights_in_homogeneous_case():
     c = paid_costs(p, np.ones((1, 9), dtype=bool))
     assert c['enabled'].tolist() == [True] * 4 + [False] * 5
     assert c['issue_cost'][0, 0] == pytest.approx(12 / 23 + 1 / 9)
-    np.testing.assert_array_equal(c['extra_pe_program_bytes'][0, 0], [11520., 103680.])
+    np.testing.assert_array_equal(c['extra_pe_program_bytes'][0, 0], [16384., 110592.])
     assert np.all(c['issue_cost'][..., 4:] == 1)
     assert not c['served_low'][..., 4:].any()
 
@@ -70,3 +70,13 @@ def test_conv_geometric_off_is_before_all_query_and_metadata_work():
 def test_independent_group_panel_sets_do_not_get_free_full_call_reuse():
     with pytest.raises(ValueError):
         resource_plan([16, 2880, 1152], 1024, common_panel_set=False)
+
+
+def test_reduction_tile_padding_is_paid_and_matches_fixed_lhs_vectors():
+    p = resource_plan([16, 2880, 1152], 1024)
+    assert p['high_reduction_padded'] == 2944 and p['low_reduction_padded'] == 3072
+    c = paid_costs(p, np.ones((1, 9), dtype=bool))
+    assert c['argument_reservation_bytes'] == 929792
+    assert c['generated_argument_padding_bytes'][0, 0] == 29696
+    np.testing.assert_array_equal(c['general_to_argument_source_bytes'] + c['generated_argument_padding_bytes'], c['lhs_issue_bytes'])
+    np.testing.assert_array_equal(c['valid_k_extra_pe_program_bytes'][0, 0], [11520., 103680.])
