@@ -1,0 +1,69 @@
+{
+  "runner": {
+    "run_id": 48857887419,
+    "job_id": 150240513341,
+    "attempt": 1,
+    "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48857887419",
+    "source_revision": "38e84becfc0321d2510bc39c65c78e8557737753",
+    "snapshot_tag": "snapshot/column-query-screen-2026-12-11",
+    "tests_passed": 7,
+    "tests_warning_count": 0,
+    "producer": {
+      "peak_rss_kib": 64532,
+      "wall_seconds": 0.58
+    },
+    "auditor": {
+      "peak_rss_kib": 63620,
+      "wall_seconds": 1.47
+    },
+    "runtime": "CPython3.12.16 on standard public ubuntu24.04 GitHub-hosted runner; single BLAS/OMP thread",
+    "limits": {
+      "address_space_bytes": 1073741824,
+      "cpu_seconds": 240,
+      "wall_seconds": 300,
+      "job_minutes": 12
+    },
+    "downloaded_parameter_bytes": 0,
+    "local_numerical_execution": false,
+    "local_parameter_download": false,
+    "no_artifact_or_cache_upload": true,
+    "package_pins": "NumPy from experiments requirements; pytest dependencies from recorded engine gitlink requirements; exact pins in reconstructible log",
+    "raw_log_sha256": "ef7734235d530727512b0b72f2efeb3a29c978f45f952bd45b51fd8038e23325",
+    "log_format": "Lossless metadata plus offsets into retained evidence.zip; research_log_archive.py restore reproduces exact original log",
+    "log_archive_helper_revision": "1c25da9ed454572e0c9f21d73cb40784235fb293",
+    "log_archive_helper_sha256": "647d651d5924d5a3ee33aad346b511594a579853c2bd4655a514db01506c5e78",
+    "source_sha256": {
+      "scripts/column_query_screen.py": "d73f1dd72882f26567c66d1550b7f8864affd82503e604da3e718d88e9bca5c8",
+      "scripts/probe_column_query_screen.py": "8bdb16fe356127395aa50a7c13f26df4ec1bbd3998bb0edcb135359deeaa3bb6",
+      "scripts/audit_column_query_screen.py": "6cc4651bc5f58247502d9b1bbfb5e91aa4227d095d815f79f8cba020c997e03b",
+      "tests/test_column_query_screen.py": "85ad9119430044c6f861abaed2abe04444c3571f2d7aa9f4b467f3d4bf7e4b2d",
+      ".github/workflows/full-operator-geometry.yml": "e93689c8c0905a915cbd9a48fe41ae48875ab4878f07cdad2f9aa3cfd344f48f"
+    }
+  },
+  "manifest": {
+    "capsule_sha256": "c1a1aee5f40ef98af7994123b59c6d81127efc21022b0b080910eacead99cba0",
+    "capsule_bytes": 63219,
+    "members": {
+      "audit.json": "9e13b700fcf38393486f160ed70ae9c78b36abda86ab47b9596338ba471f7147",
+      "case00.npz": "4dc6bf46dd3a95be158a3c2d3e79438286427757e44423b4ac206c38f5036c04",
+      "case01.npz": "2285eee66ca584f1ff8c447919d492594f0c14b526a0f66f1b24457c6a92eae2",
+      "case02.npz": "7b5c38fd54fda3934a0d50fdc3bd8603b11b2004083d814a445c5860aa65eff3",
+      "case03.npz": "c59794616d96ccbbba97661b3f7c9f792a9a416869e073da3de1b8fc1733bc58",
+      "case04.npz": "871d72f9178cdc2359a96f2442c55e2b4c1485cdf9663c8e3d1507304fb48933",
+      "case05.npz": "1ee49623e58afa7db874b0069d75d0ed591d46915f3d9283d0c46cf0588ed34c",
+      "case06.npz": "f33884cb77c274497958bdf6a67ddfa49bc13c528c2b7d400226c0e67acaa837",
+      "case07.npz": "d6f75f8095700d386df6f615c6056b37d1a7db40c7f195c159d323a3448138c7",
+      "report.json": "634d09e56d51ef05a46970bc85925b9c7002b4402080e0bcba6eedc96f09213f"
+    },
+    "report_sha256": "634d09e56d51ef05a46970bc85925b9c7002b4402080e0bcba6eedc96f09213f",
+    "source_revision": "38e84becfc0321d2510bc39c65c78e8557737753",
+    "parent_capsules": {
+      "2026-12-11-useful-row-queries": "0d76e0e279ec387d980c8f6d7a92c58b52726670d3826951679133444cf77938",
+      "2026-12-11-paired-probe-sampling": "83e05ca806f14b7484f2e50094a7e16da37aa303b1b67404a1ff232d6efb1148",
+      "2026-12-11-norm-probe-sampling": "61ffe417c9429ad516d5e6ebbe4c31ff67fe405b65f501143ac6a00c81f5fd44"
+    },
+    "scope": "Saved FP64 common-panel query controls, complete subsets and paid weight/issue scenarios; no native task or energy certificate"
+  },
+  "log_gzip_sha256": "97f13a256d2906b7d05c6f68afb47ef79f401520f770b3f95516ccc348fbf01e",
+  "scope": "Earlier successful valid-K coefficient-payload control; complete raw log includes its full capsule; not the final complete-Ktile model"
+}
