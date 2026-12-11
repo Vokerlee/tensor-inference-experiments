@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "cases": 8,
+  "candidates": 32,
+  "arithmetic_banks_per_case": 16,
+  "exact_candidate_partials_replayed": 30191616,
+  "native_output_values_replayed": 1774080,
+  "admission_counts_replayed": 725760,
+  "explicit_integer_coefficient_witnesses": 192,
+  "report_sha256": "303cb981ef5f27e1a8d8b7db86d21a40720e6631bdd38604ebc87112b1197d49",
+  "source_sha256": "fa1986e2278dbe4e347fd5208c8f3ffb8c6c7d87534e5abcea46edd9f0b5f830",
+  "scope": "Specified IEEE model, rational projection allowances and static layout controls; not native-device/FP64 gate/task/energy certification"
+}
