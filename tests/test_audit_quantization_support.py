@@ -45,6 +45,12 @@ def sample(tmp_path, replayed, monkeypatch):
         "variances": ["0/1", "1/4", "1/2", "3/4", "1/1"],
         "dimension": 4,
         "sparse_ranks": [0, 1, 4],
+        "quantity_contract": {
+            "linear_target": "sum_i d_i * v_i",
+            "squared_coefficient_target": "sum_i d_i**2 * v_i",
+            "full_fourth_moment_validated": False,
+            "rounding_law_validated": False,
+        },
         "per_case_statistics_encoding": "compact UTF-8 JSON arrays, LF per case",
         "per_case_statistics_fields": [
             "coefficients", "variance", "actual", "full", "sparse", "baseline",
@@ -123,6 +129,19 @@ def test_float_cannot_replace_integer_in_witness(sample, tmp_path):
     witness = sample["witnesses"]["information_gap"]
     witness["coefficients"][0] = float(witness["coefficients"][0])
     with pytest.raises(ValueError, match="Independent replay differs: witnesses"):
+        auditor.check_report(sample, tmp_path)
+
+
+@pytest.mark.parametrize(
+    "claim", ["full_fourth_moment_validated", "rounding_law_validated"]
+)
+def test_unperformed_statistical_validation_cannot_be_claimed(
+    sample, tmp_path, claim
+):
+    sample["quantity_contract"][claim] = True
+    with pytest.raises(
+        ValueError, match="Unexpected report field: quantity_contract"
+    ):
         auditor.check_report(sample, tmp_path)
 
 
