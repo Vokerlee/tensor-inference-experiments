@@ -12,6 +12,7 @@ on:
       - ci/norm-attribution-validation-*
       - ci/paired-payback-validation-*
       - ci/paired-sampling-validation-*
+      - ci/paired-native-validation-*
   workflow_dispatch:
     inputs:
       source_revision:
@@ -32,6 +33,7 @@ on:
           - norm_attribution
           - paired_payback
           - paired_sampling
+          - paired_native
 
 permissions:
   contents: read
@@ -46,7 +48,7 @@ jobs:
     timeout-minutes: 12
     env:
       SOURCE_REVISION: ${{ inputs.source_revision || github.sha }}
-      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/paired-sampling-validation-') && 'paired_sampling' || startsWith(github.ref_name, 'ci/paired-payback-validation-') && 'paired_payback' || startsWith(github.ref_name, 'ci/norm-attribution-validation-') && 'norm_attribution' || startsWith(github.ref_name, 'ci/norm-sampling-validation-') && 'norm_sampling' || startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
+      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/paired-native-validation-') && 'paired_native' || startsWith(github.ref_name, 'ci/paired-sampling-validation-') && 'paired_sampling' || startsWith(github.ref_name, 'ci/paired-payback-validation-') && 'paired_payback' || startsWith(github.ref_name, 'ci/norm-attribution-validation-') && 'norm_attribution' || startsWith(github.ref_name, 'ci/norm-sampling-validation-') && 'norm_sampling' || startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -134,6 +136,11 @@ jobs:
             /scripts/sana_projection_capture.py
             /tests/test_paired_probe_sampling.py
             /reports/statistics/2026-12-11-paired-invocation-scope/
+            /scripts/paired_probe_native.py
+            /scripts/probe_paired_probe_native.py
+            /scripts/audit_paired_probe_native.py
+            /tests/test_paired_probe_native.py
+            /reports/statistics/2026-12-11-paired-probe-sampling/
             /deps/tensor-inference-engine
 
       - name: Set up recorded Python version
@@ -169,6 +176,7 @@ jobs:
             norm_attribution) tests=tests/test_norm_gate_attribution.py ;;
             paired_payback) tests=tests/test_paired_probe_payback.py ;;
             paired_sampling) tests=tests/test_paired_probe_sampling.py ;;
+            paired_native) tests=tests/test_paired_probe_native.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
@@ -187,6 +195,7 @@ jobs:
             norm_attribution) probe=probe_norm_gate_attribution.py ;;
             paired_payback) probe=probe_paired_probe_payback.py ;;
             paired_sampling) probe=probe_paired_probe_sampling.py ;;
+            paired_native) probe=probe_paired_probe_native.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
@@ -208,6 +217,7 @@ jobs:
             norm_attribution) auditor=audit_norm_gate_attribution.py ;;
             paired_payback) auditor=audit_paired_probe_payback.py ;;
             paired_sampling) auditor=audit_paired_probe_sampling.py ;;
+            paired_native) auditor=audit_paired_probe_native.py ;;
             *) exit 2 ;;
           esac
           ulimit -v 1048576
@@ -259,7 +269,9 @@ jobs:
             scripts/audit_paired_probe_payback.py tests/test_paired_probe_payback.py \
             scripts/paired_probe_sampling.py scripts/probe_paired_probe_sampling.py \
             scripts/audit_paired_probe_sampling.py scripts/sana_projection_capture.py \
-            tests/test_paired_probe_sampling.py
+            tests/test_paired_probe_sampling.py \
+            scripts/paired_probe_native.py scripts/probe_paired_probe_native.py \
+            scripts/audit_paired_probe_native.py tests/test_paired_probe_native.py
           ulimit -v 1048576
           ulimit -t 240
           /usr/bin/time -v timeout 300s python scripts/research_log_capsule.py \
