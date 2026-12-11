@@ -54,8 +54,15 @@ def prefixes(error, reference, upper, source_norm):
             for order in range(len(ORDERS)):
                 for b, tolerance in enumerate(BUDGETS):
                     gain = upper[mode, cap] - error[mode] + tolerance ** 2 * reference
-                    permutation = (np.arange(rows) if order == 0 else
-                        np.argsort(-(source_norm if order == 1 else gain), kind='stable'))
+                    if order == 0:
+                        permutation = np.arange(rows)
+                    elif order == 1:
+                        permutation = np.argsort(-source_norm, kind='stable')
+                    else:
+                        # At equal gain, prefer positive reference energy.
+                        # Otherwise a zero/zero queried prefix can miss a
+                        # feasible equal-cardinality positive-denominator set.
+                        permutation = np.lexsort((np.arange(rows), -(reference > 0).astype(np.int8), -gain))
                     key = (mode, cap, order, b)
                     orders[key] = permutation
                     u[key] = total - np.r_[0., np.cumsum((upper[mode, cap] - error[mode])[permutation])]

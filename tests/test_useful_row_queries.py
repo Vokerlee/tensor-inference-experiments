@@ -60,3 +60,12 @@ def test_no_full_call_weight_amortization_is_invented_for_unknown_scope():
     c = paid_costs(p, np.zeros(4, dtype=bool))
     assert np.all(c['extra_pe_program_bytes'] == 589824.)
     assert not p['original_scope_verified']
+
+
+def test_equal_gain_oracle_prefers_positive_reference_over_zero_denominator():
+    e = np.zeros((1, 2)); y = np.array([0., 1.])
+    u = np.broadcast_to(np.array([[[.05 ** 2, 0.]]]), (1, 6, 2)).copy()
+    out = prefixes(e, y, u, np.ones(2))
+    assert out['orders'][0, 0, 2, 3].tolist() == [1, 0]
+    assert out['accepted_by_prefix'][0, 0, 2, 3, 0, 1]
+    assert not out['accepted_by_prefix'][0, 0, 0, 3, 0, 1]
