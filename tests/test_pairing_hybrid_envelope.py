@@ -10,6 +10,19 @@ from pairing_hybrid_envelope import envelope, reference_lower
 
 
 def test_mandatory_pair_failure_does_not_exclude_a_useful_hybrid():
+    # One receiver and covering A4 grid: the zero-weight coordinate fixes step 1.
+    w = ((1, 1, 0, 0, 0, 0, 0), (0, 0, 2, 0, 0, 0, 0),
+         (0, 0, 0, 2, 0, 0, 0), (0, 0, 0, 0, 2, 0, 0),
+         (0, 0, 0, 0, 0, 2, 0))
+    sources = ((F(1, 2), F(1, 2), 0, 0, 0, 0, 7),
+               (0, 0, F(1, 4), F(1, 4), F(1, 4), F(1, 4), 7))
+    nearest = (0, 0, 0, 0, 0, 0, 7)
+    for x in sources:
+        outputs = [sum(a * (q - v) for a, q, v in zip(row, nearest, x, strict=True)) for row in w]
+        assert sum(v * v for v in outputs) == 1
+    # The first pair cancels exactly under complementary half-step draws.
+    # Four orthogonal columns of squared norm 4 give second-source MSE 3.
+    assert 4 * 4 * F(1, 4) * F(3, 4) == 3
     result = envelope([0, 3], [1, 1], [1, 1])
     assert result['mandatory_pair_aggregate_excluded']
     assert result['mandatory_pair_relative_gain_cap'] == '0'
