@@ -6,6 +6,7 @@ import gzip
 from hashlib import sha256
 from itertools import chain, permutations, product
 import json
+import lzma
 from pathlib import Path
 import struct
 import subprocess
@@ -20,6 +21,24 @@ VOCABULARY = (0x0000, 0x3F40, 0xBFA0, 0x4281, 0x437E)
 SOURCES = ("causal_range_state.py", "probe_causal_range_state.py",
            "audit_causal_range_state.py", "dyadic_continuation.py",
            "research_log_capsule.py")
+
+
+class LegacyDigest:
+    """Regenerate the first run's gzip bytes without retaining another copy."""
+
+    name = "streams.jsonl.gz"
+
+    def __init__(self):
+        self.hash = sha256()
+        self.bytes = 0
+
+    def write(self, data):
+        self.hash.update(data)
+        self.bytes += len(data)
+        return len(data)
+
+    def flush(self):
+        pass
 
 
 def small_cases():
@@ -202,11 +221,14 @@ def produce(output):
     (output / "headers.bin").write_bytes(headers)
     aggregate = Counter()
     structured = []
-    with (output / "streams.jsonl.gz").open("wb") as raw:
-        with gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as compressed:
+    legacy = LegacyDigest()
+    with lzma.open(output / "streams.jsonl.xz", "wb", preset=3) as compressed:
+        with gzip.GzipFile(fileobj=legacy, mode="wb", mtime=0) as original_format:
             for case in chain(small_cases(), structured_cases()):
                 record = trace(case)
-                compressed.write((json.dumps(record, separators=(",", ":")) + "\n").encode())
+                line = (json.dumps(record, separators=(",", ":")) + "\n").encode()
+                compressed.write(line)
+                original_format.write(line)
                 aggregate["streams"] += 1
                 aggregate["stages"] += len(record["stages"])
                 aggregate["owner_events"] += record["counts"].get("owner", 0)
@@ -216,6 +238,8 @@ def produce(output):
                     structured.append(dict(name=case["name"], counts=record["counts"],
                                            naive_counts=record["naive_counts"],
                                            inventory=record["inventory"]))
+    if legacy.bytes != 10955294 or legacy.hash.hexdigest() != "98c3533950a0afd299a23348ce8ed9b8651f7f09d90131926a75d7aa959bef47":
+        raise ValueError("the complete fixed trace differs from the first hosted run")
     report = dict(status="complete", source_commit=subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         sources={name: sha256((ROOT / "scripts" / name).read_bytes()).hexdigest()
@@ -223,7 +247,9 @@ def produce(output):
         normal_header_pairs=len(normal_pairs), aggregate=dict(aggregate),
         structured=structured, members={name: dict(bytes=(output / name).stat().st_size,
                    sha256=sha256((output / name).read_bytes()).hexdigest())
-                   for name in ("headers.bin", "streams.jsonl.gz")},
+                   for name in ("headers.bin", "streams.jsonl.xz")},
+        first_run_legacy_gzip=dict(bytes=legacy.bytes, sha256=legacy.hash.hexdigest(),
+                                   run=49030294039, exact_byte_match=True),
         scope="Logical exact-code/access model; no packing, device time, energy or NN quality claim.")
     (output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({key: report[key] for key in ("source_commit", "header_pairs", "normal_header_pairs", "aggregate", "members")}))
