@@ -77,14 +77,20 @@ def main():
                 bias[:, first:first + 256] = np.ldexp(lower.astype(float) + count / 256, exponent) - block
                 counts.append(count)
                 exponents.append(exponent[:, 0])
+            if bits == 8:
+                assert array_identity(q.astype(np.float32)) == old['native_candidate_identity']
             count, exponent = np.concatenate(counts, axis=1), np.stack(exponents, axis=1)
             independent, coupled, lower = variances(count, exponent, meta)
             # OFFLINE expectation and RNE controls, never runtime observer work.
             bias_squared = np.square(bias @ w.T).sum(axis=1)
             rne_squared = np.square((q - x) @ w.T).sum(axis=1)
-            all_counts.append(count); all_exponents.append(exponent)
-            all_independent.append(independent); all_coupled.append(coupled)
-            all_lower.append(lower); all_bias.append(bias_squared); all_rne.append(rne_squared)
+            all_counts.append(count)
+            all_exponents.append(exponent)
+            all_independent.append(independent)
+            all_coupled.append(coupled)
+            all_lower.append(lower)
+            all_bias.append(bias_squared)
+            all_rne.append(rne_squared)
         bias, rne = np.stack(all_bias), np.stack(all_rne)
         independent, coupled, lower = [np.stack(v) + bias for v in (all_independent, all_coupled, all_lower)]
         filename = f'case{index:02d}.npz'
@@ -114,7 +120,8 @@ def main():
         any(value < 1 for value in family['coupled_over_rne']) for family in report['families'].values())
     report['status'] = 'complete'
     save_report(args.output / 'report.json', report)
-    iz.close(); pz.close()
+    iz.close()
+    pz.close()
 
 
 if __name__ == '__main__':
