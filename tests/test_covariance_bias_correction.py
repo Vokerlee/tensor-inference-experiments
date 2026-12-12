@@ -39,3 +39,22 @@ def test_invalid_partition_and_negative_radius_are_rejected():
         evaluate((0, 0), (1, 0), (1, 0), ((0,),))
     with pytest.raises(ValueError):
         shrink(F(1), F(-1))
+
+
+def test_deterministic_law_has_zero_variance_and_pointwise_full_correction():
+    record = evaluate((F(5, 8),), (1,), (1,), ((0,),), rounding='rne')
+    assert record['probability_numerators'] == [4]
+    assert record['variance'] == [0] and record['beta'] == [F(3, 8)]
+    assert record['mse']['uncorrected'] == record['mse']['rne']
+    assert record['mse']['full_guard'] == record['mse']['exact_bias_oracle'] == 0
+    assert record['mse']['covariance_guard'] == record['mse']['uncorrected']
+
+
+def test_independent_replay_accepts_degenerate_rne_law_without_coin_draws():
+    from audit_covariance_bias_correction import audit_case
+    from probe_covariance_bias_correction import serializable
+
+    record = dict(index=0, domain='scalar_finite_bias', rounding='rne',
+        **evaluate((F(-7, 16),), (1,), (1,), ((0,),), rounding='rne'))
+    *_, outcomes = audit_case(serializable(record))
+    assert outcomes == 1
