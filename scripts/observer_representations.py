@@ -17,7 +17,7 @@ from probe_bank_preparation import preparation_profiles
 
 KINDS = ('exact_planes', 'finite_dither')
 OPERATIONS = ('add', 'mul', 'div', 'sqrt', 'ulp_step', 'compare', 'sub', 'scale',
-              'rne', 'abs', 'max', 'integer_square', 'integer_add', 'integer_bitop', 'convert_fp32')
+              'rne', 'abs', 'max', 'integer_square', 'integer_add', 'integer_bitop', 'convert_fp32', 'exponent_select')
 
 
 def primitive_count(work):
@@ -172,5 +172,6 @@ def resource_prices(shape, full_rows, accepted):
     high, low = np.stack(highs), np.stack(lows)
     return dict(high_issue_fraction=high, low_issue_fraction=low, issue_cost=high + low,
         lhs_bytes=(high + low) * baseline * 256, fp32_return_bytes=(high + low) * baseline * 512,
+        fp32_result_tile_updates=(high + low) * baseline * 128,
         extra_program_bytes=np.stack(programs), enabled=np.array(enabled), baseline_issues=baseline,
         baseline_rhs_program_bytes=bh / groups)
