@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - ci/copy-frame-validation-*
+      - ci/copy-frame-application-*
 
 permissions:
   contents: read
@@ -18,6 +19,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
+      MODE: ${{ startsWith(github.ref_name, 'ci/copy-frame-application-') && 'application' || 'geometry' }}
+      RESULT_DIRECTORY: ${{ startsWith(github.ref_name, 'ci/copy-frame-application-') && 'results/copy-frame-application' || 'results/copy-frame-floor' }}
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -47,6 +50,15 @@ jobs:
             /scripts/array_evidence_audit.py
             /scripts/research_log_capsule.py
             /tests/test_copy_frame_floor.py
+            /scripts/copy_frame_application.py
+            /scripts/probe_copy_frame_application.py
+            /scripts/audit_copy_frame_application.py
+            /scripts/audit_rounding_copy_oracle.py
+            /tests/test_copy_frame_application.py
+            /reports/statistics/2026-12-12-copy-frame-floor/evidence.zip
+            /reports/statistics/2026-11-24-activation-rounding/activation-rounding-adjacent-operators-20261124/report.json.gz
+            /reports/statistics/2026-11-24-activation-rounding/activation-rounding-adjacent-operators-20261124/operator-01-a4-nearest.npz
+            /reports/statistics/2026-11-24-activation-rounding/activation-rounding-adjacent-operators-20261124/operator-01-a8-nearest.npz
             /deps/tensor-inference-engine
 
       - name: Set up recorded Python
@@ -75,10 +87,15 @@ jobs:
         run: |
           ulimit -v 1048576
           ulimit -t 240
-          /usr/bin/time -v timeout 300s python -m pytest -q -p no:cacheprovider \
-            tests/test_copy_frame_floor.py
+          if [[ "$MODE" == application ]]; then
+            tests=tests/test_copy_frame_application.py
+          else
+            tests=tests/test_copy_frame_floor.py
+          fi
+          /usr/bin/time -v timeout 300s python -m pytest -q -p no:cacheprovider "$tests"
 
       - name: Evaluate frozen six-panel receiver
+        if: env.MODE == 'geometry'
         run: |
           ulimit -v 1048576
           ulimit -t 240
@@ -87,12 +104,29 @@ jobs:
             --transient-cache "$RUNNER_TEMP/copy-frame-parameters"
 
       - name: Independently replay every subset and partition
+        if: env.MODE == 'geometry'
         run: |
           ulimit -v 1048576
           ulimit -t 240
           /usr/bin/time -v timeout 300s python scripts/audit_copy_frame_floor.py \
             --output results/copy-frame-floor \
             --transient-cache "$RUNNER_TEMP/copy-frame-parameters"
+
+      - name: Apply prepared floors to archived source distances
+        if: env.MODE == 'application'
+        run: |
+          ulimit -v 1048576
+          ulimit -t 240
+          /usr/bin/time -v timeout 300s python scripts/probe_copy_frame_application.py \
+            --output "$RESULT_DIRECTORY"
+
+      - name: Independently replay all strict signs
+        if: env.MODE == 'application'
+        run: |
+          ulimit -v 1048576
+          ulimit -t 240
+          /usr/bin/time -v timeout 300s python scripts/audit_copy_frame_application.py \
+            --output "$RESULT_DIRECTORY"
 
       - name: Record complete source identity
         if: always()
@@ -105,10 +139,13 @@ jobs:
             scripts/audit_copy_frame_floor.py scripts/bounded_remote_parameters.py \
             scripts/full_operator_geometry.py scripts/full_operator_cases.json \
             scripts/experiment_evidence.py scripts/array_evidence_audit.py \
-            scripts/research_log_capsule.py tests/test_copy_frame_floor.py
+            scripts/research_log_capsule.py tests/test_copy_frame_floor.py \
+            scripts/copy_frame_application.py scripts/probe_copy_frame_application.py \
+            scripts/audit_copy_frame_application.py scripts/audit_rounding_copy_oracle.py \
+            tests/test_copy_frame_application.py
 
       - name: Preserve bounded evidence in log
         if: always()
         run: |
-          if [[ ! -f results/copy-frame-floor/report.json ]]; then exit 0; fi
-          python scripts/research_log_capsule.py results/copy-frame-floor
+          if [[ ! -f "$RESULT_DIRECTORY/report.json" ]]; then exit 0; fi
+          python scripts/research_log_capsule.py "$RESULT_DIRECTORY"
