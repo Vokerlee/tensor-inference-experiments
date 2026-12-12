@@ -8,7 +8,7 @@ import sys
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from useful_product_output import coefficients, dot_range, output_sse
+from useful_product_output import aggregate_record, coefficients, dot_range, output_sse
 from audit_useful_product_output import gram_sse, solve_gram
 
 
@@ -55,3 +55,9 @@ def test_integer_product_domain_fails_before_wrap():
         dot_range(2, 1 << 61, 1)
     with pytest.raises(ValueError):
         dot_range(0, 1, 1)
+
+
+def test_large_exact_aggregate_does_not_require_decimal_conversion():
+    value = F(-7, (1 << 16000) + 1)
+    record = aggregate_record(value)
+    assert F(int(record["numerator_hex"], 16), int(record["denominator_hex"], 16)) == value
