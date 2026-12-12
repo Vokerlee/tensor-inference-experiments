@@ -1,10 +1,13 @@
 """Contract anchors; all numerical execution belongs on the hosted route."""
 
 from fractions import Fraction as F
+from pathlib import Path
+import sys
 
 import numpy as np
 import pytest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from finite_dual_correction import correct, epilogue
 from native_scalar_gate import UnsupportedArithmetic, constant, gamma
 
