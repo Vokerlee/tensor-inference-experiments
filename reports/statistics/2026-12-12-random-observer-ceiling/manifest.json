@@ -1,0 +1,30 @@
+{
+  "capsule_bytes": 12394,
+  "capsule_sha256": "dd20648959964749bae12fe53490e65b1ffae5835b9f0aaaee244f86918dff6f",
+  "members": {
+    "audit.json": "c99df811ba56afdc292e847f2cf5a8900b455aaa1199cc9c4c5a9918fa37adc4",
+    "report.json": "2c41f40cd39a20a6f74947df2a824c7e2c6846e089fb712a6826a686f75355a8"
+  },
+  "source_revision": "70d88bd6c7864f9362d810e8387c411c5abd7cec",
+  "job": 150518384392,
+  "parent": {
+    "2026-12-12-intrinsic-roundoff": "c14b2d5ff44e9556bddce67727d636686d818be5b5055914c81ff24801afcbfb"
+  },
+  "validation_attempts": [
+    {
+      "run": 48938686594,
+      "job": 150518124362,
+      "source": "5d83f77616e304d2501d318b2b4cec42a3b3daf5",
+      "conclusion": "failure",
+      "reason": "Test collection missing scripts path; no numerical diagnostic ran",
+      "log": "failed-validation-log.zip"
+    },
+    {
+      "run": 48938767096,
+      "job": 150518384392,
+      "source": "70d88bd6c7864f9362d810e8387c411c5abd7cec",
+      "conclusion": "success"
+    }
+  ],
+  "failed_log_sha256": "f8f21ed80a53c1797d385ef7c96a8ae18877418abddb1a819c59a622ffe8eacf"
+}
