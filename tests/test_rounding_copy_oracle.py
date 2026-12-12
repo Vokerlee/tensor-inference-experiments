@@ -1,6 +1,11 @@
 """Hand anchors for capacity, exact sums and independent routing replay."""
 
+from pathlib import Path
+import sys
+
 import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from rounding_copy_oracle import logical_storage, score_lattice, select_copies
 
