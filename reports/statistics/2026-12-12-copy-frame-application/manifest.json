@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "run": 48973452303,
+  "job": 150629335681,
+  "source": "f1a6e89a983a2de0d958ef34d38c7ba15a8f738b",
+  "source_tag": "research/copy-frame-application-source-20261212",
+  "capsule": {
+    "bytes": 43904,
+    "sha256": "dea24ad63447a0729252db30183bdc5e807106c3dd09be23e6cc6a8bb13c3571",
+    "members": 2
+  },
+  "source_sha256": {
+    "probe_copy_frame_application.py": "e09c01df68f54282214b209395582126d1ae2ae165c43b2d9c5ead0cf8cae43b",
+    "copy_frame_application.py": "6982500ce217fa6edc9cc7d85b5474ae144d23bfe8a4addc0ad9654fa0889090",
+    "audit_copy_frame_application.py": "9639547edd0ccbcb00ee0d8dc70e8d6e47bd2fb3acb247df16e3f4f00c79c201",
+    "audit_rounding_copy_oracle.py": "a485f469a6213cbb0a655b16a77c94501400bcb43b5f61774e800f86f1a0ddb5",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+    "scripts/copy_frame_application.py": "6982500ce217fa6edc9cc7d85b5474ae144d23bfe8a4addc0ad9654fa0889090",
+    "scripts/probe_copy_frame_application.py": "e09c01df68f54282214b209395582126d1ae2ae165c43b2d9c5ead0cf8cae43b",
+    "scripts/audit_copy_frame_application.py": "9639547edd0ccbcb00ee0d8dc70e8d6e47bd2fb3acb247df16e3f4f00c79c201",
+    "scripts/audit_rounding_copy_oracle.py": "a485f469a6213cbb0a655b16a77c94501400bcb43b5f61774e800f86f1a0ddb5",
+    "tests/test_copy_frame_application.py": "ecd21a939415504dfedbc90d42de531ebf30af1f4aeac1a0b656a7aec1e460ec",
+    ".github/workflows/copy-frame-floor.yml": "e8c385e6c62c40f83fff0dd509e8c3587f550eee0fea469a9f617c64adf6c941",
+    "requirements.txt": "2817a9d7aa2f37a0acc2f59c0950aaadf7d3dfa8e70bebed2efaed1ad008b234",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+  },
+  "tests": 3,
+  "source_rows": 256,
+  "strict_signs": 1024,
+  "local_numerical_execution": false,
+  "new_models_or_parameters_or_receiving_products": 0,
+  "archive_files": {
+    "hosted-log.json.gz": {
+      "bytes": 15630,
+      "sha256": "3ad30ffc72c98f815ede98a7bca6c831a47d681e642d4d2f738b46eaef653cc8"
+    },
+    "evidence.zip": {
+      "bytes": 43904,
+      "sha256": "dea24ad63447a0729252db30183bdc5e807106c3dd09be23e6cc6a8bb13c3571"
+    }
+  }
+}
