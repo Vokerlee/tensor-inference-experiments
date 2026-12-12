@@ -8,11 +8,11 @@ execution, neural inputs, model weights, additional matrix products or packages.
 
 ## Retained files
 
-- `evidence.zip`: complete four-member hosted capsule,5,169,840 bytes.
-- `hosted.log.gz`: complete6,975,197-byte successful job log, losslessly
-  compressed to5,208,273 bytes, including the original capsule framing.
+- `evidence.zip`: complete four-member hosted capsule, 5,169,840 bytes.
+- `hosted.log.gz`: complete 6,975,197-byte successful job log, losslessly
+  compressed to 5,208,273 bytes, including the original capsule framing.
 - `first-retention-failure.log.gz`: complete first job log. Its numerical
-  checks passed, but its gzip evidence exceeded the unchanged8 MiB cap.
+  checks passed, but its gzip evidence exceeded the unchanged 8 MiB cap.
 - `manifest.json`: exact member/file hashes, run/job/source identities and
   first-failure linkage. README is descriptive, not a hashed capsule member.
 
@@ -25,9 +25,9 @@ The ZIP contains:
 | `report.json` | 66149 | Provenance, full structured-case inventories and totals |
 | `audit.json` | 326 | Independent complete-replay result |
 
-No stage or negative case was dropped. `headers.bin` consists of32,640
+No stage or negative case was dropped. `headers.bin` consists of 32,640
 little-endian `<Hhh` rows: BF16 magnitude word, INT8 exponent, INT4 exponent.
-The all-zero convention uses signed sentinel−32768 for both exponents. These
+The zero convention uses signed sentinel −32768 for both exponents. These
 are integer-code steps, not guarantees of finite reconstructed BF16 products.
 
 Decompressing the XZ member yields one JSON object per stream, in frozen
@@ -49,8 +49,8 @@ compiled address maps remain separate obligations.
 ## First failure and lossless recovery
 
 [Run49030294039](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49030294039),
-source`fb0c6e68ee3b9fa309d671892307f06ef07f6e4a`, passed7 tests and the entire
-independent numerical replay. Its10,955,294-byte `streams.jsonl.gz` prevented
+source `fb0c6e68ee3b9fa309d671892307f06ef07f6e4a`, passed 7 tests and the entire
+independent numerical replay. Its 10,955,294-byte `streams.jsonl.gz` prevented
 capsule retention. The failure log and original immutable tag
 `research/causal-range-state-source-20261213` are retained.
 
@@ -65,7 +65,8 @@ changed. The legacy gzip is regenerable; its redundant bytes are not retained.
 ## Reproduction
 
 Use the immutable successful source and the pinned interpreter. The hosted
-workflow records512 MiB/180CPU200 wall/8 min bounds and an8 MiB capsule ceiling.
+workflow records 512 MiB memory, 180 CPU seconds and 200 wall seconds per
+numerical step, an 8-minute job bound and an 8 MiB capsule ceiling.
 
 ```sh
 python -m unittest discover -s tests -p test_causal_range_state.py -v
