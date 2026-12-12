@@ -1,0 +1,48 @@
+{
+  "run": 48984275599,
+  "job": 150664035497,
+  "source_revision": "74ffa7db9bd0723d84e6a0554319630cd78ee1a3",
+  "source_tag": "research/context-state-source-20261212",
+  "source_sha256": {
+    "contextual_winograd.py": "77589a50ccc623a7384fd3944ea48972c226ce32683f0fcdb208336af65da930",
+    "probe_contextual_winograd.py": "228338905f58674ab7e5d02a87b184f308073179d8086110e3de1d1bf4d844fb",
+    "audit_contextual_winograd.py": "d5c4259119a33fc9a974dbf2e1569b692ad5236b7e59ef623b9d2855c7d4c010",
+    "bf16_query_window.py": "ddb0cad951c6c48fc261cd52b17cc19295a7a1b914ecb5a255ef9ff9a40c9b31"
+  },
+  "status": "success",
+  "tests": 7,
+  "capsule": {
+    "bytes": 14894,
+    "sha256": "1f1e334dcde59f8658123cf2c86b46ce894365d1d78c513392c443c95f2f97ce",
+    "members": 2
+  },
+  "log_raw_bytes": 53392,
+  "log_raw_sha256": "0364b6ac89afd775722d5f5111edde7c8988f4d4f075e245c2e19e4d1d295155",
+  "files": {
+    "evidence.zip": {
+      "bytes": 14894,
+      "sha256": "1f1e334dcde59f8658123cf2c86b46ce894365d1d78c513392c443c95f2f97ce"
+    },
+    "hosted.log.gz": {
+      "bytes": 20655,
+      "sha256": "23d28b821710823de54ff5b29f2f486e330fbe452f130138e6a86fd6b926e2a6"
+    },
+    "initial-failed.log.gz": {
+      "bytes": 6711,
+      "sha256": "c98279283471f60648d091a371c4d55cf836edf80a9f112123fb127c62620e73"
+    }
+  },
+  "initial_attempt": {
+    "run": 48984164373,
+    "job": 150663679429,
+    "source": "a54418e1066bdbac008c4a684acf42745a786c89",
+    "status": "completed",
+    "conclusion": "failure",
+    "failure": "test fixture passed exact 1/254 to an exact-binary32-word encoder before the expected corruption assertion; producer and independent replay succeeded",
+    "log_gzip": "context-winograd-initial-job.log.gz",
+    "raw_log_sha256": "eeda655bc9b101eca3c51b1d528bb226a57208cb15b2e87c7a3637e14cc6d455",
+    "raw_log_bytes": 32335
+  },
+  "scope": "Constructed full input-transform/code compatibility; no neural or hardware measurement",
+  "local_numerical_execution": false
+}
