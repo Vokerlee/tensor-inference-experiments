@@ -1,0 +1,91 @@
+name: Finite-source observer floor
+run-name: Finite-source observer floor at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/source-observer-floor-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-observer-floor
+  cancel-in-progress: false
+
+jobs:
+  source-observer-floor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out immutable finite-source sources
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /requirements.txt
+            /.github/workflows/source-observer-floor.yml
+            /scripts/source_observer_floor.py
+            /scripts/probe_source_observer_floor.py
+            /scripts/audit_source_observer_floor.py
+            /scripts/experiment_evidence.py
+            /scripts/array_evidence_audit.py
+            /scripts/research_log_capsule.py
+            /tests/test_source_observer_floor.py
+
+      - name: Set up the recorded Python version
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Install only the owning NumPy pin
+        run: |
+          awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/observer-requirements.txt"
+          [[ "$(wc -l < "$RUNNER_TEMP/observer-requirements.txt")" -eq 1 ]]
+          python -m pip install --no-cache-dir --no-deps --only-binary=:all: \
+            --requirement "$RUNNER_TEMP/observer-requirements.txt"
+          python --version
+          python -m pip freeze
+          sha256sum "$RUNNER_TEMP/observer-requirements.txt"
+
+      - name: Preserve every prespecified receiver and codec control
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python scripts/probe_source_observer_floor.py \
+            --output results/source-observer-floor
+
+      - name: Independently replay exact finite-source arithmetic
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python scripts/audit_source_observer_floor.py \
+            results/source-observer-floor
+
+      - name: Reject corrupted evidence and check analytical anchors
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python -m unittest discover \
+            -s tests -p test_source_observer_floor.py -v
+
+      - name: Retain the complete small report in the job log
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/source_observer_floor.py scripts/probe_source_observer_floor.py \
+            scripts/audit_source_observer_floor.py tests/test_source_observer_floor.py \
+            .github/workflows/source-observer-floor.yml
+          python scripts/research_log_capsule.py results/source-observer-floor
