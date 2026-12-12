@@ -49,6 +49,9 @@ def finite_audit(directory, record):
         for ei, e in enumerate((-20, 0, 20)):
             assert bool(masks[ei, wi]) == ((x / F(2) ** (e - 7)).denominator != 1)
     assert cases.shape == (4352, 6)
+    assert {tuple(row[:3]) for row in cases.tolist()} == {
+        (sign, mantissa, exponent) for sign in (-1, 1)
+        for mantissa in range(128, 256) for exponent in range(-6, 11)}
     for sign, mantissa, exponent, q, dc, xc in cases.tolist():
         x, coarse, fine = sign * F(mantissa, 128), F(2) ** exponent, F(2) ** (exponent - 7)
         assert q == nearest(x / coarse) and dc == nearest((q * coarse - x) / fine) and xc == nearest(x / fine)
@@ -181,11 +184,16 @@ def main():
     im = parents[0][0]
     iz, nz, rz = [z for _, z in parents]
     native, previous = [json.loads(z.read('report.json')) for z in (nz, rz)]
+    for key in ('budgets', 'representations', 'bridges'):
+        assert report[key] == previous[key]
     ground = json.loads(nz.read('audit.json'))['exact_measured_cases']
     words = decisions = 0
     families, measured = [], []
     for spec, result, old, n, oracle in zip(im['cases'], report['cases'], previous['cases'], native['cases'], ground, strict=True):
         assert spec['index'] == result['index'] == old['index'] == n['index'] == oracle['index']
+        for key in ('family', 'shape', 'full_rows', 'tables', 'low_norm_bounds',
+                    'baseline_issues', 'baseline_rhs_program_bytes', 'baseline_result_updates'):
+            assert result[key] == old[key]
         raw = np.load(io.BytesIO(iz.read(spec['source'])), allow_pickle=False).astype(np.float32)
         bits = raw.view(np.uint32)
         x = (((bits + np.uint32(32767) + ((bits >> 16) & 1)) >> 16) << 16).view(np.float32)
