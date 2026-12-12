@@ -36,8 +36,9 @@ def upper_product(left, right):
     # Do not silently define 0*infinity in a source bound.
     left = np.asarray(left, dtype=np.float32)
     right = np.asarray(right, dtype=np.float32)
-    if not np.isfinite(left).all() or not np.isfinite(right).all():
-        raise ValueError("finite upper-product operands required")
+    if (not np.isfinite(left).all() or not np.isfinite(right).all()
+            or (left < 0).any() or (right < 0).any()):
+        raise ValueError("finite nonnegative upper-product operands required")
     return upper32(left.astype(np.float64) * right.astype(np.float64))
 
 
