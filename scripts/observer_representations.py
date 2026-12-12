@@ -173,5 +173,7 @@ def resource_prices(shape, full_rows, accepted):
     return dict(high_issue_fraction=high, low_issue_fraction=low, issue_cost=high + low,
         lhs_bytes=(high + low) * baseline * 256, fp32_return_bytes=(high + low) * baseline * 512,
         fp32_result_tile_updates=(high + low) * baseline * 128,
+        high_padded_mac_slots=high * baseline * 128 * 128,
+        low_padded_mac_slots=low * baseline * 256 * 128,
         extra_program_bytes=np.stack(programs), enabled=np.array(enabled), baseline_issues=baseline,
         baseline_rhs_program_bytes=bh / groups)
