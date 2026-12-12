@@ -1,0 +1,35 @@
+{
+  "schema": "observation-contract-evidence-v1",
+  "source_revision": "cb6e64837a1dc5bbefea49a93f819a09ac4dba6e",
+  "source_tag": "research/observation-contract-source-20261212",
+  "run_id": 48999972947,
+  "job_id": 150714103123,
+  "conclusion": "success",
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48999972947",
+  "capsule": {
+    "bytes": 439680,
+    "sha256": "b1765922b42a00cd8d2d68fa5abc838745c07fb32e28d83fb6995c67d06323ac",
+    "members": 26
+  },
+  "source_sha256": {
+    "bf16_observation_contract.py": "a65fd48ed914cd5de323d24b74dbf15ba92ca88cff0f3e26b8323d9a2fa5c726",
+    "probe_observation_contract.py": "e725f262682b850192ff787e1bf957f838aaa4b84537c0b18804f8aa08ac9e85",
+    "audit_observation_contract.py": "500e09f6fdcf2c94a93ff7025284516a48ecd08f34a46c0647f69b49ba7e1d1a"
+  },
+  "log_raw_bytes": 647992,
+  "log_raw_sha256": "574ff02275b95dac0728afa8b8ec9b46db125ce89d1f551f1757c6e970f5b740",
+  "tests": 11,
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "local_numerical_execution": false,
+  "files": {
+    "evidence.zip": {
+      "bytes": 439680,
+      "sha256": "b1765922b42a00cd8d2d68fa5abc838745c07fb32e28d83fb6995c67d06323ac"
+    },
+    "hosted.log.gz": {
+      "bytes": 456589,
+      "sha256": "d97d0cbc7b61e2319ddbd32b8dadd19a896f1ab9efebee2ce647e93d770fbada"
+    }
+  }
+}
