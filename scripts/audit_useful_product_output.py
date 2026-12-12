@@ -198,7 +198,11 @@ def main():
             for name in POLICIES:
                 family[name] += totals[name]
     assert count == report["row_bit_cases"] == 1056
-    assert report["families"] == {f: {b: {name: str(v) for name, v in sums.items()} for b, sums in entries.items()} for f, entries in families.items()}
+    assert report["aggregate_encoding"] == "signed numerator hex / positive denominator hex"
+    assert report["families"] == {f: {b: {name: dict(numerator_hex=hex(v.numerator), denominator_hex=hex(v.denominator))
+                                         for name, v in sums.items()} for b, sums in entries.items()} for f, entries in families.items()}
+    assert report["descriptive_sse_over_affine"] == {f: {b: {name: float(v / sums["affine"]) if sums["affine"] else None
+                                                            for name, v in sums.items()} for b, sums in entries.items()} for f, entries in families.items()}
     audit = dict(status="passed", row_bit_cases=count, exact_output_sse_checks=errors,
                  exact_product_scalars=scalars, report_sha256=sha256(raw_report).hexdigest(),
                  auditor_sha256=sha256(Path(__file__).read_bytes()).hexdigest())

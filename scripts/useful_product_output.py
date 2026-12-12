@@ -4,6 +4,12 @@ from fractions import Fraction as F
 from math import lcm
 
 
+def aggregate_record(value):
+    """Keep exact large rational sums without decimal integer string limits."""
+    value = F(value)
+    return dict(numerator_hex=hex(value.numerator), denominator_hex=hex(value.denominator))
+
+
 def coefficients(source, current, previous=None):
     k = len(source)
     if not k or len(current) != k or (previous is not None and len(previous) != k):
