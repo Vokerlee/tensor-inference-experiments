@@ -54,13 +54,18 @@ def audit_case(record):
     x = tuple(map(F, record['source']))
     u, v = tuple(record['u']), tuple(record['v'])
     groups = tuple(tuple(g) for g in record['groups'])
-    denominator = 4 ** len(x)
+    rounding = record.get('rounding', 'finite_sr')
+    assert rounding in ('finite_sr', 'rne')
+    denominator = 1 if rounding == 'rne' else 4 ** len(x)
     samples = Counter()
-    for coins in product(range(4), repeat=len(x)):
-        # Compare exact source fractions directly with the four uniform cells.
-        q = tuple(math.floor(z) + int(F(coin + 1, 4) <= z - math.floor(z))
-                  for z, coin in zip(x, coins, strict=True))
-        samples[q] += 1
+    if rounding == 'rne':
+        samples[tuple(round(z) for z in x)] = 1
+    else:
+        for coins in product(range(4), repeat=len(x)):
+            # Compare exact source fractions directly with the four uniform cells.
+            q = tuple(math.floor(z) + int(F(coin + 1, 4) <= z - math.floor(z))
+                      for z, coin in zip(x, coins, strict=True))
+            samples[q] += 1
     assert sum(samples.values()) == denominator
     means = [sum(count * q[i] for q, count in samples.items()) / F(denominator) for i in range(len(x))]
     beta = [mean - value for mean, value in zip(means, x, strict=True)]

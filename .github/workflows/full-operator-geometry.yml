@@ -23,6 +23,7 @@ on:
       - ci/native-generic-validation-*
       - ci/low-observer-validation-*
       - ci/finite-dither-validation-*
+      - ci/deterministic-bias-validation-*
       - ci/covariance-bias-validation-*
       - ci/feedback-bank-validation-*
       - ci/source-ceiling-validation-*
@@ -59,6 +60,7 @@ on:
           - native_generic
           - low_observer
           - finite_dither
+          - deterministic_bias
           - covariance_bias
           - feedback_lifetime
           - source_ceiling
@@ -78,7 +80,7 @@ jobs:
     timeout-minutes: 12
     env:
       SOURCE_REVISION: ${{ inputs.source_revision || github.sha }}
-      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/covariance-bias-validation-') && 'covariance_bias' || startsWith(github.ref_name, 'ci/feedback-bank-validation-') && 'feedback_lifetime' || startsWith(github.ref_name, 'ci/source-ceiling-validation-') && 'source_ceiling' || startsWith(github.ref_name, 'ci/source-exactness-validation-') && 'source_exactness' || startsWith(github.ref_name, 'ci/observer-representations-validation-') && 'observer_representations' || startsWith(github.ref_name, 'ci/finite-dither-validation-') && 'finite_dither' || startsWith(github.ref_name, 'ci/low-observer-validation-') && 'low_observer' || startsWith(github.ref_name, 'ci/native-generic-validation-') && 'native_generic' || startsWith(github.ref_name, 'ci/protected-residual-validation-') && 'protected_residual' || startsWith(github.ref_name, 'ci/geometry-admission-validation-') && 'geometry_admission' || startsWith(github.ref_name, 'ci/remaining-profile-validation-') && 'remaining_profiles' || startsWith(github.ref_name, 'ci/column-query-validation-') && 'column_queries' || startsWith(github.ref_name, 'ci/useful-row-validation-') && 'useful_rows' || startsWith(github.ref_name, 'ci/paid-pilot-validation-') && 'paid_pilot' || startsWith(github.ref_name, 'ci/exact-residual-validation-') && 'exact_residual' || startsWith(github.ref_name, 'ci/paired-native-validation-') && 'paired_native' || startsWith(github.ref_name, 'ci/paired-sampling-validation-') && 'paired_sampling' || startsWith(github.ref_name, 'ci/paired-payback-validation-') && 'paired_payback' || startsWith(github.ref_name, 'ci/norm-attribution-validation-') && 'norm_attribution' || startsWith(github.ref_name, 'ci/norm-sampling-validation-') && 'norm_sampling' || startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
+      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/deterministic-bias-validation-') && 'deterministic_bias' || startsWith(github.ref_name, 'ci/covariance-bias-validation-') && 'covariance_bias' || startsWith(github.ref_name, 'ci/feedback-bank-validation-') && 'feedback_lifetime' || startsWith(github.ref_name, 'ci/source-ceiling-validation-') && 'source_ceiling' || startsWith(github.ref_name, 'ci/source-exactness-validation-') && 'source_exactness' || startsWith(github.ref_name, 'ci/observer-representations-validation-') && 'observer_representations' || startsWith(github.ref_name, 'ci/finite-dither-validation-') && 'finite_dither' || startsWith(github.ref_name, 'ci/low-observer-validation-') && 'low_observer' || startsWith(github.ref_name, 'ci/native-generic-validation-') && 'native_generic' || startsWith(github.ref_name, 'ci/protected-residual-validation-') && 'protected_residual' || startsWith(github.ref_name, 'ci/geometry-admission-validation-') && 'geometry_admission' || startsWith(github.ref_name, 'ci/remaining-profile-validation-') && 'remaining_profiles' || startsWith(github.ref_name, 'ci/column-query-validation-') && 'column_queries' || startsWith(github.ref_name, 'ci/useful-row-validation-') && 'useful_rows' || startsWith(github.ref_name, 'ci/paid-pilot-validation-') && 'paid_pilot' || startsWith(github.ref_name, 'ci/exact-residual-validation-') && 'exact_residual' || startsWith(github.ref_name, 'ci/paired-native-validation-') && 'paired_native' || startsWith(github.ref_name, 'ci/paired-sampling-validation-') && 'paired_sampling' || startsWith(github.ref_name, 'ci/paired-payback-validation-') && 'paired_payback' || startsWith(github.ref_name, 'ci/norm-attribution-validation-') && 'norm_attribution' || startsWith(github.ref_name, 'ci/norm-sampling-validation-') && 'norm_sampling' || startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -247,6 +249,9 @@ jobs:
             /scripts/probe_covariance_bias_correction.py
             /scripts/audit_covariance_bias_correction.py
             /tests/test_covariance_bias_correction.py
+            /scripts/probe_deterministic_bias_control.py
+            /scripts/audit_deterministic_bias_control.py
+            /reports/statistics/2026-12-12-covariance-bias-correction/
             /deps/tensor-inference-engine
 
       - name: Set up recorded Python version
@@ -290,6 +295,7 @@ jobs:
             remaining_profiles) tests=tests/test_remaining_operator_profiles.py ;;
             geometry_admission) tests=tests/test_geometry_priced_admission.py ;;
             protected_residual) tests=tests/test_protected_residual_screen.py ;;
+            deterministic_bias) tests=tests/test_covariance_bias_correction.py ;;
             covariance_bias) tests=tests/test_covariance_bias_correction.py ;;
             feedback_lifetime) tests="tests/test_feedback_bank_lifetime.py tests/test_native_scalar_gate.py tests/test_native_receiving_kernels.py" ;;
             source_ceiling) tests="tests/test_source_allowance_ceiling.py tests/test_native_scalar_gate.py tests/test_native_receiving_kernels.py" ;;
@@ -324,6 +330,7 @@ jobs:
             remaining_profiles) probe=probe_remaining_operator_profiles.py ;;
             geometry_admission) probe=probe_geometry_priced_admission.py ;;
             protected_residual) probe=probe_protected_residual_screen.py ;;
+            deterministic_bias) probe=probe_deterministic_bias_control.py ;;
             covariance_bias) probe=probe_covariance_bias_correction.py ;;
             feedback_lifetime) probe=probe_feedback_bank_lifetime.py ;;
             source_ceiling) probe=probe_source_allowance_ceiling.py ;;
@@ -337,7 +344,7 @@ jobs:
           ulimit -v 1048576
           ulimit -t 240
           arguments=(--output results/full-operator-ci)
-          if [[ "$DIAGNOSTIC" != norm_ceiling && "$DIAGNOSTIC" != norm_attribution && "$DIAGNOSTIC" != paired_payback && "$DIAGNOSTIC" != paid_pilot && "$DIAGNOSTIC" != useful_rows && "$DIAGNOSTIC" != column_queries && "$DIAGNOSTIC" != geometry_admission && "$DIAGNOSTIC" != protected_residual && "$DIAGNOSTIC" != finite_dither && "$DIAGNOSTIC" != source_exactness && "$DIAGNOSTIC" != source_ceiling && "$DIAGNOSTIC" != feedback_lifetime && "$DIAGNOSTIC" != covariance_bias ]]; then
+          if [[ "$DIAGNOSTIC" != norm_ceiling && "$DIAGNOSTIC" != norm_attribution && "$DIAGNOSTIC" != paired_payback && "$DIAGNOSTIC" != paid_pilot && "$DIAGNOSTIC" != useful_rows && "$DIAGNOSTIC" != column_queries && "$DIAGNOSTIC" != geometry_admission && "$DIAGNOSTIC" != protected_residual && "$DIAGNOSTIC" != finite_dither && "$DIAGNOSTIC" != source_exactness && "$DIAGNOSTIC" != source_ceiling && "$DIAGNOSTIC" != feedback_lifetime && "$DIAGNOSTIC" != covariance_bias && "$DIAGNOSTIC" != deterministic_bias ]]; then
             arguments+=(--transient-cache "$RUNNER_TEMP/selected-operator-weights")
           fi
           /usr/bin/time -v timeout 300s python "scripts/$probe" "${arguments[@]}"
@@ -361,6 +368,7 @@ jobs:
             remaining_profiles) auditor=audit_remaining_operator_profiles.py ;;
             geometry_admission) auditor=audit_geometry_priced_admission.py ;;
             protected_residual) auditor=audit_protected_residual_screen.py ;;
+            deterministic_bias) auditor=audit_deterministic_bias_control.py ;;
             covariance_bias) auditor=audit_covariance_bias_correction.py ;;
             feedback_lifetime) auditor=audit_feedback_bank_lifetime.py ;;
             source_ceiling) auditor=audit_source_allowance_ceiling.py ;;
@@ -374,7 +382,7 @@ jobs:
           ulimit -v 1048576
           ulimit -t 240
           arguments=(results/full-operator-ci)
-          if [[ "$DIAGNOSTIC" != norm_ceiling && "$DIAGNOSTIC" != norm_attribution && "$DIAGNOSTIC" != paired_payback && "$DIAGNOSTIC" != paid_pilot && "$DIAGNOSTIC" != useful_rows && "$DIAGNOSTIC" != column_queries && "$DIAGNOSTIC" != geometry_admission && "$DIAGNOSTIC" != protected_residual && "$DIAGNOSTIC" != finite_dither && "$DIAGNOSTIC" != source_exactness && "$DIAGNOSTIC" != source_ceiling && "$DIAGNOSTIC" != feedback_lifetime && "$DIAGNOSTIC" != covariance_bias ]]; then
+          if [[ "$DIAGNOSTIC" != norm_ceiling && "$DIAGNOSTIC" != norm_attribution && "$DIAGNOSTIC" != paired_payback && "$DIAGNOSTIC" != paid_pilot && "$DIAGNOSTIC" != useful_rows && "$DIAGNOSTIC" != column_queries && "$DIAGNOSTIC" != geometry_admission && "$DIAGNOSTIC" != protected_residual && "$DIAGNOSTIC" != finite_dither && "$DIAGNOSTIC" != source_exactness && "$DIAGNOSTIC" != source_ceiling && "$DIAGNOSTIC" != feedback_lifetime && "$DIAGNOSTIC" != covariance_bias && "$DIAGNOSTIC" != deterministic_bias ]]; then
             arguments+=(--transient-cache "$RUNNER_TEMP/selected-operator-weights")
           fi
           /usr/bin/time -v timeout 300s python "scripts/$auditor" "${arguments[@]}"
@@ -461,7 +469,8 @@ jobs:
             scripts/feedback_bank_lifetime.py scripts/probe_feedback_bank_lifetime.py \
             scripts/audit_feedback_bank_lifetime.py tests/test_feedback_bank_lifetime.py \
             scripts/covariance_bias_correction.py scripts/probe_covariance_bias_correction.py \
-            scripts/audit_covariance_bias_correction.py tests/test_covariance_bias_correction.py
+            scripts/audit_covariance_bias_correction.py tests/test_covariance_bias_correction.py \
+            scripts/probe_deterministic_bias_control.py scripts/audit_deterministic_bias_control.py
           ulimit -v 1048576
           ulimit -t 240
           /usr/bin/time -v timeout 300s python scripts/research_log_capsule.py \
