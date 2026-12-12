@@ -1,0 +1,24 @@
+{
+  "capsule_bytes": 2688282,
+  "capsule_sha256": "209bcfeb22582e8e3b169b57418dfcd0d5f1e65b64130a70e03a42888e704b84",
+  "members": {
+    "audit.json": "d7aba35a8e3103004410bdd1f8d470c93d88237342bcec1b838acbda2c031391",
+    "case00.npz": "f814791eeac438d6c67d33558ee345e212acc1477d54bc0a76bdc02b071c484a",
+    "case01.npz": "defc1884ed94f3c87c627db7f935cad7c422e766e0ef0e7a6b3787c0a93584e6",
+    "case02.npz": "df28339ab6ff84208f44022570832c3c6d8afd85f969564fe71c6aa35128719d",
+    "case03.npz": "3cfb298f3398bd28487bf3d7d548b7ac891f89cc14878ecbbb51ef8e448c2e8a",
+    "case04.npz": "cc47c94b1a9f69992e8c9f6054d8cfd6bc8a718e31b55721537c79933a367d45",
+    "case05.npz": "a0c0b4c89b9710140caca1d23213da7367e7b18fcd5d7e3fb4922a8c07090805",
+    "case06.npz": "e29a03521997beaea214ae187f1263cf2e586a6240e03e09d54d5c6ef801d414",
+    "case07.npz": "fe4c54166d3a0f9481b3c1023e0cbf6968646e9f5e411f8b324dceabedada048",
+    "report.json": "aa7995fbe10305b402f078f31cd5837bc74e2498b5a6f092e967432fd83bf65b"
+  },
+  "source_revision": "f89726f61b690eb44cf21230f85c2428976c5447",
+  "report_sha256": "aa7995fbe10305b402f078f31cd5837bc74e2498b5a6f092e967432fd83bf65b",
+  "parent_capsules": {
+    "2026-12-11-full-output-inputs": "a299aaf859d1815cb171db6e3f75cf2ef9929805d1cd0ed5e66b55644fddd3a5",
+    "2026-12-11-paired-probe-sampling": "83e05ca806f14b7484f2e50094a7e16da37aa303b1b67404a1ff232d6efb1148",
+    "2026-12-12-native-generic-gate": "065f0cf9aa94b87f6ebf655c9f8353b9e11c236c55b901aaf5e4921ead530c07"
+  },
+  "scope": "Frozen eight-group comparison of exact byte planes and finite dither.\n\nFour bounded remote weight intervals, no model execution or new sign bank.\nStore cost components rather than claiming that issue counts measure energy.\n"
+}
