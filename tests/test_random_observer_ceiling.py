@@ -1,7 +1,10 @@
 from fractions import Fraction as F
+from pathlib import Path
+import sys
 
 import pytest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from random_observer_ceiling import information_floor, possible
 
 
