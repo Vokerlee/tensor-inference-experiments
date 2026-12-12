@@ -1,0 +1,35 @@
+{
+  "schema": "norm-summary-native-evidence-v1",
+  "source_revision": "a7b76e086357c9aa0aaadc7d851a39d4ea81b28e",
+  "source_tag": "research/norm-summary-native-source-20261212",
+  "run_id": 49004511838,
+  "job_id": 150728803549,
+  "conclusion": "success",
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49004511838",
+  "capsule": {
+    "bytes": 19567,
+    "sha256": "c2997eee239b1a2aaa821000fdc7de33e8246427cc88630aba90cb088802e917",
+    "members": 2
+  },
+  "source_sha256": {
+    "norm_summary_native.py": "8728dcb2c811f57d83cb9796bdbf1f1c52fe85332fa163e873f85bbbc12ccc86",
+    "probe_norm_summary_native.py": "ce583a6f472f1f9d5580ff96671fb982845c5ddd030bdc085ed7d0f0a9dd70f8",
+    "audit_norm_summary_native.py": "8ab11f4789a1ea2f522f5fad094124537c69986aae0b2f2ccc6352b92016438e"
+  },
+  "log_raw_bytes": 62274,
+  "log_raw_sha256": "3379d11b06542d5d75543afc0aeff1fa47942ad1af518fe2458409748377ef58",
+  "tests": 14,
+  "python": "3.12.16",
+  "numpy": "2.5.4 (owning pin; provenance helper dependency only)",
+  "local_numerical_execution": false,
+  "files": {
+    "evidence.zip": {
+      "bytes": 19567,
+      "sha256": "c2997eee239b1a2aaa821000fdc7de33e8246427cc88630aba90cb088802e917"
+    },
+    "hosted.log.gz": {
+      "bytes": 28604,
+      "sha256": "f38eb8a75de921aa64841ed2ef72eb71efec0283d5ead3803059c5aaaaacc5ff"
+    }
+  }
+}
