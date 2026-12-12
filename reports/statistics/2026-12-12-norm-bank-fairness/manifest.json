@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "run_id": 49013371981,
+  "job_id": 150757720046,
+  "conclusion": "success",
+  "source_revision": "7348f2e9c61439b11ade1d92f4b11db719bde3b5",
+  "source_tag": "research/norm-bank-fairness-source-20261212",
+  "source_sha256": {
+    "norm_bank_fairness.py": "c00e124b94a9dcbfb9ed382784c0c17190b90151c6f162382fcd413f75586670",
+    "probe_norm_bank_fairness.py": "8e3b661e4b9aeda25611da2d43e73d595ab52dc09ec926f35efbe542a2e892c4",
+    "audit_norm_bank_fairness.py": "0b9cca177c475ab391de6317c596b7e30ec9ba448817c018e47ed4f13a7d0afa",
+    "norm_summary_native.py": "8728dcb2c811f57d83cb9796bdbf1f1c52fe85332fa163e873f85bbbc12ccc86",
+    "prefix_pilot_arrays.py": "f69ef06185d3d03e4b7efab0e0bfeab049d4da67f497f1e504f3f4e49d52d7ab",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+    "audit_receiving_prefix_envelope.py": "e60e60abe17b79fe538c5c2b0f067d8c3d8e9f4f94b850ac0ab32009654685d9"
+  },
+  "input": {
+    "path": "reports/statistics/2026-12-12-receiving-prefix-envelope/evidence.zip",
+    "bytes": 4239616,
+    "sha256": "d9030a445c22239ae5a5a59845c455d5ef4597b129d6965bab82235fae4683d2"
+  },
+  "capsule": {
+    "bytes": 46368,
+    "sha256": "aa7c8560bfe2cfbdcaeac6ffefe34ba7f879910caade0fe23c50b172422d309c",
+    "members": 2
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 501,
+      "sha256": "34bebbf9d53e2fc0dd8e8d5cc6784c7cb8d3973b2f466d36f48dc13da51a0ac1"
+    },
+    "report.json": {
+      "bytes": 543008,
+      "sha256": "33083d2f59a5a3778c671e2e84dc851a11799426e8d31728bca70488b4677c5d"
+    }
+  },
+  "log_raw_bytes": 129417,
+  "log_raw_sha256": "c4b13852073be0abd021da7fd67dbbf72fa7f4eaba8455f4f383480450e43347",
+  "local_numerical_execution": false,
+  "derived_arrays_archived": false,
+  "preservation": "whole-array hashes, complete group statistics and memberships; all derived words regenerate from frozen input and source",
+  "files": {
+    "evidence.zip": {
+      "bytes": 46368,
+      "sha256": "aa7c8560bfe2cfbdcaeac6ffefe34ba7f879910caade0fe23c50b172422d309c"
+    },
+    "hosted.log.gz": {
+      "bytes": 56317,
+      "sha256": "7ebe47645ac1281d47cb5252f344dec312f5467f29d8ec320b21eb8b610ab980"
+    }
+  }
+}
