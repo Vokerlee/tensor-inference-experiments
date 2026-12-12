@@ -1,0 +1,83 @@
+name: Causal group range state
+run-name: Causal group range state at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/causal-range-state-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: causal-range-state
+  cancel-in-progress: false
+
+jobs:
+  causal-range-state:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only the fixed grouped check
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/causal-range-state.yml
+            /scripts/causal_range_state.py
+            /scripts/probe_causal_range_state.py
+            /scripts/audit_causal_range_state.py
+            /scripts/dyadic_continuation.py
+            /scripts/research_log_capsule.py
+            /tests/test_causal_range_state.py
+
+      - name: Set up the recorded standard-library interpreter
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Reject invalid contracts and corrupted event evidence
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python -m unittest discover \
+            -s tests -p test_causal_range_state.py -v
+
+      - name: Preserve the complete frozen grouped domain
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 200s python scripts/probe_causal_range_state.py \
+            --output results/causal-range-state
+
+      - name: Replay original source queries and every logical access
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 200s python scripts/audit_causal_range_state.py \
+            results/causal-range-state
+
+      - name: Retain the complete small capsule and source identities
+        if: always()
+        run: |
+          git rev-parse HEAD
+          python --version
+          sha256sum scripts/causal_range_state.py scripts/probe_causal_range_state.py \
+            scripts/audit_causal_range_state.py scripts/dyadic_continuation.py \
+            scripts/research_log_capsule.py tests/test_causal_range_state.py \
+            .github/workflows/causal-range-state.yml
+          if [[ -d results/causal-range-state ]]; then
+            python scripts/research_log_capsule.py results/causal-range-state
+          fi
