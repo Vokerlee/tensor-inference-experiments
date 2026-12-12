@@ -43,13 +43,15 @@ def shrink(center, radius):
     return (1 if center > 0 else -1) * (abs(center) - radius)
 
 
-def source_law(source, resolution=4):
+def source_law(source, resolution=4, *, rounding='finite_sr'):
     if resolution < 1:
         raise ValueError('Positive finite probability resolution required')
+    if rounding not in ('finite_sr', 'rne'):
+        raise ValueError('Only finite SR or deterministic nearest rounding supported')
     floors, numerators, beta, variance, moments = [], [], [], [], []
     for x in source:
         lower = math.floor(x)
-        probability_numerator = math.floor((x - lower) * resolution)
+        probability_numerator = (round(x) - lower) * resolution if rounding == 'rne' else math.floor((x - lower) * resolution)
         probability = Fraction(probability_numerator, resolution)
         floors.append(lower)
         numerators.append(probability_numerator)
@@ -101,13 +103,13 @@ def correction_intervals(source, u, v, beta, variance, groups):
                 metadata=dict(c=covariance_metadata, u=u_metadata, v=v_metadata))
 
 
-def evaluate(source, u, v, groups):
+def evaluate(source, u, v, groups, *, rounding='finite_sr'):
     source = tuple(map(Fraction, source))
     if not source or len(u) != len(source) or len(v) != len(source):
         raise ValueError('Nonempty compatible source and receiving rows required')
     if sorted(i for group in groups for i in group) != list(range(len(source))) or any(not group for group in groups):
         raise ValueError('Groups must partition the source coordinates')
-    floors, numerators, beta, variance, moments = source_law(source)
+    floors, numerators, beta, variance, moments = source_law(source, rounding=rounding)
     intervals = correction_intervals(source, u, v, beta, variance, groups)
     reference = sum(a * x for a, x in zip(u, source, strict=True)) * sum(b * x for b, x in zip(v, source, strict=True))
     mean, second = analytic_product_moments(u, v, moments)
