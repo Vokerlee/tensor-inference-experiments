@@ -1,0 +1,103 @@
+name: Prepared receiving-prefix pilot
+run-name: Prepared receiving-prefix pilot at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/receiving-prefix-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: receiving-prefix-envelope
+  cancel-in-progress: false
+
+jobs:
+  receiving-prefix-envelope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the fixed source and existing input archive
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /requirements.txt
+            /.github/workflows/receiving-prefix-envelope.yml
+            /scripts/receiving_prefix_envelope.py
+            /scripts/sana_prefix_source.py
+            /scripts/prefix_pilot_arrays.py
+            /scripts/probe_receiving_prefix_envelope.py
+            /scripts/audit_receiving_prefix_envelope.py
+            /scripts/norm_summary_native.py
+            /scripts/experiment_evidence.py
+            /scripts/array_evidence_audit.py
+            /scripts/research_log_capsule.py
+            /tests/test_receiving_prefix_envelope.py
+            /reports/statistics/2026-12-01-shared-source-adaptive/decoder-inputs-holdout-20261123/inputs.npz
+
+      - name: Set up the recorded Python version
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Install only the owning NumPy pin
+        run: |
+          awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/receiving-prefix-requirements.txt"
+          [[ "$(wc -l < "$RUNNER_TEMP/receiving-prefix-requirements.txt")" -eq 1 ]]
+          python -m pip install --no-cache-dir --no-deps --only-binary=:all: \
+            --requirement "$RUNNER_TEMP/receiving-prefix-requirements.txt"
+          python --version
+          python -m pip freeze
+          sha256sum "$RUNNER_TEMP/receiving-prefix-requirements.txt"
+
+      - name: Check fixed analytical boundaries before source acquisition
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python -m unittest discover \
+            -s tests -p test_receiving_prefix_envelope.py -v
+
+      - name: Acquire only the pinned tensor slice and retain every operator bound
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 200s python scripts/probe_receiving_prefix_envelope.py \
+            --output results/receiving-prefix-envelope \
+            --temporary "$RUNNER_TEMP/receiving-prefix-source"
+
+      - name: Independently replay the quantizer and all preserved bounds
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 200s python scripts/audit_receiving_prefix_envelope.py \
+            results/receiving-prefix-envelope \
+            --temporary "$RUNNER_TEMP/receiving-prefix-source"
+
+      - name: Preserve the complete small capsule without model weights or artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/receiving_prefix_envelope.py scripts/sana_prefix_source.py \
+            scripts/prefix_pilot_arrays.py scripts/probe_receiving_prefix_envelope.py \
+            scripts/audit_receiving_prefix_envelope.py scripts/norm_summary_native.py \
+            scripts/experiment_evidence.py scripts/array_evidence_audit.py \
+            scripts/research_log_capsule.py tests/test_receiving_prefix_envelope.py \
+            .github/workflows/receiving-prefix-envelope.yml
+          if [[ -f results/receiving-prefix-envelope/report.json ]]; then
+            python scripts/research_log_capsule.py results/receiving-prefix-envelope
+          fi
