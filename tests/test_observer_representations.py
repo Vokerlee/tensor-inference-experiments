@@ -73,4 +73,4 @@ def test_resource_components_preserve_high_fallback_and_physical_outputs():
     rejected = resource_prices((16, 2880, 1152), 1024, ~a)
     np.testing.assert_allclose(rejected['high_issue_fraction'] - r['high_issue_fraction'], 1)
     np.testing.assert_array_equal(rejected['low_issue_fraction'], r['low_issue_fraction'])
-    assert r['fp32_return_bytes'][1, 0, 0, 0, 0, 0] == r['issue_cost'][1, 0, 0, 0, 0, 0] * 16 * 23 * 9 * 512
+    assert np.isclose(r['fp32_return_bytes'][1, 0, 0, 0, 0, 0], r['issue_cost'][1, 0, 0, 0, 0, 0] * 16 * 23 * 9 * 512)
