@@ -1,0 +1,25 @@
+{
+  "run": 48951182920,
+  "job": 150558549901,
+  "source": "106c48bd5ddd33ddf5914da8116d2a48ce5827d7",
+  "failure": "Only final capsule export exceeded the uncompressed8MiB limit; all tests, producer and independent auditor passed",
+  "audit": {
+    "status": "passed",
+    "cases": 8,
+    "source_rows": 352,
+    "row_bit_cases": 1056,
+    "extra_key_candidates": 50928,
+    "parents": {
+      "2026-12-11-full-output-inputs": "a299aaf859d1815cb171db6e3f75cf2ef9929805d1cd0ed5e66b55644fddd3a5",
+      "2026-12-12-coupled-ingress-opportunity": "6988af6524c80457c99f8dc2c5d55338ac7ffd95fb8ed82e608fffcaedaaf5c0",
+      "2026-12-12-forward-pair-certificate": "495c0271ca022b033f0cd7bd437156e79ff5c3ae3e69ef77f1f436d94f69776b"
+    },
+    "report_sha256": "1180a95fe2dcb1fcdecd96e6457e69f4987aaeafc097198f1376398ee98b3bd1",
+    "auditor_sha256": "b28dc288e0ff2193bc6cc94061017e0d8ed2155fecf4a6f9c9500c2c78a6ec8d",
+    "scope": "Exact source-key fits only; no native outputs, availability, task quality or energy proof"
+  },
+  "report_reconstruction": "Decompress successful report.json.gz, replace experiments.commit with first source, serialize json.dumps(indent=2,allow_nan=False) plus newline",
+  "byte_exact_reconstruction_verified": true,
+  "all_producer_numerical_fields_unchanged": true,
+  "raw_log_sha256": "de3470cf154f98fac17128ab09e140557384a625cb212967c02fecf3542f8e5f"
+}
