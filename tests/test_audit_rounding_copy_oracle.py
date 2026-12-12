@@ -1,6 +1,11 @@
 """Independent hand anchors for score decoding and routing dynamic programming."""
 
+from pathlib import Path
+import sys
+
 import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from audit_rounding_copy_oracle import integer_scores, routing_optimum
 
