@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "run": 48963281911,
+  "job": 150597223009,
+  "source": "3620ef5c45217d51c516296bc3e680f85d70d3c4",
+  "capsule_sha256": "6c82aa39165e86a86980406568e3749b92698262174fd540b6b538fe097bf879",
+  "capsule_bytes": 789171,
+  "members": {
+    "audit.json": "a09d9a414e20ce4c0e474b2d6c2d89358308cdc13a711a5f1b563802ff1b69bc",
+    "readouts.csv": "c1ec74c8a1015a24ff6ae80df69d84f117ca239da29fd05eb2d8bed4f7a4778f",
+    "report.json": "ce9e7e60f6178b4581e3d41bdcefc6b3a0ee61710327868c46ccd3be20d73b83"
+  },
+  "audit": {
+    "status": "pass",
+    "records": 36,
+    "basis_cases": 180,
+    "oracle_readouts": 2880,
+    "independent": "raw IEEE words and cost-indexed dynamic programming",
+    "input_npz_bytes": 22649006,
+    "source_sha256": "e138f67046f109d6a34b9c955f9e363ef2f713bfd145b3c30025bccdf0918948"
+  }
+}
