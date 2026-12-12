@@ -1,0 +1,35 @@
+{
+  "capsule_bytes": 2808026,
+  "capsule_sha256": "e41c175d4bda4a23ec3c2faca1ef4fa398048c41c844cdb5f5c26b5a50e750b8",
+  "members": {
+    "audit.json": "ff236156e7915e23ee2789fc2cd537d668588dcff3dc2dc2b6858bb386ddb613",
+    "case00.npz": "7e675b7baf1055a7e709c1f50752baf2db2d752acac8c9cdb20e29647d000d09",
+    "case01.npz": "3cb120b7107a3900c732e078f2b7a06a5d7f519ea7550efcbb11f36f01766461",
+    "case02.npz": "0bbefefedf88fbe9236a3e1732f9cf76a4e05098aeba75ef1daaae7c34f7276b",
+    "case03.npz": "3849a365a21c0c4619dfd3b36700684b9cc4b1e7de2db6604acd55547b0cd3fa",
+    "case04.npz": "bdd557fe6f56744323676e98d18b0c2ad8a84dac8556a271dbe04b4b9fbb8812",
+    "case05.npz": "61fb782b9ea22c88b855ea6cbc680e63c10f39c8242d7ea23eb315b219517d26",
+    "case06.npz": "d93cf39aad03bf4f7491f4011e5399d7dfe91fc88320a4199e765c08f8f18c05",
+    "case07.npz": "a15860cc3147046534fdc900c76ebebfd7dbc0caaa220b599316209c4c0fb00c",
+    "report.json.gz": "46e424d1cede5f6e171dc13fa932c883959abfb15ba7e934fdfdf45510227bc7"
+  },
+  "source_revision": "61f5a2eb08aa824071f9810059919203db0b6520",
+  "run": 48952920613,
+  "job": 150564137374,
+  "report_uncompressed_sha256": "839674bdd776895831cec5072075bd83d37b8476821aa921613e7a0dcc172c47",
+  "parents": {
+    "2026-12-11-full-output-inputs": "a299aaf859d1815cb171db6e3f75cf2ef9929805d1cd0ed5e66b55644fddd3a5",
+    "2026-12-12-coupled-ingress-opportunity": "6988af6524c80457c99f8dc2c5d55338ac7ffd95fb8ed82e608fffcaedaaf5c0",
+    "2026-12-12-useful-product-geometry": "cf818c2b8f4b7c2cb59ef1054b600eee674b16e6c28d7eb23da82a3e6ef3f330",
+    "2026-12-12-native-generic-gate": "065f0cf9aa94b87f6ebf655c9f8353b9e11c236c55b901aaf5e4921ead530c07"
+  },
+  "first_attempt": {
+    "run": 48952745828,
+    "job": 150563564045,
+    "source": "c19275cb1a74c78b766c9b7ba4f8480b5d87665c",
+    "capsule_sha256": "0fa3b9422a00656986e0ef8b4d40e8de7d266954e3214f0c989f64127f0b9b1e",
+    "failure": "All8producercases completed but family rational decimal formatting exceeded4300digits; independent auditor skipped",
+    "all_case_values_unchanged": true,
+    "all8product_files_byte_identical": true
+  }
+}
