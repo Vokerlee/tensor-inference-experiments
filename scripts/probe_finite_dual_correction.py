@@ -99,7 +99,10 @@ def main():
         for row in range(m):
             for j, first in enumerate(range(0, k, 256)):
                 step = int(exponents[row, j])
-                q[row, first:first + 256] = np.ldexp(np.rint(np.ldexp(source[row, first:first + 256], -step)), step)
+                codes = np.rint(np.ldexp(source[row, first:first + 256], -step)).astype(np.int32)
+                assert np.abs(codes).max() <= 127
+                # The saved integer backend reconstructs code zero as +0.
+                q[row, first:first + 256] = np.ldexp(codes.astype(np.float32), step)
         assert array_identity(q) == nc["native_candidate_identity"]
         np.testing.assert_array_equal(round_bf16(q), q)
         error = np.float32(q - source)
