@@ -8,10 +8,10 @@ import argparse
 from collections import Counter
 from fractions import Fraction
 from functools import lru_cache
-import gzip
 from hashlib import sha256
 from itertools import chain, permutations, product, zip_longest
 import json
+import lzma
 from pathlib import Path
 import struct
 
@@ -359,10 +359,13 @@ def audit(directory):
     report = json.loads((directory / "report.json").read_text())
     require(report["status"] == "complete")
     for name, item in report["members"].items():
-        require(name in ("headers.bin", "streams.jsonl.gz"))
+        require(name in ("headers.bin", "streams.jsonl.xz"))
         data = (directory / name).read_bytes()
         require(len(data) == item["bytes"] and sha256(data).hexdigest() == item["sha256"])
-    require(set(report["members"]) == {"headers.bin", "streams.jsonl.gz"})
+    require(set(report["members"]) == {"headers.bin", "streams.jsonl.xz"})
+    require(report["first_run_legacy_gzip"] == dict(
+        bytes=10955294, sha256="98c3533950a0afd299a23348ce8ed9b8651f7f09d90131926a75d7aa959bef47",
+        run=49030294039, exact_byte_match=True))
     rows = (directory / "headers.bin").read_bytes()
     require(len(rows) == 6 * 0x7F80)
     pairs, normals = set(), set()
@@ -376,7 +379,7 @@ def audit(directory):
     require(len(pairs) == report["header_pairs"] == 521)
     require(len(normals) == report["normal_header_pairs"] == 510)
     totals, structured, families = Counter(), [], set()
-    with gzip.open(directory / "streams.jsonl.gz", "rt") as stream:
+    with lzma.open(directory / "streams.jsonl.xz", "rt") as stream:
         for expected, line in zip_longest(cases(), stream):
             require(expected is not None and line is not None, "truncated or extra stream")
             record = json.loads(line)
