@@ -202,6 +202,8 @@ def replay_resources(a, result):
         np.testing.assert_array_equal(high + lo, a['issue_cost'][variant])
         for key, width in (('lhs_bytes', 256), ('fp32_return_bytes', 512), ('fp32_result_tile_updates', 128)):
             np.testing.assert_array_equal((high + lo) * base * width, a[key][variant])
+        np.testing.assert_array_equal(high * base * 128 * 128, a['high_padded_mac_slots'][variant])
+        np.testing.assert_array_equal(lo * base * 256 * 128, a['low_padded_mac_slots'][variant])
         lower = (np.where(a['accepted'], bl - bh, bl) + bank) / groups
         upper = np.full(a['accepted'].shape, (bl + bank) / groups) if groups > 1 else lower
         extra = (bh if row else 2 * p * 128 ** 2) / (visits * groups) if paid else 0.

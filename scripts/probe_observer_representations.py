@@ -158,7 +158,9 @@ def main():
         unsupported_policy='Stop with partial evidence; never clip/resample/filter a realized bank',
         energy_contract='Retained baseline/policy work vectors; use nonoverlapping prices and compare p dot policy with p dot baseline, no fitted power constants',
         result_updates='Full128-output tile updates, including initial zero addition, retained for baseline and policy; unit assignment/overlap unknown',
-        memory='64MiB on-chip general; shared2MiB ARG/2MiB RESULT; prepared banks require explicit lifetimes/staging, no whole-call fit claim')
+        memory='64MiB on-chip general; shared2MiB ARG/2MiB RESULT; prepared banks require explicit lifetimes/staging, no whole-call fit claim',
+        fixed_weight_metadata={},
+        fixed_metadata_cost='Once per weight version, not free: retained initial work must be amortized over a declared number of invocations; not hidden in the fresh-bank ledger')
     cache, family_resources, family_work = {}, [], []
     for spec, p, old in zip(inputs['cases'], paired['cases'], native['cases'], strict=True):
         source = round_bf16(np.load(io.BytesIO(iz.read(spec['source'])), allow_pickle=False))
@@ -167,6 +169,13 @@ def main():
             ws = inputs['weight_selection']['cases'][wi]
             original = cached_tensor(args.transient_cache, ws, parameters['cases'][wi], 'weight')
             cache[wi] = reconstruct_w8(original.reshape(original.shape[0], -1))
+            wn, wk = cache[wi][0].shape
+            report['fixed_weight_metadata'][str(wi)] = dict(shape=[wn, wk],
+                code_square_operations=wn * wk, absolute_value_operations=wn * wk,
+                column_l1_additions=wk * (wn - 1), code_square_reduction_additions=wn * wk - math.ceil(wk / 128),
+                k256_norm_unsigned_accumulator_bits=(wn * 256 * 127 ** 2).bit_length(),
+                static_scalar_words=wk + math.ceil(wk / 128) + math.ceil(wk / 256),
+                amortization_invocations=None)
         record, resources, work = run_case(spec, p, old, source, *cache[wi], load_arrays(nz, old), args.output)
         report['cases'].append(record)
         if spec['family'] == 'sana':
