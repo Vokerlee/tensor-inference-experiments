@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "run_id": 49015899618,
+  "job_id": 150765818660,
+  "conclusion": "success",
+  "source_revision": "db45e15a3608c3f565959a26c70fd19e1a220ef6",
+  "source_tag": "research/prepared-profile-collision-source-20261212",
+  "source_sha256": {
+    "probe_prepared_profile_collision.py": "e4bd7fb2db1eeb7b214048bd2c8fcaec379248cdd38930d9baf8feefde763ced",
+    "audit_prepared_profile_collision.py": "d42ba1b2351476ee63b9974baf54e71b9b14c9d2d108c73a811d2149bc7afcec",
+    "receiving_prefix_envelope.py": "efb6f97874c9c758a06c2b3f786e4c8f4d40d86fc7a85bd744eaea2b5bdf537a",
+    "sana_prefix_source.py": "f635d583fbad633c5033ad42025d48a2e3a0c56941eb5ec45b92d13048307bdb",
+    "norm_summary_bounds.py": "1a3a36703855645ec060c658e1c837d8c2e8d5ae06fc29455fb5bccab0784643",
+    "norm_summary_native.py": "8728dcb2c811f57d83cb9796bdbf1f1c52fe85332fa163e873f85bbbc12ccc86",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+    "audit_monotone_controller.py": "204ce866fe0ca8cf8d0128696e233f480da9d5ddc3486c0ee1a1a020c069ffa7",
+    "audit_norm_summary_native.py": "8ab11f4789a1ea2f522f5fad094124537c69986aae0b2f2ccc6352b92016438e"
+  },
+  "capsule": {
+    "bytes": 3941,
+    "sha256": "46c7561b3d9d06a04c5d1862c281599e21b3634813e45361789f6c8f236115bf",
+    "members": 2
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 640,
+      "sha256": "4ab9f03b5a109e895de911fd75bbb1af32aaccb2432146ad0be05a31f61aeb3e"
+    },
+    "report.json": {
+      "bytes": 160306,
+      "sha256": "eb759a8f4106a5f01f21631e22928ec4a6073f0b57513ef471574e8179e8c44d"
+    }
+  },
+  "log_raw_bytes": 72784,
+  "log_raw_sha256": "b1eaaa7a585ea35ef7ea1877cde919a564a5698478d26df1297cd3a1c8e6bac6",
+  "local_numerical_execution": false,
+  "external_models_or_weights": false,
+  "files": {
+    "evidence.zip": {
+      "bytes": 3941,
+      "sha256": "46c7561b3d9d06a04c5d1862c281599e21b3634813e45361789f6c8f236115bf"
+    },
+    "hosted.log.gz": {
+      "bytes": 13086,
+      "sha256": "71b85b01b53883c2561eb769904d4d5e2cef550001870a43fc9643f3c7c3e7b7"
+    }
+  }
+}
