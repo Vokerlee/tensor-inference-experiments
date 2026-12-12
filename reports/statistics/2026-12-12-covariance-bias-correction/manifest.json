@@ -1,0 +1,12 @@
+{
+  "capsule_bytes": 264881,
+  "capsule_sha256": "31e3e97b150ac8635865dba6cdd53c45e33fa51e2a409c435df14c1b93200602",
+  "members": {
+    "audit.json": "5cc7b3f3c9ff6df81faf9daeb5c7604f8f3fd2f8103e849fac0f6eacdfefb4c5",
+    "cases.jsonl.gz": "a09106e8790402a06507f9195fdfd7e17e2e310791e90f6e62282b7045802b6b",
+    "report.json": "17a5ddd079455a06255f9c8ffcef16ca2e3984907b8283a9646605bb2a5421ad"
+  },
+  "source_revision": "4143b463f9dfeaf8a5cad91ea009a376da0fd1a0",
+  "report_sha256": "17a5ddd079455a06255f9c8ffcef16ca2e3984907b8283a9646605bb2a5421ad",
+  "scope": "Exhaustive exact bilinear correction controls, including finite-P drift.\n\nThese are named finite fixtures, not a neural workload or measured hardware.\nAll moment calculations are offline; only grouped interval statistics describe\nthe proposed online algorithm. Native correction rounding remains unvalidated.\n"
+}
