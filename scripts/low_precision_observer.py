@@ -98,7 +98,7 @@ def prepare_observer(coefficients, weight_exponents):
                 grams=np.stack((gv, gd)), preparation_work=[dict(w) for w in work])
 
 
-def source_metadata(source, candidate, steps, weight_codes, weight_exponents):
+def source_metadata(source, candidate, steps, weight_codes, weight_exponents, *, include_residual=True):
     """Cheap bounds from primary-quantizer row maxima and its existing steps.
 
     The producer recomputes maxima to expose this reference specification;
@@ -115,9 +115,10 @@ def source_metadata(source, candidate, steps, weight_codes, weight_exponents):
         np.testing.assert_array_equal(qmax, np.max(np.abs(candidate[:, first:first + columns]), axis=1))
         maxima.append(amax)
         qmaxima.append(qmax)
-        dnorms.append(scaled_norm(model, np.ldexp(np.ones(len(source), dtype=np.float32), steps[:, g] - 1), columns))
+        if include_residual:
+            dnorms.append(scaled_norm(model, np.ldexp(np.ones(len(source), dtype=np.float32), steps[:, g] - 1), columns))
     model.work.update(primary_maximum_metadata_read_bytes=4 * steps.size,
-                     scale=3 * steps.size, rne=steps.size)
+                     scale=(3 if include_residual else 2) * steps.size, rne=steps.size)
     sums = []
     norms = []
     metadata = {w: weight_norms(weight_codes, weight_exponents, w) for w in (128, 256)}
@@ -134,11 +135,13 @@ def source_metadata(source, candidate, steps, weight_codes, weight_exponents):
     high = model.operation('mul', constant(gh + gm + gh * gm, True), sums[0])
     low = model.operation('mul', constant(gamma(math.ceil(k / 256)), True), sums[1])
     radius = model.operation('add', high, low)
-    dbound = model.norm(np.array(dnorms))[1]
-    error_bound = normal(np.ldexp(dbound, -7)).item()
-    model.work['scale'] += 1
-    if dbound and not error_bound:
-        raise UnsupportedArithmetic('Residual encoding allowance underflow')
+    dbound, error_bound = None, None
+    if include_residual:
+        dbound = model.norm(np.array(dnorms))[1]
+        error_bound = normal(np.ldexp(dbound, -7)).item()
+        model.work['scale'] += 1
+        if dbound and not error_bound:
+            raise UnsupportedArithmetic('Residual encoding allowance underflow')
     return dict(kernel_radius=radius, high=high, low=low,
                 source_norm_bounds=norms, residual_block_bounds=np.array(dnorms),
                 residual_bound=dbound, residual_encoding_bound=error_bound, model=model)
