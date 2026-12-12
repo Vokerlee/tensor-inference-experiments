@@ -8,6 +8,15 @@ import numpy as np
 from norm_summary_native import units149
 
 
+def pad_integer_rows(values, size=128):
+    if values.dtype != object or values.shape[0] > size:
+        raise ValueError("a bounded exact-integer reduction chunk required")
+    result = np.empty((size, *values.shape[1:]), dtype=object)
+    result.fill(0)
+    result[:values.shape[0]] = values
+    return result
+
+
 def upper_words(exact):
     """Upward conversion of nonnegative exact binary64 values to binary32."""
     exact = np.asarray(exact, dtype=np.float64)

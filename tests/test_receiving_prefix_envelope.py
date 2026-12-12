@@ -11,7 +11,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from audit_receiving_prefix_envelope import additions, ceiling, integer149, products, root_ceiling
 from norm_summary_native import EDGE_WORDS, INF, operation, ratio_word
-from prefix_pilot_arrays import upward_add, upper_words
+from prefix_pilot_arrays import pad_integer_rows, upward_add, upper_words
 from receiving_prefix_envelope import (dyadic_ranks, exact_query, native_query, prepare,
                                       scaled_word, three_norm_query)
 from sana_prefix_source import TOTAL_BYTES, quantize, read_range
@@ -75,6 +75,14 @@ class PrefixEnvelopeTests(unittest.TestCase):
         self.assertEqual(dyadic_ranks(128), (1, 2, 4, 8, 16, 32, 64, 128))
         self.assertEqual(len(dyadic_ranks(256)), 9)
         self.assertEqual(dyadic_ranks(3), (1, 2, 3))
+
+    def test_partial_physical_chunk_preserves_python_integer_zeros(self):
+        chunk = np.array([[1 << 80] * 128 for _ in range(32)], dtype=object)
+        padded = pad_integer_rows(chunk)
+        self.assertTrue(all(type(value) is int for value in padded.flat))
+        self.assertTrue(all(value == 0 for value in padded[32:].flat))
+        profile = prepare(padded.T.tolist(), -80)
+        self.assertEqual(profile.maximum_words[-1], ratio_word(32))
 
     def test_finite_native_remainders_and_minimum(self):
         profile = prepare(((9, 3, 1, 0), (4, 4, 4, 4)), -3)
