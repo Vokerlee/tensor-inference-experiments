@@ -1,0 +1,91 @@
+name: Finite causal controller comparison
+run-name: Finite causal controller comparison at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/monotone-controller-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monotone-controller
+  cancel-in-progress: false
+
+jobs:
+  monotone-controller:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out immutable controller sources
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /requirements.txt
+            /.github/workflows/monotone-controller.yml
+            /scripts/monotone_controller.py
+            /scripts/probe_monotone_controller.py
+            /scripts/audit_monotone_controller.py
+            /scripts/experiment_evidence.py
+            /scripts/array_evidence_audit.py
+            /scripts/research_log_capsule.py
+            /tests/test_monotone_controller.py
+
+      - name: Set up the recorded Python version
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Install only the owning NumPy pin
+        run: |
+          awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/controller-requirements.txt"
+          [[ "$(wc -l < "$RUNNER_TEMP/controller-requirements.txt")" -eq 1 ]]
+          python -m pip install --no-cache-dir --no-deps --only-binary=:all: \
+            --requirement "$RUNNER_TEMP/controller-requirements.txt"
+          python --version
+          python -m pip freeze
+          sha256sum "$RUNNER_TEMP/controller-requirements.txt"
+
+      - name: Preserve every prespecified controller case
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python scripts/probe_monotone_controller.py \
+            --output results/monotone-controller
+
+      - name: Independently replay exact finite controller arithmetic
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python scripts/audit_monotone_controller.py \
+            results/monotone-controller
+
+      - name: Reject corrupted evidence and check analytical anchors
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python -m unittest discover \
+            -s tests -p test_monotone_controller.py -v
+
+      - name: Retain the complete small report in the job log
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/monotone_controller.py scripts/probe_monotone_controller.py \
+            scripts/audit_monotone_controller.py tests/test_monotone_controller.py \
+            .github/workflows/monotone-controller.yml
+          python scripts/research_log_capsule.py results/monotone-controller
