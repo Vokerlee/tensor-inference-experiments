@@ -1,0 +1,97 @@
+name: Exact dyadic continuation
+run-name: Exact dyadic continuation at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/dyadic-continuation-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dyadic-continuation
+  cancel-in-progress: false
+
+jobs:
+  dyadic-continuation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only the fixed finite check
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /requirements.txt
+            /.github/workflows/dyadic-continuation.yml
+            /scripts/dyadic_continuation.py
+            /scripts/probe_dyadic_continuation.py
+            /scripts/audit_dyadic_continuation.py
+            /scripts/sana_prefix_source.py
+            /scripts/experiment_evidence.py
+            /scripts/array_evidence_audit.py
+            /scripts/research_log_capsule.py
+            /tests/test_dyadic_continuation.py
+
+      - name: Set up the recorded Python version
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Install only the owning NumPy pin
+        run: |
+          awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/continuation-requirements.txt"
+          [[ "$(wc -l < "$RUNNER_TEMP/continuation-requirements.txt")" -eq 1 ]]
+          python -m pip install --no-cache-dir --no-deps --only-binary=:all: \
+            --requirement "$RUNNER_TEMP/continuation-requirements.txt"
+          python --version
+          python -m pip freeze
+          sha256sum "$RUNNER_TEMP/continuation-requirements.txt"
+
+      - name: Reject invalid states and corrupted evidence
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python -m unittest discover \
+            -s tests -p test_dyadic_continuation.py -v
+
+      - name: Preserve every fixed source and update state
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 200s python scripts/probe_dyadic_continuation.py \
+            --output results/dyadic-continuation
+
+      - name: Independently replay the complete table with exact fractions
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 200s python scripts/audit_dyadic_continuation.py \
+            results/dyadic-continuation
+
+      - name: Preserve the complete small capsule in the job log
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/dyadic_continuation.py scripts/probe_dyadic_continuation.py \
+            scripts/audit_dyadic_continuation.py scripts/sana_prefix_source.py \
+            scripts/experiment_evidence.py scripts/array_evidence_audit.py \
+            scripts/research_log_capsule.py tests/test_dyadic_continuation.py \
+            .github/workflows/dyadic-continuation.yml
+          if [[ -f results/dyadic-continuation/report.json ]]; then
+            python scripts/research_log_capsule.py results/dyadic-continuation
+          fi
