@@ -6,12 +6,13 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from audit_semantic_joins import check_gate, load
+from audit_semantic_joins import INPUT, check_gate, load, source_operands
 from native_join_arithmetic import matrix_pair, source_bounds, upper_add, upper_product
 from semantic_join_certificates import bf16, certify, encode, observer_update, pot_headers
 import semantic_join_oracle as oracle
@@ -22,6 +23,22 @@ def panel(value):
 
 
 class SemanticJoinTests(unittest.TestCase):
+    def test_fp32_ema_coalesces_without_mode_recovery(self):
+        left = panel(0)
+        left[0, [0, 1, 5]] = [1, 2**-24, -2**-24]
+        h, c, _ = matrix_pair(left, np.ones((128, 1), dtype=np.float32))
+        self.assertEqual((int(h.view(np.uint32)[0, 0]), int(c.view(np.uint32)[0, 0])),
+                         (0x3F7FFFFF, 0x3F800000))
+        states = np.array([h[0, 0], c[0, 0]], dtype=np.float32)
+        modes = (states >= 1).astype(np.uint8)
+        updated = np.add(np.multiply(states, np.float32(0.5), dtype=np.float32),
+                         np.float32(0.375), dtype=np.float32)
+        self.assertEqual(updated.view(np.uint32).tolist(), [0x3F600000, 0x3F600000])
+        next_modes = np.where(updated >= 1, 1, np.where(updated <= 0.5, 0, modes))
+        self.assertEqual(next_modes.tolist(), [0, 1])
+        self.assertEqual(oracle.add(oracle.rounded(oracle.units(0x3F7FFFFF), -150),
+                                    int(np.float32(0.375).view(np.uint32))), 0x3F600000)
+
     def test_native_four_chain_midpoint(self):
         left = panel(0)
         left[0, [0, 1, 3, 5]] = [2, 2**-23, -2**-8, -2**-23]
@@ -141,6 +158,15 @@ class SemanticJoinTests(unittest.TestCase):
             metadata["sha256"] = "0" * 64
             with self.assertRaises(ValueError):
                 load(directory, metadata)
+
+    def test_changed_original_source_hash_is_rejected_before_decode(self):
+        with tempfile.TemporaryDirectory() as name:
+            directory = Path(name)
+            path = directory / INPUT
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b"not the pinned source archive")
+            with patch("audit_semantic_joins.ROOT", directory), self.assertRaises(ValueError):
+                source_operands(directory)
 
     def test_invalid_boundary_contracts(self):
         with self.assertRaises(ValueError):
