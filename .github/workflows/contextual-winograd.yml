@@ -1,0 +1,92 @@
+name: Numerical continuation contract
+run-name: Numerical continuation contract at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/context-state-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contextual-winograd
+  cancel-in-progress: false
+
+jobs:
+  contextual-winograd:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out immutable finite-contract sources
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /requirements.txt
+            /.github/workflows/contextual-winograd.yml
+            /scripts/contextual_winograd.py
+            /scripts/probe_contextual_winograd.py
+            /scripts/audit_contextual_winograd.py
+            /scripts/bf16_query_window.py
+            /scripts/experiment_evidence.py
+            /scripts/array_evidence_audit.py
+            /scripts/research_log_capsule.py
+            /tests/test_contextual_winograd.py
+
+      - name: Set up the recorded Python version
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Install only the owning NumPy pin
+        run: |
+          awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/context-requirements.txt"
+          [[ "$(wc -l < "$RUNNER_TEMP/context-requirements.txt")" -eq 1 ]]
+          python -m pip install --no-cache-dir --no-deps --only-binary=:all: \
+            --requirement "$RUNNER_TEMP/context-requirements.txt"
+          python --version
+          python -m pip freeze
+          sha256sum "$RUNNER_TEMP/context-requirements.txt"
+
+      - name: Preserve every prespecified case
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python scripts/probe_contextual_winograd.py \
+            --output results/contextual-winograd
+
+      - name: Independently replay exact finite arithmetic
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python scripts/audit_contextual_winograd.py \
+            results/contextual-winograd
+
+      - name: Reject corrupted evidence and check analytical anchors
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python -m unittest discover \
+            -s tests -p test_contextual_winograd.py -v
+
+      - name: Retain the complete small report in the job log
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/contextual_winograd.py scripts/probe_contextual_winograd.py \
+            scripts/audit_contextual_winograd.py scripts/bf16_query_window.py \
+            tests/test_contextual_winograd.py .github/workflows/contextual-winograd.yml
+          python scripts/research_log_capsule.py results/contextual-winograd
