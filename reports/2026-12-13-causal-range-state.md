@@ -12,19 +12,19 @@ access. This is a correctness/access-model result, not an energy improvement.
 
 ## Coverage and validation
 
-The complete finite domain contains32,640nonnegative finite BF16 magnitude
+The complete finite domain contains 32,640 nonnegative finite BF16 magnitude
 words. Their minimal containing INT8/INT4 power-of-two step pairs occupy
-521 states; restricting to normal BF16 values and zero gives510. This is an
+521 states; restricting to normal BF16 values and zero gives 510. This is an
 integer-code observation contract. FTZ and extreme reconstruction overflow
 are separate issues.
 
-All109 covering families on three coordinates, every assignment from the
+All 109 covering families on three coordinates, every assignment from the
 fixed vocabulary `{0, 3/4, -5/4, 129/2, 254}`, and all six arrival orders
-give81,750 streams. Nineteen additional fixed controls cover row/column groups,
-channel sharing, length3 windows, atom capacity splitting, unchanged-minimum
+give 81,750 streams. Nineteen additional fixed controls cover row/column groups,
+channel sharing, length-3 windows, atom capacity splitting, unchanged-minimum
 owner transfers, inactive/reactivated atoms, extreme magnitudes and midpoint
-rounding. All81,769 streams and795,245 header/arrival stages are preserved.
-The full event replay includes19,924 owner events,14,399 scalar recodings and
+rounding. All 81,769 streams and 795,245 header/arrival stages are preserved.
+The full event replay includes 19,924 owner events, 14,399 scalar recodings and
 137,906 naive group-member scans. These are counts on the stated artificial
 domain, not network frequencies or hardware-cycle measurements.
 
@@ -46,33 +46,33 @@ Stored sources and per-value exponent labels are absent from the live state;
 offline trace/oracle data do not participate in its decisions.
 
 The table gives retained-array bits, excluding the separately itemized layout
-tables and working fields. Bitmap alignment rounds each atom's mask to32 bits.
+tables and working fields. Bitmap alignment rounds each atom's mask to 32 bits.
 Raw buffering includes the same live consumer headers. Batch final arrays
-use9 bits per value after the complete source has been buffered and encoded.
+use 9 bits per value after the complete source has been buffered and encoded.
 
 | Forward-order control | Indexed arrays | With aligned bitmaps | Raw arrays | Batch final arrays |
 |---|---:|---:|---:|---:|
-| 4×4row/column groups, one channel | 360 | 856 | 336 | 224 |
-| 4×4row/column groups,32 channels | 5320 | 5320 | 8272 | 4688 |
-| Sixteen positions, length3 windows,8 channels | 1570 | 1954 | 2188 | 1292 |
-| One256-coordinate group,32-value atoms | 2606 | 2606 | 4106 | 2314 |
+| 4×4 row/column groups, one channel | 360 | 856 | 336 | 224 |
+| 4×4 row/column groups, 32 channels | 5320 | 5320 | 8272 | 4688 |
+| Sixteen positions, length-3 windows, 8 channels | 1570 | 1954 | 2188 | 1292 |
+| One 256-coordinate group, 32-value atoms | 2606 | 2606 | 4106 | 2314 |
 
-The singleton control already loses at the array level. The32-channel
+The singleton control already loses at the array level. The 32-channel
 control appears smaller only before indexed-only layout costs: its explicit
-coordinate-to-atom-position table alone costs5120 bits. Other indexed-only
+coordinate-to-atom-position table alone costs 5120 bits. Other indexed-only
 fields are also retained in the report. Thus this table-based implementation
 does not demonstrate a net state benefit even in that seemingly favourable
 case. Deriving affine addresses instead would change storage and execution
 costs and requires an actual implementation; the prototype does not get it
 for free.
 
-The owner index also has a service price. For the32-channel forward control,
-naive scans number2560and owner events20. Both methods recode86 scalar states;
-state reads change only from1155to1110and minimum-header reads from2456to2288.
-The indexed method additionally performs532 bitmap reads,334 bitmap writes and
+The owner index also has a service price. For the 32-channel forward control,
+naive scans number 2560 and owner events 20. Both methods recode 86 scalar states;
+state reads change only from 1155 to 1110 and minimum-header reads from 2456 to 2288.
+The indexed method additionally performs 532 bitmap reads, 334 bitmap writes and
 its recorded pointer operations. Avoided member scans cannot be reported as
 equally expensive avoided state reads. Reversing the source order reduces
-the naive scans to384and scalar recodings to19without changing retained-array
+the naive scans to 384 and scalar recodings to 19 without changing retained-array
 sizes. There is no universal timing or energy winner in these inventories.
 
 ## Scope and reproducibility limits
@@ -90,10 +90,12 @@ is the verification model; physical ports, transactions, numerical lowering,
 alignment and downstream vector-unit obligations remain unpaid design work.
 No models, weights, neural inputs or additional matrix products were used.
 
-The first run's numerical checks passed but full evidence exceeded8 MiB.
+The first run's numerical checks passed but full evidence exceeded 8 MiB.
 Its complete failure log is retained. The successful run changed only
 lossless encoding and verified exact reproduction of the first gzip bytes.
-The fixed source domain, results and512 MiB/180CPU200 wall/8 min/8 MiB limits
-remained unchanged. Successful hosted producer35.87 CPU/35.97wallseconds,
-187928KiBRSS; independent audit35.18 CPU/35.29wallseconds,224012KiBRSS.
+The fixed source domain and limits remained unchanged: 512 MiB memory,
+180 CPU seconds, 200 wall seconds per numerical step, an 8-minute job and an
+8 MiB capsule. The successful hosted producer used 35.87 CPU seconds,
+35.97 wall seconds and 187928 KiB RSS; the independent audit used 35.18 CPU
+seconds, 35.29 wall seconds and 224012 KiB RSS.
 These are job-resource observations, not target-chip performance.
