@@ -173,6 +173,7 @@ def main():
             report['fixed_weight_metadata'][str(wi)] = dict(shape=[wn, wk],
                 code_square_operations=wn * wk, absolute_value_operations=wn * wk,
                 column_l1_additions=wk * (wn - 1), code_square_reduction_additions=wn * wk - math.ceil(wk / 128),
+                k128_to_k256_additions=math.ceil(wk / 128) - math.ceil(wk / 256),
                 k256_norm_unsigned_accumulator_bits=(wn * 256 * 127 ** 2).bit_length(),
                 static_scalar_words=wk + math.ceil(wk / 128) + math.ceil(wk / 256),
                 amortization_invocations=None)
