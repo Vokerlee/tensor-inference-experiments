@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "capsule": {
+    "bytes": 4239616,
+    "sha256": "d9030a445c22239ae5a5a59845c455d5ef4597b129d6965bab82235fae4683d2",
+    "members": 4
+  },
+  "log_raw_bytes": 5919283,
+  "log_raw_sha256": "201bca9c6fcff5e7ac9e077e7d7744bbcb49b1fb73395f562f3dc96d49ae55bc",
+  "capsule_members": {
+    "arrays.npz": {
+      "bytes": 4013497,
+      "sha256": "a69df7522bd8a6ad94a7b42a1a28278e03f8c1480c430325b514c3626d821b66"
+    },
+    "audit.json": {
+      "bytes": 289,
+      "sha256": "d0899f5244dd4de11c3ec92a3dbdc55fc753652773a3fd0d881d2d5cee663110"
+    },
+    "report.json": {
+      "bytes": 1299700,
+      "sha256": "a3c24189b92fe5332e78253a4d9ecbd3b7d4881ad5e21103256f529a86b02c28"
+    },
+    "summary.json": {
+      "bytes": 28488,
+      "sha256": "1dcab919644b3242aad0318713273a0d2304108de694baca403059ca64a549e7"
+    }
+  },
+  "source_revision": "10d9a141c845139a1789d4f191c919b8013e3d32",
+  "source_sha256": {
+    "receiving_prefix_envelope.py": "efb6f97874c9c758a06c2b3f786e4c8f4d40d86fc7a85bd744eaea2b5bdf537a",
+    "sana_prefix_source.py": "f635d583fbad633c5033ad42025d48a2e3a0c56941eb5ec45b92d13048307bdb",
+    "prefix_pilot_arrays.py": "f69ef06185d3d03e4b7efab0e0bfeab049d4da67f497f1e504f3f4e49d52d7ab",
+    "probe_receiving_prefix_envelope.py": "ff52af47beda35e8715590f81297edfe7925258044f8783270647ff169cfa6e6",
+    "audit_receiving_prefix_envelope.py": "e60e60abe17b79fe538c5c2b0f067d8c3d8e9f4f94b850ac0ab32009654685d9",
+    "norm_summary_native.py": "8728dcb2c811f57d83cb9796bdbf1f1c52fe85332fa163e873f85bbbc12ccc86",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e"
+  },
+  "producer_status": "complete",
+  "run_id": 49011381640,
+  "job_id": 150751262329,
+  "conclusion": "success",
+  "source_tag": "research/receiving-prefix-source-v2-20261212",
+  "previous_attempts": [
+    {
+      "capsule": {
+        "bytes": 1613,
+        "sha256": "9202da1f694574998ced6d2ce24186cd7e2173295e028b6fdd1568efd905f4bb",
+        "members": 1
+      },
+      "log_raw_bytes": 73615,
+      "log_raw_sha256": "0c9bafe7239600b009da5a6937fc51b4357367bdf8e7feca75801ed333e81a9d",
+      "capsule_members": {
+        "report.json": {
+          "bytes": 3169,
+          "sha256": "4f43303c4a33ceef46ea4b9ae4bb2093a2fef96a0c259a16a78c90ef3dc9e2f8"
+        }
+      },
+      "source_revision": "9047bb876d2a05d6bfa1eb3dc24d2b976cb40ede",
+      "source_sha256": {
+        "receiving_prefix_envelope.py": "efb6f97874c9c758a06c2b3f786e4c8f4d40d86fc7a85bd744eaea2b5bdf537a",
+        "sana_prefix_source.py": "0ccf9e44bc3feaca5c89707ae0ae730b199d12f13c5d8a3add3cab65a94ee00b",
+        "prefix_pilot_arrays.py": "4bfe456dcc9bd49c85198bce21225dd3bf4e39b643fe4afcc67ac1460769743e",
+        "probe_receiving_prefix_envelope.py": "37f260233f48d035d5fe1c9fdd4498a29b4c7b1085d781c2288ec68455742044",
+        "audit_receiving_prefix_envelope.py": "972002bf5ffa64a1b8077388c67ea8ade25a6dedbf031188f30df6998cb22d5b",
+        "norm_summary_native.py": "8728dcb2c811f57d83cb9796bdbf1f1c52fe85332fa163e873f85bbbc12ccc86",
+        "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+        "array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e"
+      },
+      "producer_status": "running",
+      "run_id": 49011201066,
+      "job_id": 150750665475,
+      "conclusion": "failure",
+      "source_tag": "research/receiving-prefix-source-20261212",
+      "reason": "strict exact-integer interface rejected NumPy padding scalar types",
+      "partial_array_evidence_preserved": false,
+      "limitation": "first attempt stopped before its first context checkpoint; logs are not complete numerical evidence"
+    }
+  ],
+  "local_numerical_execution": false,
+  "selected_weights_archived": false,
+  "files": {
+    "attempt1-evidence.zip": {
+      "bytes": 1613,
+      "sha256": "9202da1f694574998ced6d2ce24186cd7e2173295e028b6fdd1568efd905f4bb"
+    },
+    "attempt1-hosted.log.gz": {
+      "bytes": 11086,
+      "sha256": "cab14d8482472880cdce9e4412b6eb7709ecdbbc48de10f415690eb212f7db68"
+    },
+    "evidence.zip": {
+      "bytes": 4239616,
+      "sha256": "d9030a445c22239ae5a5a59845c455d5ef4597b129d6965bab82235fae4683d2"
+    },
+    "hosted.log.gz": {
+      "bytes": 4306399,
+      "sha256": "938208b3463cd3ad9bbed59c1a8ece9a70c0b66b998f1afedd3ef75c5d09bb41"
+    }
+  }
+}
