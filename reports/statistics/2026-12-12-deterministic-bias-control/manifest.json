@@ -1,0 +1,15 @@
+{
+  "capsule_bytes": 230930,
+  "capsule_sha256": "34a607bc0518e672f3ca47da77d54f0b07e009f0b647525831b54a2e06efc78f",
+  "members": {
+    "audit.json": "4a0ec9c969f75c152e3cf63fd29ee7e47a202d128323208dae4759676843bcb6",
+    "cases.jsonl.gz": "1fdb614cf60571f62a07eabdcfc263a66c7af4b7e509aadfc24132754e7be176",
+    "report.json": "b298ad8dfdcd30aeeb46518d05ef6539b68a363fbe848cc10c5872cc32fda559"
+  },
+  "source_revision": "fa8371f869043d61a4eedd7d0c8e834ee3708c71",
+  "report_sha256": "b298ad8dfdcd30aeeb46518d05ef6539b68a363fbe848cc10c5872cc32fda559",
+  "parent_capsules": {
+    "2026-12-12-covariance-bias-correction": "31e3e97b150ac8635865dba6cdd53c45e33fa51e2a409c435df14c1b93200602"
+  },
+  "scope": "Stronger deterministic control on the complete unchanged finite domain."
+}
