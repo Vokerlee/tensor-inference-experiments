@@ -224,6 +224,16 @@ def vector_metadata(vector, exponent):
                 witness_integer=str(values[witness]), vector_sha256=sha256(canonical).hexdigest())
 
 
+def distribution(values):
+    values = np.asarray(values, dtype=np.float64)
+    finite = values[np.isfinite(values)]
+    return dict(count=int(values.size), finite_count=int(finite.size),
+                infinite_count=int(np.isinf(values).sum()),
+                quantiles=None if not finite.size else {
+                    key: float(value) for key, value in zip(("min", "median", "p90", "max"),
+                                                           np.quantile(finite, [0, .5, .9, 1]))})
+
+
 def audit(directory, temporary):
     root = Path(__file__).resolve().parents[1]
     report = json.loads((directory / "report.json").read_text())
@@ -289,6 +299,10 @@ def audit(directory, temporary):
                    for item in report["full_reductions"]}
     require(len(full_lookup) == len(report["full_reductions"]) == 512, "incomplete full reductions")
     checked = 0
+    ideal_ratios = {(context, bit, part): [] for context in range(2) for bit in range(2) for part in range(3)}
+    native_inflation = {key: [] for key in ideal_ratios}
+    sample_ratios = {key: [] for key in ideal_ratios}
+    zero_sharp = zero_actual = 0
     for context in range(2):
         receiving = w.copy()
         if context:
@@ -328,6 +342,7 @@ def audit(directory, temporary):
                         s = min(integer149(sw), 128 * a)
                         if not a:
                             phi = step = left = 0
+                            zero_sharp += 1
                         else:
                             q, r = divmod(s, a)
                             sharp = max(a * prefix[q] + r * (column[q] if q < 128 else 0)
@@ -342,6 +357,14 @@ def audit(directory, temporary):
                             step = product(min(aw, sw), fw[right])
                             left = addition(product(min(aw, sw), fw[lo]), product(ceiling(s - ranks[lo] * a, -149), vw[lo]))
                             require(min(step, left) >= phi, "native prefix bound is unsound")
+                            if sharp:
+                                key = context, bit_index, part
+                                ideal_ratios[key].append(float(ideal) / float(sharp))
+                                native = min(step, left)
+                                native_inflation[key].append(math.inf if native == INF else
+                                    math.ldexp(float(integer149(native)) / float(ideal), -exponent))
+                            else:
+                                zero_sharp += 1
                         index = context, bit_index, row // 1024, row // 32 % 32, row % 32, part, tile
                         require((phi, step, left) == tuple(int(arrays[name][index]) for name in ("phi", "step", "left")), "per-row bound changed")
                         checked += 1
@@ -364,6 +387,12 @@ def audit(directory, temporary):
                             array_index = context, bit_index, image, y, x, part, tile
                             require(all(at_least(int(arrays[name][array_index]), actual, saved_exponent)
                                         for name in ("phi", "three_norm", "step", "left")), "bound below sampled actual error")
+                            if actual:
+                                sample_ratios[context, bit_index, part].append(
+                                    math.ldexp(float(integer149(int(arrays["phi"][array_index]))) / float(actual),
+                                               -149 - saved_exponent))
+                            else:
+                                zero_actual += 1
                             sum_key = bits, image, y, x, tile
                             full_vectors[sum_key] = full_vectors.get(sum_key, 0) + vector
                 print(json.dumps(dict(audited=checked, context=context, part=part, tile=tile)), flush=True)
@@ -377,6 +406,32 @@ def audit(directory, temporary):
                   prepared_profiles=48, signed_dot_vectors=1536, full_reduction_vectors=512,
                   producer_imports=False, oracle="exact integers, least-word neighbours and separate uint64 upward arithmetic")
     (directory / "audit.json").write_text(json.dumps(result, indent=2) + "\n")
+    summary = dict(interpretation="descriptive operator bounds, not neural quality or energy", groups=[],
+                   zero_sharp=zero_sharp, sampled_zero_actual=zero_actual,
+                   metadata_payload=dict(prefix_scalars_per_K128_N128=15,
+                       prefix_scalar_bytes=60, full_three_norm_bytes=1536,
+                       excludes="headers, scales, alignment, preparation, fetching, service and source retention"))
+    for (context, bit, part), ratios in ideal_ratios.items():
+        phi = arrays["phi"][context, bit, ..., part, :].view(np.float32).astype(np.float64).ravel()
+        t3 = arrays["three_norm"][context, bit, ..., part, :].view(np.float32).astype(np.float64).ravel()
+        combined_words = np.minimum(arrays["step"][context, bit, ..., part, :], arrays["left"][context, bit, ..., part, :])
+        combined = combined_words.view(np.float32).astype(np.float64).ravel()
+        positive_phi, positive_t3 = phi > 0, t3 > 0
+        stat = arrays["source_statistics"][bit, ..., part, :].view(np.float32).astype(np.float64).reshape(-1, 3)
+        positive_source = stat[:, 0] > 0
+        summary["groups"].append(dict(context=context, bits=(4, 8)[bit], Kpart=part,
+            rows=int(phi.size), zero_phi=int((phi == 0).sum()), zero_T3=int((t3 == 0).sum()),
+            prefix_infinite=int(np.isinf(combined).sum()),
+            prefix_below_T3=int((combined < t3).sum()), prefix_equal_T3=int((combined == t3).sum()),
+            prefix_above_T3=int((combined > t3).sum()),
+            ideal_compression_over_sharp=distribution(ratios),
+            native_over_ideal=distribution(native_inflation[context, bit, part]),
+            prefix_over_sharp_upper_word=distribution(combined[positive_phi] / phi[positive_phi]),
+            T3_over_sharp_upper_word=distribution(t3[positive_phi] / phi[positive_phi]),
+            prefix_over_T3=distribution(combined[positive_t3] / t3[positive_t3]),
+            source_L1_over_max=distribution(stat[positive_source, 1] / stat[positive_source, 0]),
+            sampled_sharp_upper_word_over_actual=distribution(sample_ratios[context, bit, part])))
+    (directory / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
     print(result, flush=True)
 
 
