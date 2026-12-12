@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "run_id": 49030566878,
+  "job_id": 150813300329,
+  "conclusion": "success",
+  "source_revision": "d7dd127466ca5330d068c3efbbc7909cc8e4a668",
+  "source_tag": "research/causal-range-state-source-20261213-xz",
+  "source_sha256": {
+    "causal_range_state.py": "d73caaad91f6736c911a6704076daeae3730c02b4691c6abe2eccf198bf4c6c6",
+    "probe_causal_range_state.py": "7b105b52c06355eb66faf800cde8e6bf0884c85a43ec092a807ad2f4f51b93de",
+    "audit_causal_range_state.py": "4927b37eb5759be84348b4f7b97d2edf6131bdf700cc0df0a124e05916ead8d5",
+    "dyadic_continuation.py": "a08b213624b2310cd1ec550bfffc60b814bc1734e79d73e1a5bce089867b5f4e",
+    "research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+  },
+  "capsule": {
+    "bytes": 5169840,
+    "sha256": "c5cec125c34668f15fe6e24dfa81ef2cd49acd5f98ddc7904d94c5bc3f016457",
+    "members": 4
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 326,
+      "sha256": "d2fdd75c8d6605f60e37d960cef3b018ce76612e687b3af0dd130a219d8e4209"
+    },
+    "headers.bin": {
+      "bytes": 195840,
+      "sha256": "4548dee2594043c1079944172dfa2c804ab2d394c7b5e48e6b1bf2c9bd0584f4"
+    },
+    "report.json": {
+      "bytes": 66149,
+      "sha256": "526ffb4df293b5a188c75a79b0cea0a9966363dd6df1ab88abe4a7db16b01ddd"
+    },
+    "streams.jsonl.xz": {
+      "bytes": 5111936,
+      "sha256": "eaef6f5f5aa00791c1ba393bdc2f21501ffc2a8fc96254f2a0aa667893522098"
+    }
+  },
+  "log_raw_bytes": 6975197,
+  "log_raw_sha256": "310ecd5e28b0a2acd3053b8abd127ac138377354ca6b60740143caf024259acc",
+  "first_retention_failure": {
+    "run_id": 49030294039,
+    "job_id": 150812421751,
+    "source_revision": "fb0c6e68ee3b9fa309d671892307f06ef07f6e4a",
+    "numerical_steps_passed": true,
+    "capsule_limit_exceeded": true,
+    "legacy_gzip": {
+      "bytes": 10955294,
+      "sha256": "98c3533950a0afd299a23348ce8ed9b8651f7f09d90131926a75d7aa959bef47",
+      "run": 49030294039,
+      "exact_byte_match": true
+    }
+  },
+  "local_numerical_execution": false,
+  "external_models_or_weights": false,
+  "files": {
+    "evidence.zip": {
+      "bytes": 5169840,
+      "sha256": "c5cec125c34668f15fe6e24dfa81ef2cd49acd5f98ddc7904d94c5bc3f016457"
+    },
+    "first-retention-failure.log.gz": {
+      "bytes": 6780,
+      "sha256": "f69fc6d25fcd6bc2e8cc9fcebb8b60e16c0256d124816783fbe803baef62b19b"
+    },
+    "hosted.log.gz": {
+      "bytes": 5208273,
+      "sha256": "d0bafba6cb1a47fe60b052ae8631399736bc7187d540a56fbe2619e01e871619"
+    }
+  }
+}
