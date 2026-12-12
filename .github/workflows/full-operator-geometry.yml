@@ -23,6 +23,7 @@ on:
       - ci/native-generic-validation-*
       - ci/low-observer-validation-*
       - ci/finite-dither-validation-*
+      - ci/coupled-ingress-validation-*
       - ci/realized-linear-validation-*
       - ci/realized-projection-validation-*
       - ci/deterministic-bias-validation-*
@@ -62,6 +63,7 @@ on:
           - native_generic
           - low_observer
           - finite_dither
+          - coupled_ingress
           - realized_linear
           - realized_projection
           - deterministic_bias
@@ -84,7 +86,7 @@ jobs:
     timeout-minutes: 12
     env:
       SOURCE_REVISION: ${{ inputs.source_revision || github.sha }}
-      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/realized-linear-validation-') && 'realized_linear' || startsWith(github.ref_name, 'ci/realized-projection-validation-') && 'realized_projection' || startsWith(github.ref_name, 'ci/deterministic-bias-validation-') && 'deterministic_bias' || startsWith(github.ref_name, 'ci/covariance-bias-validation-') && 'covariance_bias' || startsWith(github.ref_name, 'ci/feedback-bank-validation-') && 'feedback_lifetime' || startsWith(github.ref_name, 'ci/source-ceiling-validation-') && 'source_ceiling' || startsWith(github.ref_name, 'ci/source-exactness-validation-') && 'source_exactness' || startsWith(github.ref_name, 'ci/observer-representations-validation-') && 'observer_representations' || startsWith(github.ref_name, 'ci/finite-dither-validation-') && 'finite_dither' || startsWith(github.ref_name, 'ci/low-observer-validation-') && 'low_observer' || startsWith(github.ref_name, 'ci/native-generic-validation-') && 'native_generic' || startsWith(github.ref_name, 'ci/protected-residual-validation-') && 'protected_residual' || startsWith(github.ref_name, 'ci/geometry-admission-validation-') && 'geometry_admission' || startsWith(github.ref_name, 'ci/remaining-profile-validation-') && 'remaining_profiles' || startsWith(github.ref_name, 'ci/column-query-validation-') && 'column_queries' || startsWith(github.ref_name, 'ci/useful-row-validation-') && 'useful_rows' || startsWith(github.ref_name, 'ci/paid-pilot-validation-') && 'paid_pilot' || startsWith(github.ref_name, 'ci/exact-residual-validation-') && 'exact_residual' || startsWith(github.ref_name, 'ci/paired-native-validation-') && 'paired_native' || startsWith(github.ref_name, 'ci/paired-sampling-validation-') && 'paired_sampling' || startsWith(github.ref_name, 'ci/paired-payback-validation-') && 'paired_payback' || startsWith(github.ref_name, 'ci/norm-attribution-validation-') && 'norm_attribution' || startsWith(github.ref_name, 'ci/norm-sampling-validation-') && 'norm_sampling' || startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
+      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/coupled-ingress-validation-') && 'coupled_ingress' || startsWith(github.ref_name, 'ci/realized-linear-validation-') && 'realized_linear' || startsWith(github.ref_name, 'ci/realized-projection-validation-') && 'realized_projection' || startsWith(github.ref_name, 'ci/deterministic-bias-validation-') && 'deterministic_bias' || startsWith(github.ref_name, 'ci/covariance-bias-validation-') && 'covariance_bias' || startsWith(github.ref_name, 'ci/feedback-bank-validation-') && 'feedback_lifetime' || startsWith(github.ref_name, 'ci/source-ceiling-validation-') && 'source_ceiling' || startsWith(github.ref_name, 'ci/source-exactness-validation-') && 'source_exactness' || startsWith(github.ref_name, 'ci/observer-representations-validation-') && 'observer_representations' || startsWith(github.ref_name, 'ci/finite-dither-validation-') && 'finite_dither' || startsWith(github.ref_name, 'ci/low-observer-validation-') && 'low_observer' || startsWith(github.ref_name, 'ci/native-generic-validation-') && 'native_generic' || startsWith(github.ref_name, 'ci/protected-residual-validation-') && 'protected_residual' || startsWith(github.ref_name, 'ci/geometry-admission-validation-') && 'geometry_admission' || startsWith(github.ref_name, 'ci/remaining-profile-validation-') && 'remaining_profiles' || startsWith(github.ref_name, 'ci/column-query-validation-') && 'column_queries' || startsWith(github.ref_name, 'ci/useful-row-validation-') && 'useful_rows' || startsWith(github.ref_name, 'ci/paid-pilot-validation-') && 'paid_pilot' || startsWith(github.ref_name, 'ci/exact-residual-validation-') && 'exact_residual' || startsWith(github.ref_name, 'ci/paired-native-validation-') && 'paired_native' || startsWith(github.ref_name, 'ci/paired-sampling-validation-') && 'paired_sampling' || startsWith(github.ref_name, 'ci/paired-payback-validation-') && 'paired_payback' || startsWith(github.ref_name, 'ci/norm-attribution-validation-') && 'norm_attribution' || startsWith(github.ref_name, 'ci/norm-sampling-validation-') && 'norm_sampling' || startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -265,6 +267,10 @@ jobs:
             /scripts/probe_realized_linear_opportunity.py
             /scripts/audit_realized_linear_opportunity.py
             /tests/test_realized_linear_opportunity.py
+            /scripts/coupled_ingress_moments.py
+            /scripts/probe_coupled_ingress_opportunity.py
+            /scripts/audit_coupled_ingress_opportunity.py
+            /tests/test_coupled_ingress_moments.py
             /deps/tensor-inference-engine
 
       - name: Set up recorded Python version
@@ -308,6 +314,7 @@ jobs:
             remaining_profiles) tests=tests/test_remaining_operator_profiles.py ;;
             geometry_admission) tests=tests/test_geometry_priced_admission.py ;;
             protected_residual) tests=tests/test_protected_residual_screen.py ;;
+            coupled_ingress) tests=tests/test_coupled_ingress_moments.py ;;
             realized_linear) tests=tests/test_realized_linear_opportunity.py ;;
             realized_projection) tests=tests/test_realized_residual_projection.py ;;
             deterministic_bias) tests=tests/test_covariance_bias_correction.py ;;
@@ -345,6 +352,7 @@ jobs:
             remaining_profiles) probe=probe_remaining_operator_profiles.py ;;
             geometry_admission) probe=probe_geometry_priced_admission.py ;;
             protected_residual) probe=probe_protected_residual_screen.py ;;
+            coupled_ingress) probe=probe_coupled_ingress_opportunity.py ;;
             realized_linear) probe=probe_realized_linear_opportunity.py ;;
             realized_projection) probe=probe_realized_residual_projection.py ;;
             deterministic_bias) probe=probe_deterministic_bias_control.py ;;
@@ -385,6 +393,7 @@ jobs:
             remaining_profiles) auditor=audit_remaining_operator_profiles.py ;;
             geometry_admission) auditor=audit_geometry_priced_admission.py ;;
             protected_residual) auditor=audit_protected_residual_screen.py ;;
+            coupled_ingress) auditor=audit_coupled_ingress_opportunity.py ;;
             realized_linear) auditor=audit_realized_linear_opportunity.py ;;
             realized_projection) auditor=audit_realized_residual_projection.py ;;
             deterministic_bias) auditor=audit_deterministic_bias_control.py ;;
@@ -493,7 +502,9 @@ jobs:
             scripts/realized_residual_projection.py scripts/probe_realized_residual_projection.py \
             scripts/audit_realized_residual_projection.py tests/test_realized_residual_projection.py \
             scripts/realized_linear_opportunity.py scripts/probe_realized_linear_opportunity.py \
-            scripts/audit_realized_linear_opportunity.py tests/test_realized_linear_opportunity.py
+            scripts/audit_realized_linear_opportunity.py tests/test_realized_linear_opportunity.py \
+            scripts/coupled_ingress_moments.py scripts/probe_coupled_ingress_opportunity.py \
+            scripts/audit_coupled_ingress_opportunity.py tests/test_coupled_ingress_moments.py
           ulimit -v 1048576
           ulimit -t 240
           /usr/bin/time -v timeout 300s python scripts/research_log_capsule.py \
