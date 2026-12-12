@@ -40,6 +40,21 @@ def fingerprint(values):
     return sha256("\n".join(str(x) for x in values).encode()).hexdigest()
 
 
+def decode_source(payload, shape):
+    """Keep floating sign bits for identity; rationals separately model values."""
+    values, binary64 = [], bytearray()
+    for (word,) in struct.iter_unpack("<I", payload):
+        assert word & 0x7F800000 != 0x7F800000
+        bf = ((word + 32767 + ((word >> 16) & 1)) >> 16) & 65535
+        exp, mantissa = (bf >> 7) & 255, bf & 127
+        assert exp != 255
+        encoded = struct.unpack("<f", struct.pack("<I", bf << 16))[0]
+        binary64.extend(struct.pack("<d", encoded))
+        value = F((-1 if bf & 32768 else 1) * (mantissa + (128 if exp else 0))) * power((exp if exp else 1) - 134)
+        values.append(value)
+    return values, dict(dtype="<f8", shape=list(shape), sha256=sha256(binary64).hexdigest())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
@@ -71,16 +86,7 @@ def main():
         assert sha256(source_bytes).hexdigest() == inputs["members"][spec["source"]]
         source = np.load(io.BytesIO(source_bytes), allow_pickle=False)
         assert source.dtype == np.dtype("<f4") and source.shape == (m, k)
-        values = []
-        for (word,) in struct.iter_unpack("<I", source.tobytes()):
-            assert word & 0x7F800000 != 0x7F800000
-            bf = ((word + 32767 + ((word >> 16) & 1)) >> 16) & 65535
-            exp, mantissa = (bf >> 7) & 255, bf & 127
-            assert exp != 255
-            value = F((-1 if bf & 32768 else 1) * (mantissa + (128 if exp else 0))) * power((exp if exp else 1) - 134)
-            values.append(value)
-        source_hash = sha256(b"".join(struct.pack("<d", float(x)) for x in values)).hexdigest()
-        expected_identity = dict(dtype="<f8", shape=[m, k], sha256=source_hash)
+        values, expected_identity = decode_source(source.tobytes(), (m, k))
         assert case["source_identity"] == spec["baseline_source_identity"] == expected_identity
         raw_pair, raw_full = cz.read(old["statistics"]), fz.read(scalar["statistics"])
         assert sha256(raw_pair).hexdigest() == old["statistics_sha256"]
