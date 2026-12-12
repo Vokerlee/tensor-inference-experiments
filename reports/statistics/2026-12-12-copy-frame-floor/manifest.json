@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "run": 48972821836,
+  "job": 150627323645,
+  "source": "e5cd61acaebfdb4426e724eaf17222a8901e74dc",
+  "source_tag": "research/copy-frame-source-20261212",
+  "capsule": {
+    "bytes": 5704,
+    "sha256": "a03268b0eab5d307a01cb9a488dc164fd856a3865fac92ef700ebb26769a468a",
+    "members": 2
+  },
+  "source_sha256": {
+    "probe_copy_frame_floor.py": "49b24143b72387accfe24f46680b1c771832d58d0e03577d0e530936ddf86832",
+    "copy_frame_floor.py": "244eae129ada401d599c1aed1f9e55b4abc2abcb245c13ac62e7e502976be4ba",
+    "audit_copy_frame_floor.py": "147219deec6da8bdef7a0239640b97479f215d73bc1df5253b30dbc7b92d4262",
+    "bounded_remote_parameters.py": "75e5a82c8f488b9c41682f080a86ef87418474b23bb8f42268a470ba92d12904",
+    "full_operator_geometry.py": "0fe3f4f2f7b116539c8fde45c19ee1be3d1c3450635fb6171ebbfd009c615b98",
+    "full_operator_cases.json": "3964360192b2148471b632e89ee4f21dce6309756fe858a9a571387f16a7b9c3",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+    "scripts/copy_frame_floor.py": "244eae129ada401d599c1aed1f9e55b4abc2abcb245c13ac62e7e502976be4ba",
+    "scripts/probe_copy_frame_floor.py": "49b24143b72387accfe24f46680b1c771832d58d0e03577d0e530936ddf86832",
+    "scripts/audit_copy_frame_floor.py": "147219deec6da8bdef7a0239640b97479f215d73bc1df5253b30dbc7b92d4262",
+    "tests/test_copy_frame_floor.py": "772a66e8d48178abc1c1fcd788e1d888e7d02de6c4fa64be95e82ce9cd9ec2a5",
+    ".github/workflows/copy-frame-floor.yml": "5c9572a3108f2e506daba11b8ab9aca32c14ad8a2e589a0ba5d2ebbbfae801bb",
+    "requirements.txt": "2817a9d7aa2f37a0acc2f59c0950aaadf7d3dfa8e70bebed2efaed1ad008b234",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+  },
+  "tests": 5,
+  "variants": 2,
+  "subsets_per_variant": 64,
+  "partitions_per_variant": 32,
+  "selected_parameter_bytes": 592896,
+  "local_numerical_execution": false,
+  "scope": "One frozen full expansion; fixed-grid spectral relaxation with one or two source copies",
+  "archive_files": {
+    "hosted-log.json.gz": {
+      "bytes": 14856,
+      "sha256": "0806ccbd3fa520c2e7fc65169ad915a412b846b029718627eb494a10f9cb8eaa"
+    },
+    "evidence.zip": {
+      "bytes": 5704,
+      "sha256": "a03268b0eab5d307a01cb9a488dc164fd856a3865fac92ef700ebb26769a468a"
+    }
+  }
+}
