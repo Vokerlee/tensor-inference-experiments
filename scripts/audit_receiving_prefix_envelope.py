@@ -170,7 +170,9 @@ def signed_grid(words):
 
 def gathered(values):
     # Explicit slice construction, independent of the producer stride view.
-    padded = np.pad(values, ((0, 0), (0, 0), (1, 1), (1, 1)))
+    padded = np.empty((4, 32, 34, 34), dtype=object)
+    padded.fill(0)
+    padded[:, :, 1:33, 1:33] = values
     parts = [padded[:, channel, dy:dy + 32, dx:dx + 32]
              for channel in range(32) for dy in range(3) for dx in range(3)]
     return np.stack(parts, axis=-1)
@@ -312,8 +314,11 @@ def audit(directory, temporary):
         for part in range(3):
             for tile in range(8):
                 block = receiving[128 * part:128 * (part + 1), 128 * tile:128 * (tile + 1)]
-                block = np.pad(block, ((0, 128 - block.shape[0]), (0, 0)))
-                columns = [sorted(map(abs, column), reverse=True) for column in block.T.tolist()]
+                full_block = np.empty((128, 128), dtype=object)
+                full_block.fill(0)
+                full_block[:block.shape[0]] = block
+                block = full_block
+                columns = [sorted((abs(int(value)) for value in column), reverse=True) for column in block.T.tolist()]
                 prefixes = []
                 for column in columns:
                     prefix = [0]
@@ -371,7 +376,7 @@ def audit(directory, temporary):
                     for image in range(4):
                         for y, x in POSITIONS:
                             error = errors[bit_index][image, y, x, 128 * part:128 * (part + 1)]
-                            error = np.pad(error, (0, 128 - len(error)))
+                            error = [int(value) for value in error] + [0] * (128 - len(error))
                             # Explicit signed integer contraction; no producer
                             # matmul implementation is reused by this oracle.
                             vector = np.array([sum(int(error[k]) * int(block[k, j]) for k in range(128))
