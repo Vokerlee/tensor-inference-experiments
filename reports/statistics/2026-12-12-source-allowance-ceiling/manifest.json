@@ -1,0 +1,23 @@
+{
+  "capsule_bytes": 10490,
+  "capsule_sha256": "313151148fa189abad76d4aba7263fd602ce4f103e4adcea7f51e46e74ccb4ac",
+  "members": {
+    "audit.json": "8cc7517f2f11175b24500346aa75f53adb918957417177ceaae97cde5f011a22",
+    "case00.npz": "a18e742ef7bc69584e180e3c2411f3a14b792d9840619b26a03b0b2835d33b3e",
+    "case01.npz": "e5ed1e659683b25dfd5ac10fafd270f30aed1024426aa5565c384e1bcb1f3af7",
+    "case02.npz": "afbd4643da94514fd82b73816e42b109dd9f7497f6d45d31e868416732923dda",
+    "case03.npz": "46dc3bec11953dbd096b7ed996a4a2d85a941ccb55f0bf1c92c2d611573d7984",
+    "case04.npz": "d8a927c85b1db914fe8f06f1364f5656b5c52b8f1b72f3b6292afae3d37fd022",
+    "case05.npz": "5382ee3a42b7b2e8a29f14a6171bcd2d1368a534dfd72ec6748d2ceafc8b8637",
+    "case06.npz": "5c974f9deb6ba90dbb3dfbff3e014ca6c948e174d90d1d3298e4be3a83959a77",
+    "case07.npz": "bd3d573234b4977acb5f57a1f7bea037ca67b7459a98ef05742c37e8dd878498",
+    "report.json": "7ea431c261b59b214f1ec27e7b28fac69b3713bc9d892c5584db8418434cfd89"
+  },
+  "source_revision": "1802111497ff3a778afba7079e46f57f9706080a",
+  "report_sha256": "7ea431c261b59b214f1ec27e7b28fac69b3713bc9d892c5584db8418434cfd89",
+  "parent_capsules": {
+    "2026-12-12-observer-representations": "209bcfeb22582e8e3b169b57418dfcd0d5f1e65b64130a70e03a42888e704b84",
+    "2026-12-12-observer-source-exactness": "517c21fe2bca5f09fa594fce54e5af3fef2faca58aed482007ae6e5e0ef1e483"
+  },
+  "scope": "Optimistic admission ceiling for refinements of one deterministic term.\n\nSetting a real source-error allowance to zero is generally invalid. This\noffline monotone ceiling is not a deployable guard or an energy measurement.\nAll observation words, their radii, receiving bridges and contracts stay fixed.\n"
+}
