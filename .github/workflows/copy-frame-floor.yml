@@ -1,0 +1,114 @@
+name: Source-copy spectral floor
+run-name: Source-copy spectral floor at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/copy-frame-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: copy-frame-floor
+  cancel-in-progress: false
+
+jobs:
+  copy-frame-floor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out sparse immutable sources
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /requirements.txt
+            /.github/workflows/copy-frame-floor.yml
+            /scripts/copy_frame_floor.py
+            /scripts/probe_copy_frame_floor.py
+            /scripts/audit_copy_frame_floor.py
+            /scripts/bounded_remote_parameters.py
+            /scripts/full_operator_geometry.py
+            /scripts/full_operator_cases.json
+            /scripts/experiment_evidence.py
+            /scripts/array_evidence_audit.py
+            /scripts/research_log_capsule.py
+            /tests/test_copy_frame_floor.py
+            /deps/tensor-inference-engine
+
+      - name: Set up recorded Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Install only needed packages from owning pins
+        run: |
+          engine_revision="$(git ls-tree HEAD deps/tensor-inference-engine | awk '{print $3}')"
+          [[ "$engine_revision" =~ ^[0-9a-f]{40}$ ]]
+          curl --fail --location --retry 2 --max-time 60 \
+            "https://raw.githubusercontent.com/Vokerlee/tensor-inference-engine/$engine_revision/requirements.txt" \
+            --output "$RUNNER_TEMP/engine-requirements.txt"
+          awk '/^(iniconfig|packaging|pluggy|pygments|pytest)==/' \
+            "$RUNNER_TEMP/engine-requirements.txt" > "$RUNNER_TEMP/frame-requirements.txt"
+          awk '/^numpy==/' requirements.txt >> "$RUNNER_TEMP/frame-requirements.txt"
+          [[ "$(wc -l < "$RUNNER_TEMP/frame-requirements.txt")" -eq 6 ]]
+          python -m pip install --no-cache-dir --no-deps --only-binary=:all: \
+            --requirement "$RUNNER_TEMP/frame-requirements.txt"
+          python --version
+          python -m pip freeze
+          sha256sum "$RUNNER_TEMP/engine-requirements.txt" "$RUNNER_TEMP/frame-requirements.txt"
+
+      - name: Check analytical source-sharing anchors
+        run: |
+          ulimit -v 1048576
+          ulimit -t 240
+          /usr/bin/time -v timeout 300s python -m pytest -q -p no:cacheprovider \
+            tests/test_copy_frame_floor.py
+
+      - name: Evaluate frozen six-panel receiver
+        run: |
+          ulimit -v 1048576
+          ulimit -t 240
+          /usr/bin/time -v timeout 300s python scripts/probe_copy_frame_floor.py \
+            --output results/copy-frame-floor \
+            --transient-cache "$RUNNER_TEMP/copy-frame-parameters"
+
+      - name: Independently replay every subset and partition
+        run: |
+          ulimit -v 1048576
+          ulimit -t 240
+          /usr/bin/time -v timeout 300s python scripts/audit_copy_frame_floor.py \
+            --output results/copy-frame-floor \
+            --transient-cache "$RUNNER_TEMP/copy-frame-parameters"
+
+      - name: Record complete source identity
+        if: always()
+        run: |
+          git rev-parse HEAD
+          git status --porcelain
+          git ls-tree HEAD deps/tensor-inference-engine
+          sha256sum .github/workflows/copy-frame-floor.yml requirements.txt \
+            scripts/copy_frame_floor.py scripts/probe_copy_frame_floor.py \
+            scripts/audit_copy_frame_floor.py scripts/bounded_remote_parameters.py \
+            scripts/full_operator_geometry.py scripts/full_operator_cases.json \
+            scripts/experiment_evidence.py scripts/array_evidence_audit.py \
+            scripts/research_log_capsule.py tests/test_copy_frame_floor.py
+
+      - name: Preserve bounded evidence in log
+        if: always()
+        run: |
+          if [[ ! -f results/copy-frame-floor/report.json ]]; then exit 0; fi
+          python scripts/research_log_capsule.py results/copy-frame-floor
