@@ -646,5 +646,21 @@ jobs:
             scripts/audit_forward_pair_certificate.py tests/test_forward_pair_certificate.py
           ulimit -v 1048576
           ulimit -t 240
+          if [[ "$DIAGNOSTIC" == useful_product && -f results/full-operator-ci/report.json ]]; then
+            python - <<'PYCOMPRESS'
+          import gzip
+          from hashlib import sha256
+          import json
+          from pathlib import Path
+          source = Path("results/full-operator-ci/report.json")
+          raw = source.read_bytes()
+          payload = gzip.compress(raw, mtime=0)
+          target = source.with_suffix(".json.gz")
+          target.write_bytes(payload)
+          assert gzip.decompress(target.read_bytes()) == raw
+          print(json.dumps({"lossless_report_bytes": len(raw), "gzip_bytes": len(payload), "report_sha256": sha256(raw).hexdigest()}))
+          source.unlink()
+          PYCOMPRESS
+          fi
           /usr/bin/time -v timeout 300s python scripts/research_log_capsule.py \
             results/full-operator-ci
