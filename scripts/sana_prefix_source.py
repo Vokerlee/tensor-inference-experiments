@@ -114,6 +114,11 @@ def bf16_weights(directory):
 
 
 def windows(values):
-    padded = np.pad(values, ((0, 0), (0, 0), (1, 1), (1, 1)))
+    if values.dtype == object:
+        padded = np.empty((values.shape[0], values.shape[1], 34, 34), dtype=object)
+        padded.fill(0)  # Keep Python integers, including every padding zero.
+        padded[:, :, 1:-1, 1:-1] = values
+    else:
+        padded = np.pad(values, ((0, 0), (0, 0), (1, 1), (1, 1)))
     view = np.lib.stride_tricks.sliding_window_view(padded, (3, 3), axis=(2, 3))
     return view.transpose(0, 2, 3, 1, 4, 5).reshape(4, 32, 32, 288)

@@ -14,7 +14,7 @@ import numpy as np
 
 from experiment_evidence import save_report, source_provenance
 from prefix_pilot_arrays import (bound_three_norms, common_integer_grid, exact_residual_grid,
-                                 source_statistics, vector_record)
+                                 pad_integer_rows, source_statistics, vector_record)
 from receiving_prefix_envelope import exact_query, native_query, prepare, scaled_word
 from sana_prefix_source import (INPUT_PATH, INPUT_SHA, bf16_weights, fetch_weight_slice,
                                 inputs, quantize, windows)
@@ -68,8 +68,10 @@ def main():
         quantizer_exponents.append(scales)
         all_statistics.append(source_statistics(residuals[-1]))
     statistics = np.stack(all_statistics)
-    arrays = {name: np.empty((2, 2, 4, 32, 32, 3, 8), dtype=np.uint32)
+    arrays = {name: np.zeros((2, 2, 4, 32, 32, 3, 8), dtype=np.uint32)
               for name in ("phi", "three_norm", "step", "left")}
+    arrays["source_statistics"] = statistics
+    arrays["quantizer_exponents"] = np.stack(quantizer_exponents)
     ideal_checks = 0
     for context in range(2):
         receiving = w.copy()
@@ -79,7 +81,7 @@ def main():
         full_vectors = {}
         for part in range(3):
             chunk = receiving[128 * part:128 * (part + 1)]
-            chunk = np.pad(chunk, ((0, 128 - chunk.shape[0]), (0, 0)))
+            chunk = pad_integer_rows(chunk)
             for tile in range(8):
                 block = chunk[:, 128 * tile:128 * (tile + 1)]
                 profile = prepare(block.T.tolist(), exponent)
@@ -105,7 +107,7 @@ def main():
                     for image in range(4):
                         for y, x in POSITIONS:
                             error = integer_residuals[bit_index][image, y, x, 128 * part:128 * (part + 1)]
-                            error = np.pad(error, (0, 128 - len(error)))
+                            error = pad_integer_rows(error)
                             vector = error @ block
                             record = vector_record(vector, source_exponents[bit_index] + exponent)
                             report["spots"].append(dict(context=context, bits=(4, 8)[bit_index],
@@ -114,13 +116,17 @@ def main():
                             full_vectors[key] = full_vectors.get(key, 0) + vector
                 print(json.dumps(dict(context=context, Kpart=part, Ntile=tile,
                                       checked=ideal_checks)), flush=True)
+            # A failed later stage retains all fully processed preceding parts.
+            # Unprocessed zero-initialized slots are explicitly not evidence.
+            report["completed_bound_rows"] = ideal_checks
+            report["last_complete_part"] = [context, part]
+            np.savez_compressed(args.output / "arrays.npz", **arrays)
+            save_report(args.output / "report.json", report)
         for (bit_index, image, y, x, tile), vector in sorted(full_vectors.items()):
             report["full_reductions"].append(dict(context=context, bits=(4, 8)[bit_index],
                 image=image, y=y, x=x, tile=tile,
                 **vector_record(vector, source_exponents[bit_index] + exponent)))
         save_report(args.output / "report.json", report)
-    arrays["source_statistics"] = statistics
-    arrays["quantizer_exponents"] = np.stack(quantizer_exponents)
     np.savez_compressed(args.output / "arrays.npz", **arrays)
     report.update(status="complete", ideal_checks=ideal_checks,
                   source_exponents=source_exponents, weight_exponent=exponent,
