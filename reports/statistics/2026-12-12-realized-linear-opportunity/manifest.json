@@ -1,0 +1,54 @@
+{
+  "capsule_bytes": 3740069,
+  "capsule_sha256": "93ee372f74b7c58ea29f61522d301c056ed1284be2cb2887b82d6fd3d79e8696",
+  "members": {
+    "audit.json": "5d036cbe406b43a7a801386c9d2f6c3fd944eb983313ecc98fea5724e2a8575a",
+    "case00.npz": "dbf7b03c888149c9f1972369ee1c3ddf8592c90dc14d5a79c753fecb08013482",
+    "case01.npz": "9bded8de6a53d93904b8de2720bce5c49d348514996e56f65bfcba344ca9bffa",
+    "case02.npz": "d52d4b0d63f107e40c1106fdc24108d12bd0924bd149b7532ea4c58f51f23630",
+    "case03.npz": "dbab28930e9771d2be4283aaa0c75b1cd9b8d88989d31fd18bb06634c3834c9b",
+    "case04.npz": "46c7570e5fa27d131b7367fce1de47f0a8485d4324776047c2390424360a2a24",
+    "case05.npz": "1a0b0cdb0635acb60d03831b416a45b22766d3f98ad19632fa8b762383cb1f0c",
+    "case06.npz": "c29de9988254735b5c51cac083eb56fcc511992de1fa9587c40a3646a40a8524",
+    "case07.npz": "31fc83a1e323f90c3e72e7cd3c7f82b3d21f86fb6f11f6e2be2576bba98c0bd6",
+    "report.json": "7cb71c4e18c0493f21d0fec5d014bc30a828dccfefc997fe74124ac50b6841fa"
+  },
+  "source_revision": "10aa1ee56bc2ae22e5e455a8c972b532ccc42505",
+  "report_sha256": "7cb71c4e18c0493f21d0fec5d014bc30a828dccfefc997fe74124ac50b6841fa",
+  "parents": {
+    "2026-12-11-full-output-inputs": "a299aaf859d1815cb171db6e3f75cf2ef9929805d1cd0ed5e66b55644fddd3a5",
+    "2026-12-12-native-generic-gate": "065f0cf9aa94b87f6ebf655c9f8353b9e11c236c55b901aaf5e4921ead530c07"
+  },
+  "earlier_producer_case_arrays_identical": {
+    "case00.npz": true,
+    "case01.npz": true,
+    "case02.npz": true,
+    "case03.npz": true,
+    "case04.npz": true,
+    "case05.npz": true,
+    "case06.npz": true,
+    "case07.npz": true
+  },
+  "attempts": [
+    {
+      "run": 48917028531,
+      "job": 150446463405,
+      "source": "a7ed627ffa9dec6c0fa8eff17831778512940b4a",
+      "result": "test import failure; no weights or producer"
+    },
+    {
+      "run": 48917146701,
+      "job": 150446864558,
+      "source": "09f0a0f208c6b8bca186c4268f6bafe96f45eb33",
+      "result": "complete unchanged producer; auditor CLI failure",
+      "capsule_sha256": "2cf924e185df590a3c86fba2523257f8c794acd4202c84865c2cc7050727938b",
+      "capsule_bytes": 3739654
+    },
+    {
+      "run": 48917397109,
+      "job": 150447722882,
+      "source": "10aa1ee56bc2ae22e5e455a8c972b532ccc42505",
+      "result": "all tests, producer and independent replay passed"
+    }
+  ]
+}
