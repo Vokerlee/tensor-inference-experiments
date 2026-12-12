@@ -160,14 +160,20 @@ def audit(directory, temporary):
             "fixed pilot geometry changed")
     require(report["source_input"] == dict(path=INPUT, sha256=INPUT_SHA, after_scaling=True,
                                            rescaling_applied=False), "source semantics changed")
+    require(report["controller"] == dict(prior_state=1.0, previous_mode=0, lower=0.5, upper=2.0,
+                                         update="Q16(RN32(RN32(s/2)+RN32(A/2)))"),
+            "isolated controller fixture changed")
     for name, expected in report["provenance"]["source_sha256"].items():
         require(Path(name).name == name and sha256((ROOT / "scripts" / name).read_bytes()).hexdigest()
                 == expected, "executed source changed")
     left, right, slice_hash = source_operands(temporary)
     weight = report["weight_source"]
     require(weight["selected_sha256"] == slice_hash and weight["selected_bytes"] == 1179648
+            and weight["repository"] == "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers"
+            and weight["filename"] == "vae/diffusion_pytorch_model.safetensors"
             and weight["revision"] == "aa76e7f4f4928f378716b6716a2130fba3caf5b1"
             and weight["tensor"] == "decoder.conv_in.weight"
+            and weight["full_file_sha_from_lfs_metadata"] == "dfd991d1b54ffabf22745c5885589d8f2a7bc59930d95d92bd741c4fc64454bb"
             and weight["full_file_bytes"] == 1249044836
             and not weight["full_file_bytes_verified"], "weight provenance changed")
     base = load(directory, report["base"])
@@ -186,12 +192,14 @@ def audit(directory, temporary):
     require(words(base["right_norm"]).tolist() == right_norm
             and words(base["left_norm"]).tolist() == left_norm, "norm preparation changed")
     allowances = {name: words(base[name]) for name in BOUND_NAMES}
+    zero_products = 0
     for image_row, lhs in enumerate(left):
         weighted = [oracle.upper_product(coefficient, oracle.upper_tree(
             oracle.upper_product(a & 0x7FFFFFFF, b) for a, b in zip(lhs, panel, strict=True)))
             for panel in beta]
         for column, rhs in enumerate(right):
             h, c, products = oracle.native_dot(lhs, rhs)
+            zero_products += sum((word & 0x7FFFFFFF) == 0 for word in products)
             require((int(reference[image_row, column]), int(candidate[image_row, column])) == (h, c),
                     "native reduction graph changed")
             l2 = oracle.upper_product(coefficient, oracle.upper_product(left_norm[image_row], right_norm[column]))
@@ -203,6 +211,24 @@ def audit(directory, temporary):
                 require(int(allowances[name][image_row, column]) == value, "native source allowance changed")
                 require(oracle.units(value) >= difference, "realized reference discrepancy exceeds allowance")
         print(json.dumps(dict(audited_row=image_row, columns=1024)), flush=True)
+    require(report["arithmetic"] == dict(products_each=16 * 384 * 1024,
+            product_zero_each=zero_products, reference_additions=16 * 1024 * 387,
+            candidate_additions=16 * 1024 * 399, reference_depth=131, candidate_depth=39,
+            fused=False), "native graph counts changed")
+    work = dict(weight_max_comparisons=384 * 8 * 127,
+        weight_norm_squares=384 * 1024, weight_norm_tree_additions=511 * 1024,
+        weight_norm_roots=1024, prepared_beta_values=384 * 8,
+        prepared_column_norm_values=1024, prepared_payload_bytes=(384 * 8 + 1024 + 1) * 4,
+        weighted_live_products=16 * 384 * 8, weighted_live_tree_additions=16 * 511 * 8,
+        live_row_norm_squares=16 * 384, live_row_norm_tree_additions=16 * 511,
+        live_row_norm_roots=16, cauchy_live_norm_products=16 * 1024,
+        weighted_coefficient_products=16 * 8, cauchy_coefficient_products=16 * 1024,
+        diagnostic_coefficient_products=16 * 1024, combined_minimum_queries=16 * 1024,
+        diagnostic_absolute_products=16 * 384 * 1024,
+        diagnostic_tree_additions=16 * 511 * 1024)
+    require(set(report["summary_work"]) == set(work) | {"notes"}
+            and all(report["summary_work"][key] == value for key, value in work.items()),
+            "prepared/live scalar accounting changed")
     truth_axes = {(row["bits"], row["panel"]) for row in report["truths"]}
     gate_axes = {(row["bound"], row["bits"], row["panel"]) for row in report["gates"]}
     require(len(report["truths"]) == 16 and truth_axes == {(b, n) for b in (4, 8) for n in range(8)},
@@ -238,6 +264,8 @@ def audit(directory, temporary):
                 require(truth["reference_state"][row] == truth["candidate_state"][row]
                         and truth["reference_mode"][row] == truth["candidate_mode"][row],
                         "false complete controller certificate")
+    require(len(report["summary"]) == 8 and {(row["bound"], row["bits"]) for row in report["summary"]}
+            == {(name, bits) for name in BOUND_NAMES for bits in (4, 8)}, "summary groups omitted")
     for row in report["summary"]:
         selected = [record for record in report["gates"] if
                     record["bound"] == row["bound"] and record["bits"] == row["bits"]]
