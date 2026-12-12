@@ -20,7 +20,7 @@ from bounded_remote_parameters import cached_tensor, download_cases
 from experiment_evidence import save_report, source_provenance
 from full_operator_geometry import reconstruct_w8
 from useful_product_geometry import nearest_code
-from useful_product_output import coefficients, dot_range, output_sse
+from useful_product_output import aggregate_record, coefficients, dot_range, output_sse
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -166,10 +166,14 @@ def main():
         print(json.dumps({"case": case["index"], "readouts": [{key: value for key, value in r.items() if key != "rows"} for r in case["readouts"]]}), flush=True)
     assert count == 1056
     report.update(status="complete", row_bit_cases=count,
-                  families={family: {bits: {name: str(value) for name, value in totals.items()} for bits, totals in entries.items()}
-                            for family, entries in families.items()})
+                  aggregate_encoding="signed numerator hex / positive denominator hex",
+                  families={family: {bits: {name: aggregate_record(value) for name, value in totals.items()} for bits, totals in entries.items()}
+                            for family, entries in families.items()},
+                  descriptive_sse_over_affine={family: {bits: {name: float(value / totals["affine"]) if totals["affine"] else None
+                                                               for name, value in totals.items()} for bits, totals in entries.items()}
+                                               for family, entries in families.items()})
     save_report(args.output / "report.json", report)
-    print(json.dumps(dict(families=report["families"])), flush=True)
+    print(json.dumps(dict(descriptive_sse_over_affine=report["descriptive_sse_over_affine"])), flush=True)
     for _, archive in opened.values():
         archive.close()
 
