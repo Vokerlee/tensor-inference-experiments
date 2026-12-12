@@ -1,0 +1,101 @@
+name: Prepared norm-bank fairness
+run-name: Prepared norm-bank fairness at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/norm-bank-fairness-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: norm-bank-fairness
+  cancel-in-progress: false
+
+jobs:
+  norm-bank-fairness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out source and the existing small evidence capsule
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /requirements.txt
+            /.github/workflows/norm-bank-fairness.yml
+            /scripts/norm_bank_fairness.py
+            /scripts/probe_norm_bank_fairness.py
+            /scripts/audit_norm_bank_fairness.py
+            /scripts/norm_summary_native.py
+            /scripts/prefix_pilot_arrays.py
+            /scripts/audit_receiving_prefix_envelope.py
+            /scripts/experiment_evidence.py
+            /scripts/array_evidence_audit.py
+            /scripts/research_log_capsule.py
+            /tests/test_norm_bank_fairness.py
+            /reports/statistics/2026-12-12-receiving-prefix-envelope/evidence.zip
+
+      - name: Set up the recorded Python version
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Install only the owning NumPy pin
+        run: |
+          awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/norm-bank-requirements.txt"
+          [[ "$(wc -l < "$RUNNER_TEMP/norm-bank-requirements.txt")" -eq 1 ]]
+          python -m pip install --no-cache-dir --no-deps --only-binary=:all: \
+            --requirement "$RUNNER_TEMP/norm-bank-requirements.txt"
+          python --version
+          python -m pip freeze
+          sha256sum "$RUNNER_TEMP/norm-bank-requirements.txt"
+
+      - name: Verify grouping, source budgets, zero and overflow controls
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python -m unittest discover \
+            -s tests -p test_norm_bank_fairness.py -v
+
+      - name: Compare every existing case without models or receiving products
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 200s python scripts/probe_norm_bank_fairness.py \
+            --output results/norm-bank-fairness
+
+      - name: Independently regenerate all words and descriptive results
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 200s python scripts/audit_norm_bank_fairness.py \
+            results/norm-bank-fairness
+
+      - name: Preserve the complete small report in the job log
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/norm_bank_fairness.py scripts/probe_norm_bank_fairness.py \
+            scripts/audit_norm_bank_fairness.py scripts/norm_summary_native.py \
+            scripts/prefix_pilot_arrays.py scripts/audit_receiving_prefix_envelope.py \
+            scripts/experiment_evidence.py scripts/array_evidence_audit.py \
+            scripts/research_log_capsule.py tests/test_norm_bank_fairness.py \
+            .github/workflows/norm-bank-fairness.yml
+          if [[ -f results/norm-bank-fairness/report.json ]]; then
+            python scripts/research_log_capsule.py results/norm-bank-fairness
+          fi
