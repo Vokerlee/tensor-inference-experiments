@@ -37,3 +37,5 @@ def test_invalid_domains_are_rejected():
         evaluate({'s':[[0,0,0]]},[[0,0,0]],[0],[1],['1/2'])
     with pytest.raises(ValueError):
         evaluate({'s':[[-1,0,0],[0,0,0]]},[[0,0,0],[0,0,0]],[0,1],[1,1],['1/2'])
+    with pytest.raises(ValueError):
+        evaluate({'s':[[0,0,0],[0,0,0]]},[[0,0,0],[0,0,0]],[0,1],[1,1],['-1/2'])
