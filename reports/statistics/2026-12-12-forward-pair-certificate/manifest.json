@@ -1,0 +1,23 @@
+{
+  "capsule_bytes": 222706,
+  "capsule_sha256": "495c0271ca022b033f0cd7bd437156e79ff5c3ae3e69ef77f1f436d94f69776b",
+  "members": {
+    "audit.json": "cb2666f4a7ff163b41bccab20635102b177e636c1dd453b2f76d034398a74437",
+    "report.json": "5dc538d500d9d83269e8fb577ba8cc566c5b73ca20c3e314287e8597f6781d83"
+  },
+  "source_revision": "a51ca1c09d4dd0d89b29b6a977051019096811f0",
+  "job": 150546103983,
+  "parents": {
+    "2026-12-11-full-output-inputs": "a299aaf859d1815cb171db6e3f75cf2ef9929805d1cd0ed5e66b55644fddd3a5",
+    "2026-12-12-coupled-ingress-opportunity": "6988af6524c80457c99f8dc2c5d55338ac7ffd95fb8ed82e608fffcaedaaf5c0",
+    "2026-12-11-full-output-opportunity": "1db07c365e8271a5b3dd93cb0b253b82e29b4a2dab35b1643775e6f04cf52182"
+  },
+  "first_attempt": {
+    "run": 48947062986,
+    "job": 150545288649,
+    "source": "3512e5b71f96895472b4221f12573e9b78c5497c",
+    "capsule_sha256": "d0219f7bb9faebbbe32d38810d468d31719f8d0019ab5d27e0d3dc1a679b6109",
+    "failure": "Auditor byte identity lost negative zero; numerical producer completed",
+    "all_numerical_values_unchanged_after_fix": true
+  }
+}
