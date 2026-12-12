@@ -2,6 +2,7 @@
 
 import argparse
 from fractions import Fraction as F
+from functools import cache
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -20,6 +21,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
+@cache
 def power(exponent):
     return F(2) ** exponent
 
