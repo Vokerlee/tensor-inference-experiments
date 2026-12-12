@@ -74,7 +74,7 @@ def evaluate(source, codes, u, v, groups, activation='identity'):
         group_statistics=[dict(mean=sum(residual[i] for i in group) / len(group),
                                minimum=min(residual[i] for i in group), maximum=max(residual[i] for i in group))
                           for group in groups],
-        projected=[projected_u, projected_v], receiving_error_intervals=[error_u, error_v],
+        projected=[projected_u, projected_v], receiving_error_center_radius=[error_u, error_v],
         reference_projections=[reference_u, reference_v], reference_interval=reference_interval,
         candidate=candidate, corrected=corrected, mean_only=mean_only, separate_projection=separate,
         reference=reference, squared_error=squared)
