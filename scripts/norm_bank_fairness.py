@@ -12,7 +12,10 @@ from prefix_pilot_arrays import upper_words
 
 
 def prepare_bank(norm_words):
-    norms = np.asarray(norm_words, dtype=np.uint32)
+    raw = np.asarray(norm_words)
+    if raw.dtype.kind not in "iu" or np.any(raw < 0) or np.any(raw >= INF):
+        raise ValueError("finite positive FP32 words must be provided as integers")
+    norms = raw.astype(np.uint32)
     if norms.ndim != 2 or norms.shape[0] < 1 or norms.shape[1] != 3:
         raise ValueError("a nonempty three-coordinate receiving norm bank is required")
     columns = norms.tolist()
