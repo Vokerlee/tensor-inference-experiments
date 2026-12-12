@@ -1,0 +1,25 @@
+{
+  "capsule_bytes": 211662,
+  "capsule_sha256": "517c21fe2bca5f09fa594fce54e5af3fef2faca58aed482007ae6e5e0ef1e483",
+  "members": {
+    "audit.json": "316691077e237fbee9238a520c2d097fe3121e8e6a9e9f40aba8b09542fd59a1",
+    "case00.npz": "d6a9fd04847398b923ed86805cb1493f0d1acc15b2a60f85d7f2a8d0204ef3d6",
+    "case01.npz": "107082aeefe6c708b9ea76b556d4e461eb00bf8054b29a39549f747597c1a332",
+    "case02.npz": "5ba60f583129a390f2590e06928c6e15ed3b42813a2a1546700892593a96658f",
+    "case03.npz": "43ed6889310f4d3c4f1a33240b7e9e63e2d0d10c4c819f51113563d40cf482d8",
+    "case04.npz": "4ea8eb6f5a2b752a75a0b47a9979975d8d3f2b53b90e2a28f68034783f6cf015",
+    "case05.npz": "0067823b46e110b93642d6ae642758bc54b94c6361a2ffccdf3d09a8bd0aa66f",
+    "case06.npz": "a44694ce894e319ba2a49624b10df39651405f86ad9eee3765e0ddfb5f5e47f6",
+    "case07.npz": "6be0c62cd9955cf95c3445decc89832af73c4de14bce77962b2f651701ab0961",
+    "finite.npz": "303324375c0befc644d8febb65f084778fd300d912d72601cea022fc9f95eb89",
+    "report.json": "9ff3d5b7fda4f6abd121b06f62dae83d064a4c01c49cc7279a717b0f3cb6b5be"
+  },
+  "source_revision": "65351dc5719b00310e91a2909fdd4a148bc3a7c6",
+  "report_sha256": "9ff3d5b7fda4f6abd121b06f62dae83d064a4c01c49cc7279a717b0f3cb6b5be",
+  "parent_capsules": {
+    "2026-12-11-full-output-inputs": "a299aaf859d1815cb171db6e3f75cf2ef9929805d1cd0ed5e66b55644fddd3a5",
+    "2026-12-12-native-generic-gate": "065f0cf9aa94b87f6ebf655c9f8353b9e11c236c55b901aaf5e4921ead530c07",
+    "2026-12-12-observer-representations": "209bcfeb22582e8e3b169b57418dfcd0d5f1e65b64130a70e03a42888e704b84"
+  },
+  "scope": "Parameterless BF16 grid-count gate on unchanged observer evidence.\n\nNo weights, model execution, new signs, ranks or fitted tolerances. The old\nsource encoding remains paid; proposed fused reads are a separate scenario.\n"
+}
