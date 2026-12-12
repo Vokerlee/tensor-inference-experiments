@@ -25,7 +25,7 @@ def bf16(values):
         raise ValueError("BF16 conversion overflow outside declared boundary")
     # This boundary has numeric zero semantics; consumers inspecting zero
     # signs are explicitly outside its contract.
-    return np.where(result == 0, np.float32(0), result)
+    return np.where(result == 0, np.float32(0), result).reshape(values.shape)
 
 
 def pot_headers(maximum, bits):
