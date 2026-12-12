@@ -34,10 +34,16 @@ def reference_columns(name):
     return columns
 
 
+@cache
 def reference_receiver(name):
     columns = reference_columns(name)
     sorted_columns = [sorted(map(abs, column), reverse=True) for column in columns]
-    prefixes = [[sum(column[:rank], F(0)) for rank in range(129)] for column in sorted_columns]
+    prefixes = []
+    for column in sorted_columns:
+        prefix = [F(0)]
+        for value in column:
+            prefix.append(prefix[-1] + value)
+        prefixes.append(prefix)
     f = [max(prefix[rank] for prefix in prefixes) for rank in range(129)]
     v = [max(column[rank] for column in sorted_columns) if rank < 128 else F(0) for rank in range(129)]
     ranks = [1, 2, 4, 8, 16, 32, 64, 128]
