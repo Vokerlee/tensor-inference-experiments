@@ -1,0 +1,104 @@
+name: Complete numerical boundary pilot
+run-name: Complete numerical boundary pilot at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/semantic-joins-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: semantic-joins
+  cancel-in-progress: false
+
+jobs:
+  semantic-joins:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only the bounded source and existing input archive
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /requirements.txt
+            /.github/workflows/semantic-joins.yml
+            /scripts/native_join_arithmetic.py
+            /scripts/semantic_join_certificates.py
+            /scripts/semantic_join_oracle.py
+            /scripts/probe_semantic_joins.py
+            /scripts/audit_semantic_joins.py
+            /scripts/sana_prefix_source.py
+            /scripts/bf16_observation_contract.py
+            /scripts/experiment_evidence.py
+            /scripts/array_evidence_audit.py
+            /scripts/research_log_capsule.py
+            /tests/test_semantic_joins.py
+            /reports/statistics/2026-12-01-shared-source-adaptive/decoder-inputs-holdout-20261123/inputs.npz
+
+      - name: Set up the recorded Python version
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Install only the owning NumPy pin
+        run: |
+          awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/semantic-joins-requirements.txt"
+          [[ "$(wc -l < "$RUNNER_TEMP/semantic-joins-requirements.txt")" -eq 1 ]]
+          python -m pip install --no-cache-dir --no-deps --only-binary=:all: \
+            --requirement "$RUNNER_TEMP/semantic-joins-requirements.txt"
+          python --version
+          python -m pip freeze
+          sha256sum "$RUNNER_TEMP/semantic-joins-requirements.txt"
+
+      - name: Check native boundaries and deliberately corrupted certificates
+        run: |
+          ulimit -v 524288
+          ulimit -t 60
+          /usr/bin/time -v timeout 75s python -m unittest discover \
+            -s tests -p test_semantic_joins.py -v
+
+      - name: Preserve every fixed panel using only the pinned tensor slice
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python scripts/probe_semantic_joins.py \
+            --output results/semantic-joins \
+            --temporary "$RUNNER_TEMP/semantic-joins-source"
+
+      - name: Independently replay every native graph and complete boundary effect
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 200s python scripts/audit_semantic_joins.py \
+            results/semantic-joins \
+            --temporary "$RUNNER_TEMP/semantic-joins-source"
+
+      - name: Preserve complete evidence and failures without weights or artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/native_join_arithmetic.py scripts/semantic_join_certificates.py \
+            scripts/semantic_join_oracle.py scripts/probe_semantic_joins.py \
+            scripts/audit_semantic_joins.py scripts/sana_prefix_source.py \
+            scripts/bf16_observation_contract.py scripts/experiment_evidence.py \
+            scripts/array_evidence_audit.py scripts/research_log_capsule.py \
+            tests/test_semantic_joins.py .github/workflows/semantic-joins.yml
+          if [[ -f results/semantic-joins/report.json ]]; then
+            python scripts/research_log_capsule.py results/semantic-joins
+          fi
