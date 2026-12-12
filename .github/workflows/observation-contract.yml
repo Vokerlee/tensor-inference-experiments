@@ -1,0 +1,93 @@
+name: Archived observation contract check
+run-name: Archived observation contract check at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/observation-contract-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: observation-contract
+  cancel-in-progress: false
+
+jobs:
+  observation-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out source and only the existing small operator capsules
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /requirements.txt
+            /.github/workflows/observation-contract.yml
+            /scripts/bf16_observation_contract.py
+            /scripts/probe_observation_contract.py
+            /scripts/audit_observation_contract.py
+            /scripts/experiment_evidence.py
+            /scripts/array_evidence_audit.py
+            /scripts/research_log_capsule.py
+            /tests/test_observation_contract.py
+            /reports/statistics/2026-11-24-selective-reference/evidence.json
+            /reports/statistics/2026-11-24-selective-reference/selective-operators-*/*-audit.npz
+
+      - name: Set up the recorded Python version
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Install only the owning NumPy pin
+        run: |
+          awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/observation-requirements.txt"
+          [[ "$(wc -l < "$RUNNER_TEMP/observation-requirements.txt")" -eq 1 ]]
+          python -m pip install --no-cache-dir --no-deps --only-binary=:all: \
+            --requirement "$RUNNER_TEMP/observation-requirements.txt"
+          python --version
+          python -m pip freeze
+          sha256sum "$RUNNER_TEMP/observation-requirements.txt"
+
+      - name: Check analytical boundaries and reject corrupt evidence
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python -m unittest discover \
+            -s tests -p test_observation_contract.py -v
+
+      - name: Preserve every operator and output panel
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python scripts/probe_observation_contract.py \
+            --output results/observation-contract
+
+      - name: Replay every bound with independent exact dyadic arithmetic
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 200s python scripts/audit_observation_contract.py \
+            results/observation-contract
+
+      - name: Retain the complete small report in the job log
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/bf16_observation_contract.py scripts/probe_observation_contract.py \
+            scripts/audit_observation_contract.py tests/test_observation_contract.py \
+            .github/workflows/observation-contract.yml
+          python scripts/research_log_capsule.py results/observation-contract
