@@ -721,7 +721,7 @@ jobs:
             scripts/audit_forward_pair_certificate.py tests/test_forward_pair_certificate.py
           ulimit -v 1048576
           ulimit -t 240
-          if [[ ( "$DIAGNOSTIC" == useful_product || "$DIAGNOSTIC" == useful_output ) && -f results/full-operator-ci/report.json ]]; then
+          if [[ ( "$DIAGNOSTIC" == rounding_copies || "$DIAGNOSTIC" == useful_product || "$DIAGNOSTIC" == useful_output ) && -f results/full-operator-ci/report.json ]]; then
             python - <<'PYCOMPRESS'
           import gzip
           from hashlib import sha256
