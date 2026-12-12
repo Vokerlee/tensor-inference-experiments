@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "run": 48970598798,
+  "job": 150620281946,
+  "source": "bcec988c3397d9f6e6dabd6822442b9e50810c85",
+  "source_tag": "research/rounding-copies-source-20261212",
+  "capsule": {
+    "bytes": 377639,
+    "sha256": "976805d2911d39b20aecbb3b550a83d433a666bba5c388020101dc39588d0638",
+    "members": 2
+  },
+  "source_sha256": {
+    "scripts/rounding_copy_oracle.py": "351f3d0a6e76a17e76b5e5513fcb6c55d28c8dd3d4efc6d3bee9b89b275c6567",
+    "scripts/probe_rounding_copy_oracle.py": "9f4ff97704ce16911964f134325a2615a26ff10c470b0ae96d0e5eb583fb8213",
+    "scripts/audit_rounding_copy_oracle.py": "a485f469a6213cbb0a655b16a77c94501400bcb43b5f61774e800f86f1a0ddb5",
+    "tests/test_rounding_copy_oracle.py": "8f7cdcada1db58d6f50a4798833fbc37a66941da583e6c887f65420d79f02ec4",
+    "tests/test_audit_rounding_copy_oracle.py": "3a98e89bfd8d78e8f3a6b065d929337b22be71b633399e3af7f9555f7e388ac4",
+    ".github/workflows/full-operator-geometry.yml": "ce557d061c242c3528f2cea3e3edea4f0e4da9f13c0c29dd1a683ab858c74a6a",
+    "scripts/experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "scripts/array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+  },
+  "failures": [
+    {
+      "source": "655e0cfe6eceb472e9ce7a7b8182411bcf92e7a8",
+      "run": 48970261582,
+      "job": 150619234441,
+      "status": "failure",
+      "reason": "test collection import path",
+      "log": "rounding-copies-attempt1-20261212.log",
+      "archive": "attempt-1.log.gz",
+      "raw_bytes": 69936,
+      "raw_sha256": "9209e0b2cb9076effd555506b5004856844aa597601c2e526f720e8efab1c705"
+    },
+    {
+      "source": "e3e821265c77c3030115a3e8cd35fa1ca84e32f1",
+      "run": 48970391834,
+      "job": 150619627233,
+      "status": "failure",
+      "reason": "numerical steps passed; raw report exceeds capsule cap",
+      "log": "rounding-copies-attempt2-20261212.log",
+      "archive": "attempt-2.log.gz",
+      "raw_bytes": 150045,
+      "raw_sha256": "318f7829e6708e2cf4f6c134dad08e54cbc0228f8766db6535ea517bc2de50be"
+    }
+  ],
+  "tests": 6,
+  "source_row_bit_cases": 4566,
+  "operator_bit_cases": 24,
+  "input_npz_bytes": 11966955,
+  "archive_files": {
+    "attempt-2.log.gz": {
+      "bytes": 33887,
+      "sha256": "9a52f34c87577cb2435986a8a6d802012a6fba7b0c4f66e32ae720f399870e82"
+    },
+    "attempt-1.log.gz": {
+      "bytes": 13504,
+      "sha256": "ad900869769670aadd5aaf51ec6ba0eb4a070263937e4a525747cb1df8ec59a3"
+    },
+    "hosted-log.json.gz": {
+      "bytes": 52436,
+      "sha256": "0968172ccbdeb16097fcbcb3500b590df701789d7ae64768dbd7989c272b555f"
+    },
+    "evidence.zip": {
+      "bytes": 377639,
+      "sha256": "976805d2911d39b20aecbb3b550a83d433a666bba5c388020101dc39588d0638"
+    }
+  },
+  "scope": "All corrected archived row/panel scores; offline finite candidate bank, not new neural execution",
+  "local_numerical_execution": false,
+  "new_models_or_parameters": 0,
+  "new_receiving_products": 0
+}
