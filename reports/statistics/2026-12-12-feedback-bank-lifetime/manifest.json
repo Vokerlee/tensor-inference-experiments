@@ -1,0 +1,25 @@
+{
+  "capsule_bytes": 57267,
+  "capsule_sha256": "7ac80490711482ecf0c2634854b348ba595c9214ed872d7e446de27b9b23135c",
+  "members": {
+    "audit.json": "1079c779a9e86f14b64336d842849c6e84e904585502ccc5aeaf2d189bf88f13",
+    "case00.npz": "8a970bee5f1a029003672aca18e7498318504d47e8448c822c3f6d29e66b9ed4",
+    "case01.npz": "c8672909feb5ded0dd4fbae974c856ce8ddc0c3189d9015bcc62b6b832b2fb35",
+    "case02.npz": "b3e136f165c47dd67cbd4962dc083845ab4521a4817ac0a3307a63bb09d46ac7",
+    "case03.npz": "5fee650a7e1f320b2f4f3aa708f09b7c96af2df1cb46faf6bafcdce1967e4c49",
+    "case04.npz": "1a23057981e82d7666b9aff6624dc6980517612f2ea112658f50524b6b69c1d8",
+    "case05.npz": "ae9d080888f0a6ed915384c25e2327fce8dc6e796b4a9ff105b905eed8b66777",
+    "case06.npz": "231b209852646385fe2cd392de602abb2a97613666e2be73f525ae651b073a60",
+    "case07.npz": "f06904a8a0806dfa6691f28d2219a403113cd8b8a1d4875ce37ee2e933de455b",
+    "report.json": "b7b74160f83730ffe90e9d0a99de32e1033c7717eedc6259dc1177f46ab1c76a"
+  },
+  "source_revision": "bd1cfa3d9dcfdb65263c7a80c238694424b5d29e",
+  "report_sha256": "b7b74160f83730ffe90e9d0a99de32e1033c7717eedc6259dc1177f46ab1c76a",
+  "parent_capsules": {
+    "2026-12-11-exact-residual-observation": "845b9663db8fb4a3c2ab1d4ebeb399204176d51d66ef64b8eeb7f2a3ddedef2e",
+    "2026-12-12-native-generic-gate": "065f0cf9aa94b87f6ebf655c9f8353b9e11c236c55b901aaf5e4921ead530c07",
+    "2026-12-12-observer-representations": "209bcfeb22582e8e3b169b57418dfcd0d5f1e65b64130a70e03a42888e704b84",
+    "2026-12-12-observer-source-exactness": "517c21fe2bca5f09fa594fce54e5af3fef2faca58aed482007ae6e5e0ef1e483"
+  },
+  "scope": "Finite feedback premises and matched-risk saved-group eligibility.\n\nConditional array-work scenarios are not temporal traces or total policy costs.\nNo new weights, sources, random banks or receiving GEMMs are needed.\n"
+}
