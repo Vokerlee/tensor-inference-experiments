@@ -1,0 +1,94 @@
+name: Exact norm-summary loss and grouping
+run-name: Exact norm-summary loss and grouping at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/norm-summary-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: norm-summary
+  cancel-in-progress: false
+
+jobs:
+  norm-summary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the fixed source protocol
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /requirements.txt
+            /.github/workflows/norm-summary.yml
+            /scripts/norm_summary_bounds.py
+            /scripts/probe_norm_summary.py
+            /scripts/audit_norm_summary.py
+            /scripts/experiment_evidence.py
+            /scripts/array_evidence_audit.py
+            /scripts/research_log_capsule.py
+            /tests/test_norm_summary.py
+
+      - name: Set up the recorded Python version
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Install only the owning NumPy pin
+        run: |
+          awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/observation-requirements.txt"
+          [[ "$(wc -l < "$RUNNER_TEMP/observation-requirements.txt")" -eq 1 ]]
+          python -m pip install --no-cache-dir --no-deps --only-binary=:all: \
+            --requirement "$RUNNER_TEMP/observation-requirements.txt"
+          python --version
+          python -m pip freeze
+          sha256sum "$RUNNER_TEMP/observation-requirements.txt"
+
+      - name: Check analytical boundaries and reject corrupt evidence
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python -m unittest discover \
+            -s tests -p test_norm_summary.py -v
+
+      - name: Preserve all fixed grid, collision and bank cases
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python scripts/probe_norm_summary.py \
+            --output results/norm-summary
+
+      - name: Replay every norm and descriptor with an independent oracle
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 200s python scripts/audit_norm_summary.py \
+            results/norm-summary
+
+      - name: Retain the complete small report in the job log
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/norm_summary_bounds.py scripts/probe_norm_summary.py \
+            scripts/audit_norm_summary.py tests/test_norm_summary.py \
+            .github/workflows/norm-summary.yml
+          if [[ -f results/norm-summary/report.json ]]; then
+            python scripts/research_log_capsule.py results/norm-summary
+          fi
