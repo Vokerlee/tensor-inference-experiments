@@ -23,6 +23,7 @@ on:
       - ci/native-generic-validation-*
       - ci/low-observer-validation-*
       - ci/finite-dither-validation-*
+      - ci/useful-product-validation-*
       - ci/forward-pair-validation-*
       - ci/sparse-caps-validation-*
       - ci/sparse-correlation-validation-*
@@ -74,6 +75,7 @@ on:
           - native_generic
           - low_observer
           - finite_dither
+          - useful_product
           - forward_pair
           - sparse_caps
           - sparse_correlation
@@ -108,7 +110,7 @@ jobs:
     timeout-minutes: 12
     env:
       SOURCE_REVISION: ${{ inputs.source_revision || github.sha }}
-      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/forward-pair-validation-') && 'forward_pair' || startsWith(github.ref_name, 'ci/sparse-caps-validation-') && 'sparse_caps' || startsWith(github.ref_name, 'ci/sparse-correlation-validation-') && 'sparse_correlation' || startsWith(github.ref_name, 'ci/random-observer-validation-') && 'random_observer' || startsWith(github.ref_name, 'ci/intrinsic-grs-validation-') && 'intrinsic_roundoff' || startsWith(github.ref_name, 'ci/consumer-groups-validation-') && 'consumer_groups' || startsWith(github.ref_name, 'ci/empirical-frontier-validation-') && 'empirical_frontier' || startsWith(github.ref_name, 'ci/empirical-transfer-validation-') && 'empirical_transfer' || startsWith(github.ref_name, 'ci/projection-rank-validation-') && 'projection_rank' || startsWith(github.ref_name, 'ci/pairing-hybrid-validation-') && 'pairing_hybrid' || startsWith(github.ref_name, 'ci/pairing-floor-validation-') && 'pairing_floor' || startsWith(github.ref_name, 'ci/coupled-ingress-validation-') && 'coupled_ingress' || startsWith(github.ref_name, 'ci/realized-linear-validation-') && 'realized_linear' || startsWith(github.ref_name, 'ci/realized-projection-validation-') && 'realized_projection' || startsWith(github.ref_name, 'ci/deterministic-bias-validation-') && 'deterministic_bias' || startsWith(github.ref_name, 'ci/covariance-bias-validation-') && 'covariance_bias' || startsWith(github.ref_name, 'ci/feedback-bank-validation-') && 'feedback_lifetime' || startsWith(github.ref_name, 'ci/source-ceiling-validation-') && 'source_ceiling' || startsWith(github.ref_name, 'ci/source-exactness-validation-') && 'source_exactness' || startsWith(github.ref_name, 'ci/observer-representations-validation-') && 'observer_representations' || startsWith(github.ref_name, 'ci/finite-dither-validation-') && 'finite_dither' || startsWith(github.ref_name, 'ci/low-observer-validation-') && 'low_observer' || startsWith(github.ref_name, 'ci/native-generic-validation-') && 'native_generic' || startsWith(github.ref_name, 'ci/protected-residual-validation-') && 'protected_residual' || startsWith(github.ref_name, 'ci/geometry-admission-validation-') && 'geometry_admission' || startsWith(github.ref_name, 'ci/remaining-profile-validation-') && 'remaining_profiles' || startsWith(github.ref_name, 'ci/column-query-validation-') && 'column_queries' || startsWith(github.ref_name, 'ci/useful-row-validation-') && 'useful_rows' || startsWith(github.ref_name, 'ci/paid-pilot-validation-') && 'paid_pilot' || startsWith(github.ref_name, 'ci/exact-residual-validation-') && 'exact_residual' || startsWith(github.ref_name, 'ci/paired-native-validation-') && 'paired_native' || startsWith(github.ref_name, 'ci/paired-sampling-validation-') && 'paired_sampling' || startsWith(github.ref_name, 'ci/paired-payback-validation-') && 'paired_payback' || startsWith(github.ref_name, 'ci/norm-attribution-validation-') && 'norm_attribution' || startsWith(github.ref_name, 'ci/norm-sampling-validation-') && 'norm_sampling' || startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
+      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/useful-product-validation-') && 'useful_product' || startsWith(github.ref_name, 'ci/forward-pair-validation-') && 'forward_pair' || startsWith(github.ref_name, 'ci/sparse-caps-validation-') && 'sparse_caps' || startsWith(github.ref_name, 'ci/sparse-correlation-validation-') && 'sparse_correlation' || startsWith(github.ref_name, 'ci/random-observer-validation-') && 'random_observer' || startsWith(github.ref_name, 'ci/intrinsic-grs-validation-') && 'intrinsic_roundoff' || startsWith(github.ref_name, 'ci/consumer-groups-validation-') && 'consumer_groups' || startsWith(github.ref_name, 'ci/empirical-frontier-validation-') && 'empirical_frontier' || startsWith(github.ref_name, 'ci/empirical-transfer-validation-') && 'empirical_transfer' || startsWith(github.ref_name, 'ci/projection-rank-validation-') && 'projection_rank' || startsWith(github.ref_name, 'ci/pairing-hybrid-validation-') && 'pairing_hybrid' || startsWith(github.ref_name, 'ci/pairing-floor-validation-') && 'pairing_floor' || startsWith(github.ref_name, 'ci/coupled-ingress-validation-') && 'coupled_ingress' || startsWith(github.ref_name, 'ci/realized-linear-validation-') && 'realized_linear' || startsWith(github.ref_name, 'ci/realized-projection-validation-') && 'realized_projection' || startsWith(github.ref_name, 'ci/deterministic-bias-validation-') && 'deterministic_bias' || startsWith(github.ref_name, 'ci/covariance-bias-validation-') && 'covariance_bias' || startsWith(github.ref_name, 'ci/feedback-bank-validation-') && 'feedback_lifetime' || startsWith(github.ref_name, 'ci/source-ceiling-validation-') && 'source_ceiling' || startsWith(github.ref_name, 'ci/source-exactness-validation-') && 'source_exactness' || startsWith(github.ref_name, 'ci/observer-representations-validation-') && 'observer_representations' || startsWith(github.ref_name, 'ci/finite-dither-validation-') && 'finite_dither' || startsWith(github.ref_name, 'ci/low-observer-validation-') && 'low_observer' || startsWith(github.ref_name, 'ci/native-generic-validation-') && 'native_generic' || startsWith(github.ref_name, 'ci/protected-residual-validation-') && 'protected_residual' || startsWith(github.ref_name, 'ci/geometry-admission-validation-') && 'geometry_admission' || startsWith(github.ref_name, 'ci/remaining-profile-validation-') && 'remaining_profiles' || startsWith(github.ref_name, 'ci/column-query-validation-') && 'column_queries' || startsWith(github.ref_name, 'ci/useful-row-validation-') && 'useful_rows' || startsWith(github.ref_name, 'ci/paid-pilot-validation-') && 'paid_pilot' || startsWith(github.ref_name, 'ci/exact-residual-validation-') && 'exact_residual' || startsWith(github.ref_name, 'ci/paired-native-validation-') && 'paired_native' || startsWith(github.ref_name, 'ci/paired-sampling-validation-') && 'paired_sampling' || startsWith(github.ref_name, 'ci/paired-payback-validation-') && 'paired_payback' || startsWith(github.ref_name, 'ci/norm-attribution-validation-') && 'norm_attribution' || startsWith(github.ref_name, 'ci/norm-sampling-validation-') && 'norm_sampling' || startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -298,6 +300,11 @@ jobs:
             /scripts/audit_pairing_class_floor.py
             /tests/test_pairing_class_floor.py
             /reports/statistics/2026-12-12-coupled-ingress-opportunity/
+            /scripts/useful_product_geometry.py
+            /scripts/probe_useful_product_geometry.py
+            /scripts/audit_useful_product_geometry.py
+            /tests/test_useful_product_geometry.py
+            /reports/statistics/2026-12-12-forward-pair-certificate/
             /scripts/forward_pair_certificate.py
             /scripts/probe_forward_pair_certificate.py
             /scripts/audit_forward_pair_certificate.py
@@ -386,6 +393,7 @@ jobs:
             remaining_profiles) tests=tests/test_remaining_operator_profiles.py ;;
             geometry_admission) tests=tests/test_geometry_priced_admission.py ;;
             protected_residual) tests=tests/test_protected_residual_screen.py ;;
+            useful_product) tests=tests/test_useful_product_geometry.py ;;
             forward_pair) tests=tests/test_forward_pair_certificate.py ;;
             sparse_caps) tests=tests/test_sparse_correlation_caps.py ;;
             sparse_correlation) tests=tests/test_sparse_correlation_screen.py ;;
@@ -435,6 +443,7 @@ jobs:
             remaining_profiles) probe=probe_remaining_operator_profiles.py ;;
             geometry_admission) probe=probe_geometry_priced_admission.py ;;
             protected_residual) probe=probe_protected_residual_screen.py ;;
+            useful_product) probe=probe_useful_product_geometry.py ;;
             forward_pair) probe=probe_forward_pair_certificate.py ;;
             sparse_caps) probe=probe_sparse_correlation_caps.py ;;
             sparse_correlation) probe=probe_sparse_correlation_screen.py ;;
@@ -463,7 +472,7 @@ jobs:
           ulimit -v 1048576
           ulimit -t 240
           arguments=(--output results/full-operator-ci)
-          if [[ "$DIAGNOSTIC" != norm_ceiling && "$DIAGNOSTIC" != norm_attribution && "$DIAGNOSTIC" != paired_payback && "$DIAGNOSTIC" != paid_pilot && "$DIAGNOSTIC" != useful_rows && "$DIAGNOSTIC" != column_queries && "$DIAGNOSTIC" != geometry_admission && "$DIAGNOSTIC" != protected_residual && "$DIAGNOSTIC" != finite_dither && "$DIAGNOSTIC" != source_exactness && "$DIAGNOSTIC" != source_ceiling && "$DIAGNOSTIC" != feedback_lifetime && "$DIAGNOSTIC" != covariance_bias && "$DIAGNOSTIC" != deterministic_bias && "$DIAGNOSTIC" != realized_projection && "$DIAGNOSTIC" != pairing_hybrid && "$DIAGNOSTIC" != projection_rank && "$DIAGNOSTIC" != empirical_transfer && "$DIAGNOSTIC" != empirical_frontier && "$DIAGNOSTIC" != consumer_groups && "$DIAGNOSTIC" != intrinsic_roundoff && "$DIAGNOSTIC" != random_observer && "$DIAGNOSTIC" != sparse_correlation && "$DIAGNOSTIC" != sparse_caps && "$DIAGNOSTIC" != forward_pair ]]; then
+          if [[ "$DIAGNOSTIC" != norm_ceiling && "$DIAGNOSTIC" != norm_attribution && "$DIAGNOSTIC" != paired_payback && "$DIAGNOSTIC" != paid_pilot && "$DIAGNOSTIC" != useful_rows && "$DIAGNOSTIC" != column_queries && "$DIAGNOSTIC" != geometry_admission && "$DIAGNOSTIC" != protected_residual && "$DIAGNOSTIC" != finite_dither && "$DIAGNOSTIC" != source_exactness && "$DIAGNOSTIC" != source_ceiling && "$DIAGNOSTIC" != feedback_lifetime && "$DIAGNOSTIC" != covariance_bias && "$DIAGNOSTIC" != deterministic_bias && "$DIAGNOSTIC" != realized_projection && "$DIAGNOSTIC" != pairing_hybrid && "$DIAGNOSTIC" != projection_rank && "$DIAGNOSTIC" != empirical_transfer && "$DIAGNOSTIC" != empirical_frontier && "$DIAGNOSTIC" != consumer_groups && "$DIAGNOSTIC" != intrinsic_roundoff && "$DIAGNOSTIC" != random_observer && "$DIAGNOSTIC" != sparse_correlation && "$DIAGNOSTIC" != sparse_caps && "$DIAGNOSTIC" != forward_pair && "$DIAGNOSTIC" != useful_product ]]; then
             arguments+=(--transient-cache "$RUNNER_TEMP/selected-operator-weights")
           fi
           /usr/bin/time -v timeout 300s python "scripts/$probe" "${arguments[@]}"
@@ -487,6 +496,7 @@ jobs:
             remaining_profiles) auditor=audit_remaining_operator_profiles.py ;;
             geometry_admission) auditor=audit_geometry_priced_admission.py ;;
             protected_residual) auditor=audit_protected_residual_screen.py ;;
+            useful_product) auditor=audit_useful_product_geometry.py ;;
             forward_pair) auditor=audit_forward_pair_certificate.py ;;
             sparse_caps) auditor=audit_sparse_correlation_caps.py ;;
             sparse_correlation) auditor=audit_sparse_correlation_screen.py ;;
@@ -515,7 +525,7 @@ jobs:
           ulimit -v 1048576
           ulimit -t 240
           arguments=(results/full-operator-ci)
-          if [[ "$DIAGNOSTIC" != norm_ceiling && "$DIAGNOSTIC" != norm_attribution && "$DIAGNOSTIC" != paired_payback && "$DIAGNOSTIC" != paid_pilot && "$DIAGNOSTIC" != useful_rows && "$DIAGNOSTIC" != column_queries && "$DIAGNOSTIC" != geometry_admission && "$DIAGNOSTIC" != protected_residual && "$DIAGNOSTIC" != finite_dither && "$DIAGNOSTIC" != source_exactness && "$DIAGNOSTIC" != source_ceiling && "$DIAGNOSTIC" != feedback_lifetime && "$DIAGNOSTIC" != covariance_bias && "$DIAGNOSTIC" != deterministic_bias && "$DIAGNOSTIC" != realized_projection && "$DIAGNOSTIC" != pairing_hybrid && "$DIAGNOSTIC" != projection_rank && "$DIAGNOSTIC" != empirical_transfer && "$DIAGNOSTIC" != empirical_frontier && "$DIAGNOSTIC" != consumer_groups && "$DIAGNOSTIC" != intrinsic_roundoff && "$DIAGNOSTIC" != random_observer && "$DIAGNOSTIC" != sparse_correlation && "$DIAGNOSTIC" != sparse_caps && "$DIAGNOSTIC" != forward_pair ]]; then
+          if [[ "$DIAGNOSTIC" != norm_ceiling && "$DIAGNOSTIC" != norm_attribution && "$DIAGNOSTIC" != paired_payback && "$DIAGNOSTIC" != paid_pilot && "$DIAGNOSTIC" != useful_rows && "$DIAGNOSTIC" != column_queries && "$DIAGNOSTIC" != geometry_admission && "$DIAGNOSTIC" != protected_residual && "$DIAGNOSTIC" != finite_dither && "$DIAGNOSTIC" != source_exactness && "$DIAGNOSTIC" != source_ceiling && "$DIAGNOSTIC" != feedback_lifetime && "$DIAGNOSTIC" != covariance_bias && "$DIAGNOSTIC" != deterministic_bias && "$DIAGNOSTIC" != realized_projection && "$DIAGNOSTIC" != pairing_hybrid && "$DIAGNOSTIC" != projection_rank && "$DIAGNOSTIC" != empirical_transfer && "$DIAGNOSTIC" != empirical_frontier && "$DIAGNOSTIC" != consumer_groups && "$DIAGNOSTIC" != intrinsic_roundoff && "$DIAGNOSTIC" != random_observer && "$DIAGNOSTIC" != sparse_correlation && "$DIAGNOSTIC" != sparse_caps && "$DIAGNOSTIC" != forward_pair && "$DIAGNOSTIC" != useful_product ]]; then
             arguments+=(--transient-cache "$RUNNER_TEMP/selected-operator-weights")
           fi
           /usr/bin/time -v timeout 300s python "scripts/$auditor" "${arguments[@]}"
@@ -630,6 +640,8 @@ jobs:
             scripts/audit_sparse_correlation_screen.py tests/test_sparse_correlation_screen.py \
             scripts/sparse_correlation_caps.py scripts/probe_sparse_correlation_caps.py \
             scripts/audit_sparse_correlation_caps.py tests/test_sparse_correlation_caps.py \
+            scripts/useful_product_geometry.py scripts/probe_useful_product_geometry.py \
+            scripts/audit_useful_product_geometry.py tests/test_useful_product_geometry.py \
             scripts/forward_pair_certificate.py scripts/probe_forward_pair_certificate.py \
             scripts/audit_forward_pair_certificate.py tests/test_forward_pair_certificate.py
           ulimit -v 1048576
