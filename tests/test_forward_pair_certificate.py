@@ -3,6 +3,8 @@
 from fractions import Fraction as F
 from itertools import product
 from pathlib import Path
+from hashlib import sha256
+import struct
 import sys
 
 import pytest
@@ -11,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from forward_pair_certificate import (
     bf16_value, dyadic, formation_bound, pair_energies, radical_sum_squared_bounds, residual,
 )
+from audit_forward_pair_certificate import decode_source
 
 
 def test_all_ternary_forward_errors_and_cauchy_class_floor():
@@ -57,3 +60,12 @@ def test_invalid_domains_fail_closed():
                            (formation_bound, (F(1), F(1), 1, 2, [600]))]:
         with pytest.raises(ValueError):
             function(*args)
+
+
+def test_auditor_preserves_signed_zero_in_source_identity():
+    payload = struct.pack("<II", 0, 0x80000000)
+    values, identity = decode_source(payload, (1, 2))
+    assert values == [F(0), F(0)]
+    expected = struct.pack("<dd", 0.0, -0.0)
+    assert identity == dict(dtype="<f8", shape=[1, 2], sha256=sha256(expected).hexdigest())
+    assert identity["sha256"] != sha256(struct.pack("<dd", 0.0, 0.0)).hexdigest()
