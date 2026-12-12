@@ -23,6 +23,7 @@ on:
       - ci/native-generic-validation-*
       - ci/low-observer-validation-*
       - ci/finite-dither-validation-*
+      - ci/compact-dual-validation-*
       - ci/prepared-projection-validation-*
       - ci/useful-output-validation-*
       - ci/useful-product-validation-*
@@ -77,6 +78,7 @@ on:
           - native_generic
           - low_observer
           - finite_dither
+          - compact_dual
           - prepared_projection
           - useful_output
           - useful_product
@@ -114,7 +116,7 @@ jobs:
     timeout-minutes: 12
     env:
       SOURCE_REVISION: ${{ inputs.source_revision || github.sha }}
-      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/prepared-projection-validation-') && 'prepared_projection' || startsWith(github.ref_name, 'ci/useful-output-validation-') && 'useful_output' || startsWith(github.ref_name, 'ci/useful-product-validation-') && 'useful_product' || startsWith(github.ref_name, 'ci/forward-pair-validation-') && 'forward_pair' || startsWith(github.ref_name, 'ci/sparse-caps-validation-') && 'sparse_caps' || startsWith(github.ref_name, 'ci/sparse-correlation-validation-') && 'sparse_correlation' || startsWith(github.ref_name, 'ci/random-observer-validation-') && 'random_observer' || startsWith(github.ref_name, 'ci/intrinsic-grs-validation-') && 'intrinsic_roundoff' || startsWith(github.ref_name, 'ci/consumer-groups-validation-') && 'consumer_groups' || startsWith(github.ref_name, 'ci/empirical-frontier-validation-') && 'empirical_frontier' || startsWith(github.ref_name, 'ci/empirical-transfer-validation-') && 'empirical_transfer' || startsWith(github.ref_name, 'ci/projection-rank-validation-') && 'projection_rank' || startsWith(github.ref_name, 'ci/pairing-hybrid-validation-') && 'pairing_hybrid' || startsWith(github.ref_name, 'ci/pairing-floor-validation-') && 'pairing_floor' || startsWith(github.ref_name, 'ci/coupled-ingress-validation-') && 'coupled_ingress' || startsWith(github.ref_name, 'ci/realized-linear-validation-') && 'realized_linear' || startsWith(github.ref_name, 'ci/realized-projection-validation-') && 'realized_projection' || startsWith(github.ref_name, 'ci/deterministic-bias-validation-') && 'deterministic_bias' || startsWith(github.ref_name, 'ci/covariance-bias-validation-') && 'covariance_bias' || startsWith(github.ref_name, 'ci/feedback-bank-validation-') && 'feedback_lifetime' || startsWith(github.ref_name, 'ci/source-ceiling-validation-') && 'source_ceiling' || startsWith(github.ref_name, 'ci/source-exactness-validation-') && 'source_exactness' || startsWith(github.ref_name, 'ci/observer-representations-validation-') && 'observer_representations' || startsWith(github.ref_name, 'ci/finite-dither-validation-') && 'finite_dither' || startsWith(github.ref_name, 'ci/low-observer-validation-') && 'low_observer' || startsWith(github.ref_name, 'ci/native-generic-validation-') && 'native_generic' || startsWith(github.ref_name, 'ci/protected-residual-validation-') && 'protected_residual' || startsWith(github.ref_name, 'ci/geometry-admission-validation-') && 'geometry_admission' || startsWith(github.ref_name, 'ci/remaining-profile-validation-') && 'remaining_profiles' || startsWith(github.ref_name, 'ci/column-query-validation-') && 'column_queries' || startsWith(github.ref_name, 'ci/useful-row-validation-') && 'useful_rows' || startsWith(github.ref_name, 'ci/paid-pilot-validation-') && 'paid_pilot' || startsWith(github.ref_name, 'ci/exact-residual-validation-') && 'exact_residual' || startsWith(github.ref_name, 'ci/paired-native-validation-') && 'paired_native' || startsWith(github.ref_name, 'ci/paired-sampling-validation-') && 'paired_sampling' || startsWith(github.ref_name, 'ci/paired-payback-validation-') && 'paired_payback' || startsWith(github.ref_name, 'ci/norm-attribution-validation-') && 'norm_attribution' || startsWith(github.ref_name, 'ci/norm-sampling-validation-') && 'norm_sampling' || startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
+      DIAGNOSTIC: ${{ startsWith(github.ref_name, 'ci/compact-dual-validation-') && 'compact_dual' || startsWith(github.ref_name, 'ci/prepared-projection-validation-') && 'prepared_projection' || startsWith(github.ref_name, 'ci/useful-output-validation-') && 'useful_output' || startsWith(github.ref_name, 'ci/useful-product-validation-') && 'useful_product' || startsWith(github.ref_name, 'ci/forward-pair-validation-') && 'forward_pair' || startsWith(github.ref_name, 'ci/sparse-caps-validation-') && 'sparse_caps' || startsWith(github.ref_name, 'ci/sparse-correlation-validation-') && 'sparse_correlation' || startsWith(github.ref_name, 'ci/random-observer-validation-') && 'random_observer' || startsWith(github.ref_name, 'ci/intrinsic-grs-validation-') && 'intrinsic_roundoff' || startsWith(github.ref_name, 'ci/consumer-groups-validation-') && 'consumer_groups' || startsWith(github.ref_name, 'ci/empirical-frontier-validation-') && 'empirical_frontier' || startsWith(github.ref_name, 'ci/empirical-transfer-validation-') && 'empirical_transfer' || startsWith(github.ref_name, 'ci/projection-rank-validation-') && 'projection_rank' || startsWith(github.ref_name, 'ci/pairing-hybrid-validation-') && 'pairing_hybrid' || startsWith(github.ref_name, 'ci/pairing-floor-validation-') && 'pairing_floor' || startsWith(github.ref_name, 'ci/coupled-ingress-validation-') && 'coupled_ingress' || startsWith(github.ref_name, 'ci/realized-linear-validation-') && 'realized_linear' || startsWith(github.ref_name, 'ci/realized-projection-validation-') && 'realized_projection' || startsWith(github.ref_name, 'ci/deterministic-bias-validation-') && 'deterministic_bias' || startsWith(github.ref_name, 'ci/covariance-bias-validation-') && 'covariance_bias' || startsWith(github.ref_name, 'ci/feedback-bank-validation-') && 'feedback_lifetime' || startsWith(github.ref_name, 'ci/source-ceiling-validation-') && 'source_ceiling' || startsWith(github.ref_name, 'ci/source-exactness-validation-') && 'source_exactness' || startsWith(github.ref_name, 'ci/observer-representations-validation-') && 'observer_representations' || startsWith(github.ref_name, 'ci/finite-dither-validation-') && 'finite_dither' || startsWith(github.ref_name, 'ci/low-observer-validation-') && 'low_observer' || startsWith(github.ref_name, 'ci/native-generic-validation-') && 'native_generic' || startsWith(github.ref_name, 'ci/protected-residual-validation-') && 'protected_residual' || startsWith(github.ref_name, 'ci/geometry-admission-validation-') && 'geometry_admission' || startsWith(github.ref_name, 'ci/remaining-profile-validation-') && 'remaining_profiles' || startsWith(github.ref_name, 'ci/column-query-validation-') && 'column_queries' || startsWith(github.ref_name, 'ci/useful-row-validation-') && 'useful_rows' || startsWith(github.ref_name, 'ci/paid-pilot-validation-') && 'paid_pilot' || startsWith(github.ref_name, 'ci/exact-residual-validation-') && 'exact_residual' || startsWith(github.ref_name, 'ci/paired-native-validation-') && 'paired_native' || startsWith(github.ref_name, 'ci/paired-sampling-validation-') && 'paired_sampling' || startsWith(github.ref_name, 'ci/paired-payback-validation-') && 'paired_payback' || startsWith(github.ref_name, 'ci/norm-attribution-validation-') && 'norm_attribution' || startsWith(github.ref_name, 'ci/norm-sampling-validation-') && 'norm_sampling' || startsWith(github.ref_name, 'ci/norm-ceiling-validation-') && 'norm_ceiling' || startsWith(github.ref_name, 'ci/full-output-validation-') && 'full_output' || startsWith(github.ref_name, 'ci/diagonal-metric-validation-') && 'diagonal' || inputs.diagnostic || 'full' }}
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -304,6 +306,11 @@ jobs:
             /scripts/audit_pairing_class_floor.py
             /tests/test_pairing_class_floor.py
             /reports/statistics/2026-12-12-coupled-ingress-opportunity/
+            /scripts/compact_dual_observer.py
+            /scripts/probe_compact_dual_observer.py
+            /scripts/audit_compact_dual_observer.py
+            /tests/test_compact_dual_observer.py
+            /reports/statistics/2026-12-12-prepared-output-projection/
             /scripts/prepared_output_projection.py
             /scripts/probe_prepared_output_projection.py
             /scripts/audit_prepared_output_projection.py
@@ -407,6 +414,7 @@ jobs:
             remaining_profiles) tests=tests/test_remaining_operator_profiles.py ;;
             geometry_admission) tests=tests/test_geometry_priced_admission.py ;;
             protected_residual) tests=tests/test_protected_residual_screen.py ;;
+            compact_dual) tests=tests/test_compact_dual_observer.py ;;
             prepared_projection) tests=tests/test_prepared_output_projection.py ;;
             useful_output) tests=tests/test_useful_product_output.py ;;
             useful_product) tests=tests/test_useful_product_geometry.py ;;
@@ -459,6 +467,7 @@ jobs:
             remaining_profiles) probe=probe_remaining_operator_profiles.py ;;
             geometry_admission) probe=probe_geometry_priced_admission.py ;;
             protected_residual) probe=probe_protected_residual_screen.py ;;
+            compact_dual) probe=probe_compact_dual_observer.py ;;
             prepared_projection) probe=probe_prepared_output_projection.py ;;
             useful_output) probe=probe_useful_product_output.py ;;
             useful_product) probe=probe_useful_product_geometry.py ;;
@@ -514,6 +523,7 @@ jobs:
             remaining_profiles) auditor=audit_remaining_operator_profiles.py ;;
             geometry_admission) auditor=audit_geometry_priced_admission.py ;;
             protected_residual) auditor=audit_protected_residual_screen.py ;;
+            compact_dual) auditor=audit_compact_dual_observer.py ;;
             prepared_projection) auditor=audit_prepared_output_projection.py ;;
             useful_output) auditor=audit_useful_product_output.py ;;
             useful_product) auditor=audit_useful_product_geometry.py ;;
@@ -660,6 +670,8 @@ jobs:
             scripts/audit_sparse_correlation_screen.py tests/test_sparse_correlation_screen.py \
             scripts/sparse_correlation_caps.py scripts/probe_sparse_correlation_caps.py \
             scripts/audit_sparse_correlation_caps.py tests/test_sparse_correlation_caps.py \
+            scripts/compact_dual_observer.py scripts/probe_compact_dual_observer.py \
+            scripts/audit_compact_dual_observer.py tests/test_compact_dual_observer.py \
             scripts/prepared_output_projection.py scripts/probe_prepared_output_projection.py \
             scripts/audit_prepared_output_projection.py tests/test_prepared_output_projection.py \
             scripts/useful_product_output.py scripts/probe_useful_product_output.py \
