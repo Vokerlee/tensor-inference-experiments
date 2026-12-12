@@ -1,0 +1,35 @@
+{
+  "schema": "monotone-controller-evidence-v1",
+  "source_revision": "67dc275228dd8fee79aa95caa7d8196f85078557",
+  "source_tag": "research/monotone-controller-source-20261212",
+  "run_id": 48997297935,
+  "job_id": 150705442859,
+  "conclusion": "success",
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/48997297935",
+  "capsule": {
+    "bytes": 19491,
+    "sha256": "f543b60e39d07fd128910cd1085975b59aa0e885c150663198464028ff0eef73",
+    "members": 2
+  },
+  "source_sha256": {
+    "monotone_controller.py": "15faab95976a1e13a8348a78939c989d02ace0a042ad3abcc05efc71e0dc5925",
+    "probe_monotone_controller.py": "760c910a68cf29d48f23ec5b56eb5dc6b162bbb5747cb897bc57c0f737ac600b",
+    "audit_monotone_controller.py": "204ce866fe0ca8cf8d0128696e233f480da9d5ddc3486c0ee1a1a020c069ffa7"
+  },
+  "log_raw_bytes": 60256,
+  "log_raw_sha256": "9c848fc8d566afea727d3e31a6be8cadc78d8e753e968ffb53eadd3ebf95635c",
+  "tests": 11,
+  "python": "3.12.16",
+  "numpy": "2.5.4 (owning requirements.txt pin)",
+  "local_numerical_execution": false,
+  "files": {
+    "evidence.zip": {
+      "bytes": 19491,
+      "sha256": "f543b60e39d07fd128910cd1085975b59aa0e885c150663198464028ff0eef73"
+    },
+    "hosted.log.gz": {
+      "bytes": 26964,
+      "sha256": "aa14f2a9ee5cdd846c26e91f947f26dff33c2c3ae23e214833670825fdf39b1a"
+    }
+  }
+}
