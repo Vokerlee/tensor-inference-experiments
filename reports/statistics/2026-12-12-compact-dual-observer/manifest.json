@@ -1,0 +1,22 @@
+{
+  "capsule_bytes": 498208,
+  "capsule_sha256": "0194c9c4980b293827784b9b736b9289562156384510b50221c94c6d6aa0e9d7",
+  "members": {
+    "audit.json": "fb6a238ff72e881edae9a08eea8511732643ef64586af73a2f82c3d28bc5fa63",
+    "metadata00.npz": "839904fd96d90645c5f6e54d73bb79c329549d0d4753d170dcda8f1063e65bd2",
+    "metadata01.npz": "f2ce5e13d35322a59d1c45cf83331b95ecd9b7d6e29067c52ce459b807aeb7a5",
+    "metadata02.npz": "d5d9c34b3b00a31a6ff7dad65ab84c817acc5aed0b1edafc935efcbb43a94b88",
+    "metadata03.npz": "40d9db76a73055b6e45f0e99ae5c253b3d3cc594f8e628dcf517821f25257a40",
+    "report.json": "5e26b9e5a89e0b77bd4ec0ac76ac0f748fd847f89d5d65f0bf2d45a416044f5d"
+  },
+  "source_revision": "0099f34133f5a65b242a5b3782e654c5737ae35e",
+  "run": 48956587196,
+  "job": 150575919124,
+  "parents": {
+    "2026-12-11-full-output-inputs": "a299aaf859d1815cb171db6e3f75cf2ef9929805d1cd0ed5e66b55644fddd3a5",
+    "2026-12-12-coupled-ingress-opportunity": "6988af6524c80457c99f8dc2c5d55338ac7ffd95fb8ed82e608fffcaedaaf5c0",
+    "2026-12-12-useful-product-output": "e41c175d4bda4a23ec3c2faca1ef4fa398048c41c844cdb5f5c26b5a50e750b8",
+    "2026-12-12-prepared-output-projection": "90d747cad73d0e09d9230a139db0d5ba3f2023883c98b6af138efe66a87a33cf",
+    "2026-12-12-native-generic-gate": "065f0cf9aa94b87f6ebf655c9f8353b9e11c236c55b901aaf5e4921ead530c07"
+  }
+}
