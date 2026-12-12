@@ -58,7 +58,7 @@ def correct(error, candidate, decoded, radii, direction, output, metadata):
     model.work["compare"] += 1
     c = margin = np.float32(0)
     if abs(estimate) > radius:
-        margin = np.nextafter(np.float32(abs(estimate) - radius), np.float32(-math.inf))
+        margin = np.nextafter(np.float32(abs(estimate) - radius), np.float32(-np.inf))
         normal(margin)
         model.work.update(sub=1, ulp_step=1)
         c = np.copysign(model.operation("div", margin, metadata["norm_upper"], upward=False), estimate)
