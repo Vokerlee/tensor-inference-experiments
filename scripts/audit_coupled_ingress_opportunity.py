@@ -40,6 +40,8 @@ def main():
     raw_report = (args.output / 'report.json').read_bytes()
     report = json.loads(raw_report)
     assert report['status'] == 'complete' and report['bits'] == list(BITS)
+    assert report['receiving_products_are_offline_only'] and not report['runtime_receiving_gemm_observer']
+    assert not report['local_or_full_model_inference'] and not report['new_algorithm_or_native_task_energy_claim']
     assert report['experiments'] == dict(commit=subprocess.check_output(
         ['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(), dirty=False)
     for name, value in report['source_sha256'].items():
@@ -107,6 +109,10 @@ def main():
                 q[:, first:first + 256] = np.rint(block / scale) * scale
                 bias[:, first:first + 256] = (lower.astype(np.longdouble) + count.astype(np.longdouble) / 256) * scale - block.astype(np.longdouble)
                 scales[:, first:first + 256] = scale
+            if bits == 8:
+                # Integer codes have one zero code; decode it with canonical +0.
+                q[q == 0] = 0
+                assert array_identity(q.astype(np.float32)) == old['native_candidate_identity']
             p, r = a['counts'][b, :, ::2].astype(np.longdouble) / 256, a['counts'][b, :, 1::2].astype(np.longdouble) / 256
             joint_coupled = np.where(gram[None, :, 2] >= 0, np.maximum(0, p + r - 1), np.minimum(p, r))
             values = []
