@@ -36,6 +36,8 @@ def evaluate(scores, targets, groups, widths, budgets):
     operator_ids = sorted(set(groups))
     if len(operator_ids) < 2:
         raise ValueError('At least two independent receiving operators required')
+    if any(len({widths[i] for i in range(n) if groups[i] == g}) != 1 for g in operator_ids):
+        raise ValueError('One source width per receiving operator required for matched-rate comparison')
     summaries, decisions = [], []
     for name, matrix in scores.items():
         matrix = [[F(v) for v in row] for row in matrix]
@@ -47,9 +49,9 @@ def evaluate(scores, targets, groups, widths, budgets):
             learned = fit_multiplier(matrix, targets, train)
             for calibration, factor in [('unit', F(1)), ('training_max', learned)]:
                 for epsilon in budgets:
-                    tolerance = F(epsilon)**2
-                    if not tolerance:
+                    if F(epsilon) <= 0:
                         raise ValueError('Positive budget required')
+                    tolerance = F(epsilon)**2
                     actions = [-1]*n
                     for i in test:
                         actions[i] = choose(matrix[i], factor, tolerance)
