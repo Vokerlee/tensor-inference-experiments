@@ -1,0 +1,56 @@
+{
+  "capsule_bytes": 1895978,
+  "capsule_sha256": "d667b99f316c241c3827251dd06217ee08cb2bca913f90e1ed36dd6279eb1e32",
+  "members": {
+    "audit.json": "c97b90fd3fc3b4a42f2e234e4d645220429ec3d866c8ef4d6583818b108aacb7",
+    "bounds00.npz": "0b38181b078d58eb036e1827a80f7dc8df8a5f369f84756c66dbebe5313b0c45",
+    "bounds01.npz": "851255f5c1784bb069f154034aa0c0cc92f046acd9e1247f312834684d18cee3",
+    "bounds02.npz": "60cbdbf3951e3c26c22b4bbc5267cfccd772a108ca40bb575464551d357bafc6",
+    "bounds03.npz": "03320288a48b39584e9264e12938a2b2159dc974a2d4adb5f47bc59ba704682b",
+    "case00.npz": "1bcc309cd81ff1b2e79bba0360699c094c371b3f4b5742d12888200e4cdb25fa",
+    "case01.npz": "feb8fb8bb509502c69e69e71ad387fe325363cedd9349215dfea8d6e99163f20",
+    "case02.npz": "403fdaf8755a8a6f43d63a65c9689f92a7f658b216aa2a7fea3d7825ef8d8697",
+    "case03.npz": "fc3a5b8d0ac3e31d86ac8611afadb1ec8576d99ba998610cc4383dfc60387364",
+    "case04.npz": "74dbee88c541562601cbf0f99ab393d1d1e4266c672f85cdcc86e3ca645fee24",
+    "case05.npz": "b84dff368e3da6eb53f46afd06e35ddced0ecc51dc5768d994cfc2fad0ec961b",
+    "case06.npz": "81dbf08254773ce275ed17a3dada2516edb983e13f32ff1b565755ee55e4981b",
+    "case07.npz": "719ed7958afd62677ad1f119d7ff6408f1430a662ca8abfa8d3e19d25372e5a3",
+    "report.json": "167d5a57bf4c2caa1e04904f748fc821335a723b3885658f59c1b835c6bf61ca"
+  },
+  "source_revision": "4348cc0fcead3365fbbca0c4dd3911de886878a4",
+  "run": 48958969214,
+  "job": 150583477684,
+  "parents": {
+    "2026-12-11-full-output-inputs": "a299aaf859d1815cb171db6e3f75cf2ef9929805d1cd0ed5e66b55644fddd3a5",
+    "2026-12-12-coupled-ingress-opportunity": "6988af6524c80457c99f8dc2c5d55338ac7ffd95fb8ed82e608fffcaedaaf5c0",
+    "2026-12-12-useful-product-output": "e41c175d4bda4a23ec3c2faca1ef4fa398048c41c844cdb5f5c26b5a50e750b8",
+    "2026-12-12-native-generic-gate": "065f0cf9aa94b87f6ebf655c9f8353b9e11c236c55b901aaf5e4921ead530c07",
+    "2026-12-12-compact-dual-observer": "0194c9c4980b293827784b9b736b9289562156384510b50221c94c6d6aa0e9d7"
+  },
+  "earlier_attempts": [
+    {
+      "run": 48958600223,
+      "job": 150582311132,
+      "source": "bef2146df7e83eb99d3f5a7840d46b76e29cdf27",
+      "reason": "test source import path",
+      "raw_log_sha256": "6668f9815ace890c4e000a43137196c5ab102657f9ba6db4248d68c6f240eeaa",
+      "raw_log_bytes": 67357
+    },
+    {
+      "run": 48958726569,
+      "job": 150582710585,
+      "source": "218a9d3335bef09e0948582e8ba05e264d985e88",
+      "reason": "undefined math infinity in scalar guard",
+      "raw_log_sha256": "9e68aa4b4552b5ac95a9a9f4f4cd93e61f7de147b498f026aeff3d1a282a278a",
+      "raw_log_bytes": 76987
+    },
+    {
+      "run": 48958817501,
+      "job": 150583002636,
+      "source": "5948a7f6821ebb074820110a763c0608c9b8579c",
+      "reason": "quantized signed-zero candidate word identity",
+      "raw_log_sha256": "7781f63bad92b4860a4751191eb863de824b306216427ca265577760a0813ba9",
+      "raw_log_bytes": 106354
+    }
+  ]
+}
