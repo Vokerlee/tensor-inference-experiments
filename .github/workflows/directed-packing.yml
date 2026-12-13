@@ -1,0 +1,86 @@
+name: Directed native source and packing controls
+run-name: Directed native source and packing controls at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/directed-packing-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: directed-packing
+  cancel-in-progress: false
+
+jobs:
+  directed-packing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the frozen protocol and unchanged source identity and rational IEEE helpers
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/directed-packing.yml
+            /scripts/directed_packing.py
+            /scripts/probe_directed_packing.py
+            /scripts/audit_directed_packing.py
+            /scripts/packing_comparison.py
+            /scripts/audit_packing_comparison.py
+            /scripts/finite_window_feeder.py
+            /scripts/research_log_capsule.py
+            /scripts/common_k_precision.py
+            /scripts/producer_affine_quant.py
+            /tests/test_directed_packing.py
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check generic explicit-plan and tolerance contracts
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_directed_packing.py -v
+
+      - name: Retain full matrix provenance, records and directed profiles
+        run: |
+          ulimit -v 262144
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python scripts/probe_directed_packing.py \
+            --output results/directed-packing
+
+      - name: Independently audit rational arithmetic, source bindings and comparisons
+        run: |
+          ulimit -v 262144
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/audit_directed_packing.py \
+            results/directed-packing
+
+      - name: Preserve the full small capsule and failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/directed_packing.py tests/test_directed_packing.py \
+            scripts/probe_directed_packing.py scripts/audit_directed_packing.py \
+            .github/workflows/directed-packing.yml scripts/research_log_capsule.py \
+            scripts/packing_comparison.py scripts/audit_packing_comparison.py \
+            scripts/finite_window_feeder.py scripts/common_k_precision.py scripts/producer_affine_quant.py
+          if [[ -f results/directed-packing/report.json ]]; then
+            python scripts/research_log_capsule.py results/directed-packing
+          fi
