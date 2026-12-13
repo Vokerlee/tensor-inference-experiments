@@ -1,0 +1,123 @@
+{
+  "source_revision": "e4c93f1b259ae56a7b22e642a63cbd593b581275",
+  "source_tag": "research/tight-absmax-envelope-20261213",
+  "run_id": 49106721894,
+  "job_id": 151056943951,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 66597,
+    "sha256": "ea4bc378a39a4c4475594f63ad4d06c46298f9f258f8feb2ea7a36855798b019",
+    "members": 5
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 372,
+      "sha256": "69b426e68d010283fcaaf3276c08a5407f6dcd32700cc444b3d9ff16a544e258"
+    },
+    "envelopes.json": {
+      "bytes": 996383,
+      "sha256": "9da45ec368c3808dfbba03f742d7860318781b6fe7ea3878ac717e824a8daf08"
+    },
+    "inputs.json": {
+      "bytes": 189,
+      "sha256": "186e0476ffb0f1117fb85625167ce2cd606daea4ad8070060805977afbbf73f3"
+    },
+    "native.json": {
+      "bytes": 205463,
+      "sha256": "4dd94547f1075641ad41339a146efcc0029063e0525e448657757ec374a775e6"
+    },
+    "report.json": {
+      "bytes": 1226,
+      "sha256": "29b47446c2920da4991f33faefa66caf1d27ecebcc8286d62a1b994046e42583"
+    }
+  },
+  "source_files": [
+    {
+      "path": "scripts/tight_absmax_envelope.py",
+      "bytes": 4171,
+      "sha256": "c62c5a9585fb56473384c2888a5f31a95d9c629d7d09ece7efda26921f122733",
+      "role": "protocol"
+    },
+    {
+      "path": "tests/test_tight_absmax_envelope.py",
+      "bytes": 2192,
+      "sha256": "790455d9aa16463a69257a5fba4e194d0014705103d96e7dc86e7fe8c61c3398",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/probe_tight_absmax_envelope.py",
+      "bytes": 3639,
+      "sha256": "ccea23c1a63dcbf46e31a4a5a1819709df8bd9127d1c724593c6b55040e7379d",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/audit_tight_absmax_envelope.py",
+      "bytes": 9808,
+      "sha256": "1302d64173ae96416899f270beac4fafbfede51cb61770b22be94ce185247945",
+      "role": "protocol"
+    },
+    {
+      "path": ".github/workflows/tight-absmax-envelope.yml",
+      "bytes": 2942,
+      "sha256": "4dc8419784c9009105885fdf29d9face83fa70e08dd4032dcc5716aba17ad8c2",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/common_k_precision.py",
+      "bytes": 13499,
+      "sha256": "fba1e7136a3870a11a15d0bdaf7526d76989cd62b262019bddc239447cfccfbd",
+      "role": "baseline_text_only"
+    },
+    {
+      "path": "scripts/producer_affine_quant.py",
+      "bytes": 6206,
+      "sha256": "0b5e7a7ec27edd3266e0dc9cd7799bb79f1ead84598ef3d8fed5bfdb1f01ed03",
+      "role": "baseline_text_only"
+    }
+  ],
+  "source_sha256": {
+    "scripts/tight_absmax_envelope.py": "c62c5a9585fb56473384c2888a5f31a95d9c629d7d09ece7efda26921f122733",
+    "tests/test_tight_absmax_envelope.py": "790455d9aa16463a69257a5fba4e194d0014705103d96e7dc86e7fe8c61c3398",
+    "scripts/probe_tight_absmax_envelope.py": "ccea23c1a63dcbf46e31a4a5a1819709df8bd9127d1c724593c6b55040e7379d",
+    "scripts/audit_tight_absmax_envelope.py": "1302d64173ae96416899f270beac4fafbfede51cb61770b22be94ce185247945",
+    ".github/workflows/tight-absmax-envelope.yml": "4dc8419784c9009105885fdf29d9face83fa70e08dd4032dcc5716aba17ad8c2",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+    "scripts/common_k_precision.py": "fba1e7136a3870a11a15d0bdaf7526d76989cd62b262019bddc239447cfccfbd",
+    "scripts/producer_affine_quant.py": "0b5e7a7ec27edd3266e0dc9cd7799bb79f1ead84598ef3d8fed5bfdb1f01ed03"
+  },
+  "log_raw_bytes": 121415,
+  "log_raw_sha256": "3256381c36e746550e7a890b41feacaed8e778c88185a715d8926035823ec3fa",
+  "resources": [
+    "User time (seconds): 0.08",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.12",
+    "Maximum resident set size (kbytes): 17352",
+    "User time (seconds): 0.58",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.60",
+    "Maximum resident set size (kbytes): 28656",
+    "User time (seconds): 10.70",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:10.71",
+    "Maximum resident set size (kbytes): 22448"
+  ],
+  "local_numerical_execution": false,
+  "baseline_imported": false,
+  "files": {
+    "evidence.zip": {
+      "bytes": 66597,
+      "sha256": "ea4bc378a39a4c4475594f63ad4d06c46298f9f258f8feb2ea7a36855798b019"
+    },
+    "hosted.log.gz": {
+      "bytes": 75216,
+      "sha256": "92a75895a7fd7a37aafaf960620c1d3a512b4eefc7727355950eb726e24ec8cc"
+    }
+  }
+}
