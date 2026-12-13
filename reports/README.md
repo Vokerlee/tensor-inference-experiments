@@ -1,3 +1,7 @@
+- [Retained state for future rescaling](2026-12-13-future-rescale.md):
+  attaining byte and twelve-bit carriers, complete BF16/native continuation
+  evidence, repeated-state updates and explicit physical-interface limits.
+
 - [Compile the requested native-output certificate](2026-12-13-compiled-observer.md):
   exact predicate cuts, a rounded FP32 source observer, metadata validity and
   complete preparation, duplicate and strong-cache fallback accounting.
