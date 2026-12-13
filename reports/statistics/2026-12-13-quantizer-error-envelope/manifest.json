@@ -1,0 +1,112 @@
+{
+  "source_revision": "c7137ec53474f8a9f6fcc505218cce44154c07a1",
+  "source_tag": "research/quantizer-error-envelope-source-20261213",
+  "run_id": 49075556384,
+  "job_id": 150958645337,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 73282,
+    "sha256": "262185c9583aaad461218cf4fd9678e44738dd179a179788a6948f1a0c6a3eb0",
+    "members": 7
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 1028,
+      "sha256": "b6ecdfdd5ba0fe63144f9095f572e3f05005756d28e3aa4b8831a163029ad6e6"
+    },
+    "controls.json": {
+      "bytes": 8903,
+      "sha256": "ac1cc112ce3e3cf1e2d683668490b5e1a83b4c5506b81da18c10090bf4927a1d"
+    },
+    "oracle.json": {
+      "bytes": 1547613,
+      "sha256": "06d0d6c4ca5f32fdd3c0bce088a2b0a5bd03933801d655b89a281c3db1380481"
+    },
+    "predictions.json": {
+      "bytes": 78720,
+      "sha256": "240a2d7dd89fdee4273b31cc9332ee6bdbecb8faa7a7f3be8101287e91f5f2a8"
+    },
+    "profiles.json": {
+      "bytes": 7519,
+      "sha256": "b7d25205bd79703befde9209be941a09a8d37fe3c680422a74ab20046473d107"
+    },
+    "report.json": {
+      "bytes": 1922,
+      "sha256": "35685253ab60bf6afe14b7799d9853517553b9acaec9753b007fdf75c7e663f9"
+    },
+    "resource.json": {
+      "bytes": 155662,
+      "sha256": "f34767d794c31b22125147155364d5ce6489b9c267e5db9f3ffb9699c83c9aea"
+    }
+  },
+  "log_raw_bytes": 134331,
+  "log_raw_sha256": "02a32ea1dc70f02727589f9a6487ebbd364b9303058563949ecf66ecec1cf7bb",
+  "executed_files": [
+    {
+      "path": "scripts/guarded_dyadic_profiles.py",
+      "bytes": 6876,
+      "sha256": "2bc556aee42040d2728d45add574ed7432200c516c47f2a2e4d6494c26cbde65"
+    },
+    {
+      "path": "scripts/dyadic_error_profiles.py",
+      "bytes": 5713,
+      "sha256": "374c18880baf0754cd8a5f68e9ab227c0624e98baa98c188276d7a894a60dfe8"
+    },
+    {
+      "path": "scripts/probe_quantizer_error_envelopes.py",
+      "bytes": 11445,
+      "sha256": "646c552639832e500074fcdd51255e05c2eb305674e94ceb473989dcfe17454a"
+    },
+    {
+      "path": "scripts/audit_quantizer_error_envelopes.py",
+      "bytes": 26915,
+      "sha256": "01869c9b48299ccce3981034506c18fdb6ce2c59fc32bff019e02b5a6ade4bb6"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "tests/test_quantizer_error_envelopes.py",
+      "bytes": 3426,
+      "sha256": "2274b9b2d9b1262be4c1ac247a99bded65dd767e7884f14f0c782d475dfc4b4f"
+    },
+    {
+      "path": ".github/workflows/quantizer-error-envelope.yml",
+      "bytes": 2934,
+      "sha256": "fe4a070a9ea6bbeaed42a99eb22387394603e4263f522461b92c9256f93c1216"
+    }
+  ],
+  "counts": {
+    "main_cases": 144,
+    "continuous_cases": 146,
+    "profiles": 26,
+    "finite_counter_states": 1,
+    "heterogeneous_states": 66,
+    "correlated_states": 2,
+    "resource_cases": 8,
+    "resource_packet_cases": 136
+  },
+  "oracle_records": 282,
+  "oracle_scales": 817,
+  "oracle_branches": 3334,
+  "corruptions_rejected": [
+    "guard-word",
+    "false-extremum",
+    "strict-anchor-binding",
+    "correlated-optimum"
+  ],
+  "local_numerical_replay": false,
+  "files": {
+    "evidence.zip": {
+      "bytes": 73282,
+      "sha256": "262185c9583aaad461218cf4fd9678e44738dd179a179788a6948f1a0c6a3eb0"
+    },
+    "hosted.log.gz": {
+      "bytes": 82057,
+      "sha256": "1d404a8dce87b31da237488dbdf5b5bba43a3a36520b883dc759cac7e1810768"
+    }
+  }
+}
