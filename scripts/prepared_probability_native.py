@@ -59,6 +59,7 @@ def update_tree(anchor, changes, operation, work):
         dirty.add(i)
         overlay[i] = word
         work['cache_leaf_writes'] += 1
+        work['cache_reads'] += 1
         work['cache_comparisons'] += 1
         if word != anchor[0][i]:
             changed.add(i)
@@ -137,9 +138,12 @@ def cached_evaluate(query, anchor_query, keys, values, anchor, expected, book):
         root, trace, overlay = update_tree(tree, changes, operation, region)
         return root, trace, overlay
     qk_masks, scores, qk_verified = [], anchor['scores'].copy(), 0
+    work['cache_vector_copy_words'] += 768
+    work['control_comparisons'] += 256 + 256 + 1 + 256
     for t, key in enumerate(keys):
         changes = {h: word32(fp32(from_bf16(query[h]) * from_bf16(key[h]))) for h in changed_query}
         work['multiply'] += len(changes)
+        work['operand_reads'] += 2 * len(changes)
         root, trace, overlay = checked(anchor['qk'][t], changes, 'add', work)
         target_flat = flat(expected['qk'][t])
         assert all(target_flat[i] == word for i, word in overlay.items())
@@ -156,9 +160,13 @@ def cached_evaluate(query, anchor_query, keys, values, anchor, expected, book):
     raw, decoded = anchor['raw'].copy(), anchor['decoded'].copy()
     for t in dirty:
         shift = fp32(from_word32(scores[t]) - from_word32(maximum_word))
-        raw[t] = word32(fp32(math.exp(shift)))
         work['subtract'] += 1
+        work['control_comparisons'] += 1
+        if word32(shift) == anchor['shifts'][t]:
+            continue
+        raw[t] = word32(fp32(math.exp(shift)))
         work['exponential'] += 1
+        work['control_comparisons'] += 1
         if raw[t] != anchor['raw'][t]:
             decoded[t] = word32(float(book.quantize(F(from_word32(raw[t])))))
             work['codec'] += 1
@@ -168,6 +176,7 @@ def cached_evaluate(query, anchor_query, keys, values, anchor, expected, book):
     for j in range(128):
         changes = {t: word32(fp32(from_word32(decoded[t]) * from_bf16(values[t][j]))) for t in q_changes}
         work['multiply'] += len(changes)
+        work['operand_reads'] += 2 * len(changes)
         root, trace, overlay = checked(anchor['pv'][j], changes, 'add', work)
         target_flat = flat(expected['pv'][j])
         assert all(target_flat[i] == word for i, word in overlay.items())
@@ -175,16 +184,19 @@ def cached_evaluate(query, anchor_query, keys, values, anchor, expected, book):
         pv_masks.append(trace)
     model_work, denominator_masks, outputs = {}, {}, {}
     for mode, words in (('raw', raw), ('matched', decoded)):
-        local = Counter()
+        local = Counter(control_comparisons=256)
         changes = {i: word for i, word in enumerate(words) if word != anchor[mode if mode == 'raw' else 'decoded'][i]}
         denominator, trace, overlay = checked(anchor['denominators'][mode], changes, 'add', local)
         assert all(flat(expected['denominators'][mode])[i] == word for i, word in overlay.items())
         outputs[mode] = []
         for j, root in enumerate(numerator_roots):
+            local['control_comparisons'] += 1 + (root == anchor['pv'][j][-1][0])
             if root != anchor['pv'][j][-1][0] or denominator != anchor['denominators'][mode][-1][0]:
                 word = word32(fp32(from_word32(root) / from_word32(denominator)))
                 local['divide'] += 1
-                local['bf16_cast'] += 1
+                local['control_comparisons'] += 1
+                if word != anchor['outputs'][mode][j]:
+                    local['bf16_cast'] += 1
             else:
                 word = anchor['outputs'][mode][j]
             outputs[mode].append(word)
