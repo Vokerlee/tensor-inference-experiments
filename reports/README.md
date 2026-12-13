@@ -1,3 +1,7 @@
+- [Native matrix-source and packing tolerance controls](2026-12-13-directed-packing.md):
+  actual reduction/cast provenance, codec-specific ranking reversal, stronger
+  zero-point control and source-alias certification of a uniform ordering.
+
 - [Native packing and feeder comparison compilation](2026-12-13-packing-comparison.md):
   exact BF16 reconstruction, padded record bytes, aliased source identities
   and independently checked comparative-score bounds.
