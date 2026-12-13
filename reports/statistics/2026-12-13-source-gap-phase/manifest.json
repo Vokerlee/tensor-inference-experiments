@@ -1,0 +1,113 @@
+{
+  "source_revision": "f5a0f8e967e94f0cec23de3412d524c5caf7e1f6",
+  "source_tag": "research/source-gap-phase-20261213",
+  "run_id": 49102562126,
+  "job_id": 151043801158,
+  "capsule": {
+    "bytes": 223907,
+    "sha256": "07bd0052fd5d046ac0fd7937f6dbfaa0678d40e03751a18896a8aa9f4f26b919",
+    "members": 8
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 546,
+      "sha256": "c72fe80257c68ee77d95d77899249103dc8d3c648b1249976caaddfcea9620d0"
+    },
+    "checks.csv": {
+      "bytes": 875988,
+      "sha256": "893e384dd80aa518e816b612fb812f1e2f8c78b11a84fe9d461cb2ea03c24d31"
+    },
+    "controls.json": {
+      "bytes": 516,
+      "sha256": "ac60fcf708a8de9dc56e8a682d85f11390e4e13d6c62cacd8054b989a1140350"
+    },
+    "inputs.json": {
+      "bytes": 1379,
+      "sha256": "977922ba374f25c2c9261f4f46ee85fd3f9ce6a6f28e5fd8900a3425449e1dd7"
+    },
+    "oracle.json": {
+      "bytes": 414,
+      "sha256": "b50bf8fe1b6e1d1f01a15e42b4cb98bc1aa71e02bbe4a7d71bec75056c12ec73"
+    },
+    "report.json": {
+      "bytes": 1702,
+      "sha256": "799beb1c762bd51007e9a7257fc22640b6acd7ac324a61f7979db8d0f567d09f"
+    },
+    "types.json": {
+      "bytes": 67633,
+      "sha256": "6887c12d90f26a5245c0143262610d96f0b168757716b64604527be478f0dadc"
+    },
+    "witnesses.json": {
+      "bytes": 249437,
+      "sha256": "15a337fc2395a64bf32e6cd4e801a6d454093a162f50f29c29c8eb21eaab6541"
+    }
+  },
+  "files": {
+    "evidence.zip": {
+      "bytes": 223907,
+      "sha256": "07bd0052fd5d046ac0fd7937f6dbfaa0678d40e03751a18896a8aa9f4f26b919"
+    },
+    "hosted.log.gz": {
+      "bytes": 168198,
+      "sha256": "999f5e6edfacdade4cdec47a8c153c780356af06b8164e8c81fd981244c041df"
+    }
+  },
+  "executed_files": [
+    {
+      "path": "scripts/source_gap_phase.py",
+      "bytes": 1886,
+      "sha256": "a35c0da5d2154075b65955762fdb010fec67c65c965343bdc5789fe06c679aeb"
+    },
+    {
+      "path": "scripts/probe_source_gap_phase.py",
+      "bytes": 12364,
+      "sha256": "a1dede4d5920765d6324e2bba3bae44a6e820af8f7130d24d64d1c1fc5ab0431"
+    },
+    {
+      "path": "scripts/audit_source_gap_phase.py",
+      "bytes": 15169,
+      "sha256": "c8d9764ebddfec6b8befa6beef52e3449e0e9d80be670d38e46c21f9b6a827f8"
+    },
+    {
+      "path": "tests/test_source_gap_phase.py",
+      "bytes": 2802,
+      "sha256": "edc8df2f3900d777fef56d6ebaeb25a63db298d04c6f37941e6bea6a3910df95"
+    },
+    {
+      "path": ".github/workflows/source-gap-phase.yml",
+      "bytes": 3189,
+      "sha256": "cfc4a6c168a1452137d85b7db6f6c0059474056e93191f9a87aeb47da6c15ce3"
+    },
+    {
+      "path": "scripts/cofinal_quantizer_sources.py",
+      "bytes": 6211,
+      "sha256": "247887d7339e583c3a81f310c5b4622c725b73127f625f009db2ff4f43146f50"
+    },
+    {
+      "path": "scripts/word_interval_envelopes.py",
+      "bytes": 5594,
+      "sha256": "9300726f30bb14cb7df28791a3f98fd82ebf65d497b43cbf906d9e5571bf8355"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "log_raw_bytes": 333475,
+  "log_raw_sha256": "8b338b038b6acc12bb1ed44d5dcbd68b2510c46dad60f1abc5af1fa18fa19961",
+  "counts": {
+    "original_types": 184,
+    "catalogue_types": 186,
+    "reductions": 38808,
+    "exceptional": 29083,
+    "nonexceptional": 9725,
+    "two_representatives": 5138,
+    "native_real_disagreements": 5632,
+    "controls": 10
+  },
+  "witness_programmes": 188,
+  "local_numerical_execution": false,
+  "general_proofs_executed": false,
+  "old_producers_replayed": false
+}
