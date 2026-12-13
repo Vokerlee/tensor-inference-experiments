@@ -1,0 +1,107 @@
+{
+  "source_revision": "11403fc3316fb5ce46450763d7f3920d7d862d4e",
+  "source_tag": "research/common-adverse-source-source-20261213",
+  "run_id": 49077905530,
+  "job_id": 150966055822,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 47313,
+    "sha256": "126e24cbad1ca2306f2cbf3cf41527aab9129e06f2766bbe72b1f353f742a94a",
+    "members": 7
+  },
+  "capsule_members": {
+    "actions.json": {
+      "bytes": 44020,
+      "sha256": "d70cfb0fab48939353c8fdcecffc0cdfdbf4189108d2284ccb36a2a4137af966"
+    },
+    "audit.json": {
+      "bytes": 933,
+      "sha256": "041b5205888b477e54a21c1b846ae6c5d1636bd497b8cb7c8a523b820895395a"
+    },
+    "controls.json": {
+      "bytes": 16157,
+      "sha256": "5954bca12526495dad17ce801067784b0a4af55dbb6e33143b59ff58c1b8ee8e"
+    },
+    "oracle.json": {
+      "bytes": 678440,
+      "sha256": "93ba3b8a24a40400a71491af60f4927ca1c122b79b22dc907732ddfd49b4f6eb"
+    },
+    "plans.json": {
+      "bytes": 186480,
+      "sha256": "7ffba07a87953ad02cd298d903555aa74f9992dcf24292c9b4973a6cbae87bb8"
+    },
+    "report.json": {
+      "bytes": 1801,
+      "sha256": "17394a4c955b637e8d6474a3a79010b104513847df00cfd36149b831ee517210"
+    },
+    "representatives.json": {
+      "bytes": 36515,
+      "sha256": "e6f1277ad2ca7a3c7c6ebdb47249d9b99509bd5734f325ac12a262f7a9538c4e"
+    }
+  },
+  "log_raw_bytes": 98573,
+  "log_raw_sha256": "e2ac067fe956e8bea91edfc0e2270ee15a4ddfc87f253eda2249be4f3ae9f763",
+  "executed_files": [
+    {
+      "path": "scripts/adaptive_adverse_sources.py",
+      "bytes": 4386,
+      "sha256": "50983e098b8587649cb2253938c856b041c17a6950a46640b3823dfd6b71a4ef"
+    },
+    {
+      "path": "scripts/probe_common_adverse_sources.py",
+      "bytes": 9168,
+      "sha256": "6997b35a60ba6015fe1c145567f3001211b9283e5668616f3e725682ecb1057c"
+    },
+    {
+      "path": "scripts/audit_common_adverse_sources.py",
+      "bytes": 22507,
+      "sha256": "6cd199d22d4d689f7e9a1fbef250ca67f39467b5f293d098e3d06311a268b67c"
+    },
+    {
+      "path": "tests/test_common_adverse_sources.py",
+      "bytes": 2861,
+      "sha256": "e694b543b349e8276b151479a3a99a06df2c8cc1f0da3b049ed08cb021d2f466"
+    },
+    {
+      "path": ".github/workflows/common-adverse-source.yml",
+      "bytes": 2795,
+      "sha256": "562f75659c17bfc180b6e9ea8ed38e24cd2a59308b13e25e0b02a4f512b483fe"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "counts": {
+    "boxes": 16,
+    "coordinates": 48,
+    "positive_actions": 336,
+    "resource_cases": 32,
+    "negative_arrangement_cells": 14,
+    "correlated_states": 2,
+    "price_states": 2,
+    "resource_plans": 2912
+  },
+  "oracle_records": 378,
+  "oracle_scales": 816,
+  "oracle_branches": 2532,
+  "corruptions_rejected": [
+    "outside-interval",
+    "first-failure-exponent",
+    "universal-flag",
+    "even-control-count"
+  ],
+  "local_numerical_replay": false,
+  "files": {
+    "evidence.zip": {
+      "bytes": 47313,
+      "sha256": "126e24cbad1ca2306f2cbf3cf41527aab9129e06f2766bbe72b1f353f742a94a"
+    },
+    "hosted.log.gz": {
+      "bytes": 55981,
+      "sha256": "632473c0884e2510937a6ac5e69331f3881066a652e193674c054f1462aae524"
+    }
+  }
+}
