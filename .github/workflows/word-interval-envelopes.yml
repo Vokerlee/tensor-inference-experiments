@@ -1,0 +1,79 @@
+name: Exact native word-interval envelopes
+run-name: Exact native word-interval envelopes at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/word-interval-envelope-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: word-interval-envelopes
+  cancel-in-progress: false
+
+jobs:
+  word-interval-envelopes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only the frozen standard-library protocol
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/word-interval-envelopes.yml
+            /scripts/word_interval_envelopes.py
+            /scripts/probe_word_interval_envelopes.py
+            /scripts/audit_word_interval_envelopes.py
+            /scripts/research_log_capsule.py
+            /tests/test_word_interval_envelopes.py
+
+      - name: Use the recorded Python version without extra packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check native source admission and quantizer semantics
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_word_interval_envelopes.py -v
+
+      - name: Preserve complete finite interval products and native boundaries
+        run: |
+          ulimit -v 262144
+          ulimit -t 120
+          /usr/bin/time -v timeout 135s python scripts/probe_word_interval_envelopes.py \
+            --output results/word-interval-envelopes
+
+      - name: Independently replay literal encodings and every admitted product
+        run: |
+          ulimit -v 262144
+          ulimit -t 150
+          /usr/bin/time -v timeout 165s python scripts/audit_word_interval_envelopes.py \
+            results/word-interval-envelopes
+
+      - name: Retain the complete small capsule and failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/word_interval_envelopes.py scripts/probe_word_interval_envelopes.py \
+            scripts/audit_word_interval_envelopes.py tests/test_word_interval_envelopes.py \
+            scripts/research_log_capsule.py .github/workflows/word-interval-envelopes.yml
+          if [[ -f results/word-interval-envelopes/report.json ]]; then
+            python scripts/research_log_capsule.py results/word-interval-envelopes
+          fi
