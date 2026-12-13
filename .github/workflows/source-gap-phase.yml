@@ -1,0 +1,86 @@
+name: Native source-gap phase classification
+run-name: Native source-gap phase classification at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/source-gap-phase-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-gap-phase
+  cancel-in-progress: false
+
+jobs:
+  source-gap-phase:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only the frozen standard-library protocol
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/source-gap-phase.yml
+            /scripts/source_gap_phase.py
+            /scripts/probe_source_gap_phase.py
+            /scripts/audit_source_gap_phase.py
+            /scripts/cofinal_quantizer_sources.py
+            /scripts/word_interval_envelopes.py
+            /scripts/research_log_capsule.py
+            /tests/test_source_gap_phase.py
+            /reports/statistics/2026-12-13-cofinal-quantizer-sources/evidence.zip
+            /reports/statistics/2026-12-13-cofinal-quantizer-sources/manifest.json
+            /reports/statistics/2026-12-13-word-interval-envelopes/evidence.zip
+            /reports/statistics/2026-12-13-word-interval-envelopes/manifest.json
+
+      - name: Use the recorded Python version without extra packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check strict bands, gradual underflow and finite top
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_source_gap_phase.py -v
+
+      - name: Preserve every old phase check and full adjacent source programmes
+        run: |
+          ulimit -v 262144
+          ulimit -t 90
+          /usr/bin/time -v timeout 105s python scripts/probe_source_gap_phase.py \
+            --output results/source-gap-phase
+
+      - name: Independently replay source words, programmes and oldrow references
+        run: |
+          ulimit -v 262144
+          ulimit -t 120
+          /usr/bin/time -v timeout 135s python scripts/audit_source_gap_phase.py \
+            results/source-gap-phase
+
+      - name: Retain the complete small capsule and failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/source_gap_phase.py scripts/probe_source_gap_phase.py \
+            scripts/audit_source_gap_phase.py tests/test_source_gap_phase.py \
+            .github/workflows/source-gap-phase.yml scripts/cofinal_quantizer_sources.py scripts/word_interval_envelopes.py \
+            scripts/research_log_capsule.py
+          if [[ -f results/source-gap-phase/report.json ]]; then
+            python scripts/research_log_capsule.py results/source-gap-phase
+          fi
