@@ -17,6 +17,7 @@ import zipfile
 
 from audit_prepared_probability import bf16_word, power, value, w32, words
 from audit_response_words import ETA, U, WordGraph, decode_array, gamma, operation
+from response_capsule_io import read_json
 
 
 Q = power(-17)
@@ -434,7 +435,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     folder = parser.parse_args().directory
-    load = lambda name: json.loads((folder / name).read_text())
+    load = lambda name: read_json(folder / name)
     sources = load("sources.json")
     for name, digest in sources["files"].items():
         assert sha256((ROOT / name).read_bytes()).hexdigest() == digest
