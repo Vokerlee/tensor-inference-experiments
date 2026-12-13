@@ -1,0 +1,80 @@
+name: Exact mergeable dyadic error profiles
+run-name: Exact mergeable dyadic error profiles at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/dyadic-error-profile-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dyadic-error-profile
+  cancel-in-progress: false
+
+jobs:
+  dyadic-error-profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only the frozen standard-library protocol
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/dyadic-error-profile.yml
+            /scripts/dyadic_error_profiles.py
+            /scripts/probe_dyadic_error_profiles.py
+            /scripts/audit_dyadic_error_profiles.py
+            /scripts/research_log_capsule.py
+            /tests/test_dyadic_error_profiles.py
+
+      - name: Set up the recorded Python version without extra packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check query-domain and information-loss controls
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_dyadic_error_profiles.py -v
+
+      - name: Preserve complete scalar profiles and merge histories
+        run: |
+          ulimit -v 262144
+          ulimit -t 90
+          /usr/bin/time -v timeout 105s python scripts/probe_dyadic_error_profiles.py \
+            --output results/dyadic-error-profile
+
+      - name: Independently audit rational errors and late queries
+        run: |
+          ulimit -v 262144
+          ulimit -t 150
+          /usr/bin/time -v timeout 165s python scripts/audit_dyadic_error_profiles.py \
+            results/dyadic-error-profile
+
+      - name: Retain the complete small capsule and failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/dyadic_error_profiles.py scripts/probe_dyadic_error_profiles.py \
+            scripts/audit_dyadic_error_profiles.py \
+            scripts/research_log_capsule.py tests/test_dyadic_error_profiles.py \
+            .github/workflows/dyadic-error-profile.yml
+          if [[ -f results/dyadic-error-profile/report.json ]]; then
+            python scripts/research_log_capsule.py results/dyadic-error-profile
+          fi
