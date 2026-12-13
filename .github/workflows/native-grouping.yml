@@ -1,0 +1,83 @@
+name: Exact native grouping and restriction contracts
+run-name: Exact native grouping and restriction contracts at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/native-grouping-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-grouping
+  cancel-in-progress: false
+
+jobs:
+  native-grouping:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only the frozen standard-library protocol
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/native-grouping.yml
+            /scripts/native_grouping.py
+            /scripts/packet_grouping.py
+            /scripts/audit_continuation_summary.py
+            /scripts/probe_native_grouping.py
+            /scripts/audit_native_grouping.py
+            /scripts/research_log_capsule.py
+            /tests/test_native_grouping.py
+
+      - name: Set up the recorded Python version without extra packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check finite-format and source-boundary controls
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_native_grouping.py -v
+
+      - name: Preserve complete numerical restriction and physical source traces
+        run: |
+          ulimit -v 262144
+          ulimit -t 90
+          /usr/bin/time -v timeout 105s python scripts/probe_native_grouping.py \
+            --output results/native-grouping
+
+      - name: Independently audit codebooks, FP32 neighbors and every issued packet
+        run: |
+          ulimit -v 262144
+          ulimit -t 150
+          /usr/bin/time -v timeout 165s python scripts/audit_native_grouping.py \
+            results/native-grouping
+
+      - name: Retain the complete small capsule and failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/native_grouping.py scripts/probe_native_grouping.py \
+            scripts/packet_grouping.py scripts/audit_continuation_summary.py \
+            scripts/audit_native_grouping.py \
+            scripts/research_log_capsule.py tests/test_native_grouping.py \
+            .github/workflows/native-grouping.yml
+          if [[ -f results/native-grouping/report.json ]]; then
+            python scripts/research_log_capsule.py results/native-grouping
+          fi
