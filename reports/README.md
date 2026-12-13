@@ -1,3 +1,7 @@
+- [Tight absmax interval envelopes](2026-12-13-tight-absmax-envelope.md):
+  exact real-box candidate reduction, independent full vertex replay and
+  finite rounding/composition controls for a non-dyadic baseline.
+
 - [Generic and protected residual controls](2026-12-12-protected-residual-screen.md):
   restored classical baseline, asymmetric adjoint costs, both preparation
   orientations, sealed-bank scenarios and complete independent replay.
