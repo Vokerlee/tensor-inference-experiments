@@ -6,6 +6,7 @@ It neither reruns arithmetic nor removes failed or refused queries.
 """
 
 import base64
+from collections import Counter
 import json
 from pathlib import Path
 import struct
@@ -48,6 +49,8 @@ def encode_json(value, key=None):
         return {name: encode_json(item, name) for name, item in value.items()}
     if not isinstance(value, list):
         return value
+    if value and value[0] == "$r":
+        raise ValueError("An input list cannot begin with a reserved record marker")
     if key == "scalar_instructions":
         tags, operands = [], []
         for instruction in value:
@@ -67,6 +70,17 @@ def encode_json(value, key=None):
         return _smaller(pairs, value)
     if len(value) >= 8 and all(type(item) is int and 0 <= item < 2**32 for item in value):
         return _smaller(_unsigned(value), value)
+    if len(value) >= 8 and any(isinstance(item, (list, dict)) for item in value):
+        runs = []
+        previous = None
+        for item in value:
+            if runs and item == previous:
+                runs[-1][1] += 1
+            else:
+                runs.append([encode_json(item), 1])
+                previous = item
+        if len(runs) < len(value) // 2:
+            return {MARKER: "list-runs", "runs": runs}
     return [encode_json(item) for item in value]
 
 
@@ -105,6 +119,13 @@ def decode_json(value):
         if len(words) != len(counts):
             raise ValueError("Both complete word-run columns are required")
         return [[word, count] for word, count in zip(words, counts, strict=True)]
+    if kind == "list-runs":
+        result = []
+        for item, count in value["runs"]:
+            if type(count) is not int or count < 1 or len(result) + count > 2**22:
+                raise ValueError("A repeated list exceeds its declared storage limit")
+            result.extend([decode_json(item)] * count)
+        return result
     if kind == "instructions":
         tags, operands = decode_json(value["tags"]), decode_json(value["operands"])
         if len(operands) != 3 * len(tags):
@@ -121,9 +142,61 @@ def decode_json(value):
     raise ValueError("An evidence encoding marker is not defined")
 
 
+def pack_shapes(value):
+    """Store recurring record field names once; primitive values stay unchanged."""
+    counts = Counter()
+
+    def collect(item):
+        if isinstance(item, dict):
+            counts[tuple(item)] += 1
+            for child in item.values():
+                collect(child)
+        elif isinstance(item, list):
+            for child in item:
+                collect(child)
+
+    collect(value)
+    shapes = [keys for keys, count in counts.items() if count > 1 and sum(map(len, keys)) >= 16]
+    if not shapes:
+        return value
+    indices = {keys: i for i, keys in enumerate(shapes)}
+
+    def transform(item):
+        if isinstance(item, dict):
+            children = [transform(child) for child in item.values()]
+            if tuple(item) in indices:
+                return ["$r", indices[tuple(item)], children]
+            return dict(zip(item, children, strict=True))
+        return [transform(child) for child in item] if isinstance(item, list) else item
+
+    return {MARKER: "shapes", "shapes": shapes, "value": transform(value)}
+
+
+def unpack_shapes(value):
+    if not isinstance(value, dict) or value.get(MARKER) != "shapes":
+        return value
+    shapes = value["shapes"]
+
+    def restore(item):
+        if isinstance(item, list) and item and item[0] == "$r":
+            if len(item) != 3 or type(item[1]) is not int or not 0 <= item[1] < len(shapes):
+                raise ValueError("A shared record schema is malformed")
+            keys, children = shapes[item[1]], item[2]
+            if len(keys) != len(children) or len(keys) != len(set(keys)):
+                raise ValueError("A shared record schema loses fields")
+            return {key: restore(child) for key, child in zip(keys, children, strict=True)}
+        if isinstance(item, list):
+            return [restore(child) for child in item]
+        if isinstance(item, dict):
+            return {key: restore(child) for key, child in item.items()}
+        return item
+
+    return restore(value["value"])
+
+
 def write_json(path: Path, value) -> None:
-    path.write_text(json.dumps(encode_json(value), separators=(",", ":")) + "\n")
+    path.write_text(json.dumps(pack_shapes(encode_json(value)), separators=(",", ":")) + "\n")
 
 
 def read_json(path: Path):
-    return decode_json(json.loads(path.read_text()))
+    return decode_json(unpack_shapes(json.loads(path.read_text())))
