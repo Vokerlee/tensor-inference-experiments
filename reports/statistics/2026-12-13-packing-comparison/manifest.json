@@ -1,0 +1,142 @@
+{
+  "source_revision": "a7449e5c5f55ff4291db5eee5917ade042d9e12c",
+  "source_tag": "research/packing-comparison-source-20261213",
+  "run_id": 49111924367,
+  "job_id": 151073447030,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 35521,
+    "sha256": "1debcef1e9697be603ddbb6f434a93a9ae140a9cc30ce91dda50801f482829e8",
+    "members": 8
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 462,
+      "sha256": "712c948a1b2d5353d998bd29cefc9e1625a70cefa2b91c391681eb12af1ddf9b"
+    },
+    "comparisons.json": {
+      "bytes": 35381,
+      "sha256": "6bf3d6a28b996a9fef9eee2891a085fa2cd6646e373026f709684d48bcdf13c3"
+    },
+    "geometry.json": {
+      "bytes": 41377,
+      "sha256": "addc39bdd26d7b3c0660f05b2ffc9a07dd5c795763c34b27b36ce1d60c89de0e"
+    },
+    "inputs.json": {
+      "bytes": 311,
+      "sha256": "6ab7808275d90316d2db9752d275d343a3ec650c74734c59da1aab30e6f2bd1a"
+    },
+    "local-contracts.json": {
+      "bytes": 2155,
+      "sha256": "958dbc71bbf629ff6578e03284e676e87eace7888ef1f07c1d52774053b5c56b"
+    },
+    "native.json": {
+      "bytes": 106355,
+      "sha256": "4fd349dd428a55e88ac715a600128a5d6573a084e439a13c98eb20958922904e"
+    },
+    "report.json": {
+      "bytes": 1354,
+      "sha256": "026ca847ada6b90e03d5e5fde274a7a990c372c3a9f8d2ea36e9c10071eeac6a"
+    },
+    "traces.json": {
+      "bytes": 1274280,
+      "sha256": "4fed1fac6cca9bcbfd24d191c24fe2b414c7dc87854606989f04841cf5f60dde"
+    }
+  },
+  "source_files": [
+    {
+      "path": "scripts/packing_comparison.py",
+      "bytes": 5354,
+      "sha256": "95b3ee0cfd2af097753117925acba0c432774f130ce7fa049575727a5f46394e",
+      "role": "protocol"
+    },
+    {
+      "path": "tests/test_packing_comparison.py",
+      "bytes": 2823,
+      "sha256": "1a160eac5e035e7b2c81b97b41b45e91f6edceca7c9c513fafc26ec313bd6970",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/probe_packing_comparison.py",
+      "bytes": 4780,
+      "sha256": "990269be91390db445743529566338b51038dba30d3a375528f6a52f453a32c4",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/audit_packing_comparison.py",
+      "bytes": 14424,
+      "sha256": "b3e3c2ba31b1bbefa56fc44b93116c69c6eefc76854d18bb1cc76d846768f50a",
+      "role": "protocol"
+    },
+    {
+      "path": ".github/workflows/packing-comparison.yml",
+      "bytes": 2945,
+      "sha256": "22e08a0c81d8944f1611beb7328e1ee268db7e64c86b9a6813a268d996045f06",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/finite_window_feeder.py",
+      "bytes": 15758,
+      "sha256": "c70da6794f34bb56ca257aa00559e6c44a3c3c2202faa2d8970329a67fb2c11b",
+      "role": "source_identity_walker_only"
+    },
+    {
+      "path": "scripts/common_k_precision.py",
+      "bytes": 13499,
+      "sha256": "fba1e7136a3870a11a15d0bdaf7526d76989cd62b262019bddc239447cfccfbd",
+      "role": "baseline_text_only"
+    },
+    {
+      "path": "scripts/producer_affine_quant.py",
+      "bytes": 6206,
+      "sha256": "0b5e7a7ec27edd3266e0dc9cd7799bb79f1ead84598ef3d8fed5bfdb1f01ed03",
+      "role": "baseline_text_only"
+    }
+  ],
+  "source_sha256": {
+    "scripts/packing_comparison.py": "95b3ee0cfd2af097753117925acba0c432774f130ce7fa049575727a5f46394e",
+    "tests/test_packing_comparison.py": "1a160eac5e035e7b2c81b97b41b45e91f6edceca7c9c513fafc26ec313bd6970",
+    "scripts/probe_packing_comparison.py": "990269be91390db445743529566338b51038dba30d3a375528f6a52f453a32c4",
+    "scripts/audit_packing_comparison.py": "b3e3c2ba31b1bbefa56fc44b93116c69c6eefc76854d18bb1cc76d846768f50a",
+    ".github/workflows/packing-comparison.yml": "22e08a0c81d8944f1611beb7328e1ee268db7e64c86b9a6813a268d996045f06",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+    "scripts/finite_window_feeder.py": "c70da6794f34bb56ca257aa00559e6c44a3c3c2202faa2d8970329a67fb2c11b",
+    "scripts/common_k_precision.py": "fba1e7136a3870a11a15d0bdaf7526d76989cd62b262019bddc239447cfccfbd",
+    "scripts/producer_affine_quant.py": "0b5e7a7ec27edd3266e0dc9cd7799bb79f1ead84598ef3d8fed5bfdb1f01ed03"
+  },
+  "log_raw_bytes": 80164,
+  "log_raw_sha256": "be5ea370bc2c525eaa3fc55eab6145d1766e42a3f69b916892911a62f53cd34e",
+  "resources": [
+    "User time (seconds): 0.07",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.01",
+    "Maximum resident set size (kbytes): 17352",
+    "User time (seconds): 0.24",
+    "System time (seconds): 0.00",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.48",
+    "Maximum resident set size (kbytes): 35600",
+    "User time (seconds): 0.54",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.65",
+    "Maximum resident set size (kbytes): 29608"
+  ],
+  "local_numerical_execution": false,
+  "baseline_imported": false,
+  "files": {
+    "evidence.zip": {
+      "bytes": 35521,
+      "sha256": "1debcef1e9697be603ddbb6f434a93a9ae140a9cc30ce91dda50801f482829e8"
+    },
+    "hosted.log.gz": {
+      "bytes": 41514,
+      "sha256": "cdf81cfe546c4d64c0b4101861baa4ff4e7f331b6878548f830247f032ea1909"
+    }
+  }
+}
