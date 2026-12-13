@@ -1,3 +1,7 @@
+- [Native packing and feeder comparison compilation](2026-12-13-packing-comparison.md):
+  exact BF16 reconstruction, padded record bytes, aliased source identities
+  and independently checked comparative-score bounds.
+
 - [Tight absmax interval envelopes](2026-12-13-tight-absmax-envelope.md):
   exact real-box candidate reduction, independent full vertex replay and
   finite rounding/composition controls for a non-dyadic baseline.
