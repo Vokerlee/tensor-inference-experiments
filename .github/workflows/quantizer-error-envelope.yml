@@ -1,0 +1,81 @@
+name: Exact adaptive quantizer error envelopes
+run-name: Exact adaptive quantizer error envelopes at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/quantizer-error-envelope-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quantizer-error-envelope
+  cancel-in-progress: false
+
+jobs:
+  quantizer-error-envelope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only the frozen standard-library protocol
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/quantizer-error-envelope.yml
+            /scripts/dyadic_error_profiles.py
+            /scripts/guarded_dyadic_profiles.py
+            /scripts/probe_quantizer_error_envelopes.py
+            /scripts/audit_quantizer_error_envelopes.py
+            /scripts/research_log_capsule.py
+            /tests/test_quantizer_error_envelopes.py
+
+      - name: Set up the recorded Python version without extra packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check guard information and source-model controls
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_quantizer_error_envelopes.py -v
+
+      - name: Preserve complete envelope predictions and minimum witnesses
+        run: |
+          ulimit -v 262144
+          ulimit -t 90
+          /usr/bin/time -v timeout 105s python scripts/probe_quantizer_error_envelopes.py \
+            --output results/quantizer-error-envelope
+
+      - name: Independently enumerate scale rectangles and finite grid extrema
+        run: |
+          ulimit -v 262144
+          ulimit -t 150
+          /usr/bin/time -v timeout 165s python scripts/audit_quantizer_error_envelopes.py \
+            results/quantizer-error-envelope
+
+      - name: Retain the complete small capsule and failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/dyadic_error_profiles.py scripts/guarded_dyadic_profiles.py \
+            scripts/probe_quantizer_error_envelopes.py scripts/audit_quantizer_error_envelopes.py \
+            scripts/research_log_capsule.py tests/test_quantizer_error_envelopes.py \
+            .github/workflows/quantizer-error-envelope.yml
+          if [[ -f results/quantizer-error-envelope/report.json ]]; then
+            python scripts/research_log_capsule.py results/quantizer-error-envelope
+          fi
