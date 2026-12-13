@@ -161,10 +161,18 @@ def resource_ledger(case: dict, positive: list[dict], dictionary: list[dict], qu
         source_range_absolute_operations=count * width, source_range_max_operations=(count - 1) * width,
         positive_copy_contributions=copy_count, positive_copy_scalar_leaf_writes=copy_count * width,
         positive_feature_count=len(positive), positive_bare_state_bytes=len(positive) * (width + 1) * 4,
+        positive_final_feature_scalar_writes=len(positive) * width,
+        positive_query_metadata_bytes_per_row=len(queries) * 20,
+        range_metadata_bytes_shared_across_query_rows=width * 4,
+        epoch_and_book_binding_bytes_shared=64,
+        positive_dense_decoder_fp32_bytes=len(queries) * len(positive) * 4,
+        representative_bf16_table_bytes=(240 if case["ceiling"] == 1 else 256) * 2,
         positive_padded_additions=sum(padded_adds(item["count"]) for item in positive) * width,
         positive_initial_product_multiplications=(count * width if case["ceiling"] == 2 else 0),
         dictionary_class_count=len(dictionary), dictionary_bare_state_bytes=len(dictionary) * (width + 1) * 4,
         dictionary_copy_contributions=sum(item["count"] for item in dictionary),
+        dictionary_copy_scalar_leaf_writes=sum(item["count"] for item in dictionary) * width,
+        dictionary_final_feature_scalar_writes=len(dictionary) * width,
         dictionary_padded_additions=sum(padded_adds(item["count"]) for item in dictionary) * width,
         exact_mass_source_additions=len(queries) * count,
         future_source_quantizations=len(queries) * count,
@@ -185,6 +193,7 @@ def resource_ledger(case: dict, positive: list[dict], dictionary: list[dict], qu
                                                     for query in queries)
                                   for method in ("positive", "dictionary")},
         signed_nonzero_correction_products=width * sum(len(query["signed"].get("indices", [])) for query in queries),
+        signed_correction_padded_additions=width * sum(padded_adds(len(query["signed"].get("indices", []))) for query in queries),
         signed_recurrence_scalar_operations=width * 3 * (len(queries) - 1),
         signed_retained_numerator_bytes=len(queries) * width * 4,
         proportional_coefficient_difference_acquisition=len(queries) * count,
@@ -197,7 +206,8 @@ def resource_ledger(case: dict, positive: list[dict], dictionary: list[dict], qu
         lhs_bf16_values_per_issue=128, lhs_fp8_values_per_issue=256,
         lhs_bytes_per_issue=256, output_bytes_per_vector=512,
         excluded_claims=["free source gathering", "spare RHS ports", "native integer feature ISA",
-                         "metadata-free capacity", "state-fit implies throughput", "GPU time equals device time"],
+                         "metadata-free capacity", "state-fit implies throughput", "GPU time equals device time",
+                         "Python object layout is a native hardware state encoding"],
     )
 
 
