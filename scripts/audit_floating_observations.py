@@ -76,6 +76,7 @@ def nearest(value, ordered):
     return min(abs(value - candidate) for candidate in choices)
 
 
+@lru_cache(maxsize=65536)
 def direct_error(values, name, scale):
     step = binary(scale)
     return max((nearest(x / step, codebook(name)) * step for x in values), default=F(0))
