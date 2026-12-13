@@ -1,0 +1,74 @@
+name: Native streaming acquisition state
+run-name: Native streaming acquisition state at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/streaming-acquisition-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: streaming-acquisition
+  cancel-in-progress: false
+
+jobs:
+  streaming-acquisition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only the frozen standard-library protocol
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/streaming-acquisition.yml
+            /scripts/streaming_threshold.py
+            /scripts/probe_streaming_acquisition.py
+            /scripts/audit_continuation_summary.py
+            /scripts/research_log_capsule.py
+            /tests/test_streaming_threshold.py
+            /reports/statistics/2026-12-13-continuation-summary/evidence.zip
+
+      - name: Set up the recorded Python version without extra packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check access order, cut logic and malformed source controls
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_streaming_threshold.py -v
+
+      - name: Verify native prefix, future and cancellation tables
+        run: |
+          ulimit -v 262144
+          ulimit -t 180
+          /usr/bin/time -v timeout 200s python scripts/probe_streaming_acquisition.py \
+            --output results/streaming-acquisition
+
+      - name: Preserve complete factorized tables and failure logs
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/streaming_threshold.py scripts/probe_streaming_acquisition.py \
+            scripts/audit_continuation_summary.py scripts/research_log_capsule.py \
+            tests/test_streaming_threshold.py .github/workflows/streaming-acquisition.yml \
+            reports/statistics/2026-12-13-continuation-summary/evidence.zip
+          if [[ -f results/streaming-acquisition/report.json ]]; then
+            python scripts/research_log_capsule.py results/streaming-acquisition
+          fi
