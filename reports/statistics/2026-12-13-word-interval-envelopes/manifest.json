@@ -1,0 +1,106 @@
+{
+  "source_revision": "40139979d5777003b2e24fc39d0110266fa2c53a",
+  "source_tag": "research/word-interval-envelope-source-20261213",
+  "run_id": 49087325805,
+  "job_id": 150995761366,
+  "capsule": {
+    "bytes": 203650,
+    "sha256": "9c7eb0f517102e63c5e8b5527af45227928e0c9ada5bc49d6521fb45d337dc72",
+    "members": 8
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 613,
+      "sha256": "04875797b4688c7e5fba226dc9972a3772c1a3b8f8c4f23fed30299d5201472b"
+    },
+    "controls.json": {
+      "bytes": 524,
+      "sha256": "0507fadbaa551198429cc39ba6c51f006a0815d9b3474328ecbc5a2295343ffb"
+    },
+    "formats.json": {
+      "bytes": 4328,
+      "sha256": "6c53e8d27a2705a1f9f0ff0748e8c19488631578f117030f1c2288f97d024e05"
+    },
+    "oracle.json": {
+      "bytes": 623621,
+      "sha256": "cd4977d8a4a85819c5f38a616c9a9a9c06411b5674fbf61e65e73713d8feecd8"
+    },
+    "pairs.csv": {
+      "bytes": 2096366,
+      "sha256": "4bbca39ac5f958a564ef636cf401401417de37794f1306d94c38eba7b18938dd"
+    },
+    "report.json": {
+      "bytes": 1490,
+      "sha256": "d6b977130157c2f39e8ad93f134cf21876d2b051601c6f5da202a28d44fbb913"
+    },
+    "scalars.csv": {
+      "bytes": 390628,
+      "sha256": "dbe731dee2c1b17facb16711739c427a3228a970d7d0b323bf566d59e2613c45"
+    },
+    "triples.json": {
+      "bytes": 32250,
+      "sha256": "190ef14715d612a3f810a182c43a70f11d86d42353905231175e3f3ebb497511"
+    }
+  },
+  "executed_files": [
+    {
+      "path": "scripts/word_interval_envelopes.py",
+      "bytes": 5594,
+      "sha256": "9300726f30bb14cb7df28791a3f98fd82ebf65d497b43cbf906d9e5571bf8355"
+    },
+    {
+      "path": "scripts/probe_word_interval_envelopes.py",
+      "bytes": 10958,
+      "sha256": "1954f0edf8c49d908cc624a98d53f2e2f857002fa3629ccc5814c4a03e061764"
+    },
+    {
+      "path": "scripts/audit_word_interval_envelopes.py",
+      "bytes": 16839,
+      "sha256": "6df5505a913c89bcc6e05b9699e47f004d23dc645f4fc28dd2e829262cc93a4f"
+    },
+    {
+      "path": "tests/test_word_interval_envelopes.py",
+      "bytes": 3360,
+      "sha256": "864f598ee8b2ff871d51ad466ba2fee04ee737d2df0895bab257582a1eafc91f"
+    },
+    {
+      "path": ".github/workflows/word-interval-envelopes.yml",
+      "bytes": 2812,
+      "sha256": "c01ebe4183f288cff5407980a573be0c82da2f1fc4bfdab7374a0edbae3c6d10"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "log_raw_bytes": 305775,
+  "log_raw_sha256": "53570c8a2e529124784708484fe4d199ccd743a0f8ac939f3c55d3937f3282c3",
+  "files": {
+    "evidence.zip": {
+      "bytes": 203650,
+      "sha256": "9c7eb0f517102e63c5e8b5527af45227928e0c9ada5bc49d6521fb45d337dc72"
+    },
+    "hosted.log.gz": {
+      "bytes": 181260,
+      "sha256": "4d6574e582bfc40b21194acd1da1d7ec3c3ab67b4c64e70a98db1d8dad36bcba"
+    }
+  },
+  "scalars": {
+    "cases": 9472,
+    "source_occurrences": 187840,
+    "strict_real_hull_gaps": 5258
+  },
+  "pairs": {
+    "cases": 43984,
+    "source_occurrences": 1394256,
+    "strict_real_hull_gaps": 11991
+  },
+  "triples": {
+    "cases": 24,
+    "source_occurrences": 424
+  },
+  "literal_point_records": 5946,
+  "local_numerical_execution": false,
+  "general_proof_executed": false
+}
