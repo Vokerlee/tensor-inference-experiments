@@ -42,6 +42,7 @@ jobs:
             /scripts/audit_positive_response_basis.py
             /scripts/audit_response_words.py
             /scripts/response_capsule_io.py
+            /scripts/preserve_response_capsule.py
             /scripts/future_rescale_carrier.py
             /scripts/compiled_observer.py
             /scripts/directed_packing.py
@@ -87,10 +88,13 @@ jobs:
             scripts/positive_response_basis.py scripts/response_word_trace.py \
             scripts/positive_response_native.py scripts/response_basis_circuits.py \
             scripts/probe_positive_response_basis.py scripts/audit_positive_response_basis.py \
-            scripts/audit_response_words.py scripts/response_capsule_io.py scripts/future_rescale_carrier.py scripts/compiled_observer.py \
+            scripts/audit_response_words.py scripts/response_capsule_io.py scripts/preserve_response_capsule.py \
+            scripts/future_rescale_carrier.py scripts/compiled_observer.py \
             scripts/directed_packing.py scripts/prepared_probability.py \
             scripts/audit_prepared_probability.py scripts/audit_packing_comparison.py \
             scripts/research_log_capsule.py reports/statistics/2026-12-13-future-rescale/evidence.zip
           if [[ -d results/positive-response-basis ]]; then
-            python scripts/research_log_capsule.py results/positive-response-basis
+            ulimit -v 262144
+            ulimit -t 30
+            timeout 45s python scripts/preserve_response_capsule.py results/positive-response-basis
           fi
