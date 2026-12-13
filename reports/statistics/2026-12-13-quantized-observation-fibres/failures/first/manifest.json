@@ -1,0 +1,52 @@
+{
+  "source_revision": "8a0ae055e3a74785dd58bdccb09875f7bdfe7388",
+  "source_tag": "research/quantized-fibre-source-20261213",
+  "run_id": 49091552465,
+  "job_id": 151009008035,
+  "status": "failed",
+  "reason": "Protocol metadata mis-summed 9472+43984+24 as 53500 instead of 53480. All per-box semantic checks completed before this aggregate assertion; no successful result claimed.",
+  "capsule": {
+    "bytes": 210987,
+    "sha256": "18ac962fcfe03037fd3305112ede514999f8033e463ab57c9836b6c9b86a5435",
+    "members": 4
+  },
+  "capsule_members": {
+    "boxes.csv": {
+      "bytes": 2724360,
+      "sha256": "eb2c8624d15bc613c0ce2218396f3c5a9ac761324480fa6842057f6a36fb64b1"
+    },
+    "input.json": {
+      "bytes": 726,
+      "sha256": "cf732f914c6e130bed103164b29a5777351b4f1cd750706a0c81c13d928ee2e5"
+    },
+    "points.json": {
+      "bytes": 806009,
+      "sha256": "716b73a0d24596186ee2b3d530bffad4783de859f1e40ad159b9c4cea36fc5b3"
+    },
+    "report.json": {
+      "bytes": 1016,
+      "sha256": "61a9e90947f30169ab32a9d8f4d7558c1bf179c922aee0790c32ccfab8b1e9dd"
+    }
+  },
+  "executed_sources": {
+    "scripts/quantized_observation_fibres.py": "357e68614aa46688c18d1342c1c8cfb50398539243b745c0cd65dc618596389e",
+    "scripts/probe_quantized_observation_fibres.py": "969437e7e12a4f746cae70d94512bcc5237ef0b07b437f2efadc323b2ea03978",
+    "scripts/audit_quantized_observation_fibres.py": "5c85c9a06f149ba7d45a79b2816add78893066712430c34c5c41c91af6429c20",
+    "tests/test_quantized_observation_fibres.py": "9ddba369ed1bae462d185a72c3cd0eb7fe449f15e986e505775d8a25beb073f5",
+    ".github/workflows/quantized-observation-fibres.yml": "76b6dca815c2df2fd8d1c0f6efdfa242b866d40f3449bf61d37e43d779617d6f",
+    "scripts/word_interval_envelopes.py": "9300726f30bb14cb7df28791a3f98fd82ebf65d497b43cbf906d9e5571bf8355",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+  },
+  "log_raw_bytes": 312250,
+  "log_raw_sha256": "c845361e79ccfecabdb15eeaf840b7b39329232d66c5be7ddafa0a61f76a348d",
+  "files": {
+    "hosted.log.gz": {
+      "bytes": 181996,
+      "sha256": "b59228927ad2bcfa05f2808c528f73419e1564abf69b95174e66c3566ddcfa4c"
+    },
+    "evidence.zip": {
+      "bytes": 210987,
+      "sha256": "18ac962fcfe03037fd3305112ede514999f8033e463ab57c9836b6c9b86a5435"
+    }
+  }
+}
