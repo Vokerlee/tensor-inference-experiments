@@ -1,0 +1,121 @@
+{
+  "source_revision": "89a1abe4f4bf352a6e80cf78db5219a114399dbc",
+  "source_tag": "research/resource-topology-source-20261213",
+  "run_id": 49094580985,
+  "job_id": 151018536935,
+  "capsule": {
+    "bytes": 61098,
+    "sha256": "3921e7c51e17b1225dff0fde6dba48fb07f85c691109acfcebbd4cd9c8493799",
+    "members": 8
+  },
+  "capsule_members": {
+    "actions.json": {
+      "bytes": 131952,
+      "sha256": "c00361e01fa8ec856f6056be336b7b76915ec23e7df2ffc5e53add3aafabd1c1"
+    },
+    "audit.json": {
+      "bytes": 547,
+      "sha256": "ea354b48daa86ccb2104d8d573f18db3e437115b9555cc55c9cca32f8c10ba1a"
+    },
+    "controls.json": {
+      "bytes": 5206,
+      "sha256": "0c0291b216c2cc8753acd02fa7f4bb021bb0a34b4665ab9f9c484af86cbcb490"
+    },
+    "graphs.json": {
+      "bytes": 819640,
+      "sha256": "7f3618569f8bf25e212864311da71469040ab249a3eaf901e65a09a7743cfd28"
+    },
+    "inputs.json": {
+      "bytes": 1131,
+      "sha256": "b85db562f279fa44124001fdd7098fd4429f4ffb85c8c1724ee434469b7e0ef9"
+    },
+    "laminar.csv": {
+      "bytes": 84780,
+      "sha256": "4c336e8a759d5cf636cce81e5e33b410ad328560293d5df222a1bc23564288da"
+    },
+    "oracle.json": {
+      "bytes": 417,
+      "sha256": "0530a6d192ccab5ac627c63cd53cc73edef0b73f37c7178711ae8aadd949a20e"
+    },
+    "report.json": {
+      "bytes": 1730,
+      "sha256": "d428e8ac7224572c297b738fd359002fbcb47f028fd952d6eb2aff627933a918"
+    }
+  },
+  "executed_files": [
+    {
+      "path": "scripts/quantized_resource_topology.py",
+      "bytes": 3638,
+      "sha256": "f1adabf6a97afa2af2213480e5141996e79d5af6e1fd1fa9e5dd9e2b6c28d2e7"
+    },
+    {
+      "path": "scripts/probe_quantized_resource_topology.py",
+      "bytes": 9524,
+      "sha256": "06bf4b9c889fdb9a872e081c111afe1215a723f57ff0f3bfad0d4659afc024ec"
+    },
+    {
+      "path": "scripts/audit_quantized_resource_topology.py",
+      "bytes": 12850,
+      "sha256": "3f33d7d3e3facc747a3cdd9a2e3359493a0a56e31f738f21fa06b376f213e4fd"
+    },
+    {
+      "path": "tests/test_quantized_resource_topology.py",
+      "bytes": 2956,
+      "sha256": "13821a68d605b5c28ed10ea5bbef9f0ea2670484ff5b37d6861f18fd5e2b1497"
+    },
+    {
+      "path": ".github/workflows/quantized-resource-topology.yml",
+      "bytes": 3087,
+      "sha256": "1feea03927e0e288000166199f26db78c8f35e1868083978b07a6a1b7409ec99"
+    },
+    {
+      "path": "scripts/quantized_observation_fibres.py",
+      "bytes": 4227,
+      "sha256": "357e68614aa46688c18d1342c1c8cfb50398539243b745c0cd65dc618596389e"
+    },
+    {
+      "path": "scripts/word_interval_envelopes.py",
+      "bytes": 5594,
+      "sha256": "9300726f30bb14cb7df28791a3f98fd82ebf65d497b43cbf906d9e5571bf8355"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "log_raw_bytes": 115073,
+  "log_raw_sha256": "d86b4b4ecb4d973e390707456a46b3514a619b3b8f05ae9557c6d9963afaf77a",
+  "files": {
+    "hosted.log.gz": {
+      "bytes": 69465,
+      "sha256": "2a24a1cbb9903ebee43bd2df92a441ab3210f7169deac7bcbf58471f9273b57f"
+    },
+    "evidence.zip": {
+      "bytes": 61098,
+      "sha256": "3921e7c51e17b1225dff0fde6dba48fb07f85c691109acfcebbd4cd9c8493799"
+    }
+  },
+  "counts": {
+    "graphs": 75,
+    "graph_source_rows": 5421,
+    "cut_rows": 1098,
+    "edge_encodings": 108,
+    "subset_encodings": 1215,
+    "laminar_families": 832,
+    "laminar_source_rows": 67392,
+    "nonbipartite_graphs": 24
+  },
+  "corruptions_rejected": [
+    "graph-source-score",
+    "omitted-graph",
+    "laminar-witness",
+    "cloned-provenance"
+  ],
+  "general_proofs_executed": false,
+  "practical_acquisition": false,
+  "hardware_energy": false,
+  "simulator_speedup": false,
+  "neural_quality": false,
+  "attempts": 1
+}
