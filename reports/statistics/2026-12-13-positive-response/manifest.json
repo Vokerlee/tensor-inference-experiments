@@ -1,0 +1,296 @@
+{
+  "source_revision": "942d0010d2b54dbe0f5bb41f4ad3b68b220b0982",
+  "source_tag": "research/positive-response-basis-source-20261213-v3",
+  "run_id": 49140907391,
+  "job_id": 151165354387,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 1746798,
+    "sha256": "c1efb8717e6005113a44fee0d57881c4147233392b02dee89104dbb80f3c8d79",
+    "members": 14
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 1503,
+      "sha256": "2eff1d6ca0c5925100c911bb3568960b05e957118b4bd60573505f056b5c09fc"
+    },
+    "bindings.json": {
+      "bytes": 915775,
+      "sha256": "50554fc9c5dc0f223c55b9344a34f7402de3191bd4b0468cef03aa6db779293b"
+    },
+    "case-1-cap1-classes.json": {
+      "bytes": 412879,
+      "sha256": "0b7574d44a2c431e7527b741625e479eed82c409e4634922fc4c5adce0324bb7"
+    },
+    "case-1-cap1-counter.json": {
+      "bytes": 191466,
+      "sha256": "3301c7b7486fff317ead77eb4b7e450d9bdf76a2f360dd58f8a9290341ccf4f3"
+    },
+    "case-1-finite-sat-classes.json": {
+      "bytes": 412885,
+      "sha256": "2dbc8013b0da7007b403d6a9a7207fe7ed45f1589c9c4fc7fcd87150749375d0"
+    },
+    "case-1-finite-sat-counter.json": {
+      "bytes": 191472,
+      "sha256": "c261f980e7922d325495984f191e4aadb0af49cc17a5d7bd14647a2def449e9d"
+    },
+    "case-2-cap1-classes.json": {
+      "bytes": 446226,
+      "sha256": "bd88ba8f23f1905bb1a9a41919999fbd5ee21defccac2414c7e7c7d059ac950f"
+    },
+    "case-2-cap1-counter.json": {
+      "bytes": 213766,
+      "sha256": "cf0cf1acc3f59127ad211078ba169c03019a52e7b1ef2bcf142b1a9ff3e1a90f"
+    },
+    "case-2-finite-sat-classes.json": {
+      "bytes": 446220,
+      "sha256": "c88515cb3e6b5bf6c84613c7dffae0bacb1ed8ef0666d63c27785c1a29aa8865"
+    },
+    "case-2-finite-sat-counter.json": {
+      "bytes": 215372,
+      "sha256": "9c96b3eb1f732d200826e3c1695dee27ddb499503d443f75ba147bb6bae8eaad"
+    },
+    "circuits.json": {
+      "bytes": 4087659,
+      "sha256": "2cc3d97b74940e36523161a71fb430b5e4a826de5e0b6ab0e7ea2bc5cd3a20ef"
+    },
+    "factors.json": {
+      "bytes": 184617,
+      "sha256": "69cfa19455ae46c390c6fdd799fd3dcfaaa2c4c9a28d0d75e241283147ea21d7"
+    },
+    "report.json": {
+      "bytes": 8610,
+      "sha256": "3fe9ad9c1fecf506b53298cd237d9fdc6f315abde30886fb7703d1f898b9a642"
+    },
+    "sources.json": {
+      "bytes": 2084,
+      "sha256": "92e84b97faa5a0ee672bc543d0dc0702c3667c2fac20222090f1140300182835"
+    }
+  },
+  "source_files": {
+    "scripts/positive_response_basis.py": {
+      "bytes": 5819,
+      "sha256": "738acc6958607974cdc0bc00456518d73fa2ec8a05db0ea5376cc2b4cf1f4e47"
+    },
+    "scripts/response_word_trace.py": {
+      "bytes": 8107,
+      "sha256": "3d28689dc58a819d4ccedc7d8d045d3e184b7cd8a323e3caf53bdc89f2d4ac3e"
+    },
+    "scripts/positive_response_native.py": {
+      "bytes": 8612,
+      "sha256": "003e470262fa10e4e03a2f1b28ccdd2fd87f4c85476843aa6bd91d7a62adb676"
+    },
+    "scripts/response_basis_circuits.py": {
+      "bytes": 10230,
+      "sha256": "3109c66e33fb7c82bac4ceb01889b643ce64b6f8982a8b9ca53fe88f3fa372c8"
+    },
+    "scripts/probe_positive_response_basis.py": {
+      "bytes": 16982,
+      "sha256": "aa7c66eecc00b6f58e6753d7b85727f8eca7fbb2de429b0d92e0be1e6f8474b9"
+    },
+    "scripts/audit_positive_response_basis.py": {
+      "bytes": 26598,
+      "sha256": "37eefd0937eeff1ac1d3a13310669abe58e88c9076f72e6979f7b36768c31fa4"
+    },
+    "scripts/audit_response_words.py": {
+      "bytes": 5988,
+      "sha256": "7cd14b40c457baa0fd72c85211c0b296ff02e73fc75a5037e7a47d678820348c"
+    },
+    "tests/test_positive_response_basis.py": {
+      "bytes": 8126,
+      "sha256": "c22ebc54343c1e44a70079f51fcd4acd8b63ba66415e2ce0335727f1462f56bd"
+    },
+    ".github/workflows/positive-response-basis.yml": {
+      "bytes": 4026,
+      "sha256": "7f7db10969aec8e5f5ca34d627434ea074d46c82638aebe97a71ff32c7ede0be"
+    },
+    "scripts/future_rescale_carrier.py": {
+      "bytes": 5436,
+      "sha256": "7af0981a2f1439a176b61cbceea9628f1c477d749cdad3e7b4605cdd4d8c20bb"
+    },
+    "scripts/compiled_observer.py": {
+      "bytes": 12005,
+      "sha256": "778b9fdb4f34ff0b9af0673cce9b9ccb6115c5ffb6fb2fbe5b13e7c8382df629"
+    },
+    "scripts/directed_packing.py": {
+      "bytes": 8155,
+      "sha256": "193c5283325dc4a6920efb887ed8b201a451a49139b2104ad43bde414fd9edb3"
+    },
+    "scripts/prepared_probability.py": {
+      "bytes": 10959,
+      "sha256": "b59f988a32770b939ba0d7907d7ed1dacbf87fd344c6a565eb3e41b11d26af42"
+    },
+    "scripts/audit_prepared_probability.py": {
+      "bytes": 28676,
+      "sha256": "122802279db9b006f05efe778d12eaed92c0a7ff504029ea61f58dbf323ed9b8"
+    },
+    "scripts/audit_packing_comparison.py": {
+      "bytes": 14424,
+      "sha256": "b3e3c2ba31b1bbefa56fc44b93116c69c6eefc76854d18bb1cc76d846768f50a"
+    },
+    "scripts/research_log_capsule.py": {
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    "reports/statistics/2026-12-13-future-rescale/evidence.zip": {
+      "bytes": 844268,
+      "sha256": "2df382415841f2237b180a9c4e4597f22a0ab5e4ae103f4631173faec44ec7b6"
+    },
+    "scripts/response_capsule_io.py": {
+      "bytes": 8667,
+      "sha256": "9d3e844493d47b7d8f93623dc84e6ac0d920093de1ea1977dddd21ecd376b22d"
+    },
+    "scripts/preserve_response_capsule.py": {
+      "bytes": 2699,
+      "sha256": "9c6b214ed70eebe846cfa4e41f57827ed4160a1500206afe8be6c300cc3fd38e"
+    }
+  },
+  "log_raw_bytes": 2467589,
+  "log_raw_sha256": "4d4429d89774ebb00103d6a8ca40e7dd0c46117c42bb38226e8a58041353b01a",
+  "local_numerical_execution": false,
+  "independent_audit": {
+    "status": "independent-audit-passed",
+    "cases": [
+      {
+        "ceiling": 1,
+        "mode": "cap1",
+        "kind": "counter",
+        "accepted": {
+          "positive": 109,
+          "dictionary": 109,
+          "fresh": 104,
+          "signed": 102,
+          "proportional": 102
+        }
+      },
+      {
+        "ceiling": 1,
+        "mode": "cap1",
+        "kind": "classes",
+        "accepted": {
+          "positive": 143,
+          "dictionary": 143,
+          "fresh": 143,
+          "signed": 143,
+          "proportional": 31
+        }
+      },
+      {
+        "ceiling": 1,
+        "mode": "finite-sat",
+        "kind": "counter",
+        "accepted": {
+          "positive": 109,
+          "dictionary": 109,
+          "fresh": 104,
+          "signed": 102,
+          "proportional": 102
+        }
+      },
+      {
+        "ceiling": 1,
+        "mode": "finite-sat",
+        "kind": "classes",
+        "accepted": {
+          "positive": 143,
+          "dictionary": 143,
+          "fresh": 143,
+          "signed": 143,
+          "proportional": 31
+        }
+      },
+      {
+        "ceiling": 2,
+        "mode": "cap1",
+        "kind": "counter",
+        "accepted": {
+          "positive": 148,
+          "dictionary": 148,
+          "fresh": 138,
+          "signed": 108,
+          "proportional": 102
+        }
+      },
+      {
+        "ceiling": 2,
+        "mode": "cap1",
+        "kind": "classes",
+        "accepted": {
+          "positive": 150,
+          "dictionary": 150,
+          "fresh": 150,
+          "signed": 150,
+          "proportional": 8
+        }
+      },
+      {
+        "ceiling": 2,
+        "mode": "finite-sat",
+        "kind": "counter",
+        "accepted": {
+          "positive": 150,
+          "dictionary": 150,
+          "fresh": 140,
+          "signed": 110,
+          "proportional": 104
+        }
+      },
+      {
+        "ceiling": 2,
+        "mode": "finite-sat",
+        "kind": "classes",
+        "accepted": {
+          "positive": 150,
+          "dictionary": 150,
+          "fresh": 150,
+          "signed": 150,
+          "proportional": 8
+        }
+      }
+    ],
+    "source_queries_per_book": 343040,
+    "corruption_rejections": {
+      "source-column-binding": true,
+      "book-tie-identity": true,
+      "positive-factor": true,
+      "wordtrace-rle": true,
+      "certificate-constant": true,
+      "mass-epoch": true
+    },
+    "all_scalar_words_and_trees_replayed": true,
+    "old_source_products_recomputed": false,
+    "no_candidate_imports": true,
+    "no_model_quality_or_device_performance_claim": true
+  },
+  "prior_storage_failure_runs": [
+    49140028083,
+    49140467981
+  ],
+  "prior_payload_limitation": "First two oversized payloads were not exported; complete failure logs separately retained.",
+  "frozen_protocol_sha256": "37c8e96f500bc7a85dcd14a1fd44b5e2ccb4d7e7b04a0ec312205bb7bead3ad0",
+  "resources": [
+    "User time (seconds): 2.00",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.17",
+    "Maximum resident set size (kbytes): 22116",
+    "User time (seconds): 21.04",
+    "System time (seconds): 0.11",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:21.17",
+    "Maximum resident set size (kbytes): 188392",
+    "User time (seconds): 24.07",
+    "System time (seconds): 0.08",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:24.16",
+    "Maximum resident set size (kbytes): 138920"
+  ],
+  "files": {
+    "evidence.zip": {
+      "bytes": 1746798,
+      "sha256": "c1efb8717e6005113a44fee0d57881c4147233392b02dee89104dbb80f3c8d79"
+    },
+    "hosted.log.gz": {
+      "bytes": 1760552,
+      "sha256": "9696d656e04ca17f34f50cff688d78cf66e6611e9bc361023b14be9c5af117b5"
+    }
+  }
+}
