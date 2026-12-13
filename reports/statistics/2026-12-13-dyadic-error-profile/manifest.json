@@ -1,0 +1,95 @@
+{
+  "source_revision": "d9ff83797cfc21d23aa9452b00bbfd4c32afa783",
+  "source_tag": "research/dyadic-error-profile-source-20261213",
+  "run_id": 49070761875,
+  "job_id": 150943523018,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 721909,
+    "sha256": "0d17aee2fa28d517d1ed25a549ef5c5d81e86e0bb3f27092e7f9b67de368c481",
+    "members": 6
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 613,
+      "sha256": "4672f002ef8e8a573cc9754a7b8fd06e10255c5624f1f835a693061a7be37b36"
+    },
+    "contexts.json": {
+      "bytes": 240608,
+      "sha256": "9cd960a6685fe54b5248319b7a08165dec55b11fc05940aee38f35b67201175f"
+    },
+    "controls.json": {
+      "bytes": 1317,
+      "sha256": "424a25623ebb6dfa20c5fc21fb2c73ab1577fcd4d8fc46c942abd52ea6dbf08f"
+    },
+    "merges.json": {
+      "bytes": 315138,
+      "sha256": "096b97bbae21a1d1b718565161e1ad0d36b22feb32ef2bd106650609d0958cd6"
+    },
+    "report.json": {
+      "bytes": 1816,
+      "sha256": "dfc08e5eea65088079c770e1c36f6f914434cab4c28cd64c14cc1e9a8b49e7e6"
+    },
+    "scalar_profiles.json": {
+      "bytes": 3512120,
+      "sha256": "8a9029373b6e4195c276acac7a57005b47296c1f29011a11d5d1677d08e9ad6e"
+    }
+  },
+  "log_raw_bytes": 1004178,
+  "log_raw_sha256": "d48701261b0428a889be426be7cf0639089aeba3524a5e755d99b8e46eee54be",
+  "executed_files": [
+    {
+      "path": "scripts/dyadic_error_profiles.py",
+      "bytes": 5713,
+      "sha256": "374c18880baf0754cd8a5f68e9ab227c0624e98baa98c188276d7a894a60dfe8"
+    },
+    {
+      "path": "scripts/probe_dyadic_error_profiles.py",
+      "bytes": 10434,
+      "sha256": "15183ad9e5e5a48a019db6d9039a187a416caa59b55cf0b3c8571743690b3d51"
+    },
+    {
+      "path": "scripts/audit_dyadic_error_profiles.py",
+      "bytes": 13293,
+      "sha256": "02305009d48a4d0fa536d46d0a9e20d2cde910252e0716b4f4dbb1a6f88c5c31"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "tests/test_dyadic_error_profiles.py",
+      "bytes": 3551,
+      "sha256": "ad753d7f65132056ed778ebfbfbaaede1f47a193c4b7c2029ae7d95beb8af43e"
+    },
+    {
+      "path": ".github/workflows/dyadic-error-profile.yml",
+      "bytes": 2753,
+      "sha256": "4c817355db426b3ea0e3c720e66d865a8108f95904a2b35366cfc9ce23277823"
+    }
+  ],
+  "counts": {
+    "source_words": 65026,
+    "checked_profiles": 130052,
+    "factorized_rows": 65026,
+    "factorized_error_fields": 381508,
+    "merge_cases": 36,
+    "streaming_updates": 500,
+    "context_masks": 128,
+    "context_queries": 896
+  },
+  "expected_rejections": 4,
+  "local_numerical_replay": false,
+  "files": {
+    "evidence.zip": {
+      "bytes": 721909,
+      "sha256": "0d17aee2fa28d517d1ed25a549ef5c5d81e86e0bb3f27092e7f9b67de368c481"
+    },
+    "hosted.log.gz": {
+      "bytes": 690983,
+      "sha256": "308b7882c94635103a85c07eff939adddb08f63e47ffb9b59e3584a6f22d66ca"
+    }
+  }
+}
