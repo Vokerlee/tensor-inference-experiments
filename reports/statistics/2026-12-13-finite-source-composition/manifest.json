@@ -1,0 +1,107 @@
+{
+  "source_revision": "5e8f0b5370a00e06e6fff939697268ce3dbb5d53",
+  "source_tag": "research/finite-source-composition-source-20261213",
+  "run_id": 49079612339,
+  "job_id": 150971404812,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 35604,
+    "sha256": "d83264399ac833c03adf8165c57c5d40a683400916145a286cca849d7ecfddc7",
+    "members": 7
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 970,
+      "sha256": "dc0685ccea3830483b604b43ecff70b3fc9a4561025e4ba4a0b69659008f394c"
+    },
+    "oracle.json": {
+      "bytes": 311708,
+      "sha256": "2fa1532366d15efcdb1da2882a30a044ae515ae12a61e789302317b7f858d618"
+    },
+    "plans.json": {
+      "bytes": 589375,
+      "sha256": "993ca84612a4c1ed5946e6812dbfc9e62eb9a74884f3f670033bb79e8145c5f0"
+    },
+    "queries.json": {
+      "bytes": 59969,
+      "sha256": "6d498138b6d927392077d2808bd370207c3f2fb5aded752c120405c93ef091f0"
+    },
+    "report.json": {
+      "bytes": 1824,
+      "sha256": "9ea5eba361bef1c6328e8219306f2c9d7200f6592f81eeae34f8a220be69dd41"
+    },
+    "sources.json": {
+      "bytes": 70642,
+      "sha256": "011acde79de1971d678c48f8fbf28d05e4d802e8d5cf7b9210d657cd9b36e89f"
+    },
+    "witnesses.json": {
+      "bytes": 81349,
+      "sha256": "f9602590de7cbde6d4a42bd3ba699269c6020a06c1d061fc591be16ddc3e4d41"
+    }
+  },
+  "log_raw_bytes": 83099,
+  "log_raw_sha256": "e9fee5823a7f20408b1c414f34883b682915826fc1992b4e2db9dc6219d144c0",
+  "executed_files": [
+    {
+      "path": "scripts/probe_finite_source_composition.py",
+      "bytes": 8799,
+      "sha256": "5892e369e29a80a8e2d31930306f45d00b916964b9cde7eea3dd3edfc8241750"
+    },
+    {
+      "path": "scripts/audit_finite_source_composition.py",
+      "bytes": 20057,
+      "sha256": "115494f6885f39b1fff6443fd5d9bb23aca69baad2be4f46e8704eb45c383456"
+    },
+    {
+      "path": "tests/test_finite_source_composition.py",
+      "bytes": 2268,
+      "sha256": "fac71f04bb9567db755ce9a3b7111d5646c0647a9e12a9ebe6e450f9e2259516"
+    },
+    {
+      "path": ".github/workflows/finite-source-composition.yml",
+      "bytes": 2867,
+      "sha256": "2f491d1a6b3fab380d1ec698f7fbb44c13df2215772f6878139072b48f7d837f"
+    },
+    {
+      "path": "scripts/adaptive_adverse_sources.py",
+      "bytes": 4386,
+      "sha256": "50983e098b8587649cb2253938c856b041c17a6950a46640b3823dfd6b71a4ef"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "counts": {
+    "models": 33,
+    "admissible_states": 99,
+    "numerical_actions": 693,
+    "query_cases": 132,
+    "finite_query_flags": 2772,
+    "real_witnesses": 132,
+    "plan_identities": 12,
+    "retained_plan_rows": 9504
+  },
+  "oracle_records": 231,
+  "oracle_scales": 297,
+  "oracle_branches": 990,
+  "corruptions_rejected": [
+    "missing-admissible-value",
+    "false-format-membership",
+    "changed-action-error",
+    "swapped-resource-extrema"
+  ],
+  "local_numerical_replay": false,
+  "files": {
+    "evidence.zip": {
+      "bytes": 35604,
+      "sha256": "d83264399ac833c03adf8165c57c5d40a683400916145a286cca849d7ecfddc7"
+    },
+    "hosted.log.gz": {
+      "bytes": 43520,
+      "sha256": "202bb049d871145aba1cfc4adaa0c74a198254dcfa6f5d840ce7ed8dcd16adfd"
+    }
+  }
+}
