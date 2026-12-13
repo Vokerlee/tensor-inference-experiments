@@ -1,0 +1,100 @@
+{
+  "source_revision": "ead7a643fa9b52fc535c68e9f25546bcbaaf8559",
+  "source_tag": "research/cofinal-source-20261213",
+  "run_id": 49097994201,
+  "job_id": 151029339083,
+  "capsule": {
+    "bytes": 293329,
+    "sha256": "ad6794aacc45e6b99994fb4994fce6bb8b2ffc9d4f741e1e0eca0845ad53caaa",
+    "members": 6
+  },
+  "capsule_members": {
+    "controls.json": {
+      "bytes": 938,
+      "sha256": "699bbf51f34b33eaa436c18269971ded116ff4570d0a83010679d451c14a8883"
+    },
+    "inputs.json": {
+      "bytes": 12249,
+      "sha256": "8cd25e582d04974cd261a88b0f17785477f800d404088119255ddc9e91749906"
+    },
+    "queries.json": {
+      "bytes": 100083,
+      "sha256": "095dd1db1939482e8db22c4174a4d70340ed7b8c405c0d9f48aa90d9372cf37b"
+    },
+    "reductions.csv": {
+      "bytes": 2516409,
+      "sha256": "21e18deb0243484ba9fd34183a730463308e668433142c5f86fd12d8e71a0f86"
+    },
+    "report.json": {
+      "bytes": 1823,
+      "sha256": "6cc15b801e1bddd81260dc6fe39b156d443663b1f5f017b177631274c1cd2411"
+    },
+    "signatures.json": {
+      "bytes": 146197,
+      "sha256": "387fd56079fbded799fc72642c000d6016b64118376f3d86964f0efde16ba7f7"
+    }
+  },
+  "files": {
+    "evidence.zip": {
+      "bytes": 293329,
+      "sha256": "ad6794aacc45e6b99994fb4994fce6bb8b2ffc9d4f741e1e0eca0845ad53caaa"
+    },
+    "hosted.log.gz": {
+      "bytes": 304208,
+      "sha256": "cc3754912ba276b53ce0d35a31493f558ba9fba99e4026ef8b87fceee91eea7e"
+    }
+  },
+  "log_raw_bytes": 427354,
+  "log_raw_sha256": "282ff434f0ea7baaef886553e54cc32137e4e79c254130d683b3f95a59c227b2",
+  "local_numerical_execution": false,
+  "status": "failed-independent-auditor",
+  "executed_files": [
+    {
+      "path": "scripts/cofinal_quantizer_sources.py",
+      "bytes": 6211,
+      "sha256": "247887d7339e583c3a81f310c5b4622c725b73127f625f009db2ff4f43146f50"
+    },
+    {
+      "path": "scripts/probe_cofinal_quantizer_sources.py",
+      "bytes": 11132,
+      "sha256": "2cb5a2592d84eeccf94dc8f79ede75dad246975d46350c6c536a88b7db944a5c"
+    },
+    {
+      "path": "scripts/audit_cofinal_quantizer_sources.py",
+      "bytes": 15764,
+      "sha256": "a7cff3d7f5966a5cfb03e5c17473925557e7fd459e6fdd5ae7221940eab6faf4"
+    },
+    {
+      "path": "tests/test_cofinal_quantizer_sources.py",
+      "bytes": 3288,
+      "sha256": "95717937d2af27714493f070b9d76e5b979ded8a8aba3e899d6733d2e28f29be"
+    },
+    {
+      "path": ".github/workflows/cofinal-quantizer-sources.yml",
+      "bytes": 3205,
+      "sha256": "cc69d09d182dc2de4d3d45d588ace00c0aa2b9dcc2b6d3ab989db5b253f1f2fc"
+    },
+    {
+      "path": "scripts/word_interval_envelopes.py",
+      "bytes": 5594,
+      "sha256": "9300726f30bb14cb7df28791a3f98fd82ebf65d497b43cbf906d9e5571bf8355"
+    },
+    {
+      "path": "scripts/quantized_observation_fibres.py",
+      "bytes": 4227,
+      "sha256": "357e68614aa46688c18d1342c1c8cfb50398539243b745c0cd65dc618596389e"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "unchanged_numerical_tables_after_fix": [
+    "controls.json",
+    "inputs.json",
+    "queries.json",
+    "reductions.csv",
+    "signatures.json"
+  ]
+}
