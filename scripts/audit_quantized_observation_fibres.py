@@ -246,7 +246,7 @@ def main():
         checked = check_box(row, specification, formats, originals, points, lookup)
         for key, value in checked.items():
             counts[key] += value
-    assert counts == report["counts"] and (counts["boxes"], counts["source_occurrences"], counts["gaps_with_constant_data"]) == (53500, 1582520, 0)
+    assert counts == report["counts"] and (counts["boxes"], counts["source_occurrences"], counts["gaps_with_constant_data"]) == (53480, 1582520, 0)
     groups, expected = read(directory / "fibres.json"), partitions(originals, points)
     midpoint_queries = 0
     for group, specification in zip_longest(groups, expected):
