@@ -153,6 +153,14 @@ def audit_family_group(group):
         require(words == set(range(1 << length)), "binary family is not exhaustively enumerated")
     else:
         require(precision == 24 and len(words) >= 46, "fixed native pattern coverage incomplete")
+        mask = (1 << length) - 1
+        alternating = sum(1 << i for i in range(0, length, 2))
+        prescribed = {0, mask, alternating, alternating ^ mask}
+        prescribed.update(1 << i for i in range(length))
+        prescribed.update(mask ^ (1 << i) for i in range(length))
+        prescribed.update(int.from_bytes(sha256(f"continuation-summary-v1/{i}".encode()).digest(),
+                                          "little") & mask for i in range(16))
+        require(words == prescribed, "fixed native hashed-word protocol changed")
         require({0, (1 << length) - 1}.issubset(words), "constant native words missing")
         for i in range(length):
             require((1 << i) in words and (((1 << length) - 1) ^ (1 << i)) in words,
