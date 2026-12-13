@@ -1,0 +1,160 @@
+{
+  "source_revision": "6ee65d3eb457ba3bc0650ddaa91e086671da3e0b",
+  "source_tag": "research/directed-packing-source-20261213",
+  "run_id": 49114616819,
+  "job_id": 151081962652,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 14245,
+    "sha256": "43d53251cc4f0ed605562c353dcea1635c12aa30bf4fc04f761bec550c1b6a35",
+    "members": 9
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 3765,
+      "sha256": "3ed9b0f351d8195d5bd0cfb95308d2b20a39b2702fcbc8ead180482fae1baeb4"
+    },
+    "comparisons.json": {
+      "bytes": 7169,
+      "sha256": "603200b0e8aa274a4c2f7e216d7c0a87395691ff1d6ccd888716635737e8b441"
+    },
+    "geometry.json": {
+      "bytes": 2990,
+      "sha256": "fd2c1aab77e15554473175d76fd5d331381d8141c3792386865d8a420a908dfc"
+    },
+    "inputs.json": {
+      "bytes": 228,
+      "sha256": "5ea9f12d9eeac5533f855c60efd77a026065193374a3825edb96dac33c93d535"
+    },
+    "matrix.json": {
+      "bytes": 365839,
+      "sha256": "a81bc9f0160302a2db20ac1acd280377310dcc9a5c5ce65c938a0035399c23bf"
+    },
+    "native.json": {
+      "bytes": 122100,
+      "sha256": "e707d6d9246ad3a48f37915380965445f80a1da852388bf723e3855c6c71eb83"
+    },
+    "records.json": {
+      "bytes": 350341,
+      "sha256": "0f7be969f1d0f97a76dd533dd66ba51daf50a4f53811a31e47a4a28fe955aed1"
+    },
+    "report.json": {
+      "bytes": 1655,
+      "sha256": "611539491aac89afda19851303189bf3f3c3cfa7a6cfc5b96e5ecb8f98239847"
+    },
+    "traces.json": {
+      "bytes": 200283,
+      "sha256": "86d57d221fadc9b8093ad76d9cf8b8ea336e8bf3975b824adeaac0ffcf7270bd"
+    }
+  },
+  "source_files": [
+    {
+      "path": "scripts/directed_packing.py",
+      "bytes": 8155,
+      "sha256": "193c5283325dc4a6920efb887ed8b201a451a49139b2104ad43bde414fd9edb3",
+      "role": "protocol"
+    },
+    {
+      "path": "tests/test_directed_packing.py",
+      "bytes": 3716,
+      "sha256": "f413ead57ff5b8b92cd6969d683914bf3ae5227e49773e243f43a7d39eb487ec",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/probe_directed_packing.py",
+      "bytes": 7241,
+      "sha256": "7a68226014bdff1f05429b78e7bfa1ecaef1bd055a3fadd5c5ca5096ff296907",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/audit_directed_packing.py",
+      "bytes": 16735,
+      "sha256": "759f931066c3172968bd5688a59d78bdc902f74162eea9990e5330daec27555b",
+      "role": "protocol"
+    },
+    {
+      "path": ".github/workflows/directed-packing.yml",
+      "bytes": 3125,
+      "sha256": "60620ff6c6d8e8586c3b224792c5f30020912767dca15583d160c7ada403fa59",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/packing_comparison.py",
+      "bytes": 5354,
+      "sha256": "95b3ee0cfd2af097753117925acba0c432774f130ce7fa049575727a5f46394e",
+      "role": "source_identity_adapter_only"
+    },
+    {
+      "path": "scripts/finite_window_feeder.py",
+      "bytes": 15758,
+      "sha256": "c70da6794f34bb56ca257aa00559e6c44a3c3c2202faa2d8970329a67fb2c11b",
+      "role": "source_identity_walker_only"
+    },
+    {
+      "path": "scripts/audit_packing_comparison.py",
+      "bytes": 14424,
+      "sha256": "b3e3c2ba31b1bbefa56fc44b93116c69c6eefc76854d18bb1cc76d846768f50a",
+      "role": "rational_ieee_primitives_only"
+    },
+    {
+      "path": "scripts/common_k_precision.py",
+      "bytes": 13499,
+      "sha256": "fba1e7136a3870a11a15d0bdaf7526d76989cd62b262019bddc239447cfccfbd",
+      "role": "baseline_text_only"
+    },
+    {
+      "path": "scripts/producer_affine_quant.py",
+      "bytes": 6206,
+      "sha256": "0b5e7a7ec27edd3266e0dc9cd7799bb79f1ead84598ef3d8fed5bfdb1f01ed03",
+      "role": "baseline_text_only"
+    }
+  ],
+  "source_sha256": {
+    "scripts/directed_packing.py": "193c5283325dc4a6920efb887ed8b201a451a49139b2104ad43bde414fd9edb3",
+    "tests/test_directed_packing.py": "f413ead57ff5b8b92cd6969d683914bf3ae5227e49773e243f43a7d39eb487ec",
+    "scripts/probe_directed_packing.py": "7a68226014bdff1f05429b78e7bfa1ecaef1bd055a3fadd5c5ca5096ff296907",
+    "scripts/audit_directed_packing.py": "759f931066c3172968bd5688a59d78bdc902f74162eea9990e5330daec27555b",
+    ".github/workflows/directed-packing.yml": "60620ff6c6d8e8586c3b224792c5f30020912767dca15583d160c7ada403fa59",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+    "scripts/packing_comparison.py": "95b3ee0cfd2af097753117925acba0c432774f130ce7fa049575727a5f46394e",
+    "scripts/finite_window_feeder.py": "c70da6794f34bb56ca257aa00559e6c44a3c3c2202faa2d8970329a67fb2c11b",
+    "scripts/audit_packing_comparison.py": "b3e3c2ba31b1bbefa56fc44b93116c69c6eefc76854d18bb1cc76d846768f50a",
+    "scripts/common_k_precision.py": "fba1e7136a3870a11a15d0bdaf7526d76989cd62b262019bddc239447cfccfbd",
+    "scripts/producer_affine_quant.py": "0b5e7a7ec27edd3266e0dc9cd7799bb79f1ead84598ef3d8fed5bfdb1f01ed03"
+  },
+  "log_raw_bytes": 55781,
+  "log_raw_sha256": "2229d148c55db13670c43048d89a502060defb8266fb18163d8ca489aad2b333",
+  "resources": [
+    "User time (seconds): 0.07",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.35",
+    "Maximum resident set size (kbytes): 17288",
+    "User time (seconds): 0.16",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.46",
+    "Maximum resident set size (kbytes): 26900",
+    "User time (seconds): 1.50",
+    "System time (seconds): 0.00",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.58",
+    "Maximum resident set size (kbytes): 26552"
+  ],
+  "local_numerical_execution": false,
+  "baseline_imported": false,
+  "files": {
+    "evidence.zip": {
+      "bytes": 14245,
+      "sha256": "43d53251cc4f0ed605562c353dcea1635c12aa30bf4fc04f761bec550c1b6a35"
+    },
+    "hosted.log.gz": {
+      "bytes": 21230,
+      "sha256": "4e745ed26139705fe9e65860e36cde50ede941ab2e2fdc682c2ef9b93f263680"
+    }
+  }
+}
