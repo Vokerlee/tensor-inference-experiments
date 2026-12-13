@@ -132,3 +132,34 @@ def multiply_words(source, factor):
     if not 0 <= source <= 0x40000000 or not 0 <= factor <= 0x3f800000:
         raise ValueError('Declared source/factor domain required')
     return word32(from_word32(source) * from_word32(factor))
+
+
+def round_odd_word(source):
+    x = F(from_word32(source))
+    if not 0 <= x <= 2:
+        raise ValueError('Declared nonnegative source required')
+    if x == 0:
+        return 0
+    exponent = x.numerator.bit_length() - x.denominator.bit_length()
+    exponent -= x < F(2) ** exponent
+    step = F(2) ** max(-19, exponent - 5)
+    integer = x // step
+    if integer * step != x and integer % 2 == 0:
+        integer += 1
+    return bf16_word(float(integer * step))
+
+
+def pack_twelve(codes):
+    result, buffer, bits = bytearray(), 0, 0
+    for code in codes:
+        if type(code) is not int or not 0 <= code < 4096:
+            raise ValueError('Unsigned twelve-bit code required')
+        buffer |= code << bits
+        bits += 12
+        while bits >= 8:
+            result.append(buffer & 255)
+            buffer >>= 8
+            bits -= 8
+    if bits:
+        result.append(buffer)
+    return bytes(result)
