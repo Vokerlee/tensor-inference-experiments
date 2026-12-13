@@ -1,0 +1,106 @@
+name: Directed native feedback rejoin
+run-name: Directed native feedback rejoin at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/relational-rejoin-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: relational-rejoin
+  cancel-in-progress: false
+
+jobs:
+  relational-rejoin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only the fixed programme and controls
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /requirements.txt
+            /.github/workflows/relational-rejoin.yml
+            /scripts/native_join_arithmetic.py
+            /scripts/semantic_join_certificates.py
+            /scripts/semantic_join_oracle.py
+            /scripts/audit_semantic_joins.py
+            /scripts/bf16_observation_contract.py
+            /scripts/experiment_evidence.py
+            /scripts/array_evidence_audit.py
+            /scripts/research_log_capsule.py
+            /tests/test_semantic_joins.py
+            /scripts/relational_rejoin_arithmetic.py
+            /scripts/probe_relational_rejoin.py
+            /scripts/audit_relational_rejoin.py
+            /tests/test_relational_rejoin.py
+
+      - name: Set up the recorded Python version
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Install only the owning NumPy pin
+        run: |
+          awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/relational-rejoin-requirements.txt"
+          [[ "$(wc -l < "$RUNNER_TEMP/relational-rejoin-requirements.txt")" -eq 1 ]]
+          python -m pip install --no-cache-dir --no-deps --only-binary=:all: \
+            --requirement "$RUNNER_TEMP/relational-rejoin-requirements.txt"
+          python --version
+          python -m pip freeze
+          sha256sum "$RUNNER_TEMP/relational-rejoin-requirements.txt"
+
+      - name: Check unequal inputs, range admission and retained comparison uncertainty
+        run: |
+          ulimit -v 524288
+          ulimit -t 60
+          /usr/bin/time -v timeout 75s python -m unittest discover \
+            -s tests -p test_relational_rejoin.py -v
+          /usr/bin/time -v timeout 75s python -m unittest discover \
+            -s tests -p test_semantic_joins.py -v
+
+      - name: Preserve all four own-input histories and the independent active enclosure
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python scripts/probe_relational_rejoin.py \
+            --output results/relational-rejoin
+
+      - name: Independently verify every graph, enclosure and comparison-cost bound
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 200s python scripts/audit_relational_rejoin.py \
+            results/relational-rejoin
+
+      - name: Preserve complete evidence and failures without weights or artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/native_join_arithmetic.py scripts/semantic_join_certificates.py \
+            scripts/semantic_join_oracle.py scripts/audit_semantic_joins.py \
+            scripts/relational_rejoin_arithmetic.py scripts/probe_relational_rejoin.py \
+            scripts/audit_relational_rejoin.py scripts/bf16_observation_contract.py \
+            scripts/experiment_evidence.py scripts/array_evidence_audit.py \
+            scripts/research_log_capsule.py tests/test_relational_rejoin.py \
+            tests/test_semantic_joins.py .github/workflows/relational-rejoin.yml
+          if [[ -f results/relational-rejoin/report.json ]]; then
+            python scripts/research_log_capsule.py results/relational-rejoin
+          fi
