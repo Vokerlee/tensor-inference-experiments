@@ -16,7 +16,7 @@ from positive_response_native import (bf16_code, certify, feature_metadata,
                                       prepare_mass)
 from prepared_probability import e4m3_book
 from response_basis_circuits import copy_sums, weighted_sums
-from response_capsule_io import decode_json, encode_json
+from response_capsule_io import decode_json, encode_json, pack_shapes, unpack_shapes
 from response_word_trace import (MIN_SUBNORMAL, TreeArchive, WordTrace,
                                  gamma_constant, native, scalar)
 
@@ -77,7 +77,9 @@ class PositiveResponseContracts(unittest.TestCase):
         storage = dict(words=[0x80000000] * 4096 + [1],
                        scalar_instructions=[["mul", 1, 0x3f000000, 0], ["endpoint", 0, 1, -1, 0x80000002]],
                        runs=[[0x3f800000, 1], [0, 4096]] * 256)
-        self.assertEqual(decode_json(encode_json(storage)), storage)
+        storage["rows"] = [[1, 2, 3, 4, 5, 6, 7, 8]] * 4096
+        storage["records"] = [dict(low=1, high=2, accepted=False, operation_ids=list(range(10))) for _ in range(64)]
+        self.assertEqual(decode_json(unpack_shapes(pack_shapes(encode_json(storage)))), storage)
         archive = TreeArchive()
         sums = copy_sums(archive, [[word32(0.5)], [word32(-0.25)]], [2, 1])
         self.assertEqual((sums["count"], sums["depth"]), (3, 2))
