@@ -269,7 +269,9 @@ def check_row(row, service, old, queries, key):
         assert old['native'][i]['stored'][mode] == old['native'][0]['stored'][mode]
     duplicate = query == queries[0]
     assert row['duplicate'] == duplicate and row['policy_accepted'] == (duplicate or result['accepted'])
-    assert row['policy_work'] == dict(query_word_comparisons=128, reused_output_bf16_words=128 if row['policy_accepted'] else 0)
+    assert row['policy_executes_filter'] == (not duplicate)
+    assert row['policy_work'] == dict(query_word_comparisons=128, reused_output_bf16_words=128 if row['policy_accepted'] else 0,
+                                    duplicate_epoch_field_comparisons=5 if duplicate else 0)
     assert row['fallback'] == ({} if row['policy_accepted'] else dict(common=old['cache'][i]['common_work'], model=old['cache'][i]['model_work'][mode]))
 
 
@@ -280,6 +282,7 @@ def main():
     load = lambda name: json.loads((folder / (name + '.json')).read_text())
     old, source = prior(), load('source')
     assert source['sha256'] == SHA and source['path'] == OLD and not source['full_native_recomputed']
+    assert source['shared_preparation'] == old['traces'][0]['preparation']
     assert old['audit']['passed'] and source['revision'] == old['report']['source_revision'] == '0be01f9ecd12cdbe6300582a2b34673fa39edcc5'
     q = words(old['inputs']['queries'], 2)
     queries = [q[i:i + 128] for i in range(0, len(q), 128)]
@@ -316,7 +319,15 @@ def main():
             check_row(row, s, old, queries, key)
     controls = load('controls')
     assert [c['name'] for c in controls] == ['boundary', 'slack', 'underflow', 'structural-zero-refusal', 'overflow']
-    for c in controls:
+    for c, (query, anchor, d, theta) in zip(controls, (
+            ([0x3c00] * 128, [0] * 128, F(1), F(1)),
+            ([0x3c00] * 128, [0] * 128, F(1), F(2)),
+            ([1] + [0] * 127, [0] * 128, F(1, 2), F(0)),
+            ([0x3c00] * 128, [0] * 128, F(0), F(0)),
+            ([0x7f7f] * 128, [0xff7f] * 128, F(1), F(1))), strict=True):
+        assert c['query'] == query and F(c['theta']) == theta
+        assert c['service'] == dict(anchor=anchor, D=[w32(d)] * 128, E=[0] * 128, R0=0,
+            threshold=down_word((1 - g(10)) * theta - 512 * ETA / (1 - 10 * U)), closed=True)
         check_arithmetic(c['result'], c['service'], c['query'])
         if c['result']['accepted']:
             exact = value(c['service']['R0']) + sum((value(d) * abs(value(q << 16) - value(a << 16))
