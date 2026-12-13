@@ -1,0 +1,95 @@
+{
+  "source_revision": "6cb2722fe0228166178b48742e2de1610d4cd178",
+  "source_tag": "research/floating-observations-source-20261214",
+  "run_id": 49175940542,
+  "job_id": 151277381353,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 217088,
+    "sha256": "3faf912ebbba2f855e4cc58dedfb584c4f8a3194397360f3449ef4067a274da8",
+    "members": 6
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 417,
+      "sha256": "b1891b21189ae82d20d8faa78db4ca0d3cf268469bf05b4eb77f7bfd5d57c13b"
+    },
+    "blocks.json": {
+      "bytes": 45009,
+      "sha256": "e2edf2807a98c739386473b6aae19b346613d422f510bf13e1c6e42d71bd563a"
+    },
+    "classes.json": {
+      "bytes": 387770,
+      "sha256": "bc36fe9751bef12d40760ff20cd47ae21891a9cc6cdd89dfceeed59fba291bf9"
+    },
+    "fixed.json": {
+      "bytes": 696453,
+      "sha256": "072b339298f8fa7c2784c221fe3ea4576f3bbf9b07ad6d07f0bca577b9b8522b"
+    },
+    "packets.json": {
+      "bytes": 656641,
+      "sha256": "710f5b8a3ae38234f0835254222314ddcfc75be1e069f37039f20a01850c95b4"
+    },
+    "report.json": {
+      "bytes": 1345,
+      "sha256": "b4b9f45c40ce90b97f417eefb34e509869938defa8bc89130137054bd64f1204"
+    }
+  },
+  "source_files": {
+    "scripts/floating_observations.py": "b33402145a732bbc6be9856cc8d5d16a348ad331aab8bce0cb4df317ff171fe1",
+    "scripts/numerical_packet_values.py": "981b2e51eaaa3f3395e1e3744dd958d8181ea5ad8e4235c01bc19bce787bf57f",
+    "scripts/probe_floating_observations.py": "d58c8751d836d2356b7641221bc6ce1558b1d96792ffa47247539c7acac2ee15",
+    "scripts/audit_floating_observations.py": "da3875824d6210b18fe782c535294a83ede9b6f3e60e100e3cbf85c584d865e4",
+    "tests/test_floating_observations.py": "844f51e744b89d8a714d165d166ef3388fa20ca586f2deaeb9a9bf39363be639",
+    ".github/workflows/floating-observations.yml": "b386c6c72bd7acee33d2539afabb7e2a8c3d314585df7e90b86445e547e12a9a",
+    "scripts/directed_packing.py": "193c5283325dc4a6920efb887ed8b201a451a49139b2104ad43bde414fd9edb3",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+  },
+  "log_raw_bytes": 358918,
+  "log_raw_sha256": "038880df0fe1a506cba570014a8d2076ca06c424afbceac308af381830c22d0e",
+  "local_numerical_execution": false,
+  "independent_audit": {
+    "status": "passed",
+    "reduced_classes": 14850,
+    "source_observations": 130560,
+    "block_queries": 200,
+    "restrictions": 160,
+    "packet_words": 1366,
+    "corruption_rejections": [
+      "source_binding",
+      "grid_threshold",
+      "precision_threshold",
+      "representation_error",
+      "profile_query",
+      "packet_cost"
+    ],
+    "native_cast_or_accumulation_claim": false,
+    "hardware_time_or_energy_claim": false
+  },
+  "frozen_protocol_sha256": "0ffdec87af90f901133ef0008f684a7e64b544f9efcce65e84db085394cfdeb0",
+  "resources": [
+    "User time (seconds): 0.10",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.42",
+    "Maximum resident set size (kbytes): 21664",
+    "User time (seconds): 7.31",
+    "System time (seconds): 0.02",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.33",
+    "Maximum resident set size (kbytes): 43616",
+    "User time (seconds): 22.81",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:22.83",
+    "Maximum resident set size (kbytes): 58020"
+  ],
+  "files": {
+    "evidence.zip": {
+      "bytes": 217088,
+      "sha256": "3faf912ebbba2f855e4cc58dedfb584c4f8a3194397360f3449ef4067a274da8"
+    },
+    "hosted.log.gz": {
+      "bytes": 223191,
+      "sha256": "7a52a26cd000068df11273d273997aec17b33f541d08c2f3cd9b905e60f6d1f2"
+    }
+  }
+}
