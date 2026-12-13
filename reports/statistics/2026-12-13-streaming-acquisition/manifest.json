@@ -1,0 +1,86 @@
+{
+  "source_revision": "b9cc8ce1b883553c03a5f2a382af7434a3879b6f",
+  "source_tag": "research/streaming-acquisition-source-20261213",
+  "run_id": 49055753327,
+  "job_id": 150895304830,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 32766,
+    "sha256": "0625f0c461aeefb171e41cbbe837ec948c5200f0aaf083b0d4cd4b4fb0c31c3b",
+    "members": 4
+  },
+  "capsule_members": {
+    "early.json": {
+      "bytes": 149363,
+      "sha256": "801dbda91ae2574bebc68bfaaed3bde97d86b3cd1975606aa142962163582c82"
+    },
+    "late.json": {
+      "bytes": 67583,
+      "sha256": "d126d40d4095f27f51e0ba6b90df6188ca2c18dfc1faad1e188392937a8b4ec1"
+    },
+    "report.json": {
+      "bytes": 1711,
+      "sha256": "d979411c0e59f101215c39749bcc6b80679409ecb107cb5fe47ab61baa59ad4c"
+    },
+    "tails.json": {
+      "bytes": 14747,
+      "sha256": "34c441eb924949b79351dc51ccf3abf3f979ea59031f116a47ff56a066f40198"
+    }
+  },
+  "log_raw_bytes": 75218,
+  "log_raw_sha256": "576f843bc6f7cfe31a75e2b9c10af88ba89b593672178372d274dd34100dee7e",
+  "executed_files": [
+    {
+      "path": "scripts/streaming_threshold.py",
+      "bytes": 2007,
+      "sha256": "e22a1d3b737965dbf1caf99d230d4742751fb0e9ecbc743b4ff2de66275e488d"
+    },
+    {
+      "path": "scripts/probe_streaming_acquisition.py",
+      "bytes": 12637,
+      "sha256": "ff3f7b8289d1874743b5aa7c11e6300f0f69c15b025b9ae50ab2b83afc9ad04d"
+    },
+    {
+      "path": "scripts/audit_continuation_summary.py",
+      "bytes": 10785,
+      "sha256": "3c52c0a0ddc816653a80356c9cc9413b303aed8eb519c32806de6366566864a5"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "tests/test_streaming_threshold.py",
+      "bytes": 2620,
+      "sha256": "e7391a7042c843b4c9e09bb63d9c48d718503cd4c7920d35261a16fafe223911"
+    },
+    {
+      "path": ".github/workflows/streaming-acquisition.yml",
+      "bytes": 2620,
+      "sha256": "b9c13546372056b07a8c9231722cdc3ba2e83c9663f80db29cd41fee84f9490e"
+    }
+  ],
+  "prior_capsule_sha256": "870bb62cb1b8c35e94327746319fd049a01c06d27c2713c4bda2040b1ad84187",
+  "prior_family_member_sha256": "d4c106afcceb1a5e6ee6fdf32bc40cca091187dcc4e94cdbf59a00d8206419a1",
+  "counts": {
+    "early_prefixes": 142,
+    "early_pair_witnesses": 8163,
+    "early_queries": 42964,
+    "late_words": 842,
+    "late_queries": 146752,
+    "native_tail_pairs": 3949
+  },
+  "local_numerical_replay": false,
+  "files": {
+    "evidence.zip": {
+      "bytes": 32766,
+      "sha256": "0625f0c461aeefb171e41cbbe837ec948c5200f0aaf083b0d4cd4b4fb0c31c3b"
+    },
+    "hosted.log.gz": {
+      "bytes": 35125,
+      "sha256": "4df0cf88fc17e649cd981f48d25b512610ffed49d3199b4c70af461942629c97"
+    }
+  }
+}
