@@ -112,7 +112,7 @@ def parse_snapshot(payload):
         previous_step, previous_mode = record["step"], record["following"]
     if previous_mode != mode:
         raise ValueError("current mode differs from committed history")
-    if not records and (checkpoint_word, checkpoint_mode) != (low, mode):
+    if not records and (checkpoint_word, checkpoint_mode, low, candidate) != (high, mode, high, high):
         raise ValueError("empty history lacks an exact checkpoint")
     return dict(policy=policy, budget=budget, checkpoint=list(checkpoint), current=list(current),
                 records=records, encoded_bytes=len(payload))
@@ -191,11 +191,13 @@ class ShadowController:
         self.checkpoint = (self.step, word16(self.state), self.mode)
 
     def process(self, recipe_id, source, candidate, error):
+        """Consume declared C output and a valid H/C allowance for this source."""
         if not isinstance(recipe_id, int) or not 0 <= recipe_id < len(RECIPES):
             raise ValueError("known immutable recipe required")
         input_bytes(source)
         before = self.snapshot()
-        parse_snapshot(before)
+        if not (0 <= self.low <= self.state <= self.high) or self.mode not in (0, 1):
+            raise ValueError("stale or invalid current controller state")
         step, previous_mode = self.step + 1, self.mode
         self.counters["data_gate_calls"] += 1
         gates = {4: encoding_enclosure(candidate, error, 4)}
@@ -271,9 +273,9 @@ class ShadowController:
         bits = 4 if self.mode == 0 else 8
         codes, header, reconstructed = encode(bf16(chosen), bits)
         after = self.snapshot()
-        parse_snapshot(after)
         return dict(raw=chosen, codes=codes, header=header, reconstruction=reconstructed,
                     state=self.state, mode=self.mode, bits=bits, interval=(self.low, self.high),
+                    enclosure=gates[4],
                     event=dict(step=step, recipe=recipe_id, before=before.hex(), after=after.hex(),
                                original=original, recovery=reason, reference_data_used=used_reference,
                                counters=dict(self.counters)))
