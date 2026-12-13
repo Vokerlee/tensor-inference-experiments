@@ -1,0 +1,81 @@
+name: Typed quantizer safety composition
+run-name: Typed quantizer safety composition at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/quantizer-safety-composition-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quantizer-safety-composition
+  cancel-in-progress: false
+
+jobs:
+  quantizer-safety-composition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only the frozen standard-library protocol
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/quantizer-safety-composition.yml
+            /scripts/quantizer_safety_composition.py
+            /scripts/adaptive_adverse_sources.py
+            /scripts/probe_quantizer_safety_composition.py
+            /scripts/audit_quantizer_safety_composition.py
+            /scripts/research_log_capsule.py
+            /tests/test_quantizer_safety_composition.py
+
+      - name: Set up the recorded Python version without extra packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check typed summaries and locked-alias controls
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_quantizer_safety_composition.py -v
+
+      - name: Preserve all source products and merge-order evidence
+        run: |
+          ulimit -v 262144
+          ulimit -t 90
+          /usr/bin/time -v timeout 105s python scripts/probe_quantizer_safety_composition.py \
+            --output results/quantizer-safety-composition
+
+      - name: Independently audit direct numeric safety and product composition
+        run: |
+          ulimit -v 262144
+          ulimit -t 150
+          /usr/bin/time -v timeout 165s python scripts/audit_quantizer_safety_composition.py \
+            results/quantizer-safety-composition
+
+      - name: Retain the complete small capsule and failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/quantizer_safety_composition.py scripts/adaptive_adverse_sources.py \
+            scripts/probe_quantizer_safety_composition.py scripts/audit_quantizer_safety_composition.py \
+            scripts/research_log_capsule.py tests/test_quantizer_safety_composition.py \
+            .github/workflows/quantizer-safety-composition.yml
+          if [[ -f results/quantizer-safety-composition/report.json ]]; then
+            python scripts/research_log_capsule.py results/quantizer-safety-composition
+          fi
