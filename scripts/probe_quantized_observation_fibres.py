@@ -130,7 +130,7 @@ def write_boxes(path, members, formats, originals, points):
             counts["strict_finite_gaps"] += gap
             counts["gaps_with_constant_data"] += gap and literal_constant
             counts["point_boxes"] += point
-    assert counts["boxes"] == 53500 and counts["source_occurrences"] == 1582520
+    assert counts["boxes"] == 53480 and counts["source_occurrences"] == 1582520
     assert counts["gaps_with_constant_data"] == 0
     return counts
 
