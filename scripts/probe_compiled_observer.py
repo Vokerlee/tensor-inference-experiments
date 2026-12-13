@@ -139,6 +139,13 @@ def main():
     save(output / 'rows.json', rows)
     controls = scalar_controls()
     save(output / 'controls.json', controls)
+    epoch_controls = []
+    for field in ('values', 'codec'):
+        altered = dict(epoch)
+        altered[field] = 1 if field == 'values' else 'changed-codebook'
+        epoch_controls.append(dict(field=field, supplied_epoch=altered,
+            result=evaluate_service(services['matched/exact'], queries[2], altered)))
+    save(output / 'epochs.json', epoch_controls)
     source = dict(path=OLD, sha256=OLD_SHA, revision=old['report']['source_revision'],
                   reused_members=list(old), full_native_recomputed=False, epoch=epoch,
                   earlier_audit=dict(passed=old['audit']['passed'], source_words=old['audit']['source_words'],
