@@ -1,0 +1,108 @@
+name: Causal native feedback and recovery
+run-name: Causal native feedback and recovery at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/shadow-controller-stream-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shadow-controller-stream
+  cancel-in-progress: false
+
+jobs:
+  shadow-stream:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only the bounded source and controls
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /requirements.txt
+            /.github/workflows/shadow-controller-stream.yml
+            /scripts/shadow_stream_arithmetic.py
+            /scripts/shadow_controller_state.py
+            /scripts/probe_shadow_controller_stream.py
+            /scripts/audit_shadow_controller_stream.py
+            /scripts/native_join_arithmetic.py
+            /scripts/semantic_join_certificates.py
+            /scripts/semantic_join_oracle.py
+            /scripts/audit_semantic_joins.py
+            /scripts/bf16_observation_contract.py
+            /scripts/experiment_evidence.py
+            /scripts/array_evidence_audit.py
+            /scripts/research_log_capsule.py
+            /tests/test_shadow_controller_stream.py
+            /tests/test_semantic_joins.py
+
+      - name: Set up the recorded Python version
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Install only the owning NumPy pin
+        run: |
+          awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/shadow-stream-requirements.txt"
+          [[ "$(wc -l < "$RUNNER_TEMP/shadow-stream-requirements.txt")" -eq 1 ]]
+          python -m pip install --no-cache-dir --no-deps --only-binary=:all: \
+            --requirement "$RUNNER_TEMP/shadow-stream-requirements.txt"
+          python --version
+          python -m pip freeze
+          sha256sum "$RUNNER_TEMP/shadow-stream-requirements.txt"
+
+      - name: Exercise causal contracts and existing numerical boundary controls
+        run: |
+          ulimit -v 524288
+          ulimit -t 60
+          /usr/bin/time -v timeout 75s python -m unittest discover \
+            -s tests -p test_shadow_controller_stream.py -v
+          /usr/bin/time -v timeout 75s python -m unittest discover \
+            -s tests -p test_semantic_joins.py -v
+
+      - name: Preserve both branches and all six actual tensor histories
+        run: |
+          ulimit -v 524288
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python scripts/probe_shadow_controller_stream.py \
+            --output results/shadow-controller-stream
+
+      - name: Independently replay native rounding and causal recovery records
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 200s python scripts/audit_shadow_controller_stream.py \
+            results/shadow-controller-stream
+
+      - name: Preserve complete evidence and failures without artifacts or models
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/shadow_stream_arithmetic.py scripts/shadow_controller_state.py \
+            scripts/probe_shadow_controller_stream.py scripts/audit_shadow_controller_stream.py \
+            scripts/native_join_arithmetic.py scripts/semantic_join_certificates.py \
+            scripts/semantic_join_oracle.py scripts/audit_semantic_joins.py \
+            scripts/bf16_observation_contract.py scripts/experiment_evidence.py \
+            scripts/array_evidence_audit.py scripts/research_log_capsule.py \
+            tests/test_shadow_controller_stream.py tests/test_semantic_joins.py \
+            .github/workflows/shadow-controller-stream.yml
+          if [[ -f results/shadow-controller-stream/report.json ]]; then
+            python scripts/research_log_capsule.py results/shadow-controller-stream
+          fi
