@@ -1,3 +1,7 @@
+- [Compile the requested native-output certificate](2026-12-13-compiled-observer.md):
+  exact predicate cuts, a rounded FP32 source observer, metadata validity and
+  complete preparation, duplicate and strong-cache fallback accounting.
+
 - [Prepared probability observations and native output reuse](2026-12-13-prepared-probability.md):
   pre-QK source envelopes, exact/bucketed rounding responses, normalizer-dependent
   BF16 output certificates and a stronger exact incremental-cache reference.
