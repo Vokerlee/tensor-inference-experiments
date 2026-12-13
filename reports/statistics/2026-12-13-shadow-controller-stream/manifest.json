@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "run_id": 49045014497,
+  "job_id": 150860183687,
+  "conclusion": "success",
+  "source_revision": "68400aa55043159b185758de80b8de2c54f14275",
+  "source_tag": "research/shadow-controller-stream-source-20261213",
+  "source_sha256": {
+    "shadow_stream_arithmetic.py": "7dba66d3eeaeb40c3ac56163f0853e1f9ff1975d5b7431fd8096c80fa3f32b96",
+    "shadow_controller_state.py": "76b78e9baad414b297ad772b0bf6799f62b695809f8f9acdfd83e8350ebcedac",
+    "probe_shadow_controller_stream.py": "880aa32c918fb1958fbd8c0fd5a8da050126639973f86db4f1a1843e475015f1",
+    "audit_shadow_controller_stream.py": "d4f2925e4783fff051b0fe24ed9dd5abe9b31bbea4494ce2301c7e094193f148",
+    "native_join_arithmetic.py": "f4dbce013c9fd6cd084788bd0ce68e44957c09c0cb12ef060b43cd4f00593046",
+    "semantic_join_certificates.py": "a2da632d3f65389da3fbfda0cc59475d4e0c0eba610aa066484d0a07e6e0f44c",
+    "semantic_join_oracle.py": "b4c4124a034175206a6485accc52feb2a50a085a2733679c39739959a64f9906",
+    "bf16_observation_contract.py": "a65fd48ed914cd5de323d24b74dbf15ba92ca88cff0f3e26b8323d9a2fa5c726",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e"
+  },
+  "executed_files": [
+    {
+      "path": "scripts/shadow_stream_arithmetic.py",
+      "bytes": 5422,
+      "sha256": "7dba66d3eeaeb40c3ac56163f0853e1f9ff1975d5b7431fd8096c80fa3f32b96"
+    },
+    {
+      "path": "scripts/shadow_controller_state.py",
+      "bytes": 14777,
+      "sha256": "76b78e9baad414b297ad772b0bf6799f62b695809f8f9acdfd83e8350ebcedac"
+    },
+    {
+      "path": "scripts/probe_shadow_controller_stream.py",
+      "bytes": 9392,
+      "sha256": "880aa32c918fb1958fbd8c0fd5a8da050126639973f86db4f1a1843e475015f1"
+    },
+    {
+      "path": "scripts/audit_shadow_controller_stream.py",
+      "bytes": 26145,
+      "sha256": "d4f2925e4783fff051b0fe24ed9dd5abe9b31bbea4494ce2301c7e094193f148"
+    },
+    {
+      "path": "scripts/native_join_arithmetic.py",
+      "bytes": 9708,
+      "sha256": "f4dbce013c9fd6cd084788bd0ce68e44957c09c0cb12ef060b43cd4f00593046"
+    },
+    {
+      "path": "scripts/semantic_join_certificates.py",
+      "bytes": 7300,
+      "sha256": "a2da632d3f65389da3fbfda0cc59475d4e0c0eba610aa066484d0a07e6e0f44c"
+    },
+    {
+      "path": "scripts/semantic_join_oracle.py",
+      "bytes": 6117,
+      "sha256": "b4c4124a034175206a6485accc52feb2a50a085a2733679c39739959a64f9906"
+    },
+    {
+      "path": "scripts/bf16_observation_contract.py",
+      "bytes": 4251,
+      "sha256": "a65fd48ed914cd5de323d24b74dbf15ba92ca88cff0f3e26b8323d9a2fa5c726"
+    },
+    {
+      "path": "scripts/experiment_evidence.py",
+      "bytes": 2200,
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "path": "scripts/array_evidence_audit.py",
+      "bytes": 6249,
+      "sha256": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "scripts/audit_semantic_joins.py",
+      "bytes": 17166,
+      "sha256": "9509f8f41152dad5a0c6840e9924ff4346080151d852ce6a9fd13c0565eab1df"
+    },
+    {
+      "path": "tests/test_semantic_joins.py",
+      "bytes": 9085,
+      "sha256": "621d42f83f2704a0de8c14045b9f128a62ef94c7745ec1db2103fa821e171c7f"
+    },
+    {
+      "path": "tests/test_shadow_controller_stream.py",
+      "bytes": 12284,
+      "sha256": "2967356dcce8bd0ce58373defa3c12df028c228efd50da80fe0ba2d88afc5605"
+    },
+    {
+      "path": ".github/workflows/shadow-controller-stream.yml",
+      "bytes": 4324,
+      "sha256": "a2c0b1ecf98ca9d2fe52d23609bdabee946fa85f573dcd20511ee7b32576fd0e"
+    }
+  ],
+  "capsule": {
+    "bytes": 15876,
+    "sha256": "202d46535ba3f58586f019f10f3ff635e01bbb397c40241cf932f721b0b5f63c",
+    "members": 4
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 1751,
+      "sha256": "c45a0e6ebdaa6f85d012b04857fe7968310a0a6c0c90de47b9dbab056e555ec3"
+    },
+    "events.json": {
+      "bytes": 258649,
+      "sha256": "e2eac9c648d5f82be2a24606427464731019d8ee782af3a9ebf0327aa17ffde4"
+    },
+    "report.json": {
+      "bytes": 27590,
+      "sha256": "5a7beb3b88da322c34d03ee0b5e6a65d61bb9d885e6f98e808c38772db125f5a"
+    },
+    "traces.npz": {
+      "bytes": 8667,
+      "sha256": "11cd867ee623d853604a93cf607ff090742368f2fd1e82efa236dbe6a30cba65"
+    }
+  },
+  "log_raw_bytes": 102772,
+  "log_raw_sha256": "b4d255b771064cf1293d13b4ace7bb1c98353ce06394626ed7fe1fc739b768ea",
+  "local_numerical_execution": false,
+  "model_or_weight_download": false,
+  "tests": 28,
+  "numerical_scope": "literal two-branch program; not a neural model or performance study",
+  "files": {
+    "evidence.zip": {
+      "bytes": 15876,
+      "sha256": "202d46535ba3f58586f019f10f3ff635e01bbb397c40241cf932f721b0b5f63c"
+    },
+    "hosted.log.gz": {
+      "bytes": 26440,
+      "sha256": "0cffa3a73dd0cc6aa1b4927a1d263f3f60ebb2826d9c4c3ede943f36183d5197"
+    }
+  }
+}
