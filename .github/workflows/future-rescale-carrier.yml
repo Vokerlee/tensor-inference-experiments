@@ -1,0 +1,86 @@
+name: Future rescaling byte states and native witnesses
+run-name: Future rescaling byte states and native witnesses at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/future-rescale-carrier-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: future-rescale-carrier
+  cancel-in-progress: false
+
+jobs:
+  future-rescale-carrier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only frozen carrier sources and unchanged IEEE helpers
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/future-rescale-carrier.yml
+            /scripts/future_rescale_carrier.py
+            /scripts/probe_future_rescale_carrier.py
+            /scripts/audit_future_rescale_carrier.py
+            /scripts/compiled_observer.py
+            /scripts/directed_packing.py
+            /scripts/prepared_probability.py
+            /scripts/audit_prepared_probability.py
+            /scripts/audit_packing_comparison.py
+            /scripts/research_log_capsule.py
+            /tests/test_future_rescale_carrier.py
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check the eight declared local contracts
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_future_rescale_carrier.py -v
+
+      - name: Retain all source words, minimal byte states and native continuations
+        run: |
+          ulimit -v 262144
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python scripts/probe_future_rescale_carrier.py \
+            --output results/future-rescale-carrier
+
+      - name: Independently verify critical preimages, state updates and native witnesses
+        run: |
+          ulimit -v 262144
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/audit_future_rescale_carrier.py \
+            results/future-rescale-carrier
+
+      - name: Preserve the full small capsule and failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/future_rescale_carrier.py scripts/compiled_observer.py scripts/probe_future_rescale_carrier.py \
+            scripts/audit_future_rescale_carrier.py tests/test_future_rescale_carrier.py \
+            .github/workflows/future-rescale-carrier.yml scripts/research_log_capsule.py \
+            scripts/directed_packing.py scripts/prepared_probability.py \
+            scripts/audit_packing_comparison.py scripts/audit_prepared_probability.py
+          if [[ -d results/future-rescale-carrier ]]; then
+            python scripts/research_log_capsule.py results/future-rescale-carrier
+          fi
