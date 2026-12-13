@@ -1,0 +1,84 @@
+name: Critical-grid cofinal source reduction
+run-name: Critical-grid cofinal source reduction at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/cofinal-source-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cofinal-quantizer-sources
+  cancel-in-progress: false
+
+jobs:
+  cofinal-quantizer-sources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only the frozen standard-library protocol
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/cofinal-quantizer-sources.yml
+            /scripts/cofinal_quantizer_sources.py
+            /scripts/probe_cofinal_quantizer_sources.py
+            /scripts/audit_cofinal_quantizer_sources.py
+            /scripts/quantized_observation_fibres.py
+            /scripts/word_interval_envelopes.py
+            /scripts/research_log_capsule.py
+            /tests/test_cofinal_quantizer_sources.py
+            /reports/statistics/2026-12-13-word-interval-envelopes/evidence.zip
+            /reports/statistics/2026-12-13-word-interval-envelopes/manifest.json
+
+      - name: Use the recorded Python version without extra packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check critical-grid and native-format boundary controls
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_cofinal_quantizer_sources.py -v
+
+      - name: Preserve all interval reductions, source witnesses and ordered peak queries
+        run: |
+          ulimit -v 262144
+          ulimit -t 120
+          /usr/bin/time -v timeout 135s python scripts/probe_cofinal_quantizer_sources.py \
+            --output results/cofinal-quantizer-sources
+
+      - name: Independently replay every native word and acquisition trace
+        run: |
+          ulimit -v 262144
+          ulimit -t 150
+          /usr/bin/time -v timeout 165s python scripts/audit_cofinal_quantizer_sources.py \
+            results/cofinal-quantizer-sources
+
+      - name: Retain the complete small capsule and failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/cofinal_quantizer_sources.py scripts/probe_cofinal_quantizer_sources.py \
+            scripts/audit_cofinal_quantizer_sources.py tests/test_cofinal_quantizer_sources.py \
+            .github/workflows/cofinal-quantizer-sources.yml scripts/quantized_observation_fibres.py scripts/word_interval_envelopes.py \
+            scripts/research_log_capsule.py
+          if [[ -f results/cofinal-quantizer-sources/report.json ]]; then
+            python scripts/research_log_capsule.py results/cofinal-quantizer-sources
+          fi
