@@ -85,7 +85,7 @@ def decode_positive(archive: TreeArchive, compiled: dict, prepared: list[dict],
 
 def prepare_dictionary(archive: TreeArchive, codes: list[int], values: list[list[int]]) -> list[dict]:
     return [dict(code=code, **copy_sums(archive, values, [int(c == code) for c in codes]))
-            for code in sorted(set(codes))]
+            for code in sorted(set(codes) - {0})]
 
 
 def decode_dictionary(archive: TreeArchive, compiled: dict, prepared: list[dict],
