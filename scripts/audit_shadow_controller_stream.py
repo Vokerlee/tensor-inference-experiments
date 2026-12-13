@@ -194,6 +194,13 @@ def audit(directory):
     require(report["status"] == "complete" and report["schema"] == 1, "incomplete stream")
     require(report["branches"] == list(BRANCHES) and report["traces"] == list(TRACES)
             and report["steps"] == 36, "frozen program changed")
+    require(report["geometry"] == dict(M=1, K=128, N=128, input_format="BF16"), "geometry changed")
+    require(report["controller_contract"] == dict(observer="bf16-after-conversion",
+        scale_source="current-maximum", raw_fanout=False, producer_mode_dependent=False,
+        score_source="certified-encoded-interface", rounding="deterministic-rne"), "hidden state dependency changed")
+    require(report["recipes"] == [dict(id=i, name=name, weight_word=WEIGHTS[i] >> 16,
+        bias_word=BIASES[i] >> 16) for i, name in enumerate(
+            ("initial", "settle", "warm", "probe", "after-probe", "identity-value"))], "recipe contract changed")
     require(report["completed_steps"] == [[b, t, s] for b in range(2) for t in range(6) for s in range(36)],
             "omitted stream stages")
     require(report["receipt_format"]["base_bytes"] == 62
@@ -209,6 +216,27 @@ def audit(directory):
         require(len(data) == metadata["bytes"] and sha256(data).hexdigest() == metadata["sha256"], "evidence changed")
     with np.load(directory / "traces.npz", allow_pickle=False) as archive:
         arrays = {name: archive[name] for name in archive.files}
+    schema = {}
+    for name in ("input", "raw", "emitted_raw", "converted", "reconstructed"):
+        schema[name] = ((2, 6, 36, 128), "<u4")
+    schema["codes"] = ((2, 6, 36, 128), "<i2")
+    for name in ("state", "interval_low", "interval_high"):
+        schema[name] = ((2, 6, 36), "<u2")
+    for name in ("mode", "bits"):
+        schema[name] = ((2, 6, 36), "|u1")
+    schema["header"] = ((2, 6, 36), "<i2")
+    for name in ("lower", "upper", "bf16_lower", "bf16_upper"):
+        schema["gate_" + name] = ((2, 2, 36, 128), "<u4")
+    for name in ("amax_lower", "amax_upper"):
+        schema["gate_" + name] = ((2, 2, 36), "<u4")
+    for name in ("header_lower", "header_upper"):
+        schema["gate_" + name] = ((2, 2, 36), "<i2")
+    for name in ("code_lower", "code_upper"):
+        schema["gate_" + name] = ((2, 2, 36, 128), "<i2")
+    for name in ("data", "raw_box", "exact_max", "header"):
+        schema["gate_" + name] = ((2, 2, 36), "|b1")
+    require(set(arrays) == set(schema) and all(arrays[name].shape == shape and arrays[name].dtype.str == dtype
+                                             for name, (shape, dtype) in schema.items()), "array schema changed")
     events = json.loads((directory / "events.json").read_text())
     require(len(report["runs"]) == 12, "omitted run ledger")
     summaries = []
