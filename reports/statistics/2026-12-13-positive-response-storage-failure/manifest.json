@@ -1,0 +1,23 @@
+{
+  "source_revision": "6eb193e9157b1c7e9f522d5da5db114b9b35bb1b",
+  "source_tag": "research/positive-response-basis-source-20261213",
+  "run_id": 49140028083,
+  "job_id": 151162549561,
+  "conclusion": "failure",
+  "tests_passed": 8,
+  "producer_failure": "raw evidence exceeds frozen 8 MiB limit",
+  "reported_raw_bytes": 13793834,
+  "auditor_executed": false,
+  "full_result_payload_retained": false,
+  "payload_limitation": "Final log exporter rejected oversize directory. No artifacts were uploaded; unexported numerical files are unavailable after runner termination.",
+  "log_raw_bytes": 59095,
+  "log_raw_sha256": "014c1dd9e6a3004e4cc070d00caa8fa96bc071e1e1788cb76d1e1723fb814ec4",
+  "files": {
+    "hosted.log.gz": {
+      "bytes": 7757,
+      "sha256": "bbcf1b1f79be49b47a6fc65319437e3cfab6419f498ade47cf592a6f7c9e930e"
+    }
+  },
+  "local_numerical_execution": false,
+  "device_performance_claim": false
+}
