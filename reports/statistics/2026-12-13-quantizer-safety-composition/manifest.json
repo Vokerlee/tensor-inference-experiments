@@ -1,0 +1,113 @@
+{
+  "source_revision": "02aca4853d1ae050c7bd4f5bf7eae9107a6e69bb",
+  "source_tag": "research/quantizer-safety-composition-source-20261213",
+  "run_id": 49081724267,
+  "job_id": 150978028114,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 41595,
+    "sha256": "9e8e3247ac99861a87f979e06bddc3c2f1b4f907895baeb3ce3924f61df7ee2d",
+    "members": 7
+  },
+  "capsule_members": {
+    "atoms.json": {
+      "bytes": 38870,
+      "sha256": "449c9f3a29ac5eed798528117c1904a67004fdb7fcd1e2887d9accb90bafa60d"
+    },
+    "audit.json": {
+      "bytes": 992,
+      "sha256": "561e8e146c093057ce58909c5473712577bad85ad3199683dce265caa14405be"
+    },
+    "controls.json": {
+      "bytes": 35780,
+      "sha256": "7fc9cdd802d6c44449ed9e8a41f1630c5e053d74f983574e3a0d5b980721c3dc"
+    },
+    "oracle.json": {
+      "bytes": 138054,
+      "sha256": "392d4650ff0e9a0f70a8978e79cb52b99f8c7964ad6a9b5275134832660a5352"
+    },
+    "pairs.json": {
+      "bytes": 830700,
+      "sha256": "25de4ce9bd03a14a61b657fc2aa38d1438bb86f068b8552d27b2c3599a230fc4"
+    },
+    "report.json": {
+      "bytes": 1976,
+      "sha256": "23a3d9d2eeae6bf116599e34c4a5c0f184b7d0a29b05e41b25c57fa0b9d4841e"
+    },
+    "triples.json": {
+      "bytes": 219198,
+      "sha256": "96f4cdc97d0e211f703a4ef8c7f031e71f9713b6eccbfd541d00d3a33a861612"
+    }
+  },
+  "log_raw_bytes": 91879,
+  "log_raw_sha256": "b53947b80ecc11d19f6176c99e2bfa564d87d49f11f2f4cd71cc1f4e8c07e88e",
+  "executed_files": [
+    {
+      "path": "scripts/quantizer_safety_composition.py",
+      "bytes": 4730,
+      "sha256": "e22d8e1052f5b1791a1fc5aa33fa4646c2ae26f897809cec5d94ac141c0dc216"
+    },
+    {
+      "path": "scripts/probe_quantizer_safety_composition.py",
+      "bytes": 9420,
+      "sha256": "4c4acddbc63926c7768be455fb80d1f58c75f03973df4575ad2c4a1a379c62f0"
+    },
+    {
+      "path": "scripts/audit_quantizer_safety_composition.py",
+      "bytes": 17039,
+      "sha256": "df5d506286b766ff4392979482b72acba43163f5fef65ae2f8b0f01713175560"
+    },
+    {
+      "path": "tests/test_quantizer_safety_composition.py",
+      "bytes": 3516,
+      "sha256": "e2bf82c97bd33c29bd93b919a1069ffafd69b41ed171acb631482bc1506e6bb2"
+    },
+    {
+      "path": ".github/workflows/quantizer-safety-composition.yml",
+      "bytes": 2993,
+      "sha256": "3656bd1f0bf994ce3e7a0814d5a58d5b97f0b27ed1284d56c24e7fbebe9da73f"
+    },
+    {
+      "path": "scripts/adaptive_adverse_sources.py",
+      "bytes": 4386,
+      "sha256": "50983e098b8587649cb2253938c856b041c17a6950a46640b3823dfd6b71a4ef"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "counts": {
+    "base_atoms": 72,
+    "base_states": 184,
+    "pair_cases": 648,
+    "pair_states": 4232,
+    "triple_cases": 72,
+    "triple_states": 712,
+    "triple_merge_results": 864,
+    "identity_cases": 72,
+    "point_baselines": 40,
+    "type_rejections": 3
+  },
+  "scalar_histories": 18,
+  "scalar_grid_evaluations": 62,
+  "corruptions_rejected": [
+    "changed-cover-level",
+    "missing-product-state",
+    "aliased-source-relation",
+    "context-safety-result"
+  ],
+  "local_numerical_replay": false,
+  "files": {
+    "evidence.zip": {
+      "bytes": 41595,
+      "sha256": "9e8e3247ac99861a87f979e06bddc3c2f1b4f907895baeb3ce3924f61df7ee2d"
+    },
+    "hosted.log.gz": {
+      "bytes": 46854,
+      "sha256": "64a1ef442aab5bbd0b1474b51811bc5cc361613ba6baf5d489118f96759ac13b"
+    }
+  }
+}
