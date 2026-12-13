@@ -1,0 +1,153 @@
+{
+  "source_revision": "9bc4f888a0eae1000c0ce755399d6b09ffd56127",
+  "source_tag": "research/future-rescale-carrier-source-20261213",
+  "run_id": 49130348871,
+  "job_id": 151131728378,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 844268,
+    "sha256": "2df382415841f2237b180a9c4e4597f22a0ab5e4ae103f4631173faec44ec7b6",
+    "members": 7
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 766,
+      "sha256": "1905d3285887e48db0a63057809434972c58a0859594cc0800616a5ba3c5b3f2"
+    },
+    "book.json": {
+      "bytes": 7939,
+      "sha256": "e1b7708da1905ab082ed4f5d6b7f7dcc449805eeefda8c409cf1711cbd53aeba"
+    },
+    "lookup.json": {
+      "bytes": 111597,
+      "sha256": "a4f85de8d7b9a10dcd85ede5dbe1eefbb8e5c9b89f15f7cb93e441f96fb017d5"
+    },
+    "native.json": {
+      "bytes": 2287063,
+      "sha256": "5d4555a0a059f79ed56822160a88874c87df9e593591629c7cd691fef3ec877a"
+    },
+    "report.json": {
+      "bytes": 2464,
+      "sha256": "546e652cd0916c1045283a98599e9ce63fe57c75d18d54d5ae3a544a166d9ba5"
+    },
+    "sources.json": {
+      "bytes": 236694,
+      "sha256": "e1e4a17eca5a67b91166f6e3534b667a557df97f6ae8b7aeee47a386649479d5"
+    },
+    "witnesses.json": {
+      "bytes": 326315,
+      "sha256": "bbc7dd76594606dc4ce65fd386bdf788e857c6ee89634acd45969e6d8e9f92f4"
+    }
+  },
+  "source_files": [
+    {
+      "path": "scripts/future_rescale_carrier.py",
+      "bytes": 5436,
+      "sha256": "7af0981a2f1439a176b61cbceea9628f1c477d749cdad3e7b4605cdd4d8c20bb",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/probe_future_rescale_carrier.py",
+      "bytes": 7851,
+      "sha256": "40bc1f8f5fa5bee94836ebdc9829203732b55df856d0ec675fafbe896e959ce7",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/audit_future_rescale_carrier.py",
+      "bytes": 11733,
+      "sha256": "769b1c30d3946a187430ac673c15b05b1db8762d77bb7da70cc9983d06b24e1c",
+      "role": "protocol"
+    },
+    {
+      "path": "tests/test_future_rescale_carrier.py",
+      "bytes": 2740,
+      "sha256": "b07fc18fe188d59b229d0af606d370d1b89ce8308ff12017d8be7653fc3c19d8",
+      "role": "protocol"
+    },
+    {
+      "path": ".github/workflows/future-rescale-carrier.yml",
+      "bytes": 3229,
+      "sha256": "96c7cd439140b4c503c4f8d62d9a402f738220b4ab90ae13d04aa49478d61bdb",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/compiled_observer.py",
+      "bytes": 12005,
+      "sha256": "778b9fdb4f34ff0b9af0673cce9b9ccb6115c5ffb6fb2fbe5b13e7c8382df629",
+      "role": "immutable_helper"
+    },
+    {
+      "path": "scripts/prepared_probability.py",
+      "bytes": 10959,
+      "sha256": "b59f988a32770b939ba0d7907d7ed1dacbf87fd344c6a565eb3e41b11d26af42",
+      "role": "immutable_helper"
+    },
+    {
+      "path": "scripts/directed_packing.py",
+      "bytes": 8155,
+      "sha256": "193c5283325dc4a6920efb887ed8b201a451a49139b2104ad43bde414fd9edb3",
+      "role": "immutable_helper"
+    },
+    {
+      "path": "scripts/audit_prepared_probability.py",
+      "bytes": 28676,
+      "sha256": "122802279db9b006f05efe778d12eaed92c0a7ff504029ea61f58dbf323ed9b8",
+      "role": "immutable_helper"
+    },
+    {
+      "path": "scripts/audit_packing_comparison.py",
+      "bytes": 14424,
+      "sha256": "b3e3c2ba31b1bbefa56fc44b93116c69c6eefc76854d18bb1cc76d846768f50a",
+      "role": "immutable_helper"
+    }
+  ],
+  "source_sha256": {
+    "scripts/future_rescale_carrier.py": "7af0981a2f1439a176b61cbceea9628f1c477d749cdad3e7b4605cdd4d8c20bb",
+    "scripts/probe_future_rescale_carrier.py": "40bc1f8f5fa5bee94836ebdc9829203732b55df856d0ec675fafbe896e959ce7",
+    "scripts/audit_future_rescale_carrier.py": "769b1c30d3946a187430ac673c15b05b1db8762d77bb7da70cc9983d06b24e1c",
+    "tests/test_future_rescale_carrier.py": "b07fc18fe188d59b229d0af606d370d1b89ce8308ff12017d8be7653fc3c19d8",
+    ".github/workflows/future-rescale-carrier.yml": "96c7cd439140b4c503c4f8d62d9a402f738220b4ab90ae13d04aa49478d61bdb",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+    "scripts/compiled_observer.py": "778b9fdb4f34ff0b9af0673cce9b9ccb6115c5ffb6fb2fbe5b13e7c8382df629",
+    "scripts/prepared_probability.py": "b59f988a32770b939ba0d7907d7ed1dacbf87fd344c6a565eb3e41b11d26af42",
+    "scripts/directed_packing.py": "193c5283325dc4a6920efb887ed8b201a451a49139b2104ad43bde414fd9edb3",
+    "scripts/audit_prepared_probability.py": "122802279db9b006f05efe778d12eaed92c0a7ff504029ea61f58dbf323ed9b8",
+    "scripts/audit_packing_comparison.py": "b3e3c2ba31b1bbefa56fc44b93116c69c6eefc76854d18bb1cc76d846768f50a"
+  },
+  "log_raw_bytes": 1221993,
+  "log_raw_sha256": "f3a7a70da540c28a0d9722ae05384a77121a8bb0424b9f3bdad0c667aeaa92a7",
+  "resources": [
+    "User time (seconds): 0.09",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.48",
+    "Maximum resident set size (kbytes): 21440",
+    "User time (seconds): 1.34",
+    "System time (seconds): 0.03",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.39",
+    "Maximum resident set size (kbytes): 62636",
+    "User time (seconds): 7.87",
+    "System time (seconds): 0.02",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.90",
+    "Maximum resident set size (kbytes): 59744"
+  ],
+  "local_numerical_execution": false,
+  "producer_imported_by_auditor": false,
+  "frozen_private_protocol_sha256": "4c7462b6e4b3d0fe7d15c5cf1d60620c626ac8485bd3ebd449919c3752d127af",
+  "files": {
+    "evidence.zip": {
+      "bytes": 844268,
+      "sha256": "2df382415841f2237b180a9c4e4597f22a0ab5e4ae103f4631173faec44ec7b6"
+    },
+    "hosted.log.gz": {
+      "bytes": 400019,
+      "sha256": "383b6196b535eecf21ba020923aa031796723920dd9e7a0c59ed7ede022c9dfb"
+    }
+  }
+}
