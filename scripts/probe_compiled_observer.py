@@ -131,7 +131,9 @@ def main():
                 fallback = {} if policy else dict(common=old['cache'][i]['common_work'], model=old['cache'][i]['model_work'][mode])
                 rows.append(dict(query=i, predicate=key, exact_source_radius=r, rational_accepted=rational,
                     filter=result, duplicate=duplicate, policy_accepted=policy,
-                    policy_work=dict(query_word_comparisons=128, reused_output_bf16_words=128 if policy else 0),
+                    policy_work=dict(query_word_comparisons=128, reused_output_bf16_words=128 if policy else 0,
+                                     duplicate_epoch_field_comparisons=5 if duplicate else 0),
+                    policy_executes_filter=not duplicate,
                     fallback=fallback))
     save(output / 'plans.json', plans)
     save(output / 'services.json', services)
@@ -148,6 +150,7 @@ def main():
     save(output / 'epochs.json', epoch_controls)
     source = dict(path=OLD, sha256=OLD_SHA, revision=old['report']['source_revision'],
                   reused_members=list(old), full_native_recomputed=False, epoch=epoch,
+                  shared_preparation=old['traces'][0]['preparation'],
                   earlier_audit=dict(passed=old['audit']['passed'], source_words=old['audit']['source_words'],
                                      qk_products=old['audit']['qk_products'], pv_products=old['audit']['pv_products']))
     save(output / 'source.json', source)
@@ -160,6 +163,7 @@ def main():
         enabled={key: value['enabled'] for key, value in services.items()},
         scalar_controls={c['name']: dict(stage=c['result']['stage'], accepted=c['result']['accepted']) for c in controls},
         full_anchor_and_source_preparation='paid immutable earlier source ledger; four predicates are alternatives, not four free policies',
+        duplicate_policy='epoch and query-word checks first; filter on duplicate rows is diagnostic only and is not executed by the reuse policy',
         source_preparation_scalar_upper=16 * 66560,
         interface=dict(lhs_bytes=256, bf16_K=128, N=128, return_fp32_values=128, return_bytes=512),
         no_observer_static_panel_baseline=True, packet_max_stronger_for_zero_only=True,
