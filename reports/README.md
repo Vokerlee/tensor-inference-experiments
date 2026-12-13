@@ -1,3 +1,7 @@
+- [Prepared probability observations and native output reuse](2026-12-13-prepared-probability.md):
+  pre-QK source envelopes, exact/bucketed rounding responses, normalizer-dependent
+  BF16 output certificates and a stronger exact incremental-cache reference.
+
 - [Native matrix-source and packing tolerance controls](2026-12-13-directed-packing.md):
   actual reduction/cast provenance, codec-specific ranking reversal, stronger
   zero-point control and source-alias certification of a uniform ordering.
