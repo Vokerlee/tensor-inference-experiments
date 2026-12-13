@@ -1,0 +1,161 @@
+{
+  "source_revision": "74ad70d2fd39397b0c735fe9f3b75a5f13c00611",
+  "source_tag": "research/compiled-observer-source-20261213",
+  "run_id": 49126082695,
+  "job_id": 151118041337,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 67648,
+    "sha256": "f21112dbae4003fce341383027a2a651bb01e9ac0563b26c8ffef3ac76b068f6",
+    "members": 9
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 792,
+      "sha256": "eeef020f5a4b2f6f062f5d3d9503e075cafa89d3366e87963695f5e791bf5cf6"
+    },
+    "controls.json": {
+      "bytes": 29538,
+      "sha256": "117d70b6b313bae1c2b042209eaef6cee73aa488d245b3f0bd9716326d982f1a"
+    },
+    "epochs.json": {
+      "bytes": 567,
+      "sha256": "15432eb30152f4173b2f61aee60f37e24b36d7278d76036733bd3301bbd225d0"
+    },
+    "plans.json": {
+      "bytes": 278295,
+      "sha256": "9aaaf9a2f68ff9757a50d88f1fed08f808db68c7bb4c5d7ca98a01d6113c079d"
+    },
+    "probes.json": {
+      "bytes": 81030,
+      "sha256": "864b95043977b6e23f50f15b7d9bb3e62b376a575560a89bc163d00d0b764620"
+    },
+    "report.json": {
+      "bytes": 3138,
+      "sha256": "679edcb2779dcef929b9625c83330f7c506a33beb07454a2089ea3adbe653d7c"
+    },
+    "rows.json": {
+      "bytes": 158076,
+      "sha256": "332b0988c194c5edf203883e4e28756b4ad5279bd25c0281ce34831576bbae55"
+    },
+    "services.json": {
+      "bytes": 50207,
+      "sha256": "a44e496853b3d6cf05ced03080f68959619584fe6da5fecb30c67bcced59e1b4"
+    },
+    "source.json": {
+      "bytes": 954,
+      "sha256": "927b1d527bdfb16d383baa696f5e93279362a1f446307f0c15909f2388b2f105"
+    }
+  },
+  "source_files": [
+    {
+      "path": "scripts/compiled_observer.py",
+      "bytes": 12005,
+      "sha256": "778b9fdb4f34ff0b9af0673cce9b9ccb6115c5ffb6fb2fbe5b13e7c8382df629",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/probe_compiled_observer.py",
+      "bytes": 9993,
+      "sha256": "2c60406f1ac4bef82886a29ced9b35a19e1a399875ffe4763dbe901af1818e80",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/audit_compiled_observer.py",
+      "bytes": 19507,
+      "sha256": "d14ba199a9f6729e56e751593a40b3d32d3a45965e8310b28a7d88ecc1d7d129",
+      "role": "protocol"
+    },
+    {
+      "path": "tests/test_compiled_observer.py",
+      "bytes": 3188,
+      "sha256": "7d11d7d8a7b1d0ed023e03d6826a2dbfa8dde6a06d0752b442e27d101da86dfc",
+      "role": "protocol"
+    },
+    {
+      "path": ".github/workflows/compiled-observer.yml",
+      "bytes": 3226,
+      "sha256": "15e637fe2574debde3dccda821979d5bbac05e5209b71f8f735b45629bb59ada",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/directed_packing.py",
+      "bytes": 8155,
+      "sha256": "193c5283325dc4a6920efb887ed8b201a451a49139b2104ad43bde414fd9edb3",
+      "role": "immutable_helper"
+    },
+    {
+      "path": "scripts/prepared_probability.py",
+      "bytes": 10959,
+      "sha256": "b59f988a32770b939ba0d7907d7ed1dacbf87fd344c6a565eb3e41b11d26af42",
+      "role": "immutable_helper"
+    },
+    {
+      "path": "scripts/audit_packing_comparison.py",
+      "bytes": 14424,
+      "sha256": "b3e3c2ba31b1bbefa56fc44b93116c69c6eefc76854d18bb1cc76d846768f50a",
+      "role": "immutable_helper"
+    },
+    {
+      "path": "scripts/audit_prepared_probability.py",
+      "bytes": 28676,
+      "sha256": "122802279db9b006f05efe778d12eaed92c0a7ff504029ea61f58dbf323ed9b8",
+      "role": "immutable_helper"
+    },
+    {
+      "path": "reports/statistics/2026-12-13-prepared-probability/evidence.zip",
+      "bytes": 2679185,
+      "sha256": "2c1d82f2861817e563398dcf3e1f174df4c9f55d62a60ed892fee6828e525668",
+      "role": "immutable_native_premise"
+    }
+  ],
+  "source_sha256": {
+    "scripts/compiled_observer.py": "778b9fdb4f34ff0b9af0673cce9b9ccb6115c5ffb6fb2fbe5b13e7c8382df629",
+    "scripts/probe_compiled_observer.py": "2c60406f1ac4bef82886a29ced9b35a19e1a399875ffe4763dbe901af1818e80",
+    "scripts/audit_compiled_observer.py": "d14ba199a9f6729e56e751593a40b3d32d3a45965e8310b28a7d88ecc1d7d129",
+    "tests/test_compiled_observer.py": "7d11d7d8a7b1d0ed023e03d6826a2dbfa8dde6a06d0752b442e27d101da86dfc",
+    ".github/workflows/compiled-observer.yml": "15e637fe2574debde3dccda821979d5bbac05e5209b71f8f735b45629bb59ada",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+    "scripts/directed_packing.py": "193c5283325dc4a6920efb887ed8b201a451a49139b2104ad43bde414fd9edb3",
+    "scripts/prepared_probability.py": "b59f988a32770b939ba0d7907d7ed1dacbf87fd344c6a565eb3e41b11d26af42",
+    "scripts/audit_packing_comparison.py": "b3e3c2ba31b1bbefa56fc44b93116c69c6eefc76854d18bb1cc76d846768f50a",
+    "scripts/audit_prepared_probability.py": "122802279db9b006f05efe778d12eaed92c0a7ff504029ea61f58dbf323ed9b8",
+    "reports/statistics/2026-12-13-prepared-probability/evidence.zip": "2c1d82f2861817e563398dcf3e1f174df4c9f55d62a60ed892fee6828e525668"
+  },
+  "log_raw_bytes": 155633,
+  "log_raw_sha256": "fffd9a275e8c77bcead7890dba24f18623d0bb7e19e9103af5bf274a6be3a372",
+  "resources": [
+    "User time (seconds): 0.06",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.12",
+    "Maximum resident set size (kbytes): 21368",
+    "User time (seconds): 1.36",
+    "System time (seconds): 0.02",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.39",
+    "Maximum resident set size (kbytes): 41916",
+    "User time (seconds): 14.25",
+    "System time (seconds): 0.02",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.28",
+    "Maximum resident set size (kbytes): 43572"
+  ],
+  "local_numerical_execution": false,
+  "producer_imported_by_auditor": false,
+  "frozen_private_protocol_sha256": "6443f26a1c9ab79dc17630261621e8f2eec78d6a662306900661e15b65018dfb",
+  "files": {
+    "evidence.zip": {
+      "bytes": 67648,
+      "sha256": "f21112dbae4003fce341383027a2a651bb01e9ac0563b26c8ffef3ac76b068f6"
+    },
+    "hosted.log.gz": {
+      "bytes": 76882,
+      "sha256": "aa0bca46e6c858cccd6f3c39d81f48c871609be2eb03ba2907d562becbe6e8d7"
+    }
+  }
+}
