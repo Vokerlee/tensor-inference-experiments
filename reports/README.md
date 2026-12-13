@@ -1,3 +1,7 @@
+- [Positive response bases and native certificates](statistics/2026-12-13-positive-response/README.md):
+  positive factorization, complete finite arithmetic, signed-repair counter,
+  occupied-class dictionary control and explicit service/state costs.
+
 - [Retained state for future rescaling](2026-12-13-future-rescale.md):
   attaining byte and twelve-bit carriers, complete BF16/native continuation
   evidence, repeated-state updates and explicit physical-interface limits.
