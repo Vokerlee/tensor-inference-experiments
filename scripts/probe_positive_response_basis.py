@@ -32,6 +32,7 @@ PREMISE_SHA = "2df382415841f2237b180a9c4e4597f22a0ab5e4ae103f4631173faec44ec7b6"
 FILES = ["scripts/positive_response_basis.py", "scripts/response_word_trace.py",
          "scripts/positive_response_native.py", "scripts/response_basis_circuits.py",
          "scripts/probe_positive_response_basis.py", "scripts/audit_positive_response_basis.py",
+         "scripts/audit_response_words.py",
          "tests/test_positive_response_basis.py", ".github/workflows/positive-response-basis.yml",
          "scripts/future_rescale_carrier.py", "scripts/compiled_observer.py",
          "scripts/directed_packing.py", "scripts/prepared_probability.py",
