@@ -1,0 +1,94 @@
+{
+  "source_revision": "74ec97e5e3464872b0894de37785d79edf528703",
+  "source_tag": "research/continuation-summary-bounded-source-20261213",
+  "run_id": 49052416162,
+  "job_id": 150884347243,
+  "conclusion": "success",
+  "tests": 11,
+  "capsule": {
+    "bytes": 12822,
+    "sha256": "870bb62cb1b8c35e94327746319fd049a01c06d27c2713c4bda2040b1ad84187",
+    "members": 4
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 7646,
+      "sha256": "1b846ee142fb272392e7c2eff7ba784b96a2d40cbb8256752a0b867c56d0b951"
+    },
+    "families.json": {
+      "bytes": 187735,
+      "sha256": "d4c106afcceb1a5e6ee6fdf32bc40cca091187dcc4e94cdbf59a00d8206419a1"
+    },
+    "grid.json": {
+      "bytes": 18966,
+      "sha256": "526fc678574d6a6ee742cb54892bbcf6f359709f98107e5076fea00118d8f301"
+    },
+    "report.json": {
+      "bytes": 1596,
+      "sha256": "9094d194d2abf1e28fab9609d3d6363299d50b7c61be0a96563757bff7feb3ee"
+    }
+  },
+  "log_raw_bytes": 76243,
+  "log_raw_sha256": "609a5fd465771124ab5587c848bd9daed41c76c22409dd3fba14f9521e8c503f",
+  "executed_files": [
+    {
+      "path": "scripts/rounded_block_summary.py",
+      "bytes": 3694,
+      "sha256": "f0b615b53af9ec0d0e5064ed654765cf436a8801ed803db99d99b36d1daa6f7b"
+    },
+    {
+      "path": "scripts/probe_continuation_summary.py",
+      "bytes": 6874,
+      "sha256": "dc00006c09c69957798377b0a32df7e014718a5d719fc44e337163bf810dc9d5"
+    },
+    {
+      "path": "scripts/audit_continuation_summary.py",
+      "bytes": 10785,
+      "sha256": "3c52c0a0ddc816653a80356c9cc9413b303aed8eb519c32806de6366566864a5"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "tests/test_continuation_summary.py",
+      "bytes": 4321,
+      "sha256": "ce1e01ffe57f808ec8584e20ef791207a88caca5553c135d90323e302d3edf23"
+    },
+    {
+      "path": ".github/workflows/continuation-summary.yml",
+      "bytes": 2763,
+      "sha256": "096f482656ff916ed082c632661752be90a5041217dfe8d645d54e762342d236"
+    }
+  ],
+  "first_failure": {
+    "run_id": 49052276010,
+    "job_id": 150883911405,
+    "source": "ca575ab80bbda3520abdd49f6861c3879e426051",
+    "status": "failure",
+    "tests": "11 passed",
+    "producer": "failed before output directory or numerical campaign, Git threaded lstat under memory cap",
+    "audit": "skipped",
+    "log_raw_bytes": 53859,
+    "log_raw_sha256": "e90d649c4439d8a9b31d86a814f828cc708c7665b9e3b3843dbd65ea94d00ba0",
+    "log_gzip_sha256": "7c503cb908c18e3e10a49b0845900bb110ad41df2998819838ad6d1ceb5c38f3"
+  },
+  "files": {
+    "evidence.zip": {
+      "bytes": 12822,
+      "sha256": "870bb62cb1b8c35e94327746319fd049a01c06d27c2713c4bda2040b1ad84187"
+    },
+    "hosted.log.gz": {
+      "bytes": 20674,
+      "sha256": "67bf03d73a9aa1174a82d3ed05be7d83856fed4e930ea94c3913787a8cf20374"
+    },
+    "first-failure.log.gz": {
+      "bytes": 6836,
+      "sha256": "7c503cb908c18e3e10a49b0845900bb110ad41df2998819838ad6d1ceb5c38f3"
+    }
+  },
+  "local_numerical_execution": false,
+  "hosted_dependencies": "Python 3.12.16 standard library only",
+  "numerical_payloads_replayed_locally": false
+}
