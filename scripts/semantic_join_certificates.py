@@ -88,8 +88,8 @@ def observer_update(maximum, *, state=1.0, mode=0, lower=0.5, upper=2.0):
     return updated, next_mode
 
 
-def certify(candidate, error, bits):
-    """Return every endpoint, code, update and gate for one full N128 panel."""
+def encoding_enclosure(candidate, error, bits):
+    """Return data/max enclosures without evaluating a controller fixture."""
     if (candidate.dtype != np.float32 or error.dtype != np.float32
             or candidate.ndim != 2 or candidate.shape[1] != 128
             or candidate.shape[0] < 1 or error.shape != candidate.shape
@@ -111,15 +111,26 @@ def certify(candidate, error, bits):
     code_high = codes_at(high_bf16, header_high, bits)
     header_ok = header_low == header_high
     data_ok = header_ok & np.all(code_low == code_high, axis=1)
-    state_low, mode_low = observer_update(a_low)
-    state_high, mode_high = observer_update(a_high)
-    update_ok = (state_low == state_high) & (mode_low == mode_high)
     return dict(lower=low, upper=high, bf16_lower=low_bf16, bf16_upper=high_bf16,
                 amax_lower=a_low, amax_upper=a_high, header_lower=header_low,
                 header_upper=header_high, code_lower=code_low, code_upper=code_high,
+                raw_box=np.all(low_bf16 == high_bf16, axis=1),
+                exact_max=a_low == a_high, header=header_ok, data=data_ok)
+
+
+def certify(candidate, error, bits):
+    """Keep the original complete-data/fixed-controller interface."""
+    data = encoding_enclosure(candidate, error, bits)
+    state_low, mode_low = observer_update(data["amax_lower"])
+    state_high, mode_high = observer_update(data["amax_upper"])
+    update_ok = (state_low == state_high) & (mode_low == mode_high)
+    return dict(lower=data["lower"], upper=data["upper"],
+                bf16_lower=data["bf16_lower"], bf16_upper=data["bf16_upper"],
+                amax_lower=data["amax_lower"], amax_upper=data["amax_upper"],
+                header_lower=data["header_lower"], header_upper=data["header_upper"],
+                code_lower=data["code_lower"], code_upper=data["code_upper"],
                 state_lower=state_low, state_upper=state_high,
                 mode_lower=mode_low, mode_upper=mode_high,
-                raw_box=np.all(low_bf16 == high_bf16, axis=1),
-                exact_max=a_low == a_high, complete_update=update_ok,
-                mode_only=mode_low == mode_high, header=header_ok,
-                data=data_ok, joint=data_ok & update_ok)
+                raw_box=data["raw_box"], exact_max=data["exact_max"], complete_update=update_ok,
+                mode_only=mode_low == mode_high, header=data["header"],
+                data=data["data"], joint=data["data"] & update_ok)
