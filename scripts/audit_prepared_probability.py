@@ -503,8 +503,14 @@ def main():
     assert len(traces) == 8
     for i, t in enumerate(traces):
         check_trace(t, i, queries, native, stats, profile)
-        assert t['preparation']['source_statistics'] == 16 * 66560
+        assert t['preparation'] == dict(source_statistics=16 * 66560,
+               global_sort_comparator_calls=profile['sort_comparisons'], coordinate_sort_comparison_upper_bound=512,
+               profile_codec_lookups=512, event_prefix_additions=len(profile['events']),
+               profile_scalar_operation_upper_bound=65536, bucket_initializations=32,
+               bucket_event_updates=len(profile['events']), bucket_prefix_additions=32, profile_event_upper_bound=512)
         assert t['query_work_upper'] == dict(bound_scalar_operations=8192, certificate_scalar_operations_per_model=12288)
+        if t['status'] == 'profile-admitted':
+            assert t['direct_endpoint_codec_lookups'] == 512
     def reject(function, argument):
         try:
             function(argument)
@@ -533,6 +539,19 @@ def main():
     report = load('report')
     assert report['local_cases'] == 486 and report['source_queries'] == 8 and report['full_native_operand_words'] == 66560
     assert report['scalar_control_queries'] == local_queries and report['profile_events'] == len(profile['events'])
+    cache_words = sum(len(native[0][k]) for k in ('qk', 'pv', 'maxima', 'scores', 'shifts', 'raw', 'decoded'))
+    cache_words += sum(map(len, native[0]['denominators'].values()))
+    assert report['native_cache_serialized_word_bytes'] == 4 * (cache_words + 256) + 2 * 256
+    assert report['full_native_work_per_query_per_model'] == dict(multiply=65536, add=65407, maximum=255,
+            scale_multiply=256, subtract=256, exponential=256, codec=256, divide=128, bf16_cast=128)
+    assert report['prepared_memory'] == dict(anchor_weight_scalars=256, anchor_code_scalars=256,
+            anchor_output_scalars_per_model=128, key_statistic_scalars=256, value_statistic_scalars=256,
+            event_records=len(profile['events']), prefix_scalars=len(profile['events']) + 1,
+            bucket_prefix_scalars=32, packet_max_scalars=2)
+    assert report['controls'] == dict(direct_endpoint_codec_lookups_per_query=512,
+            packet_max_codec_lookups_per_query=4, packet_max_comparisons_preparation=254,
+            static_ungated_numerical_observations=0, qk_panels=2, pv_panels=2,
+            ones_column_N129_panels=2, ordinary_N128_panels=1)
     accepted = {mode: {kind: [t['query'] for t in traces if t.get('certificates', {}).get(mode, {}).get(kind, {}).get('accepted')]
                        for kind in ('exact', 'bucketed')} for mode in ('raw', 'matched')}
     assert report['accepted'] == accepted
