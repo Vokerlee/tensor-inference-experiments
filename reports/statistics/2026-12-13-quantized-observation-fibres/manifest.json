@@ -1,0 +1,122 @@
+{
+  "source_revision": "7cbb60ccd646561dfd8bb7df27eefee3ec4b4c26",
+  "source_tag": "research/quantized-fibre-source-20261213-v2",
+  "run_id": 49091699977,
+  "job_id": 151009461875,
+  "parent_source": "40139979d5777003b2e24fc39d0110266fa2c53a",
+  "parent_run": 49087325805,
+  "capsule": {
+    "bytes": 235378,
+    "sha256": "def910a43feebffd552a5b79d43da68dddb273bbee4177054cf54857e9af76ad",
+    "members": 8
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 649,
+      "sha256": "04338a0aa272c92dd626cb1741b2aa68d95033426b4a59dba92fcd20b5372e1c"
+    },
+    "boxes.csv": {
+      "bytes": 2724360,
+      "sha256": "eb2c8624d15bc613c0ce2218396f3c5a9ac761324480fa6842057f6a36fb64b1"
+    },
+    "controls.json": {
+      "bytes": 839,
+      "sha256": "0907e8e5d5699b543f607a7ea566aad529cfad768db3006536f4820c758bd1c3"
+    },
+    "fibres.json": {
+      "bytes": 193440,
+      "sha256": "504afa23bc2977b17668343045628e52a82668d329a46f25664adfbd5fb3d3a2"
+    },
+    "input.json": {
+      "bytes": 726,
+      "sha256": "cf732f914c6e130bed103164b29a5777351b4f1cd750706a0c81c13d928ee2e5"
+    },
+    "oracle.json": {
+      "bytes": 667,
+      "sha256": "2530713f8d44fa4130d43ac79cbd10f896ded6e628c2690024e97ae09e3d0889"
+    },
+    "points.json": {
+      "bytes": 806009,
+      "sha256": "716b73a0d24596186ee2b3d530bffad4783de859f1e40ad159b9c4cea36fc5b3"
+    },
+    "report.json": {
+      "bytes": 1675,
+      "sha256": "7dce20dba9f9f66ec6af7ce6254413057430cefd7c2c958d3c100be374f4745e"
+    }
+  },
+  "executed_files": [
+    {
+      "path": "scripts/quantized_observation_fibres.py",
+      "bytes": 4227,
+      "sha256": "357e68614aa46688c18d1342c1c8cfb50398539243b745c0cd65dc618596389e"
+    },
+    {
+      "path": "scripts/probe_quantized_observation_fibres.py",
+      "bytes": 12360,
+      "sha256": "7c9e2b85822dfe9fa948e1b4514153a83bcbd05662f36d1d4422ad5405d40a05"
+    },
+    {
+      "path": "scripts/audit_quantized_observation_fibres.py",
+      "bytes": 14965,
+      "sha256": "71168c021e4b077b032ea143633bd8bc3e1d74a9da1af568512e5c3d491a99a8"
+    },
+    {
+      "path": "tests/test_quantized_observation_fibres.py",
+      "bytes": 2927,
+      "sha256": "9ddba369ed1bae462d185a72c3cd0eb7fe449f15e986e505775d8a25beb073f5"
+    },
+    {
+      "path": ".github/workflows/quantized-observation-fibres.yml",
+      "bytes": 3167,
+      "sha256": "76b6dca815c2df2fd8d1c0f6efdfa242b866d40f3449bf61d37e43d779617d6f"
+    },
+    {
+      "path": "scripts/word_interval_envelopes.py",
+      "bytes": 5594,
+      "sha256": "9300726f30bb14cb7df28791a3f98fd82ebf65d497b43cbf906d9e5571bf8355"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "log_raw_bytes": 349035,
+  "log_raw_sha256": "a67960b2714f5dca5060d9b7fb6e4ba3414330007c7fba5ee42021f66406c444",
+  "files": {
+    "hosted.log.gz": {
+      "bytes": 207327,
+      "sha256": "c91fa5d64840d63e25d6764420e5e3789d50854e3c4b3af0df7c9b3f1098585c"
+    },
+    "evidence.zip": {
+      "bytes": 235378,
+      "sha256": "def910a43feebffd552a5b79d43da68dddb273bbee4177054cf54857e9af76ad"
+    }
+  },
+  "counts": {
+    "boxes": 53480,
+    "source_occurrences": 1582520,
+    "constant_data": 4433,
+    "strict_finite_gaps": 17250,
+    "gaps_with_constant_data": 0,
+    "policy_queries": 157050,
+    "policy_certificates": 5897,
+    "point_boxes": 1086
+  },
+  "point_records": 5946,
+  "fibre_groups": 1073,
+  "midpoint_queries": 277539,
+  "corruptions_rejected": [
+    "joint-acceptance-mask",
+    "decoded-point-output",
+    "omitted-fibre-member",
+    "even-midpoint-output"
+  ],
+  "general_theorem_executed": false,
+  "ordered_menu_extension_executed": false,
+  "hardware_energy": false,
+  "simulator_speedup": false,
+  "neural_quality": false,
+  "failed_attempt": "failures/first/manifest.json",
+  "failure_correction": "53500 was an incorrect sum; the unchanged domain has 53480 cases. Only the two aggregate assertions changed before the successful second run."
+}
