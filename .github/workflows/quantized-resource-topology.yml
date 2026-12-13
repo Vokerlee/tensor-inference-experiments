@@ -1,0 +1,82 @@
+name: Quantized resource observation topology
+run-name: Quantized resource observation topology at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/resource-topology-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quantized-resource-topology
+  cancel-in-progress: false
+
+jobs:
+  quantized-resource-topology:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only the frozen standard-library protocol
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/quantized-resource-topology.yml
+            /scripts/quantized_resource_topology.py
+            /scripts/probe_quantized_resource_topology.py
+            /scripts/audit_quantized_resource_topology.py
+            /scripts/quantized_observation_fibres.py
+            /scripts/word_interval_envelopes.py
+            /scripts/research_log_capsule.py
+            /tests/test_quantized_resource_topology.py
+
+      - name: Use the recorded Python version without extra packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check numerical actions and structural boundary controls
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_quantized_resource_topology.py -v
+
+      - name: Preserve all graphs, source states, cuts and laminar scope families
+        run: |
+          ulimit -v 262144
+          ulimit -t 120
+          /usr/bin/time -v timeout 135s python scripts/probe_quantized_resource_topology.py \
+            --output results/quantized-resource-topology
+
+      - name: Independently replay numerical actions and complete resource claims
+        run: |
+          ulimit -v 262144
+          ulimit -t 150
+          /usr/bin/time -v timeout 165s python scripts/audit_quantized_resource_topology.py \
+            results/quantized-resource-topology
+
+      - name: Retain the complete small capsule and failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/quantized_resource_topology.py scripts/probe_quantized_resource_topology.py \
+            scripts/audit_quantized_resource_topology.py tests/test_quantized_resource_topology.py \
+            .github/workflows/quantized-resource-topology.yml scripts/quantized_observation_fibres.py scripts/word_interval_envelopes.py \
+            scripts/research_log_capsule.py
+          if [[ -f results/quantized-resource-topology/report.json ]]; then
+            python scripts/research_log_capsule.py results/quantized-resource-topology
+          fi
