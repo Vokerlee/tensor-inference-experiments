@@ -1,0 +1,129 @@
+"""Lossless typed-array encoding for response evidence JSON, without compression.
+
+This changes storage representation only. Decoding recovers the original JSON
+lists, integer words, scalar instructions, ordering and multiplicities exactly.
+It neither reruns arithmetic nor removes failed or refused queries.
+"""
+
+import base64
+import json
+from pathlib import Path
+import struct
+
+
+MARKER = "__response_capsule_type__"
+OPCODES = ("add", "sub", "mul", "div", "up_add", "up_mul", "up_div", "endpoint-", "endpoint+")
+
+
+def _bytes(values, width):
+    code = {1: "B", 2: "H", 4: "I"}[width]
+    return struct.pack("<" + code * len(values), *values)
+
+
+def _unsigned(values):
+    maximum = max(values, default=0)
+    width = 1 if maximum < 256 else 2 if maximum < 65536 else 4
+    raw = _bytes(values, width)
+    runs = []
+    for word in values:
+        if runs and runs[-1][0] == word:
+            runs[-1][1] += 1
+        else:
+            runs.append([word, 1])
+    repeated = b"".join(_bytes([word], width) + struct.pack("<I", count) for word, count in runs)
+    use_runs = len(repeated) < len(raw)
+    return {MARKER: "unsigned", "width": width, "count": len(values),
+            "encoding": "runs" if use_runs else "raw",
+            "data": base64.b64encode(repeated if use_runs else raw).decode()}
+
+
+def _smaller(candidate, original):
+    return candidate if len(json.dumps(candidate, separators=(",", ":"))) < len(json.dumps(original, separators=(",", ":"))) else original
+
+
+def encode_json(value, key=None):
+    if isinstance(value, dict):
+        if MARKER in value:
+            raise ValueError("An input document cannot contain a reserved encoding marker")
+        return {name: encode_json(item, name) for name, item in value.items()}
+    if not isinstance(value, list):
+        return value
+    if key == "scalar_instructions":
+        tags, operands = [], []
+        for instruction in value:
+            if instruction[0] == "endpoint":
+                _, left, right, direction, output = instruction
+                name = "endpoint+" if direction == 1 else "endpoint-"
+                if direction not in (-1, 1):
+                    raise ValueError("An endpoint direction is not a signed unit")
+            else:
+                name, left, right, output = instruction
+            tags.append(OPCODES.index(name))
+            operands.extend((left, right, output))
+        return {MARKER: "instructions", "tags": _unsigned(tags), "operands": _unsigned(operands)}
+    if key == "runs" and value:
+        pairs = {MARKER: "word-runs", "words": _unsigned([item[0] for item in value]),
+                 "counts": _unsigned([item[1] for item in value])}
+        return _smaller(pairs, value)
+    if len(value) >= 8 and all(type(item) is int and 0 <= item < 2**32 for item in value):
+        return _smaller(_unsigned(value), value)
+    return [encode_json(item) for item in value]
+
+
+def decode_json(value):
+    if isinstance(value, list):
+        return [decode_json(item) for item in value]
+    if not isinstance(value, dict):
+        return value
+    if MARKER not in value:
+        return {key: decode_json(item) for key, item in value.items()}
+    kind = value[MARKER]
+    if kind == "unsigned":
+        width, count = value["width"], value["count"]
+        if width not in (1, 2, 4) or type(count) is not int or not 0 <= count <= 2**22:
+            raise ValueError("A packed unsigned array has an invalid extent")
+        data = base64.b64decode(value["data"], validate=True)
+        code = {1: "B", 2: "H", 4: "I"}[width]
+        if value["encoding"] == "raw":
+            if len(data) != count * width:
+                raise ValueError("A packed unsigned array is truncated")
+            return list(struct.unpack("<" + code * count, data))
+        if value["encoding"] != "runs" or len(data) % (width + 4):
+            raise ValueError("A packed run stream is truncated")
+        result = []
+        for start in range(0, len(data), width + 4):
+            word = struct.unpack_from("<" + code, data, start)[0]
+            repeats = struct.unpack_from("<I", data, start + width)[0]
+            if not repeats or len(result) + repeats > count:
+                raise ValueError("A packed run stream exceeds its declared extent")
+            result.extend([word] * repeats)
+        if len(result) != count:
+            raise ValueError("A packed run stream is incomplete")
+        return result
+    if kind == "word-runs":
+        words, counts = decode_json(value["words"]), decode_json(value["counts"])
+        if len(words) != len(counts):
+            raise ValueError("Both complete word-run columns are required")
+        return [[word, count] for word, count in zip(words, counts, strict=True)]
+    if kind == "instructions":
+        tags, operands = decode_json(value["tags"]), decode_json(value["operands"])
+        if len(operands) != 3 * len(tags):
+            raise ValueError("Every scalar instruction needs both operands and its result")
+        result = []
+        for i, tag in enumerate(tags):
+            if not 0 <= tag < len(OPCODES):
+                raise ValueError("An instruction opcode is not defined")
+            name = OPCODES[tag]
+            left, right, output = operands[3 * i:3 * i + 3]
+            result.append(["endpoint", left, right, 1 if name == "endpoint+" else -1, output]
+                          if name.startswith("endpoint") else [name, left, right, output])
+        return result
+    raise ValueError("An evidence encoding marker is not defined")
+
+
+def write_json(path: Path, value) -> None:
+    path.write_text(json.dumps(encode_json(value), separators=(",", ":")) + "\n")
+
+
+def read_json(path: Path):
+    return decode_json(json.loads(path.read_text()))

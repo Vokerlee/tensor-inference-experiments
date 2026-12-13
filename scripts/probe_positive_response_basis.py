@@ -24,6 +24,7 @@ from prepared_probability import encode
 from response_basis_circuits import (decode_dictionary, decode_positive, prepare_dictionary,
                                     prepare_positive, proportional, signed_repair, weighted_sums)
 from response_word_trace import TreeArchive, WordTrace
+from response_capsule_io import write_json
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +34,7 @@ FILES = ["scripts/positive_response_basis.py", "scripts/response_word_trace.py",
          "scripts/positive_response_native.py", "scripts/response_basis_circuits.py",
          "scripts/probe_positive_response_basis.py", "scripts/audit_positive_response_basis.py",
          "scripts/audit_response_words.py",
+         "scripts/response_capsule_io.py",
          "tests/test_positive_response_basis.py", ".github/workflows/positive-response-basis.yml",
          "scripts/future_rescale_carrier.py", "scripts/compiled_observer.py",
          "scripts/directed_packing.py", "scripts/prepared_probability.py",
@@ -41,7 +43,7 @@ FILES = ["scripts/positive_response_basis.py", "scripts/response_word_trace.py",
 
 
 def save(path: Path, value) -> None:
-    path.write_text(json.dumps(encode(value), separators=(",", ":")) + "\n")
+    write_json(path, encode(value))
 
 
 def unpack(text: str, width: int = 4) -> list[int]:
