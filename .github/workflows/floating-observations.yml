@@ -1,0 +1,82 @@
+name: Finite floating observations and numerical packet values
+run-name: Finite floating observations at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/floating-observations-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: floating-observations
+  cancel-in-progress: false
+
+jobs:
+  floating-observations:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only frozen observers and the unchanged source decoder
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/floating-observations.yml
+            /scripts/floating_observations.py
+            /scripts/numerical_packet_values.py
+            /scripts/probe_floating_observations.py
+            /scripts/audit_floating_observations.py
+            /scripts/directed_packing.py
+            /scripts/research_log_capsule.py
+            /tests/test_floating_observations.py
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check the eight declared numerical and service contracts
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_floating_observations.py -v
+
+      - name: Retain every finite source state and reduced codebook query
+        run: |
+          ulimit -v 262144
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/probe_floating_observations.py \
+            --output results/floating-observations
+
+      - name: Independently decode codebooks and enumerate small packet plans
+        run: |
+          ulimit -v 262144
+          ulimit -t 210
+          /usr/bin/time -v timeout 240s python scripts/audit_floating_observations.py \
+            results/floating-observations
+
+      - name: Preserve the full small capsule and failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/floating_observations.py scripts/numerical_packet_values.py \
+            scripts/probe_floating_observations.py scripts/audit_floating_observations.py \
+            scripts/directed_packing.py scripts/research_log_capsule.py \
+            tests/test_floating_observations.py .github/workflows/floating-observations.yml
+          if [[ -d results/floating-observations ]]; then
+            python scripts/research_log_capsule.py results/floating-observations
+          fi
