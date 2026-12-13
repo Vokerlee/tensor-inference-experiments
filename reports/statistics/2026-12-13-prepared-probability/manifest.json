@@ -1,0 +1,151 @@
+{
+  "source_revision": "0be01f9ecd12cdbe6300582a2b34673fa39edcc5",
+  "source_tag": "research/prepared-probability-source-20261213",
+  "run_id": 49123042532,
+  "job_id": 151108462432,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 2679185,
+    "sha256": "2c1d82f2861817e563398dcf3e1f174df4c9f55d62a60ed892fee6828e525668",
+    "members": 10
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 826,
+      "sha256": "a936e7842507655054c8ffa5f4fe1ace6ccb4e3d859f4669486c044a0aa57c5f"
+    },
+    "book.json": {
+      "bytes": 3081,
+      "sha256": "bd6842af9f1c19459f95aac33fefcd3cb9da5e85f03fbd4e2821484f586fbb86"
+    },
+    "cache.json": {
+      "bytes": 244265,
+      "sha256": "a9fbfb0eb742fa38f2caabf52ca469c20fda63f5057a6812d241eb9b50d8c25a"
+    },
+    "inputs.json": {
+      "bytes": 177734,
+      "sha256": "13c07e6369819bf6ce3541999cf9666e20d9105eabee8a801450a96d984adaf5"
+    },
+    "local.json": {
+      "bytes": 670523,
+      "sha256": "54f398b90e75f0348f31779460fb05fec44ae35f1754825ee2bfcd36c797292a"
+    },
+    "native.json": {
+      "bytes": 5709954,
+      "sha256": "9b479ff0ddb00d579c8ca346b291674d36eaf3f0017a6fb6674489bc89ce5745"
+    },
+    "profile.json": {
+      "bytes": 26492,
+      "sha256": "4197a0ba26930eaad3d905a75abb76b883ab33b1fa9343124dcb7583081e8c76"
+    },
+    "report.json": {
+      "bytes": 2714,
+      "sha256": "c1d4cfb681e04ae6ea4aa8359b6a60e82e8c6e3b2703835a380e5b55b501ebd7"
+    },
+    "statistics.json": {
+      "bytes": 5618,
+      "sha256": "a7ab97db28dd145ed85964111302089c213ac4e66e378beab368e8f93b557a1a"
+    },
+    "traces.json": {
+      "bytes": 797838,
+      "sha256": "a73bafde9f8af99f61329011aaf304deae37ae58cd3c855756bd552c170ade5a"
+    }
+  },
+  "source_files": [
+    {
+      "path": "scripts/prepared_probability.py",
+      "bytes": 10959,
+      "sha256": "b59f988a32770b939ba0d7907d7ed1dacbf87fd344c6a565eb3e41b11d26af42",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/prepared_probability_native.py",
+      "bytes": 10344,
+      "sha256": "ed2bf86e47af13d90d50680baa921e1f3ca5a996c488ecb0c674790ef0e51127",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/probe_prepared_probability.py",
+      "bytes": 13362,
+      "sha256": "be8056875dbf2247f50d9f0bf665babc151008750340992784ac2b62afd9ad01",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/audit_prepared_probability.py",
+      "bytes": 28676,
+      "sha256": "122802279db9b006f05efe778d12eaed92c0a7ff504029ea61f58dbf323ed9b8",
+      "role": "protocol"
+    },
+    {
+      "path": "tests/test_prepared_probability.py",
+      "bytes": 2447,
+      "sha256": "4da2ec7b2da0905114e793fc70ba16c26151eca6f41a10e82ec0d3a44bdd10bf",
+      "role": "protocol"
+    },
+    {
+      "path": ".github/workflows/prepared-probability.yml",
+      "bytes": 3008,
+      "sha256": "3d366305f9d8e007866d2a415c311c3af1824fa1be5a2a14e99ef738d60e20b6",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+      "role": "protocol"
+    },
+    {
+      "path": "scripts/directed_packing.py",
+      "bytes": 8155,
+      "sha256": "193c5283325dc4a6920efb887ed8b201a451a49139b2104ad43bde414fd9edb3",
+      "role": "float_word_primitives_only"
+    },
+    {
+      "path": "scripts/audit_packing_comparison.py",
+      "bytes": 14424,
+      "sha256": "b3e3c2ba31b1bbefa56fc44b93116c69c6eefc76854d18bb1cc76d846768f50a",
+      "role": "rational_ieee_primitives_only"
+    }
+  ],
+  "source_sha256": {
+    "scripts/prepared_probability.py": "b59f988a32770b939ba0d7907d7ed1dacbf87fd344c6a565eb3e41b11d26af42",
+    "scripts/prepared_probability_native.py": "ed2bf86e47af13d90d50680baa921e1f3ca5a996c488ecb0c674790ef0e51127",
+    "scripts/probe_prepared_probability.py": "be8056875dbf2247f50d9f0bf665babc151008750340992784ac2b62afd9ad01",
+    "scripts/audit_prepared_probability.py": "122802279db9b006f05efe778d12eaed92c0a7ff504029ea61f58dbf323ed9b8",
+    "tests/test_prepared_probability.py": "4da2ec7b2da0905114e793fc70ba16c26151eca6f41a10e82ec0d3a44bdd10bf",
+    ".github/workflows/prepared-probability.yml": "3d366305f9d8e007866d2a415c311c3af1824fa1be5a2a14e99ef738d60e20b6",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+    "scripts/directed_packing.py": "193c5283325dc4a6920efb887ed8b201a451a49139b2104ad43bde414fd9edb3",
+    "scripts/audit_packing_comparison.py": "b3e3c2ba31b1bbefa56fc44b93116c69c6eefc76854d18bb1cc76d846768f50a"
+  },
+  "log_raw_bytes": 3733735,
+  "log_raw_sha256": "c3e71b7de5b514e2a2854f23ce781465b5543259f17b96a79b0bd54fc16fdbd6",
+  "resources": [
+    "User time (seconds): 0.07",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.65",
+    "Maximum resident set size (kbytes): 21304",
+    "User time (seconds): 1.86",
+    "System time (seconds): 0.03",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.97",
+    "Maximum resident set size (kbytes): 96848",
+    "User time (seconds): 14.06",
+    "System time (seconds): 0.03",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.09",
+    "Maximum resident set size (kbytes): 101172"
+  ],
+  "local_numerical_execution": false,
+  "producer_imported_by_auditor": false,
+  "frozen_private_protocol_sha256": "f20f4f1350ec6e6ac1c0f0f6e671fe7051305071623c07b7d7d3c801cf6d95f2",
+  "files": {
+    "evidence.zip": {
+      "bytes": 2679185,
+      "sha256": "2c1d82f2861817e563398dcf3e1f174df4c9f55d62a60ed892fee6828e525668"
+    },
+    "hosted.log.gz": {
+      "bytes": 2675659,
+      "sha256": "ac62829862cad96d0214978ca33243c5a9a4a008f5944e542244daa22f846e18"
+    }
+  }
+}
