@@ -1,0 +1,21 @@
+{
+  "source_revision": "4968fa9b0a0706ad7f397f987860c78fe3eb3c5d",
+  "source_tag": "research/positive-response-basis-source-20261213-v2",
+  "run_id": 49140467981,
+  "job_id": 151163954519,
+  "conclusion": "failure",
+  "tests_passed": 8,
+  "reported_raw_bytes": 9967777,
+  "auditor_executed": false,
+  "full_result_payload_retained": false,
+  "payload_limitation": "Exporter rejected the oversized raw directory; numerical payload unavailable after runner termination.",
+  "log_raw_bytes": 59498,
+  "log_raw_sha256": "2df4ad9b6b175f46081f9f7ceb81b0848bfcd71730cf088401ff951b738b227e",
+  "files": {
+    "hosted.log.gz": {
+      "bytes": 7803,
+      "sha256": "fc0b4d513d3d955feaa66e42437170d80a077e5cc548faff7437000182e84c4f"
+    }
+  },
+  "local_numerical_execution": false
+}
