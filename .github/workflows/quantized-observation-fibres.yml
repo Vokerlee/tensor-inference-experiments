@@ -1,0 +1,83 @@
+name: Quantized joint observation fibres
+run-name: Quantized joint observation fibres at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/quantized-fibre-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quantized-observation-fibres
+  cancel-in-progress: false
+
+jobs:
+  quantized-observation-fibres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the frozen protocol and its immutable parent evidence
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/quantized-observation-fibres.yml
+            /scripts/quantized_observation_fibres.py
+            /scripts/probe_quantized_observation_fibres.py
+            /scripts/audit_quantized_observation_fibres.py
+            /scripts/word_interval_envelopes.py
+            /scripts/research_log_capsule.py
+            /tests/test_quantized_observation_fibres.py
+            /reports/statistics/2026-12-13-word-interval-envelopes/evidence.zip
+            /reports/statistics/2026-12-13-word-interval-envelopes/manifest.json
+
+      - name: Use the recorded Python version without extra packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check decoded cells and joint policy boundary controls
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_quantized_observation_fibres.py -v
+
+      - name: Reuse every admitted source product and preserve joint observations
+        run: |
+          ulimit -v 262144
+          ulimit -t 120
+          /usr/bin/time -v timeout 135s python scripts/probe_quantized_observation_fibres.py \
+            --output results/quantized-observation-fibres
+
+      - name: Independently replay complete policy images and fibre mixtures
+        run: |
+          ulimit -v 262144
+          ulimit -t 150
+          /usr/bin/time -v timeout 165s python scripts/audit_quantized_observation_fibres.py \
+            results/quantized-observation-fibres
+
+      - name: Retain the complete small capsule and failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/quantized_observation_fibres.py scripts/probe_quantized_observation_fibres.py \
+            scripts/audit_quantized_observation_fibres.py tests/test_quantized_observation_fibres.py \
+            .github/workflows/quantized-observation-fibres.yml scripts/word_interval_envelopes.py \
+            scripts/research_log_capsule.py
+          if [[ -f results/quantized-observation-fibres/report.json ]]; then
+            python scripts/research_log_capsule.py results/quantized-observation-fibres
+          fi
