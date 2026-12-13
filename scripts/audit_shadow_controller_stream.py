@@ -207,9 +207,23 @@ def audit(directory):
             and report["receipt_format"]["known_bytes"] == 41
             and report["receipt_format"]["source_bytes"] == 296
             and report["receipt_format"]["encoded_budget"] == 512, "wire accounting changed")
+    require(report["score"] == dict(common_gemm_instructions_per_trace=36,
+        variable_fields=["encoded_code_payload_bits", "observer_updates", "adaptive_setups"],
+        parametric_probe=dict(k=4, T=36, J=32, reference_difference="kappa+T*(o-w)",
+            candidate_difference="kappa+T*o-k*w", comparison_bias="-J*w"),
+        modeled_hardware_energy=False, simulator_cost_is_separate=True), "score contract changed")
+    require(report["claims"] == dict(model_execution=False, external_weights=False,
+        closed_neural_model=False, target_INT_MAC=False, hardware_timing=False,
+        energy=False, novelty=False), "unsupported claim added")
+    expected_sources = {"shadow_stream_arithmetic.py", "shadow_controller_state.py",
+        "probe_shadow_controller_stream.py", "audit_shadow_controller_stream.py",
+        "native_join_arithmetic.py", "semantic_join_certificates.py", "semantic_join_oracle.py",
+        "bf16_observation_contract.py", "experiment_evidence.py", "array_evidence_audit.py"}
+    require(set(report["provenance"]["source_sha256"]) == expected_sources, "source binding omitted")
     for name, digest in report["provenance"]["source_sha256"].items():
         require(Path(name).name == name and sha256((ROOT / "scripts" / name).read_bytes()).hexdigest() == digest,
                 "executed source changed")
+    require(set(report["retained_files"]) == {"traces.npz", "events.json"}, "evidence binding omitted")
     for name, metadata in report["retained_files"].items():
         require(Path(name).name == name, "evidence path escapes result")
         data = (directory / name).read_bytes()
@@ -238,6 +252,8 @@ def audit(directory):
     require(set(arrays) == set(schema) and all(arrays[name].shape == shape and arrays[name].dtype.str == dtype
                                              for name, (shape, dtype) in schema.items()), "array schema changed")
     events = json.loads((directory / "events.json").read_text())
+    require(set(events) == set(BRANCHES) and all(set(events[b]) == set(TRACES) for b in BRANCHES),
+            "trajectory events changed")
     require(len(report["runs"]) == 12, "omitted run ledger")
     summaries = []
     for bi, branch in enumerate(BRANCHES):
@@ -250,6 +266,10 @@ def audit(directory):
                             receipt_hash_input_bytes=0, encoded_retention_peak=62,
                             recovery_events=0, certified_checkpoint_events=0)
             detail = events[branch][trace]
+            require(set(detail) == {"events", "bounds", "queries"}
+                    and all(isinstance(q.get("trigger_step"), int) and 1 <= q["trigger_step"] <= 36
+                            for q in detail["queries"])
+                    and (ti >= 4 or not detail["queries"]), "unaccounted reference query")
             require(len(detail["events"]) == len(detail["bounds"]) == (36 if ti >= 4 else 0), "missing algorithm events")
             payload = 0
             for step0, recipe in enumerate(schedule(branch)):
@@ -316,6 +336,7 @@ def audit(directory):
                             require(query["recipe"] == old_recipe and query["input_hex"] == packed_input(old_source).hex()
                                     and query["maximum_word"] == true_max >> 16, "callback used a changed source or false maximum")
                             require(query["products"] == 16384 and query["additions"] == 128 * (129 + int(bool(BIASES[old_recipe]))), "callback cost changed")
+                            require(query["reason"] == reason, "callback reason changed")
                             counters["reference_calls"] += 1
                             counters["reference_products"] += query["products"]
                             counters["reference_additions"] += query["additions"]
