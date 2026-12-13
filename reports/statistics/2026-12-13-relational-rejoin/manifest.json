@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "run_id": 49047492926,
+  "job_id": 150868325368,
+  "conclusion": "success",
+  "source_revision": "6704e42d32a3d99e546411c95f6c8b0e53b75c28",
+  "source_tag": "research/relational-rejoin-source-20261213",
+  "source_sha256": {
+    "relational_rejoin_arithmetic.py": "fde475689c18d0b1478e411a0d7ba7fa1749a6b937cf686f3dbadef5d8198515",
+    "probe_relational_rejoin.py": "d0feae0b81c53b627347b7f29dd3426cbca4a6dda11d95365e6f05af8016e548",
+    "audit_relational_rejoin.py": "7ead9c88be25af31122d1e29ae2307aa5011c3bf6440403cc0df70fbd11741c4",
+    "native_join_arithmetic.py": "f4dbce013c9fd6cd084788bd0ce68e44957c09c0cb12ef060b43cd4f00593046",
+    "semantic_join_certificates.py": "a2da632d3f65389da3fbfda0cc59475d4e0c0eba610aa066484d0a07e6e0f44c",
+    "bf16_observation_contract.py": "a65fd48ed914cd5de323d24b74dbf15ba92ca88cff0f3e26b8323d9a2fa5c726",
+    "semantic_join_oracle.py": "b4c4124a034175206a6485accc52feb2a50a085a2733679c39739959a64f9906",
+    "experiment_evidence.py": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be",
+    "array_evidence_audit.py": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e"
+  },
+  "executed_files": [
+    {
+      "path": "scripts/relational_rejoin_arithmetic.py",
+      "bytes": 7610,
+      "sha256": "fde475689c18d0b1478e411a0d7ba7fa1749a6b937cf686f3dbadef5d8198515"
+    },
+    {
+      "path": "scripts/probe_relational_rejoin.py",
+      "bytes": 11640,
+      "sha256": "d0feae0b81c53b627347b7f29dd3426cbca4a6dda11d95365e6f05af8016e548"
+    },
+    {
+      "path": "scripts/audit_relational_rejoin.py",
+      "bytes": 14763,
+      "sha256": "7ead9c88be25af31122d1e29ae2307aa5011c3bf6440403cc0df70fbd11741c4"
+    },
+    {
+      "path": "scripts/native_join_arithmetic.py",
+      "bytes": 9708,
+      "sha256": "f4dbce013c9fd6cd084788bd0ce68e44957c09c0cb12ef060b43cd4f00593046"
+    },
+    {
+      "path": "scripts/semantic_join_certificates.py",
+      "bytes": 7300,
+      "sha256": "a2da632d3f65389da3fbfda0cc59475d4e0c0eba610aa066484d0a07e6e0f44c"
+    },
+    {
+      "path": "scripts/bf16_observation_contract.py",
+      "bytes": 4251,
+      "sha256": "a65fd48ed914cd5de323d24b74dbf15ba92ca88cff0f3e26b8323d9a2fa5c726"
+    },
+    {
+      "path": "scripts/semantic_join_oracle.py",
+      "bytes": 6117,
+      "sha256": "b4c4124a034175206a6485accc52feb2a50a085a2733679c39739959a64f9906"
+    },
+    {
+      "path": "scripts/experiment_evidence.py",
+      "bytes": 2200,
+      "sha256": "a6a2e6c89f3cf939904c2eb6b96776e56dc843751718c6751ce6d9daad3ad5be"
+    },
+    {
+      "path": "scripts/array_evidence_audit.py",
+      "bytes": 6249,
+      "sha256": "4d01c197fad7de01718d33ba684363b2d2d08d86b448e882a95cca2578406d3e"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "scripts/audit_semantic_joins.py",
+      "bytes": 17166,
+      "sha256": "9509f8f41152dad5a0c6840e9924ff4346080151d852ce6a9fd13c0565eab1df"
+    },
+    {
+      "path": "tests/test_semantic_joins.py",
+      "bytes": 9085,
+      "sha256": "621d42f83f2704a0de8c14045b9f128a62ef94c7745ec1db2103fa821e171c7f"
+    },
+    {
+      "path": "tests/test_relational_rejoin.py",
+      "bytes": 8016,
+      "sha256": "a5d0d133e2117312f5982514b86759e4eea4083ea1688b1fc90b10aa6420d087"
+    },
+    {
+      "path": ".github/workflows/relational-rejoin.yml",
+      "bytes": 4158,
+      "sha256": "b3d1f1cd2402afbebe71e423de02716bcc324c40e161c290260b189a94a0b7db"
+    }
+  ],
+  "capsule": {
+    "bytes": 5569,
+    "sha256": "e88db973714be77d3569d93766f838a8b994991f0f8d932ec781fc578577b039",
+    "members": 3
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 454,
+      "sha256": "85d3d2626fb313c335c208856a2f9eca9739390a3b4cfcd7a7fb64fb33c2180c"
+    },
+    "report.json": {
+      "bytes": 4612,
+      "sha256": "40c11c8c286ff72e4afc0b5da75cd29a7aa0ee69d0e5cda7406a42f712aa12ce"
+    },
+    "traces.npz": {
+      "bytes": 11233,
+      "sha256": "78bc847ee33bf88ef60ec88680d673b142185ab3013addfcefcf7e40f5f9abb1"
+    }
+  },
+  "log_raw_bytes": 86940,
+  "log_raw_sha256": "604e2afaf4f862f306ff559575e01aacdbdd1353be1609db7b05f6a656d71cf1",
+  "local_numerical_execution": false,
+  "model_or_weight_download": false,
+  "tests": 25,
+  "numerical_scope": "literal four-history seven-stage programme; not neural prevalence or performance",
+  "files": {
+    "evidence.zip": {
+      "bytes": 5569,
+      "sha256": "e88db973714be77d3569d93766f838a8b994991f0f8d932ec781fc578577b039"
+    },
+    "hosted.log.gz": {
+      "bytes": 16962,
+      "sha256": "77c2082d3ae6c1653fe7ec0f07207cbc60e5934da7adb1e0c323a1dd9a6985ea"
+    }
+  }
+}
