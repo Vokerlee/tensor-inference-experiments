@@ -285,7 +285,7 @@ def main():
         domain = domains[name]
         lo, hi = int(old["l0"]), int(old["u0"])
         quantum = binary(delta_exponent(domain))
-        s = 1 if old["cover"] == "none" else binary(int(old["cover"])) / quantum
+        s = F(1) if old["cover"] == "none" else binary(int(old["cover"])) / quantum
         budgets = sorted({F(0), max(F(0), s / 4 - 1), s / 4, s / 2, F(old["error"]) / quantum})
         for eps in budgets:
             row = rows[cursor]
