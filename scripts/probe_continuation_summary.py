@@ -101,7 +101,9 @@ def build():
 def run(output):
     output = output.resolve()
     output.relative_to(ROOT / "results")
-    if subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT):
+    status_command = ["git", "-c", "index.threads=1", "-c", "core.preloadIndex=false",
+                      "status", "--porcelain"]
+    if subprocess.check_output(status_command, cwd=ROOT):
         raise ValueError("commit the experiment before collecting evidence")
     output.mkdir(parents=True, exist_ok=False)
     report = dict(
