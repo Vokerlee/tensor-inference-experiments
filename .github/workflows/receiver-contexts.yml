@@ -1,0 +1,103 @@
+name: Restricted receiver contexts and common quantization actions
+run-name: Receiver-context validation at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/receiver-contexts-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: receiver-contexts
+  cancel-in-progress: false
+
+jobs:
+  receiver-contexts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out eleven required source and dependency files only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/receiver-contexts.yml
+            /scripts/receiver_contexts.py
+            /scripts/probe_receiver_contexts.py
+            /scripts/audit_receiver_contexts.py
+            /tests/test_receiver_contexts.py
+            /scripts/research_log_capsule.py
+            /scripts/lossless_source_cache.py
+            /scripts/finite_native_cache.py
+            /scripts/floating_observations.py
+            /scripts/safe_retargeting.py
+            /scripts/scalar_witnesses.py
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check eight arithmetic and interface contracts
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_receiver_contexts.py -v
+
+      - name: Preserve complete source maps, receiving traces and common actions
+        run: |
+          ulimit -v 262144
+          ulimit -t 120
+          /usr/bin/time -v timeout 150s python scripts/probe_receiver_contexts.py \
+            --output results/receiver-contexts \
+            --protocol-sha256 a04ca8778671c10f9dc7cf6c3384aef69f2e8ae99837b541c7bdd3ccf89b929b
+
+      - name: Independently audit integer rounding, all scales and emitted operands
+        run: |
+          ulimit -v 262144
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/audit_receiver_contexts.py \
+            results/receiver-contexts
+
+      - name: Preserve full records and first failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum .github/workflows/receiver-contexts.yml \
+            scripts/receiver_contexts.py scripts/probe_receiver_contexts.py \
+            scripts/audit_receiver_contexts.py tests/test_receiver_contexts.py \
+            scripts/research_log_capsule.py scripts/lossless_source_cache.py \
+            scripts/finite_native_cache.py scripts/floating_observations.py \
+            scripts/safe_retargeting.py scripts/scalar_witnesses.py
+          if [[ -d results/receiver-contexts ]]; then
+            python - <<'PY'
+          import contextlib
+          import io
+          import json
+          from pathlib import Path
+          from research_log_capsule import emit
+
+          buffer = io.StringIO()
+          with contextlib.redirect_stdout(buffer):
+              emit(Path('results/receiver-contexts'))
+          result = buffer.getvalue()
+          print(result, end='')
+          metadata = json.loads(result.splitlines()[1])
+          assert metadata['bytes'] <= 1024**2, 'frozen compressed capsule limit'
+          PY
+          fi
