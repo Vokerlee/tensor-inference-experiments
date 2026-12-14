@@ -1,0 +1,479 @@
+{
+  "kind": "hosted evidence preservation/provenance metadata only; no local numerical audit",
+  "source_commit": "3733010e11969c8b1e860d3845250ce3c4f93688",
+  "source_files_sha256": {
+    "scripts/probe_source_resolution_order.py": "0a5be542ea65876047d1821f31414a8847eddf7766e9cd1f64a4a375f3fedec1",
+    "scripts/audit_source_resolution_order.py": "3a9f337492552adf61af1301f22286e372ebc58f5631d16fb8816785fd18797e",
+    ".github/workflows/source-resolution-order.yml": "f10ddcb9650a26ccb5c77508b3734e469db645854c7afa1a5b453d5a80e285d7"
+  },
+  "protocol_sha256": "4640dd2226a675836d8539748b9d8a338c7d113695747c8fc14c3f12117fe9a9",
+  "source_freeze_sha256": "44dc53ce99331ca6c3a971d0f22014e708101f5b00e193b33fe93c9432db9a59",
+  "run_id": 49396480304,
+  "job_id": 152034348403,
+  "run_attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49396480304",
+  "run_conclusion": "success",
+  "capsule": {
+    "bytes": 104983,
+    "sha256": "5e231f2df28f7489d856202ec269fc0a0a93c253fb41995f38a3f7429eeebb81",
+    "members": 5
+  },
+  "members": {
+    "audit.json": {
+      "bytes": 144,
+      "sha256": "810e57ebd3172ebf0c0b168fa18aefd3d06ee1ab53d5149a8af4edda34a6dbe5"
+    },
+    "faults.json": {
+      "bytes": 229966,
+      "sha256": "40f7f7b4dd5fa8c7257453f143c70cad5be52c2d1fd42407c4d90a740e1dc2ee"
+    },
+    "producer.json": {
+      "bytes": 78,
+      "sha256": "f1b22199809c1efda503006cd90d8de24009e18bb8efa7644ebd0c0be7585341"
+    },
+    "provenance.json": {
+      "bytes": 698,
+      "sha256": "19652b3fe0a53ef28e29362f1659cdf5c8e6d0142a1172195216e028cc41f0a4"
+    },
+    "records.jsonl": {
+      "bytes": 2481894,
+      "sha256": "ec5880fc42656e0bf3317665b45e0ac0826fa76b884b7505f5273f30d193065d"
+    }
+  },
+  "log_sha256": "297b0f8847bfc6061dd5c45ef4e98ac1a778e4689cf1e1257807986ed25533be",
+  "hosted_audit": {
+    "contrasts": 815616,
+    "failing_row_witnesses": 41,
+    "fault_rejections": 6,
+    "parameter_pairs": 15,
+    "rank_exceptions": 5,
+    "receivers": 120,
+    "status": "passed"
+  },
+  "recorded_producer_summary": {
+    "contrasts": 815616,
+    "parameter_pairs": 15,
+    "receivers": 120,
+    "status": "recorded"
+  },
+  "recorded_example_metadata": [
+    {
+      "source_bits": 5,
+      "fine_bits": 4,
+      "h": 1,
+      "recorded_cases": [
+        {
+          "id": "rank_one",
+          "receiver": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "gram": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "margins": [
+            0,
+            0
+          ],
+          "criterion": true,
+          "minimum": 0,
+          "first_negative": null,
+          "witnesses": []
+        },
+        {
+          "id": "equality_pos",
+          "receiver": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "gram": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "margins": [
+            0,
+            1
+          ],
+          "criterion": true,
+          "minimum": 0,
+          "first_negative": null,
+          "witnesses": []
+        }
+      ],
+      "rank_fixture": {
+        "receiver": "disjoint_pair_sums_128x256",
+        "fine_loss": 1,
+        "coarse_loss": 1,
+        "criterion": true,
+        "rank_obstruction_applies": false
+      }
+    },
+    {
+      "source_bits": 6,
+      "fine_bits": 4,
+      "h": 2,
+      "recorded_cases": [
+        {
+          "id": "rank_one",
+          "receiver": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "gram": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "margins": [
+            -1,
+            -1
+          ],
+          "criterion": false,
+          "minimum": -8,
+          "first_negative": {
+            "source": [
+              34,
+              37
+            ],
+            "contrast": -8
+          },
+          "witnesses": [
+            {
+              "row": 0,
+              "source": [
+                45,
+                50
+              ],
+              "fine": [
+                44,
+                48
+              ],
+              "coarse": [
+                48,
+                48
+              ],
+              "fine_loss": 9,
+              "coarse_loss": 1,
+              "contrast": -8
+            },
+            {
+              "row": 1,
+              "source": [
+                50,
+                45
+              ],
+              "fine": [
+                48,
+                44
+              ],
+              "coarse": [
+                48,
+                48
+              ],
+              "fine_loss": 9,
+              "coarse_loss": 1,
+              "contrast": -8
+            }
+          ]
+        },
+        {
+          "id": "equality_pos",
+          "receiver": [
+            [
+              2,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "gram": [
+            [
+              4,
+              2
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "margins": [
+            0,
+            1
+          ],
+          "criterion": true,
+          "minimum": 0,
+          "first_negative": null,
+          "witnesses": []
+        }
+      ],
+      "rank_fixture": {
+        "receiver": "disjoint_pair_sums_128x256",
+        "fine_loss": 9,
+        "coarse_loss": 1,
+        "criterion": false,
+        "rank_obstruction_applies": true
+      }
+    },
+    {
+      "source_bits": 8,
+      "fine_bits": 4,
+      "h": 8,
+      "recorded_cases": [
+        {
+          "id": "rank_one",
+          "receiver": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "gram": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "margins": [
+            -7,
+            -7
+          ],
+          "criterion": false,
+          "minimum": -224,
+          "first_negative": {
+            "source": [
+              130,
+              151
+            ],
+            "contrast": -32
+          },
+          "witnesses": [
+            {
+              "row": 0,
+              "source": [
+                183,
+                200
+              ],
+              "fine": [
+                176,
+                192
+              ],
+              "coarse": [
+                192,
+                192
+              ],
+              "fine_loss": 225,
+              "coarse_loss": 1,
+              "contrast": -224
+            },
+            {
+              "row": 1,
+              "source": [
+                200,
+                183
+              ],
+              "fine": [
+                192,
+                176
+              ],
+              "coarse": [
+                192,
+                192
+              ],
+              "fine_loss": 225,
+              "coarse_loss": 1,
+              "contrast": -224
+            }
+          ]
+        },
+        {
+          "id": "equality_pos",
+          "receiver": [
+            [
+              8,
+              1
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "gram": [
+            [
+              64,
+              8
+            ],
+            [
+              8,
+              65
+            ]
+          ],
+          "margins": [
+            0,
+            1
+          ],
+          "criterion": true,
+          "minimum": 0,
+          "first_negative": null,
+          "witnesses": []
+        }
+      ],
+      "rank_fixture": {
+        "receiver": "disjoint_pair_sums_128x256",
+        "fine_loss": 225,
+        "coarse_loss": 1,
+        "criterion": false,
+        "rank_obstruction_applies": true
+      }
+    },
+    {
+      "source_bits": 8,
+      "fine_bits": 7,
+      "h": 1,
+      "recorded_cases": [
+        {
+          "id": "rank_one",
+          "receiver": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "gram": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "margins": [
+            0,
+            0
+          ],
+          "criterion": true,
+          "minimum": 0,
+          "first_negative": null,
+          "witnesses": []
+        },
+        {
+          "id": "equality_pos",
+          "receiver": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "gram": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "margins": [
+            0,
+            1
+          ],
+          "criterion": true,
+          "minimum": 0,
+          "first_negative": null,
+          "witnesses": []
+        }
+      ],
+      "rank_fixture": {
+        "receiver": "disjoint_pair_sums_128x256",
+        "fine_loss": 1,
+        "coarse_loss": 1,
+        "criterion": true,
+        "rank_obstruction_applies": false
+      }
+    }
+  ],
+  "recorded_faults": [
+    {
+      "kind": "wrong_tie",
+      "rejection": "Complete scalar nearest-even tables"
+    },
+    {
+      "kind": "wrong_h_margin",
+      "rejection": "Gram and sharp h-dependent margins"
+    },
+    {
+      "kind": "wrong_profile",
+      "rejection": "Complete direct-product contrast profile"
+    },
+    {
+      "kind": "false_witness",
+      "rejection": "Every failing row's complete sharp witness"
+    },
+    {
+      "kind": "false_rank_obstruction",
+      "rejection": "Rank obstruction excludes h=1"
+    },
+    {
+      "kind": "missing_receiver",
+      "rejection": "All eight receivers in frozen order"
+    }
+  ],
+  "local_numerical_execution": false,
+  "scope": "complete finite source-resolution contrast profiles; not native target arithmetic, timing, energy, neural quality, priority or general proof"
+}
