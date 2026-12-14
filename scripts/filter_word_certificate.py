@@ -109,9 +109,10 @@ class WordCertificate:
                     rows.append([index, symbol, low, high, first, stop])
                     if first < stop:
                         intervals.append([first, stop - 1])
-            self.layers[time] = merged_intervals(intervals)
-            if len(self.layers[time]) > self.interval_limit:
+            merged = merged_intervals(intervals)
+            if len(merged) > self.interval_limit:
                 raise ConstructionLimit("Merged interval layer cap reached")
+            self.layers[time] = merged
         feasible = any(low <= word <= high for low, high in self.layers[0])
         symbols, path = [], [[word, initial_mode]]
         if feasible:
