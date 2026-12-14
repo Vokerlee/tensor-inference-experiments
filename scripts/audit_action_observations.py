@@ -27,6 +27,7 @@ SEED = ROOT / "reports/statistics/2026-12-14-floating-observations/evidence.zip"
 SEED_HASH = "3faf912ebbba2f855e4cc58dedfb584c4f8a3194397360f3449ef4067a274da8"
 FORMATS = ("e4m3fn", "e5m2")
 SCALES = tuple(range(-170, 161))
+ORACLE_ROWS = {}
 
 
 def ceiling(value):
@@ -92,9 +93,11 @@ def check_native(record, seed):
 @lru_cache(maxsize=4096)
 def oracle(values, epsilon):
     maximum = max(map(abs, values), default=F(0))
-    return tuple(tuple(maximum <= bound * binary(a)
-                       and direct_error(values, name, a) <= epsilon for a in SCALES)
-                 for name, bound in ((FORMATS[0], 448), (FORMATS[1], 57344)))
+    answers = tuple(tuple(maximum <= bound * binary(a)
+                          and direct_error(values, name, a) <= epsilon for a in SCALES)
+                    for name, bound in ((FORMATS[0], 448), (FORMATS[1], 57344)))
+    ORACLE_ROWS[(values, epsilon)] = answers
+    return answers
 
 
 def checked_values(record):
@@ -259,6 +262,24 @@ def main():
     assert len(merged) == report["joins"]
     check_joins(merged, records)
     check_counterexamples(records)
+    naive_failures = []
+    for row in records:
+        if row["name"] != "tiny_tail_support":
+            continue
+        epsilon = rational(row["epsilon"])
+        exponent = math.frexp(float(epsilon))[1] - 1
+        for policy in row["policies"]:
+            if policy["menu"] not in ("lower_tail", "upper_tail"):
+                continue
+            for name in FORMATS:
+                floor = max(-132, exponent + 2) + (22 if name == FORMATS[1] else 8)
+                shift = 7 if name == FORMATS[1] else 0
+                assert floor <= 120
+                assert not any(floor <= a + shift <= 120
+                               for a in row["support"][name][policy["menu"]])
+            assert policy["selected"] is not None
+            naive_failures.append(dict(epsilon=row["epsilon"], menu=policy["menu"], priority=policy["priority"]))
+    assert len(naive_failures) == 8
     bad = deepcopy(native)
     bad["seed_sha256"] = "0" * 64
     rejection(lambda row: check_native(row, seed), bad)
@@ -277,9 +298,19 @@ def main():
     bad = deepcopy(original)
     bad["policies"][0]["selected"] = [FORMATS[0], 1000000]
     rejection(check_policies, bad)
+    oracle_rows = [dict(source=[[x.numerator, x.denominator] for x in values],
+                        epsilon=[epsilon.numerator, epsilon.denominator],
+                        safe_bits=[hex(sum(int(flag) << i for i, flag in enumerate(flags)))
+                                   for flags in answers])
+                   for (values, epsilon), answers in ORACLE_ROWS.items()]
+    (args.directory / "oracle.json").write_text(json.dumps(dict(
+        formats=FORMATS, scale_min=-170, scale_max=160,
+        bit_index="actual scale minus scale_min", rows=oracle_rows), separators=(",", ":")) + "\n")
     result = dict(status="passed", seed_dependent_singletons=native_count,
         independently_checked_fixtures=len(records), prefix_records=prefixes, joins=len(merged),
+        independent_oracle_sources=len(oracle_rows),
         enabled_precision_checks=enabled, equal_refusal_complete_checks=complete,
+        naive_core_failures=naive_failures,
         corruption_rejections=["seed_binding", "canonical_state", "stream_state", "work_ledger", "policy_witness"],
         scope="finite numerical/reference-work correctness only; no native, energy or task quality")
     (args.directory / "audit.json").write_text(json.dumps(result, indent=2) + "\n")
