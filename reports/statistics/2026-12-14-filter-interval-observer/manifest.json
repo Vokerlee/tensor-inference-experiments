@@ -1,0 +1,185 @@
+{
+  "source_revision": "76cc1b016e35ad4a1c7d3020d9005fe903dcb04f",
+  "source_tag": "research/filter-interval-observer-source-20261214",
+  "frozen_protocol_sha256": "8b55b2ea24cef9fba03bf2649e9aef099fcfd2be624fff1e45effa5b514a3c96",
+  "source_files": {
+    "scripts/filter_interval_observer.py": "0b384e0da26b791776529bade307315d51d30df6feea4293f3a2339bfe28f721",
+    "scripts/probe_filter_interval_observer.py": "ffa8c17210bed72809c6cb34c6ee2eb948974ce5f28aa575192a9516a8229833",
+    "scripts/audit_filter_interval_observer.py": "db1fa07ec363de9c86027cb63c40bf81b319b6f1925d0328b7db86e9994d01c1",
+    "scripts/filter_fraction_reference.py": "47f068ff342a274b56c8f5323a01c0968124c01e9afeab15d0fd03de9233b1cb",
+    "scripts/audit_binary_filter_observer.py": "1131292acf40e437e46a64e9c7925213704529bbd201459e3a67e0876507f10f",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+    "tests/test_filter_interval_observer.py": "725112ab552d27eb57052a36cb9c24c89f8a0e5bbe380d54afbdf7c3de6c6331",
+    ".github/workflows/filter-interval-observer.yml": "2d4f36087e1fec99cabd1ed8f105c71472a1cb699fac6a3245ea1318ace2693b"
+  },
+  "run_id": 49277327412,
+  "job_id": 151610784309,
+  "run_attempt": 1,
+  "conclusion": "success",
+  "tests": 6,
+  "audit_status": "inconclusive",
+  "contracts": [
+    {
+      "name": "custom-p3-expanded",
+      "status": "complete",
+      "proper_minimum": 17,
+      "zero_minimum": 14,
+      "refinement_rounds": 7,
+      "endpoint_updates": 102,
+      "quarter_family": {
+        "distinct_old_class_states": 3,
+        "all_binary_acquisitions_checked": true,
+        "all_native_extinction_paths_checked": true
+      },
+      "queries": 725,
+      "processed_boundaries": 16,
+      "full_graph": {
+        "states": 32,
+        "transitions": 96,
+        "refinement_rounds": 7
+      }
+    },
+    {
+      "name": "custom-p4-expanded",
+      "status": "complete",
+      "proper_minimum": 37,
+      "zero_minimum": 31,
+      "refinement_rounds": 11,
+      "endpoint_updates": 222,
+      "quarter_family": {
+        "distinct_old_class_states": 4,
+        "all_binary_acquisitions_checked": true,
+        "all_native_extinction_paths_checked": true
+      },
+      "queries": 1966,
+      "processed_boundaries": 36,
+      "full_graph": {
+        "states": 72,
+        "transitions": 216,
+        "refinement_rounds": 11
+      }
+    },
+    {
+      "name": "bf16-expanded",
+      "status": "complete",
+      "proper_minimum": 295,
+      "zero_minimum": 243,
+      "refinement_rounds": 29,
+      "endpoint_updates": 1770,
+      "quarter_family": {
+        "distinct_old_class_states": 8,
+        "all_binary_acquisitions_checked": true,
+        "all_native_extinction_paths_checked": true
+      },
+      "queries": 79108,
+      "processed_boundaries": 294,
+      "full_graph": {
+        "states": 16512,
+        "transitions": 49536,
+        "refinement_rounds": 29
+      }
+    },
+    {
+      "name": "fp32-binary",
+      "status": "complete",
+      "proper_minimum": 27,
+      "zero_minimum": 25,
+      "refinement_rounds": 26,
+      "endpoint_updates": 108,
+      "queries": 3612,
+      "processed_boundaries": 26
+    },
+    {
+      "name": "fp32-expanded",
+      "status": "inconclusive",
+      "reason": "Observer cell cap reached",
+      "queries": 280867,
+      "processed_boundaries": null
+    }
+  ],
+  "total_candidate_queries": 366278,
+  "rejected_faults": [
+    {
+      "name": "gap",
+      "rejection": "Interval coverage gap, overlap or domain violation"
+    },
+    {
+      "name": "overlap",
+      "rejection": "Interval coverage gap, overlap or domain violation"
+    },
+    {
+      "name": "wrong-endpoint-target",
+      "rejection": "Endpoint transition mismatch: cell0/symbol0/word0"
+    },
+    {
+      "name": "stable-overrefinement",
+      "rejection": "Stable certificate is over-refined, not minimum"
+    },
+    {
+      "name": "false-neighbor-merge",
+      "rejection": "Claimed merged boundary has different future outputs"
+    },
+    {
+      "name": "corrupt-acquisition",
+      "rejection": "Native path mismatch"
+    },
+    {
+      "name": "binary-observer-on-expanded-inputs",
+      "rejection": "Endpoint transition mismatch: cell0/symbol1/word0"
+    }
+  ],
+  "capsule": {
+    "bytes": 150510,
+    "sha256": "a5b2fc4d8c49f3e36b9da8bbbdeace3a6f57f39e12d331a06eed1f474ccf3529",
+    "members": 5
+  },
+  "capsule_members": {
+    "certificates.json": {
+      "bytes": 198152,
+      "sha256": "e7f5942b436fff051d25012042f181950cd7ac685f0dde0c1d7b16d144e4dfec"
+    },
+    "expanded-graphs.json": {
+      "bytes": 675570,
+      "sha256": "e1eac933cee521e8eac1ad43e4fef8799fdc2f2b08ba4b8e6d87c5848053c0b1"
+    },
+    "oracle-audit.json": {
+      "bytes": 184845,
+      "sha256": "0a543cf9899b4444de33f53b40c61bf9d3b5ce4d1310aedfe0f7366d13c52983"
+    },
+    "quarter-families.json": {
+      "bytes": 7132,
+      "sha256": "c3aacbbdf6110867e88a623cb65ec1d2ef453a8aa2b48765d2dff69de411cc81"
+    },
+    "sources.json": {
+      "bytes": 1025,
+      "sha256": "66dc5971a7f84241c66b73c77a25db3b0eaa5ed544dad20e0b86a8bbfb81d01f"
+    }
+  },
+  "resources": [
+    "User time (seconds): 0.15",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.66",
+    "Maximum resident set size (kbytes): 22124",
+    "User time (seconds): 7.91",
+    "System time (seconds): 0.05",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.97",
+    "Maximum resident set size (kbytes): 88404",
+    "User time (seconds): 1.43",
+    "System time (seconds): 0.02",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.46",
+    "Maximum resident set size (kbytes): 39668"
+  ],
+  "log_raw_bytes": 266271,
+  "log_raw_sha256": "a098ec7ae88725b4dac4784ec17c0affabd0226ffe7401764aa8b3d925229ec7",
+  "local_numerical_execution": false,
+  "files": {
+    "evidence.zip": {
+      "bytes": 150510,
+      "sha256": "a5b2fc4d8c49f3e36b9da8bbbdeace3a6f57f39e12d331a06eed1f474ccf3529"
+    },
+    "hosted.log.gz": {
+      "bytes": 72592,
+      "sha256": "0ec3501ffe4cbb60d0829dece350bbf07d1124e216668bacdd8e44ef3560c971"
+    }
+  }
+}
