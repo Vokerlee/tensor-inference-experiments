@@ -1,0 +1,178 @@
+{
+  "kind": "hosted evidence preservation/provenance metadata only; no local numerical audit",
+  "source_commit": "bfc42903eb37f3c3d2d635e21efcc3b1127c0b61",
+  "source_files_sha256": {
+    "scripts/fixed_grid_cost_profiles.py": "877a004b0a553b0adf945a4d477490adabebf41b59b7c9df2037d419071f5eb6",
+    "scripts/probe_fixed_grid_cost_profiles.py": "4260c4d87b90b4084b9c837b4211acc148d536147da1ba75306884756837f426",
+    "scripts/audit_fixed_grid_cost_profiles.py": "478c6342f5874664379db83f2843db0262db586a486f51ed323b389316b6a9b7",
+    ".github/workflows/fixed-grid-history-profiles.yml": "9ecf1a223fe34a0f92be8f6af941b582b55f9c4c4bccf78e1e7fc0b64a08aec9"
+  },
+  "protocol_sha256": "4c89d52ac87ce7b73c17d51f8804faf97f0688821084f37c7585118a95701dc9",
+  "source_freeze_sha256": "8f5fdf95d80295edddf0caac545cd65d7c1225c4e14ea116f13f3c7b2241aef6",
+  "run_id": 49374090697,
+  "job_id": 151954534199,
+  "run_attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49374090697",
+  "run_conclusion": "success",
+  "capsule": {
+    "bytes": 270718,
+    "sha256": "f09cf60824f58904c4d6435656c63917257f15543ac4fd94126d614f73210a1a",
+    "members": 13
+  },
+  "members": {
+    "attaining.json": {
+      "bytes": 23574,
+      "sha256": "dfd7fd85e525c66c79803d62ffb0f80484f6a1de7e85080dc88be9e207ad9cc9"
+    },
+    "audit.json": {
+      "bytes": 643,
+      "sha256": "56d253c0af1d8874a0a35a0e529089dd24819dacca4a8125090b2e0ff9a41265"
+    },
+    "edges.json": {
+      "bytes": 53470,
+      "sha256": "3009389870030e20fb6ef08241fc2588976903b2d1a3fb51a80d63d37ccf5e4f"
+    },
+    "feedback.json": {
+      "bytes": 1123,
+      "sha256": "15c601c863fa8cbbeb6abccbd2b77a6f36b720480305c2cee774a2c54abdfe3e"
+    },
+    "floating.json": {
+      "bytes": 69831,
+      "sha256": "a01896f5e3dcf7d56938f2a5b79e9bdd62b2f60ca5efbed5c339de7f7890f2fb"
+    },
+    "invalid.json": {
+      "bytes": 364,
+      "sha256": "d17c5485c8cb85d146a57c21123a590d0a4d4347cfdc074b20d1c485dd3d32fb"
+    },
+    "long.jsonl": {
+      "bytes": 1570658,
+      "sha256": "929588a6987d7c6f1209499667cacf2729f6e9eb13d885b195496333f8008e8c"
+    },
+    "manifest.json": {
+      "bytes": 456,
+      "sha256": "f1cf42be2155c66af969274316c80ec88f90f46cbd304dd2af948fd7332d216b"
+    },
+    "paired.jsonl": {
+      "bytes": 6005523,
+      "sha256": "49592c6553d1bb283ff28c5df54bd36ccd2054d33cf4183cae8f087e09a5c1ad"
+    },
+    "past.json": {
+      "bytes": 214,
+      "sha256": "fee4cc9058e0043da066def303979236f2a8143230366fe7e9b613f6bd070ccb"
+    },
+    "single.jsonl": {
+      "bytes": 2849594,
+      "sha256": "66044112a11f2da88309ede209ce23301feaf7b6d6bc563089e4783bed063d78"
+    },
+    "wide.json": {
+      "bytes": 1705210,
+      "sha256": "33444fd29f335cd9291c22f7f45d20b886c80a226fde688f051be1f9798ef1bd"
+    },
+    "zero.json": {
+      "bytes": 948,
+      "sha256": "520b2165729680fc0f36ffd80919ce0812f86d56db7a303c95c128b4311532ae"
+    }
+  },
+  "log_sha256": "33e50b0f284d657d7466df35d8ee70ac3d7b3459a3330c0714af41fccc975e27",
+  "hosted_audit": {
+    "attaining_prefixes": 65,
+    "edge_profiles": 64,
+    "long_prefix_profiles": 260,
+    "paired_profiles": 7380,
+    "proofs": "HAND; finite checks do not prove general laws or floating alphabet minimum",
+    "protocol_sha256": "4c89d52ac87ce7b73c17d51f8804faf97f0688821084f37c7585118a95701dc9",
+    "rejected_corruptions": [
+      "initial_range",
+      "wrong_cut",
+      "mode",
+      "discarded_prefix_cost",
+      "merged_terminal_state",
+      "tail_cost",
+      "unattainable_pair",
+      "false_float_transfer"
+    ],
+    "retained_floating_sources": 66,
+    "single_profiles": 9362,
+    "status": "passed",
+    "target_energy_or_host_speedup": "not measured; acquisition assumptions remain paid",
+    "wide_initial_states": 65536
+  },
+  "recorded_wide_work_metadata": {
+    "a": {
+      "steps": 32,
+      "startup": 16,
+      "replay_updates": 2643,
+      "tail_updates": 32,
+      "source_word_reads": 2675,
+      "retained_prefix_words": 0
+    },
+    "b": {
+      "steps": 32,
+      "startup": 16,
+      "replay_updates": 2804,
+      "tail_updates": 48,
+      "source_word_reads": 2852,
+      "retained_prefix_words": 0
+    },
+    "range_groups_total": 4
+  },
+  "local_numerical_execution": false,
+  "scope": "finite initial-state profile/operation-count contracts; not general proof, novelty, NN feedback, physical energy or optimized host speedup",
+  "recorded_compiled_outcomes": {
+    "wide_bounds": [
+      36,
+      48
+    ],
+    "wide_tails_a": [
+      [
+        41493,
+        1,
+        41
+      ],
+      [
+        41493,
+        1,
+        41
+      ]
+    ],
+    "wide_tails_b": [
+      [
+        24042,
+        0,
+        8
+      ],
+      [
+        24042,
+        0,
+        8
+      ],
+      [
+        24042,
+        0,
+        8
+      ]
+    ],
+    "attaining_step3_tails": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ]
+  }
+}
