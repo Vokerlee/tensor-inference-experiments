@@ -1,0 +1,100 @@
+name: Whole-domain native interval observer certificates
+run-name: Interval observer at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/filter-interval-observer-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: filter-interval-observer
+  cancel-in-progress: false
+
+jobs:
+  interval-observer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out eight required source files only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/filter-interval-observer.yml
+            /scripts/filter_interval_observer.py
+            /scripts/probe_filter_interval_observer.py
+            /scripts/audit_filter_interval_observer.py
+            /scripts/filter_fraction_reference.py
+            /scripts/audit_binary_filter_observer.py
+            /scripts/research_log_capsule.py
+            /tests/test_filter_interval_observer.py
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check native coverage, refusal and bounded-construction contracts
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_filter_interval_observer.py -v
+
+      - name: Construct interval certificates without FP32 enumeration
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/probe_filter_interval_observer.py \
+            --output results/filter-interval-observer \
+            --protocol-sha256 8b55b2ea24cef9fba03bf2649e9aef099fcfd2be624fff1e45effa5b514a3c96
+
+      - name: Independently verify native endpoints, graph minima and faults
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/audit_filter_interval_observer.py \
+            results/filter-interval-observer \
+            --protocol-sha256 8b55b2ea24cef9fba03bf2649e9aef099fcfd2be624fff1e45effa5b514a3c96
+
+      - name: Preserve complete evidence and first failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum .github/workflows/filter-interval-observer.yml \
+            scripts/filter_interval_observer.py scripts/probe_filter_interval_observer.py \
+            scripts/audit_filter_interval_observer.py scripts/filter_fraction_reference.py \
+            scripts/audit_binary_filter_observer.py scripts/research_log_capsule.py \
+            tests/test_filter_interval_observer.py
+          if [[ -d results/filter-interval-observer ]]; then
+            python - <<'PY'
+          import contextlib
+          import io
+          import json
+          from pathlib import Path
+          from research_log_capsule import emit
+
+          buffer = io.StringIO()
+          with contextlib.redirect_stdout(buffer):
+              emit(Path('results/filter-interval-observer'))
+          result = buffer.getvalue()
+          print(result, end='')
+          metadata = json.loads(result.splitlines()[1])
+          assert metadata['bytes'] <= 1024**2, 'frozen compressed capsule limit'
+          PY
+          fi
