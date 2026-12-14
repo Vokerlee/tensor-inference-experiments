@@ -1,0 +1,87 @@
+{
+  "kind": "hosted evidence preservation/provenance metadata only; no local numerical audit",
+  "source_commit": "4626e9e34594aa878ce560d762cb5174d003031b",
+  "source_files_sha256": {
+    "scripts/segmented_radix_returns.py": "d815baa179c35c57726f0b7022138bd472f622881c234114ec01d5b4f9524d5e",
+    "scripts/probe_segmented_radix_returns.py": "a06a0692034881734f69198c2f648c5ae5b4d1322052652358e29f54dc8d9089",
+    "scripts/audit_segmented_radix_returns.py": "c2969c9a14056b784b1f331c0fe8c3d3b17c8e44d8700a8bd5723b8096768f10",
+    ".github/workflows/segmented-radix-returns.yml": "7e99fff2e7dcb7df2d51cdcfb8dceb3a869828815792e922078331a405ba778c",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+  },
+  "protocol_sha256": "18cb23730bf3b91a25560bf7965e8c4b1d0ddb1b8c6f2c8910c406f8e4a016b5",
+  "source_freeze_sha256": "3341fb6846a77d33b7e3750ed24a12bfb167799faddbc6e19d1ed2d6502c912c",
+  "run_id": 49336371465,
+  "job_id": 151819216172,
+  "run_attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49336371465",
+  "run_conclusion": "success",
+  "capsule": {
+    "bytes": 54732,
+    "sha256": "a20da0d90b3af6c04636c08714b32218a99f0e78f103016ee7fed7596c6a6bb1",
+    "members": 12
+  },
+  "members": {
+    "audit.json": {
+      "bytes": 282,
+      "sha256": "b00a67a1e7fb431a2656e1abb54dca34c034d10dceae1e4425667d8064dad425"
+    },
+    "e4_accumulator_loss.json": {
+      "bytes": 117456,
+      "sha256": "0f0a0fdf00613e72ee555e58473456d8fc4248afab382e9a43e494dbcbe55a09"
+    },
+    "e4_pair128.json": {
+      "bytes": 133706,
+      "sha256": "86e66afcd4dd65fe720b8b293de61143157eb7dbe4fc14a39058a46962115172"
+    },
+    "e4_pair32_w4a4.json": {
+      "bytes": 71714,
+      "sha256": "ee58ca30392c5e9e78a9e7aefd56797fdf435aefb70a8bcefbbeb725491e2999"
+    },
+    "e4_six7.json": {
+      "bytes": 23239,
+      "sha256": "5b2f323210c50161d9bcd4bc65794e8098f3c4f5dfef1904e62ff1df15f1319e"
+    },
+    "e4_sparse128.json": {
+      "bytes": 117696,
+      "sha256": "8e67d163e49261ccdb6ea91720dee4625179ad0fbdb924bd91046cc92844d920"
+    },
+    "e4_triple85.json": {
+      "bytes": 135115,
+      "sha256": "024f15fbbe3010c89a1da9bf1c4d436400af9c613a34504dab56b31aa45dccb6"
+    },
+    "e4_triple85_ftz.json": {
+      "bytes": 135078,
+      "sha256": "8dab6ef7441d78de4bb80d695cbe2e243733bc603d8d23129f09ae81478f0897"
+    },
+    "e5_pair128_shared.json": {
+      "bytes": 133711,
+      "sha256": "4084d33a93016f1244964190df3537e3ed246c318b85f083e36f4f8b2d43bd4f"
+    },
+    "e5_six7.json": {
+      "bytes": 70559,
+      "sha256": "a188cc1374ccf20198c30c08c7b715b11e74b3892ed2f644a96039614730b2ae"
+    },
+    "e5_triple85.json": {
+      "bytes": 135109,
+      "sha256": "f176287972c53c4964629a365f85ab7a864fcdce6d0f8d948898fdd5d0b0e3ba"
+    },
+    "manifest.json": {
+      "bytes": 397,
+      "sha256": "713dd65a590baa3ec51b68ff0001c01ccff4e2caa20fd56bd9e164f938da9074"
+    }
+  },
+  "log_sha256": "e749b063242aeb5b3e115873fcadaf7df199e94701139b88497419f9f301c019",
+  "hosted_audit": {
+    "status": "PASSED",
+    "cases": 10,
+    "admitted": 7,
+    "refused": 3,
+    "unchecked_negative_executions": 2,
+    "native_return_words": 1152,
+    "reference_words": 3968,
+    "fault_rejections": 8,
+    "scope": "declared FP8/FP32 software model; no device performance or neural quality"
+  },
+  "local_numerical_execution": false,
+  "scope": "ten software-contract cases, not custom-device conformance, energy or neural quality"
+}
