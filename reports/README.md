@@ -242,3 +242,7 @@
 - [Nested accumulation claims](2026-12-14-nested-group-claims.md): fixed normal-BF16
   sources, all 3,584 guarded readouts independently replayed, and an equally
   batched identification control with no nonconstant call-count advantage.
+
+- [Restricted receiving contexts](2026-12-14-receiver-contexts.md): complete
+  common FP8 actions and valid emissions across 1,344 finite contexts, with
+  independent native rounding, forbidden-context controls and exact-source codecs.
