@@ -73,6 +73,10 @@ class NestedGroupContracts(unittest.TestCase):
         signs = [-1, 1, -1]
         results = [readout(execute(source, j), signs)["positive"] for j in range(3)]
         self.assertEqual(results, [False, True, False])
+        control = accounting(2, signs)
+        self.assertTrue(control["endpoint_agreement"])
+        self.assertTrue(control["endpoint_interior_conflict"])
+        self.assertIsNone(control["robust_label"])
 
     def test_batched_identification_and_conditional_probe_bound(self):
         for level in (1, 7):
