@@ -238,3 +238,7 @@
 - [Spectral truncation and the valid convolution region](2026-12-10-spectral-crop-contracts.md):
   exact crop/receiving-weight counterexamples and all 8192 guard decisions;
   the corrected guard admits no inexact case on the constructed grid.
+
+- [Nested accumulation claims](2026-12-14-nested-group-claims.md): fixed normal-BF16
+  sources, all 3,584 guarded readouts independently replayed, and an equally
+  batched identification control with no nonconstant call-count advantage.
