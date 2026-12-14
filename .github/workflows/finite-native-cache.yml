@@ -1,0 +1,105 @@
+name: Finite native witnesses and sparse range information
+run-name: Finite native cache validation at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/finite-native-cache-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: finite-native-cache
+  cancel-in-progress: false
+
+jobs:
+  finite-native-cache:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out required source and one immutable seed only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/finite-native-cache.yml
+            /scripts/finite_native_cache.py
+            /scripts/probe_finite_native_cache.py
+            /scripts/audit_finite_native_cache.py
+            /tests/test_finite_native_cache.py
+            /scripts/scalar_witnesses.py
+            /scripts/safe_retargeting.py
+            /scripts/floating_observations.py
+            /scripts/audit_floating_observations.py
+            /scripts/audit_safe_retargeting.py
+            /scripts/audit_scalar_witnesses.py
+            /scripts/research_log_capsule.py
+            /reports/statistics/2026-12-14-scalar-witnesses/evidence.zip
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check source-free state and lazy exception contracts
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_finite_native_cache.py -v
+
+      - name: Preserve finite profiles and every native query
+        run: |
+          ulimit -v 262144
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/probe_finite_native_cache.py \
+            --output results/finite-native-cache
+
+      - name: Audit against original-source finite codebook distances
+        run: |
+          ulimit -v 262144
+          ulimit -t 210
+          /usr/bin/time -v timeout 240s python scripts/audit_finite_native_cache.py \
+            results/finite-native-cache
+
+      - name: Preserve complete records and first failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/finite_native_cache.py scripts/probe_finite_native_cache.py \
+            scripts/audit_finite_native_cache.py tests/test_finite_native_cache.py \
+            .github/workflows/finite-native-cache.yml scripts/scalar_witnesses.py \
+            scripts/safe_retargeting.py scripts/floating_observations.py \
+            scripts/audit_floating_observations.py scripts/audit_safe_retargeting.py \
+            scripts/audit_scalar_witnesses.py scripts/research_log_capsule.py \
+            reports/statistics/2026-12-14-scalar-witnesses/evidence.zip
+          if [[ -d results/finite-native-cache ]]; then
+            python - <<'PY'
+          import contextlib
+          import io
+          import json
+          from pathlib import Path
+          from research_log_capsule import emit
+
+          buffer = io.StringIO()
+          with contextlib.redirect_stdout(buffer):
+              emit(Path('results/finite-native-cache'))
+          result = buffer.getvalue()
+          print(result, end='')
+          metadata = json.loads(result.splitlines()[1])
+          assert metadata['bytes'] <= 1024**2, 'frozen compressed capsule limit'
+          PY
+          fi
