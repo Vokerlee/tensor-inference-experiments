@@ -1,0 +1,103 @@
+{
+  "source_revision": "07337bbf2092048bd00361aa98a1a3c39bb9702b",
+  "source_tag": "research/nested-group-claims-source-20261214",
+  "run_id": 49225771959,
+  "job_id": 151437702149,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 47864,
+    "sha256": "a1f6b69172e5d7acafe0ee585bbb1fd967c842e728f2aaa43839e28f53d94b06",
+    "members": 7
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 565,
+      "sha256": "621686786c8e28674a4e55b078e3bdc0084fcff3dff3ba4d2b279f2bf101090f"
+    },
+    "claims.jsonl": {
+      "bytes": 761302,
+      "sha256": "c859e8c461cadf706c10f4baef88a07e5f2939eb045b20e5a04c8ef9211273e8"
+    },
+    "oracle-trajectories.jsonl": {
+      "bytes": 653351,
+      "sha256": "accbde72e8bbc10eaa7b1388976d3a3c8410c710b8f4641f27eb8b5e8d9cd5bd"
+    },
+    "probes.json": {
+      "bytes": 206227,
+      "sha256": "eb7bd366bc5691a5238bd96de08fb99eecb0b62f391f8f7e44cddef326216e42"
+    },
+    "report.json": {
+      "bytes": 1435,
+      "sha256": "f644e8bb04c783b93713196024fae809cd998e5cc30cd0cf765ef54f3e2311b5"
+    },
+    "sources.json": {
+      "bytes": 137613,
+      "sha256": "4785afe4e716b470d2e208aa3f9d4a890243595872447dad11bfcd7cbe711243"
+    },
+    "trajectories.jsonl": {
+      "bytes": 653351,
+      "sha256": "accbde72e8bbc10eaa7b1388976d3a3c8410c710b8f4641f27eb8b5e8d9cd5bd"
+    }
+  },
+  "source_files": {
+    "scripts/nested_group_claims.py": "33cf1917a2cfc78825cb9703e3b084bf66863905ab2b8cff5535b8d71b0ae8b0",
+    "scripts/probe_nested_group_claims.py": "f264d0ad945b176196f9b9c042a49427eb2a19eb2959ecef24cc821bb2e74aa5",
+    "scripts/audit_nested_group_claims.py": "90999b595fa833ae5c5c06b76c343e8973cf3977c657392f99f63a2608474192",
+    "tests/test_nested_group_claims.py": "9bafbb1111cb1b5cf09b6c1042d73365b06b04876e0fee53a153d1c5be1dbee6",
+    ".github/workflows/nested-group-claims.yml": "d1c4d0a9cc5fbcb2fb0da0fdcf2da4b9edaeb19d76788810a563491cfb9b4bb8",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+  },
+  "independent_audit": {
+    "status": "passed",
+    "source_families": 7,
+    "models": 35,
+    "active_output_traces": 168,
+    "group_updates": 6096,
+    "complete_output_words": 4480,
+    "claim_words": 508,
+    "readouts": 3584,
+    "constant_claims": 14,
+    "nonconstant_claims": 494,
+    "endpoint_agreement_failures": 240,
+    "corruptions_rejected": [
+      "source",
+      "partial",
+      "accumulator",
+      "missing_group",
+      "guard",
+      "zero_call"
+    ],
+    "arithmetic": "independent integer lattice / ties-even quotient-remainder",
+    "hardware_measurement": false,
+    "general_proof_executed": false
+  },
+  "frozen_protocol_sha256": "3045287f46ba07add59866af2e6e5b6106bb2df6ca0111162f70b1de107879ec",
+  "log_raw_bytes": 131143,
+  "log_raw_sha256": "c3480ebcb415a32748b320054543841b7b612b57712363faedc8e1a009df1186",
+  "local_numerical_execution": false,
+  "resources": [
+    "User time (seconds): 0.53",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.28",
+    "Maximum resident set size (kbytes): 22440",
+    "User time (seconds): 0.63",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.65",
+    "Maximum resident set size (kbytes): 28992",
+    "User time (seconds): 0.72",
+    "System time (seconds): 0.02",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.75",
+    "Maximum resident set size (kbytes): 45572"
+  ],
+  "files": {
+    "evidence.zip": {
+      "bytes": 47864,
+      "sha256": "a1f6b69172e5d7acafe0ee585bbb1fd967c842e728f2aaa43839e28f53d94b06"
+    },
+    "hosted.log.gz": {
+      "bytes": 49462,
+      "sha256": "41b18ba8ea9b5b328b506ea7da426141e039d19a6599a766efb47c75e5941e9a"
+    }
+  }
+}
