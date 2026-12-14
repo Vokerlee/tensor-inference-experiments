@@ -1,0 +1,473 @@
+{
+  "source_revision": "57b6ac235e89c0daba95b1b847fcdb6ddca5f735",
+  "source_tag": "research/count-guard-words-source-20261214",
+  "frozen_protocol_sha256": "29a3825c154f6d6d6bb5d2267891372bb432841a5cc9ef8a085758f18e468069",
+  "source_files": {
+    "scripts/filter_word_certificate.py": "28f7c4ce1bbfeae8c607394358ac9e46cf21859d1d7b1a713db80353a8d93eda",
+    "scripts/guard_word_paths.py": "e2d7d244147bf9f0d22f76f64824bf9f817edbd0d5987dc3743d83bfc43d57fb",
+    "scripts/probe_count_guard_words.py": "0edb918b485358933ce86363cab0c7a812a33428c476d7e30e849cf38b4073e8",
+    "scripts/audit_count_guard_words.py": "2f461c23eafd521279b7f1db02db79a17cbc323ed7ebd03278e5677b9d75995f",
+    "scripts/audit_filter_words.py": "fc2f7c68c90e2e952589de07a9e999b5762800bce38b636e38a63c56a38f2016",
+    "scripts/ratio_native_reference.py": "d816d5927e7062b994df4bdd0408644a5799213171087d72b778f4ac48e1ea22",
+    "scripts/filter_fraction_reference.py": "47f068ff342a274b56c8f5323a01c0968124c01e9afeab15d0fd03de9233b1cb",
+    "scripts/filter_interval_observer.py": "0b384e0da26b791776529bade307315d51d30df6feea4293f3a2339bfe28f721",
+    "scripts/audit_binary_filter_observer.py": "1131292acf40e437e46a64e9c7925213704529bbd201459e3a67e0876507f10f",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+    "tests/test_count_guard_words.py": "3b2778a4f9d0c24410488e3fb8d9126bb50fa41e1c7468f334a3aae851f53904",
+    ".github/workflows/count-guard-words.yml": "dca730733d8d6151d9dee0b0eb7bf7e9f90c34acbb93afbf2bfb62e39063955f"
+  },
+  "run_id": 49285982164,
+  "job_id": 151640647118,
+  "run_attempt": 1,
+  "conclusion": "success",
+  "tests": 6,
+  "audit_status": "complete",
+  "critical_words": [
+    {
+      "name": "p8-n9-division",
+      "status": "complete",
+      "feasible": false,
+      "endpoint_checks": 175,
+      "layer_intervals": [
+        0,
+        3,
+        1,
+        5,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "p8-n25-division",
+      "status": "complete",
+      "feasible": true,
+      "endpoint_checks": 900,
+      "layer_intervals": [
+        13,
+        5,
+        4,
+        13,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "p24-n9-division",
+      "status": "complete",
+      "feasible": false,
+      "endpoint_checks": 175,
+      "layer_intervals": [
+        0,
+        3,
+        1,
+        5,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "p24-n25-division",
+      "status": "complete",
+      "feasible": false,
+      "endpoint_checks": 795,
+      "layer_intervals": [
+        0,
+        16,
+        4,
+        13,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "p8-n25-reciprocal",
+      "status": "complete",
+      "feasible": false,
+      "endpoint_checks": 723,
+      "layer_intervals": [
+        0,
+        10,
+        3,
+        13,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "count_domains": 256,
+  "word_certificates": 133,
+  "small_graphs": [
+    {
+      "precision": 3,
+      "count": 1,
+      "states": 32,
+      "mode_words": 64
+    },
+    {
+      "precision": 4,
+      "count": 3,
+      "states": 72,
+      "mode_words": 64
+    }
+  ],
+  "canonical": [
+    {
+      "precision": 8,
+      "lower_power": 3,
+      "native_edges": 7,
+      "recognizer_minimum": 4,
+      "partition": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "refinement_rounds": 3
+    },
+    {
+      "precision": 8,
+      "lower_power": 4,
+      "native_edges": 8,
+      "recognizer_minimum": 5,
+      "partition": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "refinement_rounds": 3
+    },
+    {
+      "precision": 8,
+      "lower_power": 5,
+      "native_edges": 9,
+      "recognizer_minimum": 6,
+      "partition": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "refinement_rounds": 4
+    },
+    {
+      "precision": 8,
+      "lower_power": 6,
+      "native_edges": 10,
+      "recognizer_minimum": 7,
+      "partition": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "refinement_rounds": 5
+    },
+    {
+      "precision": 8,
+      "lower_power": 7,
+      "native_edges": 11,
+      "recognizer_minimum": 8,
+      "partition": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "refinement_rounds": 6
+    },
+    {
+      "precision": 8,
+      "lower_power": 8,
+      "native_edges": 12,
+      "recognizer_minimum": 9,
+      "partition": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "refinement_rounds": 7
+    },
+    {
+      "precision": 24,
+      "lower_power": 3,
+      "native_edges": 7,
+      "recognizer_minimum": 4,
+      "partition": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "refinement_rounds": 3
+    },
+    {
+      "precision": 24,
+      "lower_power": 4,
+      "native_edges": 8,
+      "recognizer_minimum": 5,
+      "partition": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "refinement_rounds": 3
+    },
+    {
+      "precision": 24,
+      "lower_power": 5,
+      "native_edges": 9,
+      "recognizer_minimum": 6,
+      "partition": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "refinement_rounds": 4
+    },
+    {
+      "precision": 24,
+      "lower_power": 6,
+      "native_edges": 10,
+      "recognizer_minimum": 7,
+      "partition": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "refinement_rounds": 5
+    },
+    {
+      "precision": 24,
+      "lower_power": 7,
+      "native_edges": 11,
+      "recognizer_minimum": 8,
+      "partition": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "refinement_rounds": 6
+    },
+    {
+      "precision": 24,
+      "lower_power": 8,
+      "native_edges": 12,
+      "recognizer_minimum": 9,
+      "partition": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "refinement_rounds": 7
+    }
+  ],
+  "controls": {
+    "forward_modes": [
+      [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ]
+    ],
+    "tie_membership": [
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        false,
+        false
+      ]
+    ],
+    "diagnostics": [
+      {
+        "minimum": 0,
+        "maximum": 5,
+        "all_64_words_checked": true
+      },
+      {
+        "minimum": 1,
+        "maximum": 5,
+        "all_64_words_checked": true
+      }
+    ]
+  },
+  "total_candidate_queries": 113854,
+  "count_encoder_rounding_requests": 37651,
+  "rejected_faults": [
+    {
+      "name": "strict-critical-upper-tie",
+      "rejection": "Critical membership or upper-tie ownership mismatch"
+    },
+    {
+      "name": "closed-right-source-preimage",
+      "rejection": "Wrong half-open source preimage endpoint"
+    },
+    {
+      "name": "missing-count-letter",
+      "rejection": "Missing or reordered count letters"
+    },
+    {
+      "name": "reciprocal-masquerades-as-division",
+      "rejection": "Wrong direct source encoding"
+    },
+    {
+      "name": "omitted-nonempty-preimage",
+      "rejection": "Missing preimage rows"
+    },
+    {
+      "name": "invented-zero-start",
+      "rejection": "Wrong disclosed initial state"
+    },
+    {
+      "name": "unanchored-word-ban",
+      "rejection": "Unanchored forbidden factor contradicted by native high-initial counter"
+    },
+    {
+      "name": "hamming-as-device-energy",
+      "rejection": "Diagnostic metric is not device energy"
+    }
+  ],
+  "capsule": {
+    "bytes": 229173,
+    "sha256": "f18ff175e0b04d3daae1e5a256a6b6929647079046997c326ecff4493918b139",
+    "members": 6
+  },
+  "capsule_members": {
+    "controls.json": {
+      "bytes": 12354,
+      "sha256": "06346cba14d0db910ec44fc0c626832c63d820f36469947c98080f2cc532bf64"
+    },
+    "count-grid.json": {
+      "bytes": 1221631,
+      "sha256": "7a9edaffac21887c712f6a38b7e1203792f12d7f1e15c5f48ad7db7e347c5b25"
+    },
+    "oracle-audit.json": {
+      "bytes": 64234,
+      "sha256": "6c54e98cae4a00c71bbc36446146d3fbbf401133f1e7e43ac63d214c5e000f59"
+    },
+    "small-graphs.json": {
+      "bytes": 3358,
+      "sha256": "019ec5bb3186e9a48b739fb9490e848da99163c40d7b5133f775dc5807786209"
+    },
+    "sources.json": {
+      "bytes": 1400,
+      "sha256": "5413879198a8928bec239387733938ceec187b941998658b8856bd6d5d5e812a"
+    },
+    "words.json": {
+      "bytes": 187656,
+      "sha256": "ada37cd38669dd9d9d807681c975fcaea0beffef9757066103c7d14a55c80b0d"
+    }
+  },
+  "resources": [
+    "User time (seconds): 0.10",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.33",
+    "Maximum resident set size (kbytes): 22528",
+    "User time (seconds): 2.27",
+    "System time (seconds): 0.03",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.31",
+    "Maximum resident set size (kbytes): 55632",
+    "User time (seconds): 0.61",
+    "System time (seconds): 0.00",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.62",
+    "Maximum resident set size (kbytes): 30400"
+  ],
+  "log_raw_bytes": 374148,
+  "log_raw_sha256": "d900d614121d48e79276cda08a75120e8b71e9b33af8eda9c3e37598f14394a7",
+  "local_numerical_execution": false,
+  "files": {
+    "evidence.zip": {
+      "bytes": 229173,
+      "sha256": "f18ff175e0b04d3daae1e5a256a6b6929647079046997c326ecff4493918b139"
+    },
+    "hosted.log.gz": {
+      "bytes": 228209,
+      "sha256": "2553c4b6e7c2a28ee09fd10e0299da5a836a99d6db9d48c484245006e92ca277"
+    }
+  }
+}
