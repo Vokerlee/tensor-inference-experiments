@@ -1,0 +1,90 @@
+{
+  "source_revision": "df9c645bc2112252c4a8d7c6274bcf400404a749",
+  "source_tag": "research/safe-retargeting-source-20261214",
+  "run_id": 49196964261,
+  "job_id": 151345143602,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 55271,
+    "sha256": "1e97a0ef9713f5ccfa080cd3d2a0ba2d3dbc8795d11948b48016f22d95e99b34",
+    "members": 5
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 305,
+      "sha256": "cc1aa0babc8f50ca550ad1c6e6d5bb554f3c272375281a9d5c0b36c6fd8c4536"
+    },
+    "cases.jsonl": {
+      "bytes": 1692661,
+      "sha256": "ebbbcdd6e89e03da8528c2bb3c298199bd3b4b5996cc09f1bc799ef103f21170"
+    },
+    "controls.json": {
+      "bytes": 367,
+      "sha256": "ad788c942a9b61750a9cc8098c39255ec2b0151ebe5b7b474043bc50f7bc5963"
+    },
+    "oracle.jsonl": {
+      "bytes": 1273919,
+      "sha256": "ca485e5f283072bd984f67f411146f61075b23fd78e71db0abf9e2ee5f2eb0c5"
+    },
+    "report.json": {
+      "bytes": 1054,
+      "sha256": "13587e1667b79402064c52f944ca3af55fe042a4c04a45d06a3f94cbc35a268a"
+    }
+  },
+  "source_files": {
+    "scripts/safe_retargeting.py": "38ecfa47631f84fe443b7abe3b1767ee859c7a6bd6c06939d8b98363f3881ddc",
+    "scripts/probe_safe_retargeting.py": "3c02fe70bb8d5ad6c3291202fcb41e8df699937ad1c89ce51ff009e16cfced6c",
+    "scripts/audit_safe_retargeting.py": "0a5087054bca7a1d4fac25a6823eca01f6122a385214d5b4e5e8e7e8532c8889",
+    "tests/test_safe_retargeting.py": "d5b0d4909407f96a437cc658a3cd99e568c1e98ca53a212be4988c165849bb2c",
+    ".github/workflows/safe-retargeting.yml": "38ab818784f3d57310437b1f74b681d13d4da8221d0b3d3d0b205da932c73a94",
+    "scripts/floating_observations.py": "b33402145a732bbc6be9856cc8d5d16a348ad331aab8bce0cb4df317ff171fe1",
+    "scripts/audit_floating_observations.py": "da3875824d6210b18fe782c535294a83ede9b6f3e60e100e3cbf85c584d865e4",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+  },
+  "log_raw_bytes": 132448,
+  "log_raw_sha256": "adfcdc65ceef107324f208e36f39750c53362284445aa2f379c0831fdc1b0423",
+  "local_numerical_execution": false,
+  "independent_audit": {
+    "status": "passed",
+    "records": 526,
+    "queries": 2781,
+    "rne_numeric_signatures": 269,
+    "separated_values": 237,
+    "differs_from_fresh_rne": 366,
+    "corruptions_rejected": [
+      "source",
+      "epsilon",
+      "frame",
+      "stored_payload",
+      "target_payload"
+    ],
+    "mathematical_proofs_machine_checked": false,
+    "task_quality_or_native_device_tested": false
+  },
+  "frozen_protocol_sha256": "f7e0788b6b67f9e4c55a3a9205b54f0043cf1c3be62a7ac0ed75e08ed33eda3e",
+  "resources": [
+    "User time (seconds): 0.07",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.13",
+    "Maximum resident set size (kbytes): 17652",
+    "User time (seconds): 4.29",
+    "System time (seconds): 0.02",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.32",
+    "Maximum resident set size (kbytes): 21892",
+    "User time (seconds): 4.00",
+    "System time (seconds): 0.03",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.04",
+    "Maximum resident set size (kbytes): 51004"
+  ],
+  "files": {
+    "evidence.zip": {
+      "bytes": 55271,
+      "sha256": "1e97a0ef9713f5ccfa080cd3d2a0ba2d3dbc8795d11948b48016f22d95e99b34"
+    },
+    "hosted.log.gz": {
+      "bytes": 48157,
+      "sha256": "a62702e6a35fa9e1f5c9e1f031c5d1eadbf5ef567bfe13caddf57c2e016c5eaa"
+    }
+  }
+}
