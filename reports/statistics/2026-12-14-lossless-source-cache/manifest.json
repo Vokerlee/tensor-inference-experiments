@@ -1,0 +1,116 @@
+{
+  "source_revision": "6cf9387af27686c3577fc9adfb2374176cc749bc",
+  "source_tag": "research/lossless-source-cache-source-20261214",
+  "run_id": 49215915500,
+  "job_id": 151406207848,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 42805,
+    "sha256": "b766f571eaa9493aa3d930a74687513b9af917d94b10c85c8b0a4a7be2289559",
+    "members": 8
+  },
+  "capsule_members": {
+    "accesses.json": {
+      "bytes": 1021,
+      "sha256": "aa2ce9419235b22db3ef519f81b46412de11e4e507a0a795d5f16b8dea114270"
+    },
+    "audit.json": {
+      "bytes": 483,
+      "sha256": "bd446cc88b4dde75687c62e08a34eae8b22508576624d26361447aa3ee57ea65"
+    },
+    "caches.json": {
+      "bytes": 25895,
+      "sha256": "f7793851c8835148ce7e4a34f2a8658bbb2afccc3b2051ce379e5f1e3f107ab0"
+    },
+    "controls.json": {
+      "bytes": 191,
+      "sha256": "942c4f621d775a277f1bf3c2a871e2ea544cf2e80c74a755b4cd641d25793487"
+    },
+    "errors.json": {
+      "bytes": 61666,
+      "sha256": "6b782e96d73403423af4eae9a1275ce5cb811baab48762b5df02c0a71be235be"
+    },
+    "report.json": {
+      "bytes": 4784,
+      "sha256": "39002855bb8b96539ddac95f38697f6a9c1501b563ab28d53aa8afe8fe6a4f50"
+    },
+    "view-oracle.jsonl": {
+      "bytes": 253830,
+      "sha256": "a572ef8dc5846e165b6d0826167cb0053f55b2905f93604221b7e5114d4b37e5"
+    },
+    "views.jsonl": {
+      "bytes": 599662,
+      "sha256": "033559d041f2c6c073efa9d55f6379e9dc8ed659060ad2006765f7a87a94b57a"
+    }
+  },
+  "source_files": {
+    "scripts/lossless_source_cache.py": "fd9aadf7d3c9c27cef9b3cfc899cd1ee6c5e644bfbfb7b2aee96dd6c626bd440",
+    "tests/test_lossless_source_cache.py": "38b4ef0578c3fe50d056a57244cc59d3ff5dfc9c1424dd772c7cd0cad84c41ec",
+    "scripts/probe_lossless_source_cache.py": "c38bf44e523e43984f0ecad911393a0a9101ef690ec8af66521a36f7ca2542c8",
+    "scripts/audit_lossless_source_cache.py": "8c16bec5d4ea64ece6f11ba98dfe3ec820b392b53270904dd0252c1ea9f4eae5",
+    ".github/workflows/lossless-source-cache.yml": "559857891c2a12c1083e4aa75947ce61472f5d3bc8cccd5750ca556014a3cb7d",
+    "scripts/finite_native_cache.py": "43535f2a071575f4ce5e76ab9402eeb08a21c199e6756c42813847a5ef8345c8",
+    "scripts/scalar_witnesses.py": "aebe0a0a4da6951782a9459bd65ac636255c155730ac04a4aed46b766102b86c",
+    "scripts/safe_retargeting.py": "38ecfa47631f84fe443b7abe3b1767ee859c7a6bd6c06939d8b98363f3881ddc",
+    "scripts/floating_observations.py": "b33402145a732bbc6be9856cc8d5d16a348ad331aab8bce0cb4df317ff171fe1",
+    "scripts/audit_floating_observations.py": "da3875824d6210b18fe782c535294a83ede9b6f3e60e100e3cbf85c584d865e4",
+    "scripts/audit_safe_retargeting.py": "0a5087054bca7a1d4fac25a6823eca01f6122a385214d5b4e5e8e7e8532c8889",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+    "reports/statistics/2026-12-14-scalar-witnesses/evidence.zip": "e050f80f3e9bf688ad1ad93cd56c39e67029a9264ebe4c03bfa261008cdd3740",
+    "reports/statistics/2026-12-14-finite-native-cache/evidence.zip": "8794308ad70afb1b3ae6a763d56afb9bcd07ec33b314e0e6e3db8c377637bdff"
+  },
+  "log_raw_bytes": 128400,
+  "log_raw_sha256": "0f3038bd397300ceb220c49b9a20cb273f7fcc0ad7493881b03f73dae61d529f",
+  "local_numerical_execution": false,
+  "independent_audit": {
+    "status": "passed",
+    "source_caches": 27,
+    "profiles": 112,
+    "queries": 2751,
+    "accepted": 1444,
+    "decoded_words": 3787,
+    "decisions": 3787,
+    "logical_bytes_read": 37602,
+    "compared_witness_caches": 23,
+    "exact_source_frames_smaller": 23,
+    "late_budget_collision_verified": true,
+    "error_vectors": 80,
+    "access_sets": 24,
+    "corruptions_rejected": [
+      "packed_frame",
+      "selected_mode",
+      "missing_view",
+      "target_payload",
+      "error_vector",
+      "byte_access"
+    ],
+    "physical_transactions_or_energy_tested": false,
+    "neural_prevalence_tested": false
+  },
+  "frozen_protocol_sha256": "1643a0e2bb925f029b52620cc9616523a5879fb4e52c594b7a89b1a2f9c7d287",
+  "resources": [
+    "User time (seconds): 0.11",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.20",
+    "Maximum resident set size (kbytes): 18380",
+    "User time (seconds): 0.72",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.74",
+    "Maximum resident set size (kbytes): 29400",
+    "User time (seconds): 0.71",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.73",
+    "Maximum resident set size (kbytes): 36920"
+  ],
+  "files": {
+    "evidence.zip": {
+      "bytes": 42805,
+      "sha256": "b766f571eaa9493aa3d930a74687513b9af917d94b10c85c8b0a4a7be2289559"
+    },
+    "hosted.log.gz": {
+      "bytes": 52709,
+      "sha256": "d8a9cbc543c25db8e36347ac801865b7a29f75be274641b01c8bfa083e8134da"
+    }
+  }
+}
