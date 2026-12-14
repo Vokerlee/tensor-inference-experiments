@@ -1,0 +1,989 @@
+{
+  "kind": "hosted evidence preservation/provenance metadata only; no local numerical audit",
+  "source_commit": "456df656da85c5f3ec20ea500ec797dd3e24bf01",
+  "source_files_sha256": {
+    "scripts/probe_coarse_choice_parity.py": "6e97ed774bb3e956320f2daa6db5be084547950a9225e87cbe67c646de41c97e",
+    "scripts/audit_coarse_choice_parity.py": "c72e61721c01c9a8c12e26e173a89d8f04055e866bc2b04185be33298d4f35ac",
+    ".github/workflows/coarse-choice-parity.yml": "2db25ee2970697b86d1a753c5f700dc8d777e2a67760b1ec3cbdd2763c3b8b02"
+  },
+  "protocol_sha256": "8fac91bb7882428da8e34237f3d4c4fdfda366ad30e27813a725ca6bf3a79450",
+  "source_freeze_sha256": "b1c4840173006d29df3c6efa97af01683f045d63189c87d75599c2622bd2576a",
+  "run_id": 49405195920,
+  "job_id": 152065361738,
+  "run_attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49405195920",
+  "run_conclusion": "success",
+  "capsule": {
+    "bytes": 2030436,
+    "sha256": "eceaf05c4a2c06e647f2a6d92f98417ef825e447a208e9262dfacd2f692807f3",
+    "members": 8
+  },
+  "members": {
+    "audit.json": {
+      "bytes": 174,
+      "sha256": "86469f9bfc86f623b6261ad2e50803c91467220fd58371ae14a83b24d9b9e2ab"
+    },
+    "choices.jsonl": {
+      "bytes": 11359921,
+      "sha256": "eda54649e4b6d47a36d09203f4ae08c8696d0654367da421c5ab922dfda8f082"
+    },
+    "counterexamples.json": {
+      "bytes": 1774,
+      "sha256": "68af07c016ba902b5be30fef9373d205ddef6b5c0736cc205d3d6936327310a0"
+    },
+    "faults.json": {
+      "bytes": 8807,
+      "sha256": "43a65096a1b1a26aa0da1940ebbdfa342933d1c2905ab77cb356bc3907af57e2"
+    },
+    "phase.jsonl": {
+      "bytes": 2615907,
+      "sha256": "d085769f07a36f1e582dd060a5ed9beeee7ef4b4d678af6c4f6ae7549f9e75e8"
+    },
+    "producer.json": {
+      "bytes": 140,
+      "sha256": "0125bd3198a0fa2539450b8b63241e89719576e084108825476ca0e31c3f2d1c"
+    },
+    "proof.jsonl": {
+      "bytes": 42887,
+      "sha256": "3855b580272b33c8263cd0cb815fdf486c8913fa87405bb1ef5fae30ee37442a"
+    },
+    "provenance.json": {
+      "bytes": 754,
+      "sha256": "c81df41a9427a80de2f4ce5ae61bab8d53e0be4a11e6c66a303df5bef4a83bb8"
+    }
+  },
+  "log_sha256": "2ad79546dfae141ad00a3289cb07204bce2437f0e697476eedef983919e518f6",
+  "hosted_audit": {
+    "choices": 1521336,
+    "counterexamples": 9,
+    "fault_rejections": 8,
+    "phase_pairs": 114630,
+    "proof_rows": 486,
+    "receivers": 66,
+    "rows": 11,
+    "sources": 362880,
+    "status": "passed",
+    "witnesses": 39
+  },
+  "recorded_producer_summary": {
+    "choices": 1521336,
+    "counterexamples": 9,
+    "phase_pairs": 114630,
+    "proof_rows": 486,
+    "receivers": 66,
+    "rows": 11,
+    "sources": 362880,
+    "status": "recorded"
+  },
+  "recorded_example_metadata": [
+    {
+      "parameters": [
+        4,
+        3,
+        2,
+        2
+      ],
+      "recorded_cases": [
+        {
+          "id": "rank_one",
+          "receiver": [
+            [
+              1,
+              1
+            ]
+          ],
+          "gram": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "margins": [
+            0,
+            0
+          ],
+          "criterion": true,
+          "minimum_contrast": 0,
+          "witnesses": []
+        },
+        {
+          "id": "equality_pos",
+          "receiver": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "gram": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "margins": [
+            0,
+            1
+          ],
+          "criterion": true,
+          "minimum_contrast": 0,
+          "witnesses": []
+        },
+        {
+          "id": "violated",
+          "receiver": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "gram": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "margins": [
+            -1,
+            3
+          ],
+          "criterion": false,
+          "minimum_contrast": -8,
+          "witnesses": [
+            {
+              "row": 0,
+              "source": [
+                10,
+                11
+              ],
+              "fine": [
+                10,
+                12
+              ],
+              "fine_errors": [
+                2,
+                1
+              ],
+              "fine_loss": 5,
+              "all_nearest": [
+                {
+                  "precision": 2,
+                  "codes": [
+                    8,
+                    12
+                  ],
+                  "errors": [
+                    0,
+                    1
+                  ],
+                  "loss": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        5,
+        4,
+        2,
+        3
+      ],
+      "recorded_cases": [
+        {
+          "id": "rank_one",
+          "receiver": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "gram": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "margins": [
+            -1,
+            -1,
+            -1
+          ],
+          "criterion": false,
+          "minimum_contrast": -8,
+          "witnesses": [
+            {
+              "row": 0,
+              "source": [
+                18,
+                23,
+                23
+              ],
+              "fine": [
+                18,
+                24,
+                24
+              ],
+              "fine_errors": [
+                2
+              ],
+              "fine_loss": 4,
+              "all_nearest": [
+                {
+                  "precision": 2,
+                  "codes": [
+                    16,
+                    24,
+                    24
+                  ],
+                  "errors": [
+                    0
+                  ],
+                  "loss": 0
+                },
+                {
+                  "precision": 3,
+                  "codes": [
+                    16,
+                    24,
+                    24
+                  ],
+                  "errors": [
+                    0
+                  ],
+                  "loss": 0
+                }
+              ]
+            },
+            {
+              "row": 1,
+              "source": [
+                23,
+                18,
+                23
+              ],
+              "fine": [
+                24,
+                18,
+                24
+              ],
+              "fine_errors": [
+                2
+              ],
+              "fine_loss": 4,
+              "all_nearest": [
+                {
+                  "precision": 2,
+                  "codes": [
+                    24,
+                    16,
+                    24
+                  ],
+                  "errors": [
+                    0
+                  ],
+                  "loss": 0
+                },
+                {
+                  "precision": 3,
+                  "codes": [
+                    24,
+                    16,
+                    24
+                  ],
+                  "errors": [
+                    0
+                  ],
+                  "loss": 0
+                }
+              ]
+            },
+            {
+              "row": 2,
+              "source": [
+                23,
+                23,
+                18
+              ],
+              "fine": [
+                24,
+                24,
+                18
+              ],
+              "fine_errors": [
+                2
+              ],
+              "fine_loss": 4,
+              "all_nearest": [
+                {
+                  "precision": 2,
+                  "codes": [
+                    24,
+                    24,
+                    16
+                  ],
+                  "errors": [
+                    0
+                  ],
+                  "loss": 0
+                },
+                {
+                  "precision": 3,
+                  "codes": [
+                    24,
+                    24,
+                    16
+                  ],
+                  "errors": [
+                    0
+                  ],
+                  "loss": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        8,
+        4,
+        2,
+        2
+      ],
+      "recorded_cases": [
+        {
+          "id": "rank_one",
+          "receiver": [
+            [
+              1,
+              1
+            ]
+          ],
+          "gram": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "margins": [
+            -7,
+            -7
+          ],
+          "criterion": false,
+          "minimum_contrast": -224,
+          "witnesses": [
+            {
+              "row": 0,
+              "source": [
+                137,
+                184
+              ],
+              "fine": [
+                144,
+                192
+              ],
+              "fine_errors": [
+                15
+              ],
+              "fine_loss": 225,
+              "all_nearest": [
+                {
+                  "precision": 2,
+                  "codes": [
+                    128,
+                    192
+                  ],
+                  "errors": [
+                    -1
+                  ],
+                  "loss": 1
+                },
+                {
+                  "precision": 3,
+                  "codes": [
+                    128,
+                    192
+                  ],
+                  "errors": [
+                    -1
+                  ],
+                  "loss": 1
+                }
+              ]
+            },
+            {
+              "row": 1,
+              "source": [
+                184,
+                137
+              ],
+              "fine": [
+                192,
+                144
+              ],
+              "fine_errors": [
+                15
+              ],
+              "fine_loss": 225,
+              "all_nearest": [
+                {
+                  "precision": 2,
+                  "codes": [
+                    192,
+                    128
+                  ],
+                  "errors": [
+                    -1
+                  ],
+                  "loss": 1
+                },
+                {
+                  "precision": 3,
+                  "codes": [
+                    192,
+                    128
+                  ],
+                  "errors": [
+                    -1
+                  ],
+                  "loss": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "equality_pos",
+          "receiver": [
+            [
+              8,
+              1
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "gram": [
+            [
+              64,
+              8
+            ],
+            [
+              8,
+              65
+            ]
+          ],
+          "margins": [
+            0,
+            1
+          ],
+          "criterion": true,
+          "minimum_contrast": 0,
+          "witnesses": []
+        },
+        {
+          "id": "violated",
+          "receiver": [
+            [
+              8,
+              2
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "gram": [
+            [
+              64,
+              16
+            ],
+            [
+              16,
+              68
+            ]
+          ],
+          "margins": [
+            -64,
+            -60
+          ],
+          "criterion": false,
+          "minimum_contrast": -2048,
+          "witnesses": [
+            {
+              "row": 0,
+              "source": [
+                137,
+                184
+              ],
+              "fine": [
+                144,
+                192
+              ],
+              "fine_errors": [
+                72,
+                64
+              ],
+              "fine_loss": 9280,
+              "all_nearest": [
+                {
+                  "precision": 2,
+                  "codes": [
+                    128,
+                    192
+                  ],
+                  "errors": [
+                    -56,
+                    64
+                  ],
+                  "loss": 7232
+                },
+                {
+                  "precision": 3,
+                  "codes": [
+                    128,
+                    192
+                  ],
+                  "errors": [
+                    -56,
+                    64
+                  ],
+                  "loss": 7232
+                }
+              ]
+            },
+            {
+              "row": 1,
+              "source": [
+                184,
+                137
+              ],
+              "fine": [
+                192,
+                144
+              ],
+              "fine_errors": [
+                78,
+                56
+              ],
+              "fine_loss": 9220,
+              "all_nearest": [
+                {
+                  "precision": 2,
+                  "codes": [
+                    192,
+                    128
+                  ],
+                  "errors": [
+                    46,
+                    -72
+                  ],
+                  "loss": 7300
+                },
+                {
+                  "precision": 3,
+                  "codes": [
+                    192,
+                    128
+                  ],
+                  "errors": [
+                    46,
+                    -72
+                  ],
+                  "loss": 7300
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "recorded_boundary_counterexamples": [
+    {
+      "coarse_residuals": [
+        1,
+        1
+      ],
+      "fine_residuals": [
+        -1,
+        1
+      ],
+      "gap": -4,
+      "h": 1,
+      "id": "deleted_parity/1",
+      "k": [
+        1,
+        0
+      ],
+      "violated": "odd_k_endpoint",
+      "within_contract": false
+    },
+    {
+      "coarse_residuals": [
+        2,
+        2
+      ],
+      "fine_residuals": [
+        -2,
+        2
+      ],
+      "gap": -16,
+      "h": 2,
+      "id": "deleted_parity/2",
+      "k": [
+        1,
+        0
+      ],
+      "violated": "odd_k_endpoint",
+      "within_contract": false
+    },
+    {
+      "coarse_residuals": [
+        3,
+        3
+      ],
+      "fine_residuals": [
+        -3,
+        3
+      ],
+      "gap": -36,
+      "h": 3,
+      "id": "deleted_parity/3",
+      "k": [
+        1,
+        0
+      ],
+      "violated": "odd_k_endpoint",
+      "within_contract": false
+    },
+    {
+      "coarse_residuals": [
+        4,
+        4
+      ],
+      "fine_residuals": [
+        -4,
+        4
+      ],
+      "gap": -64,
+      "h": 4,
+      "id": "deleted_parity/4",
+      "k": [
+        1,
+        0
+      ],
+      "violated": "odd_k_endpoint",
+      "within_contract": false
+    },
+    {
+      "coarse_residuals": [
+        8,
+        8
+      ],
+      "fine_residuals": [
+        -8,
+        8
+      ],
+      "gap": -256,
+      "h": 8,
+      "id": "deleted_parity/8",
+      "k": [
+        1,
+        0
+      ],
+      "violated": "odd_k_endpoint",
+      "within_contract": false
+    },
+    {
+      "coarse_residuals": [
+        16,
+        16
+      ],
+      "fine_residuals": [
+        -16,
+        16
+      ],
+      "gap": -1024,
+      "h": 16,
+      "id": "deleted_parity/16",
+      "k": [
+        1,
+        0
+      ],
+      "violated": "odd_k_endpoint",
+      "within_contract": false
+    },
+    {
+      "coarse": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "coarse_loss": [
+        0,
+        1
+      ],
+      "coarse_output": [
+        5,
+        2
+      ],
+      "fine": [
+        [
+          5,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "fine_loss": [
+        1,
+        16
+      ],
+      "fine_output": [
+        11,
+        4
+      ],
+      "id": "half_away_tie",
+      "reference": [
+        5,
+        2
+      ],
+      "source": [
+        [
+          9,
+          8
+        ],
+        [
+          11,
+          8
+        ]
+      ],
+      "violated": "fine_not_nearest_even",
+      "weights": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "within_contract": false
+    },
+    {
+      "coarse": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "coarse_loss": [
+        0,
+        1
+      ],
+      "coarse_output": [
+        9,
+        4
+      ],
+      "fine": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "fine_loss": [
+        1,
+        16
+      ],
+      "fine_output": [
+        2,
+        1
+      ],
+      "id": "whole_floating_book",
+      "reference": [
+        9,
+        4
+      ],
+      "source": [
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "violated": "outside_local_coarse_lattice",
+      "weights": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "within_contract": false
+    },
+    {
+      "coarse": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "coarse_loss": [
+        0,
+        1
+      ],
+      "coarse_output": [
+        9,
+        8
+      ],
+      "fine": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "fine_loss": [
+        1,
+        64
+      ],
+      "fine_output": [
+        1,
+        1
+      ],
+      "id": "inactive_correction",
+      "reference": [
+        9,
+        8
+      ],
+      "source": [
+        [
+          9,
+          8
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "violated": "nonzero_on_inactive_coordinate",
+      "weights": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "within_contract": false
+    }
+  ],
+  "recorded_faults": [
+    {
+      "kind": "fine_tie",
+      "rejection": "Fine nearest-even table"
+    },
+    {
+      "kind": "parity_membership",
+      "rejection": "Complete parity-restricted phase states"
+    },
+    {
+      "kind": "phase_gap",
+      "rejection": "Direct signed-square phase identity"
+    },
+    {
+      "kind": "H_identity",
+      "rejection": "Independent interval minimum for H"
+    },
+    {
+      "kind": "missing_coarse_choice",
+      "rejection": "Every adjacent coarse alternative"
+    },
+    {
+      "kind": "joint_oracle",
+      "rejection": "Complete fine and joint coarse SSE profiles"
+    },
+    {
+      "kind": "common_attainer",
+      "rejection": "Complete common-attainer records"
+    },
+    {
+      "kind": "counterexample_mislabel",
+      "rejection": "Expected counterexample must remain outside its claimed contract"
+    }
+  ],
+  "local_numerical_execution": false,
+  "scope": "complete finite phase and joint coarse-choice profiles plus expected boundary counterexamples; not native target arithmetic, timing, energy, neural quality, priority or general proof"
+}
