@@ -1,0 +1,98 @@
+{
+  "source_revision": "7dc883c68279517d1cfa172c80f967f91b88efb7",
+  "source_tag": "research/bf16-expansion-source-20261214",
+  "run_id": 49200804886,
+  "job_id": 151357672023,
+  "conclusion": "success",
+  "tests": 6,
+  "capsule": {
+    "bytes": 18856,
+    "sha256": "04b06f9602864da3e593bc7434cb9dc59bf4814483396493495c2b4efbed9c94",
+    "members": 6
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 292,
+      "sha256": "e48d2e8352612c74037079d22410351688062169750c4067629ac3ca2a1af5af"
+    },
+    "cases.jsonl": {
+      "bytes": 633707,
+      "sha256": "4161f532b76364a0650236c6b521ea69d9b5a4e7da53b10292483b9eae035eda"
+    },
+    "controls.json": {
+      "bytes": 99,
+      "sha256": "564d5c124a3b6d5808f387077ea048ff52f5272af1d9f1c15d1f99f1066a4447"
+    },
+    "dense.json": {
+      "bytes": 2251,
+      "sha256": "68aedfd98fd0296682458ff6e9006b3ba738bc7348a7f0df0f1c96b8325ae558"
+    },
+    "oracle.jsonl": {
+      "bytes": 837715,
+      "sha256": "7f78f61d30882ea4338861cf519759a3fa3ed6fd8ac6ec59f80ef9eb9a68c30d"
+    },
+    "report.json": {
+      "bytes": 1567,
+      "sha256": "d2e558aa548222c2831885e40c5219c2ce529a161455833f86aaae7a9c181406"
+    }
+  },
+  "source_files": {
+    "scripts/bf16_cache_expansion.py": "93f6e5a3f63932e4fb5888bfd3490f0f71ca6504736ad8563451432426e0b5a5",
+    "scripts/probe_bf16_cache_expansion.py": "0d6169ee9b8845a459aa0910643d8a4c113ffbb95fcb71bf556395e2821340ad",
+    "scripts/audit_bf16_cache_expansion.py": "afc515c4b08e24f77c98d9342d412e9e952d6d12e6938b0b4737cf9487cdded4",
+    "tests/test_bf16_cache_expansion.py": "73a6ab038d99ed1b90cfa6f59b2dd6beaaed293a563c3765a908a5aba0a2bede",
+    ".github/workflows/bf16-cache-expansion.yml": "2af47b8834fe2bd45266f989c417b6d522998bf13283586fe3cedeb161c261ca",
+    "scripts/safe_retargeting.py": "38ecfa47631f84fe443b7abe3b1767ee859c7a6bd6c06939d8b98363f3881ddc",
+    "scripts/floating_observations.py": "b33402145a732bbc6be9856cc8d5d16a348ad331aab8bce0cb4df317ff171fe1",
+    "scripts/audit_floating_observations.py": "da3875824d6210b18fe782c535294a83ede9b6f3e60e100e3cbf85c584d865e4",
+    "scripts/audit_safe_retargeting.py": "0a5087054bca7a1d4fac25a6823eca01f6122a385214d5b4e5e8e7e8532c8889",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+    "reports/statistics/2026-12-14-safe-retargeting/evidence.zip": "1e97a0ef9713f5ccfa080cd3d2a0ba2d3dbc8795d11948b48016f22d95e99b34"
+  },
+  "log_raw_bytes": 85960,
+  "log_raw_sha256": "c1b12a5abf1210269eccbfb6f49bfb1da5f69ea0ef514bae4f29d3f840597708",
+  "local_numerical_execution": false,
+  "independent_audit": {
+    "status": "passed",
+    "records": 535,
+    "counts": {
+      "expanded_fp8": 534,
+      "raw_bf16": 1
+    },
+    "changed_source_values": 44,
+    "clipped_carrier_values": 1,
+    "corruptions_rejected": [
+      "output",
+      "error",
+      "missing_group",
+      "dense_source"
+    ],
+    "mathematical_proof_machine_checked": false,
+    "task_quality_or_native_device_tested": false
+  },
+  "frozen_protocol_sha256": "056d4766ab0d07cefc43abb978008870cd7d28dd28ff78385fb21f3b8f2dc93e",
+  "resources": [
+    "User time (seconds): 0.08",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.19",
+    "Maximum resident set size (kbytes): 17640",
+    "User time (seconds): 0.90",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.20",
+    "Maximum resident set size (kbytes): 25192",
+    "User time (seconds): 1.11",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.12",
+    "Maximum resident set size (kbytes): 50152"
+  ],
+  "files": {
+    "evidence.zip": {
+      "bytes": 18856,
+      "sha256": "04b06f9602864da3e593bc7434cb9dc59bf4814483396493495c2b4efbed9c94"
+    },
+    "hosted.log.gz": {
+      "bytes": 23655,
+      "sha256": "2a13c79a0e10b93d623bc15dcda48f7869eaaa06b2277ca68c0c232434e08720"
+    }
+  }
+}
