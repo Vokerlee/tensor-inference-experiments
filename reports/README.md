@@ -1,3 +1,7 @@
+- [Source counts and native BF16/FP8 work](2026-12-14-native-cohort-work.md):
+  complete source cubes, independently checked native arithmetic, canonical
+  convolution aliases and explicit limits of matching-based guarantees.
+
 - [Positive response bases and native certificates](statistics/2026-12-13-positive-response/README.md):
   positive factorization, complete finite arithmetic, signed-repair counter,
   occupied-class dictionary control and explicit service/state costs.
