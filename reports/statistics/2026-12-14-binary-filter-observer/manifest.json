@@ -1,0 +1,251 @@
+{
+  "source_revision": "c96e8dd615d069c816bb73900f7abf1cf1ea7400",
+  "source_tag": "research/binary-filter-observer-source-20261214",
+  "protocol_sha256": "4f5140757da91eeeaa2876fddd78a1cfb070f2cff9899664d12b60d439b757b8",
+  "source_files": {
+    "scripts/binary_filter_observer.py": "4e53d7c1901bf19303ab6a9b551e1e1417cafd4789d0161dbe98842989a249e7",
+    "scripts/filter_fraction_reference.py": "47f068ff342a274b56c8f5323a01c0968124c01e9afeab15d0fd03de9233b1cb",
+    "scripts/probe_binary_filter_observer.py": "2491d98b86c12ebca4df924a5d0caa20ab76c9195b41c5c60e6be8a267f92cd6",
+    "scripts/audit_binary_filter_observer.py": "1131292acf40e437e46a64e9c7925213704529bbd201459e3a67e0876507f10f",
+    "tests/test_binary_filter_observer.py": "61638b6e5cf91f6c516d9a60f53c64b2a4811ca3ab4d441d2056daf80590402b",
+    ".github/workflows/binary-filter-observer.yml": "4c764532a0d2457c89d8c58de130ab385a0be3ea767c6fe75c992086e46ef025",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+  },
+  "run_id": 49269744844,
+  "job_id": 151584633571,
+  "run_attempt": 1,
+  "conclusion": "success",
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49269744844",
+  "capsule_bytes": 154041,
+  "capsule_sha256": "e84e29028cca4f37adcf3a9e5ddf957bae34e50284ebbc109a671e0415c5b2ac",
+  "raw_bytes": 1154193,
+  "members": {
+    "alphabet-controls.json": {
+      "bytes": 10684,
+      "sha256": "6feb58fb0e7cf05f5c94d249588661cca5b46d627848ab408848e543039e4ebe"
+    },
+    "fp32-witnesses.json": {
+      "bytes": 257542,
+      "sha256": "934f041e14c87d1afc8ab4df806501f607b5d18811fc6b7f868520805a06729a"
+    },
+    "graphs.json": {
+      "bytes": 701930,
+      "sha256": "1e901c32051d0810ac6fd36c59a8e160d151a4d6fbc01033887651f53036164b"
+    },
+    "oracle-audit.json": {
+      "bytes": 183138,
+      "sha256": "d2dad87df1e301e09c4bcd95ab38587fb164c29442128828b80eb6f1fe54697c"
+    },
+    "sources.json": {
+      "bytes": 899,
+      "sha256": "416d0c61e69d58661cd9029b959222c5cbbbb0ef7cdbf7872fda0d07eb7ba828"
+    }
+  },
+  "full_log_bytes": 270494,
+  "full_log_sha256": "a72429db21fe85c6b190b7eeee2c92872a2c15ea960c15718af4c8b8f037ea5b",
+  "contracts": [
+    {
+      "name": "custom-p3-h3",
+      "states": 32,
+      "transitions": 64,
+      "minimum": 6,
+      "zero_minimum": 4,
+      "rounds": 5,
+      "zero_rounds": 3
+    },
+    {
+      "name": "custom-p4-h3",
+      "states": 72,
+      "transitions": 144,
+      "minimum": 7,
+      "zero_minimum": 5,
+      "rounds": 6,
+      "zero_rounds": 4
+    },
+    {
+      "name": "custom-p5-h3",
+      "states": 160,
+      "transitions": 320,
+      "minimum": 8,
+      "zero_minimum": 6,
+      "rounds": 7,
+      "zero_rounds": 5
+    },
+    {
+      "name": "custom-p8-h3",
+      "states": 1664,
+      "transitions": 3328,
+      "minimum": 11,
+      "zero_minimum": 9,
+      "rounds": 10,
+      "zero_rounds": 8
+    },
+    {
+      "name": "custom-p4-h2",
+      "states": 64,
+      "transitions": 128,
+      "minimum": 6,
+      "zero_minimum": 5,
+      "rounds": 5,
+      "zero_rounds": 4
+    },
+    {
+      "name": "custom-p8-h7",
+      "states": 2176,
+      "transitions": 4352,
+      "minimum": 15,
+      "zero_minimum": 9,
+      "rounds": 14,
+      "zero_rounds": 8
+    },
+    {
+      "name": "bf16-h3",
+      "states": 16512,
+      "transitions": 33024,
+      "minimum": 11,
+      "zero_minimum": 9,
+      "rounds": 10,
+      "zero_rounds": 8
+    }
+  ],
+  "fp32": {
+    "representatives": 27,
+    "pairs": 351,
+    "native_steps": 5856,
+    "scope": "finite lower witnesses and real traces; not exhaustive FP32 upper verification"
+  },
+  "controls": {
+    "expansion_modes": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "canonical_edges": 7,
+    "complete_six_bit_sources": 64
+  },
+  "rejected_faults": [
+    {
+      "name": "floor-exponent",
+      "mutation": {
+        "row": 1407,
+        "input": [
+          1216,
+          0,
+          6
+        ],
+        "field": 2,
+        "before": 7,
+        "after": 6
+      },
+      "rejection": "Wrong initial magnitude class"
+    },
+    {
+      "name": "strict-midpoint",
+      "mutation": {
+        "row": 384,
+        "input": [
+          384,
+          0,
+          0
+        ],
+        "field": 9,
+        "before": 7,
+        "after": 8
+      },
+      "rejection": "Observer transition mismatch at custom-p8-h3 row 384 input 1"
+    },
+    {
+      "name": "dropped-mode",
+      "mutation": "Use only magnitude, discarding the proper initial retained mode",
+      "rejection": "Candidate class merges distinguishable states at row 1026"
+    },
+    {
+      "name": "strict-lower-guard",
+      "mutation": {
+        "row": 1280,
+        "input": [
+          1152,
+          1,
+          6
+        ],
+        "field": 4,
+        "before": 0,
+        "after": 1
+      },
+      "rejection": "Native transition mismatch at custom-p8-h3 row 1280 input 0"
+    },
+    {
+      "name": "false-expanded-success",
+      "mutation": {
+        "claimed_modes": [
+          0,
+          0
+        ],
+        "true_modes": [
+          [
+            [
+              16001,
+              1
+            ],
+            [
+              16000,
+              1
+            ],
+            [
+              15872,
+              0
+            ]
+          ],
+          [
+            [
+              16002,
+              1
+            ],
+            [
+              16001,
+              1
+            ],
+            [
+              15873,
+              1
+            ]
+          ]
+        ]
+      },
+      "rejection": "One binary-state collision has two different expanded-input outputs"
+    },
+    {
+      "name": "real-observer-for-native",
+      "mutation": "Use the h+2 real zero/positive/countdown classes",
+      "rejection": "Candidate class is finer than the minimum at row 1"
+    },
+    {
+      "name": "native-transition-word",
+      "mutation": {
+        "row": 0,
+        "input": [
+          0,
+          0,
+          0
+        ],
+        "field": 3,
+        "before": 0,
+        "after": 1
+      },
+      "rejection": "Native transition mismatch at custom-p8-h3 row 0 input 0"
+    }
+  ],
+  "scope": "seven complete native domains; finite FP32 witnesses; no speed, energy or network-quality claim",
+  "verification_wall_seconds": {
+    "tests": 0.16,
+    "producer": 1.59,
+    "auditor": 1.09
+  },
+  "peak_rss_kib": 44676,
+  "local_numerical_execution": false
+}
