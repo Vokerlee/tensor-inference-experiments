@@ -1,0 +1,98 @@
+name: Source resolution and precision order
+run-name: Source resolution at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/source-resolution-order-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-resolution-order
+  cancel-in-progress: false
+
+jobs:
+  source-resolution-order:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the three frozen source files only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/source-resolution-order.yml
+            /scripts/probe_source_resolution_order.py
+            /scripts/audit_source_resolution_order.py
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Record all finite source precision-order contrasts
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/probe_source_resolution_order.py \
+            --output results/source-resolution-order \
+            --protocol-sha256 4640dd2226a675836d8539748b9d8a338c7d113695747c8fc14c3f12117fe9a9
+
+      - name: Independently verify direct products and six corruptions
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/audit_source_resolution_order.py \
+            results/source-resolution-order \
+            --protocol-sha256 4640dd2226a675836d8539748b9d8a338c7d113695747c8fc14c3f12117fe9a9
+
+      - name: Preserve complete first-run evidence before compressed-size assertions
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum .github/workflows/source-resolution-order.yml \
+            scripts/probe_source_resolution_order.py \
+            scripts/audit_source_resolution_order.py
+          if [[ -d results/source-resolution-order ]]; then
+            python - <<'PYTHON'
+          import base64
+          from hashlib import sha256
+          import io
+          import json
+          from pathlib import Path
+          import zipfile
+
+          directory = Path('results/source-resolution-order')
+          paths = sorted(path for path in directory.rglob('*') if path.is_file())
+          assert paths and not any(path.is_symlink() for path in paths)
+          assert sum(path.stat().st_size for path in paths) <= 8 * 1024**2
+          buffer = io.BytesIO()
+          with zipfile.ZipFile(buffer, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
+              for path in paths:
+                  entry = zipfile.ZipInfo(path.relative_to(directory).as_posix(), (2026, 12, 15, 0, 0, 0))
+                  entry.compress_type = zipfile.ZIP_DEFLATED
+                  entry.external_attr = 0o100644 << 16
+                  archive.writestr(entry, path.read_bytes())
+          data = buffer.getvalue()
+          print('BEGIN_RESEARCH_CAPSULE')
+          print(json.dumps({'bytes': len(data), 'sha256': sha256(data).hexdigest(), 'members': len(paths)}))
+          encoded = base64.b64encode(data).decode('ascii')
+          for start in range(0, len(encoded), 4096):
+              print(encoded[start:start + 4096])
+          print('END_RESEARCH_CAPSULE')
+          assert len(data) <= 2 * 1024**2, 'frozen compressed capsule limit'
+          PYTHON
+          fi
