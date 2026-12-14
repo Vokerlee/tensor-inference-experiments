@@ -1,0 +1,1074 @@
+{
+  "kind": "hosted evidence preservation/provenance metadata only; no local numerical audit",
+  "source_commit": "52695eeb1f75649427b5655c2b02977ed4101ccb",
+  "source_files_sha256": {
+    "scripts/probe_precision_feasibility_cube.py": "7419261c40f535187e8eac1d820828b794322e6ada28032cb698102378bf31fa",
+    "scripts/audit_precision_feasibility_cube.py": "1b701a01dd771ee1b60d9a08f4c83c45afa3a05612b51f3243942be6094582f6",
+    ".github/workflows/precision-feasibility-cube.yml": "f8bd6d93d128a97d02ee660350c0ffafe817643e867573a4a4c6105b4db6ab23"
+  },
+  "protocol_sha256": "164194d911af1697aa4274289fb48e57c4c81940b99826398e9d53097f94c309",
+  "source_freeze_sha256": "5d83ef19b221aa2327e089556792585b57be9b7742987d3415251ea0cbdeac76",
+  "run_id": 49415767971,
+  "job_id": 152102760509,
+  "run_attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49415767971",
+  "run_conclusion": "success",
+  "capsule": {
+    "bytes": 108988,
+    "sha256": "ce0053aa6b0a70b2bd539a04396f4424739340ccc9cf0852f2a387c51c4426d7",
+    "members": 5
+  },
+  "members": {
+    "audit.json": {
+      "bytes": 162,
+      "sha256": "ce1fbe40de75cee20710ef72034f92df491088d854b583c8e91f14d3bbb85eef"
+    },
+    "configurations.jsonl": {
+      "bytes": 5259270,
+      "sha256": "8905a5d8727797efee0c50cae9a17d7cf4ba6d2898c611b4edede200fb219bf9"
+    },
+    "faults.json": {
+      "bytes": 1606092,
+      "sha256": "f98099e8594019751a846139fe97db8bc039ce9e0633212ef510f52d9e66dbbf"
+    },
+    "producer.json": {
+      "bytes": 143,
+      "sha256": "34ff05ca43ea4758cf124fd1022f7fd9407d5899dffd528027c0c3836fb1cae0"
+    },
+    "provenance.json": {
+      "bytes": 608,
+      "sha256": "6d7ed0474144cf475f0162b17f5694a2f04b3a025a80f3a5f9b85d9a0ed9d21c"
+    }
+  },
+  "log_sha256": "d05f3786a92f99fec7d5a3a48509a14a4cc4db558327189fa983b9030c11609a",
+  "hosted_audit": {
+    "compatibility_subfamilies": 134,
+    "configurations": 7,
+    "fault_rejections": 8,
+    "patterns": 134,
+    "profiles": 1600,
+    "query_pairs": 666,
+    "query_witnesses": 24,
+    "status": "passed"
+  },
+  "recorded_producer_summary": {
+    "compatibility_subfamilies": 134,
+    "configurations": 7,
+    "patterns": 134,
+    "profiles": 1600,
+    "query_pairs": 666,
+    "query_witnesses": 24,
+    "status": "recorded"
+  },
+  "recorded_example_metadata": [
+    {
+      "configuration": 0,
+      "precisions": [
+        2
+      ],
+      "K": 128,
+      "N": 128,
+      "case_id": 1,
+      "recorded_reference": [
+        -1,
+        4
+      ],
+      "recorded_retained": 1,
+      "recorded_late": [
+        1
+      ],
+      "recorded_profiles": [
+        {
+          "rule": "rne",
+          "precision": 2,
+          "signed_error": [
+            1,
+            4
+          ],
+          "receiving_sse": [
+            8,
+            1
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 8,
+          "signed_error": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "first_output_flag": 0
+        },
+        {
+          "rule": "trunc",
+          "precision": 2,
+          "signed_error": [
+            1,
+            4
+          ],
+          "receiving_sse": [
+            8,
+            1
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 8,
+          "signed_error": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "first_output_flag": 0
+        }
+      ]
+    },
+    {
+      "configuration": 1,
+      "precisions": [
+        2,
+        3
+      ],
+      "K": 128,
+      "N": 128,
+      "case_id": 3,
+      "recorded_reference": [
+        -1,
+        8
+      ],
+      "recorded_retained": 2,
+      "recorded_late": [
+        1,
+        1
+      ],
+      "recorded_profiles": [
+        {
+          "rule": "rne",
+          "precision": 2,
+          "signed_error": [
+            1,
+            8
+          ],
+          "receiving_sse": [
+            2,
+            1
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 3,
+          "signed_error": [
+            1,
+            8
+          ],
+          "receiving_sse": [
+            2,
+            1
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 8,
+          "signed_error": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "first_output_flag": 0
+        },
+        {
+          "rule": "trunc",
+          "precision": 2,
+          "signed_error": [
+            1,
+            8
+          ],
+          "receiving_sse": [
+            2,
+            1
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 3,
+          "signed_error": [
+            1,
+            8
+          ],
+          "receiving_sse": [
+            2,
+            1
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 8,
+          "signed_error": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "first_output_flag": 0
+        }
+      ]
+    },
+    {
+      "configuration": 2,
+      "precisions": [
+        2,
+        3,
+        4
+      ],
+      "K": 128,
+      "N": 128,
+      "case_id": 7,
+      "recorded_reference": [
+        -1,
+        16
+      ],
+      "recorded_retained": 4,
+      "recorded_late": [
+        1,
+        1,
+        1
+      ],
+      "recorded_profiles": [
+        {
+          "rule": "rne",
+          "precision": 2,
+          "signed_error": [
+            1,
+            16
+          ],
+          "receiving_sse": [
+            1,
+            2
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 3,
+          "signed_error": [
+            1,
+            16
+          ],
+          "receiving_sse": [
+            1,
+            2
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 4,
+          "signed_error": [
+            1,
+            16
+          ],
+          "receiving_sse": [
+            1,
+            2
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 8,
+          "signed_error": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "first_output_flag": 0
+        },
+        {
+          "rule": "trunc",
+          "precision": 2,
+          "signed_error": [
+            1,
+            16
+          ],
+          "receiving_sse": [
+            1,
+            2
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 3,
+          "signed_error": [
+            1,
+            16
+          ],
+          "receiving_sse": [
+            1,
+            2
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 4,
+          "signed_error": [
+            1,
+            16
+          ],
+          "receiving_sse": [
+            1,
+            2
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 8,
+          "signed_error": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "first_output_flag": 0
+        }
+      ]
+    },
+    {
+      "configuration": 3,
+      "precisions": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "K": 128,
+      "N": 128,
+      "case_id": 15,
+      "recorded_reference": [
+        -1,
+        32
+      ],
+      "recorded_retained": 8,
+      "recorded_late": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "recorded_profiles": [
+        {
+          "rule": "rne",
+          "precision": 2,
+          "signed_error": [
+            1,
+            32
+          ],
+          "receiving_sse": [
+            1,
+            8
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 3,
+          "signed_error": [
+            1,
+            32
+          ],
+          "receiving_sse": [
+            1,
+            8
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 4,
+          "signed_error": [
+            1,
+            32
+          ],
+          "receiving_sse": [
+            1,
+            8
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 5,
+          "signed_error": [
+            1,
+            32
+          ],
+          "receiving_sse": [
+            1,
+            8
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 8,
+          "signed_error": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "first_output_flag": 0
+        },
+        {
+          "rule": "trunc",
+          "precision": 2,
+          "signed_error": [
+            1,
+            32
+          ],
+          "receiving_sse": [
+            1,
+            8
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 3,
+          "signed_error": [
+            1,
+            32
+          ],
+          "receiving_sse": [
+            1,
+            8
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 4,
+          "signed_error": [
+            1,
+            32
+          ],
+          "receiving_sse": [
+            1,
+            8
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 5,
+          "signed_error": [
+            1,
+            32
+          ],
+          "receiving_sse": [
+            1,
+            8
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 8,
+          "signed_error": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "first_output_flag": 0
+        }
+      ]
+    },
+    {
+      "configuration": 4,
+      "precisions": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "K": 128,
+      "N": 128,
+      "case_id": 31,
+      "recorded_reference": [
+        -1,
+        64
+      ],
+      "recorded_retained": 16,
+      "recorded_late": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recorded_profiles": [
+        {
+          "rule": "rne",
+          "precision": 2,
+          "signed_error": [
+            1,
+            64
+          ],
+          "receiving_sse": [
+            1,
+            32
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 3,
+          "signed_error": [
+            1,
+            64
+          ],
+          "receiving_sse": [
+            1,
+            32
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 4,
+          "signed_error": [
+            1,
+            64
+          ],
+          "receiving_sse": [
+            1,
+            32
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 5,
+          "signed_error": [
+            1,
+            64
+          ],
+          "receiving_sse": [
+            1,
+            32
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 6,
+          "signed_error": [
+            1,
+            64
+          ],
+          "receiving_sse": [
+            1,
+            32
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 8,
+          "signed_error": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "first_output_flag": 0
+        },
+        {
+          "rule": "trunc",
+          "precision": 2,
+          "signed_error": [
+            1,
+            64
+          ],
+          "receiving_sse": [
+            1,
+            32
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 3,
+          "signed_error": [
+            1,
+            64
+          ],
+          "receiving_sse": [
+            1,
+            32
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 4,
+          "signed_error": [
+            1,
+            64
+          ],
+          "receiving_sse": [
+            1,
+            32
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 5,
+          "signed_error": [
+            1,
+            64
+          ],
+          "receiving_sse": [
+            1,
+            32
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 6,
+          "signed_error": [
+            1,
+            64
+          ],
+          "receiving_sse": [
+            1,
+            32
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 8,
+          "signed_error": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "first_output_flag": 0
+        }
+      ]
+    },
+    {
+      "configuration": 5,
+      "precisions": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "K": 128,
+      "N": 128,
+      "case_id": 63,
+      "recorded_reference": [
+        -1,
+        128
+      ],
+      "recorded_retained": 32,
+      "recorded_late": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recorded_profiles": [
+        {
+          "rule": "rne",
+          "precision": 2,
+          "signed_error": [
+            1,
+            128
+          ],
+          "receiving_sse": [
+            1,
+            128
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 3,
+          "signed_error": [
+            1,
+            128
+          ],
+          "receiving_sse": [
+            1,
+            128
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 4,
+          "signed_error": [
+            1,
+            128
+          ],
+          "receiving_sse": [
+            1,
+            128
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 5,
+          "signed_error": [
+            1,
+            128
+          ],
+          "receiving_sse": [
+            1,
+            128
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 6,
+          "signed_error": [
+            1,
+            128
+          ],
+          "receiving_sse": [
+            1,
+            128
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 7,
+          "signed_error": [
+            1,
+            128
+          ],
+          "receiving_sse": [
+            1,
+            128
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 8,
+          "signed_error": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "first_output_flag": 0
+        },
+        {
+          "rule": "trunc",
+          "precision": 2,
+          "signed_error": [
+            1,
+            128
+          ],
+          "receiving_sse": [
+            1,
+            128
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 3,
+          "signed_error": [
+            1,
+            128
+          ],
+          "receiving_sse": [
+            1,
+            128
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 4,
+          "signed_error": [
+            1,
+            128
+          ],
+          "receiving_sse": [
+            1,
+            128
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 5,
+          "signed_error": [
+            1,
+            128
+          ],
+          "receiving_sse": [
+            1,
+            128
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 6,
+          "signed_error": [
+            1,
+            128
+          ],
+          "receiving_sse": [
+            1,
+            128
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 7,
+          "signed_error": [
+            1,
+            128
+          ],
+          "receiving_sse": [
+            1,
+            128
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 8,
+          "signed_error": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "first_output_flag": 0
+        }
+      ]
+    },
+    {
+      "configuration": 6,
+      "precisions": [
+        3,
+        4,
+        5
+      ],
+      "K": 128,
+      "N": 128,
+      "case_id": 5,
+      "recorded_reference": [
+        -1,
+        32
+      ],
+      "recorded_retained": 5,
+      "recorded_late": [
+        1,
+        0,
+        1
+      ],
+      "recorded_profiles": [
+        {
+          "rule": "rne",
+          "precision": 3,
+          "signed_error": [
+            1,
+            32
+          ],
+          "receiving_sse": [
+            1,
+            8
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 4,
+          "signed_error": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "first_output_flag": 0
+        },
+        {
+          "rule": "rne",
+          "precision": 5,
+          "signed_error": [
+            1,
+            32
+          ],
+          "receiving_sse": [
+            1,
+            8
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "rne",
+          "precision": 8,
+          "signed_error": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "first_output_flag": 0
+        },
+        {
+          "rule": "trunc",
+          "precision": 3,
+          "signed_error": [
+            1,
+            32
+          ],
+          "receiving_sse": [
+            1,
+            8
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 4,
+          "signed_error": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "first_output_flag": 0
+        },
+        {
+          "rule": "trunc",
+          "precision": 5,
+          "signed_error": [
+            1,
+            32
+          ],
+          "receiving_sse": [
+            1,
+            8
+          ],
+          "first_output_flag": 1
+        },
+        {
+          "rule": "trunc",
+          "precision": 8,
+          "signed_error": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "first_output_flag": 0
+        }
+      ]
+    }
+  ],
+  "recorded_faults": [
+    {
+      "id": "missing_pattern",
+      "rejection": "complete pattern coverage"
+    },
+    {
+      "id": "fixed_weight",
+      "rejection": "fixed receiver"
+    },
+    {
+      "id": "source_histogram",
+      "rejection": "canonical source/histogram"
+    },
+    {
+      "id": "coarsest_code",
+      "rejection": "quantized words/coarsest code"
+    },
+    {
+      "id": "truncation_output",
+      "rejection": "candidate arithmetic/FP32 traces"
+    },
+    {
+      "id": "late_code",
+      "rejection": "early/late query answers"
+    },
+    {
+      "id": "compatibility_intersection",
+      "rejection": "complete compatibility subfamilies"
+    },
+    {
+      "id": "reference_fp32_trace",
+      "rejection": "reference/FP32 traces"
+    }
+  ],
+  "local_numerical_execution": false,
+  "scope": "complete finite precision-pattern construction, BF16/FP32 traces, query states and joint compatibility; general expressivity/counting/any-order proofs remain HAND; not native target arithmetic, timing, energy, neural quality, priority or general proof"
+}
