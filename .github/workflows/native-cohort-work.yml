@@ -1,0 +1,103 @@
+name: Native BF16 FP8 source-count certificates
+run-name: Native cohort certificates at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/native-cohort-work-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-cohort-work
+  cancel-in-progress: false
+
+jobs:
+  native-cohort-work:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out ten required source files only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/native-cohort-work.yml
+            /scripts/native_cohort_work.py
+            /scripts/native_cohort_arithmetic.py
+            /scripts/audit_cohort_native.py
+            /scripts/audit_cohort_graph.py
+            /scripts/probe_native_cohort_work.py
+            /scripts/audit_native_cohort_work.py
+            /scripts/finite_window_feeder.py
+            /scripts/research_log_capsule.py
+            /tests/test_native_cohort_work.py
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check numerical boundaries and malformed source certificates
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_native_cohort_work.py -v
+
+      - name: Preserve full source cubes and native output vectors
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/probe_native_cohort_work.py \
+            --output results/native-cohort-work \
+            --protocol-sha256 a1c66d3ea758c275d112dc42569921681cc870afc01ed9ada9d12e90aed4abdb
+
+      - name: Independently audit arithmetic, geometry and false claims
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/audit_native_cohort_work.py \
+            results/native-cohort-work \
+            --protocol-sha256 a1c66d3ea758c275d112dc42569921681cc870afc01ed9ada9d12e90aed4abdb
+
+      - name: Retain complete evidence and first failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum .github/workflows/native-cohort-work.yml \
+            scripts/native_cohort_work.py scripts/native_cohort_arithmetic.py \
+            scripts/audit_cohort_native.py scripts/audit_cohort_graph.py \
+            scripts/probe_native_cohort_work.py scripts/audit_native_cohort_work.py \
+            scripts/finite_window_feeder.py scripts/research_log_capsule.py \
+            tests/test_native_cohort_work.py
+          if [[ -d results/native-cohort-work ]]; then
+            python - <<'PY'
+          import contextlib
+          import io
+          import json
+          from pathlib import Path
+          from research_log_capsule import emit
+
+          buffer = io.StringIO()
+          with contextlib.redirect_stdout(buffer):
+              emit(Path('results/native-cohort-work'))
+          result = buffer.getvalue()
+          print(result, end='')
+          metadata = json.loads(result.splitlines()[1])
+          assert metadata['bytes'] <= 1024**2, 'frozen compressed capsule limit'
+          PY
+          fi
