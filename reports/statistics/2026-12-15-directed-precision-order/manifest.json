@@ -1,0 +1,329 @@
+{
+  "kind": "hosted evidence preservation/provenance metadata only; no local numerical audit",
+  "source_commit": "e3ee6bf2c38f17399e50d273fbc7f57d60221096",
+  "source_files_sha256": {
+    "scripts/probe_directed_precision_order.py": "4273569e05682763175277279c275bb6477965af7053c948050958b6c987639c",
+    "scripts/audit_directed_precision_order.py": "d98303e3ef9b49a0342b35a9fbd39f0274010948411c80ea55798ba825ba37bc",
+    ".github/workflows/directed-precision-order.yml": "123a2d21d210917a2d188ba6f51513f9d5913fb8a1a9035214b87a0d4365090b"
+  },
+  "protocol_sha256": "569af27bbe963932ad878b42a329f2afa42bb8f226e81fbebfd4c1e25221019b",
+  "source_freeze_sha256": "52875915bc2739d1977dfabd1eb750b762f72b41f547773374ab1d24dac46942",
+  "run_id": 49423635471,
+  "job_id": 152130194835,
+  "run_attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49423635471",
+  "run_conclusion": "success",
+  "capsule": {
+    "bytes": 187140,
+    "sha256": "ef0a4a5d61ce4b433687f20b75210c9946fd83a4a37c9cd09ff30dbbf991accc",
+    "members": 9
+  },
+  "members": {
+    "audit.json": {
+      "bytes": 252,
+      "sha256": "b18d2b2d494cfe33a3bfd176fc780d01e7cbfecdcd07bf28bfc402fb7b26cff9"
+    },
+    "faults.json": {
+      "bytes": 591013,
+      "sha256": "cad6bf3b22fecbcb8a4610de56367bae44f462ddb80979e9f774234001e33df3"
+    },
+    "near-certificates.json": {
+      "bytes": 19149,
+      "sha256": "7b85a3480c19722efadd718b3b5b6012584220b2c14e74aba4146161dea99323"
+    },
+    "near-isometry.json": {
+      "bytes": 192541,
+      "sha256": "3abe9486d1debee4d68f5eb8a21b928ca6467c0994794d014846190ccf75ae21"
+    },
+    "pairs.jsonl": {
+      "bytes": 155292,
+      "sha256": "6b3ff5b4fbd1948b0f31e18c2aad9646566a7688eaa2a52e2df194fc656faba5"
+    },
+    "producer.json": {
+      "bytes": 126,
+      "sha256": "a4374698e795f2d554d73f79d593a7e8a6046b939db78dd7d75a682846d747a7"
+    },
+    "provenance.json": {
+      "bytes": 604,
+      "sha256": "b26292f8bf8f9ed8e3f3b625c2f810e8db1d4146e63d7cd783c0fdf14a482584"
+    },
+    "sign-certificates.json": {
+      "bytes": 1313,
+      "sha256": "5656f09610a7491689c59a21de2863e0c101c02aa5db1859d6893113d351ee40"
+    },
+    "small.jsonl": {
+      "bytes": 3165480,
+      "sha256": "4457497d90b5aae5c5cf80772cae01b9b8d438c6e2a0ef2cf653fbb7a110b802"
+    }
+  },
+  "log_sha256": "7a399202fa3f867a7f3d62dfe5217c4b387bacf0057df1a8c32668e43bcfb39c",
+  "hosted_audit": {
+    "attainer_queries": 188,
+    "contrasts": 936896,
+    "failed_row_attainers": 94,
+    "fault_rejections": 9,
+    "near_cases": 4,
+    "near_dot_products": 2304,
+    "near_pairs": 10,
+    "near_profiles": 14,
+    "pair_cases": 31568,
+    "pair_rows": 35,
+    "sign_groups": 16,
+    "small_rows": 348,
+    "status": "passed"
+  },
+  "recorded_producer_summary": {
+    "contrasts": 936896,
+    "near_cases": 4,
+    "near_profiles": 14,
+    "pair_cases": 31568,
+    "pair_rows": 35,
+    "small_rows": 348,
+    "status": "recorded"
+  },
+  "recorded_example_metadata": [
+    {
+      "id": 173,
+      "b": 7,
+      "p": 5,
+      "q": 4,
+      "base": 8,
+      "matrix": [
+        [
+          5,
+          -4
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "margins": [
+        -20,
+        88
+      ],
+      "criterion": false,
+      "minimum": -80,
+      "counterexample_index": 259,
+      "attainers": [
+        {
+          "row": 0,
+          "source_units": [
+            68,
+            67
+          ],
+          "coarser": [
+            {
+              "q": 2,
+              "contrast": -80
+            },
+            {
+              "q": 3,
+              "contrast": -80
+            },
+            {
+              "q": 4,
+              "contrast": -80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 174,
+      "b": 7,
+      "p": 5,
+      "q": 4,
+      "base": 9,
+      "matrix": [
+        [
+          6,
+          -4
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "margins": [
+        0,
+        64
+      ],
+      "criterion": true,
+      "minimum": 0,
+      "counterexample_index": null,
+      "attainers": []
+    },
+    {
+      "id": 175,
+      "b": 7,
+      "p": 5,
+      "q": 4,
+      "base": 10,
+      "matrix": [
+        [
+          7,
+          -4
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "margins": [
+        28,
+        40
+      ],
+      "criterion": true,
+      "minimum": 0,
+      "counterexample_index": null,
+      "attainers": []
+    }
+  ],
+  "recorded_near_metadata": {
+    "condition_upper": [
+      21,
+      19
+    ],
+    "perturbation_upper": [
+      1599,
+      32768
+    ],
+    "recorded_cases": [
+      {
+        "p": 3,
+        "reference_norm_units": 13762729257974012,
+        "profiles": [
+          {
+            "precision": 2,
+            "source_sse_units": 123071,
+            "receiving_sse_units": 523165030888700
+          },
+          {
+            "precision": 3,
+            "source_sse_units": 122047,
+            "receiving_sse_units": 527221232153852
+          }
+        ]
+      },
+      {
+        "p": 4,
+        "reference_norm_units": 11132237604471932,
+        "profiles": [
+          {
+            "precision": 2,
+            "source_sse_units": 28831,
+            "receiving_sse_units": 122493091938428
+          },
+          {
+            "precision": 3,
+            "source_sse_units": 28831,
+            "receiving_sse_units": 122493091938428
+          },
+          {
+            "precision": 4,
+            "source_sse_units": 28575,
+            "receiving_sse_units": 123438894104700
+          }
+        ]
+      },
+      {
+        "p": 5,
+        "reference_norm_units": 9921514576840508,
+        "profiles": [
+          {
+            "precision": 2,
+            "source_sse_units": 6287,
+            "receiving_sse_units": 26679921582908
+          },
+          {
+            "precision": 3,
+            "source_sse_units": 6287,
+            "receiving_sse_units": 26679921582908
+          },
+          {
+            "precision": 4,
+            "source_sse_units": 6287,
+            "receiving_sse_units": 26679921582908
+          },
+          {
+            "precision": 5,
+            "source_sse_units": 6223,
+            "receiving_sse_units": 26882248049468
+          }
+        ]
+      },
+      {
+        "p": 6,
+        "reference_norm_units": 9342283762804700,
+        "profiles": [
+          {
+            "precision": 2,
+            "source_sse_units": 1159,
+            "receiving_sse_units": 4904036185052
+          },
+          {
+            "precision": 3,
+            "source_sse_units": 1159,
+            "receiving_sse_units": 4904036185052
+          },
+          {
+            "precision": 4,
+            "source_sse_units": 1159,
+            "receiving_sse_units": 4904036185052
+          },
+          {
+            "precision": 5,
+            "source_sse_units": 1159,
+            "receiving_sse_units": 4904036185052
+          },
+          {
+            "precision": 6,
+            "source_sse_units": 1143,
+            "receiving_sse_units": 4937555764188
+          }
+        ]
+      }
+    ]
+  },
+  "recorded_faults": [
+    {
+      "id": "missing_cartesian_case",
+      "rejection": "complete Cartesian contrasts"
+    },
+    {
+      "id": "wrong_coarse_gap",
+      "rejection": "finite parameter/coarser-gap domain"
+    },
+    {
+      "id": "gram_entry",
+      "rejection": "independent Gram entries"
+    },
+    {
+      "id": "boundary_prediction",
+      "rejection": "boundary prediction"
+    },
+    {
+      "id": "attaining_source",
+      "rejection": "attaining source"
+    },
+    {
+      "id": "missing_sign",
+      "rejection": "complete eight-sign family"
+    },
+    {
+      "id": "large_matrix_word",
+      "rejection": "fixed dense near-isometry matrix"
+    },
+    {
+      "id": "large_output_word",
+      "rejection": "full forward/reverse FP32 trace"
+    },
+    {
+      "id": "exactness_certificate",
+      "rejection": "complete any-order accumulation certificate"
+    }
+  ],
+  "local_numerical_execution": false,
+  "scope": "complete finite directed-precision contrasts, signs, integer pair lemma and near-isometric BF16/FP32 witnesses; general criterion/conditioning/any-order proofs remain HAND; not native target arithmetic, timing, energy, neural quality, priority or general proof"
+}
