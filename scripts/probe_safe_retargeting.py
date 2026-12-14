@@ -127,8 +127,9 @@ def record(row):
                                       payloads=payloads, errors=errors))
     rejected = set()
     for book in (E4, E5):
-        lower = max(covering(g.header.maximum, book) for g in groups)
-        rejected.add((book.name, lower-1))
+        lower = [covering(g.header.maximum, book) for g in groups if g.header.maximum]
+        if lower:
+            rejected.add((book.name, max(lower)-1))
         upper = [g.header.failure-1-book.quantum for g in groups
                  if g.header.failure is not None]
         if upper:
