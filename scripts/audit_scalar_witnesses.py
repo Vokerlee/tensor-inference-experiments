@@ -200,6 +200,8 @@ def check_views(rows, native, *, stream=None):
                 upper = observations['new'][1]-1-PARAMETERS[fmt][1]
                 scales.update((upper, upper+1))
             options.update((fmt, a) for a in scales)
+        if row['id'].startswith('range_') and row['id'].endswith(':odd'):
+            options.add((E4, -140))
         assert [(q['format'], q['scale']) for q in row['queries']] == sorted(options)
         answers = []
         for query in row['queries']:

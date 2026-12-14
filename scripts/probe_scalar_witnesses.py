@@ -132,6 +132,8 @@ def view_record(identifier, names, coordinates, states, old_states, originals):
             upper = header.failure-1-book.quantum
             scales.update((upper, upper+1))
         options.update((book.name, a) for a in scales)
+    if identifier.startswith('range_') and identifier.endswith(':odd'):
+        options.add((E4.name, -140))
     queries = []
     for name, scale in sorted(options):
         new = outcome(groups, coordinates, name, scale, epsilon, source_values)
