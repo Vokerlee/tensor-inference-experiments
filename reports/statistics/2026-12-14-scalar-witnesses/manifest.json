@@ -1,0 +1,108 @@
+{
+  "source_revision": "2a7412ad12a1840b4c076517086f85fead410529",
+  "source_tag": "research/scalar-witness-source-20261214",
+  "run_id": 49206861403,
+  "job_id": 151377177333,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 209735,
+    "sha256": "e050f80f3e9bf688ad1ad93cd56c39e67029a9264ebe4c03bfa261008cdd3740",
+    "members": 8
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 387,
+      "sha256": "9310a6e7743640cf61f8ff955d9ee512aa2888040a8b6a1523659e05e1355d95"
+    },
+    "controls.json": {
+      "bytes": 219,
+      "sha256": "f4abf69379875a6d0da25bc071505f29a3c7c662bfcc2db171f03a52198fd19a"
+    },
+    "native.json": {
+      "bytes": 243468,
+      "sha256": "de945d2817cbca216e42a9ecb4e0729451c3f2484fee8e38bfba0c256cc70b5d"
+    },
+    "report.json": {
+      "bytes": 1309,
+      "sha256": "fac2f0a5f8085219c108515e0327db3520eb0a2644148c769c29a8d976f3d629"
+    },
+    "scalar-oracle.jsonl": {
+      "bytes": 451803,
+      "sha256": "7dc0fd627b097e09290cf15c08ad2dc9e9284ddbe0db7384a4d78f8a288c7bad"
+    },
+    "scalars.jsonl": {
+      "bytes": 667959,
+      "sha256": "66144c4dddc6da241ecc6b7a33d89411f5c7111992f88a04a4d2d53730bc1a39"
+    },
+    "view-oracle.jsonl": {
+      "bytes": 1073665,
+      "sha256": "215de3ebc3c8717a08a4fa77ee8950b6c8ce01339ac9ccbcbce85286aacd763a"
+    },
+    "views.jsonl": {
+      "bytes": 1137874,
+      "sha256": "799819ba2e027aa67b09393503142690aa96667d9795167783da429c2153a4db"
+    }
+  },
+  "source_files": {
+    "scripts/scalar_witnesses.py": "aebe0a0a4da6951782a9459bd65ac636255c155730ac04a4aed46b766102b86c",
+    "scripts/probe_scalar_witnesses.py": "5fac72d47ceb5cc321700cdacb476b8b4185c66b941432435e5a6fd55fefe1f4",
+    "scripts/audit_scalar_witnesses.py": "82acc0d965abcb4f9a6fabb097c44b352f47dbf27b7858a10e43a14a52d08fd2",
+    "tests/test_scalar_witnesses.py": "b6a62c299df44daf60ffcaa4a2c1a16afbcb2c06a9f6a3cb6eef52a90043b4a8",
+    ".github/workflows/scalar-witnesses.yml": "c512676c42746ba9618fd9e6c08cc6478018e183812208605830ce6db8fa84b7",
+    "scripts/safe_retargeting.py": "38ecfa47631f84fe443b7abe3b1767ee859c7a6bd6c06939d8b98363f3881ddc",
+    "scripts/floating_observations.py": "b33402145a732bbc6be9856cc8d5d16a348ad331aab8bce0cb4df317ff171fe1",
+    "scripts/audit_floating_observations.py": "da3875824d6210b18fe782c535294a83ede9b6f3e60e100e3cbf85c584d865e4",
+    "scripts/audit_safe_retargeting.py": "0a5087054bca7a1d4fac25a6823eca01f6122a385214d5b4e5e8e7e8532c8889",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+  },
+  "log_raw_bytes": 344443,
+  "log_raw_sha256": "5f52201963309d5c42c3e35e2da80f3ffb7a0f1bcb478e434c9bf98243188095",
+  "local_numerical_execution": false,
+  "independent_audit": {
+    "status": "passed",
+    "scalar_rows": 16384,
+    "native_fixtures": 20,
+    "encoded_parents": 19,
+    "initial_refusals": 1,
+    "profiles": 96,
+    "queries": 1106,
+    "new_admissions": 564,
+    "old_admissions": 544,
+    "corruptions_rejected": [
+      "scalar_value",
+      "scalar_precision",
+      "scalar_failure",
+      "parent_payload",
+      "missing_view",
+      "target_output"
+    ],
+    "mathematical_proofs_machine_checked": false,
+    "native_device_or_task_quality_tested": false
+  },
+  "frozen_protocol_sha256": "3b0aa45cb7af5ad8d93d321a6d9433cef3b5c5c8ec0bf2e050ca515291f03b04",
+  "resources": [
+    "User time (seconds): 0.22",
+    "System time (seconds): 0.03",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.77",
+    "Maximum resident set size (kbytes): 27768",
+    "User time (seconds): 1.80",
+    "System time (seconds): 0.05",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.86",
+    "Maximum resident set size (kbytes): 24488",
+    "User time (seconds): 7.29",
+    "System time (seconds): 0.06",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.35",
+    "Maximum resident set size (kbytes): 56080"
+  ],
+  "files": {
+    "evidence.zip": {
+      "bytes": 209735,
+      "sha256": "e050f80f3e9bf688ad1ad93cd56c39e67029a9264ebe4c03bfa261008cdd3740"
+    },
+    "hosted.log.gz": {
+      "bytes": 198417,
+      "sha256": "2cfa7ddb8920179489099e34f9260a365ac6a9139d740c419ade9c532684c70d"
+    }
+  }
+}
