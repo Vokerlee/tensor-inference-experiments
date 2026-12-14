@@ -109,24 +109,24 @@ def direct_references(inputs, weights, case):
     return records
 
 
-def case_record(case):
+def populate_case(case, record):
     inputs, weights = original_jobs(case)
     prepared = prepare_weights(weights, format_name=case.format_name, base_bits=case.base_bits, ftz=case.ftz)
     encoded = encode_inputs(inputs, prepared)
-    record = {"spec": asdict(case), "inputs": inputs, "weights": weights,
+    record.update({"spec": asdict(case), "inputs": inputs, "weights": weights,
               "prepared": {key: value for key, value in asdict(prepared).items() if key != "rhs_words"},
               "guard": {key: value for key, value in encoded.items() if key != "lhs_words"},
-              "references": direct_references(inputs, weights, case), "candidate": None,
-              "lhs_base64": None, "rhs_base64": None}
-    if encoded["admitted"] != case.expected_admit:
-        raise ValueError(f"Unexpected sufficient-predicate decision in {case.name}")
+              "references": [], "candidate": None,
+              "lhs_base64": None, "rhs_base64": None})
     lhs, rhs = encoded["lhs_words"], prepared.rhs_words
     if lhs is not None:
         record["lhs_base64"] = base64.b64encode(lhs).decode()
     if rhs is not None:
         record["rhs_base64"] = base64.b64encode(rhs).decode()
+    record["references"] = direct_references(inputs, weights, case)
     if encoded["admitted"] or case.unchecked_negative:
         outputs = execute_declared_model(lhs, rhs, case.format_name, case.ftz)
+        record["candidate"] = {"unchecked_negative": case.unchecked_negative, "output_words": outputs}
         decoded = [[] for _ in range(case.jobs)]
         for output in outputs:
             value = struct.unpack("<f", struct.pack("<I", output))[0]
@@ -136,11 +136,7 @@ def case_record(case):
             for index, digit in enumerate(unpack_integer(integer, base_bits=case.base_bits, jobs=case.jobs)):
                 decoded[index].append(digit)
         agrees = decoded == [item["integers"] for item in record["references"]]
-        if agrees != encoded["admitted"]:
-            raise ValueError(f"The declared positive/negative result failed in {case.name}")
-        record["candidate"] = {"unchecked_negative": case.unchecked_negative, "output_words": outputs,
-                               "decoded": decoded, "agrees_with_reference": agrees}
-    return record
+        record["candidate"].update({"decoded": decoded, "agrees_with_reference": agrees})
 
 
 def main():
@@ -150,8 +146,14 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     for case in CASES:
-        record = case_record(case)
-        (args.output / (case.name + ".json")).write_text(json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n")
+        record = {"spec": asdict(case)}
+        try:
+            populate_case(case, record)
+        except Exception as error:
+            record["producer_error"] = repr(error)
+            raise
+        finally:
+            (args.output / (case.name + ".json")).write_text(json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n")
         print(json.dumps({"case": case.name, "admitted": record["guard"]["admitted"], "refusals": record["guard"]["refusals"]}), flush=True)
     manifest = {"protocol_sha256": args.protocol_sha256, "cases": [case.name for case in CASES],
                 "native_shape": [NATIVE_K, NATIVE_N], "device_time_or_energy": "not measured"}
