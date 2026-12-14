@@ -47,7 +47,6 @@ def _book(name):
     return tuple(rows)
 
 
-@lru_cache(maxsize=8192)
 def nearest_word(value: Fraction, name: str, scale: int) -> int:
     normalized = value / power(scale)
     return min(_book(name), key=lambda row: (
@@ -100,8 +99,11 @@ def encode(values, epsilon: Fraction, *, source_id: str, epoch: int = 0,
     name, scale = _selection(header)
     if storage_menu is not None and scale not in storage_menu.get(name, ()):
         raise Refused("the prescribed common coarsest grid is unavailable")
-    payload = (bytes(len(values)) if header.maximum <= epsilon else
-               bytes(nearest_word(value, name, scale) for value in values))
+    if header.maximum <= epsilon:
+        payload = bytes(len(values))
+    else:
+        local_codes = {value: nearest_word(value, name, scale) for value in set(values)}
+        payload = bytes(local_codes[value] for value in values)
     return StoredGroup(source_id, epoch, header, name, scale, payload)
 
 
