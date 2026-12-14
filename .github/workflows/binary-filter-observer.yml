@@ -1,0 +1,98 @@
+name: Source-restricted native filter observer
+run-name: Binary filter observer at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/binary-filter-observer-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: binary-filter-observer
+  cancel-in-progress: false
+
+jobs:
+  binary-filter-observer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out seven required source files only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/binary-filter-observer.yml
+            /scripts/binary_filter_observer.py
+            /scripts/filter_fraction_reference.py
+            /scripts/probe_binary_filter_observer.py
+            /scripts/audit_binary_filter_observer.py
+            /scripts/research_log_capsule.py
+            /tests/test_binary_filter_observer.py
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check eight boundary and refusal contracts
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_binary_filter_observer.py -v
+
+      - name: Preserve complete graphs and same-input decision witnesses
+        run: |
+          ulimit -v 262144
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/probe_binary_filter_observer.py \
+            --output results/binary-filter-observer \
+            --protocol-sha256 4f5140757da91eeeaa2876fddd78a1cfb070f2cff9899664d12b60d439b757b8
+
+      - name: Independently replay native rounding and minimize full graphs
+        run: |
+          ulimit -v 262144
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/audit_binary_filter_observer.py \
+            results/binary-filter-observer \
+            --protocol-sha256 4f5140757da91eeeaa2876fddd78a1cfb070f2cff9899664d12b60d439b757b8
+
+      - name: Retain complete evidence and first failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum .github/workflows/binary-filter-observer.yml \
+            scripts/binary_filter_observer.py scripts/filter_fraction_reference.py \
+            scripts/probe_binary_filter_observer.py scripts/audit_binary_filter_observer.py \
+            scripts/research_log_capsule.py tests/test_binary_filter_observer.py
+          if [[ -d results/binary-filter-observer ]]; then
+            python - <<'PY'
+          import contextlib
+          import io
+          import json
+          from pathlib import Path
+          from research_log_capsule import emit
+
+          buffer = io.StringIO()
+          with contextlib.redirect_stdout(buffer):
+              emit(Path('results/binary-filter-observer'))
+          result = buffer.getvalue()
+          print(result, end='')
+          metadata = json.loads(result.splitlines()[1])
+          assert metadata['bytes'] <= 1024**2, 'frozen compressed capsule limit'
+          PY
+          fi
