@@ -1,0 +1,639 @@
+{
+  "kind": "hosted evidence preservation/provenance metadata only; no local numerical audit",
+  "source_commit": "7ccc92d2f698bb7cb8cdda853ced6736f88f1482",
+  "source_files_sha256": {
+    "scripts/probe_source_scale_congruence.py": "a8bfe62c8d83e158f8458644f5bfe903846823b5548c3aad642ce885de483a83",
+    "scripts/audit_source_scale_congruence.py": "0173cc7f7dc0ab5bcc4a9a6db76b9ca04ef8b26bbb122aaddc07017167e93490",
+    ".github/workflows/source-scale-congruence.yml": "95e5240334eca9cf7358b3e26e79aab2b7d8c67660e831843b0e5d91d9ade335"
+  },
+  "protocol_sha256": "ad5083f6a6cc6c30d305381191689137203e5498b1d470d435879db54b21c5f6",
+  "source_freeze_sha256": "59204537cb6e2f7b16b29cc51fac553a021ed1c62f169c78c7db704ae2ad6b0c",
+  "run_id": 49410576532,
+  "job_id": 152084413945,
+  "run_attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49410576532",
+  "run_conclusion": "success",
+  "capsule": {
+    "bytes": 162036,
+    "sha256": "778538e45d9c218c408abe58ed095c7ac80f49149a9d70014253d3293219b81f",
+    "members": 7
+  },
+  "members": {
+    "audit.json": {
+      "bytes": 263,
+      "sha256": "bbb75c0855752d3c8fddc2c80b4b62ef972f12cb19370455e37772d32c6b7d9f"
+    },
+    "counterexample.json": {
+      "bytes": 147,
+      "sha256": "7df21ffa87c49c2ce023c98987015f6161154f629a27b4f1334edde1d7ed3952"
+    },
+    "faults.json": {
+      "bytes": 42914,
+      "sha256": "503e7586416217bb28bda7bcde1046a8bc3cc19807d1b66d0530c6d2c592741b"
+    },
+    "producer.json": {
+      "bytes": 244,
+      "sha256": "5a82f454f7e6ad7b820720deddf1f6e0295121f19841db04125c0852600d58f2"
+    },
+    "provenance.json": {
+      "bytes": 862,
+      "sha256": "c5a2e7ec0a6c05aec914aeda2a506217018bcfa65c54311ac960634a9c6360af"
+    },
+    "rows.jsonl": {
+      "bytes": 698876,
+      "sha256": "6b425ed3aac658cecef71947e0a192fc701b409d90baf4bcf25941ef0e122a3a"
+    },
+    "safe.json": {
+      "bytes": 16315,
+      "sha256": "15820ff9c45fae08db3c29003f7d22ce7773cc70824db94c251a4b655efcc792"
+    }
+  },
+  "log_sha256": "80feb8e6057cf0d4b421abcc30f937fe2f686d490ffb14eda70dec4dd246864a",
+  "hosted_audit": {
+    "choices": 56118,
+    "counterexamples": 1,
+    "even_denominator_mismatches": 11,
+    "fault_rejections": 8,
+    "phase_pairs": 45659,
+    "phase_states": 1137,
+    "receivers": 198,
+    "rows": 33,
+    "safe_choices": 2916,
+    "safe_families": 4,
+    "safe_sources": 36,
+    "sources": 15480,
+    "status": "passed",
+    "witnesses": 61
+  },
+  "recorded_producer_summary": {
+    "choices": 56118,
+    "counterexamples": 1,
+    "even_denominator_mismatches": 11,
+    "phase_pairs": 45659,
+    "phase_states": 1137,
+    "receivers": 198,
+    "rows": 33,
+    "safe_choices": 2916,
+    "safe_families": 4,
+    "safe_sources": 36,
+    "sources": 15480,
+    "status": "recorded",
+    "witnesses": 61
+  },
+  "recorded_example_metadata": [
+    {
+      "parameters": [
+        1,
+        1
+      ],
+      "recorded_dd_order_mismatches": [
+        {
+          "id": "violated",
+          "dd": false,
+          "order": true,
+          "margins": [
+            -1,
+            3
+          ],
+          "receiver": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        1,
+        2
+      ],
+      "recorded_dd_order_mismatches": [
+        {
+          "id": "violated",
+          "dd": false,
+          "order": true,
+          "margins": [
+            -1,
+            3
+          ],
+          "receiver": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        1,
+        3
+      ],
+      "recorded_dd_order_mismatches": [
+        {
+          "id": "violated",
+          "dd": false,
+          "order": true,
+          "margins": [
+            -1,
+            3
+          ],
+          "receiver": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        1,
+        4
+      ],
+      "recorded_dd_order_mismatches": [
+        {
+          "id": "violated",
+          "dd": false,
+          "order": true,
+          "margins": [
+            -1,
+            3
+          ],
+          "receiver": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        3,
+        2
+      ],
+      "recorded_dd_order_mismatches": [
+        {
+          "id": "rank_one",
+          "dd": false,
+          "order": true,
+          "margins": [
+            -1,
+            -1
+          ],
+          "receiver": [
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "violated",
+          "dd": false,
+          "order": true,
+          "margins": [
+            -4,
+            0
+          ],
+          "receiver": [
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        3,
+        4
+      ],
+      "recorded_dd_order_mismatches": [
+        {
+          "id": "rank_one",
+          "dd": false,
+          "order": true,
+          "margins": [
+            -1,
+            -1
+          ],
+          "receiver": [
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "violated",
+          "dd": false,
+          "order": true,
+          "margins": [
+            -4,
+            0
+          ],
+          "receiver": [
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        3,
+        8
+      ],
+      "recorded_dd_order_mismatches": [
+        {
+          "id": "rank_one",
+          "dd": false,
+          "order": true,
+          "margins": [
+            -1,
+            -1
+          ],
+          "receiver": [
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "violated",
+          "dd": false,
+          "order": true,
+          "margins": [
+            -4,
+            0
+          ],
+          "receiver": [
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        5,
+        2
+      ],
+      "recorded_dd_order_mismatches": [
+        {
+          "id": "violated",
+          "dd": false,
+          "order": true,
+          "margins": [
+            -16,
+            -12
+          ],
+          "receiver": [
+            [
+              4,
+              2
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        5,
+        4
+      ],
+      "recorded_dd_order_mismatches": [
+        {
+          "id": "violated",
+          "dd": false,
+          "order": true,
+          "margins": [
+            -16,
+            -12
+          ],
+          "receiver": [
+            [
+              4,
+              2
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        5,
+        6
+      ],
+      "recorded_dd_order_mismatches": [
+        {
+          "id": "violated",
+          "dd": false,
+          "order": true,
+          "margins": [
+            -16,
+            -12
+          ],
+          "receiver": [
+            [
+              4,
+              2
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        9,
+        2
+      ],
+      "recorded_dd_order_mismatches": [
+        {
+          "id": "violated",
+          "dd": false,
+          "order": true,
+          "margins": [
+            -64,
+            -60
+          ],
+          "receiver": [
+            [
+              8,
+              2
+            ],
+            [
+              0,
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        9,
+        4
+      ],
+      "recorded_dd_order_mismatches": [
+        {
+          "id": "violated",
+          "dd": false,
+          "order": true,
+          "margins": [
+            -64,
+            -60
+          ],
+          "receiver": [
+            [
+              8,
+              2
+            ],
+            [
+              0,
+              8
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "recorded_counterexample": {
+    "coarse": [
+      0,
+      6
+    ],
+    "coarse_loss": 0,
+    "fine": [
+      3,
+      3
+    ],
+    "fine_loss": 9,
+    "ordering_holds": false,
+    "physical_squared_unit": [
+      1,
+      4
+    ],
+    "receiver": [
+      [
+        2,
+        1
+      ]
+    ],
+    "source": [
+      2,
+      2
+    ]
+  },
+  "recorded_safe_family_metadata": [
+    {
+      "L": 3,
+      "branch_slack": 1,
+      "coarse_nonzero_bound": 18,
+      "fine_nonzero_bound": 17,
+      "gram": [
+        [
+          9,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "receiver": [
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "second_row_ratio": [
+        2,
+        3
+      ]
+    },
+    {
+      "L": 4,
+      "branch_slack": 6,
+      "coarse_nonzero_bound": 32,
+      "fine_nonzero_bound": 26,
+      "gram": [
+        [
+          16,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "receiver": [
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "second_row_ratio": [
+        2,
+        4
+      ]
+    },
+    {
+      "L": 8,
+      "branch_slack": 46,
+      "coarse_nonzero_bound": 128,
+      "fine_nonzero_bound": 82,
+      "gram": [
+        [
+          64,
+          8
+        ],
+        [
+          8,
+          2
+        ]
+      ],
+      "receiver": [
+        [
+          8,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "second_row_ratio": [
+        2,
+        8
+      ]
+    },
+    {
+      "L": 16,
+      "branch_slack": 222,
+      "coarse_nonzero_bound": 512,
+      "fine_nonzero_bound": 290,
+      "gram": [
+        [
+          256,
+          16
+        ],
+        [
+          16,
+          2
+        ]
+      ],
+      "receiver": [
+        [
+          16,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "second_row_ratio": [
+        2,
+        16
+      ]
+    }
+  ],
+  "recorded_faults": [
+    {
+      "id": "source_period",
+      "rejection": "complete source period or fine tie/menu"
+    },
+    {
+      "id": "fine_tie",
+      "rejection": "complete source period or fine tie/menu"
+    },
+    {
+      "id": "phase_omission",
+      "rejection": "complete phase coverage"
+    },
+    {
+      "id": "parity_class",
+      "rejection": "coefficient/parity class"
+    },
+    {
+      "id": "coarse_loss",
+      "rejection": "full fine/coarse oracle profile"
+    },
+    {
+      "id": "sharp_witness",
+      "rejection": "complete sharp witnesses"
+    },
+    {
+      "id": "safe_family_loss",
+      "rejection": "complete safe-family window profile"
+    },
+    {
+      "id": "counterexample_label",
+      "rejection": "counterexample contract or label"
+    }
+  ],
+  "local_numerical_execution": false,
+  "scope": "complete finite rational-source phases, joint adjacent choices and bounded safe-family coarse window; general rational-scale theorem and all-code proof remain HAND; not native target arithmetic, timing, energy, neural quality, priority or general proof"
+}
