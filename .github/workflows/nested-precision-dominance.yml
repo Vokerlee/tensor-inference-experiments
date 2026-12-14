@@ -1,0 +1,87 @@
+name: Finite BF16 FP8 receiving-error dominance
+run-name: Nested precision dominance at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/nested-precision-dominance-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nested-precision-dominance
+  cancel-in-progress: false
+
+jobs:
+  nested-precision-dominance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the four frozen source files only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nested-precision-dominance.yml
+            /scripts/nested_precision_dominance.py
+            /scripts/audit_nested_precision_dominance.py
+            /scripts/research_log_capsule.py
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Enumerate the complete finite error profiles and native witness
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/nested_precision_dominance.py \
+            --output results/nested-precision-dominance \
+            --protocol-sha256 9ed96080b42e303663eed5e0362fd5816744ce311dde59e87cdf7a184ae3d1c1
+
+      - name: Independently audit direct products and reject five false claims
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/audit_nested_precision_dominance.py \
+            results/nested-precision-dominance \
+            --protocol-sha256 9ed96080b42e303663eed5e0362fd5816744ce311dde59e87cdf7a184ae3d1c1
+
+      - name: Retain complete evidence and first failure in the job log
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum .github/workflows/nested-precision-dominance.yml \
+            scripts/nested_precision_dominance.py \
+            scripts/audit_nested_precision_dominance.py \
+            scripts/research_log_capsule.py
+          if [[ -d results/nested-precision-dominance ]]; then
+            python - <<'PY'
+          import contextlib
+          import io
+          import json
+          from pathlib import Path
+          from research_log_capsule import emit
+
+          buffer = io.StringIO()
+          with contextlib.redirect_stdout(buffer):
+              emit(Path('results/nested-precision-dominance'))
+          result = buffer.getvalue()
+          print(result, end='')
+          metadata = json.loads(result.splitlines()[1])
+          assert metadata['bytes'] <= 1024**2, 'frozen compressed capsule limit'
+          PY
+          fi
