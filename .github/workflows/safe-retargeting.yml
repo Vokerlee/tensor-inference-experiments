@@ -1,0 +1,97 @@
+name: Source-error preserving native-code retargeting
+run-name: Safe native-code retargeting at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/safe-retargeting-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: safe-retargeting
+  cancel-in-progress: false
+
+jobs:
+  safe-retargeting:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out required source only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/safe-retargeting.yml
+            /scripts/safe_retargeting.py
+            /scripts/probe_safe_retargeting.py
+            /scripts/audit_safe_retargeting.py
+            /scripts/floating_observations.py
+            /scripts/audit_floating_observations.py
+            /scripts/research_log_capsule.py
+            /tests/test_safe_retargeting.py
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check immutable-state and numerical interface contracts
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_safe_retargeting.py -v
+
+      - name: Preserve the frozen finite source and retargeted code records
+        run: |
+          ulimit -v 262144
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/probe_safe_retargeting.py \
+            --output results/safe-retargeting
+
+      - name: Independently audit admitted queries and original-source errors
+        run: |
+          ulimit -v 262144
+          ulimit -t 210
+          /usr/bin/time -v timeout 240s python scripts/audit_safe_retargeting.py \
+            results/safe-retargeting
+
+      - name: Preserve full results and first failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/safe_retargeting.py scripts/probe_safe_retargeting.py \
+            scripts/audit_safe_retargeting.py tests/test_safe_retargeting.py \
+            .github/workflows/safe-retargeting.yml scripts/floating_observations.py \
+            scripts/audit_floating_observations.py scripts/research_log_capsule.py
+          if [[ -d results/safe-retargeting ]]; then
+            python - <<'PY'
+          import contextlib
+          import io
+          import json
+          from pathlib import Path
+          from research_log_capsule import emit
+
+          buffer = io.StringIO()
+          with contextlib.redirect_stdout(buffer):
+              emit(Path('results/safe-retargeting'))
+          result = buffer.getvalue()
+          print(result, end='')
+          metadata = json.loads(result.splitlines()[1])
+          assert metadata['bytes'] <= 1024**2, 'frozen compressed capsule limit'
+          PY
+          fi
