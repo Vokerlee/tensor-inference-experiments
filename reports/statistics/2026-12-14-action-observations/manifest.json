@@ -1,0 +1,194 @@
+{
+  "source_revision": "8164784e548f670d13b632b0905054aea7957f84",
+  "source_tag": "research/action-observations-source-20261214",
+  "run_id": 49187227507,
+  "job_id": 151313660637,
+  "conclusion": "success",
+  "tests": 8,
+  "capsule": {
+    "bytes": 95263,
+    "sha256": "967429ad1f6dc4286792ccba7b67fbacb37b49c31a543878bcf7746664fabd4f",
+    "members": 6
+  },
+  "capsule_members": {
+    "audit.json": {
+      "bytes": 1766,
+      "sha256": "d2a7cdaf988a4c941e1a5bdedde8de439a798018f565a365774ec5cbe04613fe"
+    },
+    "joins.json": {
+      "bytes": 284158,
+      "sha256": "a7ad5e228df215559d555fab42bd325a46922d6d7d1c34c8be416a8179cac5ed"
+    },
+    "native.json": {
+      "bytes": 522438,
+      "sha256": "a674ae86efb727f12ee8a3428ce565474a3804033dfe8c66a92a19c55a4011fe"
+    },
+    "oracle.json": {
+      "bytes": 261577,
+      "sha256": "30d8c0fa789fb8f6d24c538fc2ddf28c074ce59d2e84e3339aa420e3c9e7a15e"
+    },
+    "report.json": {
+      "bytes": 2050,
+      "sha256": "d07144a82fd14cf8433024d1e6b5aa0b641b7377318a8e0db9032a51e19afbd4"
+    },
+    "streams.json": {
+      "bytes": 927090,
+      "sha256": "c58a785ed534f245f397058f704c05a6e8aef237f0eac94a9fa71cbeea6af087"
+    }
+  },
+  "source_files": {
+    ".github/workflows/action-observations.yml": "73d98c188cc434d4a22e6b3ea31cb0efab33dbf4fe45b668179089c476295d16",
+    "scripts/action_observations.py": "c9259f1387809359f3148810d1207c1cad9b5ed88998bf5f74d850bcb2fabded",
+    "scripts/action_policy_scales.py": "058856b82346488108177566ee13e247315989a88430404b2fb12c9b020a6c97",
+    "scripts/audit_action_observations.py": "c901cbe8e5d2a0ab424f04b824d710f51ed25dc99c1e8f26a27f1747aca0696f",
+    "scripts/conditional_action_observer.py": "2f1157e8b13a3f92707dad6999d91efa10bb899d0bfce714ae617caa00d1bd4e",
+    "scripts/probe_action_observations.py": "88bcb0b5cd7c416b7eaa13ccf52c0b9123fc1db60b88acdc6fc64e57c146991e",
+    "tests/test_action_observations.py": "7eab5b688b462f121a36857c548cd588ee5cb0163a0aff3eb0ebe2e437ef195a",
+    "scripts/floating_observations.py": "b33402145a732bbc6be9856cc8d5d16a348ad331aab8bce0cb4df317ff171fe1",
+    "scripts/numerical_packet_values.py": "981b2e51eaaa3f3395e1e3744dd958d8181ea5ad8e4235c01bc19bce787bf57f",
+    "scripts/probe_floating_observations.py": "d58c8751d836d2356b7641221bc6ce1558b1d96792ffa47247539c7acac2ee15",
+    "scripts/audit_floating_observations.py": "da3875824d6210b18fe782c535294a83ede9b6f3e60e100e3cbf85c584d865e4",
+    "tests/test_floating_observations.py": "844f51e744b89d8a714d165d166ef3388fa20ca586f2deaeb9a9bf39363be639",
+    ".github/workflows/floating-observations.yml": "b386c6c72bd7acee33d2539afabb7e2a8c3d314585df7e90b86445e547e12a9a",
+    "scripts/directed_packing.py": "193c5283325dc4a6920efb887ed8b201a451a49139b2104ad43bde414fd9edb3",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+  },
+  "seed_source_revision": "6cb2722fe0228166178b48742e2de1610d4cd178",
+  "seed_sha256": "3faf912ebbba2f855e4cc58dedfb584c4f8a3194397360f3449ef4067a274da8",
+  "log_raw_bytes": 192318,
+  "log_raw_sha256": "8a6d041bb6ef8d9a12edb44278ff2a989c62e30282a18220c34c667118a928df",
+  "local_numerical_execution": false,
+  "independent_audit": {
+    "status": "passed",
+    "seed_dependent_singletons": 130560,
+    "independently_checked_fixtures": 52,
+    "prefix_records": 3348,
+    "joins": 14640,
+    "independent_oracle_sources": 1304,
+    "enabled_precision_checks": 1737,
+    "equal_refusal_complete_checks": 15442,
+    "naive_core_failures": [
+      {
+        "epsilon": [
+          1,
+          67108864
+        ],
+        "menu": "lower_tail",
+        "priority": [
+          "e4m3fn",
+          "e5m2"
+        ]
+      },
+      {
+        "epsilon": [
+          1,
+          67108864
+        ],
+        "menu": "lower_tail",
+        "priority": [
+          "e5m2",
+          "e4m3fn"
+        ]
+      },
+      {
+        "epsilon": [
+          1,
+          67108864
+        ],
+        "menu": "upper_tail",
+        "priority": [
+          "e4m3fn",
+          "e5m2"
+        ]
+      },
+      {
+        "epsilon": [
+          1,
+          67108864
+        ],
+        "menu": "upper_tail",
+        "priority": [
+          "e5m2",
+          "e4m3fn"
+        ]
+      },
+      {
+        "epsilon": [
+          3,
+          8
+        ],
+        "menu": "lower_tail",
+        "priority": [
+          "e4m3fn",
+          "e5m2"
+        ]
+      },
+      {
+        "epsilon": [
+          3,
+          8
+        ],
+        "menu": "lower_tail",
+        "priority": [
+          "e5m2",
+          "e4m3fn"
+        ]
+      },
+      {
+        "epsilon": [
+          3,
+          8
+        ],
+        "menu": "upper_tail",
+        "priority": [
+          "e4m3fn",
+          "e5m2"
+        ]
+      },
+      {
+        "epsilon": [
+          3,
+          8
+        ],
+        "menu": "upper_tail",
+        "priority": [
+          "e5m2",
+          "e4m3fn"
+        ]
+      }
+    ],
+    "corruption_rejections": [
+      "seed_binding",
+      "canonical_state",
+      "stream_state",
+      "work_ledger",
+      "policy_witness"
+    ],
+    "scope": "finite numerical/reference-work correctness only; no native, energy or task quality"
+  },
+  "frozen_protocol_sha256": "177c5db6f3731e3e8850f6a0bb13de5f0dab750b7f9e252164961dae89be2ad0",
+  "resources": [
+    "User time (seconds): 0.08",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.13",
+    "Maximum resident set size (kbytes): 22028",
+    "User time (seconds): 2.74",
+    "System time (seconds): 0.02",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.77",
+    "Maximum resident set size (kbytes): 39372",
+    "User time (seconds): 14.21",
+    "System time (seconds): 0.03",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.25",
+    "Maximum resident set size (kbytes): 69696"
+  ],
+  "files": {
+    "evidence.zip": {
+      "bytes": 95263,
+      "sha256": "967429ad1f6dc4286792ccba7b67fbacb37b49c31a543878bcf7746664fabd4f"
+    },
+    "hosted.log.gz": {
+      "bytes": 82089,
+      "sha256": "7c2af40b243646669472afb4ba653c9e7a79e1f32e708ae77bde4020267ba9ee"
+    }
+  }
+}
