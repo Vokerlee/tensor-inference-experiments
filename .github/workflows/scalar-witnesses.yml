@@ -1,0 +1,100 @@
+name: Scalar witnesses and source-free copied views
+run-name: Scalar witness validation at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/scalar-witnesses-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scalar-witnesses
+  cancel-in-progress: false
+
+jobs:
+  scalar-witnesses:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out required source only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/scalar-witnesses.yml
+            /scripts/scalar_witnesses.py
+            /scripts/probe_scalar_witnesses.py
+            /scripts/audit_scalar_witnesses.py
+            /scripts/floating_observations.py
+            /scripts/audit_floating_observations.py
+            /scripts/audit_safe_retargeting.py
+            /scripts/safe_retargeting.py
+            /scripts/research_log_capsule.py
+            /tests/test_scalar_witnesses.py
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check immutable-state and numerical interface contracts
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_scalar_witnesses.py -v
+
+      - name: Preserve all normalized scalar and native-view records
+        run: |
+          ulimit -v 262144
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/probe_scalar_witnesses.py \
+            --output results/scalar-witnesses
+
+      - name: Independently audit raw-source predicates and copied views
+        run: |
+          ulimit -v 262144
+          ulimit -t 210
+          /usr/bin/time -v timeout 240s python scripts/audit_scalar_witnesses.py \
+            results/scalar-witnesses
+
+      - name: Preserve full results and first failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/scalar_witnesses.py scripts/probe_scalar_witnesses.py \
+            scripts/audit_scalar_witnesses.py tests/test_scalar_witnesses.py \
+            .github/workflows/scalar-witnesses.yml scripts/floating_observations.py \
+            scripts/audit_floating_observations.py scripts/research_log_capsule.py \
+            scripts/safe_retargeting.py scripts/audit_safe_retargeting.py
+          if [[ -d results/scalar-witnesses ]]; then
+            python - <<'PY'
+          import contextlib
+          import io
+          import json
+          from pathlib import Path
+          from research_log_capsule import emit
+
+          buffer = io.StringIO()
+          with contextlib.redirect_stdout(buffer):
+              emit(Path('results/scalar-witnesses'))
+          result = buffer.getvalue()
+          print(result, end='')
+          metadata = json.loads(result.splitlines()[1])
+          assert metadata['bytes'] <= 1024**2, 'frozen compressed capsule limit'
+          PY
+          fi
