@@ -10,7 +10,7 @@ from fractions import Fraction
 
 from floating_observations import FixedObservation, power
 from safe_retargeting import (
-    FORMATS, Refused, StoredGroup, _exact_words, _selection, admitted, decode,
+    FORMATS, Refused, StoredGroup, _exact_words, _selection, decode,
 )
 
 
@@ -137,10 +137,12 @@ def retarget_view(groups, coordinates, name: str, scale: int, *, epsilon: Fracti
     """Convert a copied view under the explicit original-parent range guard."""
     header, values = observe_view(groups, coordinates, epsilon=epsilon,
                                   expected_bindings=expected_bindings)
-    if name not in FORMATS or not admitted(header, name, scale):
-        raise Refused("parent range or retained precision/grid prevents this action")
+    if name not in FORMATS or type(scale) is not int:
+        raise Refused("a supported target format and integer scale are required")
     table, step = _exact_words(name), power(scale)
     bound = FORMATS[name].maximum * step
+    if header.maximum > bound:
+        raise Refused("the target range does not cover every referenced parent")
     output = []
     for value in values:
         normalized = max(-bound, min(bound, value)) / step
