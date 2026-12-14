@@ -1,0 +1,717 @@
+{
+  "kind": "hosted evidence preservation/provenance metadata only; no local numerical audit",
+  "source_commit": "c5a5d53aa062be0b2448eff883a78ac8f51755bd",
+  "source_files_sha256": {
+    "scripts/probe_dense_feasibility_cube.py": "4c24e000120a1fcaa06cdb747c377e6f0e54096b68ead2d64a574bb9081fadc7",
+    "scripts/audit_dense_feasibility_cube.py": "15574b8fc083c0e1aef8c57590d54e6ab13e1af573c51c15993e824f450a644e",
+    ".github/workflows/dense-feasibility-cube.yml": "2347245ffa0ae40807c654a40ca046403b2a5fcf640b2bae7f14d1c99d6846da"
+  },
+  "protocol_sha256": "1f23124d196faf48c1bec56f9aef61d59950f5d8bdd9a306d3d6336654ee2b46",
+  "source_freeze_sha256": "a3674e530ba9e21c890370673094a546a3a10ec1595cb4835869931e48d934bf",
+  "run_id": 49420683959,
+  "job_id": 152119989383,
+  "run_attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49420683959",
+  "run_conclusion": "success",
+  "capsule": {
+    "bytes": 185332,
+    "sha256": "0608c7d0e46b16ab82ada6d5e8c1ca437397e500d1799cdd9150577480634382",
+    "members": 6
+  },
+  "members": {
+    "audit-certificates.jsonl": {
+      "bytes": 3397901,
+      "sha256": "f7368477a63e441223a88ab2e98ad207833a9440ea24fd9f0f892720e78fda29"
+    },
+    "audit.json": {
+      "bytes": 201,
+      "sha256": "1fe92d9d4da7bc972ed28df30a5b45630e3c3f95f4d5bab42dadebe4620a3691"
+    },
+    "configurations.jsonl": {
+      "bytes": 7817688,
+      "sha256": "514a8003a84e26971b4981bddc946c891e60cf34e5569e9f3f1d540fa5ab1d0a"
+    },
+    "faults.json": {
+      "bytes": 2998571,
+      "sha256": "950c3da5593ba41e595a0a8264e073bb9c8e9fc432069418dcaceb36831454c5"
+    },
+    "producer.json": {
+      "bytes": 95,
+      "sha256": "adc4cd8adfa5b304bb1f3dc245e67a0fa2c02c28a1fe74fbcf3b41534c1df1b8"
+    },
+    "provenance.json": {
+      "bytes": 677,
+      "sha256": "07bf74511c90913abbe4cd199dbd8368ba9405c6dd5509326fdaa358f02bc60c"
+    }
+  },
+  "log_sha256": "49a85b882b1d373d19155ad5707325a31c118ad532ce6888c1f8a6b38124683e",
+  "hosted_audit": {
+    "configurations": 3,
+    "dot_products": 254976,
+    "fault_rejections": 8,
+    "matrix_entries": 49152,
+    "patterns": 136,
+    "profiles": 1856,
+    "query_pairs": 792,
+    "relative_profiles": 960,
+    "spd_configurations": 2,
+    "status": "passed"
+  },
+  "recorded_producer_summary": {
+    "configurations": 3,
+    "matrix_entries": 49152,
+    "patterns": 136,
+    "profiles": 1856,
+    "status": "recorded"
+  },
+  "recorded_example_metadata": [
+    {
+      "configuration": 0,
+      "family": "row_diagonal",
+      "precisions": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "K": 128,
+      "N": 128,
+      "rank_claim": 128,
+      "eigenvalues": null,
+      "case_id": 63,
+      "reference_norm": [
+        1962167,
+        268435456
+      ],
+      "retained": 32,
+      "early": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "profiles": [
+        {
+          "rule": "rne",
+          "precision": 2,
+          "source_sse": [
+            1365,
+            8192
+          ],
+          "receiving_sse": [
+            2095619,
+            268435456
+          ],
+          "accept_absolute": false,
+          "accept_relative": null
+        },
+        {
+          "rule": "rne",
+          "precision": 3,
+          "source_sse": [
+            341,
+            8192
+          ],
+          "receiving_sse": [
+            4191749,
+            536870912
+          ],
+          "accept_absolute": false,
+          "accept_relative": null
+        },
+        {
+          "rule": "rne",
+          "precision": 4,
+          "source_sse": [
+            85,
+            8192
+          ],
+          "receiving_sse": [
+            1048065,
+            134217728
+          ],
+          "accept_absolute": false,
+          "accept_relative": null
+        },
+        {
+          "rule": "rne",
+          "precision": 5,
+          "source_sse": [
+            21,
+            8192
+          ],
+          "receiving_sse": [
+            4192771,
+            536870912
+          ],
+          "accept_absolute": false,
+          "accept_relative": null
+        },
+        {
+          "rule": "rne",
+          "precision": 6,
+          "source_sse": [
+            5,
+            8192
+          ],
+          "receiving_sse": [
+            2096641,
+            268435456
+          ],
+          "accept_absolute": false,
+          "accept_relative": null
+        },
+        {
+          "rule": "rne",
+          "precision": 7,
+          "source_sse": [
+            1,
+            8192
+          ],
+          "receiving_sse": [
+            4193793,
+            536870912
+          ],
+          "accept_absolute": false,
+          "accept_relative": null
+        },
+        {
+          "rule": "rne",
+          "precision": 8,
+          "source_sse": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "accept_absolute": true,
+          "accept_relative": null
+        },
+        {
+          "rule": "trunc",
+          "precision": 2,
+          "source_sse": [
+            1365,
+            8192
+          ],
+          "receiving_sse": [
+            2095619,
+            268435456
+          ],
+          "accept_absolute": false,
+          "accept_relative": null
+        },
+        {
+          "rule": "trunc",
+          "precision": 3,
+          "source_sse": [
+            341,
+            8192
+          ],
+          "receiving_sse": [
+            4191749,
+            536870912
+          ],
+          "accept_absolute": false,
+          "accept_relative": null
+        },
+        {
+          "rule": "trunc",
+          "precision": 4,
+          "source_sse": [
+            85,
+            8192
+          ],
+          "receiving_sse": [
+            1048065,
+            134217728
+          ],
+          "accept_absolute": false,
+          "accept_relative": null
+        },
+        {
+          "rule": "trunc",
+          "precision": 5,
+          "source_sse": [
+            21,
+            8192
+          ],
+          "receiving_sse": [
+            4192771,
+            536870912
+          ],
+          "accept_absolute": false,
+          "accept_relative": null
+        },
+        {
+          "rule": "trunc",
+          "precision": 6,
+          "source_sse": [
+            5,
+            8192
+          ],
+          "receiving_sse": [
+            2096641,
+            268435456
+          ],
+          "accept_absolute": false,
+          "accept_relative": null
+        },
+        {
+          "rule": "trunc",
+          "precision": 7,
+          "source_sse": [
+            1,
+            8192
+          ],
+          "receiving_sse": [
+            4193793,
+            536870912
+          ],
+          "accept_absolute": false,
+          "accept_relative": null
+        },
+        {
+          "rule": "trunc",
+          "precision": 8,
+          "source_sse": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "accept_absolute": true,
+          "accept_relative": null
+        }
+      ]
+    },
+    {
+      "configuration": 1,
+      "family": "spd",
+      "precisions": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "K": 128,
+      "N": 128,
+      "rank_claim": 128,
+      "eigenvalues": {
+        "minimum": [
+          1,
+          1
+        ],
+        "maximum": [
+          1407,
+          16
+        ]
+      },
+      "case_id": 63,
+      "reference_norm": [
+        1068915,
+        8192
+      ],
+      "retained": 32,
+      "early": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "profiles": [
+        {
+          "rule": "rne",
+          "precision": 2,
+          "source_sse": [
+            1365,
+            8192
+          ],
+          "receiving_sse": [
+            4211,
+            8192
+          ],
+          "accept_absolute": false,
+          "accept_relative": false
+        },
+        {
+          "rule": "rne",
+          "precision": 3,
+          "source_sse": [
+            341,
+            8192
+          ],
+          "receiving_sse": [
+            3187,
+            8192
+          ],
+          "accept_absolute": false,
+          "accept_relative": false
+        },
+        {
+          "rule": "rne",
+          "precision": 4,
+          "source_sse": [
+            85,
+            8192
+          ],
+          "receiving_sse": [
+            2931,
+            8192
+          ],
+          "accept_absolute": false,
+          "accept_relative": false
+        },
+        {
+          "rule": "rne",
+          "precision": 5,
+          "source_sse": [
+            21,
+            8192
+          ],
+          "receiving_sse": [
+            2867,
+            8192
+          ],
+          "accept_absolute": false,
+          "accept_relative": false
+        },
+        {
+          "rule": "rne",
+          "precision": 6,
+          "source_sse": [
+            5,
+            8192
+          ],
+          "receiving_sse": [
+            2851,
+            8192
+          ],
+          "accept_absolute": false,
+          "accept_relative": false
+        },
+        {
+          "rule": "rne",
+          "precision": 7,
+          "source_sse": [
+            1,
+            8192
+          ],
+          "receiving_sse": [
+            2847,
+            8192
+          ],
+          "accept_absolute": false,
+          "accept_relative": false
+        },
+        {
+          "rule": "rne",
+          "precision": 8,
+          "source_sse": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "accept_absolute": true,
+          "accept_relative": true
+        },
+        {
+          "rule": "trunc",
+          "precision": 2,
+          "source_sse": [
+            1365,
+            8192
+          ],
+          "receiving_sse": [
+            4211,
+            8192
+          ],
+          "accept_absolute": false,
+          "accept_relative": false
+        },
+        {
+          "rule": "trunc",
+          "precision": 3,
+          "source_sse": [
+            341,
+            8192
+          ],
+          "receiving_sse": [
+            3187,
+            8192
+          ],
+          "accept_absolute": false,
+          "accept_relative": false
+        },
+        {
+          "rule": "trunc",
+          "precision": 4,
+          "source_sse": [
+            85,
+            8192
+          ],
+          "receiving_sse": [
+            2931,
+            8192
+          ],
+          "accept_absolute": false,
+          "accept_relative": false
+        },
+        {
+          "rule": "trunc",
+          "precision": 5,
+          "source_sse": [
+            21,
+            8192
+          ],
+          "receiving_sse": [
+            2867,
+            8192
+          ],
+          "accept_absolute": false,
+          "accept_relative": false
+        },
+        {
+          "rule": "trunc",
+          "precision": 6,
+          "source_sse": [
+            5,
+            8192
+          ],
+          "receiving_sse": [
+            2851,
+            8192
+          ],
+          "accept_absolute": false,
+          "accept_relative": false
+        },
+        {
+          "rule": "trunc",
+          "precision": 7,
+          "source_sse": [
+            1,
+            8192
+          ],
+          "receiving_sse": [
+            2847,
+            8192
+          ],
+          "accept_absolute": false,
+          "accept_relative": false
+        },
+        {
+          "rule": "trunc",
+          "precision": 8,
+          "source_sse": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "accept_absolute": true,
+          "accept_relative": true
+        }
+      ]
+    },
+    {
+      "configuration": 2,
+      "family": "spd",
+      "precisions": [
+        3,
+        5,
+        7
+      ],
+      "K": 128,
+      "N": 128,
+      "rank_claim": 128,
+      "eigenvalues": {
+        "minimum": [
+          1,
+          1
+        ],
+        "maximum": [
+          1137,
+          16
+        ]
+      },
+      "case_id": 7,
+      "reference_norm": [
+        1056531,
+        8192
+      ],
+      "retained": 4,
+      "early": [
+        1,
+        1,
+        1
+      ],
+      "profiles": [
+        {
+          "rule": "rne",
+          "precision": 3,
+          "source_sse": [
+            273,
+            8192
+          ],
+          "receiving_sse": [
+            2579,
+            8192
+          ],
+          "accept_absolute": false,
+          "accept_relative": false
+        },
+        {
+          "rule": "rne",
+          "precision": 5,
+          "source_sse": [
+            17,
+            8192
+          ],
+          "receiving_sse": [
+            2323,
+            8192
+          ],
+          "accept_absolute": false,
+          "accept_relative": false
+        },
+        {
+          "rule": "rne",
+          "precision": 7,
+          "source_sse": [
+            1,
+            8192
+          ],
+          "receiving_sse": [
+            2307,
+            8192
+          ],
+          "accept_absolute": false,
+          "accept_relative": false
+        },
+        {
+          "rule": "rne",
+          "precision": 8,
+          "source_sse": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "accept_absolute": true,
+          "accept_relative": true
+        },
+        {
+          "rule": "trunc",
+          "precision": 3,
+          "source_sse": [
+            273,
+            8192
+          ],
+          "receiving_sse": [
+            2579,
+            8192
+          ],
+          "accept_absolute": false,
+          "accept_relative": false
+        },
+        {
+          "rule": "trunc",
+          "precision": 5,
+          "source_sse": [
+            17,
+            8192
+          ],
+          "receiving_sse": [
+            2323,
+            8192
+          ],
+          "accept_absolute": false,
+          "accept_relative": false
+        },
+        {
+          "rule": "trunc",
+          "precision": 7,
+          "source_sse": [
+            1,
+            8192
+          ],
+          "receiving_sse": [
+            2307,
+            8192
+          ],
+          "accept_absolute": false,
+          "accept_relative": false
+        },
+        {
+          "rule": "trunc",
+          "precision": 8,
+          "source_sse": [
+            0,
+            1
+          ],
+          "receiving_sse": [
+            0,
+            1
+          ],
+          "accept_absolute": true,
+          "accept_relative": true
+        }
+      ]
+    }
+  ],
+  "recorded_faults": [
+    {
+      "id": "zero_matrix_entry",
+      "rejection": "all matrix entries nonzero"
+    },
+    {
+      "id": "rank_one_without_stabilizer",
+      "rejection": "actual modular full rank"
+    },
+    {
+      "id": "source_histogram",
+      "rejection": "canonical positive source/histogram"
+    },
+    {
+      "id": "forward_output_word",
+      "rejection": "full dense forward/reverse outputs"
+    },
+    {
+      "id": "reverse_output_word",
+      "rejection": "full dense forward/reverse outputs"
+    },
+    {
+      "id": "relative_flag",
+      "rejection": "fixed relative feasibility"
+    },
+    {
+      "id": "late_code",
+      "rejection": "retained alphabet"
+    },
+    {
+      "id": "condition_metadata",
+      "rejection": "SPD condition metadata"
+    }
+  ],
+  "local_numerical_execution": false,
+  "scope": "complete finite dense/full-rank/SPD precision-pattern construction, BF16/FP32 traces, fixed absolute and SPD relative decisions, exact rank and accumulation certificates; general expressivity/counting/conditioning/any-order proofs remain HAND; not native target arithmetic, timing, energy, neural quality, priority or general proof"
+}
