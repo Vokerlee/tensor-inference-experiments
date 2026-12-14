@@ -1,0 +1,98 @@
+name: Source-scale congruence certificates
+run-name: Source-scale congruence at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/source-scale-congruence-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-scale-congruence
+  cancel-in-progress: false
+
+jobs:
+  source-scale-congruence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the three frozen source files only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/source-scale-congruence.yml
+            /scripts/probe_source_scale_congruence.py
+            /scripts/audit_source_scale_congruence.py
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Record full rational-phase and joint coarse-choice profiles
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/probe_source_scale_congruence.py \
+            --output results/source-scale-congruence \
+            --protocol-sha256 ad5083f6a6cc6c30d305381191689137203e5498b1d470d435879db54b21c5f6
+
+      - name: Independently verify rational phases, joint choices and the safe-family boundary
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/audit_source_scale_congruence.py \
+            results/source-scale-congruence \
+            --protocol-sha256 ad5083f6a6cc6c30d305381191689137203e5498b1d470d435879db54b21c5f6
+
+      - name: Preserve complete first-run evidence before compressed-size assertions
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum .github/workflows/source-scale-congruence.yml \
+            scripts/probe_source_scale_congruence.py \
+            scripts/audit_source_scale_congruence.py
+          if [[ -d results/source-scale-congruence ]]; then
+            python - <<'PYTHON'
+          import base64
+          from hashlib import sha256
+          import io
+          import json
+          from pathlib import Path
+          import zipfile
+
+          directory = Path('results/source-scale-congruence')
+          paths = sorted(path for path in directory.rglob('*') if path.is_file())
+          assert paths and not any(path.is_symlink() for path in paths)
+          assert sum(path.stat().st_size for path in paths) <= 32 * 1024**2
+          buffer = io.BytesIO()
+          with zipfile.ZipFile(buffer, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
+              for path in paths:
+                  entry = zipfile.ZipInfo(path.relative_to(directory).as_posix(), (2026, 12, 15, 0, 0, 0))
+                  entry.compress_type = zipfile.ZIP_DEFLATED
+                  entry.external_attr = 0o100644 << 16
+                  archive.writestr(entry, path.read_bytes())
+          data = buffer.getvalue()
+          print('BEGIN_RESEARCH_CAPSULE')
+          print(json.dumps({'bytes': len(data), 'sha256': sha256(data).hexdigest(), 'members': len(paths)}))
+          encoded = base64.b64encode(data).decode('ascii')
+          for start in range(0, len(encoded), 4096):
+              print(encoded[start:start + 4096])
+          print('END_RESEARCH_CAPSULE')
+          assert len(data) <= 2 * 1024**2, 'frozen compressed capsule limit'
+          PYTHON
+          fi
