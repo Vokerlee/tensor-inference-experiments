@@ -1,0 +1,113 @@
+name: Lossless source controls and late query budgets
+run-name: Lossless source cache validation at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/lossless-source-cache-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lossless-source-cache
+  cancel-in-progress: false
+
+jobs:
+  lossless-source-cache:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out required source and two immutable seeds only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/lossless-source-cache.yml
+            /scripts/lossless_source_cache.py
+            /scripts/probe_lossless_source_cache.py
+            /scripts/audit_lossless_source_cache.py
+            /tests/test_lossless_source_cache.py
+            /scripts/finite_native_cache.py
+            /scripts/scalar_witnesses.py
+            /scripts/safe_retargeting.py
+            /scripts/floating_observations.py
+            /scripts/audit_floating_observations.py
+            /scripts/audit_safe_retargeting.py
+            /scripts/research_log_capsule.py
+            /reports/statistics/2026-12-14-scalar-witnesses/evidence.zip
+            /reports/statistics/2026-12-14-finite-native-cache/evidence.zip
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check word-exact codecs and late-budget contracts
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_lossless_source_cache.py -v
+
+      - name: Preserve exact source frames and every matched query
+        run: |
+          ulimit -v 262144
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/probe_lossless_source_cache.py \
+            --output results/lossless-source-cache
+
+      - name: Audit word reconstruction, target codes and logical byte spans
+        run: |
+          ulimit -v 262144
+          ulimit -t 210
+          /usr/bin/time -v timeout 240s python scripts/audit_lossless_source_cache.py \
+            results/lossless-source-cache
+
+      - name: Preserve complete records and first failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum .github/workflows/lossless-source-cache.yml \
+            scripts/lossless_source_cache.py \
+            scripts/probe_lossless_source_cache.py \
+            scripts/audit_lossless_source_cache.py \
+            tests/test_lossless_source_cache.py \
+            scripts/finite_native_cache.py \
+            scripts/scalar_witnesses.py \
+            scripts/safe_retargeting.py \
+            scripts/floating_observations.py \
+            scripts/audit_floating_observations.py \
+            scripts/audit_safe_retargeting.py \
+            scripts/research_log_capsule.py \
+            reports/statistics/2026-12-14-scalar-witnesses/evidence.zip \
+            reports/statistics/2026-12-14-finite-native-cache/evidence.zip
+          if [[ -d results/lossless-source-cache ]]; then
+            python - <<'PY'
+          import contextlib
+          import io
+          import json
+          from pathlib import Path
+          from research_log_capsule import emit
+
+          buffer = io.StringIO()
+          with contextlib.redirect_stdout(buffer):
+              emit(Path('results/lossless-source-cache'))
+          result = buffer.getvalue()
+          print(result, end='')
+          metadata = json.loads(result.splitlines()[1])
+          assert metadata['bytes'] <= 1024**2, 'frozen compressed capsule limit'
+          PY
+          fi
