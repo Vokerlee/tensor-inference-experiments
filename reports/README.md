@@ -1,3 +1,7 @@
+- [Scale-state controls and output restoration](2026-12-14-scale-transition-control.md):
+  complete interval-policy corpora, independently checked native words,
+  fixed-RHS controls and a negative result on composing local guarantees.
+
 - [Finite BF16/FP8 receiving-error dominance](2026-12-14-nested-precision-dominance.md):
   complete rounding-pair profiles, an exact criterion boundary, a pairwise
   composition counterexample and an independently checked native witness.
