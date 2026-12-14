@@ -119,7 +119,11 @@ def readout(trajectory: dict, signs: list[int]) -> dict:
 def accounting(level: int, signs: list[int]) -> dict:
     length = 2 << level
     panels = (length + 127) // 128
-    return dict(claim_calls=int(len(set(signs)) != 1), identification_calls=1,
+    constant = len(set(signs)) == 1
+    return dict(claim_calls=int(not constant), identification_calls=1,
+                robust_label=signs[0] if constant else None,
+                endpoint_agreement=signs[0] == signs[-1],
+                endpoint_interior_conflict=signs[0] == signs[-1] and not constant,
                 k_panels_per_probe=panels, padded_k=128 * panels,
                 dense_lhs_bytes=length * 2, dense_rhs_bytes=length * 128 * 2,
                 padded_lhs_bytes=panels * 256, padded_rhs_bytes=panels * 128 * 256,

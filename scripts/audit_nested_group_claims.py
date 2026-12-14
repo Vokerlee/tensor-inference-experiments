@@ -155,7 +155,11 @@ def validate(sources, trajectories, claims, probes, *, levels=range(1, 8)):
         length = 1 << (level + 1)
         panels = (length + 127) // 128
         expected_probe = dict(level=level, mask=mask, claim_calls=int(not constant),
-                              identification_calls=1, k_panels_per_probe=panels,
+                              identification_calls=1,
+                              robust_label=signs[0] if constant else None,
+                              endpoint_agreement=signs[0] == signs[-1],
+                              endpoint_interior_conflict=signs[0] == signs[-1] and not constant,
+                              k_panels_per_probe=panels,
                               padded_k=128 * panels, dense_lhs_bytes=length * 2,
                               dense_rhs_bytes=length * 256, padded_lhs_bytes=panels * 256,
                               padded_rhs_bytes=panels * 32768, final_output_bytes=512,
