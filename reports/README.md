@@ -1,3 +1,7 @@
+- [FP8 squared-budget triage](2026-12-14-fp8-squared-budget-triage.md):
+  complete finite-codebook errors, explicit refinement and source-work ledgers,
+  native-size padded boundaries and independently rejected corruptions.
+
 - [Unknown-state fixed-grid cost profiles](2026-12-14-fixed-grid-history-profiles.md):
   exact accumulated-cost functions, bounded tail-state groups, independent
   initial-state enumeration and explicit acquisition/feedback boundaries.
