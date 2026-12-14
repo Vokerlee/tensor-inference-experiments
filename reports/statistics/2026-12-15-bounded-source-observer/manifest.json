@@ -1,0 +1,1205 @@
+{
+  "kind": "hosted evidence preservation/provenance metadata only; no local numerical audit",
+  "source_commit": "ff89d381c182df6c0ee4b37634a674f045c3fe9b",
+  "source_files_sha256": {
+    "scripts/bf16_span_error_observer.py": "77a14888fa6d3fe913218a136615d5ae5d22c00fafe2561d6b4d1ee418798cdf",
+    "scripts/probe_bf16_span_error_observer.py": "4e10d51e0d27fe1fcb1dec31781778d216fd88e3439332596bdeaac05eca92a9",
+    "scripts/audit_bf16_span_error_observer.py": "9b040b03c11821a2c6e0d38b9452d95ef1e55412b77e52372ff0f2c77ed5f88b",
+    ".github/workflows/bf16-span-error-observer.yml": "fa2bb42cf3b02fa0c3d9bc596cc75e76a3df5cd98a895af630e9fa7d858a464a",
+    "scripts/fp8_squared_budget_triage.py": "59f06042d5d305011df97a74793a0b73d1e62b5a42961460bb662fe587ddde86",
+    "scripts/audit_fp8_squared_budget_triage.py": "b80f38789b65c940079ac3535b29354eeb70a9f7899043e6b38520f2cf54df70"
+  },
+  "protocol_sha256": "44d5a69cde1bf1d70f03187e6e3c54f614af4cbfbf66616d274134a5f4632aba",
+  "source_freeze_sha256": "6c0b5a0bb696fa7c3ac8583a3252750c40d36ee344fc5a219d3cb4ceb5b691f8",
+  "run_id": 49392297173,
+  "job_id": 152019478499,
+  "run_attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49392297173",
+  "run_conclusion": "success",
+  "capsule": {
+    "bytes": 617608,
+    "sha256": "c5f7884211bea7fb16816bdbe7c6ba583a5e9c3a595708bdd48da4e68af39009",
+    "members": 6
+  },
+  "members": {
+    "audit.json": {
+      "bytes": 317,
+      "sha256": "bbf354dd9743a5e845e0bfb38414af3804d1dc08fdba3151690c3486419bb850"
+    },
+    "faults.json": {
+      "bytes": 68127,
+      "sha256": "40f08b6f1896bf44d7c395ec89ef5e2b845da05ea2ff4499b29dc7f45f0d02d6"
+    },
+    "invalid.json": {
+      "bytes": 16577,
+      "sha256": "6e1d77860424805083da35ce310c843a1fb0cbaaac1fd7f907d855ea68edaff2"
+    },
+    "producer.json": {
+      "bytes": 47,
+      "sha256": "55b3ed479976b4ed016b69a77d51078da6eba3184b5c6d123fef0d05adf8017f"
+    },
+    "provenance.json": {
+      "bytes": 1540,
+      "sha256": "a0d0c9723f63f4d7631daeacf29aeecb0b34f35b84d35d26e0007c71fbba5f39"
+    },
+    "records.jsonl": {
+      "bytes": 17456846,
+      "sha256": "c77c4040b24a5ac29227240f26a5d21c391327f4fc494ecfddc6c7788fca95fc"
+    }
+  },
+  "log_sha256": "7d73912b452a936da9723e032b7aff1698b5a84296fe800f8ba69231b0a09df3",
+  "hosted_audit": {
+    "baseline_refines": 5082,
+    "evidence_casts": 85887,
+    "fault_rejections": 8,
+    "invalid": 90,
+    "normal_exact": 28700,
+    "queries": 88980,
+    "replay_casts": 246150,
+    "replay_reads": 246150,
+    "resolved_baseline_refines": 1804,
+    "rows": 4449,
+    "status": "passed",
+    "verdicts": {
+      "accept": 13260,
+      "fallback": 37545,
+      "refine": 48,
+      "refuse": 15972,
+      "uncovered": 22155
+    }
+  },
+  "recorded_producer_summary": {
+    "invalid": 90,
+    "rows": 4449,
+    "status": "recorded"
+  },
+  "recorded_named_query_metadata": [
+    {
+      "id": "core13",
+      "final_state": [
+        13,
+        16264,
+        -4,
+        16777216,
+        16384,
+        [],
+        [
+          13,
+          13,
+          13,
+          13,
+          13,
+          26,
+          8,
+          26,
+          0,
+          0,
+          0
+        ]
+      ],
+      "least_scale": -8,
+      "query_metadata": [
+        {
+          "scale": -9,
+          "answers": [
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ]
+          ],
+          "actual": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "scale": -8,
+          "answers": [
+            [
+              "refuse",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "refuse",
+              "normal_exact"
+            ],
+            [
+              "refuse",
+              "normal_exact"
+            ]
+          ],
+          "actual": [
+            false,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "scale": -7,
+          "answers": [
+            [
+              "refuse",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "refuse",
+              "normal_exact"
+            ],
+            [
+              "refuse",
+              "normal_exact"
+            ]
+          ],
+          "actual": [
+            false,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "scale": -6,
+          "answers": [
+            [
+              "refuse",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "refuse",
+              "normal_exact"
+            ],
+            [
+              "refuse",
+              "normal_exact"
+            ]
+          ],
+          "actual": [
+            false,
+            true,
+            true,
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boundary14",
+      "final_state": [
+        14,
+        16264,
+        -18,
+        null,
+        null,
+        [
+          "span"
+        ],
+        [
+          14,
+          14,
+          13,
+          13,
+          13,
+          26,
+          8,
+          26,
+          0,
+          0,
+          0
+        ]
+      ],
+      "least_scale": -8,
+      "query_metadata": [
+        {
+          "scale": -9,
+          "answers": [
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ]
+          ],
+          "actual": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "scale": -8,
+          "answers": [
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ]
+          ],
+          "actual": [
+            false,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "scale": -7,
+          "answers": [
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ]
+          ],
+          "actual": [
+            false,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "scale": -6,
+          "answers": [
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ]
+          ],
+          "actual": [
+            false,
+            true,
+            false,
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one_zeros_256",
+      "final_state": [
+        256,
+        16256,
+        0,
+        16384,
+        0,
+        [],
+        [
+          256,
+          1,
+          1,
+          1,
+          1,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      ],
+      "least_scale": -8,
+      "query_metadata": [
+        {
+          "scale": -9,
+          "answers": [
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ]
+          ],
+          "actual": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "scale": -8,
+          "answers": [
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ]
+          ],
+          "actual": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "scale": -7,
+          "answers": [
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ]
+          ],
+          "actual": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "scale": -6,
+          "answers": [
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ]
+          ],
+          "actual": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "descending_13",
+      "final_state": [
+        14,
+        16256,
+        -13,
+        1466015498240,
+        0,
+        [],
+        [
+          14,
+          14,
+          14,
+          14,
+          14,
+          28,
+          26,
+          28,
+          0,
+          0,
+          0
+        ]
+      ],
+      "least_scale": -8,
+      "query_metadata": [
+        {
+          "scale": -9,
+          "answers": [
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ]
+          ],
+          "actual": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "scale": -8,
+          "answers": [
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ]
+          ],
+          "actual": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "scale": -7,
+          "answers": [
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ]
+          ],
+          "actual": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "scale": -6,
+          "answers": [
+            [
+              "refine",
+              "tail_bound"
+            ],
+            [
+              "accept",
+              "tail_bound"
+            ],
+            [
+              "accept",
+              "tail_bound"
+            ],
+            [
+              "accept",
+              "tail_bound"
+            ],
+            [
+              "refine",
+              "tail_bound"
+            ]
+          ],
+          "actual": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "max_3ff0_depth_13_tail_16",
+      "final_state": [
+        2,
+        16368,
+        -13,
+        3865470587136,
+        0,
+        [],
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          4,
+          2,
+          4,
+          0,
+          0,
+          0
+        ]
+      ],
+      "least_scale": -7,
+      "query_metadata": [
+        {
+          "scale": -8,
+          "answers": [
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ]
+          ],
+          "actual": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "scale": -7,
+          "answers": [
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ],
+            [
+              "accept",
+              "normal_exact"
+            ]
+          ],
+          "actual": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "scale": -6,
+          "answers": [
+            [
+              "refine",
+              "tail_bound"
+            ],
+            [
+              "accept",
+              "tail_bound"
+            ],
+            [
+              "accept",
+              "tail_bound"
+            ],
+            [
+              "accept",
+              "tail_bound"
+            ],
+            [
+              "accept",
+              "tail_bound"
+            ]
+          ],
+          "actual": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "scale": -5,
+          "answers": [
+            [
+              "refine",
+              "tail_bound"
+            ],
+            [
+              "accept",
+              "tail_bound"
+            ],
+            [
+              "accept",
+              "tail_bound"
+            ],
+            [
+              "accept",
+              "tail_bound"
+            ],
+            [
+              "refine",
+              "tail_bound"
+            ]
+          ],
+          "actual": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "descending_14",
+      "final_state": [
+        15,
+        16256,
+        -14,
+        null,
+        null,
+        [
+          "span"
+        ],
+        [
+          15,
+          15,
+          14,
+          14,
+          14,
+          28,
+          26,
+          28,
+          0,
+          0,
+          0
+        ]
+      ],
+      "least_scale": -8,
+      "query_metadata": [
+        {
+          "scale": -9,
+          "answers": [
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ]
+          ],
+          "actual": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "scale": -8,
+          "answers": [
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ]
+          ],
+          "actual": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "scale": -7,
+          "answers": [
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ]
+          ],
+          "actual": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "scale": -6,
+          "answers": [
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ],
+            [
+              "fallback",
+              "span"
+            ]
+          ],
+          "actual": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ones_257_limit_256",
+      "final_state": [
+        257,
+        16256,
+        0,
+        null,
+        null,
+        [
+          "count"
+        ],
+        [
+          257,
+          257,
+          256,
+          256,
+          256,
+          512,
+          0,
+          512,
+          0,
+          0,
+          0
+        ]
+      ],
+      "least_scale": -8,
+      "query_metadata": [
+        {
+          "scale": -9,
+          "answers": [
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ],
+            [
+              "uncovered",
+              "range"
+            ]
+          ],
+          "actual": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "scale": -8,
+          "answers": [
+            [
+              "fallback",
+              "count"
+            ],
+            [
+              "fallback",
+              "count"
+            ],
+            [
+              "fallback",
+              "count"
+            ],
+            [
+              "fallback",
+              "count"
+            ],
+            [
+              "fallback",
+              "count"
+            ]
+          ],
+          "actual": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "scale": -7,
+          "answers": [
+            [
+              "fallback",
+              "count"
+            ],
+            [
+              "fallback",
+              "count"
+            ],
+            [
+              "fallback",
+              "count"
+            ],
+            [
+              "fallback",
+              "count"
+            ],
+            [
+              "fallback",
+              "count"
+            ]
+          ],
+          "actual": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "scale": -6,
+          "answers": [
+            [
+              "fallback",
+              "count"
+            ],
+            [
+              "fallback",
+              "count"
+            ],
+            [
+              "fallback",
+              "count"
+            ],
+            [
+              "fallback",
+              "count"
+            ],
+            [
+              "fallback",
+              "count"
+            ]
+          ],
+          "actual": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    }
+  ],
+  "recorded_faults": [
+    {
+      "kind": "wrong_anchor",
+      "rejection": "Complete prefix state or source work"
+    },
+    {
+      "kind": "missing_double_realign",
+      "rejection": "Complete prefix state or source work"
+    },
+    {
+      "kind": "wrong_energy",
+      "rejection": "Complete prefix state or source work"
+    },
+    {
+      "kind": "wrong_intrinsic",
+      "rejection": "Complete prefix state or source work"
+    },
+    {
+      "kind": "lost_span_fallback",
+      "rejection": "Complete prefix state or source work"
+    },
+    {
+      "kind": "lost_count_fallback",
+      "rejection": "Complete prefix state or source work"
+    },
+    {
+      "kind": "false_normality",
+      "rejection": "Bounded verdict or normality reason"
+    },
+    {
+      "kind": "omitted_work",
+      "rejection": "Complete merged state or merge work"
+    }
+  ],
+  "local_numerical_execution": false,
+  "scope": "complete finite bounded-source states/queries and paid exact replay; not native target arithmetic, timing, energy, neural quality or general proof"
+}
