@@ -1,3 +1,7 @@
+- [Finite BF16/FP8 receiving-error dominance](2026-12-14-nested-precision-dominance.md):
+  complete rounding-pair profiles, an exact criterion boundary, a pairwise
+  composition counterexample and an independently checked native witness.
+
 - [Source counts and native BF16/FP8 work](2026-12-14-native-cohort-work.md):
   complete source cubes, independently checked native arithmetic, canonical
   convolution aliases and explicit limits of matching-based guarantees.

@@ -1,0 +1,69 @@
+{
+  "run_id": 49315540344,
+  "job_id": 151744445259,
+  "run_attempt": 1,
+  "event": "push",
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49315540344",
+  "conclusion": "success",
+  "source_commit": "9c2c62286fdcbb9aa9eceb626d7c732045a347e4",
+  "source_tag": "research/nested-precision-dominance-source-20261214",
+  "source_files": {
+    "scripts/nested_precision_dominance.py": {
+      "sha256": "113b5d08ff379959554d2324b087d0a8ced74057ae5dcfb319a6f6944609167e",
+      "bytes": 7743,
+      "blob": "0571a79045da7a05f8c7f08b96fab85fea49b582"
+    },
+    "scripts/audit_nested_precision_dominance.py": {
+      "sha256": "b902793d71c17e19729d6002df54038017da130124b22617509abdf5d4a97034",
+      "bytes": 9754,
+      "blob": "5638f1643da464397e26fa907d47d1806517d0b8"
+    },
+    ".github/workflows/nested-precision-dominance.yml": {
+      "sha256": "30ca033c9238c661ba66bc49cba8300917629b3c640754901e6e28f52af02d65",
+      "bytes": 3036,
+      "blob": "13e9fb6990dfa8adcb85fdc05c28e4a3ac562407"
+    },
+    "scripts/research_log_capsule.py": {
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+      "bytes": 1850,
+      "blob": "51becc6aec647e5ca4e2b4bb029851dd3904d3a7"
+    }
+  },
+  "protocol_sha256": "9ed96080b42e303663eed5e0362fd5816744ce311dde59e87cdf7a184ae3d1c1",
+  "pre_push_local_manifest_sha256": "909efddf94ae4e35f8b960e3ce18c140998be7e1702147f7557a52850790215d",
+  "members": {
+    "audit.json": {
+      "bytes": 33676,
+      "sha256": "20e0bc55b651962703264ca24c1cf787869243baa69ac6911832e983f6637cb8"
+    },
+    "native.json": {
+      "bytes": 20479,
+      "sha256": "ca91c791552baac056c3ad42c0322acc6677c96439a421b9c3557cadf31c90f8"
+    },
+    "receivers.json": {
+      "bytes": 69767,
+      "sha256": "d961dca60322dfc71f4b16ea5559ddc48e8c57474b982c800d718bac06ca469c"
+    },
+    "scalar-sources.json": {
+      "bytes": 29745,
+      "sha256": "2f76207dd46fa8ae37a5b1df8df7823164e79e472e2eafeab53d1b2899f87762"
+    },
+    "summary.json": {
+      "bytes": 1246,
+      "sha256": "4a04659892efd1fbe766cbf776ccefdabe9fb3ec7b37fdb77a1b451a52c1d72b"
+    }
+  },
+  "capsule_bytes": 23164,
+  "capsule_sha256": "a7b551b53e79dbb76a9ba4fa058fd0313703719e5bf810c4281f28261df86315",
+  "full_log_bytes": 58805,
+  "full_log_sha256": "73eb3f1819c09faba8572c6eb7906ec0e5fce4c1aa18964cbbffe3bba9606302",
+  "compressed_log_bytes": 30199,
+  "compressed_log_sha256": "9e31a765f0591b187034d144553d773585e6675a7b422aea8dc7c2af7cb757cc",
+  "limits": {
+    "memory_MiB": 512,
+    "cpu_seconds_per_stage": 180,
+    "wall_seconds_per_stage": 210,
+    "job_minutes": 10
+  },
+  "execution_scope": "Numerical producer and independent auditor executed only on standard hosted CPU; local extraction/hash operations only."
+}
