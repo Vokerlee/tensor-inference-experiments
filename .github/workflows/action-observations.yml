@@ -1,0 +1,91 @@
+name: Conditional action observations and policy witnesses
+run-name: Conditional action observations at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/action-observations-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: action-observations
+  cancel-in-progress: false
+
+jobs:
+  action-observations:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the frozen seed and required source files only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/action-observations.yml
+            /.github/workflows/floating-observations.yml
+            /scripts/action_observations.py
+            /scripts/conditional_action_observer.py
+            /scripts/action_policy_scales.py
+            /scripts/probe_action_observations.py
+            /scripts/audit_action_observations.py
+            /scripts/floating_observations.py
+            /scripts/numerical_packet_values.py
+            /scripts/probe_floating_observations.py
+            /scripts/audit_floating_observations.py
+            /scripts/directed_packing.py
+            /scripts/research_log_capsule.py
+            /tests/test_action_observations.py
+            /tests/test_floating_observations.py
+            /reports/statistics/2026-12-14-floating-observations/evidence.zip
+            /reports/statistics/2026-12-14-floating-observations/manifest.json
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check conditional acquisition and policy contracts
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_action_observations.py -v
+
+      - name: Reuse the immutable source fields and preserve every new decision
+        run: |
+          ulimit -v 262144
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/probe_action_observations.py \
+            --output results/action-observations
+
+      - name: Independently check codebook decisions and policy witnesses
+        run: |
+          ulimit -v 262144
+          ulimit -t 210
+          /usr/bin/time -v timeout 240s python scripts/audit_action_observations.py \
+            results/action-observations
+
+      - name: Preserve the full small capsule and failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/action_observations.py scripts/conditional_action_observer.py \
+            scripts/action_policy_scales.py scripts/probe_action_observations.py \
+            scripts/audit_action_observations.py tests/test_action_observations.py \
+            .github/workflows/action-observations.yml scripts/research_log_capsule.py
+          if [[ -d results/action-observations ]]; then
+            python scripts/research_log_capsule.py results/action-observations
+          fi
