@@ -1,0 +1,106 @@
+name: Count encoders and native finite-word certificates
+run-name: Count guard words at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/count-guard-words-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: count-guard-words
+  cancel-in-progress: false
+
+jobs:
+  count-guard-words:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out twelve required source files only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/count-guard-words.yml
+            /scripts/filter_word_certificate.py
+            /scripts/guard_word_paths.py
+            /scripts/probe_count_guard_words.py
+            /scripts/audit_count_guard_words.py
+            /scripts/audit_filter_words.py
+            /scripts/ratio_native_reference.py
+            /scripts/filter_fraction_reference.py
+            /scripts/filter_interval_observer.py
+            /scripts/audit_binary_filter_observer.py
+            /scripts/research_log_capsule.py
+            /tests/test_count_guard_words.py
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check source, boundary, refusal and initial-state contracts
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_count_guard_words.py -v
+
+      - name: Preserve complete count alphabets and finite-word preimages
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/probe_count_guard_words.py \
+            --output results/count-guard-words \
+            --protocol-sha256 29a3825c154f6d6d6bb5d2267891372bb432841a5cc9ef8a085758f18e468069
+
+      - name: Independently verify source graphs, intervals and malformed claims
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/audit_count_guard_words.py \
+            results/count-guard-words \
+            --protocol-sha256 29a3825c154f6d6d6bb5d2267891372bb432841a5cc9ef8a085758f18e468069
+
+      - name: Retain full evidence and first failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum .github/workflows/count-guard-words.yml \
+            scripts/filter_word_certificate.py scripts/guard_word_paths.py \
+            scripts/probe_count_guard_words.py scripts/audit_count_guard_words.py \
+            scripts/audit_filter_words.py scripts/ratio_native_reference.py \
+            scripts/filter_fraction_reference.py scripts/filter_interval_observer.py \
+            scripts/audit_binary_filter_observer.py scripts/research_log_capsule.py \
+            tests/test_count_guard_words.py
+          if [[ -d results/count-guard-words ]]; then
+            python - <<'PY'
+          import contextlib
+          import io
+          import json
+          from pathlib import Path
+          from research_log_capsule import emit
+
+          buffer = io.StringIO()
+          with contextlib.redirect_stdout(buffer):
+              emit(Path('results/count-guard-words'))
+          result = buffer.getvalue()
+          print(result, end='')
+          metadata = json.loads(result.splitlines()[1])
+          assert metadata['bytes'] <= 1024**2, 'frozen compressed capsule limit'
+          PY
+          fi
