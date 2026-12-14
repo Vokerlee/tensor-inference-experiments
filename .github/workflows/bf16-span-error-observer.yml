@@ -1,0 +1,104 @@
+name: Bounded BF16 source-error observer
+run-name: Bounded observer at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/bf16-span-error-observer-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bf16-span-error-observer
+  cancel-in-progress: false
+
+jobs:
+  bf16-span-error-observer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out all six frozen transitive source files only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/bf16-span-error-observer.yml
+            /scripts/bf16_span_error_observer.py
+            /scripts/probe_bf16_span_error_observer.py
+            /scripts/audit_bf16_span_error_observer.py
+            /scripts/fp8_squared_budget_triage.py
+            /scripts/audit_fp8_squared_budget_triage.py
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Record all bounded prefix states and paid fallback replays
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/probe_bf16_span_error_observer.py \
+            --output results/bf16-span-error-observer \
+            --protocol-sha256 44d5a69cde1bf1d70f03187e6e3c54f614af4cbfbf66616d274134a5f4632aba
+
+      - name: Independently verify finite codebooks and eight corruptions
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/audit_bf16_span_error_observer.py \
+            results/bf16-span-error-observer \
+            --protocol-sha256 44d5a69cde1bf1d70f03187e6e3c54f614af4cbfbf66616d274134a5f4632aba
+
+      - name: Preserve complete first-run evidence before compressed-size assertions
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum .github/workflows/bf16-span-error-observer.yml \
+            scripts/bf16_span_error_observer.py \
+            scripts/probe_bf16_span_error_observer.py \
+            scripts/audit_bf16_span_error_observer.py \
+            scripts/fp8_squared_budget_triage.py \
+            scripts/audit_fp8_squared_budget_triage.py
+          if [[ -d results/bf16-span-error-observer ]]; then
+            python - <<'PYTHON'
+          import base64
+          from hashlib import sha256
+          import io
+          import json
+          from pathlib import Path
+          import zipfile
+
+          directory = Path('results/bf16-span-error-observer')
+          paths = sorted(path for path in directory.rglob('*') if path.is_file())
+          assert paths and not any(path.is_symlink() for path in paths)
+          assert sum(path.stat().st_size for path in paths) <= 32 * 1024**2
+          buffer = io.BytesIO()
+          with zipfile.ZipFile(buffer, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
+              for path in paths:
+                  entry = zipfile.ZipInfo(path.relative_to(directory).as_posix(), (2026, 12, 14, 0, 0, 0))
+                  entry.compress_type = zipfile.ZIP_DEFLATED
+                  entry.external_attr = 0o100644 << 16
+                  archive.writestr(entry, path.read_bytes())
+          data = buffer.getvalue()
+          print('BEGIN_RESEARCH_CAPSULE')
+          print(json.dumps({'bytes': len(data), 'sha256': sha256(data).hexdigest(), 'members': len(paths)}))
+          encoded = base64.b64encode(data).decode('ascii')
+          for start in range(0, len(encoded), 4096):
+              print(encoded[start:start + 4096])
+          print('END_RESEARCH_CAPSULE')
+          assert len(data) <= 2 * 1024**2, 'frozen compressed capsule limit'
+          PYTHON
+          fi
