@@ -20,6 +20,7 @@ SOURCE_ROUNDING_REQUESTS = 0
 SOURCE_FILES = (
     "scripts/filter_word_certificate.py", "scripts/guard_word_paths.py",
     "scripts/probe_count_guard_words.py", "scripts/audit_count_guard_words.py",
+    "scripts/audit_filter_words.py",
     "scripts/ratio_native_reference.py", "scripts/filter_fraction_reference.py",
     "scripts/filter_interval_observer.py", "scripts/audit_binary_filter_observer.py",
     "scripts/research_log_capsule.py", "tests/test_count_guard_words.py",
@@ -206,6 +207,8 @@ def main():
                                                  source_native.value(encoded), 3, budget)))
             controls["tie_letters"].append([index, 512, encoded, *results])
         controls["diagnostics"] = [hamming_bounds(target), hamming_bounds(target, forbidden=[0, *target])]
+        controls["conditional_work"] = dict(prefix=target[:5], matrix=[1, 128, 256], issues=[1, 2],
+                                             metric_kind="ideal row/panel work; not cycles/energy")
         save()
         print(json.dumps(dict(status="complete" if all(word["status"] == "complete" for word in words) else "inconclusive",
                               count_domains=len(grid), word_certificates=len(words), small_graphs=len(graphs),
