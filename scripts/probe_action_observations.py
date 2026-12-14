@@ -4,13 +4,14 @@ import argparse
 import base64
 from fractions import Fraction as F
 from hashlib import sha256
+from itertools import product
 import json
 from pathlib import Path
 import struct
 import subprocess
 import zipfile
 
-from action_observations import FORMATS, from_verified_fields, merge
+from action_observations import FORMATS, ActionState, from_verified_fields, merge
 from action_policy_scales import policy_scales, select
 from conditional_action_observer import acquire
 from directed_packing import from_bf16
@@ -122,6 +123,26 @@ def streams():
     return rows
 
 
+def joins(records):
+    groups = {}
+    for index, row in enumerate(records):
+        if len(row["source"]) <= 5:
+            groups.setdefault(row["epsilon"], []).append(index)
+    result = []
+    states = [ActionState(row["epsilon"], *row["runs"][0]["state"]) for row in records]
+    for indices in groups.values():
+        for size in (2, 3):
+            for selection in product(indices, repeat=size):
+                a, b = states[selection[0]], states[selection[1]]
+                state = merge(a, b)
+                if size == 3:
+                    c = states[selection[2]]
+                    state = merge(state, c)
+                    assert state == merge(a, merge(b, c))
+                result.append([selection, [state.c, state.shape]])
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -134,9 +155,11 @@ def main():
     save(args.output / "native.json", native(fixed))
     records = streams()
     save(args.output / "streams.json", records)
+    merged = joins(records)
+    save(args.output / "joins.json", merged)
     report = dict(source_revision=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip(),
         files={name: sha256((ROOT / name).read_bytes()).hexdigest() for name in FILES},
-        seed=SEED, seed_sha256=SEED_HASH, fixtures=len(records),
+        seed=SEED, seed_sha256=SEED_HASH, fixtures=len(records), joins=len(merged),
         old_source_bindings=json.loads((ROOT / SEED).with_name("manifest.json").read_text())["source_files"],
         scope="finite conditional decisions and work ledger; no native, energy or task-quality claim")
     save(args.output / "report.json", report)
