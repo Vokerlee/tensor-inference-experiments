@@ -1,3 +1,7 @@
+- [Unknown-state fixed-grid cost profiles](2026-12-14-fixed-grid-history-profiles.md):
+  exact accumulated-cost functions, bounded tail-state groups, independent
+  initial-state enumeration and explicit acquisition/feedback boundaries.
+
 - [Scale-state controls and output restoration](2026-12-14-scale-transition-control.md):
   complete interval-policy corpora, independently checked native words,
   fixed-RHS controls and a negative result on composing local guarantees.
