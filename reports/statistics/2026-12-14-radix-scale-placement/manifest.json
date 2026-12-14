@@ -1,0 +1,100 @@
+{
+  "kind": "hosted evidence preservation/provenance metadata only; no local numerical audit",
+  "source_commit": "786bbbae748c8a0d05892f3401e343a095fdbc9b",
+  "source_files_sha256": {
+    "scripts/radix_scale_placement.py": "d1a38533479e0e8deff7e079b50fbb3c06bcf6adc88c813f9e2f08c7de2215a6",
+    "scripts/probe_radix_scale_placement.py": "781df64dc1733ec50c094c53ec2eba9cc7fb962e72f31c494551d0d59cf37479",
+    "scripts/audit_radix_scale_placement.py": "b36cbd8a777d74cc1e20b4c7dd6c648ac221f5b87482ce58e5992e886735dae9",
+    ".github/workflows/radix-scale-placement.yml": "e5b3ffab5779abae3a2caafaec83f9648dcd314ebe46c829afd6a6a90f90eb74",
+    "scripts/segmented_radix_returns.py": "d815baa179c35c57726f0b7022138bd472f622881c234114ec01d5b4f9524d5e",
+    "scripts/probe_segmented_radix_returns.py": "a06a0692034881734f69198c2f648c5ae5b4d1322052652358e29f54dc8d9089",
+    "scripts/audit_segmented_radix_returns.py": "c2969c9a14056b784b1f331c0fe8c3d3b17c8e44d8700a8bd5723b8096768f10",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+  },
+  "protocol_sha256": "d17c10166e0e79f96bdc339bfb26388bf74297cdcf2948798952ee1a51a47715",
+  "source_freeze_sha256": "84822694949ee80ba4c4856f25a2a8cf44ec3a114e7a8f110b237490d83168ea",
+  "run_id": 49343728814,
+  "job_id": 151845738724,
+  "run_attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49343728814",
+  "run_conclusion": "success",
+  "capsule": {
+    "bytes": 112653,
+    "sha256": "0a910a44b131234371464c58ac79de1bdb8845ee90bfbab1ee6505fb9acd28e6",
+    "members": 14
+  },
+  "members": {
+    "audit.json": {
+      "bytes": 370,
+      "sha256": "c7b9692197e59c1395cf70c6d80377ba5eb49835046b07b6db0913b6bf127641"
+    },
+    "e4_cached_invalid.json": {
+      "bytes": 310380,
+      "sha256": "2850b6abee5fc1c5ed43779e18f04a9814e0be0ed4f171021505449401e03a6c"
+    },
+    "e4_int5_free.json": {
+      "bytes": 236631,
+      "sha256": "c4e86105372c63e4dcce1a9c26101d6344a963853e70a2a684a425ee65cd65c8"
+    },
+    "e4_pair_cachedraw.json": {
+      "bytes": 357146,
+      "sha256": "45e7f1fa9450ea5e60d4e988ee47930fe886bf3891cadae141b74ede562bf831"
+    },
+    "e4_pair_normal.json": {
+      "bytes": 251553,
+      "sha256": "4c8083155a538f88a5d3670e60ee1cf0bafc8aa8a07b1fa2b2686569a4d40be6"
+    },
+    "e4_precision_loss.json": {
+      "bytes": 297179,
+      "sha256": "d76369834765c16c405dcb7d95fe12dd5c69218f5f272b6b3c84370c7cc5223a"
+    },
+    "e4_six_free.json": {
+      "bytes": 607507,
+      "sha256": "ab9b86d8e539a673d2c23161438320738febd8e6f66f022c5ca595dc87401185"
+    },
+    "e4_sparse_normal.json": {
+      "bytes": 297541,
+      "sha256": "78f2a81ecfbdfd657c07feb4234385f86ae903d75eb7e24b23d17ecaf29891af"
+    },
+    "e4_triple_cachedraw.json": {
+      "bytes": 401202,
+      "sha256": "fc5f02c42ce8415fda0a34623bcbf28e4a21ee63062e391f729227a87cd21016"
+    },
+    "e4_triple_free.json": {
+      "bytes": 404468,
+      "sha256": "051a051fbacb31ca63c6a558644341dccda24f03162066b75302f934a1da67ef"
+    },
+    "e5_int5_free.json": {
+      "bytes": 98690,
+      "sha256": "4c84e13eafec732f83b109e6918b2afdc1b030475fc5a5a01e62d8886bc01523"
+    },
+    "e5_six_normal.json": {
+      "bytes": 607900,
+      "sha256": "98f744082ff586f6167b3967a6551cdc69de84c205b1abd4f1a9dc632510408f"
+    },
+    "intervals.json": {
+      "bytes": 4686,
+      "sha256": "efbe7b73b6aefb9711ef8cc7853a87e311071f76a40dae3feed6d762d78a42a9"
+    },
+    "manifest.json": {
+      "bytes": 493,
+      "sha256": "21a53edd45cd3d3ad1e8024a8eb4ae36ab1f41aefd15f7af7a2a8f09d6759825"
+    }
+  },
+  "log_sha256": "7f8f30f43b663152b001170a9c1fcc2f8c035be9d711855a4158cbb0fce2a6bd",
+  "hosted_audit": {
+    "status": "PASSED",
+    "cases": 11,
+    "interval_shift_checks": 3880,
+    "admitted": 7,
+    "refused": 4,
+    "unchecked_negative_executions": 1,
+    "native_return_words": 1024,
+    "bf16_reference_words": 4096,
+    "fp8_reference_words": 3840,
+    "fault_rejections": 8,
+    "scope": "declared finite software contract; no device performance, neural quality or generic priority"
+  },
+  "local_numerical_execution": false,
+  "scope": "shift intervals and eleven software-contract cases, not custom-device conformance, energy or neural quality"
+}
