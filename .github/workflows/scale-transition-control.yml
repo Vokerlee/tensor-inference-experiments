@@ -1,0 +1,99 @@
+name: Scale-state policy and native restoration controls
+run-name: Scale-state controls at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/scale-transition-control-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scale-transition-control
+  cancel-in-progress: false
+
+jobs:
+  scale-transition-control:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the ten frozen transitive source files only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/scale-transition-control.yml
+            /scripts/scale_transition_control.py
+            /scripts/probe_scale_transition_control.py
+            /scripts/audit_scale_transition_control.py
+            /scripts/probe_radix_scale_placement.py
+            /scripts/radix_scale_placement.py
+            /scripts/probe_segmented_radix_returns.py
+            /scripts/segmented_radix_returns.py
+            /scripts/audit_segmented_radix_returns.py
+            /scripts/research_log_capsule.py
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Preserve exhaustive policies and complete directed native frames
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/probe_scale_transition_control.py \
+            --output results/scale-transition-control \
+            --protocol-sha256 1839260577c4d46ace45e2b373aaa00716c66db7f04d3d568bf2e1273b047712
+
+      - name: Independently verify policies, native words and eight corruptions
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/audit_scale_transition_control.py \
+            results/scale-transition-control \
+            --protocol-sha256 1839260577c4d46ace45e2b373aaa00716c66db7f04d3d568bf2e1273b047712
+
+      - name: Preserve complete first-run evidence before size assertions
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum .github/workflows/scale-transition-control.yml \
+            scripts/scale_transition_control.py \
+            scripts/probe_scale_transition_control.py \
+            scripts/audit_scale_transition_control.py \
+            scripts/probe_radix_scale_placement.py \
+            scripts/radix_scale_placement.py \
+            scripts/probe_segmented_radix_returns.py \
+            scripts/segmented_radix_returns.py \
+            scripts/audit_segmented_radix_returns.py \
+            scripts/research_log_capsule.py
+          if [[ -d results/scale-transition-control ]]; then
+            python - <<'PYTHON'
+          import contextlib
+          import io
+          import json
+          from pathlib import Path
+          from research_log_capsule import emit
+
+          buffer = io.StringIO()
+          with contextlib.redirect_stdout(buffer):
+              emit(Path('results/scale-transition-control'))
+          result = buffer.getvalue()
+          print(result, end='')
+          metadata = json.loads(result.splitlines()[1])
+          assert metadata['bytes'] <= 512 * 1024, 'frozen compressed capsule limit'
+          PYTHON
+          fi
