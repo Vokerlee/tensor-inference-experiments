@@ -1,0 +1,223 @@
+{
+  "source_revision": "811f0f68a7faa5c1dd04ed9bec211f485e01b5f7",
+  "source_tag": "research/receiver-contexts-source-20261214",
+  "run_id": 49246237101,
+  "job_id": 151504779522,
+  "conclusion": "success",
+  "run_attempt": 1,
+  "tests": 8,
+  "capsule": {
+    "bytes": 222991,
+    "sha256": "168bb3d7f2c3fc5ed2679198d8027bdfac1b366195f2f24b33c401889f967fc4",
+    "members": 7
+  },
+  "capsule_members": {
+    "controls.json": {
+      "bytes": 29586,
+      "sha256": "957e549c322a4053873a01fe957a354e7774c0049116fc213d1cb350b18849ad"
+    },
+    "oracle-audit.json": {
+      "bytes": 2015487,
+      "sha256": "e721f283873fc5a42266086f19277baf16c3b99911063fc9f5fd090f272f153a"
+    },
+    "report.json": {
+      "bytes": 1560,
+      "sha256": "5eba501b0623e1beef840b08683c6a675cab022ceb35b399b2c3044059aac0f2"
+    },
+    "source-map.jsonl": {
+      "bytes": 904708,
+      "sha256": "38c4739eb0e88fabb348bdf061fec09f0c3c551f2692484582597076dd29c392"
+    },
+    "sources.json": {
+      "bytes": 30348,
+      "sha256": "d14247d9b9424f84b17ee24550f81174e644e883df6c37b5f3a0533c2f21fb24"
+    },
+    "trajectories.jsonl": {
+      "bytes": 3804485,
+      "sha256": "452f5afdebf5e2ca5b517654854003152847956a3f9acee50528a9262a6a0937"
+    },
+    "wire-controls.json": {
+      "bytes": 8124,
+      "sha256": "07c5978aba94ccb15661fe8312639f10781bd50b6c31182e82923ee93b603218"
+    }
+  },
+  "source_files": {
+    "scripts/receiver_contexts.py": "25176f5ee634662dfef91a299489c2f9d2971f833414f1edb2d0ef37c075ab0d",
+    "scripts/probe_receiver_contexts.py": "7c9f9a91db57c28c30a18fec3db0fc621037ff4bcfb2ee09a1868d424613011a",
+    "scripts/audit_receiver_contexts.py": "c527e6f7c8f709e06f09ba13a71ec7cba302df5a904c4e3c589937f6dc5a95df",
+    "tests/test_receiver_contexts.py": "cffc20aae33b6f2db9b85d5850c2fc1e989d409bd6965c12ca1180a1c17bfe4f",
+    ".github/workflows/receiver-contexts.yml": "3a6d705afd05b29c88cd27272de6f24ed6655271e09cb707344df8703fbb6344",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+    "scripts/lossless_source_cache.py": "fd9aadf7d3c9c27cef9b3cfc899cd1ee6c5e644bfbfb7b2aee96dd6c626bd440",
+    "scripts/finite_native_cache.py": "43535f2a071575f4ce5e76ab9402eeb08a21c199e6756c42813847a5ef8345c8",
+    "scripts/floating_observations.py": "b33402145a732bbc6be9856cc8d5d16a348ad331aab8bce0cb4df317ff171fe1",
+    "scripts/safe_retargeting.py": "38ecfa47631f84fe443b7abe3b1767ee859c7a6bd6c06939d8b98363f3881ddc",
+    "scripts/scalar_witnesses.py": "aebe0a0a4da6951782a9459bd65ac636255c155730ac04a4aed46b766102b86c"
+  },
+  "independent_audit": {
+    "status": "passed",
+    "source_words": 32513,
+    "trajectories": 1344,
+    "native_output_word_changes": 94,
+    "faults": [
+      {
+        "name": "label",
+        "rejected": true,
+        "reason": "label/source binding"
+      },
+      {
+        "name": "header",
+        "rejected": true,
+        "reason": "cache header"
+      },
+      {
+        "name": "product",
+        "rejected": true,
+        "reason": "native product"
+      },
+      {
+        "name": "result",
+        "rejected": true,
+        "reason": "native result"
+      },
+      {
+        "name": "mask",
+        "rejected": true,
+        "reason": "complete trajectory/action record"
+      },
+      {
+        "name": "emission",
+        "rejected": true,
+        "reason": "complete trajectory/action record"
+      }
+    ],
+    "source_files": {
+      "scripts/receiver_contexts.py": "25176f5ee634662dfef91a299489c2f9d2971f833414f1edb2d0ef37c075ab0d",
+      "scripts/probe_receiver_contexts.py": "7c9f9a91db57c28c30a18fec3db0fc621037ff4bcfb2ee09a1868d424613011a",
+      "scripts/audit_receiver_contexts.py": "c527e6f7c8f709e06f09ba13a71ec7cba302df5a904c4e3c589937f6dc5a95df",
+      "tests/test_receiver_contexts.py": "cffc20aae33b6f2db9b85d5850c2fc1e989d409bd6965c12ca1180a1c17bfe4f",
+      ".github/workflows/receiver-contexts.yml": "3a6d705afd05b29c88cd27272de6f24ed6655271e09cb707344df8703fbb6344",
+      "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+      "scripts/lossless_source_cache.py": "fd9aadf7d3c9c27cef9b3cfc899cd1ee6c5e644bfbfb7b2aee96dd6c626bd440",
+      "scripts/finite_native_cache.py": "43535f2a071575f4ce5e76ab9402eeb08a21c199e6756c42813847a5ef8345c8",
+      "scripts/floating_observations.py": "b33402145a732bbc6be9856cc8d5d16a348ad331aab8bce0cb4df317ff171fe1",
+      "scripts/safe_retargeting.py": "38ecfa47631f84fe443b7abe3b1767ee859c7a6bd6c06939d8b98363f3881ddc",
+      "scripts/scalar_witnesses.py": "aebe0a0a4da6951782a9459bd65ac636255c155730ac04a4aed46b766102b86c"
+    },
+    "protocol_sha256": "a04ca8778671c10f9dc7cf6c3384aef69f2e8ae99837b541c7bdd3ccf89b929b",
+    "oracle_control_names": [
+      "nearest",
+      "above-gain",
+      "nonpot-gain",
+      "wide-bias",
+      "wrong-receiver",
+      "coarser-left",
+      "coarser-right",
+      "normal-fma"
+    ]
+  },
+  "frozen_protocol_sha256": "a04ca8778671c10f9dc7cf6c3384aef69f2e8ae99837b541c7bdd3ccf89b929b",
+  "log_raw_bytes": 369915,
+  "log_raw_sha256": "69170b55049e17ebbd00a7addbf47cb5fa16b2fc0ba03bf38065888317b0bf96",
+  "local_numerical_execution": false,
+  "report": {
+    "status": "complete",
+    "protocol_sha256": "a04ca8778671c10f9dc7cf6c3384aef69f2e8ae99837b541c7bdd3ccf89b929b",
+    "source_revision": "811f0f68a7faa5c1dd04ed9bec211f485e01b5f7",
+    "source_files": {
+      "scripts/receiver_contexts.py": "25176f5ee634662dfef91a299489c2f9d2971f833414f1edb2d0ef37c075ab0d",
+      "scripts/probe_receiver_contexts.py": "7c9f9a91db57c28c30a18fec3db0fc621037ff4bcfb2ee09a1868d424613011a",
+      "scripts/audit_receiver_contexts.py": "c527e6f7c8f709e06f09ba13a71ec7cba302df5a904c4e3c589937f6dc5a95df",
+      "tests/test_receiver_contexts.py": "cffc20aae33b6f2db9b85d5850c2fc1e989d409bd6965c12ca1180a1c17bfe4f",
+      ".github/workflows/receiver-contexts.yml": "3a6d705afd05b29c88cd27272de6f24ed6655271e09cb707344df8703fbb6344",
+      "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+      "scripts/lossless_source_cache.py": "fd9aadf7d3c9c27cef9b3cfc899cd1ee6c5e644bfbfb7b2aee96dd6c626bd440",
+      "scripts/finite_native_cache.py": "43535f2a071575f4ce5e76ab9402eeb08a21c199e6756c42813847a5ef8345c8",
+      "scripts/floating_observations.py": "b33402145a732bbc6be9856cc8d5d16a348ad331aab8bce0cb4df317ff171fe1",
+      "scripts/safe_retargeting.py": "38ecfa47631f84fe443b7abe3b1767ee859c7a6bd6c06939d8b98363f3881ddc",
+      "scripts/scalar_witnesses.py": "aebe0a0a4da6951782a9459bd65ac636255c155730ac04a4aed46b766102b86c"
+    },
+    "target_kernel_invoked": false,
+    "target_cycles": null,
+    "target_energy": null,
+    "source_words": 32513,
+    "source_rows": 42,
+    "trajectories": 1344,
+    "action_queries": 1370880,
+    "native_output_word_changes": 94,
+    "image_states": {
+      "8": 1793,
+      "24": 5889
+    },
+    "control_traces": 8,
+    "wire_examples": 3
+  },
+  "wire_control_bytes": [
+    {
+      "name": "zero",
+      "exact_frames": [
+        259,
+        6,
+        7
+      ],
+      "selected_exact": 1,
+      "rto_frames": {
+        "8": 184,
+        "24": 216
+      },
+      "bounded_lossless_payload_bytes": 240
+    },
+    {
+      "name": "signs",
+      "exact_frames": [
+        259,
+        262,
+        25
+      ],
+      "selected_exact": 2,
+      "rto_frames": {
+        "8": 184,
+        "24": 216
+      },
+      "bounded_lossless_payload_bytes": 240
+    },
+    {
+      "name": "dispersed",
+      "exact_frames": [
+        259,
+        262,
+        373
+      ],
+      "selected_exact": 0,
+      "rto_frames": {
+        "8": 184,
+        "24": 216
+      },
+      "bounded_lossless_payload_bytes": 240
+    }
+  ],
+  "resources": [
+    "User time (seconds): 0.64",
+    "System time (seconds): 0.01",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.69",
+    "Maximum resident set size (kbytes): 17336",
+    "User time (seconds): 78.73",
+    "System time (seconds): 0.06",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 1:19.01",
+    "Maximum resident set size (kbytes): 23244",
+    "User time (seconds): 7.28",
+    "System time (seconds): 0.03",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.32",
+    "Maximum resident set size (kbytes): 54812"
+  ],
+  "files": {
+    "evidence.zip": {
+      "bytes": 222991,
+      "sha256": "168bb3d7f2c3fc5ed2679198d8027bdfac1b366195f2f24b33c401889f967fc4"
+    },
+    "hosted.log.gz": {
+      "bytes": 132996,
+      "sha256": "9b06c1a8250e1614e97f6c91d0be37072793746e59a6d8c1b5b4f42a2cc51398"
+    }
+  }
+}
