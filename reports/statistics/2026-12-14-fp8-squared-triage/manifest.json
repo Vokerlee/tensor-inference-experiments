@@ -1,0 +1,514 @@
+{
+  "kind": "hosted evidence preservation/provenance metadata only; no local numerical audit",
+  "source_commit": "d7c6be53afd33e0f3830cf3743503ab70b463a04",
+  "source_files_sha256": {
+    "scripts/fp8_squared_budget_triage.py": "59f06042d5d305011df97a74793a0b73d1e62b5a42961460bb662fe587ddde86",
+    "scripts/probe_fp8_squared_budget_triage.py": "82378bd70a960471050ddfb8efd615b73c499370af2424ae75175d3d8fb1c457",
+    "scripts/audit_fp8_squared_budget_triage.py": "b80f38789b65c940079ac3535b29354eeb70a9f7899043e6b38520f2cf54df70",
+    ".github/workflows/fp8-squared-budget-triage.yml": "5adf107c63933753395005b7d2c1163966f99871f27d4be1aabb37ae625ac4d7"
+  },
+  "protocol_sha256": "f8eeb423deb5ff60282078190d776c515cc284dde4d4f9465d7f84967bc05a5e",
+  "source_freeze_sha256": "483f0332b44e2a0d43a6b9233eb22d5206613a6dd5fcc358d4697387d14ae271",
+  "run_id": 49385236542,
+  "job_id": 151994404000,
+  "run_attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49385236542",
+  "run_conclusion": "success",
+  "capsule": {
+    "bytes": 90100,
+    "sha256": "10e0357d4df36e545d5b6f42a30a531f251c6bc028553e9e50239b0a7bca4565",
+    "members": 6
+  },
+  "members": {
+    "audit.json": {
+      "bytes": 357,
+      "sha256": "a6a9d64aa98fe6532df06c43758103211c83e1b56d7a4899a35e2e6e8682642b"
+    },
+    "faults.json": {
+      "bytes": 49137,
+      "sha256": "292ee192f0148acf3917c5350bb8af318505f091ba2079e49ab35ba298e67c5f"
+    },
+    "invalid.json": {
+      "bytes": 20876,
+      "sha256": "b3e47a4309dc28306e52e2b9585a124205131e3eda632055f6a66820c49699d5"
+    },
+    "provenance.json": {
+      "bytes": 153,
+      "sha256": "143a9339475a21236a1efb307702db6c283861277a409ad3bd4372df330167a0"
+    },
+    "records.jsonl": {
+      "bytes": 3293515,
+      "sha256": "81c83c7d76a23ca74522df8b3c6004f3d9d1821849fd987816982115b8b020ad"
+    },
+    "summary.json": {
+      "bytes": 241,
+      "sha256": "c04e17d63bcf4b0618f76e4d8a33c953e3b9ea5cb70197a1f13b492b8c9847b0"
+    }
+  },
+  "log_sha256": "01d6ddbc649d5704a926c014fc0d9b12a01676d55e82939f2fdb9c446f7a5462",
+  "hosted_audit": {
+    "invalid_operations": 36,
+    "queries": 6328,
+    "refinement_reads": 1836,
+    "rejected_corruptions": [
+      "understated_upper",
+      "intrinsic_sum",
+      "false_boundary_admission",
+      "multiplicity",
+      "coverage",
+      "rounding_work",
+      "reconstruction_word",
+      "source_word"
+    ],
+    "rows": 774,
+    "status": "passed",
+    "verdicts": {
+      "accept": 2272,
+      "refine": 254,
+      "refuse": 3634,
+      "uncovered": 168
+    }
+  },
+  "recorded_producer_summary": {
+    "complete": true,
+    "exhaustive_sources": 364,
+    "intrinsic_projections": 3894,
+    "named_sources": 23,
+    "queries": 6328,
+    "refinement_reads": 1836,
+    "rows": 774,
+    "scaled_evidence_casts": 54744,
+    "verdicts": {
+      "accept": 2272,
+      "refine": 254,
+      "refuse": 3634,
+      "uncovered": 168
+    }
+  },
+  "recorded_named_rows": [
+    {
+      "id": "core13",
+      "format": "E4M3FN",
+      "least_scale": -8,
+      "summary": {
+        "count": 13,
+        "intrinsic_error": [
+          1,
+          256
+        ],
+        "maximum": [
+          17,
+          16
+        ],
+        "precision": 4,
+        "source_energy": [
+          4,
+          1
+        ],
+        "work": {
+          "decoded_source_words": 13,
+          "intrinsic_projections": 13,
+          "precision_roundings": 13,
+          "residual_squares": 13,
+          "scaled_codebook_casts": 0,
+          "source_squares": 13
+        }
+      },
+      "queries": [
+        {
+          "actual_admission": true,
+          "decision": {
+            "budget": [
+              1,
+              256
+            ],
+            "lower_error": [
+              1,
+              256
+            ],
+            "scale_exponent": -8,
+            "tolerance": [
+              1,
+              32
+            ],
+            "upper_error": [
+              268435469,
+              68719476736
+            ],
+            "verdict": "refine"
+          },
+          "error": [
+            1,
+            256
+          ],
+          "evidence_oracle_casts": 13,
+          "refinement_provider": {
+            "admitted": true,
+            "codebook_casts": 13,
+            "error": [
+              1,
+              256
+            ],
+            "source_reads": 13
+          },
+          "scale": -8,
+          "tolerance": [
+            1,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boundary14",
+      "format": "E4M3FN",
+      "least_scale": -8,
+      "summary": {
+        "count": 14,
+        "intrinsic_error": [
+          1,
+          256
+        ],
+        "maximum": [
+          17,
+          16
+        ],
+        "precision": 4,
+        "source_energy": [
+          274877906945,
+          68719476736
+        ],
+        "work": {
+          "decoded_source_words": 14,
+          "intrinsic_projections": 14,
+          "precision_roundings": 14,
+          "residual_squares": 14,
+          "scaled_codebook_casts": 0,
+          "source_squares": 14
+        }
+      },
+      "queries": [
+        {
+          "actual_admission": false,
+          "decision": {
+            "budget": [
+              274877906945,
+              70368744177664
+            ],
+            "lower_error": [
+              1,
+              256
+            ],
+            "scale_exponent": -8,
+            "tolerance": [
+              1,
+              32
+            ],
+            "upper_error": [
+              134217735,
+              34359738368
+            ],
+            "verdict": "refine"
+          },
+          "error": [
+            268435457,
+            68719476736
+          ],
+          "evidence_oracle_casts": 14,
+          "refinement_provider": {
+            "admitted": false,
+            "codebook_casts": 14,
+            "error": [
+              268435457,
+              68719476736
+            ],
+            "source_reads": 14
+          },
+          "scale": -8,
+          "tolerance": [
+            1,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boundary128",
+      "format": "E4M3FN",
+      "least_scale": -8,
+      "summary": {
+        "count": 128,
+        "intrinsic_error": [
+          1,
+          256
+        ],
+        "maximum": [
+          17,
+          16
+        ],
+        "precision": 4,
+        "source_energy": [
+          274877906945,
+          68719476736
+        ],
+        "work": {
+          "decoded_source_words": 128,
+          "intrinsic_projections": 14,
+          "precision_roundings": 14,
+          "residual_squares": 14,
+          "scaled_codebook_casts": 0,
+          "source_squares": 14
+        }
+      },
+      "queries": [
+        {
+          "actual_admission": false,
+          "decision": {
+            "budget": [
+              274877906945,
+              70368744177664
+            ],
+            "lower_error": [
+              1,
+              256
+            ],
+            "scale_exponent": -8,
+            "tolerance": [
+              1,
+              32
+            ],
+            "upper_error": [
+              2097153,
+              536870912
+            ],
+            "verdict": "refine"
+          },
+          "error": [
+            268435457,
+            68719476736
+          ],
+          "evidence_oracle_casts": 128,
+          "refinement_provider": {
+            "admitted": false,
+            "codebook_casts": 128,
+            "error": [
+              268435457,
+              68719476736
+            ],
+            "source_reads": 128
+          },
+          "scale": -8,
+          "tolerance": [
+            1,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boundary256",
+      "format": "E4M3FN",
+      "least_scale": -8,
+      "summary": {
+        "count": 256,
+        "intrinsic_error": [
+          1,
+          256
+        ],
+        "maximum": [
+          17,
+          16
+        ],
+        "precision": 4,
+        "source_energy": [
+          274877906945,
+          68719476736
+        ],
+        "work": {
+          "decoded_source_words": 256,
+          "intrinsic_projections": 14,
+          "precision_roundings": 14,
+          "residual_squares": 14,
+          "scaled_codebook_casts": 0,
+          "source_squares": 14
+        }
+      },
+      "queries": [
+        {
+          "actual_admission": false,
+          "decision": {
+            "budget": [
+              274877906945,
+              70368744177664
+            ],
+            "lower_error": [
+              1,
+              256
+            ],
+            "scale_exponent": -8,
+            "tolerance": [
+              1,
+              32
+            ],
+            "upper_error": [
+              1048577,
+              268435456
+            ],
+            "verdict": "refine"
+          },
+          "error": [
+            268435457,
+            68719476736
+          ],
+          "evidence_oracle_casts": 256,
+          "refinement_provider": {
+            "admitted": false,
+            "codebook_casts": 256,
+            "error": [
+              268435457,
+              68719476736
+            ],
+            "source_reads": 256
+          },
+          "scale": -8,
+          "tolerance": [
+            1,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "credit_left_appended",
+      "format": "E4M3FN",
+      "least_scale": -7,
+      "summary": {
+        "count": 5,
+        "intrinsic_error": [
+          145,
+          16384
+        ],
+        "maximum": [
+          2,
+          1
+        ],
+        "precision": 4,
+        "source_energy": [
+          133153,
+          16384
+        ],
+        "work": {
+          "decoded_source_words": 5,
+          "intrinsic_projections": 5,
+          "precision_roundings": 5,
+          "residual_squares": 5,
+          "scaled_codebook_casts": 0,
+          "source_squares": 5
+        }
+      },
+      "queries": [
+        {
+          "actual_admission": false,
+          "decision": {
+            "budget": [
+              133153,
+              16777216
+            ],
+            "lower_error": [
+              145,
+              16384
+            ],
+            "scale_exponent": -7,
+            "tolerance": [
+              1,
+              32
+            ],
+            "upper_error": [
+              152043525,
+              17179869184
+            ],
+            "verdict": "refuse"
+          },
+          "error": [
+            145,
+            16384
+          ],
+          "evidence_oracle_casts": 5,
+          "refinement_provider": null,
+          "scale": -7,
+          "tolerance": [
+            1,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "credit_right_appended",
+      "format": "E4M3FN",
+      "least_scale": -7,
+      "summary": {
+        "count": 5,
+        "intrinsic_error": [
+          129,
+          16384
+        ],
+        "maximum": [
+          2,
+          1
+        ],
+        "precision": 4,
+        "source_energy": [
+          133153,
+          16384
+        ],
+        "work": {
+          "decoded_source_words": 5,
+          "intrinsic_projections": 4,
+          "precision_roundings": 4,
+          "residual_squares": 4,
+          "scaled_codebook_casts": 0,
+          "source_squares": 4
+        }
+      },
+      "queries": [
+        {
+          "actual_admission": true,
+          "decision": {
+            "budget": [
+              133153,
+              16777216
+            ],
+            "lower_error": [
+              129,
+              16384
+            ],
+            "scale_exponent": -7,
+            "tolerance": [
+              1,
+              32
+            ],
+            "upper_error": [
+              135266309,
+              17179869184
+            ],
+            "verdict": "accept"
+          },
+          "error": [
+            129,
+            16384
+          ],
+          "evidence_oracle_casts": 5,
+          "refinement_provider": null,
+          "scale": -7,
+          "tolerance": [
+            1,
+            32
+          ]
+        }
+      ]
+    }
+  ],
+  "local_numerical_execution": false,
+  "scope": "complete finite FP8 squared-budget queries and paid replay; not native target arithmetic, timing, energy, neural quality or general proof"
+}
