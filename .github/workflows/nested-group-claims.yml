@@ -1,0 +1,95 @@
+name: Nested accumulation claims and batched identification
+run-name: Grouped arithmetic claim validation at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/nested-group-claims-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nested-group-claims
+  cancel-in-progress: false
+
+jobs:
+  nested-group-claims:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out six required source and dependency files only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/nested-group-claims.yml
+            /scripts/nested_group_claims.py
+            /scripts/probe_nested_group_claims.py
+            /scripts/audit_nested_group_claims.py
+            /tests/test_nested_group_claims.py
+            /scripts/research_log_capsule.py
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Check eight source and arithmetic contracts
+        run: |
+          python --version
+          ulimit -v 262144
+          ulimit -t 45
+          /usr/bin/time -v timeout 60s python -m unittest discover \
+            -s tests -p test_nested_group_claims.py -v
+
+      - name: Preserve all producers, partials and guard words
+        run: |
+          ulimit -v 262144
+          ulimit -t 90
+          /usr/bin/time -v timeout 120s python scripts/probe_nested_group_claims.py \
+            --output results/nested-group-claims
+
+      - name: Independently replay integer-lattice rounding and batched controls
+        run: |
+          ulimit -v 262144
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/audit_nested_group_claims.py \
+            results/nested-group-claims
+
+      - name: Preserve full records and first failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum .github/workflows/nested-group-claims.yml \
+            scripts/nested_group_claims.py scripts/probe_nested_group_claims.py \
+            scripts/audit_nested_group_claims.py tests/test_nested_group_claims.py \
+            scripts/research_log_capsule.py
+          if [[ -d results/nested-group-claims ]]; then
+            python - <<'PY'
+          import contextlib
+          import io
+          import json
+          from pathlib import Path
+          from research_log_capsule import emit
+
+          buffer = io.StringIO()
+          with contextlib.redirect_stdout(buffer):
+              emit(Path('results/nested-group-claims'))
+          result = buffer.getvalue()
+          print(result, end='')
+          metadata = json.loads(result.splitlines()[1])
+          assert metadata['bytes'] <= 1024**2, 'frozen compressed capsule limit'
+          PY
+          fi
