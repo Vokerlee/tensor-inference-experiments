@@ -1,0 +1,95 @@
+name: Exact FP8 radix scale placement
+run-name: Radix scale placement at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/radix-scale-placement-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: radix-scale-placement
+  cancel-in-progress: false
+
+jobs:
+  radix-scale-placement:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the eight frozen source files only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/radix-scale-placement.yml
+            /scripts/radix_scale_placement.py
+            /scripts/probe_radix_scale_placement.py
+            /scripts/audit_radix_scale_placement.py
+            /scripts/segmented_radix_returns.py
+            /scripts/probe_segmented_radix_returns.py
+            /scripts/audit_segmented_radix_returns.py
+            /scripts/research_log_capsule.py
+
+      - name: Use pinned Python without additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Record interval synthesis and complete native frames
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/probe_radix_scale_placement.py \
+            --output results/radix-scale-placement \
+            --protocol-sha256 d17c10166e0e79f96bdc339bfb26388bf74297cdcf2948798952ee1a51a47715
+
+      - name: Verify native codebook membership, frame words and eight corruptions
+        run: |
+          ulimit -v 524288
+          ulimit -t 180
+          /usr/bin/time -v timeout 210s python scripts/audit_radix_scale_placement.py \
+            results/radix-scale-placement \
+            --protocol-sha256 d17c10166e0e79f96bdc339bfb26388bf74297cdcf2948798952ee1a51a47715
+
+      - name: Retain complete evidence and first failure in the job log
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum .github/workflows/radix-scale-placement.yml \
+            scripts/radix_scale_placement.py \
+            scripts/probe_radix_scale_placement.py \
+            scripts/audit_radix_scale_placement.py \
+            scripts/segmented_radix_returns.py \
+            scripts/probe_segmented_radix_returns.py \
+            scripts/audit_segmented_radix_returns.py \
+            scripts/research_log_capsule.py
+          if [[ -d results/radix-scale-placement ]]; then
+            python - <<'PYTHON'
+          import contextlib
+          import io
+          import json
+          from pathlib import Path
+          from research_log_capsule import emit
+
+          buffer = io.StringIO()
+          with contextlib.redirect_stdout(buffer):
+              emit(Path('results/radix-scale-placement'))
+          result = buffer.getvalue()
+          print(result, end='')
+          metadata = json.loads(result.splitlines()[1])
+          assert metadata['bytes'] <= 512 * 1024, 'frozen compressed capsule limit'
+          PYTHON
+          fi
