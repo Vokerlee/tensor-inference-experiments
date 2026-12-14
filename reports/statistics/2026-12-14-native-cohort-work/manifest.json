@@ -1,0 +1,406 @@
+{
+  "source_revision": "a7fbb4a50b3b7fa20885dd4454260627f6a0c107",
+  "source_tag": "research/native-cohort-work-source-20261214",
+  "protocol_sha256": "a1c66d3ea758c275d112dc42569921681cc870afc01ed9ada9d12e90aed4abdb",
+  "source_files": {
+    "scripts/native_cohort_work.py": "16187eb413efef5fc03aa5fbd4696174ec0c8f14bd6343ad185544557a050d15",
+    "scripts/native_cohort_arithmetic.py": "f2b5d8d6e121fd2fc5f7173889c1a9c9766bff7006540eaf81fc8ee038a55b13",
+    "scripts/audit_cohort_native.py": "6f1ab62c31a91f4fd7ebe6a965f65e76656c7c86ba8133fab3b5b6b43ff073b4",
+    "scripts/audit_cohort_graph.py": "e1aef96642aba7975ab27aa507e9a9f12d3e2c61ff6b76eef20773191a1e6431",
+    "scripts/probe_native_cohort_work.py": "ae4ce906909b6eff2426823b1ea5c0bbcad042cbf4dbedf16ed6df314a72e9ba",
+    "scripts/audit_native_cohort_work.py": "04d99a46cf2fd5d4f8237ee3f00c43c071bd5005699096620a31d3cf76d90285",
+    "tests/test_native_cohort_work.py": "5f6357cb0322bc9b1e282a98196a42fc871d831861cc526befb7093ddf6a20ad",
+    ".github/workflows/native-cohort-work.yml": "ac130094175091da9620607c7c64149570e7d402e6b8122b553c56a29aa6a56a",
+    "scripts/finite_window_feeder.py": "c70da6794f34bb56ca257aa00559e6c44a3c3c2202faa2d8970329a67fb2c11b",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+  },
+  "registration_status": "protocol frozen before implementation; source committed/tagged before CI; local hash manifest recorded AFTER dispatch",
+  "procedural_deviation": {
+    "command": "python",
+    "error": "/bin/bash: line 1: python: command not found",
+    "effect": "Manifest write failed; push proceeded despite failed prerequisite. Manifest is post-dispatch, not a fully preregistered source freeze.",
+    "correction": "Use python3 for metadata and inspect every prerequisite before mutations. No source changes, retry or new numerical run."
+  },
+  "run_id": 49300794017,
+  "job_id": 151692238991,
+  "run_attempt": 1,
+  "conclusion": "success",
+  "tests": 8,
+  "audit_status": "passed",
+  "source_profiles": 192285,
+  "primitive_checks": [
+    {
+      "safe": [
+        0,
+        0
+      ],
+      "format": "e4m3fn",
+      "eligible": false,
+      "reference_word": 1132462592,
+      "forced_word": 1132462080,
+      "output_scalars_checked": 128
+    },
+    {
+      "safe": [
+        0,
+        0
+      ],
+      "format": "e5m2",
+      "eligible": false,
+      "reference_word": 1132462592,
+      "forced_word": 1132462080,
+      "output_scalars_checked": 128
+    },
+    {
+      "safe": [
+        0,
+        1
+      ],
+      "format": "e4m3fn",
+      "eligible": false,
+      "reference_word": 1132462336,
+      "forced_word": 1132462080,
+      "output_scalars_checked": 128
+    },
+    {
+      "safe": [
+        0,
+        1
+      ],
+      "format": "e5m2",
+      "eligible": false,
+      "reference_word": 1132462336,
+      "forced_word": 1132462080,
+      "output_scalars_checked": 128
+    },
+    {
+      "safe": [
+        1,
+        0
+      ],
+      "format": "e4m3fn",
+      "eligible": false,
+      "reference_word": 1132462336,
+      "forced_word": 1132462080,
+      "output_scalars_checked": 128
+    },
+    {
+      "safe": [
+        1,
+        0
+      ],
+      "format": "e5m2",
+      "eligible": false,
+      "reference_word": 1132462336,
+      "forced_word": 1132462080,
+      "output_scalars_checked": 128
+    },
+    {
+      "safe": [
+        1,
+        1
+      ],
+      "format": "e4m3fn",
+      "eligible": true,
+      "reference_word": 1132462080,
+      "forced_word": 1132462080,
+      "output_scalars_checked": 128
+    },
+    {
+      "safe": [
+        1,
+        1
+      ],
+      "format": "e5m2",
+      "eligible": true,
+      "reference_word": 1132462080,
+      "forced_word": 1132462080,
+      "output_scalars_checked": 128
+    }
+  ],
+  "labeled_graphs": 1099,
+  "weighted_matchings": 363,
+  "layout_checks": [
+    {
+      "shape": [
+        3,
+        3,
+        128
+      ],
+      "source_cells": 9,
+      "matching": 4,
+      "positive_from": 6,
+      "count_certificates": 10
+    },
+    {
+      "shape": [
+        3,
+        3,
+        256
+      ],
+      "source_cells": 18,
+      "matching": 9,
+      "positive_from": 10,
+      "count_certificates": 19
+    },
+    {
+      "shape": [
+        3,
+        3,
+        384
+      ],
+      "source_cells": 27,
+      "matching": 13,
+      "positive_from": 15,
+      "count_certificates": 28
+    },
+    {
+      "shape": [
+        3,
+        4,
+        128
+      ],
+      "source_cells": 12,
+      "matching": 5,
+      "positive_from": 8,
+      "count_certificates": 13
+    },
+    {
+      "shape": [
+        3,
+        4,
+        256
+      ],
+      "source_cells": 24,
+      "matching": 12,
+      "positive_from": 13,
+      "count_certificates": 25
+    },
+    {
+      "shape": [
+        3,
+        4,
+        384
+      ],
+      "source_cells": 36,
+      "matching": 17,
+      "positive_from": 20,
+      "count_certificates": 37
+    },
+    {
+      "shape": [
+        4,
+        4,
+        128
+      ],
+      "source_cells": 16,
+      "matching": 7,
+      "positive_from": 10,
+      "count_certificates": 17
+    },
+    {
+      "shape": [
+        4,
+        4,
+        256
+      ],
+      "source_cells": 32,
+      "matching": 16,
+      "positive_from": 17,
+      "count_certificates": 33
+    },
+    {
+      "shape": [
+        4,
+        4,
+        384
+      ],
+      "source_cells": 48,
+      "matching": 23,
+      "positive_from": 26,
+      "count_certificates": 49
+    },
+    {
+      "shape": [
+        4,
+        5,
+        128
+      ],
+      "source_cells": 20,
+      "matching": 9,
+      "positive_from": 12,
+      "count_certificates": 21
+    },
+    {
+      "shape": [
+        4,
+        5,
+        256
+      ],
+      "source_cells": 40,
+      "matching": 20,
+      "positive_from": 21,
+      "count_certificates": 41
+    },
+    {
+      "shape": [
+        4,
+        5,
+        384
+      ],
+      "source_cells": 60,
+      "matching": 29,
+      "positive_from": 32,
+      "count_certificates": 61
+    },
+    {
+      "shape": [
+        5,
+        5,
+        128
+      ],
+      "source_cells": 25,
+      "matching": 12,
+      "positive_from": 14,
+      "count_certificates": 26
+    },
+    {
+      "shape": [
+        5,
+        5,
+        256
+      ],
+      "source_cells": 50,
+      "matching": 25,
+      "positive_from": 26,
+      "count_certificates": 51
+    },
+    {
+      "shape": [
+        5,
+        5,
+        384
+      ],
+      "source_cells": 75,
+      "matching": 37,
+      "positive_from": 39,
+      "count_certificates": 76
+    }
+  ],
+  "rejected_claims": [
+    {
+      "name": "unsafe FP8 claimed exact",
+      "kind": "numerical",
+      "reason": "Unsafe FP8 admission or missing safe action",
+      "rejected": true
+    },
+    {
+      "name": "FP8 capacity replaced by K128",
+      "kind": "numerical/interface",
+      "reason": "Wrong native K grouping",
+      "rejected": true
+    },
+    {
+      "name": "foreign convolution source alias",
+      "kind": "source",
+      "reason": "Foreign or missing convolution source aliases",
+      "rejected": true
+    },
+    {
+      "name": "K33 matching lower bound claimed sharp",
+      "kind": "source/extremum",
+      "reason": "Wrong safe-count-conditioned exact extrema",
+      "rejected": true
+    },
+    {
+      "name": "triangle bipartite-rule zero witness",
+      "kind": "source/counterexample",
+      "reason": "Claimed zero-saving source has a fully safe request",
+      "rejected": true
+    },
+    {
+      "name": "native issues claimed measured energy",
+      "kind": "scope",
+      "reason": "Native issue counts cannot be relabeled measured time or energy",
+      "rejected": true
+    }
+  ],
+  "scope": {
+    "metric": "ideal native vector issues",
+    "lhs_bytes_per_issue": 256,
+    "arithmetic": "declared FP32 nearest-even model; not arbitrary-chip conformance",
+    "excludes": [
+      "cycles",
+      "energy",
+      "RHS ports",
+      "retirement",
+      "source reads",
+      "classification",
+      "conversion",
+      "task quality",
+      "host speed"
+    ]
+  },
+  "capsule": {
+    "bytes": 101730,
+    "sha256": "54b1cba589ef4461be46d99a0a33d5834c4d747edd73e3e6922c736801769dd9",
+    "members": 7
+  },
+  "capsule_members": {
+    "controls.json": {
+      "bytes": 1570,
+      "sha256": "c2a787964965d4b8d7b97dcee4f857e82031cf1d4ae1fc5a37b5c4984f64c55a"
+    },
+    "graphs.json": {
+      "bytes": 573111,
+      "sha256": "e3a43a97141665de1a8d0146d7aa880e651a17f977f4e05482dca1224f633619"
+    },
+    "layouts.json": {
+      "bytes": 65381,
+      "sha256": "bfc7fa2f7fe0853b891075cba817f50ee58615e905a7c04ce1374acade5635a3"
+    },
+    "matchings.json": {
+      "bytes": 1719196,
+      "sha256": "873db485d31b855842b79f3e931d2959fb8c0c074a288f42a315004cc9a5f825"
+    },
+    "oracle-audit.json": {
+      "bytes": 37444,
+      "sha256": "89ed1a01b7f12844e27771954a0e9bd71bac7024449119fab7fe27b96ac48109"
+    },
+    "primitives.json": {
+      "bytes": 124858,
+      "sha256": "1b723a9c04c45f5b43383fa6b10c76a0c715d5ebdba97606b37fe253e8eeaec8"
+    },
+    "sources.json": {
+      "bytes": 1178,
+      "sha256": "8f577d03fcf1350696092bba54749c1ce7323cd16f2adca602b1d336f5a3f1ef"
+    }
+  },
+  "resources": [
+    "User time (seconds): 0.29",
+    "System time (seconds): 0.02",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.00",
+    "Maximum resident set size (kbytes): 16872",
+    "User time (seconds): 1.07",
+    "System time (seconds): 0.04",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.22",
+    "Maximum resident set size (kbytes): 47028",
+    "User time (seconds): 0.50",
+    "System time (seconds): 0.03",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.53",
+    "Maximum resident set size (kbytes): 44288"
+  ],
+  "log_raw_bytes": 198510,
+  "log_raw_sha256": "b4d9776e8492f37200364709c674b7e5738c3f26284f0497bafb09d21c8e0f60",
+  "local_numerical_execution": false,
+  "files": {
+    "evidence.zip": {
+      "bytes": 101730,
+      "sha256": "54b1cba589ef4461be46d99a0a33d5834c4d747edd73e3e6922c736801769dd9"
+    },
+    "hosted.log.gz": {
+      "bytes": 101195,
+      "sha256": "caca223205d5d891939d428f8381cb8acd1ad9398653af99775293728a261eb6"
+    }
+  }
+}
