@@ -1,0 +1,137 @@
+{
+  "scope": "Complete first hosted late-budget-state gate; local transport hashes and recorded field reading only, no numerical replay",
+  "run": {
+    "id": 49545050179,
+    "job_id": 152543999826,
+    "attempt": 1,
+    "url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49545050179",
+    "head": "a3be480cef4a433630d5988904f636b2c69b172d",
+    "conclusion": "success"
+  },
+  "capsule": {
+    "bytes": 99949,
+    "sha256": "259d234f99f4646e34c93e1588d636546b9f53b1eef11a5e43d00032649d8784",
+    "members": 10
+  },
+  "members": [
+    {
+      "path": "audit.json",
+      "bytes": 517,
+      "compressed_bytes": 304,
+      "crc32": "cc797287"
+    },
+    {
+      "path": "blocks.json",
+      "bytes": 103340,
+      "compressed_bytes": 19912,
+      "crc32": "9a85f63e"
+    },
+    {
+      "path": "clients.json",
+      "bytes": 492711,
+      "compressed_bytes": 47766,
+      "crc32": "af219630"
+    },
+    {
+      "path": "codes.bin",
+      "bytes": 58240,
+      "compressed_bytes": 9867,
+      "crc32": "83c563bf"
+    },
+    {
+      "path": "controls.json",
+      "bytes": 581,
+      "compressed_bytes": 291,
+      "crc32": "16ab8641"
+    },
+    {
+      "path": "metadata.bin",
+      "bytes": 2934,
+      "compressed_bytes": 2026,
+      "crc32": "43a80348"
+    },
+    {
+      "path": "payloads.bin",
+      "bytes": 9360,
+      "compressed_bytes": 6033,
+      "crc32": "4084f5c8"
+    },
+    {
+      "path": "report.json",
+      "bytes": 2422,
+      "compressed_bytes": 1252,
+      "crc32": "c634b667"
+    },
+    {
+      "path": "sources.bin",
+      "bytes": 16640,
+      "compressed_bytes": 10492,
+      "crc32": "5a31b1a8"
+    },
+    {
+      "path": "table.bin",
+      "bytes": 3960,
+      "compressed_bytes": 1004,
+      "crc32": "81770411"
+    }
+  ],
+  "audit": {
+    "status": "PASSED",
+    "independent": "BF16 integer units/direct quotients/direct SSE; no candidate imports",
+    "blocks": 43,
+    "clients": 14,
+    "source_values": 8320,
+    "fresh_queries": 58240,
+    "allocation_plans": 686,
+    "budget_points": 1240,
+    "damage_controls": {
+      "missing_block": true,
+      "reassociated_block": true,
+      "wrong_source_word": true,
+      "wrong_id": true,
+      "corrupt_tail": true,
+      "corrupt_bulk": true,
+      "truncated_metadata": true,
+      "wrong_budget_endpoint": true
+    },
+    "scope": "Frozen source/retained-state/allocation client only; no native, neural or energy claim"
+  },
+  "source_files": [
+    {
+      "path": "scripts/late_budget_precision.py",
+      "sha256": "109c765ce07012f3b5cec60e7a30bc8128c664fd7ae3c8f99350672f842b811d"
+    },
+    {
+      "path": "scripts/probe_late_budget_precision.py",
+      "sha256": "5ae98ffbe6131db354a3b69c38508cbe330d61407de29ee6abb707e86a38bb91"
+    },
+    {
+      "path": "scripts/audit_late_budget_precision.py",
+      "sha256": "0190dc6ac8943b7caa4617304a2b60a5434b5cd7b6d64f9face24326126f86b9"
+    },
+    {
+      "path": "scripts/range_menu_carrier.py",
+      "sha256": "fafe7262e7a6285d27dbd5ecc4aaac5b0036bf610b065256453ee1c254fcbbdd"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": ".github/workflows/late-budget-precision.yml",
+      "sha256": "284c7e9d33d0e028eb5f43cd718e452abd1841f997dda406b80b2c67d1db16bd"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "archive_bytes": 99949,
+      "archive_sha256": "259d234f99f4646e34c93e1588d636546b9f53b1eef11a5e43d00032649d8784"
+    },
+    {
+      "archive": "hosted.log",
+      "archive_bytes": 161124,
+      "archive_sha256": "f9fc6177fa5b5d130eb31d6f3be0fc45a672bf425a44614b2c4a85e3db502ea9"
+    }
+  ]
+}
