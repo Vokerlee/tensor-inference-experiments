@@ -1,0 +1,66 @@
+{
+  "format": "whole-receiver-scope-input-v1",
+  "layer": "stages.1.blocks.0.mlp.fc1",
+  "shape": [
+    768,
+    192
+  ],
+  "panel_rows": 128,
+  "parent_archive_sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca",
+  "parent_report_sha256": "bde80bf5c5311325efa40bfc31f2f5d33a07d6d2dcadf2c37434ff4b61d31e77",
+  "archive_sha256": "eeb4d7fb005c16e890c4571386d66603777720bccd63f36944457c14948aeb69",
+  "members": [
+    {
+      "name": "stages.1.blocks.0.mlp.fc1.codes.npy",
+      "npy_sha256": "dd2981724e2727d292296b0a22e05d3e1399ea072e3c69f816590d2312f9430d",
+      "bytes": 196736
+    },
+    {
+      "name": "stages.1.blocks.0.mlp.fc1.steps.npy",
+      "npy_sha256": "3a26c5fe636dc49ffc6f7512c2e4bfab3649cb9c58b9b3e4d77a4c6eebb3efa3",
+      "bytes": 3200
+    }
+  ],
+  "metadata": {
+    "shape": [
+      768,
+      192
+    ],
+    "original_identity": {
+      "dtype": "<f4",
+      "shape": [
+        768,
+        192
+      ],
+      "sha256": "b2f500251d3ca028e422e6ab7eb9502cf1e452cafd80d791dd9e2ef2a09c8de5"
+    },
+    "codes_identity": {
+      "dtype": "|i1",
+      "shape": [
+        768,
+        1,
+        256
+      ],
+      "sha256": "b518808f0dfe3f3561e8412674ef06c55dd588d04a7ff8598cb133071706799e"
+    },
+    "steps_identity": {
+      "dtype": "<f4",
+      "shape": [
+        768,
+        1
+      ],
+      "sha256": "ad81f5a91cf6bb21e42e8f5d71d089996515851a799bac89595477762758c85b"
+    },
+    "reconstructed_identity": {
+      "dtype": "<f4",
+      "shape": [
+        768,
+        192
+      ],
+      "sha256": "e320bf963ca4dc3752729a3dc123ae760173c551fd746d484e5657b97a5e025a"
+    },
+    "padded_code_bytes": 196608,
+    "fp32_scale_bytes": 3072
+  },
+  "reference": "FP32(code*step), trim original K; fixed reconstructed W8, not original trained weights or native BF16/FP8 execution"
+}
