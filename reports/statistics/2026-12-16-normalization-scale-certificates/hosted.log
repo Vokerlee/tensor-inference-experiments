@@ -1,0 +1,292 @@
+normalization-scale-certificates	Set up job	﻿2026-12-15T23:40:22.9092887Z Current runner version: '2.338.2'
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9110160Z ##[group]Runner Image Provisioner
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9110706Z Hosted Compute Agent
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9111094Z Version: 20261111.635
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9111540Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9111979Z Build Date: 2026-11-11T01:49:01Z
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9112451Z Worker ID: {fe7a2a61-4aa5-44b7-ac9f-ad6ebe88825c}
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9112878Z Region: westus3
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9113241Z Cloud: Azure
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9113620Z ##[endgroup]
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9114355Z ##[group]Operating System
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9114755Z Ubuntu
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9115091Z 24.04.5
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9115435Z LTS
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9115782Z ##[endgroup]
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9116120Z ##[group]Runner Image
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9116533Z Image: ubuntu-24.04
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9116894Z Version: 20261129.29.1
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9117530Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9118881Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9119736Z ##[endgroup]
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9120426Z ##[group]GITHUB_TOKEN Permissions
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9121694Z Contents: read
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9122060Z Metadata: read
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9122403Z ##[endgroup]
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9123723Z Secret source: Actions
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9124325Z Cache mode: write
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9124791Z Prepare workflow directory
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9356160Z Prepare all required actions
+normalization-scale-certificates	Set up job	2026-12-15T23:40:22.9398409Z Getting action download info
+normalization-scale-certificates	Set up job	2026-12-15T23:40:23.3462180Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+normalization-scale-certificates	Set up job	2026-12-15T23:40:23.5151913Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+normalization-scale-certificates	Set up job	2026-12-15T23:40:23.6765891Z Complete job name: normalization-scale-certificates
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-15T23:40:23.7240358Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7240856Z with:
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7241098Z   persist-credentials: false
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7241366Z   fetch-depth: 1
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7241617Z   sparse-checkout-cone-mode: false
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7242602Z   sparse-checkout: /.github/workflows/normalization-scale-certificates.yml
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/normalization-scale-certificates-20261216/protocol.json
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/normalization_scale_certificates.py
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_normalization_scale_certificates.py
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/research_log_capsule.py
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7243660Z   repository: Vokerlee/tensor-inference-experiments
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7245552Z   token: ***
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7245772Z   ssh-strict: true
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7246003Z   ssh-user: git
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7246223Z   clean: true
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7246442Z   fetch-tags: false
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7246672Z   show-progress: true
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7246918Z   lfs: false
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7247135Z   submodules: false
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7247391Z   set-safe-directory: true
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7247657Z   allow-unsafe-pr-checkout: false
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7247990Z env:
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7248210Z   PYTHONDONTWRITEBYTECODE: 1
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.7248581Z ##[endgroup]
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9025243Z Syncing repository: Vokerlee/tensor-inference-experiments
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9026885Z ##[group]Getting Git version info
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9027426Z Working directory is '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9028534Z [command]/usr/bin/git version
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9092749Z git version 2.56.1
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9108564Z ##[endgroup]
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9119907Z Temporarily overriding HOME='/home/runner/work/_temp/39909493-518f-4ad7-8076-ae3128039cdb' before making global git config changes
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9121013Z Adding repository directory to the temporary git global config as a safe directory
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9123783Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9170291Z Deleting the contents of '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9174840Z ##[group]Determining repository object format
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9176561Z ##[endgroup]
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9177216Z ##[group]Initializing the repository
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9181189Z [command]/usr/bin/git init /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9269607Z hint: Using 'master' as the name for the initial branch. This default branch name
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9271122Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9272650Z hint: to use in all of your new repositories, which will suppress this warning,
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9273632Z hint: call:
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9274126Z hint:
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9274801Z hint: 	git config --global init.defaultBranch <name>
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9275552Z hint:
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9276331Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9277641Z hint: 'development'. The just-created branch can be renamed via this command:
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9278954Z hint:
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9279603Z hint: 	git branch -m <name>
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9280280Z hint:
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9281117Z hint: Disable this message with "git config set advice.defaultBranchName false"
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9282692Z Initialized empty Git repository in /home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9290044Z [command]/usr/bin/git remote add origin https://github.com/Vokerlee/tensor-inference-experiments
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9336889Z ##[endgroup]
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9337409Z ##[group]Disabling automatic garbage collection
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9340843Z [command]/usr/bin/git config --local gc.auto 0
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9384225Z ##[endgroup]
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9384911Z ##[group]Setting up auth
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9385765Z Removing SSH command configuration
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9397030Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9427962Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9728951Z Removing HTTP extra header
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9734689Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:23.9773576Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.0007338Z Removing includeIf entries pointing to credentials config files
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.0008809Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.0047218Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.0246920Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-1f2630c1-abab-4460-a633-91575732a37c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.0287433Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-1f2630c1-abab-4460-a633-91575732a37c.config
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.0323434Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1f2630c1-abab-4460-a633-91575732a37c.config
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.0359288Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1f2630c1-abab-4460-a633-91575732a37c.config
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.0400182Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1f2630c1-abab-4460-a633-91575732a37c.config
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.0431990Z ##[endgroup]
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.0432460Z ##[group]Fetching the repository
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.0437561Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +06cd4c35be3dc2ab43813764737b71227d50088d:refs/remotes/origin/ci/normalization-scale-certificates-20261216
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.7289786Z From https://github.com/Vokerlee/tensor-inference-experiments
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.7292178Z  * [new ref]         06cd4c35be3dc2ab43813764737b71227d50088d -> origin/ci/normalization-scale-certificates-20261216
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.7296967Z [command]/usr/bin/git branch --list --remote origin/ci/normalization-scale-certificates-20261216
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.7332958Z   origin/ci/normalization-scale-certificates-20261216
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.7339032Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/normalization-scale-certificates-20261216
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.7366376Z 06cd4c35be3dc2ab43813764737b71227d50088d
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.7370550Z ##[endgroup]
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.7371583Z ##[group]Determining the checkout info
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.7372735Z ##[endgroup]
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.7373770Z ##[group]Setting up sparse checkout
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.7374642Z [command]/usr/bin/git config core.sparseCheckout true
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.7408044Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.7434403Z .git/info/sparse-checkout
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.7440452Z ##[endgroup]
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.7441910Z ##[group]Checking out the ref
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:24.7444876Z [command]/usr/bin/git checkout --progress --force -B ci/normalization-scale-certificates-20261216 refs/remotes/origin/ci/normalization-scale-certificates-20261216
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.4501322Z Switched to a new branch 'ci/normalization-scale-certificates-20261216'
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.4504263Z branch 'ci/normalization-scale-certificates-20261216' set up to track 'origin/ci/normalization-scale-certificates-20261216'.
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.4513943Z ##[endgroup]
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.4558963Z [command]/usr/bin/git log -1 --format=%H
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.4588051Z 06cd4c35be3dc2ab43813764737b71227d50088d
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.4598690Z ##[group]Removing auth
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.4598945Z Removing SSH command configuration
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.4599953Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.4638176Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8278635Z Removing HTTP extra header
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8282911Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8320005Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8538685Z Removing includeIf entries pointing to credentials config files
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8541213Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8576471Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8577132Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8577455Z includeif.gitdir:/github/workspace/.git.path
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8577645Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8584682Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8612767Z /home/runner/work/_temp/git-credentials-1f2630c1-abab-4460-a633-91575732a37c.config
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8620576Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-1f2630c1-abab-4460-a633-91575732a37c.config
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8657671Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8686514Z /home/runner/work/_temp/git-credentials-1f2630c1-abab-4460-a633-91575732a37c.config
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8693302Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1f2630c1-abab-4460-a633-91575732a37c.config
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8729892Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8756626Z /github/runner_temp/git-credentials-1f2630c1-abab-4460-a633-91575732a37c.config
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8761811Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1f2630c1-abab-4460-a633-91575732a37c.config
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8795497Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8821442Z /github/runner_temp/git-credentials-1f2630c1-abab-4460-a633-91575732a37c.config
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8826871Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1f2630c1-abab-4460-a633-91575732a37c.config
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.8861301Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.9073425Z Removing credentials config '/home/runner/work/_temp/git-credentials-1f2630c1-abab-4460-a633-91575732a37c.config'
+normalization-scale-certificates	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:25.9081964Z ##[endgroup]
+normalization-scale-certificates	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-15T23:40:25.9266782Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+normalization-scale-certificates	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:40:25.9267012Z with:
+normalization-scale-certificates	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:40:25.9267126Z   python-version: 3.12.16
+normalization-scale-certificates	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:40:25.9267254Z   check-latest: false
+normalization-scale-certificates	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:40:25.9268571Z   token: ***
+normalization-scale-certificates	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:40:25.9268683Z   update-environment: true
+normalization-scale-certificates	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:40:25.9268816Z   allow-prereleases: false
+normalization-scale-certificates	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:40:25.9268939Z   freethreaded: false
+normalization-scale-certificates	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:40:25.9269052Z env:
+normalization-scale-certificates	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:40:25.9269161Z   PYTHONDONTWRITEBYTECODE: 1
+normalization-scale-certificates	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:40:25.9269289Z ##[endgroup]
+normalization-scale-certificates	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:40:26.0148718Z ##[group]Installed versions
+normalization-scale-certificates	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:40:26.0172858Z Successfully set up CPython (3.12.16)
+normalization-scale-certificates	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:40:26.0173236Z ##[endgroup]
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	﻿2026-12-15T23:40:26.0263823Z ##[group]Run ulimit -v 524288
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.0264134Z [36;1mulimit -v 524288[0m
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.0264336Z [36;1mulimit -t 150[0m
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.0264875Z [36;1m/usr/bin/time -v timeout 180s python scripts/normalization_scale_certificates.py --output results/normalization-scale-certificates[0m
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.0358701Z shell: /usr/bin/bash -e {0}
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.0358924Z env:
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.0359101Z   PYTHONDONTWRITEBYTECODE: 1
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.0359372Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.0359744Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.0360111Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.0360434Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.0360760Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.0361088Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.0361589Z ##[endgroup]
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3887681Z 	Command being timed: "timeout 180s python scripts/normalization_scale_certificates.py --output results/normalization-scale-certificates"
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3888392Z 	User time (seconds): 0.02
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3888606Z 	System time (seconds): 0.00
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3888836Z 	Percent of CPU this job got: 9%
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3889076Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.33
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3889341Z 	Average shared text size (kbytes): 0
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3889572Z 	Average unshared data size (kbytes): 0
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3889799Z 	Average stack size (kbytes): 0
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3889977Z 	Average total size (kbytes): 0
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3890121Z 	Maximum resident set size (kbytes): 13808
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3890278Z 	Average resident set size (kbytes): 0
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3890429Z 	Major (requiring I/O) page faults: 63
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3890591Z 	Minor (reclaiming a frame) page faults: 1859
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3890808Z 	Voluntary context switches: 156
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3890956Z 	Involuntary context switches: 0
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3891086Z 	Swaps: 0
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3891200Z 	File system inputs: 19016
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3891327Z 	File system outputs: 8
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3891447Z 	Socket messages sent: 0
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3891573Z 	Socket messages received: 0
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3891698Z 	Signals delivered: 0
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3891815Z 	Page size (bytes): 4096
+normalization-scale-certificates	Produce exact normalization envelopes and scale fits	2026-12-15T23:40:26.3891932Z 	Exit status: 0
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	﻿2026-12-15T23:40:26.3921110Z ##[group]Run ulimit -v 524288
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.3921297Z [36;1mulimit -v 524288[0m
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.3921428Z [36;1mulimit -t 150[0m
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.3921738Z [36;1m/usr/bin/time -v timeout 180s python scripts/audit_normalization_scale_certificates.py --directory results/normalization-scale-certificates[0m
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.3956050Z shell: /usr/bin/bash -e {0}
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.3956184Z env:
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.3956299Z   PYTHONDONTWRITEBYTECODE: 1
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.3956477Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.3956702Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.3956919Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.3957121Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.3957317Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.3957520Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.3957719Z ##[endgroup]
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4831466Z {"status": "complete", "source": "06cd4c35be3dc2ab43813764737b71227d50088d", "protocol_sha256": "0a68ddfa785cc56517f6d83bf70e0e211b4e323c6b9c58cefb0a540d5b915619", "geometry_cases": 11, "scale_fit_cases": 8, "regions": ["diameter", "inside-decoded", "inside-reference-center", "sphere-intersection", "tangent"], "accepts": ["common-power-of-two", "common-e4m3-ratio", "coincident-ratios", "clamp-limited-gain", "flat-minimum"], "unit_gain_accepts": ["common-e4m3-ratio", "coincident-ratios", "clamp-limited-gain", "flat-minimum"], "rejected_controls": ["shrink a sharp normalization bound", "ignore the gain interval in a bound", "use unweighted rather than ratio-weighted fitting", "omit the tangent-domain gain cap"]}
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4873592Z 	Command being timed: "timeout 180s python scripts/audit_normalization_scale_certificates.py --directory results/normalization-scale-certificates"
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4874170Z 	User time (seconds): 0.02
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4874407Z 	System time (seconds): 0.00
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4874620Z 	Percent of CPU this job got: 38%
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4874870Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.08
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4875133Z 	Average shared text size (kbytes): 0
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4875361Z 	Average unshared data size (kbytes): 0
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4875586Z 	Average stack size (kbytes): 0
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4875794Z 	Average total size (kbytes): 0
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4876219Z 	Maximum resident set size (kbytes): 18748
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4876397Z 	Average resident set size (kbytes): 0
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4876546Z 	Major (requiring I/O) page faults: 5
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4876701Z 	Minor (reclaiming a frame) page faults: 2509
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4876856Z 	Voluntary context switches: 26
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4876991Z 	Involuntary context switches: 0
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4877132Z 	Swaps: 0
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4877242Z 	File system inputs: 2144
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4877369Z 	File system outputs: 8
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4877495Z 	Socket messages sent: 0
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4877620Z 	Socket messages received: 0
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4877747Z 	Signals delivered: 0
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4877866Z 	Page size (bytes): 4096
+normalization-scale-certificates	Verify extremal geometry and the clipped optimum	2026-12-15T23:40:26.4877982Z 	Exit status: 0
+normalization-scale-certificates	Preserve complete evidence in the job log	﻿2026-12-15T23:40:26.4907851Z ##[group]Run git rev-parse HEAD
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.4908041Z [36;1mgit rev-parse HEAD[0m
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.4908411Z [36;1msha256sum data/normalization-scale-certificates-20261216/protocol.json[0m
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.4908800Z [36;1msha256sum scripts/normalization_scale_certificates.py scripts/audit_normalization_scale_certificates.py[0m
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.4909181Z [36;1msha256sum .github/workflows/normalization-scale-certificates.yml scripts/research_log_capsule.py[0m
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.4909488Z [36;1mif [[ -d results/normalization-scale-certificates ]]; then[0m
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.4909760Z [36;1m    python scripts/research_log_capsule.py results/normalization-scale-certificates[0m
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.4909983Z [36;1mfi[0m
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.4943293Z shell: /usr/bin/bash -e {0}
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.4943425Z env:
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.4943539Z   PYTHONDONTWRITEBYTECODE: 1
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.4943710Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.4943933Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.4944185Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.4944386Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.4944595Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.4944798Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.4944968Z ##[endgroup]
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.5001078Z 06cd4c35be3dc2ab43813764737b71227d50088d
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.5016651Z 0a68ddfa785cc56517f6d83bf70e0e211b4e323c6b9c58cefb0a540d5b915619  data/normalization-scale-certificates-20261216/protocol.json
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.5027519Z 7219982493dfc8cfa0fd7f3f9ca888901ce7da840b9394c04b721086c0d03e42  scripts/normalization_scale_certificates.py
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.5027938Z 452fbdf2583b097b6ac88de444e84dcbda2ac16e712d94a179be1cbafe6cc39a  scripts/audit_normalization_scale_certificates.py
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.5038553Z d6b718a68196c8ff41b9a381bc7eaaf779aef6b53e8276fdb42de4d66d25d347  .github/workflows/normalization-scale-certificates.yml
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.5039079Z b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a  scripts/research_log_capsule.py
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.5587810Z BEGIN_RESEARCH_CAPSULE
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.5588087Z {"bytes": 1149, "sha256": "8e94caef63a985155aa13e59bc02f5fcd86b475b3830a0c5ca950356cf84cb46", "members": 2}
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.5591716Z UEsDBBQAAAAIAAAAi11QEHNTlwEAADwDAAAKAAAAYXVkaXQuanNvbrVS267UMAx836+I9plIvaXt8isIVa7jtoEmqZL0rA6If8fNnr2AxCNv8YztGdv5eRLiHBOkPZ4/izN6u62U6Pwp434PSAdetKgbrNVItcYKxqbuy7prm67uxq6sqk6rouh7favbgk8e/TrEBSrV5gbQ9lpP0PUKUbWq7KZW9/U4dQUVVJXl2FBd1diOF1Q90jQWoJpCq/FSqra83BrP5C2l8D4gRDoMl+XNKMJKw2TSg+gzHmg23h3xFw4Z0Aa4AYXcjmPjotEkNaHXpP9CA00UyCFJJPdSFLeFcWkOLBImlrhTCdzMuWeOvmYHgEhbenHAG7beyc1fKUg/yXT19+IPihpbywDc9kkYh+zIpRseH8QKdpOrsSaRljOYh5FphSStccbu9ulmd7yiI234l6//KB7oGy+L9IDepeDXF/G4BOO+CxD8YcImnA8WVvPjkHNi9Lt7nmZmkkRaSByKIh/hDVZ+cPkfqXsksbsrmXlhVcHm+WxcCU7kQeSD4o+TjJvvhZ4nygof15Ta20MrCyJseaTTr9NvUEsDBBQAAAAIAAAAi11+e3OyEAIAAG0MAAAKAAAAY2FzZXMuanNvbsWW227jIBCG7/MUlq+LXNtpDvsqqypCeGyz4mABabaq+u4LuE3sFcVp7Kg3SAHmZ+bzz5C3VZKkDUgORr2mv5Lf9neSvPnRrtDKzqVUGFBUqvThcx6Ukqpwa3mWby7zChoqRR+jaQWoAiIrqFK/4f0hpo4qim0aEDxmn63nnWKwaECYkHaRPYW0PyOmRZFR2CZiXOCi+kdBDdJdCwpCwuuwcB+APFcNxKcVOQT+XsE/SP8cEFFX2O5iSAr2GtJ9vJFMg6lAd/mmXvnDV4Rh3oXtGHW9gtp+AUGsAogJQH0ldzKQF1/aRXZ8dgGpJpjBoabmq8ZBJOdSoE6eQCFZI3OSw6MI7ZS0GgeXpi/0y9UDwd3/PrTOOuqDfAF1FhjYybQKdCuZT6S8zGNCoHMZG3WE86xj1B/Uy7qgbTbI57LhLFBjpiEC/6N6WPMSKWwBRmvfZ7u51e+zslgSQLnNyk0UgZOIEqCC2AthW6QHoGd+/XJ8EwII8nz4UIwQFCOjf4vCbg6EljYtOoEd7S3kmLErzJBnS8BYjzx1DQxv6SiN4mkI+JZb4XoqYpRTAxXyqcZI7MbdKUhiNwViRGrEYXObJ/JZt8ITIEpqTUVjH4s/tr3eH8LumxCmvbCdaQWX3qkFxh0Gaex7g/yzFGXxOJ9EuTCHeI+colAzbJBFQPmRx5vC/Mrzn7kG7h/D6n31D1BLAQIUAxQAAAAIAAAAi11QEHNTlwEAADwDAAAKAAAAAAAAAAAAAACkgQAAAABhdWRpdC5qc29uUEsBAhQDFAAAAAgAAACLXX57c7IQAgAAbQwAAAoAAAAAAAAAAAAAAKSBvwEAAGNhc2VzLmpzb25QSwUGAAAAAAIAAgBwAAAA9wMAAAAA
+normalization-scale-certificates	Preserve complete evidence in the job log	2026-12-15T23:40:26.5595405Z END_RESEARCH_CAPSULE
+normalization-scale-certificates	Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-15T23:40:26.5690238Z Post job cleanup.
+normalization-scale-certificates	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-15T23:40:26.6552777Z Post job cleanup.
+normalization-scale-certificates	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:26.7136990Z [command]/usr/bin/git version
+normalization-scale-certificates	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:26.7168939Z git version 2.56.1
+normalization-scale-certificates	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:26.7195087Z Temporarily overriding HOME='/home/runner/work/_temp/748b6b9f-9e7a-4a61-9991-009574e1c82b' before making global git config changes
+normalization-scale-certificates	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:26.7195845Z Adding repository directory to the temporary git global config as a safe directory
+normalization-scale-certificates	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:26.7198648Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+normalization-scale-certificates	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:26.7228732Z Removing SSH command configuration
+normalization-scale-certificates	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:26.7233163Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+normalization-scale-certificates	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:26.7261901Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+normalization-scale-certificates	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:26.7539671Z Removing HTTP extra header
+normalization-scale-certificates	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:26.7544442Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+normalization-scale-certificates	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:26.7580158Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+normalization-scale-certificates	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:26.7816637Z Removing includeIf entries pointing to credentials config files
+normalization-scale-certificates	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:26.7837317Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+normalization-scale-certificates	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:40:26.7864714Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+normalization-scale-certificates	Complete job	﻿2026-12-15T23:40:26.8208102Z Cleaning up orphan processes
