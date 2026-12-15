@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "10d5f320102b63980924d1bba7e9d82885d0c0fb",
+  "source_tag": "snapshot/anchored-threshold-broadcast-verified-20261216",
+  "run": 49666693372,
+  "job": 152979541987,
+  "attempt": 1,
+  "status": "completed/success",
+  "first_run": 49666442746,
+  "first_source": "21fea7fbb2a00c37375a65ba29fb89e96185306b",
+  "first_job": 152978671216,
+  "first_run_outcome": "Scientific stages passed; logfile capture failed because of stray plus signs in the shell hash command. Corrected source changes only that workflow step. Audited result records agree.",
+  "source_files": [
+    {
+      "path": "data/anchored-threshold-broadcast-20261216/protocol.json",
+      "bytes": 2670,
+      "sha256": "c1f66b51d8a96fc882794e800848a9828d7af121169915d34c74cb923f28f1e4"
+    },
+    {
+      "path": "scripts/anchored_threshold_broadcast.py",
+      "bytes": 3267,
+      "sha256": "05994c2da784a7b368ea21258f80aae2e34f8e1e751edbed523e061a501ecd11"
+    },
+    {
+      "path": "scripts/audit_anchored_threshold_broadcast.py",
+      "bytes": 5495,
+      "sha256": "cc6aaa3ce2e0e87a7f7300857dd6e1a2942f00415a62f7dbe22eee74eb6fb94c"
+    },
+    {
+      "path": ".github/workflows/anchored-threshold-broadcast.yml",
+      "bytes": 2351,
+      "sha256": "d10d8f49b1a4990e0939df6d91dc5da913d1704b62345e5300fadcd2fd092645"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "path": "evidence.zip",
+      "bytes": 4105,
+      "sha256": "f4dee531147b7f236ce4d81a23b9eb481845f149b5fd9ec710e037beda0b0437"
+    },
+    {
+      "archive": "hosted.log",
+      "path": "hosted.log",
+      "bytes": 50287,
+      "sha256": "94e7d9f95989299cdf8b362e9c5b407ed6d4407310abd4765af16f71f04fadbe"
+    },
+    {
+      "archive": "first-run.log",
+      "path": "first-run.log",
+      "bytes": 44264,
+      "sha256": "fb116e2be14f2cb9176b75fce1f1ba015714c97a1bafe0d8944887ab58c51e7f"
+    }
+  ],
+  "members": [
+    {
+      "path": "audit.json",
+      "bytes": 425,
+      "sha256": "94d8458acaf41c73b9a46140188222528ee5e81b0719874d8afb594dbcb824b0"
+    },
+    {
+      "path": "report.json",
+      "bytes": 3528,
+      "sha256": "b791ff897f55f4daadb64d76b5c410571bfdba26432ab67c4eea645f73c2e505"
+    },
+    {
+      "path": "thresholds.bin",
+      "bytes": 87040,
+      "sha256": "92afb01ac8c33ab1ed16249e29e235cb2917248a7bd048aabc38ad8c45832330"
+    }
+  ],
+  "audit": {
+    "status": "complete",
+    "row_count": 85,
+    "checked_word_thresholds": 87040,
+    "marginal_and_overlap_checks": 1445,
+    "witness": {
+      "anchored_disagreement_words": 128,
+      "previous_selector_disagreement_words": 384,
+      "left_anchor_overlap_words": 256,
+      "right_anchor_overlap_words": 192
+    },
+    "rejected_corruptions": [
+      "first cutoff raised",
+      "first cutoff lowered",
+      "segment boundary shifted"
+    ]
+  },
+  "ledger": [
+    {
+      "leaves_per_lane": 1,
+      "roles_per_lane": 1,
+      "independent_lane_role_preparations": 256,
+      "per_leaf_interval_evaluations_reference": 256,
+      "per_leaf_threshold_comparisons": 256,
+      "resident_cutoff_bits_if_all_roles_live": 1280
+    },
+    {
+      "leaves_per_lane": 2,
+      "roles_per_lane": 1,
+      "independent_lane_role_preparations": 256,
+      "per_leaf_interval_evaluations_reference": 512,
+      "per_leaf_threshold_comparisons": 512,
+      "resident_cutoff_bits_if_all_roles_live": 1280
+    },
+    {
+      "leaves_per_lane": 2,
+      "roles_per_lane": 2,
+      "independent_lane_role_preparations": 512,
+      "per_leaf_interval_evaluations_reference": 512,
+      "per_leaf_threshold_comparisons": 512,
+      "resident_cutoff_bits_if_all_roles_live": 2560
+    },
+    {
+      "leaves_per_lane": 4,
+      "roles_per_lane": 1,
+      "independent_lane_role_preparations": 256,
+      "per_leaf_interval_evaluations_reference": 1024,
+      "per_leaf_threshold_comparisons": 1024,
+      "resident_cutoff_bits_if_all_roles_live": 1280
+    },
+    {
+      "leaves_per_lane": 4,
+      "roles_per_lane": 2,
+      "independent_lane_role_preparations": 512,
+      "per_leaf_interval_evaluations_reference": 1024,
+      "per_leaf_threshold_comparisons": 1024,
+      "resident_cutoff_bits_if_all_roles_live": 2560
+    },
+    {
+      "leaves_per_lane": 4,
+      "roles_per_lane": 4,
+      "independent_lane_role_preparations": 1024,
+      "per_leaf_interval_evaluations_reference": 1024,
+      "per_leaf_threshold_comparisons": 1024,
+      "resident_cutoff_bits_if_all_roles_live": 5120
+    },
+    {
+      "leaves_per_lane": 8,
+      "roles_per_lane": 1,
+      "independent_lane_role_preparations": 256,
+      "per_leaf_interval_evaluations_reference": 2048,
+      "per_leaf_threshold_comparisons": 2048,
+      "resident_cutoff_bits_if_all_roles_live": 1280
+    },
+    {
+      "leaves_per_lane": 8,
+      "roles_per_lane": 2,
+      "independent_lane_role_preparations": 512,
+      "per_leaf_interval_evaluations_reference": 2048,
+      "per_leaf_threshold_comparisons": 2048,
+      "resident_cutoff_bits_if_all_roles_live": 2560
+    },
+    {
+      "leaves_per_lane": 8,
+      "roles_per_lane": 4,
+      "independent_lane_role_preparations": 1024,
+      "per_leaf_interval_evaluations_reference": 2048,
+      "per_leaf_threshold_comparisons": 2048,
+      "resident_cutoff_bits_if_all_roles_live": 5120
+    },
+    {
+      "leaves_per_lane": 16,
+      "roles_per_lane": 1,
+      "independent_lane_role_preparations": 256,
+      "per_leaf_interval_evaluations_reference": 4096,
+      "per_leaf_threshold_comparisons": 4096,
+      "resident_cutoff_bits_if_all_roles_live": 1280
+    },
+    {
+      "leaves_per_lane": 16,
+      "roles_per_lane": 2,
+      "independent_lane_role_preparations": 512,
+      "per_leaf_interval_evaluations_reference": 4096,
+      "per_leaf_threshold_comparisons": 4096,
+      "resident_cutoff_bits_if_all_roles_live": 2560
+    },
+    {
+      "leaves_per_lane": 16,
+      "roles_per_lane": 4,
+      "independent_lane_role_preparations": 1024,
+      "per_leaf_interval_evaluations_reference": 4096,
+      "per_leaf_threshold_comparisons": 4096,
+      "resident_cutoff_bits_if_all_roles_live": 5120
+    }
+  ],
+  "scope": "Finite prescribed table, exact decoded receiving witness and logical operation ledger. Host resources and logical quantities are not device time or energy."
+}
