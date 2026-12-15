@@ -1,0 +1,83 @@
+name: Nonlinear statistical closure verification
+run-name: Exact nonlinear closure at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/nonlinear-statistical-closure-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nonlinear-statistical-closure
+  cancel-in-progress: false
+
+jobs:
+  closure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      CLOSURE_PROTOCOL_SHA: a3202a4d751946e3951283f316e75d48a00cf58aa3998ec1b4f8b485b71eea3d
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the frozen finite-law verification sources
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/nonlinear-statistical-closure.yml
+            /data/nonlinear-statistical-closure-20261215/protocol.json
+            /scripts/probe_nonlinear_statistical_closure.py
+            /scripts/audit_nonlinear_statistical_closure.py
+            /scripts/check_nonlinear_statistical_closure.py
+            /scripts/research_log_capsule.py
+
+      - name: Use pinned standard-library Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Enumerate exact native-word and source-law controls
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/probe_nonlinear_statistical_closure.py \
+            --output results/nonlinear-statistical-closure --protocol-sha256 "$CLOSURE_PROTOCOL_SHA"
+
+      - name: Independently reconstruct every scientific field
+        if: always()
+        run: |
+          ulimit -v 524288
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/audit_nonlinear_statistical_closure.py \
+            --directory results/nonlinear-statistical-closure --protocol-sha256 "$CLOSURE_PROTOCOL_SHA"
+
+      - name: Reject all eight scientific corruptions
+        run: |
+          ulimit -v 524288
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/check_nonlinear_statistical_closure.py \
+            --directory results/nonlinear-statistical-closure --protocol-sha256 "$CLOSURE_PROTOCOL_SHA"
+
+      - name: Preserve complete outputs in the original job log
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/probe_nonlinear_statistical_closure.py \
+            scripts/audit_nonlinear_statistical_closure.py scripts/check_nonlinear_statistical_closure.py \
+            scripts/research_log_capsule.py .github/workflows/nonlinear-statistical-closure.yml \
+            data/nonlinear-statistical-closure-20261215/protocol.json
+          if [[ -d results/nonlinear-statistical-closure ]]; then
+            python scripts/research_log_capsule.py results/nonlinear-statistical-closure
+          fi
