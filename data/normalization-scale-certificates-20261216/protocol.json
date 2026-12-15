@@ -1,0 +1,36 @@
+{
+    "schema": 1,
+    "geometry": {
+        "epsilon": "1",
+        "contract": "Project onto the Euclidean unit ball. The decoded input is (s,0). The reference belongs to a radius-r ball centered at (a*s,0), with gain a in the closed interval. Decoded inputs inside the unit ball use only gain one.",
+        "cases": [
+            {"id": "interior", "s": "1/2", "r2": "1/16", "gain": ["1", "1"], "witness": ["1/4", "0"]},
+            {"id": "interior-diameter", "s": "1/2", "r2": "4", "gain": ["1", "1"], "witness": ["-1", "0"]},
+            {"id": "tangent", "s": "5", "r2": "9", "gain": ["1", "1"], "witness": ["16/5", "12/5"]},
+            {"id": "tangent-transition", "s": "5/4", "r2": "9/16", "gain": ["1", "1"], "witness": ["4/5", "3/5"]},
+            {"id": "unit-sphere", "s": "5/4", "r2": "17/16", "gain": ["1", "1"], "witness": ["3/5", "4/5"]},
+            {"id": "exterior-diameter", "s": "2", "r2": "9", "gain": ["1", "1"], "witness": ["-1", "0"]},
+            {"id": "radial-only", "s": "5", "r2": "0", "gain": ["1/2", "2"], "witness": ["5/2", "0"]},
+            {"id": "gain-tangent", "s": "10", "r2": "9", "gain": ["1/2", "2"], "witness": ["16/5", "12/5"]},
+            {"id": "gain-inside-clamp", "s": "2", "r2": "1/16", "gain": ["1/4", "2"], "witness": ["1/4", "0"]},
+            {"id": "gain-transition", "s": "5/2", "r2": "9/16", "gain": ["1/2", "3/2"], "witness": ["4/5", "3/5"]},
+            {"id": "gain-unit-sphere", "s": "5/2", "r2": "17/16", "gain": ["1/2", "3/2"], "witness": ["3/5", "4/5"]}
+        ]
+    },
+    "scale_fit": {
+        "rho": "3/5",
+        "contract": "For each decoded partial with norm bound w and positive reference-to-decoded scale ratio a, fit a positive common gain before the late normalization guard. The loss is the triangle residual bound divided by the gain. Feasible reciprocal gains are capped by the exterior tangent-domain guard.",
+        "cases": [
+            {"id": "common-power-of-two", "s": "5", "ratios": ["1/2", "1/2"], "weights": ["3", "4"], "other_radius": "0"},
+            {"id": "common-e4m3-ratio", "s": "5", "ratios": ["8/9", "8/9"], "weights": ["3", "4"], "other_radius": "1/4"},
+            {"id": "coincident-ratios", "s": "8", "ratios": ["1/2", "1", "1/2", "2"], "weights": ["3", "1", "5", "1/2"], "other_radius": "1/8"},
+            {"id": "high-weight-small-ratio", "s": "8", "ratios": ["1/4", "2"], "weights": ["7", "1"], "other_radius": "0"},
+            {"id": "clamp-limited-gain", "s": "2", "ratios": ["1/2", "1/2"], "weights": ["1", "1"], "other_radius": "0"},
+            {"id": "clamp-crossing-reject", "s": "2", "ratios": ["1/8", "1/8"], "weights": ["1", "1"], "other_radius": "0"},
+            {"id": "overwhelming-other-error", "s": "2", "ratios": ["1/2", "2"], "weights": ["2", "1"], "other_radius": "4"},
+            {"id": "flat-minimum", "s": "2", "ratios": ["1/2", "1"], "weights": ["2", "1"], "other_radius": "0"}
+        ]
+    },
+    "controls": ["shrink a sharp normalization bound", "ignore the gain interval in a bound", "use unweighted rather than ratio-weighted fitting", "omit the tangent-domain gain cap"],
+    "limits": "Exact rational fixtures for geometry and the triangle enclosure. The ratio examples do not assert occurrence in models, source bound availability, floating point safety, chip time, or energy."
+}
