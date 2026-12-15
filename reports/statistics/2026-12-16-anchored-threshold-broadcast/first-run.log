@@ -1,0 +1,289 @@
+rounding	Set up job	﻿2026-12-15T22:44:54.3836391Z Current runner version: '2.338.2'
+rounding	Set up job	2026-12-15T22:44:54.3858440Z ##[group]Runner Image Provisioner
+rounding	Set up job	2026-12-15T22:44:54.3859167Z Hosted Compute Agent
+rounding	Set up job	2026-12-15T22:44:54.3859650Z Version: 20261111.635
+rounding	Set up job	2026-12-15T22:44:54.3860285Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+rounding	Set up job	2026-12-15T22:44:54.3860898Z Build Date: 2026-11-11T01:49:01Z
+rounding	Set up job	2026-12-15T22:44:54.3861638Z Worker ID: {4796fcfd-b771-4d77-9788-eaa97d572649}
+rounding	Set up job	2026-12-15T22:44:54.3862298Z Region: westus3
+rounding	Set up job	2026-12-15T22:44:54.3862756Z Cloud: Azure
+rounding	Set up job	2026-12-15T22:44:54.3863304Z ##[endgroup]
+rounding	Set up job	2026-12-15T22:44:54.3864400Z ##[group]Operating System
+rounding	Set up job	2026-12-15T22:44:54.3864972Z Ubuntu
+rounding	Set up job	2026-12-15T22:44:54.3865448Z 24.04.5
+rounding	Set up job	2026-12-15T22:44:54.3865897Z LTS
+rounding	Set up job	2026-12-15T22:44:54.3866406Z ##[endgroup]
+rounding	Set up job	2026-12-15T22:44:54.3866887Z ##[group]Runner Image
+rounding	Set up job	2026-12-15T22:44:54.3867458Z Image: ubuntu-24.04
+rounding	Set up job	2026-12-15T22:44:54.3867962Z Version: 20261129.29.1
+rounding	Set up job	2026-12-15T22:44:54.3868831Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+rounding	Set up job	2026-12-15T22:44:54.3870286Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+rounding	Set up job	2026-12-15T22:44:54.3871666Z ##[endgroup]
+rounding	Set up job	2026-12-15T22:44:54.3872673Z ##[group]GITHUB_TOKEN Permissions
+rounding	Set up job	2026-12-15T22:44:54.3874322Z Contents: read
+rounding	Set up job	2026-12-15T22:44:54.3874862Z Metadata: read
+rounding	Set up job	2026-12-15T22:44:54.3875353Z ##[endgroup]
+rounding	Set up job	2026-12-15T22:44:54.3877100Z Secret source: Actions
+rounding	Set up job	2026-12-15T22:44:54.3877927Z Cache mode: write
+rounding	Set up job	2026-12-15T22:44:54.3878580Z Prepare workflow directory
+rounding	Set up job	2026-12-15T22:44:54.4199190Z Prepare all required actions
+rounding	Set up job	2026-12-15T22:44:54.4255087Z Getting action download info
+rounding	Set up job	2026-12-15T22:44:54.8107038Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+rounding	Set up job	2026-12-15T22:44:54.9915569Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+rounding	Set up job	2026-12-15T22:44:55.2155317Z Complete job name: rounding
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-15T22:44:55.2819374Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2820214Z with:
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2820580Z   persist-credentials: false
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2820989Z   fetch-depth: 1
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2821366Z   sparse-checkout-cone-mode: false
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2822921Z   sparse-checkout: /.github/workflows/anchored-threshold-broadcast.yml
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/anchored-threshold-broadcast-20261216/protocol.json
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/anchored_threshold_broadcast.py
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_anchored_threshold_broadcast.py
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/research_log_capsule.py
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2824414Z   repository: Vokerlee/tensor-inference-experiments
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2827401Z   token: ***
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2827749Z   ssh-strict: true
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2828104Z   ssh-user: git
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2828437Z   clean: true
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2828768Z   fetch-tags: false
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2829124Z   show-progress: true
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2829475Z   lfs: false
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2829824Z   submodules: false
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2830205Z   set-safe-directory: true
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2830604Z   allow-unsafe-pr-checkout: false
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2831177Z env:
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2831614Z   PYTHONDONTWRITEBYTECODE: 1
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.2832013Z ##[endgroup]
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6265788Z Syncing repository: Vokerlee/tensor-inference-experiments
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6268157Z ##[group]Getting Git version info
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6269322Z Working directory is '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6270929Z [command]/usr/bin/git version
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6343785Z git version 2.56.1
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6364776Z ##[endgroup]
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6378693Z Temporarily overriding HOME='/home/runner/work/_temp/b893429a-4d3b-4c9b-b132-117bd34071b0' before making global git config changes
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6380508Z Adding repository directory to the temporary git global config as a safe directory
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6384253Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6434588Z Deleting the contents of '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6437465Z ##[group]Determining repository object format
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6439570Z ##[endgroup]
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6440441Z ##[group]Initializing the repository
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6444362Z [command]/usr/bin/git init /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6603300Z hint: Using 'master' as the name for the initial branch. This default branch name
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6605268Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6636679Z hint: to use in all of your new repositories, which will suppress this warning,
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6637897Z hint: call:
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6638612Z hint:
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6639183Z hint: 	git config --global init.defaultBranch <name>
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6640025Z hint:
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6640758Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6641667Z hint: 'development'. The just-created branch can be renamed via this command:
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6642375Z hint:
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6642868Z hint: 	git branch -m <name>
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6643348Z hint:
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6643985Z hint: Disable this message with "git config set advice.defaultBranchName false"
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6645394Z Initialized empty Git repository in /home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6647551Z [command]/usr/bin/git remote add origin https://github.com/Vokerlee/tensor-inference-experiments
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6797610Z ##[endgroup]
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6798696Z ##[group]Disabling automatic garbage collection
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6802345Z [command]/usr/bin/git config --local gc.auto 0
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6860467Z ##[endgroup]
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6862061Z ##[group]Setting up auth
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6863408Z Removing SSH command configuration
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6872105Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.6915046Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.7258674Z Removing HTTP extra header
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.7265049Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.7304876Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.7506958Z Removing includeIf entries pointing to credentials config files
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.7513224Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.7552959Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.7764155Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-6ab4cf43-f3be-4312-a08d-8251816d85b0.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.7808186Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-6ab4cf43-f3be-4312-a08d-8251816d85b0.config
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.7856968Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-6ab4cf43-f3be-4312-a08d-8251816d85b0.config
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.7976301Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-6ab4cf43-f3be-4312-a08d-8251816d85b0.config
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.8019134Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-6ab4cf43-f3be-4312-a08d-8251816d85b0.config
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.8051155Z ##[endgroup]
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.8052197Z ##[group]Fetching the repository
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:55.8058599Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +21fea7fbb2a00c37375a65ba29fb89e96185306b:refs/remotes/origin/ci/anchored-threshold-broadcast-20261216
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:56.5847004Z From https://github.com/Vokerlee/tensor-inference-experiments
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:56.5848635Z  * [new ref]         21fea7fbb2a00c37375a65ba29fb89e96185306b -> origin/ci/anchored-threshold-broadcast-20261216
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:56.5855529Z [command]/usr/bin/git branch --list --remote origin/ci/anchored-threshold-broadcast-20261216
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:56.5894300Z   origin/ci/anchored-threshold-broadcast-20261216
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:56.5902193Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/anchored-threshold-broadcast-20261216
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:56.5928064Z 21fea7fbb2a00c37375a65ba29fb89e96185306b
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:56.5933297Z ##[endgroup]
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:56.5934678Z ##[group]Determining the checkout info
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:56.5936301Z ##[endgroup]
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:56.5938215Z ##[group]Setting up sparse checkout
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:56.5939242Z [command]/usr/bin/git config core.sparseCheckout true
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:56.5974842Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:56.6001313Z .git/info/sparse-checkout
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:56.6008358Z ##[endgroup]
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:56.6010388Z ##[group]Checking out the ref
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:56.6013246Z [command]/usr/bin/git checkout --progress --force -B ci/anchored-threshold-broadcast-20261216 refs/remotes/origin/ci/anchored-threshold-broadcast-20261216
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.3762492Z Switched to a new branch 'ci/anchored-threshold-broadcast-20261216'
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.3765939Z branch 'ci/anchored-threshold-broadcast-20261216' set up to track 'origin/ci/anchored-threshold-broadcast-20261216'.
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.3776228Z ##[endgroup]
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.3823241Z [command]/usr/bin/git log -1 --format=%H
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.3853045Z 21fea7fbb2a00c37375a65ba29fb89e96185306b
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.3862597Z ##[group]Removing auth
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.3863101Z Removing SSH command configuration
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.3866569Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.3902885Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.7586969Z Removing HTTP extra header
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.7589598Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.7628623Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.7880293Z Removing includeIf entries pointing to credentials config files
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.7885046Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.7920386Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.7921621Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.7922370Z includeif.gitdir:/github/workspace/.git.path
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.7922862Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.7929136Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.7957270Z /home/runner/work/_temp/git-credentials-6ab4cf43-f3be-4312-a08d-8251816d85b0.config
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.7965931Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-6ab4cf43-f3be-4312-a08d-8251816d85b0.config
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.8012346Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.8041962Z /home/runner/work/_temp/git-credentials-6ab4cf43-f3be-4312-a08d-8251816d85b0.config
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.8061283Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-6ab4cf43-f3be-4312-a08d-8251816d85b0.config
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.8089683Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.8117978Z /github/runner_temp/git-credentials-6ab4cf43-f3be-4312-a08d-8251816d85b0.config
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.8125321Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-6ab4cf43-f3be-4312-a08d-8251816d85b0.config
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.8161773Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.8188022Z /github/runner_temp/git-credentials-6ab4cf43-f3be-4312-a08d-8251816d85b0.config
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.8194799Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-6ab4cf43-f3be-4312-a08d-8251816d85b0.config
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.8230435Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.8478180Z Removing credentials config '/home/runner/work/_temp/git-credentials-6ab4cf43-f3be-4312-a08d-8251816d85b0.config'
+rounding	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:57.8486820Z ##[endgroup]
+rounding	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-15T22:44:57.8699483Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+rounding	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T22:44:57.8699819Z with:
+rounding	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T22:44:57.8699992Z   python-version: 3.12.16
+rounding	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T22:44:57.8700186Z   check-latest: false
+rounding	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T22:44:57.8702187Z   token: ***
+rounding	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T22:44:57.8702364Z   update-environment: true
+rounding	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T22:44:57.8702572Z   allow-prereleases: false
+rounding	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T22:44:57.8702761Z   freethreaded: false
+rounding	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T22:44:57.8702931Z env:
+rounding	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T22:44:57.8703169Z   PYTHONDONTWRITEBYTECODE: 1
+rounding	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T22:44:57.8703365Z ##[endgroup]
+rounding	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T22:44:57.9902188Z ##[group]Installed versions
+rounding	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T22:44:58.0026793Z Successfully set up CPython (3.12.16)
+rounding	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T22:44:58.0027433Z ##[endgroup]
+rounding	Produce inverse thresholds	﻿2026-12-15T22:44:58.0180848Z ##[group]Run ulimit -v 524288
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.0181321Z [36;1mulimit -v 524288[0m
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.0181882Z [36;1mulimit -t 150[0m
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.0182656Z [36;1m/usr/bin/time -v timeout 180s python scripts/anchored_threshold_broadcast.py --output results/anchored-threshold-broadcast[0m
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.0256873Z shell: /usr/bin/bash -e {0}
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.0257137Z env:
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.0257322Z   PYTHONDONTWRITEBYTECODE: 1
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.0257598Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.0257969Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.0258307Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.0258608Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.0258902Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.0259200Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.0259523Z ##[endgroup]
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1805060Z {"protocol_sha256": "c1f66b51d8a96fc882794e800848a9828d7af121169915d34c74cb923f28f1e4", "source": "21fea7fbb2a00c37375a65ba29fb89e96185306b", "table_bytes": 87040, "table_sha256": "92afb01ac8c33ab1ed16249e29e235cb2917248a7bd048aabc38ad8c45832330", "ledger": [{"leaves_per_lane": 1, "roles_per_lane": 1, "independent_lane_role_preparations": 256, "per_leaf_interval_evaluations_reference": 256, "per_leaf_threshold_comparisons": 256, "resident_cutoff_bits_if_all_roles_live": 1280}, {"leaves_per_lane": 2, "roles_per_lane": 1, "independent_lane_role_preparations": 256, "per_leaf_interval_evaluations_reference": 512, "per_leaf_threshold_comparisons": 512, "resident_cutoff_bits_if_all_roles_live": 1280}, {"leaves_per_lane": 2, "roles_per_lane": 2, "independent_lane_role_preparations": 512, "per_leaf_interval_evaluations_reference": 512, "per_leaf_threshold_comparisons": 512, "resident_cutoff_bits_if_all_roles_live": 2560}, {"leaves_per_lane": 4, "roles_per_lane": 1, "independent_lane_role_preparations": 256, "per_leaf_interval_evaluations_reference": 1024, "per_leaf_threshold_comparisons": 1024, "resident_cutoff_bits_if_all_roles_live": 1280}, {"leaves_per_lane": 4, "roles_per_lane": 2, "independent_lane_role_preparations": 512, "per_leaf_interval_evaluations_reference": 1024, "per_leaf_threshold_comparisons": 1024, "resident_cutoff_bits_if_all_roles_live": 2560}, {"leaves_per_lane": 4, "roles_per_lane": 4, "independent_lane_role_preparations": 1024, "per_leaf_interval_evaluations_reference": 1024, "per_leaf_threshold_comparisons": 1024, "resident_cutoff_bits_if_all_roles_live": 5120}, {"leaves_per_lane": 8, "roles_per_lane": 1, "independent_lane_role_preparations": 256, "per_leaf_interval_evaluations_reference": 2048, "per_leaf_threshold_comparisons": 2048, "resident_cutoff_bits_if_all_roles_live": 1280}, {"leaves_per_lane": 8, "roles_per_lane": 2, "independent_lane_role_preparations": 512, "per_leaf_interval_evaluations_reference": 2048, "per_leaf_threshold_comparisons": 2048, "resident_cutoff_bits_if_all_roles_live": 2560}, {"leaves_per_lane": 8, "roles_per_lane": 4, "independent_lane_role_preparations": 1024, "per_leaf_interval_evaluations_reference": 2048, "per_leaf_threshold_comparisons": 2048, "resident_cutoff_bits_if_all_roles_live": 5120}, {"leaves_per_lane": 16, "roles_per_lane": 1, "independent_lane_role_preparations": 256, "per_leaf_interval_evaluations_reference": 4096, "per_leaf_threshold_comparisons": 4096, "resident_cutoff_bits_if_all_roles_live": 1280}, {"leaves_per_lane": 16, "roles_per_lane": 2, "independent_lane_role_preparations": 512, "per_leaf_interval_evaluations_reference": 4096, "per_leaf_threshold_comparisons": 4096, "resident_cutoff_bits_if_all_roles_live": 2560}, {"leaves_per_lane": 16, "roles_per_lane": 4, "independent_lane_role_preparations": 1024, "per_leaf_interval_evaluations_reference": 4096, "per_leaf_threshold_comparisons": 4096, "resident_cutoff_bits_if_all_roles_live": 5120}]}
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1850648Z 	Command being timed: "timeout 180s python scripts/anchored_threshold_broadcast.py --output results/anchored-threshold-broadcast"
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1851851Z 	User time (seconds): 0.05
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1852187Z 	System time (seconds): 0.01
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1852493Z 	Percent of CPU this job got: 47%
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1852861Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.14
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1853258Z 	Average shared text size (kbytes): 0
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1853595Z 	Average unshared data size (kbytes): 0
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1853931Z 	Average stack size (kbytes): 0
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1854235Z 	Average total size (kbytes): 0
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1854574Z 	Maximum resident set size (kbytes): 17688
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1854928Z 	Average resident set size (kbytes): 0
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1855272Z 	Major (requiring I/O) page faults: 66
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1855626Z 	Minor (reclaiming a frame) page faults: 2373
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1856017Z 	Voluntary context switches: 168
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1856308Z 	Involuntary context switches: 3
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1856587Z 	Swaps: 0
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1856974Z 	File system inputs: 20136
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1857259Z 	File system outputs: 184
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1857541Z 	Socket messages sent: 0
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1857842Z 	Socket messages received: 0
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1858131Z 	Signals delivered: 0
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1858373Z 	Page size (bytes): 4096
+rounding	Produce inverse thresholds	2026-12-15T22:44:58.1858634Z 	Exit status: 0
+rounding	Audit counts and interval boundaries	﻿2026-12-15T22:44:58.1889974Z ##[group]Run ulimit -v 524288
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.1890236Z [36;1mulimit -v 524288[0m
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.1890428Z [36;1mulimit -t 150[0m
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.1890868Z [36;1m/usr/bin/time -v timeout 180s python scripts/audit_anchored_threshold_broadcast.py --directory results/anchored-threshold-broadcast[0m
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.1929999Z shell: /usr/bin/bash -e {0}
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.1930213Z env:
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.1930387Z   PYTHONDONTWRITEBYTECODE: 1
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.1930646Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.1930989Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.1931345Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.1931845Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.1932139Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.1932432Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.1932729Z ##[endgroup]
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2518270Z {"status": "complete", "row_count": 85, "checked_word_thresholds": 87040, "marginal_and_overlap_checks": 1445, "witness": {"anchored_disagreement_words": 128, "previous_selector_disagreement_words": 384, "left_anchor_overlap_words": 256, "right_anchor_overlap_words": 192}, "rejected_corruptions": ["first cutoff raised", "first cutoff lowered", "segment boundary shifted"]}
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2567024Z 	Command being timed: "timeout 180s python scripts/audit_anchored_threshold_broadcast.py --directory results/anchored-threshold-broadcast"
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2567897Z 	User time (seconds): 0.04
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2568246Z 	System time (seconds): 0.01
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2568560Z 	Percent of CPU this job got: 94%
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2568930Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.05
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2569337Z 	Average shared text size (kbytes): 0
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2569678Z 	Average unshared data size (kbytes): 0
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2570019Z 	Average stack size (kbytes): 0
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2570334Z 	Average total size (kbytes): 0
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2570644Z 	Maximum resident set size (kbytes): 18644
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2570990Z 	Average resident set size (kbytes): 0
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2571324Z 	Major (requiring I/O) page faults: 3
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2571849Z 	Minor (reclaiming a frame) page faults: 2500
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2572211Z 	Voluntary context switches: 17
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2572500Z 	Involuntary context switches: 0
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2572760Z 	Swaps: 0
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2572998Z 	File system inputs: 1408
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2573284Z 	File system outputs: 8
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2573568Z 	Socket messages sent: 0
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2573859Z 	Socket messages received: 0
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2574149Z 	Signals delivered: 0
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2574431Z 	Page size (bytes): 4096
+rounding	Audit counts and interval boundaries	2026-12-15T22:44:58.2574718Z 	Exit status: 0
+rounding	Preserve complete evidence in the job log	﻿2026-12-15T22:44:58.2605184Z ##[group]Run git rev-parse HEAD
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2605449Z [36;1mgit rev-parse HEAD[0m
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2606255Z [36;1msha256sum data/anchored-threshold-broadcast-20261216/protocol.json +                      scripts/anchored_threshold_broadcast.py scripts/audit_anchored_threshold_broadcast.py +                      .github/workflows/anchored-threshold-broadcast.yml scripts/research_log_capsule.py[0m
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2607132Z [36;1mif [[ -d results/anchored-threshold-broadcast ]]; then[0m
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2607518Z [36;1m    python scripts/research_log_capsule.py results/anchored-threshold-broadcast[0m
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2607840Z [36;1mfi[0m
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2645531Z shell: /usr/bin/bash -e {0}
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2645890Z env:
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2646061Z   PYTHONDONTWRITEBYTECODE: 1
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2646314Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2646661Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2647027Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2647318Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2647607Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2647901Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2648156Z ##[endgroup]
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2713216Z 21fea7fbb2a00c37375a65ba29fb89e96185306b
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2731368Z sha256sum: +: No such file or directory
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2732259Z c1f66b51d8a96fc882794e800848a9828d7af121169915d34c74cb923f28f1e4  data/anchored-threshold-broadcast-20261216/protocol.json
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2732997Z sha256sum: +: No such file or directory
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2733425Z 05994c2da784a7b368ea21258f80aae2e34f8e1e751edbed523e061a501ecd11  scripts/anchored_threshold_broadcast.py
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2734422Z cc6aaa3ce2e0e87a7f7300857dd6e1a2942f00415a62f7dbe22eee74eb6fb94c  scripts/audit_anchored_threshold_broadcast.py
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2735544Z 785bf18a08dac3d3088cc96487bf105d92e24bdf49500563fb48f937e7d8743c  .github/workflows/anchored-threshold-broadcast.yml
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2736480Z b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a  scripts/research_log_capsule.py
+rounding	Preserve complete evidence in the job log	2026-12-15T22:44:58.2744923Z ##[error]Process completed with exit code 1.
+rounding	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-15T22:44:58.2846285Z Post job cleanup.
+rounding	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:58.3542468Z [command]/usr/bin/git version
+rounding	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:58.3573501Z git version 2.56.1
+rounding	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:58.3609617Z Temporarily overriding HOME='/home/runner/work/_temp/e188dfe3-61ef-4f8f-9785-347cf93df63c' before making global git config changes
+rounding	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:58.3610591Z Adding repository directory to the temporary git global config as a safe directory
+rounding	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:58.3614665Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+rounding	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:58.3646557Z Removing SSH command configuration
+rounding	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:58.3652389Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+rounding	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:58.3683215Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+rounding	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:58.3957520Z Removing HTTP extra header
+rounding	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:58.3963131Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+rounding	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:58.4001793Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+rounding	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:58.4286302Z Removing includeIf entries pointing to credentials config files
+rounding	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:58.4294478Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+rounding	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T22:44:58.4337045Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+rounding	Complete job	﻿2026-12-15T22:44:58.4730039Z Cleaning up orphan processes
