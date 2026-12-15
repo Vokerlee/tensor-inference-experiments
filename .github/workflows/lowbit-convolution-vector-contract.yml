@@ -1,0 +1,52 @@
+name: Low-bit convolution vector contract verification
+run-name: Low-bit convolution and ReLU at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/lowbit-convolution-vector-contract-*
+
+permissions:
+    contents: read
+
+jobs:
+    lowbit-convolution:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/lowbit-convolution-vector-contract.yml
+                      /data/lowbit-convolution-vector-contract-20261216/protocol.json
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/audit_lowbit_convolution_vector_contract.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Produce matched convolution and vector-stage records
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/lowbit_convolution_vector_contract.py --output results/lowbit-convolution-vector-contract
+            - name: Check analytical boundaries and common-source controls
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_lowbit_convolution_vector_contract.py --directory results/lowbit-convolution-vector-contract
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum data/lowbit-convolution-vector-contract-20261216/protocol.json
+                  sha256sum scripts/lowbit_convolution_vector_contract.py scripts/audit_lowbit_convolution_vector_contract.py
+                  sha256sum .github/workflows/lowbit-convolution-vector-contract.yml scripts/research_log_capsule.py
+                  if [[ -d results/lowbit-convolution-vector-contract ]]; then
+                      python scripts/research_log_capsule.py results/lowbit-convolution-vector-contract
+                  fi
