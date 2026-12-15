@@ -1,0 +1,148 @@
+{
+  "audit": {
+    "cases": 278784,
+    "damage_controls": {
+      "collapsed_continuation": true,
+      "duplicated_case": true,
+      "malformed_packed_id": true,
+      "missing_case": true,
+      "wrong_class_label": true,
+      "wrong_endpoint_owner": true,
+      "wrong_master_rank_association": true,
+      "wrong_source_binding": true
+    },
+    "fresh_queries": 1951488,
+    "independent": "integer oracle, common-denominator boundaries, bitwise unpacking; no candidate imports",
+    "positive_recoding_checks": 836352,
+    "regions": 465,
+    "scope": "finite normalized BF16 code family only; general proof/native fidelity/energy unverified",
+    "status": "PASSED"
+  },
+  "capsule": {
+    "bytes": 976063,
+    "members": 8,
+    "sha256": "80c810deeeb10ec42c7f324b825fee095fe8a9d094ff091d511162ddcdf72161"
+  },
+  "hosted_log": {
+    "bytes": 1377410,
+    "sha256": "a76bc764a019271ea00afd86ac9928ff397e9a658c1a8599fc97c373a6ad3b07"
+  },
+  "members": [
+    {
+      "bytes": 631,
+      "compressed_bytes": 363,
+      "crc32": "3413b21c",
+      "path": "audit.json"
+    },
+    {
+      "bytes": 151312,
+      "compressed_bytes": 8215,
+      "crc32": "f0a36687",
+      "path": "classes.json"
+    },
+    {
+      "bytes": 69696,
+      "compressed_bytes": 17138,
+      "crc32": "44ba7b88",
+      "path": "continuation2.bin"
+    },
+    {
+      "bytes": 51148,
+      "compressed_bytes": 3169,
+      "crc32": "1b98a66a",
+      "path": "controls.json"
+    },
+    {
+      "bytes": 278784,
+      "compressed_bytes": 13833,
+      "crc32": "a2f276b1",
+      "path": "master8.bin"
+    },
+    {
+      "bytes": 313632,
+      "compressed_bytes": 53771,
+      "crc32": "933263fd",
+      "path": "payload9.bin"
+    },
+    {
+      "bytes": 4460544,
+      "compressed_bytes": 874648,
+      "crc32": "40a77326",
+      "path": "records.bin"
+    },
+    {
+      "bytes": 41073,
+      "compressed_bytes": 4102,
+      "crc32": "d4e78e37",
+      "path": "report.json"
+    }
+  ],
+  "recorded_branch_histogram": {
+    "0": 68806,
+    "1": 193350,
+    "2": 16628
+  },
+  "recorded_relation_histogram": {
+    "0": 68806,
+    "1": 93444,
+    "2": 105889,
+    "3": 9913,
+    "4": 732
+  },
+  "recorded_retention": {
+    "bf16_fallback_preserved": false,
+    "maximum_metadata_bits_per_positive_header": 16,
+    "scalar_widths": {
+      "all_scale_control": 11,
+      "embedded_master_and_rank": 10,
+      "menu_replacement": 9,
+      "raw_bf16": 16
+    },
+    "unknown_maximum_source_lifetime_eliminated": false
+  },
+  "recorded_work": {
+    "encoding_fibre_lookups": 278784,
+    "encoding_source_passes_after_maximum": 1,
+    "extra_normalized_ratios": 278784,
+    "late_code_lookups_per_path": 1951488,
+    "late_raw_source_reads": 0,
+    "master_code_evaluations": 278784,
+    "ordered_boundary_queries": 226606,
+    "python_relation_tests": 337889
+  },
+  "reference": "exact-real fresh current-range RNE codes",
+  "run": {
+    "attempt": 1,
+    "completed_at": "2026-12-15T12:08:04Z",
+    "conclusion": "success",
+    "head": "5431be938caf7e21e066d71380b0ec37a7410996",
+    "id": 49536308819,
+    "job_id": 152513392324,
+    "started_at": "2026-12-15T12:07:36Z",
+    "url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49536308819"
+  },
+  "scope": "Complete first hosted exact-real menu-carrier gate; no local numerical replay",
+  "source_files": [
+    {
+      "path": "scripts/range_menu_carrier.py",
+      "sha256": "fafe7262e7a6285d27dbd5ecc4aaac5b0036bf610b065256453ee1c254fcbbdd"
+    },
+    {
+      "path": "scripts/probe_range_menu_carrier.py",
+      "sha256": "96eace2a7531a71d3443c0545a4952a51d38bf41f4b9402461ef82f1af266120"
+    },
+    {
+      "path": "scripts/audit_range_menu_carrier.py",
+      "sha256": "cf8c9604ee51601a2f095f34680cf4bd649a3751e646245eae9552c892ac0b55"
+    },
+    {
+      "path": ".github/workflows/range-menu-carrier.yml",
+      "sha256": "269e05bc49a6b86f0667c43ee6ceef018672cc8a7f616e762727f55582a98652"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "transport": "Removed timestamp display prefixes and UTF8 BOM markers for base64 transport; original hosted.log unchanged. Original byte length and SHA256 matched. No numerical audit executed locally."
+}
