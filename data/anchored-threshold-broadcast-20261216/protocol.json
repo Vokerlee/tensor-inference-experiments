@@ -1,0 +1,33 @@
+{
+  "schema": "anchored-threshold-broadcast-v1",
+  "frozen_before_code": true,
+  "scope": "Exact integer broadcast thresholds for a declared uniform word law, with numerical and operation ledgers. No device energy, cycles, RNG conformance, calibration or neural task claim.",
+  "fraction_denominator": 16,
+  "role_denominator": 4,
+  "pivot_counts": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+  "role_counts": [0, 1, 2, 3, 4],
+  "leaf_counts": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+  "word_alphabet": "0 <= word < M*M*D, M=16, D=4",
+  "source_contract": "Incoming exact upper fraction Q/M is supplied before applying the threshold. For the native positive control the containing E4M3FN scale is 1/32 and decoded endpoints are 8 and 9.",
+  "reference": "For pivot P and role L, the anchor-one segment starts at 0 and has P*M*D words. Set A(Q)=(D-L)*P*Q+L*M*min(P,Q). Within the anchor-one segment the leaf upper event occupies its first A(Q) words. Within the anchor-zero segment the event occupies its first M*D*Q-A(Q) words.",
+  "candidate": "Invert the two-piece monotone count in the selected segment once per (pivot, role, word); emit the minimum leaf count Q that selects upper. Runtime leaf decision is Q>=threshold. Preserve strict prefix semantics, including zero and flat slopes.",
+  "frozen_witness": {
+    "pivot_bf16": "4104",
+    "leaf_bf16": "410c",
+    "pivot_count": 4,
+    "leaf_counts": [12, 12],
+    "role_counts": [4, 0],
+    "anchored_disagreement_words": 128,
+    "previous_selector_disagreement_words": 384,
+    "left_anchor_overlap_words": 256,
+    "right_anchor_overlap_words": 192
+  },
+  "audit": "Independent table builder enumerates all Q in increasing order and writes the reference threshold for every admitted prefix word. Compare every pivot-role table. Recover on every Q both marginal and anchor overlap, compare witness outcome populations, reject first-word plus/minus and anchor-boundary shifts. No candidate imports in the audit.",
+  "resource_cases": {
+    "logical_lanes": 256,
+    "leaves_per_lane": [1, 2, 4, 8, 16],
+    "roles_per_lane": [1, 2, 4],
+    "assumptions": "Use distinct words between lanes for these logical counts. Reuse prepared thresholds only inside the same lane and role with the same pivot count and word. Separate pre-issue setup, stored threshold widths and per-leaf comparisons. Do not equate any ledger with physical throughput or energy."
+  },
+  "constraints": "Bounded ordinary hosted CPU, Python standard library, no packages, models, cache or artifacts. Preserve compact complete threshold table, evidence summaries and raw log. No local numerical execution."
+}
