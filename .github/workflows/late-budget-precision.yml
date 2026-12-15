@@ -1,0 +1,74 @@
+name: Exact late-budget precision state
+run-name: Complete source/profile allocation gate at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/late-budget-precision-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: late-budget-precision
+  cancel-in-progress: false
+
+jobs:
+  precision:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only frozen scripts and retained source samples
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/late-budget-precision.yml
+            /scripts/late_budget_precision.py
+            /scripts/probe_late_budget_precision.py
+            /scripts/audit_late_budget_precision.py
+            /scripts/range_menu_carrier.py
+            /scripts/research_log_capsule.py
+            /reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fine8-sources-000.npz
+
+      - name: Use pinned Python without numerical packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Produce complete packed states and all budget regions
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 240
+          /usr/bin/time -v timeout 270s python scripts/probe_late_budget_precision.py \
+            --output results/late-budget-precision
+
+      - name: Independently verify the full client and reject corrupted evidence
+        run: |
+          ulimit -v 524288
+          ulimit -t 240
+          /usr/bin/time -v timeout 270s python scripts/audit_late_budget_precision.py \
+            --directory results/late-budget-precision
+
+      - name: Preserve complete outputs and first failures in the job log
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/late_budget_precision.py scripts/probe_late_budget_precision.py \
+            scripts/audit_late_budget_precision.py scripts/range_menu_carrier.py \
+            scripts/research_log_capsule.py .github/workflows/late-budget-precision.yml
+          if [[ -d results/late-budget-precision ]]; then
+            python scripts/research_log_capsule.py results/late-budget-precision
+          fi
