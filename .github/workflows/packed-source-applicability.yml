@@ -1,0 +1,85 @@
+name: Packed source probability applicability
+run-name: Packed source applicability at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/packed-source-applicability-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packed-source-applicability
+  cancel-in-progress: false
+
+jobs:
+  applicability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      PACKED_PROTOCOL_SHA: 37c50692f7b85a495e6795f32d4bd45ecbd4c49b7271494891981b34de5a6a2c
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only frozen sources and small retained inputs
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/packed-source-applicability.yml
+            /data/packed-source-applicability-20261215/
+            /scripts/packed_source_precision.py
+            /scripts/probe_packed_source_applicability.py
+            /scripts/audit_packed_source_applicability.py
+            /scripts/check_packed_source_applicability.py
+            /scripts/research_log_capsule.py
+
+      - name: Use pinned standard-library Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Preserve every source probability and matching
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/probe_packed_source_applicability.py \
+            --output results/packed-source-applicability --protocol-sha256 "$PACKED_PROTOCOL_SHA"
+
+      - name: Independently audit all words and finite-law controls
+        if: always()
+        run: |
+          ulimit -v 524288
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/audit_packed_source_applicability.py \
+            --directory results/packed-source-applicability --protocol-sha256 "$PACKED_PROTOCOL_SHA"
+
+      - name: Reject all eight scientific corruptions
+        run: |
+          ulimit -v 524288
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/check_packed_source_applicability.py \
+            --directory results/packed-source-applicability --protocol-sha256 "$PACKED_PROTOCOL_SHA"
+
+      - name: Preserve complete outputs in the original job log
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/packed_source_precision.py scripts/probe_packed_source_applicability.py \
+            scripts/audit_packed_source_applicability.py scripts/check_packed_source_applicability.py \
+            scripts/research_log_capsule.py .github/workflows/packed-source-applicability.yml \
+            data/packed-source-applicability-20261215/protocol.json \
+            data/packed-source-applicability-20261215/inputs.zip
+          if [[ -d results/packed-source-applicability ]]; then
+            python scripts/research_log_capsule.py results/packed-source-applicability
+          fi
