@@ -220,20 +220,24 @@ def validate(records, blobs, clients, expected, pairings, menu):
         values = tuple(map(integer, words))
         maximum = max(map(abs, values))
         header = max(w & 32767 for w in words)
-        assert maximum > 0
-        codes = [tuple(rounded(q * v, maximum) for q in Q) for v in values]
+        codes = [tuple(rounded(q * v, maximum) if maximum else 0 for q in Q) for v in values]
         assert data["codes"] == struct.pack("<" + "b" * (7 * n), *(v for row in codes for v in row))
-        retained_ids = ids(data["payloads"], n)
-        for identifier, row in zip(retained_ids, codes):
-            assert 0 <= identifier < 495 and table[8 * identifier] == 1, "invalid ID"
-            assert tuple(struct.unpack("<7b", table[8 * identifier + 1:8 * identifier + 8])) == row, "wrong ID"
-        exponent = maximum.bit_length() - 1 - 133
+        if maximum:
+            retained_ids = ids(data["payloads"], n)
+            for identifier, row in zip(retained_ids, codes):
+                assert 0 <= identifier < 495 and table[8 * identifier] == 1, "invalid ID"
+                assert tuple(struct.unpack("<7b", table[8 * identifier + 1:8 * identifier + 8])) == row, "wrong ID"
+        else:
+            assert data["payloads"] == b"" and data["metadata"] == b"\0\0"
+        exponent = maximum.bit_length() - 1 - 133 if maximum else -133
         bound_bits = (n - 1).bit_length()
         tail_bits = 0 if exponent <= -125 else max(0, 2 * exponent + 250 + bound_bits)
-        widths = (16, *((bound_bits + 30,) * 7), bound_bits + 32, tail_bits)
+        widths = (16, *((bound_bits + 30,) * 7), bound_bits + 32, tail_bits) if maximum else (16,)
         assert record["profile"]["field_widths"] == list(widths)
         packed = fields(data["metadata"], widths)
         assert packed[0] == header
+        if not maximum:
+            packed = (0,) * 10
         peak = F(maximum, UNIT) / power(exponent - 15)
         assert peak.denominator == 1
         bulk_counters, source_counter, tail_counter = [0] * 7, 0, 0
@@ -256,16 +260,16 @@ def validate(records, blobs, clients, expected, pairings, menu):
         assert profile["maximum_word"] == header
         assert [frac(x) for x in profile["errors"]] == errors and frac(profile["energy"]) == energy
         assert profile["bulk_counters"] == bulk_counters and profile["source_counter"] == source_counter and profile["tail_counter"] == tail_counter
-        expected_work = dict(source_values=n, input_word_validation_values=n, source_decodes=n,
-            tail_membership_tests=n, bulk_grid_queries=bulk, bulk_numerator_shifts=7 * bulk,
+        expected_work = dict(source_values=n, input_word_validation_values=n, source_decodes=n if maximum else 0,
+            tail_membership_tests=n if maximum else 0, bulk_grid_queries=bulk, bulk_numerator_shifts=7 * bulk,
             bulk_numerator_subtractions=7 * bulk, bulk_peak_shifts=7 * bulk,
             maximum_magnitude_queries=n, maximum_source_read_bytes=2 * n,
-            post_maximum_source_read_bytes=2 * n, transient_raw_group_bytes=2 * n,
-            bulk_values=bulk, tail_values=n - bulk, code_evaluations=7 * bulk,
+            post_maximum_source_read_bytes=2 * n if maximum else 0, transient_raw_group_bytes=2 * n,
+            bulk_values=bulk, tail_values=n - bulk if maximum else 0, code_evaluations=7 * bulk,
             sum_id_additions=7 * bulk, bulk_residual_products=7 * bulk,
             bulk_residual_squares=7 * bulk, bulk_counter_additions=7 * bulk,
-            bulk_source_squares=bulk, bulk_source_additions=bulk, tail_squares=n - bulk,
-            tail_alignments=n - bulk, tail_counter_additions=n - bulk)
+            bulk_source_squares=bulk, bulk_source_additions=bulk, tail_squares=n - bulk if maximum else 0,
+            tail_alignments=n - bulk if maximum else 0, tail_counter_additions=n - bulk if maximum else 0)
         assert record["work"] == expected_work, "work ledger differs"
         totals.update(expected_work)
         bounds = [F(n * maximum * maximum, 4 * q * q * UNIT * UNIT) for q in Q]
@@ -276,7 +280,7 @@ def validate(records, blobs, clients, expected, pairings, menu):
             early_direct_bytes={str(b): (b * n + 7) // 8 + 2 for b in range(2, 9)},
             all_seven_outputs_bytes=sum((b * n + 7) // 8 for b in range(2, 9)) + 2,
             changed_contract_nested8_bytes=n + 2, complete_state_bytes=len(data["payloads"]) + len(data["metadata"]),
-            code_only_classifier_work=old_classifier(values, maximum, denominator, fibres),
+            code_only_classifier_work=old_classifier(values, maximum, denominator, fibres) if maximum else {},
             max_only_bounds=[[b.numerator, b.denominator] for b in bounds])
         assert record["baselines"] == expected_baselines, "baseline mismatch"
         references[identity] = dict(n=n, errors=errors, energy=energy, bounds=bounds)
@@ -341,6 +345,12 @@ def run(directory):
     assert [frac(v) for v in controls["nonmonotone"]["errors"]] == errors
     assert controls["nonmonotone"]["words"] == [0x427C, 0x3F80] and errors[5] == 0 and errors[6] == F(1, 127 ** 2)
     assert controls["witness_expected"] == {"witness-A": [3, 2], "witness-B": [2, 2]}
+    assert controls["parser_rejections"] == {name: True for name in (
+        "invalid_id", "payload_padding", "metadata_padding", "truncated_metadata",
+        "field_overflow", "nonfinite_source", "preparation_overflow", "preparation_nan")}
+    assert controls["preparation_cases"] == [[0x3F808000, 0x3F80], [0x3F818000, 0x3F82],
+                                            [0x00008000, 0], [0x80008000, 0x8000]]
+    assert all(conversion(word) == expected for word, expected in controls["preparation_cases"])
     damage = {}
     for name in ("missing_block", "reassociated_block", "wrong_source_word", "wrong_id", "corrupt_tail", "corrupt_bulk", "truncated_metadata", "wrong_budget_endpoint"):
         rr, bb, cc = copy.deepcopy(records), dict(blobs), copy.deepcopy(clients)

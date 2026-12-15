@@ -13,7 +13,7 @@ import zipfile
 
 from late_budget_precision import (
     FORMAT, bf16_from_fp32, budget_points, encode, field_widths, plans,
-    prepare_table, query, select,
+    prepare_table, query, select, pack_fields,
 )
 from range_menu_carrier import WIDTHS, bf16_value, build_carrier, direct_code
 
@@ -223,10 +223,41 @@ def run(directory):
         nonmonotone_answer = query(nonmonotone.payload, nonmonotone.metadata, 2, table)
         if nonmonotone_answer.errors[5:] != (F(0), F(1, 127 ** 2)):
             raise ValueError("fresh-width nonmonotonicity control failed")
+        # These checks exercise the actual retained parser and field writer.
+        parser_rejections = {}
+        invalid_id = bytearray(nonmonotone.payload)
+        invalid_id[0], invalid_id[1] = 255, invalid_id[1] | 1
+        padded_payload = bytearray(nonmonotone.payload)
+        padded_payload[-1] |= 128
+        extreme = next(r for r in records if r["id"] == "stress-256-32639")
+        padded_metadata = bytearray(slice_blob(metadata, extreme["metadata"]))
+        padded_metadata[-1] |= 128
+        operations = {
+            "invalid_id": lambda: query(bytes(invalid_id), nonmonotone.metadata, 2, table),
+            "payload_padding": lambda: query(bytes(padded_payload), nonmonotone.metadata, 2, table),
+            "metadata_padding": lambda: query(slice_blob(payloads, extreme["payload"]), bytes(padded_metadata), 256, table),
+            "truncated_metadata": lambda: query(nonmonotone.payload, nonmonotone.metadata[:-1], 2, table),
+            "field_overflow": lambda: pack_fields((65536,), (16,)),
+            "nonfinite_source": lambda: encode((0x7F80,)),
+            "preparation_overflow": lambda: bf16_from_fp32(0x7F7FFFFF),
+            "preparation_nan": lambda: bf16_from_fp32(0x7FC00000),
+        }
+        for name, operation in operations.items():
+            try:
+                operation()
+            except ValueError:
+                parser_rejections[name] = True
+            else:
+                raise ValueError("retained parser accepted " + name)
+        preparation_cases = [(0x3F808000, 0x3F80), (0x3F818000, 0x3F82),
+                             (0x00008000, 0), (0x80008000, 0x8000)]
+        if any(bf16_from_fp32(word) != expected for word, expected in preparation_cases):
+            raise ValueError("BF16 preparation tie control failed")
         controls = dict(zero=dict(count=zero.count, payload_hex=zero.payload.hex(), metadata_hex=zero.metadata.hex(),
                                  errors=zero_answer.errors, energy=zero_answer.energy),
                         nonmonotone=dict(words=[0x427C, 0x3F80], errors=nonmonotone_answer.errors),
-                        witness_expected={"witness-A": [3, 2], "witness-B": [2, 2]})
+                        witness_expected={"witness-A": [3, 2], "witness-B": [2, 2]},
+                        parser_rejections=parser_rejections, preparation_cases=preparation_cases)
         save(directory / "blocks.json", records)
         save(directory / "clients.json", clients)
         save(directory / "controls.json", controls)
