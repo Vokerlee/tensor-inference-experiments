@@ -1,0 +1,76 @@
+{
+  "scope": "Transport/source bindings and terminal first-run metadata; independent numerical audit ran on hosted CPU only",
+  "status": "First hosted run SUCCESS; complete evidence preserved, no local numerical replay",
+  "run": 49524337997,
+  "job": 152471863159,
+  "attempt": 1,
+  "url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49524337997",
+  "head_sha": "766add73765e99cae4ca793e6e85bc19be60575d",
+  "started_at": "2026-12-15T10:58:59Z",
+  "updated_at": "2026-12-15T11:00:19Z",
+  "capsule": {
+    "bytes": 2769877,
+    "sha256": "b650899d67f9877bd25419f01ef0711d052e575461d83dfd85a7d04db29fdbfd",
+    "members": 8
+  },
+  "raw_bytes": 3812605,
+  "members": [
+    "audit.json",
+    "layer0.radii.bin",
+    "layer0.rows.bin",
+    "layer1.radii.bin",
+    "layer1.rows.bin",
+    "layer2.radii.bin",
+    "layer2.rows.bin",
+    "report.json"
+  ],
+  "audit": {
+    "status": "PASSED",
+    "scope": "Independent exact decoded-real forward loss and interval/data/work validation; not native or energy evidence",
+    "cases": 24,
+    "levels": 240,
+    "fault_controls": {
+      "wrong_source_association": true,
+      "deleted_outcome": true,
+      "omitted_tail_radius": true,
+      "missing_unchanged_u": true,
+      "mutated_prepared_coefficient": true
+    },
+    "limitations": "One frozen image; rational online observer; partial abstract operation ledger, not complete host/device cost"
+  },
+  "source_files": [
+    {
+      "path": "scripts/partial_gram_contrast.py",
+      "sha256": "121864f447f1a96594825a41fe69e41f7537306301793c3d0100c62691964a72"
+    },
+    {
+      "path": "scripts/probe_partial_gram_contrast.py",
+      "sha256": "7a4f9420ecafc0a86d92b8e4935de99e5b582ac6d156e35b076910a70527500e"
+    },
+    {
+      "path": "scripts/audit_partial_gram_contrast.py",
+      "sha256": "a9391f0a209404494a29c6fd44af5d67255d9c283d03abf317d04b59d2cc60f7"
+    },
+    {
+      "path": ".github/workflows/partial-gram-contrast.yml",
+      "sha256": "43e219ece5bfb32482aee79b4901d922fcfcd61e5d924a94955f61b9e80978d5"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "transport_note": "Initial extraction rejected an embedded UTF-8 BOM from GitHub log chunking. This decoder removes BOM characters only, retains original hosted.log and verifies the unchanged producer capsule byte count/SHA256. No numerical rerun or threshold change.",
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "sha256": "b650899d67f9877bd25419f01ef0711d052e575461d83dfd85a7d04db29fdbfd",
+      "bytes": 2769877
+    },
+    {
+      "archive": "hosted.log",
+      "sha256": "a8917f44bf98c86e6e5e7669dd733ae621852499f9ef9825a32e979da51bd7e0",
+      "bytes": 3828968
+    }
+  ]
+}
