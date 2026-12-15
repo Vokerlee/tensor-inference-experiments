@@ -10,6 +10,7 @@ import json
 import math
 from pathlib import Path
 import struct
+import subprocess
 import zipfile
 
 
@@ -334,6 +335,12 @@ def run(directory):
     assert report["table_bytes"] == 3960 and report["source_preparation_values"] == 4608
     for key, value in summary.items():
         assert report[key] == value, "aggregate differs: " + key
+    assert report["source_revision"] == subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    assert set(report["source_hashes"]) == {"late_budget_precision.py", "probe_late_budget_precision.py",
+        "audit_late_budget_precision.py", "range_menu_carrier.py", "research_log_capsule.py"}
+    for n, byte_bound in ((128, 248), (256, 393)):
+        extreme = next(r for r in records if r["id"] == f"stress-{n}-32639")
+        assert extreme["baselines"]["complete_state_bytes"] == byte_bound
     for name, expected_sha in report["source_hashes"].items():
         assert sha256((ROOT / "scripts" / name).read_bytes()).hexdigest() == expected_sha
     assert report["per_count"] == {str(n): dict(blocks=sum(r["count"] == n for r in records),
