@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "ce538af041ba2210a226d2287c7cf2475aaeccb3",
+  "source_tag": "snapshot/nonlinear-statistical-closure-public-20261216",
+  "run": 49650961094,
+  "job": 152923306567,
+  "attempt": 1,
+  "status": "completed/success",
+  "protocol_sha256": "a3202a4d751946e3951283f316e75d48a00cf58aa3998ec1b4f8b485b71eea3d",
+  "source_files": [
+    {
+      "path": "data/nonlinear-statistical-closure-20261215/protocol.json",
+      "bytes": 7350,
+      "sha256": "a3202a4d751946e3951283f316e75d48a00cf58aa3998ec1b4f8b485b71eea3d"
+    },
+    {
+      "path": "scripts/probe_nonlinear_statistical_closure.py",
+      "bytes": 11292,
+      "sha256": "2b9e6a40494052600b3ff9f2dc0c841325c6348096af9c07722cc274b35b8844"
+    },
+    {
+      "path": "scripts/audit_nonlinear_statistical_closure.py",
+      "bytes": 14179,
+      "sha256": "7d3c582affffb4c998558ad3d2e5138e8530f876ed15fcbd458c918eac48c6a7"
+    },
+    {
+      "path": "scripts/check_nonlinear_statistical_closure.py",
+      "bytes": 2596,
+      "sha256": "a4ffff85fe592bee1117bf9f6f87db08b51b933bb7c8fbca1a196a261cb75815"
+    },
+    {
+      "path": ".github/workflows/nonlinear-statistical-closure.yml",
+      "bytes": 3161,
+      "sha256": "9bafc41f25c80fb3b4feb46662f85dd40eda969aaf6704b818a9c5cdc66353d8"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "path": "evidence.zip",
+      "bytes": 25491,
+      "sha256": "aa30c9d7d3ad7101398f1aaf2408af2517ac5404813d1cebbf315666dc047914"
+    },
+    {
+      "archive": "hosted.log",
+      "path": "hosted.log",
+      "bytes": 86245,
+      "sha256": "bccfdc3572463dac990910fd797abb4f1e2506156a9ca549811ede0e031d8b97"
+    }
+  ],
+  "capsule": {
+    "bytes": 25491,
+    "sha256": "aa30c9d7d3ad7101398f1aaf2408af2517ac5404813d1cebbf315666dc047914",
+    "members": 4
+  },
+  "members": [
+    "audit.json",
+    "cases.jsonl",
+    "controls.json",
+    "report.json"
+  ],
+  "verification": {
+    "status": "pass",
+    "families": 22,
+    "records": 1568,
+    "native_scalar_cells": 4,
+    "large_binomial_cases": 4,
+    "decoder_identity_mse": "1/2",
+    "decoder_optimal_mse": "0",
+    "all_scientific_fields_independently_recomputed": true,
+    "general_hull_proof_executed": false,
+    "wall_seconds": 0.5511469030000029,
+    "peak_rss_KiB": 25320
+  },
+  "controls": {
+    "controls": [
+      {
+        "kind": "BF16 source word",
+        "rejected": true,
+        "reason": "Complete source/word/probability records disagree"
+      },
+      {
+        "kind": "E4 result code",
+        "rejected": true,
+        "reason": "Complete source/word/probability records disagree"
+      },
+      {
+        "kind": "scale exponent",
+        "rejected": true,
+        "reason": "Complete source/word/probability records disagree"
+      },
+      {
+        "kind": "mixture probability",
+        "rejected": true,
+        "reason": "Complete source/word/probability records disagree"
+      },
+      {
+        "kind": "source cross covariance",
+        "rejected": true,
+        "reason": "Independently regenerated scientific results disagree"
+      },
+      {
+        "kind": "receiving loss",
+        "rejected": true,
+        "reason": "Independently regenerated scientific results disagree"
+      },
+      {
+        "kind": "two-level gain",
+        "rejected": true,
+        "reason": "Independently regenerated scientific results disagree"
+      },
+      {
+        "kind": "stochastic variance",
+        "rejected": true,
+        "reason": "Independently regenerated scientific results disagree"
+      }
+    ],
+    "count": 8,
+    "wall_seconds": 0.7118585129999957,
+    "peak_rss_KiB": 28028
+  },
+  "producer_resources": {
+    "wall_seconds": 0.7056597919999987,
+    "peak_rss_KiB": 18948
+  },
+  "scope": "Exact declared BF16/E4 word model and finite source-law instantiations; not general proof, trained neural prevalence, native accumulator/GPU conformance or target energy/time",
+  "protocol_publication": "Administrative field removed from the original frozen protocol; all scientific fields and complete scientific outputs equal the first successful version. Public source independently revalidated."
+}
