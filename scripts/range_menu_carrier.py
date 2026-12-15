@@ -71,6 +71,7 @@ class Encoding:
     master_code: int
     local_rank: int
     boundary_comparisons: int
+    relation_tests: int
 
 
 @dataclass(frozen=True)
@@ -83,18 +84,22 @@ class Carrier:
         master = direct_code(source, maximum, 8)
         normalized = source / maximum
         choices = self.fibres[master]
-        left, right, comparisons = 0, len(choices) - 1, 0
+        left, right, comparisons, relation_tests = 0, len(choices) - 1, 0, 0
         while left < right:
             middle = (left + right) // 2
             region = self.regions[choices[middle]]
             comparisons += 1
-            if normalized < region.upper or (
-                normalized == region.upper and region.upper_closed
-            ):
+            less = normalized < region.upper
+            relation_tests += 1
+            at_closed_endpoint = False
+            if not less:
+                at_closed_endpoint = normalized == region.upper and region.upper_closed
+                relation_tests += 1
+            if less or at_closed_endpoint:
                 right = middle
             else:
                 left = middle + 1
-        return Encoding(choices[left], master, left, comparisons)
+        return Encoding(choices[left], master, left, comparisons, relation_tests)
 
     def decode(self, class_id: int, width: int) -> int:
         if type(class_id) is not int or not 0 <= class_id < len(self.regions):
