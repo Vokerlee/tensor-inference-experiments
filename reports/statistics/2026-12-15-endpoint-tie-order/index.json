@@ -1,0 +1,184 @@
+{
+  "scope": "Complete first hosted endpoint-order gate; local transport hashes and verbatim recorded fields only, no numerical replay",
+  "run": {
+    "id": 49562377005,
+    "job_id": 152605317292,
+    "attempt": 1,
+    "url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49562377005",
+    "head": "ace3e5d699fbd3ed7077fb1e0690dcced5d3c002",
+    "conclusion": "success"
+  },
+  "capsule": {
+    "bytes": 413406,
+    "sha256": "3fddfd7d7786fa4e57d914c951ec53b0e05bd8bdf3b348285e246e9d111f7ba2",
+    "members": 7
+  },
+  "members": [
+    {
+      "path": "audit.json",
+      "bytes": 359,
+      "compressed_bytes": 246,
+      "crc32": "844579cb"
+    },
+    {
+      "path": "cases.json",
+      "bytes": 151250,
+      "compressed_bytes": 10506,
+      "crc32": "a12b3fa9"
+    },
+    {
+      "path": "controls.json",
+      "bytes": 1523,
+      "compressed_bytes": 581,
+      "crc32": "9c357308"
+    },
+    {
+      "path": "metadata.json",
+      "bytes": 1441,
+      "compressed_bytes": 841,
+      "crc32": "ccf42b78"
+    },
+    {
+      "path": "minima.jsonl",
+      "bytes": 1977267,
+      "compressed_bytes": 256553,
+      "crc32": "63589cdd"
+    },
+    {
+      "path": "report.json",
+      "bytes": 318,
+      "compressed_bytes": 228,
+      "crc32": "080d3dc2"
+    },
+    {
+      "path": "scalars.json",
+      "bytes": 725653,
+      "compressed_bytes": 143735,
+      "crc32": "8c0843b6"
+    }
+  ],
+  "report": {
+    "counts": {
+      "cases": 264,
+      "cell_minima": 20636,
+      "class_mismatches": 0,
+      "safe": 135,
+      "scalar_cells": 55,
+      "scalar_words": 63761,
+      "unsafe": 129
+    },
+    "format": "endpoint-tie-order-v1",
+    "native_energy_or_task_gain": false,
+    "numerical_execution": "hosted",
+    "scope": "finite native operands, real receiving error; not device timing",
+    "status": "PASS"
+  },
+  "audit": {
+    "candidate_numerical_imports": false,
+    "counts": {
+      "cases": 264,
+      "cell_minima": 20636,
+      "class_mismatches": 0,
+      "safe": 135,
+      "scalar_cells": 55,
+      "scalar_words": 63761,
+      "unsafe": 129
+    },
+    "protocol_sha256": "27f745d1147bb9039e40b9258358379a6fa5328cb3570843d29806a8d306743f",
+    "scope": "all admitted sources via independent complete cell endpoints",
+    "status": "PASS"
+  },
+  "damage_controls": [
+    {
+      "fault": "missing-scalar-word",
+      "reason": "scalar words/cells/ties",
+      "rejected": true,
+      "target": "scalars[0].records[1]"
+    },
+    {
+      "fault": "wrong-nearest-code",
+      "reason": "scalar words/cells/ties",
+      "rejected": true,
+      "target": "coherent precision3 maximum fine code"
+    },
+    {
+      "fault": "wrong-endpoint-tie",
+      "reason": "scalar words/cells/ties",
+      "rejected": true,
+      "target": "coherent precision3 upper tie fine code"
+    },
+    {
+      "fault": "wrong-cell-endpoint",
+      "reason": "scalar words/cells/ties",
+      "rejected": true,
+      "target": "scalars[0].cells[1].lower"
+    },
+    {
+      "fault": "missing-case",
+      "reason": "case coverage",
+      "rejected": true,
+      "target": "last complete universal case"
+    },
+    {
+      "fault": "altered-receiver",
+      "reason": "receiver/class/universal case",
+      "rejected": true,
+      "target": "cases[0].numerator[0][0]"
+    },
+    {
+      "fault": "flipped-safety",
+      "reason": "receiver/class/universal case",
+      "rejected": true,
+      "target": "cases[0].predicted_safe"
+    },
+    {
+      "fault": "changed-minimum",
+      "reason": "cell coverage, witness or minimum",
+      "rejected": true,
+      "target": "minima[0].contrast"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "scripts/endpoint_tie_order.py",
+      "sha256": "63658391a5adc44787a6a59e4331d3e5c410ed7d93277f22acc5cf8f50c01ee1"
+    },
+    {
+      "path": "scripts/endpoint_tie_cells.py",
+      "sha256": "dec0ea517d6f788ec1806c16f8bec9e961e51404d1f9a42ea89774d019ad14c2"
+    },
+    {
+      "path": "scripts/probe_endpoint_tie_order.py",
+      "sha256": "d7c73fdaeb480e3e1b8ed69a1c502822fa8938fc648e737b6f361a18b554e560"
+    },
+    {
+      "path": "scripts/audit_endpoint_tie_order.py",
+      "sha256": "341791350ea248d06c9d311915d6ddbaa1a0d2cd319ee54ca78033b00c32a11d"
+    },
+    {
+      "path": "scripts/check_endpoint_tie_order.py",
+      "sha256": "16bd18861e04884b0d637820f48fdf78d24b821f4665a5ad8a4f32cc3ead029e"
+    },
+    {
+      "path": ".github/workflows/endpoint-tie-order.yml",
+      "sha256": "4d2a01387d568ebb46ce6249d9465b26efb6955620a3dadf6ead28fbbb125bb1"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "protocol_sha256": "27f745d1147bb9039e40b9258358379a6fa5328cb3570843d29806a8d306743f",
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "archive_bytes": 413406,
+      "archive_sha256": "3fddfd7d7786fa4e57d914c951ec53b0e05bd8bdf3b348285e246e9d111f7ba2"
+    },
+    {
+      "archive": "hosted.log",
+      "archive_bytes": 614505,
+      "archive_sha256": "0062cbedbbe0a67a8f6f034e2fd546d99fa6292b1fe515c8a49813e04f5656cc"
+    }
+  ]
+}
