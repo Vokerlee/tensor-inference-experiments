@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "dd2f84be109a4c6283eaaaa82112bd6398ac55bf",
+  "source_tag": "snapshot/receiver-certified-rounding-20261216",
+  "run": 49660667913,
+  "job": 152958077349,
+  "attempt": 1,
+  "status": "completed/success",
+  "protocol_sha256": "4867a67b903a2b1a00aaf878c6752b291ec32b2618d6c33ac3c859fb043d62d7",
+  "source_files": [
+    {
+      "path": "data/receiver-certified-rounding-20261216/protocol.json",
+      "bytes": 5716,
+      "sha256": "4867a67b903a2b1a00aaf878c6752b291ec32b2618d6c33ac3c859fb043d62d7"
+    },
+    {
+      "path": "scripts/receiver_certified_rounding.py",
+      "bytes": 6695,
+      "sha256": "119f00c64e52b66e83e8f966bfb0717d7eeb9b9911c71a39fcec0344e5e774e5"
+    },
+    {
+      "path": "scripts/probe_receiver_certified_rounding.py",
+      "bytes": 3982,
+      "sha256": "b60c03e2b603a6ed95d8b5ffdaab714c9f9a7bccfe5c14f945f7e3c9861b8993"
+    },
+    {
+      "path": "scripts/audit_receiver_certified_rounding.py",
+      "bytes": 9308,
+      "sha256": "db7afe695df13f0b75cb20ea3bc4ee93588344304f3e3e1404e07d87d85589a0"
+    },
+    {
+      "path": "scripts/check_receiver_certified_rounding.py",
+      "bytes": 3307,
+      "sha256": "fd2ea75cf29cd397a2aa3a81f992f3a0e86b9eab14ba36b18864e59b5b3bb1e3"
+    },
+    {
+      "path": ".github/workflows/receiver-certified-rounding.yml",
+      "bytes": 3242,
+      "sha256": "74ae708c30b9ae76a71f8f74134026b2b80e18f6a0c50402c232547ede6f6ef3"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "path": "evidence.zip",
+      "bytes": 197432,
+      "sha256": "bd41ca9524064c8737ce8339867ee71b7cefad10a18882643480fd5271682a57"
+    },
+    {
+      "archive": "hosted.log",
+      "path": "hosted.log",
+      "bytes": 324775,
+      "sha256": "e6e882e08a2785a3e235743139bff4e7b2f03ec288e8a228847dd6bbeca363ed"
+    }
+  ],
+  "members": [
+    {
+      "path": "audit.json",
+      "bytes": 2236,
+      "sha256": "faa21a4afb8a2cb9fa6d20ea544baeb129451d9bd2131844f5786a492ddba6c7"
+    },
+    {
+      "path": "cases.jsonl",
+      "bytes": 4089613,
+      "sha256": "d1bda5786b1b9c66245850af67875e4998ec878e5df7df258a56b62a0a9a2581"
+    },
+    {
+      "path": "controls.json",
+      "bytes": 1181,
+      "sha256": "732da4532f597e8409a5b11c712ce29b64a3185f683c7ad416d2daadca6f3a26"
+    },
+    {
+      "path": "report.json",
+      "bytes": 3688,
+      "sha256": "29ce2e50cf01f49d9827cf4da3ec6cf2fd5390421c95378a31c5862e7a87bfe8"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "candidate_imports": false,
+    "scalar_records": 19800,
+    "guards": 360,
+    "strictly_below_both_bounds": 7734,
+    "receiver_cases": [
+      {
+        "kind": "receiver",
+        "name": "aligned",
+        "candidate_counts": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rn_loss": "1",
+        "rn_bound": "1",
+        "rn_admit": false,
+        "sr_loss": "3/4",
+        "sr_bound": "3/4",
+        "sr_admit": false,
+        "candidate_loss": "43/64",
+        "candidate_bound": "43/64",
+        "candidate_admit": true,
+        "coordinated_loss": "0"
+      },
+      {
+        "kind": "receiver",
+        "name": "cancellation",
+        "candidate_counts": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rn_loss": "0",
+        "rn_bound": "1",
+        "rn_admit": false,
+        "sr_loss": "3/4",
+        "sr_bound": "3/4",
+        "sr_admit": false,
+        "candidate_loss": "39/64",
+        "candidate_bound": "43/64",
+        "candidate_admit": true
+      },
+      {
+        "kind": "receiver",
+        "name": "orthogonal",
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rn_loss": "1/4",
+        "rn_bound": "1/4",
+        "rn_admit": true,
+        "sr_loss": "3/4",
+        "sr_bound": "3/4",
+        "sr_admit": false,
+        "candidate_loss": "1/4",
+        "candidate_bound": "1/4",
+        "candidate_admit": true
+      },
+      {
+        "kind": "receiver",
+        "name": "signed-cancellation",
+        "candidate_counts": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rn_loss": "0",
+        "rn_bound": "1",
+        "rn_admit": false,
+        "sr_loss": "3/4",
+        "sr_bound": "3/4",
+        "sr_admit": false,
+        "candidate_loss": "39/64",
+        "candidate_bound": "43/64",
+        "candidate_admit": true
+      },
+      {
+        "kind": "receiver",
+        "name": "dense",
+        "candidate_counts": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "rn_loss": "137/256",
+        "rn_bound": "119/64",
+        "rn_admit": false,
+        "sr_loss": "425/256",
+        "sr_bound": "295/128",
+        "sr_admit": false,
+        "candidate_loss": "249/256",
+        "candidate_bound": "105/64",
+        "candidate_admit": false
+      }
+    ],
+    "scope": "Full prescribed ordered scalar corpus and receiver branches; general majorant proof and hardware cost outside this finite execution"
+  },
+  "faults": [
+    {
+      "kind": "finite threshold count",
+      "rejected": true,
+      "reason": "scientific field mismatch: finite threshold count"
+    },
+    {
+      "kind": "nearest E4 code",
+      "rejected": true,
+      "reason": "scientific field mismatch: nearest E4 code"
+    },
+    {
+      "kind": "finite SR count",
+      "rejected": true,
+      "reason": "scientific field mismatch: finite SR count"
+    },
+    {
+      "kind": "source guard",
+      "rejected": true,
+      "reason": "scientific field mismatch: source guard"
+    },
+    {
+      "kind": "candidate bound",
+      "rejected": true,
+      "reason": "scientific field mismatch: candidate bound"
+    },
+    {
+      "kind": "receiving actual loss",
+      "rejected": true,
+      "reason": "scientific field mismatch: receiving actual loss"
+    },
+    {
+      "kind": "budget admission",
+      "rejected": true,
+      "reason": "scientific field mismatch: budget admission"
+    },
+    {
+      "kind": "cancellation RN loss",
+      "rejected": true,
+      "reason": "scientific field mismatch: cancellation RN loss"
+    }
+  ],
+  "producer_resources": {
+    "wall_seconds": 2.0453405569999994,
+    "peak_rss_KiB": 18944
+  },
+  "auditor_resources": {
+    "wall_seconds": 1.902764328,
+    "peak_rss_KiB": 19616
+  },
+  "control_resources": {
+    "wall_seconds": 0.06179810100000083,
+    "peak_rss_KiB": 19104
+  },
+  "resource_scope": "Host verification resources, never target-device cycles, time or energy"
+}
