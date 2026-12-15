@@ -1,0 +1,234 @@
+{
+  "schema": "receiver-certified-adjacent-rounding-v1",
+  "frozen_before_code": true,
+  "claim": "Minimize a sound receiving expected-SSE majorant by choosing each actual finite adjacent-rounding probability; no source-distribution calibration or extra receiving GEMM",
+  "scope": "Exact rational reference and declared E4M3FN/BF16 words, not hardware timing, energy, RNG conformance, native accumulation or neural task accuracy",
+  "scalar_words": {
+    "positive_inclusive_range": [
+      "3f00",
+      "4000"
+    ],
+    "extra_positive": [
+      "0000",
+      "0001",
+      "3a7f",
+      "3a80",
+      "3a81",
+      "3b00",
+      "3b80",
+      "40fe",
+      "4101",
+      "4104",
+      "410c",
+      "4160",
+      "4161",
+      "43e0",
+      "43e1",
+      "7f7f",
+      "7f80",
+      "7fc0"
+    ],
+    "include_sign_mirrors": true,
+    "order": "sorted unique unsigned BF16 words, then scales, ratios, random word widths in the listed order"
+  },
+  "scales": [
+    "1",
+    "1/32"
+  ],
+  "ratios": [
+    "1",
+    "2",
+    "4",
+    "8",
+    "16",
+    "32",
+    "64",
+    "128",
+    "256"
+  ],
+  "random_word_bits": [
+    4,
+    16
+  ],
+  "randomness": "Fresh pairwise-independent uniform threshold words conditional on fixed source/descriptor; this gate does not implement a PRNG. Random word width is not activation bit width.",
+  "native_rule": "Exact BF16 source; supplied positive POT scale; guard nonfinite/out-of-E4-range inputs before conversion; exact FP32 normalization on admitted inputs; nearest positive E4 code with even-code ties, sign preserved; use the other containing adjacent code only; exact code sources have count0",
+  "optimizer": "For h>g set a=max(0,(h*delta-g*gap/2)/((h-g)*gap)); choose floor/ceil of M*a minimizing h*(delta-gap*n/M)^2+g*gap^2*(n/M)*(1-n/M), lower count on objective ties. For h=g choose0. h>=g>=0 is required.",
+  "finite_sr_comparator": "Nearest-even integer count to M*delta/gap; its actual finite bias is included in the same bound",
+  "receiver_cases": [
+    {
+      "name": "aligned",
+      "words": [
+        "4104",
+        "4104",
+        "4104",
+        "4104"
+      ],
+      "W": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "h": "4",
+      "g": "1",
+      "scale": "1",
+      "bits": 4,
+      "budget": "11/16",
+      "expected": {
+        "rn_loss": "1",
+        "sr_loss": "3/4",
+        "candidate_loss": "43/64",
+        "candidate_bound": "43/64"
+      },
+      "coordinated_codes": [
+        81,
+        80,
+        80,
+        80
+      ],
+      "coordinated_loss": "0"
+    },
+    {
+      "name": "cancellation",
+      "words": [
+        "4104",
+        "4104",
+        "410c",
+        "410c"
+      ],
+      "W": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "h": "4",
+      "g": "1",
+      "scale": "1",
+      "bits": 4,
+      "budget": "11/16",
+      "expected": {
+        "rn_loss": "0",
+        "sr_loss": "3/4",
+        "candidate_loss": "39/64",
+        "candidate_bound": "43/64"
+      }
+    },
+    {
+      "name": "orthogonal",
+      "words": [
+        "4104",
+        "4104",
+        "4104",
+        "4104"
+      ],
+      "W": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "h": "1",
+      "g": "1",
+      "scale": "1",
+      "bits": 4,
+      "budget": "1/2"
+    },
+    {
+      "name": "signed-cancellation",
+      "words": [
+        "4104",
+        "4104",
+        "4104",
+        "4104"
+      ],
+      "W": [
+        [
+          1,
+          -1,
+          1,
+          -1
+        ]
+      ],
+      "h": "4",
+      "g": "1",
+      "scale": "1",
+      "bits": 4,
+      "budget": "11/16"
+    },
+    {
+      "name": "dense",
+      "words": [
+        "4104",
+        "410c",
+        "40fe",
+        "c101"
+      ],
+      "W": [
+        [
+          1,
+          2,
+          -1,
+          1
+        ],
+        [
+          -1,
+          1,
+          1,
+          2
+        ]
+      ],
+      "h": "14",
+      "g": "5",
+      "scale": "1",
+      "bits": 4,
+      "budget": "1"
+    }
+  ],
+  "auditor": "No candidate imports; regenerate every ordered scalar record using independent native decoding and discrete convexity optimality checks; independently enumerate all 2^K output branches for each prescribed receiver; validate descriptor PSD by exact principal minors and column norms; check literal before-code witnesses and true-loss<=bound",
+  "corruptions": [
+    "finite threshold count",
+    "nearest E4 code",
+    "finite SR count",
+    "source guard",
+    "candidate bound",
+    "receiving actual loss",
+    "budget admission",
+    "cancellation RN loss"
+  ],
+  "limits": {
+    "scalar_records": 50000,
+    "raw_output_bytes": 7340032,
+    "phase_virtual_memory_KiB": 524288,
+    "phase_cpu_seconds": 150,
+    "phase_wall_seconds": 180,
+    "job_minutes": 10
+  },
+  "preservation": "Complete ordered cases.jsonl, report.json, audit.json and controls.json plus full raw hosted log; original log capsule, no package/model/cache/artifact downloads",
+  "negative_controls": "Certificate dominance is not actual RN dominance; coordinated rounding can beat independent rounding; range-only continuous worst-case envelope is unchanged; live budget admission still needs aggregate reduction and retained source/fallback state",
+  "prior": "Biased rounding, dither families, mean/variance decomposition, PSD majorization and quadratic minimization are prior; this gate does not establish scientific priority"
+}
