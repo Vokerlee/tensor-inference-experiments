@@ -1,0 +1,18 @@
+{
+    "schema": 1,
+    "phase_counts": [4, 8, 16, 32],
+    "gap_factors": [0.5, 1, 2, 4],
+    "relative_budget_numerators": "L/2 through L-1, in units of the critical-cell phase spacing",
+    "source_alphabet": "For each gap D use phases j*D/L with j=0,...,L-1 and lower code value 8*D",
+    "window_contract": "Any multiset of the source alphabet. Admission may use all lower, all upper with exact unchanged, or a common crossing window. An admitted scope must retain at least one valid branch under the restricted crossing menu.",
+    "continuous_partition": "Audit all half-spacing breakpoints and the quarter-spacing midpoints between them, including both endpoints of the crossing domain",
+    "universality_certificate": "For each crossing signature, collect the entire set of feasible source phases. Verify that this scope can be served by the fixed menu or a same-side branch. Verify the same-side branches against actual endpoint residual spans.",
+    "minimality_certificate": "Construct scopes for which same-side choices both fail and whose feasible crossing sets are pairwise disjoint, with one scope per candidate menu entry. Compare claimed feasible sets against interval-boundary and interior representatives.",
+    "native_scale": "1/4 for L=16 with critical gap 1, and for its adjacent-binade transition with critical gap 2",
+    "native_budget_sequence": [
+        {"budget": "7/8", "critical_gap": 1, "relative_budget_numerator": 14, "menu_size": 13},
+        {"budget": "15/16", "critical_gap": 1, "relative_budget_numerator": 15, "menu_size": 6},
+        {"budget": "1", "critical_gap": 2, "relative_budget_numerator": 8, "menu_size": 7}
+    ],
+    "controls": ["drop a necessary interior singleton", "drop a necessary coarse window interval", "reuse the sparse native menu after the critical gap changes"]
+}
