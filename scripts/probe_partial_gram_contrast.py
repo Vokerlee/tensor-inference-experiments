@@ -124,6 +124,13 @@ def run(output):
             report["layers"].append(dict(layer=layer, shape=[N, K], gram_exponent=prepared["exponent"],
                 row_mass=prepared["row_mass"], gamma=prepared["gamma"],
                 preparation_products=prepared["preparation_products"],
+                preparation_work=dict(weight_reconstruction_products=N*K,
+                    weight_scale_reads=N*K, padded_weight_code_values=N*512,
+                    gram_products=prepared["preparation_products"],
+                    gram_accumulations=prepared["preparation_products"],
+                    coefficient_rounds=K*K, radius_rounds=K*len(LEVELS),
+                    magnitude_sort_keys=K*(K-1),
+                    additional="Sorting comparisons, absolute/tail bookkeeping and exact-arithmetic internals are not timed or mapped to hardware"),
                 distinct_output_rows=prepared["distinct_output_rows"],
                 distinct_input_columns=prepared["distinct_input_columns"],
                 descriptors=dict(path=descriptor.name, sha256=sha256(descriptor.read_bytes()).hexdigest(), bytes=descriptor.stat().st_size),
@@ -154,6 +161,14 @@ def run(output):
                     case = dict(layer=layer, source_row=source_row, spatial_index=indices[source_row],
                                 input_index=0, bits=bits, source_words=words, encoding=encoding,
                                 state=state, contrast_exponent=prepared["exponent"] + 2 * state["exponent"],
+                                setup_work=dict(source_words=K, source_magnitudes=K,
+                                    maximum_comparisons=K-2, scale_upward_conversions=2,
+                                    source_divisions=K, quotient_rounds=K,
+                                    integer_rounds=2*K, reconstruction_products=2*K,
+                                    reconstruction_rounds=2*K, residual_add_subtracts=4*K,
+                                    cheap_control_products=3*K+1,
+                                    cheap_control_accumulations=2*K,
+                                    scope="Literal per-query logical ledger; fine trial is repeated for both queries; not host/device cost"),
                                 controls=cheap, outcomes=outcomes)
                     report["cases"].append(case)
                     pending.append((matrix, state, case))
