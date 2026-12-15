@@ -1,0 +1,83 @@
+name: Finite endpoint ties and universal receiver order
+run-name: Complete endpoint-order verification at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/endpoint-tie-order-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: endpoint-tie-order
+  cancel-in-progress: false
+
+jobs:
+  order:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      ENDPOINT_PROTOCOL_SHA: 27f745d1147bb9039e40b9258358379a6fa5328cb3570843d29806a8d306743f
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only frozen verification sources
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/endpoint-tie-order.yml
+            /scripts/endpoint_tie_order.py
+            /scripts/endpoint_tie_cells.py
+            /scripts/probe_endpoint_tie_order.py
+            /scripts/audit_endpoint_tie_order.py
+            /scripts/check_endpoint_tie_order.py
+            /scripts/research_log_capsule.py
+
+      - name: Use pinned standard-library Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Preserve all scalar words and universal cell minima
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/probe_endpoint_tie_order.py \
+            --output results/endpoint-tie-order --protocol-sha256 "$ENDPOINT_PROTOCOL_SHA"
+
+      - name: Independently verify the full finite source domains
+        run: |
+          ulimit -v 524288
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/audit_endpoint_tie_order.py \
+            --directory results/endpoint-tie-order --protocol-sha256 "$ENDPOINT_PROTOCOL_SHA"
+
+      - name: Reject eight actual evidence corruptions
+        run: |
+          ulimit -v 524288
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/check_endpoint_tie_order.py \
+            --directory results/endpoint-tie-order --protocol-sha256 "$ENDPOINT_PROTOCOL_SHA"
+
+      - name: Preserve complete outputs and first failures in the job log
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/endpoint_tie_order.py scripts/endpoint_tie_cells.py \
+            scripts/probe_endpoint_tie_order.py scripts/audit_endpoint_tie_order.py \
+            scripts/check_endpoint_tie_order.py scripts/research_log_capsule.py \
+            .github/workflows/endpoint-tie-order.yml
+          if [[ -d results/endpoint-tie-order ]]; then
+            python scripts/research_log_capsule.py results/endpoint-tie-order
+          fi
