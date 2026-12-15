@@ -1,0 +1,52 @@
+name: Deferred FP8 phase tag verification
+run-name: Deferred phase tags at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/late-window-phase-tags-*
+
+permissions:
+    contents: read
+
+jobs:
+    phase-tags:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/late-window-phase-tags.yml
+                      /data/late-window-phase-tags-20261216/protocol.json
+                      /scripts/late_window_phase_tags.py
+                      /scripts/audit_late_window_phase_tags.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Produce fixed-budget tag assignments
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/late_window_phase_tags.py --output results/late-window-phase-tags
+            - name: Check window actions and tag minimality
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_late_window_phase_tags.py --directory results/late-window-phase-tags
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum data/late-window-phase-tags-20261216/protocol.json
+                  sha256sum scripts/late_window_phase_tags.py scripts/audit_late_window_phase_tags.py
+                  sha256sum .github/workflows/late-window-phase-tags.yml scripts/research_log_capsule.py
+                  if [[ -d results/late-window-phase-tags ]]; then
+                      python scripts/research_log_capsule.py results/late-window-phase-tags
+                  fi
