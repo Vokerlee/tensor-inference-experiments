@@ -1,0 +1,300 @@
+phase-tags	Set up job	﻿2026-12-15T23:02:01.5368009Z Current runner version: '2.338.2'
+phase-tags	Set up job	2026-12-15T23:02:01.5393464Z ##[group]Runner Image Provisioner
+phase-tags	Set up job	2026-12-15T23:02:01.5394778Z Hosted Compute Agent
+phase-tags	Set up job	2026-12-15T23:02:01.5395498Z Version: 20261111.635
+phase-tags	Set up job	2026-12-15T23:02:01.5396160Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+phase-tags	Set up job	2026-12-15T23:02:01.5396862Z Build Date: 2026-11-11T01:49:01Z
+phase-tags	Set up job	2026-12-15T23:02:01.5397490Z Worker ID: {6ee03396-7168-4709-ba35-0433f4738c98}
+phase-tags	Set up job	2026-12-15T23:02:01.5398221Z Region: eastus2
+phase-tags	Set up job	2026-12-15T23:02:01.5398747Z Cloud: Azure
+phase-tags	Set up job	2026-12-15T23:02:01.5399263Z ##[endgroup]
+phase-tags	Set up job	2026-12-15T23:02:01.5400684Z ##[group]Operating System
+phase-tags	Set up job	2026-12-15T23:02:01.5401268Z Ubuntu
+phase-tags	Set up job	2026-12-15T23:02:01.5401820Z 24.04.5
+phase-tags	Set up job	2026-12-15T23:02:01.5402361Z LTS
+phase-tags	Set up job	2026-12-15T23:02:01.5402857Z ##[endgroup]
+phase-tags	Set up job	2026-12-15T23:02:01.5403441Z ##[group]Runner Image
+phase-tags	Set up job	2026-12-15T23:02:01.5404019Z Image: ubuntu-24.04
+phase-tags	Set up job	2026-12-15T23:02:01.5404728Z Version: 20261129.29.1
+phase-tags	Set up job	2026-12-15T23:02:01.5405755Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+phase-tags	Set up job	2026-12-15T23:02:01.5407444Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+phase-tags	Set up job	2026-12-15T23:02:01.5408348Z ##[endgroup]
+phase-tags	Set up job	2026-12-15T23:02:01.5409892Z ##[group]GITHUB_TOKEN Permissions
+phase-tags	Set up job	2026-12-15T23:02:01.5412703Z Contents: read
+phase-tags	Set up job	2026-12-15T23:02:01.5413309Z Metadata: read
+phase-tags	Set up job	2026-12-15T23:02:01.5413833Z ##[endgroup]
+phase-tags	Set up job	2026-12-15T23:02:01.5416446Z Secret source: Actions
+phase-tags	Set up job	2026-12-15T23:02:01.5417445Z Cache mode: write
+phase-tags	Set up job	2026-12-15T23:02:01.5418426Z Prepare workflow directory
+phase-tags	Set up job	2026-12-15T23:02:01.5815066Z Prepare all required actions
+phase-tags	Set up job	2026-12-15T23:02:01.5885486Z Getting action download info
+phase-tags	Set up job	2026-12-15T23:02:01.9211900Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+phase-tags	Set up job	2026-12-15T23:02:02.0746487Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+phase-tags	Set up job	2026-12-15T23:02:02.3580171Z Complete job name: phase-tags
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-15T23:02:02.4381933Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4382959Z with:
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4383451Z   persist-credentials: false
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4384074Z   fetch-depth: 1
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4384909Z   sparse-checkout-cone-mode: false
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4386754Z   sparse-checkout: /.github/workflows/late-window-phase-tags.yml
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/late-window-phase-tags-20261216/protocol.json
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/late_window_phase_tags.py
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_late_window_phase_tags.py
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/research_log_capsule.py
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4388555Z   repository: Vokerlee/tensor-inference-experiments
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4392526Z   token: ***
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4393056Z   ssh-strict: true
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4393588Z   ssh-user: git
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4394086Z   clean: true
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4394677Z   fetch-tags: false
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4395213Z   show-progress: true
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4395796Z   lfs: false
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4396296Z   submodules: false
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4396844Z   set-safe-directory: true
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4397520Z   allow-unsafe-pr-checkout: false
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4398337Z env:
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4398837Z   PYTHONDONTWRITEBYTECODE: 1
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.4399413Z ##[endgroup]
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7245049Z Syncing repository: Vokerlee/tensor-inference-experiments
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7247743Z ##[group]Getting Git version info
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7249005Z Working directory is '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7250762Z [command]/usr/bin/git version
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7318739Z git version 2.56.1
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7346248Z ##[endgroup]
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7362911Z Temporarily overriding HOME='/home/runner/work/_temp/a267e444-4a9c-4f76-a2ad-d60fa568cd72' before making global git config changes
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7365467Z Adding repository directory to the temporary git global config as a safe directory
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7369480Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7427001Z Deleting the contents of '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7432279Z ##[group]Determining repository object format
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7436605Z ##[endgroup]
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7437633Z ##[group]Initializing the repository
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7444329Z [command]/usr/bin/git init /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7575169Z hint: Using 'master' as the name for the initial branch. This default branch name
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7576461Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7577617Z hint: to use in all of your new repositories, which will suppress this warning,
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7578404Z hint: call:
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7578850Z hint:
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7579527Z hint: 	git config --global init.defaultBranch <name>
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7580220Z hint:
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7580923Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7581876Z hint: 'development'. The just-created branch can be renamed via this command:
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7582633Z hint:
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7583148Z hint: 	git branch -m <name>
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7583671Z hint:
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7584360Z hint: Disable this message with "git config set advice.defaultBranchName false"
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7597251Z Initialized empty Git repository in /home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7612242Z [command]/usr/bin/git remote add origin https://github.com/Vokerlee/tensor-inference-experiments
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7674519Z ##[endgroup]
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7676373Z ##[group]Disabling automatic garbage collection
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7677589Z [command]/usr/bin/git config --local gc.auto 0
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7727206Z ##[endgroup]
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7729349Z ##[group]Setting up auth
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7730900Z Removing SSH command configuration
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7734510Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.7778516Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.8167091Z Removing HTTP extra header
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.8179968Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.8221876Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.8426893Z Removing includeIf entries pointing to credentials config files
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.8434093Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.8472823Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.8672604Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-9ac34781-1a1c-4e96-9615-e837ad0dbd24.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.8712875Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-9ac34781-1a1c-4e96-9615-e837ad0dbd24.config
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.8747506Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9ac34781-1a1c-4e96-9615-e837ad0dbd24.config
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.8781469Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9ac34781-1a1c-4e96-9615-e837ad0dbd24.config
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.8819162Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9ac34781-1a1c-4e96-9615-e837ad0dbd24.config
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.8850504Z ##[endgroup]
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.8851787Z ##[group]Fetching the repository
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:02.8860812Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +b7b9eb209345ba4fa1f174e37eb10ea1ae000860:refs/remotes/origin/ci/late-window-phase-tags-20261216
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.1704846Z From https://github.com/Vokerlee/tensor-inference-experiments
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.1708343Z  * [new ref]         b7b9eb209345ba4fa1f174e37eb10ea1ae000860 -> origin/ci/late-window-phase-tags-20261216
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.1713355Z [command]/usr/bin/git branch --list --remote origin/ci/late-window-phase-tags-20261216
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.1749851Z   origin/ci/late-window-phase-tags-20261216
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.1757549Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/late-window-phase-tags-20261216
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.1783676Z b7b9eb209345ba4fa1f174e37eb10ea1ae000860
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.1788843Z ##[endgroup]
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.1790954Z ##[group]Determining the checkout info
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.1793333Z ##[endgroup]
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.1795581Z ##[group]Setting up sparse checkout
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.1797038Z [command]/usr/bin/git config core.sparseCheckout true
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.1831613Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.1854433Z .git/info/sparse-checkout
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.1861573Z ##[endgroup]
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.1864335Z ##[group]Checking out the ref
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.1868534Z [command]/usr/bin/git checkout --progress --force -B ci/late-window-phase-tags-20261216 refs/remotes/origin/ci/late-window-phase-tags-20261216
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.5946994Z Switched to a new branch 'ci/late-window-phase-tags-20261216'
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.5950840Z branch 'ci/late-window-phase-tags-20261216' set up to track 'origin/ci/late-window-phase-tags-20261216'.
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.5959360Z ##[endgroup]
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.6004958Z [command]/usr/bin/git log -1 --format=%H
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.6031941Z b7b9eb209345ba4fa1f174e37eb10ea1ae000860
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.6046902Z ##[group]Removing auth
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.6047986Z Removing SSH command configuration
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.6049023Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:03.6081656Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0117091Z Removing HTTP extra header
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0120612Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0172839Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0430789Z Removing includeIf entries pointing to credentials config files
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0434029Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0471676Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0472961Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0473880Z includeif.gitdir:/github/workspace/.git.path
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0474498Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0482364Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0509656Z /home/runner/work/_temp/git-credentials-9ac34781-1a1c-4e96-9615-e837ad0dbd24.config
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0521361Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-9ac34781-1a1c-4e96-9615-e837ad0dbd24.config
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0563050Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0590605Z /home/runner/work/_temp/git-credentials-9ac34781-1a1c-4e96-9615-e837ad0dbd24.config
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0602507Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9ac34781-1a1c-4e96-9615-e837ad0dbd24.config
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0651694Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0677987Z /github/runner_temp/git-credentials-9ac34781-1a1c-4e96-9615-e837ad0dbd24.config
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0685257Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9ac34781-1a1c-4e96-9615-e837ad0dbd24.config
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0721678Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0744955Z /github/runner_temp/git-credentials-9ac34781-1a1c-4e96-9615-e837ad0dbd24.config
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0751866Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9ac34781-1a1c-4e96-9615-e837ad0dbd24.config
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.0789047Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.1036601Z Removing credentials config '/home/runner/work/_temp/git-credentials-9ac34781-1a1c-4e96-9615-e837ad0dbd24.config'
+phase-tags	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:04.1048289Z ##[endgroup]
+phase-tags	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-15T23:02:04.1316127Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+phase-tags	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:02:04.1316635Z with:
+phase-tags	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:02:04.1317007Z   python-version: 3.12.16
+phase-tags	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:02:04.1317338Z   check-latest: false
+phase-tags	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:02:04.1319805Z   token: ***
+phase-tags	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:02:04.1320127Z   update-environment: true
+phase-tags	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:02:04.1320435Z   allow-prereleases: false
+phase-tags	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:02:04.1320855Z   freethreaded: false
+phase-tags	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:02:04.1321182Z env:
+phase-tags	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:02:04.1321488Z   PYTHONDONTWRITEBYTECODE: 1
+phase-tags	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:02:04.1321826Z ##[endgroup]
+phase-tags	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:02:04.2667028Z ##[group]Installed versions
+phase-tags	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:02:04.3202232Z Successfully set up CPython (3.12.16)
+phase-tags	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:02:04.3203538Z ##[endgroup]
+phase-tags	Produce fixed-budget tag assignments	﻿2026-12-15T23:02:04.3358079Z ##[group]Run ulimit -v 524288
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:04.3358810Z [36;1mulimit -v 524288[0m
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:04.3359475Z [36;1mulimit -t 150[0m
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:04.3360514Z [36;1m/usr/bin/time -v timeout 180s python scripts/late_window_phase_tags.py --output results/late-window-phase-tags[0m
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:04.3465993Z shell: /usr/bin/bash -e {0}
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:04.3466644Z env:
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:04.3467296Z   PYTHONDONTWRITEBYTECODE: 1
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:04.3467916Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:04.3468771Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:04.3469660Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:04.3470353Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:04.3471128Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:04.3471850Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:04.3472515Z ##[endgroup]
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1640406Z 	Command being timed: "timeout 180s python scripts/late_window_phase_tags.py --output results/late-window-phase-tags"
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1642590Z 	User time (seconds): 0.04
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1643293Z 	System time (seconds): 0.01
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1643984Z 	Percent of CPU this job got: 7%
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1644937Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.79
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1645398Z 	Average shared text size (kbytes): 0
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1645763Z 	Average unshared data size (kbytes): 0
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1646111Z 	Average stack size (kbytes): 0
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1646497Z 	Average total size (kbytes): 0
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1646912Z 	Maximum resident set size (kbytes): 16636
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1647292Z 	Average resident set size (kbytes): 0
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1647649Z 	Major (requiring I/O) page faults: 62
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1648018Z 	Minor (reclaiming a frame) page faults: 2020
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1648421Z 	Voluntary context switches: 152
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1648823Z 	Involuntary context switches: 0
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1649147Z 	Swaps: 0
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1649457Z 	File system inputs: 18896
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1649795Z 	File system outputs: 328
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1650168Z 	Socket messages sent: 0
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1650512Z 	Socket messages received: 0
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1650849Z 	Signals delivered: 0
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1651176Z 	Page size (bytes): 4096
+phase-tags	Produce fixed-budget tag assignments	2026-12-15T23:02:05.1651501Z 	Exit status: 0
+phase-tags	Check window actions and tag minimality	﻿2026-12-15T23:02:05.1699042Z ##[group]Run ulimit -v 524288
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.1699477Z [36;1mulimit -v 524288[0m
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.1700208Z [36;1mulimit -t 150[0m
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.1700882Z [36;1m/usr/bin/time -v timeout 180s python scripts/audit_late_window_phase_tags.py --directory results/late-window-phase-tags[0m
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.1731653Z shell: /usr/bin/bash -e {0}
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.1732084Z env:
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.1732522Z   PYTHONDONTWRITEBYTECODE: 1
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.1733008Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.1733508Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.1734049Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.1734530Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.1735374Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.1735821Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.1736367Z ##[endgroup]
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3391482Z Traceback (most recent call last):
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3399642Z   File "/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/scripts/audit_late_window_phase_tags.py", line 151, in <module>
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3400866Z     main()
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3401651Z   File "/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/scripts/audit_late_window_phase_tags.py", line 133, in main
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3402492Z     assert not colorable(graph, tag_count - 1), (gap, budget, mode, "not minimal")
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3403038Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3403580Z AssertionError: (16, 16, 'crossing', 'not minimal')
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3462685Z Command exited with non-zero status 1
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3463743Z 	Command being timed: "timeout 180s python scripts/audit_late_window_phase_tags.py --directory results/late-window-phase-tags"
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3464774Z 	User time (seconds): 0.04
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3465365Z 	System time (seconds): 0.01
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3465896Z 	Percent of CPU this job got: 35%
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3466440Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.16
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3467271Z 	Average shared text size (kbytes): 0
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3467717Z 	Average unshared data size (kbytes): 0
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3468302Z 	Average stack size (kbytes): 0
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3468774Z 	Average total size (kbytes): 0
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3469305Z 	Maximum resident set size (kbytes): 18756
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3469676Z 	Average resident set size (kbytes): 0
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3470033Z 	Major (requiring I/O) page faults: 7
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3470834Z 	Minor (reclaiming a frame) page faults: 2402
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3471274Z 	Voluntary context switches: 30
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3472021Z 	Involuntary context switches: 0
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3472449Z 	Swaps: 0
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3472893Z 	File system inputs: 2736
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3473288Z 	File system outputs: 0
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3473781Z 	Socket messages sent: 0
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3474264Z 	Socket messages received: 0
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3474891Z 	Signals delivered: 0
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3475374Z 	Page size (bytes): 4096
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3475807Z 	Exit status: 1
+phase-tags	Check window actions and tag minimality	2026-12-15T23:02:05.3486854Z ##[error]Process completed with exit code 1.
+phase-tags	Preserve complete evidence in the job log	﻿2026-12-15T23:02:05.3548299Z ##[group]Run git rev-parse HEAD
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3548774Z [36;1mgit rev-parse HEAD[0m
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3549265Z [36;1msha256sum data/late-window-phase-tags-20261216/protocol.json[0m
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3549867Z [36;1msha256sum scripts/late_window_phase_tags.py scripts/audit_late_window_phase_tags.py[0m
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3550541Z [36;1msha256sum .github/workflows/late-window-phase-tags.yml scripts/research_log_capsule.py[0m
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3551170Z [36;1mif [[ -d results/late-window-phase-tags ]]; then[0m
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3551696Z [36;1m    python scripts/research_log_capsule.py results/late-window-phase-tags[0m
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3552243Z [36;1mfi[0m
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3582599Z shell: /usr/bin/bash -e {0}
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3582996Z env:
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3583330Z   PYTHONDONTWRITEBYTECODE: 1
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3583803Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3584306Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3585232Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3585701Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3586157Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3586667Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3587123Z ##[endgroup]
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3658395Z b7b9eb209345ba4fa1f174e37eb10ea1ae000860
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3680729Z 39b026eac6a6ce166ff91282e98f5b912d707d5747f11b241eae0af1ccda9ee9  data/late-window-phase-tags-20261216/protocol.json
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3694814Z ace568f68ebd77d3ce374754290f4ed8acd3c1de33d9f6cf17eb932d4136f592  scripts/late_window_phase_tags.py
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3696299Z 28e089b8cd7cd4116955eb30acdaaaca296075b79a8f1db6ce079db11ed20a60  scripts/audit_late_window_phase_tags.py
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3708512Z 462f0e7ea779705c9e36285703d9f4b6fa31cad7fe4079612640e77fa317513c  .github/workflows/late-window-phase-tags.yml
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.3709685Z b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a  scripts/research_log_capsule.py
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.4431637Z BEGIN_RESEARCH_CAPSULE
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.4432591Z {"bytes": 4536, "sha256": "d7a4daa31335eee0ceaa73d4a86547dbcf412daa811f80a8621c65234252bfe8", "members": 1}
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.4451844Z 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
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.4484152Z d4/Bt0/03WHmG7F4mCUjFq+xZMTiNZaMWLzGkhGLq9eOWLzO2hGL11n7nLE4+kwHi8RE+7L70UarfQf4zYfX1uP+ZES5Yf0vTtDZHL7Ij5+e+4IvqiPajdF9UaJ7+hDex+DX/lZKqrQ1l3IB1TEIWm/ADAf1779TFjtg9AD7hf1WFPX+yPZ7vB4092AtglJi+81vwnKqKoCxU3tBIFJZ84insbHAtl0AhG0TIKLbNqP2+tTWbGLO3UWCdUDk9Dya48PQWkBeNxAZ5L2h17udm64bAXvtxYPM8MRsAbXtRU9ter1ckPlUwGYH8aAzPDVfQG4HEZD7Hz7/ILeyc9yebrIKv1jbS+raJGbnQjst7FadulOw7zKDjr5pDTZP29fqgl7wQqwLtTJsfxbo6om16qDffMrVodaH8YWO79Go1cgq7cPFUomNYhJrNYjVaoQuai1xm5RQr82IMccV617JYbcWMXkNRatjttUweih8olioWq9rp3KwVZSt1vZR2iGUr21LpRvpPrF7y2/vOhTYnYyOxfVamwkOhDDiRQILh5xMVXpYseRoxBJe9ooEFT9/44CGR+5OTRSL6bY/IvYD++Q1zDna8ibvGji8yKdnX6VG7ZXp58U/PQEZr7FMCejMQyM6Vn78U5uVzuS04uitiZM0vVsiacrj/kXL6ASWDa7mdESvsJQKv2LVm4X+O9f2vpWkVa97SbVh+H43m2LYTpmV+v3qbUOfgTd+i9DUOPTWEeTtXRjzaGsfegN5pTSQqi91SFpv9+ZFfYEbxLgMlBCTKWF+KK03W82dZd3XdSS+tH2rpjbcPt45iiw3whK3RUv7IEvOdlNdOqnGG+phLIVPUd+hsrWZu2KfqOVqd1TMlVfrnIp5xyJ9kRlKlyQyxn3h/kP0r5Vm6mmx41sugI2xgb6ci4F3YZR1PvUuschYEApX92/bauvVZodml3yNxIXdPTrbgrB9cSxPXBAKt4OVOuJCSjLf2WyXUWb358nUld2SDDd/zeGtQqft1bpFcRYXgg94OHFPp67OJlqjrvz7ltqkddnfpPbLqUq7WF9Q9yUUF/DoAFgEar0na6FYmrRs9ygYUjAqfd5YS2tMtkL8XArlrCNiVD/e1koTlJqnyqzFBaX+wiOlUFG6jLZWerQ14teSsRA/vvr66DIWigVzO66NhiEFo9LHu1ZaY1ASYi6grwRAA4zcO/hoJQJI7XNJWqmCUrirIGsxQWmu2HQr9Nj0mKvKgq4XNCGFo1MHoySD5Tn+1jsyF1LAPnW4TssmT51Lpn3STP1BQ8u3T51tp330Tf3JR7uRCBWBhoQo1pXNVkJAFDxvsJU2GPV1qbWVOhj1nVnZig9GY137bcUGo7FzT1uRYTR38olxM8rIPuFmtCzIRRUFuaiiIBdVFOSiioJcVFGQiyoKclEmECEXhVyUHiLkopCLMsEIuSjkoiwwQi4Kuah9MchF3dArz86dfdoIklFcQW6KK0hVcQWZK64gkcUV5LW4gjQXV5D18kBs8iSYALHZc2ISyCZPkUkgmzxjJoFs8gSaBLLJ82kSyCZPrxEhU2Xb8PKLLci9cQW5N64g98YV5N64gtwbV5B74wpyb1xB7s0DMeTeuIgh98aHDLk3NmTIvbEhQ+6NDRlyb2zIkHujQMbIvdGbNSPbdipIt7EF+Ta2IOHGFmTc2IKUG1uQc2MLkm5sQdbNBTKk3diQIe8mwAyJNz5myLzxMUPqjY8Zcm98zJB8I2Gmyr7h5RtfkItjC3JxbEEuji3IxbEFuTi2IBfHFuTi2IJcnAtkyMWxIUMuToAZcnF8zJCL42OGXBwfM+Ti+JghF0fCLJmL+z9QSwECFAMUAAAACAAAAItdCRB2QUARAAAyiQIACwAAAAAAAAAAAAAApIEAAAAAY2FzZXMuanNvbmxQSwUGAAAAAAEAAQA5AAAAaREAAAAA
+phase-tags	Preserve complete evidence in the job log	2026-12-15T23:02:05.4498695Z END_RESEARCH_CAPSULE
+phase-tags	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-15T23:02:05.4645453Z Post job cleanup.
+phase-tags	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:05.5522749Z [command]/usr/bin/git version
+phase-tags	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:05.5564875Z git version 2.56.1
+phase-tags	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:05.5604045Z Temporarily overriding HOME='/home/runner/work/_temp/d07bf7b2-0406-4459-a537-e84a8214324b' before making global git config changes
+phase-tags	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:05.5605644Z Adding repository directory to the temporary git global config as a safe directory
+phase-tags	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:05.5611426Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+phase-tags	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:05.5645154Z Removing SSH command configuration
+phase-tags	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:05.5652815Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+phase-tags	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:05.5690779Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+phase-tags	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:05.6047799Z Removing HTTP extra header
+phase-tags	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:05.6062779Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+phase-tags	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:05.6127197Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+phase-tags	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:05.6515455Z Removing includeIf entries pointing to credentials config files
+phase-tags	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:05.6534183Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+phase-tags	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:02:05.6602644Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+phase-tags	Complete job	﻿2026-12-15T23:02:05.7112282Z Cleaning up orphan processes
