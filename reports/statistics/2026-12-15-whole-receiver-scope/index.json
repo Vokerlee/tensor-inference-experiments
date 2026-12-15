@@ -1,0 +1,538 @@
+{
+  "scope": "Complete first hosted whole-receiver diagnostic; local transport/hash checks and verbatim records only, no numerical replay",
+  "run": {
+    "id": 49595689547,
+    "job_id": 152724917859,
+    "attempt": 1,
+    "url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49595689547",
+    "head": "7347d9c952e93f87970ac2bb09f7d6aaaca8ac7b",
+    "conclusion": "success"
+  },
+  "capsule": {
+    "bytes": 368153,
+    "sha256": "9bd71e74bcae4b8859027f47714e49eb0ffa7715fdb6769c8108337e0a902671",
+    "members": 6
+  },
+  "members": [
+    {
+      "path": "audit.json",
+      "bytes": 184,
+      "compressed_bytes": 161,
+      "crc32": "8985e14a"
+    },
+    {
+      "path": "controls.json",
+      "bytes": 585,
+      "compressed_bytes": 254,
+      "crc32": "c72a9502"
+    },
+    {
+      "path": "frame.json",
+      "bytes": 704083,
+      "compressed_bytes": 341380,
+      "crc32": "cd543de8"
+    },
+    {
+      "path": "metadata.json",
+      "bytes": 1643,
+      "compressed_bytes": 966,
+      "crc32": "b5edcfe1"
+    },
+    {
+      "path": "panel-probes.json",
+      "bytes": 45136,
+      "compressed_bytes": 21892,
+      "crc32": "9eb04cb3"
+    },
+    {
+      "path": "report.json",
+      "bytes": 7113,
+      "compressed_bytes": 2874,
+      "crc32": "52afa3de"
+    }
+  ],
+  "report": {
+    "cases": [
+      {
+        "case": "saved-expansion",
+        "frame": {
+          "condition_upper": [
+            "13663560845693123524762512042978104159402764167130457619386803834741618310085028555855425893040902715",
+            "119819138288794579190011483902014110622715644176175059773325293280104794181134181545722158682954528"
+          ],
+          "frame_accepted": true,
+          "frame_exponent": -71,
+          "h_max": "15418981042778111048458399187631622225362833595990923029408834048",
+          "h_min": "135212851371723234724637472766147039002609883094508566055852032",
+          "lambda_lower": [
+            "66021900083849235705389390999095233887993106979740510769459",
+            "803469022129578425242749093244556498275337203197103633858560"
+          ],
+          "lambda_max_lower": [
+            "235274979290352346224665031821409593372643588501168301651195",
+            "25108406941547829524905127834047732285049058334600849260544"
+          ],
+          "lambda_min_upper": [
+            "64474516248845315712695721971379301379890539448938088519",
+            "784637716923369136070588249058072000437912247760140107776"
+          ],
+          "lambda_upper": [
+            "30115197349175998141520310913343012158911784367169771541814129",
+            "3213876088517846089373981650263836661851303652468100234739712"
+          ],
+          "s_max": "5575186299633233708314052715391804364820480",
+          "s_min": "5575186299632422531499072269653144200577024"
+        },
+        "gram_integer_sha256": "73fb6bd200abe77a086c3f6b26081ae47861c1e31bc8c54b6c55b40cbe1b67f9",
+        "k": 192,
+        "n": 768,
+        "native_ledger": {
+          "argument_memory_bytes": 2097152,
+          "bf16_padded_rhs_bytes": 393216,
+          "bf16_row_issues": 12,
+          "fp8_padded_lhs_bytes": 256,
+          "fp8_padded_rhs_bytes": 196608,
+          "fp8_row_issues": 6,
+          "general_memory_on_chip_bytes": 67108864,
+          "output_panels": 6,
+          "output_vector_bytes": 512,
+          "raw_bf16_lhs_bytes": 384,
+          "result_memory_bytes": 2097152,
+          "rows": 1,
+          "scope": "conditional geometry only; native coefficient admission not established"
+        },
+        "offline_gram_product_terms": 14229504,
+        "panel_rows": 128,
+        "panels": [
+          {
+            "lambda_max_lower": [
+              "14333506539001893784383001666252484240530465765227191723073",
+              "6277101735386680808364966409139041556409392811923784859648"
+            ],
+            "lambda_max_upper": [
+              "23524769445695476159",
+              "2305843009213693952"
+            ],
+            "panel": 0,
+            "row_begin": 0,
+            "row_end": 128
+          },
+          {
+            "lambda_max_lower": [
+              "13023494322223785245108176993296162732445976705004656862557",
+              "6277101735386681097285367843679169345784030762913562099712"
+            ],
+            "lambda_max_upper": [
+              "645091454027285738437",
+              "73786976294838206464"
+            ],
+            "panel": 1,
+            "row_begin": 128,
+            "row_end": 256
+          },
+          {
+            "lambda_max_lower": [
+              "53936948091682522109470395560262199397723033098886400583849",
+              "25108406941546720923944090073051822983132582430681314885632"
+            ],
+            "lambda_max_upper": [
+              "172076968463954959435",
+              "18446744073709551616"
+            ],
+            "panel": 2,
+            "row_begin": 256,
+            "row_end": 384
+          },
+          {
+            "lambda_max_lower": [
+              "162163623595456212305002990663026483601514854335481238302491",
+              "80346902212949508096270984942828222910105539792707338108928"
+            ],
+            "lambda_max_upper": [
+              "72468100922791622305",
+              "9223372036854775808"
+            ],
+            "panel": 3,
+            "row_begin": 384,
+            "row_end": 512
+          },
+          {
+            "lambda_max_lower": [
+              "3580567522798933182351081613894246625300927352097326432327",
+              "1569275433846670141981883179888085977548792868843198349312"
+            ],
+            "lambda_max_upper": [
+              "173545696044990308909",
+              "18446744073709551616"
+            ],
+            "panel": 4,
+            "row_begin": 512,
+            "row_end": 640
+          },
+          {
+            "lambda_max_lower": [
+              "849890927618743918213324026696641840096119624656301635721167",
+              "401734511064747496003251016072091802224258269099989030404096"
+            ],
+            "lambda_max_upper": [
+              "601708349159733022807",
+              "73786976294838206464"
+            ],
+            "panel": 5,
+            "row_begin": 640,
+            "row_end": 768
+          }
+        ],
+        "strict_global_envelope_gain": true,
+        "sum_panel_lower": [
+          "2368442108510238057460167189948845616855083723593012901960963343084502129036756669198554598898054926532750252541187182680389209831850469583750051431836937811409664302478506047364006903559045444371924583437683723851723454904641249736026505310620155701271",
+          "183288985078239695254351719104050759683121752799844614517739158805005367014844897728320656082904929459454218164347026532753473040645052088107313645163658350497247718838062327880364672051550741205879803129354419701461300072722578998354807336181656715264"
+        ],
+        "sum_panel_upper": [
+          "990456972716847012537",
+          "18446744073709551616"
+        ],
+        "trace": [
+          "52347657992897575471895",
+          "147573952589676412928"
+        ],
+        "unit_source_sse_budget_witness": [
+          "355934450130322987653473973881330477501542764575328301732215909172431679815537301488745986155630813352272398382059896153473182501038985791971426523386142301365207199017043686441400754806727403323705219905983073668335806959602098278535665433521486033244008985249559378848825041660718586711188069",
+          "31933444952554171123721032979963891206744550081814812275268319027358600903660830406160677983531618035584516424588520653783265323980429611070523192112597278034954907398517595978724791742832221071076658522266357878499781080845020962511326031522592451082549532590073618873158593510456792289640448"
+        ],
+        "weight_exponent": -34
+      },
+      {
+        "case": "repeated-h4",
+        "frame": {
+          "condition_upper": [
+            "1",
+            "1"
+          ],
+          "frame_accepted": true,
+          "frame_exponent": 0,
+          "h_max": "8",
+          "h_min": "8",
+          "lambda_lower": [
+            "8",
+            "1"
+          ],
+          "lambda_max_lower": [
+            "8",
+            "1"
+          ],
+          "lambda_min_upper": [
+            "8",
+            "1"
+          ],
+          "lambda_upper": [
+            "8",
+            "1"
+          ],
+          "s_max": "1",
+          "s_min": "1"
+        },
+        "gram_integer_sha256": "d01ac54096dace4fb0d105c5293964a7a61775ea350276589cf3317561f0b489",
+        "k": 4,
+        "n": 8,
+        "native_ledger": null,
+        "offline_gram_product_terms": 80,
+        "panel_rows": 2,
+        "panels": [
+          {
+            "lambda_max_lower": [
+              "4",
+              "1"
+            ],
+            "lambda_max_upper": [
+              "4",
+              "1"
+            ],
+            "panel": 0,
+            "row_begin": 0,
+            "row_end": 2
+          },
+          {
+            "lambda_max_lower": [
+              "4",
+              "1"
+            ],
+            "lambda_max_upper": [
+              "4",
+              "1"
+            ],
+            "panel": 1,
+            "row_begin": 2,
+            "row_end": 4
+          },
+          {
+            "lambda_max_lower": [
+              "4",
+              "1"
+            ],
+            "lambda_max_upper": [
+              "4",
+              "1"
+            ],
+            "panel": 2,
+            "row_begin": 4,
+            "row_end": 6
+          },
+          {
+            "lambda_max_lower": [
+              "4",
+              "1"
+            ],
+            "lambda_max_upper": [
+              "4",
+              "1"
+            ],
+            "panel": 3,
+            "row_begin": 6,
+            "row_end": 8
+          }
+        ],
+        "strict_global_envelope_gain": true,
+        "sum_panel_lower": [
+          "16",
+          "1"
+        ],
+        "sum_panel_upper": [
+          "16",
+          "1"
+        ],
+        "trace": [
+          "32",
+          "1"
+        ],
+        "unit_source_sse_budget_witness": [
+          "12",
+          "1"
+        ],
+        "weight_exponent": 0
+      },
+      {
+        "case": "repeated-diagonal",
+        "frame": {
+          "condition_upper": [
+            "64",
+            "1"
+          ],
+          "frame_accepted": true,
+          "frame_exponent": 0,
+          "h_max": "128",
+          "h_min": "2",
+          "lambda_lower": [
+            "2",
+            "1"
+          ],
+          "lambda_max_lower": [
+            "128",
+            "1"
+          ],
+          "lambda_min_upper": [
+            "2",
+            "1"
+          ],
+          "lambda_upper": [
+            "128",
+            "1"
+          ],
+          "s_max": "1",
+          "s_min": "1"
+        },
+        "gram_integer_sha256": "c30f9ef7f97cbc09178c5a9a337f77adb9044b304772acbb9f75f87cdc9727bf",
+        "k": 4,
+        "n": 8,
+        "native_ledger": null,
+        "offline_gram_product_terms": 80,
+        "panel_rows": 2,
+        "panels": [
+          {
+            "lambda_max_lower": [
+              "73786976294838206465",
+              "18446744073709551617"
+            ],
+            "lambda_max_upper": [
+              "4",
+              "1"
+            ],
+            "panel": 0,
+            "row_begin": 0,
+            "row_end": 2
+          },
+          {
+            "lambda_max_lower": [
+              "1180591620717411303440",
+              "18446744073709551617"
+            ],
+            "lambda_max_upper": [
+              "64",
+              "1"
+            ],
+            "panel": 1,
+            "row_begin": 2,
+            "row_end": 4
+          },
+          {
+            "lambda_max_lower": [
+              "73786976294838206465",
+              "18446744073709551617"
+            ],
+            "lambda_max_upper": [
+              "4",
+              "1"
+            ],
+            "panel": 2,
+            "row_begin": 4,
+            "row_end": 6
+          },
+          {
+            "lambda_max_lower": [
+              "1180591620717411303440",
+              "18446744073709551617"
+            ],
+            "lambda_max_upper": [
+              "64",
+              "1"
+            ],
+            "panel": 3,
+            "row_begin": 6,
+            "row_end": 8
+          }
+        ],
+        "strict_global_envelope_gain": true,
+        "sum_panel_lower": [
+          "2508757194024499019810",
+          "18446744073709551617"
+        ],
+        "sum_panel_upper": [
+          "136",
+          "1"
+        ],
+        "trace": [
+          "170",
+          "1"
+        ],
+        "unit_source_sse_budget_witness": [
+          "2434970217729660813393",
+          "18446744073709551617"
+        ],
+        "weight_exponent": 0
+      }
+    ],
+    "format": "whole-receiver-scope-v1",
+    "reconstructed_sha256": "e320bf963ca4dc3752729a3dc123ae760173c551fd746d484e5657b97a5e025a",
+    "scope": "exact-real squared receiving error for stored reconstructed W8; no activation, task, native timing or energy result",
+    "status": "COMPLETE"
+  },
+  "audit": {
+    "cases": 3,
+    "independent_path": "manual integer FP32 rounding; H=(WQ)^T(WQ)",
+    "protocol_sha256": "b9276f6a5220e1fb8d84bbb9a2dd658676dfd758b665c99e3ee1e1752f0d1b18",
+    "status": "PASS"
+  },
+  "controls": {
+    "controls": [
+      {
+        "control": "understated-full-upper",
+        "rejected": true
+      },
+      {
+        "control": "overstated-full-lower",
+        "rejected": true
+      },
+      {
+        "control": "padding-as-k",
+        "rejected": true
+      },
+      {
+        "control": "missing-panel",
+        "rejected": true
+      },
+      {
+        "control": "modified-panel-lower",
+        "rejected": true
+      },
+      {
+        "control": "wrong-weight-identity",
+        "rejected": true
+      },
+      {
+        "control": "changed-frame-without-hash",
+        "rejected": true
+      },
+      {
+        "control": "singular-frame",
+        "rejected": true,
+        "s_min": 0
+      }
+    ],
+    "protocol_sha256": "b9276f6a5220e1fb8d84bbb9a2dd658676dfd758b665c99e3ee1e1752f0d1b18",
+    "rejected_controls": 8,
+    "status": "PASS"
+  },
+  "source_files": [
+    {
+      "path": "data/whole-receiver-scope-20261215/README.md",
+      "sha256": "7478fb9d172dc92a67a399f27f6494d8a24679bfbc45e33430f3fb9619ada8f3"
+    },
+    {
+      "path": "data/whole-receiver-scope-20261215/manifest.json",
+      "sha256": "56eb022b7d06e37ff8dd2636a29e9c3bb7ac034b8d1ce2443bc0007f84ad836e"
+    },
+    {
+      "path": "data/whole-receiver-scope-20261215/weights.zip",
+      "sha256": "eeb4d7fb005c16e890c4571386d66603777720bccd63f36944457c14948aeb69"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "scripts/whole_receiver_proposals.py",
+      "sha256": "1dcb7348dcfaba53ba51c88efe7a3e1ff4b9215a6cfd0479614f275a68cc9eba"
+    },
+    {
+      "path": "scripts/probe_whole_receiver_scope.py",
+      "sha256": "8ae28c603992302873ba1bc2e5bbec7487a82516ae084f9be41fb34a2570ca74"
+    },
+    {
+      "path": "scripts/audit_whole_receiver_scope.py",
+      "sha256": "707490a2994cc878a54a627cd00bbd68e38a2cba777c806eb2096625f052661d"
+    },
+    {
+      "path": "scripts/check_whole_receiver_scope.py",
+      "sha256": "0357e990b3af6b0abf7118f5d3359b9faab0495f5fb7d0f5253ecd62bfe4ac25"
+    },
+    {
+      "path": ".github/workflows/whole-receiver-scope.yml",
+      "sha256": "dc55ed85c826f9d918d0484b775fb5da0b4baa4d84020dbec92d46ae559754d2"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "archive_bytes": 368153,
+      "archive_sha256": "9bd71e74bcae4b8859027f47714e49eb0ffa7715fdb6769c8108337e0a902671"
+    },
+    {
+      "archive": "hosted.log",
+      "archive_bytes": 553423,
+      "archive_sha256": "52461938635cfc3045624b4335c185861fb19ceda737d21fa56167d8c0441fd0"
+    }
+  ],
+  "limitations": [
+    "One reconstructed fixed W8 receiver, not original trained weights or network quality",
+    "Exact-real squared-error envelope, not target BF16/FP8 arithmetic",
+    "Host timings do not measure accelerator speed or energy"
+  ]
+}
