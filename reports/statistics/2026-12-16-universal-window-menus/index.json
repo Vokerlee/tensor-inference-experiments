@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "55aea87a8824e0d9701a655576c585a8fca94193",
+  "source_tag": "snapshot/universal-window-menus-20261216",
+  "run": 49671399010,
+  "job": 152996192726,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": "data/universal-window-menus-20261216/protocol.json",
+      "bytes": 1831,
+      "sha256": "d4b9d5bfc43a77576f97fe51164ef76f55b38e5fc1c16a3261bf876e2a494c0c"
+    },
+    {
+      "path": "scripts/universal_window_menus.py",
+      "bytes": 1844,
+      "sha256": "01ff4ddc07de4bb15ed945724fc3f4cf4544b912c844b4b4a58bf184856ca6f4"
+    },
+    {
+      "path": "scripts/audit_universal_window_menus.py",
+      "bytes": 5745,
+      "sha256": "25f89b9be99d51f55e3528cc9edb895c96028b87502d5ea34ea743fc1e6996e4"
+    },
+    {
+      "path": ".github/workflows/universal-window-menus.yml",
+      "bytes": 2301,
+      "sha256": "5ab38598fd6028b27220452e765cfc91620249c5ec9f5cfb8c7e17bb525f62a4"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence.zip",
+      "bytes": 3627,
+      "sha256": "055ce38acb2b7675cf6d858abec51cc65541e9a2fee55913a62bb95168607664",
+      "archive": "evidence.zip"
+    },
+    {
+      "path": "hosted.log",
+      "bytes": 49250,
+      "sha256": "e65a47f9529df963bcc03750cbf81ba9aae5cebda3a5df8383ff8e0963208516",
+      "archive": "hosted.log"
+    }
+  ],
+  "members": [
+    {
+      "path": "audit.json",
+      "bytes": 882,
+      "sha256": "e944769c7844f9400fdffc7b181ab7eeccd00410e19419ed34c81a420b586e7e"
+    },
+    {
+      "path": "cases.jsonl",
+      "bytes": 98726,
+      "sha256": "3297cfe3cd4f46f6ea71961bc7845fee14ede7448e5dce0b7b841a81a828fbe5"
+    }
+  ],
+  "audit": {
+    "status": "complete",
+    "source": "55aea87a8824e0d9701a655576c585a8fca94193",
+    "protocol_sha256": "d4b9d5bfc43a77576f97fe51164ef76f55b38e5fc1c16a3261bf876e2a494c0c",
+    "cases": 30,
+    "checked_window_signatures": 2010,
+    "disjoint_witness_scopes": 435,
+    "checked_native_words": 128,
+    "native_budget_sequence": [
+      {
+        "budget": "7/8",
+        "critical_gap": 1,
+        "relative_budget_numerator": 14,
+        "menu_size": 13
+      },
+      {
+        "budget": "15/16",
+        "critical_gap": 1,
+        "relative_budget_numerator": 15,
+        "menu_size": 6
+      },
+      {
+        "budget": "1",
+        "critical_gap": 2,
+        "relative_budget_numerator": 8,
+        "menu_size": 7
+      }
+    ],
+    "rejected_controls": {
+      "drop a necessary interior singleton": 4,
+      "drop a necessary coarse window interval": 8,
+      "reuse the sparse native menu after the critical gap changes": 28
+    }
+  }
+}
