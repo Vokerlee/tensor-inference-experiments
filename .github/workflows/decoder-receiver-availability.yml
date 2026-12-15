@@ -1,0 +1,56 @@
+name: Decoder receiver availability audit
+run-name: Decoder receiver availability at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/decoder-receiver-availability-*
+
+permissions:
+    contents: read
+
+jobs:
+    receiver-availability:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/decoder-receiver-availability.yml
+                      /data/decoder-receiver-availability-20261216/protocol.json
+                      /scripts/decoder_receiver_availability.py
+                      /scripts/audit_decoder_receiver_availability.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-01-decoder-source-consumers/index.json
+                      /reports/statistics/2026-12-01-decoder-source-consumers/*-source-consumers-options-20261201.json.gz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Inventory receiver boundaries in existing decoder graphs
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/decoder_receiver_availability.py --output results/decoder-receiver-availability
+            - name: Replay receiver boundaries and operand origins
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_decoder_receiver_availability.py --directory results/decoder-receiver-availability
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum data/decoder-receiver-availability-20261216/protocol.json
+                  sha256sum scripts/decoder_receiver_availability.py scripts/audit_decoder_receiver_availability.py
+                  sha256sum .github/workflows/decoder-receiver-availability.yml scripts/research_log_capsule.py
+                  sha256sum reports/statistics/2026-12-01-decoder-source-consumers/index.json
+                  sha256sum reports/statistics/2026-12-01-decoder-source-consumers/*-source-consumers-options-20261201.json.gz
+                  if [[ -d results/decoder-receiver-availability ]]; then
+                      python scripts/research_log_capsule.py results/decoder-receiver-availability
+                  fi
