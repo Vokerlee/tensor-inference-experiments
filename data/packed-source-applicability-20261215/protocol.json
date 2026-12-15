@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "name": "packed-source-applicability-v1",
+  "date": "2026-12-15",
+  "status": "FROZEN BEFORE CODE; NOT EXECUTED",
+  "question": "Does source preparation change eligibility for the declared shared/reversed 16-bit rounding law, and can a within-quad pairing repair its independence premise on existing modern-model source samples?",
+  "scientific_discriminator": "Raw BF16 normal-prefix controls may already satisfy independence; FP32 transformed/current-scaled values may require a different joint law. Record all null/negative outcomes; no new model, threshold fitting or post-result cohort search.",
+  "inputs": [
+    {
+      "id": "sana-conv-first-wide",
+      "repository_relative_parent": "results/sana-discovery-common-winograd-observer-20261202/operator001.npz",
+      "parent_sha256": "a89011362a331370d985d3dd6a7d24c137056d97d411eedbfcfa9378c11de98e",
+      "parent_bytes": 9802090,
+      "member": "patches.npy",
+      "member_sha256": "e4492cb444a16b0ce5d7e1335412c911b6d0a21beaa00c431f9b2830543bf11b",
+      "member_bytes": 2359424,
+      "compressed_member_bytes": 599217,
+      "header": {
+        "descr": "<f4",
+        "fortran_order": false,
+        "shape": [
+          16,
+          1024,
+          6,
+          6
+        ]
+      },
+      "selection": "SANA first4 of16 patches, all1024 channels; LTX all4 preselected rows, original channel order"
+    },
+    {
+      "id": "ltx-first-attention-output",
+      "repository_relative_parent": "results/ltx-portable-native-projections-v2-20261202/call0000-step00-block00-self_attention_out.npz",
+      "parent_sha256": "4e698ae0a2053bb806aa9c40898246a946b3e02418d574c8659ac441d5b59795",
+      "parent_bytes": 106840,
+      "member": "source_rows.npy",
+      "member_sha256": "603818b44b85964576cab5a08bc4140de387f5c716aa9f0023822e4f68bfad45",
+      "member_bytes": 65664,
+      "compressed_member_bytes": 32331,
+      "header": {
+        "descr": "<f4",
+        "fortran_order": false,
+        "shape": [
+          4,
+          4096
+        ]
+      },
+      "selection": "SANA first4 of16 patches, all1024 channels; LTX all4 preselected rows, original channel order"
+    },
+    {
+      "id": "ltx-first-ffn-last",
+      "repository_relative_parent": "results/ltx-portable-native-projections-v2-20261202/call0001-step00-block00-ffn_last.npz",
+      "parent_sha256": "42e9ef9ffcc764eca1954d86279035d7db15ea2684b2facb019ad32c4125dc7c",
+      "parent_bytes": 167536,
+      "member": "source_rows.npy",
+      "member_sha256": "56319c5224849a0ef3f837d39aa3967798ba2334e5cf49797b8d574b5c1b29c8",
+      "member_bytes": 262272,
+      "compressed_member_bytes": 93294,
+      "header": {
+        "descr": "<f4",
+        "fortran_order": false,
+        "shape": [
+          4,
+          16384
+        ]
+      },
+      "selection": "SANA first4 of16 patches, all1024 channels; LTX all4 preselected rows, original channel order"
+    }
+  ],
+  "cohorts": [
+    "SANA raw first4 patches, channel-last scalar groups",
+    "SANA declared FP32RNE F2 butterflies, four subtiles at offsets(0,0),(0,2),(2,0),(2,2)",
+    "LTX first self-attention output-projection source rows",
+    "LTX first FFN-last source rows"
+  ],
+  "formats": {
+    "source": "saved little-endian binary32 words; BF16 embedding measured as a source predicate, not presumed",
+    "target": "E4M3FN; fixed logicalK256 groups; zero-pad only after logical cohort grouping",
+    "scale_controls": [
+      "smallest covering power-of-two scale",
+      "least finite binary32 scale at least amax/448"
+    ],
+    "normalization": "binary32 RNE division under an explicit word model; reject/report invalid range, infinity, NaN or unavailable scale",
+    "zero_groups": "scale1; exact zero code and variance0",
+    "rounding_law": "Declared finite magnitude-carry model n=floor(65536*p), R uniform16 and rev16(R); NOT a claim of full Quack/native correspondence"
+  },
+  "fixed_algorithm": {
+    "probability": "Exact adjacent decoded levels for each normalized source word; retain p, n, truncation-bias magnitude and minimal reduced width r=16-v2(n), with r0 for deterministic n0/nM",
+    "eligibility": "Separate exact-probability eligibility 65536*p integer from independence of the finite centered decisions; never count n0 tiny nonzero inputs as unbiased zero error",
+    "layouts": "Consecutive channel-order quads, default pairs(0,1),(2,3); three matchings only; deterministic first legal matching chosen from widths before current seed; full unmatched cases retained",
+    "pair_guard": "A pair is independent iff a constant event exists or r1+r2<=16, under declared uniform-word mapping",
+    "risk": "No receiving weights/GEMM, task quality, energy or end-to-end admission measured by this source-only gate"
+  },
+  "evidence": [
+    "every source-group range, scale and input/output/source identity",
+    "cohort counts of finite/source-BF16/target-normal/subnormal/zero/exact-probability and effective widths",
+    "all default/repairable/unrepairable quad counts and source-context categories; all3 fixed matching outcomes",
+    "complete ordered per-coordinate integer probability counts, eligibility flags and chosen matching sufficient for independent histogram rechecks",
+    "first-source/native restricted examples, source identity and full logs; compressed complete evidence only, no unpacked local duplicate"
+  ],
+  "independent_audit": "Imports no new candidate modules; independently parses NPY words, reconstructs the explicit F2 and scale/probability law, checks all emitted counts/order and source hashes. Checks reduced-S complete seed domains against bit-prefix guard plus fixedS16 normal/rare-word cases if needed for law verification. Exact native hardware claims remain excluded.",
+  "damage_controls": [
+    "source member identity",
+    "scale word",
+    "probability count",
+    "eligibility flag",
+    "prefix width",
+    "matching choice",
+    "aggregate or ordered-source mismatch",
+    "bias dropped on nonzero tail"
+  ],
+  "resources": {
+    "execution": "ordinary bounded hosted CPU/std lib only, after ALL code/input/protocol identities are frozen BEFORE FIRST push",
+    "per_phase_memory_MiB": 512,
+    "per_phase_cpu_seconds": 150,
+    "per_phase_wall_seconds": 180,
+    "job_minutes": 10,
+    "no": [
+      "local numeric imports/execution/tests",
+      "models/checkpoints/packages",
+      "GPU",
+      "paid runners",
+      "cache/artifact service",
+      "broad model/parameter sweep"
+    ]
+  },
+  "stop_rule": "If declared host cap insufficient, retain bounded failed result and reduce only through a separately justified pre-result protocol; do not silently resample inputs or claim a native kernel validation. If all useful groups already pass or exact probability eligibility fails, preserve that negative without manufacturing a runtime benefit.",
+  "novelty": "Generative/supporting source/layout client; no new digital-net, association, matching theorem or selected PhD apparatus claimed."
+}
