@@ -99,6 +99,8 @@ def scale(maximum, kind):
 
 
 def normalize(word, scale_word):
+    if word & 0x7FFFFFFF == 0:
+        return word
     a, b = ratio(word), ratio(scale_word)
     if b[0] <= 0:
         raise ValueError("nonpositive scale")
