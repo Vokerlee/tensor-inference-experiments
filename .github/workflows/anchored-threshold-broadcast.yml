@@ -1,0 +1,52 @@
+name: Anchored threshold broadcast verification
+run-name: Anchored broadcast threshold at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/anchored-threshold-broadcast-*
+
+permissions:
+    contents: read
+
+jobs:
+    rounding:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/anchored-threshold-broadcast.yml
+                      /data/anchored-threshold-broadcast-20261216/protocol.json
+                      /scripts/anchored_threshold_broadcast.py
+                      /scripts/audit_anchored_threshold_broadcast.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Produce inverse thresholds
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/anchored_threshold_broadcast.py --output results/anchored-threshold-broadcast
+            - name: Audit counts and interval boundaries
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_anchored_threshold_broadcast.py --directory results/anchored-threshold-broadcast
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum data/anchored-threshold-broadcast-20261216/protocol.json
+                  sha256sum scripts/anchored_threshold_broadcast.py scripts/audit_anchored_threshold_broadcast.py
+                  sha256sum .github/workflows/anchored-threshold-broadcast.yml scripts/research_log_capsule.py
+                  if [[ -d results/anchored-threshold-broadcast ]]; then
+                      python scripts/research_log_capsule.py results/anchored-threshold-broadcast
+                  fi
