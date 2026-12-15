@@ -128,7 +128,10 @@ def encode(words: tuple[int, ...]) -> Retained:
            or word & 0x7F80 == 0x7F80 for word in words):
         raise ValueError("finite BF16 source words required")
     maximum = max(word & 32767 for word in words)
-    work = dict(source_values=len(words), maximum_magnitude_queries=len(words),
+    work = dict(source_values=len(words), input_word_validation_values=len(words),
+                source_decodes=0, tail_membership_tests=0, bulk_grid_queries=0,
+                bulk_numerator_shifts=0, bulk_numerator_subtractions=0,
+                bulk_peak_shifts=0, maximum_magnitude_queries=len(words),
                 maximum_source_read_bytes=2 * len(words),
                 post_maximum_source_read_bytes=2 * len(words),
                 transient_raw_group_bytes=2 * len(words), bulk_values=0,
@@ -138,6 +141,7 @@ def encode(words: tuple[int, ...]) -> Retained:
                 bulk_source_additions=0, tail_squares=0,
                 tail_alignments=0, tail_counter_additions=0)
     if maximum == 0:
+        work["post_maximum_source_read_bytes"] = 0
         return Retained(len(words), b"", b"\0\0", work)
     exponent, mantissa = maximum_parts(maximum)
     threshold, unit = binary_power(exponent - 8), binary_power(exponent - 15)
@@ -145,6 +149,8 @@ def encode(words: tuple[int, ...]) -> Retained:
     counters, source_sum, tail_sum, identities = [0] * 7, 0, 0, []
     for word in words:
         value = bf16_value(word)
+        work["source_decodes"] += 1
+        work["tail_membership_tests"] += 1
         if abs(value) < threshold:
             identities.append(247)
             field, trailing = (word >> 7) & 255, word & 127
@@ -157,21 +163,27 @@ def encode(words: tuple[int, ...]) -> Retained:
             work["tail_counter_additions"] += 1
             continue
         scaled = value / unit
+        work["bulk_grid_queries"] += 1
         if scaled.denominator != 1:
             raise ValueError("bulk source does not lie on the declared grid")
         integer = scaled.numerator
         codes = []
         for index, width in enumerate(WIDTHS):
             bound = (1 << (width - 1)) - 1
-            code = nearest_integer(F(bound * integer, peak))
+            numerator = (integer << (width - 1)) - integer
+            code = nearest_integer(F(numerator, peak))
             codes.append(code)
-            residual = bound * integer - peak * code
+            residual = numerator - ((mantissa * code) << 8)
             counters[index] += residual * residual
-        identities.append(247 + sum(codes))
+        identities.append(codes[0] + codes[1] + codes[2] + codes[3]
+                          + codes[4] + codes[5] + codes[6] + 247)
         source_sum += integer * integer
         work["bulk_values"] += 1
         work["code_evaluations"] += 7
         work["sum_id_additions"] += 7
+        work["bulk_numerator_shifts"] += 7
+        work["bulk_numerator_subtractions"] += 7
+        work["bulk_peak_shifts"] += 7
         work["bulk_residual_products"] += 7
         work["bulk_residual_squares"] += 7
         work["bulk_counter_additions"] += 7
