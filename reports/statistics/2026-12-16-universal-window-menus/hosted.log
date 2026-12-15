@@ -1,0 +1,293 @@
+window-menus	Set up job	﻿2026-12-15T23:12:51.6927888Z Current runner version: '2.338.2'
+window-menus	Set up job	2026-12-15T23:12:51.6947431Z ##[group]Runner Image Provisioner
+window-menus	Set up job	2026-12-15T23:12:51.6948257Z Hosted Compute Agent
+window-menus	Set up job	2026-12-15T23:12:51.6948744Z Version: 20261111.635
+window-menus	Set up job	2026-12-15T23:12:51.6949423Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+window-menus	Set up job	2026-12-15T23:12:51.6950048Z Build Date: 2026-11-11T01:49:01Z
+window-menus	Set up job	2026-12-15T23:12:51.6950595Z Worker ID: {f414e892-3e43-44c1-9757-7ebe6851090a}
+window-menus	Set up job	2026-12-15T23:12:51.6951216Z Region: centralus
+window-menus	Set up job	2026-12-15T23:12:51.6951663Z Cloud: Azure
+window-menus	Set up job	2026-12-15T23:12:51.6952113Z ##[endgroup]
+window-menus	Set up job	2026-12-15T23:12:51.6953259Z ##[group]Operating System
+window-menus	Set up job	2026-12-15T23:12:51.6953755Z Ubuntu
+window-menus	Set up job	2026-12-15T23:12:51.6954188Z 24.04.5
+window-menus	Set up job	2026-12-15T23:12:51.6954618Z LTS
+window-menus	Set up job	2026-12-15T23:12:51.6955057Z ##[endgroup]
+window-menus	Set up job	2026-12-15T23:12:51.6955540Z ##[group]Runner Image
+window-menus	Set up job	2026-12-15T23:12:51.6956023Z Image: ubuntu-24.04
+window-menus	Set up job	2026-12-15T23:12:51.6956474Z Version: 20261129.29.1
+window-menus	Set up job	2026-12-15T23:12:51.6957536Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+window-menus	Set up job	2026-12-15T23:12:51.6958974Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+window-menus	Set up job	2026-12-15T23:12:51.6959733Z ##[endgroup]
+window-menus	Set up job	2026-12-15T23:12:51.6960967Z ##[group]GITHUB_TOKEN Permissions
+window-menus	Set up job	2026-12-15T23:12:51.6962777Z Contents: read
+window-menus	Set up job	2026-12-15T23:12:51.6963243Z Metadata: read
+window-menus	Set up job	2026-12-15T23:12:51.6963704Z ##[endgroup]
+window-menus	Set up job	2026-12-15T23:12:51.6965748Z Secret source: Actions
+window-menus	Set up job	2026-12-15T23:12:51.6966530Z Cache mode: write
+window-menus	Set up job	2026-12-15T23:12:51.6967708Z Prepare workflow directory
+window-menus	Set up job	2026-12-15T23:12:51.7324078Z Prepare all required actions
+window-menus	Set up job	2026-12-15T23:12:51.7381362Z Getting action download info
+window-menus	Set up job	2026-12-15T23:12:52.0715045Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+window-menus	Set up job	2026-12-15T23:12:52.2535735Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+window-menus	Set up job	2026-12-15T23:12:52.4847732Z Complete job name: window-menus
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-15T23:12:52.5611160Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5612155Z with:
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5612630Z   persist-credentials: false
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5613221Z   fetch-depth: 1
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5613759Z   sparse-checkout-cone-mode: false
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5615400Z   sparse-checkout: /.github/workflows/universal-window-menus.yml
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/universal-window-menus-20261216/protocol.json
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/universal_window_menus.py
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_universal_window_menus.py
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/research_log_capsule.py
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5617573Z   repository: Vokerlee/tensor-inference-experiments
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5621434Z   token: ***
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5621939Z   ssh-strict: true
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5622451Z   ssh-user: git
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5622975Z   clean: true
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5623436Z   fetch-tags: false
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5623923Z   show-progress: true
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5624437Z   lfs: false
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5624908Z   submodules: false
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5625434Z   set-safe-directory: true
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5626090Z   allow-unsafe-pr-checkout: false
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5627249Z env:
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5627814Z   PYTHONDONTWRITEBYTECODE: 1
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.5628348Z ##[endgroup]
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.8753114Z Syncing repository: Vokerlee/tensor-inference-experiments
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.8755638Z ##[group]Getting Git version info
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.8757485Z Working directory is '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.8759132Z [command]/usr/bin/git version
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.8849651Z git version 2.56.1
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.8872639Z ##[endgroup]
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.8886617Z Temporarily overriding HOME='/home/runner/work/_temp/a12aed6e-806f-4e12-853e-586b2b36495b' before making global git config changes
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.8889718Z Adding repository directory to the temporary git global config as a safe directory
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.8892358Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.8935140Z Deleting the contents of '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.8938508Z ##[group]Determining repository object format
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.8940099Z ##[endgroup]
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.8941703Z ##[group]Initializing the repository
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.8944431Z [command]/usr/bin/git init /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9039136Z hint: Using 'master' as the name for the initial branch. This default branch name
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9041413Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9043370Z hint: to use in all of your new repositories, which will suppress this warning,
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9044737Z hint: call:
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9056195Z hint:
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9058075Z hint: 	git config --global init.defaultBranch <name>
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9059493Z hint:
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9060833Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9062641Z hint: 'development'. The just-created branch can be renamed via this command:
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9064085Z hint:
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9065144Z hint: 	git branch -m <name>
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9066197Z hint:
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9067841Z hint: Disable this message with "git config set advice.defaultBranchName false"
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9070281Z Initialized empty Git repository in /home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9085126Z [command]/usr/bin/git remote add origin https://github.com/Vokerlee/tensor-inference-experiments
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9150037Z ##[endgroup]
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9151869Z ##[group]Disabling automatic garbage collection
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9157205Z [command]/usr/bin/git config --local gc.auto 0
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9175023Z ##[endgroup]
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9176822Z ##[group]Setting up auth
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9178335Z Removing SSH command configuration
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9183950Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9221927Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9569143Z Removing HTTP extra header
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9580766Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9616946Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9857467Z Removing includeIf entries pointing to credentials config files
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9865850Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:52.9903957Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.0076092Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-1a8665c2-3076-486e-b7fa-f7e7e621ea33.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.0109457Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-1a8665c2-3076-486e-b7fa-f7e7e621ea33.config
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.0137600Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1a8665c2-3076-486e-b7fa-f7e7e621ea33.config
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.0165521Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1a8665c2-3076-486e-b7fa-f7e7e621ea33.config
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.0198696Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1a8665c2-3076-486e-b7fa-f7e7e621ea33.config
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.0223024Z ##[endgroup]
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.0223804Z ##[group]Fetching the repository
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.0230437Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +55aea87a8824e0d9701a655576c585a8fca94193:refs/remotes/origin/ci/universal-window-menus-20261216
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.5407309Z From https://github.com/Vokerlee/tensor-inference-experiments
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.5409687Z  * [new ref]         55aea87a8824e0d9701a655576c585a8fca94193 -> origin/ci/universal-window-menus-20261216
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.5417694Z [command]/usr/bin/git branch --list --remote origin/ci/universal-window-menus-20261216
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.5445343Z   origin/ci/universal-window-menus-20261216
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.5453625Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/universal-window-menus-20261216
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.5474125Z 55aea87a8824e0d9701a655576c585a8fca94193
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.5478155Z ##[endgroup]
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.5479599Z ##[group]Determining the checkout info
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.5481261Z ##[endgroup]
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.5483123Z ##[group]Setting up sparse checkout
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.5485071Z [command]/usr/bin/git config core.sparseCheckout true
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.5511566Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.5530690Z .git/info/sparse-checkout
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.5537110Z ##[endgroup]
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.5538955Z ##[group]Checking out the ref
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:53.5541710Z [command]/usr/bin/git checkout --progress --force -B ci/universal-window-menus-20261216 refs/remotes/origin/ci/universal-window-menus-20261216
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.1624558Z Switched to a new branch 'ci/universal-window-menus-20261216'
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.1628595Z branch 'ci/universal-window-menus-20261216' set up to track 'origin/ci/universal-window-menus-20261216'.
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.1634449Z ##[endgroup]
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.1672329Z [command]/usr/bin/git log -1 --format=%H
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.1694005Z 55aea87a8824e0d9701a655576c585a8fca94193
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.1710437Z ##[group]Removing auth
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.1712227Z Removing SSH command configuration
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.1714719Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.1739576Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4314899Z Removing HTTP extra header
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4318433Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4353101Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4581066Z Removing includeIf entries pointing to credentials config files
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4589997Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4616212Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4621713Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4625880Z includeif.gitdir:/github/workspace/.git.path
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4628551Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4635545Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4646196Z /home/runner/work/_temp/git-credentials-1a8665c2-3076-486e-b7fa-f7e7e621ea33.config
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4658185Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-1a8665c2-3076-486e-b7fa-f7e7e621ea33.config
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4707167Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4712114Z /home/runner/work/_temp/git-credentials-1a8665c2-3076-486e-b7fa-f7e7e621ea33.config
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4724861Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1a8665c2-3076-486e-b7fa-f7e7e621ea33.config
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4867613Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4889106Z /github/runner_temp/git-credentials-1a8665c2-3076-486e-b7fa-f7e7e621ea33.config
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4896884Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1a8665c2-3076-486e-b7fa-f7e7e621ea33.config
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4929783Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4949114Z /github/runner_temp/git-credentials-1a8665c2-3076-486e-b7fa-f7e7e621ea33.config
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4962339Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1a8665c2-3076-486e-b7fa-f7e7e621ea33.config
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.4989503Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.5188928Z Removing credentials config '/home/runner/work/_temp/git-credentials-1a8665c2-3076-486e-b7fa-f7e7e621ea33.config'
+window-menus	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:54.5196336Z ##[endgroup]
+window-menus	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-15T23:12:54.5504824Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+window-menus	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:12:54.5506268Z with:
+window-menus	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:12:54.5507249Z   python-version: 3.12.16
+window-menus	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:12:54.5508197Z   check-latest: false
+window-menus	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:12:54.5515763Z   token: ***
+window-menus	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:12:54.5516599Z   update-environment: true
+window-menus	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:12:54.5517654Z   allow-prereleases: false
+window-menus	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:12:54.5518592Z   freethreaded: false
+window-menus	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:12:54.5519474Z env:
+window-menus	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:12:54.5520263Z   PYTHONDONTWRITEBYTECODE: 1
+window-menus	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:12:54.5521203Z ##[endgroup]
+window-menus	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:12:54.6648785Z ##[group]Installed versions
+window-menus	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:12:54.6803721Z Successfully set up CPython (3.12.16)
+window-menus	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:12:54.6806072Z ##[endgroup]
+window-menus	Construct universal menus and forcing scopes	﻿2026-12-15T23:12:54.6977019Z ##[group]Run ulimit -v 524288
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:54.6978660Z [36;1mulimit -v 524288[0m
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:54.6979920Z [36;1mulimit -t 150[0m
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:54.6982576Z [36;1m/usr/bin/time -v timeout 180s python scripts/universal_window_menus.py --output results/universal-window-menus[0m
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:54.7096155Z shell: /usr/bin/bash -e {0}
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:54.7097573Z env:
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:54.7098673Z   PYTHONDONTWRITEBYTECODE: 1
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:54.7100382Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:54.7102584Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:54.7104531Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:54.7106431Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:54.7108524Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:54.7110566Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:54.7112983Z ##[endgroup]
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2803674Z 	Command being timed: "timeout 180s python scripts/universal_window_menus.py --output results/universal-window-menus"
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2805554Z 	User time (seconds): 0.03
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2806139Z 	System time (seconds): 0.00
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2806929Z 	Percent of CPU this job got: 7%
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2807755Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.55
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2808398Z 	Average shared text size (kbytes): 0
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2809005Z 	Average unshared data size (kbytes): 0
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2809429Z 	Average stack size (kbytes): 0
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2809801Z 	Average total size (kbytes): 0
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2810189Z 	Maximum resident set size (kbytes): 13144
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2810615Z 	Average resident set size (kbytes): 0
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2810988Z 	Major (requiring I/O) page faults: 61
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2811363Z 	Minor (reclaiming a frame) page faults: 1787
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2811779Z 	Voluntary context switches: 147
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2812171Z 	Involuntary context switches: 2
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2812563Z 	Swaps: 0
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2812877Z 	File system inputs: 18072
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2813210Z 	File system outputs: 200
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2813565Z 	Socket messages sent: 0
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2813902Z 	Socket messages received: 0
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2814239Z 	Signals delivered: 0
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2814595Z 	Page size (bytes): 4096
+window-menus	Construct universal menus and forcing scopes	2026-12-15T23:12:55.2814914Z 	Exit status: 0
+window-menus	Check continuous-window coverage and minimum menu size	﻿2026-12-15T23:12:55.2854995Z ##[group]Run ulimit -v 524288
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:55.2855440Z [36;1mulimit -v 524288[0m
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:55.2855758Z [36;1mulimit -t 150[0m
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:55.2856361Z [36;1m/usr/bin/time -v timeout 180s python scripts/audit_universal_window_menus.py --directory results/universal-window-menus[0m
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:55.2884924Z shell: /usr/bin/bash -e {0}
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:55.2885340Z env:
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:55.2885695Z   PYTHONDONTWRITEBYTECODE: 1
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:55.2886182Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:55.2886830Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:55.2887372Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:55.2887834Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:55.2888294Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:55.2888723Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:55.2889243Z ##[endgroup]
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1902343Z {"status": "complete", "source": "55aea87a8824e0d9701a655576c585a8fca94193", "protocol_sha256": "d4b9d5bfc43a77576f97fe51164ef76f55b38e5fc1c16a3261bf876e2a494c0c", "cases": 30, "checked_window_signatures": 2010, "disjoint_witness_scopes": 435, "checked_native_words": 128, "native_budget_sequence": [{"budget": "7/8", "critical_gap": 1, "relative_budget_numerator": 14, "menu_size": 13}, {"budget": "15/16", "critical_gap": 1, "relative_budget_numerator": 15, "menu_size": 6}, {"budget": "1", "critical_gap": 2, "relative_budget_numerator": 8, "menu_size": 7}], "rejected_controls": {"drop a necessary interior singleton": 4, "drop a necessary coarse window interval": 8, "reuse the sparse native menu after the critical gap changes": 28}}
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1962769Z 	Command being timed: "timeout 180s python scripts/audit_universal_window_menus.py --directory results/universal-window-menus"
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1963544Z 	User time (seconds): 0.77
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1963982Z 	System time (seconds): 0.01
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1964456Z 	Percent of CPU this job got: 87%
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1965001Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.90
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1965478Z 	Average shared text size (kbytes): 0
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1965880Z 	Average unshared data size (kbytes): 0
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1966355Z 	Average stack size (kbytes): 0
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1966918Z 	Average total size (kbytes): 0
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1967366Z 	Maximum resident set size (kbytes): 19796
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1967905Z 	Average resident set size (kbytes): 0
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1968369Z 	Major (requiring I/O) page faults: 8
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1969238Z 	Minor (reclaiming a frame) page faults: 2788
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1969700Z 	Voluntary context switches: 35
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1970082Z 	Involuntary context switches: 6
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1970450Z 	Swaps: 0
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1970917Z 	File system inputs: 3472
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1971266Z 	File system outputs: 8
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1971549Z 	Socket messages sent: 0
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1971861Z 	Socket messages received: 0
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1972159Z 	Signals delivered: 0
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1972472Z 	Page size (bytes): 4096
+window-menus	Check continuous-window coverage and minimum menu size	2026-12-15T23:12:56.1972768Z 	Exit status: 0
+window-menus	Preserve complete evidence in the job log	﻿2026-12-15T23:12:56.2005511Z ##[group]Run git rev-parse HEAD
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2005927Z [36;1mgit rev-parse HEAD[0m
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2006323Z [36;1msha256sum data/universal-window-menus-20261216/protocol.json[0m
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2006996Z [36;1msha256sum scripts/universal_window_menus.py scripts/audit_universal_window_menus.py[0m
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2007625Z [36;1msha256sum .github/workflows/universal-window-menus.yml scripts/research_log_capsule.py[0m
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2008135Z [36;1mif [[ -d results/universal-window-menus ]]; then[0m
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2008588Z [36;1m    python scripts/research_log_capsule.py results/universal-window-menus[0m
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2009049Z [36;1mfi[0m
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2034722Z shell: /usr/bin/bash -e {0}
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2035066Z env:
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2035335Z   PYTHONDONTWRITEBYTECODE: 1
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2035763Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2036204Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2036870Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2037361Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2037755Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2038216Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2038534Z ##[endgroup]
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2095515Z 55aea87a8824e0d9701a655576c585a8fca94193
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2111782Z d4b9d5bfc43a77576f97fe51164ef76f55b38e5fc1c16a3261bf876e2a494c0c  data/universal-window-menus-20261216/protocol.json
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2122954Z 01ff4ddc07de4bb15ed945724fc3f4cf4544b912c844b4b4a58bf184856ca6f4  scripts/universal_window_menus.py
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2123774Z 25f89b9be99d51f55e3528cc9edb895c96028b87502d5ea34ea743fc1e6996e4  scripts/audit_universal_window_menus.py
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2137464Z 5ab38598fd6028b27220452e765cfc91620249c5ec9f5cfb8c7e17bb525f62a4  .github/workflows/universal-window-menus.yml
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2138595Z b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a  scripts/research_log_capsule.py
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2841911Z BEGIN_RESEARCH_CAPSULE
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2843750Z {"bytes": 3627, "sha256": "055ce38acb2b7675cf6d858abec51cc65541e9a2fee55913a62bb95168607664", "members": 2}
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2880971Z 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
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2920529Z gE2Y2jYDLMJK6DeAJKyszgMAvorsQYh3QB7dCHsJe/Ql7CTMPjoUJtt0jbDOxo3ycTUTdgW53txxqnCbO/yqT2vwKOt9wXd6PHhLb/l4MJfc+1Eqc3BNIMUxh9ANUghziG0hupmj6Q9RyRxto4gi5jJ1jGhgLnfriFzmuPSQiGOOYTOJFOYYd5XwZk5CewlT5kT1mbBiTmTDCQfmpHeeZGROSwsKvSKsrReFjjm9TSnYzOnvTkFirqw2FVDmymxYATBwim9dSaDu0cQSTZ19tLNM118QdY/GltVTb5W65tJ48qBu49Rb7w46Dt1B1jUG1V1LUGdXWNcJVHc9QF3lYX3rT73+77nYSfOFaZ/Sxdd9HuuZnoOxc+6+2PQjWnKnjrGdjnDv0A+tZvy+ZjrCvWM/ws64NfV0hFsDbkT78iZa+1gxdiMG5HZGKR3rfeainvoRL2PkriVrOqLpkZtqjNy1b01HnM0wYozctXrNvMAeuTmOkVs7yXPdiB65mcvvJllK982XHro5jaFff/XPeKFUA/p6jP7amzYedBwIqK3fHP8DUEsBAhQDFAAAAAgAAACLXbIigOKPAQAAcgMAAAoAAAAAAAAAAAAAAKSBAAAAAGF1ZGl0Lmpzb25QSwECFAMUAAAACAAAAItdgX+WtsQLAACmgQEACwAAAAAAAAAAAAAApIG3AQAAY2FzZXMuanNvbmxQSwUGAAAAAAIAAgBxAAAApA0AAAAA
+window-menus	Preserve complete evidence in the job log	2026-12-15T23:12:56.2925098Z END_RESEARCH_CAPSULE
+window-menus	Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-15T23:12:56.3054959Z Post job cleanup.
+window-menus	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-15T23:12:56.4378789Z Post job cleanup.
+window-menus	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:56.5148793Z [command]/usr/bin/git version
+window-menus	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:56.5183080Z git version 2.56.1
+window-menus	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:56.5215244Z Temporarily overriding HOME='/home/runner/work/_temp/037f3ee6-ae0d-4f60-b0bc-babf4aa1a258' before making global git config changes
+window-menus	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:56.5216992Z Adding repository directory to the temporary git global config as a safe directory
+window-menus	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:56.5220873Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+window-menus	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:56.5248614Z Removing SSH command configuration
+window-menus	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:56.5257749Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+window-menus	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:56.5283429Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+window-menus	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:56.5549922Z Removing HTTP extra header
+window-menus	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:56.5553670Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+window-menus	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:56.5592534Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+window-menus	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:56.5819162Z Removing includeIf entries pointing to credentials config files
+window-menus	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:56.5826555Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+window-menus	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:12:56.5857654Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+window-menus	Complete job	﻿2026-12-15T23:12:56.6242991Z Cleaning up orphan processes
