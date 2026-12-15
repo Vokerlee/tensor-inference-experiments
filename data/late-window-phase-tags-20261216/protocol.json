@@ -1,0 +1,20 @@
+{
+  "schema": "late-window-phase-tags-v1",
+  "frozen_before_code": true,
+  "scope": "Exact deferred adjacent-code issuance for fixed span budgets. No network, accelerator, storage allocation or energy measurement.",
+  "phase_count": 16,
+  "source_unit_denominator": 256,
+  "cell_gaps": [16, 32, 64, 128, 256],
+  "budgets": [0, 7, 8, 9, 15, 16, 17, 24, 31, 32, 33, 40, 63, 64, 65, 95, 96, 127, 128, 159, 160, 239, 240, 255, 256],
+  "word_contract": "Fixed E4M3FN scale 1/32; positive lower decoded value is eight times the cell gap; a source with phase j is lower+j*gap/16. All are regular BF16 source words. Exact phase0 retains the original code.",
+  "modes": ["crossing", "crossing-and-same-side"],
+  "check": "For every declared gap and budget, emit each phase tag, then independently compare every crossing query at integer a=0,...,B and verify same-side issuance where specified. Compare tag count to independently constructed phase conflict graphs, using exhaustive partition coloring on the 16-phase universe. General theorem justified separately.",
+  "witnesses": [
+    {"gap": 256, "budget": 160, "crossing_tags": 3, "full_tags": 4},
+    {"gap": 256, "budget": 240, "crossing_tags": 16, "full_tags": 16},
+    {"gap": 64, "budget": 160, "crossing_tags": 2, "full_tags": 2}
+  ],
+  "layout_ledger": "8-bit lower code plus ceil(log2(tags)) bits per selected fixed gap/budget class; compare 12-bit full phase and 16-bit source payload. Do not equate this class ledger with random-access packed bytes or hardware time.",
+  "controls": ["coalesce conflicting phases", "flip exact-mode upper choice", "flip crossing-boundary choice"],
+  "execution": "Bounded ordinary hosted CPU, standard library only. Retain all declared tag and query outcomes in a compact capsule, no local numerical execution, packages or models."
+}
