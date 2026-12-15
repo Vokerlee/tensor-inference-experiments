@@ -1,0 +1,75 @@
+name: Complete captured forward Gram contrasts
+run-name: Partial Gram contrast discrimination at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/partial-gram-contrast-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: partial-gram-contrast
+  cancel-in-progress: false
+
+jobs:
+  contrast:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out frozen scripts and existing bounded data only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/partial-gram-contrast.yml
+            /scripts/partial_gram_contrast.py
+            /scripts/probe_partial_gram_contrast.py
+            /scripts/audit_partial_gram_contrast.py
+            /scripts/research_log_capsule.py
+            /reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fixed-weight-vectors.npz
+            /reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fine8-sources-000.npz
+            /reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/report.json.gz
+
+      - name: Use pinned Python without numerical packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Produce complete first-run exact records
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 240
+          /usr/bin/time -v timeout 270s python scripts/probe_partial_gram_contrast.py \
+            --output results/partial-gram-contrast
+
+      - name: Independently verify direct outputs and five rejected faults
+        run: |
+          ulimit -v 524288
+          ulimit -t 240
+          /usr/bin/time -v timeout 270s python scripts/audit_partial_gram_contrast.py \
+            results/partial-gram-contrast
+
+      - name: Preserve complete records and first failures in the job log
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/partial_gram_contrast.py scripts/probe_partial_gram_contrast.py \
+            scripts/audit_partial_gram_contrast.py .github/workflows/partial-gram-contrast.yml \
+            scripts/research_log_capsule.py
+          if [[ -d results/partial-gram-contrast ]]; then
+            python scripts/research_log_capsule.py results/partial-gram-contrast
+          fi
