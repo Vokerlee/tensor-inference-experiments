@@ -1,0 +1,92 @@
+name: Native normalized FP8 source verification
+run-name: Normalized FP8 verification at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/normalized-fp8-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: normalized-fp8
+  cancel-in-progress: false
+
+jobs:
+  sources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      NORMALIZED_PROTOCOL_SHA: 951fe8b819f536b8cb792186b305c92b6777866d42c8a14e4435801a02297ed5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only frozen sources and retained inputs
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/normalized-fp8.yml
+            /data/whole-receiver-scope-20261215/
+            /reports/statistics/2026-12-15-whole-receiver-scope/evidence.zip
+            /scripts/normalized_fp8_sources.py
+            /scripts/probe_normalized_fp8.py
+            /scripts/audit_normalized_fp8.py
+            /scripts/check_normalized_fp8.py
+            /scripts/balanced_fp8_residuals.py
+            /scripts/audit_balanced_fp8.py
+            /scripts/whole_receiver_data.py
+            /scripts/whole_receiver_bounds.py
+            /scripts/audit_whole_receiver_scope.py
+            /scripts/research_log_capsule.py
+
+      - name: Use pinned standard-library Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Preserve every normalization trace and receiving output
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/probe_normalized_fp8.py \
+            --output results/normalized-fp8 --protocol-sha256 "$NORMALIZED_PROTOCOL_SHA"
+
+      - name: Independently verify native rounding and receiving losses
+        if: always()
+        run: |
+          ulimit -v 524288
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/audit_normalized_fp8.py \
+            --directory results/normalized-fp8 --protocol-sha256 "$NORMALIZED_PROTOCOL_SHA"
+
+      - name: Reject all eight frozen damage controls
+        run: |
+          ulimit -v 524288
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/check_normalized_fp8.py \
+            --directory results/normalized-fp8 --protocol-sha256 "$NORMALIZED_PROTOCOL_SHA"
+
+      - name: Preserve complete outputs in the original job log
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/normalized_fp8_sources.py scripts/probe_normalized_fp8.py \
+            scripts/audit_normalized_fp8.py scripts/check_normalized_fp8.py \
+            scripts/balanced_fp8_residuals.py scripts/audit_balanced_fp8.py \
+            scripts/whole_receiver_data.py scripts/whole_receiver_bounds.py \
+            scripts/audit_whole_receiver_scope.py scripts/research_log_capsule.py \
+            .github/workflows/normalized-fp8.yml
+          if [[ -d results/normalized-fp8 ]]; then
+            python scripts/research_log_capsule.py results/normalized-fp8
+          fi
