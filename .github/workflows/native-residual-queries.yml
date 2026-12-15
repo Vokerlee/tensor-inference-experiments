@@ -1,0 +1,93 @@
+name: Source-free native residual query capability
+run-name: Native residual query validation at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/native-residual-queries-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-residual-queries
+  cancel-in-progress: false
+
+jobs:
+  native-residual-queries:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only the frozen source dependencies
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/native-residual-queries.yml
+            /scripts/native_residual_queries.py
+            /scripts/probe_native_residual_queries.py
+            /scripts/audit_native_residual_queries.py
+            /scripts/scalar_witnesses.py
+            /scripts/safe_retargeting.py
+            /scripts/floating_observations.py
+            /scripts/audit_safe_retargeting.py
+            /scripts/audit_floating_observations.py
+            /scripts/research_log_capsule.py
+
+      - name: Use pinned Python with no additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Preserve the full first producer records
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 240
+          /usr/bin/time -v timeout 270s python scripts/probe_native_residual_queries.py \
+            --output results/native-residual-queries
+
+      - name: Independently audit source semantics and native closure
+        run: |
+          ulimit -v 524288
+          ulimit -t 240
+          /usr/bin/time -v timeout 270s python scripts/audit_native_residual_queries.py \
+            results/native-residual-queries
+
+      - name: Preserve complete records and first failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/native_residual_queries.py scripts/probe_native_residual_queries.py \
+            scripts/audit_native_residual_queries.py scripts/scalar_witnesses.py \
+            scripts/safe_retargeting.py scripts/floating_observations.py \
+            scripts/audit_safe_retargeting.py scripts/audit_floating_observations.py \
+            scripts/research_log_capsule.py .github/workflows/native-residual-queries.yml
+          if [[ -d results/native-residual-queries ]]; then
+            python - <<'PY'
+          import contextlib
+          import io
+          import json
+          from pathlib import Path
+          from research_log_capsule import emit
+
+          buffer = io.StringIO()
+          with contextlib.redirect_stdout(buffer):
+              emit(Path('results/native-residual-queries'))
+          result = buffer.getvalue()
+          print(result, end='')
+          metadata = json.loads(result.splitlines()[1])
+          assert metadata['bytes'] <= 2 * 1024**2, 'frozen compressed capsule limit'
+          PY
+          fi
