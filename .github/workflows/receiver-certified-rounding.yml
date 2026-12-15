@@ -1,0 +1,84 @@
+name: Receiver-certified finite rounding verification
+run-name: Finite rounding policy at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/receiver-certified-rounding-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: receiver-certified-rounding
+  cancel-in-progress: false
+
+jobs:
+  rounding:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      ROUNDING_PROTOCOL_SHA: 4867a67b903a2b1a00aaf878c6752b291ec32b2618d6c33ac3c859fb043d62d7
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the frozen rounding-policy sources
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/receiver-certified-rounding.yml
+            /data/receiver-certified-rounding-20261216/protocol.json
+            /scripts/receiver_certified_rounding.py
+            /scripts/probe_receiver_certified_rounding.py
+            /scripts/audit_receiver_certified_rounding.py
+            /scripts/check_receiver_certified_rounding.py
+            /scripts/research_log_capsule.py
+
+      - name: Use pinned standard-library Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Exercise the finite policy on native words and fixed receivers
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/probe_receiver_certified_rounding.py \
+            --output results/receiver-certified-rounding --protocol-sha256 "$ROUNDING_PROTOCOL_SHA"
+
+      - name: Independently verify every record and enumerate receiving outcomes
+        if: always()
+        run: |
+          ulimit -v 524288
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/audit_receiver_certified_rounding.py \
+            --directory results/receiver-certified-rounding --protocol-sha256 "$ROUNDING_PROTOCOL_SHA"
+
+      - name: Reject all eight scientific corruptions
+        run: |
+          ulimit -v 524288
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/check_receiver_certified_rounding.py \
+            --directory results/receiver-certified-rounding --protocol-sha256 "$ROUNDING_PROTOCOL_SHA"
+
+      - name: Preserve complete outputs in the original job log
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum data/receiver-certified-rounding-20261216/protocol.json \
+            scripts/receiver_certified_rounding.py scripts/probe_receiver_certified_rounding.py \
+            scripts/audit_receiver_certified_rounding.py scripts/check_receiver_certified_rounding.py \
+            .github/workflows/receiver-certified-rounding.yml scripts/research_log_capsule.py
+          if [[ -d results/receiver-certified-rounding ]]; then
+            python scripts/research_log_capsule.py results/receiver-certified-rounding
+          fi
