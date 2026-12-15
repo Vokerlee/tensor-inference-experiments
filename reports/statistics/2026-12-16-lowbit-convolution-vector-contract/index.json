@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "287b4df069bd17bef4f4c6ff590e3c390283ff2a",
+  "source_tag": "snapshot/lowbit-convolution-vector-contract-20261216",
+  "run": 49673624574,
+  "job": 153004049656,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": "data/lowbit-convolution-vector-contract-20261216/protocol.json",
+      "bytes": 1833,
+      "sha256": "75f8b1300bbc0dd12f6b8cf146bab185f6d88d43283ccc5c9e1a6a0f514f3ce9"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/audit_lowbit_convolution_vector_contract.py",
+      "bytes": 5128,
+      "sha256": "5ebe2a46b89473d6f4cf55b055ef721881f6caf4433792731f2d8a84e639e720"
+    },
+    {
+      "path": ".github/workflows/lowbit-convolution-vector-contract.yml",
+      "bytes": 2502,
+      "sha256": "e0af8059d2e550c7d4be04e0a1a725cd722626c5a9fcbf58fb4340ac0c688053"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence.zip",
+      "bytes": 4856,
+      "sha256": "911b827bb00ea87f4adde71339c9cb1d032f8d3a9ecaab0ac9e4cbf729748bdb",
+      "archive": "evidence.zip"
+    },
+    {
+      "path": "hosted.log",
+      "bytes": 53410,
+      "sha256": "9096152fc13c89db11948da68a0695e715af37f4d6c2d75b9a799bb24382fef0",
+      "archive": "hosted.log"
+    }
+  ],
+  "members": [
+    {
+      "path": "audit.json",
+      "bytes": 1039,
+      "sha256": "67faa478dc41337cb64794c161396b1163d366a1d581bb44388574706cd7efb4"
+    },
+    {
+      "path": "cases.jsonl",
+      "bytes": 37708,
+      "sha256": "e40bb0ff32c20f0be5e3b2d4b8cf71c6c1a9b65ff00f5c9db094b074174dcd22"
+    }
+  ],
+  "audit": {
+    "status": "complete",
+    "source": "287b4df069bd17bef4f4c6ff590e3c390283ff2a",
+    "protocol_sha256": "75f8b1300bbc0dd12f6b8cf146bab185f6d88d43283ccc5c9e1a6a0f514f3ce9",
+    "checked_cases": 72,
+    "reversals": {
+      "symmetric-int4": 27,
+      "e2m1": 15
+    },
+    "witness_sse": {
+      "symmetric-int4": {
+        "im2col": {
+          "pre": "1303625/2097152",
+          "threshold": "0",
+          "active": "1303625/2097152"
+        },
+        "winograd": {
+          "pre": "257225/2097152",
+          "threshold": "15625/131072",
+          "active": "257225/2097152"
+        }
+      },
+      "e2m1": {
+        "im2col": {
+          "pre": "439625/2097152",
+          "threshold": "0",
+          "active": "439625/2097152"
+        },
+        "winograd": {
+          "pre": "351625/2097152",
+          "threshold": "2025/131072",
+          "active": "351625/2097152"
+        }
+      }
+    },
+    "rejected_controls": [
+      "replace a transformed operand by source quantization",
+      "reuse the pre-ReLU error for the threshold case",
+      "perturb a result of the common-source control"
+    ]
+  }
+}
