@@ -1,0 +1,52 @@
+name: Universal rounding window menu verification
+run-name: Universal rounding windows at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/universal-window-menus-*
+
+permissions:
+    contents: read
+
+jobs:
+    window-menus:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/universal-window-menus.yml
+                      /data/universal-window-menus-20261216/protocol.json
+                      /scripts/universal_window_menus.py
+                      /scripts/audit_universal_window_menus.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Construct universal menus and forcing scopes
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/universal_window_menus.py --output results/universal-window-menus
+            - name: Check continuous-window coverage and minimum menu size
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_universal_window_menus.py --directory results/universal-window-menus
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum data/universal-window-menus-20261216/protocol.json
+                  sha256sum scripts/universal_window_menus.py scripts/audit_universal_window_menus.py
+                  sha256sum .github/workflows/universal-window-menus.yml scripts/research_log_capsule.py
+                  if [[ -d results/universal-window-menus ]]; then
+                      python scripts/research_log_capsule.py results/universal-window-menus
+                  fi
