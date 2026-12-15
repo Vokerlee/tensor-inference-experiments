@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "c571a87deeadeff5553353e90bc32adcfa4df076",
+  "source_tag": "snapshot/packed-source-applicability-20261215",
+  "run": 49628064629,
+  "job": 152841252581,
+  "attempt": 1,
+  "status": "completed/success",
+  "protocol_sha256": "37c50692f7b85a495e6795f32d4bd45ecbd4c49b7271494891981b34de5a6a2c",
+  "source_files": [
+    {
+      "path": "scripts/packed_source_precision.py",
+      "bytes": 6063,
+      "sha256": "cd46de34c3ffdb21c47388b213f85351b3f591d4a69421c38a304745b32922ad"
+    },
+    {
+      "path": "scripts/probe_packed_source_applicability.py",
+      "bytes": 8803,
+      "sha256": "fcdae402d78970160c5d2abec8659d86dda41e3b98fab78f282eef096aecfac9"
+    },
+    {
+      "path": "scripts/audit_packed_source_applicability.py",
+      "bytes": 15839,
+      "sha256": "7b9e408a74d4c8404bdb5b9f6e3cb682e288906b114ad2c4c3d90d305581488b"
+    },
+    {
+      "path": "scripts/check_packed_source_applicability.py",
+      "bytes": 2846,
+      "sha256": "04cce18a777492461c07925f484a31b96780c9344f74cc4ccfb71c2a4f7c5996"
+    },
+    {
+      "path": ".github/workflows/packed-source-applicability.yml",
+      "bytes": 3264,
+      "sha256": "5fe0f10cd37c916fddc6d0d168a70473bea0e823c7536b412527297bb99111b7"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "data/packed-source-applicability-20261215/protocol.json",
+      "bytes": 6968,
+      "sha256": "37c50692f7b85a495e6795f32d4bd45ecbd4c49b7271494891981b34de5a6a2c"
+    },
+    {
+      "path": "data/packed-source-applicability-20261215/inputs.zip",
+      "bytes": 725244,
+      "sha256": "0fbf9c0c0a1b0feaf0a6f82c182975f7c8c1778c1cc72e4c8c3cfd6ecd828336"
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence.zip",
+      "bytes": 2428429,
+      "sha256": "ce64fb0dd98e4492b33b1b3bdd09df60ef435b45f2bd66e1d47cc3c2d39a7837",
+      "archive": "evidence.zip"
+    },
+    {
+      "path": "hosted.log",
+      "bytes": 3372870,
+      "sha256": "31250e8a0e5b9b352de89b1c602438b7ff6cd0aede897ace570ab8be2e87770f",
+      "archive": "hosted.log"
+    }
+  ],
+  "capsule": {
+    "bytes": 2428429,
+    "sha256": "ce64fb0dd98e4492b33b1b3bdd09df60ef435b45f2bd66e1d47cc3c2d39a7837",
+    "members": 6
+  },
+  "members": [
+    "audit.json",
+    "controls.json",
+    "groups.bin",
+    "layouts.bin",
+    "probabilities.bin",
+    "report.json"
+  ],
+  "verification": {
+    "groups": 3840,
+    "coordinates": 983040,
+    "quads": 245760,
+    "all_fields_independently_recomputed": true,
+    "damage_controls": 8
+  },
+  "resources": {
+    "producer_wall_seconds": 4.085778093999977,
+    "producer_peak_rss_KiB": 32588,
+    "audit_wall_seconds": 22.309613607000017,
+    "audit_peak_rss_KiB": 37872,
+    "controls_wall_seconds": 21.27452661800004,
+    "controls_peak_rss_KiB": 59452
+  },
+  "scope": "Declared FP32/E4 source/probability model, not native Quack/GPU conformance, receiving error, neural quality, target timing/energy or established novelty"
+}
