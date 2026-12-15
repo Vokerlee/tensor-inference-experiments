@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "ce2f2d7c489fe5e90efb8101ea8ef559395e1d35",
+  "source_tag": "snapshot/scale-profile-moment-cuts-20261216",
+  "run": 49677420682,
+  "job": 153017409158,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": "data/scale-profile-moment-cuts-20261216/protocol.json",
+      "bytes": 3049,
+      "sha256": "8b047d6ec42bf6501aa0f538295b6807b564cbbdad1378cc99006cd644e4bc7c"
+    },
+    {
+      "path": "scripts/scale_profile_moment_cuts.py",
+      "bytes": 4997,
+      "sha256": "111203ff4bfa0f83a3c5e35b8626f5532df4262d79eb34de9ceeebc1fa96d4c2"
+    },
+    {
+      "path": "scripts/audit_scale_profile_moment_cuts.py",
+      "bytes": 9084,
+      "sha256": "a6e5668a9c2d131a237ce927bbbc5c7e141e3d094c039715c57a817b30fd821d"
+    },
+    {
+      "path": ".github/workflows/scale-profile-moment-cuts.yml",
+      "bytes": 2811,
+      "sha256": "bc5b233a40d1a8e6dae0d720af8efd821c88e3351e19df7c2ccd4f07877315e9"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-07-partial-state-storage/index.json",
+      "bytes": 3039,
+      "sha256": "d887b3897a4265ac710d3f4338dfcc5b69b5dd3200dce93897cea22e9656a323"
+    },
+    {
+      "path": "reports/statistics/2026-12-07-partial-state-storage/results/bounded-ltx-partial-storage-20261207/report.json.gz",
+      "bytes": 2021709,
+      "sha256": "43a47abbbb84f8521b572ecffd15731641e26bc17fad8c816c36f6bb716fbc98"
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence.zip",
+      "bytes": 1981,
+      "sha256": "bfb58d758f0d57f64166b53b468e7a757441ca58d69418518c264153d5a0d187",
+      "archive": "evidence.zip"
+    },
+    {
+      "path": "hosted.log",
+      "bytes": 52087,
+      "sha256": "99c80930217d5e7b54dd09dc1607df307c4dbb00ff195d21826181c34beeb5c4",
+      "archive": "hosted.log"
+    }
+  ],
+  "members": [
+    {
+      "path": "audit.json",
+      "bytes": 2378,
+      "sha256": "fec3b8f9cb109005f595d35d0aeb140d7fd3f14a7bf35f84a8773351636c4a71"
+    },
+    {
+      "path": "cases.json",
+      "bytes": 6654,
+      "sha256": "c02c8636db4d4623cad5726c97b7695a6bd72de05fb63336504ed110b8de2f41"
+    }
+  ],
+  "audit": {
+    "status": "complete",
+    "source": "ce2f2d7c489fe5e90efb8101ea8ef559395e1d35",
+    "protocol_sha256": "8b047d6ec42bf6501aa0f538295b6807b564cbbdad1378cc99006cd644e4bc7c",
+    "profiles": 8,
+    "moment_vertices": 19,
+    "candidate_offsets": 54,
+    "decisions": {
+      "ambiguous-power-of-two": "ambiguous",
+      "sparse-native-alphabet": "reject-all",
+      "refined-tail": "reject-all",
+      "refined-center": "accept-all",
+      "cap-outside-buckets": "accept-all",
+      "cap-in-discrete-gap": "ambiguous",
+      "two-sided-occupied": "accept-all",
+      "baseline-at-zero": "reject-all"
+    },
+    "collision": {
+      "center": {
+        "decoded": [
+          "2",
+          "4"
+        ],
+        "reference": [
+          "1",
+          "2"
+        ],
+        "error2": "0"
+      },
+      "endpoints": {
+        "decoded": [
+          "2",
+          "4"
+        ],
+        "reference": [
+          "2",
+          "1"
+        ],
+        "error2": "2/5"
+      }
+    },
+    "archived_workload": {
+      "archive_sha256": "43a47abbbb84f8521b572ecffd15731641e26bc17fad8c816c36f6bb716fbc98",
+      "calls": 12,
+      "prefix_record_columns": [
+        "output_panel_first",
+        "k_group",
+        "transferred_sse",
+        "local_storage_sse",
+        "twice_inner_product",
+        "stored_total_sse"
+      ],
+      "stored_partial_chain_fields": [
+        "integer",
+        "source_scaled",
+        "weight_scaled"
+      ],
+      "layouts": [
+        {
+          "k": 4096,
+          "layout": "exact-partials",
+          "metadata_bytes": 786432,
+          "max_m_rows": 186
+        },
+        {
+          "k": 4096,
+          "layout": "four-buckets",
+          "metadata_bytes": 262144,
+          "max_m_rows": 227
+        },
+        {
+          "k": 4096,
+          "layout": "eight-buckets",
+          "metadata_bytes": 524288,
+          "max_m_rows": 204
+        },
+        {
+          "k": 16384,
+          "layout": "exact-partials",
+          "metadata_bytes": 3145728,
+          "max_m_rows": 102
+        },
+        {
+          "k": 16384,
+          "layout": "four-buckets",
+          "metadata_bytes": 262144,
+          "max_m_rows": 227
+        },
+        {
+          "k": 16384,
+          "layout": "eight-buckets",
+          "metadata_bytes": 524288,
+          "max_m_rows": 204
+        }
+      ]
+    },
+    "rejected_controls": [
+      "use an unavailable native ratio for the lower envelope",
+      "discard a bucket moment",
+      "mark an ambiguous summary as universally accepted",
+      "alter an indistinguishable decoded vector"
+    ]
+  }
+}

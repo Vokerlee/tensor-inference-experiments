@@ -1,0 +1,298 @@
+scale-profile-moments	Set up job	﻿2026-12-15T23:48:58.5239130Z Current runner version: '2.338.2'
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5257365Z ##[group]Runner Image Provisioner
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5258004Z Hosted Compute Agent
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5258363Z Version: 20261111.635
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5258766Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5259250Z Build Date: 2026-11-11T01:49:01Z
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5259659Z Worker ID: {39e4d76c-b2ba-438d-a2f6-91d99a3678a9}
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5260140Z Region: westus2
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5260474Z Cloud: Azure
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5260854Z ##[endgroup]
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5261597Z ##[group]Operating System
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5261959Z Ubuntu
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5262346Z 24.04.5
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5262661Z LTS
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5262962Z ##[endgroup]
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5263617Z ##[group]Runner Image
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5263981Z Image: ubuntu-24.04
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5264392Z Version: 20261129.29.1
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5264995Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5266030Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5266581Z ##[endgroup]
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5267590Z ##[group]GITHUB_TOKEN Permissions
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5268846Z Contents: read
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5269240Z Metadata: read
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5269582Z ##[endgroup]
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5270855Z Secret source: Actions
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5271436Z Cache mode: write
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5271905Z Prepare workflow directory
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5509386Z Prepare all required actions
+scale-profile-moments	Set up job	2026-12-15T23:48:58.5552718Z Getting action download info
+scale-profile-moments	Set up job	2026-12-15T23:48:58.9856933Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+scale-profile-moments	Set up job	2026-12-15T23:48:59.1447908Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+scale-profile-moments	Set up job	2026-12-15T23:48:59.3424075Z Complete job name: scale-profile-moments
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-15T23:48:59.3932992Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3933683Z with:
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3933928Z   persist-credentials: false
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3934200Z   fetch-depth: 1
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3934453Z   sparse-checkout-cone-mode: false
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3935882Z   sparse-checkout: /.github/workflows/scale-profile-moment-cuts.yml
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/scale-profile-moment-cuts-20261216/protocol.json
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/scale_profile_moment_cuts.py
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_scale_profile_moment_cuts.py
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/research_log_capsule.py
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-07-partial-state-storage/index.json
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-07-partial-state-storage/results/bounded-ltx-partial-storage-20261207/report.json.gz
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3937387Z   repository: Vokerlee/tensor-inference-experiments
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3939354Z   token: ***
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3939583Z   ssh-strict: true
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3939818Z   ssh-user: git
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3940043Z   clean: true
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3940285Z   fetch-tags: false
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3940547Z   show-progress: true
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3940787Z   lfs: false
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3941009Z   submodules: false
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3941251Z   set-safe-directory: true
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3941526Z   allow-unsafe-pr-checkout: false
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3941871Z env:
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3942103Z   PYTHONDONTWRITEBYTECODE: 1
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.3942366Z ##[endgroup]
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6288543Z Syncing repository: Vokerlee/tensor-inference-experiments
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6289704Z ##[group]Getting Git version info
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6290189Z Working directory is '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6291157Z [command]/usr/bin/git version
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6363299Z git version 2.56.1
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6380464Z ##[endgroup]
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6391963Z Temporarily overriding HOME='/home/runner/work/_temp/1b8b61e3-136f-48d5-bbf6-242ecc3af5aa' before making global git config changes
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6393523Z Adding repository directory to the temporary git global config as a safe directory
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6396365Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6442712Z Deleting the contents of '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6447562Z ##[group]Determining repository object format
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6449035Z ##[endgroup]
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6449715Z ##[group]Initializing the repository
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6453645Z [command]/usr/bin/git init /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6531121Z hint: Using 'master' as the name for the initial branch. This default branch name
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6535019Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6540253Z hint: to use in all of your new repositories, which will suppress this warning,
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6540965Z hint: call:
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6541287Z hint:
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6541713Z hint: 	git config --global init.defaultBranch <name>
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6542241Z hint:
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6542706Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6543589Z hint: 'development'. The just-created branch can be renamed via this command:
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6544196Z hint:
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6544525Z hint: 	git branch -m <name>
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6544952Z hint:
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6545457Z hint: Disable this message with "git config set advice.defaultBranchName false"
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6546534Z Initialized empty Git repository in /home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6548468Z [command]/usr/bin/git remote add origin https://github.com/Vokerlee/tensor-inference-experiments
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6598791Z ##[endgroup]
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6599817Z ##[group]Disabling automatic garbage collection
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6600923Z [command]/usr/bin/git config --local gc.auto 0
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6631625Z ##[endgroup]
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6632716Z ##[group]Setting up auth
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6633466Z Removing SSH command configuration
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6637522Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6674845Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6975283Z Removing HTTP extra header
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.6982156Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.7025177Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.7211350Z Removing includeIf entries pointing to credentials config files
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.7217002Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.7255399Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.7464331Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-e72cba4f-a15b-4cb3-bd4a-7918e876855c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.7506815Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-e72cba4f-a15b-4cb3-bd4a-7918e876855c.config
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.7542962Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e72cba4f-a15b-4cb3-bd4a-7918e876855c.config
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.7579203Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e72cba4f-a15b-4cb3-bd4a-7918e876855c.config
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.7619216Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e72cba4f-a15b-4cb3-bd4a-7918e876855c.config
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.7653116Z ##[endgroup]
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.7653684Z ##[group]Fetching the repository
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:48:59.7659189Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +ce2f2d7c489fe5e90efb8101ea8ef559395e1d35:refs/remotes/origin/ci/scale-profile-moment-cuts-20261216
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.0837436Z From https://github.com/Vokerlee/tensor-inference-experiments
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.0838518Z  * [new ref]         ce2f2d7c489fe5e90efb8101ea8ef559395e1d35 -> origin/ci/scale-profile-moment-cuts-20261216
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.0847496Z [command]/usr/bin/git branch --list --remote origin/ci/scale-profile-moment-cuts-20261216
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.0884710Z   origin/ci/scale-profile-moment-cuts-20261216
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.0891283Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/scale-profile-moment-cuts-20261216
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.0919470Z ce2f2d7c489fe5e90efb8101ea8ef559395e1d35
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.0923060Z ##[endgroup]
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.0923670Z ##[group]Determining the checkout info
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.0924435Z ##[endgroup]
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.0924822Z ##[group]Setting up sparse checkout
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.0927087Z [command]/usr/bin/git config core.sparseCheckout true
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.0963034Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.0990516Z .git/info/sparse-checkout
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.0996417Z ##[endgroup]
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.0997012Z ##[group]Checking out the ref
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.0999184Z [command]/usr/bin/git checkout --progress --force -B ci/scale-profile-moment-cuts-20261216 refs/remotes/origin/ci/scale-profile-moment-cuts-20261216
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.5676995Z Switched to a new branch 'ci/scale-profile-moment-cuts-20261216'
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.5682565Z branch 'ci/scale-profile-moment-cuts-20261216' set up to track 'origin/ci/scale-profile-moment-cuts-20261216'.
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.5690079Z ##[endgroup]
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.5735438Z [command]/usr/bin/git log -1 --format=%H
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.5764748Z ce2f2d7c489fe5e90efb8101ea8ef559395e1d35
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.5773368Z ##[group]Removing auth
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.5773945Z Removing SSH command configuration
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.5777784Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.5814774Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8046958Z Removing HTTP extra header
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8049862Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8085583Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8305221Z Removing includeIf entries pointing to credentials config files
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8308405Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8341848Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8342773Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8343566Z includeif.gitdir:/github/workspace/.git.path
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8344025Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8349677Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8377409Z /home/runner/work/_temp/git-credentials-e72cba4f-a15b-4cb3-bd4a-7918e876855c.config
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8385521Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-e72cba4f-a15b-4cb3-bd4a-7918e876855c.config
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8421365Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8449733Z /home/runner/work/_temp/git-credentials-e72cba4f-a15b-4cb3-bd4a-7918e876855c.config
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8456473Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e72cba4f-a15b-4cb3-bd4a-7918e876855c.config
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8497667Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8525796Z /github/runner_temp/git-credentials-e72cba4f-a15b-4cb3-bd4a-7918e876855c.config
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8530143Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e72cba4f-a15b-4cb3-bd4a-7918e876855c.config
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8565329Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8591156Z /github/runner_temp/git-credentials-e72cba4f-a15b-4cb3-bd4a-7918e876855c.config
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8597024Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e72cba4f-a15b-4cb3-bd4a-7918e876855c.config
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8631123Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8843021Z Removing credentials config '/home/runner/work/_temp/git-credentials-e72cba4f-a15b-4cb3-bd4a-7918e876855c.config'
+scale-profile-moments	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:00.8849872Z ##[endgroup]
+scale-profile-moments	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-15T23:49:00.9038171Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+scale-profile-moments	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:49:00.9038522Z with:
+scale-profile-moments	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:49:00.9038750Z   python-version: 3.12.16
+scale-profile-moments	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:49:00.9038992Z   check-latest: false
+scale-profile-moments	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:49:00.9040428Z   token: ***
+scale-profile-moments	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:49:00.9040656Z   update-environment: true
+scale-profile-moments	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:49:00.9040908Z   allow-prereleases: false
+scale-profile-moments	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:49:00.9041153Z   freethreaded: false
+scale-profile-moments	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:49:00.9041383Z env:
+scale-profile-moments	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:49:00.9041605Z   PYTHONDONTWRITEBYTECODE: 1
+scale-profile-moments	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:49:00.9041848Z ##[endgroup]
+scale-profile-moments	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:49:00.9903768Z ##[group]Installed versions
+scale-profile-moments	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:49:00.9929376Z Successfully set up CPython (3.12.16)
+scale-profile-moments	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:49:00.9930263Z ##[endgroup]
+scale-profile-moments	Produce moment envelopes and retained-state ledger	﻿2026-12-15T23:49:01.0077393Z ##[group]Run ulimit -v 524288
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.0077790Z [36;1mulimit -v 524288[0m
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.0078048Z [36;1mulimit -t 150[0m
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.0078517Z [36;1m/usr/bin/time -v timeout 180s python scripts/scale_profile_moment_cuts.py --output results/scale-profile-moment-cuts[0m
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.0129084Z shell: /usr/bin/bash -e {0}
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.0129616Z env:
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.0130010Z   PYTHONDONTWRITEBYTECODE: 1
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.0130446Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.0131096Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.0131563Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.0132034Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.0132394Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.0132828Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.0133584Z ##[endgroup]
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1708650Z 	Command being timed: "timeout 180s python scripts/scale_profile_moment_cuts.py --output results/scale-profile-moment-cuts"
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1709566Z 	User time (seconds): 0.09
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1709969Z 	System time (seconds): 0.02
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1710376Z 	Percent of CPU this job got: 79%
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1710764Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.14
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1711084Z 	Average shared text size (kbytes): 0
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1711382Z 	Average unshared data size (kbytes): 0
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1711717Z 	Average stack size (kbytes): 0
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1711991Z 	Average total size (kbytes): 0
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1712281Z 	Maximum resident set size (kbytes): 44184
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1712585Z 	Average resident set size (kbytes): 0
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1712882Z 	Major (requiring I/O) page faults: 66
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1713334Z 	Minor (reclaiming a frame) page faults: 14821
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1713882Z 	Voluntary context switches: 163
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1714310Z 	Involuntary context switches: 1
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1714684Z 	Swaps: 0
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1715021Z 	File system inputs: 20584
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1715403Z 	File system outputs: 16
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1715746Z 	Socket messages sent: 0
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1716008Z 	Socket messages received: 0
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1716270Z 	Signals delivered: 0
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1716522Z 	Page size (bytes): 4096
+scale-profile-moments	Produce moment envelopes and retained-state ledger	2026-12-15T23:49:01.1716766Z 	Exit status: 0
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	﻿2026-12-15T23:49:01.1748433Z ##[group]Run ulimit -v 524288
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.1748767Z [36;1mulimit -v 524288[0m
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.1749021Z [36;1mulimit -t 150[0m
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.1749454Z [36;1m/usr/bin/time -v timeout 180s python scripts/audit_scale_profile_moment_cuts.py --directory results/scale-profile-moment-cuts[0m
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.1784174Z shell: /usr/bin/bash -e {0}
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.1784444Z env:
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.1784693Z   PYTHONDONTWRITEBYTECODE: 1
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.1784995Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.1785359Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.1785719Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.1786060Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.1786400Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.1786750Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.1787075Z ##[endgroup]
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3079290Z {"status": "complete", "source": "ce2f2d7c489fe5e90efb8101ea8ef559395e1d35", "protocol_sha256": "8b047d6ec42bf6501aa0f538295b6807b564cbbdad1378cc99006cd644e4bc7c", "profiles": 8, "moment_vertices": 19, "candidate_offsets": 54, "decisions": {"ambiguous-power-of-two": "ambiguous", "sparse-native-alphabet": "reject-all", "refined-tail": "reject-all", "refined-center": "accept-all", "cap-outside-buckets": "accept-all", "cap-in-discrete-gap": "ambiguous", "two-sided-occupied": "accept-all", "baseline-at-zero": "reject-all"}, "collision": {"center": {"decoded": ["2", "4"], "reference": ["1", "2"], "error2": "0"}, "endpoints": {"decoded": ["2", "4"], "reference": ["2", "1"], "error2": "2/5"}}, "archived_workload": {"archive_sha256": "43a47abbbb84f8521b572ecffd15731641e26bc17fad8c816c36f6bb716fbc98", "calls": 12, "prefix_record_columns": ["output_panel_first", "k_group", "transferred_sse", "local_storage_sse", "twice_inner_product", "stored_total_sse"], "stored_partial_chain_fields": ["integer", "source_scaled", "weight_scaled"], "layouts": [{"k": 4096, "layout": "exact-partials", "metadata_bytes": 786432, "max_m_rows": 186}, {"k": 4096, "layout": "four-buckets", "metadata_bytes": 262144, "max_m_rows": 227}, {"k": 4096, "layout": "eight-buckets", "metadata_bytes": 524288, "max_m_rows": 204}, {"k": 16384, "layout": "exact-partials", "metadata_bytes": 3145728, "max_m_rows": 102}, {"k": 16384, "layout": "four-buckets", "metadata_bytes": 262144, "max_m_rows": 227}, {"k": 16384, "layout": "eight-buckets", "metadata_bytes": 524288, "max_m_rows": 204}]}, "rejected_controls": ["use an unavailable native ratio for the lower envelope", "discard a bucket moment", "mark an ambiguous summary as universally accepted", "alter an indistinguishable decoded vector"]}
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3141931Z 	Command being timed: "timeout 180s python scripts/audit_scale_profile_moment_cuts.py --directory results/scale-profile-moment-cuts"
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3142833Z 	User time (seconds): 0.10
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3143373Z 	System time (seconds): 0.02
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3143795Z 	Percent of CPU this job got: 98%
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3144280Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.12
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3144612Z 	Average shared text size (kbytes): 0
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3144901Z 	Average unshared data size (kbytes): 0
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3145258Z 	Average stack size (kbytes): 0
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3145534Z 	Average total size (kbytes): 0
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3145898Z 	Maximum resident set size (kbytes): 56552
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3146197Z 	Average resident set size (kbytes): 0
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3146491Z 	Major (requiring I/O) page faults: 3
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3146883Z 	Minor (reclaiming a frame) page faults: 15250
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3147211Z 	Voluntary context switches: 19
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3147654Z 	Involuntary context switches: 0
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3148036Z 	Swaps: 0
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3148393Z 	File system inputs: 1112
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3148785Z 	File system outputs: 8
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3149255Z 	Socket messages sent: 0
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3149523Z 	Socket messages received: 0
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3149785Z 	Signals delivered: 0
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3150036Z 	Page size (bytes): 4096
+scale-profile-moments	Verify the envelopes and indistinguishable profiles	2026-12-15T23:49:01.3150281Z 	Exit status: 0
+scale-profile-moments	Preserve complete evidence in the job log	﻿2026-12-15T23:49:01.3180863Z ##[group]Run git rev-parse HEAD
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3181162Z [36;1mgit rev-parse HEAD[0m
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3181467Z [36;1msha256sum data/scale-profile-moment-cuts-20261216/protocol.json[0m
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3181905Z [36;1msha256sum scripts/scale_profile_moment_cuts.py scripts/audit_scale_profile_moment_cuts.py[0m
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3182439Z [36;1msha256sum .github/workflows/scale-profile-moment-cuts.yml scripts/research_log_capsule.py[0m
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3182880Z [36;1msha256sum reports/statistics/2026-12-07-partial-state-storage/index.json[0m
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3183721Z [36;1msha256sum reports/statistics/2026-12-07-partial-state-storage/results/bounded-ltx-partial-storage-20261207/report.json.gz[0m
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3184363Z [36;1mif [[ -d results/scale-profile-moment-cuts ]]; then[0m
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3184736Z [36;1m    python scripts/research_log_capsule.py results/scale-profile-moment-cuts[0m
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3185063Z [36;1mfi[0m
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3220170Z shell: /usr/bin/bash -e {0}
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3220441Z env:
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3220665Z   PYTHONDONTWRITEBYTECODE: 1
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3220950Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3221297Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3221639Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3221959Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3222275Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3222599Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3222884Z ##[endgroup]
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3282509Z ce2f2d7c489fe5e90efb8101ea8ef559395e1d35
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3298388Z 8b047d6ec42bf6501aa0f538295b6807b564cbbdad1378cc99006cd644e4bc7c  data/scale-profile-moment-cuts-20261216/protocol.json
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3309343Z 111203ff4bfa0f83a3c5e35b8626f5532df4262d79eb34de9ceeebc1fa96d4c2  scripts/scale_profile_moment_cuts.py
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3310055Z a6e5668a9c2d131a237ce927bbbc5c7e141e3d094c039715c57a817b30fd821d  scripts/audit_scale_profile_moment_cuts.py
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3320659Z bc5b233a40d1a8e6dae0d720af8efd821c88e3351e19df7c2ccd4f07877315e9  .github/workflows/scale-profile-moment-cuts.yml
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3321344Z b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a  scripts/research_log_capsule.py
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3331652Z d887b3897a4265ac710d3f4338dfcc5b69b5dd3200dce93897cea22e9656a323  reports/statistics/2026-12-07-partial-state-storage/index.json
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3352899Z 43a47abbbb84f8521b572ecffd15731641e26bc17fad8c816c36f6bb716fbc98  reports/statistics/2026-12-07-partial-state-storage/results/bounded-ltx-partial-storage-20261207/report.json.gz
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3607837Z BEGIN_RESEARCH_CAPSULE
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3608432Z {"bytes": 1981, "sha256": "bfb58d758f0d57f64166b53b468e7a757441ca58d69418518c264153d5a0d187", "members": 2}
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3616568Z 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
+scale-profile-moments	Preserve complete evidence in the job log	2026-12-15T23:49:01.3624519Z END_RESEARCH_CAPSULE
+scale-profile-moments	Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-15T23:49:01.3717235Z Post job cleanup.
+scale-profile-moments	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-15T23:49:01.4650595Z Post job cleanup.
+scale-profile-moments	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:01.5248969Z [command]/usr/bin/git version
+scale-profile-moments	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:01.5274471Z git version 2.56.1
+scale-profile-moments	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:01.5310529Z Temporarily overriding HOME='/home/runner/work/_temp/12f22d8c-6b83-4d90-8a3c-d1dcb11beb5b' before making global git config changes
+scale-profile-moments	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:01.5311890Z Adding repository directory to the temporary git global config as a safe directory
+scale-profile-moments	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:01.5314442Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+scale-profile-moments	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:01.5354640Z Removing SSH command configuration
+scale-profile-moments	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:01.5355274Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+scale-profile-moments	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:01.5384134Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+scale-profile-moments	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:01.5661439Z Removing HTTP extra header
+scale-profile-moments	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:01.5666724Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+scale-profile-moments	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:01.5701653Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+scale-profile-moments	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:01.5964237Z Removing includeIf entries pointing to credentials config files
+scale-profile-moments	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:01.5964865Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+scale-profile-moments	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:49:01.6002356Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+scale-profile-moments	Complete job	﻿2026-12-15T23:49:01.6359413Z Cleaning up orphan processes
