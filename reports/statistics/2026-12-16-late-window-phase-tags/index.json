@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "b512bb1c961aa5c5e21348c9fe5f6b5845b4d6bc",
+  "source_tag": "snapshot/late-window-phase-tags-integer-20261216",
+  "run": 49669996878,
+  "job": 152991251156,
+  "attempt": 1,
+  "status": "completed/success",
+  "first_run": 49669483228,
+  "first_source": "b7b9eb209345ba4fa1f174e37eb10ea1ae000860",
+  "first_job": 152989441777,
+  "first_run_outcome": "Candidate used the continuous window grouping. Independent enumeration found a smaller exact carrier on the frozen integer lattice.",
+  "source_files": [
+    {
+      "path": "data/late-window-phase-tags-20261216/protocol.json",
+      "bytes": 1822,
+      "sha256": "39b026eac6a6ce166ff91282e98f5b912d707d5747f11b241eae0af1ccda9ee9"
+    },
+    {
+      "path": "scripts/late_window_phase_tags.py",
+      "bytes": 3185,
+      "sha256": "7f0fe53d60b7bc8d4d4ca60211b976e8a2b4f3432382d0976fa01b417bb7b46c"
+    },
+    {
+      "path": "scripts/audit_late_window_phase_tags.py",
+      "bytes": 6405,
+      "sha256": "28e089b8cd7cd4116955eb30acdaaaca296075b79a8f1db6ce079db11ed20a60"
+    },
+    {
+      "path": ".github/workflows/late-window-phase-tags.yml",
+      "bytes": 2261,
+      "sha256": "462f0e7ea779705c9e36285703d9f4b6fa31cad7fe4079612640e77fa317513c"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence.zip",
+      "bytes": 4911,
+      "sha256": "61d695ab77ff8c1dc112719260853c7ebc6da998a47b83c7d9e78d1cf1aaed18",
+      "archive": "evidence.zip"
+    },
+    {
+      "path": "hosted.log",
+      "bytes": 49403,
+      "sha256": "ec3a23d55ada44e1290dd6fcf25bbf357ec4a6236ee21ae9c8afd02f976d4188",
+      "archive": "hosted.log"
+    },
+    {
+      "path": "first-run.log",
+      "bytes": 49377,
+      "sha256": "c171953e4fc5be4a8d9b796a9bdd4bc1605cfaef1ae9052dfa1474816fcd588a",
+      "archive": "first-run.log"
+    }
+  ],
+  "members": [
+    {
+      "path": "audit.json",
+      "bytes": 696,
+      "sha256": "04acb73f42befe9b18e071e5256528c14cb45765a79c51b9d4fe3c1ce4d49094"
+    },
+    {
+      "path": "cases.jsonl",
+      "bytes": 162746,
+      "sha256": "bc7a269714ffecdeae8faf6d1ab6801f7e2c7c283a766a20c6a326a4f0b934e4"
+    }
+  ],
+  "audit": {
+    "status": "complete",
+    "protocol_sha256": "39b026eac6a6ce166ff91282e98f5b912d707d5747f11b241eae0af1ccda9ee9",
+    "source": "b512bb1c961aa5c5e21348c9fe5f6b5845b4d6bc",
+    "cases": 250,
+    "legal_queries": 311234,
+    "native_words": 80,
+    "witnesses": [
+      {
+        "gap": 256,
+        "budget": 160,
+        "crossing_tags": 3,
+        "full_tags": 4
+      },
+      {
+        "gap": 256,
+        "budget": 240,
+        "crossing_tags": 16,
+        "full_tags": 16
+      },
+      {
+        "gap": 64,
+        "budget": 160,
+        "crossing_tags": 2,
+        "full_tags": 2
+      }
+    ],
+    "rejected_corruptions": [
+      "coalesce conflicting phases",
+      "flip exact-mode upper choice",
+      "flip crossing-boundary choice"
+    ]
+  }
+}
