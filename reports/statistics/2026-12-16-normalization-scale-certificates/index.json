@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "06cd4c35be3dc2ab43813764737b71227d50088d",
+  "source_tag": "snapshot/normalization-scale-certificates-20261216",
+  "run": 49676030545,
+  "job": 153012539444,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": "data/normalization-scale-certificates-20261216/protocol.json",
+      "bytes": 3326,
+      "sha256": "0a68ddfa785cc56517f6d83bf70e0e211b4e323c6b9c58cefb0a540d5b915619"
+    },
+    {
+      "path": "scripts/normalization_scale_certificates.py",
+      "bytes": 3193,
+      "sha256": "7219982493dfc8cfa0fd7f3f9ca888901ce7da840b9394c04b721086c0d03e42"
+    },
+    {
+      "path": "scripts/audit_normalization_scale_certificates.py",
+      "bytes": 6340,
+      "sha256": "452fbdf2583b097b6ac88de444e84dcbda2ac16e712d94a179be1cbafe6cc39a"
+    },
+    {
+      "path": ".github/workflows/normalization-scale-certificates.yml",
+      "bytes": 2480,
+      "sha256": "d6b718a68196c8ff41b9a381bc7eaaf779aef6b53e8276fdb42de4d66d25d347"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence.zip",
+      "bytes": 1149,
+      "sha256": "8e94caef63a985155aa13e59bc02f5fcd86b475b3830a0c5ca950356cf84cb46",
+      "archive": "evidence.zip"
+    },
+    {
+      "path": "hosted.log",
+      "bytes": 52085,
+      "sha256": "e6237079e2e0aabbb0193b962a999f411bca604ce3930b3699527813243a8c86",
+      "archive": "hosted.log"
+    }
+  ],
+  "members": [
+    {
+      "path": "audit.json",
+      "bytes": 828,
+      "sha256": "04a81b718dfb32db12130609a1b5ef9e1f391113f3fce3e388357941010eea3e"
+    },
+    {
+      "path": "cases.json",
+      "bytes": 3181,
+      "sha256": "576d12aedf510fe217ac053d3c4b8336e54726ebe47d8295d352e386435561e2"
+    }
+  ],
+  "audit": {
+    "status": "complete",
+    "source": "06cd4c35be3dc2ab43813764737b71227d50088d",
+    "protocol_sha256": "0a68ddfa785cc56517f6d83bf70e0e211b4e323c6b9c58cefb0a540d5b915619",
+    "geometry_cases": 11,
+    "scale_fit_cases": 8,
+    "regions": [
+      "diameter",
+      "inside-decoded",
+      "inside-reference-center",
+      "sphere-intersection",
+      "tangent"
+    ],
+    "accepts": [
+      "common-power-of-two",
+      "common-e4m3-ratio",
+      "coincident-ratios",
+      "clamp-limited-gain",
+      "flat-minimum"
+    ],
+    "unit_gain_accepts": [
+      "common-e4m3-ratio",
+      "coincident-ratios",
+      "clamp-limited-gain",
+      "flat-minimum"
+    ],
+    "rejected_controls": [
+      "shrink a sharp normalization bound",
+      "ignore the gain interval in a bound",
+      "use unweighted rather than ratio-weighted fitting",
+      "omit the tangent-domain gain cap"
+    ]
+  }
+}
