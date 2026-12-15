@@ -1,0 +1,92 @@
+name: Exact code-space repair and boundary-limited work
+run-name: Code-space repair validation at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/code-space-repair-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: code-space-repair
+  cancel-in-progress: false
+
+jobs:
+  code-space-repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the frozen source dependencies only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/code-space-repair.yml
+            /scripts/code_space_repair.py
+            /scripts/probe_code_space_repair.py
+            /scripts/audit_code_space_repair.py
+            /scripts/safe_retargeting.py
+            /scripts/floating_observations.py
+            /scripts/audit_safe_retargeting.py
+            /scripts/audit_floating_observations.py
+            /scripts/research_log_capsule.py
+
+      - name: Use pinned Python with no additional packages
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Preserve complete first-run Fraction records
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 240
+          /usr/bin/time -v timeout 270s python scripts/probe_code_space_repair.py \
+            --output results/code-space-repair
+
+      - name: Independently audit the integer reference and complete cost records
+        run: |
+          ulimit -v 524288
+          ulimit -t 240
+          /usr/bin/time -v timeout 270s python scripts/audit_code_space_repair.py \
+            results/code-space-repair
+
+      - name: Preserve full evidence and first failures without artifacts
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/code_space_repair.py scripts/probe_code_space_repair.py \
+            scripts/audit_code_space_repair.py .github/workflows/code-space-repair.yml \
+            scripts/safe_retargeting.py scripts/floating_observations.py \
+            scripts/audit_safe_retargeting.py scripts/audit_floating_observations.py \
+            scripts/research_log_capsule.py
+          if [[ -d results/code-space-repair ]]; then
+            python - <<'PY'
+          import contextlib
+          import io
+          import json
+          from pathlib import Path
+          from research_log_capsule import emit
+
+          buffer = io.StringIO()
+          with contextlib.redirect_stdout(buffer):
+              emit(Path('results/code-space-repair'))
+          result = buffer.getvalue()
+          print(result, end='')
+          metadata = json.loads(result.splitlines()[1])
+          assert metadata['bytes'] <= 2 * 1024**2, 'frozen compressed capsule limit'
+          PY
+          fi
