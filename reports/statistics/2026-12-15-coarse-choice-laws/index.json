@@ -1,0 +1,178 @@
+{
+  "scope": "Complete first hosted coarse-choice gate; local transport hashes and verbatim recorded fields only, no numerical replay",
+  "run": {
+    "id": 49580391819,
+    "job_id": 152669863638,
+    "attempt": 1,
+    "url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49580391819",
+    "head": "790cdc8eb5b31c5858f50517be62f014db483d49",
+    "conclusion": "success"
+  },
+  "capsule": {
+    "bytes": 202596,
+    "sha256": "c57e75d3d9acafca1eaa337f889d4cb31adb5aac9d810faba0e6a70468a1f06a",
+    "members": 6
+  },
+  "members": [
+    {
+      "path": "audit.json",
+      "bytes": 351,
+      "compressed_bytes": 229,
+      "crc32": "d92d0020"
+    },
+    {
+      "path": "cases.json",
+      "bytes": 203767,
+      "compressed_bytes": 16765,
+      "crc32": "106a77b8"
+    },
+    {
+      "path": "controls.json",
+      "bytes": 1504,
+      "compressed_bytes": 606,
+      "crc32": "c734360d"
+    },
+    {
+      "path": "metadata.json",
+      "bytes": 1282,
+      "compressed_bytes": 742,
+      "crc32": "6edefcae"
+    },
+    {
+      "path": "profiles.jsonl",
+      "bytes": 1414429,
+      "compressed_bytes": 183405,
+      "crc32": "e7ace522"
+    },
+    {
+      "path": "report.json",
+      "bytes": 323,
+      "compressed_bytes": 229,
+      "crc32": "862fc8e7"
+    }
+  ],
+  "report": {
+    "counts": {
+      "cases": 964,
+      "class_mismatches": 0,
+      "predicted_cases": 954,
+      "safe": 536,
+      "source_profiles": 39860,
+      "unsafe": 428,
+      "unsupported_cases": 10
+    },
+    "format": "coarse-choice-law-v1",
+    "native_energy_or_task_gain": false,
+    "numerical_execution": "hosted",
+    "scope": "exact rank-one receiving error; not device timing or energy",
+    "status": "PASS"
+  },
+  "audit": {
+    "candidate_imports": false,
+    "counts": {
+      "cases": 964,
+      "class_mismatches": 0,
+      "predicted_cases": 954,
+      "safe": 536,
+      "source_profiles": 39860,
+      "unsafe": 428,
+      "unsupported_cases": 10
+    },
+    "finite_oracle": "Cartesian scalar(source,code) pairs and direct products",
+    "status": "PASS",
+    "unbounded_oracle": "exact modular image-lattice distance, no code window"
+  },
+  "damage_controls": [
+    {
+      "fault": "missing-case",
+      "reason": "case coverage",
+      "rejected": true,
+      "target": "last complete case"
+    },
+    {
+      "fault": "changed-domain",
+      "reason": "case identity 0",
+      "rejected": true,
+      "target": "cases[0].mode"
+    },
+    {
+      "fault": "missing-source",
+      "reason": "source ordering/coverage 0/(0,)",
+      "rejected": true,
+      "target": "first source profile"
+    },
+    {
+      "fault": "wrong-fine-error",
+      "reason": "fine error 0/(0,)",
+      "rejected": true,
+      "target": "profiles[0].fine_doubled"
+    },
+    {
+      "fault": "illegal-coarse-code",
+      "reason": "illegal coarse code",
+      "rejected": true,
+      "target": "profiles[0].coarse_argmin[0]"
+    },
+    {
+      "fault": "wrong-coarse-error",
+      "reason": "coarse error 0/(0,)",
+      "rejected": true,
+      "target": "profiles[0].coarse_doubled"
+    },
+    {
+      "fault": "flipped-prediction",
+      "reason": "proposed classification 0",
+      "rejected": true,
+      "target": "cases[0].predicted_safe"
+    },
+    {
+      "fault": "clipped-unbounded-witness",
+      "reason": "unbounded image-lattice optimum 139/(1, 1)",
+      "rejected": true,
+      "target": "BOUND (3,1)/(1,1) legal but suboptimal all-zero coarse witness"
+    }
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/coarse-choice-laws.yml",
+      "sha256": "7ba8154e477b08735e9609645c03424a8fb39fbe211793349313043a196d3dea"
+    },
+    {
+      "path": "scripts/audit_coarse_choice_laws.py",
+      "sha256": "c2418fdb457bcb993733283cc3161cf44c45219823e29b3d0938aae22c2ee96b"
+    },
+    {
+      "path": "scripts/check_coarse_choice_laws.py",
+      "sha256": "9a4ce335ea57915592077da8678c7cff0515120b2da1e85424658bfdeb8ac8b2"
+    },
+    {
+      "path": "scripts/coarse_choice_laws.py",
+      "sha256": "07a87a6acc92f3748974ac084dda2159f06488035c35ab3a749dcd229d359113"
+    },
+    {
+      "path": "scripts/coarse_choice_oracles.py",
+      "sha256": "3dd211f064b3f312b7aa19d681b3f1c9cdc0b974292ee1578acd568e2dcc2456"
+    },
+    {
+      "path": "scripts/probe_coarse_choice_laws.py",
+      "sha256": "52d1fb5082010b5bb6012c1addbb4af6a6408f6e02a4f8093db4bebc795fcc0c"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "protocol_sha256": "7adb1992d8127be49e7b7d3e57e7426e42f6e5f899a0cdcc3026f209a4638904",
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "archive_bytes": 202596,
+      "archive_sha256": "c57e75d3d9acafca1eaa337f889d4cb31adb5aac9d810faba0e6a70468a1f06a"
+    },
+    {
+      "archive": "hosted.log",
+      "archive_bytes": 327189,
+      "archive_sha256": "5162c5afa90cebb8f9e0298d9a97c71fb74ce512ff78926341dd09dacbb80a58"
+    }
+  ]
+}
