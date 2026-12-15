@@ -1,0 +1,86 @@
+name: Complete receiver scope and exact spectral enclosures
+run-name: Whole receiver scope at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - ci/whole-receiver-scope-validation-*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: whole-receiver-scope
+  cancel-in-progress: false
+
+jobs:
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: scripts
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      RECEIVER_PROTOCOL_SHA: b9276f6a5220e1fb8d84bbb9a2dd658676dfd758b665c99e3ee1e1752f0d1b18
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out only frozen sources and the selected receiver
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/whole-receiver-scope.yml
+            /data/whole-receiver-scope-20261215/
+            /scripts/whole_receiver_data.py
+            /scripts/whole_receiver_bounds.py
+            /scripts/whole_receiver_proposals.py
+            /scripts/probe_whole_receiver_scope.py
+            /scripts/audit_whole_receiver_scope.py
+            /scripts/check_whole_receiver_scope.py
+            /scripts/research_log_capsule.py
+
+      - name: Use pinned standard-library Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+
+      - name: Produce all scope and bound records
+        run: |
+          python --version
+          ulimit -v 524288
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/probe_whole_receiver_scope.py \
+            --output results/whole-receiver-scope --protocol-sha256 "$RECEIVER_PROTOCOL_SHA"
+
+      - name: Independently verify reconstruction and exact congruence bounds
+        if: always()
+        run: |
+          ulimit -v 524288
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/audit_whole_receiver_scope.py \
+            --directory results/whole-receiver-scope --protocol-sha256 "$RECEIVER_PROTOCOL_SHA"
+
+      - name: Reject all eight frozen damage controls
+        run: |
+          ulimit -v 524288
+          ulimit -t 150
+          /usr/bin/time -v timeout 180s python scripts/check_whole_receiver_scope.py \
+            --directory results/whole-receiver-scope --protocol-sha256 "$RECEIVER_PROTOCOL_SHA"
+
+      - name: Preserve complete records and original source bindings
+        if: always()
+        run: |
+          git rev-parse HEAD
+          sha256sum scripts/whole_receiver*.py scripts/probe_whole_receiver_scope.py \
+            scripts/audit_whole_receiver_scope.py scripts/check_whole_receiver_scope.py \
+            scripts/research_log_capsule.py .github/workflows/whole-receiver-scope.yml \
+            data/whole-receiver-scope-20261215/*
+          if [[ -d results/whole-receiver-scope ]]; then
+            python scripts/research_log_capsule.py results/whole-receiver-scope
+          fi
