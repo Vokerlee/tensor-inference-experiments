@@ -1,0 +1,293 @@
+lowbit-convolution	Set up job	﻿2026-12-15T23:25:47.1571101Z Current runner version: '2.338.2'
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1588532Z ##[group]Runner Image Provisioner
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1589278Z Hosted Compute Agent
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1589701Z Version: 20261111.635
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1590157Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1590692Z Build Date: 2026-11-11T01:49:01Z
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1591183Z Worker ID: {8c466f71-500b-4a90-a6d1-d43dc95ba1ba}
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1591703Z Region: us-west-2
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1592090Z Cloud: AWS
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1592453Z ##[endgroup]
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1593668Z ##[group]Operating System
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1594187Z Ubuntu
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1594572Z 24.04.5
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1594925Z LTS
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1595276Z ##[endgroup]
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1595682Z ##[group]Runner Image
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1596113Z Image: ubuntu-24.04
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1596507Z Version: 20261129.29.1
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1597251Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1598510Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1599201Z ##[endgroup]
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1600233Z ##[group]GITHUB_TOKEN Permissions
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1601759Z Contents: read
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1602164Z Metadata: read
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1602579Z ##[endgroup]
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1604522Z Secret source: Actions
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1605235Z Cache mode: write
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1605730Z Prepare workflow directory
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1870534Z Prepare all required actions
+lowbit-convolution	Set up job	2026-12-15T23:25:47.1921606Z Getting action download info
+lowbit-convolution	Set up job	2026-12-15T23:25:47.6477163Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+lowbit-convolution	Set up job	2026-12-15T23:25:49.0297007Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+lowbit-convolution	Set up job	2026-12-15T23:25:49.3124188Z Complete job name: lowbit-convolution
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-15T23:25:49.3841558Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3844567Z with:
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3846183Z   persist-credentials: false
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3847255Z   fetch-depth: 1
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3848580Z   sparse-checkout-cone-mode: false
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3852576Z   sparse-checkout: /.github/workflows/lowbit-convolution-vector-contract.yml
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/lowbit-convolution-vector-contract-20261216/protocol.json
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/lowbit_convolution_vector_contract.py
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_lowbit_convolution_vector_contract.py
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/research_log_capsule.py
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3857968Z   repository: Vokerlee/tensor-inference-experiments
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3865351Z   token: ***
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3866119Z   ssh-strict: true
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3866871Z   ssh-user: git
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3867645Z   clean: true
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3868375Z   fetch-tags: false
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3869176Z   show-progress: true
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3869977Z   lfs: false
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3870718Z   submodules: false
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3871604Z   set-safe-directory: true
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3872464Z   allow-unsafe-pr-checkout: false
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3873845Z env:
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3874635Z   PYTHONDONTWRITEBYTECODE: 1
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:49.3875483Z ##[endgroup]
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.5469858Z Syncing repository: Vokerlee/tensor-inference-experiments
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.5471299Z ##[group]Getting Git version info
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.5471822Z Working directory is '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.5472512Z [command]/usr/bin/git version
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.7141903Z git version 2.56.1
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.7158893Z ##[endgroup]
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.7169918Z Temporarily overriding HOME='/home/runner/work/_temp/5deb0d63-4693-444f-99d6-64b5bff5e5b6' before making global git config changes
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.7171055Z Adding repository directory to the temporary git global config as a safe directory
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.7175109Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.7583648Z Deleting the contents of '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.7586999Z ##[group]Determining repository object format
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.7587897Z ##[endgroup]
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.7588431Z ##[group]Initializing the repository
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.7591644Z [command]/usr/bin/git init /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8347789Z hint: Using 'master' as the name for the initial branch. This default branch name
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8348482Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8349092Z hint: to use in all of your new repositories, which will suppress this warning,
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8349507Z hint: call:
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8349762Z hint:
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8350167Z hint: 	git config --global init.defaultBranch <name>
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8350512Z hint:
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8350859Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8351341Z hint: 'development'. The just-created branch can be renamed via this command:
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8351698Z hint:
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8352013Z hint: 	git branch -m <name>
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8352277Z hint:
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8352635Z hint: Disable this message with "git config set advice.defaultBranchName false"
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8361711Z Initialized empty Git repository in /home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8370422Z [command]/usr/bin/git remote add origin https://github.com/Vokerlee/tensor-inference-experiments
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8421019Z ##[endgroup]
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8421776Z ##[group]Disabling automatic garbage collection
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8424390Z [command]/usr/bin/git config --local gc.auto 0
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8449823Z ##[endgroup]
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8450407Z ##[group]Setting up auth
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8451025Z Removing SSH command configuration
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8454411Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:51.8481917Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.0208323Z Removing HTTP extra header
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.0215118Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.0244130Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.0395809Z Removing includeIf entries pointing to credentials config files
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.0423997Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.0436032Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.0575117Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ae0a1df1-3cb1-4f4f-a85a-c9cbde8e339b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.0604926Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-ae0a1df1-3cb1-4f4f-a85a-c9cbde8e339b.config
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.0628226Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ae0a1df1-3cb1-4f4f-a85a-c9cbde8e339b.config
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.0650757Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ae0a1df1-3cb1-4f4f-a85a-c9cbde8e339b.config
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.0707020Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ae0a1df1-3cb1-4f4f-a85a-c9cbde8e339b.config
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.0726410Z ##[endgroup]
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.0726914Z ##[group]Fetching the repository
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.0731871Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +287b4df069bd17bef4f4c6ff590e3c390283ff2a:refs/remotes/origin/ci/lowbit-convolution-vector-contract-20261216
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.5574678Z From https://github.com/Vokerlee/tensor-inference-experiments
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.5575657Z  * [new ref]         287b4df069bd17bef4f4c6ff590e3c390283ff2a -> origin/ci/lowbit-convolution-vector-contract-20261216
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.5585561Z [command]/usr/bin/git branch --list --remote origin/ci/lowbit-convolution-vector-contract-20261216
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.5620448Z   origin/ci/lowbit-convolution-vector-contract-20261216
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.5627307Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/lowbit-convolution-vector-contract-20261216
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.5646207Z 287b4df069bd17bef4f4c6ff590e3c390283ff2a
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.5648856Z ##[endgroup]
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.5649404Z ##[group]Determining the checkout info
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.5651964Z ##[endgroup]
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.5652451Z ##[group]Setting up sparse checkout
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.5653739Z [command]/usr/bin/git config core.sparseCheckout true
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.5676575Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.5694103Z .git/info/sparse-checkout
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.5699278Z ##[endgroup]
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.5700082Z ##[group]Checking out the ref
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:52.5702001Z [command]/usr/bin/git checkout --progress --force -B ci/lowbit-convolution-vector-contract-20261216 refs/remotes/origin/ci/lowbit-convolution-vector-contract-20261216
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.0569587Z Switched to a new branch 'ci/lowbit-convolution-vector-contract-20261216'
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.0576382Z branch 'ci/lowbit-convolution-vector-contract-20261216' set up to track 'origin/ci/lowbit-convolution-vector-contract-20261216'.
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.0582857Z ##[endgroup]
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.0622376Z [command]/usr/bin/git log -1 --format=%H
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.0642177Z 287b4df069bd17bef4f4c6ff590e3c390283ff2a
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.0650492Z ##[group]Removing auth
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.0651001Z Removing SSH command configuration
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.0653538Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.0678719Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3002617Z Removing HTTP extra header
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3007223Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3033911Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3228764Z Removing includeIf entries pointing to credentials config files
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3234411Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3254614Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3255536Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3256160Z includeif.gitdir:/github/workspace/.git.path
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3256575Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3264285Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3277692Z /home/runner/work/_temp/git-credentials-ae0a1df1-3cb1-4f4f-a85a-c9cbde8e339b.config
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3285342Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-ae0a1df1-3cb1-4f4f-a85a-c9cbde8e339b.config
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3316440Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3328763Z /home/runner/work/_temp/git-credentials-ae0a1df1-3cb1-4f4f-a85a-c9cbde8e339b.config
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3336608Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ae0a1df1-3cb1-4f4f-a85a-c9cbde8e339b.config
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3363511Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3381243Z /github/runner_temp/git-credentials-ae0a1df1-3cb1-4f4f-a85a-c9cbde8e339b.config
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3386500Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ae0a1df1-3cb1-4f4f-a85a-c9cbde8e339b.config
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3409753Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3426120Z /github/runner_temp/git-credentials-ae0a1df1-3cb1-4f4f-a85a-c9cbde8e339b.config
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3431043Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ae0a1df1-3cb1-4f4f-a85a-c9cbde8e339b.config
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3454336Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3636676Z Removing credentials config '/home/runner/work/_temp/git-credentials-ae0a1df1-3cb1-4f4f-a85a-c9cbde8e339b.config'
+lowbit-convolution	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:53.3642603Z ##[endgroup]
+lowbit-convolution	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-15T23:25:53.3835246Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+lowbit-convolution	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:25:53.3835592Z with:
+lowbit-convolution	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:25:53.3835791Z   python-version: 3.12.16
+lowbit-convolution	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:25:53.3836044Z   check-latest: false
+lowbit-convolution	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:25:53.3838050Z   token: ***
+lowbit-convolution	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:25:53.3838275Z   update-environment: true
+lowbit-convolution	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:25:53.3838513Z   allow-prereleases: false
+lowbit-convolution	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:25:53.3838732Z   freethreaded: false
+lowbit-convolution	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:25:53.3838960Z env:
+lowbit-convolution	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:25:53.3839269Z   PYTHONDONTWRITEBYTECODE: 1
+lowbit-convolution	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:25:53.3839561Z ##[endgroup]
+lowbit-convolution	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:25:53.4916808Z ##[group]Installed versions
+lowbit-convolution	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:25:53.5514132Z Successfully set up CPython (3.12.16)
+lowbit-convolution	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-15T23:25:53.5514821Z ##[endgroup]
+lowbit-convolution	Produce matched convolution and vector-stage records	﻿2026-12-15T23:25:53.5639128Z ##[group]Run ulimit -v 524288
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:53.5639590Z [36;1mulimit -v 524288[0m
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:53.5639834Z [36;1mulimit -t 150[0m
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:53.5640352Z [36;1m/usr/bin/time -v timeout 180s python scripts/lowbit_convolution_vector_contract.py --output results/lowbit-convolution-vector-contract[0m
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:53.9726307Z shell: /usr/bin/bash -e {0}
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:53.9726657Z env:
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:53.9727010Z   PYTHONDONTWRITEBYTECODE: 1
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:53.9727368Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:53.9727757Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:53.9728161Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:53.9728513Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:53.9728888Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:53.9729242Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:53.9729823Z ##[endgroup]
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6015856Z 	Command being timed: "timeout 180s python scripts/lowbit_convolution_vector_contract.py --output results/lowbit-convolution-vector-contract"
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6016471Z 	User time (seconds): 0.13
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6016865Z 	System time (seconds): 0.01
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6017138Z 	Percent of CPU this job got: 9%
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6017412Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.58
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6017782Z 	Average shared text size (kbytes): 0
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6018051Z 	Average unshared data size (kbytes): 0
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6018369Z 	Average stack size (kbytes): 0
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6018846Z 	Average total size (kbytes): 0
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6019196Z 	Maximum resident set size (kbytes): 14184
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6019563Z 	Average resident set size (kbytes): 0
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6019865Z 	Major (requiring I/O) page faults: 63
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6020218Z 	Minor (reclaiming a frame) page faults: 1973
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6020624Z 	Voluntary context switches: 156
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6020977Z 	Involuntary context switches: 0
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6021260Z 	Swaps: 0
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6021479Z 	File system inputs: 19048
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6021719Z 	File system outputs: 80
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6021947Z 	Socket messages sent: 0
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6022187Z 	Socket messages received: 0
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6022427Z 	Signals delivered: 0
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6022993Z 	Page size (bytes): 4096
+lowbit-convolution	Produce matched convolution and vector-stage records	2026-12-15T23:25:55.6023437Z 	Exit status: 0
+lowbit-convolution	Check analytical boundaries and common-source controls	﻿2026-12-15T23:25:55.6053053Z ##[group]Run ulimit -v 524288
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.6053856Z [36;1mulimit -v 524288[0m
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.6054083Z [36;1mulimit -t 150[0m
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.6054702Z [36;1m/usr/bin/time -v timeout 180s python scripts/audit_lowbit_convolution_vector_contract.py --directory results/lowbit-convolution-vector-contract[0m
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.6083275Z shell: /usr/bin/bash -e {0}
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.6083643Z env:
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.6083922Z   PYTHONDONTWRITEBYTECODE: 1
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.6084245Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.6084605Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.6084947Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.6085294Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.6085713Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.6086070Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.6086482Z ##[endgroup]
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8824112Z {"status": "complete", "source": "287b4df069bd17bef4f4c6ff590e3c390283ff2a", "protocol_sha256": "75f8b1300bbc0dd12f6b8cf146bab185f6d88d43283ccc5c9e1a6a0f514f3ce9", "checked_cases": 72, "reversals": {"symmetric-int4": 27, "e2m1": 15}, "witness_sse": {"symmetric-int4": {"im2col": {"pre": "1303625/2097152", "threshold": "0", "active": "1303625/2097152"}, "winograd": {"pre": "257225/2097152", "threshold": "15625/131072", "active": "257225/2097152"}}, "e2m1": {"im2col": {"pre": "439625/2097152", "threshold": "0", "active": "439625/2097152"}, "winograd": {"pre": "351625/2097152", "threshold": "2025/131072", "active": "351625/2097152"}}}, "rejected_controls": ["replace a transformed operand by source quantization", "reuse the pre-ReLU error for the threshold case", "perturb a result of the common-source control"]}
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8876016Z 	Command being timed: "timeout 180s python scripts/audit_lowbit_convolution_vector_contract.py --directory results/lowbit-convolution-vector-contract"
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8876763Z 	User time (seconds): 0.04
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8877195Z 	System time (seconds): 0.00
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8877541Z 	Percent of CPU this job got: 19%
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8877905Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.27
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8878286Z 	Average shared text size (kbytes): 0
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8878625Z 	Average unshared data size (kbytes): 0
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8879161Z 	Average stack size (kbytes): 0
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8879413Z 	Average total size (kbytes): 0
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8879672Z 	Maximum resident set size (kbytes): 18664
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8879957Z 	Average resident set size (kbytes): 0
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8880425Z 	Major (requiring I/O) page faults: 6
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8880811Z 	Minor (reclaiming a frame) page faults: 2523
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8881127Z 	Voluntary context switches: 29
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8881463Z 	Involuntary context switches: 2
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8881745Z 	Swaps: 0
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8882007Z 	File system inputs: 2616
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8882323Z 	File system outputs: 8
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8882550Z 	Socket messages sent: 0
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8882793Z 	Socket messages received: 0
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8883029Z 	Signals delivered: 0
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8883480Z 	Page size (bytes): 4096
+lowbit-convolution	Check analytical boundaries and common-source controls	2026-12-15T23:25:55.8883751Z 	Exit status: 0
+lowbit-convolution	Preserve complete evidence in the job log	﻿2026-12-15T23:25:55.8910752Z ##[group]Run git rev-parse HEAD
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.8911099Z [36;1mgit rev-parse HEAD[0m
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.8911473Z [36;1msha256sum data/lowbit-convolution-vector-contract-20261216/protocol.json[0m
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.8912012Z [36;1msha256sum scripts/lowbit_convolution_vector_contract.py scripts/audit_lowbit_convolution_vector_contract.py[0m
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.8912613Z [36;1msha256sum .github/workflows/lowbit-convolution-vector-contract.yml scripts/research_log_capsule.py[0m
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.8913102Z [36;1mif [[ -d results/lowbit-convolution-vector-contract ]]; then[0m
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.8913839Z [36;1m    python scripts/research_log_capsule.py results/lowbit-convolution-vector-contract[0m
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.8914257Z [36;1mfi[0m
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.8943028Z shell: /usr/bin/bash -e {0}
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.8943421Z env:
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.8943728Z   PYTHONDONTWRITEBYTECODE: 1
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.8944069Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.8944574Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.8944957Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.8945299Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.8945660Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.8945997Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.8946629Z ##[endgroup]
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.9000809Z 287b4df069bd17bef4f4c6ff590e3c390283ff2a
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.9021334Z 75f8b1300bbc0dd12f6b8cf146bab185f6d88d43283ccc5c9e1a6a0f514f3ce9  data/lowbit-convolution-vector-contract-20261216/protocol.json
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.9031225Z dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd  scripts/lowbit_convolution_vector_contract.py
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.9031977Z 5ebe2a46b89473d6f4cf55b055ef721881f6caf4433792731f2d8a84e639e720  scripts/audit_lowbit_convolution_vector_contract.py
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.9040901Z e0af8059d2e550c7d4be04e0a1a725cd722626c5a9fcbf58fb4340ac0c688053  .github/workflows/lowbit-convolution-vector-contract.yml
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:55.9041730Z b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a  scripts/research_log_capsule.py
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:56.0222811Z BEGIN_RESEARCH_CAPSULE
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:56.0224088Z {"bytes": 4856, "sha256": "911b827bb00ea87f4adde71339c9cb1d032f8d3a9ecaab0ac9e4cbf729748bdb", "members": 2}
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:56.0238417Z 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
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:56.0263384Z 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
+lowbit-convolution	Preserve complete evidence in the job log	2026-12-15T23:25:56.0272701Z END_RESEARCH_CAPSULE
+lowbit-convolution	Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-15T23:25:56.0352684Z Post job cleanup.
+lowbit-convolution	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-15T23:25:56.1458178Z Post job cleanup.
+lowbit-convolution	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:56.2233659Z [command]/usr/bin/git version
+lowbit-convolution	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:56.2253786Z git version 2.56.1
+lowbit-convolution	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:56.2290608Z Temporarily overriding HOME='/home/runner/work/_temp/a972c922-2cc7-4f26-9d9a-616c8b032c81' before making global git config changes
+lowbit-convolution	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:56.2291730Z Adding repository directory to the temporary git global config as a safe directory
+lowbit-convolution	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:56.2296507Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+lowbit-convolution	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:56.2329366Z Removing SSH command configuration
+lowbit-convolution	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:56.2335222Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+lowbit-convolution	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:56.2368519Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+lowbit-convolution	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:56.2669419Z Removing HTTP extra header
+lowbit-convolution	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:56.2673769Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+lowbit-convolution	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:56.2731499Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+lowbit-convolution	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:56.3033726Z Removing includeIf entries pointing to credentials config files
+lowbit-convolution	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:56.3041256Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+lowbit-convolution	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-15T23:25:56.3075306Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+lowbit-convolution	Complete job	﻿2026-12-15T23:25:56.3416970Z Cleaning up orphan processes
