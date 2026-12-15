@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "dbffff45d3b6bcb2f587d937f19580352791c332",
+  "source_tag": "snapshot/decoder-receiver-availability-20261216",
+  "run": 49674759948,
+  "job": 153008081862,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": "data/decoder-receiver-availability-20261216/protocol.json",
+      "bytes": 2048,
+      "sha256": "5877b27c2676aa7b4fe07f1b253c63397693b8bce337f2d8491ae4f1bc1a887f"
+    },
+    {
+      "path": "scripts/decoder_receiver_availability.py",
+      "bytes": 6210,
+      "sha256": "b872e3c34bee92460a58e702687bdefb80bb3d5957e352ae11bca44f950c4af9"
+    },
+    {
+      "path": "scripts/audit_decoder_receiver_availability.py",
+      "bytes": 7537,
+      "sha256": "9bb5ba5918a2f683a1a8ed86e22947b49cd9bae9d65a559e0601846d12b3adb7"
+    },
+    {
+      "path": ".github/workflows/decoder-receiver-availability.yml",
+      "bytes": 2846,
+      "sha256": "5f7fdbe990c99690bfa97d8b1dc1f75a2cc3fe058e7c649876dfd8cb277ea171"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-decoder-source-consumers/index.json",
+      "bytes": 9890,
+      "sha256": "55e0089e92b98e4bc29ff2b946b1eb24ec308aafa6de3d48546cb589546d90e2"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-decoder-source-consumers/ltx-source-consumers-options-20261201.json.gz",
+      "bytes": 40557,
+      "sha256": "59572f52fd6c61eb565e294c6465ef028831dd5d4cd04753be76f57ec0cdb5ba"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-decoder-source-consumers/sana-source-consumers-options-20261201.json.gz",
+      "bytes": 32579,
+      "sha256": "aaa93d166d446444a9c99562efc5ca33091d30b4772f173e1d3e1a3b7e5f93ba"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-decoder-source-consumers/sdxl-source-consumers-options-20261201.json.gz",
+      "bytes": 9753,
+      "sha256": "8a638ce524edf288c1494230688097bbae12d2c68c1d58c3bc14afa265491cd6"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-decoder-source-consumers/wan22-source-consumers-options-20261201.json.gz",
+      "bytes": 59832,
+      "sha256": "d149db0b91f47b4ca041d3c86e616e0cc85b64b071784974b883851600f8a0cd"
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence.zip",
+      "bytes": 11236,
+      "sha256": "8c5f0a63c5091185ec8957cd2129d65120516048686dc9db850c14d8f916c791",
+      "archive": "evidence.zip"
+    },
+    {
+      "path": "hosted.log",
+      "bytes": 65513,
+      "sha256": "4b2c8c68030fe538068a0ea44a3a695500f23d7af2b64ffc7fc1285c200f52b5",
+      "archive": "hosted.log"
+    }
+  ],
+  "members": [
+    {
+      "path": "audit.json",
+      "bytes": 2245,
+      "sha256": "cf5c139ed90a5686a53e16ec26f998a3f6979e348559148afa02517a8072c8c8"
+    },
+    {
+      "path": "ltx.json",
+      "bytes": 40960,
+      "sha256": "2d611e4e82863e8703f7729a0787ae9fd826675eafc6d53f792855dbdee1e895"
+    },
+    {
+      "path": "sana.json",
+      "bytes": 19520,
+      "sha256": "7e87688bd2f3b35b01ca4955853ccfaea745ec71445e6fa4ec860500895a1037"
+    },
+    {
+      "path": "sdxl.json",
+      "bytes": 31745,
+      "sha256": "cdea802532413c257cbc4a8a1629a84f11ce433987fa2ca00719bd63b3b643a2"
+    },
+    {
+      "path": "wan22.json",
+      "bytes": 95057,
+      "sha256": "9980cbf0e54c188de374e5c726d5ed6b3622518b385da2a8410ff08b0b516edd"
+    }
+  ],
+  "audit": {
+    "status": "complete",
+    "source": "dbffff45d3b6bcb2f587d937f19580352791c332",
+    "protocol_sha256": "5877b27c2676aa7b4fe07f1b253c63397693b8bce337f2d8491ae4f1bc1a887f",
+    "models": {
+      "ltx-video-097": {
+        "candidate_calls": 45,
+        "boundaries": 67,
+        "classes": {
+          "other": 25,
+          "elementwise-arithmetic": 42
+        },
+        "operations": {
+          "aten.to.dtype": 21,
+          "aten.mul.Tensor": 21,
+          "aten.add.Tensor": 21,
+          "aten.flatten.using_ints": 4
+        },
+        "side_operands": {
+          "late": 22,
+          "present-at-cut": 20
+        },
+        "calls_with_late_or_changed_input": 21
+      },
+      "sana-sprint": {
+        "candidate_calls": 25,
+        "boundaries": 33,
+        "classes": {
+          "elementwise-arithmetic": 15,
+          "nonlinearity": 9,
+          "other": 9
+        },
+        "operations": {
+          "aten.add.Tensor": 6,
+          "aten.silu.default": 9,
+          "aten.to.dtype": 9,
+          "aten.mul.Tensor": 9
+        },
+        "side_operands": {
+          "present-at-cut": 1,
+          "late": 14
+        },
+        "calls_with_late_or_changed_input": 14
+      },
+      "sdxl": {
+        "candidate_calls": 33,
+        "boundaries": 36,
+        "classes": {
+          "normalization-or-reduction": 18,
+          "elementwise-arithmetic": 16,
+          "matrix": 2
+        },
+        "operations": {
+          "aten.group_norm.default": 18,
+          "aten.add.Tensor": 16,
+          "aten.conv2d.default": 2
+        },
+        "side_operands": {
+          "present-at-cut": 52,
+          "late": 4
+        },
+        "calls_with_late_or_changed_input": 4
+      },
+      "wan22-ti2v": {
+        "candidate_calls": 99,
+        "boundaries": 147,
+        "classes": {
+          "normalization-or-reduction": 45,
+          "elementwise-arithmetic": 99,
+          "other": 3
+        },
+        "operations": {
+          "aten.linalg_vector_norm.default": 45,
+          "aten.div.Tensor": 45,
+          "aten.add.Tensor": 54,
+          "aten.cat.default": 3
+        },
+        "side_operands": {
+          "late": 58,
+          "present-at-cut": 44
+        },
+        "calls_with_late_or_changed_input": 55
+      }
+    },
+    "rejected_controls": [
+      "skip a nonlinear consumer",
+      "promote an operand that is late or changed to present-at-cut",
+      "drop one candidate call"
+    ]
+  }
+}
