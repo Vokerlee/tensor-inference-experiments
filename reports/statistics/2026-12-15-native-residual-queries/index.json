@@ -1,0 +1,86 @@
+{
+  "status": "First hosted run SUCCESS; preserved complete evidence, no local numerical replay",
+  "run": 49470662030,
+  "job": 152289888239,
+  "attempt": 1,
+  "url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49470662030",
+  "head_sha": "ae8133570fe03e596247485f1c71a3e3f8c6fee0",
+  "started_at": "2026-12-15T05:23:55Z",
+  "updated_at": "2026-12-15T05:24:14Z",
+  "capsule": {
+    "bytes": 280771,
+    "sha256": "f8f2cc05d146cefea72e00aeb64cdabae7909a753ce6eaecfe83fd2f59f97369",
+    "members": 7
+  },
+  "raw_bytes": 2506169,
+  "producer_counts": {
+    "normalized": 16384,
+    "classification": 276,
+    "native": 45054,
+    "queries": 6,
+    "controls": 4
+  },
+  "audit": {
+    "status": "PASSED",
+    "scope": "Declared finite domains and independent damage controls only",
+    "general_proof_verified": false,
+    "native_gain_measured": false,
+    "summary": {
+      "normalized": 16384,
+      "classification": {
+        "periods": 276,
+        "sample_mismatches": 16986
+      },
+      "native": {
+        "rows": 45054,
+        "branches": {
+          "e4m3fn:0": 7362,
+          "e4m3fn:2": 3024,
+          "e4m3fn:1": 7140,
+          "e5m2:0": 12876,
+          "e5m2:2": 2214,
+          "e5m2:1": 12438
+        },
+        "body_bits_max": {
+          "e4m3fn": 4,
+          "e5m2": 3
+        }
+      },
+      "queries": {
+        "parents": 6,
+        "nodes": 114,
+        "damages_rejected": [
+          "result_word",
+          "period",
+          "binding",
+          "ledger"
+        ]
+      },
+      "controls": 4
+    }
+  },
+  "source_hashes": {
+    "scripts/scalar_witnesses.py": "aebe0a0a4da6951782a9459bd65ac636255c155730ac04a4aed46b766102b86c",
+    "scripts/safe_retargeting.py": "38ecfa47631f84fe443b7abe3b1767ee859c7a6bd6c06939d8b98363f3881ddc",
+    "scripts/floating_observations.py": "b33402145a732bbc6be9856cc8d5d16a348ad331aab8bce0cb4df317ff171fe1",
+    "scripts/audit_safe_retargeting.py": "0a5087054bca7a1d4fac25a6823eca01f6122a385214d5b4e5e8e7e8532c8889",
+    "scripts/audit_floating_observations.py": "da3875824d6210b18fe782c535294a83ede9b6f3e60e100e3cbf85c584d865e4",
+    "scripts/research_log_capsule.py": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a",
+    "scripts/native_residual_queries.py": "b89d3501975887a2461777ffd432ed0491aee7ee2a21ca03b0a3c2135cbe1439",
+    "scripts/probe_native_residual_queries.py": "a89e1c5890cedaa2ac9cee3b2b7f2b856a8b63cccae543e19f2f870394c33ce5",
+    "scripts/audit_native_residual_queries.py": "ff4f80dc25ee7780142f2ba45464b204dd7a22c813f3c8d2ac3368d681a0d5a2",
+    ".github/workflows/native-residual-queries.yml": "b0648ac8cfa6f6b972736e97a8a836f7ba492580d214ff80e644f38f6b0087fd"
+  },
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "sha256": "f8f2cc05d146cefea72e00aeb64cdabae7909a753ce6eaecfe83fd2f59f97369",
+      "bytes": 280771
+    },
+    {
+      "archive": "hosted.log",
+      "sha256": "aac52edbcca61c1ac7ce3a63c60e55f34d42bde76adaf7937fc93615b77bf211",
+      "bytes": 405647
+    }
+  ]
+}
