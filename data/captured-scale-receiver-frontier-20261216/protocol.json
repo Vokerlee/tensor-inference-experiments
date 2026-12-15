@@ -1,0 +1,15 @@
+{
+    "schema": 1,
+    "source_capture": "Three N96/K384 ConvNeXtV2 fc2 projections, blocks 0,1,2, on the same recorded image and spatial indices 0,1045,2090,3135. Reuse the archived unmodified tensor members and exact reconstructed FP32 weights from probe_partial_gram_contrast.py.",
+    "group_sizes": [32, 128],
+    "formats": ["symmetric-int4", "e2m1"],
+    "encoder_modes": ["header-first", "payload-first"],
+    "scale_rule": "Ideal scale equals group amax divided by the largest code. Stored scale is the smallest containing power of two. Header-first rounds payload using stored scale; payload-first rounds using ideal scale. Signed nearest-even codes. For an all-zero group use unit scales and zero payload.",
+    "normalization": "An imposed post-projection clamped L2 normalization with epsilon 2^-16, without bias. This is a receiver probe on captured operands; the actual ConvNeXtV2 graph is unchanged.",
+    "references": ["same codes with ideal headers", "full original activations with the same reconstructed weights"],
+    "radius_inputs": "Use upward rational norm bounds on decoded partials. For the full-source contract bound the non-scale receiver error by the smaller of the global and per-group Frobenius-weight times source-residual L2 bounds. Exact receiving labels are withheld from the observer.",
+    "candidate_tests": ["unit gain", "fixed reciprocal gain 4/3", "range-only minimax", "four fixed moment buckets of reciprocal width 1/4 on [1,2]", "full clipped weighted median"],
+    "tolerance_cosines": ["399/401", "143/145", "63/65", "4/5"],
+    "arithmetic": "Exact decoded-real matrix arithmetic. Normalize labels with exact squared-angle comparisons. Use directed rational norm enclosures on a 2^-24 grid. Verify that every value used by the angular oracle is outside the clamp. No additional inference, model downloads, native backend conformance, network quality or hardware timing claim.",
+    "controls": ["wrong spatial source", "discard full-source payload remainder", "replace the measured partial norm", "claim a certified case with an invalid receiving label"]
+}
