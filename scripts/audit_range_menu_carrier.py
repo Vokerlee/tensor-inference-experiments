@@ -97,6 +97,14 @@ def validate_descriptor(actual, expected):
     assert actual == expected, "descriptor/endpoint/lookup mismatch"
 
 
+def validate_controls(actual, expected):
+    assert actual == expected, "semantic control evidence mismatch"
+
+
+def validate_record_length(records):
+    assert len(records) == COUNT * RECORD.size, "complete record length mismatch"
+
+
 def payload_size(data, width, count):
     assert len(data) == (width * count + 7) // 8, "payload length mismatch"
     remainder = width * count % 8
@@ -212,13 +220,13 @@ def audit(directory):
     by_labels = {tuple(region["codes"]): index for index, region in enumerate(expected["regions"])}
     controls = json.loads((directory / "controls.json").read_text())
     expected_controls = reference_controls(expected, by_labels)
-    assert controls == expected_controls
+    validate_controls(controls, expected_controls)
     payloads = [(directory / name).read_bytes()
                 for name in ("payload9.bin", "master8.bin", "continuation2.bin")]
     for data, width in zip(payloads, (9, 8, 2)):
         payload_size(data, width, COUNT)
     records = (directory / "records.bin").read_bytes()
-    assert len(records) == COUNT * RECORD.size
+    validate_record_length(records)
     branch_histogram, relation_histogram = Counter(), Counter()
     summary = defaultdict(lambda: {"cases": 0, "ids": set(), "fibres": defaultdict(set),
                                    "recodings": 0, "branches": 0, "relations": 0})
@@ -291,10 +299,10 @@ def audit(directory):
     faults["wrong_endpoint_owner"] = rejected(lambda: validate_descriptor(tie, expected))
     collapse = copy.deepcopy(controls)
     collapse["three_way_fibres"][0]["local_ranks"][2] = collapse["three_way_fibres"][0]["local_ranks"][0]
-    faults["collapsed_continuation"] = rejected(lambda: _equal(collapse, expected_controls))
+    faults["collapsed_continuation"] = rejected(lambda: validate_controls(collapse, expected_controls))
     first = RECORD.unpack_from(records)
     header, word = next(expected_sources())
-    faults["missing_case"] = rejected(lambda: _equal(len(records) - RECORD.size, COUNT * RECORD.size))
+    faults["missing_case"] = rejected(lambda: validate_record_length(records[:-RECORD.size]))
     second_key = next(key for i, key in enumerate(expected_sources()) if i == 1)
     faults["duplicated_case"] = rejected(lambda: validate_case(
         first, *second_key, 1, payloads, expected, by_labels))
@@ -318,10 +326,6 @@ def audit(directory):
               "scope": "finite normalized BF16 code family only; general proof/native fidelity/energy unverified"}
     (directory / "audit.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print(json.dumps(result, sort_keys=True))
-
-
-def _equal(left, right):
-    assert left == right
 
 
 if __name__ == "__main__":
