@@ -106,6 +106,17 @@ The current result supports studying unknown later queries and source
 lifetimes; it does not establish that these particular query programs are a
 useful neural-network bottleneck.
 
+In particular, every primitive in this language is nonexpansive in the maximum
+norm. Any input approximation within the tolerance therefore gives a query
+answer within that tolerance. If its answer is exactly zero, that ordinary
+bound already safely admits the original query. The canonical identity adds
+completeness of the zero predicate, rather than inventing this one-sided safety
+guarantee. In the ordinary-RNE control above, the discrepancy is a false
+rejection: the original residual is within budget but the rounded residual is
+nonzero. No unsafe acceptance is demonstrated by that control. A useful
+application must establish the cost of avoided rejections against an existing
+sound filter, including the canonical encoder and any required fallback.
+
 ## Reproduction and preservation
 
 Frozen source commit: `ae8133570fe03e596247485f1c71a3e3f8c6fee0`.
