@@ -1,0 +1,16 @@
+{
+    "schema": 1,
+    "archive_directory": "reports/statistics/2026-12-01-decoder-source-consumers",
+    "traces": [
+        {"model": "ltx-video-097", "prefix": "ltx", "candidate_calls": 45},
+        {"model": "sana-sprint", "prefix": "sana", "candidate_calls": 25},
+        {"model": "sdxl", "prefix": "sdxl", "candidate_calls": 33},
+        {"model": "wan22-ti2v", "prefix": "wan22", "candidate_calls": 99}
+    ],
+    "cut": "Use the recorded candidate convolution call start event as the mode commit point. Search non-view consumers after the call end from the call output storages.",
+    "traversal": "Treat aliases as the same storage. Follow only same-shape, same-dtype aten.clone.default with a new output storage. Stop each path at its first other material consumer. Record graph-output aliases and branches. A write to the tracked storage makes later versions unknown; retain the writing event as a boundary.",
+    "side_operands": "At a boundary event, exclude all storage IDs reached from this call by the declared traversal at that event. A remaining input is late if created at or after call start. If created earlier or external, classify it as changed-after-cut if any mutable event between start and boundary reads it, and otherwise as present-at-cut. These categories describe trace evidence, not hardware residency or scheduling impossibility.",
+    "operation_classes": "Report exact ATen operator names plus separate known nonlinearity, normalization/reduction, elementwise arithmetic, next matrix, other, and mutable boundary classes. Record literal options and operand origins without guessing unrecorded scalar defaults or numerical states.",
+    "controls": ["skip a nonlinear consumer", "promote an operand that is late or changed to present-at-cut", "drop one candidate call"],
+    "limitations": "Shape-only recorded event order. No values, dynamic margins or normalization statistics. Storage-level alias/write reasoning is conservative. No checkpoint, model run, physical transactions, energy or latency measured."
+}
