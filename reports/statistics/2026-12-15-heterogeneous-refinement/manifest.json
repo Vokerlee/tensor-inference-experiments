@@ -1,0 +1,935 @@
+{
+  "kind": "Hosted byte/provenance preservation only; no local numerical audit",
+  "source_commit": "ca5edc437a09c089fddbd92957db3435ff4d593e",
+  "source_files_sha256": {
+    "scripts/probe_heterogeneous_refinement.py": "1f5738ded96b884dcbb249cb05d15e74a8fd0ff3dbea475044d78e99a5a85552",
+    "scripts/audit_heterogeneous_refinement.py": "bca403c24121341f368b1f177d1a035cde11e8a9b312801187186f47766d37d7",
+    ".github/workflows/heterogeneous-refinement.yml": "ff663d64c2022b37730fb9757a5bee54e4ca3de30645352073d3a7cfc6f6f8f8"
+  },
+  "protocol_sha256": "ce364f0a5ba452e478cd4d62d4c7d36e720f9e94aac1401c02d377d991f172e1",
+  "source_freeze_sha256": "1795a4d7219d91f5d180b53779d05227d82cf872dd0f0310456018073dd70d7a",
+  "run_id": 49437014838,
+  "job_id": 152176504864,
+  "run_attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49437014838",
+  "run_conclusion": "success",
+  "capsule": {
+    "bytes": 822958,
+    "sha256": "4edb8e99484bf2d45ff44b794ec4261a949f900053cf577c48687115ee18d225",
+    "members": 16
+  },
+  "members": {
+    "accounting.json": {
+      "bytes": 8562,
+      "sha256": "0a0fdc41eedf5ef7f2fde15a03e269f2451ce9f01b5287ab031e15ebc92fa911"
+    },
+    "audit-observations.json": {
+      "bytes": 283,
+      "sha256": "c7ef8fc2b0e8e3caa095df778983693b0c262ab9889fb1265716c38974718eba"
+    },
+    "audit.json": {
+      "bytes": 420,
+      "sha256": "fba586846b5e75428d069abdf90b5e2e58519e45e16003951a96f1ccd1732d43"
+    },
+    "certificates.json": {
+      "bytes": 32767,
+      "sha256": "20753fad64b3274e0305e2d443711406a07b7e7b7752fe154f6b191bdc8c64a9"
+    },
+    "edges.json": {
+      "bytes": 55194,
+      "sha256": "d24381c849928d4b0a7345b531e5d0a35c4395bb3b8071d3d4a34f4af7d14c1a"
+    },
+    "faults.json": {
+      "bytes": 15821,
+      "sha256": "25f5b5de75ef64e4925621e978d317df3926294bae5db292237c817658922c79"
+    },
+    "graph.json": {
+      "bytes": 1064,
+      "sha256": "995cb5ed0bf0c09f1f8e2ceb0ac2e6b5b7b3ed80933ed52800f5882f2a5c8b04"
+    },
+    "joint.jsonl": {
+      "bytes": 2788948,
+      "sha256": "523604980f8f1902dd85be59636c30d940e1fbc35d7912b2a6f01689ce8c533d"
+    },
+    "metadata.json": {
+      "bytes": 6719,
+      "sha256": "8346784226ffc85bcc769aad220e626a3904cf8a2f1af63487d240bb5e56ebd1"
+    },
+    "pairs.jsonl": {
+      "bytes": 125568,
+      "sha256": "f6654d064a52728b708daaa7cfa3621e8f461784dae605f03e5ddb77e4769865"
+    },
+    "producer.json": {
+      "bytes": 152,
+      "sha256": "b177382a261bbfec079a9a6f14dfb00d41b1a8ec416d28e6caa388c16f781d98"
+    },
+    "provenance.json": {
+      "bytes": 500,
+      "sha256": "e05a3ccaa53f511d93c2a02e1380a5d26f88a1db35ee703e92151a2cec8ac37b"
+    },
+    "rows.jsonl": {
+      "bytes": 6881454,
+      "sha256": "199aa093fa0ac59a045c5bef05c96db3c4e9215364934a60364cdbb5181b9295"
+    },
+    "scope.json": {
+      "bytes": 521,
+      "sha256": "db40d2815d496afccf9f9dcad2faa8968b95e730ce1a8f0fa61ec124e46a603f"
+    },
+    "sources.jsonl": {
+      "bytes": 1836506,
+      "sha256": "3cfd487c9b3df0f5b3cd364656691d568c4f9dd57f2c270f81b0365b21bd033e"
+    },
+    "witnesses.json": {
+      "bytes": 67907,
+      "sha256": "26d1113f003dc007c5c954c0f385f81541d5a5a8d6ff000995cfb22a62a44d9b"
+    }
+  },
+  "log_sha256": "96064fea262a3fc88bbed233d5501879c3efe73061dd24a7fcb3c5aef0ce4140",
+  "hosted_audit": {
+    "cached_lookups": 31744,
+    "configurations": 9,
+    "edges": 464,
+    "fault_rejections": 8,
+    "joint_choices": 20512,
+    "pair_records": 2025,
+    "pair_residuals": 108241,
+    "producer_imports": false,
+    "profiles": 256000,
+    "promise_word_reads": 12544,
+    "receivers": 14,
+    "rows": 31744,
+    "safe_edges": 282,
+    "scope": "Complete frozen finite decoded corpus; general proofs and native semantics separate",
+    "sources": 4736,
+    "status": "PASSED",
+    "unsafe_edges": 182,
+    "witnesses": 570
+  },
+  "recorded_producer_summary": {
+    "configurations": 9,
+    "edges": 464,
+    "joint_choices": 20512,
+    "pair_records": 2025,
+    "profiles": 256000,
+    "receivers": 14,
+    "rows": 31744,
+    "sources": 4736,
+    "witnesses": 570
+  },
+  "recorded_controller_accounting": {
+    "cache_serialized_bytes": 32766,
+    "cached_lookups": 31744,
+    "certificate_preparation": [
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 4,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 4,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 4,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 4,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 4,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 4,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 4,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 4,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 3,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 6,
+        "receiving_products": 0,
+        "row_tests": 3
+      },
+      {
+        "diagonal_products": 3,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 6,
+        "receiving_products": 0,
+        "row_tests": 3
+      },
+      {
+        "diagonal_products": 3,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 6,
+        "receiving_products": 0,
+        "row_tests": 3
+      },
+      {
+        "diagonal_products": 3,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 6,
+        "receiving_products": 0,
+        "row_tests": 3
+      },
+      {
+        "diagonal_products": 3,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 6,
+        "receiving_products": 0,
+        "row_tests": 3
+      },
+      {
+        "diagonal_products": 3,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 6,
+        "receiving_products": 0,
+        "row_tests": 3
+      },
+      {
+        "diagonal_products": 3,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 6,
+        "receiving_products": 0,
+        "row_tests": 3
+      },
+      {
+        "diagonal_products": 3,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 6,
+        "receiving_products": 0,
+        "row_tests": 3
+      },
+      {
+        "diagonal_products": 3,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 6,
+        "receiving_products": 0,
+        "row_tests": 3
+      },
+      {
+        "diagonal_products": 3,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 6,
+        "receiving_products": 0,
+        "row_tests": 3
+      },
+      {
+        "diagonal_products": 3,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 6,
+        "receiving_products": 0,
+        "row_tests": 3
+      },
+      {
+        "diagonal_products": 3,
+        "membership_row_reads": 12,
+        "off_diagonal_products": 6,
+        "receiving_products": 0,
+        "row_tests": 3
+      },
+      {
+        "diagonal_products": 3,
+        "membership_row_reads": 20,
+        "off_diagonal_products": 6,
+        "receiving_products": 0,
+        "row_tests": 3
+      },
+      {
+        "diagonal_products": 3,
+        "membership_row_reads": 20,
+        "off_diagonal_products": 6,
+        "receiving_products": 0,
+        "row_tests": 3
+      },
+      {
+        "diagonal_products": 3,
+        "membership_row_reads": 20,
+        "off_diagonal_products": 6,
+        "receiving_products": 0,
+        "row_tests": 3
+      },
+      {
+        "diagonal_products": 3,
+        "membership_row_reads": 20,
+        "off_diagonal_products": 6,
+        "receiving_products": 0,
+        "row_tests": 3
+      },
+      {
+        "diagonal_products": 3,
+        "membership_row_reads": 20,
+        "off_diagonal_products": 6,
+        "receiving_products": 0,
+        "row_tests": 3
+      },
+      {
+        "diagonal_products": 3,
+        "membership_row_reads": 20,
+        "off_diagonal_products": 6,
+        "receiving_products": 0,
+        "row_tests": 3
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      },
+      {
+        "diagonal_products": 2,
+        "membership_row_reads": 7,
+        "off_diagonal_products": 2,
+        "receiving_products": 0,
+        "row_tests": 2
+      }
+    ],
+    "controller_receiving_products": 0,
+    "current_promise_hash_bytes": 52848,
+    "current_promise_word_reads": 12544,
+    "domain_hash_bytes": 1514,
+    "interpretation": "Logical counts only; no native cycles, energy or complete adaptive policy",
+    "receiver_preparation": [
+      {
+        "gram_products": 8,
+        "hash_bytes": 13,
+        "weight_reads": 4
+      },
+      {
+        "gram_products": 8,
+        "hash_bytes": 13,
+        "weight_reads": 4
+      },
+      {
+        "gram_products": 4,
+        "hash_bytes": 7,
+        "weight_reads": 2
+      },
+      {
+        "gram_products": 4,
+        "hash_bytes": 8,
+        "weight_reads": 2
+      },
+      {
+        "gram_products": 8,
+        "hash_bytes": 13,
+        "weight_reads": 4
+      },
+      {
+        "gram_products": 8,
+        "hash_bytes": 14,
+        "weight_reads": 4
+      },
+      {
+        "gram_products": 8,
+        "hash_bytes": 14,
+        "weight_reads": 4
+      },
+      {
+        "gram_products": 8,
+        "hash_bytes": 13,
+        "weight_reads": 4
+      },
+      {
+        "gram_products": 27,
+        "hash_bytes": 25,
+        "weight_reads": 9
+      },
+      {
+        "gram_products": 27,
+        "hash_bytes": 25,
+        "weight_reads": 9
+      },
+      {
+        "gram_products": 9,
+        "hash_bytes": 9,
+        "weight_reads": 3
+      },
+      {
+        "gram_products": 9,
+        "hash_bytes": 10,
+        "weight_reads": 3
+      },
+      {
+        "gram_products": 18,
+        "hash_bytes": 17,
+        "weight_reads": 6
+      },
+      {
+        "gram_products": 27,
+        "hash_bytes": 25,
+        "weight_reads": 9
+      }
+    ],
+    "validation_profiles": 256000,
+    "validation_quantizer_word_reads": 107008
+  },
+  "recorded_joint_graph": {
+    "F": {
+      "after_first": true,
+      "after_second": true,
+      "first": false,
+      "joint": true,
+      "second": false,
+      "witness_nodes": {
+        "38": {
+          "config": "H3",
+          "loss_units": [
+            256,
+            256,
+            1024,
+            256,
+            256,
+            1024,
+            1280,
+            1280,
+            0
+          ],
+          "outputs_units": [
+            [
+              640,
+              192
+            ],
+            [
+              640,
+              192
+            ],
+            [
+              608,
+              176
+            ],
+            [
+              640,
+              192
+            ],
+            [
+              640,
+              192
+            ],
+            [
+              608,
+              176
+            ],
+            [
+              672,
+              192
+            ],
+            [
+              672,
+              192
+            ],
+            [
+              640,
+              176
+            ]
+          ],
+          "receiver": "F",
+          "reference_units": [
+            640,
+            176
+          ],
+          "source": 38
+        },
+        "98": {
+          "config": "H3",
+          "loss_units": [
+            256,
+            256,
+            1024,
+            256,
+            256,
+            1024,
+            1280,
+            1280,
+            0
+          ],
+          "outputs_units": [
+            [
+              640,
+              128
+            ],
+            [
+              640,
+              128
+            ],
+            [
+              672,
+              144
+            ],
+            [
+              640,
+              128
+            ],
+            [
+              640,
+              128
+            ],
+            [
+              672,
+              144
+            ],
+            [
+              608,
+              128
+            ],
+            [
+              608,
+              128
+            ],
+            [
+              640,
+              144
+            ]
+          ],
+          "receiver": "F",
+          "reference_units": [
+            640,
+            144
+          ],
+          "source": 98
+        }
+      }
+    },
+    "P": {
+      "after_first": true,
+      "after_second": true,
+      "first": false,
+      "joint": true,
+      "second": false,
+      "witness_nodes": {
+        "38": {
+          "config": "H3",
+          "loss_units": [
+            0,
+            0,
+            1024,
+            0,
+            0,
+            1024,
+            1024,
+            1024,
+            0
+          ],
+          "outputs_units": [
+            [
+              640
+            ],
+            [
+              640
+            ],
+            [
+              608
+            ],
+            [
+              640
+            ],
+            [
+              640
+            ],
+            [
+              608
+            ],
+            [
+              672
+            ],
+            [
+              672
+            ],
+            [
+              640
+            ]
+          ],
+          "receiver": "P",
+          "reference_units": [
+            640
+          ],
+          "source": 38
+        },
+        "98": {
+          "config": "H3",
+          "loss_units": [
+            0,
+            0,
+            1024,
+            0,
+            0,
+            1024,
+            1024,
+            1024,
+            0
+          ],
+          "outputs_units": [
+            [
+              640
+            ],
+            [
+              640
+            ],
+            [
+              672
+            ],
+            [
+              640
+            ],
+            [
+              640
+            ],
+            [
+              672
+            ],
+            [
+              608
+            ],
+            [
+              608
+            ],
+            [
+              640
+            ]
+          ],
+          "receiver": "P",
+          "reference_units": [
+            640
+          ],
+          "source": 98
+        }
+      }
+    }
+  },
+  "recorded_faults": [
+    {
+      "name": "missing_configuration",
+      "rejected": true
+    },
+    {
+      "name": "source_code",
+      "rejected": true
+    },
+    {
+      "name": "gram",
+      "rejected": true
+    },
+    {
+      "name": "output_units",
+      "rejected": true
+    },
+    {
+      "name": "loss",
+      "rejected": true
+    },
+    {
+      "name": "certificate_flag",
+      "rejected": true
+    },
+    {
+      "name": "attaining_source",
+      "rejected": true
+    },
+    {
+      "name": "joint_local_graph",
+      "rejected": true
+    }
+  ],
+  "local_numerical_execution": false,
+  "scope": "Finite exact decoded heterogeneous/subset/joint-action evidence; general proofs, novelty, native arithmetic and physical cost separate",
+  "negative_control_limit": "Tie-parity-removed payload is retained/checked against its frozen literal; the invalid residual inequality was manually evaluated in the note, not independently recomputed by this gate. Other full corpus integer pair tests enforce actual tie restrictions"
+}
