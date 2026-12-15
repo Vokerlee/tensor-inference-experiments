@@ -1,0 +1,936 @@
+{
+  "kind": "hosted evidence preservation/provenance metadata only; no local numerical audit",
+  "source_commit": "a373db219a97fe5075984b0223f37e177384111c",
+  "source_files_sha256": {
+    "scripts/probe_native_gram_fidelity.py": "ee40ea12f51fe6d91c58172f279db598c5cedc7978bf3c2894b35aec6c3abd2b",
+    "scripts/audit_native_gram_fidelity.py": "1c863b750baf730aa2ba8cdbe4f3a07bcc627a1c9814f44b537cdf090e3c3f29",
+    ".github/workflows/native-gram-fidelity.yml": "322fe7183d82d99d7aea1c3c1007e110dcab7f7263aa564399b1293362cc43e0"
+  },
+  "protocol_sha256": "0e3573138fed7d390fb95fc986972187704aae2c4a82b4d3e3cfbfd0b9bc6010",
+  "source_freeze_sha256": "af657bd63865d4bea6a891292becd8fe0f514b5dd8fdb018a74d626ca329273c",
+  "run_id": 49429730535,
+  "job_id": 152151410452,
+  "run_attempt": 1,
+  "run_url": "https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49429730535",
+  "run_conclusion": "success",
+  "capsule": {
+    "bytes": 55118,
+    "sha256": "3ba4761f786ea52a0a3b22e4788053eeef54b0a0ebacf1074a02e077135dccdb",
+    "members": 8
+  },
+  "members": {
+    "audit-observations.json": {
+      "bytes": 72917,
+      "sha256": "d4a67db5d206c3df87114dbde64c84d5bc9b080479cf1aee48158391c1304e41"
+    },
+    "audit.json": {
+      "bytes": 337,
+      "sha256": "85c56c3886afd239b43ae5c400c3cae4dd5d39419aa48be15281cd2a09fd85ec"
+    },
+    "controller-accounting.json": {
+      "bytes": 248,
+      "sha256": "a77eb2c10987683f488a4875101a4430ec70abcc03a90d02cf80b59125120e52"
+    },
+    "faults.json": {
+      "bytes": 144358,
+      "sha256": "b387850552729e4cbb19f5ddc18b331a445bfede2b34b698f0d4f5872dc29e0a"
+    },
+    "guard-controls.json": {
+      "bytes": 2745,
+      "sha256": "2af316f1d7bb66dc0f42290f816a206fb3344abf3c6cfea185f82cf26f3916fd"
+    },
+    "pairs.jsonl": {
+      "bytes": 1985024,
+      "sha256": "581fc1438d2e9591a2399cf6b6fbe1517afbb1b2d36b11d40724eea8e060c73d"
+    },
+    "producer.json": {
+      "bytes": 81,
+      "sha256": "c83c8c07354e2a9706f41c60e768dda7fabbcbb0c54b3384482fc4e3c90821c9"
+    },
+    "provenance.json": {
+      "bytes": 663,
+      "sha256": "9c9d6c3d810ee35debf099ed312c0be0baf142e522402be08a32c1adebad0654"
+    }
+  },
+  "log_sha256": "3eaf76b96155091b04cc61b4d64ce297e9b11e0072f7ed1b51d17c926f412416",
+  "hosted_audit": {
+    "fault_rejections": 9,
+    "guard_controls": 2,
+    "guard_summary": {
+      "global_certified": 32,
+      "global_unresolved_exact": 50,
+      "global_unresolved_inexact": 16,
+      "row_refinement_resolves_global": 36,
+      "rows_certified": 6220,
+      "rows_unresolved_exact": 68,
+      "rows_unresolved_inexact": 52
+    },
+    "observation_cases": 98,
+    "pairs": 16,
+    "profiles": 64,
+    "receivers": 32,
+    "status": "passed"
+  },
+  "recorded_producer_summary": {
+    "guard_controls": 2,
+    "pairs": 16,
+    "profiles": 64,
+    "receivers": 32,
+    "status": "recorded"
+  },
+  "recorded_example_metadata": [
+    {
+      "id": 7,
+      "n": 4,
+      "exponent": 26,
+      "gram_equal": true,
+      "receivers": [
+        {
+          "reference_arithmetic_sse": {
+            "forward": 0,
+            "reverse": 0
+          },
+          "global_reference_guard": {
+            "span": 26,
+            "unit_exponent": -14,
+            "bound": 17455015526400,
+            "exact": false,
+            "reason": "unresolved"
+          },
+          "profiles": [
+            {
+              "precision": 2,
+              "source_sse_units": 1,
+              "ideal_sse": 4,
+              "ideal_accept": false,
+              "losses": {
+                "forward": {
+                  "native_sse": 4,
+                  "decoded_sse": 4,
+                  "native_accept": false,
+                  "decoded_accept": false
+                },
+                "reverse": {
+                  "native_sse": 4,
+                  "decoded_sse": 4,
+                  "native_accept": false,
+                  "decoded_accept": false
+                }
+              },
+              "joint_guard": {
+                "global_usable": false,
+                "row_usable": [
+                  true,
+                  true,
+                  true,
+                  true
+                ]
+              }
+            },
+            {
+              "precision": 3,
+              "source_sse_units": 0,
+              "ideal_sse": 0,
+              "ideal_accept": true,
+              "losses": {
+                "forward": {
+                  "native_sse": 0,
+                  "decoded_sse": 0,
+                  "native_accept": true,
+                  "decoded_accept": true
+                },
+                "reverse": {
+                  "native_sse": 0,
+                  "decoded_sse": 0,
+                  "native_accept": true,
+                  "decoded_accept": true
+                }
+              },
+              "joint_guard": {
+                "global_usable": false,
+                "row_usable": [
+                  true,
+                  true,
+                  true,
+                  true
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "reference_arithmetic_sse": {
+            "forward": 228,
+            "reverse": 228
+          },
+          "global_reference_guard": {
+            "span": 26,
+            "unit_exponent": -15,
+            "bound": 17455015526400,
+            "exact": false,
+            "reason": "unresolved"
+          },
+          "profiles": [
+            {
+              "precision": 2,
+              "source_sse_units": 1,
+              "ideal_sse": 4,
+              "ideal_accept": false,
+              "losses": {
+                "forward": {
+                  "native_sse": 0,
+                  "decoded_sse": 228,
+                  "native_accept": true,
+                  "decoded_accept": false
+                },
+                "reverse": {
+                  "native_sse": 0,
+                  "decoded_sse": 228,
+                  "native_accept": true,
+                  "decoded_accept": false
+                }
+              },
+              "joint_guard": {
+                "global_usable": false,
+                "row_usable": [
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            },
+            {
+              "precision": 3,
+              "source_sse_units": 0,
+              "ideal_sse": 0,
+              "ideal_accept": true,
+              "losses": {
+                "forward": {
+                  "native_sse": 0,
+                  "decoded_sse": 228,
+                  "native_accept": true,
+                  "decoded_accept": false
+                },
+                "reverse": {
+                  "native_sse": 0,
+                  "decoded_sse": 228,
+                  "native_accept": true,
+                  "decoded_accept": false
+                }
+              },
+              "joint_guard": {
+                "global_usable": false,
+                "row_usable": [
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "n": 128,
+      "exponent": 26,
+      "gram_equal": true,
+      "receivers": [
+        {
+          "reference_arithmetic_sse": {
+            "forward": 0,
+            "reverse": 0
+          },
+          "global_reference_guard": {
+            "span": 26,
+            "unit_exponent": -14,
+            "bound": 558560496844800,
+            "exact": false,
+            "reason": "unresolved"
+          },
+          "profiles": [
+            {
+              "precision": 2,
+              "source_sse_units": 1,
+              "ideal_sse": 4,
+              "ideal_accept": false,
+              "losses": {
+                "forward": {
+                  "native_sse": 4,
+                  "decoded_sse": 4,
+                  "native_accept": false,
+                  "decoded_accept": false
+                },
+                "reverse": {
+                  "native_sse": 4,
+                  "decoded_sse": 4,
+                  "native_accept": false,
+                  "decoded_accept": false
+                }
+              },
+              "joint_guard": {
+                "global_usable": false,
+                "row_usable": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ]
+              }
+            },
+            {
+              "precision": 3,
+              "source_sse_units": 0,
+              "ideal_sse": 0,
+              "ideal_accept": true,
+              "losses": {
+                "forward": {
+                  "native_sse": 0,
+                  "decoded_sse": 0,
+                  "native_accept": true,
+                  "decoded_accept": true
+                },
+                "reverse": {
+                  "native_sse": 0,
+                  "decoded_sse": 0,
+                  "native_accept": true,
+                  "decoded_accept": true
+                }
+              },
+              "joint_guard": {
+                "global_usable": false,
+                "row_usable": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "reference_arithmetic_sse": {
+            "forward": 228,
+            "reverse": 228
+          },
+          "global_reference_guard": {
+            "span": 26,
+            "unit_exponent": -15,
+            "bound": 558560496844800,
+            "exact": false,
+            "reason": "unresolved"
+          },
+          "profiles": [
+            {
+              "precision": 2,
+              "source_sse_units": 1,
+              "ideal_sse": 4,
+              "ideal_accept": false,
+              "losses": {
+                "forward": {
+                  "native_sse": 0,
+                  "decoded_sse": 228,
+                  "native_accept": true,
+                  "decoded_accept": false
+                },
+                "reverse": {
+                  "native_sse": 0,
+                  "decoded_sse": 228,
+                  "native_accept": true,
+                  "decoded_accept": false
+                }
+              },
+              "joint_guard": {
+                "global_usable": false,
+                "row_usable": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ]
+              }
+            },
+            {
+              "precision": 3,
+              "source_sse_units": 0,
+              "ideal_sse": 0,
+              "ideal_accept": true,
+              "losses": {
+                "forward": {
+                  "native_sse": 0,
+                  "decoded_sse": 228,
+                  "native_accept": true,
+                  "decoded_accept": false
+                },
+                "reverse": {
+                  "native_sse": 0,
+                  "decoded_sse": 228,
+                  "native_accept": true,
+                  "decoded_accept": false
+                }
+              },
+              "joint_guard": {
+                "global_usable": false,
+                "row_usable": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "recorded_controller_accounting": {
+    "current_vector_words": 3168,
+    "guard_global_tests": 96,
+    "guard_receiving_products": 0,
+    "guard_row_tests": 6336,
+    "quantization_word_reads": 2112,
+    "scope": "paired-corpus logical counts; zero primitives excluded; not device time/energy",
+    "weight_words": 262400
+  },
+  "recorded_faults": [
+    {
+      "id": "missing_receiver",
+      "rejection": "both paired receivers retained"
+    },
+    {
+      "id": "gram_entry",
+      "rejection": "direct actual Gram entries"
+    },
+    {
+      "id": "native_flag",
+      "rejection": "all three losses and budget flags"
+    },
+    {
+      "id": "decoded_loss",
+      "rejection": "all three losses and budget flags"
+    },
+    {
+      "id": "cached_row",
+      "rejection": "static metadata and weight identity binding"
+    },
+    {
+      "id": "cached_version",
+      "rejection": "static metadata and weight identity binding"
+    },
+    {
+      "id": "rounding_event",
+      "rejection": "unrounded decoded reference versus native reference"
+    },
+    {
+      "id": "output_word",
+      "rejection": "full native words and all rounding events"
+    },
+    {
+      "id": "guard_flag",
+      "rejection": "unrounded decoded reference versus native reference"
+    }
+  ],
+  "local_numerical_execution": false,
+  "scope": "complete finite native/decoded/reference/Gram distinction and metadata guards with independent IEEE traces; general proofs and physical conformance remain separate; not native target arithmetic, timing, energy, neural quality, priority or general proof"
+}
