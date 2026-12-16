@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "fb2c3cdec9b5af8a3f396036e5d83bc13e955dae",
+  "source_tag": "snapshot/attention-suffix-certificate-v3-20261216",
+  "run": 49874730007,
+  "job": 153694150014,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/attention-suffix-certificate.yml",
+      "bytes": 2483,
+      "sha256": "cef00d5c392546a2ee2f8b69733fa65514e3658e5993b3c49bd8fbe2932a403f"
+    },
+    {
+      "path": "data/attention-suffix-certificate-20261216/protocol.json",
+      "bytes": 136,
+      "sha256": "1c954cdce83ef753b8ae87c4f9b372fa21c41ef301dc383bd516d31e3a9bf9ce"
+    },
+    {
+      "path": "scripts/attention_value_certificate.py",
+      "bytes": 6055,
+      "sha256": "1a445d356cc1df4de79f40c78aa86dbfcc0aede9fe5d29b18786b742c2f0a141"
+    },
+    {
+      "path": "data/attention-value-certificate-20261216/protocol.json",
+      "bytes": 345,
+      "sha256": "adcee296152fa2298876d9762db29a78458144e97db643b8354f180066bc65ef"
+    },
+    {
+      "path": "scripts/attention_suffix_certificate.py",
+      "bytes": 13207,
+      "sha256": "6e4e810f5616f68c4d7b00c5238108ee49be9ece785f46e1c7d0edbdc8d265c8"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-256.npz",
+      "bytes": 6049067,
+      "sha256": "e55c013f15b336448ffaa4845fd16fa52afacca2f308e0c44b0bba7ec6acd587"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-512.npz",
+      "bytes": 19888411,
+      "sha256": "61edd83db711d3624b1fe83e78bd9f1c0a526886aa85f9501cc5d957f0567cd6"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 40760,
+      "sha256": "5002b07144f0df74b33c4514e3eadb1e108424bff9819083183ddf6154020beb"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 48158,
+      "sha256": "8c1f99621942168edfbf799a5e1b30267a424be339aa9f4436a85c467f8f71dd",
+      "payload_sha256": "412a274301dd48c6de4a54bb3d1d89d9dc850894e436c6b827ab0b462f384fe4",
+      "payload_bytes": 101534
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 40002,
+      "sha256": "14100c24538cf6f06871707009296a0b6507bc4f7582a0d8df926714dd877b24",
+      "payload_sha256": "0d781caf37c5a541b6b6156036465bafbd6c6b11a7f256e88197a33ed83983a5",
+      "payload_bytes": 90552
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 45320,
+      "sha256": "c45cdb065aaf560445d13e999865c7222129239c47b9ea8487cfec49877f2043",
+      "payload_sha256": "050227fc180c4b1823b68a030b705bec2c32c871cbe20965cd57415f20457d2e",
+      "payload_bytes": 96352
+    }
+  ],
+  "members": [
+    "cases.json.gz"
+  ]
+}
