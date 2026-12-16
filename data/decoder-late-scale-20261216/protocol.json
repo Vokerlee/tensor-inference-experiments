@@ -8,6 +8,6 @@
     "reports/statistics/2026-12-01-decoder-source-consumers/sdxl-source-consumers-options-20261201.json.gz": "8a638ce524edf288c1494230688097bbae12d2c68c1d58c3bc14afa265491cd6",
     "reports/statistics/2026-12-01-decoder-source-consumers/wan22-source-consumers-options-20261201.json.gz": "d149db0b91f47b4ca041d3c86e616e0cc85b64b071784974b883851600f8a0cd"
   },
-  "starts": "Unique explicit scalar rejoin or fused GroupNorm event from verified candidate cuts. Observe until the first recognized nonlinear or matrix consumer, or an unresolved branch boundary.",
+  "starts": "Unique explicit scalar rejoin or fused GroupNorm event from verified candidate cuts, plus directly witnessed square/mean/epsilon/rsqrt/multiply RMS chains even after an opaque upstream convolution cut. Observe until the first recognized nonlinear or matrix consumer, or an unresolved branch boundary.",
   "scope": "Recorded shape and operand dependencies only. Coordinatewise linear chains are screened in real arithmetic; casts, affine offsets, shared scale by spatial position, context availability and wider intermediate states are reported. This does not assert numerical equivalence of native rounding, throughput, activation statistics or network quality."
 }

@@ -41,11 +41,51 @@ def load(settings):
                 info = reductions[row['reductions'][0]]
                 seeds[row['event']] = ('explicit_scalar', tuple(row['reductions']),
                                        info['channel_axis'], info['spatial_extent'])
+        for event_id, direct in rms_starts(trace):
+            assert event_id not in seeds or seeds[event_id] == direct
+            seeds[event_id] = direct
         yield trace, seeds
 
 
 def op(event):
     return event['operation'].split('.')[1]
+
+
+def rms_starts(trace):
+    """Find explicit positive-epsilon RMS chains independently of convolution reachability."""
+    def producer(tensor, operation):
+        created = trace['storages'][tensor['storage']]['created_event']
+        if created is None:
+            return None
+        event = trace['events'][created]
+        if op(event) == operation and len(event['outputs']) == 1 and sig(event['outputs'][0]) == sig(tensor):
+            return event
+        return None
+
+    for event in trace['events']:
+        if op(event) != 'mul' or len(event['inputs']) != 2 or len(event['outputs']) != 1:
+            continue
+        for x, scale in (event['inputs'], list(reversed(event['inputs']))):
+            rsqrt = producer(scale, 'rsqrt')
+            if rsqrt is None:
+                continue
+            shift = producer(rsqrt['inputs'][0], 'add')
+            if shift is None or shift['operator_options'].get('other', 0) <= 0 or len(shift['inputs']) != 1:
+                continue
+            mean = producer(shift['inputs'][0], 'mean')
+            if mean is None or mean['operator_options'].get('keepdim') is not True:
+                continue
+            dims = mean['operator_options'].get('dim')
+            power = producer(mean['inputs'][0], 'pow')
+            if not isinstance(dims, list) or len(dims) != 1 or power is None or power['operator_options'].get('exponent') != 2:
+                continue
+            source = power['inputs'][0]
+            cast = producer(source, 'to')
+            original = cast['inputs'][0] if cast is not None else source
+            if sig(original) != sig(x) or event['outputs'][0]['shape'] != x['shape']:
+                continue
+            axis = dims[0] % len(x['shape'])
+            yield event['id'], ('explicit_scalar', (mean['id'],), axis, 1)
 
 
 def tainted_keys(events, roots):
