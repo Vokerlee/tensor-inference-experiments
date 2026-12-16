@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "40e34689974b2c3ffca62a5130268c56693f7fd1",
+  "source_tag": "snapshot/conv-lattice-promotion-v2-20261216",
+  "run": 49719499080,
+  "job": 153159317661,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-lattice-promotion.yml",
+      "bytes": 3573,
+      "sha256": "ff0666b245d1c002a4a288948efcf41dec2a9f13f11b78fd5160a3be7bcca3a1"
+    },
+    {
+      "path": "data/conv-lattice-promotion-20261216/protocol.json",
+      "bytes": 1062,
+      "sha256": "0a904a2fe8e6ef007916ffcbdb2d38c84a885fa12b7d0d32e03b4269b7614ab7"
+    },
+    {
+      "path": "data/bf16-common-lattice-20261216/protocol.json",
+      "bytes": 2398,
+      "sha256": "929e613bdfe28ebc3f577f0db56b9e7bbc93f4841953c386f212dd00e8083577"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/audit_conv_lattice_promotion.py",
+      "bytes": 9206,
+      "sha256": "3532540cfd319c9b9d4199f83379dbc6529093b4cc3f1e746cd51d0e6ce1ed35"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/audit_bf16_common_lattice.py",
+      "bytes": 8293,
+      "sha256": "827f4e9954707d86eb89329f3b34262b1017f6c22bb29ae477011bfd95425a7f"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-bf16-common-lattice/evidence.zip",
+      "bytes": 631871,
+      "sha256": "efc5c86aa103cac13f2d7a1efbd45ec01ff8ec8681d106bed6b73e88a15c5630"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call000.npz",
+      "bytes": 75882,
+      "sha256": "5a67892039c5e7518c629e35a9007fdf3aca137671ddfb48c853f1a050afd382"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz",
+      "bytes": 145919,
+      "sha256": "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call000.npz",
+      "bytes": 310192,
+      "sha256": "a491b2c078f02dcc33a3489deb43fe94c86358e38e66d85a725d3aea61c1ab96"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz",
+      "bytes": 711233,
+      "sha256": "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator000.npz",
+      "bytes": 9069949,
+      "sha256": "0b1fa13afebeb93c6a5a66609bf458bc5f14ec00fd0635f154c8d8f1bf35088c"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz",
+      "bytes": 5172017,
+      "sha256": "980e43c2ed834c2a1b24b4d6b0d530235fec225ca4d91a2769d950bb4178f55d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator020.npz",
+      "bytes": 1323349,
+      "sha256": "6b6fc297b8d979eecaf2d66397a2b20e84ebf192874def5a705d9a699470bf88"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 27429,
+      "sha256": "b8970a7f3089aadd45f334df1870a5d38fb2c42aa18d08e485a566f2cd41dd6c",
+      "archive": "evidence.zip"
+    },
+    {
+      "bytes": 88252,
+      "sha256": "29ecbf91353c6fed4a98d4876429f3d6b73116eafc9e5e74d52c1676f6da125d",
+      "archive": "hosted.log"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "promotion.json.gz"
+  ],
+  "audit": {
+    "groups": 120,
+    "cases": 480,
+    "rejected_corruptions": 3
+  },
+  "prior_runs": [
+    {
+      "run": 49719224752,
+      "job": 153158422255,
+      "source_commit": "413d8dc60d337239bb89ae26a8815822ab8afb9a",
+      "source_tag": "snapshot/conv-lattice-promotion-20261216",
+      "status": "completed/success",
+      "comparison": "All initial metrics agree per record. The current version also audits exact admission at three packet sizes with and without independent headers."
+    }
+  ]
+}
