@@ -1,0 +1,615 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "9059d112e696cf2c44bd10066055c0adf1c9fd0a",
+  "source_tag": "snapshot/captured-operator-receiver-cut-audited-20261216",
+  "run": 49680148391,
+  "job": 153026958615,
+  "attempt": 1,
+  "status": "completed/success",
+  "first_run": 49679974828,
+  "first_source": "d4adf15292d5177185900be3c47f53bada69a156",
+  "first_job": 153026362581,
+  "first_run_outcome": "Reference archive audit count was addressed under the wrong key. Producer cases.json is byte-identical across both source snapshots.",
+  "source_files": [
+    {
+      "path": "data/captured-operator-receiver-cut-20261216/protocol.json",
+      "bytes": 2938,
+      "sha256": "b117d251053e8e36b4fed70a40a13e8adf75259f2468772e836b3ad01ef8cf0d"
+    },
+    {
+      "path": "scripts/captured_operator_receiver_cut.py",
+      "bytes": 6280,
+      "sha256": "8a2c7e02119ee3fa871da5eba37ea4c29821a461dbaf3323ed8228052175e1e7"
+    },
+    {
+      "path": "scripts/audit_captured_operator_receiver_cut.py",
+      "bytes": 10708,
+      "sha256": "bc6afa7d5b4a7067488ace2c0159df087768c53c86258cf6b5280f5ed9bbe892"
+    },
+    {
+      "path": ".github/workflows/captured-operator-receiver-cut.yml",
+      "bytes": 3830,
+      "sha256": "385738af8f9173f70159bf5111541b2daa60d27985b85dc49b05c633b9d1b1b4"
+    },
+    {
+      "path": "scripts/captured_scale_receiver_frontier.py",
+      "bytes": 7560,
+      "sha256": "40c84cbca16e3b67d10ee1dbc4e726c5c373eb4095cb627350a4bd3faaefe1f6"
+    },
+    {
+      "path": "scripts/audit_captured_scale_receiver_frontier.py",
+      "bytes": 9756,
+      "sha256": "bcc3f8f8234967edd3a13527364af4866710a750fd493b9a4d4dfc89fbf1005c"
+    },
+    {
+      "path": "scripts/probe_partial_gram_contrast.py",
+      "bytes": 11342,
+      "sha256": "7a4f9420ecafc0a86d92b8e4935de99e5b582ac6d156e35b076910a70527500e"
+    },
+    {
+      "path": "scripts/audit_partial_gram_contrast.py",
+      "bytes": 14512,
+      "sha256": "a9391f0a209404494a29c6fd44af5d67255d9c283d03abf317d04b59d2cc60f7"
+    },
+    {
+      "path": "scripts/partial_gram_contrast.py",
+      "bytes": 7603,
+      "sha256": "121864f447f1a96594825a41fe69e41f7537306301793c3d0100c62691964a72"
+    },
+    {
+      "path": "scripts/normalization_scale_certificates.py",
+      "bytes": 3193,
+      "sha256": "7219982493dfc8cfa0fd7f3f9ca888901ce7da840b9394c04b721086c0d03e42"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fine8-sources-000.npz",
+      "bytes": 4538816,
+      "sha256": "2db144367f8151c39aa9f716c53da3dfc0f10b1a3dcbde9d5f3f8bfcf1467238"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/report.json.gz",
+      "bytes": 1218056,
+      "sha256": "9ce61626f288c1b4d067b644b2023e9b1c691eb53a586c5db91dc8309e2dfe90"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-captured-scale-receiver-frontier/evidence.zip",
+      "bytes": 65943,
+      "sha256": "59eae36f4ed531d8a9530a300d1e93f2d4f9ce29a3d3d6545dd0d2f838669876"
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence.zip",
+      "bytes": 32778,
+      "sha256": "677ded86ac0349c2152737e3404badefddcfa30cf33d5eb51c34a1f8446b17f8",
+      "archive": "evidence.zip"
+    },
+    {
+      "path": "hosted.log",
+      "bytes": 98990,
+      "sha256": "13d8a49be32e34f034275601b3eb154db97691826d48400df3a4fe3f1885c0cd",
+      "archive": "hosted.log"
+    },
+    {
+      "path": "first-run.log",
+      "bytes": 96858,
+      "sha256": "1a67871eda3f0f0c8943118c21e309e5522bb3804f94828a9292d397f42b9bf2",
+      "archive": "first-run.log"
+    }
+  ],
+  "members": [
+    {
+      "path": "audit.json",
+      "bytes": 10044,
+      "sha256": "4d27192e06a76e53ab2629cd63a18e791de20fb63d9d92b65f701ce6c7127f62"
+    },
+    {
+      "path": "cases.json",
+      "bytes": 247690,
+      "sha256": "c155825af0d05a80cd0480c02b684faf5da2c89242ecb0e1d826fa4bd86d27dd"
+    }
+  ],
+  "audit": {
+    "status": "complete",
+    "source": "9059d112e696cf2c44bd10066055c0adf1c9fd0a",
+    "protocol_sha256": "b117d251053e8e36b4fed70a40a13e8adf75259f2468772e836b3ad01ef8cf0d",
+    "cases": 96,
+    "summary": [
+      {
+        "size": 32,
+        "format": "e2m1",
+        "mode": "header-first",
+        "cosine": "143/145",
+        "cases": 12,
+        "actual": 6,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 32,
+        "format": "e2m1",
+        "mode": "header-first",
+        "cosine": "399/401",
+        "cases": 12,
+        "actual": 1,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 32,
+        "format": "e2m1",
+        "mode": "header-first",
+        "cosine": "4/5",
+        "cases": 12,
+        "actual": 12,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 32,
+        "format": "e2m1",
+        "mode": "header-first",
+        "cosine": "63/65",
+        "cases": 12,
+        "actual": 12,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 32,
+        "format": "e2m1",
+        "mode": "payload-first",
+        "cosine": "143/145",
+        "cases": 12,
+        "actual": 4,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 32,
+        "format": "e2m1",
+        "mode": "payload-first",
+        "cosine": "399/401",
+        "cases": 12,
+        "actual": 0,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 32,
+        "format": "e2m1",
+        "mode": "payload-first",
+        "cosine": "4/5",
+        "cases": 12,
+        "actual": 12,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 32,
+        "format": "e2m1",
+        "mode": "payload-first",
+        "cosine": "63/65",
+        "cases": 12,
+        "actual": 10,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 32,
+        "format": "symmetric-int4",
+        "mode": "header-first",
+        "cosine": "143/145",
+        "cases": 12,
+        "actual": 3,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 32,
+        "format": "symmetric-int4",
+        "mode": "header-first",
+        "cosine": "399/401",
+        "cases": 12,
+        "actual": 0,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 32,
+        "format": "symmetric-int4",
+        "mode": "header-first",
+        "cosine": "4/5",
+        "cases": 12,
+        "actual": 12,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 32,
+        "format": "symmetric-int4",
+        "mode": "header-first",
+        "cosine": "63/65",
+        "cases": 12,
+        "actual": 7,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 32,
+        "format": "symmetric-int4",
+        "mode": "payload-first",
+        "cosine": "143/145",
+        "cases": 12,
+        "actual": 2,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 32,
+        "format": "symmetric-int4",
+        "mode": "payload-first",
+        "cosine": "399/401",
+        "cases": 12,
+        "actual": 0,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 32,
+        "format": "symmetric-int4",
+        "mode": "payload-first",
+        "cosine": "4/5",
+        "cases": 12,
+        "actual": 12,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 32,
+        "format": "symmetric-int4",
+        "mode": "payload-first",
+        "cosine": "63/65",
+        "cases": 12,
+        "actual": 7,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 128,
+        "format": "e2m1",
+        "mode": "header-first",
+        "cosine": "143/145",
+        "cases": 12,
+        "actual": 4,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 128,
+        "format": "e2m1",
+        "mode": "header-first",
+        "cosine": "399/401",
+        "cases": 12,
+        "actual": 0,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 128,
+        "format": "e2m1",
+        "mode": "header-first",
+        "cosine": "4/5",
+        "cases": 12,
+        "actual": 12,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 128,
+        "format": "e2m1",
+        "mode": "header-first",
+        "cosine": "63/65",
+        "cases": 12,
+        "actual": 7,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 128,
+        "format": "e2m1",
+        "mode": "payload-first",
+        "cosine": "143/145",
+        "cases": 12,
+        "actual": 5,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 128,
+        "format": "e2m1",
+        "mode": "payload-first",
+        "cosine": "399/401",
+        "cases": 12,
+        "actual": 1,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 128,
+        "format": "e2m1",
+        "mode": "payload-first",
+        "cosine": "4/5",
+        "cases": 12,
+        "actual": 12,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 128,
+        "format": "e2m1",
+        "mode": "payload-first",
+        "cosine": "63/65",
+        "cases": 12,
+        "actual": 8,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 128,
+        "format": "symmetric-int4",
+        "mode": "header-first",
+        "cosine": "143/145",
+        "cases": 12,
+        "actual": 1,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 128,
+        "format": "symmetric-int4",
+        "mode": "header-first",
+        "cosine": "399/401",
+        "cases": 12,
+        "actual": 0,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 128,
+        "format": "symmetric-int4",
+        "mode": "header-first",
+        "cosine": "4/5",
+        "cases": 12,
+        "actual": 12,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 128,
+        "format": "symmetric-int4",
+        "mode": "header-first",
+        "cosine": "63/65",
+        "cases": 12,
+        "actual": 3,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 128,
+        "format": "symmetric-int4",
+        "mode": "payload-first",
+        "cosine": "143/145",
+        "cases": 12,
+        "actual": 1,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 128,
+        "format": "symmetric-int4",
+        "mode": "payload-first",
+        "cosine": "399/401",
+        "cases": 12,
+        "actual": 0,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 128,
+        "format": "symmetric-int4",
+        "mode": "payload-first",
+        "cosine": "4/5",
+        "cases": 12,
+        "actual": 12,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      },
+      {
+        "size": 128,
+        "format": "symmetric-int4",
+        "mode": "payload-first",
+        "cosine": "63/65",
+        "cases": 12,
+        "actual": 6,
+        "one-row": 0,
+        "four-rows": 0,
+        "frobenius": 0,
+        "row-sum": 0,
+        "weighted-row-sum": 0,
+        "diagonal": 0
+      }
+    ],
+    "geometry": [
+      {
+        "id": "cap-tangent",
+        "clamp": true,
+        "accept": [
+          true
+        ]
+      },
+      {
+        "id": "cap-crossing",
+        "clamp": false,
+        "accept": [
+          false
+        ]
+      },
+      {
+        "id": "zero-axial-radius",
+        "clamp": true,
+        "accept": [
+          true
+        ]
+      },
+      {
+        "id": "radial-clamp",
+        "clamp": false,
+        "accept": [
+          false
+        ]
+      }
+    ],
+    "rejected_controls": [
+      "understate the operator bound",
+      "overstate a pre-product norm bound",
+      "skip a real clamp crossing",
+      "use a capsule with a different source identity"
+    ]
+  }
+}
