@@ -59,10 +59,12 @@ def timing(p, event, size, port):
     assert (actual - 1) * port < size <= actual * port
 
 
-def structure(p, setup, mask, spec, i):
-    start, stop = p.tile_boundaries[i:i + 2]
+def structure(p, setup, mask, spec, i, identifiers=None):
+    if identifiers is None:
+        start, stop = p.tile_boundaries[i:i + 2]
+        identifiers = range(start, stop)
     events = defaultdict(list)
-    for index in range(start, stop):
+    for index in identifiers:
         events[p.events[index].kind].append(index)
     raw, = events["read"]
     release, = events["raw_release"]
