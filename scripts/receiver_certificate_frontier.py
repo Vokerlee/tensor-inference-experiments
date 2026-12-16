@@ -14,9 +14,9 @@ from conv_budgeted_issues import AT, UNIT, blocks, weights
 from conv_finite_format import PRODUCT_UNIT, rn
 from ordered_buffer_flow import Window, raw_lifetimes
 from service_duration_frontier import (
-    earliest_publication, exact_finish, internal_deadlines, issue_immediately, last_finish, output_ready, witness_inputs,
+    earliest_publication, exact, exact_finish, internal_deadlines, issue_immediately, last_finish, output_ready, witness_inputs,
 )
-from spatial_readout_frontier import NIBBLES, WIDE, prepared, selected_formats
+from spatial_readout_frontier import NIBBLES, WIDE, prepared, selected_formats, tile_values
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -190,7 +190,7 @@ def latest_common_gate(ready, issued, descriptor, packets, latest):
 
 
 
-def physical(case, profile, mask, bank, spec, mode, charge, size, path, availability, deadline):
+def physical(case, profile, mask, bank, spec, mode, charge, size, path, availability, deadline, anchor=0):
     packets = selected_formats(mask, mode)
     if all(fmt == WIDE for fmt in packets):
         return None
@@ -209,7 +209,7 @@ def physical(case, profile, mask, bank, spec, mode, charge, size, path, availabi
     cursor, releases = 0, []
     for time, (seen, _, _), fmt, cost in zip(ready, issued, packets, descriptor, strict=True):
         if fmt != WIDE:
-            gate = max(seen, last_raw) if availability == "pair_lower_bound" else seen
+            gate = max(seen, last_raw, anchor) if availability != "packet" else seen
             cursor = max(cursor, gate) + cost
             time = max(time, cursor)
         releases.append(time)
@@ -224,7 +224,7 @@ def physical(case, profile, mask, bank, spec, mode, charge, size, path, availabi
     last = publication_deadlines(deadline, duration, per_tile, returns, epilogue, origin, period)
     limit = latest_common_gate(ready, issued, descriptor, packets, last)
     finish = output_ready(milestones, returns, epilogue)
-    shared_gate = last_raw if availability == "pair_lower_bound" else 0
+    shared_gate = max(last_raw, anchor) if availability != "packet" else 0
     assert (finish <= deadline) == (limit is not None and limit >= shared_gate)
     return (birth, duration, sizes, words, users, latency, period, origin, returns, epilogue, per_tile,
             bank["metadata_slots"] * bank["metadata_bytes"]), finish, limit, last_raw
@@ -254,6 +254,47 @@ def calendar(path, case, profile, mask, bank, spec, inherited, previous, charge,
                       "bytes": sum(parameters[2]), "peak": solution["bytes"]})
         seen[canonical] = rows[key] = dict(value, latest_joint_gate=gate, last_raw=last_raw)
     return rows
+
+
+def prefix_timing(path, case, profile, mask, bank, spec, base, size, charge):
+    """Reuse the wide first tile; price a concurrent observer and respect its ready time."""
+    wide = base["wide+wide"]
+    first = wide["matrix_ends"][0]
+    returns, epilogue = (32, 16) if path == "winograd" else (8, 4)
+    anchor = first + returns + epilogue
+    ready = profile["ready"]
+    pending = 0
+    service = (256 // size) * spec["observer_group_ticks"]
+    # One separately serviced statistic stream, including wide-only packets.
+    for raw, (seen, _, _) in zip(ready, case["compact"]["issued"], strict=True):
+        pending = max(pending, raw, seen) + service
+    decision = max(anchor, pending)
+    params, earliest, gate, last_raw = physical(case, profile, mask, bank, spec, ("wide", "int8"),
+                                               charge, size, path, "anchor", wide["finish"], decision)
+    info = dict(anchor=anchor, statistics_ready=pending, latest_joint_gate=gate,
+                decision=max(decision, last_raw), earliest=earliest, deadline=wide["finish"])
+    if earliest > wide["finish"]:
+        return info
+    birth, duration, sizes, words, users, latency, period, origin, r, v, per_tile, reserve = params
+    milestones = internal_deadlines(wide["finish"], 2, r, v)
+    milestones[0] = min(first, milestones[0])
+    witness, _ = exact(birth, duration, sizes, words, users, latency, period, origin, milestones, per_tile, reserve)
+    if witness is not None and witness["bytes"] <= spec["prefix_capacity"]:
+        completions = witness["matrix_ends"]
+        assert completions[0] + r + v <= anchor
+        info.update(finish=output_ready(completions, r, v), peak=witness["bytes"], bytes=sum(sizes))
+    return info
+
+
+def prefix_certificate(first_tile, finite_first, second_tile, bias, readout):
+    """Enclose the exact first result by reusing the completed wide output."""
+    anchored = []
+    for (source, error), value in zip(first_tile, finite_first, strict=True):
+        tight = Interval(max(source.lo, value - error.hi), min(source.hi, value - error.lo))
+        assert tight.lo <= tight.hi
+        anchored.append((tight, error))
+    return suffix(anchored, second_tile, bias, readout)
+
 
 
 def independent_controls():
@@ -317,10 +358,16 @@ def replay(spec):
                     path, case, profile, mask, bank, spec, previous, base, charge, size, availability
                 )
         clocks[path] = {"/".join(map(str, key)): value for key, value in calendar_views.items()}
+        for size, charge in product(spec["lane_groups"], previous["descriptor_ticks"]):
+            clocks[path][f"{size}/{charge}/prefix"] = prefix_timing(
+                path, case, profile, mask, bank, spec, parent["calendar"][path][str(charge)], size, charge
+            )
         cases[path] = []
         for fixture in parent["cases"][path]:
             tiles, outputs = inputs[fixture["capture"]]
             filters = weights(len(tiles[0]) // 8, outputs, fixture["family"])
+            one_ref, one_wide = tile_values(path, tiles[0], mask[:per_tile], filters, outputs, [WIDE])
+            assert tuple(fixture["reference"][0]) == one_ref
             for size in spec["lane_groups"]:
                 parts = [{mode: tile_certificate(path, tile, mask[i * per_tile:(i + 1) * per_tile], filters,
                                                  outputs, mode, size)
@@ -345,8 +392,20 @@ def replay(spec):
                     for k, readout in product(spec["quality_tolerances"], spec["readouts"]):
                         out = verdicts(certs, metrics, timing, k, readout)
                         records.append(dict(charge=charge, availability=availability, k=k, readout=readout, out=out))
+                anchored = {}
+                for readout in spec["readouts"]:
+                    anchored[readout] = prefix_certificate(parts[0][WIDE], one_wide[WIDE], parts[1]["int8"],
+                                                           fixture["bias"], readout)
+                    bound, truth = anchored[readout], metrics["wide+int8"][readout]
+                    assert truth["error"] <= bound["bound"] and bound["amplitude"] <= truth["amplitude"]
+                for charge, k, readout in product(previous["descriptor_ticks"], spec["quality_tolerances"], spec["readouts"]):
+                    timing = clocks[path][f"{size}/{charge}/prefix"]
+                    bound = anchored[readout]
+                    accepted = bound["bound"] * k <= bound["amplitude"]
+                    records.append(dict(charge=charge, availability="prefix", k=k, readout=readout,
+                                        offered=accepted, compact=accepted and "finish" in timing))
                 cases[path].append(dict(capture=fixture["capture"], family=fixture["family"], size=size,
-                                        bounds=certs, records=records))
+                                        bounds=certs, records=records, anchored=anchored))
         print(path, 'certificate fixtures', len(cases[path]), 'clock grids', len(calendar_views), flush=True)
     return dict(cases=cases, calendar=clocks, parent_sha256=sha256(parent_path.read_bytes()).hexdigest())
 
@@ -358,7 +417,9 @@ def main():
     protocol = PROTOCOL.read_bytes()
     checks = independent_controls()
     print('independent ReLU controls', checks, flush=True)
-    report = dict(protocol_sha256=sha256(protocol).hexdigest(), checks=checks, **replay(json.loads(protocol)))
+    configuration = json.loads(protocol)
+    configuration["prefix_capacity"] = json.loads((ROOT / configuration["previous_protocol"]).read_text())["shared_capacity"]
+    report = dict(protocol_sha256=sha256(protocol).hexdigest(), checks=checks, **replay(configuration))
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "cases.json.gz").write_bytes(gzip.compress(json.dumps(report, separators=(",", ":")).encode(), mtime=0))
 
