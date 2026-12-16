@@ -37,14 +37,19 @@ def input_stream(size, chunks, bundles, layout):
     return releases, occupied
 
 
-def requests(size, chunks, capacity, lowering):
+def requests(size, chunks, capacity, lowering, tap_groups=(9,)):
     for top, left in product(range(0, size - 2, 2), repeat=2):
         if lowering == "im2col":
             for y, x in product(range(2), repeat=2):
                 words = [(top + y + i, left + x + j, chunk)
                          for i, j, chunk in product(range(3), range(3), range(chunks))]
-                for start in range(0, len(words), capacity):
-                    yield words[start:start + capacity]
+                offset = 0
+                for taps in tap_groups:
+                    end = offset + taps * chunks
+                    for start in range(offset, end, capacity):
+                        yield words[start:min(start + capacity, end)]
+                    offset = end
+                assert offset == len(words)
         else:
             for a, b in product(SUPPORT, repeat=2):
                 for start in range(0, chunks, capacity):
