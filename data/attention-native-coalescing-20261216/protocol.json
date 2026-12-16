@@ -1,0 +1,9 @@
+{
+    "selective_archive": "reports/statistics/2026-12-16-attention-selective-precision/evidence.zip",
+    "selective_sha256": "363e8ac049fcb4be6d756d6374c47ec604aed2548017e895bede40dc274f51d1",
+    "source_block": 64,
+    "lhs_bytes": 256,
+    "selectors": ["stream", "signed"],
+    "formats": {"u4": 4, "e4m3fn": 8},
+    "rhs_shift_limit": 8
+}
