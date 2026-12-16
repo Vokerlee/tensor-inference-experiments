@@ -8,7 +8,8 @@ from pathlib import Path
 
 from learned_column_observer_inputs import PROTOCOL, captured
 from shared_shift_precision_gate import (
-    K, HEAD, channel, covering_quantize, dot, fp32, groups, moments, profile,
+    K, HEAD, add, bound_receiver, channel, clip, covering_quantize, dot, expand, fp32,
+    groups, maxabs, moments, profile, rounding_radius, suffix_enclosure,
 )
 
 
@@ -76,13 +77,21 @@ def controls():
     return dict(checked=checked, anchor_needed=exceptions)
 
 
-def row_inputs(source, weights, offsets, exponent):
-    tail = source[HEAD:]
-    inputs = []
+def prefix_values(source, weights, offsets, exponent):
+    head = []
     for row, bias in zip(weights, offsets, strict=True):
         prefix = fp32(bias, exponent)
         for k in range(0, HEAD, 128):
             prefix = fp32(prefix + dot(row[k:k+128], source[k:k+128]), exponent)
+        head.append(prefix)
+    return head
+
+
+def row_inputs(source, weights, offsets, exponent):
+    tail = source[HEAD:]
+    inputs = []
+    head = prefix_values(source, weights, offsets, exponent)
+    for row, bias, prefix in zip(weights, offsets, head, strict=True):
         wide_parts = (dot(row[HEAD:HEAD+128], tail[:128]), dot(row[HEAD+128:], tail[128:]))
         inputs.append((prefix, bias, wide_parts))
     return tail, inputs
@@ -201,6 +210,43 @@ def plateau_summary(records, peak_floor, pressure):
     return output
 
 
+def two_moment_gate(prefix, offset, source, residual, weights, exponent):
+    """Evaluate before either suffix dot, with no candidate-mass reduction."""
+    wide, first = suffix_enclosure(source, weights, METHOD)
+    change, _ = suffix_enclosure(residual, weights, METHOD)
+    prefix_box = (prefix, prefix)
+    wide_round = rounding_radius(maxabs(add(prefix_box, first)), exponent)
+    wide_round += rounding_radius(maxabs(add(prefix_box, wide)) + wide_round, exponent)
+    narrow_round = rounding_radius(maxabs(add(prefix_box, add(wide, change))), exponent)
+    origin = prefix + max(offset, 0)
+    wide = add(expand(wide, wide_round), (origin, origin))
+    change = expand(change, wide_round + narrow_round)
+    width = abs(offset)
+    bound = bound_receiver(wide, add(wide, change), change, width)
+    return bound, clip(wide[0], width)
+
+
+def preissue(source, head, offsets, coefficient, exponent, bits, peaks, filters):
+    tail = source[HEAD:]
+    narrowed = covering_quantize(tail, bits)
+    error = [q - x for x, q in zip(tail, narrowed, strict=True)]
+    results = {tier: {} for tier in peaks}
+    for size in (32, 16, 8):
+        x, e = (list(map(moments, groups(vector, size))) for vector in (tail, error))
+        for tier, floor in peaks.items():
+            cases = {}
+            for divisor, selected in filters[tier].items():
+                values = [two_moment_gate(head[i], offsets[i], x, e, coefficient[size][i], exponent)
+                          for i in selected]
+                bound = max(v[0] for v in values)
+                anchor = max(v[1] for v in values)
+                cases[divisor] = dict(admitted=anchor >= floor and bound * divisor <= anchor,
+                                      anchor=anchor, bound=bound, lanes=len(selected),
+                                      terms=2 * (K // size) * len(selected))
+            results[tier][size] = cases
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -219,13 +265,25 @@ def main():
                for tier, peak in peaks.items()}
     rows = []
     for i, source in zip(info["selected"], inputs, strict=True):
+        head = prefix_values(source, weights, offsets, exponent)
+        attempted = {bits: preissue(source, head, offsets, coefficient, exponent, bits, peaks, filters)
+                     for bits in (4, 8)}
         records = inspect(source, weights, offsets, coefficient, exponent, SIZES, 4)
         narrow = inspect(source, weights, offsets, coefficient, exponent, (32, 16, 8), 8)
+        for bits, views in ((4, records), (8, narrow)):
+            actual_error = max(lane["observed"][1] for lane in views[32])
+            actual_amplitude = max(lane["observed"][2] for lane in views[32])
+            for sizes in attempted[bits].values():
+                for tests in sizes.values():
+                    for divisor, trial in tests.items():
+                        if trial["admitted"]:
+                            assert actual_error * divisor <= trial["anchor"] <= actual_amplitude
         prefilters = {tier: {4: plateau_summary(records, peak, filters[tier]),
                              8: plateau_summary(narrow, peak, filters[tier])}
                       for tier, peak in peaks.items()}
         rows.append(dict(row=i, results=call_summary(records), plateau=prefilters[1],
-                         relaxed={tier: modes for tier, modes in prefilters.items() if tier != 1}))
+                         relaxed={tier: modes for tier, modes in prefilters.items() if tier != 1},
+                         causal=attempted))
     output = dict(checks=checks, capture=info, rows=rows, service=service_counts(rows),
                   width_filter=filters[1], relaxed_filters={tier: value for tier, value in filters.items()
                                                            if tier != 1})
