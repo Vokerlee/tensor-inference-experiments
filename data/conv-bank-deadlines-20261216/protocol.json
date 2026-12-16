@@ -1,0 +1,11 @@
+{
+    "input_sizes": [6, 8],
+    "channels": [64, 128, 256, 512, 1024],
+    "values_per_word": 32,
+    "bank_bundles": 8,
+    "layouts": ["channel", "rotated"],
+    "ports": ["1p", "1r1w"],
+    "reduction_widths": [128, 256],
+    "issue_gaps": [1, 2],
+    "scope": "Valid dense stride-one 3x3 convolution. Row-major input writes, nonoverlapping 2x2 output tiles, one group of 128 output channels. One word is a bundle of 32 source channels. Both paths use the same source representation. Implicit im2col gathers useful words for each packed window issue. Winograd F(2,3) uses each coordinate's source support as its input-read deadline. Winograd arithmetic, staging of prepared operands, weight and result traffic are outside this source-read projection. K256 is a geometry comparison independent of the stored source type."
+}
