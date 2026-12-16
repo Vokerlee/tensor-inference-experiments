@@ -1,0 +1,50 @@
+name: Winograd overlap cut verification
+run-name: Winograd overlap cuts at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/winograd-overlap-cut-*
+
+permissions:
+    contents: read
+
+jobs:
+    winograd-overlap-cut:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/winograd-overlap-cut.yml
+                      /data/winograd-overlap-cut-20261216/protocol.json
+                      /scripts/winograd_overlap_cut.py
+                      /scripts/audit_winograd_overlap_cut.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Evaluate exact rank and native witnesses
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/winograd_overlap_cut.py --output results/winograd-overlap-cut
+            - name: Verify the rank and receiver witnesses independently
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_winograd_overlap_cut.py --directory results/winograd-overlap-cut
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/winograd-overlap-cut.yml data/winograd-overlap-cut-20261216/protocol.json scripts/{winograd_overlap_cut,audit_winograd_overlap_cut,research_log_capsule}.py
+                  if [[ -d results/winograd-overlap-cut ]]; then
+                      python scripts/research_log_capsule.py results/winograd-overlap-cut
+                  fi
