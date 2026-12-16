@@ -1,0 +1,10 @@
+{
+    "guard_protocol_sha256": "05dd06253c1b6bc48b2c4f5c66d682818c7980f9de61c24b2d3bf83f6324d523",
+    "guard_evidence": "reports/statistics/2026-12-16-conv-causal-width/evidence.zip",
+    "guard_evidence_sha256": "4cdba3426e28d14c760744899c240d884185c9f889a9700f230b7d609436d352",
+    "channels": [192, 256],
+    "guards": ["raw32", "peak"],
+    "selectors": ["quota", "greedy"],
+    "selector_ticks": {"quota": 2, "greedy": 12, "local_oracle": 0},
+    "local_oracle": {"channels": 256, "guard": "peak"}
+}
