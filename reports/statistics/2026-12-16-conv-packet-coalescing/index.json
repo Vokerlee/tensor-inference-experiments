@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "9cba5a1c7833858f4a2e6b51fd6bae69827f3a35",
+  "source_tag": "snapshot/conv-packet-coalescing-v2-20261216",
+  "run": 49720581423,
+  "job": 153162905759,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-packet-coalescing.yml",
+      "bytes": 3596,
+      "sha256": "aa1eaf93140fead95f857133d0679b6a53076e0ac5f4e7256636deac97f860e5"
+    },
+    {
+      "path": "data/conv-packet-coalescing-20261216/protocol.json",
+      "bytes": 1275,
+      "sha256": "c7bdc26d5cf2950d211ce9b901419149057e74f96db86dd9b0d5d76c9d0f8184"
+    },
+    {
+      "path": "data/bf16-common-lattice-20261216/protocol.json",
+      "bytes": 2398,
+      "sha256": "929e613bdfe28ebc3f577f0db56b9e7bbc93f4841953c386f212dd00e8083577"
+    },
+    {
+      "path": "scripts/conv_packet_coalescing.py",
+      "bytes": 9241,
+      "sha256": "c9903330099a1d53f818704240407b717210000e5c7773a207d82cc5b889c0bb"
+    },
+    {
+      "path": "scripts/audit_conv_packet_coalescing.py",
+      "bytes": 12340,
+      "sha256": "959c846aecab46d605d41637fbee4fb9149ce944be75c3edd792414897d1201f"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/audit_conv_lattice_promotion.py",
+      "bytes": 9206,
+      "sha256": "3532540cfd319c9b9d4199f83379dbc6529093b4cc3f1e746cd51d0e6ce1ed35"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/audit_bf16_common_lattice.py",
+      "bytes": 8293,
+      "sha256": "827f4e9954707d86eb89329f3b34262b1017f6c22bb29ae477011bfd95425a7f"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call000.npz",
+      "bytes": 75882,
+      "sha256": "5a67892039c5e7518c629e35a9007fdf3aca137671ddfb48c853f1a050afd382"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz",
+      "bytes": 145919,
+      "sha256": "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call000.npz",
+      "bytes": 310192,
+      "sha256": "a491b2c078f02dcc33a3489deb43fe94c86358e38e66d85a725d3aea61c1ab96"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz",
+      "bytes": 711233,
+      "sha256": "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator000.npz",
+      "bytes": 9069949,
+      "sha256": "0b1fa13afebeb93c6a5a66609bf458bc5f14ec00fd0635f154c8d8f1bf35088c"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz",
+      "bytes": 5172017,
+      "sha256": "980e43c2ed834c2a1b24b4d6b0d530235fec225ca4d91a2769d950bb4178f55d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator020.npz",
+      "bytes": 1323349,
+      "sha256": "6b6fc297b8d979eecaf2d66397a2b20e84ebf192874def5a705d9a699470bf88"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 453970,
+      "sha256": "9d6b6a1bbbb883acde23eb676839a2ba10462269db03c8bf1f34abc2c783252a",
+      "archive": "evidence.zip"
+    },
+    {
+      "bytes": 667696,
+      "sha256": "5d369d8eb0141e3f1353ce04a90995646ac2f9161624e658adbddd102af30a86",
+      "archive": "hosted.log"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "plans.json.gz"
+  ],
+  "audit": {
+    "cases": 816,
+    "small_exact_controls": 3692,
+    "rejected": 3
+  },
+  "prior_runs": [
+    {
+      "run": 49720340981,
+      "source_tag": "snapshot/conv-packet-coalescing-20261216",
+      "outcome": "Initial common-header and segmented comparison passed. The second version adds exact original-order promotion and promotion of complete native groups."
+    }
+  ]
+}
