@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "archives": [
+    {
+      "operator": 0,
+      "weights": {
+        "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator000.npz",
+        "sha256": "e2895e0c263ea648a958334c64fc3d15c1458a2d16d811f582f6f9d500f43075",
+        "bytes": 143470
+      },
+      "capture": {
+        "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator000.npz",
+        "sha256": "0b1fa13afebeb93c6a5a66609bf458bc5f14ec00fd0635f154c8d8f1bf35088c",
+        "bytes": 9069949
+      }
+    },
+    {
+      "operator": 4,
+      "weights": {
+        "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator004.npz",
+        "sha256": "ab9d9d2f4ca40c7e65c705e8fb5460afeeede4d83a5392df79f5014d0be17eb7",
+        "bytes": 164725
+      },
+      "capture": {
+        "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz",
+        "sha256": "d74bd1966913e0a0a2dbe8781cadfba0c477a1705aea9d35ef3572ff23befa72",
+        "bytes": 5181568
+      }
+    },
+    {
+      "operator": 8,
+      "weights": {
+        "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator008.npz",
+        "sha256": "d51a4227d8a53be5564cda2c373fe9b5d8004b89f9f38ff4b8ec0ecf8c3f3403",
+        "bytes": 162518
+      },
+      "capture": {
+        "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz",
+        "sha256": "980e43c2ed834c2a1b24b4d6b0d530235fec225ca4d91a2769d950bb4178f55d",
+        "bytes": 5172017
+      }
+    },
+    {
+      "operator": 12,
+      "weights": {
+        "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator012.npz",
+        "sha256": "71fc13df368606618b3c7e9cfd7439e1f9bf3dee537005a773988f7c0db69c14",
+        "bytes": 126277
+      },
+      "capture": {
+        "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator012.npz",
+        "sha256": "92aa73e313e6a9fc6a9018e4dd3683132ee5c971efc7b2dac9c5fd24b7e42f64",
+        "bytes": 2637878
+      }
+    },
+    {
+      "operator": 16,
+      "weights": {
+        "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator016.npz",
+        "sha256": "4243ea94d8485faaa7c63d31b1fa97dae9a4d0992aa185486c6270446f4896af",
+        "bytes": 123533
+      },
+      "capture": {
+        "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz",
+        "sha256": "9332eab79ba90951a168c3e5dc5aeb1b528ca6d30a34beca22f363372ba7f63d",
+        "bytes": 2647706
+      }
+    },
+    {
+      "operator": 20,
+      "weights": {
+        "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator020.npz",
+        "sha256": "94487ad7b5c4866eb52c792f5ce2731d9990ef0a65ac2161f47bc18c3658e51d",
+        "bytes": 104574
+      },
+      "capture": {
+        "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator020.npz",
+        "sha256": "6b6fc297b8d979eecaf2d66397a2b20e84ebf192874def5a705d9a699470bf88",
+        "bytes": 1323349
+      }
+    }
+  ],
+  "scope": "One captured SANA decoder input; six convolution calls; 48 deterministic single input-channel/output-channel contributions on top-left F(2,3) tiles. Matched reconstructed weights. This is a fixed-header perturbation and exact-real reconstruction study, not complete-layer inference, native latency, or energy.",
+  "filters": [
+    0,
+    256,
+    512,
+    768
+  ],
+  "patches": [
+    0,
+    8
+  ],
+  "zero_reference": "Keep and mark zero source-norm or zero kernel-norm cases; include their exact metrics, exclude their ratios from normalized comparisons.",
+  "formats": {
+    "int4": {
+      "positive_levels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "half_max_gap": "1/2"
+    },
+    "e2m1": {
+      "positive_levels": [
+        0,
+        "1/2",
+        1,
+        "3/2",
+        2,
+        3,
+        4,
+        6
+      ],
+      "half_max_gap": "1"
+    }
+  },
+  "paths": [
+    "shared-source",
+    "window-local",
+    "winograd-post"
+  ],
+  "geometry": "For shared-source, use a scale per spatial location and channel block of 256. For window-local, flatten tap-major then channel-major and use a scale per 256-slot issue. For winograd-post, use a scale per transformed coordinate and channel block of 256. Form maxima from the whole relevant block and its archived patch. Power-of-two scale contains the block maximum. All-zero block uses scale one. Round to nearest with ties to even payload index. Preserve exact stored scales.",
+  "perturbation": "For m compared scalar reconstructions of the selected channel, use all deterministic rounding errors in the containing ellipsoid sum((e_i/delta_i)^2)<=m, where delta_i is the half maximum representable gap times its block scale. Shared-source charges one error per true value, window-local separate true copies, and Winograd-post its sixteen coefficients. A relaxed error set is not a probability model, cell equivalence result, or hardware rate estimate.",
+  "targets": [
+    "1/4",
+    "1/8",
+    "1/16",
+    "1/32"
+  ],
+  "target_units": "Per squared accuracy threshold beta^2 * squared L2 input-channel tile norm * squared L2 spatial-kernel norm. Joint metric for the four convolution outputs. With a frozen ReLU mask, use the same threshold for the selected output components. Only an unmasked bound lying strictly below the minimum magnitude of the original full preactivation guarantees that its mask is stable. Report the stricter threshold separately; no full-network bound.",
+  "candidate_sums": [
+    "none",
+    "tile-sum",
+    "four-square-sums",
+    "eight-horizontal-pairs",
+    "all-source"
+  ],
+  "oracle": "Exact inertia in the four-dimensional reconstructed output geometry gives unrestricted retained state. Candidate sums require their conditional Gram to fit the same angular-free L2 budget. Price acquisition additions and count, and reconstruction correction coefficients separately. The actual scalar encoding replay reports original errors and independently replays the normalized projected errors at the selected shape. Acquisition sums are exact. No perturbation of preparation metadata, weights, or accumulators.",
+  "controls": [
+    "change a path scale",
+    "falsify a retained-state rank",
+    "change one reconstructed reference",
+    "remove a case"
+  ]
+}
