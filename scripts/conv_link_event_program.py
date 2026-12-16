@@ -100,7 +100,7 @@ def inverse(program, ready, order, mode, cost, gate):
 
 
 def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, winograd_tail=None, *,
-                 direct_outputs=4):
+                 direct_outputs=4, source_observe_ticks=0):
     latency, interval, cast_slots, issue, prepare, invert = rate
     wino = mode != "direct"
     assert wino or winograd_tail is None
@@ -111,7 +111,12 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
         targets = tuple(range(len(order)))
     cast_counts = Counter(jobs)
     writer = program.add("read", 32, (previous(program.input_ends, spec["raw_slots"]),), server="read")
+    early = None
+    if source_observe_ticks:
+        early = program.add("observe_source", source_observe_ticks, (writer,), server="observer_source")
     ready = program.add("transform", prepare, (writer,), server="transform") if wino else writer
+    if early is not None:
+        ready = program.add("format_ready", 0, (ready, early))
     if observe_ticks:
         ready = program.add("observe", observe_ticks, (ready,), server="observe")
     slots = 20 if wino else 1
