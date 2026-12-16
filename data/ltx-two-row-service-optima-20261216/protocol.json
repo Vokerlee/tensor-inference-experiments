@@ -1,0 +1,12 @@
+{
+    "admission_protocol": "data/ltx-late-vector-admission-20261216/protocol.json",
+    "admission_protocol_sha256": "30092d678a5c6e0e91decf94394615e06aeead62dd2c8721de1f9404cb45ac3b",
+    "cohort_size": 8,
+    "pairs_per_cohort": 2,
+    "tolerance": "32",
+    "capacities": [1792, 1920, 2304],
+    "readiness": ["warm", "staggered"],
+    "codec": [1, 1],
+    "modes": ["blind_bound", "current_size", "all_sizes"],
+    "scope": "Use two pairs per frozen eight-row cohort: the first pair and the last pair. Same archived panel formats and fixed read-only FIFO vector receiver. Compute the exact offline best producer interleaving with either wide bound on every commit, the actual size of the next commit, or exact future sizes for both rows. All schedulers know source release and service durations for search; the width modes vary which sizes are allowed in the capacity guard. Compare oldest-first baselines under the same contracts. The independent all_sizes verifier uses physical capacity only and complete time-indexed reachability. No real hardware timings or optimal online policy claim."
+}
