@@ -1,0 +1,12 @@
+{
+    "schema": 1,
+    "scope": "Exact real linear source/receiver/suffix maps with arbitrary exact linear prefix summaries, additive L2 error in the suffix, and an L2 output amplification budget. Cyclic first differences and block-sum acquisition are scoped structural witnesses, not target energy, finite arithmetic guarantees, or claims on network prevalence.",
+    "sizes": [8, 12, 16, 24, 32, 48, 64, 96],
+    "gains": ["1/2", "1", "3/2", "2", "4", "8"],
+    "outputs": ["identity", "same-difference"],
+    "blocks": [2, 3, 4, 6, 8, 12, 16],
+    "rank_cases": "For every size, gain and receiver, compute positive inertia of Y^T Y - gain^2 F^T F with exact symmetric elimination. Independently audit cyclic suffix cases using its discrete Fourier eigenvalues, with exact handling of eigenvalues tied at the rational threshold. Check allowed prefix rows by restriction to their kernel in the five declared small cases.",
+    "block_cases": "For divisible sizes, compare local exact block-sum reconstruction against the optimal arbitrary state at the closed form path Poincare amplification. Verify exact reconstruction on the integer sinusoid-free basis and checkerboard sources; verify the sharp even-block amplification using a floating analytic cosine witness audited against the path spectrum. This arithmetic gate does not bound finite precision perturbations in retained sums.",
+    "prefix_cases": ["zero-suffix", "missing-weak-lane", "paid-weak-lane", "boundary-indefinite", "inaccessible-common-null"],
+    "controls": ["wrong positive inertia", "wrong local reconstruction", "wrong prefix claim", "missing record"]
+}
