@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "c77f609fb5acf6d049054a0d033f9448eda65ed0",
+  "source_tag": "snapshot/conv-shared-link-20261216",
+  "run": 49699960360,
+  "job": 153094577763,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-shared-link.yml",
+      "bytes": 2327,
+      "sha256": "a8719e7da109be75d7100237a97a6f537b5658dc82ac47479349e5d54925bb29"
+    },
+    {
+      "path": "data/conv-shared-link-20261216/protocol.json",
+      "bytes": 1533,
+      "sha256": "941c807f1dbc3b751197f52ebe88d317ab3f5f0352b7c6328cd76e9d6bc986b3"
+    },
+    {
+      "path": "scripts/conv_shared_link.py",
+      "bytes": 3765,
+      "sha256": "b066dc6a5e157a3be690fb123147b6996680cc6751c49131daa758e7b241c1e2"
+    },
+    {
+      "path": "scripts/audit_conv_shared_link.py",
+      "bytes": 6982,
+      "sha256": "4b18f03ab1d41a7e06fbacff2d44d8c793852c2a2e8fc34aadc883a62dc27de0"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-winograd-reduction-axis-costs/winograd-axis-cost-20261204/report.json.gz",
+      "bytes": 78206,
+      "sha256": "96e82968396ddd509dbe324342dd6afc49d8da16ed77bea10dfe9e2a948e99f3"
+    },
+    {
+      "path": "reports/statistics/2026-11-30-decoder-geometry/ltx-decoder-meta-20261130-clean.json.gz",
+      "bytes": 2365,
+      "sha256": "d9a160d9fd83f0b94ba1b8a1e7bebb641be557895789ff211386760559ec6643"
+    },
+    {
+      "path": "reports/statistics/2026-11-30-decoder-geometry/sana-decoder-meta-20261130-clean.json.gz",
+      "bytes": 2786,
+      "sha256": "cdb836625dada05d59b01929ebf08224045b36c379d0a5ca1bddb84d4cbcd197"
+    },
+    {
+      "path": "reports/statistics/2026-11-30-decoder-geometry/sdxl-decoder-meta-20261130-clean.json.gz",
+      "bytes": 2119,
+      "sha256": "c0a29e18df2810f316e73cfdef4b707dc089b4a6e333f15fe509563cf2d5ea9f"
+    },
+    {
+      "path": "reports/statistics/2026-11-30-decoder-geometry/wan22-decoder-meta-20261130-clean.json.gz",
+      "bytes": 3496,
+      "sha256": "0da02bd79227a6983e401902f22e4f3432b0e7be05b397859560325c71f34dfb"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 49372,
+      "sha256": "dd2a8028c0ada8f1b6895539a476b6e7234749b05b26c0eba78d967541e53305"
+    },
+    {
+      "archive": "hosted.log",
+      "bytes": 111443,
+      "sha256": "b48bfca65402e008ece8a3b1d42fb1b67881e7e7522052ae6b7ad3fcba2038b2"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "cases.jsonl"
+  ],
+  "audit": {
+    "protocol_sha256": "941c807f1dbc3b751197f52ebe88d317ab3f5f0352b7c6328cd76e9d6bc986b3",
+    "cases": 4120,
+    "corruptions_rejected": [
+      "bad link demand",
+      "unsupported fluid bound",
+      "wrong cohort cost"
+    ]
+  }
+}
