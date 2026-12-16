@@ -18,6 +18,7 @@ class Program:
         self.events = []
         self.last = {}
         self.faces = []
+        self.tile_boundaries = [0]
         self.arena = []
         self.arena_leases = []
         self.input_ends = []
@@ -143,6 +144,7 @@ def compile_stream(group, mode, count, byte_budget, rate, spec):
     program = Program()
     for tile in range(count):
         compile_tile(program, group[tile % len(group)], mode, byte_budget // 512, rate, spec)
+        program.tile_boundaries.append(len(program.events))
     return program
 
 
