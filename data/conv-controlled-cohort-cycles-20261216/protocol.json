@@ -1,0 +1,8 @@
+{
+    "periodic_optimum_protocol": "data/conv-periodic-mode-optimum-20261216/protocol.json",
+    "periodic_optimum_protocol_sha256": "3b3825019c622e0d566a9528253e8b4667bdb32015da9e3b2e5ea02d53e08eb7",
+    "periodic_optimum_evidence": "reports/statistics/2026-12-16-conv-periodic-mode-optimum/evidence.zip",
+    "periodic_optimum_evidence_sha256": "2e09ac53099b22960e20b8707efa3583311d4fa4abd85ba3103ddb4d84f6b1a9",
+    "state_limit": 1024,
+    "scope": "On each of the 16 archived four-tile streams and 16 resource settings, allow any of the four frozen certified path choices each time a tile phase recurs. Keep the warm source, fixed stage order, converter and memory reservations. Enumerate all reachable normalized boundary states using the next tile phase as part of the state. If closed, certify the minimum reachable cycle mean with a matching cycle and per-edge potential inequalities. Report a state-limit stop without claiming an optimum for that setting if the graph does not close. Compare against the exact four-tile repeated policy. No runtime policy sensing, extra path/precision choices, physical timing, or energy claims."
+}
