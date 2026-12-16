@@ -77,8 +77,10 @@ unresolved improvement.
 
 The [final hosted run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49868296341)
 checks 256 exhaustively enumerated small controls and
-independently replays every uniform comparison against the
-parent archive. The [first run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49867653516)
+independently replays every zero-charge uniform comparison
+against the parent archive. It also replays the fastest
+feasible uniform plan when selecting the charged comparison.
+The [first run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49867653516)
 checks capacity and a time heuristic. The [second run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49868165217)
 adds the service bound and search. The final run adds the
 serial-preparation control and includes the unhidden context
