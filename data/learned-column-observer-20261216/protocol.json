@@ -1,0 +1,20 @@
+{
+    "native_archive": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz",
+    "native_archive_sha256": "6b378b8769edf45e89eb848562d3f73bde134cc041dcded91914a9361c51df51",
+    "native_report": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz",
+    "native_report_sha256": "e987465f3856c5e5c3faee0bce9b53efcf3781eb6b807011ccad5ed5e44080f9",
+    "weight_manifest_sha256": "56eb022b7d06e37ff8dd2636a29e9c3bb7ac034b8d1ce2443bc0007f84ad836e",
+    "sample_rows": 48,
+    "physical_k": 256,
+    "routing_window": 32,
+    "widths": [4, 8],
+    "tolerance_denominators": [32, 64],
+    "rms_epsilon_power": -20,
+    "partitions": [
+        ["contiguous32", 32, 0],
+        ["window64_32", 32, 64],
+        ["contiguous8", 8, 0],
+        ["window32_8", 8, 32],
+        ["global8", 8, -1]
+    ]
+}
