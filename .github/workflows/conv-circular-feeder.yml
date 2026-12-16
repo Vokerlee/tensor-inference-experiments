@@ -1,0 +1,51 @@
+name: Circular convolution feeder verification
+run-name: Circular convolution feeder at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/conv-circular-feeder-*
+
+permissions:
+    contents: read
+
+jobs:
+    conv-circular-feeder:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/conv-circular-feeder.yml
+                      /data/conv-circular-feeder-20261216/protocol.json
+                      /scripts/conv_bank_deadlines.py
+                      /scripts/conv_circular_feeder.py
+                      /scripts/audit_conv_circular_feeder.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Trace the source-read and retention frontier
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/conv_circular_feeder.py --output results/conv-circular-feeder
+            - name: Audit launch and retention frontiers independently
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_conv_circular_feeder.py --directory results/conv-circular-feeder
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/conv-circular-feeder.yml data/conv-circular-feeder-20261216/protocol.json scripts/{conv_bank_deadlines,conv_circular_feeder,audit_conv_circular_feeder,research_log_capsule}.py
+                  if [[ -d results/conv-circular-feeder ]]; then
+                      python scripts/research_log_capsule.py results/conv-circular-feeder
+                  fi

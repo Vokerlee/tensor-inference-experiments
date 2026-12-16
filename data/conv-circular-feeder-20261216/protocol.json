@@ -1,0 +1,13 @@
+{
+    "banks": 16,
+    "words_per_packet": 8,
+    "output_columns": 4,
+    "row_pitches": [8, 32],
+    "channel_words": [2, 4, 8, 16],
+    "ring_depths": [32, 64, 256],
+    "layouts": ["aligned", "alternating"],
+    "write_gaps": [1, 2],
+    "ports": ["shared", "separate"],
+    "issue_gaps": [1, 2],
+    "cache_budgets": [32, 64, 128]
+}
