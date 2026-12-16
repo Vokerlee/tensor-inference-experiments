@@ -1,0 +1,292 @@
+captured-output-geometry	Set up job	﻿2026-12-16T00:26:22.0657399Z Current runner version: '2.338.2'
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0690321Z ##[group]Runner Image Provisioner
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0691502Z Hosted Compute Agent
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0692233Z Version: 20261111.635
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0693363Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0694346Z Build Date: 2026-11-11T01:49:01Z
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0695264Z Worker ID: {fb5b54c5-b38c-4e3a-b2e9-cf7b1a18643a}
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0696700Z Region: eastus
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0697460Z Cloud: Azure
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0698194Z ##[endgroup]
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0700128Z ##[group]Operating System
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0701017Z Ubuntu
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0701728Z 24.04.5
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0702363Z LTS
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0703047Z ##[endgroup]
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0703978Z ##[group]Runner Image
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0704723Z Image: ubuntu-24.04
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0705542Z Version: 20261129.29.1
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0706938Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0709727Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0711014Z ##[endgroup]
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0712539Z ##[group]GITHUB_TOKEN Permissions
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0715793Z Contents: read
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0716606Z Metadata: read
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0717304Z ##[endgroup]
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0720576Z Secret source: Actions
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0721755Z Cache mode: write
+captured-output-geometry	Set up job	2026-12-16T00:26:22.0722741Z Prepare workflow directory
+captured-output-geometry	Set up job	2026-12-16T00:26:22.1223526Z Prepare all required actions
+captured-output-geometry	Set up job	2026-12-16T00:26:22.1314920Z Getting action download info
+captured-output-geometry	Set up job	2026-12-16T00:26:22.4012717Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+captured-output-geometry	Set up job	2026-12-16T00:26:22.5181367Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+captured-output-geometry	Set up job	2026-12-16T00:26:22.7231319Z Complete job name: captured-output-geometry
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-16T00:26:22.7969421Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7970418Z with:
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7970920Z   persist-credentials: false
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7971485Z   fetch-depth: 1
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7972059Z   sparse-checkout-cone-mode: false
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7978943Z   sparse-checkout: /.github/workflows/captured-output-geometry.yml
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/captured-output-geometry-20261216/protocol.json
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/captured_output_geometry.py
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_captured_output_geometry.py
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/captured_panel_receiver_support.py
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_captured_panel_receiver_support.py
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/captured_operator_receiver_cut.py
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_captured_operator_receiver_cut.py
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/captured_scale_receiver_frontier.py
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_captured_scale_receiver_frontier.py
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/probe_partial_gram_contrast.py
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_partial_gram_contrast.py
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/partial_gram_contrast.py
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/normalization_scale_certificates.py
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/research_log_capsule.py
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-16-captured-scale-receiver-frontier/evidence.zip
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-16-captured-panel-receiver-support/evidence.zip
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fixed-weight-vectors.npz
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fine8-sources-000.npz
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/report.json.gz
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7986403Z   repository: Vokerlee/tensor-inference-experiments
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7990335Z   token: ***
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7990796Z   ssh-strict: true
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7991239Z   ssh-user: git
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7991720Z   clean: true
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7992166Z   fetch-tags: false
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7992662Z   show-progress: true
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7993239Z   lfs: false
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7993723Z   submodules: false
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7994253Z   set-safe-directory: true
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7994989Z   allow-unsafe-pr-checkout: false
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7995862Z env:
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7996334Z   PYTHONDONTWRITEBYTECODE: 1
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:22.7996850Z ##[endgroup]
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0265460Z Syncing repository: Vokerlee/tensor-inference-experiments
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0268895Z ##[group]Getting Git version info
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0270198Z Working directory is '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0272495Z [command]/usr/bin/git version
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0346816Z git version 2.56.1
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0367432Z ##[endgroup]
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0381943Z Temporarily overriding HOME='/home/runner/work/_temp/bdc40ce1-3d9d-4e92-be7a-39bcd1ac83c0' before making global git config changes
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0385013Z Adding repository directory to the temporary git global config as a safe directory
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0387529Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0435329Z Deleting the contents of '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0439267Z ##[group]Determining repository object format
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0440887Z ##[endgroup]
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0442343Z ##[group]Initializing the repository
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0446433Z [command]/usr/bin/git init /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0528221Z hint: Using 'master' as the name for the initial branch. This default branch name
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0529414Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0530592Z hint: to use in all of your new repositories, which will suppress this warning,
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0531431Z hint: call:
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0531919Z hint:
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0532680Z hint: 	git config --global init.defaultBranch <name>
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0533633Z hint:
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0534351Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0536025Z hint: 'development'. The just-created branch can be renamed via this command:
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0536901Z hint:
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0537449Z hint: 	git branch -m <name>
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0538013Z hint:
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0538764Z hint: Disable this message with "git config set advice.defaultBranchName false"
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0547590Z Initialized empty Git repository in /home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0557848Z [command]/usr/bin/git remote add origin https://github.com/Vokerlee/tensor-inference-experiments
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0603727Z ##[endgroup]
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0605426Z ##[group]Disabling automatic garbage collection
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0607891Z [command]/usr/bin/git config --local gc.auto 0
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0645297Z ##[endgroup]
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0647428Z ##[group]Setting up auth
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0648980Z Removing SSH command configuration
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0651702Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.0706145Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.1102257Z Removing HTTP extra header
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.1104666Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.1150404Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.1371914Z Removing includeIf entries pointing to credentials config files
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.1374423Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.1404600Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.1609901Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-c0cbf3b9-a435-4fd8-93a7-2e808987a0f6.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.1651150Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-c0cbf3b9-a435-4fd8-93a7-2e808987a0f6.config
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.1687408Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-c0cbf3b9-a435-4fd8-93a7-2e808987a0f6.config
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.1722117Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-c0cbf3b9-a435-4fd8-93a7-2e808987a0f6.config
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.1764632Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c0cbf3b9-a435-4fd8-93a7-2e808987a0f6.config
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.1792728Z ##[endgroup]
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.1794507Z ##[group]Fetching the repository
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.1802637Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +56eb12d8af6e2f0d1fb58feedd707f1d65bb4edd:refs/remotes/origin/ci/captured-output-geometry-fixed-20261216
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.4310013Z From https://github.com/Vokerlee/tensor-inference-experiments
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.4311716Z  * [new ref]         56eb12d8af6e2f0d1fb58feedd707f1d65bb4edd -> origin/ci/captured-output-geometry-fixed-20261216
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.4323615Z [command]/usr/bin/git branch --list --remote origin/ci/captured-output-geometry-fixed-20261216
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.4359221Z   origin/ci/captured-output-geometry-fixed-20261216
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.4368217Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/captured-output-geometry-fixed-20261216
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.4390167Z 56eb12d8af6e2f0d1fb58feedd707f1d65bb4edd
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.4394066Z ##[endgroup]
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.4395974Z ##[group]Determining the checkout info
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.4397535Z ##[endgroup]
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.4399567Z ##[group]Setting up sparse checkout
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.4401096Z [command]/usr/bin/git config core.sparseCheckout true
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.4431246Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.4453236Z .git/info/sparse-checkout
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.4460843Z ##[endgroup]
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.4462623Z ##[group]Checking out the ref
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:23.4466858Z [command]/usr/bin/git checkout --progress --force -B ci/captured-output-geometry-fixed-20261216 refs/remotes/origin/ci/captured-output-geometry-fixed-20261216
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.4477221Z Switched to a new branch 'ci/captured-output-geometry-fixed-20261216'
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.4481412Z branch 'ci/captured-output-geometry-fixed-20261216' set up to track 'origin/ci/captured-output-geometry-fixed-20261216'.
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.4494990Z ##[endgroup]
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.4535447Z [command]/usr/bin/git log -1 --format=%H
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.4559589Z 56eb12d8af6e2f0d1fb58feedd707f1d65bb4edd
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.4575725Z ##[group]Removing auth
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.4576791Z Removing SSH command configuration
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.4577893Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.4610804Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.6475610Z Removing HTTP extra header
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.6484466Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.6517443Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.6760839Z Removing includeIf entries pointing to credentials config files
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.6768963Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.6795753Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.6797710Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.6798775Z includeif.gitdir:/github/workspace/.git.path
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.6799329Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.6805452Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.6827926Z /home/runner/work/_temp/git-credentials-c0cbf3b9-a435-4fd8-93a7-2e808987a0f6.config
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.6837261Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-c0cbf3b9-a435-4fd8-93a7-2e808987a0f6.config
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.6871236Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.6894641Z /home/runner/work/_temp/git-credentials-c0cbf3b9-a435-4fd8-93a7-2e808987a0f6.config
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.6905015Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-c0cbf3b9-a435-4fd8-93a7-2e808987a0f6.config
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.6942359Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.6964847Z /github/runner_temp/git-credentials-c0cbf3b9-a435-4fd8-93a7-2e808987a0f6.config
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.6972104Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-c0cbf3b9-a435-4fd8-93a7-2e808987a0f6.config
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.7001685Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.7022503Z /github/runner_temp/git-credentials-c0cbf3b9-a435-4fd8-93a7-2e808987a0f6.config
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.7031687Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c0cbf3b9-a435-4fd8-93a7-2e808987a0f6.config
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.7080738Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.7308140Z Removing credentials config '/home/runner/work/_temp/git-credentials-c0cbf3b9-a435-4fd8-93a7-2e808987a0f6.config'
+captured-output-geometry	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:24.7316302Z ##[endgroup]
+captured-output-geometry	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-16T00:26:24.7565283Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+captured-output-geometry	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:26:24.7565827Z with:
+captured-output-geometry	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:26:24.7566221Z   python-version: 3.12.16
+captured-output-geometry	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:26:24.7566608Z   check-latest: false
+captured-output-geometry	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:26:24.7569611Z   token: ***
+captured-output-geometry	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:26:24.7569986Z   update-environment: true
+captured-output-geometry	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:26:24.7570383Z   allow-prereleases: false
+captured-output-geometry	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:26:24.7570805Z   freethreaded: false
+captured-output-geometry	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:26:24.7571183Z env:
+captured-output-geometry	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:26:24.7571541Z   PYTHONDONTWRITEBYTECODE: 1
+captured-output-geometry	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:26:24.7571970Z ##[endgroup]
+captured-output-geometry	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:26:24.8845502Z ##[group]Installed versions
+captured-output-geometry	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:26:24.8874935Z Successfully set up CPython (3.12.16)
+captured-output-geometry	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:26:24.8875947Z ##[endgroup]
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	﻿2026-12-16T00:26:24.9027852Z ##[group]Run ulimit -v 524288
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:24.9028575Z [36;1mulimit -v 524288[0m
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:24.9029041Z [36;1mulimit -t 150[0m
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:24.9030240Z [36;1m/usr/bin/time -v timeout 180s python scripts/captured_output_geometry.py --output results/captured-output-geometry[0m
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:24.9072631Z shell: /usr/bin/bash -e {0}
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:24.9073355Z env:
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:24.9073835Z   PYTHONDONTWRITEBYTECODE: 1
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:24.9074383Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:24.9075031Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:24.9075649Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:24.9076214Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:24.9076768Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:24.9077340Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:24.9077825Z ##[endgroup]
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0266809Z Traceback (most recent call last):
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0274483Z   File "/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/scripts/captured_output_geometry.py", line 231, in <module>
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0275542Z     main()
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0276461Z   File "/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/scripts/captured_output_geometry.py", line 199, in main
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0277446Z     with zipfile.ZipFile(path) as old:
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0277930Z          ^^^^^^^
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0278527Z NameError: name 'zipfile' is not defined. Did you forget to import 'zipfile'?
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0354206Z Command exited with non-zero status 1
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0355672Z 	Command being timed: "timeout 180s python scripts/captured_output_geometry.py --output results/captured-output-geometry"
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0356785Z 	User time (seconds): 0.06
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0357576Z 	System time (seconds): 0.01
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0358309Z 	Percent of CPU this job got: 67%
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0359113Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.11
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0359874Z 	Average shared text size (kbytes): 0
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0360759Z 	Average unshared data size (kbytes): 0
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0361440Z 	Average stack size (kbytes): 0
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0362097Z 	Average total size (kbytes): 0
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0362583Z 	Maximum resident set size (kbytes): 22976
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0363100Z 	Average resident set size (kbytes): 0
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0363900Z 	Major (requiring I/O) page faults: 70
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0364408Z 	Minor (reclaiming a frame) page faults: 3762
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0364991Z 	Voluntary context switches: 187
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0365461Z 	Involuntary context switches: 0
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0365897Z 	Swaps: 0
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0366321Z 	File system inputs: 22480
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0366798Z 	File system outputs: 0
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0367252Z 	Socket messages sent: 0
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0367724Z 	Socket messages received: 0
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0368199Z 	Signals delivered: 0
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0368662Z 	Page size (bytes): 4096
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0369097Z 	Exit status: 1
+captured-output-geometry	Evaluate output-Gram bounds and same-code permutations	2026-12-16T00:26:25.0380969Z ##[error]Process completed with exit code 1.
+captured-output-geometry	Preserve complete evidence in the job log	﻿2026-12-16T00:26:25.0446115Z ##[group]Run git rev-parse HEAD
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0446681Z [36;1mgit rev-parse HEAD[0m
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0447258Z [36;1msha256sum data/captured-output-geometry-20261216/protocol.json[0m
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0449036Z [36;1msha256sum scripts/{captured_output_geometry,audit_captured_output_geometry,captured_panel_receiver_support,audit_captured_panel_receiver_support,captured_operator_receiver_cut,audit_captured_operator_receiver_cut,captured_scale_receiver_frontier,audit_captured_scale_receiver_frontier,probe_partial_gram_contrast,audit_partial_gram_contrast,partial_gram_contrast,normalization_scale_certificates,research_log_capsule}.py[0m
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0450794Z [36;1msha256sum .github/workflows/captured-output-geometry.yml[0m
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0451543Z [36;1mcapture=reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204[0m
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0452568Z [36;1msha256sum "$capture/fixed-weight-vectors.npz" "$capture/fine8-sources-000.npz" "$capture/report.json.gz"[0m
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0453730Z [36;1msha256sum reports/statistics/2026-12-16-captured-scale-receiver-frontier/evidence.zip[0m
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0454583Z [36;1msha256sum reports/statistics/2026-12-16-captured-panel-receiver-support/evidence.zip[0m
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0455269Z [36;1mif [[ -d results/captured-output-geometry ]]; then[0m
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0455889Z [36;1m    python scripts/research_log_capsule.py results/captured-output-geometry[0m
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0456499Z [36;1mfi[0m
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0485861Z shell: /usr/bin/bash -e {0}
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0486348Z env:
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0486758Z   PYTHONDONTWRITEBYTECODE: 1
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0487382Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0488068Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0488720Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0489322Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0489915Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0490569Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0491090Z ##[endgroup]
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0557170Z 56eb12d8af6e2f0d1fb58feedd707f1d65bb4edd
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0576424Z a36d470944ba6d2049ac45766229c66ae11fc1393784b297c85856bda7d6dcae  data/captured-output-geometry-20261216/protocol.json
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0589948Z 2b4d249c7672f7f3456044468deee8af29345b1bea30fec026264164cc9ee337  scripts/captured_output_geometry.py
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0591424Z 7cb15dc2e1429ee74d5b0d69cc9e55fe68202f064413910f9f9e7cdff6196675  scripts/audit_captured_output_geometry.py
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0592485Z 8213f3a2bd44ef9e68f2bb0847286d0d7a18e87f282460c21db46beb8e901c1c  scripts/captured_panel_receiver_support.py
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0593767Z 86eaae389d5135239f26ab7c04df5ea3976f01663a63905512e0b63301cffcc7  scripts/audit_captured_panel_receiver_support.py
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0594792Z 8a2c7e02119ee3fa871da5eba37ea4c29821a461dbaf3323ed8228052175e1e7  scripts/captured_operator_receiver_cut.py
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0595773Z bc6afa7d5b4a7067488ace2c0159df087768c53c86258cf6b5280f5ed9bbe892  scripts/audit_captured_operator_receiver_cut.py
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0596741Z 40c84cbca16e3b67d10ee1dbc4e726c5c373eb4095cb627350a4bd3faaefe1f6  scripts/captured_scale_receiver_frontier.py
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0597709Z bcc3f8f8234967edd3a13527364af4866710a750fd493b9a4d4dfc89fbf1005c  scripts/audit_captured_scale_receiver_frontier.py
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0598737Z 7a4f9420ecafc0a86d92b8e4935de99e5b582ac6d156e35b076910a70527500e  scripts/probe_partial_gram_contrast.py
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0599635Z a9391f0a209404494a29c6fd44af5d67255d9c283d03abf317d04b59d2cc60f7  scripts/audit_partial_gram_contrast.py
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0600522Z 121864f447f1a96594825a41fe69e41f7537306301793c3d0100c62691964a72  scripts/partial_gram_contrast.py
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0601432Z 7219982493dfc8cfa0fd7f3f9ca888901ce7da840b9394c04b721086c0d03e42  scripts/normalization_scale_certificates.py
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0602558Z b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a  scripts/research_log_capsule.py
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0605458Z 07d6a9e0d0d7d1c86d3957d2562c16879c0f44e1bd29da41d8d4d155e2e61768  .github/workflows/captured-output-geometry.yml
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0807878Z 7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca  reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fixed-weight-vectors.npz
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0842556Z 2db144367f8151c39aa9f716c53da3dfc0f10b1a3dcbde9d5f3f8bfcf1467238  reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fine8-sources-000.npz
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0851781Z 9ce61626f288c1b4d067b644b2023e9b1c691eb53a586c5db91dc8309e2dfe90  reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/report.json.gz
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0865715Z 59eae36f4ed531d8a9530a300d1e93f2d4f9ce29a3d3d6545dd0d2f838669876  reports/statistics/2026-12-16-captured-scale-receiver-frontier/evidence.zip
+captured-output-geometry	Preserve complete evidence in the job log	2026-12-16T00:26:25.0881885Z bf577d3d213cc74af73ffc44031dd33133069943536faa22146484380b360123  reports/statistics/2026-12-16-captured-panel-receiver-support/evidence.zip
+captured-output-geometry	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-16T00:26:25.1027067Z Post job cleanup.
+captured-output-geometry	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:25.1872383Z [command]/usr/bin/git version
+captured-output-geometry	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:25.1915520Z git version 2.56.1
+captured-output-geometry	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:25.1957520Z Temporarily overriding HOME='/home/runner/work/_temp/c349edb8-1f51-4b47-92a6-5ba0aea7f12e' before making global git config changes
+captured-output-geometry	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:25.1958915Z Adding repository directory to the temporary git global config as a safe directory
+captured-output-geometry	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:25.1963899Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+captured-output-geometry	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:25.1994724Z Removing SSH command configuration
+captured-output-geometry	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:25.2001198Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+captured-output-geometry	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:25.2035202Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+captured-output-geometry	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:25.2292666Z Removing HTTP extra header
+captured-output-geometry	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:25.2299148Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+captured-output-geometry	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:25.2337496Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+captured-output-geometry	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:25.2620757Z Removing includeIf entries pointing to credentials config files
+captured-output-geometry	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:25.2627365Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+captured-output-geometry	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:26:25.2664649Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+captured-output-geometry	Complete job	﻿2026-12-16T00:26:25.3034444Z Cleaning up orphan processes
