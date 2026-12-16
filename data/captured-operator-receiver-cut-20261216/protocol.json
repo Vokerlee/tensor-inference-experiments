@@ -1,0 +1,21 @@
+{
+    "schema": 1,
+    "parent_evidence": "reports/statistics/2026-12-16-captured-scale-receiver-frontier/evidence.zip",
+    "parent_sha256": "59eae36f4ed531d8a9530a300d1e93f2d4f9ce29a3d3d6545dd0d2f838669876",
+    "cases": "All 96 previously declared full-source ConvNeXtV2 cases. Same original source, reconstructed weights, nearest-even INT4 and E2M1 payloads, and clamped length-normalizing receiver.",
+    "cosines": ["399/401", "143/145", "63/65", "4/5"],
+    "epsilon": "1/65536",
+    "prepared_metrics": ["scalar Frobenius squared", "scalar output-Gram row-sum bound", "scalar output-Gram weighted row-sum bound with three fixed positive reweightings", "input-Gram diagonal absolute row sums"],
+    "weight_norm_proof": "Gershgorin after positive diagonal similarity for scalar spectral bounds; diagonal dominance of H-W^T W for the input Gram metric. Both calculated only from the fixed weights.",
+    "late_observation": "Three source moments of x and q in each metric and the emitted candidate squared norm from the verified parent output. Array products are not repeated to obtain the three source moments.",
+    "early_observation": "Before the full product, bound its norm by the largest absolute dot product with one or four highest-energy fixed weight rows. Choose row order by static row squared norm with ascending index ties. Charge all K scalar multiplications per used row. Use only the weighted output-Gram scalar metric for this comparison.",
+    "oracle": "Use the existing independently audited full-source receiving labels. In this gate independently reconstruct the source moments, observed squared norm, and both forms of the exact clamp/angle comparisons.",
+    "geometry_witnesses": [
+        {"id": "cap-tangent", "weight": [["3/5", "-12/25"], ["0", "4/5"]], "source": ["20/9", "1"], "code": ["1", "0"], "bound": "1", "eps": "1/2", "cosine2": "256/481", "clamp": true},
+        {"id": "cap-crossing", "weight": [["3/5", "-12/25"], ["0", "4/5"]], "alternate_weight": [["3/5", "-4/5"], ["0", "0"]], "source": ["20/9", "1"], "code": ["1", "0"], "bound": "1", "eps": "3/5", "cosine2": "256/481", "clamp": false},
+        {"id": "zero-axial-radius", "weight": [["1", "0"], ["0", "1"]], "source": ["2", "1"], "code": ["1", "0"], "bound": "1", "eps": "1/2", "cosine2": "4/5", "clamp": true},
+        {"id": "radial-clamp", "weight": [["1", "0"], ["0", "1"]], "source": ["1/4", "0"], "code": ["1", "0"], "bound": "1", "eps": "1/2", "cosine2": "1", "clamp": false}
+    ],
+    "negative_controls": ["understate the operator bound", "overstate a pre-product norm bound", "skip a real clamp crossing", "use a capsule with a different source identity"],
+    "limits": "No model execution, new tensor capture, calibration, energy measurement, or finite backend conformance. Positive admissions apply only to the same reconstructed matrix and probe epilogue. Failure means the sufficient certificate left the case open."
+}

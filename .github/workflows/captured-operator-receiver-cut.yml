@@ -1,0 +1,65 @@
+name: Captured operator receiver cut verification
+run-name: Captured operator receiver cut at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/captured-operator-receiver-cut-*
+
+permissions:
+    contents: read
+
+jobs:
+    operator-receiver-cut:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/captured-operator-receiver-cut.yml
+                      /data/captured-operator-receiver-cut-20261216/protocol.json
+                      /scripts/captured_operator_receiver_cut.py
+                      /scripts/audit_captured_operator_receiver_cut.py
+                      /scripts/captured_scale_receiver_frontier.py
+                      /scripts/audit_captured_scale_receiver_frontier.py
+                      /scripts/probe_partial_gram_contrast.py
+                      /scripts/audit_partial_gram_contrast.py
+                      /scripts/partial_gram_contrast.py
+                      /scripts/normalization_scale_certificates.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-16-captured-scale-receiver-frontier/evidence.zip
+                      /reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fixed-weight-vectors.npz
+                      /reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fine8-sources-000.npz
+                      /reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/report.json.gz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Evaluate early and late normalization cut certificates
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/captured_operator_receiver_cut.py --output results/captured-operator-receiver-cut
+            - name: Audit metrics, products, clamp boundaries and decisions
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_captured_operator_receiver_cut.py --directory results/captured-operator-receiver-cut
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum data/captured-operator-receiver-cut-20261216/protocol.json
+                  sha256sum scripts/{captured_operator_receiver_cut,audit_captured_operator_receiver_cut,captured_scale_receiver_frontier,audit_captured_scale_receiver_frontier,probe_partial_gram_contrast,audit_partial_gram_contrast,partial_gram_contrast,normalization_scale_certificates,research_log_capsule}.py
+                  sha256sum .github/workflows/captured-operator-receiver-cut.yml
+                  capture=reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204
+                  sha256sum "$capture/fixed-weight-vectors.npz" "$capture/fine8-sources-000.npz" "$capture/report.json.gz"
+                  sha256sum reports/statistics/2026-12-16-captured-scale-receiver-frontier/evidence.zip
+                  if [[ -d results/captured-operator-receiver-cut ]]; then
+                      python scripts/research_log_capsule.py results/captured-operator-receiver-cut
+                  fi
