@@ -59,16 +59,21 @@ def programs():
 def plan(row, scope, mode, policy, denominator, prefix=None):
     path = "im2col" if mode == "direct" else "winograd"
     native = row[path]
-    count = len(native["order"])
-    targets = list(range(8, 36, 9)) if mode == "direct" else list(range(16))
     numerical_field = 2 if policy == "realized" else 1
     eligible = [i for i, stage in enumerate(native["stages"])
                 if stage[scope][numerical_field] * denominator <= row["amplitude"]]
     if prefix is None:
         prefix = 0 if policy == "wide" else max(eligible)
     assert prefix in eligible
-    selected = sorted(native["order"][:prefix])
+    return packet_plan(mode, native["order"][:prefix])
+
+
+def packet_plan(mode, selected):
+    count = 36 if mode == "direct" else 16
+    targets = list(range(8, count, 9)) if mode == "direct" else list(range(count))
+    selected = sorted(selected)
     chosen = set(selected)
+    assert len(chosen) == len(selected) and all(0 <= j < count for j in selected)
     result = dict(duration=[1 if j in chosen else 2 for j in range(count)],
                   jobs=[[j] for j in selected], targets=targets)
     return dict(plans={"joint" if mode == "direct" else "winograd": result}), selected
@@ -89,12 +94,16 @@ def downstream(program, reservation, faces, mode, scope, duration):
     return tuple(program.add("consumer", duration, parents, server="consumer") for parents in reads)
 
 
-def compile_program(setup, group, spec, link, prefixes=None):
+def compile_program(setup, group, spec, link, prefixes=None, *, masks=None):
     mode, policy, scope = (setup[key] for key in ("mode", "policy", "receiver"))
-    if prefixes is None:
-        prefixes = [None] * len(group)
-    pattern = [plan(row, scope, mode, policy, spec["tolerance_denominator"], prefix)
-               for row, prefix in zip(group, prefixes, strict=True)]
+    if masks is None:
+        if prefixes is None:
+            prefixes = [None] * len(group)
+        pattern = [plan(row, scope, mode, policy, spec["tolerance_denominator"], prefix)
+                   for row, prefix in zip(group, prefixes, strict=True)]
+    else:
+        assert prefixes is None and len(masks) == len(group)
+        pattern = [packet_plan(mode, mask) for mask in masks]
     p = Program()
     leases = []
     observer = 0
