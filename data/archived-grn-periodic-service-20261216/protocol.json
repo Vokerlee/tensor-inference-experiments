@@ -1,0 +1,16 @@
+{
+    "tolerance_divisors": [32, 64, 128],
+    "direction_caps": [1, 4],
+    "raw_credits": [1, 2, 3, 4],
+    "result_credits": [1, 2],
+    "return_ticks": [8, 16],
+    "drained_cohorts": [1, 3, 9, 24],
+    "source_bytes_per_cohort": 6144,
+    "profiles": [
+        {"label": "resident256", "producer_bytes": 2048, "observer_read_bytes": null, "scalar_units": 256},
+        {"label": "resident1024", "producer_bytes": 2048, "observer_read_bytes": null, "scalar_units": 1024},
+        {"label": "resident4096", "producer_bytes": 2048, "observer_read_bytes": null, "scalar_units": 4096},
+        {"label": "separate1024", "producer_bytes": 2048, "observer_read_bytes": 1024, "scalar_units": 4096},
+        {"label": "split1024", "producer_bytes": 512, "observer_read_bytes": 512, "scalar_units": 4096}
+    ]
+}
