@@ -1,0 +1,53 @@
+name: Modular convolution common state verification
+run-name: Modular convolution common state at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/conv-modular-common-state-*
+
+permissions:
+    contents: read
+
+jobs:
+    conv-modular-common-state:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/conv-modular-common-state.yml
+                      /data/conv-modular-common-state-20261216/protocol.json
+                      /data/lowbit-convolution-vector-contract-20261216/protocol.json
+                      /scripts/conv_modular_common_state.py
+                      /scripts/audit_conv_modular_common_state.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-16-conv-late-side-input/evidence.zip
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Evaluate exact carrier arithmetic and state inventory
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/conv_modular_common_state.py --output results/conv-modular-common-state
+            - name: Check full transform and retained-state bounds
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_conv_modular_common_state.py --directory results/conv-modular-common-state
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/conv-modular-common-state.yml data/conv-modular-common-state-20261216/protocol.json scripts/{conv_modular_common_state,audit_conv_modular_common_state,lowbit_convolution_vector_contract,research_log_capsule}.py
+                  if [[ -d results/conv-modular-common-state ]]; then
+                      python scripts/research_log_capsule.py results/conv-modular-common-state
+                  fi
