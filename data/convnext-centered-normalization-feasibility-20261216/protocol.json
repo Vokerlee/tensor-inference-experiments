@@ -1,0 +1,20 @@
+{
+    "schema": 1,
+    "parent_archive": "reports/statistics/2026-12-16-convnext-carrier-angular-feasibility/evidence.zip",
+    "parent_sha256": "c6ddbb4291e186bc4ce2856c7fdce85f3e5fdf6387c6a49929f2ab193",
+    "parent_protocol": "data/convnext-carrier-angular-feasibility-20261216/protocol.json",
+    "scope": "Same legal late-carrier ideal INT4 output families on captured N96/K384 ConvNeXtV2 banks. Compare imposed vector normalization receivers, not actual ConvNeXt GroupNorm placement. Full sparse families and a deterministic fixed bank of 193-194 legal stress corners per case. Pre-affine receivers without learned scale or bias. No native timing, quality or energy claim.",
+    "receivers": [
+        {"name":"uncentered-96","group":96,"center":false,"epsilon":"1/65536"},
+        {"name":"centered-96","group":96,"center":true,"epsilon":"1/65536"},
+        {"name":"centered-32","group":32,"center":true,"epsilon":"1/65536"},
+        {"name":"centered-8","group":8,"center":true,"epsilon":"1/65536"},
+        {"name":"centered-32-larger-eps","group":32,"center":true,"epsilon":"1/256"}
+    ],
+    "rms_limits": ["1/128","1/32","1/16","1/8","1/4"],
+    "metric": "Normalize each group of size d by sqrt(mean(square(centered or uncentered vector)) + epsilon). For exact comparisons represent each group at norm scale divided by sqrt(d), and measure concatenated Euclidean error divided by sqrt(number of groups). This is the RMS error of pre-affine normalized outputs. Do not equate it with the cosine of the previous unclamped unit-length contract.",
+    "bounds": "Project output candidates through the same normalization map. At sparse masks, check all legal result vertices against the recorded raw and mask-midpoint outputs and an offline free Euclidean center. Use 48-bit dyadic intervals per normalized component. Certify using a padded Euclidean upper distance, and independently give an impossibility lower bound from pairs separated by more than twice the budget or a weighted variance witness. Distinguish undecided cases. A free center is an approximate output direction and amplitude in receiver space, not a cheap device decoder.",
+    "stress": "Use the prior protocol's projected-coordinate legal corners, without selecting aggregation based on their receiver outcome. Compute a pair-separated packing for each RMS budget and receiver. Every packing is a lower bound on fixed additional information, not an optimal count. Do not transfer a packing from uncentered normalization without checking it.",
+    "radial_controls": "Verify that centered normalization removes common groupwise translations at positive epsilon. For centered positive scale change a, check the exact sup radial gap |a^(2/3)-1|/sqrt(a^(4/3)+a^(2/3)+1) on squared-rational constructed inputs with a=1/8,1/27,1,8,27 and on each side of its predicted peak. This scale-sensitivity control is distinct from the captured inference fragments.",
+    "controls": ["falsify a certified Euclidean center", "falsify a packing edge", "falsify a radial comparison", "remove a normalization record"]
+}
