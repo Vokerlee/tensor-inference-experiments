@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "63a1a613764472de49fccfb4556e2efd0841680c",
+  "source_tag": "snapshot/ordered-buffer-flow-v5-20261217",
+  "run": 49906708690,
+  "job": 153808377197,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/ordered-buffer-flow.yml",
+      "bytes": 4140,
+      "sha256": "06a43335c8b84ce68886728519382218bf810dd066da7483640c39895a968d50"
+    },
+    {
+      "path": "data/ordered-buffer-flow-20261217/protocol.json",
+      "bytes": 915,
+      "sha256": "b82e8952f4996c075c1a6ab97c030f4876170eab1b822502ad5f8d46695aac17"
+    },
+    {
+      "path": "data/banked-compact-observer-20261216/protocol.json",
+      "bytes": 990,
+      "sha256": "df4c274c60d0eb85b5cd71c312f74dea81e8ec9b9c0fcb6c04a4e0cae6ec24aa"
+    },
+    {
+      "path": "data/conv-budgeted-issues-20261216/protocol.json",
+      "bytes": 2223,
+      "sha256": "ac6de0628397bfdb1613fc1693ba59f42f519d4f52b27ff81e637f0c23ca9684"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-budgeted-issues/evidence.zip",
+      "bytes": 3080158,
+      "sha256": "1d4b8a822e61665745717c763bb4b9c115352e22908304e259c1e13117d85545"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-banked-compact-observer/evidence.zip",
+      "bytes": 63363,
+      "sha256": "8182810e59ae14ff2ea0f05ad1dc07a062308dd81e974800002c3664a90bfc66"
+    },
+    {
+      "path": "scripts/conv_budgeted_issues.py",
+      "bytes": 9270,
+      "sha256": "40009414ff31df22db3d29c7d07245ddd3ace67dec221d0d4a3322ebedeaa10a"
+    },
+    {
+      "path": "scripts/conv_receiver_energy.py",
+      "bytes": 9898,
+      "sha256": "eadea7375ea7d773a427cc7725223de5354fada3c222765cb5152da3613694a5"
+    },
+    {
+      "path": "scripts/shift_radius_receivers.py",
+      "bytes": 12806,
+      "sha256": "b166523334e631879fc0c3ac510f3dbf9fe8248af33a392e4e8cbd0c512d0d02"
+    },
+    {
+      "path": "data/compact-variance-observer-20261216/protocol.json",
+      "bytes": 680,
+      "sha256": "9fa9b850cec8312eaa03165f7439518984eb65abc3d788e540d5c9f514e98cae"
+    },
+    {
+      "path": "scripts/compact_variance_observer.py",
+      "bytes": 14968,
+      "sha256": "ad904e8d20d99889aa4ab99cd307841b1e18beb44ed6e3ed13e587c1041c33d1"
+    },
+    {
+      "path": "scripts/banked_compact_observer.py",
+      "bytes": 21919,
+      "sha256": "e7d370b7791d40eefae0266d12c1fe3e93068ff5783a1af4dc9546669d7c4e7e"
+    },
+    {
+      "path": "scripts/ordered_buffer_flow.py",
+      "bytes": 23046,
+      "sha256": "343d13b40af09772c4d5c159aeb51e1f830239febbad0e5b8925f16eb4ecbda7"
+    },
+    {
+      "path": "scripts/compact_observer_feeder.py",
+      "bytes": 19711,
+      "sha256": "36dfe9c33a871fc78dd5db952c3ade43b23a27cf6e6da54a3f3d5c7108f6471c"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/conv_circular_feeder.py",
+      "bytes": 5737,
+      "sha256": "565ebd56a9188d8296e89f111d88faf08017decd49f00d387dbbeae5daaf7835"
+    },
+    {
+      "path": "data/conv-receiver-energy-20261216/protocol.json",
+      "bytes": 680,
+      "sha256": "53bab9537a2329a0b3e9f033806edd198dff9df219a4b75f6595994f8a7823bd"
+    },
+    {
+      "path": "data/learned-column-observer-20261216/protocol.json",
+      "bytes": 891,
+      "sha256": "17feeba56236bf08aa806580c3d7220855483a2d3680be3065a890ab71a4fc54"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 2939,
+      "sha256": "5276925bb2f942213fb30338fe29d2aa999ce5a5b2fde226db2e3f9c3e07cf53"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz",
+      "bytes": 30845083,
+      "sha256": "6b378b8769edf45e89eb848562d3f73bde134cc041dcded91914a9361c51df51"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz",
+      "bytes": 11810,
+      "sha256": "e987465f3856c5e5c3faee0bce9b53efcf3781eb6b807011ccad5ed5e44080f9"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz",
+      "bytes": 145919,
+      "sha256": "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz",
+      "bytes": 711233,
+      "sha256": "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz",
+      "bytes": 5181568,
+      "sha256": "d74bd1966913e0a0a2dbe8781cadfba0c477a1705aea9d35ef3572ff23befa72"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz",
+      "bytes": 5172017,
+      "sha256": "980e43c2ed834c2a1b24b4d6b0d530235fec225ca4d91a2769d950bb4178f55d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz",
+      "bytes": 2647706,
+      "sha256": "9332eab79ba90951a168c3e5dc5aeb1b528ca6d30a34beca22f363372ba7f63d"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 5810,
+      "sha256": "2c425feb09e322a7355fe407afab184ccb41797f70bd099295da1d66b4ef884f"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 11460,
+      "sha256": "08f8b5a4e3af394083f99007bc285bc795a30002041abbdeb60db88142cbbad4",
+      "payload_sha256": "bc021f6d534e2f77c9586faa422a31c5f43219cf0c41a49564fcd4a6bdb47429",
+      "payload_bytes": 55352
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 11786,
+      "sha256": "7b1ef9c9b1b30b7ef37f53fb83c2dbe828e5cb6bf31502c7970d672452575a58",
+      "payload_sha256": "95119c836bfcfe5d25e6dbad5b9507d6ec51a15ff352f5f209099032dd461f43",
+      "payload_bytes": 55774
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 6510,
+      "sha256": "bdfb2e34f4261c8a1905fbe8d21bdcba2941a2d7f55b4c0f913ed8ad27320237",
+      "payload_sha256": "9c5af564b5dc050d25bd4fd7b781d1ec9489ad3861ab1e51c2c9ef87216e3615",
+      "payload_bytes": 51077
+    },
+    {
+      "archive": "hosted-v4.log.gz",
+      "bytes": 12658,
+      "sha256": "abedb656d36619b8004ff3d38c4313216ca8ca563b8d446f76cc45739b1f4f3f",
+      "payload_sha256": "e289490c2545c52ea54ff8f9943985adace3298e2691cd5ca1488d1cbc889077",
+      "payload_bytes": 57165
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 12759,
+      "sha256": "ff699077427201186180b42e0b7bfccca916711a8ad0fff5c974a6cb6d16b284",
+      "payload_sha256": "1dfc9be153faabf0dd57a00e0b707948e1cceee618fe22619a138dc0a5eb7555",
+      "payload_bytes": 57221
+    }
+  ],
+  "members": [
+    "cases.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 49905393479,
+      "outcome": "success",
+      "job": 153803665445,
+      "attempt": 1,
+      "tag": "snapshot/ordered-buffer-flow-v1-20261217",
+      "source_commit": "688149e1c03577aee29812504c223a8176176f91"
+    },
+    {
+      "run": 49905679796,
+      "outcome": "success",
+      "job": 153804692467,
+      "attempt": 1,
+      "tag": "snapshot/ordered-buffer-flow-v2-20261217",
+      "source_commit": "44f727daa2359a9475e546201f249a549855dda8"
+    },
+    {
+      "run": 49906143155,
+      "outcome": "failure",
+      "job": 153806343923,
+      "attempt": 1,
+      "tag": "snapshot/ordered-buffer-flow-v3-20261217",
+      "source_commit": "48a64c32c730c1470ff2193f5676a9437bd5abdb"
+    },
+    {
+      "run": 49906185795,
+      "outcome": "success",
+      "job": 153806503269,
+      "attempt": 1,
+      "tag": "snapshot/ordered-buffer-flow-v4-20261217",
+      "source_commit": "9492c1a22eedd496327f234e50ea2f96a2108a85"
+    }
+  ]
+}
