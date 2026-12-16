@@ -22,6 +22,15 @@ class WinogradTail:
     emit: Callable
 
 
+@dataclass(frozen=True)
+class PreparedStore:
+    slots: int
+    write_ticks: int
+    wide_read_ticks: int
+    narrow_read_ticks: int
+    release_raw_on_commit: bool
+
+
 class Program:
     def __init__(self):
         self.events = []
@@ -32,6 +41,8 @@ class Program:
         self.arena_leases = []
         self.input_ends = []
         self.input_leases = []
+        self.prepared_ends = []
+        self.prepared_leases = []
         self.staged = []
         self.matrix_starts = []
         self.matrix_returns = []
@@ -100,10 +111,10 @@ def inverse(program, ready, order, mode, cost, gate):
 
 
 def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, winograd_tail=None, *,
-                 direct_outputs=4, source_observe_ticks=0):
+                 direct_outputs=4, source_observe_ticks=0, prepared_store=None):
     latency, interval, cast_slots, issue, prepare, invert = rate
     wino = mode != "direct"
-    assert wino or winograd_tail is None
+    assert wino or (winograd_tail is None and prepared_store is None)
     order = plane_order("site_first") if winograd_tail is None else winograd_tail.order
     plan = plan_for(row, "winograd" if wino else "joint", order)
     _, durations, jobs, targets, _ = plan
@@ -114,9 +125,14 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
     early = None
     if source_observe_ticks:
         early = program.add("observe_source", source_observe_ticks, (writer,), server="observer_source")
-    ready = program.add("transform", prepare, (writer,), server="transform") if wino else writer
+    prepared_credit = None if prepared_store is None else previous(program.prepared_ends, prepared_store.slots)
+    transform = program.add("transform", prepare, (writer, prepared_credit), server="transform") if wino else writer
+    ready = transform
+    if prepared_store is not None:
+        ready = program.add("prepared_write", prepared_store.write_ticks, (transform,), server="transform")
     if early is not None:
         ready = program.add("format_ready", 0, (ready, early))
+    raw_commit = ready
     if observe_ticks:
         ready = program.add("observe", observe_ticks, (ready,), server="observe")
     slots = 20 if wino else 1
@@ -129,13 +145,22 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
             gate = program.lease(1, capacity, ready)
         for _ in range(cast_counts[cut]):
             earlier = () if program.cast is None else ((program.cast, interval),)
-            program.cast = program.add("cast_launch", 0, (ready, previous(program.staged, cast_slots)), earlier)
+            credit = previous(program.staged, cast_slots)
+            encoded = ready
+            if prepared_store is not None:
+                encoded = program.add("prepared_read_narrow", prepared_store.narrow_read_ticks,
+                                      (ready, credit), server="prepared_read")
+            program.cast = program.add("cast_launch", 0, (encoded, credit), earlier)
             previous_issue = program.last.get("matrix")
             done = program.add("cast_commit", 0, (previous_issue, previous(program.staged, 1)), ((program.cast, latency),))
             program.staged.append(done)
         for serial in range(count):
-            staged = program.add("input_ready", 0, (gate, previous(program.staged, 1),
-                                                     previous(program.matrix_starts, spec["lhs_slots"])))
+            credit = previous(program.matrix_starts, spec["lhs_slots"])
+            operand = None
+            if prepared_store is not None and not cast_counts[cut]:
+                operand = program.add("prepared_read_wide", prepared_store.wide_read_ticks,
+                                      (gate, credit), server="prepared_read")
+            staged = program.add("input_ready", 0, (gate, previous(program.staged, 1), credit, operand))
             feed = program.token("F", staged)
             terminal = serial == count - 1 and cut in targets
             credit = previous(program.matrix_returns, spec["pending_slots"]) if terminal else None
@@ -155,8 +180,14 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
             placed = program.add("vector", 2, (returned,), server="vector")
             program.release(gate, [placed])
             out.append(placed)
-    program.input_ends.append(result)
-    program.input_leases.append((writer, result))
+    raw_release = result
+    if prepared_store is not None:
+        program.prepared_ends.append(result)
+        program.prepared_leases.append((transform, result))
+        if prepared_store.release_raw_on_commit:
+            raw_release = raw_commit
+    program.input_ends.append(raw_release)
+    program.input_leases.append((writer, raw_release))
     if winograd_tail is not None:
         out = winograd_tail.emit(program, planes, order, mode, invert // 24, gate)
     elif wino:

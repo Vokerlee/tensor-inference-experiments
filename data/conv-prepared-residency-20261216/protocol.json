@@ -1,0 +1,14 @@
+{
+    "dispatch_protocol_sha256": "c6e5f769e9de5d77e217c1a27960649eafe23af2a62e4e867b224cfb0ddef4cf",
+    "dispatch_archive": "reports/statistics/2026-12-16-conv-budgeted-width-dispatch/evidence.zip",
+    "dispatch_sha256": "16af8d074f965c4a900a5712828a62a84da8ce00be7479afef306fd1099895d9",
+    "channels": 256,
+    "rate_id": 1,
+    "mode": "local",
+    "result_bytes": 10240,
+    "slots": [[1, 2], [2, 1], [2, 2], [3, 2], [2, 3]],
+    "port_bytes_per_tick": [256, 512],
+    "releases": ["coupled", "split"],
+    "policies": ["wide", "all_post", "quota_post", "all_inline", "quota_inline"],
+    "inline_peak_ticks": 1
+}
