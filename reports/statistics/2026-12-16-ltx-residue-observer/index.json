@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "20d3c4884777f709c76436db8b2824e492c09c23",
+  "source_tag": "snapshot/ltx-residue-observer-audit-20261216",
+  "run": 49709468209,
+  "job": 153126163833,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/ltx-residue-observer.yml",
+      "bytes": 3135,
+      "sha256": "7ce1397bc2a1e2540ca88e3c23e0632744e38deeceec0233164f8b8beefae225"
+    },
+    {
+      "path": "data/ltx-residue-observer-20261216/protocol.json",
+      "bytes": 2250,
+      "sha256": "9aa3d92710a0b64df94569619b6e3a9347440a15e48dbe3597a79d13e9442c79"
+    },
+    {
+      "path": "scripts/ltx_residue_observer.py",
+      "bytes": 6511,
+      "sha256": "82de42e2bc83d28b063bc113de91e8c5cc3039bc1d215eed23c070d215658041"
+    },
+    {
+      "path": "scripts/audit_ltx_residue_observer.py",
+      "bytes": 7770,
+      "sha256": "608dea9528a80ce623dd65f70d0560d7d3dd5745926dedf84f93b30ace88f99b"
+    },
+    {
+      "path": "scripts/ltx_silu_retention.py",
+      "bytes": 6905,
+      "sha256": "e74539a41c0a178426f035dd53c64b364c291ccf90d694099b3eeeb249ec9815"
+    },
+    {
+      "path": "scripts/audit_ltx_silu_retention.py",
+      "bytes": 8582,
+      "sha256": "f0093e979398dc728b64e09d301a03371acb606a754ab846705b6a8bda628bb1"
+    },
+    {
+      "path": "scripts/ltx_rms_prefix.py",
+      "bytes": 6140,
+      "sha256": "308d0fa601d7f84cb8c8cf2026cd4d796f0e9a1b7d17e2179b7c8150f95ff195"
+    },
+    {
+      "path": "scripts/audit_ltx_rms_prefix.py",
+      "bytes": 8869,
+      "sha256": "c27ee6156801e8b0ef65391b03a9643601f1311c91f66e6a47f76155c2efc308"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "scripts/sana_preparation_cut.py",
+      "bytes": 13490,
+      "sha256": "ab34b6e3dcf6a51dcd6aa553527fd45164170552d617f2fadad98685a277dfe4"
+    },
+    {
+      "path": "scripts/stable_cut_state.py",
+      "bytes": 5971,
+      "sha256": "5ee44ff2a31115b91d83f61cf99fad0e831dffd4b174f280240926b55ecbcb79"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-ltx-silu-retention/evidence.zip",
+      "bytes": 125032,
+      "sha256": "cbfce928df81b0a1b028bb385167ee57f865486f6e17369c5b7bae9b9d7418ca"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call000.npz",
+      "bytes": 75882,
+      "sha256": "5a67892039c5e7518c629e35a9007fdf3aca137671ddfb48c853f1a050afd382"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz",
+      "bytes": 145919,
+      "sha256": "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call000.npz",
+      "bytes": 310192,
+      "sha256": "a491b2c078f02dcc33a3489deb43fe94c86358e38e66d85a725d3aea61c1ab96"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz",
+      "bytes": 711233,
+      "sha256": "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 33778,
+      "sha256": "8b173d0005c3408998913d1c0b052db29a89be54a25b36a136f4eea140ef48af"
+    },
+    {
+      "archive": "hosted.log",
+      "bytes": 93957,
+      "sha256": "579ea570c9b95a51f778c73b6e822499f23c006dcfd2c18216fef8c7f84bc953"
+    },
+    {
+      "archive": "first.log",
+      "bytes": 93064,
+      "sha256": "93663d69731f83ad6c2dceba8f557bf976989a6c2a8679ef7f251888b42bb765"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "cases.jsonl",
+    "protocol.txt"
+  ],
+  "preliminary": {
+    "run": 49709265088,
+    "source_commit": "3c388b224c2141190b8b95f6d796d3c65847a461",
+    "source_tag": "snapshot/ltx-residue-observer-20261216",
+    "status": "failed audit source label unpack; producer records match"
+  },
+  "audit": {
+    "cases": 320,
+    "edge_cases": 28116,
+    "counters": {
+      "nonzero_lanes": 286671,
+      "fp8_floor_tighter": 930,
+      "fp8_normal_altered": 589,
+      "int4_lut5_inflated": 261474,
+      "int4_lut9_inflated": 245149,
+      "fp8_lut5_inflated": 63257,
+      "fp8_lut9_inflated": 319
+    },
+    "protocol_sha256": "9aa3d92710a0b64df94569619b6e3a9347440a15e48dbe3597a79d13e9442c79"
+  }
+}
