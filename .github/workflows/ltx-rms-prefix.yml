@@ -1,0 +1,60 @@
+name: LTX RMS prefix verification
+run-name: LTX RMS prefix at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/ltx-rms-prefix-*
+
+permissions:
+    contents: read
+
+jobs:
+    ltx-rms-prefix:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/ltx-rms-prefix.yml
+                      /data/ltx-rms-prefix-20261216/protocol.json
+                      /scripts/ltx_rms_prefix.py
+                      /scripts/audit_ltx_rms_prefix.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call000.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call001.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call002.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call000.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call001.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call002.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz
+                      /scripts/sana_preparation_cut.py
+                      /scripts/stable_cut_state.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Evaluate causal RMS numerator retention
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/ltx_rms_prefix.py --output results/ltx-rms-prefix
+            - name: Verify format errors and byte-optimal offline controls
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_ltx_rms_prefix.py --directory results/ltx-rms-prefix
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/ltx-rms-prefix.yml data/ltx-rms-prefix-20261216/protocol.json scripts/{ltx_rms_prefix,audit_ltx_rms_prefix,research_log_capsule}.py
+                  if [[ -d results/ltx-rms-prefix ]]; then
+                      python scripts/research_log_capsule.py results/ltx-rms-prefix
+                  fi
