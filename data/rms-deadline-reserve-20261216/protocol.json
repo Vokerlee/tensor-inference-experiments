@@ -1,0 +1,74 @@
+{
+  "pooled_protocol": "data/conv-pooled-error-service-20261216/protocol.json",
+  "pooled_protocol_sha256": "1787e60383126912f389129ef7c921e75a2d253cec87536fd973e9e040d1bd5b",
+  "pooled_evidence": "reports/statistics/2026-12-16-conv-pooled-error-service/evidence.zip",
+  "pooled_evidence_sha256": "d7fd9ea4d3f1428b33a348698145beefaa274bf9f6b681c04a33ce2ed4ac73c5",
+  "raw_protocol": "data/conv-budgeted-issues-20261216/protocol.json",
+  "raw_protocol_sha256": "ac6de0628397bfdb1613fc1693ba59f42f519d4f52b27ff81e637f0c23ca9684",
+  "layout": "both",
+  "range_lanes": 32,
+  "denominator": 64,
+  "readouts": {
+    "sum": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "contrast": [
+      1,
+      -1,
+      1,
+      -1
+    ]
+  },
+  "scope": "Isolate the causal impact of shrinking versus fixed timing reserves under identical RMSNorm certificates. Use joint full-state dominance for an offline no-regression oracle over candidate acquisition and rounding choices, comparing explicit energy/error state with exact remaining numerical credit. Keep all acquisition charges, streaming reference constraints and known exact-width continuation times.",
+  "vector_protocol": "data/conv-vector-join-20261216/protocol.json",
+  "vector_protocol_sha256": "20e92541ec440813075a9169e5341ac722180ef2737ce26e8e307ed7d7c261bc",
+  "vector_evidence": "reports/statistics/2026-12-16-conv-vector-join/evidence.zip",
+  "vector_evidence_sha256": "819dea90ea0028a042afe6430efac402f60200579527a3f9f634ad145a8bff09",
+  "comparison_protocol": "data/conv-shared-join-20261216/protocol.json",
+  "comparison_protocol_sha256": "bc8aba2c403f6b5a64e398ae35bf7998ade8d2f5db3987e9b7fc45e8bb4db0ac",
+  "comparison_evidence": "reports/statistics/2026-12-16-conv-shared-join/evidence.zip",
+  "comparison_evidence_sha256": "a1e9a9b6f650f241f80f0a83ad0c220f03b1f7212b292a2a4934e81f0e6afeeb",
+  "conv_read_slots": 16,
+  "gemm_read_slots": 2,
+  "observation_slots": [
+    0,
+    2,
+    8
+  ],
+  "gemm_positions": [
+    5,
+    6,
+    9,
+    10
+  ],
+  "transfer_protocol": "data/wide-suffix-transfer-20261216/protocol.json",
+  "transfer_protocol_sha256": "ccddc932938dc8ade4c9d5a726c1b093e2ae0ce2e83f6281d6b14286e77fe06d",
+  "transfer_evidence": "reports/statistics/2026-12-16-wide-suffix-transfer/evidence.zip",
+  "transfer_evidence_sha256": "fcb094a07178d68dbb0ed8f24957516e738d77b42f0095add32be61f4db0c32b",
+  "tolerances": [
+    32,
+    64
+  ],
+  "rms_epsilon_power": -20,
+  "residual_multiplier": 8,
+  "rms_protocol": "data/streamed-rms-receiver-20261216/protocol.json",
+  "rms_protocol_sha256": "5bc4c8985c2384bb94da749edd35a3d4005b3cb73c747f6eaf56becc6bfbb4b2",
+  "rms_evidence": "reports/statistics/2026-12-16-streamed-rms-receiver/evidence.zip",
+  "rms_evidence_sha256": "8efa6e0d228bef98f539166f29f056bbdca85325fcb71436a522921acfb5c003",
+  "deadline_slack": [
+    0,
+    2,
+    8
+  ],
+  "test_tolerance": 64,
+  "test_fee": 8,
+  "allocation_granule": 512,
+  "exact_control_networks": [
+    "SANA/4",
+    "SANA/16",
+    "LTX-128/9"
+  ]
+}
