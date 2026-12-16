@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "b874022d3c63776782112af5bd1a29fe52fbe524",
+  "source_tag": "snapshot/conv-budgeted-issues-v2-20261216",
+  "run": 49721880505,
+  "job": 153167153532,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-budgeted-issues.yml",
+      "bytes": 3250,
+      "sha256": "273ce1ff7538ffbf2a9a6b0be37fdebb830941634b2e01c872792c9c41392cd2"
+    },
+    {
+      "path": "data/conv-budgeted-issues-20261216/protocol.json",
+      "bytes": 2223,
+      "sha256": "ac6de0628397bfdb1613fc1693ba59f42f519d4f52b27ff81e637f0c23ca9684"
+    },
+    {
+      "path": "scripts/conv_budgeted_issues.py",
+      "bytes": 9270,
+      "sha256": "40009414ff31df22db3d29c7d07245ddd3ace67dec221d0d4a3322ebedeaa10a"
+    },
+    {
+      "path": "scripts/audit_conv_budgeted_issues.py",
+      "bytes": 11727,
+      "sha256": "dfd951c41110a49cd0f36a875c55574b45fd8ff4d2320570ae9e489c6bf8e2e7"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/audit_conv_lattice_promotion.py",
+      "bytes": 9206,
+      "sha256": "3532540cfd319c9b9d4199f83379dbc6529093b4cc3f1e746cd51d0e6ce1ed35"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/audit_bf16_common_lattice.py",
+      "bytes": 8293,
+      "sha256": "827f4e9954707d86eb89329f3b34262b1017f6c22bb29ae477011bfd95425a7f"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz",
+      "bytes": 145919,
+      "sha256": "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz",
+      "bytes": 711233,
+      "sha256": "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz",
+      "bytes": 5181568,
+      "sha256": "d74bd1966913e0a0a2dbe8781cadfba0c477a1705aea9d35ef3572ff23befa72"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz",
+      "bytes": 5172017,
+      "sha256": "980e43c2ed834c2a1b24b4d6b0d530235fec225ca4d91a2769d950bb4178f55d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz",
+      "bytes": 2647706,
+      "sha256": "9332eab79ba90951a168c3e5dc5aeb1b528ca6d30a34beca22f363372ba7f63d"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 3080158,
+      "sha256": "1d4b8a822e61665745717c763bb4b9c115352e22908304e259c1e13117d85545",
+      "archive": "evidence.zip"
+    },
+    {
+      "bytes": 3123744,
+      "sha256": "caef574feab4642d051f884545f562b8c28a8376ed2dbd92ecb29dd698691b97",
+      "archive": "hosted.log.gz"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "cases.json.gz"
+  ],
+  "audit": {
+    "cases": 256,
+    "paired_cases": 128,
+    "rejected": 3,
+    "examples": {
+      "centered_improves": {
+        "key": [
+          "LTX-128/9",
+          0,
+          1,
+          0,
+          0,
+          0,
+          256
+        ],
+        "family": "positive",
+        "path": "im2col",
+        "bits": 4,
+        "budget": "relu/16",
+        "choices": {
+          "l1": {
+            "narrow": 11,
+            "issues": 61,
+            "lhs_bytes": 15616,
+            "scale_bytes": 22,
+            "external_returns": 31232
+          },
+          "centered": {
+            "narrow": 17,
+            "issues": 55,
+            "lhs_bytes": 14080,
+            "scale_bytes": 34,
+            "external_returns": 28160
+          },
+          "received": {
+            "narrow": 17,
+            "issues": 55,
+            "lhs_bytes": 14080,
+            "scale_bytes": 34,
+            "external_returns": 28160
+          },
+          "realized": {
+            "narrow": 36,
+            "issues": 36,
+            "lhs_bytes": 9216,
+            "scale_bytes": 72,
+            "external_returns": 18432
+          }
+        }
+      }
+    }
+  },
+  "prior_runs": [
+    {
+      "run": 49721703692,
+      "source_tag": "snapshot/conv-budgeted-issues-20261216",
+      "outcome": "Independent check caught opposite sign in its signed-filter generator. Producer payload matches the corrected run byte for byte."
+    }
+  ]
+}
