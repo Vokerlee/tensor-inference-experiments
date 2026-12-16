@@ -1,0 +1,10 @@
+{
+    "banked_protocol": "data/banked-compact-observer-20261216/protocol.json",
+    "banked_evidence": "reports/statistics/2026-12-16-banked-compact-observer/evidence.zip",
+    "metadata_extra_service_ticks": [0, 2, 6],
+    "preparation_slack_packets": 6,
+    "finish_slack_ticks": 16,
+    "capacities_bytes": [8192, 10240, 12288, 16384],
+    "tolerance_denominator": 64,
+    "scope": "Fixed previously admitted im2col and Winograd masks, reevaluated under declared finite preparation. Isolate byte footprint, gate publication, and K128 BF16 versus K256 INT8 service. Exact FIFO buffer/finish subproblem with common raw calendars and declared downstream service."
+}
