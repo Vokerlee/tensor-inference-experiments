@@ -21,7 +21,7 @@ def dependencies(index, stage, raw, result):
         values.append((index, stage - 1, "precedence"))
     if stage == 0:
         values.append((index - raw, 2, "raw_credit"))
-    if stage == 2:
+    if stage == 2 and result is not None:
         values.append((index - result, 3, "result_credit"))
     return values
 
