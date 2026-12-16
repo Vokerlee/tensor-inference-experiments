@@ -1,0 +1,83 @@
+{
+    "capture": "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201",
+    "weights": "reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202",
+    "files": {
+        "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/report.json.gz": "614955dd0d3603194cd3232889b06de160e332f3cc178a8d96783f712f4db544",
+        "reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/report.json.gz": "0d77ef18d8b0ba668c311086ca1183894de58e1016f42d1d4a70089b80eec5a5",
+        "reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer014-weights.npz": "9eb2fdf16e53fc3ce834f21c9f9bafb58061585ce2ff1ebee2520e08ccd4969f",
+        "reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer017-weights.npz": "43894b6cc3be744ba8bafaac418da47e554833428a78dd9936ad389ce5e8e5c1",
+        "reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer018-weights.npz": "9493a06b0fcefd5eac0100a639e781690203589cd69bd0877dcb9551fc3b8fb1",
+        "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0060.npz": "3da6897bb56b22474df7a9355fb1b42522194bbbf680d6f9b934f4ecc2ff6e10",
+        "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0063.npz": "f0eba8cd8470f289441024988ca1535d698833e3d609de01bebf0d0cfd2361e8",
+        "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0064.npz": "05e1ae8d33d7de37edbef9982069eaa0ceb012c9a6fdbf1e88a167d127eb237b",
+        "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0094.npz": "df3d7e183352488252fd8bacd76d66b13937d0aea33395746f58e66442f925a2",
+        "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0097.npz": "7c3cd271d2cbe0235ae978b1333326487168948d5baa7f97ff5313c4dfc645c3",
+        "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0098.npz": "fc3cd231cf73bdb84778bf370baa8ec7de8a33d55239baf2a77c9b3e15264c65"
+    },
+    "pairs": [
+        [
+            14,
+            60
+        ],
+        [
+            14,
+            94
+        ],
+        [
+            17,
+            63
+        ],
+        [
+            17,
+            97
+        ],
+        [
+            18,
+            64
+        ],
+        [
+            18,
+            98
+        ]
+    ],
+    "positions": [
+        0,
+        5
+    ],
+    "outputs": 128,
+    "group_sizes": [
+        256,
+        32
+    ],
+    "masks": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20
+    ],
+    "tolerance_denominators": [
+        512,
+        256,
+        128,
+        64,
+        32
+    ],
+    "amplitude_floor_power": -8,
+    "descriptor_ticks": [
+        0,
+        2
+    ],
+    "scope": "Matched captured Wan activation windows and trained W8 coefficient panels. Compare local and output-domain numerical certificates on a paired temporal micrograph with the same wide fallback and physical suffix menu.",
+    "observer_output_rates": [
+        128,
+        512,
+        2048
+    ],
+    "group_state_bytes": 64,
+    "activation_capacities": [
+        32768,
+        65536
+    ]
+}
