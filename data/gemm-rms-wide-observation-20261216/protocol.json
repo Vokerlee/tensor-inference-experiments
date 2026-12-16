@@ -1,0 +1,9 @@
+{
+    "parent_protocol": "data/gemm-rms-periodic-20261216/protocol.json",
+    "parent_protocol_sha256": "32f79cc4a92d1b4a117b66a2599c804594674b2c191947fed6ab4f96e2183f40",
+    "parent_evidence": "reports/statistics/2026-12-16-gemm-rms-periodic/evidence.zip",
+    "parent_evidence_sha256": "6fd8c21798baccac19a6d150b1fa30eb7b52aff76f34a4bcfc4167eccbe0b6a4",
+    "observation_ticks": [2, 8, 16],
+    "vector_ports": "shared",
+    "converter_slots": 2
+}
