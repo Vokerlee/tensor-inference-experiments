@@ -4,7 +4,7 @@ A late RMS denominator keeps early numerators live until the row can
 run through the affine and SiLU stages. This study replays the
 [certified panel formats](../2026-12-16-ltx-silu-retention) and
 [reservation baseline](../2026-12-16-ltx-late-vector-admission)
-on the same LTX source rows at relative tolerance 1/32. The format
+on the same LTX source rows at absolute post-SiLU RMS tolerance 1/32. The format
 choices are identical between policies. A serial matrix producer can
 issue any ready next panel among the admitted rows. The vector stage
 consumes complete rows in entry order and releases their storage
