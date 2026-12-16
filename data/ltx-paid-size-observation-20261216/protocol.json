@@ -1,0 +1,12 @@
+{
+    "admission_protocol": "data/ltx-late-vector-admission-20261216/protocol.json",
+    "admission_protocol_sha256": "30092d678a5c6e0e91decf94394615e06aeead62dd2c8721de1f9404cb45ac3b",
+    "cohort_size": 8,
+    "tolerance": "32",
+    "capacities": [1920, 2304, 2816],
+    "active_row_limit": [2, 4],
+    "ready_profiles": ["warm", "staggered"],
+    "codec": [1, 1],
+    "scratch_scan_copy": [[256, 0, 0], [256, 1, 1], [512, 3, 1]],
+    "scope": "Replay the certified LTX panel sizes and the previous FIFO receiver. Probe only when no ready panel passes the blind bound. A speculative panel's base production and scan occupy the serial producer. Charge raw scratch in the retained buffer at probe launch and at the copy of the encoded payload; discard a nonadmissible probe and retry the panel only through ordinary wide admission. A bounded-idle policy launches only if worst speculative service fits the next declared arrival or release gap. The oracle sees the realized width before issue without scratch or scan service. Service and readiness are synthetic model parameters."
+}
