@@ -1,0 +1,72 @@
+name: Attention packet selection verification
+run-name: Attention packet selection at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/attention-packet-selection-*
+
+permissions:
+    contents: read
+
+jobs:
+    attention-packet-selection:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/attention-packet-selection.yml
+                      /data/attention-packet-selection-20261216/protocol.json
+                      /scripts/attention_packet_operands.py
+                      /scripts/attention_native_coalescing.py
+                      /scripts/audit_attention_native_coalescing.py
+                      /reports/statistics/2026-12-16-attention-selective-precision/evidence.zip
+                      /scripts/attention_selective_precision.py
+                      /scripts/audit_attention_selective_precision.py
+                      /scripts/attention_pivot_rounding.py
+                      /data/attention-value-certificate-20261216/protocol.json
+                      /scripts/attention_value_certificate.py
+                      /scripts/audit_attention_value_certificate.py
+                      /scripts/attention_packet_selection.py
+                      /scripts/audit_attention_packet_selection.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
+                      /reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-256.npz
+                      /reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-512.npz
+                      /scripts/research_log_capsule.py
+                      /scripts/audit_bf16_common_lattice.py
+                      /scripts/audit_conv_lattice_promotion.py
+                      /scripts/audit_conv_packet_coalescing.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/conv_packet_coalescing.py
+                      /scripts/learned_column_observer_inputs.py
+                      /scripts/lowbit_convolution_vector_contract.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Select packet plans under a joint value-product allowance
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/attention_packet_selection.py --output results/attention-packet-selection
+            - name: Audit all aligned paths and both receiving references
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_attention_packet_selection.py --directory results/attention-packet-selection
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/attention-packet-selection.yml data/attention-packet-selection-20261216/protocol.json scripts/{attention_packet_selection,audit_attention_packet_selection,research_log_capsule}.py
+                  if [[ -d results/attention-packet-selection ]]; then
+                      python scripts/research_log_capsule.py results/attention-packet-selection
+                  fi
