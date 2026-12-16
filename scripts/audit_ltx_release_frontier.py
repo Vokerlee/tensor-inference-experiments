@@ -91,6 +91,10 @@ def verify_trace(result, inputs, cap, mode, oldest=False):
         counts[row] += 1
         time = issue + duration[row][position]
         release = completed_releases(counts, release, time, sizes, vector)
+        if release:
+            recovered = [max(time, release[-1]-sum(vector[i+1:len(release)]))
+                         for i in range(len(release))]
+            assert recovered == [max(time, due) for due in release]
     assert counts == list(map(len, sizes))
     assert result["last"] == release[-1]
 
