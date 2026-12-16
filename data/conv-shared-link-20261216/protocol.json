@@ -1,0 +1,26 @@
+{
+    "schema": 1,
+    "axis_archive": "reports/statistics/2026-12-04-winograd-reduction-axis-costs/winograd-axis-cost-20261204/report.json.gz",
+    "axis_archive_sha256": "96e82968396ddd509dbe324342dd6afc49d8da16ed77bea10dfe9e2a948e99f3",
+    "profiles": {
+        "reports/statistics/2026-11-30-decoder-geometry/ltx-decoder-meta-20261130-clean.json.gz": "d9a160d9fd83f0b94ba1b8a1e7bebb641be557895789ff211386760559ec6643",
+        "reports/statistics/2026-11-30-decoder-geometry/sana-decoder-meta-20261130-clean.json.gz": "cdb836625dada05d59b01929ebf08224045b36c379d0a5ca1bddb84d4cbcd197",
+        "reports/statistics/2026-11-30-decoder-geometry/sdxl-decoder-meta-20261130-clean.json.gz": "c0a29e18df2810f316e73cfdef4b707dc089b4a6e333f15fe509563cf2d5ea9f",
+        "reports/statistics/2026-11-30-decoder-geometry/wan22-decoder-meta-20261130-clean.json.gz": "0da02bd79227a6983e401902f22e4f3432b0e7be05b397859560325c71f34dfb"
+    },
+    "ratios_link_tokens_per_issue": [
+        1,
+        2,
+        3,
+        4,
+        8
+    ],
+    "issue_lhs_bytes": 256,
+    "return_fp32_bytes": 512,
+    "group_calls": 32,
+    "retirement_modes": [
+        "local_k",
+        "each_k"
+    ],
+    "model": "Independent matrix issue service and one shared bidirectional link. Only modeled LHS and FP32 return traffic uses this link. Each candidate covers an entire recorded call. Mix only repetitions of a call, under perfect cross-call overlap. The objective is a projected lower bound; no device rate or numerical admissibility is inferred."
+}
