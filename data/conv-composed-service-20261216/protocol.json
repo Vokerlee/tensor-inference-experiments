@@ -1,0 +1,16 @@
+{
+    "input_sizes": [6, 8],
+    "channels": [64, 128, 256],
+    "values_per_word": 32,
+    "bank_bundles": 8,
+    "layouts": ["channel", "rotated"],
+    "ports": ["1p", "1r1w"],
+    "reduction_widths": [128, 256],
+    "matrix_slots_per_issue": [2, 4],
+    "preparation_adds_per_slot": [4, 16],
+    "inverse_adds_per_slot": [2, 8],
+    "rhs_bytes_per_panel": 32768,
+    "argument_bytes": 2097152,
+    "result_bytes": 2097152,
+    "scope": "A tile-atomic, fixed-order service schedule for valid spatial 3x3 convolution. Common earliest source-bank readiness for each output tile prefix. No source rereads. Shared external link, separate optional internal raw-return path. Full-tile separable input and inverse transforms, warm weights and local K sums. The same receiving operation consumes four final FP32 vectors per tile. Timing units and buffer domains describe a conditional architecture. No quantized arithmetic, accuracy, energy, or physical timing is evaluated."
+}
