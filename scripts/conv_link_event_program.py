@@ -99,7 +99,8 @@ def inverse(program, ready, order, mode, cost, gate):
     return out
 
 
-def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, winograd_tail=None):
+def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, winograd_tail=None, *,
+                 direct_outputs=4):
     latency, interval, cast_slots, issue, prepare, invert = rate
     wino = mode != "direct"
     assert wino or winograd_tail is None
@@ -155,7 +156,8 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
         out = winograd_tail.emit(program, planes, order, mode, invert // 24, gate)
     elif wino:
         out = inverse(program, planes, order, mode, invert // 24, gate)
-    assert len(out) == (4 if winograd_tail is None else winograd_tail.output_count)
+    expected_outputs = (4 if winograd_tail is None else winograd_tail.output_count) if wino else direct_outputs
+    assert len(out) == expected_outputs
     program.faces.append(tuple(out))
 
 
