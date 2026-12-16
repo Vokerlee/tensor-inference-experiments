@@ -1,0 +1,66 @@
+name: Convolution observation scope verification
+run-name: Convolution observation scope at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/conv-scope-of-observation-*
+
+permissions:
+    contents: read
+
+jobs:
+    conv-scope-of-observation:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/conv-scope-of-observation.yml
+                      /data/conv-scope-of-observation-20261216/protocol.json
+                      /data/conv-lifetime-information-budget-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-lifetime-information-budget/evidence.zip
+                      /data/conv-release-overhead-budgets-20261216/protocol.json
+                      /data/conv-result-release-granularity-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-result-release-granularity/evidence.zip
+                      /data/conv-cohort-service-20261216/protocol.json
+                      /data/conv-timed-format-service-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-timed-format-service/evidence.zip
+                      /scripts/conv_format_lifetimes.py
+                      /scripts/conv_result_release_granularity.py
+                      /scripts/conv_release_overhead_budgets.py
+                      /scripts/conv_lifetime_information_budget.py
+                      /scripts/audit_conv_lifetime_information_budget.py
+                      /scripts/audit_conv_release_overhead_budgets.py
+                      /scripts/conv_cohort_service.py
+                      /scripts/audit_conv_cohort_service.py
+                      /scripts/conv_scope_of_observation.py
+                      /scripts/audit_conv_scope_of_observation.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Synthesize shared observations across drained cohorts
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/conv_scope_of_observation.py --output results/conv-scope-of-observation
+            - name: Verify aggregate and prefix bounds independently
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_conv_scope_of_observation.py --directory results/conv-scope-of-observation
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/conv-scope-of-observation.yml data/conv-scope-of-observation-20261216/protocol.json scripts/{conv_scope_of_observation,audit_conv_scope_of_observation,research_log_capsule}.py
+                  if [[ -d results/conv-scope-of-observation ]]; then
+                      python scripts/research_log_capsule.py results/conv-scope-of-observation
+                  fi
