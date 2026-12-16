@@ -1,0 +1,16 @@
+{
+    "numeric_protocol": "data/conv-shared-spatial-residual-20261216/protocol.json",
+    "numeric_protocol_sha256": "95fb3db5365945837997b2093de42599042d8a95c9aa3d874c0d228654d11edc",
+    "spatial_evidence": "reports/statistics/2026-12-16-conv-shared-spatial-residual/evidence.zip",
+    "spatial_evidence_sha256": "c106da9f0e91c7994eab6f0a5e757ac8cc78b25ae199ef6de0aa2e0165564bdc",
+    "cohort_protocol": "data/conv-cohort-service-20261216/protocol.json",
+    "cohort_protocol_sha256": "104f16fb89f0559f9a783bfc0e178544608814ec46b63cc4561708e144581b8c",
+    "prefix_budget_denominators": [0, 128, 96, 64, 48, 32],
+    "common_budget_denominator": 64,
+    "input_budget_bytes": 16384,
+    "input_slots": 2,
+    "result_budget_bytes": 11264,
+    "layouts": ["whole", "both"],
+    "readout_weights": [[1, 1, 1, 1], [1, 1, 2, 4], [4, 2, 1, 1]],
+    "scope": "Use the captured-data INT8 im2col and Winograd prefixes with fixed ordinary ReLU and declared filter boxes. Select the longest prefix at each listed certificate level per path (0 means the all-wide reference), deduplicate the resulting finite menu, and cap per-tile normalized absolute output error at 1/32. The downstream contract is a bounded weighted readout of normalized activations. Compare a local 1/64 cap, a prefix-wise weighted average cap of 1/64, and the same cap only over the full four-tile readout. Run an ordered hardware-service model with whole and refined result lifetimes. Exact optima are over the declared prefix menu, not arbitrary rounding masks or measured network accuracy."
+}
