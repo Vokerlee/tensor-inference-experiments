@@ -1,0 +1,14 @@
+{
+    "schema": 1,
+    "parent_archive": "reports/statistics/2026-12-16-sana-preparation-cut/evidence.zip",
+    "parent_sha256": "d89037e438d94a8c800eadfb2c62b51f2b772991fd837cc9f72c3752c1e34be1",
+    "parent_protocol": "data/sana-preparation-cut-20261216/protocol.json",
+    "scope": "Same 48 single-channel SANA fragments and two formats as the audited parent. Fixed containing power-of-two headers, nearest-even quantization, exact linear output contributions, and a monotone ReLU receiving stage. No whole-layer inference, target energy, native refinement path, or bitrate claim.",
+    "envelope": "Intersect each closed midpoint code cell with its containing header range. For window-local use both the first finest-scale cell and the intersection of all cells sharing a source position. Keep tie endpoints as a conservative closure. For shared-source use a source box, for Winograd-post a transform-coordinate box. The known offset in the ReLU comparison is the original full preactivation minus the exact selected contribution.",
+    "targets": ["1/4", "1/8", "1/16", "1/32"],
+    "metric": "Worst-case absolute error in any of four outputs has the numerical budget beta times source-tile L2 norm times kernel L2 norm. Also report the sufficient L2 condition based on the sum of squared componentwise radii at zero refinement. Do not equate the L-infinity and L2 pass counts.",
+    "refinement": "A retained coordinate is acquired exactly before loss and consumes one scalar. Window-local pins a source coordinate shared by its occurrences. Winograd-post pins a native transform coefficient. Scan all subset sizes for the minimum L-infinity box radius and the smallest mask on ties. Compare fixed orders by maximum coefficient, header-only priority by maximum coefficient times minimum applicable half gap, and late box-width priority. Require effective access to original coordinates to use a code-conditioned order. These are ideal exact repairs, without finite replay or state-width claims.",
+    "cost_controls": "Test the original decoded output with exact relative interval bounds, and with one or four pooled maximum uncertainty values and prepared absolute coefficient masses. Pooled verification uses the existing decoded output; it does not reconstruct an ideal midpoint. Report acquisition comparisons and additional coefficient-weight applications separately.",
+    "audit_population": "Check every recorded cell, original-output intervals, rank curve witness masks, target admissions, and corruption control. Exhaustively re-evaluate the exact state minima by independent subset enumeration on the first patch and first filter across all six operators, two formats, and three paths (36 cases).",
+    "controls": ["disjoint or false copied interval", "wrong radius for retained mask", "wrong ReLU interval endpoint", "missing preparation path"]
+}
