@@ -1,0 +1,8 @@
+{
+    "release_protocol": "data/conv-result-release-granularity-20261216/protocol.json",
+    "release_protocol_sha256": "860724ca33b56fda212ae4c4e7686c2f4e015fa202a9b478e4dd6aa3e9ea2050",
+    "release_evidence": "reports/statistics/2026-12-16-conv-result-release-granularity/evidence.zip",
+    "release_evidence_sha256": "e01be3701ec1f5d8beaef4ceab0b2c0c1e5b9c103c49a96d92837a55ac2f9750",
+    "acquire_prices": [0, 1, 2, 4],
+    "scope": "Preserve the convolution service and frozen precision masks of the preceding result-lifetime study. For each tile choose whole or refined result lifetime independently. Charge a modeled matrix-gate delay for each additional direct-site reservation, and serialized vector-port delay for each partial release (whole-tile final return remains unpriced). Find the largest integer release delay preserving strict improvement over the best whole-tile mode sequence at each acquisition price. Evaluate both globally uniform per-path refinement choices and tile-selective refinement. Cases without a free finest-layout gain cannot benefit under nonnegative prices. Rates are sensitivity parameters, not hardware measurements."
+}
