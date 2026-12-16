@@ -1,0 +1,340 @@
+"""Bound the capacity and deadline of a task graph with explicitly live operands."""
+
+import argparse
+from collections import defaultdict
+import gzip
+from hashlib import sha256
+from itertools import combinations, product
+import json
+from pathlib import Path
+from typing import NamedTuple
+from zipfile import ZipFile
+
+from delayed_affine_readout import Task, calendar, calendar_graph, high_water, run_calendar
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PROTOCOL = ROOT / "data/live-cut-bounds-20261216/protocol.json"
+
+
+class Window(NamedTuple):
+    first_birth: int
+    last_birth: int
+    first_death: int
+    last_death: int
+    duration: int
+    size: int
+
+
+def graph_windows(tasks, objects, deadline):
+    es = []
+    descendants = []
+    followers = [[] for _ in tasks]
+    for i, t in enumerate(tasks):
+        es.append(max([t.ready, *(es[p]+tasks[p].ticks for p in t.parents)]))
+        past = {i: 0}
+        for p in t.parents:
+            followers[p].append(i)
+            for ancestor, bound in descendants[p].items():
+                past[ancestor] = max(past.get(ancestor,0), bound+tasks[p].ticks)
+        descendants.append(past)
+    latest = [deadline-t.ticks for t in tasks]
+    for i in reversed(range(len(tasks))):
+        for j in followers[i]:
+            latest[i] = min(latest[i], latest[j]-tasks[i].ticks)
+    if any(a>b for a,b in zip(es,latest,strict=True)):
+        return None
+    by_port = defaultdict(list)
+    for i,t in enumerate(tasks):
+        by_port[t.resource].append(Window(es[i],latest[i],es[i]+t.ticks,latest[i]+t.ticks,t.ticks,1))
+    live = []
+    for condition, anchor, readers, size in objects:
+        soon = max(es[i]+tasks[i].ticks for i in readers)
+        late = max(latest[i]+tasks[i].ticks for i in readers)
+        if condition == "time":
+            left = right = anchor
+            duration = max(0, soon-anchor)
+        else:
+            shift = tasks[anchor].ticks if condition == "end" else 0
+            left, right = es[anchor]+shift,latest[anchor]+shift
+            duration = max([0,*(descendants[i][anchor]+tasks[i].ticks-shift
+                                for i in readers if anchor in descendants[i])])
+        live.append(Window(left,right,soon,late,duration,size))
+    return es,latest,by_port,live
+
+
+def overlap(a,b,start,end):
+    return max(0,min(b,end)-max(a,start))
+
+
+def compulsory(window, left, right):
+    # The minimum over a movable lifetime is reached at an extreme birth.
+    a,b,c,d,minimum,_ = window
+    last = min(b,d-minimum)
+    assert a <= last and c <= d
+    earliest_finish = max(c,a+minimum)
+    final_finish = max(c,last+minimum)
+    return min(overlap(left,right,a,earliest_finish),overlap(left,right,last,final_finish))
+
+
+def checked_intervals(ports, live, deadline, all_intervals):
+    if all_intervals:
+        return list(combinations(range(deadline+1),2))
+    events = {0,deadline}
+    for window in (*live,*(window for port in ports.values() for window in port)):
+        events.add(window.last_birth)
+        events.add(window.first_death)
+    ordered = sorted(e for e in events if 0 <= e <= deadline)
+    # Include the intervals spanning every adjacent or nearby breakpoint,
+    # plus full-prefix and full-suffix demand. All are necessary tests.
+    spans = {(0,deadline)}
+    for i,a in enumerate(ordered[:-1]):
+        spans.add((a,deadline))
+        if a:
+            spans.add((0,a))
+        spans.update((a,b) for b in ordered[i+1:i+5])
+    return sorted(spans)
+
+
+def bound(tasks, objects, deadline, all_intervals=False, capacity=None):
+    windows = graph_windows(tasks, objects, deadline)
+    if windows is None:
+        return dict(feasible_dag=False, feasible_ports=False, feasible_bytes=False)
+    _, _, ports, live = windows
+    forced = high_water([(w.last_birth,w.first_death,w.size) for w in live if w.last_birth < w.first_death])
+    if capacity is not None and forced > capacity:
+        return dict(feasible_dag=True, feasible_ports=True, feasible_bytes=False, forced=forced, minimum=forced)
+    best, port_witness = (forced,None), None
+    for a,b in checked_intervals(ports,live,deadline,all_intervals):
+        span = b-a
+        if port_witness is None:
+            for port,windows in ports.items():
+                demand = sum(compulsory(w,a,b) for w in windows)
+                if demand > span:
+                    port_witness = (port,a,b,demand)
+                    break
+        mass = sum(compulsory(w,a,b)*w.size for w in live)
+        required = (mass+span-1)//span
+        if required > best[0]:
+            best = required,(a,b,mass)
+    return dict(feasible_dag=True, feasible_ports=port_witness is None, forced=forced,
+                feasible_bytes=capacity is None or best[0]<=capacity,minimum=best[0],
+                byte_witness=best[1],port_witness=port_witness)
+
+
+def occupancy(objects, start_mask, done, time):
+    total = 0
+    for edge, anchor, reader_mask, size in objects:
+        if done & reader_mask == reader_mask:
+            continue
+        born = (time >= anchor if edge == "time" else
+                start_mask & (1 << anchor) if edge == "start" else done & (1 << anchor))
+        if born:
+            total += size
+    return total
+
+
+def exact(tasks, objects, deadline):
+    """Exhaustive synchronous dispatch, with idle allowed on every port."""
+    windows = graph_windows(tasks,objects,deadline)
+    if windows is None:
+        return None,0
+    es,ls,ports,_ = windows
+    ports = {port:[i for i,t in enumerate(tasks) if t.resource == port] for port in ports}
+    m = len(tasks)
+    all_done = (1 << m)-1
+    bits = [1 << i for i in range(m)]
+    dependencies = [sum(bits[i] for i in t.parents) for t in tasks]
+    converted = [(edge,anchor,sum(bits[i] for i in readers),size) for edge,anchor,readers,size in objects]
+    states = {(0,()):0}
+    seen = 0
+    best = None
+    for tick in range(deadline+1):
+        next_states = {}
+        for (done,running),peak in states.items():
+            seen += 1
+            if done == all_done:
+                best = min(best,peak) if best is not None else peak
+                continue
+            if tick == deadline or (best is not None and peak >= best):
+                continue
+            active = sum(bits[i] for i,_ in running)
+            started = done | active
+            if any(not started & bits[i] and tick > ls[i] for i in range(m)):
+                continue
+            busy = {tasks[i].resource for i,_ in running}
+            choices = [[None]+[i for i in indices if not started & bits[i] and es[i]<=tick<=ls[i]
+                               and done & dependencies[i] == dependencies[i]]
+                       for port,indices in ports.items() if port not in busy]
+            for selection in product(*choices):
+                now = tuple(i for i in selection if i is not None)
+                now_bits = sum(bits[i] for i in now)
+                used = occupancy(converted,started | now_bits,done,tick)
+                next_peak = max(peak,used)
+                if best is not None and next_peak >= best:
+                    continue
+                all_running = (*running,*((i,tasks[i].ticks) for i in now))
+                complete = done | sum(bits[i] for i,left in all_running if left==1)
+                waiting = tuple(sorted((i,left-1) for i,left in all_running if left>1))
+                key = complete,waiting
+                old = next_states.get(key)
+                if old is None or next_peak < old:
+                    next_states[key] = next_peak
+        states = next_states
+    return best,seen
+
+
+def witnessed(tasks, objects):
+    slots = run_calendar(tasks)
+    span = []
+    for edge,anchor,parents,size in objects:
+        born = anchor if edge == "time" else slots[anchor][int(edge == "end")]
+        dead = max(slots[i][1] for i in parents)
+        span.append((born,dead,size))
+    return max(e for _,e in slots),high_water(span)
+
+
+def controls():
+    n = 0
+    for a,d,minimum in product(range(4),range(2,8),range(4)):
+        for b,c in product(range(a,7),range(d+1)):
+            pairs = [(birth, death) for birth in range(a,b+1) for death in range(c,d+1)
+                     if death-birth >= minimum]
+            if not pairs:
+                continue
+            item = Window(a,b,c,d,minimum,1)
+            for left,right in combinations(range(8),2):
+                assert compulsory(item,left,right) == min(overlap(left,right,birth,death) for birth,death in pairs)
+                n += 1
+    tasks = [Task("matrix",1,0,(),0),Task("vector",1,4,(0,),0),Task("matrix",1,2,(),1)]
+    objects = [("time",0,(0,),1),("start",0,(1,),8),("time",2,(2,),6)]
+    finish,peak = witnessed(tasks,objects)
+    optimal,checked = exact(tasks,objects,finish)
+    assert (finish,peak,optimal) == (5,14,9)
+    return dict(extreme_overlap_checks=n, idle_witness=(finish,peak,optimal), idle_states=checked)
+
+
+def read_case_file(path):
+    with ZipFile(ROOT/path) as bundle:
+        return json.loads(gzip.decompress(bundle.read("cases.json.gz")))
+
+
+def fragments(source, count):
+    for path in ("im2col","winograd"):
+        witness = source["witnesses"][f"{path}/coallocated"]
+        wide = witness["wide"]["issued"]
+        chosen = witness["compact"]["issued"]
+        first = next(i for i in range(len(chosen)-count+1)
+                     if any(c[2] for c in chosen[i:i+count]) and not all(c[2] for c in chosen[i:i+count]))
+        upper_ready = [min(a[0],b[0]) for a,b in zip(wide[first:first+count],chosen[first:first+count],strict=True)]
+        offset = min(upper_ready)
+        ready = [u-offset for u in upper_ready]
+        permitted = [(c[2],c[0]-offset) for c in chosen[first:first+count]]
+        yield path,witness["label"],first,ready,permitted
+
+
+def conv_graph(path, ready, permitted, debt, chosen):
+    tasks,objects = [],[]
+    previous, first = None,None
+
+    def enqueue(port,tick=1,release=0,parents=()):
+        tasks.append(Task(port,tick,release,tuple(i for i in parents if i is not None),0))
+        return len(tasks)-1
+
+    for r,(narrow,published) in zip(ready,permitted,strict=True):
+        if narrow and chosen:
+            release = max(r,published+debt)
+            encode = enqueue("vector",release=release)
+            matrix = enqueue("matrix",parents=(encode,previous))
+            objects.extend([("time",r,(encode,),512),("time",release,(encode,),64),("end",encode,(matrix,),256)])
+        else:
+            matrix = enqueue("matrix",tick=2,release=r,parents=(previous,))
+            objects.append(("time",r,(matrix,),512))
+        if first is None:
+            first = matrix
+        previous = matrix
+    back = enqueue("return",tick=2 if path=="winograd" else 1,parents=(previous,))
+    end = enqueue("vector",tick=2 if path=="winograd" else 1,parents=(back,))
+    objects.append(("start",first,(end,),512))
+    return tasks,objects
+
+
+def short_graphs(spec, affine):
+    for groups,early,gap,lag,scope,desc in product((1,2),range(3),(1,3),(0,3),
+                                                   ("group","whole"),("resident","shared_return")):
+        if groups == 1 and scope == "group" or early == 0 and desc == "shared_return":
+            continue
+        tasks,objects,*_ = calendar_graph(256,256,groups,1,gap,lag,1,early,scope,affine,desc)
+        yield dict(family="affine",groups=groups,early=early,gap=gap,lag=lag,scope=scope,descriptor=desc),tasks,objects
+    banked = read_case_file(spec["banked_evidence"])
+    for path,label,first,ready,permitted in fragments(banked,spec["short_conv_packets"]):
+        for chosen,debt in ((False,0),(True,0),(True,2)):
+            tasks,objects = conv_graph(path,ready,permitted,debt,chosen)
+            yield dict(family=path,label=label,offset=first,ready=ready,permitted=permitted,compact=chosen,debt=debt),tasks,objects
+
+
+def small_audit(spec, affine):
+    result = []
+    for identity,tasks,objects in short_graphs(spec,affine):
+        finish,peak = witnessed(tasks,objects)
+        deadlines = []
+        for h in range(max(1,finish-4),finish+spec["short_deadline_extension"]+1):
+            lower = bound(tasks,objects,h,True)
+            optimum,states = exact(tasks,objects,h)
+            if optimum is not None:
+                assert lower["feasible_ports"] and lower["minimum"] <= optimum
+            if h >= finish:
+                assert optimum is not None and optimum <= peak
+            deadlines.append(dict(horizon=h,optimum=optimum,states=states,bound=lower))
+        result.append(dict(**identity,finish=finish,peak=peak,deadlines=deadlines))
+    return result
+
+
+def large_audit(spec, affine):
+    baseline = read_case_file(spec["affine_evidence"])
+    results = []
+    for bank in baseline["banks"]:
+        k,n = bank["k"],bank["n"]
+        for group in bank["entries"]:
+            g = group["groups"]
+            for row in group["schedules"]:
+                common = k,n,g,row["cohort"],row["gap"],row["lag"],row["epilogue"]
+                verified = [calendar(*common,i,row["scope"],affine,row["descriptor"])
+                            for i in range(len(row["paths"]))]
+                assert verified == row["paths"]
+                if any(row[key] != value for key,value in spec["whole_profiles"].items()):
+                    continue
+                target = row["paths"][0]["finish"]-1
+                results_row = []
+                for i,witness in enumerate(verified):
+                    tasks,objects,*_ = calendar_graph(*common,i,row["scope"],affine,row["descriptor"])
+                    at_witness = bound(tasks,objects,witness["finish"])
+                    assert at_witness["feasible_ports"] and at_witness["minimum"] <= witness["peak"]
+                    test = bound(tasks,objects,target)
+                    if witness["finish"] <= target:
+                        assert test["feasible_ports"] and test["minimum"] <= witness["peak"]
+                    results_row.append(dict(witness=witness,at_witness=at_witness,target_bound=test))
+                results.append(dict(bank=bank["name"],groups=g,**{j:row[j] for j in row if j!="paths"},
+                                    target=target,placements=results_row))
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    output = parser.parse_args().output
+    protocol = PROTOCOL.read_bytes()
+    spec = json.loads(protocol)
+    affine = json.loads((ROOT/spec["affine_protocol"]).read_bytes())
+    examples = controls()
+    small = small_audit(spec,affine)
+    print(dict(controls=examples,short_graphs=len(small),short_deadlines=sum(len(row["deadlines"]) for row in small)),flush=True)
+    whole = large_audit(spec,affine)
+    print(dict(whole_profiles=len(whole),placements=sum(len(row["placements"]) for row in whole)),flush=True)
+    output.mkdir(parents=True,exist_ok=False)
+    report = dict(protocol_sha256=sha256(protocol).hexdigest(),controls=examples,small=small,whole=whole)
+    (output/"cases.json.gz").write_bytes(gzip.compress(json.dumps(report,separators=(",",":")).encode(),mtime=0))
+
+
+if __name__ == "__main__":
+    main()
