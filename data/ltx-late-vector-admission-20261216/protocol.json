@@ -1,0 +1,11 @@
+{
+    "numerical_protocol": "data/ltx-silu-retention-20261216/protocol.json",
+    "numerical_protocol_sha256": "ca0b9093d4d36a96f2705debb39e7ce1bc08d96123743ba8ea736ecc09a9e325",
+    "numerical_evidence": "reports/statistics/2026-12-16-ltx-silu-retention/evidence.zip",
+    "numerical_evidence_sha256": "cbfce928df81b0a1b028bb385167ee57f865486f6e17369c5b7bae9b9d7418ca",
+    "cohort_size": 8,
+    "tolerance_keys": ["32", "64"],
+    "payload_capacity_bytes": [1792, 2304, 2816, 3584, 5376],
+    "service_profiles": [[1, 1, 0, 0, 0, 0], [1, 1, 2, 1, 0, 0], [1, 1, 0, 0, 2, 1], [1, 2, 1, 1, 1, 1]],
+    "scope": "Replay archived RMS then affine then SiLU numerics with the same original full-row square sum and causal prefix format choices; compare exact BF16, static full reservation for prefix compression, full reservation with refund as formats become known, and announced final compressed length as an oracle. Eight source panels per row, first seven delayed; row-major matrix-result delivery and in-order vector replay; complete-row storage release at the receiver. Treat encoding as serialized with producer service, decoding with vector service. Capacities count persistent delayed payload only. The original LTX activations are captured, affine inputs are declared fixtures. No physical timing, bank model, downstream accuracy or energy measurement."
+}
