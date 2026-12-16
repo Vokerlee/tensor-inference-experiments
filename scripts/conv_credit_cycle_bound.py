@@ -141,8 +141,10 @@ def classify(events, cycle):
     labels = []
     if categories & {("R", "reserve"), ("vector", "reserve")}:
         labels.append("result")
-    if ("matrix", "read") in categories:
+    if categories & {("matrix", "read"), ("prepared_write", "read")}:
         labels.append("source")
+    if ("matrix", "transform") in categories:
+        labels.append("prepared")
     if ("cast_commit", "cast_launch") in categories:
         labels.append("converter")
     if ("issue_start", "input_ready") in categories:
