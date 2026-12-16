@@ -25,7 +25,7 @@ def frozen_root(spec):
     return data["cases"]
 
 
-def graph(sequence, limits, rate, capture=()):
+def graph(sequence, limits, rate, capture=(), initial=None):
     count, capacity, layout = limits
     latency, interval, credit, matrix, prepare, inverse = rate
     edges = defaultdict(list)
@@ -42,14 +42,32 @@ def graph(sequence, limits, rate, capture=()):
     read = transform = previous_matrix = previous_return = previous_vector = None
     launches, commits, frees, release = [], [], [], []
     byte_prefix = [0]
+    if initial is not None:
+        prep, next_launch, held, matrix_end, link_end, vector_end, inputs, outputs = initial
+
+        def constant(value):
+            marker = node([])
+            values[marker] = value
+            return marker
+
+        read, transform = constant(0), constant(prep)
+        launches.append(constant(next_launch - interval))
+        commits.extend(constant(value) for value in held)
+        previous_matrix = constant(matrix_end)
+        previous_return = constant(link_end)
+        previous_vector = constant(vector_end)
+        frees.extend(constant(value) for value in inputs)
+        for finish, amount in outputs:
+            release.append(constant(finish))
+            byte_prefix.append(byte_prefix[-1] + amount)
     endpoints = []
     checkpoints = {}
     for tile, (mode, plan) in enumerate(sequence):
         upstream = []
         if read is not None:
             upstream.append((read, 16))
-        if tile >= count:
-            upstream.append((frees[tile - count], 16))
+        if len(frees) >= count:
+            upstream.append((frees[-count], 16))
         if not upstream:
             origin = node([])
             upstream.append((origin, 16))
