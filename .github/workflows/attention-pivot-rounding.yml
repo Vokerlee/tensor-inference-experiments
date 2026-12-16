@@ -1,0 +1,57 @@
+name: Attention pivot rounding verification
+run-name: Attention pivot rounding at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/attention-pivot-rounding-*
+
+permissions:
+    contents: read
+
+jobs:
+    attention-pivot-rounding:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/attention-pivot-rounding.yml
+                      /data/attention-pivot-rounding-20261216/protocol.json
+                      /data/attention-value-certificate-20261216/protocol.json
+                      /scripts/attention_value_certificate.py
+                      /scripts/audit_attention_value_certificate.py
+                      /scripts/attention_pivot_rounding.py
+                      /scripts/audit_attention_pivot_rounding.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
+                      /reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-256.npz
+                      /reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-512.npz
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Replay bounded-state mass and pivot rounding
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/attention_pivot_rounding.py --output results/attention-pivot-rounding
+            - name: Audit independent boundary solves and receiving error
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_attention_pivot_rounding.py --directory results/attention-pivot-rounding
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/attention-pivot-rounding.yml data/attention-pivot-rounding-20261216/protocol.json scripts/{attention_pivot_rounding,audit_attention_pivot_rounding,research_log_capsule}.py
+                  if [[ -d results/attention-pivot-rounding ]]; then
+                      python scripts/research_log_capsule.py results/attention-pivot-rounding
+                  fi
