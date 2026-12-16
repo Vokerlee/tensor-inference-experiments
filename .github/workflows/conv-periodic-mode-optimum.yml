@@ -1,0 +1,61 @@
+name: Convolution exact periodic mode optimum verification
+run-name: Convolution exact periodic mode optimum at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/conv-periodic-mode-optimum-*
+
+permissions:
+    contents: read
+
+jobs:
+    conv-periodic-mode-optimum:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/conv-periodic-mode-optimum.yml
+                      /data/conv-periodic-mode-optimum-20261216/protocol.json
+                      /data/conv-periodic-cohort-service-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-periodic-cohort-service/evidence.zip
+                      /data/conv-cohort-service-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-cohort-service/evidence.zip
+                      /data/conv-timed-format-service-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-timed-format-service/evidence.zip
+                      /scripts/conv_format_lifetimes.py
+                      /scripts/conv_cohort_service.py
+                      /scripts/audit_conv_cohort_service.py
+                      /scripts/conv_periodic_cohort_service.py
+                      /scripts/audit_conv_periodic_cohort_service.py
+                      /scripts/conv_periodic_mode_optimum.py
+                      /scripts/audit_conv_periodic_mode_optimum.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Optimize eventual periods over fixed cohort mixtures
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/conv_periodic_mode_optimum.py --output results/conv-periodic-mode-optimum
+            - name: Verify all periodic modes with independent resource graphs
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_conv_periodic_mode_optimum.py --directory results/conv-periodic-mode-optimum
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/conv-periodic-mode-optimum.yml data/conv-periodic-mode-optimum-20261216/protocol.json scripts/{conv_periodic_mode_optimum,audit_conv_periodic_mode_optimum,research_log_capsule}.py
+                  if [[ -d results/conv-periodic-mode-optimum ]]; then
+                      python scripts/research_log_capsule.py results/conv-periodic-mode-optimum
+                  fi
