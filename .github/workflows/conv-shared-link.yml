@@ -1,0 +1,52 @@
+name: Convolution shared-link verification
+run-name: Convolution shared link at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/conv-shared-link-*
+
+permissions:
+    contents: read
+
+jobs:
+    conv-shared-link:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/conv-shared-link.yml
+                      /data/conv-shared-link-20261216/protocol.json
+                      /scripts/conv_shared_link.py
+                      /scripts/audit_conv_shared_link.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-04-winograd-reduction-axis-costs/winograd-axis-cost-20261204/report.json.gz
+                      /reports/statistics/2026-11-30-decoder-geometry/*-clean.json.gz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Evaluate shared-link projections
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/conv_shared_link.py --output results/conv-shared-link
+            - name: Verify shape counts and service bounds independently
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_conv_shared_link.py --directory results/conv-shared-link
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/conv-shared-link.yml data/conv-shared-link-20261216/protocol.json scripts/{conv_shared_link,audit_conv_shared_link,research_log_capsule}.py
+                  if [[ -d results/conv-shared-link ]]; then
+                      python scripts/research_log_capsule.py results/conv-shared-link
+                  fi
