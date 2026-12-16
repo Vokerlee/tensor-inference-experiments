@@ -141,9 +141,7 @@ def main():
     totals=Counter(); summary=defaultdict(Counter); count=0
     widths=(protocol['panel']//2+1,protocol['panel']+1,protocol['panel']*2)
     with (args.directory/'cases.jsonl').open(encoding='utf-8') as stream:
-        for meta,region,site,exact,values in source(protocol):
-            assert exact==2
-            labels=[meta['resolution'],meta['call'],region,site]
+        for labels,values in source(protocol):
             row=json.loads(next(stream))
             assert row['labels']==labels
             panels,digest,counters=reference_data(values,protocol)
