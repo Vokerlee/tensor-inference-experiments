@@ -12,10 +12,11 @@ from zipfile import ZipFile
 from banked_compact_observer import while_live
 from compact_observer_feeder import peak
 from conv_bank_deadlines import requests
-from conv_budgeted_issues import BT, blocks, weights
+from conv_budgeted_issues import BT, blocks, round_group, weights
 from observer_staging_cost import weight_values
+from conv_finite_format import PRODUCT_UNIT
 from ordered_buffer_flow import Window, raw_lifetimes
-from receiver_certificate_frontier import physical, prefix_certificate, tile_certificate
+from receiver_certificate_frontier import Interval, envelope, moments, physical, prefix_certificate, tile_certificate
 from service_duration_frontier import exact, internal_deadlines, output_ready, witness_inputs
 from spatial_readout_frontier import WIDE, outputs_at_cuts, tile_values
 
@@ -179,6 +180,62 @@ def observer_intervals(groups, arrivals, reductions, updates, moment_bytes, stat
     return scratch + retained + state
 
 
+def scratch_traffic(groups, arrivals, reductions, updates, moment_bytes):
+    # Directly arriving words may bypass scratch in the reduction cycle.
+    stored = sum(arrivals[word] < reductions[source] - 1 for source in groups for word in source)
+    return dict(fragment_store_bytes=stored * WORD, fragment_load_bytes=stored * WORD,
+                descriptor_store_bytes=len(reductions) * moment_bytes,
+                descriptor_load_bytes=len(updates) * moment_bytes)
+
+
+def ceil_div(value, unit):
+    return -(-value // unit)
+
+
+def scaled_moments(row, quantized):
+    x = moments(row)
+    error = moments(quantized)
+    data = x + error
+    nonzero = [abs(x) for x in data if x]
+    shift = min(((value & -value).bit_length() - 1 for value in nonzero), default=0)
+    return data, max((abs(value) >> shift).bit_length() + 1 for value in data)
+
+
+def fixed_observer(path, tile, mask, filters, outputs, exponent, precision):
+    """Outward-round moments' envelopes into bounded-width accumulators."""
+    assert path == "im2col"
+    unit = 1 << (exponent - PRODUCT_UNIT)
+    limit = (1 << (precision - 1)) - 1
+    state = [[0] * 5 for _ in range(4 * outputs)]
+    max_record = 0
+    for i, ((row, kernel, _), narrow) in enumerate(zip(blocks(tile, filters, outputs, path), mask, strict=True)):
+        _, quant_error = round_group(row, 8)
+        # One shared source record holds both the source and INT8 residual moments.
+        data, bits = scaled_moments(row, quant_error)
+        max_record = max(max_record, bits)
+        exact, residual = data[:2], data[2:] if narrow else (0, 0)
+        for out, w in enumerate(kernel):
+            source = envelope(exact, min(w), max(w))
+            error = envelope(residual, min(w), max(w))
+            magnitude = max(map(abs, w)) * (exact[1] + residual[1])
+            changes = [source.lo // unit, ceil_div(source.hi, unit), error.lo // unit,
+                       ceil_div(error.hi, unit), ceil_div(magnitude, unit)]
+            index = out * 4 + i // 9
+            state[index] = [a + b for a, b in zip(state[index], changes, strict=True)]
+            if any(abs(value) > limit for value in (*changes, *state[index])):
+                return None, max_record
+    result = []
+    for lo, hi, minus, plus, magnitude in state:
+        # At most 18 FP32 additions. The accumulated roundoff is bounded
+        # by 36 * (2^-24 * absolute contribution mass + 2^-150).
+        radius = ceil_div(36 * magnitude, 1 << 24) + 1
+        if max(abs(minus - radius), abs(plus + radius)) > limit:
+            return None, max_record
+        result.append((Interval(lo * unit, hi * unit), Interval((minus - radius) * unit, (plus + radius) * unit)))
+    return tuple(result), max_record
+
+
+
 def common_schedule(path, profile, case, bank, cfg, phase, charge, decision):
     """Keep actual preparation and issue history common before a causal choice."""
     n = len(phase["births"])
@@ -320,7 +377,9 @@ def replay(spec):
                     wide = memory(profile, rows, raw, fallback, charged, live, decision, attempt["reserve"], ports, aggregate)
                     compact = memory(profile, rows, raw, attempt, charged, live, decision, attempt["reserve"], ports, aggregate)
                     variants.append(dict(summary=summary, state=state, aggregate=aggregate,
-                                         wide=wide, compact=compact, legal=wide["port_legal"] and compact["port_legal"]))
+                                         wide=wide, compact=compact,
+                                         scratch_io=scratch_traffic(groups, arrivals, reductions, fanout, summary),
+                                         legal=wide["port_legal"] and compact["port_legal"]))
                 timing[f"{placement}/{charge}"] = dict(decision=decision, preview_reads=reads, target=target,
                                                        variants=variants, selected=attempt["selected"],
                                                        finish=attempt["finish"], bytes=attempt["bytes_sent"])
@@ -350,7 +409,19 @@ def replay(spec):
                     for readout in proof:
                         assert truth[readout]["error"] <= proof[readout]["bound"]
                         assert truth[readout]["amplitude"] >= proof[readout]["amplitude"]
-                    cached[selected] = dict(proof=proof, truth=truth)
+                    coarse = {}
+                    for exponent in spec["certificate_grid_exponents"]:
+                        x, bits_a = fixed_observer(path, tiles[0], empty, filters, outputs, exponent, 32)
+                        y, bits_b = fixed_observer(path, tiles[1], mask, filters, outputs, exponent, 32)
+                        row = dict(max_moment_bits=max(bits_a, bits_b), state_bytes=2 * 4 * outputs * 5 * 4)
+                        if x is not None and y is not None:
+                            row["proof"] = {cut: prefix_certificate(x, first_candidate[WIDE], y, bias, cut)
+                                            for cut in observer["readouts"]}
+                            for cut, bound in row["proof"].items():
+                                assert truth[cut]["error"] <= bound["bound"]
+                                assert bound["amplitude"] <= truth[cut]["amplitude"]
+                        coarse[str(exponent)] = row
+                    cached[selected] = dict(proof=proof, truth=truth, coarse=coarse)
                 rows_for_case[key] = cached[selected]
             numerical.append(dict(capture=capture, family=family, cases=rows_for_case))
     print("verified source views", traced, flush=True)

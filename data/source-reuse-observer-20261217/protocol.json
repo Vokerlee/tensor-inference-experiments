@@ -1,11 +1,34 @@
 {
     "staging_protocol": "data/observer-staging-cost-20261217/protocol.json",
     "staging_evidence": "reports/statistics/2026-12-17-observer-staging-cost/evidence.zip",
-    "bank_ports": [1, 2],
-    "update_ports": [1, 2, 4],
-    "moment_bytes": [64, 160],
-    "certificate_state_bytes": [512, 1024, 2048],
-    "aggregate_read_limits": [8, 16],
+    "bank_ports": [
+        1,
+        2
+    ],
+    "update_ports": [
+        1,
+        2,
+        4
+    ],
+    "moment_bytes": [
+        64,
+        160
+    ],
+    "certificate_state_bytes": [
+        512,
+        1024,
+        2048
+    ],
+    "aggregate_read_limits": [
+        8,
+        16
+    ],
     "finalize_ticks": 1,
-    "scope": "Cache-port lower bounds and explicit witnesses for sharing pre-issue activation summaries across repeated source packets. Price fragment and summary retention, fanout, and a common wide fallback prefix."
+    "scope": "Cache-port lower bounds and explicit witnesses for sharing pre-issue activation summaries across repeated source packets. Price fragment and summary retention, fanout, and a common wide fallback prefix.",
+    "certificate_grid_exponents": [
+        -12,
+        -16,
+        -20,
+        -24
+    ]
 }
