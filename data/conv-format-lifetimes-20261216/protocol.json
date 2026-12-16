@@ -1,0 +1,12 @@
+{
+    "window_protocol": "data/conv-independent-window-optimum-20261216/protocol.json",
+    "window_protocol_sha256": "5400829e04d7cdb185829e31bd4ee7522dfaeaa9af82880cfe18e9a8ddd11be2",
+    "window_evidence": "reports/statistics/2026-12-16-conv-independent-window-optimum/evidence.zip",
+    "window_evidence_sha256": "cfd6b96dbc84f594e514090f8463fcf04e4141ee1116c9bcbc55213498c3667e",
+    "copy_orders": ["site-major", "tap-major"],
+    "source_acquisition": ["eager", "first-use"],
+    "common_peak_extra_narrow_records": [0, 1, 2],
+    "wide_bytes": 512,
+    "scale_bytes": 2,
+    "scope": "Replay certified independent-window and shared-owner optima at all archived budgets. A 256-lane BF16 raw tile vector is read once and can be dropped irrevocably; narrow records use 256 INT4/INT8 codes and one scale. Allow storage or regeneration of the same narrow representation from its live raw vector, with no overflow, external reload, wide reconstruction, compression, or reordering inside each declared trace. Requests are atomic format uses and storage is persistent state between requests, with working conversions assumed able to bypass or replace the raw record. Permit conversion at release, request, or last-wide completion as needed; no conversion-slot or bank limit. Quantizer work is the number of conversions with the scale supplied. Verify exact maximum avoided conversions at three common capacity budgets using interval selection and a residual circulation optimality check."
+}
