@@ -1,0 +1,16 @@
+{
+    "parent": "reports/statistics/2026-12-16-conv-tile-overlap/evidence.zip",
+    "parent_sha256": "0a207935c6ffd378ae56ce3d00a1367399177139a89d56b595d0a2006a9dddb6",
+    "stripe_sites": [4, 8, 16],
+    "calls": [1, 2, 4, 8, 12, 16, 24, 32],
+    "cohort_sizes": [2, 4, 8],
+    "formats": {"int4_payload": 32, "bf16_payload": 128},
+    "consumers": ["panel_ready", "resident_stripe", "backed_stripe"],
+    "preparation": ["serial", "prefetch"],
+    "argument_bytes": 2097152,
+    "result_bytes": 2097152,
+    "token_bytes": 256,
+    "operations_per_mixed_panel": 6144,
+    "threshold_units_per_panel": 4,
+    "scope": "Recorded LTX call0 at fixed K128/N128; representative 16-bit LHS and FP32 result service, hypothetical INT4 or BF16 weight payload. Shared weight and activation link, one inverse/generator service at one unit per vector add, local K sums. Pure spatial and quarter mix, panels ordered by stripe with alternating direction, preserved same-panel contexts across stripe boundaries. No weights or activations loaded, no actual device format or quality implied. Receiver contracts require panel-ready or explicit FP32 stripe liveness; vector receiver arithmetic and physical bank service excluded."
+}
