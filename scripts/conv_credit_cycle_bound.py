@@ -152,27 +152,30 @@ def classify(events, cycle):
     return labels or ["server"]
 
 
-def solve(program, pattern, ticks):
-    events, durations, edges = periodic_edges(program, pattern, ticks)
-    heads, compact, routes, zero = compress(edges, len(events))
+def cycle_certificate(edges, size):
+    heads, compact, routes, zero = compress(edges, size)
     ratio, lower, boundary_times = max_cycle(compact, len(heads))
     cycle = [edges[index] for edge in lower for index in routes[edge]]
-    times = [None] * len(events)
+    # Removing a credit can create paths that start outside the boundary
+    # graph. Their total unadjusted weight cannot lift a boundary from zero.
+    times = [-sum(edge[2] for edge in edges) * ratio.denominator] * size
     for index, value in zip(heads, boundary_times, strict=True):
         times[index] = value
     for src, row in enumerate(zero):
-        assert times[src] is not None
         for _, dst, weight in row:
-            value = times[src] + weight * ratio.denominator
-            if times[dst] is None or value > times[dst]:
-                times[dst] = value
+            times[dst] = max(times[dst], times[src] + weight * ratio.denominator)
     assert cycle and all(left[1] == right[0] for left, right in zip(cycle, cycle[1:] + cycle[:1], strict=True))
     assert sum(edge[2] for edge in cycle) == ratio * sum(edge[3] for edge in cycle)
     assert all(has_slack(edge, times, ratio) for edge in edges)
+    return ratio, cycle, times, [size, len(edges), len(heads), len(compact)]
+
+
+def solve(program, pattern, ticks):
+    events, durations, edges = periodic_edges(program, pattern, ticks)
+    ratio, cycle, times, size = cycle_certificate(edges, len(events))
     total_link = sum(duration for event, duration in zip(events, durations, strict=True) if event.kind in ("F", "R"))
     return {"relaxed": [ratio.numerator, ratio.denominator], "shared_work": total_link,
-            "cycle": cycle, "potential": times, "cycle_leases": classify(events, cycle),
-            "size": [len(events), len(edges), len(heads), len(compact)]}
+            "cycle": cycle, "potential": times, "cycle_leases": classify(events, cycle), "size": size}
 
 
 def key(setup):
