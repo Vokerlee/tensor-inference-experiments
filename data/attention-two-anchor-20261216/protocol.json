@@ -1,0 +1,10 @@
+{
+    "key_tiles": [64, 256],
+    "probability_bits": [4, 8],
+    "tolerance_denominators": [32, 64, 128],
+    "group_limit": 4,
+    "probability_lattice_padding_bits": 32,
+    "correction_grid_fraction_bits": 24,
+    "finite_significand_bits": 24,
+    "scope": "Observe one value coordinate shared by each head. Use nonnegative coefficients and the same dyadic prefix codes for the one-key and two-key modes. Compare observation alone, two shared extremal keys, and a linear-scan certificate for the exact union of two-key attainable corrections. Replay finite-grid and finite-significand arithmetic under the same exact-suffix contract. No hardware rates or energy inferred."
+}
