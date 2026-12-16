@@ -1,0 +1,33 @@
+{
+    "receiver_protocol": "data/receiver-certificate-frontier-20261217/protocol.json",
+    "receiver_evidence": "reports/statistics/2026-12-17-receiver-certificate-frontier/evidence.zip",
+    "write_ports_beats": [
+        2,
+        3
+    ],
+    "read_ports_beats": [
+        1,
+        2,
+        3
+    ],
+    "capacity_bytes": [
+        12288,
+        16384,
+        20480,
+        32768
+    ],
+    "early_anchor_ticks": [
+        4,
+        12,
+        24
+    ],
+    "extra_weights": [
+        "irregular-positive",
+        "irregular-signed"
+    ],
+    "scope": "Fixed raw calendars and speculative staged BF16/INT8 representations. Account for extra writes, observer read contention, and lifetime of both choices until a fallback-safe decision.",
+    "early_anchor_scopes": [
+        "first",
+        "all"
+    ]
+}
