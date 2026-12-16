@@ -1,0 +1,114 @@
+name: Receiver probes verification
+run-name: Receiver probes at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/receiver-probes-*
+
+permissions:
+    contents: read
+
+jobs:
+    receiver-probes:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/receiver-probes.yml
+                      /data/receiver-probes-20261216/protocol.json
+                      /data/learned-column-observer-20261216/protocol.json
+                      /reports/statistics/2026-12-16-learned-column-observer/evidence.zip
+                      /scripts/learned_column_observer_inputs.py
+                      /scripts/learned_column_observer.py
+                      /scripts/audit_learned_column_observer.py
+                      /scripts/receiver_probes.py
+                      /scripts/audit_receiver_probes.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
+                      /data/whole-receiver-scope-20261215/manifest.json
+                      /data/whole-receiver-scope-20261215/weights.zip
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz
+                      /scripts/gemm_rms_periodic_program.py
+                      /scripts/gemm_rms_periodic.py
+                      /scripts/audit_gemm_rms_periodic.py
+                      /scripts/conv_format_lifetimes.py
+                      /scripts/conv_observed_error_scale.py
+                      /scripts/audit_conv_release_overhead_budgets.py
+                      /scripts/conv_result_release_granularity.py
+                      /scripts/audit_conv_result_release_granularity.py
+                      /scripts/conv_timed_format_service.py
+                      /scripts/conv_joint_mask_residence.py
+                      /scripts/conv_independent_window_optimum.py
+                      /scripts/conv_shared_source_decisions.py
+                      /scripts/conv_shared_spatial_residual.py
+                      /scripts/conv_relu_box_limit.py
+                      /scripts/conv_joint_relu.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/conv_cohort_service.py
+                      /scripts/audit_conv_cohort_service.py
+                      /scripts/conv_observed_scale_service.py
+                      /scripts/conv_vector_join.py
+                      /scripts/audit_conv_observed_scale_service.py
+                      /scripts/audit_conv_vector_join.py
+                      /scripts/research_log_capsule.py
+                      /scripts/conv_shared_join.py
+                      /scripts/audit_conv_shared_join.py
+                      /scripts/audit_conv_shared_spatial_residual.py
+                      /scripts/audit_conv_budgeted_issues.py
+                      /scripts/audit_conv_lattice_promotion.py
+                      /scripts/audit_bf16_common_lattice.py
+                      /scripts/audit_conv_joint_relu.py
+                      /scripts/conv_relu_information.py
+                      /scripts/audit_conv_relu_information.py
+                      /scripts/conv_selective_refinement.py
+                      /scripts/audit_conv_selective_refinement.py
+                      /scripts/conv_preview_service.py
+                      /scripts/audit_conv_preview_service.py
+                      /scripts/streamed_receiver_admission.py
+                      /scripts/audit_streamed_receiver_admission.py
+                      /scripts/wide_suffix_transfer.py
+                      /scripts/audit_wide_suffix_transfer.py
+                      /scripts/streamed_rms_receiver.py
+                      /scripts/audit_streamed_rms_receiver.py
+                      /scripts/conv_link_event_program.py
+                      /scripts/conv_credit_cycle_bound.py
+                      /scripts/conv_lend_period_witness.py
+                      /scripts/audit_conv_lend_period_witness.py
+                      /scripts/conv_lend_link_slots.py
+                      /scripts/conv_credit_deletion.py
+                      /scripts/audit_conv_credit_deletion.py
+                      /scripts/conv_supported_release_service.py
+                      /scripts/conv_periodic_cohort_service.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Measure rank and aligned observations at matched learned inputs
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/receiver_probes.py --output results/receiver-probes
+            - name: Verify rank witnesses and all RMS certificates independently
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_receiver_probes.py --directory results/receiver-probes
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/receiver-probes.yml data/receiver-probes-20261216/protocol.json scripts/{receiver_probes,audit_receiver_probes,research_log_capsule}.py
+                  if [[ -d results/receiver-probes ]]; then
+                      python scripts/research_log_capsule.py results/receiver-probes
+                  fi
