@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "parent": "reports/statistics/2026-12-16-decoder-channel-readiness/evidence.zip",
+  "parent_sha256": "36a7703de389c56cc583d2aa04365c30be1ecac3c82e1e8d19b0d115b3c53349",
+  "traces": {
+    "reports/statistics/2026-12-01-decoder-source-consumers/ltx-source-consumers-options-20261201.json.gz": "59572f52fd6c61eb565e294c6465ef028831dd5d4cd04753be76f57ec0cdb5ba",
+    "reports/statistics/2026-12-01-decoder-source-consumers/sana-source-consumers-options-20261201.json.gz": "aaa93d166d446444a9c99562efc5ca33091d30b4772f173e1d3e1a3b7e5f93ba",
+    "reports/statistics/2026-12-01-decoder-source-consumers/sdxl-source-consumers-options-20261201.json.gz": "8a638ce524edf288c1494230688097bbae12d2c68c1d58c3bc14afa265491cd6",
+    "reports/statistics/2026-12-01-decoder-source-consumers/wan22-source-consumers-options-20261201.json.gz": "d149db0b91f47b4ca041d3c86e616e0cc85b64b071784974b883851600f8a0cd"
+  },
+  "starts": "Unique explicit scalar rejoin or fused GroupNorm event from verified candidate cuts. Observe until the first recognized nonlinear or matrix consumer, or an unresolved branch boundary.",
+  "scope": "Recorded shape and operand dependencies only. Coordinatewise linear chains are screened in real arithmetic; casts, affine offsets, shared scale by spatial position, context availability and wider intermediate states are reported. This does not assert numerical equivalence of native rounding, throughput, activation statistics or network quality."
+}
