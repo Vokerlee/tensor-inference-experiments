@@ -1,0 +1,12 @@
+{
+    "inputs": {
+        "reports/statistics/2026-12-16-lowbit-convolution-vector-contract/evidence.zip": "911b827bb00ea87f4adde71339c9cb1d032f8d3a9ecaab0ac9e4cbf729748bdb",
+        "reports/statistics/2026-12-16-conv-composed-service/evidence.zip": "be6a6b371fd80fc8f0d3c7052e18f16f225e34884efe5e6016f3f685b5e480d2",
+        "data/lowbit-convolution-vector-contract-20261216/protocol.json": "75f8b1300bbc0dd12f6b8cf146bab185f6d88d43283ccc5c9e1a6a0f514f3ce9"
+    },
+    "sizes": [6, 8],
+    "phases": [0, 1, 2, 3],
+    "receivers": ["all_active", "all_knee", "first_left_active", "first_right_knee"],
+    "mse_budgets": ["0", "1/256", "1/64", "1/16", "1/8", "1/4"],
+    "scope": "A finite matched experiment. Periodic spatial phases of the archived four-element source row lift to 64/128/256 identical input channels with weights divided by channel count and 128 equal outputs per position. Compare exact fixed-scale source INT4/E2M1 against post-transform INT4/E2M1. Affine/ReLU and a fixed mask per receiver are exact. Either inverse placement gives the same arithmetic result. Service selects from three archived schedules for the same shape. Quantization, observation and side-input wait costs are excluded. The oracle is restricted to the declared phases, receivers and numeric examples."
+}
