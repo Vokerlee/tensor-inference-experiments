@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "605421fae9b4c6ac2db885d96f02e00573353c45",
+  "source_tag": "snapshot/observer-staging-cost-v3-20261217",
+  "run": 49914748217,
+  "job": 153837291743,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/observer-staging-cost.yml",
+      "bytes": 4870,
+      "sha256": "7d46797b96bb4077b83eb93bcb71de923aa48c9ff3f4831ae21608061e4b3b77"
+    },
+    {
+      "path": "data/observer-staging-cost-20261217/protocol.json",
+      "bytes": 1017,
+      "sha256": "63846f52a857214967a090aa6513720ced6759e979c9dcd168f7cda7c5ff7fd0"
+    },
+    {
+      "path": "data/receiver-certificate-frontier-20261217/protocol.json",
+      "bytes": 588,
+      "sha256": "e98f398595846f0e32154f93d664035f71cee01bc82e414bb017dc5fca86c0d2"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-receiver-certificate-frontier/evidence.zip",
+      "bytes": 24365,
+      "sha256": "b1aeb30933a98e2c0e1b6c0703aed3c430b4f955ed96fe915576320fbaca5b66"
+    },
+    {
+      "path": "data/spatial-readout-frontier-20261217/protocol.json",
+      "bytes": 700,
+      "sha256": "0e0ed397c04f28b64aabac9aabb6e796f288514bcdce34da0fcb8f73de5380d8"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-spatial-readout-frontier/evidence.zip",
+      "bytes": 17106,
+      "sha256": "cb691833b9be68f45c4f92f2f22ab6b6589893ec0aee25a85be3528bebee6189"
+    },
+    {
+      "path": "data/service-duration-frontier-20261217/protocol.json",
+      "bytes": 666,
+      "sha256": "43a221c32c075f29f263e591b062c8fcd26421ae6d0f209f10bba7c9678e8180"
+    },
+    {
+      "path": "data/banked-compact-observer-20261216/protocol.json",
+      "bytes": 990,
+      "sha256": "df4c274c60d0eb85b5cd71c312f74dea81e8ec9b9c0fcb6c04a4e0cae6ec24aa"
+    },
+    {
+      "path": "data/conv-budgeted-issues-20261216/protocol.json",
+      "bytes": 2223,
+      "sha256": "ac6de0628397bfdb1613fc1693ba59f42f519d4f52b27ff81e637f0c23ca9684"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-budgeted-issues/evidence.zip",
+      "bytes": 3080158,
+      "sha256": "1d4b8a822e61665745717c763bb4b9c115352e22908304e259c1e13117d85545"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-banked-compact-observer/evidence.zip",
+      "bytes": 63363,
+      "sha256": "8182810e59ae14ff2ea0f05ad1dc07a062308dd81e974800002c3664a90bfc66"
+    },
+    {
+      "path": "scripts/conv_budgeted_issues.py",
+      "bytes": 9270,
+      "sha256": "40009414ff31df22db3d29c7d07245ddd3ace67dec221d0d4a3322ebedeaa10a"
+    },
+    {
+      "path": "scripts/conv_receiver_energy.py",
+      "bytes": 9898,
+      "sha256": "eadea7375ea7d773a427cc7725223de5354fada3c222765cb5152da3613694a5"
+    },
+    {
+      "path": "scripts/shift_radius_receivers.py",
+      "bytes": 12806,
+      "sha256": "b166523334e631879fc0c3ac510f3dbf9fe8248af33a392e4e8cbd0c512d0d02"
+    },
+    {
+      "path": "data/compact-variance-observer-20261216/protocol.json",
+      "bytes": 680,
+      "sha256": "9fa9b850cec8312eaa03165f7439518984eb65abc3d788e540d5c9f514e98cae"
+    },
+    {
+      "path": "scripts/compact_variance_observer.py",
+      "bytes": 14968,
+      "sha256": "ad904e8d20d99889aa4ab99cd307841b1e18beb44ed6e3ed13e587c1041c33d1"
+    },
+    {
+      "path": "scripts/banked_compact_observer.py",
+      "bytes": 21919,
+      "sha256": "e7d370b7791d40eefae0266d12c1fe3e93068ff5783a1af4dc9546669d7c4e7e"
+    },
+    {
+      "path": "scripts/ordered_buffer_flow.py",
+      "bytes": 23046,
+      "sha256": "343d13b40af09772c4d5c159aeb51e1f830239febbad0e5b8925f16eb4ecbda7"
+    },
+    {
+      "path": "scripts/conv_finite_format.py",
+      "bytes": 19071,
+      "sha256": "312055893f38cd14376e2567dc38f8da3c1d774efedd9fcce9ccb2d77e2df8bf"
+    },
+    {
+      "path": "scripts/observer_staging_cost.py",
+      "bytes": 21517,
+      "sha256": "13d608a73eb7baa4a7fe0e19a7784566f1f969938dee52d8127269dce7b95398"
+    },
+    {
+      "path": "scripts/receiver_certificate_frontier.py",
+      "bytes": 24452,
+      "sha256": "0904594fa12c4236fb875a3c26227bb25fce10ce55d743b8001d72295759d5a0"
+    },
+    {
+      "path": "scripts/spatial_readout_frontier.py",
+      "bytes": 11665,
+      "sha256": "ab58698685914cc8530718e8afc6e6c75fec1cd50b6f53c9413c301fd6308d79"
+    },
+    {
+      "path": "scripts/service_duration_frontier.py",
+      "bytes": 19249,
+      "sha256": "d1f39eebe10a695f277d047f6b0cc978a37afe17ec9563b90923155496b4ecd1"
+    },
+    {
+      "path": "scripts/compact_observer_feeder.py",
+      "bytes": 19711,
+      "sha256": "36dfe9c33a871fc78dd5db952c3ade43b23a27cf6e6da54a3f3d5c7108f6471c"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/conv_circular_feeder.py",
+      "bytes": 5737,
+      "sha256": "565ebd56a9188d8296e89f111d88faf08017decd49f00d387dbbeae5daaf7835"
+    },
+    {
+      "path": "data/conv-receiver-energy-20261216/protocol.json",
+      "bytes": 680,
+      "sha256": "53bab9537a2329a0b3e9f033806edd198dff9df219a4b75f6595994f8a7823bd"
+    },
+    {
+      "path": "data/learned-column-observer-20261216/protocol.json",
+      "bytes": 891,
+      "sha256": "17feeba56236bf08aa806580c3d7220855483a2d3680be3065a890ab71a4fc54"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 2939,
+      "sha256": "5276925bb2f942213fb30338fe29d2aa999ce5a5b2fde226db2e3f9c3e07cf53"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz",
+      "bytes": 30845083,
+      "sha256": "6b378b8769edf45e89eb848562d3f73bde134cc041dcded91914a9361c51df51"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz",
+      "bytes": 11810,
+      "sha256": "e987465f3856c5e5c3faee0bce9b53efcf3781eb6b807011ccad5ed5e44080f9"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz",
+      "bytes": 145919,
+      "sha256": "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz",
+      "bytes": 711233,
+      "sha256": "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz",
+      "bytes": 5181568,
+      "sha256": "d74bd1966913e0a0a2dbe8781cadfba0c477a1705aea9d35ef3572ff23befa72"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz",
+      "bytes": 5172017,
+      "sha256": "980e43c2ed834c2a1b24b4d6b0d530235fec225ca4d91a2769d950bb4178f55d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz",
+      "bytes": 2647706,
+      "sha256": "9332eab79ba90951a168c3e5dc5aeb1b528ca6d30a34beca22f363372ba7f63d"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 32028,
+      "sha256": "39f5e35134a6ddd0e5a0e9a47a0e516b038f2f816ea9b30690d6812a2cbc49ac"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 25786,
+      "sha256": "f5a2b9c95362144bb92a67fa56ed5bb4e28ecdcf1c806b92dbe3532528289c98",
+      "payload_sha256": "1d50e8825ff2722ed4b288ce655f347f9299444fd4cc85914796bc29bf893b1b",
+      "payload_bytes": 76827
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 33402,
+      "sha256": "787c0e5c3c923aa69b7f31d95e3a55f6e9f088908a2b3de7233f12670a337793",
+      "payload_sha256": "5ba7815086e154ea5c75d021e50398fe16f0df6508154699a0edccbbab5743c3",
+      "payload_bytes": 87058
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 40136,
+      "sha256": "4503b9cef9550ad7922865d72e0b7205b1e3d59c581c335c6c1d9d45a59e1560",
+      "payload_sha256": "6564954ea57f73b3f37db8bc3e19abb2262b970d5f2f7a870891ab70b1a2616a",
+      "payload_bytes": 96095
+    }
+  ],
+  "members": [
+    "cases.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 49914146376,
+      "outcome": "success",
+      "job": 153835152961,
+      "attempt": 1,
+      "tag": "snapshot/observer-staging-cost-v1-20261217",
+      "source_commit": "3f13a96adb339d0bae983fcbf83b53a8de4f3959"
+    },
+    {
+      "run": 49914388215,
+      "outcome": "success",
+      "job": 153836023052,
+      "attempt": 1,
+      "tag": "snapshot/observer-staging-cost-v2-20261217",
+      "source_commit": "241a1197f66487d8a4083b87ab589f0d88b19c4f"
+    }
+  ]
+}
