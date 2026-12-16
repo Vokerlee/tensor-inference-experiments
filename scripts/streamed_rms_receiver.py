@@ -55,7 +55,7 @@ def conv_tile(menu, capture, original, traces, filters, kernels, lanes):
                 tuple(original["reference"]),reference,tuple(errors),tuple(actual))
 
 
-def gemm_tile(capture, filters, outputs, lanes, positions):
+def gemm_tile(capture, filters, outputs, lanes, positions, bits=8):
     source = source_arrays(capture)
     rows = tuple(tuple(raw_integer(lane[p])<<17 for lane in source) for p in positions)
     channels = len(rows[0])
@@ -63,7 +63,7 @@ def gemm_tile(capture, filters, outputs, lanes, positions):
     ranges = group_ranges(kernel,lanes)
     reference = box_rows(rows,ranges,lanes)
     values = tuple(2*sum(x*w for x,w in zip(row,k,strict=True)) for k in kernel for row in rows)
-    residual = tuple(round_group(row,8)[1] for row in rows)
+    residual = tuple(round_group(row,bits)[1] for row in rows)
     ranges_e = box_rows(residual,ranges,lanes)
     values_e = tuple(2*sum(x*w for x,w in zip(row,k,strict=True)) for k in kernel for row in residual)
     order = sorted(range(4),key=lambda j:max(abs(x) for i in range(j,len(reference),4) for x in ranges_e[i]))
