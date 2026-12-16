@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "716201109cbdb05ae75f95e6b45116ae2244ff2c",
+  "source_tag": "snapshot/winograd-overlap-cut-20261216",
+  "run": 49687517617,
+  "job": 153052551221,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/winograd-overlap-cut.yml",
+      "bytes": 2182,
+      "sha256": "07be818f91fff5503928820393a0ac0c9f7fe57ecbf63f51d7d9d8f107fb9b0f"
+    },
+    {
+      "path": "data/winograd-overlap-cut-20261216/protocol.json",
+      "bytes": 1804,
+      "sha256": "dd36201a6d30317af344f9ea0b6f5d31f21d17cc13b2c4fec6a88f511fec8e21"
+    },
+    {
+      "path": "scripts/winograd_overlap_cut.py",
+      "bytes": 5826,
+      "sha256": "2b38c6844641b1d7a918fe4d51c529228e0f1609d4a90abbf337d7475180c5e1"
+    },
+    {
+      "path": "scripts/audit_winograd_overlap_cut.py",
+      "bytes": 6187,
+      "sha256": "40afeade28fbd70dafb1fc6b5af72de819071cadbc799a165544dbea755aeef3"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 30057,
+      "sha256": "ff5a7d0269b462799707e41d4426eb53d5e4b231a98be07b2c6b936d631f9f07"
+    },
+    {
+      "archive": "hosted.log",
+      "bytes": 86697,
+      "sha256": "704ea08ff2d702b030a53d00f6d0f7db2440eee073b1adbd1eee25395fc57ea9"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "native.jsonl",
+    "ranks.json"
+  ],
+  "audit": {
+    "status": "complete",
+    "protocol_sha256": "dd36201a6d30317af344f9ea0b6f5d31f21d17cc13b2c4fec6a88f511fec8e21",
+    "rank_cases": 48,
+    "native_cases": {
+      "int4": 66,
+      "e2m1": 66,
+      "e4m3fn": 138,
+      "bf16": 2778
+    },
+    "corruptions_rejected": [
+      "wrong rank for an overlapping one-channel case",
+      "misreport zero central plane",
+      "alter the direct output",
+      "remove one expected observation or native input"
+    ]
+  }
+}
