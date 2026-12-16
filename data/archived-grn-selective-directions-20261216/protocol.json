@@ -1,0 +1,6 @@
+{
+    "ranks": [0, 1, 2, 4, 8, 16, 32, 64, 96],
+    "coefficient_control": "int16_frame",
+    "scale_controls": ["exact", "coordinate1"],
+    "policies": ["fixed_rank", "zero_rank_screen", "certificate_guided"]
+}
