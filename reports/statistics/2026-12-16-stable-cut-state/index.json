@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "c60a1e4dc59ed7c89eba3baf7dc3cae2a252484f",
+  "source_tag": "snapshot/stable-cut-state-20261216",
+  "run": 49688557269,
+  "job": 153056112494,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/stable-cut-state.yml",
+      "bytes": 2111,
+      "sha256": "217dc17b1f405862c9bda2130294a1fd1bb6709a7a6c6e59d280a2b164bfc313"
+    },
+    {
+      "path": "data/stable-cut-state-20261216/protocol.json",
+      "bytes": 1630,
+      "sha256": "fbb94d488ad8a1f9ef26209bc061a0237ef35fb5a8c7d35ca323e555629725f4"
+    },
+    {
+      "path": "scripts/stable_cut_state.py",
+      "bytes": 5971,
+      "sha256": "5ee44ff2a31115b91d83f61cf99fad0e831dffd4b174f280240926b55ecbcb79"
+    },
+    {
+      "path": "scripts/audit_stable_cut_state.py",
+      "bytes": 4796,
+      "sha256": "e98f3cd558982f477fe16fd605ac8170ca2f427fdaba7104a480311169003ad9"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 21456,
+      "sha256": "6542854a0748ce087e34d4ca70e62bb5fec5b5e7c613aabf1494fb78ffa00a35"
+    },
+    {
+      "archive": "hosted.log",
+      "bytes": 73615,
+      "sha256": "e1d163517529b66ff123a38280ee8dae9b5b2afbc71ccfe961008868d859bcfd"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "blocks.json",
+    "cyclic.json",
+    "prefix.json"
+  ],
+  "audit": {
+    "status": "complete",
+    "protocol_sha256": "fbb94d488ad8a1f9ef26209bc061a0237ef35fb5a8c7d35ca323e555629725f4",
+    "cyclic": 96,
+    "prefix": 5,
+    "block_schedules": 40,
+    "block_reconstructions": 1764,
+    "even_block_witnesses": 34,
+    "controls": [
+      "wrong positive inertia",
+      "wrong local reconstruction",
+      "wrong prefix claim",
+      "missing record"
+    ]
+  }
+}
