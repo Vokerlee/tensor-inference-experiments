@@ -1,0 +1,26 @@
+{
+  "pooled_protocol": "data/conv-pooled-error-service-20261216/protocol.json",
+  "pooled_protocol_sha256": "1787e60383126912f389129ef7c921e75a2d253cec87536fd973e9e040d1bd5b",
+  "pooled_evidence": "reports/statistics/2026-12-16-conv-pooled-error-service/evidence.zip",
+  "pooled_evidence_sha256": "d7fd9ea4d3f1428b33a348698145beefaa274bf9f6b681c04a33ce2ed4ac73c5",
+  "raw_protocol": "data/conv-budgeted-issues-20261216/protocol.json",
+  "raw_protocol_sha256": "ac6de0628397bfdb1613fc1693ba59f42f519d4f52b27ff81e637f0c23ca9684",
+  "layout": "both",
+  "range_lanes": 32,
+  "denominator": 64,
+  "readouts": {
+    "sum": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "contrast": [
+      1,
+      -1,
+      1,
+      -1
+    ]
+  },
+  "scope": "Four spatial ReLU tiles join coordinatewise, then pass through a final ReLU. Compare scalar, signed coordinate and receiver-aware error admission on the same frozen hardware menus. Normalize each receiver by a certified coarse reference scale or the supplied exact reference scale. Report remaining uncharged monitor budget, with timing stopping at the tiled producers and treating the final readout as identical drained service."
+}
