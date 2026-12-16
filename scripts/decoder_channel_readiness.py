@@ -167,9 +167,9 @@ def describe(trace, call, cut):
     assert producer['operation'] in ('aten.conv2d.default', 'aten.conv3d.default')
     weight = producer['inputs'][1]['shape']
     shape = call['output'][0]['shape']
-    assert shape[1] == weight[0] and shape[0] == 1
+    assert shape[1] == weight[0] and shape[0] > 0
     return dict(model=trace['model'], call=call['id'], name=call['name'], shape=shape,
-                macs=prod(weight) * prod(shape[2:]), **cut.finished())
+                macs=prod(weight) * shape[0] * prod(shape[2:]), **cut.finished())
 
 
 def main():
