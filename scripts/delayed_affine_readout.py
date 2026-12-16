@@ -303,7 +303,7 @@ def high_water(epochs):
     return result
 
 
-def calendar(k,n,groups,rows,gap,moment,epilogue,early,scope,spec,descriptor="resident"):
+def calendar_graph(k,n,groups,rows,gap,moment,epilogue,early,scope,spec,descriptor="resident"):
     kk, nn = spec["input_lanes"],spec["output_lanes"]
     tiles = (n+nn-1)//nn
     packets = (k//groups+kk-1)//kk
@@ -369,22 +369,31 @@ def calendar(k,n,groups,rows,gap,moment,epilogue,early,scope,spec,descriptor="re
                         result_tasks.append(finish)
             raw.extend(zip(source,consuming,strict=True))
             normalized.extend(zip(norms,late_consuming,strict=True) if norms else [])
-    stamps = run_calendar(tasks)
-    raw_windows = [(ready,max(stamps[i][1] for i in jobs),in_bytes) for ready,jobs in raw]
-    norm_windows = [(stamps[nid][1],max(stamps[i][1] for i in jobs),in_bytes) for nid,jobs in normalized]
-    accum_windows = [(stamps[start][0],stamps[end][1],size) for start,end,size in retained]
-    # The running final output becomes live only after its first group epilogue.
-    for j,(start,end,_) in enumerate(retained):
-        if tasks[start].resource == "vector":
-            old = accum_windows[j]
-            accum_windows[j] = (stamps[start][1],old[1],old[2])
+    objects = [("time", ready, tuple(jobs), in_bytes) for ready,jobs in raw]
+    objects.extend(("end", nid, tuple(jobs), in_bytes) for nid,jobs in normalized)
+    objects.extend(("end" if tasks[start].resource == "vector" else "start", start, (end,), size)
+                   for start,end,size in retained)
     assert counters["matrix"] == rows*groups*packets*tiles
     assert len(result_tasks) == rows*tiles
+    return tasks, objects, result_tasks, counters
+
+
+def calendar(k,n,groups,rows,gap,moment,epilogue,early,scope,spec,descriptor="resident"):
+    tasks,objects,result_tasks,counters = calendar_graph(k,n,groups,rows,gap,moment,epilogue,early,scope,spec,descriptor)
+    stamps = run_calendar(tasks)
+    inputs, accum = [], []
+    activation_count = len([obj for obj in objects if obj[0] == "time"])
+    if early < (n+spec["output_lanes"]-1)//spec["output_lanes"]:
+        activation_count *= 2
+    for index,(condition,anchor,readers,size) in enumerate(objects):
+        start = anchor if condition == "time" else stamps[anchor][int(condition == "end")]
+        end = max(stamps[reader][1] for reader in readers)
+        (inputs if index < activation_count else accum).append((start,end,size))
     return dict(finish=max(stamps[j][1] for j in result_tasks),first=min(stamps[j][1] for j in result_tasks),
-                peak=high_water(raw_windows+norm_windows+accum_windows),
-                activation_peak=high_water(raw_windows+norm_windows),accumulator_peak=high_water(accum_windows),
+                peak=high_water(inputs+accum), activation_peak=high_water(inputs), accumulator_peak=high_water(accum),
                 matrix_issues=counters["matrix"], vector_ticks=counters["vector"],
-                activation_bytes=counters["matrix"]*in_bytes,return_bytes=counters["output_returns"]*out_bytes,
+                activation_bytes=counters["matrix"]*2*spec["input_lanes"],
+                return_bytes=counters["output_returns"]*4*spec["output_lanes"],
                 row_sum_bytes=counters["row_sum_bytes"],return_service_ticks=counters["return"])
 
 
