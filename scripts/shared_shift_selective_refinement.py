@@ -76,24 +76,30 @@ def controls():
     return dict(checked=checked, anchor_needed=exceptions)
 
 
-def read_row(source, weights, offsets, coefficient, exponent):
+def row_inputs(source, weights, offsets, exponent):
     tail = source[HEAD:]
-    approximated = covering_quantize(tail, 4)
-    residual = [q - x for x, q in zip(tail, approximated, strict=True)]
     inputs = []
     for row, bias in zip(weights, offsets, strict=True):
         prefix = fp32(bias, exponent)
         for k in range(0, HEAD, 128):
             prefix = fp32(prefix + dot(row[k:k+128], source[k:k+128]), exponent)
         wide_parts = (dot(row[HEAD:HEAD+128], tail[:128]), dot(row[HEAD+128:], tail[128:]))
-        inputs.append((prefix, bias, wide_parts, dot(row[HEAD:], approximated)))
+        inputs.append((prefix, bias, wide_parts))
+    return tail, inputs
+
+
+def inspect(source, weights, offsets, coefficient, exponent, needed_sizes, bits):
+    tail, shared = row_inputs(source, weights, offsets, exponent)
+    approximated = covering_quantize(tail, bits)
+    residual = [q - x for x, q in zip(tail, approximated, strict=True)]
+    inputs = [(*prefix, dot(row[HEAD:], approximated)) for prefix, row in zip(shared, weights, strict=True)]
     records = {}
-    for size in SIZES:
+    for size in needed_sizes:
         operands = [list(map(moments, groups(vector, size))) for vector in (tail, approximated, residual)]
         records[size] = [channel(*setup, operands, w, exponent)
                          for setup, w in zip(inputs, coefficient[size], strict=True)]
-    assert all([x["observed"] for x in records[32]] == [y["observed"] for y in records[size]]
-               for size in SIZES)
+    assert all([x["observed"] for x in records[32]] == [y["observed"] for y in rows]
+               for rows in records.values())
     return records
 
 
@@ -171,6 +177,32 @@ def service_counts(rows):
     return report
 
 
+def plateau_summary(records, widths, pressure):
+    peak_possible = max(widths)
+    output = {}
+    for size, panel in records.items():
+        if size not in (32, 16, 8):
+            continue
+        out = {}
+        for divisor, selected in pressure.items():
+            obs = [panel[i]["bounds"][METHOD] for i in selected]
+            assert obs
+            anchor = max(lane[3] for lane in obs)
+            assert anchor <= peak_possible
+            viable = anchor == peak_possible and max(lane[1] for lane in obs) * divisor <= anchor
+            full_anchor = max(lane["bounds"][METHOD][3] for lane in panel)
+            from_full = max(lane["bounds"][METHOD][1] for lane in panel) * divisor <= full_anchor
+            if viable:
+                assert max(lane["observed"][2] for lane in panel) == peak_possible
+                assert max(lane["observed"][1] for lane in panel) * divisor <= anchor
+                assert from_full
+            out[divisor] = dict(anchor_proved=anchor == peak_possible, admitted=viable,
+                                full_admitted=from_full, vectors=2, lanes=len(selected),
+                                terms=2 * (K // size) * len(selected))
+        output[size] = out
+    return output
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -182,11 +214,18 @@ def main():
     exponent = info["common_exponent"]
     coefficient = {size: [list(map(profile, groups(w[HEAD:], size))) for w in weights]
                    for size in SIZES}
+    widths = list(map(abs, offsets))
+    assert max(widths) > 0
+    pressure = {divisor: fail(widths, max(widths), divisor) for divisor in TOLERANCES}
     rows = []
     for i, source in zip(info["selected"], inputs, strict=True):
-        records = read_row(source, weights, offsets, coefficient, exponent)
-        rows.append(dict(row=i, results=call_summary(records)))
-    output = dict(checks=checks, capture=info, rows=rows, service=service_counts(rows))
+        records = inspect(source, weights, offsets, coefficient, exponent, SIZES, 4)
+        narrow = inspect(source, weights, offsets, coefficient, exponent, (32, 16, 8), 8)
+        plateau = {4: plateau_summary(records, widths, pressure),
+                   8: plateau_summary(narrow, widths, pressure)}
+        rows.append(dict(row=i, results=call_summary(records), plateau=plateau))
+    output = dict(checks=checks, capture=info, rows=rows, service=service_counts(rows),
+                  width_filter=pressure)
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "records.json.gz").write_bytes(
         gzip.compress(json.dumps(output, allow_nan=False).encode(), mtime=0)
