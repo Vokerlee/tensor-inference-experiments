@@ -1,0 +1,14 @@
+{
+    "frontier_protocol": "data/conv-conversion-frontier-20261216/protocol.json",
+    "frontier_protocol_sha256": "165773f30364379b54895f879b1ec1af73ec3794afb475b539f55bba32e5bcb9",
+    "frontier_evidence": "reports/statistics/2026-12-16-conv-conversion-frontier/evidence.zip",
+    "frontier_evidence_sha256": "a581936f085e47174a656bb230a8d2c7f6c34cde2a09d7a074e9872fa339d305",
+    "quantizer_latency_interval": [[1, 1], [4, 1], [4, 4], [8, 2]],
+    "quantizer_slots": [1, 2, 4],
+    "matrix_slots_per_issue": [1, 2],
+    "bank_modes": ["warm", "stream-1p", "stream-1r1w"],
+    "winograd_prepare_inverse_slots": [[8, 12], [32, 24]],
+    "return_service": 2,
+    "receiver_service": 1,
+    "scope": "64 matched INT8 convolution tiles at ordinary ReLU 1/64 from frozen masks. For direct site-major copy service replay shared, independent, joint, and the three conversion-frontier masks with their fixed optimal retention intervals at the original capacity. Model one lockstep 256-lane bank read at first use; stream releases write one owner every two slots. For Winograd use archived best certified plane prefix, eager bank reads, priced tile-atomic transform, conditional exact-wide issue service and external inverse after 16 priced FP32 returns. Converter jobs have a fixed commit-cut order, start after raw release, reserve a slot until commit, and can prepare ahead while matrix progresses. LHS and issue service are combined; return/receiver are separate stages. Treat source storage, pipeline slots, transform and partial results as declared reservations with no clock/energy measurement, observer latency, programming, or cross-tile batching."
+}
