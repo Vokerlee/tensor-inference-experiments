@@ -1,0 +1,154 @@
+"""Compile an ordered convolution program whose only shared server is the link."""
+
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+
+from conv_supported_release_service import INVERSE, RECEIVER, VERTICAL, plan_for, plane_order
+
+
+@dataclass(frozen=True)
+class Event:
+    kind: str
+    duration: int
+    parents: tuple
+
+
+class Program:
+    def __init__(self):
+        self.events = []
+        self.last = {}
+        self.faces = []
+        self.arena = []
+        self.arena_leases = []
+        self.input_ends = []
+        self.input_leases = []
+        self.staged = []
+        self.matrix_starts = []
+        self.matrix_returns = []
+        self.cast = None
+
+    def add(self, kind, duration, dependencies=(), lagged=(), server=None):
+        edges = [(node, 0) for node in dependencies if node is not None]
+        edges.extend(lagged)
+        if server is not None and server in self.last:
+            edges.append((self.last[server], 0))
+        index = len(self.events)
+        assert all(0 <= source < index for source, _ in edges)
+        self.events.append(Event(kind, duration, tuple(dict.fromkeys(edges))))
+        if server is not None:
+            self.last[server] = index
+        return index
+
+    def lease(self, amount, capacity, ready):
+        older = [self.arena[index - capacity] for index in range(len(self.arena), len(self.arena) + amount)
+                 if index >= capacity]
+        assert amount <= capacity
+        return self.add("reserve", 0, (ready, *older))
+
+    def release(self, gate, ends):
+        self.arena.extend(ends)
+        self.arena_leases.extend((gate, event) for event in ends)
+
+    def token(self, owner, ready):
+        return self.add(owner, 0, (ready,), server=owner)
+
+    def return_vector(self, ready):
+        return self.token("R", self.token("R", ready))
+
+
+def previous(queue, credit):
+    return queue[-credit] if len(queue) >= credit else None
+
+
+def order_inverse(order):
+    # Use plane arrival ranks only, never actual timing or arbitration outcomes.
+    needs = {plane: rank for rank, plane in enumerate(order)}
+    for node, source in INVERSE.items():
+        needs[node] = max(needs[dependency] for dependency in source)
+    return sorted(INVERSE, key=lambda node: (needs[node], node))
+
+
+def inverse(program, ready, order, mode, cost, gate):
+    inputs = dict(ready)
+    for node in order_inverse(order):
+        parents = [inputs[source] for source in INVERSE[node]]
+        duration = 2 if node in RECEIVER else cost
+        inputs[node] = program.add("vector", duration, parents, server="vector")
+    out = [inputs[node] for node in RECEIVER]
+    if mode == "local":
+        out = [program.return_vector(node) for node in out]
+    # U0/U1 replace plane rows 0/1. Their consumers are visited in program order.
+    freed = []
+    for column in range(4):
+        top, bottom = VERTICAL[0, column], VERTICAL[1, column]
+        frees = [max(inputs[node] for node, parents in INVERSE.items() if src in parents) for src in (top, bottom)]
+        frees.extend((max(inputs[top], inputs[bottom - 1]), inputs[bottom]))
+        freed.append(frees)
+    plane_slots = [freed[column][row] for row in range(4) for column in range(4)]
+    program.release(gate, [*plane_slots, *out])
+    return out
+
+
+def compile_tile(program, row, mode, capacity, rate, spec):
+    latency, interval, cast_slots, issue, prepare, invert = rate
+    wino = mode != "direct"
+    order = plane_order("site_first")
+    plan = plan_for(row, "winograd" if wino else "joint", order)
+    _, durations, jobs, targets, _ = plan
+    cast_counts = Counter(jobs)
+    writer = program.add("read", 32, (previous(program.input_ends, spec["raw_slots"]),), server="read")
+    ready = program.add("transform", prepare, (writer,), server="transform") if wino else writer
+    gate = program.lease(20 if wino else 1, capacity, ready)
+    out, planes = [], {}
+    for cut, count in enumerate(durations):
+        if not wino and cut - 1 in targets:
+            gate = program.lease(1, capacity, ready)
+        for _ in range(cast_counts[cut]):
+            earlier = () if program.cast is None else ((program.cast, interval),)
+            program.cast = program.add("cast_launch", 0, (ready, previous(program.staged, cast_slots)), earlier)
+            previous_issue = program.last.get("matrix")
+            done = program.add("cast_commit", 0, (previous_issue, previous(program.staged, 1)), ((program.cast, latency),))
+            program.staged.append(done)
+        for serial in range(count):
+            staged = program.add("input_ready", 0, (gate, previous(program.staged, 1),
+                                                     previous(program.matrix_starts, spec["lhs_slots"])))
+            feed = program.token("F", staged)
+            terminal = serial == count - 1 and cut in targets
+            credit = previous(program.matrix_returns, spec["pending_slots"]) if terminal else None
+            start = program.add("issue_start", 0, (feed, credit, program.last.get("matrix")))
+            program.matrix_starts.append(start)
+            result = program.add("matrix", issue, (start,), server="matrix")
+        if cut not in targets:
+            continue
+        if mode == "local":
+            returned = program.add("local_plane", spec["local_plane_ticks"], (result,), server="local_plane")
+        else:
+            returned = program.return_vector(result)
+        program.matrix_returns.append(returned)
+        if wino:
+            planes[order[cut]] = returned
+        else:
+            placed = program.add("vector", 2, (returned,), server="vector")
+            program.release(gate, [placed])
+            out.append(placed)
+    program.input_ends.append(result)
+    program.input_leases.append((writer, result))
+    if wino:
+        out = inverse(program, planes, order, mode, invert // 24, gate)
+    assert len(out) == 4
+    program.faces.append(tuple(out))
+
+
+def compile_stream(group, mode, count, byte_budget, rate, spec):
+    program = Program()
+    for tile in range(count):
+        compile_tile(program, group[tile % len(group)], mode, byte_budget // 512, rate, spec)
+    return program
+
+
+def dependencies(program):
+    successors = defaultdict(list)
+    for child, event in enumerate(program.events):
+        for source, lag in event.parents:
+            successors[source].append((child, lag))
+    return successors
