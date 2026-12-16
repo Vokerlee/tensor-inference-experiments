@@ -1,0 +1,405 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "56a28c35decda680c253544365718fd782ddff21",
+  "source_tag": "snapshot/streamed-rms-receiver-20261216",
+  "run": 49761543802,
+  "job": 153297426144,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/streamed-rms-receiver.yml",
+      "bytes": 7399,
+      "sha256": "f568382a65ab2143e01a1aa2a03fb3372f3b07f9d386cdb0533d151b4e20c833"
+    },
+    {
+      "path": "data/conv-vector-join-20261216/protocol.json",
+      "bytes": 1172,
+      "sha256": "20e92541ec440813075a9169e5341ac722180ef2737ce26e8e307ed7d7c261bc"
+    },
+    {
+      "path": "data/conv-pooled-error-service-20261216/protocol.json",
+      "bytes": 1559,
+      "sha256": "1787e60383126912f389129ef7c921e75a2d253cec87536fd973e9e040d1bd5b"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-pooled-error-service/evidence.zip",
+      "bytes": 12876,
+      "sha256": "d7fd9ea4d3f1428b33a348698145beefaa274bf9f6b681c04a33ce2ed4ac73c5"
+    },
+    {
+      "path": "data/conv-budgeted-issues-20261216/protocol.json",
+      "bytes": 2223,
+      "sha256": "ac6de0628397bfdb1613fc1693ba59f42f519d4f52b27ff81e637f0c23ca9684"
+    },
+    {
+      "path": "data/conv-cohort-service-20261216/protocol.json",
+      "bytes": 1965,
+      "sha256": "104f16fb89f0559f9a783bfc0e178544608814ec46b63cc4561708e144581b8c"
+    },
+    {
+      "path": "data/conv-timed-format-service-20261216/protocol.json",
+      "bytes": 1653,
+      "sha256": "4327940610b98058d5a954154c65dc37ee968f68119fc719e9f1d11a93c8e612"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-timed-format-service/evidence.zip",
+      "bytes": 111815,
+      "sha256": "77acdbcb3e68b6dcbea9b3b933b592536df8c2640455946098abecba3261ab4a"
+    },
+    {
+      "path": "scripts/conv_format_lifetimes.py",
+      "bytes": 6023,
+      "sha256": "69aac66ce52c87f4f2bd5cb567d26b16b59991cfacea4afcb811ad0377f3815d"
+    },
+    {
+      "path": "scripts/conv_observed_error_scale.py",
+      "bytes": 2606,
+      "sha256": "7d2f34944ecf7c0f50ce26e3da7b9ba71960811f48bbd922f61f5354e50e5e72"
+    },
+    {
+      "path": "scripts/audit_conv_release_overhead_budgets.py",
+      "bytes": 10024,
+      "sha256": "d60f41036144bd720faa251e06534b186015ccb9aea6c9225bd7dcc9e73b708a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz",
+      "bytes": 145919,
+      "sha256": "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz",
+      "bytes": 711233,
+      "sha256": "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz",
+      "bytes": 5181568,
+      "sha256": "d74bd1966913e0a0a2dbe8781cadfba0c477a1705aea9d35ef3572ff23befa72"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz",
+      "bytes": 5172017,
+      "sha256": "980e43c2ed834c2a1b24b4d6b0d530235fec225ca4d91a2769d950bb4178f55d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz",
+      "bytes": 2647706,
+      "sha256": "9332eab79ba90951a168c3e5dc5aeb1b528ca6d30a34beca22f363372ba7f63d"
+    },
+    {
+      "path": "data/conv-shared-spatial-residual-20261216/protocol.json",
+      "bytes": 1105,
+      "sha256": "95fb3db5365945837997b2093de42599042d8a95c9aa3d874c0d228654d11edc"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-shared-spatial-residual/evidence.zip",
+      "bytes": 152014,
+      "sha256": "c106da9f0e91c7994eab6f0a5e757ac8cc78b25ae199ef6de0aa2e0165564bdc"
+    },
+    {
+      "path": "data/conv-relu-box-limit-20261216/protocol.json",
+      "bytes": 1025,
+      "sha256": "89e3336d31d95d4bf483d9638f8f03331c2a0038136a26c09e7cca8f5e07be45"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-relu-box-limit/evidence.zip",
+      "bytes": 12495,
+      "sha256": "9f075220a3cfc8b0992d4bccf32a75d72b3d453f6d0f7a152194493a0dc6b875"
+    },
+    {
+      "path": "data/conv-joint-relu-20261216/protocol.json",
+      "bytes": 1018,
+      "sha256": "eab314009f0584c2e5aa418db846a3396b306c021b13ac9410425bd21cc1dfce"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-joint-relu/evidence.zip",
+      "bytes": 315072,
+      "sha256": "69e07d76ce25b95a6726cfce041ad3b7e38fe4a1f3c15e4457df444d61e5621b"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-budgeted-issues/evidence.zip",
+      "bytes": 3080158,
+      "sha256": "1d4b8a822e61665745717c763bb4b9c115352e22908304e259c1e13117d85545"
+    },
+    {
+      "path": "scripts/conv_result_release_granularity.py",
+      "bytes": 5928,
+      "sha256": "a95699ad4f7310c8363f44bd28e29aedaf4d415f6558f5ea0fc458ca5d583590"
+    },
+    {
+      "path": "scripts/audit_conv_result_release_granularity.py",
+      "bytes": 9639,
+      "sha256": "01503d83657be2cd9ed4d7bfb3f9262ab29b04fdbfeca0802f2951ed21e4aee4"
+    },
+    {
+      "path": "scripts/conv_timed_format_service.py",
+      "bytes": 8788,
+      "sha256": "df580486b724dcc5d8acae8d1c9dc60b8ccf890494a911b40f7754e539e292f0"
+    },
+    {
+      "path": "scripts/conv_joint_mask_residence.py",
+      "bytes": 9614,
+      "sha256": "433dbc02f075168ab098687af9d4326d61659139c42de3bda4898a022fa27765"
+    },
+    {
+      "path": "scripts/conv_independent_window_optimum.py",
+      "bytes": 5052,
+      "sha256": "3ead32a8f37efdc64c078e66f27bdeaeb4d086ee1059c3a1a7c4c34feffb8eca"
+    },
+    {
+      "path": "scripts/conv_shared_source_decisions.py",
+      "bytes": 7419,
+      "sha256": "d737ff3aa25c6b8c29350f457f9422eea4cb732c075191237897e4d1b268a0fa"
+    },
+    {
+      "path": "scripts/conv_shared_spatial_residual.py",
+      "bytes": 8985,
+      "sha256": "764747004ca03490fac8c7cef27cd4d153d10c0aa0d9dd0ebdf6b742282e9a45"
+    },
+    {
+      "path": "scripts/conv_relu_box_limit.py",
+      "bytes": 7355,
+      "sha256": "b7992aaf4f202f7011f7873aca2e077d95af296f9cc37df8f2953fa07ddddaee"
+    },
+    {
+      "path": "scripts/conv_joint_relu.py",
+      "bytes": 7030,
+      "sha256": "4d729352f6f3844188ae1e72465d52658776593b0bc92a782b1c07c22a65bdc9"
+    },
+    {
+      "path": "scripts/conv_budgeted_issues.py",
+      "bytes": 9270,
+      "sha256": "40009414ff31df22db3d29c7d07245ddd3ace67dec221d0d4a3322ebedeaa10a"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/conv_cohort_service.py",
+      "bytes": 6460,
+      "sha256": "6345bf170da18c3257b8a5d734e8b42ac835cd7c8db597bd2a745e32c7433457"
+    },
+    {
+      "path": "scripts/audit_conv_cohort_service.py",
+      "bytes": 11221,
+      "sha256": "eef3a0dee007af8d60aca31ebbf498a3a27d65bd76481615f5f817be25fb7e1e"
+    },
+    {
+      "path": "scripts/conv_observed_scale_service.py",
+      "bytes": 5780,
+      "sha256": "cc908bbd55d665976f3801a5983f44cfc18d441a0d8641c2498afe6d23cc66df"
+    },
+    {
+      "path": "scripts/conv_vector_join.py",
+      "bytes": 7965,
+      "sha256": "36fe03f11f031fe83dba1e1a23a6b428eab83695bc9dad3be9c09fd861e47cb1"
+    },
+    {
+      "path": "scripts/audit_conv_observed_scale_service.py",
+      "bytes": 10317,
+      "sha256": "918b74c5326246fbb3c2078306af015fa374ad34bf6c3d5d70c3ae4781950c90"
+    },
+    {
+      "path": "scripts/audit_conv_vector_join.py",
+      "bytes": 9170,
+      "sha256": "23a38d6e2f051e85304d84234638575cb0b11d05ce03904d40744223c2fc11bb"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "data/conv-shared-join-20261216/protocol.json",
+      "bytes": 1449,
+      "sha256": "bc8aba2c403f6b5a64e398ae35bf7998ade8d2f5db3987e9b7fc45e8bb4db0ac"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-vector-join/evidence.zip",
+      "bytes": 4010,
+      "sha256": "819dea90ea0028a042afe6430efac402f60200579527a3f9f634ad145a8bff09"
+    },
+    {
+      "path": "scripts/conv_shared_join.py",
+      "bytes": 10600,
+      "sha256": "8ac92ac161113396b1f4096e00256d6560dce1f7c6ac286fbf7f3bc5d0504156"
+    },
+    {
+      "path": "scripts/audit_conv_shared_join.py",
+      "bytes": 11407,
+      "sha256": "59c9422a4ac3f9940df043db1ca1c9c2c983b610519086b93663e51a00ccb8b6"
+    },
+    {
+      "path": "scripts/audit_conv_shared_spatial_residual.py",
+      "bytes": 11927,
+      "sha256": "f53637f58498faed594d07298e609f7ed13bc5ecbd71547fb8b6225f27e25ce8"
+    },
+    {
+      "path": "scripts/audit_conv_budgeted_issues.py",
+      "bytes": 11727,
+      "sha256": "dfd951c41110a49cd0f36a875c55574b45fd8ff4d2320570ae9e489c6bf8e2e7"
+    },
+    {
+      "path": "scripts/audit_conv_lattice_promotion.py",
+      "bytes": 9206,
+      "sha256": "3532540cfd319c9b9d4199f83379dbc6529093b4cc3f1e746cd51d0e6ce1ed35"
+    },
+    {
+      "path": "scripts/audit_bf16_common_lattice.py",
+      "bytes": 8293,
+      "sha256": "827f4e9954707d86eb89329f3b34262b1017f6c22bb29ae477011bfd95425a7f"
+    },
+    {
+      "path": "scripts/audit_conv_joint_relu.py",
+      "bytes": 12858,
+      "sha256": "bd76b285005047b07ba5048b861c54b36332dbf54b293f1b2ad6cbecb0ee6368"
+    },
+    {
+      "path": "data/conv-relu-information-20261216/protocol.json",
+      "bytes": 1875,
+      "sha256": "2c32fc7d3308727b11f5629724503fa571444433d0b5473bf63f014993dca975"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-shared-join/evidence.zip",
+      "bytes": 3142,
+      "sha256": "a1e9a9b6f650f241f80f0a83ad0c220f03b1f7212b292a2a4934e81f0e6afeeb"
+    },
+    {
+      "path": "scripts/conv_relu_information.py",
+      "bytes": 8946,
+      "sha256": "3a9339f3e0a5068fb377e796fa8a0148bd987fea0386226c819682a4560deaad"
+    },
+    {
+      "path": "scripts/audit_conv_relu_information.py",
+      "bytes": 9316,
+      "sha256": "0868c65c7b3ad440bb1d43eb6dccd60e413c00c2ce8a51acf0db6a28499ad3da"
+    },
+    {
+      "path": "data/conv-selective-refinement-20261216/protocol.json",
+      "bytes": 2402,
+      "sha256": "5ead228cef027c2aed0360f9dff4481f2b0fee16fc5b8c39fbe02f5ef216139f"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-relu-information/evidence.zip",
+      "bytes": 4833,
+      "sha256": "641f40c307f0652848e430dcf9f51a1a07025d194d875f224d6fa14993ec97e1"
+    },
+    {
+      "path": "scripts/conv_selective_refinement.py",
+      "bytes": 10459,
+      "sha256": "47f2ddc130e5fd43ecf06262c21ff194092f11f9cdd76a8f153e4201e654c7f6"
+    },
+    {
+      "path": "scripts/audit_conv_selective_refinement.py",
+      "bytes": 12165,
+      "sha256": "713ea56a616cb0130b81844ba885d20b706bccbb21a03b9701bef09e2abb56b3"
+    },
+    {
+      "path": "data/conv-preview-service-20261216/protocol.json",
+      "bytes": 2768,
+      "sha256": "5b4fe663be1401fecd786864382e07e87fb77ac865c06f542a01da7c8485d344"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-selective-refinement/evidence.zip",
+      "bytes": 3046,
+      "sha256": "332c59ab79ab0f1818f27eedd571369d3fc141369d2583aaa73bb647c29de1ae"
+    },
+    {
+      "path": "scripts/conv_preview_service.py",
+      "bytes": 6451,
+      "sha256": "eb1a981adab04fe1f96cff77b48391797b995fac113e3b85114d9863771e2012"
+    },
+    {
+      "path": "scripts/audit_conv_preview_service.py",
+      "bytes": 7762,
+      "sha256": "c6c3056bdb553fd9ce770405be67a7567c833e2956fc075463d57ba4f6bc0603"
+    },
+    {
+      "path": "data/streamed-receiver-admission-20261216/protocol.json",
+      "bytes": 2053,
+      "sha256": "339f5e74a07b34854e2c67afe877cb77b3e5196d88fa94e2e0f59927f3322d68"
+    },
+    {
+      "path": "scripts/streamed_receiver_admission.py",
+      "bytes": 9606,
+      "sha256": "60d9cbfcbe3d8819edd2893dd51859e0a0de83b3da82ce3ba6ce08cb2ef4213d"
+    },
+    {
+      "path": "scripts/audit_streamed_receiver_admission.py",
+      "bytes": 9449,
+      "sha256": "e80e67e46ae9bcb543ecda61109240a7e8c31f7e765203fbc017486a17bbc55b"
+    },
+    {
+      "path": "data/wide-suffix-transfer-20261216/protocol.json",
+      "bytes": 2321,
+      "sha256": "ccddc932938dc8ade4c9d5a726c1b093e2ae0ce2e83f6281d6b14286e77fe06d"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-streamed-receiver-admission/evidence.zip",
+      "bytes": 15157,
+      "sha256": "5e9c28c2c207927c596a1cf1bf2a180e01bd35b484ddc8703292bc038a9ae459"
+    },
+    {
+      "path": "scripts/wide_suffix_transfer.py",
+      "bytes": 9780,
+      "sha256": "3f341439e5faefd662c7d45b223b017d4015240b414ce60a54909a438173138c"
+    },
+    {
+      "path": "scripts/audit_wide_suffix_transfer.py",
+      "bytes": 8037,
+      "sha256": "749fc38f675f8b099460985ba7370c570075fe5d262987b88e353a3d8066c17e"
+    },
+    {
+      "path": "data/streamed-rms-receiver-20261216/protocol.json",
+      "bytes": 2387,
+      "sha256": "5bc4c8985c2384bb94da749edd35a3d4005b3cb73c747f6eaf56becc6bfbb4b2"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-wide-suffix-transfer/evidence.zip",
+      "bytes": 5718,
+      "sha256": "fcb094a07178d68dbb0ed8f24957516e738d77b42f0095add32be61f4db0c32b"
+    },
+    {
+      "path": "scripts/streamed_rms_receiver.py",
+      "bytes": 9033,
+      "sha256": "70bf52633b07f4022532b6f95fa945b77a028560cda3837c15121afd5f6eeb58"
+    },
+    {
+      "path": "scripts/audit_streamed_rms_receiver.py",
+      "bytes": 10659,
+      "sha256": "ba6cc1590c173f060357175fe04022731308d800501b23b2fd73e19f971d3899"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 78312,
+      "sha256": "8efa6e0d228bef98f539166f29f056bbdca85325fcb71436a522921acfb5c003"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 86895,
+      "sha256": "68c92ef0c1171030bb8ba427ced64455b6a2c20b695d6f78037ea8aee7c79cd2",
+      "payload_sha256": "4d182beb7821221028926530deabaa227f1abd128f627b929c369be3571d9fe3",
+      "payload_bytes": 137781
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
