@@ -1,0 +1,14 @@
+{
+    "modes": ["direct", "spatial", "mix"],
+    "stripes": [4, 8],
+    "calls": [8, 16, 24, 32],
+    "cohort": 8,
+    "tolerance_denominators": [32, 64],
+    "raw_scalar_bytes": [2, 4],
+    "work_tokens": [0, 16],
+    "backing_bytes": 8388608,
+    "workspace_bytes": 1024,
+    "immediate_metadata_bytes": 24,
+    "lookahead_metadata_bytes": 112,
+    "weight_format": "int4_payload"
+}
