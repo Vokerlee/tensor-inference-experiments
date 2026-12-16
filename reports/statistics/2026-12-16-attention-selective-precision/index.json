@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "ca02ed0106d802ceb169caf8b7df0f0bbdca9a3a",
+  "source_tag": "snapshot/attention-selective-precision-v1-20261216",
+  "run": 49830248329,
+  "job": 153535985697,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/attention-selective-precision.yml",
+      "bytes": 3013,
+      "sha256": "61686893dfb1d29d3070991c261911daf37295c40f74ce558c2765a19faf1e22"
+    },
+    {
+      "path": "data/attention-selective-precision-20261216/protocol.json",
+      "bytes": 144,
+      "sha256": "ce49afdf9b19adac55f7585908af184b40efe09b6c66db89a9305b72d65a8250"
+    },
+    {
+      "path": "scripts/attention_pivot_rounding.py",
+      "bytes": 7415,
+      "sha256": "281907112d0acd096c317c1e1b30f884064b7ff808524cf53ceaf87156421d00"
+    },
+    {
+      "path": "data/attention-value-certificate-20261216/protocol.json",
+      "bytes": 345,
+      "sha256": "adcee296152fa2298876d9762db29a78458144e97db643b8354f180066bc65ef"
+    },
+    {
+      "path": "scripts/attention_value_certificate.py",
+      "bytes": 6055,
+      "sha256": "1a445d356cc1df4de79f40c78aa86dbfcc0aede9fe5d29b18786b742c2f0a141"
+    },
+    {
+      "path": "scripts/audit_attention_value_certificate.py",
+      "bytes": 7526,
+      "sha256": "34f4547ea0d53aa69a9690d4c629b531ab376e36adfcf0036a3bf91728601018"
+    },
+    {
+      "path": "scripts/attention_selective_precision.py",
+      "bytes": 6097,
+      "sha256": "711c57d8b5b9a32cc87580f56552ec228646e060c94cce0398590af458f31920"
+    },
+    {
+      "path": "scripts/audit_attention_selective_precision.py",
+      "bytes": 8807,
+      "sha256": "d999b6c130affd529c86e737dbfe98b9e3768aa13f33b1e91f22fa27d3a516d5"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-256.npz",
+      "bytes": 6049067,
+      "sha256": "e55c013f15b336448ffaa4845fd16fa52afacca2f308e0c44b0bba7ec6acd587"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-512.npz",
+      "bytes": 19888411,
+      "sha256": "61edd83db711d3624b1fe83e78bd9f1c0a526886aa85f9501cc5d957f0567cd6"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 6007,
+      "sha256": "363e8ac049fcb4be6d756d6374c47ec604aed2548017e895bede40dc274f51d1"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 13568,
+      "sha256": "928c2c78e5c5e2405a659f89940ac68b740b83fe25d0e6eb09dcf34d3aa6373f",
+      "payload_sha256": "c1a741316e671c84a79d5d15836b1a07a33b91eef2eda95a76a9b0e70e6ac692",
+      "payload_bytes": 44703
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
