@@ -1,0 +1,11 @@
+{
+    "parent_protocol": "data/gemm-rms-periodic-20261216/protocol.json",
+    "parent_protocol_sha256": "32f79cc4a92d1b4a117b66a2599c804594674b2c191947fed6ab4f96e2183f40",
+    "converter_slots": 2,
+    "receiver_stages": [[2, 4, 2], [3, 5, 3]],
+    "control": {
+        "reference": [[128, 0, 0, 0], [0, 128, 0, 0]],
+        "narrow_delta": [1, 1, 0, 0],
+        "epsilon_mass": 8
+    }
+}
