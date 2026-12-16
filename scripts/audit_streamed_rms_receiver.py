@@ -62,7 +62,7 @@ def conv(menu,capture,original,traces,family,channels,outputs,lanes):
                 center=reference,reference=ref,bounds=bounds,actual=errors)
 
 
-def linear(capture,family,channels,outputs,lanes,positions):
+def linear(capture,family,channels,outputs,lanes,positions,bits=8):
     def word(c,p):
         side,location = divmod(p,8)
         return integer(capture[8*c+location][side])<<17
@@ -72,7 +72,7 @@ def linear(capture,family,channels,outputs,lanes,positions):
     extrema = [[(min(k[i:i+lanes]),max(k[i:i+lanes])) for i in range(0,len(k),lanes)] for k in full]
     ref = project(rows,extrema,lanes)
     reference = [2*dot(row,k) for k in full for row in rows]
-    raw = [round_independently(row,8)[1] for row in rows]
+    raw = [round_independently(row,bits)[1] for row in rows]
     bounds = project(raw,extrema,lanes)
     actual = [2*dot(row,k) for k in full for row in raw]
     order = sorted(range(4),key=lambda j:max(max(-lo,hi) for lo,hi in bounds[j::4]))

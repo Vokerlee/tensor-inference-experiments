@@ -1,0 +1,28 @@
+{
+    "numerical_protocol": "data/streamed-rms-receiver-20261216/protocol.json",
+    "widths": [4, 8],
+    "tolerance_denominator": 64,
+    "frame_slots": [1, 2],
+    "converter_slots": [2, 6],
+    "vector_ports": ["shared", "split"],
+    "service": {
+        "read": 2,
+        "observation": 8,
+        "residual_reduce": 2,
+        "scale": 4,
+        "normalize": 2,
+        "matrix": 4,
+        "cast_latency": 8,
+        "cast_interval": 2,
+        "input_slots": 2,
+        "lhs_slots": 2
+    },
+    "replay": {
+        "tile_count": 40,
+        "tiles_per_input_pattern": 1,
+        "max_patterns_per_witness": 6,
+        "tail_guards_tiles": [8, 4, 12, 0],
+        "calendars": ["FR", "FFFFR"],
+        "token_ticks": 2
+    }
+}
