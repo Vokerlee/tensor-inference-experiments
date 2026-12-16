@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "3e1b8b374f73da54deb3ccd121f30741778b70a3",
+  "source_tag": "snapshot/conv-generated-weights-20261216",
+  "run": 49703049345,
+  "job": 153104823445,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-generated-weights.yml",
+      "bytes": 4081,
+      "sha256": "81233cbada272572695b6710d215cc212b08861ef7898b1743ebaeea5253361f"
+    },
+    {
+      "path": "data/conv-generated-weights-20261216/protocol.json",
+      "bytes": 4268,
+      "sha256": "d88409e409622b0f5b61156ec8b0af4e04ec9f57ab159508c54199b9c47ef69f"
+    },
+    {
+      "path": "scripts/conv_generated_weights.py",
+      "bytes": 7339,
+      "sha256": "1efc2cb3d8c519bf70a3ca776ca94f0bf6d369e2b5daad7dd918924549af9e94"
+    },
+    {
+      "path": "scripts/audit_conv_generated_weights.py",
+      "bytes": 9440,
+      "sha256": "72aba46aab0283524c516a497756a38cf2267ebca97bf4090123b465ee7cee1a"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "scripts/sana_preparation_cut.py",
+      "bytes": 13490,
+      "sha256": "ab34b6e3dcf6a51dcd6aa553527fd45164170552d617f2fadad98685a277dfe4"
+    },
+    {
+      "path": "scripts/stable_cut_state.py",
+      "bytes": 5971,
+      "sha256": "5ee44ff2a31115b91d83f61cf99fad0e831dffd4b174f280240926b55ecbcb79"
+    },
+    {
+      "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator000.npz",
+      "bytes": 143470,
+      "sha256": "e2895e0c263ea648a958334c64fc3d15c1458a2d16d811f582f6f9d500f43075"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator000.npz",
+      "bytes": 9069949,
+      "sha256": "0b1fa13afebeb93c6a5a66609bf458bc5f14ec00fd0635f154c8d8f1bf35088c"
+    },
+    {
+      "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator004.npz",
+      "bytes": 164725,
+      "sha256": "ab9d9d2f4ca40c7e65c705e8fb5460afeeede4d83a5392df79f5014d0be17eb7"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz",
+      "bytes": 5181568,
+      "sha256": "d74bd1966913e0a0a2dbe8781cadfba0c477a1705aea9d35ef3572ff23befa72"
+    },
+    {
+      "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator008.npz",
+      "bytes": 162518,
+      "sha256": "d51a4227d8a53be5564cda2c373fe9b5d8004b89f9f38ff4b8ec0ecf8c3f3403"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz",
+      "bytes": 5172017,
+      "sha256": "980e43c2ed834c2a1b24b4d6b0d530235fec225ca4d91a2769d950bb4178f55d"
+    },
+    {
+      "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator012.npz",
+      "bytes": 126277,
+      "sha256": "71fc13df368606618b3c7e9cfd7439e1f9bf3dee537005a773988f7c0db69c14"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator012.npz",
+      "bytes": 2637878,
+      "sha256": "92aa73e313e6a9fc6a9018e4dd3683132ee5c971efc7b2dac9c5fd24b7e42f64"
+    },
+    {
+      "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator016.npz",
+      "bytes": 123533,
+      "sha256": "4243ea94d8485faaa7c63d31b1fa97dae9a4d0992aa185486c6270446f4896af"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz",
+      "bytes": 2647706,
+      "sha256": "9332eab79ba90951a168c3e5dc5aeb1b528ca6d30a34beca22f363372ba7f63d"
+    },
+    {
+      "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator020.npz",
+      "bytes": 104574,
+      "sha256": "94487ad7b5c4866eb52c792f5ce2731d9990ef0a65ac2161f47bc18c3658e51d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator020.npz",
+      "bytes": 1323349,
+      "sha256": "6b6fc297b8d979eecaf2d66397a2b20e84ebf192874def5a705d9a699470bf88"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 325720,
+      "sha256": "12b14c9f6771d526cf4ab8a2292aa4f3a86269573856f8187bfc86c1ee71e203"
+    },
+    {
+      "archive": "hosted.log",
+      "bytes": 494051,
+      "sha256": "7812a92300bd1e516a430c6bbc478a55bbaee81c733459d990710d0d105baab1"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "cases.jsonl",
+    "protocol.txt"
+  ],
+  "audit": {
+    "filters": 1536,
+    "samples": 3072,
+    "rejected": [
+      "mismatch count",
+      "weight scale"
+    ]
+  }
+}
