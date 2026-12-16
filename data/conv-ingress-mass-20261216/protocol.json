@@ -1,0 +1,15 @@
+{
+    "mantissas": [1, 2, 4, 8],
+    "beat_words": 128,
+    "header_bits": 9,
+    "matrix_gap": 4,
+    "matrix_latency": 4,
+    "control_ticks": 1,
+    "prepare_ticks": 16,
+    "timing_models": [
+        {"name": "overlapped", "reducer_interval": 1, "reducer_latency": 2, "metadata_bits_per_tick": 64, "certifier_lanes": 2, "certifier_ticks": 2},
+        {"name": "boundary_metadata", "reducer_interval": 1, "reducer_latency": 2, "metadata_bits_per_tick": 28, "certifier_lanes": 2, "certifier_ticks": 2},
+        {"name": "narrow_metadata", "reducer_interval": 1, "reducer_latency": 2, "metadata_bits_per_tick": 16, "certifier_lanes": 1, "certifier_ticks": 2},
+        {"name": "slow_reducer", "reducer_interval": 2, "reducer_latency": 4, "metadata_bits_per_tick": 64, "certifier_lanes": 2, "certifier_ticks": 2}
+    ]
+}
