@@ -1,0 +1,21 @@
+{
+    "source_protocol": "data/conv-budgeted-issues-20261216/protocol.json",
+    "numeric_protocol": "data/compact-variance-observer-20261216/protocol.json",
+    "source_pitches": [8, 24],
+    "ring_depths": [32, 64, 128],
+    "layouts": ["aligned", "alternating"],
+    "write_gaps": [1, 2],
+    "ports": ["shared", "separate"],
+    "preparation_gaps": [1, 2],
+    "observer_delays": [0, 3],
+    "cache_budgets": [4096, 8192, 16384, 32768],
+    "banks": 8,
+    "words_per_packet": 4,
+    "read_tokens_per_tick": 4,
+    "word_bytes": 64,
+    "reduction_words": 8,
+    "metadata_slots": 4,
+    "metadata_bytes": 64,
+    "result_budget": 20480,
+    "scope": "A banked source flow with ring overwrite and aggregate read cap, coallocated mandatory raw reads and optional one-beat metadata, and causal numerical admission. Two horizontally adjacent captured tiles share real source values across both hardware paths. Use a modeled issue and output service; no physical timing or energy claim."
+}
