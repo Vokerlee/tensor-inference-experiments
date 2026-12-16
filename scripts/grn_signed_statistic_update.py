@@ -2,6 +2,7 @@
 
 import argparse
 from array import array
+from bisect import bisect_right
 from fractions import Fraction as F
 import gzip
 import json
@@ -97,7 +98,17 @@ def controls():
             assert float(change[0]) - 1e-12 <= exact <= float(change[1]) + 1e-12
             checks += 1
             strict += magnitude(change) < x[1] + root(b, F(1))[1]
-    return dict(root_enclosures=checks, narrower_than_triangle=strict)
+    inverse_checks = 0
+    for energy in range(1, 257):
+        for bits in (0, 3):
+            step = 1 << (energy.bit_length()-1)
+            levels = range(1 << bits, (1 << (bits+1)) + 1)
+            grid = step << (bits+1)
+            finest = min(abs(F(1,energy)-F(code,grid)) for code in levels)
+            assert abs(F(1,energy)-shift_reciprocal(energy,bits)) == finest
+            inverse_checks += 1
+    return dict(root_enclosures=checks, narrower_than_triangle=strict,
+                reciprocal_rounding=inverse_checks)
 
 
 def source_data(block):
@@ -216,18 +227,31 @@ def gain_prediction(current, gamma):
             for a,g in zip(current,gamma,strict=True)]
 
 
+def shift_reciprocal(energy, bits):
+    """Choose neighboring dyadic reciprocals by unsigned comparison."""
+    shift = energy.bit_length() - 1
+    low, high = 1 << bits, 1 << (bits+1)
+    target = high << (shift+1)
+    code = low + bisect_right(range(low, high), target, key=lambda i: (2*i+1)*energy)
+    return F(code, high << shift)
+
+
 def gain_replacements(energy, changed, unit, gamma, beta, gains, deltas, actual_gains):
     """Whole-map quality bound for reusing or predicting the receiver gain."""
     roots = [root(a, unit) for a in energy]
     original = [(lo+hi)/2 for lo,hi in roots]
     predicted = []
     linear = []
+    approx = {0: [], 3: []}
     for a,d,g,interval in zip(energy,changed,original,roots,strict=True):
         diff = signed_root_change(a, d, interval)
         planned = g + sum(diff)/2
         simple = g*(1 + F(d, 2*a)) if a else g
         predicted.append(F(round(planned*(1 << 40)), 1 << 40))
         linear.append(F(round(simple*(1 << 40)), 1 << 40))
+        for bits, values in approx.items():
+            trial = g*(1 + d*shift_reciprocal(a,bits)/2) if a else g
+            values.append(F(round(trial*(1 << 40)), 1 << 40))
     changed_energy = [(a+d)*unit**2 for a,d in zip(energy,changed,strict=True)]
     exact_gain = [add(g,d) for g,d in zip(gains,deltas["shared_sign"],strict=True)]
     signal_lower = sum(max(F(0),lo,-hi)**2 * a
@@ -235,7 +259,9 @@ def gain_replacements(energy, changed, unit, gamma, beta, gains, deltas, actual_
     shift_upper = norm_upper(SPATIAL * sum(v*v for v in beta))
     receiver = max(F(0), norm_lower(signal_lower)-shift_upper)**2
     plan = {}
-    for method, proposed in (("retain",original), ("taylor",linear), ("midpoint",predicted)):
+    candidates = {"retain": original, "taylor": linear, "midpoint": predicted,
+                  "shift0": approx[0], "shift3": approx[3]}
+    for method, proposed in candidates.items():
         live = gain_prediction(proposed, gamma)
         errors = [magnitude(sub(point(g), bound)) for g,bound in zip(live,exact_gain,strict=True)]
         upper = sum(a*e*e for a,e in zip(changed_energy,errors,strict=True))
