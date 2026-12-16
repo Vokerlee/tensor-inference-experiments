@@ -1,0 +1,49 @@
+{
+  "pooled_protocol": "data/conv-pooled-error-service-20261216/protocol.json",
+  "pooled_protocol_sha256": "1787e60383126912f389129ef7c921e75a2d253cec87536fd973e9e040d1bd5b",
+  "pooled_evidence": "reports/statistics/2026-12-16-conv-pooled-error-service/evidence.zip",
+  "pooled_evidence_sha256": "d7fd9ea4d3f1428b33a348698145beefaa274bf9f6b681c04a33ce2ed4ac73c5",
+  "raw_protocol": "data/conv-budgeted-issues-20261216/protocol.json",
+  "raw_protocol_sha256": "ac6de0628397bfdb1613fc1693ba59f42f519d4f52b27ff81e637f0c23ca9684",
+  "layout": "both",
+  "range_lanes": 32,
+  "denominator": 64,
+  "readouts": {
+    "sum": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "contrast": [
+      1,
+      -1,
+      1,
+      -1
+    ]
+  },
+  "scope": "Retain the fixed original-coordinate convolution receiver and exact aggregate scale. Compute a coarse-only optimistic certificate for a fine moment observer. Compare exact selective observer schedules, coarse analysis to rule out unprofitable acquisition, and one coarse-driven subset policy with a paid fallback. The policy has a common four-tile coarse preview, and observer charges apply after raw readiness only on selected tiles.",
+  "vector_protocol": "data/conv-vector-join-20261216/protocol.json",
+  "vector_protocol_sha256": "20e92541ec440813075a9169e5341ac722180ef2737ce26e8e307ed7d7c261bc",
+  "vector_evidence": "reports/statistics/2026-12-16-conv-vector-join/evidence.zip",
+  "vector_evidence_sha256": "819dea90ea0028a042afe6430efac402f60200579527a3f9f634ad145a8bff09",
+  "shared_protocol": "data/conv-shared-join-20261216/protocol.json",
+  "shared_protocol_sha256": "bc8aba2c403f6b5a64e398ae35bf7998ade8d2f5db3987e9b7fc45e8bb4db0ac",
+  "shared_evidence": "reports/statistics/2026-12-16-conv-shared-join/evidence.zip",
+  "shared_evidence_sha256": "a1e9a9b6f650f241f80f0a83ad0c220f03b1f7212b292a2a4934e81f0e6afeeb",
+  "source_lanes": [
+    8,
+    2
+  ],
+  "serial_slots": [
+    0,
+    2,
+    8
+  ],
+  "information_protocol": "data/conv-relu-information-20261216/protocol.json",
+  "information_protocol_sha256": "2c32fc7d3308727b11f5629724503fa571444433d0b5473bf63f014993dca975",
+  "information_evidence": "reports/statistics/2026-12-16-conv-relu-information/evidence.zip",
+  "information_evidence_sha256": "641f40c307f0652848e430dcf9f51a1a07025d194d875f224d6fa14993ec97e1",
+  "selective_lanes": 2,
+  "charge_slots": 8
+}
