@@ -1,0 +1,38 @@
+{
+    "banked_protocol": "data/banked-compact-observer-20261216/protocol.json",
+    "source_pitches": [
+        8,
+        24
+    ],
+    "ring_depths": [
+        32,
+        64
+    ],
+    "layouts": [
+        "aligned",
+        "alternating"
+    ],
+    "write_gaps": [
+        2
+    ],
+    "ports": [
+        "shared",
+        "separate"
+    ],
+    "preparation_gaps": [
+        1,
+        2
+    ],
+    "preparation_slack_packets": 6,
+    "deadline_slack_ticks": [
+        0,
+        4
+    ],
+    "raw_headroom_words": [
+        0,
+        8,
+        32
+    ],
+    "scope": "Exact uniform prepared-slot and raw-cache frontier with agreeable FIFO windows, frozen upstream source reads, and separate stage service. Test the fixed-birth dual and label-preserving limits of anonymous flows.",
+    "shared_cases_per_path": 8
+}
