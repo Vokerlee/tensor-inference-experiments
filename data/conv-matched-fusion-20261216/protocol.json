@@ -1,0 +1,9 @@
+{
+    "fused_protocol_sha256": "e2926abb3969b4aae6aeeb5d7d8e91145f51c7ef43e8cf2f999f4d45966a3b6c",
+    "channels": [32, 64, 96, 128, 160, 192, 256],
+    "rate_ids": [0, 1],
+    "paths": ["direct", "external", "local"],
+    "common_source_bits": 8,
+    "tolerance_denominator": 64,
+    "unit_exponent": -148
+}
