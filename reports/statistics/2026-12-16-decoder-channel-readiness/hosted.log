@@ -1,0 +1,296 @@
+decoder-channel-readiness	Set up job	﻿2026-12-16T02:52:30.7092170Z Current runner version: '2.338.2'
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7118060Z ##[group]Runner Image Provisioner
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7119026Z Hosted Compute Agent
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7119645Z Version: 20261111.635
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7120768Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7121556Z Build Date: 2026-11-11T01:49:01Z
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7122226Z Worker ID: {a4515172-4b37-48ef-9181-e90426d9756a}
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7123059Z Region: centralus
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7123712Z Cloud: Azure
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7124313Z ##[endgroup]
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7125864Z ##[group]Operating System
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7126524Z Ubuntu
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7127194Z 24.04.5
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7127716Z LTS
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7128264Z ##[endgroup]
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7128851Z ##[group]Runner Image
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7129461Z Image: ubuntu-24.04
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7130432Z Version: 20261129.29.1
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7131583Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7133417Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7134408Z ##[endgroup]
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7136030Z ##[group]GITHUB_TOKEN Permissions
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7138162Z Contents: read
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7138911Z Metadata: read
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7139480Z ##[endgroup]
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7142435Z Secret source: Actions
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7143443Z Cache mode: write
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7144601Z Prepare workflow directory
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7554021Z Prepare all required actions
+decoder-channel-readiness	Set up job	2026-12-16T02:52:30.7626281Z Getting action download info
+decoder-channel-readiness	Set up job	2026-12-16T02:52:31.1000717Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+decoder-channel-readiness	Set up job	2026-12-16T02:52:31.2632826Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+decoder-channel-readiness	Set up job	2026-12-16T02:52:31.4461068Z Complete job name: decoder-channel-readiness
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-16T02:52:31.5369476Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5370847Z with:
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5371356Z   persist-credentials: false
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5371915Z   fetch-depth: 1
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5372412Z   sparse-checkout-cone-mode: false
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5376876Z   sparse-checkout: /.github/workflows/decoder-channel-readiness.yml
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/decoder-channel-readiness-20261216/protocol.json
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/decoder_channel_readiness.py
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_decoder_channel_readiness.py
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/research_log_capsule.py
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-01-decoder-source-consumers/ltx-source-consumers-options-20261201.json.gz
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-01-decoder-source-consumers/sana-source-consumers-options-20261201.json.gz
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-01-decoder-source-consumers/sdxl-source-consumers-options-20261201.json.gz
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-01-decoder-source-consumers/wan22-source-consumers-options-20261201.json.gz
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5381674Z   repository: Vokerlee/tensor-inference-experiments
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5386013Z   token: ***
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5386481Z   ssh-strict: true
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5386957Z   ssh-user: git
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5387415Z   clean: true
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5387874Z   fetch-tags: false
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5388370Z   show-progress: true
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5388856Z   lfs: false
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5389300Z   submodules: false
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5389792Z   set-safe-directory: true
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5390474Z   allow-unsafe-pr-checkout: false
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5391317Z env:
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5391811Z   PYTHONDONTWRITEBYTECODE: 1
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.5392349Z ##[endgroup]
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8012800Z Syncing repository: Vokerlee/tensor-inference-experiments
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8015492Z ##[group]Getting Git version info
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8017254Z Working directory is '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8019613Z [command]/usr/bin/git version
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8119135Z git version 2.56.1
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8144732Z ##[endgroup]
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8161741Z Temporarily overriding HOME='/home/runner/work/_temp/dfeac903-2774-4fb8-b0d9-f2917c930961' before making global git config changes
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8164627Z Adding repository directory to the temporary git global config as a safe directory
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8168168Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8228651Z Deleting the contents of '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8232198Z ##[group]Determining repository object format
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8235138Z ##[endgroup]
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8236675Z ##[group]Initializing the repository
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8241578Z [command]/usr/bin/git init /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8368607Z hint: Using 'master' as the name for the initial branch. This default branch name
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8370841Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8372015Z hint: to use in all of your new repositories, which will suppress this warning,
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8372842Z hint: call:
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8373279Z hint:
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8373841Z hint: 	git config --global init.defaultBranch <name>
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8374510Z hint:
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8375129Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8376133Z hint: 'development'. The just-created branch can be renamed via this command:
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8376939Z hint:
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8377390Z hint: 	git branch -m <name>
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8377909Z hint:
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8378632Z hint: Disable this message with "git config set advice.defaultBranchName false"
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8400181Z Initialized empty Git repository in /home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8412979Z [command]/usr/bin/git remote add origin https://github.com/Vokerlee/tensor-inference-experiments
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8476887Z ##[endgroup]
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8478520Z ##[group]Disabling automatic garbage collection
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8486665Z [command]/usr/bin/git config --local gc.auto 0
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8540567Z ##[endgroup]
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8542596Z ##[group]Setting up auth
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8547884Z Removing SSH command configuration
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8556135Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.8600873Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.9027217Z Removing HTTP extra header
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.9036800Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.9087301Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.9353930Z Removing includeIf entries pointing to credentials config files
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.9363678Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.9413211Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.9655655Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-3a5d12af-7c39-4dc7-b955-cf8f017480eb.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.9706489Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-3a5d12af-7c39-4dc7-b955-cf8f017480eb.config
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.9751216Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-3a5d12af-7c39-4dc7-b955-cf8f017480eb.config
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.9797234Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-3a5d12af-7c39-4dc7-b955-cf8f017480eb.config
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.9847111Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-3a5d12af-7c39-4dc7-b955-cf8f017480eb.config
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.9886793Z ##[endgroup]
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.9888469Z ##[group]Fetching the repository
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:31.9897751Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +bb29a7997d484da27531d3739e14abe6fc89a0fd:refs/remotes/origin/ci/decoder-channel-readiness-audit-20261216
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:32.4180539Z From https://github.com/Vokerlee/tensor-inference-experiments
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:32.4183932Z  * [new ref]         bb29a7997d484da27531d3739e14abe6fc89a0fd -> origin/ci/decoder-channel-readiness-audit-20261216
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:32.4193680Z [command]/usr/bin/git branch --list --remote origin/ci/decoder-channel-readiness-audit-20261216
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:32.4239387Z   origin/ci/decoder-channel-readiness-audit-20261216
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:32.4249311Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/decoder-channel-readiness-audit-20261216
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:32.4281392Z bb29a7997d484da27531d3739e14abe6fc89a0fd
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:32.4287592Z ##[endgroup]
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:32.4289341Z ##[group]Determining the checkout info
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:32.4291887Z ##[endgroup]
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:32.4293631Z ##[group]Setting up sparse checkout
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:32.4295008Z [command]/usr/bin/git config core.sparseCheckout true
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:32.4338126Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:32.4370045Z .git/info/sparse-checkout
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:32.4378522Z ##[endgroup]
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:32.4380650Z ##[group]Checking out the ref
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:32.4384507Z [command]/usr/bin/git checkout --progress --force -B ci/decoder-channel-readiness-audit-20261216 refs/remotes/origin/ci/decoder-channel-readiness-audit-20261216
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.1110293Z Switched to a new branch 'ci/decoder-channel-readiness-audit-20261216'
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.1122674Z branch 'ci/decoder-channel-readiness-audit-20261216' set up to track 'origin/ci/decoder-channel-readiness-audit-20261216'.
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.1132711Z ##[endgroup]
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.1186718Z [command]/usr/bin/git log -1 --format=%H
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.1221904Z bb29a7997d484da27531d3739e14abe6fc89a0fd
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.1234881Z ##[group]Removing auth
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.1237089Z Removing SSH command configuration
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.1241003Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.1288370Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.4435328Z Removing HTTP extra header
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.4442384Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.4497288Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.4821628Z Removing includeIf entries pointing to credentials config files
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.4827349Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.4881816Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.4886940Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.4890706Z includeif.gitdir:/github/workspace/.git.path
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.4893095Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.4898409Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.4926732Z /home/runner/work/_temp/git-credentials-3a5d12af-7c39-4dc7-b955-cf8f017480eb.config
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.4940291Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-3a5d12af-7c39-4dc7-b955-cf8f017480eb.config
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.4988163Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.5022581Z /home/runner/work/_temp/git-credentials-3a5d12af-7c39-4dc7-b955-cf8f017480eb.config
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.5036929Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-3a5d12af-7c39-4dc7-b955-cf8f017480eb.config
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.5086444Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.5120054Z /github/runner_temp/git-credentials-3a5d12af-7c39-4dc7-b955-cf8f017480eb.config
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.5130544Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-3a5d12af-7c39-4dc7-b955-cf8f017480eb.config
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.5174734Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.5206139Z /github/runner_temp/git-credentials-3a5d12af-7c39-4dc7-b955-cf8f017480eb.config
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.5215786Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-3a5d12af-7c39-4dc7-b955-cf8f017480eb.config
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.5257635Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.5549231Z Removing credentials config '/home/runner/work/_temp/git-credentials-3a5d12af-7c39-4dc7-b955-cf8f017480eb.config'
+decoder-channel-readiness	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:33.5558751Z ##[endgroup]
+decoder-channel-readiness	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-16T02:52:33.5939327Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+decoder-channel-readiness	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:52:33.5941165Z with:
+decoder-channel-readiness	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:52:33.5942046Z   python-version: 3.12.16
+decoder-channel-readiness	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:52:33.5943075Z   check-latest: false
+decoder-channel-readiness	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:52:33.5953248Z   token: ***
+decoder-channel-readiness	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:52:33.5954189Z   update-environment: true
+decoder-channel-readiness	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:52:33.5955265Z   allow-prereleases: false
+decoder-channel-readiness	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:52:33.5956343Z   freethreaded: false
+decoder-channel-readiness	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:52:33.5957296Z env:
+decoder-channel-readiness	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:52:33.5958179Z   PYTHONDONTWRITEBYTECODE: 1
+decoder-channel-readiness	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:52:33.5959246Z ##[endgroup]
+decoder-channel-readiness	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:52:33.7394277Z ##[group]Installed versions
+decoder-channel-readiness	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:52:33.7432294Z Successfully set up CPython (3.12.16)
+decoder-channel-readiness	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:52:33.7434783Z ##[endgroup]
+decoder-channel-readiness	Trace channel and spatial readiness	﻿2026-12-16T02:52:33.7644786Z ##[group]Run ulimit -v 524288
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:33.7645998Z [36;1mulimit -v 524288[0m
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:33.7647032Z [36;1mulimit -t 150[0m
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:33.7649205Z [36;1m/usr/bin/time -v timeout 180s python scripts/decoder_channel_readiness.py --output results/decoder-channel-readiness[0m
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:33.7727213Z shell: /usr/bin/bash -e {0}
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:33.7728931Z env:
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:33.7730642Z   PYTHONDONTWRITEBYTECODE: 1
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:33.7733028Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:33.7735075Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:33.7737462Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:33.7739383Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:33.7742044Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:33.7744734Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:33.7747262Z ##[endgroup]
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2326823Z 	Command being timed: "timeout 180s python scripts/decoder_channel_readiness.py --output results/decoder-channel-readiness"
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2331025Z 	User time (seconds): 0.37
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2333024Z 	System time (seconds): 0.02
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2334486Z 	Percent of CPU this job got: 91%
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2335874Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.44
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2337296Z 	Average shared text size (kbytes): 0
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2338551Z 	Average unshared data size (kbytes): 0
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2339788Z 	Average stack size (kbytes): 0
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2341176Z 	Average total size (kbytes): 0
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2342308Z 	Maximum resident set size (kbytes): 28120
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2343554Z 	Average resident set size (kbytes): 0
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2344757Z 	Major (requiring I/O) page faults: 64
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2346010Z 	Minor (reclaiming a frame) page faults: 5592
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2347273Z 	Voluntary context switches: 155
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2348426Z 	Involuntary context switches: 3
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2349491Z 	Swaps: 0
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2350576Z 	File system inputs: 19608
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2351630Z 	File system outputs: 296
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2352637Z 	Socket messages sent: 0
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2353682Z 	Socket messages received: 0
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2354722Z 	Signals delivered: 0
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2355674Z 	Page size (bytes): 4096
+decoder-channel-readiness	Trace channel and spatial readiness	2026-12-16T02:52:34.2356639Z 	Exit status: 0
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	﻿2026-12-16T02:52:34.2432919Z ##[group]Run ulimit -v 524288
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.2434119Z [36;1mulimit -v 524288[0m
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.2435185Z [36;1mulimit -t 150[0m
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.2437328Z [36;1m/usr/bin/time -v timeout 180s python scripts/audit_decoder_channel_readiness.py --directory results/decoder-channel-readiness[0m
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.2486189Z shell: /usr/bin/bash -e {0}
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.2487196Z env:
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.2488069Z   PYTHONDONTWRITEBYTECODE: 1
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.2489349Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.2491319Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.2493047Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.2494596Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.2496162Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.2497745Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.2499133Z ##[endgroup]
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3710902Z Verified 202 convolution cuts and three graph anchors
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3797625Z 	Command being timed: "timeout 180s python scripts/audit_decoder_channel_readiness.py --directory results/decoder-channel-readiness"
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3801538Z 	User time (seconds): 0.10
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3802605Z 	System time (seconds): 0.01
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3803793Z 	Percent of CPU this job got: 99%
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3805832Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.12
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3807198Z 	Average shared text size (kbytes): 0
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3808361Z 	Average unshared data size (kbytes): 0
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3809509Z 	Average stack size (kbytes): 0
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3810968Z 	Average total size (kbytes): 0
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3812100Z 	Maximum resident set size (kbytes): 29196
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3813327Z 	Average resident set size (kbytes): 0
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3814505Z 	Major (requiring I/O) page faults: 2
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3815702Z 	Minor (reclaiming a frame) page faults: 5757
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3816954Z 	Voluntary context switches: 7
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3818289Z 	Involuntary context switches: 1
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3819321Z 	Swaps: 0
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3820389Z 	File system inputs: 328
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3821390Z 	File system outputs: 16
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3822366Z 	Socket messages sent: 0
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3823362Z 	Socket messages received: 0
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3824373Z 	Signals delivered: 0
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3825321Z 	Page size (bytes): 4096
+decoder-channel-readiness	Replay indexed dependency cuts and graph anchors	2026-12-16T02:52:34.3826260Z 	Exit status: 0
+decoder-channel-readiness	Preserve complete evidence in the job log	﻿2026-12-16T02:52:34.3899402Z ##[group]Run git rev-parse HEAD
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.3900782Z [36;1mgit rev-parse HEAD[0m
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.3904107Z [36;1msha256sum .github/workflows/decoder-channel-readiness.yml data/decoder-channel-readiness-20261216/protocol.json scripts/{decoder_channel_readiness,audit_decoder_channel_readiness,research_log_capsule}.py[0m
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.3907714Z [36;1mif [[ -d results/decoder-channel-readiness ]]; then[0m
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.3910112Z [36;1m    python scripts/research_log_capsule.py results/decoder-channel-readiness[0m
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.3911795Z [36;1mfi[0m
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.3959731Z shell: /usr/bin/bash -e {0}
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.3960872Z env:
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.3961717Z   PYTHONDONTWRITEBYTECODE: 1
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.3962962Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.3964652Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.3966358Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.3967925Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.3969481Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.3971153Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.3972479Z ##[endgroup]
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.4069700Z bb29a7997d484da27531d3739e14abe6fc89a0fd
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.4093315Z c01f146102755ca3d8f9f36502ce4188b0d107f2ee4b8c2cc128d7b5a8925e09  .github/workflows/decoder-channel-readiness.yml
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.4096644Z f4c0a67444498d7985684e6ff5d1c6bd9eb8dbf42d51e0880d9392e4dba19d5c  data/decoder-channel-readiness-20261216/protocol.json
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.4099734Z 2af53f2c089a8876f90603646f4666a5387b7c30129278e7fd61c9079ff6142f  scripts/decoder_channel_readiness.py
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.4102855Z f84cdc77183d1c7683b78a63b3f612b40df8bca781b1842517057e64c7613f92  scripts/audit_decoder_channel_readiness.py
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.4105679Z b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a  scripts/research_log_capsule.py
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.4527807Z BEGIN_RESEARCH_CAPSULE
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.4530724Z {"bytes": 8062, "sha256": "36a7703de389c56cc583d2aa04365c30be1ecac3c82e1e8d19b0d115b3c53349", "members": 3}
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.4603099Z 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
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.4740321Z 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
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.4857619Z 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
+decoder-channel-readiness	Preserve complete evidence in the job log	2026-12-16T02:52:34.4906927Z END_RESEARCH_CAPSULE
+decoder-channel-readiness	Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-16T02:52:34.5089470Z Post job cleanup.
+decoder-channel-readiness	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-16T02:52:34.6734538Z Post job cleanup.
+decoder-channel-readiness	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:34.7677506Z [command]/usr/bin/git version
+decoder-channel-readiness	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:34.7724225Z git version 2.56.1
+decoder-channel-readiness	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:34.7771675Z Temporarily overriding HOME='/home/runner/work/_temp/8b1b69b2-2dd1-4b9d-8600-bd4f74923aeb' before making global git config changes
+decoder-channel-readiness	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:34.7774672Z Adding repository directory to the temporary git global config as a safe directory
+decoder-channel-readiness	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:34.7777939Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+decoder-channel-readiness	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:34.7814636Z Removing SSH command configuration
+decoder-channel-readiness	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:34.7821792Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+decoder-channel-readiness	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:34.7863054Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+decoder-channel-readiness	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:34.8220198Z Removing HTTP extra header
+decoder-channel-readiness	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:34.8234735Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+decoder-channel-readiness	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:34.8281407Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+decoder-channel-readiness	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:34.8681853Z Removing includeIf entries pointing to credentials config files
+decoder-channel-readiness	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:34.8689424Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+decoder-channel-readiness	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:52:34.8764706Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+decoder-channel-readiness	Complete job	﻿2026-12-16T02:52:34.9303073Z Cleaning up orphan processes
