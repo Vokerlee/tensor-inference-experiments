@@ -74,14 +74,18 @@ def tile_options(setup, group, spec):
     return options
 
 
-def suffix_tables(options):
+def prefix_size(prefix):
+    return prefix
+
+
+def suffix_tables(options, size=prefix_size):
     """Minimize the sum of local chain floors at each remaining narrow count."""
     tables = [{0: (0, ())}]
     for choices in reversed(options):
         best = {}
         for prefix, floor in choices.items():
             for n, (cost, path) in tables[-1].items():
-                label = n + prefix
+                label = n + size(prefix)
                 candidate = (floor + cost, (prefix, *path))
                 if label not in best or candidate < best[label]:
                     best[label] = candidate
@@ -106,8 +110,8 @@ def floor_for(prefixes, used, chains, resource, suffix):
     return min(max(resource[used + n], chains + d) for n, (d, _) in suffix[depth].items())
 
 
-def simulate(setup, group, spec, link, calendar, prefixes):
-    p, _, selected = compile_program(setup, group, spec, link, prefixes)
+def simulate(setup, group, spec, link, calendar, prefixes=None, *, masks=None):
+    p, _, selected = compile_program(setup, group, spec, link, prefixes, masks=masks)
     cycle = solve(p, spec["tiles_per_input_pattern"], spec["token_ticks"])
     lower = max(Fraction(*cycle["relaxed"]), cycle["shared_work"])
     ends, _, _ = evaluate(p, calendar, spec["token_ticks"], lending=True)
@@ -120,7 +124,16 @@ def simulate(setup, group, spec, link, calendar, prefixes):
 
 def search_pattern(setup, group, spec, link, search):
     options = tile_options(setup, group, spec)
-    suffix = suffix_tables(options)
+    seeds = [tuple(0 for _ in group), tuple(max(choices) for choices in options)]
+
+    def evaluate_choice(prefixes):
+        return simulate(setup, group, spec, link, search["calendar"], prefixes)
+
+    return search_options(setup, group, spec, search, options, seeds, evaluate_choice)
+
+
+def search_options(setup, group, spec, search, options, seeds, evaluate_choice, size=prefix_size):
+    suffix = suffix_tables(options, size)
     resource = resources(setup, spec)
     initial = floor_for((), 0, 0, resource, suffix)
     candidates = {}
@@ -131,7 +144,7 @@ def search_pattern(setup, group, spec, link, search):
         nonlocal winner, best
         if prefixes in candidates:
             return
-        result = simulate(setup, group, spec, link, search["calendar"], prefixes)
+        result = evaluate_choice(prefixes)
         assert lower <= Fraction(*result["lower"])
         candidates[prefixes] = result
         if result["upper"] is not None:
@@ -139,11 +152,9 @@ def search_pattern(setup, group, spec, link, search):
             if best is None or (current, prefixes) < (best, winner):
                 winner, best = prefixes, current
 
-    seeds = [tuple(0 for _ in group), tuple(max(choices) for choices in options)]
     representatives = sorted((max(resource[n], cost), path) for n, (cost, path) in suffix[0].items())
-    seeds.extend(path for _, path in representatives[:4])
-    for prefixes in seeds:
-        inspect(prefixes, max(resource[sum(prefixes)], sum(options[j][p] for j, p in enumerate(prefixes))))
+    for prefixes in [*seeds, *(path for _, path in representatives[:4])]:
+        inspect(prefixes, max(resource[sum(map(size, prefixes))], sum(options[j][p] for j, p in enumerate(prefixes))))
     assert winner is not None
     queue = [(initial, 0, (), 0, 0)]
     expanded = 0
@@ -155,8 +166,9 @@ def search_pattern(setup, group, spec, link, search):
         expanded += 1
         for p, local in options[len(prefix)].items():
             nxt = (*prefix, p)
-            cost = floor_for(nxt, used + p, chains + local, resource, suffix)
-            heappush(queue, (cost, -len(nxt), nxt, used + p, chains + local))
+            narrowed = used + size(p)
+            cost = floor_for(nxt, narrowed, chains + local, resource, suffix)
+            heappush(queue, (cost, -len(nxt), nxt, narrowed, chains + local))
     floor = min([Fraction(*candidate["lower"]) for candidate in candidates.values()]
                 + ([queue[0][0]] if queue else []))
     assert floor <= best
