@@ -153,6 +153,7 @@ def channel(prefix, shift, native_tail, trial_tail, operands, descriptors, expon
     origin = prefix + max(shift, 0)
     width = abs(shift)
     results = {}
+    reference_upper = {}
     for method in METHODS:
         land, half = suffix_enclosure(operands[0], descriptors, method)
         rland, _ = suffix_enclosure(operands[1], descriptors, method)
@@ -175,7 +176,10 @@ def channel(prefix, shift, native_tail, trial_tail, operands, descriptors, expon
         assert true <= joint <= box <= maxabs(eland)
         assert anchor <= wide_recv
         results[method] = (maxabs(eland), box, joint, anchor)
-    return dict(observed=[abs(error_true), true, wide_recv], bounds=results)
+        reference_upper[method] = clip(left[1], width)
+        assert wide_recv <= reference_upper[method]
+    return dict(observed=[abs(error_true), true, wide_recv], bounds=results,
+                reference_upper=reference_upper)
 
 
 def replay_row(source, weights, offsets, descriptors, exponent):

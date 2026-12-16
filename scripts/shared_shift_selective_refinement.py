@@ -1,0 +1,197 @@
+"""Find forced output queries and charge selective INT4 certificate refinement."""
+
+import argparse
+import gzip
+import itertools
+import json
+from pathlib import Path
+
+from learned_column_observer_inputs import PROTOCOL, captured
+from shared_shift_precision_gate import (
+    K, HEAD, channel, covering_quantize, dot, fp32, groups, moments, profile,
+)
+
+
+SIZES = (32, 16, 8, 4, 2)
+TOLERANCES = (32, 64, 128)
+METHOD = "shift_add"
+
+
+def fail(upper, anchor, divisor):
+    return [i for i, value in enumerate(upper) if value * divisor > anchor]
+
+
+def certified(indexes, bounds, lowers, errors, refs, divisor):
+    anchor = max(max(lowers), max((refs[i] for i in indexes), default=0))
+    upper = max(errors[i] if i in indexes else v for i, v in enumerate(bounds))
+    return upper * divisor <= anchor
+
+
+def optimal_exact(bounds, lowers, errors, refs, divisor):
+    """Return a minimum set of exact lane disclosures, if one can pass."""
+    full_anchor = max(refs)
+    if max(errors) * divisor > full_anchor:
+        return None
+    forced = set(fail(bounds, full_anchor, divisor))
+    if certified(forced, bounds, lowers, errors, refs, divisor):
+        return forced
+    return forced | {refs.index(full_anchor)}
+
+
+def ranked_queries(bounds, lowers, uppers, errors, refs, divisor, strategy):
+    selected = set()
+    while not certified(selected, bounds, lowers, errors, refs, divisor):
+        anchor = max(max(lowers), max((refs[i] for i in selected), default=0))
+        max_possible = max(refs[i] if i in selected else uppers[i] for i in range(len(refs)))
+        if any(errors[i] * divisor > max_possible for i in selected):
+            return None
+        if len(selected) == len(bounds):
+            return None
+        left = [i for i in range(len(bounds)) if i not in selected]
+        if strategy == "anchor" and max_possible > anchor:
+            pick = max(left, key=lambda i: (uppers[i], bounds[i], -i))
+        else:
+            pick = max(left, key=lambda i: (bounds[i], uppers[i], -i))
+        selected.add(pick)
+    return len(selected)
+
+
+def controls():
+    cases = [(u, l, e, r) for u, l, e, r in itertools.product(range(3), repeat=4)
+             if e <= u and l <= r]
+    masks = [set(i for i in range(3) if (mask >> i) & 1) for mask in range(8)]
+    checked = exceptions = 0
+    for data in itertools.product(cases, repeat=3):
+        upper, lower, errors, refs = [list(c) for c in zip(*data, strict=True)]
+        for divisor in (1, 2):
+            feasible = [len(mask) for mask in masks if certified(mask, upper, lower, errors, refs, divisor)]
+            current = optimal_exact(upper, lower, errors, refs, divisor)
+            chosen = None if current is None else len(current)
+            assert chosen == min(feasible, default=None)
+            if current is not None:
+                assert certified(current, upper, lower, errors, refs, divisor)
+                exceptions += len(current) > len(fail(upper, max(refs), divisor))
+            checked += 1
+    assert exceptions > 0
+    return dict(checked=checked, anchor_needed=exceptions)
+
+
+def read_row(source, weights, offsets, coefficient, exponent):
+    tail = source[HEAD:]
+    approximated = covering_quantize(tail, 4)
+    residual = [q - x for x, q in zip(tail, approximated, strict=True)]
+    inputs = []
+    for row, bias in zip(weights, offsets, strict=True):
+        prefix = fp32(bias, exponent)
+        for k in range(0, HEAD, 128):
+            prefix = fp32(prefix + dot(row[k:k+128], source[k:k+128]), exponent)
+        wide_parts = (dot(row[HEAD:HEAD+128], tail[:128]), dot(row[HEAD+128:], tail[128:]))
+        inputs.append((prefix, bias, wide_parts, dot(row[HEAD:], approximated)))
+    records = {}
+    for size in SIZES:
+        operands = [list(map(moments, groups(vector, size))) for vector in (tail, approximated, residual)]
+        records[size] = [channel(*setup, operands, w, exponent)
+                         for setup, w in zip(inputs, coefficient[size], strict=True)]
+    assert all([x["observed"] for x in records[32]] == [y["observed"] for y in records[size]]
+               for size in SIZES)
+    return records
+
+
+def refine(records, divisor, kind):
+    bound_id = 1 if kind == "two" else 2
+    upper = [lane["bounds"][METHOD][bound_id] for lane in records[32]]
+    lower = [lane["bounds"][METHOD][3] for lane in records[32]]
+    result = []
+    for size in SIZES:
+        failing = fail(upper, max(lower), divisor)
+        selected = range(len(upper)) if size == 32 else failing
+        for i in selected:
+            block = records[size][i]["bounds"][METHOD]
+            upper[i] = min(upper[i], block[bound_id])
+            lower[i] = max(lower[i], block[3])
+        failing = fail(upper, max(lower), divisor)
+        result.append(dict(group=size, queried=len(selected), remaining=len(failing),
+                           anchor=max(lower), error=max(upper)))
+    return result
+
+
+def call_summary(records):
+    values = records[32]
+    errors = [lane["observed"][1] for lane in values]
+    refs = [lane["observed"][2] for lane in values]
+    lower = [lane["bounds"][METHOD][3] for lane in values]
+    upper = [lane["bounds"][METHOD][1] for lane in values]
+    ref_upper = [lane["reference_upper"][METHOD] for lane in values]
+    result = {}
+    for divisor in TOLERANCES:
+        minimum = optimal_exact(upper, lower, errors, refs, divisor)
+        result[divisor] = dict(
+            base_count=len(fail(upper, max(lower), divisor)),
+            min_queries=None if minimum is None else len(minimum),
+            forced_count=len(fail(upper, max(refs), divisor)),
+            true_bad=len(fail(errors, max(refs), divisor)),
+            exact_anchor=max(refs), baseline_anchor=max(lower),
+            error_first=ranked_queries(upper, lower, ref_upper, errors, refs, divisor, "error"),
+            anchor_first=ranked_queries(upper, lower, ref_upper, errors, refs, divisor, "anchor"),
+            joint=refine(records, divisor, "joint"),
+            pair=refine(records, divisor, "two"),
+        )
+    return result
+
+
+def service_counts(rows):
+    report = []
+    for divisor, kind, rate, raw_ready in itertools.product(TOLERANCES, ("pair", "joint"),
+                                                           (4096, 16384, 65536), (0, 2, 4)):
+        base_finish = max(4, raw_ready) + 2
+        vectors = 2 if kind == "pair" else 3
+        metrics = dict(pass_numerical=0, conditional_frontier_win=0,
+                       conditional_frontier_tie=0, same_deadline=0,
+                       strict_deadline=0, late=0)
+        for row in rows:
+            stages = row["results"][divisor][kind]
+            costs = []
+            for stage in stages:
+                terms = vectors * (K // stage["group"]) * stage["queried"]
+                costs.append(terms)
+                if stage["remaining"] == 0:
+                    metrics["pass_numerical"] += 1
+                    slow = raw_ready + 1 + sum((n + rate - 1) // rate for n in costs)
+                    ideal = raw_ready + 1 + (sum(costs) + rate - 1) // rate
+                    scheduled = max(4, slow) + 1
+                    optimistic = max(4, ideal) + 1
+                    metrics["same_deadline"] += scheduled == base_finish
+                    metrics["strict_deadline"] += scheduled < base_finish
+                    metrics["late"] += scheduled > base_finish
+                    metrics["conditional_frontier_win"] += optimistic < base_finish
+                    metrics["conditional_frontier_tie"] += optimistic == base_finish
+                    break
+        report.append(dict(divisor=divisor, method=kind, rate=rate, raw_ready=raw_ready, **metrics))
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    checks = controls()
+    spec = json.loads(PROTOCOL.read_bytes())
+    weights, inputs, offsets, _, info = captured(spec)
+    assert len(weights) == 128 and all(len(w) == HEAD + K for w in weights)
+    exponent = info["common_exponent"]
+    coefficient = {size: [list(map(profile, groups(w[HEAD:], size))) for w in weights]
+                   for size in SIZES}
+    rows = []
+    for i, source in zip(info["selected"], inputs, strict=True):
+        records = read_row(source, weights, offsets, coefficient, exponent)
+        rows.append(dict(row=i, results=call_summary(records)))
+    output = dict(checks=checks, capture=info, rows=rows, service=service_counts(rows))
+    args.output.mkdir(parents=True, exist_ok=False)
+    (args.output / "records.json.gz").write_bytes(
+        gzip.compress(json.dumps(output, allow_nan=False).encode(), mtime=0)
+    )
+    print(checks, "captured rows", len(rows), flush=True)
+
+
+if __name__ == "__main__":
+    main()
