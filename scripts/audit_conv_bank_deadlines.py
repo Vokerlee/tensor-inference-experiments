@@ -57,12 +57,16 @@ def construct(row, protocol):
             if row["lowering"] == "im2col":
                 for dy in range(2):
                     for dx in range(2):
-                        count = (9 * chunks + capacity - 1) // capacity
-                        for panel in range(count):
-                            indices = range(panel * capacity, min((panel + 1) * capacity, 9 * chunks))
-                            request((y + dy + index // chunks // 3,
-                                     x + dx + index // chunks % 3,
-                                     index % chunks) for index in indices)
+                        first = 0
+                        for taps in row.get("tap_groups", (9,)):
+                            end = first + taps * chunks
+                            for panel in range(first, end, capacity):
+                                indices = range(panel, min(panel + capacity, end))
+                                request((y + dy + index // chunks // 3,
+                                         x + dx + index // chunks % 3,
+                                         index % chunks) for index in indices)
+                            first = end
+                        assert first == 9 * chunks
             else:
                 for a in range(4):
                     for b in range(4):
