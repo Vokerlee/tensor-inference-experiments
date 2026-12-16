@@ -1,0 +1,17 @@
+{
+    "bank_bundles": 8,
+    "values_per_word": 32,
+    "input_sizes": [4, 6],
+    "channels": [64, 160],
+    "layouts": ["channel", "rotated"],
+    "ports": ["1p", "2p"],
+    "reduction_widths": [128, 256],
+    "issue_gaps": [1, 2, 3],
+    "cache_budgets_words": [12, 24, 36, 64],
+    "modes": {
+        "packed": [9],
+        "rows": [3, 3, 3],
+        "taps": [1, 1, 1, 1, 1, 1, 1, 1, 1],
+        "winograd": []
+    }
+}
