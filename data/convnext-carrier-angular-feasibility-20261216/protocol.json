@@ -1,0 +1,15 @@
+{
+    "schema": 1,
+    "parent_archive": "reports/statistics/2026-12-16-convnext-count-conditioned-correction/evidence.zip",
+    "parent_sha256": "4473d6e68f7f1406e8e114fba375bae545355b92846ebaee22a78ceb6777d8a1",
+    "scalar_archive": "reports/statistics/2026-12-16-sana-late-format-carrier/evidence.zip",
+    "scope": "Same 72 captured row/policy cases and six stress cases with fixed five-bit carrier and K256 headers. Establish finite indistinguishability, feasibility of an angular receiving output, and exact coordinate-bit obligations on sparse masks. References are normalized ideal same-scale INT4 products. Feasible directions may be offline and need not be cheap or exactly storable. No target energy, scheduling or whole-network inference claim.",
+    "cosines": ["65535/65536","4095/4096","1023/1024","399/401","143/145"],
+    "epsilon": "1/65536",
+    "native_lifts": {"-6,-5":["-23/4","-21/4"],"-5,-4":["-19/4","-17/4"],"4,5":["17/4","19/4"],"5,6":["21/4","23/4"]},
+    "legality": "For every masked coordinate, independently verify both lifts are exactly BF16 representable at the bound scale and share its entire exact base signature and retained merged state, with opposite late INT4 codes. Unmasked recorded values stay fixed. All combinations preserve both original headers: any panel with a lift has a containing maximum above half the full-scale cap and no larger than the cap. Empty or unmodified panels retain their original header. The emitted approximate operand vector is identical.",
+    "sparse": "For every mask of at most four, enumerate all legal INT4 result vertices. An exact unit-output label is in scope only outside the clamp. Compare prior raw and mask-midpoint guards with exact vertex checks and a free output direction. Use greedy minimum-norm convex combinations of dyadically enclosed unit vectors (64 iterations), then verify the candidate with exact dot products. The same convex combination is an independently bounded impossibility witness if its norm upper bound is below a target cosine. Do not equate heuristic failure to impossibility.",
+    "refinement": "On the sparse family, try every retained subset of exact ambiguity bits. The encoder fixes the subset for that carrier, and the receiving direction may use each revealed fiber. Record the smallest certified subset size per threshold and a necessary lower bound from pairwise separation within fibers. This bounds fixed positional bits, not arbitrary precomputed statistics, time or energy. A pair certifies incompatible outputs when their cosine is strictly below 2*tau^2-1.",
+    "stress": "For masks larger than four, construct legal antipodal vertices by the direction of each projected output coordinate. Select a deterministic greedy packing of pairwise incompatible unit references at each threshold. The packing implies a lower bound on additional fixed bits of arbitrary side information. No complete corner enumeration or success classification on stress is claimed.",
+    "controls": ["change a lift signature", "falsify a certified output direction", "falsify a packing edge", "remove a sparse refinement record"]
+}
