@@ -1,0 +1,54 @@
+name: Decoder channel-readiness verification
+run-name: Decoder channel readiness at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/decoder-channel-readiness-*
+
+permissions:
+    contents: read
+
+jobs:
+    decoder-channel-readiness:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/decoder-channel-readiness.yml
+                      /data/decoder-channel-readiness-20261216/protocol.json
+                      /scripts/decoder_channel_readiness.py
+                      /scripts/audit_decoder_channel_readiness.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-01-decoder-source-consumers/ltx-source-consumers-options-20261201.json.gz
+                      /reports/statistics/2026-12-01-decoder-source-consumers/sana-source-consumers-options-20261201.json.gz
+                      /reports/statistics/2026-12-01-decoder-source-consumers/sdxl-source-consumers-options-20261201.json.gz
+                      /reports/statistics/2026-12-01-decoder-source-consumers/wan22-source-consumers-options-20261201.json.gz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Trace channel and spatial readiness
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/decoder_channel_readiness.py --output results/decoder-channel-readiness
+            - name: Replay indexed dependency cuts and graph anchors
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_decoder_channel_readiness.py --directory results/decoder-channel-readiness
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/decoder-channel-readiness.yml data/decoder-channel-readiness-20261216/protocol.json scripts/{decoder_channel_readiness,audit_decoder_channel_readiness,research_log_capsule}.py
+                  if [[ -d results/decoder-channel-readiness ]]; then
+                      python scripts/research_log_capsule.py results/decoder-channel-readiness
+                  fi
