@@ -29,5 +29,19 @@
     "early_anchor_scopes": [
         "first",
         "all"
-    ]
+    ],
+    "preview_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16
+    ],
+    "cache_bank_ports": [
+        1,
+        2,
+        4,
+        8
+    ],
+    "observer_group_ticks": 1
 }
