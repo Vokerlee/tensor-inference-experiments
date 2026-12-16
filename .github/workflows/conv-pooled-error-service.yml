@@ -1,0 +1,76 @@
+name: Convolution pooled error service verification
+run-name: Convolution pooled error service at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/conv-pooled-error-service-*
+
+permissions:
+    contents: read
+
+jobs:
+    conv-pooled-error-service:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/conv-pooled-error-service.yml
+                      /data/conv-pooled-error-service-20261216/protocol.json
+                      /data/conv-cohort-service-20261216/protocol.json
+                      /data/conv-timed-format-service-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-timed-format-service/evidence.zip
+                      /scripts/conv_format_lifetimes.py
+                      /data/conv-shared-spatial-residual-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-shared-spatial-residual/evidence.zip
+                      /data/conv-relu-box-limit-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-relu-box-limit/evidence.zip
+                      /data/conv-joint-relu-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-joint-relu/evidence.zip
+                      /reports/statistics/2026-12-16-conv-budgeted-issues/evidence.zip
+                      /scripts/conv_result_release_granularity.py
+                      /scripts/audit_conv_result_release_granularity.py
+                      /scripts/conv_timed_format_service.py
+                      /scripts/conv_joint_mask_residence.py
+                      /scripts/conv_independent_window_optimum.py
+                      /scripts/conv_shared_source_decisions.py
+                      /scripts/conv_shared_spatial_residual.py
+                      /scripts/conv_relu_box_limit.py
+                      /scripts/conv_joint_relu.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/conv_cohort_service.py
+                      /scripts/audit_conv_cohort_service.py
+                      /scripts/conv_pooled_error_service.py
+                      /scripts/audit_conv_pooled_error_service.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Optimize timed service under three error contracts
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/conv_pooled_error_service.py --output results/conv-pooled-error-service
+            - name: Audit error units and service optima independently
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_conv_pooled_error_service.py --directory results/conv-pooled-error-service
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/conv-pooled-error-service.yml data/conv-pooled-error-service-20261216/protocol.json scripts/{conv_pooled_error_service,audit_conv_pooled_error_service,research_log_capsule}.py
+                  if [[ -d results/conv-pooled-error-service ]]; then
+                      python scripts/research_log_capsule.py results/conv-pooled-error-service
+                  fi
