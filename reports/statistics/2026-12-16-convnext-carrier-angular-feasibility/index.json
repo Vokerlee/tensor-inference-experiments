@@ -1,0 +1,428 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "80edbdd14da029ad3f7487d0e49e5ee35d84cee7",
+  "source_tag": "snapshot/convnext-carrier-angular-feasibility-20261216",
+  "run": 49696596995,
+  "job": 153083287658,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/convnext-carrier-angular-feasibility.yml",
+      "bytes": 3773,
+      "sha256": "c2ba116c5dba3e53725c52874ed4e0059281ed241dbae9383af815eda77ac995"
+    },
+    {
+      "path": "data/convnext-count-conditioned-correction-20261216/protocol.json",
+      "bytes": 3383,
+      "sha256": "1499d7841bc5899f627b952573f9d667ec19941f05ab1a9afaf44a6d816f3025"
+    },
+    {
+      "path": "data/sana-late-format-carrier-20261216/protocol.json",
+      "bytes": 2740,
+      "sha256": "dd2138ca5205c66daaa10391e3b02015c5b585502e182f64ed8c080f13add8f8"
+    },
+    {
+      "path": "scripts/convnext_count_conditioned_correction.py",
+      "bytes": 8919,
+      "sha256": "862cb161441ee957659c3f0d036810b764233cd99fb0e0973e705dabbff0a3bc"
+    },
+    {
+      "path": "scripts/audit_convnext_count_conditioned_correction.py",
+      "bytes": 8745,
+      "sha256": "0b767a974d5233abb1ba0184ece7bc6d7afe31ca25de5a85b3cb58607ea2ff38"
+    },
+    {
+      "path": "scripts/sana_late_format_carrier.py",
+      "bytes": 8598,
+      "sha256": "1397b929f6c7c76f3355e95942770086057595b22d83dafab098d6cb4774dc88"
+    },
+    {
+      "path": "scripts/sana_cell_refinement.py",
+      "bytes": 9018,
+      "sha256": "16bfb615f917d7f43ec8a172aec7a03c3101c869a55225da98a31ea2f50127ca"
+    },
+    {
+      "path": "scripts/sana_preparation_cut.py",
+      "bytes": 13490,
+      "sha256": "ab34b6e3dcf6a51dcd6aa553527fd45164170552d617f2fadad98685a277dfe4"
+    },
+    {
+      "path": "scripts/stable_cut_state.py",
+      "bytes": 5971,
+      "sha256": "5ee44ff2a31115b91d83f61cf99fad0e831dffd4b174f280240926b55ecbcb79"
+    },
+    {
+      "path": "scripts/probe_partial_gram_contrast.py",
+      "bytes": 11342,
+      "sha256": "7a4f9420ecafc0a86d92b8e4935de99e5b582ac6d156e35b076910a70527500e"
+    },
+    {
+      "path": "scripts/partial_gram_contrast.py",
+      "bytes": 7603,
+      "sha256": "121864f447f1a96594825a41fe69e41f7537306301793c3d0100c62691964a72"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-sana-late-format-carrier/evidence.zip",
+      "bytes": 11637,
+      "sha256": "9b5836bf6c79bc8399cbd342d4ac6044b1dcc1abd4eeff04eba38fe31f9f3c1b"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fine8-sources-000.npz",
+      "bytes": 4538816,
+      "sha256": "2db144367f8151c39aa9f716c53da3dfc0f10b1a3dcbde9d5f3f8bfcf1467238"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/report.json.gz",
+      "bytes": 1218056,
+      "sha256": "9ce61626f288c1b4d067b644b2023e9b1c691eb53a586c5db91dc8309e2dfe90"
+    },
+    {
+      "path": "data/convnext-carrier-angular-feasibility-20261216/protocol.json",
+      "bytes": 3135,
+      "sha256": "538c1076a6af3dc4c7c4f22c7701d61db94253b9ea803606c8917a4cf47a2061"
+    },
+    {
+      "path": "scripts/convnext_carrier_angular_feasibility.py",
+      "bytes": 9556,
+      "sha256": "23bba9b45f5db202a6860a3962ef908951d1a47f600cc2a0e113b81fa1ce75ec"
+    },
+    {
+      "path": "scripts/audit_convnext_carrier_angular_feasibility.py",
+      "bytes": 8856,
+      "sha256": "37833f12de0a774be93955e3a4a31acd4a0cc6d2f7714ce1a1511bac5c0cbf8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-convnext-count-conditioned-correction/evidence.zip",
+      "bytes": 272847,
+      "sha256": "4473d6e68f7f1406e8e114fba375bae545355b92846ebaee22a78ceb6777d8a1"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 50213,
+      "sha256": "c6ddbb4291e186bc4ce2856c7fdce85f3b1a929ce5fdf6387c6a49929f2ab193"
+    },
+    {
+      "archive": "hosted.log",
+      "bytes": 122631,
+      "sha256": "886c5fd318f08023c3fb520f73b6017dfeef342e934274767eb9d1bd86f8b280"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "cases.jsonl"
+  ],
+  "audit": {
+    "status": "complete",
+    "protocol_sha256": "538c1076a6af3dc4c7c4f22c7701d61db94253b9ea803606c8917a4cf47a2061",
+    "cases": 78,
+    "counts": {
+      "fibers": 224,
+      "vertices": 117,
+      "sparse": 72,
+      "stress": 6
+    },
+    "controls": [
+      "change a lift signature",
+      "falsify a certified output direction",
+      "falsify a packing edge",
+      "remove a sparse refinement record"
+    ]
+  },
+  "summary": [
+    {
+      "cosine": "65535/65536",
+      "nonempty_sparse_cases": 19,
+      "certificates": {
+        "raw_all": 0,
+        "midpoint_all": 0,
+        "free_direction_certified": 0,
+        "free_direction_excluded": 19,
+        "pair_excluded": 19,
+        "necessary_bits_sum": 28,
+        "sufficient_bits_sum": 28,
+        "bit_bounds_agree": 19
+      },
+      "positional_bit_bound_histogram": {
+        "2/2": 6,
+        "1/1": 12,
+        "4/4": 1
+      },
+      "stress": [
+        {
+          "layer": "stages.0.blocks.0.mlp.fc2",
+          "domain": "quarter",
+          "packing": 194,
+          "arbitrary_bit_floor": 8
+        },
+        {
+          "layer": "stages.0.blocks.0.mlp.fc2",
+          "domain": "dense",
+          "packing": 194,
+          "arbitrary_bit_floor": 8
+        },
+        {
+          "layer": "stages.0.blocks.1.mlp.fc2",
+          "domain": "quarter",
+          "packing": 194,
+          "arbitrary_bit_floor": 8
+        },
+        {
+          "layer": "stages.0.blocks.1.mlp.fc2",
+          "domain": "dense",
+          "packing": 194,
+          "arbitrary_bit_floor": 8
+        },
+        {
+          "layer": "stages.0.blocks.2.mlp.fc2",
+          "domain": "quarter",
+          "packing": 194,
+          "arbitrary_bit_floor": 8
+        },
+        {
+          "layer": "stages.0.blocks.2.mlp.fc2",
+          "domain": "dense",
+          "packing": 193,
+          "arbitrary_bit_floor": 8
+        }
+      ]
+    },
+    {
+      "cosine": "4095/4096",
+      "nonempty_sparse_cases": 19,
+      "certificates": {
+        "raw_all": 0,
+        "midpoint_all": 2,
+        "free_direction_certified": 2,
+        "free_direction_excluded": 17,
+        "pair_excluded": 17,
+        "necessary_bits_sum": 24,
+        "sufficient_bits_sum": 24,
+        "bit_bounds_agree": 19
+      },
+      "positional_bit_bound_histogram": {
+        "2/2": 5,
+        "1/1": 11,
+        "3/3": 1,
+        "0/0": 2
+      },
+      "stress": [
+        {
+          "layer": "stages.0.blocks.0.mlp.fc2",
+          "domain": "quarter",
+          "packing": 193,
+          "arbitrary_bit_floor": 8
+        },
+        {
+          "layer": "stages.0.blocks.0.mlp.fc2",
+          "domain": "dense",
+          "packing": 193,
+          "arbitrary_bit_floor": 8
+        },
+        {
+          "layer": "stages.0.blocks.1.mlp.fc2",
+          "domain": "quarter",
+          "packing": 193,
+          "arbitrary_bit_floor": 8
+        },
+        {
+          "layer": "stages.0.blocks.1.mlp.fc2",
+          "domain": "dense",
+          "packing": 193,
+          "arbitrary_bit_floor": 8
+        },
+        {
+          "layer": "stages.0.blocks.2.mlp.fc2",
+          "domain": "quarter",
+          "packing": 193,
+          "arbitrary_bit_floor": 8
+        },
+        {
+          "layer": "stages.0.blocks.2.mlp.fc2",
+          "domain": "dense",
+          "packing": 193,
+          "arbitrary_bit_floor": 8
+        }
+      ]
+    },
+    {
+      "cosine": "1023/1024",
+      "nonempty_sparse_cases": 19,
+      "certificates": {
+        "raw_all": 2,
+        "midpoint_all": 17,
+        "free_direction_certified": 17,
+        "free_direction_excluded": 2,
+        "pair_excluded": 2,
+        "necessary_bits_sum": 2,
+        "sufficient_bits_sum": 2,
+        "bit_bounds_agree": 19
+      },
+      "positional_bit_bound_histogram": {
+        "0/0": 17,
+        "1/1": 2
+      },
+      "stress": [
+        {
+          "layer": "stages.0.blocks.0.mlp.fc2",
+          "domain": "quarter",
+          "packing": 191,
+          "arbitrary_bit_floor": 8
+        },
+        {
+          "layer": "stages.0.blocks.0.mlp.fc2",
+          "domain": "dense",
+          "packing": 193,
+          "arbitrary_bit_floor": 8
+        },
+        {
+          "layer": "stages.0.blocks.1.mlp.fc2",
+          "domain": "quarter",
+          "packing": 190,
+          "arbitrary_bit_floor": 8
+        },
+        {
+          "layer": "stages.0.blocks.1.mlp.fc2",
+          "domain": "dense",
+          "packing": 193,
+          "arbitrary_bit_floor": 8
+        },
+        {
+          "layer": "stages.0.blocks.2.mlp.fc2",
+          "domain": "quarter",
+          "packing": 146,
+          "arbitrary_bit_floor": 8
+        },
+        {
+          "layer": "stages.0.blocks.2.mlp.fc2",
+          "domain": "dense",
+          "packing": 186,
+          "arbitrary_bit_floor": 8
+        }
+      ]
+    },
+    {
+      "cosine": "399/401",
+      "nonempty_sparse_cases": 19,
+      "certificates": {
+        "raw_all": 18,
+        "midpoint_all": 19,
+        "free_direction_certified": 19,
+        "free_direction_excluded": 0,
+        "pair_excluded": 0,
+        "necessary_bits_sum": 0,
+        "sufficient_bits_sum": 0,
+        "bit_bounds_agree": 19
+      },
+      "positional_bit_bound_histogram": {
+        "0/0": 19
+      },
+      "stress": [
+        {
+          "layer": "stages.0.blocks.0.mlp.fc2",
+          "domain": "quarter",
+          "packing": 3,
+          "arbitrary_bit_floor": 2
+        },
+        {
+          "layer": "stages.0.blocks.0.mlp.fc2",
+          "domain": "dense",
+          "packing": 29,
+          "arbitrary_bit_floor": 5
+        },
+        {
+          "layer": "stages.0.blocks.1.mlp.fc2",
+          "domain": "quarter",
+          "packing": 4,
+          "arbitrary_bit_floor": 2
+        },
+        {
+          "layer": "stages.0.blocks.1.mlp.fc2",
+          "domain": "dense",
+          "packing": 11,
+          "arbitrary_bit_floor": 4
+        },
+        {
+          "layer": "stages.0.blocks.2.mlp.fc2",
+          "domain": "quarter",
+          "packing": 4,
+          "arbitrary_bit_floor": 2
+        },
+        {
+          "layer": "stages.0.blocks.2.mlp.fc2",
+          "domain": "dense",
+          "packing": 8,
+          "arbitrary_bit_floor": 3
+        }
+      ]
+    },
+    {
+      "cosine": "143/145",
+      "nonempty_sparse_cases": 19,
+      "certificates": {
+        "raw_all": 19,
+        "midpoint_all": 19,
+        "free_direction_certified": 19,
+        "free_direction_excluded": 0,
+        "pair_excluded": 0,
+        "necessary_bits_sum": 0,
+        "sufficient_bits_sum": 0,
+        "bit_bounds_agree": 19
+      },
+      "positional_bit_bound_histogram": {
+        "0/0": 19
+      },
+      "stress": [
+        {
+          "layer": "stages.0.blocks.0.mlp.fc2",
+          "domain": "quarter",
+          "packing": 1,
+          "arbitrary_bit_floor": 0
+        },
+        {
+          "layer": "stages.0.blocks.0.mlp.fc2",
+          "domain": "dense",
+          "packing": 2,
+          "arbitrary_bit_floor": 1
+        },
+        {
+          "layer": "stages.0.blocks.1.mlp.fc2",
+          "domain": "quarter",
+          "packing": 1,
+          "arbitrary_bit_floor": 0
+        },
+        {
+          "layer": "stages.0.blocks.1.mlp.fc2",
+          "domain": "dense",
+          "packing": 2,
+          "arbitrary_bit_floor": 1
+        },
+        {
+          "layer": "stages.0.blocks.2.mlp.fc2",
+          "domain": "quarter",
+          "packing": 2,
+          "arbitrary_bit_floor": 1
+        },
+        {
+          "layer": "stages.0.blocks.2.mlp.fc2",
+          "domain": "dense",
+          "packing": 2,
+          "arbitrary_bit_floor": 1
+        }
+      ]
+    }
+  ]
+}
