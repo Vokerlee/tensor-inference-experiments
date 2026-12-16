@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "6ea98babee05c18e252c798d8fc8e2d848257cc6",
+  "source_tag": "snapshot/conv-panel-lifetime-20261216",
+  "run": 49704022914,
+  "job": 153108080575,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-panel-lifetime.yml",
+      "bytes": 2322,
+      "sha256": "4d657d359da14a992ff60834e19cabccf598c9783f51a2d2f71d3a94338aa572"
+    },
+    {
+      "path": "data/conv-panel-lifetime-20261216/protocol.json",
+      "bytes": 1215,
+      "sha256": "50983784378807a56a836102a49815e33376d8202241d26a8f70199835c69ed9"
+    },
+    {
+      "path": "scripts/conv_panel_lifetime.py",
+      "bytes": 5930,
+      "sha256": "d7768267c8b151ab24df0a1452fbe58af9bdb877ff2813acdc49d732d711112b"
+    },
+    {
+      "path": "scripts/audit_conv_panel_lifetime.py",
+      "bytes": 7083,
+      "sha256": "af422c6753103f7975f2b16e58d588fc0ec9a0f94e655311a959bef7aa0f47b3"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "scripts/conv_tile_overlap.py",
+      "bytes": 5966,
+      "sha256": "8162038dbff78eeb427a60a920ac91ceec75e08b8d2375a615378e6de0c91ac6"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-tile-overlap/evidence.zip",
+      "bytes": 4104,
+      "sha256": "0a207935c6ffd378ae56ce3d00a1367399177139a89d56b595d0a2006a9dddb6"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 32868,
+      "sha256": "34481b562ffe806acfd20bf67b56182a446155a394f726ab0537e999186a4511"
+    },
+    {
+      "archive": "hosted.log",
+      "bytes": 90573,
+      "sha256": "d71009d01863c8da5df882d4214f5258963c5f0857894e169594035907e06a87"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "cases.jsonl"
+  ],
+  "audit": {
+    "cases": 2556,
+    "fits": 1476,
+    "corruptions_rejected": [
+      "elapsed",
+      "result_peak",
+      "hidden"
+    ],
+    "protocol_sha256": "50983784378807a56a836102a49815e33376d8202241d26a8f70199835c69ed9"
+  }
+}
