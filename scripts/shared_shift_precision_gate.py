@@ -10,11 +10,12 @@ from pathlib import Path
 from learned_column_observer_inputs import PROTOCOL, captured
 
 
-SIZE = 32
+SIZES = (32, 16, 8)
 K = 256
 HEAD = 512
 DIVISORS = (32, 64, 128, 256)
 BITS = (8, 4)
+METHODS = ("range", "centered", "shift_add")
 
 
 def add(a, b):
@@ -94,7 +95,7 @@ def dot(left, right):
 
 def profile(row):
     total = sum(row)
-    return min(row), max(row), total, len(row) * dot(row, row) - total**2
+    return min(row), max(row), total, len(row) * dot(row, row) - total**2, len(row)
 
 
 def moments(values):
@@ -103,24 +104,41 @@ def moments(values):
     return p, n, len(values) * dot(values, values) - (p - n)**2
 
 
-def support(moment, attributes, centered):
+def shift_add_radius(a, b):
+    if not a or not b:
+        return 0
+    exponent = (a.bit_length() - b.bit_length()) // 2
+    values = []
+    for k in range(exponent - 1, exponent + 2):
+        if k >= 0:
+            values.append(-(-(a + (b << (2 * k))) // (1 << (k + 1))))
+        else:
+            values.append(-(-((a << (-2 * k)) + b) // (1 << (1 - k))))
+    return min(values)
+
+
+def support(moment, attributes, method):
     p, n, source_spread = moment
-    low, high, weight_sum, weight_spread = attributes
+    low, high, weight_sum, weight_spread, size = attributes
     a, b = p * low - n * high, p * high - n * low
-    if centered:
-        product = source_spread * weight_spread
-        root = isqrt(product)
-        radius = root + (root * root < product)
+    if method != "range":
+        if method == "shift_add":
+            radius = shift_add_radius(source_spread, weight_spread)
+        else:
+            product = source_spread * weight_spread
+            root = isqrt(product)
+            radius = root + (root * root < product)
         center = (p - n) * weight_sum
-        a = max(a, (center - radius) // SIZE)
-        b = min(b, -((-center - radius) // SIZE))
+        a = max(a, (center - radius) // size)
+        b = min(b, -((-center - radius) // size))
     return a, b
 
 
-def suffix_enclosure(metrics, weights, centered):
-    bounds = [support(m, w, centered) for m, w in zip(metrics, weights, strict=True)]
+def suffix_enclosure(metrics, weights, method):
+    bounds = [support(m, w, method) for m, w in zip(metrics, weights, strict=True)]
+    half = len(bounds) // 2
     return (sum(x[0] for x in bounds), sum(x[1] for x in bounds)), (
-        sum(x[0] for x in bounds[:4]), sum(x[1] for x in bounds[:4])
+        sum(x[0] for x in bounds[:half]), sum(x[1] for x in bounds[:half])
     )
 
 
@@ -135,10 +153,10 @@ def channel(prefix, shift, native_tail, trial_tail, operands, descriptors, expon
     origin = prefix + max(shift, 0)
     width = abs(shift)
     results = {}
-    for mode, centered in (("range", False), ("centered", True)):
-        land, half = suffix_enclosure(operands[0], descriptors, centered)
-        rland, _ = suffix_enclosure(operands[1], descriptors, centered)
-        eland, _ = suffix_enclosure(operands[2], descriptors, centered)
+    for method in METHODS:
+        land, half = suffix_enclosure(operands[0], descriptors, method)
+        rland, _ = suffix_enclosure(operands[1], descriptors, method)
+        eland, _ = suffix_enclosure(operands[2], descriptors, method)
         allowance = rounding_radius(maxabs(add((prefix, prefix), half)), exponent)
         allowance += rounding_radius(maxabs(add((prefix, prefix), land)) + allowance, exponent)
         trial_allowance = rounding_radius(maxabs(add((prefix, prefix), rland)), exponent)
@@ -156,7 +174,7 @@ def channel(prefix, shift, native_tail, trial_tail, operands, descriptors, expon
         anchor = clip(left[0], width)
         assert true <= joint <= box <= maxabs(eland)
         assert anchor <= wide_recv
-        results[mode] = (maxabs(eland), box, joint, anchor)
+        results[method] = (maxabs(eland), box, joint, anchor)
     return dict(observed=[abs(error_true), true, wide_recv], bounds=results)
 
 
@@ -174,16 +192,17 @@ def replay_row(source, weights, offsets, descriptors, exponent):
     for bits in BITS:
         approximated = covering_quantize(tail, bits)
         error = [q - x for x, q in zip(tail, approximated, strict=True)]
-        operands = [list(map(moments, groups(vector, SIZE))) for vector in (tail, approximated, error)]
         realized = [dot(w[HEAD:], approximated) for w in weights]
-        stats = [channel(prefix, shift, ab, c, operands, fixed, exponent)
-                 for prefix, shift, ab, c, fixed in zip(
-                     head, offsets, native, realized, descriptors, strict=True)]
-        output[bits] = dict(
-            true=[max(lane["observed"][j] for lane in stats) for j in range(3)],
-            bounds={mode: [max(lane["bounds"][mode][j] for lane in stats) for j in range(4)]
-                    for mode in ("range", "centered")},
-        )
+        layouts = {}
+        for size in SIZES:
+            operands = [list(map(moments, groups(vector, size))) for vector in (tail, approximated, error)]
+            stats = [channel(prefix, shift, ab, c, operands, fixed, exponent)
+                     for prefix, shift, ab, c, fixed in zip(
+                         head, offsets, native, realized, descriptors[size], strict=True)]
+            layouts[size] = {method: [max(lane["bounds"][method][j] for lane in stats) for j in range(4)]
+                             for method in METHODS}
+        output[bits] = dict(true=[max(lane["observed"][j] for lane in stats) for j in range(3)],
+                            layouts=layouts)
     return dict(prefix_peak=max(map(abs, head)), modes=output)
 
 
@@ -211,7 +230,32 @@ def controls():
     assert fp32(2**24 + 1, 0) == 2**24
     assert fp32(2**24 + 3, 0) == 2**24 + 4
     assert fp32(1, -150) == 0 and fp32(3, -150) == 4
-    return dict(clip_checks=checks, strict_joint=strict, format_checks=515)
+    for a, b in itertools.product(range(1, 41), repeat=2):
+        assert shift_add_radius(a, b)**2 >= a * b
+    return dict(clip_checks=checks, strict_joint=strict, format_checks=515,
+                shift_add_checks=1600)
+
+
+def modeled_calendars():
+    """Conditional independent input/observer service. All times are slots."""
+    scenarios = []
+    for size, n_vectors, raw, tap, throughput, test in itertools.product(
+            SIZES, (2, 3), (0, 2, 4), (0, 1, 2), (1024, 4096, 16384), (0, 1)):
+        count = K // size
+        # One slot to finish source statistics after complete block arrival.
+        # A term updates one group for one output/observed vector.
+        terms = n_vectors * count * 128
+        update = (terms + throughput - 1) // throughput
+        observer = raw + 1 + update
+        commit = max(raw, 4)
+        gate = max(observer, 4 + tap, commit) + test
+        wide_finish = commit + 2
+        narrow_finish = gate + 1
+        scenarios.append(dict(group=size, vectors=n_vectors, raw_ready=raw, tap=tap,
+                              throughput=throughput, test=test, gate=gate, term_updates=terms,
+                              wide=wide_finish, narrow=narrow_finish, admitted=narrow_finish <= wide_finish,
+                              summary_bytes=3 * n_vectors * count * 4))
+    return scenarios
 
 
 def main():
@@ -222,12 +266,13 @@ def main():
     weights, inputs, offsets, _, info = captured(spec)
     assert len(weights) == 128 and all(len(w) == HEAD + K for w in weights)
     exponent = info["common_exponent"]
-    descriptors = [list(map(profile, groups(w[HEAD:], SIZE))) for w in weights]
+    descriptors = {size: [list(map(profile, groups(w[HEAD:], size))) for w in weights]
+                   for size in SIZES}
     verification = controls()
     records = [dict(row_id=row, **replay_row(values, weights, offsets, descriptors, exponent))
                for row, values in zip(info["selected"], inputs, strict=True)]
     report = dict(verification=verification, capture=info,
-                  divisors=DIVISORS, group=SIZE, records=records)
+                  divisors=DIVISORS, groups=SIZES, records=records, calendars=modeled_calendars())
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "records.json.gz").write_bytes(
         gzip.compress(json.dumps(report, allow_nan=False).encode(), mtime=0)
