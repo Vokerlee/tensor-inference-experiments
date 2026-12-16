@@ -1,0 +1,9 @@
+{
+    "ltx_sites_per_resolution": 12,
+    "ltx_panel": 128,
+    "convnext_panel": 16,
+    "epsilon_exponent": -16,
+    "tolerance_denominators": [4, 8, 16],
+    "mean_header_bytes": 8,
+    "scope": "Imposed pre-affine LayerNorm on signed archived LTX outputs and full reconstructed learned ConvNeXtV2 matrix outputs. Exact affine hull checks, and causal all-exact-suffix certificates over joint first and second moments."
+}
