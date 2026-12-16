@@ -1,0 +1,8 @@
+{
+    "spatial_protocol": "data/conv-shared-spatial-residual-20261216/protocol.json",
+    "spatial_protocol_sha256": "95fb3db5365945837997b2093de42599042d8a95c9aa3d874c0d228654d11edc",
+    "spatial_evidence": "reports/statistics/2026-12-16-conv-shared-spatial-residual/evidence.zip",
+    "spatial_evidence_sha256": "c106da9f0e91c7994eab6f0a5e757ac8cc78b25ae199ef6de0aa2e0165564bdc",
+    "range_lanes": 32,
+    "scope": "On complete interior 2x2 direct convolution tiles at C256, share one rounding decision over every copy of a native 256-channel spatial input position. Compare a closed prefix order based on the first legacy copy, a certified exact subset optimum, and an exact realized owner optimum with the archived per-window prefix and Winograd controls. Optimize saved matrix issues and then minimize the number of selected source positions. Retain the same raw inputs, synthetic weights, scales, receivers, and budgets. Relative accounting assumes padded matrix input, one conditional narrow issue replacing two wide issues, and preexisting input-window storage. Count scale records under declared reuse scenarios; no measured latency, energy or network task claim."
+}
