@@ -1,0 +1,44 @@
+{
+    "tile_protocol": "data/conv-timed-format-service-20261216/protocol.json",
+    "tile_protocol_sha256": "4327940610b98058d5a954154c65dc37ee968f68119fc719e9f1d11a93c8e612",
+    "tile_evidence": "reports/statistics/2026-12-16-conv-timed-format-service/evidence.zip",
+    "tile_evidence_sha256": "77acdbcb3e68b6dcbea9b3b933b592536df8c2640455946098abecba3261ab4a",
+    "cohort_size": 4,
+    "choices": [
+        "independent",
+        "shared",
+        "joint",
+        "winograd"
+    ],
+    "input_slots": [
+        1,
+        2
+    ],
+    "result_budget_bytes": [
+        10240,
+        20480
+    ],
+    "result_layouts": [
+        "fixed",
+        "compact"
+    ],
+    "rates": [
+        [
+            1,
+            1,
+            4,
+            2,
+            8,
+            12
+        ],
+        [
+            8,
+            2,
+            2,
+            2,
+            32,
+            24
+        ]
+    ],
+    "scope": "Group captured case records deterministically by archive and synthetic filter family, in cohorts of up to four tiles. This creates a workload stream of independent warm source tiles, not adjacent windows or a geometric overlap prediction. Keep mature direct/Winograd masks and logical issue orders fixed. Eager whole-tile acquisition costs 16 lockstep source reads; reserve an input slot of 16 KiB through the tile's last matrix issue. One converter shares staging credits across all tiles, one matrix stream and one serial FP32 return stream, and one vector stream carries the external Winograd inverse and receivers. Equal modeled result reservation is 10240 bytes per tile, or compact direct 2048 bytes with Winograd 10240 bytes. Hold each reservation from first matrix issue through its last vector result. Optimize mixtures of the four declared fixed masks, compare to isolated-latency choice and pure plans. No measured target cycles, energy, numerical quality beyond the frozen receiver budgets, or cross-tile source data reuse."
+}
