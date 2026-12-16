@@ -27,17 +27,17 @@ def feed_row(program, ready, frame, narrow, cast_slots, service):
     return matrix
 
 
-def frame(program, mask, ports, cast_slots, slots, service):
+def frame(program, mask, observed, ports, cast_slots, slots, service):
     returns = previous(program.faces, slots)
     gate = program.add("frame", 0, () if returns is None else (returns[-1],))
     partials = []
     for tile in range(4):
-        narrow = bool(mask & (1 << tile))
+        bit = 1 << tile
         reader = program.add("read", service["read"], (previous(program.input_ends, service["input_slots"]),),
                              server="read")
-        ready = program.add("observe", service["observation"], (reader,), server="observe") if narrow else reader
+        ready = program.add("observe", service["observation"], (reader,), server="observe") if observed & bit else reader
         for _ in range(4):
-            matrix = feed_row(program, ready, gate, narrow, cast_slots, service)
+            matrix = feed_row(program, ready, gate, bool(mask & bit), cast_slots, service)
             partials.append(program.add("residual_reduce", service["residual_reduce"], (matrix,), server="reduce"))
         program.input_ends.append(matrix)
     scale = program.add("rms_scale", service["scale"], partials, server="scale")
@@ -50,9 +50,11 @@ def frame(program, mask, ports, cast_slots, slots, service):
     program.tile_boundaries.append(len(program.events))
 
 
-def compile_stream(mask, setting, count, spec):
+def compile_stream(mask, setting, count, spec, observed=None):
     program = Program()
     ports, cast_slots, slots = setting
+    observed = mask if observed is None else observed
+    assert mask & observed == mask
     for _ in range(count):
-        frame(program, mask, ports, cast_slots, slots, spec["service"])
+        frame(program, mask, observed, ports, cast_slots, slots, spec["service"])
     return program
