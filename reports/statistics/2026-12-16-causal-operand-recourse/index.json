@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "72a20fab17a3b556edeab289d5035ae3d9b443e6",
+  "source_tag": "snapshot/causal-operand-recourse-v1-20261216",
+  "run": 49823628886,
+  "job": 153512519788,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/causal-operand-recourse.yml",
+      "bytes": 2362,
+      "sha256": "d3fdffb78c7c61c25c3607bdc42b4c9777409919b11980a0cc2fce9056ea3c4c"
+    },
+    {
+      "path": "data/causal-operand-recourse-20261216/protocol.json",
+      "bytes": 295,
+      "sha256": "ae87dc56a1ae451cde645654a4f8067722b219c5aacfca8f0f7e38f8e2e4b719"
+    },
+    {
+      "path": "scripts/causal_operand_recourse.py",
+      "bytes": 6425,
+      "sha256": "9cd740a575246f284316ba692c57cd5a37327061f8a997399efe7b158d8da2f4"
+    },
+    {
+      "path": "scripts/audit_causal_operand_recourse.py",
+      "bytes": 8105,
+      "sha256": "ae15733fe5099690f0a7ecb20dd9a668cc58cbc591f3f35356ba98ce36f586c2"
+    },
+    {
+      "path": "scripts/native_cohort_work.py",
+      "bytes": 7457,
+      "sha256": "16187eb413efef5fc03aa5fbd4696174ec0c8f14bd6343ad185544557a050d15"
+    },
+    {
+      "path": "scripts/finite_window_feeder.py",
+      "bytes": 15758,
+      "sha256": "c70da6794f34bb56ca257aa00559e6c44a3c3c2202faa2d8970329a67fb2c11b"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 38167,
+      "sha256": "7ba742499cf92fd670a79890bd8e713d9e376b8cd93e0fa7a9def979e5308d72"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 45889,
+      "sha256": "a496abd4102e1268de042f35d07eba6a3916b85a44c6e735b2ec41db55bcfc1b",
+      "payload_sha256": "0e0b15f08e948f4ec5d9dccdd8b8e5163c47cee5d2d7d4f3963264769281b10e",
+      "payload_bytes": 77889
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
