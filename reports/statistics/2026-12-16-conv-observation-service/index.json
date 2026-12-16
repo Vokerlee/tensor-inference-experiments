@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "54f0b7e70130aa128fd99f877ea27d16304dcfa4",
+  "source_tag": "snapshot/conv-observation-service-20261216",
+  "run": 49715101927,
+  "job": 153144801203,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-observation-service.yml",
+      "bytes": 2835,
+      "sha256": "d2386def50cf6e0eb71e66f4228698d056342255ba7ea5feb809a9c81a32601e"
+    },
+    {
+      "path": "data/conv-observation-service-20261216/protocol.json",
+      "bytes": 1422,
+      "sha256": "dc8db566d6bbfa53b146f0e189261e7b0ec26e9383d045f559c5b972f1a5a34d"
+    },
+    {
+      "path": "data/conv-composed-service-20261216/protocol.json",
+      "bytes": 972,
+      "sha256": "2d4d5ee36f0ca1745b1cc30ed05c66e3c952a40cc9b34338c4e257957d0d181f"
+    },
+    {
+      "path": "data/lowbit-convolution-vector-contract-20261216/protocol.json",
+      "bytes": 1833,
+      "sha256": "75f8b1300bbc0dd12f6b8cf146bab185f6d88d43283ccc5c9e1a6a0f514f3ce9"
+    },
+    {
+      "path": "scripts/conv_observation_service.py",
+      "bytes": 8590,
+      "sha256": "b0e36d623bd260c37affd407b677b9b1c3f6eaf8f331bb191bfad42cf68c2bec"
+    },
+    {
+      "path": "scripts/audit_conv_observation_service.py",
+      "bytes": 11483,
+      "sha256": "b490c66e87322870630648df0421309bfd9e21388343aa38c35ad66c2910a387"
+    },
+    {
+      "path": "scripts/conv_composed_service.py",
+      "bytes": 7541,
+      "sha256": "5de8d721effd552c5ee1e1620af16f3aa6ecec5219c98601de9cdf1d6b1f45ff"
+    },
+    {
+      "path": "scripts/audit_conv_composed_service.py",
+      "bytes": 10426,
+      "sha256": "4bf90c77da8c6f96cad55ffadbff076e1ec4f3fa560348071a50c0b2b93279eb"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5573,
+      "sha256": "04b23d45122b6220df749a51c3a62e3da5822d2fbba3d785f4b3a449ebcbd1a1"
+    },
+    {
+      "path": "scripts/audit_conv_bank_deadlines.py",
+      "bytes": 7763,
+      "sha256": "7968805b1d5a047fbe4013ebaeba5b3388de7ea55db65bef3005030196736f2a"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-receiver-choice/evidence.zip",
+      "bytes": 15302,
+      "sha256": "0d2a6b6924dfbf8a65556a7c757e3b8d58ac2dd4f5de6af136fd68a1b8b64619"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-composed-service/evidence.zip",
+      "bytes": 93010,
+      "sha256": "be6a6b371fd80fc8f0d3c7052e18f16f225e34884efe5e6016f3f685b5e480d2"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 13229,
+      "sha256": "cdd44870dba2709aed07a6eb12c59769ee9fb40989929c7fdbaa5af1a2d4f7ca",
+      "archive": "evidence.zip"
+    },
+    {
+      "bytes": 66112,
+      "sha256": "57fd49ef14d8a54b9cd8214a4f7e091853fbd145b494801578cf1d8a638c8c30",
+      "archive": "hosted.log"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "decisions.json",
+    "models.json"
+  ],
+  "audit": {
+    "settings": 192,
+    "tested": 92160,
+    "rejected_corruptions": 3,
+    "witness": {
+      "condition": [
+        8,
+        64,
+        "channel",
+        "1p",
+        128,
+        2,
+        4,
+        2
+      ],
+      "ready": [
+        80,
+        88,
+        96,
+        104,
+        108,
+        112,
+        120,
+        124,
+        128
+      ],
+      "late": [
+        65,
+        66
+      ],
+      "promoted": [
+        65,
+        66
+      ],
+      "base_source_peak": 46,
+      "promoted_source_peak": 46,
+      "paths": {
+        "direct": {
+          "base": 492,
+          "prep_tail": 412,
+          "link_tail": 392,
+          "argument_upper": 771072,
+          "result_upper": 18432
+        },
+        "winograd_external": {
+          "base": 592,
+          "prep_tail": 512,
+          "link_tail": 448,
+          "argument_upper": 798720,
+          "result_upper": 73728
+        },
+        "winograd_local": {
+          "base": 472,
+          "prep_tail": 392,
+          "link_tail": 360,
+          "argument_upper": 798720,
+          "result_upper": 92160
+        }
+      }
+    },
+    "max_extra_source_words": 0
+  }
+}
