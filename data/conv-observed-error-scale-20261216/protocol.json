@@ -1,0 +1,14 @@
+{
+    "pooled_protocol": "data/conv-pooled-error-service-20261216/protocol.json",
+    "pooled_protocol_sha256": "1787e60383126912f389129ef7c921e75a2d253cec87536fd973e9e040d1bd5b",
+    "pooled_evidence": "reports/statistics/2026-12-16-conv-pooled-error-service/evidence.zip",
+    "pooled_evidence_sha256": "d7fd9ea4d3f1428b33a348698145beefaa274bf9f6b681c04a33ce2ed4ac73c5",
+    "raw_protocol": "data/conv-budgeted-issues-20261216/protocol.json",
+    "raw_protocol_sha256": "ac6de0628397bfdb1613fc1693ba59f42f519d4f52b27ff81e637f0c23ca9684",
+    "range_lanes": 32,
+    "probes": [0, 1, 3, 9],
+    "stats_slots": 2,
+    "layout": "both",
+    "weights": [1, 1, 1, 1],
+    "scope": "Replace exact per-tile reference amplitudes with proved lower bounds derived from floor, known coefficient ranges and activation moments, or refining one site by exact tap products. Select the site by maximum possible absolute output from the range box, then rank its taps by maximum interval width without looking at unobserved products. Normalize certified post-ReLU errors by the lower bound. Keep the matched im2col/Winograd prefix menu and two original service rates. Evaluate free observation and a declared serial price: two stats slots after raw readiness, then two K128 issues per tapped 256-lane dot into the selected output panel. No product reuse, observer result transfer or target-device measurement is assumed. The numerical guarantee is for the prior normalized aggregate."
+}
