@@ -1,0 +1,66 @@
+name: Archived GRN directional credit verification
+run-name: Archived GRN directional credit at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/archived-grn-directional-credit-*
+
+permissions:
+    contents: read
+
+jobs:
+    archived-grn-directional-credit:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/archived-grn-directional-credit.yml
+                      /data/archived-grn-directional-credit-20261216/protocol.json
+                      /scripts/partial_gram_contrast.py
+                      /scripts/archived_grn_directional_credit.py
+                      /scripts/archived_grn_spectral_credit.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_proposals.py
+                      /reports/statistics/2026-12-16-archived-grn-spectral-credit/evidence.zip
+                      /scripts/archived_grn_fc2_credit.py
+                      /data/archived-grn-fc2-credit-20261216/protocol.json
+                      /reports/statistics/2026-12-16-archived-grn-fc2-credit/evidence.zip
+                      /scripts/audit_archived_grn_directional_credit.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/report.json.gz
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.0.mlp.grn.npz
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.1.mlp.grn.npz
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.2.mlp.grn.npz
+                      /reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/report.json.gz
+                      /reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.0.mlp.grn.npz
+                      /reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.1.mlp.grn.npz
+                      /reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.2.mlp.grn.npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Evaluate the directional certificates and ideal rank control
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/archived_grn_directional_credit.py --output results/archived-grn-directional-credit
+            - name: Audit integer frame bounds and pooled choices
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_archived_grn_directional_credit.py --directory results/archived-grn-directional-credit
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/archived-grn-directional-credit.yml data/archived-grn-directional-credit-20261216/protocol.json scripts/{partial_gram_contrast,archived_grn_fc2_credit,archived_grn_spectral_credit,whole_receiver_bounds,whole_receiver_proposals,archived_grn_directional_credit,audit_archived_grn_directional_credit,research_log_capsule}.py
+                  if [[ -d results/archived-grn-directional-credit ]]; then
+                      python scripts/research_log_capsule.py results/archived-grn-directional-credit
+                  fi
