@@ -1,0 +1,13 @@
+{
+    "source": "data/bf16-common-lattice-20261216/protocol.json",
+    "source_sha256": "929e613bdfe28ebc3f577f0db56b9e7bbc93f4841953c386f212dd00e8083577",
+    "patch_limit": 2,
+    "temporal_slices": [1],
+    "max_channels": 256,
+    "source_bits": [6, 8, 10, 12],
+    "packet_lanes": [8, 16, 32],
+    "wide_issue_lanes": 128,
+    "operand_bytes": 256,
+    "return_bytes": 512,
+    "scope": "Conditional packed integer LHS geometries: K256 for signed <=8-bit prepared values, K128 for signed 9–16-bit prepared values, with one common exponent per issue. B direct or B+2 Winograd. Use captured contiguous channel slices and full tap-major reductions for the slice. Wide exact reference is an optimistic logical K128 service count. Compare mandatory native routing to optional wide promotion with an exact original-order dynamic program and wide promotion of whole groups from the fixed regrouped cover. Regrouping within a dot product requires gathering the matching RHS indices. Count native group exponent and index bytes separately, and distinguish one complete return versus per-issue FP32 returns. Verify regrouping with exact dyadic dot projections. No support for these integer widths, arbitrary RHS gathers, or exact FP32 accumulation is assumed on a real chip."
+}
