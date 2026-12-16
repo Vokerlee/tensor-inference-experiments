@@ -1,0 +1,67 @@
+name: Convolution causal omission verification
+run-name: Convolution causal omission at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/conv-causal-omission-*
+
+permissions:
+    contents: read
+
+jobs:
+    conv-causal-omission:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/conv-causal-omission.yml
+                      /data/conv-receiver-energy-20261216/protocol.json
+                      /data/conv-budgeted-issues-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-budgeted-issues/evidence.zip
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/audit_conv_budgeted_issues.py
+                      /scripts/conv_receiver_energy.py
+                      /scripts/audit_conv_receiver_energy.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/audit_conv_lattice_promotion.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/audit_bf16_common_lattice.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz
+                      /data/conv-causal-omission-20261216/protocol.json
+                      /scripts/conv_causal_omission.py
+                      /scripts/audit_conv_causal_omission.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Test receiver-certified packet omission
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/conv_causal_omission.py --output results/conv-causal-omission
+            - name: Audit branch certificates, rounding cuts and cost
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_conv_causal_omission.py --directory results/conv-causal-omission
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/conv-causal-omission.yml data/conv-causal-omission-20261216/protocol.json scripts/{conv_causal_omission,audit_conv_causal_omission,research_log_capsule}.py
+                  if [[ -d results/conv-causal-omission ]]; then
+                      python scripts/research_log_capsule.py results/conv-causal-omission
+                  fi
