@@ -1,0 +1,6 @@
+{
+    "reference_coordinates": [1, 4, 8, 16, 32],
+    "coordinate_order": "descending full weight row squared norm, then row index",
+    "residual_mask": 1,
+    "preparation": "minimum of Gram infinity norm and square root of the squared Gram infinity norm"
+}
