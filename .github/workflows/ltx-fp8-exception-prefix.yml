@@ -1,0 +1,63 @@
+name: LTX FP8 exception verification
+run-name: LTX FP8 exceptions at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/ltx-fp8-exception-prefix-*
+
+permissions:
+    contents: read
+
+jobs:
+    ltx-fp8-exception-prefix:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/ltx-fp8-exception-prefix.yml
+                      /data/ltx-fp8-exception-prefix-20261216/protocol.json
+                      /scripts/ltx_fp8_exception_prefix.py
+                      /scripts/audit_ltx_fp8_exception_prefix.py
+                      /scripts/research_log_capsule.py
+                      /scripts/ltx_residue_observer.py
+                      /scripts/ltx_silu_retention.py
+                      /reports/statistics/2026-12-16-ltx-residue-observer/evidence.zip
+                      /scripts/audit_ltx_silu_retention.py
+                      /scripts/ltx_rms_prefix.py
+                      /reports/statistics/2026-12-16-ltx-silu-retention/evidence.zip
+                      /scripts/audit_ltx_rms_prefix.py
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call000.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call000.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz
+                      /scripts/sana_preparation_cut.py
+                      /scripts/stable_cut_state.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Evaluate fixed-capacity pre-header FP8 exceptions
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/ltx_fp8_exception_prefix.py --output results/ltx-fp8-exception-prefix
+            - name: Compare bounded queues and format decisions against the exact reference
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_ltx_fp8_exception_prefix.py --directory results/ltx-fp8-exception-prefix
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/ltx-fp8-exception-prefix.yml data/ltx-fp8-exception-prefix-20261216/protocol.json scripts/{ltx_fp8_exception_prefix,audit_ltx_fp8_exception_prefix,research_log_capsule}.py
+                  if [[ -d results/ltx-fp8-exception-prefix ]]; then
+                      python scripts/research_log_capsule.py results/ltx-fp8-exception-prefix
+                  fi
