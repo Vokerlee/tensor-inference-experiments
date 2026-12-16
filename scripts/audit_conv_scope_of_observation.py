@@ -117,10 +117,53 @@ def check_session(a, b, menus, result, prefix, spec, information, release, cap, 
             assert option["regret"] == max(regret[i]+cost for i in cell)
             cell_regrets.append(option["regret"])
         assert paid["regret"] == max(cell_regrets)
+    deferred = result["deferred"]
+    viable_first = [first for first in first_plans if not prefix or max(first) <= first_base]
+
+    def deferred_feasible(charge, target=None):
+        for first in viable_first:
+            alternatives = [regrets_and_margins(first, second, pointwise, before, None)
+                            for second in second_plans]
+            if all(any(all(room[i] >= charge and (target is None or loss[i]+charge <= target)
+                               for i in cell) for loss, room in alternatives) for cell in cells):
+                return True
+        return False
+
+    safe_delayed = deferred["safe_max"]
+    assert deferred_feasible(safe_delayed) and not deferred_feasible(safe_delayed+1)
+    strict_delayed = deferred["strict_max"]
+    if strict_delayed >= 0:
+        assert deferred_feasible(strict_delayed, static-1)
+    assert not deferred_feasible(strict_delayed+1, static-1)
+    perfect_delayed = max(min(before-first[i]-opt for i, opt in enumerate(second_ref["optimum"]))
+                          for first in viable_first)
+    assert deferred["perfect_slack"] == perfect_delayed and safe_delayed <= perfect_delayed
+    paid_delayed = deferred["one_slot"]
+    if paid_delayed is None:
+        assert not deferred_feasible(cost)
+    else:
+        assert paid_delayed["cost"] == cost
+        assert deferred_feasible(cost, paid_delayed["regret"])
+        assert not deferred_feasible(cost, paid_delayed["regret"]-1)
+        assert len(paid_delayed["menu"]) == len(cells)
+        assert all(option["left"] == paid_delayed["menu"][0]["left"] for option in paid_delayed["menu"])
+        cell_regrets = []
+        for option, cell in zip(paid_delayed["menu"], cells, strict=True):
+            first, second = witness(option)
+            assert not prefix or max(first) <= first_base
+            regret, slack = regrets_and_margins(first, second, pointwise, before, None)
+            assert option["slack"] == min(slack[i] for i in cell) >= cost
+            assert option["regret"] == max(regret[i]+cost for i in cell)
+            cell_regrets.append(option["regret"])
+        assert paid_delayed["regret"] == max(cell_regrets)
+
     alone_closed = (first_base-max(first_ref["optimum"]) < cost and
                     second_base-max(second_ref["optimum"]) < cost)
     return dict(static=static, paid=None if paid is None else paid["regret"], safe=safe,
-                strict=strict, perfect=perfect, alone_closed=alone_closed)
+                strict=strict, perfect=perfect, alone_closed=alone_closed,
+                deferred_safe=safe_delayed, deferred_strict=strict_delayed,
+                deferred_perfect=perfect_delayed,
+                deferred_paid=None if paid_delayed is None else paid_delayed["regret"])
 
 
 def audit(report, groups, catalogs, spec, information, release, parent):
@@ -156,6 +199,14 @@ def audit(report, groups, catalogs, spec, information, release, parent):
                 cell[f"{name}_perfect_paid_feasible"] += row["perfect"] >= query
                 cell[f"{name}_flag_paid_feasible"] += row["safe"] >= query
                 cell[f"{name}_flag_paid_improves"] += row["paid"] is not None and row["paid"] < row["static"]
+                cell[f"{name}_deferred_paid_feasible"] += row["deferred_safe"] >= query
+                cell[f"{name}_deferred_paid_improves"] += row["deferred_paid"] is not None and row["deferred_paid"] < row["static"]
+            assert combined["deferred_safe"] <= combined["safe"]
+            cell["deferred_rescues_prefix"] += front["safe"] < query <= front["deferred_safe"]
+            benefit = front["deferred_safe"]-front["safe"]
+            if benefit > witnesses.get("deferred_rescues_prefix", {"gain": 0})["gain"]:
+                witnesses["deferred_rescues_prefix"] = dict(gain=benefit, i=i, j=j, cap=cap, rate=rate,
+                                                             baselines=case["baselines"], outcomes=result)
             cell["aggregate_only_feasible"] += combined["safe"] >= query > front["safe"]
             cell["aggregate_feasible_despite_both_independent_closed"] += combined["safe"] >= query and combined["alone_closed"]
             gain = combined["safe"]-front["safe"]
@@ -166,7 +217,8 @@ def audit(report, groups, catalogs, spec, information, release, parent):
     assert observed == expected
     for (i, j, cap, rate), result in reverse.items():
         mirrored = reverse[j, i, cap, rate]
-        assert result["aggregate"] == mirrored["aggregate"]
+        fields = ("static", "paid", "safe", "strict", "perfect", "alone_closed")
+        assert all(result["aggregate"][field] == mirrored["aggregate"][field] for field in fields)
         if i != j:
             counts["distinct"]["prefix_rescued_by_swap"] += (result["prefix"]["safe"] < spec["query_cost"] <=
                                                               mirrored["prefix"]["safe"])
