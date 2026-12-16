@@ -106,15 +106,24 @@ def observer_cost(policy, channels, study):
     return (0, cost) if policy == "vertical32" else (cost, 0)
 
 
-def make_pattern(setup, group, study):
+def eligible_masks(setup, group, study):
+    policy = setup["policy"]
+    return [sorted(int(plane) for plane, stats in row["planes"].items()
+                   if policy != "wide" and stats[policy] <= study["int8_limit"]) for row in group]
+
+
+def make_pattern(setup, group, study, masks=None):
     channels = setup["channels"]
     if setup["mode"] == "direct":
         count = (12 * channels + 255) // 256
         row = dict(plans={"joint": dict(duration=[1] * (2 * count), jobs=[], targets=[count - 1, 2 * count - 1])})
         return [row for _ in group], [[] for _ in group]
-    policy = setup["policy"]
-    masks = [sorted(int(plane) for plane, stats in row["planes"].items()
-                    if policy != "wide" and stats[policy] <= study["int8_limit"]) for row in group]
+    allowed = eligible_masks(setup, group, study)
+    if masks is None:
+        masks = allowed
+    else:
+        assert all(set(m).issubset(proven) and len(set(m)) == len(m)
+                   for m, proven in zip(masks, allowed, strict=True))
     pattern = []
     for row, narrow in zip(group, masks, strict=True):
         wide = [stats for plane, stats in row["planes"].items() if int(plane) not in narrow]
@@ -126,7 +135,7 @@ def make_pattern(setup, group, study):
     return pattern, masks
 
 
-def compiled(setup, group, spec, link, study):
+def compiled(setup, group, spec, link, study, *, masks=None, selector_ticks=0):
     mode = setup["mode"]
     policy = setup["policy"]
     if mode == "direct":
@@ -137,7 +146,11 @@ def compiled(setup, group, spec, link, study):
         order = tuple(p for p in plane_order("site_first") if p in live)
         tail = WinogradTail(order=order, slots=14, output_count=2, emit=emit_contrast)
         early, late = observer_cost(policy, setup["channels"], study)
-    pattern, masks = make_pattern(setup, group, study)
+        if early:
+            early += selector_ticks
+        else:
+            late += selector_ticks
+    pattern, masks = make_pattern(setup, group, study, masks)
     program = Program()
     for i in range(spec["tile_count"]):
         compile_tile(program, pattern[i % len(pattern)], mode, study["result_bytes"] // 512, setup["rate"], link,
@@ -158,8 +171,8 @@ def settings(study, rates, capture_groups):
             yield setup, group
 
 
-def schedule(setup, group, spec, link, study):
-    p, masks, costs = compiled(setup, group, spec, link, study)
+def schedule(setup, group, spec, link, study, *, masks=None, selector_ticks=0):
+    p, masks, costs = compiled(setup, group, spec, link, study, masks=masks, selector_ticks=selector_ticks)
     ticks = spec["token_ticks"]
     pattern = spec["tiles_per_input_pattern"]
     cycle = solve(p, pattern, ticks)
