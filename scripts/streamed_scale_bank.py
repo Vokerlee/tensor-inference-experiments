@@ -11,12 +11,13 @@ from pathlib import Path
 
 from banked_compact_observer import while_live
 from conv_budgeted_issues import UNIT, blocks, minimum_header, round_group
+from conv_finite_format import PRODUCT_UNIT
 from observer_staging_cost import weight_values
 from ordered_buffer_flow import raw_lifetimes
-from receiver_certificate_frontier import prefix_certificate
+from receiver_certificate_frontier import Interval, envelope, prefix_certificate
 from service_duration_frontier import witness_inputs
 from source_reuse_observer import (
-    WORD, common_schedule, fixed_observer, memory, packet_words, read_archive, use_groups,
+    WORD, ceil_div, common_schedule, fixed_observer, memory, packet_words, read_archive, use_groups,
 )
 from spatial_readout_frontier import WIDE, outputs_at_cuts, tile_values
 
@@ -295,6 +296,117 @@ def evaluate(capture, rows, cache, chosen, exponent, family, outputs, readouts):
     return dict(status="bounded", proof=result, truth=truth, moment_bits=max(first_bits, second_bits))
 
 
+def add_vector(a, b):
+    return [x + y for x, y in zip(a, b, strict=True)]
+
+
+def cohort_tiles(tile, rows, offsets, cache, filters, outputs, exponent, count):
+    """Keep a shared reference interval and one residual interval per cohort."""
+    unit = 1 << (exponent - PRODUCT_UNIT)
+    limit = (1 << 31) - 1
+    common = [[0] * 3 for _ in range(4 * outputs)]
+    cohorts = [[[0] * 3 for _ in range(4 * outputs)] for _ in range(count)]
+    for i, ((_, kernel, _), source, level) in enumerate(zip(
+            blocks(tile, filters, outputs, "im2col"), rows, offsets, strict=True)):
+        moments = cache[source][0][0]
+        for out, w in enumerate(kernel):
+            low, high = min(w), max(w)
+            wmax = max(abs(low), abs(high))
+            source_bound = envelope(moments[:2], low, high)
+            idx = out * 4 + i // 9
+            common[idx] = add_vector(common[idx], (source_bound.lo // unit, ceil_div(source_bound.hi, unit),
+                                                  ceil_div(wmax * moments[1], unit)))
+            if level is not None:
+                error = envelope(moments[2:], low, high)
+                cohorts[level][idx] = add_vector(cohorts[level][idx], (error.lo // unit, ceil_div(error.hi, unit),
+                                                                     ceil_div(wmax * moments[3], unit)))
+    cumulative = [[0] * 3 for _ in common]
+    result = []
+    for cohort in cohorts:
+        cumulative = [add_vector(a, b) for a, b in zip(cumulative, cohort, strict=True)]
+        values = []
+        all_fit = True
+        for (lo, hi, magnitude), (minus, plus, extra) in zip(common, cumulative, strict=True):
+            radius = ceil_div(36 * (magnitude + extra), 1 << 24) + 1
+            if max(abs(lo), abs(hi), magnitude + extra, abs(minus - radius), abs(plus + radius)) > limit:
+                all_fit = False
+                break
+            values.append((Interval(lo * unit, hi * unit), Interval((minus - radius) * unit, (plus + radius) * unit)))
+        result.append(tuple(values) if all_fit else None)
+    if any(max(map(abs, values)) > limit for cohort in cohorts for values in cohort):
+        return [None] * count
+    return result
+
+
+def cohort_quality(capture, rows, offsets, cache, exponent, family, outputs, cuts, width):
+    per_tile = len(rows) // 2
+    filters = weight_values(256, outputs, family)
+    empty = [False] * per_tile
+    first_ref, first = tile_values("im2col", capture[0], empty, filters, outputs, [WIDE])
+    # First tile always takes the already scheduled wide path.
+    left = cohort_tiles(capture[0], rows[:per_tile], [None] * per_tile, cache, filters, outputs, exponent, 1)[0]
+    right = cohort_tiles(capture[1], rows[per_tile:], offsets[per_tile:], cache, filters, outputs, exponent, width)
+    result = {}
+    for maximum, candidate in enumerate(right):
+        selected = [k is not None and k <= maximum for k in offsets[per_tile:]]
+        second_ref, second = tile_values("im2col", capture[1], selected, filters, outputs, ["int8"])
+        reference = (first_ref, second_ref)
+        bias = max(abs(value) for values in reference for value in values) // 2
+        truth = outputs_at_cuts(reference, (first[WIDE], second["int8"]), bias)
+        if left is None or candidate is None:
+            result[maximum] = dict(status="overflow", truth=truth)
+            continue
+        proof = {cut: prefix_certificate(left, first[WIDE], candidate, bias, cut) for cut in cuts}
+        for cut, bound in proof.items():
+            assert bound["bound"] >= truth[cut]["error"] and bound["amplitude"] <= truth[cut]["amplitude"]
+        result[maximum] = dict(status="bounded", proof=proof, truth=truth)
+    return result
+
+
+def offsets_for(rows, case, births, per_tile, gate, support):
+    return [support[row]["offset"] if i >= per_tile and admit and when - 1 >= gate and support[row]["supported"] else None
+            for i, (row, (_, _, admit), when) in enumerate(zip(rows, case["compact"]["issued"], births, strict=True))]
+
+
+def cohort_trials(profile, rows, raw, case, bank, staging, phase_by_charge, gate, support, intervals, decision, config,
+                  capture, tiles, outputs, families, cuts, width, cfg, schedule_cache, numerical_cache):
+    """Offer nested masks to the same guard, with shared coefficient state."""
+    extra_state = max(0, (3 + 3 * width) * 2 * outputs * 4 * 4 + 128 - cfg["certificate_state_bytes"])
+    results = []
+    ready = decision + width - 1
+    if ready > gate:
+        return [dict(config, policy="cohort", observer_ready=ready, status="observer_deadline")]
+    ordinary = phase_by_charge["0"]["wide+wide"]
+    offsets = offsets_for(rows, case, ordinary["births"], profile["per_tile"], gate, support)
+    if not any(k is not None for k in offsets):
+        return [dict(config, policy="cohort", observer_ready=ready, status="no_suffix")]
+    interval_with_state = [*intervals, (min(s for s, _, _ in intervals), ready, extra_state)]
+    quality_key = capture, tuple(offsets), width
+    if quality_key not in numerical_cache:
+        numerical_cache[quality_key] = {family: cohort_quality(tiles, rows, offsets, cfg["moments"], cfg["certificate_exponent"],
+                                                               family, outputs, cuts, width)
+                                        for family in families}
+    proofs = numerical_cache[quality_key]
+    for maximum, charge in product(range(width), map(int, phase_by_charge)):
+        levels = {source: dict(row, supported=row["supported"] and row["offset"] <= maximum)
+                  for source, row in support.items()}
+        candidate = dict(config, policy="cohort", observer_ready=ready, charge=charge, max_growth=maximum,
+                         certificate_state_bytes=cfg["certificate_state_bytes"] + extra_state)
+        wide = phase_by_charge[str(charge)]["wide+wide"]
+        key = ((gate, tuple(levels[row]["supported"] for row in rows)), charge)
+        if key not in schedule_cache:
+            schedule_cache[key] = switched_schedule(profile, case, rows, bank, staging, wide, charge, gate, levels)
+        candidate.update(fit(profile, rows, raw, wide, schedule_cache[key], gate,
+                             interval_with_state, cfg["capacity_bytes"]))
+        if candidate["status"] == "fit":
+            actual = tuple(i for i, off in enumerate(offsets) if off is not None and off <= maximum)
+            assert tuple(candidate["selected"]) == actual
+            candidate["metrics"] = {family: proof[maximum] for family, proof in proofs.items()}
+        results.append(candidate)
+    return results
+
+
+
 def replay(cfg):
     prior = json.loads((ROOT / cfg["source_protocol"]).read_text())
     old = read_archive(cfg["source_evidence"])
@@ -323,6 +435,7 @@ def replay(cfg):
     working = {}
     schedules = {}
     numerical_cache = {}
+    cohort_cache = {}
     for capture, (tiles, outputs) in cases.items():
         data = input_words(rows, tiles)
         trials = []
@@ -375,6 +488,12 @@ def replay(cfg):
                             }
                         trial["metrics"] = numerical_cache[numeric_key]
                     trials.append(trial)
+                if width > 1 and valid and traffic["fragment_write_port"] <= cfg["scratch_words_per_tick"]:
+                    trial_config = dict(cfg, moments=table)
+                    trials.extend(cohort_trials(profile, rows, raw, case, bank, staging, reference["calendar"]["im2col"],
+                                               gate, support, intervals, decision, config, capture, tiles, outputs,
+                                               [*branch["families"], *staging["extra_weights"]], receiver["readouts"],
+                                               width, trial_config, schedules, cohort_cache))
         working[capture] = trials
         print(capture, "trials", len(trials), "statuses", dict(Counter(row["status"] for row in trials)), flush=True)
     return dict(cases=working, source_views=len(groups), prior_decision=old["timing"]["ingress/1/1/0"]["decision"])
