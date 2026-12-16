@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "897bc2d4dd2da2d307cb9484f1305e87fb9450d0",
+  "source_tag": "snapshot/conv-late-side-input-20261216",
+  "run": 49716039716,
+  "job": 153147877975,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-late-side-input.yml",
+      "bytes": 2680,
+      "sha256": "9f0719b78a4711c47f53ed7643abbbd5bb280c67d8edf15c7ef9d989217a73de"
+    },
+    {
+      "path": "data/conv-late-side-input-20261216/protocol.json",
+      "bytes": 1372,
+      "sha256": "58ed597828dc65c1bc900c331cf0fc664fc43d4583774bc52b3147ccd884a491"
+    },
+    {
+      "path": "data/conv-composed-service-20261216/protocol.json",
+      "bytes": 972,
+      "sha256": "2d4d5ee36f0ca1745b1cc30ed05c66e3c952a40cc9b34338c4e257957d0d181f"
+    },
+    {
+      "path": "scripts/conv_late_side_input.py",
+      "bytes": 6919,
+      "sha256": "a9408ac4971fe454e803cc427d02e1b1706d2b91fda5fe8879f8886710b36f05"
+    },
+    {
+      "path": "scripts/audit_conv_late_side_input.py",
+      "bytes": 9792,
+      "sha256": "b54627bc566820feabd32f611f3dd89d84ef29f00932186f95abd6700ad0c31c"
+    },
+    {
+      "path": "scripts/conv_composed_service.py",
+      "bytes": 7541,
+      "sha256": "5de8d721effd552c5ee1e1620af16f3aa6ecec5219c98601de9cdf1d6b1f45ff"
+    },
+    {
+      "path": "scripts/audit_conv_composed_service.py",
+      "bytes": 10426,
+      "sha256": "4bf90c77da8c6f96cad55ffadbff076e1ec4f3fa560348071a50c0b2b93279eb"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5573,
+      "sha256": "04b23d45122b6220df749a51c3a62e3da5822d2fbba3d785f4b3a449ebcbd1a1"
+    },
+    {
+      "path": "scripts/audit_conv_bank_deadlines.py",
+      "bytes": 7763,
+      "sha256": "7968805b1d5a047fbe4013ebaeba5b3388de7ea55db65bef3005030196736f2a"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-receiver-choice/evidence.zip",
+      "bytes": 15302,
+      "sha256": "0d2a6b6924dfbf8a65556a7c757e3b8d58ac2dd4f5de6af136fd68a1b8b64619"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-composed-service/evidence.zip",
+      "bytes": 93010,
+      "sha256": "be6a6b371fd80fc8f0d3c7052e18f16f225e34884efe5e6016f3f685b5e480d2"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 142422,
+      "sha256": "defeb77299113a0286453e0eaa801bb45e74b816599e61aebbc3223f18a689d0",
+      "archive": "evidence.zip"
+    },
+    {
+      "bytes": 240881,
+      "sha256": "04e8d0c5c2ec9f7b3239c0c35e02b97961c82ecab3cf5571aa96b54b25d2db8c",
+      "archive": "hosted.log"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "schedules.json.gz"
+  ],
+  "audit": {
+    "settings": 192,
+    "checked_plans": 34560,
+    "enumerated_orders": 48192,
+    "rejected_corruptions": 3,
+    "witnesses": {
+      "both_branches_improve": {
+        "condition": [
+          6,
+          64,
+          "channel",
+          "1p",
+          128,
+          2,
+          4,
+          2
+        ],
+        "wait": 64,
+        "label": 116,
+        "max_discarded": 32,
+        "operand_cap": 16384,
+        "wait_finish": [
+          328,
+          348
+        ],
+        "oracle": [
+          308,
+          316
+        ],
+        "finishes": [
+          308,
+          316
+        ],
+        "discarded": [
+          32,
+          20
+        ],
+        "prefix": [
+          1,
+          1
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "prepare_end": 104,
+        "bytes": 9216
+      }
+    }
+  }
+}
