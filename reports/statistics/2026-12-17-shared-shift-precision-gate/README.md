@@ -88,6 +88,15 @@ each BF16 issue. The INT4 payload is 128 bytes before such
 interface padding. Final hardware timing, port contention,
 source conversion and energy need architectural measurement.
 
+The original two-interval replay still uses the candidate
+moment interval to tighten its accumulation-roundoff allowance.
+Its two-vector calendar counts the inputs to the receiving
+interval test. A strictly two-moment implementation also derives
+that rounding allowance from the wide and displacement intervals.
+The [selective replay](../2026-12-17-shared-shift-selective-refinement)
+executes and separately audits this stricter path before the
+suffix products.
+
 ## What survives both tests
 
 The relative budget is a fraction of the largest absolute wide
