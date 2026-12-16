@@ -1,0 +1,63 @@
+name: Archived GRN row release verification
+run-name: Archived GRN row release at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/archived-grn-row-release-*
+
+permissions:
+    contents: read
+
+jobs:
+    archived-grn-row-release:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/archived-grn-row-release.yml
+                      /data/archived-grn-row-release-20261216/protocol.json
+                      /data/archived-grn-fc2-credit-20261216/protocol.json
+                      /scripts/archived_grn_row_release.py
+                      /data/archived-grn-periodic-service-20261216/protocol.json
+                      /scripts/archived_grn_periodic_service.py
+                      /scripts/audit_archived_grn_periodic_service.py
+                      /reports/statistics/2026-12-16-archived-grn-periodic-service/evidence.zip
+                      /data/archived-grn-observer-service-20261216/protocol.json
+                      /scripts/archived_grn_observer_service.py
+                      /scripts/audit_archived_grn_observer_service.py
+                      /scripts/archived_grn_selective_directions.py
+                      /reports/statistics/2026-12-16-archived-grn-selective-directions/evidence.zip
+                      /scripts/audit_archived_grn_row_release.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-16-archived-grn-fc2-credit/evidence.zip
+                      /reports/statistics/2026-12-16-archived-grn-spectral-credit/evidence.zip
+                      /reports/statistics/2026-12-16-archived-grn-directional-credit/evidence.zip
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Compare cohort and row result release under the same byte budget
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/archived_grn_row_release.py --output results/archived-grn-row-release
+            - name: Audit individual row leases and the induced periodic rate
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_archived_grn_row_release.py --directory results/archived-grn-row-release
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/archived-grn-row-release.yml data/archived-grn-row-release-20261216/protocol.json scripts/{archived_grn_row_release,audit_archived_grn_row_release,research_log_capsule}.py
+                  if [[ -d results/archived-grn-row-release ]]; then
+                      python scripts/research_log_capsule.py results/archived-grn-row-release
+                  fi
