@@ -79,5 +79,25 @@
     "activation_capacities": [
         32768,
         65536
-    ]
+    ],
+    "prefix_packets": [
+        0,
+        9,
+        15,
+        21
+    ],
+    "prefix_export_ticks": [
+        2,
+        6
+    ],
+    "prefix_masks": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        12
+    ],
+    "prefix_update_rate": 1024,
+    "source_group_units": 8
 }
