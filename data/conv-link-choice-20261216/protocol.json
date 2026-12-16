@@ -1,0 +1,11 @@
+{
+    "shared_calendars": ["FR", "FFR", "FRR", "FFFFR"],
+    "input_classes": {
+        "global": [],
+        "hardware": ["hardware"],
+        "path": ["path"],
+        "path_and_hardware": ["path", "hardware"]
+    },
+    "validation": "leave one archived cohort and filter family out",
+    "compile_objective": "minimize maximum steady slowdown, then sum, then calendar menu order"
+}
