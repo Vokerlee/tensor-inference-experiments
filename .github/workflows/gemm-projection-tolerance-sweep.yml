@@ -1,0 +1,142 @@
+name: GEMM projection tolerance sweep verification
+run-name: GEMM projection tolerance sweep at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/gemm-projection-tolerance-sweep-*
+
+permissions:
+    contents: read
+
+jobs:
+    gemm-projection-tolerance-sweep:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/gemm-projection-tolerance-sweep.yml
+                      /data/gemm-projection-tolerance-sweep-20261216/protocol.json
+                      /scripts/gemm_projection_tolerance_sweep.py
+                      /scripts/audit_gemm_projection_tolerance_sweep.py
+                      /reports/statistics/2026-12-16-gemm-heterogeneous-receiver/evidence.zip
+                      /data/gemm-heterogeneous-receiver-20261216/protocol.json
+                      /scripts/gemm_heterogeneous_receiver.py
+                      /scripts/audit_gemm_heterogeneous_receiver.py
+                      /data/gemm-dual-receiver-20261216/protocol.json
+                      /scripts/gemm_dual_receiver_program.py
+                      /scripts/gemm_dual_receiver.py
+                      /scripts/audit_gemm_dual_receiver.py
+                      /data/gemm-rms-observation-order-20261216/protocol.json
+                      /scripts/gemm_rms_observation_order.py
+                      /scripts/audit_gemm_rms_observation_order.py
+                      /data/gemm-rms-wide-observation-20261216/protocol.json
+                      /scripts/gemm_rms_wide_observation.py
+                      /scripts/audit_gemm_rms_wide_observation.py
+                      /data/gemm-rms-periodic-20261216/protocol.json
+                      /scripts/gemm_rms_periodic_program.py
+                      /scripts/gemm_rms_periodic.py
+                      /scripts/audit_gemm_rms_periodic.py
+                      /data/conv-vector-join-20261216/protocol.json
+                      /data/conv-pooled-error-service-20261216/protocol.json
+                      /data/conv-budgeted-issues-20261216/protocol.json
+                      /data/conv-cohort-service-20261216/protocol.json
+                      /data/conv-timed-format-service-20261216/protocol.json
+                      /scripts/conv_format_lifetimes.py
+                      /scripts/conv_observed_error_scale.py
+                      /scripts/audit_conv_release_overhead_budgets.py
+                      /data/conv-shared-spatial-residual-20261216/protocol.json
+                      /data/conv-relu-box-limit-20261216/protocol.json
+                      /data/conv-joint-relu-20261216/protocol.json
+                      /scripts/conv_result_release_granularity.py
+                      /scripts/audit_conv_result_release_granularity.py
+                      /scripts/conv_timed_format_service.py
+                      /scripts/conv_joint_mask_residence.py
+                      /scripts/conv_independent_window_optimum.py
+                      /scripts/conv_shared_source_decisions.py
+                      /scripts/conv_shared_spatial_residual.py
+                      /scripts/conv_relu_box_limit.py
+                      /scripts/conv_joint_relu.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/conv_cohort_service.py
+                      /scripts/audit_conv_cohort_service.py
+                      /scripts/conv_observed_scale_service.py
+                      /scripts/conv_vector_join.py
+                      /scripts/audit_conv_observed_scale_service.py
+                      /scripts/audit_conv_vector_join.py
+                      /scripts/research_log_capsule.py
+                      /data/conv-shared-join-20261216/protocol.json
+                      /scripts/conv_shared_join.py
+                      /scripts/audit_conv_shared_join.py
+                      /scripts/audit_conv_shared_spatial_residual.py
+                      /scripts/audit_conv_budgeted_issues.py
+                      /scripts/audit_conv_lattice_promotion.py
+                      /scripts/audit_bf16_common_lattice.py
+                      /scripts/audit_conv_joint_relu.py
+                      /data/conv-relu-information-20261216/protocol.json
+                      /scripts/conv_relu_information.py
+                      /scripts/audit_conv_relu_information.py
+                      /data/conv-selective-refinement-20261216/protocol.json
+                      /scripts/conv_selective_refinement.py
+                      /scripts/audit_conv_selective_refinement.py
+                      /data/conv-preview-service-20261216/protocol.json
+                      /scripts/conv_preview_service.py
+                      /scripts/audit_conv_preview_service.py
+                      /data/streamed-receiver-admission-20261216/protocol.json
+                      /scripts/streamed_receiver_admission.py
+                      /scripts/audit_streamed_receiver_admission.py
+                      /data/wide-suffix-transfer-20261216/protocol.json
+                      /scripts/wide_suffix_transfer.py
+                      /scripts/audit_wide_suffix_transfer.py
+                      /data/streamed-rms-receiver-20261216/protocol.json
+                      /scripts/streamed_rms_receiver.py
+                      /scripts/audit_streamed_rms_receiver.py
+                      /data/conv-credit-cycle-bound-20261216/protocol.json
+                      /data/conv-arbitrated-link-20261216/protocol.json
+                      /data/conv-supported-release-service-20261216/protocol.json
+                      /scripts/conv_link_event_program.py
+                      /scripts/conv_credit_cycle_bound.py
+                      /data/conv-lend-period-witness-20261216/protocol.json
+                      /scripts/conv_lend_period_witness.py
+                      /scripts/audit_conv_lend_period_witness.py
+                      /scripts/conv_lend_link_slots.py
+                      /scripts/conv_credit_deletion.py
+                      /scripts/audit_conv_credit_deletion.py
+                      /scripts/conv_supported_release_service.py
+                      /scripts/conv_periodic_cohort_service.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Sweep projection thresholds for 1 result frames
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/gemm_projection_tolerance_sweep.py --frames 1 --output results/gemm-projection-tolerance-sweep
+            - name: Sweep projection thresholds for 2 result frames
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/gemm_projection_tolerance_sweep.py --frames 2 --output results/gemm-projection-tolerance-sweep
+            - name: Verify all tolerance cuts and newly attained schedules
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_gemm_projection_tolerance_sweep.py --directory results/gemm-projection-tolerance-sweep
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/gemm-projection-tolerance-sweep.yml data/gemm-projection-tolerance-sweep-20261216/protocol.json scripts/{gemm_dual_receiver_program,gemm_projection_tolerance_sweep,audit_gemm_projection_tolerance_sweep,research_log_capsule}.py
+                  if [[ -d results/gemm-projection-tolerance-sweep ]]; then
+                      python scripts/research_log_capsule.py results/gemm-projection-tolerance-sweep
+                  fi
