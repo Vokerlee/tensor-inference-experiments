@@ -1,0 +1,16 @@
+{
+    "numeric_protocol": "data/compact-variance-observer-20261216/protocol.json",
+    "activation_bits": 8,
+    "tolerance_denominator": 64,
+    "residual_fraction_bits": 8,
+    "weight_variance_bits": 16,
+    "cohort_tiles": 4,
+    "argument_budgets": [1536, 3072, 6144],
+    "result_budget": 20480,
+    "observer_delays": [0, 2, 8],
+    "issue_service": [1, 2, 4],
+    "metadata_contracts": ["warm", "independent", "shared"],
+    "metadata_bytes": [32, 1024],
+    "descriptor_cache_entries": [2, 8, 16],
+    "scope": "Native-order causal compact observer on matched im2col and Winograd tiles. Model 512-byte wide and 256-byte narrow packets, explicit raw and speculative ownership, independent or shared metadata ingress, external Winograd inverse, and finite result space. Reference amplitudes are downstream contracts. No claim of physical timing, energy, or the numerical behavior of 128 active outputs."
+}
