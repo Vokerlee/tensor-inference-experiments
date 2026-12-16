@@ -1,0 +1,103 @@
+name: Ingress mass metadata verification
+run-name: Ingress mass metadata at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/conv-ingress-mass-*
+
+permissions:
+    contents: read
+
+jobs:
+    conv-ingress-mass:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/conv-ingress-mass.yml
+                      /data/conv-receiver-energy-20261216/protocol.json
+                      /data/conv-budgeted-issues-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-budgeted-issues/evidence.zip
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/audit_conv_budgeted_issues.py
+                      /scripts/conv_receiver_energy.py
+                      /scripts/audit_conv_receiver_energy.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/audit_conv_lattice_promotion.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/audit_bf16_common_lattice.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz
+                      /data/conv-causal-omission-20261216/protocol.json
+                      /scripts/conv_causal_omission.py
+                      /scripts/audit_conv_causal_omission.py
+                      /data/conv-ingress-mass-20261216/protocol.json
+                      /scripts/conv_ingress_mass.py
+                      /scripts/audit_conv_ingress_mass.py
+                      /reports/statistics/2026-12-16-attention-common-path-guard/evidence.zip
+                      /data/attention-packet-selection-20261216/protocol.json
+                      /scripts/attention_packet_operands.py
+                      /scripts/attention_native_coalescing.py
+                      /scripts/audit_attention_native_coalescing.py
+                      /reports/statistics/2026-12-16-attention-selective-precision/evidence.zip
+                      /scripts/attention_selective_precision.py
+                      /scripts/audit_attention_selective_precision.py
+                      /scripts/attention_pivot_rounding.py
+                      /data/attention-value-certificate-20261216/protocol.json
+                      /scripts/attention_value_certificate.py
+                      /scripts/audit_attention_value_certificate.py
+                      /scripts/attention_packet_selection.py
+                      /scripts/audit_attention_packet_selection.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
+                      /reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-256.npz
+                      /reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-512.npz
+                      /scripts/audit_conv_packet_coalescing.py
+                      /scripts/conv_packet_coalescing.py
+                      /scripts/learned_column_observer_inputs.py
+                      /data/attention-joint-packets-20261216/protocol.json
+                      /data/attention-shared-staging-20261216/protocol.json
+                      /scripts/attention_joint_packets.py
+                      /scripts/audit_attention_joint_packets.py
+                      /scripts/attention_shared_staging.py
+                      /scripts/audit_attention_shared_staging.py
+                      /reports/statistics/2026-12-16-attention-shared-staging/evidence.zip
+                      /reports/statistics/2026-12-16-attention-packet-selection/evidence.zip
+                      /data/attention-common-path-guard-20261216/protocol.json
+                      /scripts/attention_common_path_guard.py
+                      /scripts/audit_attention_common_path_guard.py
+                      /reports/statistics/2026-12-16-attention-joint-packets/evidence.zip
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Model streamed metadata and dispatch
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/conv_ingress_mass.py --output results/conv-ingress-mass
+            - name: Audit rebasing, service and receiver obligations
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_conv_ingress_mass.py --directory results/conv-ingress-mass
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/conv-ingress-mass.yml data/conv-ingress-mass-20261216/protocol.json scripts/{conv_ingress_mass,audit_conv_ingress_mass,research_log_capsule}.py
+                  if [[ -d results/conv-ingress-mass ]]; then
+                      python scripts/research_log_capsule.py results/conv-ingress-mass
+                  fi
