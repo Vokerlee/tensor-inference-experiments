@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "bb29a7997d484da27531d3739e14abe6fc89a0fd",
+  "source_tag": "snapshot/decoder-channel-readiness-audit-20261216",
+  "run": 49705212642,
+  "job": 153112052424,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/decoder-channel-readiness.yml",
+      "bytes": 2762,
+      "sha256": "c01f146102755ca3d8f9f36502ce4188b0d107f2ee4b8c2cc128d7b5a8925e09"
+    },
+    {
+      "path": "data/decoder-channel-readiness-20261216/protocol.json",
+      "bytes": 1242,
+      "sha256": "f4c0a67444498d7985684e6ff5d1c6bd9eb8dbf42d51e0880d9392e4dba19d5c"
+    },
+    {
+      "path": "scripts/decoder_channel_readiness.py",
+      "bytes": 8818,
+      "sha256": "2af53f2c089a8876f90603646f4666a5387b7c30129278e7fd61c9079ff6142f"
+    },
+    {
+      "path": "scripts/audit_decoder_channel_readiness.py",
+      "bytes": 5069,
+      "sha256": "f84cdc77183d1c7683b78a63b3f612b40df8bca781b1842517057e64c7613f92"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-decoder-source-consumers/ltx-source-consumers-options-20261201.json.gz",
+      "bytes": 40557,
+      "sha256": "59572f52fd6c61eb565e294c6465ef028831dd5d4cd04753be76f57ec0cdb5ba"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-decoder-source-consumers/sana-source-consumers-options-20261201.json.gz",
+      "bytes": 32579,
+      "sha256": "aaa93d166d446444a9c99562efc5ca33091d30b4772f173e1d3e1a3b7e5f93ba"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-decoder-source-consumers/sdxl-source-consumers-options-20261201.json.gz",
+      "bytes": 9753,
+      "sha256": "8a638ce524edf288c1494230688097bbae12d2c68c1d58c3bc14afa265491cd6"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-decoder-source-consumers/wan22-source-consumers-options-20261201.json.gz",
+      "bytes": 59832,
+      "sha256": "d149db0b91f47b4ca041d3c86e616e0cc85b64b071784974b883851600f8a0cd"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 8062,
+      "sha256": "36a7703de389c56cc583d2aa04365c30be1ecac3c82e1e8d19b0d115b3c53349"
+    },
+    {
+      "archive": "hosted.log",
+      "bytes": 58503,
+      "sha256": "ef798345d08e921f3c51a2077aefeb09e67d8caaad09ba4ad858605620940927"
+    },
+    {
+      "archive": "first.log",
+      "bytes": 51112,
+      "sha256": "db8dfc1bd44a961963bdab0ce1b708c183ebc6ae7b8dbe94f27326d86e684d35"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "cases.jsonl",
+    "protocol.txt"
+  ],
+  "preliminary": {
+    "run": 49705080852,
+    "source_commit": "3270a8bee6136ea7a74820c14ecc8d028e5da706",
+    "source_tag": "snapshot/decoder-channel-readiness-20261216",
+    "status": "failed batch-one MAC accounting assertion"
+  },
+  "audit": {
+    "cases": 202,
+    "anchors": [
+      "LTX RMS path",
+      "SDXL GroupNorm",
+      "Wan norm division"
+    ]
+  }
+}
