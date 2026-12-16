@@ -1,0 +1,30 @@
+{
+    "wan_protocol": "data/learned-wan-receiver-admission-20261217/protocol.json",
+    "wan_evidence": "reports/statistics/2026-12-17-learned-wan-receiver-admission/evidence.zip",
+    "case_grid": "65536/32/dyadic/0/2/0",
+    "group": 32,
+    "ranks": [
+        0,
+        1,
+        2,
+        4,
+        8
+    ],
+    "static_layouts": [
+        "shared",
+        "per-block"
+    ],
+    "directions_per_tick": [
+        8,
+        32,
+        128
+    ],
+    "receiver_terms_per_tick": [
+        4096,
+        16384
+    ],
+    "source_summary_bytes": 64,
+    "activation_capacity": 65536,
+    "scope": "Matched learned Wan W8 temporal pairs. Compare deterministic signed projections and their unobserved residual bounds at fixed masks, then price source reuse, observation service and receiver update service.",
+    "direction_scalar_bytes": 8
+}
