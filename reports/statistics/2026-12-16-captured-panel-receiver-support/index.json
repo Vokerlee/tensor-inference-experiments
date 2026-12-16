@@ -1,0 +1,337 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "497ca7d2d80b093e8a9f7b4e2ef3326e9acdbb74",
+  "source_tag": "snapshot/captured-panel-receiver-support-20261216",
+  "run": 49681602230,
+  "job": 153032101394,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": "data/captured-panel-receiver-support-20261216/protocol.json",
+      "bytes": 2553,
+      "sha256": "f213e2369e25d1f4fd41189fad3f8eada9639a7364f261285c9071f899a4bc55"
+    },
+    {
+      "path": "scripts/captured_panel_receiver_support.py",
+      "bytes": 8091,
+      "sha256": "8213f3a2bd44ef9e68f2bb0847286d0d7a18e87f282460c21db46beb8e901c1c"
+    },
+    {
+      "path": "scripts/audit_captured_panel_receiver_support.py",
+      "bytes": 11715,
+      "sha256": "86eaae389d5135239f26ab7c04df5ea3976f01663a63905512e0b63301cffcc7"
+    },
+    {
+      "path": ".github/workflows/captured-panel-receiver-support.yml",
+      "bytes": 4242,
+      "sha256": "25adbe8dd0d08c12426132a3d23134b61585da1c7f6bf92268dd3ea63bce2374"
+    },
+    {
+      "path": "scripts/captured_operator_receiver_cut.py",
+      "bytes": 6280,
+      "sha256": "8a2c7e02119ee3fa871da5eba37ea4c29821a461dbaf3323ed8228052175e1e7"
+    },
+    {
+      "path": "scripts/audit_captured_operator_receiver_cut.py",
+      "bytes": 10708,
+      "sha256": "bc6afa7d5b4a7067488ace2c0159df087768c53c86258cf6b5280f5ed9bbe892"
+    },
+    {
+      "path": "scripts/captured_scale_receiver_frontier.py",
+      "bytes": 7560,
+      "sha256": "40c84cbca16e3b67d10ee1dbc4e726c5c373eb4095cb627350a4bd3faaefe1f6"
+    },
+    {
+      "path": "scripts/audit_captured_scale_receiver_frontier.py",
+      "bytes": 9756,
+      "sha256": "bcc3f8f8234967edd3a13527364af4866710a750fd493b9a4d4dfc89fbf1005c"
+    },
+    {
+      "path": "scripts/probe_partial_gram_contrast.py",
+      "bytes": 11342,
+      "sha256": "7a4f9420ecafc0a86d92b8e4935de99e5b582ac6d156e35b076910a70527500e"
+    },
+    {
+      "path": "scripts/audit_partial_gram_contrast.py",
+      "bytes": 14512,
+      "sha256": "a9391f0a209404494a29c6fd44af5d67255d9c283d03abf317d04b59d2cc60f7"
+    },
+    {
+      "path": "scripts/partial_gram_contrast.py",
+      "bytes": 7603,
+      "sha256": "121864f447f1a96594825a41fe69e41f7537306301793c3d0100c62691964a72"
+    },
+    {
+      "path": "scripts/normalization_scale_certificates.py",
+      "bytes": 3193,
+      "sha256": "7219982493dfc8cfa0fd7f3f9ca888901ce7da840b9394c04b721086c0d03e42"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fine8-sources-000.npz",
+      "bytes": 4538816,
+      "sha256": "2db144367f8151c39aa9f716c53da3dfc0f10b1a3dcbde9d5f3f8bfcf1467238"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/report.json.gz",
+      "bytes": 1218056,
+      "sha256": "9ce61626f288c1b4d067b644b2023e9b1c691eb53a586c5db91dc8309e2dfe90"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-captured-scale-receiver-frontier/evidence.zip",
+      "bytes": 65943,
+      "sha256": "59eae36f4ed531d8a9530a300d1e93f2d4f9ce29a3d3d6545dd0d2f838669876"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-captured-operator-receiver-cut/evidence.zip",
+      "bytes": 32778,
+      "sha256": "677ded86ac0349c2152737e3404badefddcfa30cf33d5eb51c34a1f8446b17f8"
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence.zip",
+      "bytes": 593990,
+      "sha256": "bf577d3d213cc74af73ffc44031dd33133069943536faa22146484380b360123",
+      "archive": "evidence.zip"
+    },
+    {
+      "path": "hosted.log",
+      "bytes": 863782,
+      "sha256": "76c6fefd3bbef4b97d165c3dcd8f7ec74cc7667730696b3fda13dc973b65f95e",
+      "archive": "hosted.log"
+    }
+  ],
+  "members": [
+    {
+      "path": "audit.json",
+      "bytes": 4512,
+      "sha256": "0faeab4df5a3a17bbd6780571bffb1433a35a001bb5b0d0fb3e4e49c6930e25c"
+    },
+    {
+      "path": "cases.jsonl",
+      "bytes": 4951205,
+      "sha256": "1d5f3a0e71ec6188c5fcad1fafb250bd07416d82c2e363dc44d92fb47d082bf9"
+    }
+  ],
+  "audit": {
+    "status": "complete",
+    "source": "497ca7d2d80b093e8a9f7b4e2ef3326e9acdbb74",
+    "protocol_sha256": "f213e2369e25d1f4fd41189fad3f8eada9639a7364f261285c9071f899a4bc55",
+    "cases": 96,
+    "summary": [
+      {
+        "panel_size": 128,
+        "metric": "diagonal",
+        "cosine": "143/145",
+        "cases": 96,
+        "actual": 26,
+        "clamp": 22,
+        "support_accept": 0,
+        "separate_accept": 0,
+        "obstruction": 22
+      },
+      {
+        "panel_size": 128,
+        "metric": "diagonal",
+        "cosine": "399/401",
+        "cases": 96,
+        "actual": 2,
+        "clamp": 22,
+        "support_accept": 0,
+        "separate_accept": 0,
+        "obstruction": 22
+      },
+      {
+        "panel_size": 128,
+        "metric": "diagonal",
+        "cosine": "4/5",
+        "cases": 96,
+        "actual": 96,
+        "clamp": 22,
+        "support_accept": 0,
+        "separate_accept": 0,
+        "obstruction": 22
+      },
+      {
+        "panel_size": 128,
+        "metric": "diagonal",
+        "cosine": "63/65",
+        "cases": 96,
+        "actual": 60,
+        "clamp": 22,
+        "support_accept": 0,
+        "separate_accept": 0,
+        "obstruction": 22
+      },
+      {
+        "panel_size": 128,
+        "metric": "scalar",
+        "cosine": "143/145",
+        "cases": 96,
+        "actual": 26,
+        "clamp": 11,
+        "support_accept": 0,
+        "separate_accept": 0,
+        "obstruction": 11
+      },
+      {
+        "panel_size": 128,
+        "metric": "scalar",
+        "cosine": "399/401",
+        "cases": 96,
+        "actual": 2,
+        "clamp": 11,
+        "support_accept": 0,
+        "separate_accept": 0,
+        "obstruction": 11
+      },
+      {
+        "panel_size": 128,
+        "metric": "scalar",
+        "cosine": "4/5",
+        "cases": 96,
+        "actual": 96,
+        "clamp": 11,
+        "support_accept": 0,
+        "separate_accept": 0,
+        "obstruction": 11
+      },
+      {
+        "panel_size": 128,
+        "metric": "scalar",
+        "cosine": "63/65",
+        "cases": 96,
+        "actual": 60,
+        "clamp": 11,
+        "support_accept": 0,
+        "separate_accept": 0,
+        "obstruction": 11
+      },
+      {
+        "panel_size": 256,
+        "metric": "diagonal",
+        "cosine": "143/145",
+        "cases": 96,
+        "actual": 26,
+        "clamp": 16,
+        "support_accept": 0,
+        "separate_accept": 0,
+        "obstruction": 16
+      },
+      {
+        "panel_size": 256,
+        "metric": "diagonal",
+        "cosine": "399/401",
+        "cases": 96,
+        "actual": 2,
+        "clamp": 16,
+        "support_accept": 0,
+        "separate_accept": 0,
+        "obstruction": 16
+      },
+      {
+        "panel_size": 256,
+        "metric": "diagonal",
+        "cosine": "4/5",
+        "cases": 96,
+        "actual": 96,
+        "clamp": 16,
+        "support_accept": 0,
+        "separate_accept": 0,
+        "obstruction": 16
+      },
+      {
+        "panel_size": 256,
+        "metric": "diagonal",
+        "cosine": "63/65",
+        "cases": 96,
+        "actual": 60,
+        "clamp": 16,
+        "support_accept": 0,
+        "separate_accept": 0,
+        "obstruction": 16
+      },
+      {
+        "panel_size": 256,
+        "metric": "scalar",
+        "cosine": "143/145",
+        "cases": 96,
+        "actual": 26,
+        "clamp": 11,
+        "support_accept": 0,
+        "separate_accept": 0,
+        "obstruction": 11
+      },
+      {
+        "panel_size": 256,
+        "metric": "scalar",
+        "cosine": "399/401",
+        "cases": 96,
+        "actual": 2,
+        "clamp": 11,
+        "support_accept": 0,
+        "separate_accept": 0,
+        "obstruction": 11
+      },
+      {
+        "panel_size": 256,
+        "metric": "scalar",
+        "cosine": "4/5",
+        "cases": 96,
+        "actual": 96,
+        "clamp": 11,
+        "support_accept": 0,
+        "separate_accept": 0,
+        "obstruction": 11
+      },
+      {
+        "panel_size": 256,
+        "metric": "scalar",
+        "cosine": "63/65",
+        "cases": 96,
+        "actual": 60,
+        "clamp": 11,
+        "support_accept": 0,
+        "separate_accept": 0,
+        "obstruction": 11
+      }
+    ],
+    "ledger": [
+      {
+        "panel_size": 128,
+        "panels": 3,
+        "bytes_per_output_row": 1536,
+        "additional_bytes_vs_merged": 1024
+      },
+      {
+        "panel_size": 256,
+        "panels": 2,
+        "bytes_per_output_row": 1024,
+        "additional_bytes_vs_merged": 512
+      }
+    ],
+    "strict_witness": {
+      "separate_cosine2": "16/25",
+      "merged_compatible_cosine2": "7/17",
+      "merged_tangent_norm2": "119/1024"
+    },
+    "rejected_controls": [
+      "skip a physical panel contribution",
+      "omit a cone support radius",
+      "advertise an adverse witness when the audited witness does not violate",
+      "admit a probe rejected by its verified receiving label"
+    ]
+  }
+}
