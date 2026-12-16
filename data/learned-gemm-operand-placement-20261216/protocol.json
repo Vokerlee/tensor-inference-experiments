@@ -1,0 +1,31 @@
+{
+    "certificate_archive": "reports/statistics/2026-12-16-block-energy-dual/evidence.zip",
+    "certificate_sha256": "75c068b603752da346493644a307bf272f7c69bbb59b76c872127a9639d7c9c3",
+    "tolerance_denominator": 64,
+    "cohort_start": {"low": 0, "middle": 22, "high": 44},
+    "raw_slots": [1, 2],
+    "prepared_slots": 2,
+    "prepared_ports": [128, 512],
+    "observer_ticks": [8, 24, 96],
+    "service": {
+        "raw_port": 512,
+        "matrix": 4,
+        "cast": 4,
+        "cast_slots": 2,
+        "lhs_slots": 2,
+        "partial_slots": 2,
+        "partial_return": 2,
+        "accumulate": 1,
+        "rms": 4,
+        "normalize": 2,
+        "receiver_slots": 2
+    },
+    "replay": {
+        "tile_count": 68,
+        "tiles_per_input_pattern": 4,
+        "max_patterns_per_witness": 8,
+        "tail_guards_tiles": [8, 4, 12, 16, 0],
+        "calendars": ["FR", "FFFFR"],
+        "token_ticks": 2
+    }
+}
