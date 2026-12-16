@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "554e33ed23b4e79c5d6606ffa7ef8f30b6ec653a",
+  "source_tag": "snapshot/ltx-release-frontier-v2-20261216",
+  "run": 49742400512,
+  "job": 153233933231,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/ltx-release-frontier.yml",
+      "bytes": 2554,
+      "sha256": "507c7f01af5b09e2b5eac602237842059a62aed731d168068768369e1b8246ee"
+    },
+    {
+      "path": "data/ltx-release-frontier-20261216/protocol.json",
+      "bytes": 990,
+      "sha256": "858b879e16841bc43f44618a4cd3905fc6067a405895aeaae1020c484e2d97c4"
+    },
+    {
+      "path": "data/ltx-late-vector-admission-20261216/protocol.json",
+      "bytes": 1360,
+      "sha256": "30092d678a5c6e0e91decf94394615e06aeead62dd2c8721de1f9404cb45ac3b"
+    },
+    {
+      "path": "data/ltx-silu-retention-20261216/protocol.json",
+      "bytes": 2177,
+      "sha256": "ca0b9093d4d36a96f2705debb39e7ce1bc08d96123743ba8ea736ecc09a9e325"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-ltx-silu-retention/evidence.zip",
+      "bytes": 125032,
+      "sha256": "cbfce928df81b0a1b028bb385167ee57f865486f6e17369c5b7bae9b9d7418ca"
+    },
+    {
+      "path": "scripts/ltx_late_vector_admission.py",
+      "bytes": 4592,
+      "sha256": "7e5f07807960c8020c77c6fbd07970a562f867711c5483ca4600ca7d4c4d5b83"
+    },
+    {
+      "path": "scripts/ltx_ordered_completion_credit.py",
+      "bytes": 5110,
+      "sha256": "ad7d1ea08ca095cbbe87dd5a104591eef0366b3b1f99c7cd4899b324fed49ff9"
+    },
+    {
+      "path": "scripts/ltx_release_frontier.py",
+      "bytes": 8326,
+      "sha256": "e0e72448390c69fb6799626c2f7ea63f96b09f195861ec43ca668ecbdc6635c7"
+    },
+    {
+      "path": "scripts/audit_ltx_release_frontier.py",
+      "bytes": 10641,
+      "sha256": "9f3ba37c2f2f6849a378bd7c7f85bbfb1a208545b8cc3d85a0f270b434072c9b"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 14854,
+      "sha256": "360641dd302690955c44003564b61ec63c94afb8e1a6ea0a1e9cd238ae035d42"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 22364,
+      "sha256": "f10c71d327e852a301018fea3fd49735234e7a945b8d3383ec582a95eff1e4e8",
+      "payload_sha256": "cb21b050fed7f2db06c84a7783816c1f0cbe414270ddf87fa19c5f875d677cb1",
+      "payload_bytes": 67452
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
