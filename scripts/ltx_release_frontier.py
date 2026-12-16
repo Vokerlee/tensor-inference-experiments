@@ -37,13 +37,13 @@ class Trace:
 @dataclass(frozen=True)
 class Label:
     clock: int
-    releases: tuple
+    last_release: int
     issues: tuple
 
 
 def dominates(first, second):
-    return first.clock <= second.clock and all(
-        a <= max(second.clock, b) for a, b in zip(first.releases, second.releases, strict=True))
+    return (first.clock <= second.clock and
+            first.last_release <= max(second.clock, second.last_release))
 
 
 class Service:
@@ -58,9 +58,20 @@ class Service:
             tuple(WIDE if size else 0 for size in row) for row in trace.sizes]
         self.remaining = [tuple(sum(row[p:]) for p in range(len(row)+1)) for row in ceilings]
         self.guards = {}
+        self.prefix_lengths = {}
+        self.vector_work = tuple(sum(trace.vector[:i]) for i in range(len(self.complete)+1))
 
-    def first_live(self, releases, clock):
-        return sum(finish <= clock for finish in releases)
+    def produced_prefix(self, counts):
+        if counts not in self.prefix_lengths:
+            self.prefix_lengths[counts] = next(
+                (i for i, count in enumerate(counts) if count < self.complete[i]), len(counts))
+        return self.prefix_lengths[counts]
+
+    def future_releases(self, counts, label):
+        prefix = self.produced_prefix(counts)
+        total = self.vector_work[prefix]
+        return tuple(max(label.clock, label.last_release-total+self.vector_work[i+1])
+                     for i in range(prefix))
 
     def commit_allowed(self, counts, row, first_live):
         key = counts, row, first_live
@@ -81,8 +92,9 @@ class Service:
     def request(self, counts, label, row):
         position = counts[row]
         earliest = max(label.clock, self.trace.arrivals[row][position])
-        for start in (earliest, *(time for time in label.releases if time > earliest)):
-            if self.commit_allowed(counts, row, self.first_live(label.releases, start)):
+        releases = self.future_releases(counts, label)
+        for start in (earliest, *(time for time in releases if time > earliest)):
+            if self.commit_allowed(counts, row, sum(finish <= start for finish in releases)):
                 return start
         return None
 
@@ -90,13 +102,12 @@ class Service:
         position = counts[row]
         finish = start + self.trace.duration[row][position]
         after = counts[:row] + (position+1,) + counts[row+1:]
-        releases = list(label.releases)
-        while len(releases) < len(after):
-            i = len(releases)
-            if after[i] != self.complete[i]:
-                break
-            releases.append(max(finish, releases[-1] if releases else 0) + self.trace.vector[i])
-        return after, Label(finish, tuple(releases), label.issues+((row, position, start),))
+        previous = self.produced_prefix(counts)
+        added_service = self.vector_work[self.produced_prefix(after)] - self.vector_work[previous]
+        last_release = label.last_release
+        if added_service:
+            last_release = max(finish, last_release) + added_service
+        return after, Label(finish, last_release, label.issues+((row, position, start),))
 
     def choices(self, counts, label):
         for row in range(len(counts)):
@@ -104,14 +115,14 @@ class Service:
                 yield start, row
 
     def greedy(self):
-        counts, label = self.start, Label(0, (), ())
+        counts, label = self.start, Label(0, 0, ())
         while counts != self.complete:
             start, row = min(self.choices(counts, label))
             counts, label = self.extend(counts, label, row, start)
-        return dict(last=label.releases[-1], issues=label.issues)
+        return dict(last=label.last_release, issues=label.issues)
 
     def optimize(self, greedy, scalar=False):
-        layer = {self.start: [Label(0, (), ())]}
+        layer = {self.start: [Label(0, 0, ())]}
         widest = expanded = 0
         for _ in range(sum(self.complete)):
             following = {}
@@ -123,15 +134,15 @@ class Service:
                         after, candidate = self.extend(counts, label, row, start)
                         old = following.setdefault(after, [])
                         if scalar:
-                            if not old or (candidate.clock, candidate.releases, candidate.issues) < (
-                                    old[0].clock, old[0].releases, old[0].issues):
+                            if not old or (candidate.clock, candidate.last_release, candidate.issues) < (
+                                    old[0].clock, old[0].last_release, old[0].issues):
                                 old[:] = [candidate]
                         elif not any(dominates(entry, candidate) for entry in old):
                             old[:] = [entry for entry in old if not dominates(candidate, entry)]
                             old.append(candidate)
             layer = following
-        optimum = min(layer[self.complete], key=lambda label: label.releases[-1])
-        result = dict(last=optimum.releases[-1], issues=optimum.issues,
+        optimum = min(layer[self.complete], key=lambda label: label.last_release)
+        result = dict(last=optimum.last_release, issues=optimum.issues,
                       largest_frontier=widest, expanded=expanded)
         if scalar and result["last"] > greedy["last"]:
             result = dict(greedy, largest_frontier=widest, expanded=expanded, used_greedy=True)
