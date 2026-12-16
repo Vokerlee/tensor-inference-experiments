@@ -1,0 +1,8 @@
+{
+    "convolution_protocol": "data/conv-receiver-energy-20261216/protocol.json",
+    "learned_gemm_protocol": "data/learned-column-observer-20261216/protocol.json",
+    "tolerance_denominators": [32, 64, 128],
+    "residual_fraction_bits": [4, 8, 12, 16],
+    "weight_variance_bits": 16,
+    "scope": "Derive a per-packet residual grid from the existing quantizer scale. Compare separately enclosed raw moments against a compact centered variance and signed discarded remainders. Test both hardware convolution lowerings and the saved learned GEMM. Count residual and accumulator widths. The represented-value replay uses exact Python integers and supplied output tolerances."
+}
