@@ -1,0 +1,57 @@
+name: Convolution late side input verification
+run-name: Convolution late side input at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/conv-late-side-input-*
+
+permissions:
+    contents: read
+
+jobs:
+    conv-late-side-input:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/conv-late-side-input.yml
+                      /data/conv-late-side-input-20261216/protocol.json
+                      /data/conv-composed-service-20261216/protocol.json
+                      /scripts/conv_late_side_input.py
+                      /scripts/audit_conv_late_side_input.py
+                      /scripts/conv_composed_service.py
+                      /scripts/audit_conv_composed_service.py
+                      /scripts/conv_bank_deadlines.py
+                      /scripts/audit_conv_bank_deadlines.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-16-conv-receiver-choice/evidence.zip
+                      /reports/statistics/2026-12-16-conv-composed-service/evidence.zip
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Solve preparation plans under a late receiver input
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/conv_late_side_input.py --output results/conv-late-side-input
+            - name: Enumerate pre-label orders and replay services
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_conv_late_side_input.py --directory results/conv-late-side-input
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/conv-late-side-input.yml data/conv-late-side-input-20261216/protocol.json scripts/{conv_late_side_input,audit_conv_late_side_input,research_log_capsule}.py
+                  if [[ -d results/conv-late-side-input ]]; then
+                      python scripts/research_log_capsule.py results/conv-late-side-input
+                  fi
