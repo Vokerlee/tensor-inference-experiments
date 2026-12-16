@@ -1,0 +1,303 @@
+convnext-centered-normalization-feasibility	Set up job	﻿2026-12-16T02:02:17.3475937Z Current runner version: '2.338.2'
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3504453Z ##[group]Runner Image Provisioner
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3505532Z Hosted Compute Agent
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3506182Z Version: 20261111.635
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3506832Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3507859Z Build Date: 2026-11-11T01:49:01Z
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3508636Z Worker ID: {60b26156-cce4-4111-86c1-61159c510cdf}
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3509386Z Region: chilecentral
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3510054Z Cloud: Azure
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3510618Z ##[endgroup]
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3512212Z ##[group]Operating System
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3512941Z Ubuntu
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3513540Z 24.04.5
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3514138Z LTS
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3514677Z ##[endgroup]
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3515278Z ##[group]Runner Image
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3515911Z Image: ubuntu-24.04
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3516534Z Version: 20261129.29.1
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3517849Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3520093Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3521195Z ##[endgroup]
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3522407Z ##[group]GITHUB_TOKEN Permissions
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3524460Z Contents: read
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3525117Z Metadata: read
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3525795Z ##[endgroup]
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3528963Z Secret source: Actions
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3530097Z Cache mode: write
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.3531066Z Prepare workflow directory
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.4973144Z Prepare all required actions
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:17.5047960Z Getting action download info
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:18.1085288Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:18.2196990Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+convnext-centered-normalization-feasibility	Set up job	2026-12-16T02:02:18.4659834Z Complete job name: convnext-centered-normalization-feasibility
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-16T02:02:18.7134241Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7135466Z with:
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7136027Z   persist-credentials: false
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7136579Z   fetch-depth: 1
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7137081Z   sparse-checkout-cone-mode: false
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7147073Z   sparse-checkout: /.github/workflows/convnext-centered-normalization-feasibility.yml
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/convnext-count-conditioned-correction-20261216/protocol.json
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/sana-late-format-carrier-20261216/protocol.json
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/convnext_count_conditioned_correction.py
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_convnext_count_conditioned_correction.py
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/sana_late_format_carrier.py
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/sana_cell_refinement.py
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/sana_preparation_cut.py
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/stable_cut_state.py
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/probe_partial_gram_contrast.py
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/partial_gram_contrast.py
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/research_log_capsule.py
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-16-sana-late-format-carrier/evidence.zip
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fixed-weight-vectors.npz
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fine8-sources-000.npz
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/report.json.gz
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/convnext-carrier-angular-feasibility-20261216/protocol.json
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/convnext_carrier_angular_feasibility.py
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_convnext_carrier_angular_feasibility.py
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-16-convnext-count-conditioned-correction/evidence.zip
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/convnext-centered-normalization-feasibility-20261216/protocol.json
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/convnext_centered_normalization.py
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_convnext_centered_normalization.py
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-16-convnext-carrier-angular-feasibility/evidence.zip
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7158089Z   repository: Vokerlee/tensor-inference-experiments
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7164027Z   token: ***
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7164753Z   ssh-strict: true
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7165358Z   ssh-user: git
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7166245Z   clean: true
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7166832Z   fetch-tags: false
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7167834Z   show-progress: true
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7168376Z   lfs: false
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7168982Z   submodules: false
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7169595Z   set-safe-directory: true
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7170277Z   allow-unsafe-pr-checkout: false
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7171376Z env:
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7171888Z   PYTHONDONTWRITEBYTECODE: 1
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.7172439Z ##[endgroup]
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.9952773Z Syncing repository: Vokerlee/tensor-inference-experiments
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.9955368Z ##[group]Getting Git version info
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.9957445Z Working directory is '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:18.9959556Z [command]/usr/bin/git version
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0038536Z git version 2.56.1
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0064498Z ##[endgroup]
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0083026Z Temporarily overriding HOME='/home/runner/work/_temp/81764fe2-2eee-4ffc-ab5f-12142baeba0f' before making global git config changes
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0085915Z Adding repository directory to the temporary git global config as a safe directory
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0089963Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0159368Z Deleting the contents of '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0164811Z ##[group]Determining repository object format
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0168801Z ##[endgroup]
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0176500Z ##[group]Initializing the repository
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0178801Z [command]/usr/bin/git init /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0334611Z hint: Using 'master' as the name for the initial branch. This default branch name
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0336481Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0338087Z hint: to use in all of your new repositories, which will suppress this warning,
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0339910Z hint: call:
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0340758Z hint:
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0341883Z hint: 	git config --global init.defaultBranch <name>
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0343111Z hint:
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0344296Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0346278Z hint: 'development'. The just-created branch can be renamed via this command:
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0348115Z hint:
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0349065Z hint: 	git branch -m <name>
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0350067Z hint:
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0351332Z hint: Disable this message with "git config set advice.defaultBranchName false"
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0353804Z Initialized empty Git repository in /home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0358588Z [command]/usr/bin/git remote add origin https://github.com/Vokerlee/tensor-inference-experiments
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0429536Z ##[endgroup]
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0430876Z ##[group]Disabling automatic garbage collection
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0440879Z [command]/usr/bin/git config --local gc.auto 0
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0490182Z ##[endgroup]
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0492333Z ##[group]Setting up auth
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0493252Z Removing SSH command configuration
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0500256Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.0579182Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.1016495Z Removing HTTP extra header
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.1024053Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.1073423Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.1330152Z Removing includeIf entries pointing to credentials config files
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.1337156Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.1388681Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.1652846Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-a13e6099-45f7-4423-a6e0-33d0d425cb61.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.1708538Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-a13e6099-45f7-4423-a6e0-33d0d425cb61.config
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.1756341Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-a13e6099-45f7-4423-a6e0-33d0d425cb61.config
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.1804541Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a13e6099-45f7-4423-a6e0-33d0d425cb61.config
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.1848704Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a13e6099-45f7-4423-a6e0-33d0d425cb61.config
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.1889107Z ##[endgroup]
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.1890073Z ##[group]Fetching the repository
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:19.1899236Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +33cc56b7613127fcf3d962079a22aa3fe1e61448:refs/remotes/origin/ci/convnext-centered-normalization-feasibility-20261216
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:20.2278702Z From https://github.com/Vokerlee/tensor-inference-experiments
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:20.2281523Z  * [new ref]         33cc56b7613127fcf3d962079a22aa3fe1e61448 -> origin/ci/convnext-centered-normalization-feasibility-20261216
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:20.2291150Z [command]/usr/bin/git branch --list --remote origin/ci/convnext-centered-normalization-feasibility-20261216
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:20.2337790Z   origin/ci/convnext-centered-normalization-feasibility-20261216
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:20.2349469Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/convnext-centered-normalization-feasibility-20261216
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:20.2383731Z 33cc56b7613127fcf3d962079a22aa3fe1e61448
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:20.2389794Z ##[endgroup]
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:20.2391250Z ##[group]Determining the checkout info
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:20.2392925Z ##[endgroup]
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:20.2396329Z ##[group]Setting up sparse checkout
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:20.2398140Z [command]/usr/bin/git config core.sparseCheckout true
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:20.2443903Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:20.2476852Z .git/info/sparse-checkout
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:20.2486499Z ##[endgroup]
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:20.2489727Z ##[group]Checking out the ref
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:20.2495992Z [command]/usr/bin/git checkout --progress --force -B ci/convnext-centered-normalization-feasibility-20261216 refs/remotes/origin/ci/convnext-centered-normalization-feasibility-20261216
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.7911632Z Updating files:   4% (1/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.7912360Z Updating files:   8% (2/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.7913395Z Updating files:  12% (3/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.7914177Z Updating files:  16% (4/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8100513Z Updating files:  20% (5/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8462980Z Updating files:  25% (6/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8519029Z Updating files:  29% (7/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8522394Z Updating files:  33% (8/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8534282Z Updating files:  37% (9/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8535676Z Updating files:  41% (10/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8537543Z Updating files:  45% (11/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8538852Z Updating files:  50% (12/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8539890Z Updating files:  54% (13/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8541223Z Updating files:  58% (14/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8542275Z Updating files:  62% (15/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8543556Z Updating files:  66% (16/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8544522Z Updating files:  70% (17/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8545838Z Updating files:  75% (18/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8546657Z Updating files:  79% (19/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8547893Z Updating files:  83% (20/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8549143Z Updating files:  87% (21/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8550528Z Updating files:  91% (22/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8553439Z Updating files:  95% (23/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8554132Z Updating files: 100% (24/24)
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8554746Z Updating files: 100% (24/24), done.
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8865581Z Switched to a new branch 'ci/convnext-centered-normalization-feasibility-20261216'
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8870673Z branch 'ci/convnext-centered-normalization-feasibility-20261216' set up to track 'origin/ci/convnext-centered-normalization-feasibility-20261216'.
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8888035Z ##[endgroup]
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8945263Z [command]/usr/bin/git log -1 --format=%H
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8981158Z 33cc56b7613127fcf3d962079a22aa3fe1e61448
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8991296Z ##[group]Removing auth
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8991794Z Removing SSH command configuration
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.8996193Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:22.9039035Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7227869Z Removing HTTP extra header
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7233698Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7285851Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7585735Z Removing includeIf entries pointing to credentials config files
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7590796Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7630264Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7631403Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7632022Z includeif.gitdir:/github/workspace/.git.path
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7632404Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7640747Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7674171Z /home/runner/work/_temp/git-credentials-a13e6099-45f7-4423-a6e0-33d0d425cb61.config
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7684750Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-a13e6099-45f7-4423-a6e0-33d0d425cb61.config
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7730281Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7772780Z /home/runner/work/_temp/git-credentials-a13e6099-45f7-4423-a6e0-33d0d425cb61.config
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7783762Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-a13e6099-45f7-4423-a6e0-33d0d425cb61.config
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7825730Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7859132Z /github/runner_temp/git-credentials-a13e6099-45f7-4423-a6e0-33d0d425cb61.config
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7869394Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a13e6099-45f7-4423-a6e0-33d0d425cb61.config
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7911514Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7942846Z /github/runner_temp/git-credentials-a13e6099-45f7-4423-a6e0-33d0d425cb61.config
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7951322Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a13e6099-45f7-4423-a6e0-33d0d425cb61.config
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.7999773Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.8288711Z Removing credentials config '/home/runner/work/_temp/git-credentials-a13e6099-45f7-4423-a6e0-33d0d425cb61.config'
+convnext-centered-normalization-feasibility	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:23.8298993Z ##[endgroup]
+convnext-centered-normalization-feasibility	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-16T02:02:23.9887609Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+convnext-centered-normalization-feasibility	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:02:23.9888084Z with:
+convnext-centered-normalization-feasibility	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:02:23.9888287Z   python-version: 3.12.16
+convnext-centered-normalization-feasibility	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:02:23.9888522Z   check-latest: false
+convnext-centered-normalization-feasibility	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:02:23.9891164Z   token: ***
+convnext-centered-normalization-feasibility	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:02:23.9891386Z   update-environment: true
+convnext-centered-normalization-feasibility	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:02:23.9891632Z   allow-prereleases: false
+convnext-centered-normalization-feasibility	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:02:23.9891854Z   freethreaded: false
+convnext-centered-normalization-feasibility	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:02:23.9892061Z env:
+convnext-centered-normalization-feasibility	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:02:23.9892251Z   PYTHONDONTWRITEBYTECODE: 1
+convnext-centered-normalization-feasibility	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:02:23.9892480Z ##[endgroup]
+convnext-centered-normalization-feasibility	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:02:24.1283923Z ##[group]Installed versions
+convnext-centered-normalization-feasibility	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:02:24.1338013Z Successfully set up CPython (3.12.16)
+convnext-centered-normalization-feasibility	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:02:24.1338898Z ##[endgroup]
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	﻿2026-12-16T02:02:24.1955912Z ##[group]Run ulimit -v 524288
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.1956424Z [36;1mulimit -v 524288[0m
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.1956784Z [36;1mulimit -t 150[0m
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.1958118Z [36;1m/usr/bin/time -v timeout 180s python scripts/convnext_centered_normalization.py --output results/convnext-centered-normalization-feasibility[0m
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.2022985Z shell: /usr/bin/bash -e {0}
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.2023251Z env:
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.2023458Z   PYTHONDONTWRITEBYTECODE: 1
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.2023789Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.2024238Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.2024651Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.2025037Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.2025409Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.2025782Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.2026148Z ##[endgroup]
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3510043Z Traceback (most recent call last):
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3516460Z   File "/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/scripts/convnext_centered_normalization.py", line 187, in <module>
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3517715Z     main()
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3518515Z   File "/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/scripts/convnext_centered_normalization.py", line 161, in main
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3538156Z     families=load_parent(spec); records=parent_rows(angular)
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3538733Z              ^^^^^^^^^^^^^^^^^
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3539542Z   File "/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/scripts/convnext_centered_normalization.py", line 33, in load_parent
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3540356Z     assert hashlib.sha256(path.read_bytes()).hexdigest()==spec["parent_sha256"]
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3540790Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3541109Z AssertionError
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3603475Z Command exited with non-zero status 1
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3604683Z 	Command being timed: "timeout 180s python scripts/convnext_centered_normalization.py --output results/convnext-centered-normalization-feasibility"
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3606195Z 	User time (seconds): 0.08
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3606591Z 	System time (seconds): 0.01
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3607009Z 	Percent of CPU this job got: 67%
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3607683Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.14
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3608233Z 	Average shared text size (kbytes): 0
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3608700Z 	Average unshared data size (kbytes): 0
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3609155Z 	Average stack size (kbytes): 0
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3609562Z 	Average total size (kbytes): 0
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3609999Z 	Maximum resident set size (kbytes): 22012
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3610491Z 	Average resident set size (kbytes): 0
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3610954Z 	Major (requiring I/O) page faults: 72
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3611473Z 	Minor (reclaiming a frame) page faults: 3252
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3612026Z 	Voluntary context switches: 194
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3612462Z 	Involuntary context switches: 2
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3612885Z 	Swaps: 0
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3613195Z 	File system inputs: 22808
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3613605Z 	File system outputs: 0
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3613960Z 	Socket messages sent: 0
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3614333Z 	Socket messages received: 0
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3614730Z 	Signals delivered: 0
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3615111Z 	Page size (bytes): 4096
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3615469Z 	Exit status: 1
+convnext-centered-normalization-feasibility	Evaluate centered and uncentered normalization	2026-12-16T02:02:24.3629536Z ##[error]Process completed with exit code 1.
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	﻿2026-12-16T02:02:24.4271009Z ##[group]Run git rev-parse HEAD
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4284354Z [36;1mgit rev-parse HEAD[0m
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4285690Z [36;1msha256sum .github/workflows/convnext-centered-normalization-feasibility.yml data/convnext-centered-normalization-feasibility-20261216/protocol.json scripts/{convnext_centered_normalization,audit_convnext_centered_normalization}.py reports/statistics/2026-12-16-convnext-carrier-angular-feasibility/evidence.zip[0m
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4287314Z [36;1mif [[ -d results/convnext-centered-normalization-feasibility ]]; then[0m
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4287942Z [36;1m    python scripts/research_log_capsule.py results/convnext-centered-normalization-feasibility[0m
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4288441Z [36;1mfi[0m
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4332782Z shell: /usr/bin/bash -e {0}
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4333031Z env:
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4333233Z   PYTHONDONTWRITEBYTECODE: 1
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4333553Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4333994Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4334467Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4334840Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4335221Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4335611Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4335921Z ##[endgroup]
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4418010Z 33cc56b7613127fcf3d962079a22aa3fe1e61448
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4441105Z c79cb12edf355f2d6f90b801d58358cac7b9407a9f111f993bbd4ba18f7f03a4  .github/workflows/convnext-centered-normalization-feasibility.yml
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4442575Z 3ef36f66f19d43b0e8ce5d31116eeb00c1b9ec0b4ef64074c507ddf06d5c1bf6  data/convnext-centered-normalization-feasibility-20261216/protocol.json
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4443880Z 929029ef1d27f71fa458012c3e5d279cd4abb32563af36603596632eee904f98  scripts/convnext_centered_normalization.py
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4445480Z a5204fb8841cfcfec8e3183a8810bcf1ce5f97c0c82d950566563979ddb419e5  scripts/audit_convnext_centered_normalization.py
+convnext-centered-normalization-feasibility	Preserve complete evidence in the job log	2026-12-16T02:02:24.4447754Z c6ddbb4291e186bc4ce2856c7fdce85f3b1a929ce5fdf6387c6a49929f2ab193  reports/statistics/2026-12-16-convnext-carrier-angular-feasibility/evidence.zip
+convnext-centered-normalization-feasibility	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-16T02:02:24.6312563Z Post job cleanup.
+convnext-centered-normalization-feasibility	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:24.7244016Z [command]/usr/bin/git version
+convnext-centered-normalization-feasibility	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:24.7290069Z git version 2.56.1
+convnext-centered-normalization-feasibility	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:24.7362505Z Temporarily overriding HOME='/home/runner/work/_temp/660b2012-d40a-4005-8d7d-ad78a14091b5' before making global git config changes
+convnext-centered-normalization-feasibility	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:24.7364129Z Adding repository directory to the temporary git global config as a safe directory
+convnext-centered-normalization-feasibility	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:24.7368848Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+convnext-centered-normalization-feasibility	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:24.7437022Z Removing SSH command configuration
+convnext-centered-normalization-feasibility	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:24.7438371Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+convnext-centered-normalization-feasibility	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:24.7483908Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+convnext-centered-normalization-feasibility	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:24.7816001Z Removing HTTP extra header
+convnext-centered-normalization-feasibility	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:24.7823548Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+convnext-centered-normalization-feasibility	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:24.7879978Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+convnext-centered-normalization-feasibility	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:24.8235859Z Removing includeIf entries pointing to credentials config files
+convnext-centered-normalization-feasibility	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:24.8250154Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+convnext-centered-normalization-feasibility	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:02:24.8300371Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+convnext-centered-normalization-feasibility	Complete job	﻿2026-12-16T02:02:24.8786317Z Cleaning up orphan processes

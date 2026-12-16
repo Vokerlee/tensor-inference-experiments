@@ -1,0 +1,1149 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "481d90fab87a5792f63ad05e03de5c75cfefcbbc",
+  "source_tag": "snapshot/convnext-centered-normalization-feasibility-audit-20261216",
+  "run": 49698249979,
+  "job": 153088828351,
+  "attempt": 1,
+  "status": "completed/success",
+  "prior_runs": [
+    {
+      "run": 49697924239,
+      "job": 153087725154,
+      "source": "33cc56b7613127fcf3d962079a22aa3fe1e61448",
+      "outcome": "A mistyped parent archive digest blocked the producer before numerical execution. The corrected frozen protocol binds the originally named archive bytes and leaves all experimental settings unchanged."
+    }
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/convnext-centered-normalization-feasibility.yml",
+      "bytes": 4160,
+      "sha256": "c79cb12edf355f2d6f90b801d58358cac7b9407a9f111f993bbd4ba18f7f03a4"
+    },
+    {
+      "path": "data/convnext-count-conditioned-correction-20261216/protocol.json",
+      "bytes": 3383,
+      "sha256": "1499d7841bc5899f627b952573f9d667ec19941f05ab1a9afaf44a6d816f3025"
+    },
+    {
+      "path": "data/sana-late-format-carrier-20261216/protocol.json",
+      "bytes": 2740,
+      "sha256": "dd2138ca5205c66daaa10391e3b02015c5b585502e182f64ed8c080f13add8f8"
+    },
+    {
+      "path": "scripts/convnext_count_conditioned_correction.py",
+      "bytes": 8919,
+      "sha256": "862cb161441ee957659c3f0d036810b764233cd99fb0e0973e705dabbff0a3bc"
+    },
+    {
+      "path": "scripts/audit_convnext_count_conditioned_correction.py",
+      "bytes": 8745,
+      "sha256": "0b767a974d5233abb1ba0184ece7bc6d7afe31ca25de5a85b3cb58607ea2ff38"
+    },
+    {
+      "path": "scripts/sana_late_format_carrier.py",
+      "bytes": 8598,
+      "sha256": "1397b929f6c7c76f3355e95942770086057595b22d83dafab098d6cb4774dc88"
+    },
+    {
+      "path": "scripts/sana_cell_refinement.py",
+      "bytes": 9018,
+      "sha256": "16bfb615f917d7f43ec8a172aec7a03c3101c869a55225da98a31ea2f50127ca"
+    },
+    {
+      "path": "scripts/sana_preparation_cut.py",
+      "bytes": 13490,
+      "sha256": "ab34b6e3dcf6a51dcd6aa553527fd45164170552d617f2fadad98685a277dfe4"
+    },
+    {
+      "path": "scripts/stable_cut_state.py",
+      "bytes": 5971,
+      "sha256": "5ee44ff2a31115b91d83f61cf99fad0e831dffd4b174f280240926b55ecbcb79"
+    },
+    {
+      "path": "scripts/probe_partial_gram_contrast.py",
+      "bytes": 11342,
+      "sha256": "7a4f9420ecafc0a86d92b8e4935de99e5b582ac6d156e35b076910a70527500e"
+    },
+    {
+      "path": "scripts/partial_gram_contrast.py",
+      "bytes": 7603,
+      "sha256": "121864f447f1a96594825a41fe69e41f7537306301793c3d0100c62691964a72"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-sana-late-format-carrier/evidence.zip",
+      "bytes": 11637,
+      "sha256": "9b5836bf6c79bc8399cbd342d4ac6044b1dcc1abd4eeff04eba38fe31f9f3c1b"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fine8-sources-000.npz",
+      "bytes": 4538816,
+      "sha256": "2db144367f8151c39aa9f716c53da3dfc0f10b1a3dcbde9d5f3f8bfcf1467238"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/report.json.gz",
+      "bytes": 1218056,
+      "sha256": "9ce61626f288c1b4d067b644b2023e9b1c691eb53a586c5db91dc8309e2dfe90"
+    },
+    {
+      "path": "data/convnext-carrier-angular-feasibility-20261216/protocol.json",
+      "bytes": 3135,
+      "sha256": "538c1076a6af3dc4c7c4f22c7701d61db94253b9ea803606c8917a4cf47a2061"
+    },
+    {
+      "path": "scripts/convnext_carrier_angular_feasibility.py",
+      "bytes": 9556,
+      "sha256": "23bba9b45f5db202a6860a3962ef908951d1a47f600cc2a0e113b81fa1ce75ec"
+    },
+    {
+      "path": "scripts/audit_convnext_carrier_angular_feasibility.py",
+      "bytes": 8856,
+      "sha256": "37833f12de0a774be93955e3a4a31acd4a0cc6d2f7714ce1a1511bac5c0cbf8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-convnext-count-conditioned-correction/evidence.zip",
+      "bytes": 272847,
+      "sha256": "4473d6e68f7f1406e8e114fba375bae545355b92846ebaee22a78ceb6777d8a1"
+    },
+    {
+      "path": "data/convnext-centered-normalization-feasibility-20261216/protocol.json",
+      "bytes": 3088,
+      "sha256": "5e89df3906457d557a120957baa748268cfe42e61545ecb10163f8a300498cb6"
+    },
+    {
+      "path": "scripts/convnext_centered_normalization.py",
+      "bytes": 7427,
+      "sha256": "0fb6d37aeaf82852b8267d485536298650bc5aab3c4d51231dd5701f30d9d59a"
+    },
+    {
+      "path": "scripts/audit_convnext_centered_normalization.py",
+      "bytes": 7766,
+      "sha256": "a5204fb8841cfcfec8e3183a8810bcf1ce5f97c0c82d950566563979ddb419e5"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-convnext-carrier-angular-feasibility/evidence.zip",
+      "bytes": 50213,
+      "sha256": "c6ddbb4291e186bc4ce2856c7fdce85f3b1a929ce5fdf6387c6a49929f2ab193"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 76608,
+      "sha256": "6ce4515292377b5913900bf0d14b71e1063e8c0c4b912bab935534ad6a9ac345"
+    },
+    {
+      "archive": "hosted.log",
+      "bytes": 161672,
+      "sha256": "7aae055c5c972acdd5f8270755d6eb892124662f9dd7008f78ad85b8fd18fb1b"
+    },
+    {
+      "archive": "first-run.log",
+      "bytes": 55490,
+      "sha256": "528275b2f9085817753591beea9b00d3d0cd6817e3e34c27367d2a28c4f71b5e"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "cases.jsonl",
+    "radial.json"
+  ],
+  "audit": {
+    "status": "complete",
+    "protocol_sha256": "5e89df3906457d557a120957baa748268cfe42e61545ecb10163f8a300498cb6",
+    "cases": 78,
+    "populations": {
+      "sparse": 72,
+      "stress": 6
+    },
+    "receivers": 5,
+    "radial": 5,
+    "controls": [
+      "falsify a certified Euclidean center",
+      "falsify a packing edge",
+      "falsify a radial comparison",
+      "remove a normalization record"
+    ]
+  },
+  "radial_controls": [
+    {
+      "a": "1/8",
+      "peak_squared": "16/5",
+      "gap_squared": "3/7",
+      "checks": [
+        [
+          "8/5",
+          true,
+          false
+        ],
+        [
+          "16/5",
+          true,
+          true
+        ],
+        [
+          "32/5",
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "a": "1/27",
+      "peak_squared": "81/10",
+      "gap_squared": "64/91",
+      "checks": [
+        [
+          "81/20",
+          true,
+          false
+        ],
+        [
+          "81/10",
+          true,
+          true
+        ],
+        [
+          "81/5",
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "a": "1",
+      "peak_squared": "1/2",
+      "gap_squared": "0",
+      "checks": [
+        [
+          "1/4",
+          true,
+          true
+        ],
+        [
+          "1/2",
+          true,
+          true
+        ],
+        [
+          "1",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "a": "8",
+      "peak_squared": "1/20",
+      "gap_squared": "3/7",
+      "checks": [
+        [
+          "1/40",
+          true,
+          false
+        ],
+        [
+          "1/20",
+          true,
+          true
+        ],
+        [
+          "1/10",
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "a": "27",
+      "peak_squared": "1/90",
+      "gap_squared": "64/91",
+      "checks": [
+        [
+          "1/180",
+          true,
+          false
+        ],
+        [
+          "1/90",
+          true,
+          true
+        ],
+        [
+          "1/45",
+          true,
+          false
+        ]
+      ]
+    }
+  ],
+  "rms_limits": [
+    "1/128",
+    "1/32",
+    "1/16",
+    "1/8",
+    "1/4"
+  ],
+  "sparse": [
+    {
+      "receiver": "uncentered-96",
+      "limit": "1/128",
+      "raw": 0,
+      "midpoint": 0,
+      "possible": 0,
+      "pair_excluded": 19,
+      "variance_excluded": 19,
+      "excluded": 19,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "uncentered-96",
+      "limit": "1/32",
+      "raw": 0,
+      "midpoint": 9,
+      "possible": 12,
+      "pair_excluded": 7,
+      "variance_excluded": 7,
+      "excluded": 7,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "uncentered-96",
+      "limit": "1/16",
+      "raw": 12,
+      "midpoint": 18,
+      "possible": 18,
+      "pair_excluded": 1,
+      "variance_excluded": 1,
+      "excluded": 1,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "uncentered-96",
+      "limit": "1/8",
+      "raw": 18,
+      "midpoint": 19,
+      "possible": 19,
+      "pair_excluded": 0,
+      "variance_excluded": 0,
+      "excluded": 0,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "uncentered-96",
+      "limit": "1/4",
+      "raw": 19,
+      "midpoint": 19,
+      "possible": 19,
+      "pair_excluded": 0,
+      "variance_excluded": 0,
+      "excluded": 0,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-96",
+      "limit": "1/128",
+      "raw": 0,
+      "midpoint": 0,
+      "possible": 0,
+      "pair_excluded": 19,
+      "variance_excluded": 19,
+      "excluded": 19,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-96",
+      "limit": "1/32",
+      "raw": 0,
+      "midpoint": 9,
+      "possible": 12,
+      "pair_excluded": 7,
+      "variance_excluded": 7,
+      "excluded": 7,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-96",
+      "limit": "1/16",
+      "raw": 12,
+      "midpoint": 18,
+      "possible": 18,
+      "pair_excluded": 1,
+      "variance_excluded": 1,
+      "excluded": 1,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-96",
+      "limit": "1/8",
+      "raw": 18,
+      "midpoint": 19,
+      "possible": 19,
+      "pair_excluded": 0,
+      "variance_excluded": 0,
+      "excluded": 0,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-96",
+      "limit": "1/4",
+      "raw": 19,
+      "midpoint": 19,
+      "possible": 19,
+      "pair_excluded": 0,
+      "variance_excluded": 0,
+      "excluded": 0,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-32",
+      "limit": "1/128",
+      "raw": 0,
+      "midpoint": 0,
+      "possible": 0,
+      "pair_excluded": 19,
+      "variance_excluded": 19,
+      "excluded": 19,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-32",
+      "limit": "1/32",
+      "raw": 0,
+      "midpoint": 8,
+      "possible": 8,
+      "pair_excluded": 11,
+      "variance_excluded": 11,
+      "excluded": 11,
+      "unresolved": 0,
+      "uncentered_only": 4,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-32",
+      "limit": "1/16",
+      "raw": 8,
+      "midpoint": 18,
+      "possible": 18,
+      "pair_excluded": 1,
+      "variance_excluded": 1,
+      "excluded": 1,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-32",
+      "limit": "1/8",
+      "raw": 18,
+      "midpoint": 19,
+      "possible": 19,
+      "pair_excluded": 0,
+      "variance_excluded": 0,
+      "excluded": 0,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-32",
+      "limit": "1/4",
+      "raw": 19,
+      "midpoint": 19,
+      "possible": 19,
+      "pair_excluded": 0,
+      "variance_excluded": 0,
+      "excluded": 0,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-8",
+      "limit": "1/128",
+      "raw": 0,
+      "midpoint": 0,
+      "possible": 0,
+      "pair_excluded": 19,
+      "variance_excluded": 19,
+      "excluded": 19,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-8",
+      "limit": "1/32",
+      "raw": 0,
+      "midpoint": 4,
+      "possible": 6,
+      "pair_excluded": 13,
+      "variance_excluded": 13,
+      "excluded": 13,
+      "unresolved": 0,
+      "uncentered_only": 6,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-8",
+      "limit": "1/16",
+      "raw": 6,
+      "midpoint": 18,
+      "possible": 18,
+      "pair_excluded": 1,
+      "variance_excluded": 1,
+      "excluded": 1,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-8",
+      "limit": "1/8",
+      "raw": 19,
+      "midpoint": 19,
+      "possible": 19,
+      "pair_excluded": 0,
+      "variance_excluded": 0,
+      "excluded": 0,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-8",
+      "limit": "1/4",
+      "raw": 19,
+      "midpoint": 19,
+      "possible": 19,
+      "pair_excluded": 0,
+      "variance_excluded": 0,
+      "excluded": 0,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-32-larger-eps",
+      "limit": "1/128",
+      "raw": 0,
+      "midpoint": 0,
+      "possible": 0,
+      "pair_excluded": 19,
+      "variance_excluded": 19,
+      "excluded": 19,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-32-larger-eps",
+      "limit": "1/32",
+      "raw": 0,
+      "midpoint": 8,
+      "possible": 8,
+      "pair_excluded": 11,
+      "variance_excluded": 11,
+      "excluded": 11,
+      "unresolved": 0,
+      "uncentered_only": 4,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-32-larger-eps",
+      "limit": "1/16",
+      "raw": 8,
+      "midpoint": 18,
+      "possible": 18,
+      "pair_excluded": 1,
+      "variance_excluded": 1,
+      "excluded": 1,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-32-larger-eps",
+      "limit": "1/8",
+      "raw": 18,
+      "midpoint": 19,
+      "possible": 19,
+      "pair_excluded": 0,
+      "variance_excluded": 0,
+      "excluded": 0,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    },
+    {
+      "receiver": "centered-32-larger-eps",
+      "limit": "1/4",
+      "raw": 19,
+      "midpoint": 19,
+      "possible": 19,
+      "pair_excluded": 0,
+      "variance_excluded": 0,
+      "excluded": 0,
+      "unresolved": 0,
+      "uncentered_only": 0,
+      "changed_only": 0
+    }
+  ],
+  "stress": [
+    {
+      "domain": "quarter",
+      "layer": "stages.0.blocks.0.mlp.fc2",
+      "candidate_corners": 194,
+      "modes": {
+        "uncentered-96": {
+          "packs": [
+            194,
+            193,
+            71,
+            2,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            7,
+            1,
+            0
+          ]
+        },
+        "centered-96": {
+          "packs": [
+            194,
+            193,
+            76,
+            2,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            7,
+            1,
+            0
+          ]
+        },
+        "centered-32": {
+          "packs": [
+            194,
+            193,
+            94,
+            2,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            7,
+            1,
+            0
+          ]
+        },
+        "centered-8": {
+          "packs": [
+            194,
+            193,
+            100,
+            2,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            7,
+            1,
+            0
+          ]
+        },
+        "centered-32-larger-eps": {
+          "packs": [
+            194,
+            193,
+            95,
+            2,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            7,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "domain": "dense",
+      "layer": "stages.0.blocks.0.mlp.fc2",
+      "candidate_corners": 194,
+      "modes": {
+        "uncentered-96": {
+          "packs": [
+            194,
+            193,
+            190,
+            6,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            8,
+            3,
+            0
+          ]
+        },
+        "centered-96": {
+          "packs": [
+            194,
+            193,
+            190,
+            5,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            8,
+            3,
+            0
+          ]
+        },
+        "centered-32": {
+          "packs": [
+            194,
+            193,
+            190,
+            6,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            8,
+            3,
+            0
+          ]
+        },
+        "centered-8": {
+          "packs": [
+            194,
+            193,
+            192,
+            35,
+            2
+          ],
+          "bits": [
+            8,
+            8,
+            8,
+            6,
+            1
+          ]
+        },
+        "centered-32-larger-eps": {
+          "packs": [
+            194,
+            193,
+            190,
+            6,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            8,
+            3,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "domain": "quarter",
+      "layer": "stages.0.blocks.1.mlp.fc2",
+      "candidate_corners": 194,
+      "modes": {
+        "uncentered-96": {
+          "packs": [
+            194,
+            193,
+            61,
+            2,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            6,
+            1,
+            0
+          ]
+        },
+        "centered-96": {
+          "packs": [
+            194,
+            193,
+            59,
+            2,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            6,
+            1,
+            0
+          ]
+        },
+        "centered-32": {
+          "packs": [
+            194,
+            193,
+            94,
+            2,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            7,
+            1,
+            0
+          ]
+        },
+        "centered-8": {
+          "packs": [
+            194,
+            193,
+            77,
+            2,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            7,
+            1,
+            0
+          ]
+        },
+        "centered-32-larger-eps": {
+          "packs": [
+            194,
+            193,
+            94,
+            2,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            7,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "domain": "dense",
+      "layer": "stages.0.blocks.1.mlp.fc2",
+      "candidate_corners": 194,
+      "modes": {
+        "uncentered-96": {
+          "packs": [
+            193,
+            193,
+            182,
+            3,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            8,
+            2,
+            0
+          ]
+        },
+        "centered-96": {
+          "packs": [
+            193,
+            193,
+            180,
+            3,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            8,
+            2,
+            0
+          ]
+        },
+        "centered-32": {
+          "packs": [
+            193,
+            193,
+            176,
+            3,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            8,
+            2,
+            0
+          ]
+        },
+        "centered-8": {
+          "packs": [
+            193,
+            193,
+            187,
+            19,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            8,
+            5,
+            0
+          ]
+        },
+        "centered-32-larger-eps": {
+          "packs": [
+            193,
+            193,
+            176,
+            3,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            8,
+            2,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "domain": "quarter",
+      "layer": "stages.0.blocks.2.mlp.fc2",
+      "candidate_corners": 194,
+      "modes": {
+        "uncentered-96": {
+          "packs": [
+            194,
+            193,
+            23,
+            2,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            5,
+            1,
+            0
+          ]
+        },
+        "centered-96": {
+          "packs": [
+            194,
+            193,
+            22,
+            2,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            5,
+            1,
+            0
+          ]
+        },
+        "centered-32": {
+          "packs": [
+            194,
+            193,
+            69,
+            2,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            7,
+            1,
+            0
+          ]
+        },
+        "centered-8": {
+          "packs": [
+            194,
+            193,
+            75,
+            4,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            7,
+            2,
+            0
+          ]
+        },
+        "centered-32-larger-eps": {
+          "packs": [
+            194,
+            193,
+            69,
+            2,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            7,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "domain": "dense",
+      "layer": "stages.0.blocks.2.mlp.fc2",
+      "candidate_corners": 194,
+      "modes": {
+        "uncentered-96": {
+          "packs": [
+            193,
+            193,
+            74,
+            4,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            7,
+            2,
+            0
+          ]
+        },
+        "centered-96": {
+          "packs": [
+            193,
+            193,
+            74,
+            4,
+            1
+          ],
+          "bits": [
+            8,
+            8,
+            7,
+            2,
+            0
+          ]
+        },
+        "centered-32": {
+          "packs": [
+            193,
+            193,
+            173,
+            15,
+            2
+          ],
+          "bits": [
+            8,
+            8,
+            8,
+            4,
+            1
+          ]
+        },
+        "centered-8": {
+          "packs": [
+            193,
+            193,
+            188,
+            18,
+            2
+          ],
+          "bits": [
+            8,
+            8,
+            8,
+            5,
+            1
+          ]
+        },
+        "centered-32-larger-eps": {
+          "packs": [
+            193,
+            193,
+            173,
+            15,
+            2
+          ],
+          "bits": [
+            8,
+            8,
+            8,
+            4,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}
