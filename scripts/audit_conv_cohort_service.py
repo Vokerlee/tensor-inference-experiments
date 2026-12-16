@@ -25,7 +25,7 @@ def frozen_root(spec):
     return data["cases"]
 
 
-def graph(sequence, limits, rate):
+def graph(sequence, limits, rate, capture=()):
     count, capacity, layout = limits
     latency, interval, credit, matrix, prepare, inverse = rate
     edges = defaultdict(list)
@@ -43,6 +43,7 @@ def graph(sequence, limits, rate):
     launches, commits, frees, release = [], [], [], []
     byte_prefix = [0]
     endpoints = []
+    checkpoints = {}
     for tile, (mode, plan) in enumerate(sequence):
         upstream = []
         if read is not None:
@@ -114,6 +115,12 @@ def graph(sequence, limits, rate):
             previous_vector = node([(first, 3)])
         release.append(previous_vector)
         endpoints.append((first, previous_vector))
+        if tile + 1 in capture:
+            checkpoints[tile + 1] = (read, transform, launches[-1] if launches else None,
+                                     tuple(commits[-credit:]), previous_matrix, previous_return,
+                                     previous_vector, tuple(frees[-count:]),
+                                     tuple(zip(release, (b - a for a, b in
+                                                        zip(byte_prefix, byte_prefix[1:])))))
 
     queue = deque(i for i, count in enumerate(parents) if not count)
     processed = 0
@@ -126,7 +133,17 @@ def graph(sequence, limits, rate):
             if not parents[successor]:
                 queue.append(successor)
     assert processed == len(values)
-    return [[values[a], values[b]] for a, b in endpoints]
+    timeline = [[values[a], values[b]] for a, b in endpoints]
+    if not capture:
+        return timeline
+
+    def times(record):
+        a, t, q, pending, m, o, v, inputs, outputs = record
+        return (values[a], values[t] if t is not None else 0, values[q] if q is not None else -1,
+                tuple(values[j] for j in pending), values[m], values[o], values[v],
+                tuple(values[j] for j in inputs), tuple((values[j], size) for j, size in outputs))
+
+    return timeline, {index: times(record) for index, record in checkpoints.items()}
 
 
 def reduced_modes(tile, choices):
