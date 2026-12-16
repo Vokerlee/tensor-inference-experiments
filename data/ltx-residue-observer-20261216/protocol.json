@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "archives": {
+    "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call000.npz": {
+      "resolution": 128,
+      "call": 0,
+      "sha256": "5a67892039c5e7518c629e35a9007fdf3aca137671ddfb48c853f1a050afd382",
+      "bytes": 75882
+    },
+    "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz": {
+      "resolution": 128,
+      "call": 9,
+      "sha256": "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db",
+      "bytes": 145919
+    },
+    "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call000.npz": {
+      "resolution": 256,
+      "call": 0,
+      "sha256": "a491b2c078f02dcc33a3489deb43fe94c86358e38e66d85a725d3aea61c1ab96",
+      "bytes": 310192
+    },
+    "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz": {
+      "resolution": 256,
+      "call": 9,
+      "sha256": "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10",
+      "bytes": 711233
+    }
+  },
+  "panel": 128,
+  "channels": 1024,
+  "epsilon_denominator": 100000000,
+  "grid_bits": 192,
+  "tolerance_denominators": [
+    16,
+    32,
+    64
+  ],
+  "policies": [
+    "exact_residue",
+    "lut5",
+    "lut9"
+  ],
+  "fixtures": {
+    "identity": [
+      [
+        1,
+        0
+      ]
+    ],
+    "negative_shift": [
+      [
+        1,
+        -1
+      ]
+    ],
+    "channel_pattern": [
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -2,
+        0
+      ]
+    ]
+  },
+  "scope": "Same four archived LTX inputs, three imposed affine fixtures and three post-SiLU RMS budgets as the earlier prefix observer. Compare BF16 bitfield residue using covering binary INT4/E4M3FN scales and two finite squared-error upper lookup tables. Independently compare every word to codebook nearest-even. Counters describe arithmetic candidates, not hardware timing, cost, or actual modulation.",
+  "parent": "reports/statistics/2026-12-16-ltx-silu-retention/evidence.zip",
+  "parent_sha256": "cbfce928df81b0a1b028bb385167ee57f865486f6e17369c5b7bae9b9d7418ca"
+}
