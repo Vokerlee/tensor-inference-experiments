@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "b84fa66e0da126a01a36f6e82d2a693394197282",
+  "source_tag": "snapshot/operand-retention-contract-v1-20261216",
+  "run": 49838030909,
+  "job": 153563691405,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/operand-retention-contract.yml",
+      "bytes": 2702,
+      "sha256": "a8fe484948c5877ca49360dbaf954f7da065baf42a3d8004b83c5ca231980c24"
+    },
+    {
+      "path": "data/operand-retention-contract-20261216/protocol.json",
+      "bytes": 459,
+      "sha256": "40e7b4581c878c9ff50abc895c6632c8d2959b4c833d3ec81b5fb35bf315bf64"
+    },
+    {
+      "path": "data/conv-circular-feeder-20261216/protocol.json",
+      "bytes": 338,
+      "sha256": "66d85a5c06381e43d3a7f6705bc1bc35591b0358bb8bad040f0a18982b0e22eb"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-circular-feeder/evidence.zip",
+      "bytes": 4665,
+      "sha256": "6b38c105f1c069735d1e05237f2060dc965648461070d5164be873187375aa4a"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-attention-packet-selection/evidence.zip",
+      "bytes": 9333,
+      "sha256": "a21be4ffb53c52cc02aab3a953acc0f282190820090c759590fecdbbc0f3fe27"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/conv_circular_feeder.py",
+      "bytes": 5737,
+      "sha256": "565ebd56a9188d8296e89f111d88faf08017decd49f00d387dbbeae5daaf7835"
+    },
+    {
+      "path": "scripts/audit_conv_circular_feeder.py",
+      "bytes": 9928,
+      "sha256": "6f203daa2cdaf84aeeaf2a9b863bcaf6a94387e27b15bff931c08c34beac442e"
+    },
+    {
+      "path": "scripts/operand_retention_contract.py",
+      "bytes": 9583,
+      "sha256": "6f0e6b6f032e49c9a8253bf7335fa12933829b9de076237388b405b40bd6d059"
+    },
+    {
+      "path": "scripts/audit_operand_retention_contract.py",
+      "bytes": 10789,
+      "sha256": "8640d12696d124e174ff58479a9af59ce733b38cd5f6b81ff7efe77accb659bf"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 8281,
+      "sha256": "c4edd414559c79744d146209947f6291d1baefb770c04f57bdea247d1e18830f"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 14522,
+      "sha256": "6a71788734e696a149b37112033aa73d0318964c82370e67468b807dcab2f583",
+      "payload_sha256": "f6b530ad4869e4388cf6cec02dc02ce3b7050f6503bbdf5e596de773c0af3543",
+      "payload_bytes": 36499
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
