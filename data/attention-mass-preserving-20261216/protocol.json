@@ -1,0 +1,10 @@
+{
+    "key_tiles": [64, 256],
+    "probability_bits": [4, 8],
+    "tolerance_denominators": [32, 64, 128],
+    "group_limit": 4,
+    "probability_lattice_padding_bits": 32,
+    "anchor_significands": [8, 24],
+    "scale_significands": [8, 24],
+    "scope": "Recompute the original and selected value-readout masses. Use the same nonnegative dyadic prefix codes for the one-key correction and retuned-scale families. Verify exact suffix safety with independent receiving products. Compare representation legality and finite significand precision; no hardware latency or energy inferred."
+}
