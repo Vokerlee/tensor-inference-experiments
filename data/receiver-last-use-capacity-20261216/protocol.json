@@ -1,0 +1,14 @@
+{
+    "admission_protocol": "data/ltx-late-vector-admission-20261216/protocol.json",
+    "admission_protocol_sha256": "30092d678a5c6e0e91decf94394615e06aeead62dd2c8721de1f9404cb45ac3b",
+    "cohort_size": 8,
+    "rows_per_case": 4,
+    "tolerance": "32",
+    "shared_panels": 3,
+    "preload_rows": 2,
+    "preload_options": [0, 2],
+    "width_modes": ["archived", "worst_remaining"],
+    "branch_orders": ["aligned", "lag_two", "reverse"],
+    "allocations": ["whole_row", "split_at_last_use"],
+    "scope": "Use the archived panel byte sizes from LTX's certified absolute post-SiLU RMS replay. Model two serial consumer branches per four-row prefix. A reads all seven retained panels in row order. B reads the first three of each row after A, with either aligned order, a two-row A lead, or reverse order. A whole row may be allocated through B, or the prefix and suffix may have separate lifetimes. Already written panels keep their archived size. Future panels are either known at their archived widths or may all require 256 bytes. Include only persistent payload bytes at the common memory cut. The second consumer and precedence constraints are imposed. These are capacity controls."
+}
