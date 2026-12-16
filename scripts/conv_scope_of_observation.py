@@ -81,6 +81,47 @@ def certificate(left, right, scenario, prefix, cost):
                 one_slot=paid(cost), partitions=partitions)
 
 
+def deferred_certificate(left, right, scenario, prefix, cost, static_regret):
+    """Choose one unobserved first schedule and acquire the flag before the second."""
+    left_base, left_plans = left
+    right_base, right_plans = right
+    deadline = left_base + right_base
+    pointwise = [min(times[i] for times in left_plans)+min(times[i] for times in right_plans)
+                 for i in range(len(scenario))]
+    right_optimum = [min(times[i] for times in right_plans) for i in range(len(scenario))]
+    partitions = [tuple(i for i, (_, notice) in enumerate(scenario) if (notice > 0) == value)
+                  for value in (False, True)]
+    safe_max = perfect_slack = 0
+    strict_max = -1
+    paid = None
+    for first, left_sequence in left_plans.items():
+        if prefix and any(value > left_base for value in first):
+            continue
+        perfect_slack = max(perfect_slack, min(deadline-a-b for a, b in zip(first, right_optimum, strict=True)))
+        cells = [[] for _ in partitions]
+        for second, right_sequence in right_plans.items():
+            total = tuple(a+b for a, b in zip(first, second, strict=True))
+            for cell, options in zip(partitions, cells, strict=True):
+                slack = min(deadline-total[i] for i in cell)
+                if slack >= 0:
+                    options.append((slack, max(total[i]-pointwise[i] for i in cell), right_sequence))
+        if not all(cells):
+            continue
+        safe_max = max(safe_max, min(max(item[0] for item in cell) for cell in cells))
+        strict_max = max(strict_max, min(max(min(slack, static_regret-1-loss) for slack, loss, _ in cell)
+                                          for cell in cells))
+        selected = [[entry for entry in options if entry[0] >= cost] for options in cells]
+        if all(selected):
+            menu = []
+            for options in selected:
+                slack, loss, second = min(options, key=lambda entry: (entry[1], -entry[0]))
+                menu.append(dict(regret=loss+cost, left=left_sequence, right=second, slack=slack))
+            regret = max(item["regret"] for item in menu)
+            if paid is None or regret < paid["regret"]:
+                paid = dict(cost=cost, regret=regret, menu=menu)
+    return dict(safe_max=safe_max, strict_max=strict_max, perfect_slack=perfect_slack, one_slot=paid)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -107,6 +148,10 @@ def main():
                 right = catalogs[j][cap, tuple(rate)]
                 options = {name: certificate(left, right, previous["scenarios"], name == "prefix",
                                              spec["query_cost"]) for name in ("aggregate", "prefix")}
+                for name, result in options.items():
+                    result["deferred"] = deferred_certificate(
+                        left, right, previous["scenarios"], name == "prefix",
+                        spec["query_cost"], result["static"]["regret"])
                 cases.append(dict(cap=cap, rate=rate, baselines=[left[0], right[0]], choices=options))
             sessions.append(dict(first=i, second=j, cases=cases))
     args.output.mkdir(exist_ok=False, parents=True)
